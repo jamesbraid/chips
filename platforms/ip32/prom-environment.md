@@ -4,7 +4,8 @@ The O2 PROM keeps its environment variables (`console`, `netaddr`, `OSLoadPartit
 boot flash, not in the calendar clock's battery-backed RAM. This page gives the segment layout, both checksums, the
 default store, how `setenv`, `unsetenv` and `resetenv` rewrite it, and a byte-exact example for a blank store and for
 `setenv console d`. The flash part and its decode are in [prom-rom.md](prom-rom.md) and
-[devices/at29c040a/README.md](../../devices/at29c040a/README.md).
+[devices/at29c040a/README.md](../../devices/at29c040a/README.md). The routines that find, read and save the segment, and the
+ID chip and clock code beside them, are on [prom-firmware-env.md](prom-firmware-env.md).
 
 Sources and grades:
 
