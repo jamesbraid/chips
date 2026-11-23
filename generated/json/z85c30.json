@@ -1,0 +1,1148 @@
+{
+ "generator": "defs-gen 4",
+ "input_sha256": "7ab9b81a5b0afac86c879df6252a7f508047ac38aa1b2140f1e0500ed9046d1f",
+ "schema": "defs-flat/1",
+ "source": "devices/z85c30/registers.toml",
+ "profile": "public",
+ "rows": [
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "rr0",
+   "offset": 0,
+   "access": "r",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_rr",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "rr0.break_abort",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "rr0.tx_underrun",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "rr0.cts",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "rr0.sync_hunt",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "rr0.dcd",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "rr0.tx_empty",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "rr0.zero_count",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "rr0.rx_available",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "rr1",
+   "offset": 1,
+   "access": "r",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_rr",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "rr1.end_of_frame",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "rr1.crc_framing_error",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "rr1.rx_overrun",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "rr1.parity_error",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "rr1.residue",
+   "hi": 3,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "rr1.all_sent",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "rr2",
+   "offset": 2,
+   "access": "r",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_rr",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "rr3",
+   "offset": 3,
+   "access": "r",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_rr",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "rr3.a_rx_ip",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "rr3.a_tx_ip",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "rr3.a_ext_ip",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "rr3.b_rx_ip",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "rr3.b_tx_ip",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "rr3.b_ext_ip",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "rr8",
+   "offset": 8,
+   "access": "r",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_rr",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "rr10",
+   "offset": 10,
+   "access": "r",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_rr",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "rr12",
+   "offset": 12,
+   "access": "r",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_rr",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "rr13",
+   "offset": 13,
+   "access": "r",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_rr",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "rr14",
+   "offset": 14,
+   "access": "r",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_rr",
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "rr15",
+   "offset": 15,
+   "access": "r",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_rr",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "ctrl_b",
+   "offset": 3,
+   "access": "rw",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_window",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "data_b",
+   "offset": 7,
+   "access": "rw",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_window",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "ctrl_a",
+   "offset": 11,
+   "access": "rw",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_window",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "data_a",
+   "offset": 15,
+   "access": "rw",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_window",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "wr0",
+   "offset": 0,
+   "access": "w",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_wr",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr0.crc",
+   "hi": 7,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr0.command",
+   "hi": 5,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr0.pointer",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "wr1",
+   "offset": 1,
+   "access": "w",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_wr",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr1.wait_dma_enable",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr1.wait_dma_function",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr1.wait_dma_on_rx",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr1.rx_int_mode",
+   "hi": 4,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr1.parity_special",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr1.tx_int_enable",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr1.ext_int_enable",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "wr2",
+   "offset": 2,
+   "access": "w",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_wr",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "wr3",
+   "offset": 3,
+   "access": "w",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_wr",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr3.rx_bits",
+   "hi": 7,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr3.auto_enables",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr3.enter_hunt",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr3.rx_crc_enable",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr3.address_search",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr3.sync_load_inhibit",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr3.rx_enable",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "wr4",
+   "offset": 4,
+   "access": "w",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_wr",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr4.clock_mode",
+   "hi": 7,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr4.sync_mode",
+   "hi": 5,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr4.stop_bits",
+   "hi": 3,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr4.parity_even",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr4.parity_enable",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "wr5",
+   "offset": 5,
+   "access": "w",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_wr",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr5.dtr",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr5.tx_bits",
+   "hi": 6,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr5.send_break",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr5.tx_enable",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr5.crc16",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr5.rts",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr5.tx_crc_enable",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "wr6",
+   "offset": 6,
+   "access": "w",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_wr",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "wr7",
+   "offset": 7,
+   "access": "w",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_wr",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "wr8",
+   "offset": 8,
+   "access": "w",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_wr",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "wr9",
+   "offset": 9,
+   "access": "w",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_wr",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr9.reset",
+   "hi": 7,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr9.soft_intack",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr9.status_high",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr9.mie",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr9.dlc",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr9.nv",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr9.vis",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "wr10",
+   "offset": 10,
+   "access": "w",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_wr",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "wr11",
+   "offset": 11,
+   "access": "w",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_wr",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr11.rtxc_xtal",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr11.rx_clock",
+   "hi": 6,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr11.tx_clock",
+   "hi": 4,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr11.trxc_out",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr11.trxc_source",
+   "hi": 1,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "wr12",
+   "offset": 12,
+   "access": "w",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_wr",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "wr13",
+   "offset": 13,
+   "access": "w",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_wr",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "wr14",
+   "offset": 14,
+   "access": "w",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_wr",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr14.dpll_command",
+   "hi": 7,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr14.local_loopback",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr14.auto_echo",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr14.dtr_req_function",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr14.brg_source",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr14.brg_enable",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "wr15",
+   "offset": 15,
+   "access": "w",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_wr",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr15.break_abort_ie",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr15.tx_underrun_ie",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr15.cts_ie",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr15.sync_hunt_ie",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr15.dcd_ie",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr15.sdlc_fifo_enable",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr15.zero_count_ie",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr15.wr7p_enable",
+   "hi": 0,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "wr7p",
+   "offset": 7,
+   "access": "w",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_wr_prime",
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr7p.extended_read_enable",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr7p.complete_crc_rx",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr7p.dtr_req_fast",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr7p.force_txd_high",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr7p.auto_rts_deactivate",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr7p.auto_eom_reset",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "field",
+   "name": "wr7p.auto_tx_flag",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "constant",
+   "name": "CMD_ENABLE_INT_NEXT_RX",
+   "value": 32,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "constant",
+   "name": "CMD_ERROR_RESET",
+   "value": 48,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "constant",
+   "name": "CMD_NULL",
+   "value": 0,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "constant",
+   "name": "CMD_POINT_HIGH",
+   "value": 8,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "constant",
+   "name": "CMD_RESET_EXT_STATUS",
+   "value": 16,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "constant",
+   "name": "CMD_RESET_IUS",
+   "value": 56,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "constant",
+   "name": "CMD_RESET_TX_INT",
+   "value": 40,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "constant",
+   "name": "RESET_CHANNEL_A",
+   "value": 128,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "constant",
+   "name": "RESET_CHANNEL_B",
+   "value": 64,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "constant",
+   "name": "RESET_HARDWARE",
+   "value": 192,
+   "count": 1,
+   "grade": "established"
+  }
+ ]
+}

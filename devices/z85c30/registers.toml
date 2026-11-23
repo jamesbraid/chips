@@ -1,0 +1,464 @@
+unit = "z85c30"
+prefix = "Z85C30"
+title = "Zilog Z85C30 serial communications controller (one dual-channel chip), as wired on the Indigo"
+doc = "One Z85C30: two serial channels, A and B, behind four byte-wide bus ports. The CPU addresses a channel's control port and data port directly. Every other register is reached by writing its number into the low three bits of write register 0 through the control port, then reading or writing the control port once more; the pointer clears after that second access. The window space is bytes from the start of one chip's 16-byte block on the Indigo's peripheral controller (big-endian CPU view); the register spaces are the register numbers. Names and bit layouts are the Zilog product specification's. Grades: established means stated by the Zilog product specification or read in full from the Indigo PROM or IRIX serial driver; inferred means a reasoned reading; unknown means nothing held settles it. The specification gives no register reset-value table, so reset values stay unknown unless shipped code depends on one. Nothing was measured on a board. The prose is in devices/z85c30/README.md."
+from = "Zilog Z80C30/Z85C30 CMOS SCC Serial Communications Controller Product Specification PS011708-0115; IRIX 6.5 Indigo serial driver object; Indigo PROM 4.0.5D"
+public_from = ["Zilog Z80C30/Z85C30 Product Specification PS011708-0115", "NetBSD"]
+name_source = "public"
+name_cite = "Zilog Z80C30/Z85C30 CMOS SCC Serial Communications Controller Product Specification PS011708-0115, register figures 15 to 20"
+
+[spaces.z85c30_window]
+unit = "byte"
+doc = "Byte offsets from the start of one chip's 16-byte block, big-endian CPU view. Each of the four bus ports is one byte in the least significant lane of its own 4-byte word."
+
+[spaces.z85c30_wr]
+unit = "byte"
+doc = "Write register number: the pointer value written to write register 0 before the second access. Not a bus address."
+
+[spaces.z85c30_wr_prime]
+unit = "byte"
+doc = "Write register 7 prime: pointer 7 as the 85C30 decodes it once write register 15 bit 0 is set. A second space because it shares the pointer value with write register 7."
+
+[spaces.z85c30_rr]
+unit = "byte"
+doc = "Read register number: the pointer value written to write register 0 before a read of the control port. Not a bus address."
+
+[constants]
+CMD_NULL = { value = 0x00, grade = "established", doc = "WR0 command code 0: null." }
+CMD_POINT_HIGH = { value = 0x08, grade = "established", doc = "WR0 command code 1, point high: with it the pointer bits address registers 8 to 15. Data sheet figure 15. The Indigo's drivers instead write the register number directly, which the part decodes the same way for 8 to 15 on the non-multiplexed bus." }
+CMD_RESET_EXT_STATUS = { value = 0x10, grade = "established", doc = "WR0 command code 2: reset external/status interrupts. The IRIX interrupt handler issues it to re-arm the channel's modem-status latch." }
+CMD_ENABLE_INT_NEXT_RX = { value = 0x20, grade = "established", doc = "WR0 command code 4: enable interrupt on next received character." }
+CMD_RESET_TX_INT = { value = 0x28, grade = "established", doc = "WR0 command code 5: reset the transmit-interrupt-pending latch." }
+CMD_ERROR_RESET = { value = 0x30, grade = "established", doc = "WR0 command code 6: error reset (clears the special-receive-condition latches)." }
+CMD_RESET_IUS = { value = 0x38, grade = "established", doc = "WR0 command code 7: reset highest interrupt-under-service." }
+RESET_CHANNEL_B = { value = 0x40, grade = "established", doc = "WR9 reset field 01: channel reset B." }
+RESET_CHANNEL_A = { value = 0x80, grade = "established", doc = "WR9 reset field 10: channel reset A." }
+RESET_HARDWARE = { value = 0xc0, grade = "established", doc = "WR9 reset field 11: force hardware reset of both channels." }
+
+[registers.ctrl_b]
+offset = 0x03
+space = "z85c30_window"
+access = "rw"
+width = 8
+reset = "unknown"
+grade = "established"
+from = "IRIX serial driver port table, port B of each chip; PROM 4.0.5D console port; NetBSD sgimips zs.c channel layout"
+doc = "Channel B control port. A write goes to the register the pointer selects (write register 0 when the pointer is clear); a read returns the register the pointer selects (read register 0 when clear). The pointer is set only by a write to write register 0 and clears after every access. A qtest can discriminate: write 12 then 10 to set the time constant, then write 12 and read: the control port returns 10, and a following read returns read register 0."
+
+[registers.data_b]
+offset = 0x07
+space = "z85c30_window"
+access = "rw"
+width = 8
+reset = "unknown"
+grade = "established"
+from = "IRIX serial driver port table; PROM 4.0.5D console port"
+doc = "Channel B data port: transmit buffer on a write, receive buffer on a read. A read with no character returns the last or an undefined value; no shipped code reads it unless read register 0 reports a character. A qtest can discriminate: a data read clears read register 0 bit 0."
+
+[registers.ctrl_a]
+offset = 0x0b
+space = "z85c30_window"
+access = "rw"
+width = 8
+reset = "unknown"
+grade = "established"
+from = "IRIX serial driver port table; PROM 4.0.5D keyboard channel"
+doc = "Channel A control port. Write registers 2 and 9 and read register 3 are shared by the pair and are reached through either channel; IRIX reads read register 3 through this port and the PROM writes write register 9 through either channel's port. A qtest can discriminate: a hardware reset written to write register 9 through channel A resets channel B too."
+
+[registers.data_a]
+offset = 0x0f
+space = "z85c30_window"
+access = "rw"
+width = 8
+reset = "unknown"
+grade = "established"
+from = "IRIX serial driver port table; PROM 4.0.5D keyboard channel"
+doc = "Channel A data port. Same as the channel B data port."
+
+[registers.wr0]
+offset = 0
+space = "z85c30_wr"
+access = "w"
+width = 8
+reset = "unknown"
+grade = "established"
+from = "data sheet figure 15 and the programming text"
+doc = "Command and pointer. Bits 2:0 select the register for the next control-port access, bits 5:3 are a command code, bits 7:6 are a CRC command. Every shipped write to a register other than 0 is two control-port writes: the number, then the value. A qtest can discriminate: a pointer written then a second write leaves the pointer clear, so a third write is again to write register 0."
+
+[registers.wr0.fields]
+pointer = { bits = [2, 0], grade = "established" }
+command = { bits = [5, 3], grade = "established", doc = "0 null, 1 point high, 2 reset external/status, 3 send abort, 4 enable interrupt on next receive character, 5 reset transmit interrupt pending, 6 error reset, 7 reset highest IUS." }
+crc = { bits = [7, 6], grade = "established", doc = "1 reset receive CRC checker, 2 reset transmit CRC generator, 3 reset transmit underrun/EOM latch. Unused by async drivers." }
+
+[registers.wr1]
+offset = 1
+space = "z85c30_wr"
+access = "w"
+width = 8
+reset = "unknown"
+grade = "established"
+from = "data sheet figure 15; IRIX serial driver (interrupt enable cache); PROM 4.0.5D"
+doc = "Transmit and receive interrupt modes. The IRIX driver keeps a copy and ORs in the external-interrupt enable when a modem line must wake it; the PROM writes 1 on the mouse channel (external interrupt only) and leaves the others polled. A qtest can discriminate: with bit 1 set and the transmitter enabled, the channel's interrupt line asserts while the transmit buffer is empty."
+
+[registers.wr1.fields]
+ext_int_enable = { bits = [0, 0], grade = "established" }
+tx_int_enable = { bits = [1, 1], grade = "established" }
+parity_special = { bits = [2, 2], grade = "established", doc = "Parity error is a special receive condition." }
+rx_int_mode = { bits = [4, 3], grade = "established", doc = "0 disabled, 1 interrupt on first character or special condition, 2 interrupt on all characters or special condition, 3 special condition only." }
+wait_dma_on_rx = { bits = [5, 5], grade = "established", doc = "0 wait/DMA request follows the transmitter, 1 the receiver." }
+wait_dma_function = { bits = [6, 6], grade = "established" }
+wait_dma_enable = { bits = [7, 7], grade = "established" }
+
+[registers.wr2]
+offset = 2
+space = "z85c30_wr"
+access = "w"
+width = 8
+reset = "unknown"
+grade = "established"
+from = "data sheet figure 15; NetBSD sgimips zs.c writes it; IRIX serial driver does not use vectored interrupts (write register 9 vector-include bits stay clear)"
+doc = "Interrupt vector, shared by both channels. The Indigo has no interrupt-acknowledge cycle to the chip: its interrupt output is an ordinary level into the interrupt controller and the handler reads read register 3, so the vector is never delivered. No shipped Indigo code reads read register 2."
+
+[registers.wr3]
+offset = 3
+space = "z85c30_wr"
+access = "w"
+width = 8
+reset = "unknown"
+grade = "established"
+from = "data sheet figure 15; PROM 4.0.5D 0xbfc02444 area and 0xbfc02560; IRIX serial driver mips_du_config"
+doc = "Receive parameters. The PROM writes 0xc0 (eight bits, receiver disabled) then 0xc1 (receiver enabled); the IRIX driver builds the value from the character size and ORs in the receiver enable and auto-enables as the port mode requires."
+
+[registers.wr3.fields]
+rx_enable = { bits = [0, 0], grade = "established" }
+sync_load_inhibit = { bits = [1, 1], grade = "established" }
+address_search = { bits = [2, 2], grade = "established" }
+rx_crc_enable = { bits = [3, 3], grade = "established" }
+enter_hunt = { bits = [4, 4], grade = "established" }
+auto_enables = { bits = [5, 5], grade = "established", doc = "DCD gates the receiver and CTS gates the transmitter." }
+rx_bits = { bits = [7, 6], grade = "established", doc = "0 five bits, 1 seven, 2 six, 3 eight." }
+
+[registers.wr4]
+offset = 4
+space = "z85c30_wr"
+access = "w"
+width = 8
+reset = "unknown"
+grade = "established"
+from = "data sheet figure 16; PROM 4.0.5D serial configure routine (0xbfc17f80); IRIX serial driver mips_du_config"
+doc = "Transmit and receive modes. The PROM writes 0x44 (x16 clock, one stop bit, no parity) for every port except the keyboard, which gets 0x45 (odd parity enabled). The IRIX driver derives parity and stop bits from the termios flags and always uses x16 clock mode."
+
+[registers.wr4.fields]
+parity_enable = { bits = [0, 0], grade = "established" }
+parity_even = { bits = [1, 1], grade = "established", doc = "1 even parity, 0 odd, when enabled." }
+stop_bits = { bits = [3, 2], grade = "established", doc = "1 one stop bit, 2 one and a half, 3 two; 0 selects the synchronous modes." }
+sync_mode = { bits = [5, 4], grade = "established" }
+clock_mode = { bits = [7, 6], grade = "established", doc = "0 x1, 1 x16, 2 x32, 3 x64. The Indigo drivers write 1." }
+
+[registers.wr5]
+offset = 5
+space = "z85c30_wr"
+access = "w"
+width = 8
+reset = "unknown"
+grade = "established"
+from = "data sheet figure 16; PROM 4.0.5D 0xbfc008e8, 0xbfc023e0 sequence and 0xbfc07a44; IRIX serial driver mips_du_config and du_rs422"
+doc = "Transmit parameters and modem outputs. The PROM's earliest serial write sets the keyboard channel to eight bits with the transmitter enabled and RTS asserted (0x6a); its later initialisation leaves that channel at 0x02 (RTS only). The PROM reads this register back through the extended-read path to toggle RTS (a lamp helper). IRIX toggles RTS in the RS-422 mode switch. A qtest can discriminate: a write of 0x68 enables the transmitter so read register 0 bit 2 reads one."
+
+[registers.wr5.fields]
+tx_crc_enable = { bits = [0, 0], grade = "established" }
+rts = { bits = [1, 1], grade = "established" }
+crc16 = { bits = [2, 2], grade = "established" }
+tx_enable = { bits = [3, 3], grade = "established" }
+send_break = { bits = [4, 4], grade = "established" }
+tx_bits = { bits = [6, 5], grade = "established", doc = "0 five or fewer bits, 1 seven, 2 six, 3 eight." }
+dtr = { bits = [7, 7], grade = "established" }
+
+[registers.wr6]
+offset = 6
+space = "z85c30_wr"
+access = "w"
+width = 8
+reset = "unknown"
+grade = "established"
+from = "data sheet figure 17"
+doc = "Sync character or SDLC address. No shipped Indigo code writes it."
+
+[registers.wr7]
+offset = 7
+space = "z85c30_wr"
+access = "w"
+width = 8
+reset = "unknown"
+grade = "established"
+from = "data sheet figure 17"
+doc = "Sync character or SDLC flag. No shipped Indigo code writes it as such; the pointer value 7 reaches write register 7 prime instead when bit 0 of write register 15 is set (see wr7p)."
+
+[registers.wr7p]
+offset = 7
+space = "z85c30_wr_prime"
+access = "w"
+width = 8
+reset = "unknown"
+grade = "inferred"
+from = "data sheet figure 17 (names the register and its bits); PROM 4.0.5D 0xbfc182a8 area (writes 0x40 on every port after setting write register 15 bit 0); IRIX serial driver du_init (writes 0x60 then reads it back)"
+doc = "Extended feature and FIFO control (85C30 only). The data sheet names the register and its bits but does not say how it is reached; the shipped drivers set bit 0 of write register 15 first and then write pointer 7, so that is the inferred switch. The PROM writes 0x40 (extended read enable); IRIX writes 0x60 (extended read enable and complete-CRC-reception) and then reads read register 14 expecting the same value, which it uses to tell a 85C30 from a plain Z8530 (see the page). A qtest can discriminate: after write register 15 gets 0x01 and write register 7 prime gets 0x60, a read of read register 14 returns 0x60."
+
+[registers.wr7p.fields]
+auto_tx_flag = { bits = [0, 0], grade = "established" }
+auto_eom_reset = { bits = [1, 1], grade = "established" }
+auto_rts_deactivate = { bits = [2, 2], grade = "established" }
+force_txd_high = { bits = [3, 3], grade = "established" }
+dtr_req_fast = { bits = [4, 4], grade = "established" }
+complete_crc_rx = { bits = [5, 5], grade = "established" }
+extended_read_enable = { bits = [6, 6], grade = "established" }
+
+[registers.wr8]
+offset = 8
+space = "z85c30_wr"
+access = "w"
+width = 8
+reset = "unknown"
+grade = "established"
+from = "data sheet table 2 (write register 8 is the transmit buffer)"
+doc = "Transmit buffer: the same register as the data port on a write. The Indigo's drivers use the data port, never pointer 8."
+
+[registers.wr9]
+offset = 9
+space = "z85c30_wr"
+access = "w"
+width = 8
+reset = "unknown"
+grade = "established"
+from = "data sheet figure 18; PROM 4.0.5D 0xbfc023e0 sequence; IRIX serial driver du_init"
+doc = "Master interrupt control and reset, shared by both channels. The PROM writes 0xc0 (hardware reset) to channel B of the console chip and channel A of the other two. IRIX writes 0xc8 (hardware reset and master interrupt enable) to each chip it uses at start-up, 0x08 alone to keep an in-use debug chip alive. The PROM's per-port configure writes 0x40 or 0x80 (channel reset B or A, chosen by bit 3 of the control address). Vector-include and status-high bits are never set. A qtest can discriminate: 0xc0 resets both channels' pointer and interrupt state; 0x08 enables the chip's interrupt output; a channel reset leaves the other channel's registers alone."
+
+[registers.wr9.fields]
+vis = { bits = [0, 0], grade = "established" }
+nv = { bits = [1, 1], grade = "established" }
+dlc = { bits = [2, 2], grade = "established" }
+mie = { bits = [3, 3], grade = "established", doc = "Master interrupt enable. Clear, no interrupt output is asserted for any channel." }
+status_high = { bits = [4, 4], grade = "established" }
+soft_intack = { bits = [5, 5], grade = "established" }
+reset = { bits = [7, 6], grade = "established", doc = "0 none, 1 channel reset B, 2 channel reset A, 3 force hardware reset." }
+
+[registers.wr10]
+offset = 10
+space = "z85c30_wr"
+access = "w"
+width = 8
+reset = "unknown"
+grade = "established"
+from = "data sheet figure 18; IRIX serial driver mips_du_config writes zero"
+doc = "Miscellaneous transmitter and receiver control: NRZ, no loop, as the IRIX driver writes zero after every reconfiguration. The PROM does not write it."
+
+[registers.wr11]
+offset = 11
+space = "z85c30_wr"
+access = "w"
+width = 8
+reset = "unknown"
+grade = "established"
+from = "data sheet figure 18; PROM 4.0.5D 0xbfc023e0 and 0xbfc183c0; IRIX serial driver mips_du_config and du_extclk"
+doc = "Clock mode. Both the PROM and IRIX write 0x50: receive and transmit clocks from the baud rate generator, TRxC an input. IRIX's external-clock ioctl writes 0x28 instead (both clocks from the TRxC pin). A qtest can discriminate: with 0x50 the channel's baud rate follows the time constant."
+
+[registers.wr11.fields]
+trxc_source = { bits = [1, 0], grade = "established", doc = "TRxC output: 0 crystal, 1 transmit clock, 2 baud rate generator, 3 DPLL." }
+trxc_out = { bits = [2, 2], grade = "established", doc = "1 TRxC is an output." }
+tx_clock = { bits = [4, 3], grade = "established", doc = "0 RTxC pin, 1 TRxC pin, 2 baud rate generator, 3 DPLL." }
+rx_clock = { bits = [6, 5], grade = "established", doc = "As tx_clock." }
+rtxc_xtal = { bits = [7, 7], grade = "established" }
+
+[registers.wr12]
+offset = 12
+space = "z85c30_wr"
+access = "w"
+width = 8
+reset = "unknown"
+grade = "established"
+from = "data sheet figure 18 and the baud rate generator text; PROM 4.0.5D 0xbfc17978; IRIX serial driver mips_du_config"
+doc = "Baud rate generator time constant, low byte. Both programs compute the constant as (3672000 + 16 x baud) / (32 x baud) minus 2, integer division: 10 for 9600 baud, 189 for 600, 22 for 4800, 94 for 1200 (computed, not read from a table). A qtest can discriminate: a time constant of 10 with the x16 clock mode and a 3.672 MHz source is about 9562 baud."
+
+[registers.wr13]
+offset = 13
+space = "z85c30_wr"
+access = "w"
+width = 8
+reset = "unknown"
+grade = "established"
+from = "data sheet figure 18; PROM 4.0.5D 0xbfc17978; IRIX serial driver mips_du_config"
+doc = "Baud rate generator time constant, high byte. Zero for every rate at or above 300 baud."
+
+[registers.wr14]
+offset = 14
+space = "z85c30_wr"
+access = "w"
+width = 8
+reset = "unknown"
+grade = "established"
+from = "data sheet figure 18; PROM 4.0.5D 0xbfc023e0 and 0xbfc183c0; IRIX serial driver mips_du_config, du_init"
+doc = "Miscellaneous control. Both programs write 0 while changing the time constant, then 1 (generator enabled, source bit clear). The source bit is never set. Which clock pin carries the 3.672 MHz that bit 1 clear selects is not stated by the data sheet text; a model needs only the frequency."
+
+[registers.wr14.fields]
+brg_enable = { bits = [0, 0], grade = "established" }
+brg_source = { bits = [1, 1], grade = "established", doc = "Baud rate generator source: RTxC pin or PCLK. Clear in every shipped write." }
+dtr_req_function = { bits = [2, 2], grade = "established" }
+auto_echo = { bits = [3, 3], grade = "established" }
+local_loopback = { bits = [4, 4], grade = "established" }
+dpll_command = { bits = [7, 5], grade = "established" }
+
+[registers.wr15]
+offset = 15
+space = "z85c30_wr"
+access = "w"
+width = 8
+reset = "unknown"
+grade = "established"
+from = "data sheet figure 18 and SDLC FIFO text; PROM 4.0.5D 0xbfc182a8 area; IRIX serial driver du_init and du_initport"
+doc = "External/status interrupt control. IRIX writes 0x01 on every port at start-up, then ORs 0x20 (CTS interrupt) into the mouse channel's copy; the PROM writes 0x81 (break interrupt plus bit 0), or 0x09 (DCD interrupt plus bit 0) on the mouse channel. Bit 0 is labelled zero in the data sheet figure and the Indigo drivers set it before writing pointer 7; see wr7p."
+
+[registers.wr15.fields]
+wr7p_enable = { bits = [0, 0], grade = "inferred", doc = "Selects write register 7 prime for pointer 7 on the 85C30. The data sheet's figure shows this bit as zero; every shipped driver sets it before using pointer 7 prime." }
+zero_count_ie = { bits = [1, 1], grade = "established" }
+sdlc_fifo_enable = { bits = [2, 2], grade = "established" }
+dcd_ie = { bits = [3, 3], grade = "established" }
+sync_hunt_ie = { bits = [4, 4], grade = "established" }
+cts_ie = { bits = [5, 5], grade = "established" }
+tx_underrun_ie = { bits = [6, 6], grade = "established" }
+break_abort_ie = { bits = [7, 7], grade = "established" }
+
+[registers.rr0]
+offset = 0
+space = "z85c30_rr"
+access = "r"
+width = 8
+ro = 0xff
+reset = "unknown"
+grade = "established"
+from = "data sheet figure 19; PROM 4.0.5D console polled routines (0xbfc0270c area); IRIX serial driver du_putchar, du_getchar, du_handle_intr"
+doc = "Transmit and receive status and external status. The PROM and IRIX poll bit 2 before writing a data byte and bit 0 before reading one. A qtest can discriminate: bit 2 reads one with the transmitter enabled and idle; writing a byte makes it read zero until sent; a received byte sets bit 0 until the data port is read."
+
+[registers.rr0.fields]
+rx_available = { bits = [0, 0], grade = "established" }
+zero_count = { bits = [1, 1], grade = "established" }
+tx_empty = { bits = [2, 2], grade = "established" }
+dcd = { bits = [3, 3], grade = "established" }
+sync_hunt = { bits = [4, 4], grade = "established" }
+cts = { bits = [5, 5], grade = "established" }
+tx_underrun = { bits = [6, 6], grade = "established" }
+break_abort = { bits = [7, 7], grade = "established" }
+
+[registers.rr1]
+offset = 1
+space = "z85c30_rr"
+access = "r"
+width = 8
+ro = 0xff
+reset = "unknown"
+grade = "established"
+from = "data sheet figure 19; PROM 4.0.5D 0xbfc17f80 (waits for bit 0 before a channel reset); IRIX serial driver du_rx"
+doc = "Special receive condition status. The PROM spins on bit 0 (all sent) before resetting a channel. A qtest can discriminate: bit 0 reads one when the transmitter is idle and zero while a byte is being sent."
+
+[registers.rr1.fields]
+all_sent = { bits = [0, 0], grade = "established" }
+residue = { bits = [3, 1], grade = "established" }
+parity_error = { bits = [4, 4], grade = "established" }
+rx_overrun = { bits = [5, 5], grade = "established" }
+crc_framing_error = { bits = [6, 6], grade = "established" }
+end_of_frame = { bits = [7, 7], grade = "established" }
+
+[registers.rr2]
+offset = 2
+space = "z85c30_rr"
+access = "r"
+width = 8
+ro = 0xff
+reset = "unknown"
+grade = "established"
+from = "data sheet figure 19"
+doc = "Interrupt vector, modified by status in channel B only. No shipped Indigo code reads it."
+
+[registers.rr3]
+offset = 3
+space = "z85c30_rr"
+access = "r"
+width = 8
+ro = 0xff
+reset = "unknown"
+grade = "established"
+from = "data sheet figure 19; IRIX serial driver du_handle_intr (reads it through channel A's control port)"
+doc = "Interrupt pending bits, channel A only (always zero from channel B per the figure; IRIX reads it only through channel A's control port). The handler reads it first to see which channel and which cause interrupted. A qtest can discriminate: a received character with receive interrupts enabled sets the channel's receive pending bit; the reset-highest-IUS command and the data read clear it."
+
+[registers.rr3.fields]
+b_ext_ip = { bits = [0, 0], grade = "established" }
+b_tx_ip = { bits = [1, 1], grade = "established" }
+b_rx_ip = { bits = [2, 2], grade = "established" }
+a_ext_ip = { bits = [3, 3], grade = "established" }
+a_tx_ip = { bits = [4, 4], grade = "established" }
+a_rx_ip = { bits = [5, 5], grade = "established" }
+
+[registers.rr8]
+offset = 8
+space = "z85c30_rr"
+access = "r"
+width = 8
+ro = 0xff
+reset = "unknown"
+grade = "established"
+from = "data sheet table 1 (read register 8 is the receive buffer)"
+doc = "Receive buffer: the same register as the data port on a read. The Indigo's drivers use the data port."
+
+[registers.rr10]
+offset = 10
+space = "z85c30_rr"
+access = "r"
+width = 8
+ro = 0xff
+reset = "unknown"
+grade = "established"
+from = "data sheet figure 19"
+doc = "Miscellaneous status (loop and missing-clock bits). No shipped Indigo code reads it."
+
+[registers.rr12]
+offset = 12
+space = "z85c30_rr"
+access = "r"
+width = 8
+ro = 0xff
+reset = "unknown"
+grade = "established"
+from = "data sheet figure 19 and table 1; NetBSD sgimips zs.c reads it to learn a console channel's speed"
+doc = "Baud rate generator time constant, low byte: reads back what write register 12 holds."
+
+[registers.rr13]
+offset = 13
+space = "z85c30_rr"
+access = "r"
+width = 8
+ro = 0xff
+reset = "unknown"
+grade = "established"
+from = "data sheet figure 20"
+doc = "Baud rate generator time constant, high byte."
+
+[registers.rr14]
+offset = 14
+space = "z85c30_rr"
+access = "r"
+width = 8
+ro = 0xff
+reset = "unknown"
+grade = "inferred"
+from = "IRIX serial driver du_init (writes write register 7 prime then reads this register and compares); the data sheet lists no read register 14"
+doc = "Read-back of write register 7 prime on an 85C30 with the extended-read feature enabled. The data sheet names the extended-read feature but not this register number; IRIX writes 0x60 to write register 7 prime and expects to read 0x60 here, and otherwise sets a flag that marks the chip as a plain Z8530. A qtest can discriminate: write register 15 gets 0x01, write register 7 prime gets 0x60, read register 14 returns 0x60."
+
+[registers.rr15]
+offset = 15
+space = "z85c30_rr"
+access = "r"
+width = 8
+ro = 0xff
+reset = "unknown"
+grade = "established"
+from = "data sheet figure 20"
+doc = "External/status interrupt enables as written (zero count, DCD, sync/hunt, CTS, transmit underrun, break/abort)."
