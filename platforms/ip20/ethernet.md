@@ -47,7 +47,9 @@ Reads of chip registers by IRIX:
 - `+0x114` bit 1 in the transmit completion path (`if_ec2.o+0x1408`): the no-carrier flag, after which the driver clears it by writing
   control register bit 5 low and high again (`if_ec2.o+0xf80` to `+0xf94`). **Established** for the sequence; the flag meaning is the
   Seeq page's (inferred there, now corroborated by a second driver).
-- `+0x118` and `+0x11c` only in the register dump (`idbg_ec2_dump`).
+- After taking the count the driver clears control bit 0, writes the byte, then writes the saved byte back (`if_ec2.o+0xc7c`, `+0xc88`),
+  which restarts the counter. **Inferred** (the data sheet for the 80C03 is not held).
+- `+0x118` and `+0x11c` only in the register dump (`idbg_ec2_dump`) and the probe above.
 
 ## Which part (unknown)
 
@@ -107,9 +109,16 @@ receive and the no-carrier-flag enable, with the hash filter (bit 3) clear. That
 additions, inferred there); IRIX and 4.0.5G write the identical value. 4.0.5D differs and writes only bit 4. A model should accept the
 write in bank 2 and keep the byte; short frames are received only when bit 4 is set.
 
+**4.0.5G may not run with `0x37`.** Its reset routine (`0xbfc136e4`) does not rewrite the control byte, and it runs again after the attach
+write: in the receive-start routine (`0xbfc13b60`, from the open at `0xbfc13ad4`), in the set-address ioctl (`0xbfc13770`) and after a
+transmit stall (`0xbfc14ccc`). Whether a chip reset clears bank-2 register 3 is the Seeq page's unknown reset value, so the byte 4.0.5G
+actually runs with is **unknown**. 4.0.5D avoids the question by rewriting `0x10` inside every reset (`0xbfc10870` to `0xbfc108a0`), and
+IRIX rewrites its byte on every `seeq_init`.
+
 **Inter-packet gap.** `if_ec2.o+0x424` to `+0x474`. When the 80C03 flag is set and the tunable `ec_ipg_delay` is positive, `n = (10 *
 ec_ipg_delay + 8) / 16` (signed, rounded toward zero), limited to 15, and the byte written to chip register 2 is `(-n << 4) & 0xff`. When
-the tunable is not positive, 0 is written. The tunable's default is a kernel variable not read here. The HPC1 does not rewrite it per
+the tunable is not positive, 0 is written. The clamped `n` is also stored back into `ec_ipg_delay` (`if_ec2.o+0x460`), so a second
+`seeq_init` recomputes from the clamped value. The tunable's default is a kernel variable not read here. The HPC1 does not rewrite it per
 frame as the HPC3 does (HPC3 spec, Seeq page). **Established** for the arithmetic; what the byte means on the wire is the Seeq page's
 unknown.
 
@@ -144,7 +153,8 @@ The chip's INT is not wired to the host. The on-board unit reaches the CPU throu
 registers `integral_ecintr` with `setlclvector(3, ...)` (`if_ec2.o+0x34c`); a unit on a second or third HPC is registered with
 `setgiovector(1, slot-1, gio_ecintr)` (`if_ec2.o+0x324`) and `gio_ecintr` reads the HPC's `+0x3c` and tests bit 1 before it calls the common
 handler. The common handler (`if_ecintr`) reads `+0x3c` bit 1 and, if set, writes 6 (`clear interrupt` plus `normal mode`) to `+0x3c`
-(`if_ec2.o+0xaa8` to `+0xabc`), then reads `+0x34`, `+0x38` and `+0x3c` bit 3 for the work. The PROM's interrupt routing for this unit was not
+(`if_ec2.o+0xaa8` to `+0xabc`), then reads `+0x34`, `+0x38` and `+0x3c` bit 3 for the work; when bit 3 is set it writes `0xc` to `+0x3c` (`if_ec2.o+0x11e8` to `+0x11f8`), which the
+HPC1 page does not yet decode. The PROM's interrupt routing for this unit was not
 traced; its receive and transmit paths poll the descriptors and `+0x34` and `+0x38` directly. **Established** for IRIX; **unknown**
 for what the PROM does with INT2 bit 3.
 
@@ -171,8 +181,9 @@ set; the PROM names the others when it drops one: `0x08` as "packet too small", 
 
 Descriptor completion. The PROM's receive poll treats **bit 31 of descriptor word 0 clear** as "the HPC has finished this descriptor"
 (`0xbfc1163c` to `0xbfc11648`: `srl 31`, branch if zero) and re-arms a descriptor by setting that bit again, exactly as IRIX does. The
-HPC1 page's open point (which flag the hardware clears) is therefore established for bit 31 by a third reader; bit 30, the NetBSD flag,
-is not used by either shipped stack. **Established** for the PROM and IRIX use. A model clearing bit 31 on completion satisfies both.
+HPC1 page's open point (which flag the hardware clears) gains a third reader that polls bit 31; bit 30, the NetBSD flag, is not used by
+either shipped stack's receive path. **Established** that both shipped stacks poll bit 31 as a software expectation; which bits the HPC clears
+stays **inferred** (HPC1 page). A model that clears both bit 31 and bit 30 on a completed receive satisfies IRIX, the PROM and NetBSD.
 
 ## Transmit status bits (established)
 
@@ -199,7 +210,7 @@ Compared by normalised instruction sequence over the netboot code and register b
 98 percent identical (netboot page); the Ethernet driver is recompiled with different ring and mbuf handling (similarity about 0.4), so
 only its register accesses were compared:
 
-- Chip control byte: `0x10` (4.0.5D, in `ec_reset`) versus `0x37` (4.0.5G, once at attach). Transmit command `0x40` and `0` around it in both.
+- Chip control byte: `0x10` (4.0.5D, in `ec_reset`) versus `0x37` (4.0.5G, once at attach, and possibly lost to a later reset, above). Transmit command `0x40` and `0` around it in both.
 - Reset sequence: identical (`0`, `0`, `5`, delay, `4`).
 - Station address, transmit command `0x0f`, receive command `0xbe`, `+0x2c = 0` and the start write `+0x38 = 0x4000`: identical.
 - The Z85C30 carrier test is live in 4.0.5G and dead in 4.0.5D, above.
@@ -224,3 +235,20 @@ Also in [questions/ip20-ethernet.md](../../questions/ip20-ethernet.md).
 - What the PROM does with INT2 local bit 3, and which Z85C30 channel's input carries the carrier or fault signal that 4.0.5G samples.
 - The default value of the IRIX tunable `ec_ipg_delay`.
 - Where the IRIX kernel's `eaddr` variable is set.
+
+## Review (2026-11-23)
+
+Examined revision `1b211b59` of this page against the same objects it cites: `if_ec2.o` (sha256 `b2da4407...6dc9f`) and both PROM images
+(4.0.5D `e6e1f1ed...f97f82f`, 4.0.5G `ae35c097...939bd`), disassembled whole with the retools toolchain's MIPS objdump (the Ghidra scripts
+were not run), plus the NetBSD `if_sq.c` and `hpcreg.h` copies and the Seeq data book pages 4-5 and 4-6. Scope: register window and byte
+lane, reset and presence probe, control byte and gap, station address, receive layout and completion bit, and the register accesses of
+each stack. Not re-checked: the Z85C30 carrier test, transmit padding and the interrupt routing of the PROM.
+
+Confirmed from the code: the window at `+0x100 + 4n` with word accesses and the byte in bits 7:0; registers 0, 1 and 5 as the only
+host reads besides the probe; the `+0x3c` sequences (IRIX 7 then 4, PROM 5 then 4, probe 1 then 0) and the `0x80` transmit status read;
+`0x37` for IRIX and 4.0.5G against `0x10` for 4.0.5D; the gap arithmetic; NVRAM bytes 250 to 255 with the `0x08` first-byte test and the
+`eaddr_ok` prefixes; the two-lead-byte, no-FCS, one-status-byte layout with counts `0x632` and `0x5ed`; bit 31 as the polled flag.
+
+Corrected in the follow-up commit: the completion-bit statement now says software expectation and keeps the hardware rule inferred; a
+second reset after 4.0.5G's attach-time `0x37` write makes its effective control byte unknown (new open question); the gap tunable is
+stored back clamped; the `+0x3c = 0xc` write and the counter-restart toggle were missing from the interrupt and register-read lists.

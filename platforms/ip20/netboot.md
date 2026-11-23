@@ -7,7 +7,7 @@ on [the Ethernet page](ethernet.md); the images and the rest of their software a
 Images: 4.0.5D `SGI Version 4.0.5D Rev A IP20, Aug 19, 1992`, part 070-8116-004, sha256 `e6e1f1ed90d5979ef5829f823c2a4ff65ea24c3273a2b065a8b71abeba97f82f`;
 4.0.5G `SGI Version 4.0.5G Rev B IP20, Nov 10, 1992`, part 070-8116-005, sha256 `ae35c0971b594c9f028f79e2fd97bf45fbf170697b334d2ca8a4f46349d939bd`.
 Addresses are 4.0.5D image addresses (image offset plus `0xbfc00000`). In the BOOTP and TFTP block (`0xbfc21ce0` to `0xbfc23ec4`) the
-4.0.5G address is the 4.0.5D one plus `0x2d90` throughout. Disassembly is MIPS objdump over the whole image, read by hand. Labels as in
+4.0.5G address is the 4.0.5D one plus `0x2d90` up to the request builder, `0x2d94` for the sender and `0x2da4` from the reply check onward (the `secs` code adds instructions). Disassembly is MIPS objdump over the whole image, read by hand. Labels as in
 [AGENTS.md](../../AGENTS.md); nothing was run.
 
 ## Answers first
@@ -134,9 +134,11 @@ belongs to the ARC variable defaults and is not an IP20 netboot name.
 
 A timeout handler (signal 14, `0xbfc22fd4`) long-jumps back to a set-jump point. Each pass: send the 300 bytes (`0xbfc230e4`), arm a
 **5-second** alarm (`0xbfc29cdc(5)`), then poll for a reply, calling the idle and abort-check routine (`0xbfc06564`, which also checks
-the console for an interrupt key) each time round. A timeout prints "BOOTP timeout" (debug), increments the attempt counter, and in 4.0.5G
-adds 5 to `secs`. After the **fifth** timeout the routine returns failure, which the caller reports as "No server for %s" (error 20). The
-same transaction id is used for every attempt; there is no back-off.
+the console for an interrupt key) each time round. A timeout prints "BOOTP timeout" (debug) and, in 4.0.5G, adds 5 to `secs`. The attempt
+counter is incremented on every pass, the first included, before the test `counter < 5` (`0xbfc23080` to `0xbfc23094`), so the fifth pass
+fails without sending: **four requests are sent, 5 seconds apart, about 20 seconds in all**, and the routine then returns failure, which the
+caller reports as "No server for %s" (error 20). 4.0.5G's four requests carry `secs` 5, 10, 15 and 20. The same transaction id is used for
+every attempt; there is no back-off.
 
 ### The reply check (established, `0xbfc231c4`)
 
@@ -165,10 +167,13 @@ Everything in the reply is trusted; there is no check that `yiaddr` equals the s
 
 - **Request.** Read request (opcode 1), the file name, `octet`, with no options. The packet length is computed as `strlen(file) + 13`;
   a correct request needs `strlen(file) + 9`, so four stack bytes follow the mode string (inferred from the arithmetic; servers
-  ignore them). Sent to the server address on UDP port 69 from a local port equal to `(xid + n) & 0x3fff`, `n` increasing per open,
-  bound with command `28161`; "tftp bind failed" on failure.
-- **Retry on open.** The request is sent up to 5 times, each followed by a wait of up to **30 seconds** for the first packet
-  (`0xbfc23788`, `alarm(30)`); after five it prints "TFTP: no response from server" (error 32). The timeout path in the receive
+  ignore them). Sent to the server address on UDP port 69 from a local port equal to `(xid + n) & 0x3fff`, `n` increasing on every attempt (the
+  global `xid` is incremented and the port bound again each time round, `0xbfc23468` to `0xbfc23498`), bound with command `28161`;
+  "tftp bind failed" on failure. A late reply to an earlier attempt therefore arrives at a closed port.
+- **Retry on open.** The attempt counter is incremented after the bind and tested (`counter < 5`, `0xbfc234e0`) before the request is
+  written (`0xbfc23520` to `0xbfc23550`), so the fifth pass fails without sending: **four read requests, each followed by a wait of up to 30 seconds** for
+  the first packet (`0xbfc23788`, `alarm(30)`), about 120 seconds in all, then "TFTP: no response from server" (error 32). 4.0.5G has the
+  same structure (`0xbfc26284`). The timeout path in the receive
   routine prints "TFTP timeout" (debug).
 - **Receive.** Buffer of 518 bytes. A packet under 4 bytes is dropped ("short packet"). The first reply fixes the server's transfer port
   (its UDP source port) and, if its IP differs from the address used, updates the server address ("TFTP server address changed to").
@@ -217,9 +222,9 @@ ignore 4.0.5D's first requests; this is a consequence of the field, not somethin
 
 - Boot string `bootp()host:file`: the first frame on the wire is a 342-byte Ethernet frame (14 + 20 IP + 8 UDP + 300 BOOTP) broadcast from
   port 68 to port 67, op 1, chaddr = NVRAM bytes 250 to 255, `ciaddr` = the stored `netaddr`.
-- Five unanswered BOOTP requests 5 s apart, then "No server for host"; a reply with the wrong xid or a 299-byte reply is ignored.
+- Four unanswered BOOTP requests 5 s apart, then "No server for host"; a reply with the wrong xid or a 299-byte reply is ignored.
 - A reply with `yiaddr` set changes `netaddr`; a reply with an empty file fails the open.
-- TFTP: RRQ to port 69 with `octet`; first DATA from another source port moves the transfer to that port; a 511-byte payload ends the
+- TFTP: RRQ to port 69 with `octet`, retried every 30 s from a fresh source port, four times; first DATA from another source port moves the transfer to that port; a 511-byte payload ends the
   transfer; a duplicate block makes the PROM re-send its last ACK.
 
 ## Unknown
@@ -232,3 +237,21 @@ Also in [questions/ip20-ethernet.md](../../questions/ip20-ethernet.md).
   routines but was not read to the store).
 - Whether a reply with `siaddr` zero is handled anywhere (read as left at zero).
 - The header and layout of the tape-directory (`tpd`) block.
+
+## Review (2026-11-23)
+
+Examined revision `1b211b59` of this page against both PROM images (4.0.5D `e6e1f1ed...f97f82f`, 4.0.5G `ae35c097...939bd`),
+disassembled whole with the retools toolchain's MIPS objdump (the Ghidra scripts were not run). The 4.0.5D and 4.0.5G BOOTP and TFTP
+blocks were also aligned instruction by instruction: the only differences are the `secs` stores and the shifted addresses. Scope: the
+alias table and parser, `bootpopen` splitting and limits, the manufacturing auto-boot table, the request layout and sender, the reply
+check and fields, the TFTP client, ARP. Not re-checked: the menu and autoboot paths, `tpd`, `setenv` storage.
+
+Confirmed from the code: BOOTP only (no aligned `0x8035` in 4.0.5D; the 4.0.5G byte matches are odd-offset coincidences); the 300-byte
+request, ports 68 to 67, zero vendor area; the four-field reply acceptance test (length at least 300, op 2, xid, chaddr) and nothing
+more; `yiaddr` stored back into `netaddr`; `siaddr` as the TFTP server; the reply's file name replacing the typed one and an empty one
+failing; `$srvaddr` skipping BOOTP; octet-mode lock-step 512-byte TFTP, port 69, server port taken from the first reply, ERROR
+aborting; ARP three attempts 2 s apart; the alias table and the grammar and length limits; `diagmode` M1 to M6; the 4.0.5G `secs` field.
+
+Corrected in the follow-up commit: BOOTP sends four requests, not five (the counter is incremented before the `< 5` test), about 20 s;
+the TFTP open sends four read requests, each with a 30 s wait, and rebinds a fresh source port every attempt; the 4.0.5G address
+offset is `0x2d90` only up to the request builder (`0x2d94` for the sender, `0x2da4` from the reply check on).
