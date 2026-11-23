@@ -120,3 +120,4 @@
 | [xframe/](xframe/README.md) | Neterion Xframe 10-Gigabit Ethernet controller | The Neterion Xframe, formerly S2io, is a 10-gigabit Ethernet controller on PCI and PCI-X add-in cards. |
 | [xio_fc/](xio_fc/README.md) | Datasheet: SGI XIO Fibre Channel board (XT-FC-2P / X9-FC-2P family, Adaptec AIC-1160) | Status: research draft, not independently reviewed. |
 | [xthd/](xthd/README.md) | XT-HD (XT-DIGVID): the present, enumerates, opens, passes-start-up contract | Status: scoping draft, not independently reviewed. |
+| [z85c30/](z85c30/README.md) | Z85C30 serial communications controller | The Zilog Z85C30 is a two-channel serial controller (an SCC: two independent full-duplex channels, A and B, each... |
