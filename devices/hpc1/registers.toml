@@ -510,7 +510,7 @@ doc = "DSP DMA control."
 
 [registers.dsp_dma_ctrl.fields]
 go = { bits = [0, 0], grade = "inferred", doc = "Start the DMA." }
-direction = { bits = [1, 1], grade = "inferred", doc = "0 is MIPS to DSP; the public driver reads the opposite sense, so the direction is a recorded conflict." }
+direction = { bits = [1, 1], grade = "established", doc = "0 moves memory to the DSP, 1 moves DSP to memory. The shipped Indigo diagnostic image (Diagnostics 5.2 release) stores 1 for its memory-to-DSP run and 3 for its DSP-to-memory run (labelled by its own timeout messages), as does the public diagnostic source, and the shipped header comment agrees. See the audio platform page." }
 folded = { bits = [2, 2], grade = "inferred", doc = "1 selects folded mode." }
 
 [registers.dsp_counter]

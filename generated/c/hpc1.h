@@ -1,7 +1,7 @@
 /* generated from devices/hpc1/registers.toml by defs-gen - do not edit, change
  * the source */
 /* defs-gen 4 */
-/* input sha256 8da4bfabd0f88b9c2151ee3093f34f22ec3b338c10a21c904a7bd7b343527a55 */
+/* input sha256 3041903da689cf04029316a6a96431a6c9e4f451628b016930538cb627efa830 */
 /* SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards) */
 #ifndef HPC1_GEN_H
 #define HPC1_GEN_H
@@ -456,7 +456,7 @@
 #define HPC1_DSP_DMA_CTRL_FOLDED_SHIFT               2 /* inferred */
 #define HPC1_DSP_DMA_CTRL_FOLDED_MASK                0x1u
 #define HPC1_DSP_DMA_CTRL_FOLDED_INPLACE (HPC1_DSP_DMA_CTRL_FOLDED_MASK << HPC1_DSP_DMA_CTRL_FOLDED_SHIFT)
-#define HPC1_DSP_DMA_CTRL_DIRECTION_SHIFT            1 /* inferred */
+#define HPC1_DSP_DMA_CTRL_DIRECTION_SHIFT            1 /* established */
 #define HPC1_DSP_DMA_CTRL_DIRECTION_MASK             0x1u
 #define HPC1_DSP_DMA_CTRL_DIRECTION_INPLACE (HPC1_DSP_DMA_CTRL_DIRECTION_MASK << HPC1_DSP_DMA_CTRL_DIRECTION_SHIFT)
 #define HPC1_DSP_DMA_CTRL_GO_SHIFT                   0 /* inferred */

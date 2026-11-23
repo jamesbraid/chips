@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 8da4bfabd0f88b9c2151ee3093f34f22ec3b338c10a21c904a7bd7b343527a55 -->
+<!-- input sha256 3041903da689cf04029316a6a96431a6c9e4f451628b016930538cb627efa830 -->
 <genxml unit="hpc1" prefix="HPC1" title="SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)" from="IRIX developer header">
   <doc>The first-generation peripheral controller of the Indigo: Ethernet, SCSI and parallel-port DMA channels, the DSP audio interface, an endian and revision byte, the auxiliary byte that bit-bangs the serial EEPROM, and the decode of the peripheral windows behind it (Ethernet, SCSI, serial, clock, interrupt controller). Offsets are from the start of one HPC1 window; the primary HPC1 sits at physical 1fb80000. Every register sits in a 32-bit slot and a narrower register uses the byte lane its field bits name. Grades say how each item was derived: established means read in a shipped IRIX driver object, the shipped developer header, a PROM image or a public driver as the source records; inferred means a reasoned reading, with the reasoning in devices/hpc1/README.md. No specification for the HPC1 is held.</doc>
   <space name="hpc1" unit="byte"/>
@@ -171,7 +171,7 @@
   <struct name="DSP_DMA_CTRL" size="4" grade="inferred" from="IRIX developer header; NetBSD register header" register="yes" offset="0x190" access="rw" space="hpc1" reset="unknown">
     <doc>DSP DMA control.</doc>
     <field name="folded" start="2" size="1" type="uint" grade="inferred"/>
-    <field name="direction" start="1" size="1" type="uint" grade="inferred"/>
+    <field name="direction" start="1" size="1" type="uint" grade="established"/>
     <field name="go" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="DSP_COUNTER" size="4" grade="unknown" from="IRIX developer header" register="yes" offset="0x194" access="r" space="hpc1" reset="unknown">
