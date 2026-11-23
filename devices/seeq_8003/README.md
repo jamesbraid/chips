@@ -33,6 +33,13 @@ The commits named in earlier versions of this page were not submodules here and 
 - **IRIX 6.5 base release**, IP22 Ethernet driver object, as in the HPC3 sheet. The IRIX 6.5.22 driver was not
   read.
 
+## On the Indigo
+
+The Indigo reaches the chip through HPC1, at `+0x100` to `+0x11c` of an HPC1 window with the chip byte in bits 7:0 of each word. How
+IRIX and the PROM drive it there, the reset and presence probe, the station address sources, the receive frame layout and the part
+question are on [the IP20 Ethernet page](../../platforms/ip20/ethernet.md). That page also upgrades some 80C03 statements here from
+one driver's use to two (the collision counter width and the no-carrier flag).
+
 ## Register window
 
 Eight byte-wide registers, selected by A2 to A0. Behind HPC3, register *n* is at `0x1fbd4000 + 4n` (established,
