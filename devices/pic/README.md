@@ -430,7 +430,7 @@ vendor driver's flag routine and what public software sets; no PIC specification
   the inverted sense out for PIC.
 - **What IRIX does for the three IO9 devices (established for the flags, from the shipped objects).**
   - ISP12160, driver object `ql.o`: byte-stream plus 64-bit-address flags on every mapping (`fill_sg_elem` at 0x5618 to
-    0x5648 builds `0x2001460` and `0x1001460` (the 64-bit-address flag is absent from the second); `ql_download_fw` at 0x6480 builds `0x2001060`; `ql_reset_interface` at 0x6acc builds
+    0x5648 builds `0x2001460` and `0x1001460` (both carry the 64-bit-address flag; they differ in virtual channel 1 against 0); `ql_download_fw` at 0x6480 builds `0x2001060`; `ql_reset_interface` at 0x6acc builds
     `0x2001050`). Address bit 55 is set; the flag routine also sets bit 19 as a side effect of the byte-stream flag.
     The queue entries are still reversed in software per 32-bit word, which is what a byte-stream (address-preserving)
     path of a little-endian card needs on a big-endian host.

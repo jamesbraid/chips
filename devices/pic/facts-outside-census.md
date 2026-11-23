@@ -148,6 +148,80 @@ None of these branches touches a swap bit.
 The BaseIO monitor inside the same image (gzip ELF at image offset `0x8cbb0`, sha256 of the decompressed ELF `f903b3ce33b86c286f168ba43395f36a0073c24b1d4e703adce240f683b8c2d7`)
 carries its own Bridge-family driver; where it sets Device bit 13 or Control bit 22 is **unknown** (not read).
 
+## Direct64 DMA: what the IRIX 6.5.30 IP35 kernel builds, and what it programs for DMA
+
+Question: an emulated IX-brick run showed the ISP12160 reading from PCI addresses such as `0xa380_0002_0077_0xxx` while the
+driver's own value for the firmware buffer was `0xaa80_0000_00bf_0000`, and the model's outer PIC has no direct64 decode. What does the
+shipped kernel put in those 64 bits, and what does it set up in the PIC for them? Static readings of the `IP35boot` objects
+(sha256 in the Sources list); function addresses are object offsets. `pcibr_dmatrans_addr` and `pcibr_directmap_init` were also decompiled in
+Ghidra and checked against the listing; the rest was read from the disassembly only (decompiler output is navigation, not evidence).
+
+**The address is built, not translated (established).** `ql.o` takes the buffer's physical address (`kvtophys`), calls `pciio_dmatrans_addr`, and puts
+the returned 64-bit value into four 16-bit mailbox words (bits 15:0, 31:16, 47:32, 63:48, in that order of derivation, `ql_download_fw` `0x6494` to `0x64c8`).
+The value reaches the card unchanged: `pcibr_dmatrans_addr` (`pcibr.o` `0x32a0`, read in full) asks the node layer for a Crosstalk address, and the node layer
+(`hub_dmatrans_addr`, `kernel.o` `0x277c`, 8 bytes) returns its third argument, the physical address, as it came. So a host kernel virtual address and a PCI
+address are never related by anything but `kvtophys` plus the OR below.
+
+| PCI address bits | Content in the shipped kernel | Source |
+| --- | --- | --- |
+| 63:60 | Target widget. The master widget number the attach stored (`pic_attach2` `0x8e4`, from the widget layer's master id; record +48), unless the node layer's address already has bits 63:60 set, in which case those bits and the low 48 bits are used (`0x3330` to `0x3340`). A target equal to the PIC's own widget number (record +40) is a peer-to-peer request answered with a PCI memory address instead (`0x34a0`, helper `0x29c8`). | established (code) |
+| 59 | Prefetch | established |
+| 58 | Precise | established |
+| 57 | Virtual channel 1 (the "virtual request" bit) | established |
+| 56 | Barrier | established |
+| 55 | Swap | established |
+| 54:48 | Zero. The attribute routine never produces them. | established |
+| 47:0 | The physical address from `kvtophys`, masked to 48 bits | established |
+
+Bit layout and meanings match the public SN2 header (`bridge.h` `PCI64_ATTR_*`, pinned `linux-2.4.37`) and XBridge 0.5 Tables 87 and 90 (64-bit direct: prefetch, swap and virtual request come from the address,
+coherent and GBR from the Device register, target from bits 63:60, 54:48 unused). The XBridge page is a sibling part: for the PIC it is **inferred**, but the shipped kernel builds exactly this value for a PIC, which is **established as the software expectation**.
+
+**How the attribute bits come from the request flags (established, `pcibr.o` `0x2228` read in full, plus the `0x3494` and `0x3330` steps of `pcibr_dmatrans_addr`).** Flag values from the
+public `pciio.h` and `pcibr.h`; the binary tests the same bit positions.
+- Data class (`0x20`) sets prefetch. Command class (`0x10`) sets barrier and clears prefetch. Prefetch (`0x400`) and no-prefetch (`0x800`) set and clear bit 59.
+- Byte stream (`0x1000`) sets bit 55 and word values (`0x2000`) clears it, for chip types 1 and 2 only (type 2 is the PIC at record +114).
+- Provider flags: barrier `0x400000` and no-barrier `0x800000` (bit 56), prefetch `0x40000` and no-prefetch `0x80000` (bit 59), precise `0x100000` and no-precise `0x200000` (bit 58), virtual channel 1 `0x2000000` and channel 0 `0x1000000` (bit 57).
+- A request without channel 1 gets channel 0 added (`0x3494`).
+- Record +124 (the per-bus forced flags, OR-ed in first, `0x32e4`) is zero for a PIC in PCI mode and `0x40` (64-bit addresses) in PCI-X mode (`pic_attach2` `0xcf4` to `0xcfc`; PCI-X is bit 0 of the halfword at record +116).
+- In PCI-X mode the result is ANDed with bits 56 and 55, so prefetch, precise and the virtual channel vanish (`0x2360` to `0x236c`).
+- The base is cached per slot (record +344, flags +352, "unset" is all ones); a request with different flags recomputes it after a Device update (below).
+
+**The ISP12160 driver uses three flag words (established; `ql.o`).** The firmware download takes the DMA path only when the PCI device id is not `0x1020` (the older part loads word by word, `0x6360` to `0x6368`).
+
+| Use | Flags | Where | Attribute bits | Value for physical `0xbf0000`, target `0xa` |
+| --- | --- | --- | --- | --- |
+| Firmware image (Load RAM, 64-bit) | `0x2001060` = data, 64-bit, byte stream, channel 1 | `ql_download_fw` `0x6488` | prefetch, virtual, swap | `0xaa80_0000_00bf_0000` |
+| Request and response queues, 16 KiB | `0x2001050` = command, 64-bit, byte stream, channel 1 | `ql_reset_interface` `0x6ad0` and `0x6b7c` | barrier, virtual, swap | `0xa380_0000_00bf_0000`; the observed `0xa380_0002_0077_0xxx` is this class at another buffer |
+| Scatter and gather entries | `0x2001460` or `0x1001460` = data, prefetch, 64-bit, byte stream, channel 1 or 0 | `fill_sg_elem` `0x5648` | prefetch, swap, virtual (channel 1 only) | `0xaa80...` or `0xa880...` |
+
+So the brief's pair is two different mappings, not one transformed into the other. `0xaa80_0000_00bf_0000` is the firmware image and is what the card must be given for Load RAM; `0xa380_...` is the queue
+area, whose address is passed by the queue-initialise mailbox commands (which command carries it is **inferred** from the call sites; the opcodes were not decoded). Both decode correctly under the table above with target `0xa`, so the run's
+PIC was in conventional PCI mode (a PCI-X mode PIC would have cleared bits 59 and 57 and produced `0xa180...` for both) and the master widget number was `0xa` (established for the arithmetic; inferred for what the run's attach stored).
+Correction to the entry above in [devices/pic/README.md](README.md): the second scatter word `0x1001460` still carries the 64-bit flag (`0x40` is in `0x1460`); what differs is channel 0 against channel 1 (`ori` at `0x5638`, selected by a byte at `+417` of the caller's record, `0x5624` to `0x564c`).
+
+**Node number (established for the shift; inferred for the meaning).** `pcibr_directmap_init` (`pcibr.o` `0x1080`) builds its own probe address as `nasid << 33` (`dsll32 .., 1` at `0x10d4`), and one path of `kvtophys` keeps only the low 40 bits of its argument (`ddmap.o` `0x2408` to `0x2414`; which path a kernel buffer takes was not traced). The observed offset
+`0x2_0077_0xxx` has bit 33 set, which would be a node number of 1 and a node-local offset `0x77_0xxx` under that shift (inferred: that every physical address uses the same shift is not shown). Nothing else in the 64-bit address names the node: the PIC and the crossbar pass bits 47:0 on.
+
+**No brick, bus or board branch in the DMA address path (established as code for this object set).**
+- Inputs of `pcibr_dmatrans_addr`, the attribute routine and the device-bit routine (`pcibr.o` `0x0`): chip type (record +114: 0 Bridge, 1 and 2 share the same behaviour), PCI-X mode (+116 bit 0), chip revision (+120, `(1 << rev) & 2` selects revision 1), the slot, the flags. None reads the L1 brick-type byte at +138; that is read only by `pic_attach` / `pic_attach2` for bus naming and slot limits (see the byte-lane section above). The bus index (+72) matters only to read-response-buffer allocation.
+- Revision 1 parts: a direct64 channel-1 request also sets Device bit 25 (`pcibr.o` `0x428` to `0x464`). Bit 25 is set for every other revision at slot init already (see the byte-lane section).
+- Direct64 against translation: `pciio_dmatrans_addr` never uses the translation entries. With the 64-bit flag it tries direct64 first (`pcibr_dmatrans_addr` `0x3358`); if the Device update fails it returns 0 in PCI-X mode and otherwise drops the flag and tries the 32-bit direct window (addresses below 2 GiB, `0x80000000 | (address - window base)`), which needs the same device-bit routine with mask `0x8f8000`. `pcibr_dmamap_alloc` (`0x23d4`) uses translation entries (`pcibr_ate_alloc`) for mappings that need them. `ql.o` uses only `pciio_dmatrans_addr` (four call sites).
+- Whether the Origin 350 and Tezro runtime uses these same objects, and whether anything differs on an outer PIC in hardware, is **unknown**: no IP53 kernel object set is held, and the code above cannot tell the PIC what kind of brick it sits in. The only per-brick data the kernel feeds into DMA is the master widget number in bits 63:60 and the node number in the physical address.
+
+**What the kernel programs in the PIC for DMA (established as code unless marked).**
+- Device(n) (`+0x200 + 8n`): per slot, bit 27 cleared, bit 16 (coherent) set, bit 25 set except on revision 1 (`pcibr_slot_device_init` `0xdc18`, byte-lane section). A direct64 request can change only bits 23, 16 and 15 (mask `0x818000`, the XBridge/PIC value; bit 19 is excluded by the normalisation at `pcibr.o` `0x34` to `0x6c` and the AND at `0x244`). In practice that is bit 15, barrier (command class and the barrier flag set it, data class and the no-barrier flag clear it, `0x8c` to `0xc4`), and bit 23, write-gather (set only by the write-gather flags, otherwise cleared); bit 16 is carried over unchanged. Byte stream and word values change bit 19 only in a 32-bit direct request (mask `0x8f8000`), and prefetch bit 18 is edited in the desired value but is outside the direct64 mask. The ISP12160 asks for no write-gather, so on its slot the only live change is bit 15 flipping between the queue (command) and firmware or data (data) requests.
+- Control (`+0x20`): `pic_attach2` clears bits 62:61 (no-snoop, relaxed ordering), so both are off for DMA, and sets 31:30 and 21 and, unless revision 1, 29 (the three parity enables and the page size); it does not touch bit 22 (the memory-window swap) or bit 9 (`pic.o` `0xb70` to `0xbc0`, page above). Bit 22 follows PIO mappings only.
+- Direct map (`+0x80`, used only by the 32-bit direct window): `pcibr_directmap_init` writes widget bits 23:20 = the master widget number, offset bits 16:0 = `(nasid << 33) >> 31 = nasid << 2` and bit 17 clear, with the node taken from the device-administration string `PCIBUS_DMATRANS_NODE` or compact node 0 (the existing entry in this README lists the fields). 64-bit requests take the target from the address and never read this register.
+- Read response buffers (`+0x280`, `+0x288`): in PCI mode `pcibr_dmatrans_addr` makes sure the slot has at least one buffer on the request's virtual channel, and two when prefetch is set (`pcibr_rrb_alloc_more`, `0x3584` to `0x35c4`, `0x3604` to `0x3630`); in PCI-X mode, or for a slot whose buffers the kernel marked fixed (record +1316), it does not (established as code; the field layout is in the page above). A PIC without buffers on channel 1 cannot complete a direct64 read that sets bit 57: **inferred** from the allocation, not shown by any capture.
+
+**What the PROM does (established for the census sites, inferred for the rest).**
+- CPU PROM 6.210 (`ip35prom.img`, segment at image offset `0x1000`, load address `0xc00000001fc00000`): the census sites for the seeded probe and diagnostic routines (`devices/pic/census/census-sites.tsv`, 35 rows) contain no store to Control, Device, the direct map or the response-buffer registers; the diagnostic only reads Control's low word (`+0x24`) and the Device low words. Caveat: only the seeded routines are covered.
+- The same diagnostic (`0x1fc4ca98`) compares its first argument with `0xd002`, `0xd102` and `0xd112` (`0x1fc4d04c` to `0x1fc4d064`; the earlier entry in this README calls that argument a mode word, which was not traced) and for those values compares Control's low word with its top 24 bits equal to `0x0f0032` or `0x0f0042` (`0x1fc4d198` to `0x1fc4d1b8`, message "Bridge control reg exp %8x or %8x" at `0x1fc88a58`). Read as a reset-value expectation (**inferred**; the routine writes nothing before the read): reset pin bits 27:24 all set, bits 31:28 and 22, 21, 16 clear, bit 9 (`sys_end`) set, credit field 15:12 equal to 3 or 4. Together with the Device words already listed in this README it gives the model a fixed starting state: Device(0) to Device(3) low words `0x18001000`, `0x18001002`, `0x18001004`, `0x18001005`, that is bits 28, 27 and 12 set and the 12-bit offset field 0, 2, 4, 5.
+- BaseIO monitor (gzip ELF at image offset `0x8cbb0`, sha256 of the ELF `f903b3ce33b86c286f168ba43395f36a0073c24b1d4e703adce240f683b8c2d7`, loaded at `0xc000000013000000`, no symbols): two of its attach routines print " Direct Map Register set to 0x%x" and write the direct map's low word (`+0x84`) as `(nasid << 2) | (old & 0xf00000)` at `0xc000000013097a04` and `0xc000000013097ddc` (the node number is bits 23:8 of the widget record's word at +16, sign-extended). So the monitor leaves the widget field alone and clears bit 17. Its Control and Device writes were **not read**; the same routine also stores `0x03aa03f3` as a 32-bit word to widget offset `+0x88` (`0xc0000000130980a8`), a word the public header lists as padding next to the direct map (if the base in that routine is the widget base, which was not traced): **unknown**.
+
+**What a PIC model needs for these addresses (inferred from the above; not a measurement).** A memory request that arrives as a 64-bit addressed cycle with bits 63:60 nonzero must be forwarded to widget `bits 63:60` with address `bits 47:0`, taking prefetch, virtual channel, barrier and swap from bits 59, 57, 56, 55 and coherent and GBR from Device(n) bits 16 and 14; bits 58 and 54:48 are not used by this kernel. In PCI mode it needs read-response buffers on channel 1 for the slot. The Device and Control state above (bit 16 set after attach, bits 62:61 clear, bit 9 set at reset) is what the kernel assumes before any DMA.
+Unknown, no route short of a PIC specification or a capture: what the PIC does with bit 58, bits 54:48 and prefetch plus precise together; which byte positions swap does inside a data phase (see the swap entries above).
+
 ## Force registers
 
 Established, from the public PIC header:
@@ -184,6 +258,7 @@ Unknown: whether head 1 is bus 2 on every module. The captures that print a bus 
 - Public SN2 PIC driver (`pcibr_intr.c`, `pcibr_dvr.c`): force-write timing, byte-stream flags and the Device bit mapping.
 - Shipped IP35 PROM 6.210 and IRIX 6.5.30 IP35 kernel objects, static readings only. No symbol names or source text are carried here.
 - Objects read for the lane section (sha256, `IP35boot`): `pcibr.o` `5a79bfd6f2bf07f4c614b5794a9a3e6f5f973f8e60110e0ac2f6b293eb252a29`, `pic.o` `4ccc69e42c0fde78fe7d49e2c67a1095131022d33d24fa48caf131238ca9f188`, `ioc4.o` `e15e32c04c3260244fb2995f636128dadc4145d4d98aded4e2bbc2caa6c941f8`, `sduart.a` member `sio_ioc4.o` (archive `e68b526b8f3aafded170871f43f180706f1f6ce5d039fb9dc2fab68ef1c9bb2f`, member `eaf1d7d5d4e6f7db2c1594bcc2d0581fb51c30730143290b17c999c04c288733`), `ide.o` `1e61f46697355749673539c0b4a90a3112f7f87d95c5b47d99e45e0ab74baa8c`, `ql.o` `6d95ec4c32d288ce31a4ab38142db0154c22189736df282ae2ae393e7e22e23a`, `if_tg.o` `0dec82e929558ac27fa2a9fdc826db90f6dabd4142fa07dd8a7bc95233d92bce`; PROM `ip35prom.img` `d74b4b7ef9c11c66692019db9af698104595be7a0573a86feae8a83441921318`. All match `tools/config/inventory-root.sha256`.
+- Objects read for the direct64 section (sha256, `IP35boot`): `kernel.o` `2e847fdcadfdb958f84acf54ac91325980a0bfcce282f89b6df70da1043b47c4` (`hub_dmatrans_addr`); `os.a` `d6ad87d7d844455cde58e43cfbafe4b6415e6e27ac141e70727800090a9e3cf0`, member `ddmap.o` `95fc13c101b14501ed21615547ba8a08083756fc594bb1504d03dc1d7e23cc95` (`kvtophys`); `pcibr.o`, `pic.o` and `ql.o` as above. The BaseIO monitor is the gzip ELF named in the byte-lane section; the CPU PROM was unpacked with the repository tool. XBridge 0.5 Tables 87 and 90 are read from the held specification text.
 - Spot checks of the PROM readings against the 6.210 image (`ip35prom.img`): a store of `0x41` to offset `0x114` of a head at image offset `0x2d388`, and the `0xdeadbeef` store to offset `0x7c` at image offset `0x4dd9c`. The rest of the PROM sequences were not re-derived and stay inferred.
 - Captures: the verbose heavy-diagnostic Tezro PROM output with no failure messages, and the Tezro `hinv` captures named in [questions/tezro-widget-11.md](../../questions/tezro-widget-11.md).
 - *IRIX Device Driver Programmer's Guide*, 007-0911-210 (2003), printed pages 718 to 719.
