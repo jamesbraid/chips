@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 8b6a27263e374099e75f424a29fb6a1a0374b927ab92b0309c2fc2e94aa98cda -->
+<!-- input sha256 8da4bfabd0f88b9c2151ee3093f34f22ec3b338c10a21c904a7bd7b343527a55 -->
 <genxml unit="hpc1" prefix="HPC1" title="SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)" from="IRIX developer header">
   <doc>The first-generation peripheral controller of the Indigo: Ethernet, SCSI and parallel-port DMA channels, the DSP audio interface, an endian and revision byte, the auxiliary byte that bit-bangs the serial EEPROM, and the decode of the peripheral windows behind it (Ethernet, SCSI, serial, clock, interrupt controller). Offsets are from the start of one HPC1 window; the primary HPC1 sits at physical 1fb80000. Every register sits in a 32-bit slot and a narrower register uses the byte lane its field bits name. Grades say how each item was derived: established means read in a shipped IRIX driver object, the shipped developer header, a PROM image or a public driver as the source records; inferred means a reasoned reading, with the reasoning in devices/hpc1/README.md. No specification for the HPC1 is held.</doc>
   <space name="hpc1" unit="byte"/>
@@ -257,7 +257,7 @@
   <constant name="EEPROM_OP_PROTECT_CLEAR" value="0xffff" grade="established"/>
   <constant name="EEPROM_OP_READ" value="0xc000" grade="established"/>
   <constant name="EEPROM_OP_WRITE" value="0xa000" grade="established"/>
-  <constant name="EEPROM_OP_WRITE_ALL" value="0x8800" grade="inferred"/>
+  <constant name="EEPROM_OP_WRITE_ALL" value="0x8800" grade="established"/>
   <constant name="EEPROM_OP_WRITE_DISABLE" value="0x8000" grade="established"/>
   <constant name="EEPROM_OP_WRITE_ENABLE" value="0x9800" grade="established"/>
   <constant name="NVRAM_ENET_OFFSET" value="0xfa" grade="established"/>

@@ -1,6 +1,6 @@
 {
  "generator": "defs-gen 4",
- "input_sha256": "8b6a27263e374099e75f424a29fb6a1a0374b927ab92b0309c2fc2e94aa98cda",
+ "input_sha256": "8da4bfabd0f88b9c2151ee3093f34f22ec3b338c10a21c904a7bd7b343527a55",
  "schema": "defs-flat/1",
  "source": "devices/hpc1/registers.toml",
  "profile": "public",
@@ -1417,7 +1417,7 @@
    "name": "EEPROM_OP_WRITE_ALL",
    "value": 34816,
    "count": 1,
-   "grade": "inferred",
+   "grade": "established",
    "from": "IRIX developer header"
   },
   {

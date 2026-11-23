@@ -607,7 +607,7 @@ led_pre = { bits = [0, 0], grade = "established", doc = "Console LED, and the FM
 eeprom_cs = { bits = [1, 1], grade = "established", doc = "EEPROM chip select." }
 eeprom_sk = { bits = [2, 2], grade = "established", doc = "EEPROM serial clock; left high between cycles." }
 eeprom_di = { bits = [3, 3], grade = "established", doc = "Data from the CPU to the EEPROM." }
-eeprom_do = { bits = [4, 4], grade = "established", doc = "Data from the EEPROM to the CPU; read-only. Sampled after each rising SK during a read; reads 1 (ready) with CS high once a write has finished. Software decides write success from this bit alone." }
+eeprom_do = { bits = [4, 4], grade = "established", doc = "Data from the EEPROM to the CPU; read-only. Sampled after each rising SK during a read; reads 1 (ready) with CS high once a write has finished, and stays ready until a start bit (DI 1 on an SK rise) or CS low clears it, not on any other clock edge (data sheet page 8). Software decides write success from this bit alone." }
 
 # ---------------------------------------------------------------- windows behind the controller
 
@@ -673,9 +673,9 @@ doc = "The DSP SRAM, one 24-bit word per 32-bit slot, 128 KB."
 EEPROM_OP_READ = { value = 0xc000, grade = "established", doc = "Instruction word: start bit, read, address in bits 12:5 (shifted out MSB first, 11 bits)." }
 EEPROM_OP_WRITE_ENABLE = { value = 0x9800, grade = "established", doc = "Write-enable instruction." }
 EEPROM_OP_WRITE = { value = 0xa000, grade = "established", doc = "Write instruction; the 16 data bits follow." }
-EEPROM_OP_WRITE_ALL = { value = 0x8800, grade = "inferred", doc = "Write-all instruction, named by the shipped header; no code was seen using it." }
+EEPROM_OP_WRITE_ALL = { value = 0x8800, grade = "established", doc = "Write-all instruction: opcode 00, address 01xxxxxx (FM93CS56 data sheet page 5, Rev. C.1). Valid only after a protect-register clear. The shipped header names it; no code was seen issuing it." }
 EEPROM_OP_WRITE_DISABLE = { value = 0x8000, grade = "established", doc = "Write-disable instruction." }
-EEPROM_OP_PROTECT_CLEAR = { value = 0xffff, grade = "established", doc = "Protect register clear, issued with PRE high." }
+EEPROM_OP_PROTECT_CLEAR = { value = 0xffff, grade = "established", doc = "Protect register clear (opcode 11, address all ones), issued with PRE high and immediately after a protect-enable (`0x9800` with PRE high). It leaves the register reading 0xff, nothing protected. The part has no erase instruction (FM93CS56 data sheet pages 5 and 7)." }
 NVRAM_SIZE = { value = 256, grade = "established", doc = "Serial EEPROM size in bytes." }
 NVRAM_REVISION = { value = 6, grade = "established", doc = "Layout revision the PROM and the kernel require in byte 1." }
 NVRAM_ENET_OFFSET = { value = 250, grade = "established", doc = "Station address, six bytes, the protected tail of the EEPROM." }

@@ -1,6 +1,6 @@
 <!-- generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 8b6a27263e374099e75f424a29fb6a1a0374b927ab92b0309c2fc2e94aa98cda -->
+<!-- input sha256 8da4bfabd0f88b9c2151ee3093f34f22ec3b338c10a21c904a7bd7b343527a55 -->
 
 # SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)
 
@@ -360,7 +360,7 @@ The auxiliary byte: the console LED and the four wires of the serial EEPROM. Bit
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 4 | `eeprom_do` | established |  | IRIX developer header; IRIX kernel; NetBSD register header; Indigo PROM | Data from the EEPROM to the CPU; read-only. Sampled after each rising SK during a read; reads 1 (ready) with CS high once a write has finished. Software decides write success from this bit alone. |
+| 4 | `eeprom_do` | established |  | IRIX developer header; IRIX kernel; NetBSD register header; Indigo PROM | Data from the EEPROM to the CPU; read-only. Sampled after each rising SK during a read; reads 1 (ready) with CS high once a write has finished, and stays ready until a start bit (DI 1 on an SK rise) or CS low clears it, not on any other clock edge (data sheet page 8). Software decides write success from this bit alone. |
 | 3 | `eeprom_di` | established |  | IRIX developer header; IRIX kernel; NetBSD register header; Indigo PROM | Data from the CPU to the EEPROM. |
 | 2 | `eeprom_sk` | established |  | IRIX developer header; IRIX kernel; NetBSD register header; Indigo PROM | EEPROM serial clock; left high between cycles. |
 | 1 | `eeprom_cs` | established |  | IRIX developer header; IRIX kernel; NetBSD register header; Indigo PROM | EEPROM chip select. |
@@ -476,10 +476,10 @@ Word 2 of the SCSI and parallel DMA descriptor.
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `EEPROM_OP_PROTECT_CLEAR` | 0xffff | established | IRIX developer header | Protect register clear, issued with PRE high. |
+| `EEPROM_OP_PROTECT_CLEAR` | 0xffff | established | IRIX developer header | Protect register clear (opcode 11, address all ones), issued with PRE high and immediately after a protect-enable (`0x9800` with PRE high). It leaves the register reading 0xff, nothing protected. The part has no erase instruction (FM93CS56 data sheet pages 5 and 7). |
 | `EEPROM_OP_READ` | 0xc000 | established | IRIX developer header | Instruction word: start bit, read, address in bits 12:5 (shifted out MSB first, 11 bits). |
 | `EEPROM_OP_WRITE` | 0xa000 | established | IRIX developer header | Write instruction; the 16 data bits follow. |
-| `EEPROM_OP_WRITE_ALL` | 0x8800 | inferred | IRIX developer header | Write-all instruction, named by the shipped header; no code was seen using it. |
+| `EEPROM_OP_WRITE_ALL` | 0x8800 | established | IRIX developer header | Write-all instruction: opcode 00, address 01xxxxxx (FM93CS56 data sheet page 5, Rev. C.1). Valid only after a protect-register clear. The shipped header names it; no code was seen issuing it. |
 | `EEPROM_OP_WRITE_DISABLE` | 0x8000 | established | IRIX developer header | Write-disable instruction. |
 | `EEPROM_OP_WRITE_ENABLE` | 0x9800 | established | IRIX developer header | Write-enable instruction. |
 | `NVRAM_ENET_OFFSET` | 0xfa | established | IRIX developer header | Station address, six bytes, the protected tail of the EEPROM. |
