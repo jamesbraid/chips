@@ -1,6 +1,6 @@
 // @generated from devices/hal1/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 42aad1ba82c8b45a5c9a7a742e4058e8bc4089cb7727c6ed8b6d9fe5c51de82b
+// input sha256 b396313e787aa345daede108dd656f8d17c2c6d1f003aec5b858c2de640ffe08
 // HAL1 audio gate array behind the Indigo's DSP56001 (R3000 and R4000 boards)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -31,7 +31,7 @@ pub mod adc_left {
         }
     }
 }
-/// Right analogue input gain; the diagnostics write the host gain shifted left two, with no select bits. The input select is held by register 0. (inferred)
+/// Right analogue input gain; the diagnostics write the host gain shifted left two, with no select bits (0xfc then 0xfe in the calibrate sequence, see ad (inferred)
 pub mod adc_right {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x1;
@@ -102,7 +102,7 @@ pub mod int_enable {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x7;
 }
-/// Read: interrupt status, bits 4:0 as the INT_STATUS constants (the handler reads with register field 8, then stores 0x1f to clear). Write 0x1f: clear a (established)
+/// Interrupt status, bits 4:0 as the INT_STATUS constants. The handler reads with register field 8, then stores 0x1f ('clear interrupts'); a store of 0x0 (inferred)
 pub mod int_status {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x8;
@@ -161,9 +161,9 @@ pub mod int_status {
 pub mod adc_ctl {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x9;
-    pub mod rate { // bits 3:1, inferred
+    pub mod rate { // bits 6:1, inferred
         pub const SHIFT: u32 = 1;
-        pub const MASK: u32 = 0x7;
+        pub const MASK: u32 = 0x3f;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
         }
@@ -182,7 +182,7 @@ pub mod adc_ctl {
         }
     }
 }
-/// Transmit control: the digital-to-analogue and digital-output side. The PROM stores 0x8d ('no diagnostic mode, use the AES clock, go'). The diagnostics (inferred)
+/// Transmit control: the digital-to-analogue and digital-output side. The PROM stores 0x8d (binary, both builds; its comment: no diagnostic mode, use the (inferred)
 pub mod tx_ctl {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0xa;
@@ -196,9 +196,29 @@ pub mod tx_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod clock { // bits 3:1, inferred
-        pub const SHIFT: u32 = 1;
+    pub mod divide { // bits 6:4, inferred
+        pub const SHIFT: u32 = 4;
         pub const MASK: u32 = 0x7;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod clock_source { // bits 3:2, inferred
+        pub const SHIFT: u32 = 2;
+        pub const MASK: u32 = 0x3;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod ratio { // bits 1:1, inferred
+        pub const SHIFT: u32 = 1;
+        pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
         }

@@ -1,6 +1,6 @@
 {
  "generator": "defs-gen 4",
- "input_sha256": "42aad1ba82c8b45a5c9a7a742e4058e8bc4089cb7727c6ed8b6d9fe5c51de82b",
+ "input_sha256": "b396313e787aa345daede108dd656f8d17c2c6d1f003aec5b858c2de640ffe08",
  "schema": "defs-flat/1",
  "source": "devices/hal1/registers.toml",
  "profile": "public",
@@ -155,7 +155,7 @@
    "stride": 1,
    "space": "hal1",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "inferred"
   },
   {
    "unit": "hal1",
@@ -214,7 +214,7 @@
    "unit": "hal1",
    "kind": "field",
    "name": "adc_ctl.rate",
-   "hi": 3,
+   "hi": 6,
    "lo": 1,
    "grade": "inferred"
   },
@@ -250,8 +250,24 @@
   {
    "unit": "hal1",
    "kind": "field",
-   "name": "tx_ctl.clock",
+   "name": "tx_ctl.divide",
+   "hi": 6,
+   "lo": 4,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hal1",
+   "kind": "field",
+   "name": "tx_ctl.clock_source",
    "hi": 3,
+   "lo": 2,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hal1",
+   "kind": "field",
+   "name": "tx_ctl.ratio",
+   "hi": 1,
    "lo": 1,
    "grade": "inferred"
   },
