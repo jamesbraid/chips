@@ -492,3 +492,7 @@ Checked the "Madison L3 cache-as-RAM: what PAL 520's commands do in silicon" ent
 ## Indigo serial controllers, keyboard and mouse (added with devices/z85c30)
 
 - **Indigo serial controllers, keyboard and mouse.** *[route: software now for the keyboard and mouse command set; the part's user manual for the extended-read behaviour; the Indigo schematic for the clock pin and modem lines]* Unknown: the clock pin, the third controller, keyboard commands beyond lamps, bell and reset, the mouse line format, the mouse channel's modem interrupts, the extended-read mapping, every reset value. See [questions/ip20-serial.md](ip20-serial.md).
+
+## Indigo audio (added with devices/hal1)
+
+- **Indigo audio: the DSP56001 block and HAL1.** *[route: software now for the remaining diagnostic source; a held IRIX 5.x or 6.x dmedia package for the driver and microcode]* Unknown: the IRIX `hdsp` driver's sequence and the microcode it loads, HAL1's register meanings beyond the three programs read, the revision value of any board, the DSP-to-SRAM address fold and folded DMA. See [ip20-audio.md](ip20-audio.md).
