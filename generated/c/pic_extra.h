@@ -1,7 +1,7 @@
 /* generated from devices/pic/registers-extra.toml by defs-gen - do not edit,
  * change the source */
 /* defs-gen 4 */
-/* input sha256 8625d442093f1d068354ca25ec403aee88e928e39d207604767d6738ad20a128 */
+/* input sha256 276d1502d057659bdc89482fc4c1f1dae858c18d1444edf38f48d044e171596e */
 /* PIC bits outside the census */
 #ifndef PIC_GEN_H
 #define PIC_GEN_H
@@ -1860,6 +1860,8 @@
 #define PIC_DEVICE_SWAP_DIRECT                       0x80000u /* inferred */
 /* established */
 #define PIC_DIRECT32_WINDOW_SIZE                     0x80000000u
+/* established */
+#define PIC_DIRECT64_ADDR_MASK                       0xffffffffffffull
 /* established */
 #define PIC_DIRECT64_ATTR_BARRIER                    0x100000000000000ull
 /* established */

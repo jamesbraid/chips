@@ -1,6 +1,6 @@
 // @generated from devices/pic/registers-extra.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 8625d442093f1d068354ca25ec403aee88e928e39d207604767d6738ad20a128
+// input sha256 276d1502d057659bdc89482fc4c1f1dae858c18d1444edf38f48d044e171596e
 // PIC bits outside the census
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -4524,6 +4524,7 @@ pub const CFG_TYPE1_BASE: u32 = 0x28000; // established
 pub const CONTROL_PAGE_SIZE_16K: u32 = 0x200000; // established
 pub const DEVICE_SWAP_DIRECT: u32 = 0x80000; // inferred
 pub const DIRECT32_WINDOW_SIZE: u32 = 0x80000000; // established
+pub const DIRECT64_ADDR_MASK: u64 = 0xffffffffffff; // established
 pub const DIRECT64_ATTR_BARRIER: u64 = 0x100000000000000; // established
 pub const DIRECT64_ATTR_PRECISE: u64 = 0x400000000000000; // established
 pub const DIRECT64_ATTR_PREFETCH: u64 = 0x800000000000000; // established
