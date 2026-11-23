@@ -1,6 +1,6 @@
 <!-- generated from devices/pic/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 8625d442093f1d068354ca25ec403aee88e928e39d207604767d6738ad20a128 -->
+<!-- input sha256 276d1502d057659bdc89482fc4c1f1dae858c18d1444edf38f48d044e171596e -->
 
 # PIC bits outside the census
 
@@ -987,13 +987,14 @@ Type-1 configuration address bits: supplies the secondary bus and device number 
 | `CONTROL_PAGE_SIZE_16K` | 0x200000 | established |  | Bit 21 of the control register: translation page size. The kernel clears it for 4 KiB I/O pages and sets it when its page size is 16 KiB or more. The shipped IRIX attach sets it unconditionally, which agrees with 16 KiB pages. |
 | `DEVICE_SWAP_DIRECT` | 0x80000 | inferred |  | bit 19 of the device register (0x200 plus 8n), named swap_direct in the public PIC header. Set selects the address-preserving byte map for the 32-bit direct window; clear selects the lane-preserving map. The bit position comes from the public SN2 driver's byte-stream flag mapping onto this bit; no PIC measurement confirms the lane sense (open question in open-questions.md) |
 | `DIRECT32_WINDOW_SIZE` | 0x80000000 | established |  | Size of the 32-bit direct window, PCI 0x80000000 to 0xffffffff. |
+| `DIRECT64_ADDR_MASK` | 0xffffffffffff | established |  | Bits 47:0 of a 64-bit direct address are the Crosstalk address handed to the target widget; for memory it is the physical address the node gave the kernel, unchanged (the shipped hub translation routine returns its input). The XBridge statement is a sibling-part reference for the PIC (inferred). |
 | `DIRECT64_ATTR_BARRIER` | 0x100000000000000 | established |  | Bit 56: barrier. Set for consistent mappings. |
-| `DIRECT64_ATTR_PRECISE` | 0x400000000000000 | established |  | Bit 58: precise. Defined; no SGI Altix provider code read sets it. |
+| `DIRECT64_ATTR_PRECISE` | 0x400000000000000 | established |  | Bit 58: precise. The shipped IRIX kernel sets it only for a provider-specific precise request and clears it for no-precise or in PCI-X mode; the SCSI driver never asks. No SGI Altix provider code read sets it. |
 | `DIRECT64_ATTR_PREFETCH` | 0x800000000000000 | established |  | Bit 59 of a 64-bit direct address: prefetch. Cleared by the kernel in PCI-X mode. Used for streaming mappings. |
-| `DIRECT64_ATTR_SWAP` | 0x80000000000000 | established |  | Bit 55: byte swap. Defined, but no SGI Altix provider code read ever sets it. |
+| `DIRECT64_ATTR_SWAP` | 0x80000000000000 | established |  | Bit 55: byte swap. The shipped IRIX kernel sets it for a byte-stream request and clears it for a word-value request, and keeps it in PCI-X mode. No SGI Altix provider code read sets it. |
 | `DIRECT64_ATTR_TARGET_SHIFT` | 0x3c | established |  | Shift of the target widget number in a 64-bit direct PCI address. Same placement as the other PIC page, now also named by the SGI Altix provider. |
 | `DIRECT64_ATTR_VIRTUAL` | 0x200000000000000 | established |  | Bit 57: second virtual channel. In conventional PCI mode the kernel sets it for every function except function 0, so function 0 uses channel 0 and other functions channel 1. Not set in PCI-X mode. |
-| `DIRECT64_ATTR_VIRTUAL1` | 0x40000000000000 | established |  | Bit 54: defined next to the virtual-channel bit; no provider code read sets it. |
+| `DIRECT64_ATTR_VIRTUAL1` | 0x40000000000000 | established |  | Bit 54: defined next to the virtual-channel bit; no provider code read sets it, the shipped IRIX attribute routine never produces bits 54:48, and the XBridge specification lists 54:48 as unused. |
 | `DIR_MAP_OFFSET_SHIFT` | 0x1f | established |  | Shift from the direct-map offset field to a Crosstalk address: the field counts 2 GiB units. The PROM programs nasid << 5, base nasid << 36. |
 | `HOST_INTR_ADDR_MASK` | 0xffffffffffff | established |  | Mask of the destination address field of a per-pin interrupt address register, 48 bits. The kernel clears this field and ORs the new address in; the TIOCP uses a 54-bit field. |
 | `INTR_FLUSH_WAIT_VALUE` | 0x10f | established |  | The value the kernel's read-ordering flush waits to see at the memory word it armed as an interrupt target after forcing a pin interrupt. As a packet shape, 0x100 plus vector 0x0f, it matches the shape the shipped IRIX path is inferred to wait for; the kernel names no meaning for bit 8. |
