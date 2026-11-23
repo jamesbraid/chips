@@ -1,7 +1,7 @@
 /* generated from devices/crime/registers.toml by defs-gen - do not edit, change
  * the source */
 /* defs-gen 4 */
-/* input sha256 4a2cbc038faee9260adce754fb92038c9ec94e1634ff37b201a5855738fc1593 */
+/* input sha256 58b20eb998c78691e4eab2ce0342021f50e858481284c08a1e2cc5e0c10916d4 */
 /* CRIME (O2 memory controller, CPU interface and interrupts) */
 #ifndef CRIME_GEN_H
 #define CRIME_GEN_H
@@ -173,10 +173,11 @@
 #define CRIME_CRM_HARDINT_MACE_INPLACE (CRIME_CRM_HARDINT_MACE_MASK << CRIME_CRM_HARDINT_MACE_SHIFT)
 
 /*
- * Watchdog timer. The specification gives a 0.5 second soft time-out and a hard
- * reset at 1.0 second for CRIME 1.5, with the counter ticking every 64 cycles
- * of the 66.7 MHz clock. The timing text is a draft note in the specification,
- * so only the field layout is transcribed here.
+ * Watchdog timer. For CRIME 1.5 the specification gives a hard reset at 1.0
+ * second, with an internal flag at 0.5 seconds; the 0.5 second soft time-out is
+ * the CRIME 1.1 behavior. The counter ticks every 64 cycles of the 66.7 MHz
+ * clock. The timing text is a draft note in the specification, so only the
+ * field layout is transcribed here.
  */
 /* crm_watchdog: rw64, space crime, reset unknown; CRIME 1.5 Specification,
  * Table 5-14, p. 5-30 */
@@ -213,23 +214,24 @@
 /*
  * CPU/VICE error status at the CRIME 1.1 location. The specification gives the
  * CRIME 1.5 address as 0x4048 and says the CRIME 1.1 address is 0x48. Which
- * chip revision the O2 carries is not settled by this unit.
+ * chip revision the O2 carries is not settled by this unit. The field bits are
+ * the CRIME 1.5 table's; that table marks bits 8:3 new in 1.5, so the 1.1
+ * layout is unknown.
  */
 /* crm_cpu_error_stat_1_1: rw64, space crime, reset unknown; CRIME 1.5
  * Specification, Table 5-17, p. 5-32; the 1.1 location per the note on Table
  * 5-7 */
 #define CRIME_CRM_CPU_ERROR_STAT_1_1_OFFSET          0x48u /* established */
-#define CRIME_CRM_CPU_ERROR_STAT_1_1_PIO_ADDRESS_39_34_SHIFT 3 /* established */
+#define CRIME_CRM_CPU_ERROR_STAT_1_1_PIO_ADDRESS_39_34_SHIFT 3 /* unknown */
 #define CRIME_CRM_CPU_ERROR_STAT_1_1_PIO_ADDRESS_39_34_MASK 0x3full
 #define CRIME_CRM_CPU_ERROR_STAT_1_1_PIO_ADDRESS_39_34_INPLACE (CRIME_CRM_CPU_ERROR_STAT_1_1_PIO_ADDRESS_39_34_MASK << CRIME_CRM_CPU_ERROR_STAT_1_1_PIO_ADDRESS_39_34_SHIFT)
-/* established */
-#define CRIME_CRM_CPU_ERROR_STAT_1_1_CPU_ILLEGAL_ADDRESS_SHIFT 2
+#define CRIME_CRM_CPU_ERROR_STAT_1_1_CPU_ILLEGAL_ADDRESS_SHIFT 2 /* unknown */
 #define CRIME_CRM_CPU_ERROR_STAT_1_1_CPU_ILLEGAL_ADDRESS_MASK 0x1ull
 #define CRIME_CRM_CPU_ERROR_STAT_1_1_CPU_ILLEGAL_ADDRESS_INPLACE (CRIME_CRM_CPU_ERROR_STAT_1_1_CPU_ILLEGAL_ADDRESS_MASK << CRIME_CRM_CPU_ERROR_STAT_1_1_CPU_ILLEGAL_ADDRESS_SHIFT)
-#define CRIME_CRM_CPU_ERROR_STAT_1_1_VICE_WRITE_PARITY_SHIFT 1 /* established */
+#define CRIME_CRM_CPU_ERROR_STAT_1_1_VICE_WRITE_PARITY_SHIFT 1 /* unknown */
 #define CRIME_CRM_CPU_ERROR_STAT_1_1_VICE_WRITE_PARITY_MASK 0x1ull
 #define CRIME_CRM_CPU_ERROR_STAT_1_1_VICE_WRITE_PARITY_INPLACE (CRIME_CRM_CPU_ERROR_STAT_1_1_VICE_WRITE_PARITY_MASK << CRIME_CRM_CPU_ERROR_STAT_1_1_VICE_WRITE_PARITY_SHIFT)
-#define CRIME_CRM_CPU_ERROR_STAT_1_1_CPU_WRITE_PARITY_SHIFT 0 /* established */
+#define CRIME_CRM_CPU_ERROR_STAT_1_1_CPU_WRITE_PARITY_SHIFT 0 /* unknown */
 #define CRIME_CRM_CPU_ERROR_STAT_1_1_CPU_WRITE_PARITY_MASK 0x1ull
 #define CRIME_CRM_CPU_ERROR_STAT_1_1_CPU_WRITE_PARITY_INPLACE (CRIME_CRM_CPU_ERROR_STAT_1_1_CPU_WRITE_PARITY_MASK << CRIME_CRM_CPU_ERROR_STAT_1_1_CPU_WRITE_PARITY_SHIFT)
 
@@ -294,9 +296,9 @@
 #define CRIME_MC_REFRESH_REFRESH_COUNT_INPLACE (CRIME_MC_REFRESH_REFRESH_COUNT_MASK << CRIME_MC_REFRESH_REFRESH_COUNT_SHIFT)
 
 /*
- * Memory error status. Set by hardware and cleared by software, and a memory
- * error sets the memory error interrupt bit. All bits are active high and reset
- * to 0. Bit 19 is reserved.
+ * Memory error status. Set by hardware and cleared by software; a memory error
+ * also raises the memory error interrupt. All bits are active high and reset to
+ * 0. Bit 19 is reserved.
  */
 /* mc_mem_error_stat: rw64, space crime, reset unknown; CRIME 1.5 Specification,
  * Table 6-16, pp. 6-32 to 6-33 */

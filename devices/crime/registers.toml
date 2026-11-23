@@ -131,7 +131,7 @@ width = 64
 reset = "unknown"
 grade = "established"
 from = "CRIME 1.5 Specification, Table 5-14, p. 5-30"
-doc = "Watchdog timer. The specification gives a 0.5 second soft time-out and a hard reset at 1.0 second for CRIME 1.5, with the counter ticking every 64 cycles of the 66.7 MHz clock. The timing text is a draft note in the specification, so only the field layout is transcribed here."
+doc = "Watchdog timer. For CRIME 1.5 the specification gives a hard reset at 1.0 second, with an internal flag at 0.5 seconds; the 0.5 second soft time-out is the CRIME 1.1 behavior. The counter ticks every 64 cycles of the 66.7 MHz clock. The timing text is a draft note in the specification, so only the field layout is transcribed here."
 
 [registers.crm_watchdog.fields]
 soft_timeout = { bits = [20, 20], grade = "established" }
@@ -171,13 +171,13 @@ width = 64
 reset = "unknown"
 grade = "established"
 from = "CRIME 1.5 Specification, Table 5-17, p. 5-32; the 1.1 location per the note on Table 5-7"
-doc = "CPU/VICE error status at the CRIME 1.1 location. The specification gives the CRIME 1.5 address as 0x4048 and says the CRIME 1.1 address is 0x48. Which chip revision the O2 carries is not settled by this unit."
+doc = "CPU/VICE error status at the CRIME 1.1 location. The specification gives the CRIME 1.5 address as 0x4048 and says the CRIME 1.1 address is 0x48. Which chip revision the O2 carries is not settled by this unit. The field bits are the CRIME 1.5 table's; that table marks bits 8:3 new in 1.5, so the 1.1 layout is unknown."
 
 [registers.crm_cpu_error_stat_1_1.fields]
-pio_address_39_34 = { bits = [8, 3], grade = "established" }
-cpu_illegal_address = { bits = [2, 2], grade = "established" }
-vice_write_parity = { bits = [1, 1], grade = "established" }
-cpu_write_parity = { bits = [0, 0], grade = "established" }
+pio_address_39_34 = { bits = [8, 3], grade = "unknown" }
+cpu_illegal_address = { bits = [2, 2], grade = "unknown" }
+vice_write_parity = { bits = [1, 1], grade = "unknown" }
+cpu_write_parity = { bits = [0, 0], grade = "unknown" }
 
 [registers.crm_cpu_error_stat]
 offset = 0x4048
@@ -269,7 +269,7 @@ width = 64
 reset = "unknown"
 grade = "established"
 from = "CRIME 1.5 Specification, Table 6-16, pp. 6-32 to 6-33"
-doc = "Memory error status. Set by hardware and cleared by software, and a memory error sets the memory error interrupt bit. All bits are active high and reset to 0. Bit 19 is reserved."
+doc = "Memory error status. Set by hardware and cleared by software; a memory error also raises the memory error interrupt. All bits are active high and reset to 0. Bit 19 is reserved."
 
 [registers.mc_mem_error_stat.fields]
 rmw_invalid_address = { bits = [27, 27], grade = "established" }

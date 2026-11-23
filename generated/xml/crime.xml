@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/crime/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 4a2cbc038faee9260adce754fb92038c9ec94e1634ff37b201a5855738fc1593 -->
+<!-- input sha256 58b20eb998c78691e4eab2ce0342021f50e858481284c08a1e2cc5e0c10916d4 -->
 <genxml unit="crime" prefix="CRIME" title="CRIME (O2 memory controller, CPU interface and interrupts)" from="CRIME 1.5 Specification, revision 0.3 (2 June 1997)">
   <doc>Offsets are byte offsets from the CRIME register base, physical 0x14000000, and every register is 64 bits wide. The specification says the CPU interface and memory controller registers take doubleword accesses only. Grades: established means the CRIME 1.5 Specification states it, with the table cited on each item; inferred means a register or field that the census of the shipped binaries reaches and the specification does not list. The reset column is unknown for every register because the specification gives reset values per field, not per 64-bit register; those field resets are named in the register doc. Bits the specification does not name are not transcribed. The rendering engine (base 0x15000000) is not in this unit: the specification's rendering engine chapter is an empty stub in revision 0.3.</doc>
   <space name="crime" unit="byte"/>
@@ -62,7 +62,7 @@
     <field name="mace" start="0" size="16" type="uint" grade="established"/>
   </struct>
   <struct name="CRM_WATCHDOG" size="8" grade="established" from="CRIME 1.5 Specification, Table 5-14, p. 5-30" register="yes" offset="0x30" access="rw" space="crime" reset="unknown">
-    <doc>Watchdog timer. The specification gives a 0.5 second soft time-out and a hard reset at 1.0 second for CRIME 1.5, with the counter ticking every 64 cycles of the 66.7 MHz clock. The timing text is a draft note in the specification, so only the field layout is transcribed here.</doc>
+    <doc>Watchdog timer. For CRIME 1.5 the specification gives a hard reset at 1.0 second, with an internal flag at 0.5 seconds; the 0.5 second soft time-out is the CRIME 1.1 behavior. The counter ticks every 64 cycles of the 66.7 MHz clock. The timing text is a draft note in the specification, so only the field layout is transcribed here.</doc>
     <field name="soft_timeout" start="20" size="1" type="uint" grade="established"/>
     <field name="value" start="0" size="20" type="uint" grade="established"/>
   </struct>
@@ -75,11 +75,11 @@
     <field name="address" start="0" size="32" type="uint" grade="established"/>
   </struct>
   <struct name="CRM_CPU_ERROR_STAT_1_1" size="8" grade="established" from="CRIME 1.5 Specification, Table 5-17, p. 5-32; the 1.1 location per the note on Table 5-7" register="yes" offset="0x48" access="rw" space="crime" reset="unknown">
-    <doc>CPU/VICE error status at the CRIME 1.1 location. The specification gives the CRIME 1.5 address as 0x4048 and says the CRIME 1.1 address is 0x48. Which chip revision the O2 carries is not settled by this unit.</doc>
-    <field name="pio_address_39_34" start="3" size="6" type="uint" grade="established"/>
-    <field name="cpu_illegal_address" start="2" size="1" type="uint" grade="established"/>
-    <field name="vice_write_parity" start="1" size="1" type="uint" grade="established"/>
-    <field name="cpu_write_parity" start="0" size="1" type="uint" grade="established"/>
+    <doc>CPU/VICE error status at the CRIME 1.1 location. The specification gives the CRIME 1.5 address as 0x4048 and says the CRIME 1.1 address is 0x48. Which chip revision the O2 carries is not settled by this unit. The field bits are the CRIME 1.5 table's; that table marks bits 8:3 new in 1.5, so the 1.1 layout is unknown.</doc>
+    <field name="pio_address_39_34" start="3" size="6" type="uint" grade="unknown"/>
+    <field name="cpu_illegal_address" start="2" size="1" type="uint" grade="unknown"/>
+    <field name="vice_write_parity" start="1" size="1" type="uint" grade="unknown"/>
+    <field name="cpu_write_parity" start="0" size="1" type="uint" grade="unknown"/>
   </struct>
   <struct name="CPU_ERROR_ENABLE" size="8" grade="inferred" from="census: stored by the shipped kernel and PROM; the specification has no register here" register="yes" offset="0x50" access="w" space="crime" reset="unknown">
     <doc>Not in the CRIME 1.5 map. The shipped code writes it and no read is seen, so the access letter is write only. The name is a working label from the README and is unchecked; the field layout is unknown.</doc>
@@ -102,7 +102,7 @@
     <field name="refresh_count" start="0" size="11" type="uint" grade="established"/>
   </struct>
   <struct name="MC_MEM_ERROR_STAT" size="8" grade="established" from="CRIME 1.5 Specification, Table 6-16, pp. 6-32 to 6-33" register="yes" offset="0x250" access="rw" space="crime" reset="unknown">
-    <doc>Memory error status. Set by hardware and cleared by software, and a memory error sets the memory error interrupt bit. All bits are active high and reset to 0. Bit 19 is reserved.</doc>
+    <doc>Memory error status. Set by hardware and cleared by software; a memory error also raises the memory error interrupt. All bits are active high and reset to 0. Bit 19 is reserved.</doc>
     <field name="rmw_invalid_address" start="27" size="1" type="uint" grade="established"/>
     <field name="write_invalid_address" start="26" size="1" type="uint" grade="established"/>
     <field name="read_invalid_address" start="25" size="1" type="uint" grade="established"/>

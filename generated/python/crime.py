@@ -1,6 +1,6 @@
 """generated from devices/crime/registers.toml by defs-gen - do not edit, change the source
 defs-gen 4
-input sha256 4a2cbc038faee9260adce754fb92038c9ec94e1634ff37b201a5855738fc1593
+input sha256 58b20eb998c78691e4eab2ce0342021f50e858481284c08a1e2cc5e0c10916d4
 CRIME (O2 memory controller, CPU interface and interrupts)"""
 
 UNIT = 'crime'
