@@ -210,7 +210,7 @@ A model that never raises INTR is consistent with every shipped reader. A qtest 
 
 ## IP12 and 4.0.5G
 
-- **IP12.** The R3000 Indigo PROM 070-8086-002 (4.0.1 Rev C, sha256 `5fdc6b65...`) contains the same access routine pair (clock routine at `0xbfc0b80c`, read path clearing the five
+- **IP12.** The IP12 PROM 070-8086-002 (filed as the 4D/35 image in [references/prom-images.md](../../references/prom-images.md); whether it also served the R3000 Indigo is unknown) (4.0.1 Rev C, sha256 `5fdc6b65...`) contains the same access routine pair (clock routine at `0xbfc0b80c`, read path clearing the five
   time save bytes as the IP20 routine does) and the same RAM test (the `0xe57` byte at `0xbfc02c8c`), so the window, stride and register use are the same. Inferred: the routine was
   read for the register sequence only, not in full, and the IP12 kernel was not read. NetBSD uses the same window and lane for both boards.
 - **IP12 messages.** The 4.0.1C image holds neither "Initializing tod clock." nor "Can't set tod clock." (byte search of the whole image), so it has no get-time wrapper of the 4.0.5D kind; whether it has any motion test was not read.
