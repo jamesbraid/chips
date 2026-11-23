@@ -22,6 +22,9 @@ and 4.9 to 4.17; none of those was read here. It lists a separate 524 288-byte r
 with or without the 0x100-byte container header: `8c1898c1…`, `3c7cadba…`) reproduces it. **Unknown** whether the raw
 dump differs from the shipped 4.18 flash contents.
 
+Routine-level detail for the 4.18 `firmware` segment is on the pages [start](prom-firmware-start.md), [environment](prom-firmware-env.md),
+[console](prom-firmware-console.md), [ARCS](prom-firmware-arcs.md) and [memory](prom-firmware-memory.md).
+
 Everything below is the 4.18 image (newest held) unless a difference from 4.8 is named. Addresses are flash offsets
 (`0xbfc00000` + offset when executing from flash) or run-time addresses of the firmware segment, as marked.
 
