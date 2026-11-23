@@ -38,6 +38,7 @@
 | [dual-serial-pci-card/](dual-serial-pci-card/README.md) | Dual-serial PCI card (030-1657) | SGI's dual-serial PCI card carries one IOC3 wired for serial ports A and B and nothing else. |
 | [emu10k2/](emu10k2/README.md) | Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`) | Mode: no-spec. |
 | [gbe/](gbe/README.md) | GBE | The register header for GBE is canonical in the crime repository (`GBE.h` and `GBE_DECODE.h`); this repository does... |
+| [hal1/](hal1/README.md) | HAL1: the Indigo's audio converter and digital-audio logic | The audio hardware of the SGI Indigo (R3000 board IP12 and R4000 board IP20) is a Motorola DSP56001 with 32K words... |
 | [heart/](heart/README.md) | HEART | Mode: no-spec (see references/documents/specs.md: no specification is held). |
 | [hollywood-dsp/](hollywood-dsp/README.md) | SGI Hollywood DSP audio block (HPC-attached 56000-family DSP) | Not the Sonic Solutions HDSP PCI audio card, which is a different product. |
 | [hpc1/](hpc1/README.md) | HPC1: the Indigo's peripheral controller | The first-generation peripheral controller (HPC1, and the HPC1.5 revision) of the SGI Indigo, on both the R3000... |

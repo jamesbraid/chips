@@ -1,6 +1,6 @@
 // @generated from devices/ and formats/ by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 03b03a523b0a8ae447f0bd97f0fcf8728cf5de07c5e5cbcca3644709d5e22445
+// input sha256 a298a758f003a693ed1ccaac771c2ba2bf611b35b207951b8432eb56ee4c29bc
 #![no_std]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 pub mod aic7880;
@@ -25,6 +25,7 @@ pub mod ds1685;
 pub mod ds1742;
 pub mod ds1744;
 pub mod ds2502;
+pub mod hal1;
 pub mod heart;
 pub mod heart_extra;
 pub mod hpc1;
