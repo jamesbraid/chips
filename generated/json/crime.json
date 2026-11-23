@@ -1,6 +1,6 @@
 {
  "generator": "defs-gen 4",
- "input_sha256": "4a2cbc038faee9260adce754fb92038c9ec94e1634ff37b201a5855738fc1593",
+ "input_sha256": "58b20eb998c78691e4eab2ce0342021f50e858481284c08a1e2cc5e0c10916d4",
  "schema": "defs-flat/1",
  "source": "devices/crime/registers.toml",
  "profile": "public",
@@ -529,7 +529,7 @@
    "name": "crm_cpu_error_stat_1_1.pio_address_39_34",
    "hi": 8,
    "lo": 3,
-   "grade": "established",
+   "grade": "unknown",
    "from": "CRIME 1.5 Specification, Table 5-17, p. 5-32; the 1.1 location per the note on Table 5-7"
   },
   {
@@ -538,7 +538,7 @@
    "name": "crm_cpu_error_stat_1_1.cpu_illegal_address",
    "hi": 2,
    "lo": 2,
-   "grade": "established",
+   "grade": "unknown",
    "from": "CRIME 1.5 Specification, Table 5-17, p. 5-32; the 1.1 location per the note on Table 5-7"
   },
   {
@@ -547,7 +547,7 @@
    "name": "crm_cpu_error_stat_1_1.vice_write_parity",
    "hi": 1,
    "lo": 1,
-   "grade": "established",
+   "grade": "unknown",
    "from": "CRIME 1.5 Specification, Table 5-17, p. 5-32; the 1.1 location per the note on Table 5-7"
   },
   {
@@ -556,7 +556,7 @@
    "name": "crm_cpu_error_stat_1_1.cpu_write_parity",
    "hi": 0,
    "lo": 0,
-   "grade": "established",
+   "grade": "unknown",
    "from": "CRIME 1.5 Specification, Table 5-17, p. 5-32; the 1.1 location per the note on Table 5-7"
   },
   {

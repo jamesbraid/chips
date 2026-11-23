@@ -1,6 +1,6 @@
 <!-- generated from devices/crime/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 4a2cbc038faee9260adce754fb92038c9ec94e1634ff37b201a5855738fc1593 -->
+<!-- input sha256 58b20eb998c78691e4eab2ce0342021f50e858481284c08a1e2cc5e0c10916d4 -->
 
 # CRIME (O2 memory controller, CPU interface and interrupts)
 
@@ -125,7 +125,7 @@ Hardware interrupt. The table gives access per field: 31, 27 to 25, 21, 20 and 1
 
 ### Register `crm_watchdog`
 
-Watchdog timer. The specification gives a 0.5 second soft time-out and a hard reset at 1.0 second for CRIME 1.5, with the counter ticking every 64 cycles of the 66.7 MHz clock. The timing text is a draft note in the specification, so only the field layout is transcribed here.
+Watchdog timer. For CRIME 1.5 the specification gives a hard reset at 1.0 second, with an internal flag at 0.5 seconds; the 0.5 second soft time-out is the CRIME 1.1 behavior. The counter ticks every 64 cycles of the 66.7 MHz clock. The timing text is a draft note in the specification, so only the field layout is transcribed here.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -150,14 +150,14 @@ CPU error address. The field holds address bits 33:2 of a CPU programmed I/O err
 
 ### Register `crm_cpu_error_stat_1_1`
 
-CPU/VICE error status at the CRIME 1.1 location. The specification gives the CRIME 1.5 address as 0x4048 and says the CRIME 1.1 address is 0x48. Which chip revision the O2 carries is not settled by this unit.
+CPU/VICE error status at the CRIME 1.1 location. The specification gives the CRIME 1.5 address as 0x4048 and says the CRIME 1.1 address is 0x48. Which chip revision the O2 carries is not settled by this unit. The field bits are the CRIME 1.5 table's; that table marks bits 8:3 new in 1.5, so the 1.1 layout is unknown.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 8:3 | `pio_address_39_34` | established |  | CRIME 1.5 Specification, Table 5-17, p. 5-32; the 1.1 location per the note on Table 5-7 |  |
-| 2 | `cpu_illegal_address` | established |  | CRIME 1.5 Specification, Table 5-17, p. 5-32; the 1.1 location per the note on Table 5-7 |  |
-| 1 | `vice_write_parity` | established |  | CRIME 1.5 Specification, Table 5-17, p. 5-32; the 1.1 location per the note on Table 5-7 |  |
-| 0 | `cpu_write_parity` | established |  | CRIME 1.5 Specification, Table 5-17, p. 5-32; the 1.1 location per the note on Table 5-7 |  |
+| 8:3 | `pio_address_39_34` | unknown |  | CRIME 1.5 Specification, Table 5-17, p. 5-32; the 1.1 location per the note on Table 5-7 |  |
+| 2 | `cpu_illegal_address` | unknown |  | CRIME 1.5 Specification, Table 5-17, p. 5-32; the 1.1 location per the note on Table 5-7 |  |
+| 1 | `vice_write_parity` | unknown |  | CRIME 1.5 Specification, Table 5-17, p. 5-32; the 1.1 location per the note on Table 5-7 |  |
+| 0 | `cpu_write_parity` | unknown |  | CRIME 1.5 Specification, Table 5-17, p. 5-32; the 1.1 location per the note on Table 5-7 |  |
 
 ### Register `cpu_error_enable`
 
@@ -197,7 +197,7 @@ Refresh counter. The specification gives the reset as "count value" and no numbe
 
 ### Register `mc_mem_error_stat`
 
-Memory error status. Set by hardware and cleared by software, and a memory error sets the memory error interrupt bit. All bits are active high and reset to 0. Bit 19 is reserved.
+Memory error status. Set by hardware and cleared by software; a memory error also raises the memory error interrupt. All bits are active high and reset to 0. Bit 19 is reserved.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

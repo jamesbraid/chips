@@ -1,6 +1,6 @@
 // @generated from devices/crime/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 4a2cbc038faee9260adce754fb92038c9ec94e1634ff37b201a5855738fc1593
+// input sha256 58b20eb998c78691e4eab2ce0342021f50e858481284c08a1e2cc5e0c10916d4
 // CRIME (O2 memory controller, CPU interface and interrupts)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -416,7 +416,7 @@ pub mod crm_hardint {
         }
     }
 }
-/// Watchdog timer. The specification gives a 0.5 second soft time-out and a hard reset at 1.0 second for CRIME 1.5, with the counter ticking every 64 cyc (established)
+/// Watchdog timer. For CRIME 1.5 the specification gives a hard reset at 1.0 second, with an internal flag at 0.5 seconds; the 0.5 second soft time-out i (established)
 pub mod crm_watchdog {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x30;
@@ -475,7 +475,7 @@ pub mod crm_cpu_error_addr {
 pub mod crm_cpu_error_stat_1_1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x48;
-    pub mod pio_address_39_34 { // bits 8:3, established
+    pub mod pio_address_39_34 { // bits 8:3, unknown
         pub const SHIFT: u32 = 3;
         pub const MASK: u64 = 0x3f;
         pub const fn get(v: u64) -> u64 {
@@ -485,7 +485,7 @@ pub mod crm_cpu_error_stat_1_1 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod cpu_illegal_address { // bits 2:2, established
+    pub mod cpu_illegal_address { // bits 2:2, unknown
         pub const SHIFT: u32 = 2;
         pub const MASK: u64 = 0x1;
         pub const fn get(v: u64) -> u64 {
@@ -495,7 +495,7 @@ pub mod crm_cpu_error_stat_1_1 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod vice_write_parity { // bits 1:1, established
+    pub mod vice_write_parity { // bits 1:1, unknown
         pub const SHIFT: u32 = 1;
         pub const MASK: u64 = 0x1;
         pub const fn get(v: u64) -> u64 {
@@ -505,7 +505,7 @@ pub mod crm_cpu_error_stat_1_1 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod cpu_write_parity { // bits 0:0, established
+    pub mod cpu_write_parity { // bits 0:0, unknown
         pub const SHIFT: u32 = 0;
         pub const MASK: u64 = 0x1;
         pub const fn get(v: u64) -> u64 {
@@ -593,7 +593,7 @@ pub mod mc_refresh {
         }
     }
 }
-/// Memory error status. Set by hardware and cleared by software, and a memory error sets the memory error interrupt bit. All bits are active high and res (established)
+/// Memory error status. Set by hardware and cleared by software; a memory error also raises the memory error interrupt. All bits are active high and rese (established)
 pub mod mc_mem_error_stat {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x250;
