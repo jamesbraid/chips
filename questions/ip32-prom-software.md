@@ -20,7 +20,8 @@ Status: **unknown** for everything below. Route: read the named routine in the h
   the shipped image segment by segment (the environment segment and any stored state may differ).
   Partly answered: in the first 0x9200 bytes (flash) the dump differs from the shipped image only in 120 bytes inside
   `0x4040`..`0x43ff`; the memory-sizing code is identical. The firmware segment was not compared.
-- **Segment-level 4.8 versus 4.18 diff.** Only strings, the default environment table and segment sizes were compared.
+- **Segment-level 4.8 versus 4.18 diff.** Done for `sloader` ([prom-sloader.md](../platforms/ip32/prom-sloader.md)) and `post1`
+  ([prom-post1.md](../platforms/ip32/prom-post1.md)). Not done for `firmware` and `version`; the default environment table and segment sizes were compared earlier.
 
 Assets (see [the assets page](../platforms/ip32/prom-assets.md)). Route for each: read the named routine in 4.18, or a
 capture of the stock PROM on hardware, as a last resort.

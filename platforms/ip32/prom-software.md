@@ -68,7 +68,8 @@ stack in the data cache (next section) and calls the loader main at `0xbfc00a80`
 the finder `0xbfc01750`, which calls the checksum routine `0xbfc01874`, and `firmware` with `0xbfc016d0`, which does not
 checksum (`post1` sums the firmware later, below). It clears bits 5:4 of the low word of the 64-bit register at
 `0x1f310008` (`0xbfc00ac4`..`0xbfc00ae4`, again at `0xbfc00b14`, and in `post1` at `0xbfc044fc`..`0xbfc04510`), and calls the `post1` entry with the reset reason, the firmware segment pointer and a third
-argument. If `post1` returns, the loader falls to a fallback routine at `0xbfc00b70` and loops (`0xbfc00b34`).
+argument. If `post1` returns, the loader falls to a fallback routine at `0xbfc00b70` and loops (`0xbfc00b34`): a serial recovery loader that
+reads Intel HEX over UART A and programs flash. The first stage in full is in [prom-sloader.md](prom-sloader.md).
 Two forever-loops (`0xbfc00738`, `0xbfc00754`) write `0x400` or `0x800` to the CRIME word at `0x14000008` and toggle bits
 5:4 of `0x1f310008` with a delay between toggles (**inferred**: error blink patterns).
 
@@ -87,11 +88,12 @@ fills it with a pattern. It has three tag-setup paths keyed on the CP0 PRId impl
 `post1` (established from strings and the routine at `0xbfc05ad4`): clears bit 0 of the 64-bit CRIME register at
 `0x14000008` (the string says "ECC off"), then sizes memory by programming and probing the eight bank-control registers
 at `0x14000208 + 8*n` (n = 0..7). It writes `(address>>25 & 0x1f) | 0x100` per bank to test for a 128 MB part versus
-32 MB, prints per-bank results (strings "Bank%d = %dM", "no simm installed", "Error, no SIMM in bank0") and the total.
-It then copies a bootstrap into RAM ("CopyPOST1"), runs ten data-cache/secondary-cache memory tests (`mem_scache1..10`),
-`pcache_init`, `scache_init`, `mem_init`, and the matching `*_verify` routines (strings at flash `0x8b10`..`0x90f8`),
-and ends with "This is the end of post1". Which test patterns run and what a failure does beyond printing:
-**unknown**, not read.
+32 MB, and records the per-bank sizes and the total. Its print calls (strings "Bank%d = %dM", "no simm installed",
+"Error, no SIMM in bank0") go to an empty function, so nothing is written to a console. It then copies a bootstrap into RAM
+("CopyPOST1") and runs it. The ten memory tests (`mem_scache1..10`), `pcache_init`, `scache_init`, `mem_init` and the matching
+`*_verify` routines (strings at flash `0x8b10`..`0x90f8`) are in the copied image but not in the table the image walks, which holds
+a UART loopback test and a routine that returns -1, so they never run (established, 4.18 and 4.8). The whole segment is in
+[prom-post1.md](prom-post1.md).
 
 Firmware (established, run-time):
 
