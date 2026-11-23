@@ -1,6 +1,6 @@
 <!-- generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 8da4bfabd0f88b9c2151ee3093f34f22ec3b338c10a21c904a7bd7b343527a55 -->
+<!-- input sha256 3041903da689cf04029316a6a96431a6c9e4f451628b016930538cb627efa830 -->
 
 # SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)
 
@@ -315,7 +315,7 @@ DSP DMA control.
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 2 | `folded` | inferred |  | IRIX developer header; NetBSD register header | 1 selects folded mode. |
-| 1 | `direction` | inferred |  | IRIX developer header; NetBSD register header | 0 is MIPS to DSP; the public driver reads the opposite sense, so the direction is a recorded conflict. |
+| 1 | `direction` | established |  | IRIX developer header; NetBSD register header | 0 moves memory to the DSP, 1 moves DSP to memory. The shipped Indigo diagnostic image (Diagnostics 5.2 release) stores 1 for its memory-to-DSP run and 3 for its DSP-to-memory run (labelled by its own timeout messages), as does the public diagnostic source, and the shipped header comment agrees. See the audio platform page. |
 | 0 | `go` | inferred |  | IRIX developer header; NetBSD register header | Start the DMA. |
 
 ### Register `dsp_counter`

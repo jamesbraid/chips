@@ -1,6 +1,6 @@
 {
  "generator": "defs-gen 4",
- "input_sha256": "8da4bfabd0f88b9c2151ee3093f34f22ec3b338c10a21c904a7bd7b343527a55",
+ "input_sha256": "3041903da689cf04029316a6a96431a6c9e4f451628b016930538cb627efa830",
  "schema": "defs-flat/1",
  "source": "devices/hpc1/registers.toml",
  "profile": "public",
@@ -935,7 +935,7 @@
    "name": "dsp_dma_ctrl.direction",
    "hi": 1,
    "lo": 1,
-   "grade": "inferred",
+   "grade": "established",
    "from": "IRIX developer header; NetBSD register header"
   },
   {
