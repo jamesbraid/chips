@@ -1,6 +1,6 @@
 // @generated from devices/ and formats/ by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 7e32807a7c997e8925177cd381916e8437f7d01115b256fd4e2237904b4abb71
+// input sha256 bcf2b188d8de4d26edce034219cf90db69a52f15d9a64e4396dd736476b11901
 #![no_std]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 pub mod aic7880;
@@ -17,6 +17,7 @@ pub mod bridge;
 pub mod bridge_extra;
 pub mod cobalt;
 pub mod cobalt_mc;
+pub mod crime;
 pub mod dm2;
 pub mod dp83843;
 pub mod dp8573a;
