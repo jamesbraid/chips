@@ -111,12 +111,14 @@ CRIME 1.5 and the loop's existence suggests the store does not stop it. Reason 1
 without `XFER` and any unlisted reason select the `0x800` loop. The post1 memory failures use a different loop (see
 [prom-post1.md](prom-post1.md)).
 
-## Cache and TLB initialisation (established; R10000 read, R5000 and RM7000 branches read only)
+## Cache and TLB initialisation (established; R10000 read, R5000, RM52xx and RM7000 branches read and run under an emulator)
 
 The routine at `0xbfc019b0` runs itself from its uncached alias (`0xa0000000 | 0xbfc019c8`). `post1` carries a copy that is
 word for word the same except for the address of that alias jump (`0xbfc06740`). All paths write PageMask := 0 and TagHi := 0
 first and select by PRId bits 15:8: `0x23` and `0x28` the R5000 and RM52xx path, `0x27` the RM7000 path, any other value the R10000
 path. [prom-r5000.md](prom-r5000.md) holds the rest of the R5000 route and the per-version tests.
+
+The R5000, RM52xx and RM7000 branches of both the 4.18 and the 4.8 loader were read, and run under an instruction-level emulator against the stock code; never run on a QEMU model or hardware.
 
 - **R10000 path.** TLB entries 63 down to 1 (index 0 is not written): entry `i` gets EntryHi = `0xffffffffa0000000` | (`0x10000000`
   minus `0x2000` per step from entry 63), and EntryLo0 = EntryLo1 = (that address `>> 12`) `<< 6` | `0x11` (global, not valid,
@@ -296,7 +298,7 @@ the reading takes the same path. Nothing in this page depends on it.
   firmware's callers of reason 7 are read only as far as the `jalr`).
 - Whether a CRIME control store of `0x400` or `0x800` stops the blink loop on hardware.
 - Bit 10 of the four serial DMA control registers (route: the MACE specification page, not re-read here).
-- How the R5000, RM52xx and RM7000 branches behave on hardware (read, not run on hardware).
+- How the R5000, RM52xx and RM7000 branches behave on hardware (read, and run under an instruction-level emulator against the stock code; never run on a QEMU model or hardware).
 - The decoded operation names of CACHE `0x1c`, `0x1d` and `0x1f` on the R10000 (route: the R10000 manual's operation table).
 - Why 4.8 writes Status before it saves ErrorEPC.
 
