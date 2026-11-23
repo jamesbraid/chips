@@ -108,6 +108,85 @@ nothing the PROM does.
   flash-invalidate or hit-invalidate operation appears on the R5000 route. **Established** for 4.18.
 - Memory-size state, `0x81003cec`: independent of the CPU. **Established** (no PRId read on that path).
 
+## Where the cache-as-RAM phase ends (R5000 route; 4.18, 4.8 the same except the addresses in brackets)
+
+Images: 4.18 `11230c35...`, 4.8 `820585be...` (sha256 of the shipped `ip32prom.image`). All of this is **established**
+from the first stage and `post1` code, read as flash addresses.
+
+The phase starts at `0xbfc008f0` (4.8: same). On PRId `0x23` and `0x28` the routine writes one Index Store Tag D
+(CACHE `0x09`) per 32-byte line from `0x80000000` through the line starting at `0x80001000` (129 lines, because the loop
+tests the stack pointer after the increment), each with TagLo = `0xc0` (physical tag zero, state 3) and TagHi zero
+(`0xbfc00984`..`0xbfc009b4`; 4.8 `0xbfc00910`..`0xbfc00940`, taken by every PRId except `0x09`). The stack pointer is `0x80001000`, then 8 lower after the loader's frame. The routine fills
+the page with a pattern from `0x80000ff8` down. Every tag store uses a 32-byte-aligned address, so on a two-way primary
+cache it only reaches way 0 (**inferred**: way select by address bit 0 is the VR5000 manual's rule, not re-read here).
+Everything the loader and `post1` then keep on the stack is held only in those D-cache lines. DRAM at physical
+`0`..`0xfff` is not used for it.
+
+The cached stack stays live through the whole of memory sizing. The routine at `0xbfc05110` (4.8: `0xbfc050f4`) then tests
+DRAM at physical `0`..`0xfff` through the uncached alias (`0xa0000000 + offset`: walking one and zero, `0x5a5a5a5a`
+pattern, address-in-address pattern and its complement), so DRAM there ends holding test patterns, not the stack. That is
+safe only because cached loads and stores to `0x80000000`.. hit the tagged lines and never reach DRAM.
+
+The phase ends in three steps, in this order (4.8 addresses in brackets):
+
+1. **Explicit copy** (`0xbfc060a0`, 4.8 `0xbfc06080`, called at `0xbfc04490`). After the 4 KiB test it copies 4104
+   bytes (offsets `0`..`0x1000` inclusive, 513 doublewords) with a helper (`0xbfc05070`) that loads a doubleword
+   through `0x80000000 | offset` (a cache hit, so the stack bytes) and stores it to `0xa0000000 | offset` (DRAM, uncached).
+   The offsets `0x1000`..`0x1007` come from the 129th tagged line, whose data was never written. This is the only
+   point that moves cache contents into DRAM. It is a plain load and store pair: there is no writeback instruction.
+2. **Stack switch** (`0xbfc04498`..`0xbfc044ac`). The old stack pointer is stored uncached at physical `0x1008`
+   (`sd sp,0x1008(0xa0000000)` at `0xbfc0449c`), and in the delay slot of the next call the stack pointer is OR-ed with
+   `0xa0000000`. So the stack keeps its address and moves to the uncached alias of the same low page (the stack top is
+   below `0x1000`; physical `0x1008` holds the saved pointer). The caller later checks that word against the new
+   pointer (`0xbfc044e0`..`0xbfc044f4`: saved value xor `0x20000000` must equal the uncached pointer).
+3. **Cache re-initialisation**, entered at `0xbfc044a8` (`jal 0xbfc06b28`, 4.8 `0xbfc06a10`), which saves registers
+   on the now-uncached stack and calls `0xbfc06740` (4.8 `0xbfc06720`). That routine jumps to its own uncached
+   address, rewrites the TLB, clears Config.SE (`0xbfc068cc`; 4.8 `0xbfc067b4`), runs Index Invalidate I over the
+   I-cache size from IC, then runs Index Store Tag D (CACHE `0x09`) over the D-cache size from DC with TagLo =
+   `((0x10000000 + index) >> 12) << 8`, so the state bits are zero (`0xbfc06920`..`0xbfc0693c`). That discards every
+   line without writing it back. This is the event that ends cache-as-RAM. 4.8 selects the same branch for every
+   PRId except `0x09`.
+
+Nothing after step 3 expects a writeback. The stack lives on in the uncached low page and holds exactly what step 1
+copied. There is no Index Writeback Invalidate or Hit Writeback anywhere before step 3 on this route. So a model needs: cached accesses to
+`0x80000000`..`0x80001007` to hit tagged lines and stay out of DRAM while the uncached test writes DRAM; and Index Store
+Tag with state 0 to drop a line with no DRAM update. A flat model where cached and uncached accesses share storage fails
+on the return from the 4 KiB test itself: the test routine saves its registers on the cached stack, the test then
+overwrites that DRAM, and the reloads come back as test patterns.
+
+This confirms the earlier note that the copy is `0x1008` bytes from `0x80000000` to `0xa0000000`. It adds that the copy is
+a loop of doubleword loads and stores with no writeback, and that the stack switch does not put the stack pointer at
+`0x1000`: it sets the KSEG1 bit on the old pointer, and only the saved copy of that pointer sits at `0x1008`.
+
+## Watch registers on the R5000 route
+
+- **Written:** exactly once. The first-stage reset path writes zero to WatchLo and WatchHi (`0xbfc0065c`, `0xbfc00660`;
+  4.8 same addresses), after Status, Config, Cause and PageMask, on every CPU. **Established.**
+- **Read back:** never on an R5000. The only other `mfc0` and `mtc0` sites for CP0 18 and 19 in 4.18 are the four
+  accessor routines (`0x8100e080` get low, `0x8100e0e0` get high, `0x8100e140` set low clearing bit 2, `0x8100e1c0` set
+  high masked to 8 bits) and the exception-frame save and restore (`0x81017990`, `0x81017ce0`; 4.8 `0x81016f08`,
+  `0x81017240`; the 4.8 accessors start at `0x8100d710`). Every one starts with a PRId test that skips the access for
+  `0x20`, `0x21`, `0x23`, `0x27` and `0x28` in 4.18 (for `0x20`, `0x21` and `0x23` only in 4.8). On an R5000 the save
+  stores zero in the two frame slots and the restore does nothing. **Established.**
+- **No caller** of the four accessors in either version: no `jal` to them, no pointer or `lui` and `addiu` pair
+  forming their addresses in the firmware image. **Inferred** (a byte search, not a data-flow proof).
+- **No watch exception expected:** the only code that names a watch exception is the exception reporter, which prints
+  "Watchpoint-Reference exception at address" (string `0x8104cdf8`, case at `0x81018d04`) and carries on to the common
+  exit. Nothing else tests for one. **Established** for the print path; no handler was found that depends on a watch
+  exception (**inferred**, absence).
+
+A model can treat WatchLo and WatchHi as write-ignored zero (or leave them unimplemented) without changing any PROM
+behaviour on an R5000. The kernel does the same: `start` skips them for these CPUs (crime workspace,
+`software/kernel/r5000.md`).
+
+## Accesses to the VICE window
+
+Neither image has a constant that builds a `0xb7xxxxxx` or `0x17xxxxxx` address (all `lui` immediates in the first
+stage, `post1` and firmware of 4.18 were tabulated: CRIME, rendering engine, GBE and MACE windows only). The PROM
+does not store to the VICE window. The stores at `0x1700e014` and `0x170001bc` come from the kernel's VICE probe (crime
+workspace, `software/kernel/r5000.md`). **Established** for the constant scan, **inferred** that no other construction
+reaches it.
+
 ## Finding the CPU clock
 
 Established in both 4.18 (`0x81004f40` measures, `0x81003208` converts, `0x81003314` prints) and 4.8 (`0x81004d2c`
