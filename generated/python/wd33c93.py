@@ -1,6 +1,6 @@
 """generated from devices/wd33c93/registers.toml by defs-gen - do not edit, change the source
 defs-gen 4
-input sha256 9910f5661f6314c737e8fc59355fe020e6e1845f293604aa3a75852ecd0c3cb5
+input sha256 12ce77d712f503564b659b535574a9f3b1707a717efc6583059b5ab978161713
 WD33C93/WD33C93A SCSI bus interface controller as wired on the Indigo (R3000 and R4000 boards)"""
 
 UNIT = 'wd33c93'

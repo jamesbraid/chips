@@ -1,6 +1,6 @@
 {
  "generator": "defs-gen 4",
- "input_sha256": "9910f5661f6314c737e8fc59355fe020e6e1845f293604aa3a75852ecd0c3cb5",
+ "input_sha256": "12ce77d712f503564b659b535574a9f3b1707a717efc6583059b5ab978161713",
  "schema": "defs-flat/1",
  "source": "devices/wd33c93/registers.toml",
  "profile": "public",
@@ -504,7 +504,7 @@
    "name": "CMD_ABORT",
    "value": 1,
    "count": 1,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "wd33c93",
@@ -512,7 +512,7 @@
    "name": "CMD_ASSERT_ATN",
    "value": 2,
    "count": 1,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "wd33c93",
@@ -528,7 +528,7 @@
    "name": "CMD_NEGATE_ACK",
    "value": 3,
    "count": 1,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "wd33c93",
