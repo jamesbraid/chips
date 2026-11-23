@@ -1,7 +1,7 @@
 /* generated from devices/hpc1/registers.toml by defs-gen - do not edit, change
  * the source */
 /* defs-gen 4 */
-/* input sha256 8b6a27263e374099e75f424a29fb6a1a0374b927ab92b0309c2fc2e94aa98cda */
+/* input sha256 8da4bfabd0f88b9c2151ee3093f34f22ec3b338c10a21c904a7bd7b343527a55 */
 /* SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards) */
 #ifndef HPC1_GEN_H
 #define HPC1_GEN_H
@@ -677,7 +677,7 @@
 #define HPC1_EEPROM_OP_PROTECT_CLEAR                 0xffffu /* established */
 #define HPC1_EEPROM_OP_READ                          0xc000u /* established */
 #define HPC1_EEPROM_OP_WRITE                         0xa000u /* established */
-#define HPC1_EEPROM_OP_WRITE_ALL                     0x8800u /* inferred */
+#define HPC1_EEPROM_OP_WRITE_ALL                     0x8800u /* established */
 #define HPC1_EEPROM_OP_WRITE_DISABLE                 0x8000u /* established */
 #define HPC1_EEPROM_OP_WRITE_ENABLE                  0x9800u /* established */
 #define HPC1_NVRAM_ENET_OFFSET                       0xfau /* established */

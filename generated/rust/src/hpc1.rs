@@ -1,6 +1,6 @@
 // @generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 8b6a27263e374099e75f424a29fb6a1a0374b927ab92b0309c2fc2e94aa98cda
+// input sha256 8da4bfabd0f88b9c2151ee3093f34f22ec3b338c10a21c904a7bd7b343527a55
 // SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -944,7 +944,7 @@ pub mod scsi_desc_w2 {
 pub const EEPROM_OP_PROTECT_CLEAR: u32 = 0xffff; // established
 pub const EEPROM_OP_READ: u32 = 0xc000; // established
 pub const EEPROM_OP_WRITE: u32 = 0xa000; // established
-pub const EEPROM_OP_WRITE_ALL: u32 = 0x8800; // inferred
+pub const EEPROM_OP_WRITE_ALL: u32 = 0x8800; // established
 pub const EEPROM_OP_WRITE_DISABLE: u32 = 0x8000; // established
 pub const EEPROM_OP_WRITE_ENABLE: u32 = 0x9800; // established
 pub const NVRAM_ENET_OFFSET: u32 = 0xfa; // established

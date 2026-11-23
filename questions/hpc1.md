@@ -25,9 +25,10 @@ Status: **unknown** for everything below.
   tables hold is not.
 - **Reset values.** None of the HPC1 registers has an established reset value. Route: hardware read, or a firmware path that reads one before it writes
   it (none found).
-- **Write-all and protect-register details of the EEPROM.** `SER_WRALL` is named by the shipped header; no code was seen issuing it. Whether
-  the protect-register write at word 125 survives power-off (the part's protect register is nonvolatile in the FM93CS56 datasheet, which is not
-  held) is unknown. Route: the part's datasheet.
+- **Protect-register details of the EEPROM.** The FM93CS56 data sheet (Rev. C.1) is held and settles the instruction set, the ready rule and the register's
+  8-bit read. It does not say what a blank part's protect register holds, whether the register is non-volatile apart from the permanent lock (PRWRITE and PRDS
+  are self-timed programming cycles, so it is **inferred** to be), or how the Indigo board wires the PE pin. `SER_WRALL` is named by the header; no code was seen issuing it.
+  Route: a board photograph for the part and PE strap; a read of an unwritten part's protect register.
 - **EEPROM word 0 after the byte-order flip.** The start-up flip routine XORs `0x8400` into word 0, whose high byte is the NVRAM checksum byte; the
   checksum algorithm excludes that byte, so the stored checksum would no longer validate. Who rewrites it is unknown. Route: trace the PROM's
   next boot of a flipped part, or read the little-endian path of the environment initialiser. Reviewed 2026-11-23: 4.0.5G has the same routine; the

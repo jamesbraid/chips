@@ -254,7 +254,9 @@ clock chip's registers are not covered here.
 
 ## Auxiliary byte and the serial EEPROM
 
-`+0x1bc` (byte at `+0x1bf` big-endian) drives a serial EEPROM, an FM93CS56 or compatible 2 Kbit part wired as 128 words of 16 bits. The four
+`+0x1bc` (byte at `+0x1bf` big-endian) drives a serial EEPROM, an FM93CS56 or compatible 2 Kbit part wired as 128 words of 16 bits. The part's own
+specification is held: the Fairchild FM93CS56 data sheet, Rev. C.1 (July 2000); page numbers below are its own. That the Indigo board carries this part and
+not a compatible one is **inferred**: every instruction the PROM issues matches this part's set and nothing else is known of the board. The four
 wires are bits 1 to 4 and bit 0 is the part's PRE pin, shared with the console LED. IRIX names the bits `CONSOLE_LED`/`NVRAM_PRE` (0x01),
 `CONSOLE_CS` (0x02), `SERCLK` (0x04), `CPU_TO_SER` (0x08) and `SER_TO_CPU` (0x10). **Established** (header, kernel `get_nvreg` and `set_nvram`,
 PROM routines `0xbfc2a7c8` to `0xbfc2b300`). The fifth control, bit 4, is read-only.
@@ -272,39 +274,68 @@ PROM routines `0xbfc2a7c8` to `0xbfc2b300`). The fifth control, bit 4, is read-o
 5. End: clear SK, clear CS, set SK, with bit 0 restored to the caller's value. Every access saves bit 0 on entry and restores it on exit, and
    clears PRE for the whole cycle except the protect-register operations.
 
-**Opcodes** (the six `SER_*` and `SER_PR*` values of the NVRAM header): read `0xc000`, write-enable `0x9800`, write `0xa000`, write-all `0x8800`,
-write-disable `0x8000`, protect-register read `0xc000`, protect-enable `0x9800`, protect-write `0xa000`, protect-clear `0xffff` (clear the
-protect register, a one-time lock the PROM sets with PRE high), protect-disable `0x8000`. The address field is 8 bits wide (bits 12:5) but only
-0 to 127 are valid words. **Established** for read, write, enable, disable and the protect-clear and protect-write cycle (PROM `0xbfc2b130`: it
-writes `0xffff`, then protect-write at address 125, polling ready each time, printing the two "did not complete" strings if not).
+**Opcodes** (the `SER_*` and `SER_PR*` values of the NVRAM header). The data sheet's instruction table (page 5) lists ten instructions, each a start bit 1,
+a 2-bit opcode and an 8-bit address field, with PRE low for the five memory instructions and high for the five protect-register ones. As the software
+sends them, the instruction is the top 11 bits of the word:
+
+| Instruction | Word | PRE | Data sheet fields |
+|---|---|---|---|
+| READ | `0xc000` | 0 | opcode 10, address `x` + 7 bits |
+| WEN (write-enable) | `0x9800` | 0 | opcode 00, address 11xxxxxx |
+| WRITE | `0xa000` | 0 | opcode 01, address `x` + 7 bits, then 16 data bits |
+| WRALL (write-all) | `0x8800` | 0 | opcode 00, address 01xxxxxx, then 16 data bits |
+| WDS (write-disable) | `0x8000` | 0 | opcode 00, address 00xxxxxx |
+| PRREAD | `0xc000` | 1 | opcode 10, address don't care |
+| PREN (protect-enable) | `0x9800` | 1 | opcode 00, address 11xxxxxx |
+| PRCLEAR | `0xffff` | 1 | opcode 11, address 11111111 |
+| PRWRITE | `0xa000` | 1 | opcode 01, address `x` + 7 bits (the first protected word) |
+| PRDS (protect-disable) | `0x8000` | 1 | opcode 00, address 00000000 |
+
+**Established** (data sheet page 5 for the encodings; PRCLEAR, PREN and PRWRITE are the cycle PROM `0xbfc2b130` issues, below). Further data sheet facts, all
+**established**: the address MSB is don't care for READ, WRITE and PRWRITE and only 7 bits select a word (0 to 127; page 5); opcode 11 appears only as PRCLEAR, so the
+part has no erase or erase-all instruction (page 5); WRALL is valid only after a PRCLEAR (page 6); PREN must come immediately before each PRCLEAR, PRWRITE or PRDS,
+with write-enable set first (page 7); PRWRITE is valid only after a PRCLEAR (page 7); PRDS is the one-time permanent lock of the protect register and the PROM (whose only 0x8000 sends are write-disables with PRE low) never
+issues it. The PROM routine at `0xbfc2b130` follows exactly that order: WEN with PRE low; PREN, PRCLEAR (`0xffff`) and a ready poll with PRE high; and, when its
+argument is 1, PREN, PRWRITE at address 125 and a ready poll; then WDS with PRE low. It prints the two "did not complete" strings if a poll fails.
+The data sheet also says every write-type instruction needs the PE pin high (page 6); the auxiliary byte has no PE bit, so how the board wires PE is **unknown**
+(a PE strapped high is what the PROM needs).
 
 **Timing:** software only; the PROM spaces the ready poll at 100 microseconds and nothing else is delayed (a model can take the part as
-instant). The write itself completes when DO reads one. **Established** as software behaviour; the part's timings are not read.
+instant). The write itself completes when DO reads one. **Established** as software behaviour. The data sheet gives the self-timed write (and PRCLEAR and PRWRITE)
+a time of at most 10 ms (page 3, tWP), inside the PROM's 20 ms poll budget.
 
-**What the part must do for the PROM and kernel to work** (all from the PROM routines above, 4.0.5D and 4.0.5G identical; the FM93CS56 datasheet is not
-held, so the dummy-bit and busy behaviour below is what the code needs, **inferred** for the part itself). Store values are the whole aux
+**What the part must do for the PROM and kernel to work** (from the PROM routines above, 4.0.5D and 4.0.5G identical, each point checked against the data sheet
+page it cites, which makes the part's side **established**). Store values are the whole aux
 byte with bit 0 (PRE) clear, bits 1 CS, 2 SK, 3 DI, 4 DO.
 
 - **Start.** Stores `0x00`, `0x02` (CS rises with SK low), `0x06` (SK rises, DI is 0). That first rising edge carries DI 0 and is **not** the
-  start bit: the part must ignore clocks until it sees DI 1 on a rising edge. A model that takes the first edge as the start bit mis-decodes
-  every instruction.
+  start bit: the part must ignore clocks until it sees DI 1 on a rising edge (page 5: any number of leading zeros may precede the start bit). A model that
+  takes the first edge as the start bit mis-decodes every instruction. DI is latched on the rising edge of SK and DO changes on the rising edge (page 5).
 - **Instruction bits.** Per bit: DI set (`0x0e`) or cleared (`0x06`) while SK is high, then SK low, then SK high. The part latches DI on the rising edge. 11 bits:
   start 1, two opcode bits, eight address bits (`0xc000` read, `0xa000` write, `0x9800` enable, `0x8000` disable with PRE clear).
-- **Read.** After the 11th rising edge DO is 0 (dummy, never sampled). Then per bit the PROM does SK low, SK high, **then** samples DO: the first
+- **Read.** After the 11th rising edge DO is 0 (the dummy bit, never sampled; data sheet page 6: a logical 0 precedes the 16 data bits). Then per bit the PROM does
+  SK low, SK high, **then** samples DO: the first
   sample must be bit 15, so the first rising edge after the instruction moves bit 15 onto DO. 16 samples, MSB first. Off by one here gives
-  `word >> 1` and a bad checksum.
-- **Enable.** `0x9800` then CS low sets write-enable, `0x8000` then CS low clears it. The PROM brackets every word write with both.
+  `word >> 1` and a bad checksum. The PROM ends a read after one word; the part would carry on with the next word and no second dummy bit if clocked further
+  (sequential read, page 6; no shipped code relies on it, but a model that wraps from word 127 to word 0 matches the part).
+- **Enable.** `0x9800` then CS low sets write-enable, `0x8000` then CS low clears it (page 6 and 7). The part powers up write-disabled and stays enabled until a
+  write-disable; reads do not depend on it. The PROM brackets every word write with both.
 - **Write.** Instruction `0xa000 | addr << 5`, then 16 data bits the same way, DI cleared, then the end sequence (`0x02`, `0x00`, `0x04`:
   SK low, CS low, SK high). The word is committed by CS falling after the 16th bit. The PROM then starts a new cycle (`0x00`, `0x02`, `0x06`) and
   reads the aux byte at once: **bit 4 must read 1 there** (CS high, SK high, DI 0, no start bit seen yet). If it reads 0 the PROM waits 100
   microseconds and reads again about 200 times (about 20 ms), then gives up. The ready state must survive the SK rising edge of that start step.
   A part that finishes instantly satisfies this; a model that reports busy until a start bit arrives, or clears ready on the first clock, fails every write.
+  Data sheet page 8 says what clears ready: only a start bit (DI 1 on an SK rising edge) or CS going low; with CS high DO shows busy (0) while the internal cycle runs
+  and ready (1) after it, and CS may be pulsed any number of times without disturbing the cycle. The PROM's first rising edge carries DI 0, so it does not clear ready.
+  A write is valid only if the part is write-enabled, the address is not protected and PE is high and PRE low (page 6). With CS low DO is tri-stated (page 8), so what bit 4 reads then
+  is **unknown**; the PROM never samples it that way.
 - **What a failed ready costs.** The only failure path of a PROM word write is that poll timing out (`0xbfc2abcc` returns -1, `0xbfc2a8f4` skips
   its RAM cache update and returns -1, every caller up to `0xbfc093e8` returns it and `0xbfc09054` prints "Could not set NVRAM variable"). Nothing
   reads the word back, checks write-enable, or reads the protect register in that path; the kernel's version (`kernel.o+0x54dc`) polls the same way.
   So **write success is decided by DO alone.** A write that the part ignores (not enabled, protected address) cannot be told apart by the PROM; whether the real
   part still shows ready then is unknown.
-- **Protect register** (PRE bit set). `0xb2b0` stores bit 0 set, runs a start, sends `0xc000`, and samples **8** bits (not 16) the same way; the
+- **Protect register** (PRE bit set; data sheet page 7: PRREAD returns the 8-bit register after a dummy 0, MSB first, and the register is the address of the first
+  protected word; PRCLEAR programs all ones, so it reads `0xff` and nothing is protected). `0xb2b0` stores bit 0 set, runs a start, sends `0xc000`, and samples **8** bits (not 16) the same way; the
   Ethernet address variable is only written if the value read is `0xff` (otherwise the set-variable call returns 2). `0xb130` is called only from the old-layout
   migration (`0xbfc2b574`, `0xbfc2b5a8`): enable with PRE clear, then with PRE set enable, clear (`0xffff`), ready poll, and with argument 1 protect-write at address 125, ready poll;
   the two "did not complete" messages come from those polls. A power-on value of `0xff` for the protect register keeps every PROM path working.
@@ -451,7 +482,7 @@ accesses; the register names are NetBSD's (**inferred** for the part wired here)
 
 Examined revision: chips `7107d637`. Scope: this page and `registers.toml` against both IP20 PROMs (4.0.5D `e6e1f1ed...`, 4.0.5G `ae35c097...`, both disassembled in
 full), the IP20 `kernel.o`, `if_ec2.o`, `wd93.o`, `hpcplp.o` and `zduart.o`, and NetBSD `hpcreg.h`, `sqvar.h`, `if_sq.c` (trunk, fetched for this review; the
-Library holds no copy). The FM93CS56 datasheet is not held. Reviewer did not author the page. Outcome: the register map and the PROM accounts hold; the EEPROM section lacked the protocol
+Library holds no copy). The FM93CS56 data sheet was not held at that review; it is now, and the EEPROM section cites it. Reviewer did not author the page. Outcome: the register map and the PROM accounts hold; the EEPROM section lacked the protocol
 detail a model needs (added above), three statements were corrected, and one grade was lowered.
 
 | Claim | Result |
