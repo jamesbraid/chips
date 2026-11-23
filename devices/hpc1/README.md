@@ -335,10 +335,26 @@ byte with bit 0 (PRE) clear, bits 1 CS, 2 SK, 3 DI, 4 DO.
   So **write success is decided by DO alone.** A write that the part ignores (not enabled, protected address) cannot be told apart by the PROM; whether the real
   part still shows ready then is unknown.
 - **Protect register** (PRE bit set; data sheet page 7: PRREAD returns the 8-bit register after a dummy 0, MSB first, and the register is the address of the first
-  protected word; PRCLEAR programs all ones, so it reads `0xff` and nothing is protected). `0xb2b0` stores bit 0 set, runs a start, sends `0xc000`, and samples **8** bits (not 16) the same way; the
-  Ethernet address variable is only written if the value read is `0xff` (otherwise the set-variable call returns 2). `0xb130` is called only from the old-layout
-  migration (`0xbfc2b574`, `0xbfc2b5a8`): enable with PRE clear, then with PRE set enable, clear (`0xffff`), ready poll, and with argument 1 protect-write at address 125, ready poll;
-  the two "did not complete" messages come from those polls. A power-on value of `0xff` for the protect register keeps every PROM path working.
+  protected word; PRCLEAR programs all ones, so it reads `0xff` and nothing is protected). `0xb2b0` (4.0.5G `0xbfc31060`) saves bit 0, sets it, runs a start, sends `0xc000`, samples **8** bits (not 16) the same way, restores bit 0, and returns nonzero
+  unless the value read is `0xff`. A power-on value of `0xff` for the protect register keeps every PROM path working.
+- **When the protect register is read, and what refuses an Ethernet address change** (4.0.5D read in full; 4.0.5G checked at the table row, the read routine and its call site;
+  **established**). The read has one caller, the variable-store routine `0xbfc093e8` (4.0.5G `0xbfc0c0b8`), in its branch for NVRAM offset 250, the Ethernet address. That
+  branch first parses the address text (a parse failure returns 7), then calls the protect read: a nonzero result returns 2 and nothing is written; zero lets the six
+  bytes be written (a failed write returns 8). No other variable reads it, and neither does boot to the menu.
+  Two separate gates sit in front of that branch. The first is a table row: the PROM's variable table (`0xbfc53f50`, six rows) lists `eaddr` (row at `0xbfc53f8c`) with
+  flag bit 0, "informative only", as it does `gfx` and `cpufreq` (4.0.5G has the same six rows). The set routine `0xbfc2c8e0` finds the row and, for an ordinary
+  set, returns 2 at `0xbfc2c974` without calling the store routine. The `setenv` command (`0xbfc3a1f0`) prints "Environment variable "%s" is informative only and cannot be
+  changed." for a return of 2 (`0xbfc3a2a0`, string `0xbfc59634`). So plain `setenv eaddr VALUE` ends there: no EEPROM cycle, no PRE cycle. `unsetenv eaddr` (`0xbfc3a38c`) is refused the same way.
+  `setenv -f eaddr VALUE` (four arguments, the `-f` compared at `0xbfc3a20c`) passes the force argument, skips the row's flag test and reaches the store routine, which
+  then does the protect read. The second gate is the protect register itself: if it is not `0xff` (the PROM leaves it at the address it protects, 125, after the migration
+  below) that read returns 2 too, and the same "informative only" message is printed, now after a PRE-high read cycle.
+  The initialiser's pass over the variable table (`0xbfc08f44`) treats offset 250 separately: it only reads the stored bytes through the NVRAM cache (PRE low) into the RAM
+  environment, so a boot that reaches the menu issues no PRE-high cycle.
+- **Where PRCLEAR and PRWRITE run.** `0xb130` is called only from the old-layout migration `0xbfc2b530` (calls at `0xbfc2b574` and `0xbfc2b5a8`), which the NVRAM initialiser enters
+  when the store fails the validity gate below but passes the older layout's checksum probe (`0xbfc2b4b4`: the same seed and rotate over 64 words, compared with byte `0x31`). The routine runs WEN with PRE clear, then PREN, PRCLEAR (`0xffff`) and a
+  ready poll with PRE set, and with argument 1 also PREN, PRWRITE at address 125 and a ready poll, then WDS with PRE clear; the two "did not complete" messages come
+  from those polls. The migration calls it with 0 first (protect register cleared), then does a forced `eaddr` set with the old address (`0xbfc2b5a0`, which passes the protect read
+  because the register is now `0xff`), then calls it with 1 to protect words 125 to 127 again. On 4.0.5G the protect-write at address 125 is at `0xbfc30fd4`.
 - **Validity gate.** `0xb044` accepts the store when byte 0 equals the computed checksum (it recomputes and compares a second time before giving up) **and** byte 1 is 6. Otherwise
   the PROM prints "NVRAM checksum is incorrect: reinitializing the NVRAM.", rewrites every variable, sets byte 1 to 6 (`0xb0e4`) and writes the
   recomputed checksum to byte 0 (`0xadf8` with offset 0 skips its own checksum update). Nothing loops: init ends whether or not those writes stuck, and a store that never
