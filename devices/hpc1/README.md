@@ -94,10 +94,13 @@ QEMU qtest hooks: a write of `0x1f` to `+0xc0` and a read back; a write of zero 
 
 ## Descriptor format and byte order
 
-The descriptors are chained in main memory, each in a 16-byte slot. The HPC reads three words; the fourth word is software storage (the IRIX
+The descriptors are chained in main memory, each in a 16-byte slot in the kernel and 4.0.5G (4.0.5D packs SCSI entries 12 bytes apart, below). The HPC reads three words; the fourth word is software storage (the IRIX
 Ethernet driver keeps the owning mbuf pointer there, the SCSI driver keeps a physical address for memory above 128 MiB). All words are
 32-bit and are in the byte order that the endian register selects for the channel (the header declares the same bitfields twice, once per
 byte order, so the field positions below are the positions in the 32-bit value, not in memory bytes). **Established** (header).
+
+The SCSI descriptor stride is a software choice: the 4.0.5D PROM places entry n at 12 times n bytes (`0xbfc27638`), while 4.0.5G (`0xbfc2d1a8`) and the
+kernel (`wd93_go`) use 16 times n. Both PROM routines read here; the kernel figure is recorded on the [WD33C93 page](../wd33c93/README.md). The HPC follows each entry's next-pointer word, so a model must not assume a size. **Established** for the two PROMs.
 
 **HPC1 puts the flags and byte count first and the buffer address second.** The HPC3 does the opposite. NetBSD's header says so and the IRIX
 Ethernet driver agrees: its ring set-up (`if_ec2.o+0x654`) writes the size and flags into word 0 and the physical buffer address into word 1.
