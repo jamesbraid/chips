@@ -22,8 +22,7 @@ Labels follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unk
 Each channel has a control port and a data port; there is no address line for the other registers. The programming text (page 32): a
 register other than 0 is written by two control-port writes (the register number in the low three bits of write register 0, then the
 value) and read by one write (the number) and one read of the control port; the pointer clears after that second access, so the next
-control-port access is to register 0 again. A register number above 7 is written straight into the pointer by every Indigo program (the
-datasheet's point-high command code does the same job on the multiplexed bus). Data bytes go straight to the data port.
+control-port access is to register 0 again. A register number above 7 is written as it stands into write register 0 by every Indigo program: 8 to 15 is the point-high command code in bits 5:3 plus the low three bits, so it is that command (figure 15). The programming text also says all registers, the data registers included, can be reached this way, so a control-port write to register 8 is a transmit-buffer write. **Established**, and the PROM's early console relies on it (`0xbfc0270c`). Data bytes otherwise go straight to the data port.
 
 Registers 2 (interrupt vector) and 9 (master interrupt control and reset) are shared by both channels and are reached through either
 channel's control port. Read register 3 (interrupt pending) is channel A's only (figure 19), and IRIX's interrupt handler reads it through channel A's control port
@@ -49,7 +48,8 @@ in the order the PROM and IRIX exercise them:
 | WR4 `0x44`, WR3 `0xc0` then `0xc1`, WR5 `0x60` then `0x68`, WR11 `0x50`, WR12/13, WR14 `0` then `1` | the PROM's per-port bring-up; afterwards RR0 bit 2 (transmit buffer empty) reads 1 and the PROM's putchar loop proceeds |
 | WR12 time constant 10 | about 9562 baud with a 3.672 MHz generator source and x16 clock |
 | WR15 `0x01`, WR7 prime `0x60`, then RR14 | reads `0x60` (IRIX 85C30 detection, **inferred** path) |
-| WR15 `0x01`, WR7 prime `0x40`, WR5 written, then a pointer-5 read | reads back the WR5 value (PROM lamp helper, **inferred**) |
+| WR15 `0x81` (`0x09` on the mouse channel), WR7 prime `0x40`, WR5 written, then a pointer-5 read | reads back the WR5 value (PROM lamp helper, **inferred**; the data sheet does not name the read register) |
+| pointer 8 then a byte, both to the control port | the byte is transmitted as a data-port write is (PROM early console, **established**: data sheet programming text, page 32) |
 | WR0 command `0x10` / `0x28` / `0x38` | reset external/status, reset transmit interrupt pending, reset highest IUS (IRIX interrupt handler) |
 | RR3 | pending bits for the two channels; transmit-pending is set when the transmit buffer empties with WR1 bit 1 set |
 
@@ -58,8 +58,7 @@ in the order the PROM and IRIX exercise them:
 The specification gives no per-register reset table and no shipped program reads a register before writing it, so **no register reset value
 is established**. Two behaviours are relied on: after any reset the pointer is clear (every program writes the number first) and the
 transmit buffer reads empty once the transmitter is enabled (the PROM's console loop at `0xbfc0270c` polls RR0 bit 2 straight after
-enabling it; **inferred** from that loop). Two bits the specification does state (page 3): RR0 bit 7 and RR10 bit 6 "now have reset default
-values" on the CMOS part, without naming the values.
+enabling it; **inferred** from that loop). What the specification does state: RR0 bit 7 and RR10 bit 6 "now have reset default values" on the CMOS part, without naming them (page 2); the SDLC FIFO enable, write register 15 bit 2, is zero after reset or power-on, which makes the part Z8530-compatible (page 29; **established**); the wait/request outputs reset to the wait function (pin description). The write register 9 reset field (`0x40` channel B, `0x80` channel A, `0xc0` hardware reset) is named but no table says which bits each reset clears, so every other reset value stays unknown.
 
 ## What a plain NMOS Z8530 would change (inferred)
 
@@ -67,3 +66,13 @@ IRIX probes for the CMOS part's extended features per port at start-up (WR15 bit
 result in a driver flag; the flag is set when the read-back differs. The shipped Indigo parts are therefore not assumed to be 85C30 by IRIX,
 but the PROM enables extended read unconditionally. The three Indigo chip types are not identified by any held source; this page models the
 85C30 because that is what the PROM's use of extended read needs. **Unknown** which part number the boards carry.
+
+## Review (2026-11-23)
+
+Independent review against the Zilog specification, both PROMs and the IRIX objects. Corrected: the write register 8 entry said the Indigo
+never uses pointer 8, which the PROM's early console contradicts; the PROM's write register 15 values were given as `0x01` (they are `0x81`,
+or `0x09` on the mouse channel); the point-high wording; and the reset section now records the one reset value the specification does state
+(FIFO enable clear). Added read register 5 as an **inferred** entry. The specification is silent on how write register 7 prime is reached and
+on which read register returns it, so those two stay **inferred** from the shipped code; the QEMU model needs both for the PROM's lamp helper
+and for IRIX's probe, and needs a control-port write to register 8 to transmit. Details are on the
+[IP20 serial page](../../platforms/ip20/serial.md#review-2026-11-23).

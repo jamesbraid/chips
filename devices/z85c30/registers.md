@@ -1,6 +1,6 @@
 <!-- generated from devices/z85c30/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 7ab9b81a5b0afac86c879df6252a7f508047ac38aa1b2140f1e0500ed9046d1f -->
+<!-- input sha256 e00496e3c118b6ac977b873365852d977ef1ba8d6cc602ed4f3367966c3f96a4 -->
 
 # Zilog Z85C30 serial communications controller (one dual-channel chip), as wired on the Indigo
 
@@ -27,6 +27,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `rr1` | 0x1 | r | 8 |  | z85c30_rr | unknown | established |  |
 | `rr2` | 0x2 | r | 8 |  | z85c30_rr | unknown | established |  |
 | `rr3` | 0x3 | r | 8 |  | z85c30_rr | unknown | established |  |
+| `rr5` | 0x5 | r | 8 |  | z85c30_rr | unknown | inferred |  |
 | `rr8` | 0x8 | r | 8 |  | z85c30_rr | unknown | established |  |
 | `rr10` | 0xa | r | 8 |  | z85c30_rr | unknown | established |  |
 | `rr12` | 0xc | r | 8 |  | z85c30_rr | unknown | established |  |
@@ -99,6 +100,10 @@ Interrupt pending bits, channel A only (always zero from channel B per the figur
 | 2 | `b_rx_ip` | established |  |  |  |
 | 1 | `b_tx_ip` | established |  |  |  |
 | 0 | `b_ext_ip` | established |  |  |  |
+
+### Register `rr5`
+
+With extended read enabled (write register 7 prime bit 6) this returns write register 5 as last written; with it off the data sheet makes it an image of read register 1. The data sheet says only that extended read lets the written value be read back, not which read register returns which, so the mapping is inferred from the PROM's read-modify-write of RTS, which makes sense only if the read returns write register 5. A qtest can discriminate: set write register 15 bit 0, write 7 prime 0x40, write 5 0x6a, then read pointer 5: 0x6a, not the read register 1 image. Without the feature the PROM's helper writes back a status byte as write register 5 and can switch the keyboard channel's transmitter off.
 
 ### Register `rr8`
 
@@ -218,7 +223,7 @@ Sync character or SDLC flag. No shipped Indigo code writes it as such; the point
 
 ### Register `wr8`
 
-Transmit buffer: the same register as the data port on a write. The Indigo's drivers use the data port, never pointer 8.
+Transmit buffer: the same register as the data port on a write. IRIX and the PROM's port driver use the data port, but the PROM's early console (used before RAM is up) writes 8 to the control port and then the character as the next control-port write, so a write through pointer 8 must transmit exactly as a data-port write does. A qtest can discriminate: write 8 then a byte to the control port with the transmitter enabled; the byte leaves the channel and read register 0 bit 2 reads zero until it is sent.
 
 ### Register `wr9`
 
@@ -282,7 +287,7 @@ External/status interrupt control. IRIX writes 0x01 on every port at start-up, t
 | 5 | `cts_ie` | established |  |  |  |
 | 4 | `sync_hunt_ie` | established |  |  |  |
 | 3 | `dcd_ie` | established |  |  |  |
-| 2 | `sdlc_fifo_enable` | established |  |  |  |
+| 2 | `sdlc_fifo_enable` | established |  |  | Zero after reset (data sheet, FIFO enable/disable text, printed page 29): the part is Z8530-compatible until the bit is set, so RR4 images RR0, RR5 images RR1, RR6 images RR2 and RR7 images RR3. |
 | 1 | `zero_count_ie` | established |  |  |  |
 | 0 | `wr7p_enable` | inferred |  |  | Selects write register 7 prime for pointer 7 on the 85C30. The data sheet's figure shows this bit as zero; every shipped driver sets it before using pointer 7 prime. |
 
@@ -307,7 +312,7 @@ Extended feature and FIFO control (85C30 only). The data sheet names the registe
 | `CMD_ENABLE_INT_NEXT_RX` | 0x20 | established |  | WR0 command code 4: enable interrupt on next received character. |
 | `CMD_ERROR_RESET` | 0x30 | established |  | WR0 command code 6: error reset (clears the special-receive-condition latches). |
 | `CMD_NULL` | 0x0 | established |  | WR0 command code 0: null. |
-| `CMD_POINT_HIGH` | 0x8 | established |  | WR0 command code 1, point high: with it the pointer bits address registers 8 to 15. Data sheet figure 15. The Indigo's drivers instead write the register number directly, which the part decodes the same way for 8 to 15 on the non-multiplexed bus. |
+| `CMD_POINT_HIGH` | 0x8 | established |  | WR0 command code 1, point high: with it the pointer bits address registers 8 to 15. Data sheet figure 15. The Indigo's drivers write the register number straight into write register 0; for 8 to 15 that value is the point-high code in bits 5:3 plus the low three bits, so it is the same command. |
 | `CMD_RESET_EXT_STATUS` | 0x10 | established |  | WR0 command code 2: reset external/status interrupts. The IRIX interrupt handler issues it to re-arm the channel's modem-status latch. |
 | `CMD_RESET_IUS` | 0x38 | established |  | WR0 command code 7: reset highest interrupt-under-service. |
 | `CMD_RESET_TX_INT` | 0x28 | established |  | WR0 command code 5: reset the transmit-interrupt-pending latch. |

@@ -1,6 +1,6 @@
 // @generated from devices/z85c30/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 7ab9b81a5b0afac86c879df6252a7f508047ac38aa1b2140f1e0500ed9046d1f
+// input sha256 e00496e3c118b6ac977b873365852d977ef1ba8d6cc602ed4f3367966c3f96a4
 // Zilog Z85C30 serial communications controller (one dual-channel chip), as wired on the Indigo
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -225,6 +225,11 @@ pub mod rr3 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
+}
+/// With extended read enabled (write register 7 prime bit 6) this returns write register 5 as last written; with it off the data sheet makes it an image  (inferred)
+pub mod rr5 {
+    pub const WIDTH: u32 = 8;
+    pub const OFFSET: u64 = 0x5;
 }
 /// Receive buffer: the same register as the data port on a read. The Indigo's drivers use the data port. (established)
 pub mod rr8 {
@@ -606,7 +611,7 @@ pub mod wr7 {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x7;
 }
-/// Transmit buffer: the same register as the data port on a write. The Indigo's drivers use the data port, never pointer 8. (established)
+/// Transmit buffer: the same register as the data port on a write. IRIX and the PROM's port driver use the data port, but the PROM's early console (used  (established)
 pub mod wr8 {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x8;
