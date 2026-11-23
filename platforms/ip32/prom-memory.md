@@ -157,8 +157,8 @@ routine would record 128 MiB (**inferred**; relies on the memory wrapping modulo
 - The programmed layout is by size then bank number, as in the sequence above (established). A bank's slot does not
   fix its address.
 - Refusals: bank 0 absent or failing, and the first-4 KiB test failing. Both end in the LED loop. A bank that fails
-  the 32/128 test is silently dropped, with a log line "no simm installed" (the strings are reachable only on a
-  serial or debug console, **unknown** whether the normal console shows them).
+  the 32/128 test is silently dropped. The log line "no simm installed" and the other sizing messages go to an empty print
+  function in 4.8 and 4.18, so no console shows them (established, [prom-post1.md](prom-post1.md)).
 - `hinv` and the monitor report the total only: the PROM's configuration entry carries the total in pages and the
   printed text is `Memory size: <n> Mbytes`. No per-bank report is made by the PROM (established). How IRIX `hinv`
   builds its figure from the kernel total is in the CRIME workspace; the kernel does not read selectors to size.
@@ -173,6 +173,6 @@ EISA-backplane system class and says nothing about O2 sockets.
 
 ## Not read
 
-The remaining first-stage tests (`mem_scache1` .. `mem_scache10`, `pcache_init`, `scache_init`, `mem_init` and the
-verify routines) are not read here. The first-stage reset branch and what each test does after sizing stay as listed
-in [prom-software.md](prom-software.md).
+The tests named `mem_scache1` .. `mem_scache10`, `pcache_init`, `scache_init`, `mem_init` and the verify routines are
+never run: the diagnostic's table holds only a UART test ([prom-post1.md](prom-post1.md)). The first stage, including its reset
+branch, is on [prom-sloader.md](prom-sloader.md).
