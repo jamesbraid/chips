@@ -1,7 +1,7 @@
 /* generated from devices/dp8573a/registers.toml by defs-gen - do not edit,
  * change the source */
 /* defs-gen 4 */
-/* input sha256 3d5cf3c64ca396076a616c64c2650a09e803487e15909b32eb1f6fd64cc9c1d7 */
+/* input sha256 f9399026afa043bd7b28a2faa0120b58de7ad08fbb88b0bf6a56d8615e3a9882 */
 /* National DP8573A real-time clock and battery-backed RAM (Indigo, R3000 and
  * R4000 boards) */
 #ifndef DP8573A_GEN_H
@@ -18,10 +18,11 @@
  * cleared by writing a one to them and are set whether or not the interrupt is
  * enabled. Bits 4, 5 and 7 are general RAM bits on the 8573A. Bit 6 selects
  * register block 1. IRIX and the PROM write zero to select block 0 before every
- * access sequence and set bit 6 with a read-modify-write (the PROM and kernel
- * read routines leave it set when they finish). A qtest can discriminate: bit 6
- * flips which of two registers answers at the slot of register 3, bits 2 and 3
- * clear only on a one written, bits 0 and 1 ignore writes.
+ * access sequence. Their read routines set bit 6 with a read-modify-write and
+ * leave it set when they finish; their write routines set it with a plain store
+ * of 0x40. A qtest can discriminate: bit 6 flips which of two registers answers
+ * at the slot of register 3, bits 2 and 3 clear only on a one written, bits 0
+ * and 1 ignore writes.
  */
 /* status: rw8, space dp8573a_common, reset unknown */
 #define DP8573A_STATUS_OFFSET                        0x3u /* established */

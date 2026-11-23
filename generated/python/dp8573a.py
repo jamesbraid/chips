@@ -1,6 +1,6 @@
 """generated from devices/dp8573a/registers.toml by defs-gen - do not edit, change the source
 defs-gen 4
-input sha256 3d5cf3c64ca396076a616c64c2650a09e803487e15909b32eb1f6fd64cc9c1d7
+input sha256 f9399026afa043bd7b28a2faa0120b58de7ad08fbb88b0bf6a56d8615e3a9882
 National DP8573A real-time clock and battery-backed RAM (Indigo, R3000 and R4000 boards)"""
 
 UNIT = 'dp8573a'

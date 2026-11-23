@@ -42,7 +42,7 @@ The brief for this unit said DP8572A. The evidence says the software contract is
   `0x4df8` (its two static helpers, the clock read at `0x50e0` and write at `0x518c`, have no symbols), the bad-clock flag helpers at
   `0x5254`, `0x526c` and `0x5288`, `chktimedrift` `0x529c`.
 - **PROM 070-8116-004**, SGI Version 4.0.5D Rev A IP20, Aug 19 1992 (sha256 `e6e1f1ed...ba97f82f`), addresses in the `0xbfc00000` window. The
-  4.0.5G image (070-8116-005) was **not available** to this reading; see "4.0.5G and IP12".
+  4.0.5G Rev B image (070-8116-005, sha256 `ae35c097...d939bd`) was compared routine by routine in the review; see "4.0.5G and IP12".
 - **NetBSD sgimips** `dev/dpclock.c` and `dev/dp8573areg.h`: register names, the 4-byte stride and the lane offset (3 on IP12 and IP20),
   and a time-save read sequence. NetBSD matches the clock at `0x1fb80e00` for both boards (and at `0x1fbc0000` for the older IP6/IP10).
 
@@ -90,9 +90,10 @@ status bit 6. A model needs two register-select-dependent pairs; everything else
 
 All established from the data sheet unless marked.
 
-- **Register select.** Main status bit 6 selects block 1 for slots 1 to 4. Both shipped writers set it by read-modify-write and clear it by writing zero
-  to main status; the read routines in the kernel and PROM *leave it set* after reading the mode register, which is why every
-  sequence begins by writing zero.
+- **Register select.** Main status bit 6 selects block 1 for slots 1 to 4. The shipped read routines set it with a read-modify-write (`status |= 0x40`) and
+  *leave it set* after reading the mode register; the shipped write routines set it with a plain store of `0x40`. Every sequence clears it by
+  writing zero to main status first, which is why that write is always the opening step.
+- **12/24-hour mode.** Real time mode bit 2 set selects 12-hour mode with the AM/PM flag in hours bit 7 (data sheet, DP8573A real time mode register and the note under Table III, handbook page 2-81 to 2-82). The public IRIX header names the 24-hour value `RTC_24H` as `0`, a no-op (bit clear), and IRIX and the PROM write mode `0x18 | leap`, so bit 2 is always clear (24-hour). NetBSD's `DP8573A_RT_MODE_1224` comment reads "12(low)/24(high)", which contradicts the data sheet, but its driver code treats a set bit as 12-hour (it masks the hours with `0x1f` and uses the AM/PM test), i.e. agrees with the data sheet; the header comment is the stale part. No shipped software sets the bit, so the model need only keep bit 2 as plain storage that selects the 12-hour decode.
 - **Counters.** BCD, 10 ms per tick, clocked only while real time mode bit 3 is set. Rollovers: hundredths into seconds at 100, seconds and minutes at 60,
   hours at 24 (or 12 with an AM/PM flag in bit 7), day of week 7 to 1, day of month and month roll to 1. Year is a free two-digit counter. The leap-year field (mode bits 1:0)
   counts years since the last leap year; it increments on 31 December and February has 29 days while it reads zero.
@@ -117,7 +118,7 @@ All established from the data sheet unless marked.
   write 0x80 to interrupt control 1 and 0 to the output mode register; clear mode bits 3 and 4; write seconds, minutes, hours, day of month, month and year
   (registers 6 to 11) as BCD; write the mode register as `0x18 | (calendar year mod 4)`. The hundredths counter is not written. The year counter holds years since 1970.
   Hours are written as 24-hour BCD with mode bit 2 clear.
-- **Bad-clock flag** (`0x5254`, `0x526c`, `0x5288`): bit 0 of the hours compare RAM byte (offset `0x57`). `inittodr` (`0x4a3c`) sets it (message "lost battery backup clock") when the clock reads before a fixed 1988 floor and is not older than the file system time; a successful `wtodc` clears it. This is the only battery-RAM use found in the kernel.
+- **Bad-clock flag** (`0x5254`, `0x526c`, `0x5288`): bit 0 of the hours compare RAM byte (offset `0x57`). `inittodr` (`0x4a3c`) compares the clock with a fixed floor of `0x04000000` seconds (`1 << 26`, 16 February 1972 17:21:04 UTC; the public source's comment says "1988" but the constant is not) and with the file system time. Clock below the floor and not behind the file system: warning "lost battery backup clock" and the flag is set. Clock below the floor and behind the file system: warning "lost battery backup clock--using file system time", the file system time is written back and the flag is set. Clock above the floor but behind the file system: warning "time of day clock behind file system time--resetting time", written back, flag set. A successful `wtodc` (and so `resettodr`) clears it, which is why the set follows the write-back. After those checks a clock more than two days from the file system time prints "clock lost/gained N days", and a set flag prints "CHECK AND RESET THE DATE!". Read in `kernel.o` and matched to the public source (`irix/kern/ml/IP20.c` and `irix/kern/sys/clock.h`, where `TODRZERO` is defined). This is the only battery-RAM use found in the kernel.
 - **Drift check** `chktimedrift` (`0x529c`): the kernel compares `rtodc` to its own time and slews when they differ by more than two seconds.
 
 Nothing in the kernel writes interrupt control 0, the compare enables other than the constant 0x80, or reads main status flags 1 to 3.
@@ -167,8 +168,8 @@ The routine at `0xbfc2c878` waits for **the hundredths counter to change**. It d
 
 The failure is bounded per call but not overall: each time the PROM asks for the time, the motion test runs afresh (the flag stays 0), costs up to a million
 reads per attempt, prints its messages and writes the epoch again. Several PROM paths ask for the time repeatedly, so a clock that never moves looks
-like an endless poll of `0x1fb80e14`. Those paths include the start-up sequence (`0xbfc05fe4`) and the disk and SCSI retry waits at `0xbfc04884` to `0xbfc049f0` (inferred to be a ready wait: it records the
-time plus 70 and repeats a half-second delay and a command while the time is below it), which wait on a seconds counter that never advances. This reading is from the disassembly; no QEMU run was
+like an endless poll of `0x1fb80e14`. Those paths include the start-up sequence (`0xbfc05fe4`) and the disk and SCSI retry waits at `0xbfc04884` to `0xbfc049f0` (a ready wait: it sends the six-byte command `1b 00 00 00 01 00`, START STOP UNIT with the start bit, held at `0xbfc4462c` (established; message "fails start cmd" when it fails with a sense key other than 5), then records the
+time plus 70 (`addiu 0x46`, in seconds) and repeats a 500,000 microsecond delay (`0x7a120` into the delay routine at `0xbfc0a9cc`; inferred microseconds) and a second command while the time is below it and the sense key is 2 with an additional sense code other than `0x3a`; inferred: the bytes at `0xa8740c90` and `0xa8740c91`), which wait on a seconds counter that never advances. This reading is from the disassembly; no QEMU run was
 made for this page, so the "forever" is explained but not reproduced.
 
 A model satisfies the PROM when:
@@ -208,8 +209,11 @@ A model that never raises INTR is consistent with every shipped reader. A qtest 
 - **IP12.** The R3000 Indigo PROM 070-8086-002 (4.0.1 Rev C, sha256 `5fdc6b65...`) contains the same access routine pair (clock routine at `0xbfc0b80c`, read path clearing the five
   time save bytes as the IP20 routine does) and the same RAM test (the `0xe57` byte at `0xbfc02c8c`), so the window, stride and register use are the same. Inferred: the routine was
   read for the register sequence only, not in full, and the IP12 kernel was not read. NetBSD uses the same window and lane for both boards.
-- **4.0.5G.** The 070-8116-005 image was not held for this page. The public IRIX 6.5 source of the PROM's library clock routines counts failures and returns after six; if 4.0.5G has that change, an unmoving clock stops
-  printing messages after six get-time calls instead of repeating forever. Unknown whether 4.0.5G has that change.
+- **IP12 messages.** The 4.0.1C image holds neither "Initializing tod clock." nor "Can't set tod clock." (byte search of the whole image), so it has no get-time wrapper of the 4.0.5D kind; whether it has any motion test was not read.
+- **4.0.5G (established).** In 070-8116-005 the get-time routine (`0xbfc32140`), the epoch-reset routine (`0xbfc32330`), the clock access routine (`0xbfc324ec`), the motion test (`0xbfc32628`) and the start-up RAM test (`0xbfc02a68`) are instruction for instruction the 4.0.5D routines
+  (compared with absolute addresses masked): the only differences are data and string addresses, and the motion-test flag lives at `0xa8747290` instead of `0xa87456a0`. The same two-attempt structure, the same `0xf423f` read budget and the same messages apply, and there is no failure counter, so an unmoving clock repeats the
+  messages on every get-time call in both PROMs. The give-up after six (`errcnt++ >= 6`, silent return) exists only in the later public library source (`stand/arcs/lib/libsk/ml/dp8573.c`), not in either shipped Indigo PROM. The SCSI ready wait that
+  depends on the clock is also unchanged (4.0.5G `0xbfc0496c` to `0xbfc04af0`).
 
 ## What a QEMU qtest can discriminate
 
@@ -231,8 +235,19 @@ The register contract tests worth writing (each is one line of the table above):
 - What reading registers 15 to 18 (`0x3f` to `0x4b`) or the unexplained register 13 returns, and the upper 24 bits of a word read.
 - Power-up contents of interrupt control 0 and the periodic flag test bit; the data sheet says random.
 - INTR, MFO and PFAIL wiring; whether the power-fail interrupt reaches INT2 local 1 bit 5.
-- Whether 4.0.5G changes the get-time routine.
 - Reset (power-on) values of the counters on a board whose battery has gone flat.
 
-Routes: a board photograph for the part number; the 4.0.5G image and the IP12 kernel for the last two software items; a boot capture from a flat-battery Indigo for the power-up contents. Hardware residue: the three read-only
+Routes: a board photograph for the part number; the IP12 kernel for the software item; a boot capture from a flat-battery Indigo for the power-up contents. Hardware residue: the three read-only
 items would need a read of an unwritten board register, which needs agreement first.
+
+## Review (2026-11-23)
+
+Examined revision `d75106aa`. An independent re-read of the claims below against the held images and sources; the 4.0.5D and 4.0.5G listings were produced by a fresh disassembly (Capstone, MIPS64 big-endian) of the images in the Library and compared with absolute addresses masked, `kernel.o` was disassembled with relocations. Nothing ran on a board or in an emulator.
+
+Confirmed: window and lane (`register n` at `0x1fb80e00 + 4n + 3`; the public header's structure puts the counters at words 5 to 14, compare RAM at 19 to 24, time save at 25 to 29, RAM at 30 and 31); main status bit 6 paging of registers 1 to 4 (data sheet Table III, header `RTC_RS`); the clock routine `0xbfc2c73c` (read and write sequences, five time-save bytes cleared first, epoch write of seven counter bytes then mode `0x18 | (year & 3)`); get-time `0xbfc2c390` (two attempts, "Initializing tod clock." then "Can't set tod clock." on the second, validation limits, year 1970 to 2069); the motion test `0xbfc2c878` (reads the hundredths byte through `0x1fb80e14`, 1,000,000 re-reads from `0xf423f`, returns 0 when it moved); the start-up RAM test (`0xa5` and `0x5a` at `0x1fb80e57` and `0x1fb80e5b`, restored); the time-save latch (`0x80` then `0` to time save control); mode `0x18`; interrupt control 1 `0x80`; kernel addresses (`inittodr` `0x4a3c`, `resettodr` `0x4bd8`, `rtodc` `0x4bf4`, `wtodc` `0x4df8`, `chktimedrift` `0x529c`, read helper `0x50e0`, write helper `0x518c`, bad-clock helpers `0x5254`, `0x526c`, `0x5288`); the SCSI ready wait at `0xbfc04884` to `0xbfc049f0` (deadline is the clock's seconds plus `0x46`); the entry-point table words at `0xbfc53390` and `0xbfc540e0`; the DP8573A naming (the header, structure and PROM library are 8573; the 8572A section differs by page select in main status bit 7, Julian-day counters at 12 and 13, crystal select in the mode register and the low-battery and delay-enable bits in time save control; the Indigo software touches none of these).
+
+Wrong, fixed in the review commit: (1) the register-select bit is set by read-modify-write in the read routines and by a plain store of `0x40` in the write routines, not the other way round; (2) the kernel's clock floor is `0x04000000` seconds (16 February 1972), not 1988 (the source comment says 1988; the constant is `1 << 26`), and the bad-clock flag is set in three cases, not one (below the floor, below the floor and behind the file system, and above the floor but behind the file system); (3) the open question about 4.0.5G is settled: the clock code is identical, with no six-failure give-up (the give-up exists only in the later public library source).
+
+Added: the 12/24-hour bit 2 conflict (data sheet and NetBSD's code agree: set means 12-hour; only NetBSD's header comment says otherwise; IRIX leaves it clear); the ready wait's first command is START STOP UNIT; the IP12 image has no tod-clock messages.
+
+Grades: the sentence "a million polling reads take far longer than 10 ms of emulated time" is inferred, not measured. At the R4000's clock the loop is about seven instructions per read, so it holds. Under a host-time virtual clock without instruction counting it depends on how fast the emulator serves an uncached register read, so the model's tick source should be the clock the guest's polling advances, and a qtest should check that the hundredths byte changes within 1,000,000 reads. Unverified: the IP12 routine at `0xbfc0b80c` beyond its read path and the upper 24 bits of a word read.
