@@ -82,8 +82,10 @@
 | [prom-console-input.md](ip32/prom-console-input.md) | O2 PROM 6.5.30: what it does when no PS/2 keyboard or mouse answers | Question. |
 | [prom-environment.md](ip32/prom-environment.md) | O2 PROM environment: the flash "env" segment, its checksums and how setenv writes it | The O2 PROM keeps its environment variables (`console`, `netaddr`, `OSLoadPartition` and so on) in one segment of... |
 | [prom-memory.md](ip32/prom-memory.md) | O2 PROM memory sizing: how the first stage probes, orders and programs the CRIME banks | The O2 (IP32) PROM sizes RAM in its first stage, before any DRAM is trusted. |
+| [prom-post1.md](ip32/prom-post1.md) | O2 PROM `post1` segment: what it does, in order | `post1` is the second segment of the O2 (IP32) system PROM. |
 | [prom-r5000.md](ip32/prom-r5000.md) | O2 PROM and the R5000: which Config bits the firmware reads, writes and assumes | The O2 (IP32) system PROM reads the R5000's cache-size and secondary-cache Config fields, writes only K0 and SE, and... |
 | [prom-rom.md](ip32/prom-rom.md) | O2 system ROM: decode, flash aliasing and reset fetch | This page covers the O2's system ROM window as CRIME and MACE expose it, the external flash that MACE drives, and... |
+| [prom-sloader.md](ip32/prom-sloader.md) | O2 PROM first-stage loader (`sloader`): reset sequence, re-entry, segment finder and serial recovery loader | This page records what the first segment of the O2 (IP32) system PROM does, in the order it does it, read from the... |
 | [prom-software.md](ip32/prom-software.md) | O2 PROM software: layout, environment, console, ARCS tables, configuration tree, boot menu | This page records what the O2 (IP32) system PROM's own code does, read from the shipped flash images with a MIPS... |
 
 ## ip34
