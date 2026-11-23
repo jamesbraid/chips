@@ -24,3 +24,6 @@ Status: **unknown** for everything below.
   store was not read. Route: read `0xbfc2b00c` and `0xbfc2c8e0` in full.
 - **The layout of the tape-directory (`tpd`) block** read for `bootp()host:file(member)`. Route: read the directory routines near `0xbfc2ecc8`
   and the tape-format notes of the IRIX tools.
+- **Which control byte 4.0.5G's chip actually runs with.** The PROM writes `0x37` once at attach but resets the chip again when it starts
+  receiving; whether a reset clears bank-2 register 3 is not settled. Route: the 80C03 data sheet (not held), or a register read on
+  a board after a reset.
