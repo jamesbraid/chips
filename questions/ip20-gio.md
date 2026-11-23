@@ -5,10 +5,11 @@ settled parts are on [the GIO page](../platforms/ip20/gio.md) and [the board pag
 
 Status: **unknown** for everything below.
 
-- **How the PROM tolerates a missing graphics board.** The 4.0.5D routines `Gr2Probe` (`0xbfc0e6f0`) and `Lg1Probe` (`0xbfc0f9a8`) issue
-  plain loads. The PROM's fault handler has a "no fault" pointer; whether the callers (`0xbfc0f6dc`, `0xbfc0f814`, `0xbfc1034c`,
-  `0xbfc1045c`) set it, or the probe's bus error is handled some other way, is not traced. Route: software now, read the callers and the
-  PROM's bus-error path. Decides what a headless Indigo model must return.
+- **Whether the real MC faults on a read of the graphics window with no board.** The PROM path is traced (review 2026-11-23, [GIO page](../platforms/ip20/gio.md#graphics-boards-no-product-id-probed-by-touching-the-board)):
+  both PROMs probe with plain loads, no no-fault jump is set, and a data bus error would stop the PROM, yet no-graphics is a designed result.
+  The common LG1 fit reads the GR2 address first, so a non-answering window read most likely completes without an exception
+  (**inferred**). Still unknown: whether the MC latches `gio_err_stat.time` and raises its interrupt for it, and how option slots differ.
+  Route: a read-only probe of an empty graphics window and an empty option slot on a board (hardware residue).
 - **Which `gio_err_stat` bit a reserved-region access sets.** A GIO time-out sets `time`; the MC specification says unused addresses
   in the physical map bus-error without naming a bit. Route: software now for any PROM or kernel path that prints it; hardware residue.
 - **What `0x1f800000`–`0x1f9fffff` returns.** The MC decodes it as the upper half of the slot 1 window; the GIO specification reserves it.
