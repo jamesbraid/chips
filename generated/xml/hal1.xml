@@ -1,0 +1,75 @@
+<?xml version="1.0" ?>
+<!-- generated from devices/hal1/registers.toml by defs-gen - do not edit, change the source -->
+<!-- defs-gen 4 -->
+<!-- input sha256 42aad1ba82c8b45a5c9a7a742e4058e8bc4089cb7727c6ed8b6d9fe5c51de82b -->
+<genxml unit="hal1" prefix="HAL1" title="HAL1 audio gate array behind the Indigo's DSP56001 (R3000 and R4000 boards)">
+  <doc>The Indigo's audio converter and digital-audio interface logic. The R4000 board's PROM names it HAL1 and gives it the inventory label 'Iris Audio Processor'; the IRIX diagnostics call it the Actel part. It is NOT memory-mapped: the DSP56001 reaches it through its port B pins, and the MIPS only ever sees its effects through the DSP. This unit therefore describes the 16-register file the DSP microcode reads and writes, not a bus address range. Register n is selected by bits 11:8 of a port B word; bit 14 is a write strobe and bit 13 a read strobe (both idle high), and the data byte travels in bits 7:0. A write is three stores of the port word: strobe high, strobe low, strobe high. A read sets port B bits 14:8 to outputs and 7:0 to inputs, drops the read strobe, loads the pins, and raises the strobe again. Grades: established means the exact port word is in the PROM's shipped DSP program (4.0.5D and 4.0.5G; the register-write constants match the public source of the same program) or in the public IRIX source of the DSP diagnostics; inferred means a reasoned reading of what the value does; unknown means no software shows it. The meaning of each value rests on comments and call order in that software, not on a HAL1 specification, which is not held. Nothing was measured on a board. The prose is in devices/hal1/README.md.</doc>
+  <space name="hal1" unit="reg"/>
+  <struct name="ADC_LEFT" size="1" grade="inferred" register="yes" offset="0x0" access="w" space="hal1" reset="unknown">
+    <doc>Left analogue input: input select in bits 1:0 and a gain field above it. The diagnostics build the byte as the host's gain value shifted left two bits OR the select, one word for microphone and one for line. Which gain steps mean which dB is unknown. A model can ignore the register unless it produces sound; a qtest of the DSP-visible side can write and read nothing back (there is no read path).</doc>
+    <field name="gain" start="2" size="6" type="uint" grade="inferred"/>
+    <field name="input_select" start="0" size="2" type="uint" grade="established"/>
+  </struct>
+  <struct name="ADC_RIGHT" size="1" grade="inferred" register="yes" offset="0x1" access="w" space="hal1" reset="unknown">
+    <doc>Right analogue input gain; the diagnostics write the host gain shifted left two, with no select bits. The input select is held by register 0.</doc>
+    <field name="gain" start="2" size="6" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="AES_CTL" size="1" grade="inferred" register="yes" offset="0x2" access="w" space="hal1" reset="unknown">
+    <doc>Digital audio (AES/EBU or S/PDIF class) receiver control. Values stored: 0x00 and 0x01 (called 'reset' by the two programs, which disagree on which one is reset), 0x07 ('unreset, do not start'), 0x17, 0x1f and 0x5f ('unreset and start'). The values 0x00 to 0x07 therefore select bits 2:0, bit 4 is a 'go' bit and bit 3 and bit 6 appear in the 0x1f and 0x5f test variants. What the individual bits do is unknown; a model needs only to accept the writes.</doc>
+    <field name="go" start="4" size="1" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="RX_NONAUDIO_DATA" size="1" grade="established" register="yes" offset="0x3" access="r" space="hal1" reset="unknown">
+    <doc>Read-only. After a receive non-audio interrupt the DSP reads this register thirteen times to collect the received channel-status bytes; the diagnostics store each byte. Writes not seen. The read address is established from the port word the programs store before the read, whose register field is 3.</doc>
+  </struct>
+  <struct name="REVISION" size="1" grade="inferred" register="yes" offset="0x5" access="r" space="hal1" reset="unknown">
+    <doc>Read-only revision key. Both programs read it with the read strobe low and register field 5. The PROM's host loader comments call it register 7 of the Actel part; the address field in the instruction is 5, so the index here follows the instruction and the disagreement is recorded as an open question. Bit 7 clear means the gate array is present; the byte's low 8 bits are the revision number the PROM returns and hinv prints as 'Iris Audio Processor: revision N'. The numeric revision of any shipped board is unknown (no hinv capture of an Indigo was found); a PROM-pass model returns a small value below 0x80.</doc>
+    <field name="absent" start="7" size="1" type="uint" grade="established"/>
+    <field name="revision" start="0" size="7" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="SIM" size="1" grade="inferred" register="yes" offset="0x6" access="w" space="hal1" reset="unknown">
+    <doc>Written once with 0x00 early in the PROM's boot-tune program, first of its register initialisations; its own comment calls it a simulation register. A part that has a test or simulation register behind this index would be put in a known state by the zero. Function otherwise unknown.</doc>
+  </struct>
+  <struct name="INT_ENABLE" size="1" grade="inferred" register="yes" offset="0x7" access="w" space="hal1" reset="unknown">
+    <doc>Interrupt enable, one bit per interrupt source with the sense inverted: 0x0e enables the receive block interrupt (status bit 0), 0x0d the receive non-audio interrupt (bit 1), 0x0b the transmit block interrupt (bit 2), 0x07 the transmit non-audio interrupt (bit 3), and 0x0f is stored both to enable the soft interrupt and to disable all of the others. The active-low sense for bits 3:0 is inferred from those five values; the soft-interrupt bit (bit 4) is inferred to be active low as well, which fits the 0x0f enable store but leaves the end-of-test 'disable all' store at 0x0f unexplained. The interrupt output reaches the DSP's IRQB pin.</doc>
+  </struct>
+  <struct name="INT_STATUS" size="1" grade="established" register="yes" offset="0x8" access="rw" space="hal1" reset="unknown">
+    <doc>Read: interrupt status, bits 4:0 as the INT_STATUS constants (the handler reads with register field 8, then stores 0x1f to clear). Write 0x1f: clear all status bits. Write 0x00: force the soft interrupt (status bit 4). The two writes are the only values stored. A qtest can discriminate: a read after the clear store shows 0 in bits 4:0; a force store then raises bit 4 and IRQB.</doc>
+    <field name="soft" start="4" size="1" type="uint" grade="established"/>
+    <field name="tx_nonaudio" start="3" size="1" type="uint" grade="established"/>
+    <field name="tx_block" start="2" size="1" type="uint" grade="established"/>
+    <field name="rx_nonaudio" start="1" size="1" type="uint" grade="established"/>
+    <field name="rx_block" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="ADC_CTL" size="1" grade="inferred" register="yes" offset="0x9" access="w" space="hal1" reset="unknown">
+    <doc>Analogue-to-digital converter control. Both programs store 0x00 to disable the converter before configuration (the PROM's comment and the diagnostics agree). The diagnostics enable it with 0x01 OR the host's receive sample-rate selector shifted left one. The width and encoding of the rate field are not shown.</doc>
+    <field name="rate" start="1" size="3" type="uint" grade="inferred"/>
+    <field name="enable" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="TX_CTL" size="1" grade="inferred" register="yes" offset="0xa" access="w" space="hal1" reset="unknown">
+    <doc>Transmit control: the digital-to-analogue and digital-output side. The PROM stores 0x8d ('no diagnostic mode, use the AES clock, go'). The diagnostics store 0x80 ('no diagnostic mode, use the 48 kHz clock, do not start') in the dispatch prologue and 0x81 or'd with a transmit sample-rate selector shifted left one to start a test. Bit 7 is therefore the no-diagnostic bit (set in every value seen), bit 0 'go', and the field in between selects the clock; 6 is the AES clock in the PROM's value 0x8d, and the host's own transmit rate selector fills the same field in the diagnostics.</doc>
+    <field name="no_diag" start="7" size="1" type="uint" grade="inferred"/>
+    <field name="clock" start="1" size="3" type="uint" grade="inferred"/>
+    <field name="go" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="NONAUDIO_DATA" size="1" grade="inferred" register="yes" offset="0xb" access="w" space="hal1" reset="unknown">
+    <doc>Transmit non-audio data byte. The DSP writes four bytes in a row for each block of channel-status (type 0), user (type 1) or general-purpose control (type 2) data, after selecting the type in register 12. Byte 0's bit 0 selects consumer (0) or professional (1) channel status; the other byte meanings are the standard digital-audio channel-status layout as the diagnostics' comments quote it and are not otherwise verified.</doc>
+  </struct>
+  <struct name="NONAUDIO_TYPE" size="1" grade="inferred" register="yes" offset="0xc" access="w" space="hal1" reset="unknown">
+    <doc>Transmit non-audio data type and reset. The PROM stores 0x00 as part of initialisation. The diagnostics store 0x00, 0x01 or 0x02 to select channel-status, user or general-purpose data and 0x40 then 0x00 to reset the sample address clock.</doc>
+    <field name="reset_address_clock" start="6" size="1" type="uint" grade="inferred"/>
+    <field name="type" start="0" size="2" type="uint" grade="inferred"/>
+  </struct>
+  <constant name="INT_CLEAR_ALL" value="0x1f" grade="established"/>
+  <constant name="INT_STATUS_RX_BLOCK" value="0x1" grade="established"/>
+  <constant name="INT_STATUS_RX_NONAUDIO" value="0x2" grade="established"/>
+  <constant name="INT_STATUS_SOFT" value="0x10" grade="established"/>
+  <constant name="INT_STATUS_TX_BLOCK" value="0x4" grade="established"/>
+  <constant name="INT_STATUS_TX_NONAUDIO" value="0x8" grade="established"/>
+  <constant name="PORTB_DDR_READ" value="0x7f00" grade="established"/>
+  <constant name="PORTB_DDR_WRITE" value="0x7fff" grade="established"/>
+  <constant name="PORTB_IDLE" value="0x6000" grade="established"/>
+  <constant name="PORTB_RD_STROBE" value="0x2000" grade="established"/>
+  <constant name="PORTB_REG_SHIFT" value="0x8" grade="established"/>
+  <constant name="PORTB_WR_STROBE" value="0x4000" grade="established"/>
+  <constant name="REVISION_ABSENT_BIT" value="0x80" grade="established"/>
+</genxml>
