@@ -1,6 +1,6 @@
 {
  "generator": "defs-gen 4",
- "input_sha256": "7ab9b81a5b0afac86c879df6252a7f508047ac38aa1b2140f1e0500ed9046d1f",
+ "input_sha256": "e00496e3c118b6ac977b873365852d977ef1ba8d6cc602ed4f3367966c3f96a4",
  "schema": "defs-flat/1",
  "source": "devices/z85c30/registers.toml",
  "profile": "public",
@@ -216,6 +216,19 @@
    "hi": 0,
    "lo": 0,
    "grade": "established"
+  },
+  {
+   "unit": "z85c30",
+   "kind": "register",
+   "name": "rr5",
+   "offset": 5,
+   "access": "r",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "z85c30_rr",
+   "reset": "unknown",
+   "grade": "inferred"
   },
   {
    "unit": "z85c30",

@@ -1,7 +1,7 @@
 /* generated from devices/z85c30/registers.toml by defs-gen - do not edit,
  * change the source */
 /* defs-gen 4 */
-/* input sha256 7ab9b81a5b0afac86c879df6252a7f508047ac38aa1b2140f1e0500ed9046d1f */
+/* input sha256 e00496e3c118b6ac977b873365852d977ef1ba8d6cc602ed4f3367966c3f96a4 */
 /* Zilog Z85C30 serial communications controller (one dual-channel chip), as
  * wired on the Indigo */
 #ifndef Z85C30_GEN_H
@@ -105,6 +105,21 @@
 #define Z85C30_RR3_B_EXT_IP_SHIFT                    0 /* established */
 #define Z85C30_RR3_B_EXT_IP_MASK                     0x1u
 #define Z85C30_RR3_B_EXT_IP_INPLACE (Z85C30_RR3_B_EXT_IP_MASK << Z85C30_RR3_B_EXT_IP_SHIFT)
+
+/*
+ * With extended read enabled (write register 7 prime bit 6) this returns write
+ * register 5 as last written; with it off the data sheet makes it an image of
+ * read register 1. The data sheet says only that extended read lets the written
+ * value be read back, not which read register returns which, so the mapping is
+ * inferred from the PROM's read-modify-write of RTS, which makes sense only if
+ * the read returns write register 5. A qtest can discriminate: set write
+ * register 15 bit 0, write 7 prime 0x40, write 5 0x6a, then read pointer 5:
+ * 0x6a, not the read register 1 image. Without the feature the PROM's helper
+ * writes back a status byte as write register 5 and can switch the keyboard
+ * channel's transmitter off.
+ */
+/* rr5: r8, space z85c30_rr, reset unknown */
+#define Z85C30_RR5_OFFSET                            0x5u /* inferred */
 
 /*
  * Receive buffer: the same register as the data port on a read. The Indigo's
@@ -350,8 +365,13 @@
 #define Z85C30_WR7_OFFSET                            0x7u /* established */
 
 /*
- * Transmit buffer: the same register as the data port on a write. The Indigo's
- * drivers use the data port, never pointer 8.
+ * Transmit buffer: the same register as the data port on a write. IRIX and the
+ * PROM's port driver use the data port, but the PROM's early console (used
+ * before RAM is up) writes 8 to the control port and then the character as the
+ * next control-port write, so a write through pointer 8 must transmit exactly
+ * as a data-port write does. A qtest can discriminate: write 8 then a byte to
+ * the control port with the transmitter enabled; the byte leaves the channel
+ * and read register 0 bit 2 reads zero until it is sent.
  */
 /* wr8: w8, space z85c30_wr, reset unknown */
 #define Z85C30_WR8_OFFSET                            0x8u /* established */
