@@ -167,7 +167,8 @@ that model. This shows the reading is self-consistent, nothing about the hardwar
 - What the engine's status bits mean beyond the slot count, and whether a real engine finishes before the next stage runs.
 - Which of the four UART scratch-failure bits is which beyond the pattern that failed (they all give the same lamp pattern).
 - How the R5000, RM52xx and RM7000 branches (both cache initialisations, the diagnostic's prepare routine, the helper at `0xbfc050bc`)
-  behave on hardware; the model run is R10000 only.
+  behave on hardware. They were read, and run under an instruction-level emulator against the stock code; never run on a QEMU model
+  or hardware (the model run is R10000 only).
 - The 128 MiB, 32 MiB and empty classification on real memory (see [prom-memory.md](prom-memory.md), "Question 2").
 - The overlap test's intent: it refuses a chunk only when the previous chunk ended below a range and this chunk starts above it, which
   looks inverted.
