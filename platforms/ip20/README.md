@@ -9,6 +9,7 @@ Pages for this board:
 - [interrupts.md](interrupts.md): which device drives which INT2 bit.
 - [gio.md](gio.md): GIO32 slots, product-ID probing, graphics-board probes, arbitration.
 - [prom-software.md](prom-software.md): what PROM 4.0.5D (and the changes in 4.0.5G) does.
+- [serial.md](serial.md): the three Z85C30 chips, the console, keyboard and mouse.
 - Chips on the board: [MC](../../devices/mc/README.md), [INT2](../../devices/int2/README.md), [HPC1](../../devices/hpc1/README.md),
   [WD33C93](../../devices/wd33c93/README.md), [DP8573A clock](../../devices/dp8573a/README.md).
 
