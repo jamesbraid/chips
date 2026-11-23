@@ -1,0 +1,151 @@
+<?xml version="1.0" ?>
+<!-- generated from devices/crime/registers.toml by defs-gen - do not edit, change the source -->
+<!-- defs-gen 4 -->
+<!-- input sha256 4a2cbc038faee9260adce754fb92038c9ec94e1634ff37b201a5855738fc1593 -->
+<genxml unit="crime" prefix="CRIME" title="CRIME (O2 memory controller, CPU interface and interrupts)" from="CRIME 1.5 Specification, revision 0.3 (2 June 1997)">
+  <doc>Offsets are byte offsets from the CRIME register base, physical 0x14000000, and every register is 64 bits wide. The specification says the CPU interface and memory controller registers take doubleword accesses only. Grades: established means the CRIME 1.5 Specification states it, with the table cited on each item; inferred means a register or field that the census of the shipped binaries reaches and the specification does not list. The reset column is unknown for every register because the specification gives reset values per field, not per 64-bit register; those field resets are named in the register doc. Bits the specification does not name are not transcribed. The rendering engine (base 0x15000000) is not in this unit: the specification's rendering engine chapter is an empty stub in revision 0.3.</doc>
+  <space name="crime" unit="byte"/>
+  <struct name="CRM_ID" size="8" grade="established" from="CRIME 1.5 Specification, Table 5-8, p. 5-26" register="yes" offset="0x0" access="r" space="crime" reset="unknown">
+    <doc>ID-Revision. The specification's reset values are ID value 0xB and revision 1, per field. Table 5-8 gives no reset for bits 63:8.</doc>
+    <field name="id_value" start="4" size="4" type="uint" grade="established"/>
+    <field name="revision" start="0" size="4" type="uint" grade="established"/>
+  </struct>
+  <struct name="CRM_CONTROL" size="8" grade="established" from="CRIME 1.5 Specification, Table 5-9, pp. 5-26 to 5-27" register="yes" offset="0x8" access="rw" space="crime" reset="unknown">
+    <doc>CPU interface control. Bits 13, 12 and 10 are marked not used in CRIME 1.5. Juice mode resets to 001 and endianness is read-only with no reset. Bit 11 is set by software or the watchdog and cleared by hardware.</doc>
+    <field name="r5000_sysad_parity_gen" start="13" size="1" type="uint" grade="established"/>
+    <field name="crime_sysad_check" start="12" size="1" type="uint" grade="established"/>
+    <field name="cold_reset" start="11" size="1" type="uint" grade="established"/>
+    <field name="soft_reset" start="10" size="1" type="uint" grade="established"/>
+    <field name="watchdog_enable" start="9" size="1" type="uint" grade="established"/>
+    <field name="endianness" start="8" size="1" type="uint" grade="established"/>
+    <field name="juice_mode" start="5" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="CRM_INTSTAT" size="8" grade="established" from="CRIME 1.5 Specification, Table 5-10, p. 5-28" register="yes" offset="0x10" access="r" space="crime" reset="unknown">
+    <doc>Interrupt status. Every field resets to 0.</doc>
+    <field name="vice" start="31" size="1" type="uint" grade="established"/>
+    <field name="cpu_syscorerr" start="30" size="1" type="uint" grade="established"/>
+    <field name="software" start="28" size="2" type="uint" grade="established"/>
+    <field name="re_idle_level" start="27" size="1" type="uint" grade="established"/>
+    <field name="re_fifo_full_level" start="26" size="1" type="uint" grade="established"/>
+    <field name="re_fifo_empty_level" start="25" size="1" type="uint" grade="established"/>
+    <field name="re_idle_edge" start="24" size="1" type="uint" grade="established"/>
+    <field name="re_fifo_full_edge" start="23" size="1" type="uint" grade="established"/>
+    <field name="re_fifo_empty_edge" start="22" size="1" type="uint" grade="established"/>
+    <field name="memory_error" start="21" size="1" type="uint" grade="established"/>
+    <field name="cpu_interface_error" start="20" size="1" type="uint" grade="established"/>
+    <field name="gbe" start="16" size="4" type="uint" grade="established"/>
+    <field name="mace" start="0" size="16" type="uint" grade="established"/>
+  </struct>
+  <struct name="CRM_INTMASK" size="8" grade="established" from="CRIME 1.5 Specification, Table 5-11, p. 5-29" register="yes" offset="0x18" access="rw" space="crime" reset="unknown">
+    <doc>Interrupt enable, one bit per interrupt status bit: 1 enables it. Every bit resets to 0.</doc>
+    <field name="enable" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="CRM_SOFTINT" size="8" grade="established" from="CRIME 1.5 Specification, Table 5-12, p. 5-29" register="yes" offset="0x20" access="rw" space="crime" reset="unknown">
+    <doc>Software interrupt. The table also lists bits 31:30 with interrupt-style text and no function name; they are not transcribed.</doc>
+    <field name="software" start="28" size="2" type="uint" grade="established"/>
+    <field name="interrupts" start="0" size="25" type="uint" grade="established"/>
+  </struct>
+  <struct name="CRM_HARDINT" size="8" grade="established" from="CRIME 1.5 Specification, Table 5-13, pp. 5-29 to 5-30" register="yes" offset="0x28" access="rw" space="crime" reset="unknown">
+    <doc>Hardware interrupt. The table gives access per field: 31, 27 to 25, 21, 20 and 15:0 are read-only; 30, 29:28, 24 to 22 and 19:16 are read/write. Every field resets to 0. The access letter here is the register's combined access.</doc>
+    <field name="vice" start="31" size="1" type="uint" grade="established"/>
+    <field name="cpu_syscorerr_edge" start="30" size="1" type="uint" grade="established"/>
+    <field name="software" start="28" size="2" type="uint" grade="established"/>
+    <field name="re_idle_level" start="27" size="1" type="uint" grade="established"/>
+    <field name="re_fifo_full_level" start="26" size="1" type="uint" grade="established"/>
+    <field name="re_fifo_empty_level" start="25" size="1" type="uint" grade="established"/>
+    <field name="re_idle_edge" start="24" size="1" type="uint" grade="established"/>
+    <field name="re_fifo_full_edge" start="23" size="1" type="uint" grade="established"/>
+    <field name="re_fifo_empty_edge" start="22" size="1" type="uint" grade="established"/>
+    <field name="memory_error" start="21" size="1" type="uint" grade="established"/>
+    <field name="cpu_interface_error" start="20" size="1" type="uint" grade="established"/>
+    <field name="gbe_edge" start="16" size="4" type="uint" grade="established"/>
+    <field name="mace" start="0" size="16" type="uint" grade="established"/>
+  </struct>
+  <struct name="CRM_WATCHDOG" size="8" grade="established" from="CRIME 1.5 Specification, Table 5-14, p. 5-30" register="yes" offset="0x30" access="rw" space="crime" reset="unknown">
+    <doc>Watchdog timer. The specification gives a 0.5 second soft time-out and a hard reset at 1.0 second for CRIME 1.5, with the counter ticking every 64 cycles of the 66.7 MHz clock. The timing text is a draft note in the specification, so only the field layout is transcribed here.</doc>
+    <field name="soft_timeout" start="20" size="1" type="uint" grade="established"/>
+    <field name="value" start="0" size="20" type="uint" grade="established"/>
+  </struct>
+  <struct name="CRM_TIMER" size="8" grade="established" from="CRIME 1.5 Specification, Table 5-15, p. 5-31" register="yes" offset="0x38" access="rw" space="crime" reset="unknown">
+    <doc>Crime timer: a 32-bit value field that resets to 0.</doc>
+    <field name="value" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="CRM_CPU_ERROR_ADDR" size="8" grade="established" from="CRIME 1.5 Specification, Table 5-16, p. 5-32" register="yes" offset="0x40" access="r" space="crime" reset="unknown">
+    <doc>CPU error address. The field holds address bits 33:2 of a CPU programmed I/O error, which the specification says is set on a SysAD parity error or an invalid address. Resets to 0.</doc>
+    <field name="address" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="CRM_CPU_ERROR_STAT_1_1" size="8" grade="established" from="CRIME 1.5 Specification, Table 5-17, p. 5-32; the 1.1 location per the note on Table 5-7" register="yes" offset="0x48" access="rw" space="crime" reset="unknown">
+    <doc>CPU/VICE error status at the CRIME 1.1 location. The specification gives the CRIME 1.5 address as 0x4048 and says the CRIME 1.1 address is 0x48. Which chip revision the O2 carries is not settled by this unit.</doc>
+    <field name="pio_address_39_34" start="3" size="6" type="uint" grade="established"/>
+    <field name="cpu_illegal_address" start="2" size="1" type="uint" grade="established"/>
+    <field name="vice_write_parity" start="1" size="1" type="uint" grade="established"/>
+    <field name="cpu_write_parity" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="CPU_ERROR_ENABLE" size="8" grade="inferred" from="census: stored by the shipped kernel and PROM; the specification has no register here" register="yes" offset="0x50" access="w" space="crime" reset="unknown">
+    <doc>Not in the CRIME 1.5 map. The shipped code writes it and no read is seen, so the access letter is write only. The name is a working label from the README and is unchecked; the field layout is unknown.</doc>
+  </struct>
+  <struct name="VICE_ERROR_ADDR" size="8" grade="inferred" from="census: read by the shipped exception handlers and monitor; the specification has no register here" register="yes" offset="0x58" access="r" space="crime" reset="unknown">
+    <doc>Not in the CRIME 1.5 map. The shipped code reads it on a CPU bus error and nothing tests its bits. The name is a working label from the README and is unchecked; the field layout is unknown.</doc>
+  </struct>
+  <struct name="MC_CONTROL" size="8" grade="established" from="CRIME 1.5 Specification, Table 6-13, p. 6-30" register="yes" offset="0x200" access="rw" space="crime" reset="unknown">
+    <doc>Memory controller status and control. Both bits reset to 0.</doc>
+    <field name="ecc_replacement_select" start="1" size="1" type="uint" grade="established"/>
+    <field name="ecc_enable" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="MC_BANK_CONTROL" size="8" grade="established" from="CRIME 1.5 Specification, Table 6-14, p. 6-32" register="yes" offset="0x208" access="rw" count="8" stride="8" space="crime" reset="unknown">
+    <doc>Bank 0 to bank 7 control, eight registers at a stride of 8 bytes. Bits 4:0 reset to the bank number, so bank n resets to n. A 16 Mbit SDRAM compares address bits 29:25 against bits 4:0, and a 64 Mbit SDRAM compares bits 29:27 against bits 4:2.</doc>
+    <field name="sdram_size" start="8" size="1" type="uint" grade="established"/>
+    <field name="bank_select" start="0" size="5" type="uint" grade="established"/>
+  </struct>
+  <struct name="MC_REFRESH" size="8" grade="established" from="CRIME 1.5 Specification, Table 6-15, p. 6-32" register="yes" offset="0x248" access="rw" space="crime" reset="unknown">
+    <doc>Refresh counter. The specification gives the reset as "count value" and no number, so the reset is unknown.</doc>
+    <field name="refresh_count" start="0" size="11" type="uint" grade="established"/>
+  </struct>
+  <struct name="MC_MEM_ERROR_STAT" size="8" grade="established" from="CRIME 1.5 Specification, Table 6-16, pp. 6-32 to 6-33" register="yes" offset="0x250" access="rw" space="crime" reset="unknown">
+    <doc>Memory error status. Set by hardware and cleared by software, and a memory error sets the memory error interrupt bit. All bits are active high and reset to 0. Bit 19 is reserved.</doc>
+    <field name="rmw_invalid_address" start="27" size="1" type="uint" grade="established"/>
+    <field name="write_invalid_address" start="26" size="1" type="uint" grade="established"/>
+    <field name="read_invalid_address" start="25" size="1" type="uint" grade="established"/>
+    <field name="rmw_ecc_read_error" start="24" size="1" type="uint" grade="established"/>
+    <field name="ecc_read_error" start="23" size="1" type="uint" grade="established"/>
+    <field name="multiple_hard_errors" start="22" size="1" type="uint" grade="established"/>
+    <field name="hard_error" start="21" size="1" type="uint" grade="established"/>
+    <field name="soft_error" start="20" size="1" type="uint" grade="established"/>
+    <field name="cpu_access" start="18" size="1" type="uint" grade="established"/>
+    <field name="vice_access" start="17" size="1" type="uint" grade="established"/>
+    <field name="gbe_access" start="16" size="1" type="uint" grade="established"/>
+    <field name="re_access" start="15" size="1" type="uint" grade="established"/>
+    <field name="re_source_id" start="8" size="7" type="uint" grade="established"/>
+    <field name="mace_access" start="7" size="1" type="uint" grade="established"/>
+    <field name="mace_source_id" start="0" size="7" type="uint" grade="established"/>
+  </struct>
+  <struct name="MC_MEM_ERROR_ADDR" size="8" grade="established" from="CRIME 1.5 Specification, Table 6-17, p. 6-34" register="yes" offset="0x258" access="r" space="crime" reset="unknown">
+    <doc>Memory error address. Resets to 0.</doc>
+    <field name="address" start="0" size="30" type="uint" grade="established"/>
+  </struct>
+  <struct name="MC_ECC_SYNDROME" size="8" grade="established" from="CRIME 1.5 Specification, Table 6-18, p. 6-34" register="yes" offset="0x260" access="r" space="crime" reset="unknown">
+    <doc>ECC syndrome bits for the 256-bit memory word, one byte per 64-bit slice. Resets to 0.</doc>
+    <field name="syndrome_255_192" start="24" size="8" type="uint" grade="established"/>
+    <field name="syndrome_191_128" start="16" size="8" type="uint" grade="established"/>
+    <field name="syndrome_127_64" start="8" size="8" type="uint" grade="established"/>
+    <field name="syndrome_63_0" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="MC_ECC_CHECK" size="8" grade="established" from="CRIME 1.5 Specification, Table 6-19, p. 6-34" register="yes" offset="0x268" access="r" space="crime" reset="unknown">
+    <doc>ECC check bits generated by the hardware for the 256-bit memory word, one byte per 64-bit slice. Resets to 0.</doc>
+    <field name="check_255_192" start="24" size="8" type="uint" grade="established"/>
+    <field name="check_191_128" start="16" size="8" type="uint" grade="established"/>
+    <field name="check_127_64" start="8" size="8" type="uint" grade="established"/>
+    <field name="check_63_0" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="MC_ECC_REPLACE" size="8" grade="established" from="CRIME 1.5 Specification, Table 6-20, p. 6-35" register="yes" offset="0x270" access="rw" space="crime" reset="unknown">
+    <doc>ECC replacement check bits, used in place of the generated check bits when ecc_replacement_select is set. The one byte is replicated four times to make the 32 check bits. Resets to 0.</doc>
+    <field name="replacement_check" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="CRM_CPU_ERROR_STAT" size="8" grade="established" from="CRIME 1.5 Specification, Table 5-17, p. 5-32, and the note on Table 5-7" register="yes" offset="0x4048" access="rw" space="crime" reset="unknown">
+    <doc>CPU/VICE error status at the CRIME 1.5 location, moved to its own 16K page so that user programs can map it without the rest of the CPU interface. Set by hardware and cleared by software. The write-parity flags are no longer supported because SysADC is not used in CRIME 1.5. The address field is marked as new in 1.5 if it can be implemented, and its reset is XX.</doc>
+    <field name="pio_address_39_34" start="3" size="6" type="uint" grade="established"/>
+    <field name="cpu_illegal_address" start="2" size="1" type="uint" grade="established"/>
+    <field name="vice_write_parity" start="1" size="1" type="uint" grade="established"/>
+    <field name="cpu_write_parity" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+</genxml>
