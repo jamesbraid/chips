@@ -1,6 +1,6 @@
 <!-- generated from devices/wd33c93/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 9910f5661f6314c737e8fc59355fe020e6e1845f293604aa3a75852ecd0c3cb5 -->
+<!-- input sha256 12ce77d712f503564b659b535574a9f3b1707a717efc6583059b5ab978161713 -->
 
 # WD33C93/WD33C93A SCSI bus interface controller as wired on the Indigo (R3000 and R4000 boards)
 
@@ -42,7 +42,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `own_id`
 
-Own ID and CDB size. The bus ID in bits 2:0 and the configuration bits are sampled by the Reset command, so they take effect only after a reset. Both the PROM and IRIX write it before every Reset. In advanced mode, bits 3:0 hold the CDB length for a command group the chip does not know (the driver writes it from startwd93 only on parts that answered the reset with advanced features). Bit 5 is EIH on rev E/F A parts and RAF on the B. A qtest can discriminate: write 0 to 7 and read each back; the presence test needs all eight bits to read back.
+Own ID and CDB size. The bus ID in bits 2:0 and the configuration bits are sampled by the Reset command, so they take effect only after a reset. Both the PROM and IRIX write it before every Reset. In advanced mode, bits 3:0 hold the CDB length for a command group the chip does not know (the driver writes it from startwd93 only on parts that answered the reset with advanced features). Bit 5 is EIH on rev E/F A parts and RAF on the B. The Reset command samples it but leaves it as written (data sheet 6.3.2 clears registers 01h to 16h); only a hardware reset clears it. A qtest can discriminate: write 0 to 7 and read each back (the presence test writes only 0 to 7, so bits 2:0 are all it needs); own ID 0xa8 still reads 0xa8 after a Reset command.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -174,10 +174,10 @@ Address port. A byte written here selects the internal register the next data-po
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `CMD_ABORT` | 0x1 | inferred |  | Abort. Used by the IRIX driver on timeouts (passed through the driver's last-command-ignored retry routine); the call site's constant is the delay-slot argument, so the read is inferred. |
-| `CMD_ASSERT_ATN` | 0x2 | inferred |  | Assert ATN, initiator. Passed to the retry routine in the extended-message handler. |
+| `CMD_ABORT` | 0x1 | established |  | Abort. The IRIX driver passes it through its last-command-ignored retry routine, which writes it to the command register: ack_msgin and do_trinfo in the driver object (the argument is the call's delay-slot value; sites in the README). Not a timeout path. |
+| `CMD_ASSERT_ATN` | 0x2 | established |  | Assert ATN, initiator. Passed to the retry routine by handle_extmsgin (site in the README). |
 | `CMD_DISCONNECT` | 0x4 | established |  | Disconnect. Written by the interrupt handler after an unexpected bus-free status, and passed to the retry routine by the abort and inquiry paths. |
-| `CMD_NEGATE_ACK` | 0x3 | inferred |  | Negate ACK, initiator. The driver passes it after message-in handling. |
+| `CMD_NEGATE_ACK` | 0x3 | established |  | Negate ACK, initiator. Passed to the retry routine by wd93abort, ack_msgin, do_trinfo and do_inquiry (sites in the README). |
 | `CMD_RESELECT` | 0x5 | inferred |  | Reselect, target role. Not used by an initiator-only driver. |
 | `CMD_RESET` | 0x0 | established |  | Reset command. Levels I. The IRIX driver and the PROM write it to the command register to start the chip with the own-ID register's configuration. |
 | `CMD_SBT` | 0x80 | established |  | Single-byte-transfer qualifier ORed into the command code (data sheet 6.2.20); the driver uses 0xa0. |

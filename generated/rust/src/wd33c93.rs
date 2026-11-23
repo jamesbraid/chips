@@ -1,6 +1,6 @@
 // @generated from devices/wd33c93/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 9910f5661f6314c737e8fc59355fe020e6e1845f293604aa3a75852ecd0c3cb5
+// input sha256 12ce77d712f503564b659b535574a9f3b1707a717efc6583059b5ab978161713
 // WD33C93/WD33C93A SCSI bus interface controller as wired on the Indigo (R3000 and R4000 boards)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -435,10 +435,10 @@ pub mod address {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x122;
 }
-pub const CMD_ABORT: u32 = 0x1; // inferred
-pub const CMD_ASSERT_ATN: u32 = 0x2; // inferred
+pub const CMD_ABORT: u32 = 0x1; // established
+pub const CMD_ASSERT_ATN: u32 = 0x2; // established
 pub const CMD_DISCONNECT: u32 = 0x4; // established
-pub const CMD_NEGATE_ACK: u32 = 0x3; // inferred
+pub const CMD_NEGATE_ACK: u32 = 0x3; // established
 pub const CMD_RESELECT: u32 = 0x5; // inferred
 pub const CMD_RESET: u32 = 0x0; // established
 pub const CMD_SBT: u32 = 0x80; // established

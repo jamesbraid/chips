@@ -1,7 +1,7 @@
 /* generated from devices/wd33c93/registers.toml by defs-gen - do not edit,
  * change the source */
 /* defs-gen 4 */
-/* input sha256 9910f5661f6314c737e8fc59355fe020e6e1845f293604aa3a75852ecd0c3cb5 */
+/* input sha256 12ce77d712f503564b659b535574a9f3b1707a717efc6583059b5ab978161713 */
 /* WD33C93/WD33C93A SCSI bus interface controller as wired on the Indigo (R3000
  * and R4000 boards) */
 #ifndef WD33C93_GEN_H
@@ -16,9 +16,12 @@
  * the PROM and IRIX write it before every Reset. In advanced mode, bits 3:0
  * hold the CDB length for a command group the chip does not know (the driver
  * writes it from startwd93 only on parts that answered the reset with advanced
- * features). Bit 5 is EIH on rev E/F A parts and RAF on the B. A qtest can
- * discriminate: write 0 to 7 and read each back; the presence test needs all
- * eight bits to read back.
+ * features). Bit 5 is EIH on rev E/F A parts and RAF on the B. The Reset
+ * command samples it but leaves it as written (data sheet 6.3.2 clears
+ * registers 01h to 16h); only a hardware reset clears it. A qtest can
+ * discriminate: write 0 to 7 and read each back (the presence test writes only
+ * 0 to 7, so bits 2:0 are all it needs); own ID 0xa8 still reads 0xa8 after a
+ * Reset command.
  */
 /* own_id: rw8, space wd33c93_index, reset 0x0 */
 #define WD33C93_OWN_ID_OFFSET                        0x0u /* established */
@@ -309,10 +312,10 @@
 /* address: w8, space wd33c93_port_w, reset unknown */
 #define WD33C93_ADDRESS_OFFSET                       0x122u /* established */
 
-#define WD33C93_CMD_ABORT                            0x1u /* inferred */
-#define WD33C93_CMD_ASSERT_ATN                       0x2u /* inferred */
+#define WD33C93_CMD_ABORT                            0x1u /* established */
+#define WD33C93_CMD_ASSERT_ATN                       0x2u /* established */
 #define WD33C93_CMD_DISCONNECT                       0x4u /* established */
-#define WD33C93_CMD_NEGATE_ACK                       0x3u /* inferred */
+#define WD33C93_CMD_NEGATE_ACK                       0x3u /* established */
 #define WD33C93_CMD_RESELECT                         0x5u /* inferred */
 #define WD33C93_CMD_RESET                            0x0u /* established */
 #define WD33C93_CMD_SBT                              0x80u /* established */

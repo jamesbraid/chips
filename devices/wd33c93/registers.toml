@@ -21,9 +21,9 @@ doc = "Byte offsets from the HPC1 window base for the same two ports as seen by 
 
 [constants]
 CMD_RESET = { value = 0x00, grade = "established", doc = "Reset command. Levels I. The IRIX driver and the PROM write it to the command register to start the chip with the own-ID register's configuration." }
-CMD_ABORT = { value = 0x01, grade = "inferred", doc = "Abort. Used by the IRIX driver on timeouts (passed through the driver's last-command-ignored retry routine); the call site's constant is the delay-slot argument, so the read is inferred." }
-CMD_ASSERT_ATN = { value = 0x02, grade = "inferred", doc = "Assert ATN, initiator. Passed to the retry routine in the extended-message handler." }
-CMD_NEGATE_ACK = { value = 0x03, grade = "inferred", doc = "Negate ACK, initiator. The driver passes it after message-in handling." }
+CMD_ABORT = { value = 0x01, grade = "established", doc = "Abort. The IRIX driver passes it through its last-command-ignored retry routine, which writes it to the command register: ack_msgin and do_trinfo in the driver object (the argument is the call's delay-slot value; sites in the README). Not a timeout path." }
+CMD_ASSERT_ATN = { value = 0x02, grade = "established", doc = "Assert ATN, initiator. Passed to the retry routine by handle_extmsgin (site in the README)." }
+CMD_NEGATE_ACK = { value = 0x03, grade = "established", doc = "Negate ACK, initiator. Passed to the retry routine by wd93abort, ack_msgin, do_trinfo and do_inquiry (sites in the README)." }
 CMD_DISCONNECT = { value = 0x04, grade = "established", doc = "Disconnect. Written by the interrupt handler after an unexpected bus-free status, and passed to the retry routine by the abort and inquiry paths." }
 CMD_SELECT_ATN = { value = 0x06, grade = "established", doc = "Select-with-ATN. The PROM and IRIX use it for the device probe: the chip must answer status 0x11 (selected) and then 0x8e (message-out requested)." }
 CMD_SELECT_ATN_XFER = { value = 0x08, grade = "established", doc = "Select-with-ATN-and-Transfer, the combination command the IRIX driver and the PROM use for every normal SCSI command." }
@@ -128,7 +128,7 @@ reset_grade = "established"
 reset_from = "data sheet 6.3.1 (hardware reset clears the Own ID register) and E062-B item 23 (on the A part a hard reset clears only this register)"
 grade = "established"
 from = "data sheet 6.2.3; IRIX wd93.o wd93reset (0x2a74), wd93_earlyinit (0x10e8); PROM 4.0.5D 0xbfc147e4 (reset) and 0xbfc13084 (presence test)"
-doc = "Own ID and CDB size. The bus ID in bits 2:0 and the configuration bits are sampled by the Reset command, so they take effect only after a reset. Both the PROM and IRIX write it before every Reset. In advanced mode, bits 3:0 hold the CDB length for a command group the chip does not know (the driver writes it from startwd93 only on parts that answered the reset with advanced features). Bit 5 is EIH on rev E/F A parts and RAF on the B. A qtest can discriminate: write 0 to 7 and read each back; the presence test needs all eight bits to read back."
+doc = "Own ID and CDB size. The bus ID in bits 2:0 and the configuration bits are sampled by the Reset command, so they take effect only after a reset. Both the PROM and IRIX write it before every Reset. In advanced mode, bits 3:0 hold the CDB length for a command group the chip does not know (the driver writes it from startwd93 only on parts that answered the reset with advanced features). Bit 5 is EIH on rev E/F A parts and RAF on the B. The Reset command samples it but leaves it as written (data sheet 6.3.2 clears registers 01h to 16h); only a hardware reset clears it. A qtest can discriminate: write 0 to 7 and read each back (the presence test writes only 0 to 7, so bits 2:0 are all it needs); own ID 0xa8 still reads 0xa8 after a Reset command."
 
 [registers.own_id.fields]
 id  = { bits = [2, 0], grade = "established" }
