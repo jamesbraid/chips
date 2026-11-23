@@ -30,6 +30,12 @@ card, so it names no slot order; the kernel's own numbering is slot 0, slot 1, g
 | option slot 0 (`GIO_SLOT_0`, 0) | `0x1f400000`–`0x1f5fffff` | 2 MiB | **established**: GIO spec 2.11.1 (p. 2-13), MC spec p. 22, `system.gen` (`GIO_SLOT0` = `0x1f400000` as a kseg1 address), NetBSD. |
 | option slot 1 (`GIO_SLOT_1`, 1) | `0x1f600000`–`0x1f7fffff` per the GIO spec; the MC decodes `0x1f600000`–`0x1f9fffff` (4 MiB) | 2 MiB defined, 4 MiB decoded | **established** for both statements and they differ: the GIO spec says `0x1f800000`–`0x1f9fffff` is "reserved for future definition", the MC spec (p. 22) and the header's 6 MiB option-slot span (`LIO_GIO_SIZE`) cover it. What a read of `0x1f800000`–`0x1f9fffff` returns: **unknown**. |
 
+What each window answers on this board, as a model should implement it: option slot 0 answers `0x1f400000`–`0x1f5fffff` (2 MiB,
+the same range in the GIO spec and the MC spec). Option slot 1 answers `0x1f600000`–`0x1f7fffff` (2 MiB, GIO spec 2.11.1). The MC routes
+`0x1f800000`–`0x1f9fffff` to the GIO bus as well (MC spec p. 22 lists slot 1 as 4 MiB), but the GIO spec reserves it and no card or
+software defines anything there, so the upper half is an address no card answers (the same case as an empty slot). Neither PROM, nor
+IRIX, nor NetBSD touches it. **inferred** for what a read there does; the two specifications' text is **established**.
+
 `kmem_ioaddr` in `IP20.c` lets IRIX map `0x1f000000` for 4 + 6 MiB (the whole graphics-plus-option span), established.
 The slot windows are 32-bit-wide on this board: `exp0_size_64`, `exp1_size_64` and `grx_size_64` in `gio64_arb` stay 0 (MC spec 5.9,
 p. 30–31: "For Indigo this should be 0"; NetBSD refuses pipelining on this board). The IP12 board has two configuration registers per
@@ -44,6 +50,10 @@ Established by the GIO spec 2.10 (pp. 2-12 to 2-13), the `system.gen` comment an
   endianness). No other address probing exists on GIO (the spec contrasts it with VME).
 - Layout of the word: bits 6:0 product ID, bit 7 "all 32 bits valid", bits 15:8 product revision, bit 16 interface size (0 = 32-bit,
   1 = 64-bit; always 0 for GIO32 and GIO32-bis), bit 17 ROM present, bits 31:18 manufacturer's code.
+- The GIO spec (Figure 2-14) calls bits 7:0 the Product ID Code and gives bit 7 the "all bits of the word valid" meaning, so the code proper
+  is bits 6:0. NetBSD's comment in `gioreg.h` and its `GIO_PRODUCT_32BIT_ID` and `GIO_PRODUCT_PRODUCTID` macros agree. NetBSD's
+  `GIO_PRODUCT_IS_64BIT` (`0x8000`, bit 15) and `GIO_PRODUCT_HAS_ROM` (`0x10000`, bit 16) are one bit low against the spec and its own comment
+  (bits 16 and 17); take the spec. Checked against the spec and the held NetBSD tree (`gioreg.h`, commit `0747dc05`) on 2026-11-23.
 - If bit 7 of the ID is 0 the card is an 8-bit-ID card: only bits 7:0 are driven, bits 31:8 are "neither correct nor repeatable", and
   software must treat revision as 0, interface 32-bit and no ROM (GIO spec 2.10.2). A model should return a stable value for the
   unused bits; the spec forbids software from relying on them.
@@ -60,13 +70,17 @@ Who probes, on this board:
   `system.gen` is the FDDI card (`if_xpi`): it reads the 4-byte word at `GIO_SLOT1` then `GIO_SLOT0` and accepts it when the low byte is
   `0x01` (`ex_pr((r,GIO_SLOT1,4,1,0xff))`, lines 635 to 638). The graphics slot is not probed by this mechanism on the IP20 build (the
   graphics slot address is defined for the Indigo2 builds only). Established.
-- **PROM**: no GIO slot ID read exists in the PROM source tree for this board and none was found in the 4.0.5D image; the PROM probes
-  only graphics (below). **inferred** (absence; the listing was searched for the slot base constants and found none).
+- **PROM**: the PROM probes only graphics (below) and never reads a slot ID. **inferred** (absence). Both images (4.0.5D and 4.0.5G, every
+  word) were scanned for the constants `0x1f400000`, `0x1f600000`, `0xbf400000`, `0xbf600000` and for `lui` of `0xbf40`–`0xbf9f`: none occurs
+  as an address. The only physical-window addresses present are the graphics tables (`0xbf000000`, `0xbf3f0000`, `0xbf3f8000`;
+  4.0.5D `0xbfc4ce78` and `0xbfc4d1f0`, 4.0.5G `0xbfc508cc` and `0xbfc50c70`). A base held in a register or built by another route
+  would not show; the callers of the probe routines (below) take every address from those tables.
 - **NetBSD**: tries each of `0x1f400000`, `0x1f600000` with `badaddr`, then reads the word. Software expectation.
 
 ## What an empty slot does
 
-**Established contract, inferred for the exact status bit.**
+**Established**, with two parts resting on the public IRIX source alone (marked below); the status bit for a GIO time-out is **established**
+by the MC spec (5.17, p. 36: `TIME`, bit 10, "timeouts are enabled with the ABORT_EN bit").
 
 - A read of an address nothing answers is a GIO time-out: the spec says the transaction times out 25 µs after the byte-count cycle and
   the arbiter then raises a bus error (GIO spec 2.7, p. 2-11, which adds "software can use this time-out mechanism to determine
@@ -77,8 +91,10 @@ Who probes, on this board:
   `dobuserr_common`).
 - The MC interrupts on every such error (INT2 / Cause bit 14 per [the routing table](interrupts.md)); if the failing access was a CPU
   **read** it also asserts the R4000 bus-error pin, so the CPU takes a data bus error exception and the interrupt handler saves and
-  clears the MC registers first. A **write** to an empty slot produces the interrupt only (kernel comment above `dobuserre`,
-  established). IRIX therefore probes with a fault catcher (`badaddr`, which returns nonzero when the read faulted).
+  clears the MC registers first. A **write** to an empty slot produces the interrupt only. Both sentences are the kernel comment above
+  `dobuserre` in `IP20.c` (public IRIX source only: a QEMU manual page must not cite it). The MC spec says the same for the MC's unused
+  and reserved regions (p. 22) and the GIO spec says only that the arbiter "generates a bus error interrupt" (2.7). So a pin on a read of
+  an empty *option slot* is **inferred**, and see the headless graphics case below, which points the other way for the graphics window. IRIX therefore probes with a fault catcher (`badaddr`, which returns nonzero when the read faulted).
 - A reserved or unmapped address inside the MC's own physical map behaves the same way (bus error on read, interrupt on write; MC spec
   p. 22). Which `gio_err_stat` bit a reserved-region access sets, as opposed to a real time-out: **unknown** (a Usenet report of the
   PROM failing the memory test at `0x18000000` shows `GioErrorAddr: 18000000`, which says the address register latches there; the
@@ -101,11 +117,32 @@ that even vaguely resembles a product ID"), and the PROM and kernel use a board-
 
 Notes:
 
-- The PROM's two probe routines issue plain loads (no `badaddr` call in the 4.0.5D routines at `0xbfc0e6f0` and `0xbfc0f9a8`, although
-  the public source calls `badaddr` before the GR2 read). The PROM's fault handler honours a "no fault" pointer
-  (`stand/arcs/lib/libsk/ml/faultasm.s`), so whether the caller brackets these reads, or whether a missing board is meant to fault and
-  be tolerated, was not traced. **unknown**; it decides whether a model that returns a bus error for a headless Indigo is safe. Route:
-  trace the callers in the 4.0.5D listing: the GR2 probe is called at `0xbfc0f6dc` and `0xbfc0f814`, the LG1 probe at `0xbfc1034c` and `0xbfc1045c`.
+- The PROM's probe routines issue plain loads (no `badaddr` call in 4.0.5D `0xbfc0e6f0` and `0xbfc0f9a8`, 4.0.5G `0xbfc112e0` and
+  `0xbfc12858`, although the public source calls `badaddr` before the GR2 read). Traced on 2026-11-23, what happens with **no graphics
+  board** (4.0.5D addresses; 4.0.5G has the same shape):
+  1. POST (`0xbfc02fa0`) calls the graphics check `0xbfc03620` at `0xbfc03020`, before the memory diagnostic. It pulses `cpuctrl0` bit 10
+     (`0xbfc03674`), then `0xbfc036cc` runs the GR2 loop `0xbfc0f6a8` (probe `0xbfc0e6f0`, table `0xbfc4ce78`) and, only if that finds
+     nothing, the LG1 loop `0xbfc10320` (probe `0xbfc0f9a8`, table `0xbfc4d1f0`). Result 0 means the diagnostic passed, 1 no board found,
+     2 a board found but its diagnostic failed. The "Graphics diagnostic *FAILED*" text (`0xbfc43dc4`) is printed for 2 only. The
+     result 1 is a designed outcome: it sets the LED amber and is then cleared from the failure mask (`0xbfc03248`–`0xbfc03270`), as the
+     public `FAIL_NOGRAPHICS` flag does for the other Indigo-family PROMs. **established** (read in full).
+  2. Nothing in that chain sets a no-fault jump (`0xbfc036cc`, `0xbfc0f6a8`, `0xbfc10320` contain no `setjmp`-style call) and the
+     exception vectors are already hooked and BEV cleared by then: the binary sets status to 0 at `0xbfc015e0` and calls POST at `0xbfc01604` (public `IP20prom/IP20.c`, `sysinit`, does the same in that order). A data bus
+     error there would reach the generic fault handler, which prints "Exception" and "Unexpected exception" (strings at `0xbfc530bc` and
+     `0xbfc53068`) and stops. Interrupts are masked with status 0, so an MC bus-error *interrupt* alone is not taken. **established**
+     for the software path.
+  3. An LG1 Indigo, the common fit, runs the GR2 probe first: it reads `0x1f06a07c` (graphics window base plus `0x6a07c`), far from the
+     LG1's registers at `0x1f3f0000`, and the PROM carries on to the LG1 probe. So a plain read of a graphics-window address the board
+     does not answer completes without a fatal data bus error on real boards, unless the LG1 decodes that offset itself (its decode is
+     not documented in anything held). **inferred**.
+  What a headless Indigo model should do (the Indigo model's next decision): answer every read in `0x1f000000`–`0x1f3fffff` that no
+  graphics device claims with data and **no** bus error, value 0 (it satisfies neither `0xdeadbeef` at `+0x6a07c` nor `0x033c0000` at
+  `+0x14`), and accept writes there. The PROM then reports no graphics and goes on to the serial console path. Whether the real MC also
+  latches `gio_err_stat.time` and raises its interrupt for these reads is **unknown**; if the model latches it, the PROM is unaffected (status
+  masked, and `enter_imode` in the public source clears `gio_err_stat`), but IRIX's bus-error interrupt handler panics on `TIME`, so a model
+  that raises it must clear it by the time the kernel unmasks interrupts. Keep the data bus error for empty *option* slots: the kernel's
+  `badaddr` probes and NetBSD's `badaddr` calls rely on it (software expectation, not hardware evidence). The remaining open point is
+  whether the graphics window and the option slots really differ; a read-only check on a board is the only discriminator.
 - The LG1 probe is a write-readback of a register, not a read of a constant: the model needs the REX register file for it. The value read
   back differs from the value written (`0x12345678` in, `0x033c0000` out), so a flat register does not pass; the transform belongs
   to the REX register page, not here.
@@ -157,6 +194,8 @@ A model needs no per-slot interrupt source for the first boards it supports: one
   pending; write: interrupt only.
 - With a modelled 8-bit-ID card at slot 0: a word read returns the ID in bits 7:0 with bit 7 clear; the high bits are not
   tested. With a 32-bit-ID card: bit 7 set, fields as above, bit 16 clear.
+- Headless: reads of the graphics window with no device return 0 with no exception; both probes report absent (the PROM then reports no
+  graphics). Option-slot reads with no card take a data bus error (inferred).
 - Graphics presence: LG1 passes the write-readback probe at `0x1f3f0000`; GR2 returns `0xdeadbeef` at `0x1f000000 + 0x6a07c`; an
   absent graphics board must not satisfy either.
 - INT2 bits for the three lines raise from the device; one device per line is enough.
@@ -164,5 +203,16 @@ A model needs no per-slot interrupt source for the first boards it supports: one
 
 ## Open
 
-Filed in [questions/ip20-gio.md](../../questions/ip20-gio.md): the PROM's handling of a missing-board fault, the status bit for
-reserved-region accesses, behaviour of `0x1f800000`–`0x1f9fffff`, and the GIO clock.
+Filed in [questions/ip20-gio.md](../../questions/ip20-gio.md): whether the real MC faults on a graphics-window read with no board (the PROM
+code path is traced above), the status bit for reserved-region accesses, behaviour of `0x1f800000`–`0x1f9fffff`, and the GIO clock.
+
+## Review (2026-11-23)
+
+Independent review of commit 5fe25777 (this page and `questions/ip20-gio.md`), done against the 4.0.5D and 4.0.5G images (disassembled
+with capstone and cross-read with `objdump` tables; Ghidra was not run), the GIO spec v1.1 and MC spec held in the document cache,
+NetBSD `gioreg.h`/`gio.c`, and the public IRIX source. Outcome: the slot windows, ID word layout, probe sequences and addresses, the
+`cpuctrl1` value `0x1016` (at `0xbfc004a4` in both PROMs) and the error-register bits confirmed; additions in this commit: the exact
+per-slot window statement, the NetBSD macro discrepancy, the both-PROM absence scan, the 4.0.5G probe addresses, the traced
+no-graphics path with a headless answer, and labels on the two facts that rest on public IRIX source alone (the bus-error pin on a read
+and interrupt-only on a write, the `sysinit` exception hooking). Not re-checked: IP12 statements, the GR2/LG1 initialisation beyond the
+probes, interrupt bit numbers (reviewed in the routing table page).
