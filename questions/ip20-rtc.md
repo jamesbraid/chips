@@ -12,5 +12,6 @@ Status: **unknown** for everything below.
 - **Reads of the four unused slots (`0x3f` to `0x4b`), the two-bit register 13 and the upper 24 bits of a word read.** Route: none in software;
   hardware residue (a read of unwritten registers on a board, which needs agreement first).
 - **Power-up contents of interrupt control 0 and the periodic flag test bit.** The data sheet says random. Route: a capture from a flat-battery board.
-- **Whether PROM 4.0.5G changes the clock-read routine.** 4.0.5D repeats the motion test and its two messages on every call when the clock does not move; the public source of the later library routine gives up after six. The image 070-8116-005 was not available. Route: that image.
-- **IP12 kernel and PROM.** The 4.0.1C PROM shows the same register sequence at `0xbfc0b80c`; its routine was not read in full, and the IP12 kernel was not read.
+- **IP12 kernel and PROM.** The 4.0.1C PROM shows the same register sequence at `0xbfc0b80c`; its routine was not read in full, and the IP12 kernel was not read. The image holds no "Initializing tod clock." or "Can't set tod clock." string, so whether it has a motion test is open.
+
+Settled by the 2026-11-23 review: PROM 4.0.5G (070-8116-005) has the same clock routines as 4.0.5D, with no six-failure give-up; see [the clock page](../devices/dp8573a/README.md#ip12-and-405g).

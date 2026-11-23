@@ -1,6 +1,6 @@
 <!-- generated from devices/dp8573a/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 3d5cf3c64ca396076a616c64c2650a09e803487e15909b32eb1f6fd64cc9c1d7 -->
+<!-- input sha256 f9399026afa043bd7b28a2faa0120b58de7ad08fbb88b0bf6a56d8615e3a9882 -->
 
 # National DP8573A real-time clock and battery-backed RAM (Indigo, R3000 and R4000 boards)
 
@@ -55,7 +55,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `status`
 
-Always present, whichever block is selected. Bit 0 is the interrupt status, high while the chip's interrupt output is asserted (read only). Bit 1 is the power-fail status, which follows the PFAIL input and cannot be written. Bit 2 is the periodic interrupt flag and bit 3 the alarm interrupt flag; both are cleared by writing a one to them and are set whether or not the interrupt is enabled. Bits 4, 5 and 7 are general RAM bits on the 8573A. Bit 6 selects register block 1. IRIX and the PROM write zero to select block 0 before every access sequence and set bit 6 with a read-modify-write (the PROM and kernel read routines leave it set when they finish). A qtest can discriminate: bit 6 flips which of two registers answers at the slot of register 3, bits 2 and 3 clear only on a one written, bits 0 and 1 ignore writes.
+Always present, whichever block is selected. Bit 0 is the interrupt status, high while the chip's interrupt output is asserted (read only). Bit 1 is the power-fail status, which follows the PFAIL input and cannot be written. Bit 2 is the periodic interrupt flag and bit 3 the alarm interrupt flag; both are cleared by writing a one to them and are set whether or not the interrupt is enabled. Bits 4, 5 and 7 are general RAM bits on the 8573A. Bit 6 selects register block 1. IRIX and the PROM write zero to select block 0 before every access sequence. Their read routines set bit 6 with a read-modify-write and leave it set when they finish; their write routines set it with a plain store of 0x40. A qtest can discriminate: bit 6 flips which of two registers answers at the slot of register 3, bits 2 and 3 clear only on a one written, bits 0 and 1 ignore writes.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -194,7 +194,7 @@ Block 1. Bits 1:0 are the leap-year counter: years since the last leap year, 0 m
 | 7:5 | `ram` | established |  |  | General RAM bits on the 8573A. |
 | 4 | `int_standby` | established |  |  | Interrupt operation in standby. |
 | 3 | `run` | established |  |  | Clock start (set) or stop (clear). |
-| 2 | `hour12` | established |  |  | Set for 12-hour mode with an AM/PM bit; clear for 24-hour mode. |
+| 2 | `hour12` | established |  |  | Set for 12-hour mode with an AM/PM bit; clear for 24-hour mode (data sheet, DP8573A real time mode register; the NetBSD header comment names the bit the other way round, but its driver code agrees with the data sheet). No shipped Indigo software sets it. |
 | 1:0 | `leap` | established |  |  | Years since the last leap year. |
 
 ### Register `output_mode`
