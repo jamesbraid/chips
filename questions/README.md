@@ -487,3 +487,7 @@ Checked the "Madison L3 cache-as-RAM: what PAL 520's commands do in silicon" ent
 ## Indigo HPC1 (added with devices/hpc1)
 
 - **HPC1 peripheral controller.** *[route: software now]* Unknown: which HPC revision each Indigo carries, the descriptor completion flags, memory reach above 128 MiB, the Ethernet registers nothing writes, the DSP interface fields, every reset value and the EEPROM word-0 interplay with the byte-order flip. See [questions/hpc1.md](hpc1.md).
+
+## Indigo serial controllers, keyboard and mouse (added with devices/z85c30)
+
+- **Indigo serial controllers, keyboard and mouse.** *[route: software now for the keyboard and mouse command set; the part's user manual for the extended-read behaviour; the Indigo schematic for the clock pin and modem lines]* Unknown: the clock pin, the third controller, keyboard commands beyond lamps, bell and reset, the mouse line format, the mouse channel's modem interrupts, the extended-read mapping, every reset value. See [questions/ip20-serial.md](ip20-serial.md).
