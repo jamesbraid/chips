@@ -1,6 +1,6 @@
 <!-- generated from devices/hal1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 42aad1ba82c8b45a5c9a7a742e4058e8bc4089cb7727c6ed8b6d9fe5c51de82b -->
+<!-- input sha256 b396313e787aa345daede108dd656f8d17c2c6d1f003aec5b858c2de640ffe08 -->
 
 # HAL1 audio gate array behind the Indigo's DSP56001 (R3000 and R4000 boards)
 
@@ -27,7 +27,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `revision` | 0x5 | r | 8 |  | hal1 | unknown | inferred |  |
 | `sim` | 0x6 | w | 8 |  | hal1 | unknown | inferred |  |
 | `int_enable` | 0x7 | w | 8 |  | hal1 | unknown | inferred |  |
-| `int_status` | 0x8 | rw | 8 |  | hal1 | unknown | established |  |
+| `int_status` | 0x8 | rw | 8 |  | hal1 | unknown | inferred |  |
 | `adc_ctl` | 0x9 | w | 8 |  | hal1 | unknown | inferred |  |
 | `tx_ctl` | 0xa | w | 8 |  | hal1 | unknown | inferred |  |
 | `nonaudio_data` | 0xb | w | 8 |  | hal1 | unknown | inferred |  |
@@ -35,7 +35,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `adc_left`
 
-Left analogue input: input select in bits 1:0 and a gain field above it. The diagnostics build the byte as the host's gain value shifted left two bits OR the select, one word for microphone and one for line. Which gain steps mean which dB is unknown. A model can ignore the register unless it produces sound; a qtest of the DSP-visible side can write and read nothing back (there is no read path).
+Left analogue input: input select in bits 1:0 and a gain field above it. The diagnostics build the byte as the host's gain value shifted left two bits OR the select, one word for microphone and one for line. The diagnostic also stores 0xfe to this register and then 0xfc and 0xfe to register 1 under the comment 'calibrate the ADC' before anything else (audiotst.asm only; the PROM program never writes registers 0 or 1). Which gain steps mean which dB is unknown. A model can ignore the register unless it produces sound; a qtest of the DSP-visible side can write and read nothing back (there is no read path).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -44,7 +44,7 @@ Left analogue input: input select in bits 1:0 and a gain field above it. The dia
 
 ### Register `adc_right`
 
-Right analogue input gain; the diagnostics write the host gain shifted left two, with no select bits. The input select is held by register 0.
+Right analogue input gain; the diagnostics write the host gain shifted left two, with no select bits (0xfc then 0xfe in the calibrate sequence, see adc_left). The input select is held by register 0.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -52,7 +52,7 @@ Right analogue input gain; the diagnostics write the host gain shifted left two,
 
 ### Register `aes_ctl`
 
-Digital audio (AES/EBU or S/PDIF class) receiver control. Values stored: 0x00 and 0x01 (called 'reset' by the two programs, which disagree on which one is reset), 0x07 ('unreset, do not start'), 0x17, 0x1f and 0x5f ('unreset and start'). The values 0x00 to 0x07 therefore select bits 2:0, bit 4 is a 'go' bit and bit 3 and bit 6 appear in the 0x1f and 0x5f test variants. What the individual bits do is unknown; a model needs only to accept the writes.
+Digital audio (AES/EBU or S/PDIF class) receiver control. Values stored: 0x00 and 0x01 (called 'reset' by the two programs, which disagree on which one is reset), 0x07 ('unreset, do not start'), 0x17, 0x1f and 0x5f ('unreset and start'). Bit 4 is set in every 'unreset and start' value and clear in the 'do not start' ones; the low three bits take the values 0, 1 and 7; bits 3 and 6 appear only in the 0x1f and 0x5f test variants. What the individual bits do is unknown. The PROM program stores 0x01 (binary, both builds); the other values are audiotst.asm only. A model needs only to accept the writes.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -64,7 +64,7 @@ Read-only. After a receive non-audio interrupt the DSP reads this register thirt
 
 ### Register `revision`
 
-Read-only revision key. Both programs read it with the read strobe low and register field 5. The PROM's host loader comments call it register 7 of the Actel part; the address field in the instruction is 5, so the index here follows the instruction and the disagreement is recorded as an open question. Bit 7 clear means the gate array is present; the byte's low 8 bits are the revision number the PROM returns and hinv prints as 'Iris Audio Processor: revision N'. The numeric revision of any shipped board is unknown (no hinv capture of an Indigo was found); a PROM-pass model returns a small value below 0x80.
+Read-only revision key. Both programs read it with the read strobe low and register field 5. The PROM's host loader comments call it register 7 of the Actel part; the address field in the instruction is 5, so the index here follows the instruction and the disagreement is recorded as an open question. Bit 7 clear means the gate array is present; the byte's low 8 bits are the revision number the PROM returns and hinv prints as 'Iris Audio Processor: revision N'. The numeric revision of any shipped board is unknown (no hinv capture of an Indigo was found); a PROM-pass model returns a small value below 0x80. A 1994 Usenet post (message-id 310u3v$493@fido.asd.sgi.com) quotes hinv on a 4D/35 as 'Iris Audio Processor: revision 3' and says revision 2 would be a problem for the digital input: the same audio board family but not an R4000-board capture, so 3 is the best-supported value without being a reading from this board. Basis for the index: the PROM binary (both builds) stores the read word with register field 5 and the read strobe low before the read.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -77,11 +77,11 @@ Written once with 0x00 early in the PROM's boot-tune program, first of its regis
 
 ### Register `int_enable`
 
-Interrupt enable, one bit per interrupt source with the sense inverted: 0x0e enables the receive block interrupt (status bit 0), 0x0d the receive non-audio interrupt (bit 1), 0x0b the transmit block interrupt (bit 2), 0x07 the transmit non-audio interrupt (bit 3), and 0x0f is stored both to enable the soft interrupt and to disable all of the others. The active-low sense for bits 3:0 is inferred from those five values; the soft-interrupt bit (bit 4) is inferred to be active low as well, which fits the 0x0f enable store but leaves the end-of-test 'disable all' store at 0x0f unexplained. The interrupt output reaches the DSP's IRQB pin.
+Interrupt enable, one bit per interrupt source with the sense inverted: 0x0e enables the receive block interrupt (status bit 0), 0x0d the receive non-audio interrupt (bit 1), 0x0b the transmit block interrupt (bit 2), 0x07 the transmit non-audio interrupt (bit 3), and 0x0f is stored both to enable the soft interrupt and to disable all of the others. The active-low sense for bits 3:0 is inferred from those five values; bit 4 is clear in every value stored, including 0x0f, which the diagnostic uses both to 'enable soft interrupts' and to 'disable all interrupts', so the soft interrupt is either never maskable by this register or enabled by the same bits-3:0-high value; bit 4 itself has no demonstrated role. Basis: audiotst.asm only; the PROM program never writes this register. The interrupt output reaches the DSP's IRQB pin.
 
 ### Register `int_status`
 
-Read: interrupt status, bits 4:0 as the INT_STATUS constants (the handler reads with register field 8, then stores 0x1f to clear). Write 0x1f: clear all status bits. Write 0x00: force the soft interrupt (status bit 4). The two writes are the only values stored. A qtest can discriminate: a read after the clear store shows 0 in bits 4:0; a force store then raises bit 4 and IRQB.
+Interrupt status, bits 4:0 as the INT_STATUS constants. The handler reads with register field 8, then stores 0x1f ('clear interrupts'); a store of 0x00 is commented 'cause soft interrupts'. Polarity is inferred active low: each of the five tests masks the read value with the source's bit and takes the passing branch when the result is zero (AND, then jump-if-equal; the DSP56001 manual sets Z when the 24-bit result is zero), and the error text for a nonzero result is 'interrupt bit missing'. That reads 0 for a pending source, in line with the active-low enable register, and fits 0x1f as 'nothing pending' and 0x00 as 'force'. Whether a 0x00 store forces all five bits or only the soft one is unknown. A qtest cannot decide the polarity from the host side; once a DSP model exists, read after a clear and after a force store and compare with the five tests.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -89,7 +89,7 @@ Read: interrupt status, bits 4:0 as the INT_STATUS constants (the handler reads 
 | 3 | `tx_nonaudio` | established |  |  | Transmit non-audio interrupt. |
 | 2 | `tx_block` | established |  |  | Transmit block interrupt. |
 | 1 | `rx_nonaudio` | established |  |  | Receive non-audio interrupt. |
-| 0 | `rx_block` | established |  |  | Receive block interrupt. |
+| 0 | `rx_block` | established |  |  | Receive block interrupt (audiotst.asm only). |
 
 ### Register `adc_ctl`
 
@@ -97,17 +97,19 @@ Analogue-to-digital converter control. Both programs store 0x00 to disable the c
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 3:1 | `rate` | inferred |  |  | Receive sample-rate selector; width not shown. |
+| 6:1 | `rate` | inferred |  |  | Receive sample-rate selector, the host test's code shifted left one; same layout as the transmit side (tx_ctl: bit 1 multiply by 2/3, bits 3:2 clock source, bits 6:4 divide). Layout from comments in the public host-side audio test source and audiotst.asm; no shipped binary writes a nonzero rate here. |
 | 0 | `enable` | established |  |  | 1 enables the A/D converter. |
 
 ### Register `tx_ctl`
 
-Transmit control: the digital-to-analogue and digital-output side. The PROM stores 0x8d ('no diagnostic mode, use the AES clock, go'). The diagnostics store 0x80 ('no diagnostic mode, use the 48 kHz clock, do not start') in the dispatch prologue and 0x81 or'd with a transmit sample-rate selector shifted left one to start a test. Bit 7 is therefore the no-diagnostic bit (set in every value seen), bit 0 'go', and the field in between selects the clock; 6 is the AES clock in the PROM's value 0x8d, and the host's own transmit rate selector fills the same field in the diagnostics.
+Transmit control: the digital-to-analogue and digital-output side. The PROM stores 0x8d (binary, both builds; its comment: no diagnostic mode, use the AES clock, go). The diagnostics store 0x80 (no diagnostic mode, 48 kHz clock, do not start) in the dispatch prologue and 0x81 or'd with the host's transmit sample-rate code shifted left one to start a test. The code layout is described in a comment in the public host-side audio test source: bit 0 multiply by 2/3, bits 2:1 clock source (00 is 48 kHz, 01 44.1 kHz, 10 video, 11 AES receiver), bits 5:3 divide; shifted left one that gives the fields below. The PROM's 0x8d is then source 3 (AES receiver), no multiply, no divide, go. Source-only for the layout; the PROM binary shows only the value.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 7 | `no_diag` | inferred |  |  | Set in every value stored; the programs name it the no-diagnostic-mode bit. |
-| 3:1 | `clock` | inferred |  |  | Sample clock: 6 selects the AES clock (PROM 0x8d), 0 selects the 48 kHz clock (diagnostics 0x80). Other codes are the host's transmit rate selectors; their meaning is unknown. |
+| 6:4 | `divide` | inferred |  |  | Scale the rate down (0 none, 1 by 2, 2 by 3, per the host-side test source comment). |
+| 3:2 | `clock_source` | inferred |  |  | 0 48 kHz, 1 44.1 kHz, 2 video, 3 AES receiver (host-side test source comment); 3 in the PROM's 0x8d, 0 in the diagnostic's 0x80. |
+| 1 | `ratio` | inferred |  |  | Multiply the selected rate by 2/3 (host-side test source comment); never set in the PROM value. |
 | 0 | `go` | established |  |  | 1 starts the transmitter. |
 
 ### Register `nonaudio_data`
@@ -127,16 +129,16 @@ Transmit non-audio data type and reset. The PROM stores 0x00 as part of initiali
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `INT_CLEAR_ALL` | 0x1f | established |  | Value stored to register 8 to clear all five interrupt status bits. |
-| `INT_STATUS_RX_BLOCK` | 0x1 | established |  | Interrupt status bit set by the receive block interrupt in the DSP diagnostics. |
-| `INT_STATUS_RX_NONAUDIO` | 0x2 | established |  | Receive non-audio data interrupt. |
-| `INT_STATUS_SOFT` | 0x10 | established |  | Software-forced interrupt. |
-| `INT_STATUS_TX_BLOCK` | 0x4 | established |  | Transmit block interrupt. |
-| `INT_STATUS_TX_NONAUDIO` | 0x8 | established |  | Transmit non-audio data interrupt. |
+| `INT_CLEAR_ALL` | 0x1f | established |  | Value the diagnostic stores to register 8 to clear pending interrupts (audiotst.asm only). |
+| `INT_STATUS_RX_BLOCK` | 0x1 | established |  | Mask for the receive block interrupt bit of the status read. Basis: audiotst.asm only, no shipped binary. Polarity: the diagnostic accepts the interrupt when this bit reads 0 (see int_status), so the bit is a position, not a level. |
+| `INT_STATUS_RX_NONAUDIO` | 0x2 | established |  | Mask for the receive non-audio interrupt bit (audiotst.asm only). |
+| `INT_STATUS_SOFT` | 0x10 | established |  | Mask for the software-forced interrupt bit (audiotst.asm only). |
+| `INT_STATUS_TX_BLOCK` | 0x4 | established |  | Mask for the transmit block interrupt bit (audiotst.asm only). |
+| `INT_STATUS_TX_NONAUDIO` | 0x8 | established |  | Mask for the transmit non-audio interrupt bit (audiotst.asm only). |
 | `PORTB_DDR_READ` | 0x7f00 | established |  | Port B data-direction value while reading: pins 14:8 outputs, 7:0 inputs. |
 | `PORTB_DDR_WRITE` | 0x7fff | established |  | Port B data-direction value for write cycles: all 15 pins outputs. |
 | `PORTB_IDLE` | 0x6000 | established |  | Both strobes high. |
-| `PORTB_RD_STROBE` | 0x2000 | established |  | Port B bit 13. A read stores the word with it set, then clear, reads the low byte of port B, and stores it set again. |
+| `PORTB_RD_STROBE` | 0x2000 | established |  | Port B bit 13. A read stores the word with it clear, reads the low byte of port B, and stores it set again; the PROM table shows the first and last stores, the diagnostic the same. Basis: PROM binary (both builds) and audiotst.asm. |
 | `PORTB_REG_SHIFT` | 0x8 | established |  | Register index sits in port B bits 11:8. |
-| `PORTB_WR_STROBE` | 0x4000 | established |  | Port B bit 14. Software writes the word with it set, then clear, then set again; the register takes the byte on the rising edge or while low (the order three stores of the same word with the strobe bit toggled is what both programs issue). |
-| `REVISION_ABSENT_BIT` | 0x80 | established |  | Bit 7 of the revision read. Shipped boards read it clear; it is set when the gate array is not present (the pins float high), so the PROM treats it as the presence test. |
+| `PORTB_WR_STROBE` | 0x4000 | established |  | Port B bit 14. Software stores the word with it set, then clear, then set again (three stores). Which level or edge latches the byte is unknown. Basis: PROM binary (both builds) and audiotst.asm. |
+| `REVISION_ABSENT_BIT` | 0x80 | established |  | Bit 7 of the revision read. The PROM binary (both builds) treats a set bit as no audio. That the pins float high when the part is absent, and that every shipped part reads it clear, is stated only by a comment in the public PROM audio probe source, so that reason is source-only. |
