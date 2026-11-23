@@ -105,8 +105,12 @@ All established from the data sheet unless marked.
   use are latched; the PROM does, the kernel does not.
 - **Compare RAM.** A compare byte only participates when its enable bit in interrupt control 1 is set; with the bit clear the comparison counts as equal and
   the byte is plain RAM. All six enables clear (what IRIX and the PROM write) means no alarm ever fires and all six bytes are RAM.
-- **Periodic flags** (periodic flag bits 0 to 5) set at each rollover whether or not enabled, clear on a read of the register. The periodic interrupt flag (main status bit 2)
-  and alarm flag (bit 3) clear by writing one; both set whether or not the matching interrupt enable is on.
+- **Periodic flags** (periodic flag bits 0 to 5) set at each rollover whether or not the matching interrupt is enabled, and clear on any read or any write of the register
+  (handbook page 2-77; the register description on page 2-82 calls bits 0 to 5 read-only, so a write only clears them). **Established.** The periodic interrupt flag
+  (main status bit 2) sets only for a periodic event whose enable bit in interrupt control 0 is set: disabling the periodic interrupts masks it, though not the
+  periodic flag register's bits (page 2-77). Once set it stays set, even if the enables are cleared afterwards, until a one is written to it. The alarm flag
+  (bit 3) sets when the enabled compares all match, whether or not the alarm interrupt enable is on (page 2-77, and page 2-82 for the unmasked status bits), and also clears
+  by writing one. A model that sets bit 2 on every rollover shows a periodic interrupt that never happens on a chip whose enables are clear.
 - **Interrupt output.** Raised by an enabled periodic event, an enabled alarm match or the power-fail input, open-drain; main status bit 0 mirrors it. Whether it goes anywhere on the Indigo is unknown (below).
 
 ## What the IRIX kernel does (established, `kernel.o`; header and source agree)
@@ -224,7 +228,7 @@ The register contract tests worth writing (each is one line of the table above):
 3. Main status bits 2 and 3 clear only on a one written; bits 0 and 1 are not writable.
 4. With mode bit 3 set the hundredths byte changes within 20 ms and carries into seconds at 100; with it clear nothing moves and the counters are writable.
 5. Time save: write 0x80 then 0; five bytes equal the counters at that instant and stay put while the counters advance.
-6. A periodic flag read clears bits 0 to 5.
+6. A periodic flag read or write clears bits 0 to 5. With interrupt control 0 clear, a rollover sets the periodic flag bit but never main status bit 2; with the matching enable set it sets both.
 7. The oscillator-fail flag is set at power-up and clear after mode bit 3 is set with the oscillator running.
 8. Compare RAM with all six enables clear never raises main status bit 3.
 9. The PROM's sequence end to end: epoch write, mode readback `0x18`, motion test passes.

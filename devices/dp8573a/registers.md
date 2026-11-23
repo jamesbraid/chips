@@ -1,6 +1,6 @@
 <!-- generated from devices/dp8573a/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 f9399026afa043bd7b28a2faa0120b58de7ad08fbb88b0bf6a56d8615e3a9882 -->
+<!-- input sha256 b06bdfa5b33973a06ff0a49b670a1f2d472217a16d296d256d50d13cee43f1d0 -->
 
 # National DP8573A real-time clock and battery-backed RAM (Indigo, R3000 and R4000 boards)
 
@@ -55,7 +55,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `status`
 
-Always present, whichever block is selected. Bit 0 is the interrupt status, high while the chip's interrupt output is asserted (read only). Bit 1 is the power-fail status, which follows the PFAIL input and cannot be written. Bit 2 is the periodic interrupt flag and bit 3 the alarm interrupt flag; both are cleared by writing a one to them and are set whether or not the interrupt is enabled. Bits 4, 5 and 7 are general RAM bits on the 8573A. Bit 6 selects register block 1. IRIX and the PROM write zero to select block 0 before every access sequence. Their read routines set bit 6 with a read-modify-write and leave it set when they finish; their write routines set it with a plain store of 0x40. A qtest can discriminate: bit 6 flips which of two registers answers at the slot of register 3, bits 2 and 3 clear only on a one written, bits 0 and 1 ignore writes.
+Always present, whichever block is selected. Bit 0 is the interrupt status, high while the chip's interrupt output is asserted (read only). Bit 1 is the power-fail status, which follows the PFAIL input and cannot be written. Bit 2 is the periodic interrupt flag and bit 3 the alarm interrupt flag; both are cleared by writing a one to them. Bit 2 is set only by a periodic event whose enable bit in interrupt control 0 is set; bit 3 is set by an alarm match whether or not the alarm interrupt enable is on (handbook pages 2-77 and 2-82). Bits 4, 5 and 7 are general RAM bits on the 8573A. Bit 6 selects register block 1. IRIX and the PROM write zero to select block 0 before every access sequence. Their read routines set bit 6 with a read-modify-write and leave it set when they finish; their write routines set it with a plain store of 0x40. A qtest can discriminate: bit 6 flips which of two registers answers at the slot of register 3, bits 2 and 3 clear only on a one written, bits 0 and 1 ignore writes.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -64,7 +64,7 @@ Always present, whichever block is selected. Bit 0 is the interrupt status, high
 | 5 | `ram5` | established |  |  | General RAM bit on the 8573A. |
 | 4 | `ram4` | established |  |  | General RAM bit on the 8573A. |
 | 3 | `alarm` | established |  |  | Alarm (time compare) interrupt flag; write one to clear. |
-| 2 | `periodic` | established |  |  | Periodic interrupt flag; write one to clear. |
+| 2 | `periodic` | established |  |  | Periodic interrupt flag; set only by an enabled periodic event; write one to clear. |
 | 1 | `power_fail` | established |  |  | Power-fail status from the PFAIL pin. Read only. |
 | 0 | `interrupt_status` | established |  |  | Interrupt output pending. |
 
@@ -162,7 +162,7 @@ A general RAM byte that doubles as the chip's test-mode register while the test-
 
 ### Register `periodic_flag`
 
-Block 0. Bits 0 to 5 are the six periodic event flags: minutes, tens of seconds, seconds, 100 ms, 10 ms and 1 ms rollovers. They are set whether or not the matching interrupt is enabled and are cleared by reading the register. Bit 6 reads as the oscillator-fail flag (set on initial power-up and after an oscillator failure, cleared by starting the clock with the oscillator running) and, when written, selects battery-backed operation (zero) or single-supply operation (one). Bit 7 is the test-mode enable; software must keep it clear. IRIX and the PROM write zero here once while setting the clock, which asks for battery-backed operation and clears test mode. A qtest can discriminate: bits 0 to 5 are clear after a read, bit 6 is high before the first start of the clock after power-up and low after.
+Block 0. Bits 0 to 5 are the six periodic event flags: minutes, tens of seconds, seconds, 100 ms, 10 ms and 1 ms rollovers. They are set whether or not the matching interrupt is enabled and are cleared by any read or write of the register (handbook page 2-77; bits 0 to 5 hold no written value). Bit 6 reads as the oscillator-fail flag (set on initial power-up and after an oscillator failure, cleared by starting the clock with the oscillator running) and, when written, selects battery-backed operation (zero) or single-supply operation (one). Bit 7 is the test-mode enable; software must keep it clear. IRIX and the PROM write zero here once while setting the clock, which asks for battery-backed operation and clears test mode. A qtest can discriminate: bits 0 to 5 are clear after a read or a write, bit 6 is high before the first start of the clock after power-up and low after.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
