@@ -1,0 +1,19 @@
+# R3000 Indigo (IP12): the binaries and headers read
+
+What the [IP12 platform page](../platforms/ip12/README.md) and [PIC1 page](../devices/pic1/README.md) were read from. None is committed; each is identified by sha256.
+
+| Item | Identity | sha256 |
+|---|---|---|
+| IRIX 5.3 install disc image (SGI disk label, EFS partition), the `dist/eoe1.sw` and `dist/eoe1.idb` pair, subsystem `eoe1.sw.unix` | disc, `eoe1.sw`, `eoe1.idb` | `a194caea63d280109c37d50be929c34a0f80a23c3e951c3cfa2af1315a0d8cad`, `070ab3b3447879f5c7e44fbe27430d9d2bc6db7d2983b096e2010e1ea7b45780`, `b2db306f94fb366a70fa6e07e55baa02e3924a312ddfaf05daf749271e5d344c` |
+| `usr/include/sys/IP12.h` | shipped header, cpu board defines for the R3000 Indigo | `beb33e5251627f22f3ae33e54439cc8308ab1b74ed4e25c112e57f3c09523078` |
+| `usr/include/sys/IP12addrs.h` | shipped header, physical memory layout | `7bcc8d6f7f3ab46649629ba4a1bdcc1c6af26dcfb052d1a8861677ff7558023f` |
+| `usr/cpu/sysgen/IP12boot/kernel.o` | linked kernel object, ECOFF, symbols present | `ca2ef95bbbdb07d1b93ee9170ffab38943192e6dccb506f750cf91d6ed0d19b9` |
+| `usr/cpu/sysgen/IP12boot/io.a`, `gr1.a`, `gr2.a`, `lg1.a`, `hdsp.o`, `hpcplp.o`, `if_ec2.o`, `wd93.o` | driver archives and objects | `a99b37cc...32ce`, `43d7b34e...94d2`, `bbe461d4...8e68`, `49cdfc81...94d2`, `5c8067e4...fdd4`, `316c4e13...f83c`, `4c03fe4e...7b8a`, `2aac2320...12be` |
+| `stand/ide` for the Indigo, `hw_field.ide` (package list: `ide.CPUBOARD=IP12+GFXBOARD=LIGHT+GFXBOARD=EXPRESS`) | stripped ECOFF diagnostics, 636048 bytes | `5979f1532c4e0de0208115ff47197f9023901c8a663e713ed4a3c2859323ff4c` |
+| `stand/ide` for the Personal IRIS, `mg_field.ide` (`GFXBOARD=ECLIPSE+SERVER`) | stripped ECOFF diagnostics, 485744 bytes | `f75b7ca587a7c628d370b8e885f6b3f9f8dbece0c6705a15649828158bd36843` |
+
+PROM images are in [prom-images.md](prom-images.md). A byte-swapped `.u56` dump is converted by swapping each pair of bytes (`b[0::2], b[1::2] = b[1::2], b[0::2]`); the swapped `070-8088-xxx.u56` equals the `.bin` of the same part byte for byte.
+
+How the IRIX 5.3 files were taken from the disc. The `eoe1.sw` archive is a 13-byte header (`im001V530P00` and a zero byte) followed by one record per file with data, in the order of the `eoe1.idb` entries: a 16-bit big-endian path length, the
+path, then `cmpsize` bytes (the file's own size when the `.idb` gives `cmpsize(0)`), compress-format when `cmpsize` differs from `size`. Directories and symbolic links have no record. The ECOFF objects were read with a symbol-table
+reader written for the purpose (external and local symbols from the symbolic header, relocations from the section headers); the disassembly used a standard MIPS decoder, not Ghidra, so the readings are cross-checked by hand only.
