@@ -142,11 +142,13 @@ and misspelled (`SYBSYS`), so it can never match as shipped. Established for the
 320's on-board part is an Intel 82557 (revisions 1 and 2) on the Lithium bridge A, as Linux's header says, and that the 540's is an 82559 at
 revision 8 (the setup file's naming, not a measured identity; the row is disabled, so the 540's Ethernet is not covered by this package as
 shipped). The service is "SGI Ethernet Driver for Intel 8255x"; its tunables (receive frame descriptors default 48, transmit control blocks 32, coalesce buffers
-8) are Intel's.
+8) are Intel's. The interrupt test and interrupt routine, and what they need of the chip's system control block, are read in
+[ethernet-and-usb-input.md](ethernet-and-usb-input.md#1-the-8255x-system-control-block-byte-3-and-interrupt-delivery).
 
 ## USB: `sgiusb00.sys`
 
-A USB host-controller driver that turns a boot-protocol keyboard and mouse into the i8042 events NT's keyboard and mouse stack
+A USB host-controller driver that turns a HID keyboard and mouse (it selects the report protocol, not the boot protocol, and scans the report
+descriptor for the keyboard, mouse and wheel usages; the full reading is in [ethernet-and-usb-input.md](ethernet-and-usb-input.md#2-sgiusb00sys-and-the-pointer)) into the i8042 events NT's keyboard and mouse stack
 expect (its strings include a usage-to-i8042 scan-code translation, a watchdog for missed interrupts, and "USB PS2 Mouse" in
 setup). Established:
 
