@@ -1,0 +1,912 @@
+{
+ "generator": "defs-gen 4",
+ "input_sha256": "5c44152e8dab5d828492050199b838ad5634720fd3bcb79f9381170bfaf9f292",
+ "schema": "defs-flat/1",
+ "source": "devices/pic1/registers.toml",
+ "profile": "public",
+ "rows": [
+  {
+   "unit": "pic1",
+   "kind": "register",
+   "name": "cpuctrl",
+   "offset": 0,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "cpuctrl.gfx_reset_n",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "cpuctrl.wdog",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "cpuctrl.wpr",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "cpuctrl.vmearb",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "cpuctrl.slave",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "cpuctrl.mpr",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "cpuctrl.sysreset",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "cpuctrl.gr2_mode",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "cpuctrl.fast_refresh_old",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "cpuctrl.fast_refresh",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "cpuctrl.gdma_sync",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "cpuctrl.gdma_intr",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "cpuctrl.ibrefill",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "cpuctrl.dbrefill",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "cpuctrl.bigendian",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "cpuctrl.refresh",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "register",
+   "name": "mode",
+   "offset": 4,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "mode.busdrive",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "mode.storepartial",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "mode.nocache",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "mode.istream",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "mode.ibsiz",
+   "hi": 3,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "mode.dbsiz",
+   "hi": 1,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "register",
+   "name": "sysid",
+   "offset": 8,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "sysid.rev",
+   "hi": 8,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "sysid.vme_rmw",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "sysid.gdma_done",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "sysid.gdma_err",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "sysid.fp_pin",
+   "hi": 0,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "pic1",
+   "kind": "register",
+   "name": "memcfg0",
+   "offset": 65536,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "memcfg0.bank0_size",
+   "hi": 27,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "memcfg0.bank0_addr",
+   "hi": 21,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "memcfg0.bank1_size",
+   "hi": 11,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "memcfg0.bank1_addr",
+   "hi": 5,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "register",
+   "name": "memcfg1",
+   "offset": 65540,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "memcfg1.bank2_size",
+   "hi": 27,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "memcfg1.bank2_addr",
+   "hi": 21,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "memcfg1.bank3_size",
+   "hi": 11,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "memcfg1.bank3_addr",
+   "hi": 5,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "register",
+   "name": "refresh_timer",
+   "offset": 65792,
+   "access": "w",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "pic1",
+   "kind": "register",
+   "name": "parity_error",
+   "offset": 66048,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "parity_error.byte0",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "parity_error.byte1",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "parity_error.byte2",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "parity_error.byte3",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "parity_error.vme",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "parity_error.cpu",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "parity_error.dma",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "parity_error.gdma",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "register",
+   "name": "parity_addr_cpu",
+   "offset": 66052,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "pic1",
+   "kind": "register",
+   "name": "parity_addr_dma",
+   "offset": 66056,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "pic1",
+   "kind": "register",
+   "name": "parity_clear",
+   "offset": 66064,
+   "access": "w",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "register",
+   "name": "gio_slot0",
+   "offset": 131072,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "gio_slot0.long_burst",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "gio_slot0.slave_only",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "register",
+   "name": "gio_slot1",
+   "offset": 131076,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "gio_slot1.long_burst",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "field",
+   "name": "gio_slot1.slave_only",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "register",
+   "name": "gio_burst",
+   "offset": 131080,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "register",
+   "name": "gio_delay",
+   "offset": 131084,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "register",
+   "name": "tw_trig",
+   "offset": 458752,
+   "access": "w",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "pic1",
+   "kind": "register",
+   "name": "tw_status",
+   "offset": 524288,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "pic1",
+   "kind": "register",
+   "name": "tw_start",
+   "offset": 524292,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "pic1",
+   "kind": "register",
+   "name": "tw_mask",
+   "offset": 524296,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "pic1",
+   "kind": "register",
+   "name": "tw_subs",
+   "offset": 524300,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "pic1",
+   "kind": "register",
+   "name": "vme_rmw",
+   "offset": 589824,
+   "access": "r",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "register",
+   "name": "dabr",
+   "offset": 655360,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "register",
+   "name": "gdma_bufadr",
+   "offset": 655364,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "pic1",
+   "kind": "register",
+   "name": "gdma_buflen",
+   "offset": 655368,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "pic1",
+   "kind": "register",
+   "name": "gdma_dest",
+   "offset": 655372,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "pic1",
+   "kind": "register",
+   "name": "gdma_stride",
+   "offset": 655376,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "pic1",
+   "kind": "register",
+   "name": "gdma_nextdesc",
+   "offset": 655380,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "pic1",
+   "kind": "register",
+   "name": "gdma_start",
+   "offset": 655616,
+   "access": "w",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "constant",
+   "name": "ADDR_MASK",
+   "value": 536870911,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "constant",
+   "name": "BANK_UNIT",
+   "value": 4194304,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "constant",
+   "name": "BASE",
+   "value": 530579456,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "constant",
+   "name": "DESC_SIZE",
+   "value": 20,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "constant",
+   "name": "GDMA_ACCUM",
+   "value": 4096,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "constant",
+   "name": "GDMA_COUNT_MASK",
+   "value": 4095,
+   "count": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "pic1",
+   "kind": "constant",
+   "name": "GDMA_FULLPG",
+   "value": 1073741824,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "constant",
+   "name": "GDMA_GTOH",
+   "value": 8192,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "constant",
+   "name": "GDMA_LAST",
+   "value": 32768,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "constant",
+   "name": "GDMA_LINC",
+   "value": 16384,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "constant",
+   "name": "GDMA_MODE_MASK",
+   "value": 12288,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "constant",
+   "name": "GDMA_SINC",
+   "value": 2147483648,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "constant",
+   "name": "GIO_BURST_DEFAULT",
+   "value": 1,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "constant",
+   "name": "GIO_CONFIG_LONG",
+   "value": 2,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "constant",
+   "name": "GIO_CONFIG_SLAVE",
+   "value": 1,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "constant",
+   "name": "GIO_DELAY_DEFAULT",
+   "value": 242,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "constant",
+   "name": "GIO_PERIOD_STEP_NS",
+   "value": 150,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "constant",
+   "name": "MEMCFG_INIT0",
+   "value": 251662096,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "constant",
+   "name": "MEMCFG_INIT1",
+   "value": 253759280,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "constant",
+   "name": "MEMCFG_NONE",
+   "value": 63,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "constant",
+   "name": "TW_ARM",
+   "value": 2147483648,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "pic1",
+   "kind": "constant",
+   "name": "TW_STVALID",
+   "value": 536870912,
+   "count": 1,
+   "grade": "established"
+  }
+ ]
+}
