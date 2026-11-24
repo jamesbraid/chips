@@ -5,13 +5,13 @@ sources stop? The settled parts are on [the audio platform page](../platforms/ip
 
 Status: **unknown** for everything below.
 
-- **The IRIX driver's own register sequence.** `hdsp.o`, the object that attaches the DSP, is not held for IP20 in any release; the held `kdsp.a` is
-  the device-independent framework with no register access. Unknown: the probe, the reset and release order, how microcode reaches the DSP, which
-  interrupt bits it enables and how it clears them, what makes attach fail. Route: an IP20 or IP12 kernel directory of IRIX 5.3, 6.2 or an
-  IP20-capable 6.5 release; or a model run of the 6.5 miniroot once the PROM-level model exists.
-- **The microcode IRIX loads.** Named `hdsp.lod` in 1990s posts and loaded by a userland tool; not held. Unknown: the 6.5 file name, the command
-  protocol, the register writes it makes to HAL1 beyond the three programs read. Route: the dmedia audio packages of an IRIX 5.x or 6.x install
-  (search them by file name), then a DSP56001 disassembler (none held).
+- **The IRIX driver's register sequence: answered for boot, open for the command protocol.** The 5.3 `hdsp.o`, the 6.5 `indigo_dd.o` and `dsploader` are held and read
+  ([IRIX hdsp driver and dsploader](../platforms/ip20/audio.md#irix-hdsp-driver-and-dsploader)): reset and run through `+0x1b0`, the shared SRAM words, the wait for a handshake word of
+  30 or more. Still unknown: the polarity of the CPU interrupt mask (`+0x1a4`, the driver only writes 0), whether the status bits are write-zero-to-clear, the ring-buffer command
+  and reply words, and what first calls the 6.5 `dsp_activate`. Route: decode the microcode's command loop, a model run of the 5.3 install with the synthetic "alive" answer.
+- **The microcode IRIX loads: held, not decoded.** `hdsp.lod` (identical in 5.3 and 6.5, 6418 words) is read for its first words only. Unknown: the command protocol, its
+  register writes to HAL1 beyond the three programs read. Route: a DSP56001 disassembly of the whole file (the 56300 decoder in the shared tooling reads it) cross-checked against the
+  public diagnostic's HAL1 comments.
 - **HAL1's identity and register meanings.** No data sheet or schematic is held; the part is called Actel by the diagnostics. Unknown: the bit fields
   of the AES control, the receive and transmit rate selectors, the interrupt enable polarity, which registers are readable besides three, what the
   register the PROM clears first is for. Route: the Indigo hardware guide or schematic; the 6.5.7 DSP diagnostic's remaining tests, which were not
