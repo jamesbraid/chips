@@ -167,13 +167,13 @@ Built from a project tree named for the Lithium ASIC (the debug strings carry th
 and a commercial driver-kit banner of 1996-97) with IOCTL names that mention a PCILynx-style isochronous engine
 (`IOCTL_LYNX_ISO_*`). It does not look the device up on PCI: its physical base address, size and interrupt come from its
 own registry key (the error text "information needed to start device is missing from the registry"), so the hardware's
-identity is not in the driver. Whether the 1394 link of these machines is on board or on a card, and which chip it is, is
-unknown; the driver says nothing about either. `RadDVDev.sys` and its libraries are a DV camera layer above it.
+identity is not in the driver. Superseded by [ieee1394.md](ieee1394.md): the driver does map a fixed window, physical `0xfe000000` (`0x22b07`), with one Cobalt interrupt
+(entry 20), so the link is on board and is not a PCI or OHCI part; the register use is read there. `RadDVDev.sys` and its libraries are a DV camera layer above it.
 
 ## Analogue video option: `sgijack.sys` 5.2.2 ("Jack Video Interface")
 
 Not in any earlier page. A 19.6 KB driver in the Digital Media 5.2.2 pack (a 15 KB 1999 build is on Recovery CD-2 v1.1), read in Ghidra with
-its symbols. It drives an optional analogue video board over I2C; strings and tables are the evidence. Established unless noted:
+its symbols. It drives analogue video chips over I2C; strings and tables are the evidence. The fuller reading, including the I2C master protocol and the load sequence, is in [analog-video-option.md](analog-video-option.md), which also corrects "optional board" (the chips are most likely standard). Established unless noted:
 
 - It creates a main device and eighteen further control devices, and keeps a table of three I2C chips by 8-bit
   write address: `0x48` ("Video Decoder", registers `0x00` to `0x1f`), `0x88` ("Video Encoder", registers `0x26` to `0x7f`) and `0x40` ("i2c Expander", one register). The
