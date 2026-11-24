@@ -14,8 +14,9 @@ Sources, in the repository's evidence order:
    Indigo kernel object (`mlreset`).
 3. Public Linux and NetBSD MC headers: used only to confirm.
 4. The MC chip specification (R4000 project, revision 1.15; its own change log ends April 1992). Held in the document cache. It
-   documents revisions A and B, mentions the Indigo in several register notes, and does not describe the graphics DMA registers (its
-   graphics-DMA section points at a separate document that is not held).
+   documents revisions A and B, mentions the Indigo in several register notes, and lists the graphics DMA registers by name and offset
+   without describing them (its graphics-DMA section points at a separate programmer's guide that is not held; the
+   [graphics DMA engine](#graphics-dma-engine) section gives the pages that cover it).
 5. Notes from other projects (an emulator's MC model) are cited only where they agree or disagree.
 
 ## Revision on the Indigo R4000
@@ -191,12 +192,14 @@ One row per register. Offsets are the big-endian view. "IP12" says whether the R
 | `gio_err_addr`, `gio_err_stat` | `0xf4`, `0xfc` | 0 | Established. | GIO timeout (needs `abort_en`) sets `time`; a PROM write with `prom_wr_en` clear sets `prom`; a write clears. |
 | `sys_semaphore`, `semaphore[16]` | `0x104`, `0x10004` + `n * 0x1000` | 0 | Established. Read returns the bit and sets it to one; write stores bit 0. | Read-set semantics; independent pages. |
 | `lock_memory`, `eisa_lock` | `0x10c`, `0x114` | 1 | Established. `eisa_lock` is dead on the Indigo (no EISA). | Reset; store/readback. |
-| `dma_gio_mask`, `dma_gio_sub` | `0x154`, `0x15c` | `unknown` | Role named by the IRIX header; bit layout `unknown`. | Readback only. |
-| `dma_cause` | `0x164` | `unknown` | Established bits (page fault, uTLB miss, clean, complete, bad memory, bad PTE). Cleared by a write of 0. | Complete bit after a DMA; raises the DMA interrupt when `dma_ctl.ie` is set. |
-| `dma_ctl` | `0x16c` | `unknown` | Three bits established (`ie`, `xlate`, `decslv`); the kernel's initial constant carries more fields with no source naming them. | `xlate` selects physical vs virtual. |
-| `dma_tlb_hi/lo[4]` | `0x184` + 0x10 × n, `0x18c` + 0x10 × n | `unknown` | Established: segment tag; low word valid bit 1, page-table address bits 25:6 (physical / 64). | Translation uses the entry: a miss sets `utlbmiss`. |
+| `dma_gio_mask`, `dma_gio_sub` | `0x154`, `0x15c` | `unknown` | Established: set mask bits take the GIO address bit from the substitution register. Whether it applies to each address the engine generates is `unknown`. | Readback; with mask all ones the transfer lands on the substitution address. |
+| `dma_cause` | `0x164` | `unknown` | Established. Plain read/write; hardware sets bits 0 to 5; zero clears and drops the interrupt. | Complete bit after a DMA; interrupt output only with `dma_ctl.ie`. |
+| `dma_ctl` | `0x16c` | `unknown` | Established: PTE size, page size, cache line, `ie`, `xlate`, `decslv`, slave limit and TLB limit positions. Meaning of the cache line, slave limit and TLB limit fields `unknown`. | `xlate` selects physical vs virtual; all fields store. |
+| `dma_tlb_hi/lo[4]` | `0x184` + 0x10 × n, `0x18c` + 0x10 × n | `unknown` | Established. | A segment with no valid entry stops with `utlbmiss`. |
 | `rpss_ctr` | `0x1004` | 0 | Established. | Rate follows `rpss_divider`. |
-| `dma_memadr` … `dma_run`, `dma_memadrd`, `dma_memadrds` | `0x2004`–`0x204c`, `0x2074` | `unknown` | Established for the parameter registers and mode bits; `dma_count` layout and the two "set defaults" registers `unknown`. | A fill DMA writes the constant over the memory range; `dma_run.running` clears when done. |
+| `dma_memadr`, `dma_size`, `dma_stride`, `dma_gio_adr`, `dma_gio_adrs`, `dma_mode`, `dma_stdma`, `dma_run` | `0x2004`, `0x2014`, `0x201c`, `0x2024`, `0x202c`, `0x2034`, `0x2044`, `0x204c` | `unknown` | Established (the zoom field width is inferred). | A fill DMA writes the constant over the range; `dma_run.running` clears when done. |
+| `dma_count` | `0x203c` | `unknown` | Inferred: zoom count high, byte count low; reloaded at start. | Saved and restored across a stop. |
+| `dma_memadrd`, `dma_memadrds` | `0x200c`, `0x2074` | `unknown` | Role established; which defaults load is inferred. | One write after `dma_gio_adr` runs a default 12-byte transfer (`dma_memadrds`). |
 
 ### What the IRIX kernel does to the MC (`mlreset`, `established`)
 
@@ -207,23 +210,101 @@ error status registers; write `rpss_divider` = `0x0101`; clear the SysAD parity 
 `setgioconfig`); initialise the DMA engine (`dma_ctl` constant, mask and substitution zero, cause zero, all four TLB entries zero); read
 `memcfg0/1` into software copies. The kernel never reads back the arbitration and time registers, because on silicon a read can return garbage.
 
-### The graphics DMA engine, in brief
+### Graphics DMA engine
 
-Sources: `irix/kern/io/vdma.c` and `irix/kern/sys/vdma.h` in the public tree; the PROM listing for the fill case.
-`established` unless marked.
+The MC holds one DMA master, used only for graphics: it moves a rectangle of bytes between main memory and one GIO address, the
+graphics board's DMA port. It is a different thing from the GIO DMA slave the HPC and the option cards use to reach memory (specification
+section 2.4) and from the HPC's own descriptor DMA. Registers: [registers.md](registers.md), `dma_*`. How the Express (GR2) board
+drives it: [platforms/ip20/graphics-dma.md](../../platforms/ip20/graphics-dma.md).
 
-- Parameters: memory address (virtual if `dma_ctl.xlate`, else physical), mode, `dma_size` (width low half, line count high half),
-  `dma_stride` (signed stride low, zoom high), then a store to `dma_gio_adrs` starts it. The memory address register advances as it
-  runs; the kernel reads it after a fault to find the address.
-- Translation: the engine looks up the page tables through four uTLB entries; each maps one segment (the span of one page of PTEs).
-  An entry's low word points at the PTE page. If none matches, `utlbmiss`. The kernel keeps only four, so a transfer is limited to four
-  segments (16 MiB with 4 KiB pages), and can fake a fifth for negative strides.
-- The kernel resumes after a page-fault stop by fixing the PTE, clearing `dma_cause`, and writing 1 to `dma_stdma`; a timeout writes 0.
-- Fill mode writes the constant held in the GIO address register to memory (the IP20 PROM memory clear). In a normal transfer the
-  register is the GIO slave address.
-- Completion raises an interrupt only when `dma_ctl.ie` is set, delivered through the INT2 local-interrupt 0 bit named "graphics DMA done"
-  in the Indigo header. The engine needs MC revision 1 or later for translation; revision 0 transfers physical only.
-- An emulator's MC model implements the copy and fill loop; its behaviour is a note only.
+**Sources and where to read them.** The specification (revision 1.15, `erikarn-sgi_indy_mc.pdf`, 61 pages, printed page numbers) has no
+register description of the engine. It says, in order: section 1.1 on page 3 (what the engine is: the CPU sets up a descriptor and starts
+it, a status bit and an optional interrupt report completion, the memory address may be virtual, translated through a TLB in the MC and
+the UNIX page tables); section 2.1 on pages 6 to 7 (the engine is always a long-burst arbiter client, and the grant order CPU, DMA,
+CPU, graphics slot); section 2.3 on pages 11 to 12 and section 3.5 on page 21 (the engine replaces the "three-way transfer"); the register
+list on pages 24 and 25 (names and offsets only, `DMA_GIO_MASK` to `DMA_MEMADRDS`); section 6.4 on page 39 (`gio_dmasync_n`, the graphics
+board's sync input) and section 6.5 on page 40 (`int_dma_done`, the interrupt output); section 7.0 item 9 on page 56 (a revision A hang when the
+engine's page-table lookup was granted and preempted in the same cycle) and the change log on page 58 (the engine section "still needs
+work"; "little bit added to the DMA descriptors"). Section 1.4 on page 5 names the Virtual DMA Programmer's Guide as the real description;
+it is not held. The facts below come from the public IRIX tree: the MC and VDMA headers, the kernel VDMA driver, the Indigo PROM
+memory-clear source, and the IDE graphics VDMA diagnostics for the LG1 and Express boards (setup, mask, stride, zoom, default-register,
+one-register, stop/restart, context-switch and virtual-address tests, which are the only text that exercises every register). Checked
+against the 4.0.5D PROM (the fill) and the 6.5 GR2 kernel driver object (below). NetBSD `imcreg.h` has no DMA register at all. Linux
+`mc.h` names the registers (`gio_dma_trans`, `gio_dma_sbits`, `dma_intr_cause`, `dma_ctrl`, `dtlb_*`, `maddronly`, `maddrpdeflts`,
+`dmasz`, `ssize`, `gmaddronly`, `dmaddnpgo`, `dmamode`, `dmaccount`, `dmastart`, `dmarunning`, `maddrdefstart`) with no bit
+definitions; it is no evidence for fields. The IRIX 6.5 Indigo kernel object that holds the VDMA routines is not held (the held IP20 object
+directory has only `gr2.a` and `lg1.a`), so the driver facts rest on the public source, graded established by the evidence order.
+
+**Programming sequence (established, kernel `MCdma`).** Clear `dma_cause`; set `dma_ctl` `xlate` (and `ie` when the caller wants an
+interrupt); write `dma_memadr`, `dma_mode`, `dma_size`, `dma_stride`; write `dma_gio_adrs`, which starts the transfer. The kernel
+then polls `dma_run` bit 6 or waits for the interrupt. `dma_memadrd` and `dma_memadrds` are shortcut forms that also load defaults.
+
+**Walking memory (established unless marked).**
+- A transfer is `height` lines of `width` bytes. After each line the memory address moves by `stride` bytes counted from the end of the
+  line to the start of the next (negative to go bottom to top). Each line is sent `zoom` times (inferred: the memory address rewinds to
+  the start of the line for each repeat; stride is applied once per line, not per repeat). A transfer longer than 64 KiB is split by
+  software into 32 KiB lines.
+- The memory side has byte granularity: any start address and any byte width (the fill diagnostic proves a two-byte fill across a word
+  boundary writes only those two bytes). The graphics side is whole words; the engine aligns memory data to the slave (inferred from the
+  skip-byte diagnostic, which starts at an offset inside a word, and from the GIO 64 byte-count cycle's "starting byte" field).
+- `dma_mode.inca` clear walks memory downward from the start address (the diagnostic points at the last byte of its buffer).
+  With `dma_ctl.decslv` set the engine also tells the slave to count down (GIO 64 specification, chapter 4, byte-count cycle, "DMA
+  count direction": the slave decrements instead of increments after each data cycle); inferred that this is what `decslv` means.
+- The GIO side is a normal GIO transaction: slave address, byte count, then data (GIO 32 specification section 2.5, GIO 64
+  chapter 4). A slave that implements a port, like the Express board's, ignores the incrementing address. The programmed GIO address
+  is passed through `dma_gio_mask` and `dma_gio_sub` first: bits set in the mask come from the substitution register. Whether the
+  replacement is applied to the first address only or to every address generated is unknown. The GIO address the engine will use next is
+  readable in `dma_gio_adr` after a stop (the context-switch diagnostic saves it and restarts with it).
+- Fill mode (`dma_mode.fill`): no GIO access. The 32-bit constant in `dma_gio_adrs` is written to memory at the walked addresses; each
+  byte takes the byte lane of its own memory address (a two-byte fill beginning on the last byte of a word writes that lane of the
+  constant and then the first lane of the next word's byte). This is the memory clear of the 4.0.5D Indigo PROM
+  ([sizing section](#memory-sizing-and-the-bank-registers-established); 4.0.5G not re-read).
+- Snoop and burst: `dma_mode.snoop` (needs `cpuctrl0.snoop_en`) makes the engine snoop the CPU cache with short bursts; `lburst` makes
+  long bursts and the software flushes its cache instead. Neither is a data-path difference visible to a model that has no cache
+  coherence problem.
+- `dma_mode.sync` holds the transfer until the graphics board asserts `gio_dmasync_n` (specification page 39). A model without a sync
+  source should treat the line as always asserted (inferred; the Express diagnostic parks its sync source in the inactive state with
+  the sync bit still set, so the board can also hold the engine off).
+
+**Virtual addressing (established unless marked).** With `dma_ctl.xlate` set, `dma_memadr` is a virtual address. The engine has four TLB
+pairs (`dma_tlb_hi`, `dma_tlb_lo`); each maps one segment: the address range one page of page-table entries covers (span = page size²
+divided by entry size, 4 MiB for 4 KiB pages and 4-byte entries; four entries, so 16 MiB at most). The high word is the segment's
+virtual base, the low word the physical address of that page of entries divided by 64 (bits 25:6) plus valid at bit 1. For each page
+the engine reads the page-table entry from main memory (through the GIO memory path, not the CPU cache: software must flush the table
+lines first), checks it, and uses the page frame number in the entry (R4000 EntryLo layout: frame number at bit 6; valid at bit 1, dirty at
+bit 2). Entry layout details past valid and dirty, the 8-byte entry case and the 16 KiB page case are not exercised by any held test
+(unknown). Causes, all in `dma_cause`, stopping the transfer: no valid segment match (`utlbmiss`), entry valid bit clear
+(`pagefault`), dirty bit clear (`clean`), translated address with no memory behind it (`bmem`), page-table address with no memory behind
+it (`bpte`). The engine looks up the segment that follows the first line even when the stride is negative and never reads it, so software
+must fill a spare entry. `dma_ctl` carries the entry size, the page size and the cache line size so the engine can decode the table;
+translation needs MC revision 1 or later (revision 0 translates nothing and the kernel then runs the older descriptor path).
+
+**Completion, stop and resume (established).** When the last byte moves the engine sets `complete` in `dma_cause`, clears `running`
+and, if `ie` is set, asserts `int_dma_done`. The error causes set their bit, clear `running` and (with `ie`) interrupt. The MC output
+reaches INT2 as local-interrupt 0 bit 4 ([routing table](../../platforms/ip20/interrupts.md)); software drops it by writing zero to `dma_cause`.
+`dma_run` bits 5:0 repeat the cause bits; `complete` together with an error cause is a known quirk (software trusts `complete`). To
+resume after fixing a fault, software writes zero to `dma_cause` and 1 to `dma_stdma`; the engine continues from the state left in
+`dma_memadr`, `dma_size`, `dma_count` and `dma_gio_adr` (or software rewrites `dma_gio_adrs`). Writing 0 to `dma_stdma` stops a
+running transfer; `running` clears when the engine has drained; the kernel uses it after a timeout of about half a second. The
+context-switch diagnostic stops a transfer, saves the registers `dma_memadr`, `dma_size`, `dma_stride`, `dma_count`, `dma_gio_adr`,
+`dma_mode`, `dma_gio_mask`, `dma_gio_sub`, `dma_cause`, `dma_ctl`, runs another transfer, writes them back and restarts with
+`dma_gio_adrs`.
+
+**Defaults registers (inferred).** `dma_memadrd` writes the memory address and loads defaults (the diagnostic's own comment says snooping
+turns on); from how the diagnostics use it the defaults are one line of 12 bytes, zoom 1, stride 0, increment, host to graphics.
+`dma_memadrds` is the same followed by the start; the diagnostic writes `dma_gio_adr` first (no start), then `dma_memadrds`.
+
+**Reset values.** `unknown` for every register: the PROM and kernel write the registers they use before starting, so no held code
+relies on a power-on value. A model can start every `dma_*` register at zero.
+
+**What a qtest can discriminate.** In each register's `doc` in the register definitions: store/readback for the parameter registers; a fill
+of N lines of W bytes with stride S writes N × W bytes and leaves the gaps; zero written to `dma_cause` clears causes and drops the
+interrupt output; a physical transfer to a window with no memory sets `bmem` (virtual: needs a page table in the test); a stop (zero to
+`dma_stdma`) halts a fill without `complete` and a one finishes it; `dma_run.running` visible while a fill runs.
+
+**Open items** are in [questions/ip20-mc.md](../../questions/ip20-mc.md): the meaning of the slave limit, TLB limit and cache line
+fields; which registers the defaults registers load; whether the GIO substitution applies per address; whether `clean` is checked
+for both directions; the exact register values after a stop; the meaning of unspecified bits.
 
 ## Indigo against Indy and Indigo2
 
