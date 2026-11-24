@@ -1,6 +1,6 @@
 <!-- generated from devices/lithium/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 f55d609fbf3d6ed50536fd22773eb984a1b7fc8ba6392f99942e717583f9017f -->
+<!-- input sha256 fc085b885783ca729912a63fd77d10efa8909a1de489fa31e129ec60d2899744 -->
 
 # Lithium (I/O ASIC of the SGI Visual Workstation 320 and 540): the PCI bridge window and the audio engine, as SGI's Linux platform code names them
 
@@ -19,6 +19,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | audio_page1 | byte |  |
 | audio_page2 | byte |  |
 | stamp | byte |  |
+| video_chan | byte |  |
 
 ## Registers
 
@@ -41,6 +42,14 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `audio1_msc` | 0x304 | rw | 32 |  | audio | unknown | established |  |
 | `audio2_ust` | 0x308 | r | 32 |  | audio | unknown | established |  |
 | `audio2_msc` | 0x30c | rw | 32 |  | audio | unknown | established |  |
+| `video_in1_ust` | 0x340 | rw | 32 |  | audio | unknown | established |  |
+| `video_in1_msc` | 0x344 | rw | 32 |  | audio | unknown | established |  |
+| `video_in2_ust` | 0x348 | rw | 32 |  | audio | unknown | established |  |
+| `video_in2_msc` | 0x34c | rw | 32 |  | audio | unknown | established |  |
+| `video_out1_ust` | 0x350 | rw | 32 |  | audio | unknown | established |  |
+| `video_out1_msc` | 0x354 | rw | 32 |  | audio | unknown | established |  |
+| `video_out2_ust` | 0x358 | rw | 32 |  | audio | unknown | established |  |
+| `video_out2_msc` | 0x35c | rw | 32 |  | audio | unknown | established |  |
 | `silence_word` | 0x500 | w | 32 |  | audio_page1 | unknown | inferred |  |
 | `dma_pointer_copy` | 0x98 | w | 32 | 2 | audio_page2 | unknown | inferred |  |
 | `bridge_cmd` | 0x4 | rw | 16 |  | bridge | unknown | inferred |  |
@@ -55,6 +64,18 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `cfg_addr` | 0xf8 | rw | 32 |  | bridge | unknown | established |  |
 | `cfg_data` | 0xfc | rw | 32 |  | bridge | unknown | established |  |
 | `build_stamp` | 0x4 | r | 32 |  | stamp | unknown | inferred |  |
+| `video_ctl` | 0x0 | rw | 32 |  | video_chan | unknown | established |  |
+| `video_status` | 0x8 | r | 32 |  | video_chan | unknown | inferred |  |
+| `video_config` | 0x10 | rw | 32 |  | video_chan | unknown | established |  |
+| `video_nda` | 0x18 | rw | 32 |  | video_chan | unknown | established |  |
+| `video_off` | 0x20 | rw | 32 | 2 | video_chan | unknown | established |  |
+| `video_size` | 0x30 | rw | 32 | 2 | video_chan | unknown | established |  |
+| `video_h` | 0x40 | rw | 32 | 2 | video_chan | unknown | established |  |
+| `video_v` | 0x50 | rw | 32 | 2 | video_chan | unknown | established |  |
+| `video_win` | 0x60 | rw | 32 | 2 | video_chan | unknown | established |  |
+| `video_fmt` | 0x70 | rw | 32 | 2 | video_chan | unknown | established |  |
+| `video_genlock_delay` | 0x80 | rw | 32 |  | video_chan | unknown | established |  |
+| `video_sync_cfg` | 0x88 | rw | 32 |  | video_chan | unknown | established |  |
 
 ### Register `host_ctl`
 
@@ -183,6 +204,38 @@ Time stamp for the output channel, read the same way as audio1_ust; no driver wr
 
 Output media stream counter. The NT driver writes zero to it when it starts output with no pending counter pair, so it is writable.
 
+### Register `video_in1_ust`
+
+Time stamp word of the first video input channel's pair (window 0xfa000000). Same role as the audio channel pairs: the video driver reads it against the high word of the system time counter and zeroes it when a channel starts.
+
+### Register `video_in1_msc`
+
+Media stream counter word of the first video input channel: bits 31:1 the count, bit 0 a flag the driver returns separately. The driver extends the 31-bit count to 64 bits in software and writes zero at channel start.
+
+### Register `video_in2_ust`
+
+Time stamp word of the second video input channel (window 0xfb000000).
+
+### Register `video_in2_msc`
+
+Media stream counter word of the second video input channel.
+
+### Register `video_out1_ust`
+
+Time stamp word of the first video output channel (window 0xf8000000).
+
+### Register `video_out1_msc`
+
+Media stream counter word of the first video output channel.
+
+### Register `video_out2_ust`
+
+Time stamp word of the second video output channel (window 0xf9000000).
+
+### Register `video_out2_msc`
+
+Media stream counter word of the second video output channel.
+
 ### Register `silence_word`
 
 A word on the second audio page, offset from physical 0xff00f000. The NT audio driver stores the silence sample here before it starts DMA, in both directions: 0x80808080 for 8-bit samples, 0 for 16-bit (sgisound.sys 5.2.2, sndStartDMA, read in full for the Windows 2000 build only; not verified at binary level in the other two builds here). Linux's Visual Workstation sound driver writes it only once, with 0, when output stops; it never writes 0x80808080. Linux's comment calls it an undocumented register holding the zero sample, which the hardware repeats after an underflow with a bug that leaves the old value in place. That comment is the only statement of its role, so the role is inferred. No driver reads it, so access is write only as software uses it and the readable value is unknown.
@@ -259,6 +312,66 @@ Configuration data. Accessed as a byte, halfword or word; the lane is picked by 
 
 Word at physical 0xff01c004, in a one-page Lithium-side block that no driver touches. The PROM reads it (no HAL or driver read was found) and compares it with four values that decode as Unix times of 30 July, 10 September, 2 November and 7 December 1998 (0x35c0194c, 0x35f7357f, 0x363e4470, 0x366c3dfb) to pick the Cobalt I/O generation 2 to 5; a larger value gives 6, any other value gives -2, and bridge B's revision byte of zero gives 1 before the word is read. PROM 1.1005 also copies a table into the table window (constant TABLE_WINDOW_PHYS) unless the word is above 0x36ffd62f; that gate was read in 1.1005 only. The firmware prints it as the Serial I/O revision. A build stamp is a reading from the values, so the meaning is inferred; the reads are established (PROM 1.1005 and 1.0006, whole functions; see software/visws/boot-path.md). The block's other words are unknown, and so are its reset and write behaviour.
 
+### Register `video_ctl`
+
+Channel control and enable in each 0x80-byte video window (offset from 0xf8000000, 0xf9000000, 0xfa000000 or 0xfb000000; register n is at 8n). The NT video driver writes 0 to stop, 3 to start an output channel and 3 with bit 12 also set to start an input channel, and its interrupt handler reads it first and returns not-mine when bit 1 is clear. Bit 0 must read 1 in the deferred handler or it reports an error. What bit 12 does on input and whether bit 1 is level or latched are software expectations from that use; no reset value is known.
+
+### Register `video_status`
+
+Channel status. The handler reads it with a mask of all ones and, when a second read is needed, ORs the new value into the old one, which reads like a read-to-clear status (inferred; no write to it is made). Bit 1 field or frame event, bit 12 an event reported as a general-purpose-input change, bit 17 (input) or bit 12 (output) the field parity, input bit 10 and output bits 8:7 fatal errors that stop the channel, input bits 13, 11, 9, 7:3 and output bits 9:4 error codes the driver turns into messages. The meaning of each error bit is the driver's numbering only. See software/visws/video-io.md.
+
+### Register `video_config`
+
+Channel configuration, written twice by the driver with bits 1:0 first 0 and then 3 (release from reset, inferred). The remaining bits differ by direction and are listed on the video page: input has the 8-bit D1 flag, D1 error-correct flag, source selects, loopback select, tile-memory, interleave and coherent flags, and a constant bit 11; output has a genlock source, the same two D1 flags, the genlock start-of-field offsets for odd and even fields, tile-memory, interleave and coherent flags, and a constant bit 18. The two reset-style channel fields in the driver's record are never written.
+
+### Register `video_nda`
+
+Next descriptor address. The driver writes the physical address of a 4 KiB page-frame table shifted right 4, with bit 2 set and bit 1 set, and bit 0 set for the second field of a frame (the table is 128-byte aligned so the low three bits of the shifted address are zero). The handler reads bit 2 back to see whether the engine has taken it. Only the low 32 bits of the physical address are used. Register 0 is written 0 and this register 0 to stop.
+
+### Register `video_off`
+
+Per-field offset registers (register 4 for the first field, 5 for the second): the line stride in bytes in bits 31:12 and the byte offset of the field within the first page in bits 11:0. Written as zero when the channel is in tile-memory mode.
+
+Array of 2 registers, stride 8.
+
+### Register `video_size`
+
+Registers 6 and 7. Output: the active lines of the field in bits 31:12 and the line width in bytes in bits 11:0. Input: the number of pages in the field's frame table.
+
+Array of 2 registers, stride 8.
+
+### Register `video_h`
+
+Registers 8 and 9, horizontal timing. Output: horizontal blank in bits 9:0 and horizontal active in bits 19:10, in pixels (138 and 720 for 525-line, 144 and 720 for 625-line, from the shipped defaults). Input: capture start in bits 9:0, capture end in bits 19:10, a filter count in bits 29:20 and the square or non-square filter select in bits 31:30.
+
+Array of 2 registers, stride 8.
+
+### Register `video_v`
+
+Registers 10 and 11, vertical timing. Output: blank lines at the top in bits 9:0, active lines in bits 19:10, blank lines at the bottom in bits 29:20 (6, 254, 2 and 7, 253, 3 for the two 525-line fields; 22, 288, 2 and 23, 288, 2 for 625-line). Input: capture start line in bits 9:0, end line in bits 19:10, start-of-field line in bits 29:20.
+
+Array of 2 registers, stride 8.
+
+### Register `video_win`
+
+Registers 12 and 13. Output: horizontal place in bits 9:0, vertical place in bits 19:10, horizontal size in bits 29:20, square or non-square filter select in bits 31:30. Input: horizontal scale in bits 7:0 and vertical scale in bits 15:8.
+
+Array of 2 registers, stride 8.
+
+### Register `video_fmt`
+
+Registers 14 and 15, pixel format. Output: format in bits 3:0, notch filter bit 4, clamp-and-expand in bits 7:5, ten-bit byte order in bits 8 and up. Input: pixel alpha in bits 7:0, format in bits 11:8, dither bit 12, ten-bit byte order bit 13. The format numbers are the driver's enumeration and are not decoded (formats 0 to 2, 6 to 8 are four bytes per pixel, 3 to 5 and 10 are two, 9 is one, from the library's size routine).
+
+Array of 2 registers, stride 8.
+
+### Register `video_genlock_delay`
+
+Genlock delay of an output channel; the driver writes it from the genlock-delay request and from the output control record.
+
+### Register `video_sync_cfg`
+
+Global sync and genlock routing word, reached only through the first window (0xf8000000, mapped 0x90 bytes). The driver writes 0xe79 at load and thereafter read-modify-writes groups of bits: each group has a valid bit, a precision bit, an error-correction bit and a source select, for the two outputs' timing, the audio engine's two sync sources, the graphics back end and a fifth sync output; bit 30 drives the general-purpose output. Layout and the unread source numbering are on the video page. Only the first window decodes it (inferred from the mapping).
+
 ## Constants
 
 | Constant | Value | Grade | Source | Description |
@@ -286,3 +399,10 @@ Word at physical 0xff01c004, in a one-page Lithium-side block that no driver tou
 | `TABLE_WINDOW_PHYS` | 0xff018000 | established |  | Physical base of a four-page window the PROM fills with a 256-dword table (117 dwords written) on generation 5 when the stamp is at most 0x36ffd62f. The role of the window is unknown. |
 | `TABLE_WINDOW_SIZE` | 0x4000 | established |  | Size of the table window, four pages, as the PROM maps it. |
 | `VENDOR_ID` | 0x10a9 | inferred |  | PCI vendor id read from both bridges (SGI). |
+| `VIDEO_IN1_PHYS` | 0xfa000000 | established |  | First video input channel window (sgilivideoin1). |
+| `VIDEO_IN2_PHYS` | 0xfb000000 | established |  | Second video input channel window (sgilivideoin2). |
+| `VIDEO_IRQ_OUT1` | 0x10 | established |  | Internal-bus level the video driver asks the HAL for, for output channel 1; output 2 is 17, input 1 is 18 and input 2 is 19 (the Cobalt entries Linux names). |
+| `VIDEO_OUT1_PHYS` | 0xf8000000 | established |  | Physical base of the first video output channel window (0x80 bytes mapped per channel; 0x90 for the first window, which also holds video_sync_cfg). The device name is sgilivideoout1. |
+| `VIDEO_OUT2_PHYS` | 0xf9000000 | established |  | Second video output channel window (sgilivideoout2). |
+| `VIDEO_SYNC_CFG_LOAD` | 0xe79 | established |  | Value the video driver writes to video_sync_cfg once all four channels exist. |
+| `VIDEO_WINDOW_MAP_SIZE` | 0x80 | established |  | Bytes of each video channel window the driver maps. |

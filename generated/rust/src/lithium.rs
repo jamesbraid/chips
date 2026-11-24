@@ -1,6 +1,6 @@
 // @generated from devices/lithium/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 f55d609fbf3d6ed50536fd22773eb984a1b7fc8ba6392f99942e717583f9017f
+// input sha256 fc085b885783ca729912a63fd77d10efa8909a1de489fa31e129ec60d2899744
 // Lithium (I/O ASIC of the SGI Visual Workstation 320 and 540): the PCI bridge window and the audio engine, as SGI's Linux platform code names them
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -471,6 +471,46 @@ pub mod audio2_msc {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x30c;
 }
+/// Time stamp word of the first video input channel's pair (window 0xfa000000). Same role as the audio channel pairs: the video driver reads it against t (established)
+pub mod video_in1_ust {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x340;
+}
+/// Media stream counter word of the first video input channel: bits 31:1 the count, bit 0 a flag the driver returns separately. The driver extends the 31 (established)
+pub mod video_in1_msc {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x344;
+}
+/// Time stamp word of the second video input channel (window 0xfb000000). (established)
+pub mod video_in2_ust {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x348;
+}
+/// Media stream counter word of the second video input channel. (established)
+pub mod video_in2_msc {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x34c;
+}
+/// Time stamp word of the first video output channel (window 0xf8000000). (established)
+pub mod video_out1_ust {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x350;
+}
+/// Media stream counter word of the first video output channel. (established)
+pub mod video_out1_msc {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x354;
+}
+/// Time stamp word of the second video output channel (window 0xf9000000). (established)
+pub mod video_out2_ust {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x358;
+}
+/// Media stream counter word of the second video output channel. (established)
+pub mod video_out2_msc {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x35c;
+}
 /// A word on the second audio page, offset from physical 0xff00f000. The NT audio driver stores the silence sample here before it starts DMA, in both dir (inferred)
 pub mod silence_word {
     pub const WIDTH: u32 = 32;
@@ -645,6 +685,78 @@ pub mod build_stamp {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x4;
 }
+/// Channel control and enable in each 0x80-byte video window (offset from 0xf8000000, 0xf9000000, 0xfa000000 or 0xfb000000; register n is at 8n). The NT  (established)
+pub mod video_ctl {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x0;
+}
+/// Channel status. The handler reads it with a mask of all ones and, when a second read is needed, ORs the new value into the old one, which reads like a (inferred)
+pub mod video_status {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x8;
+}
+/// Channel configuration, written twice by the driver with bits 1:0 first 0 and then 3 (release from reset, inferred). The remaining bits differ by direc (established)
+pub mod video_config {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x10;
+}
+/// Next descriptor address. The driver writes the physical address of a 4 KiB page-frame table shifted right 4, with bit 2 set and bit 1 set, and bit 0 s (established)
+pub mod video_nda {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x18;
+}
+/// Per-field offset registers (register 4 for the first field, 5 for the second): the line stride in bytes in bits 31:12 and the byte offset of the field (established)
+pub mod video_off {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x20;
+    pub const COUNT: u32 = 2;
+    pub const STRIDE: u64 = 8;
+}
+/// Registers 6 and 7. Output: the active lines of the field in bits 31:12 and the line width in bytes in bits 11:0. Input: the number of pages in the fie (established)
+pub mod video_size {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x30;
+    pub const COUNT: u32 = 2;
+    pub const STRIDE: u64 = 8;
+}
+/// Registers 8 and 9, horizontal timing. Output: horizontal blank in bits 9:0 and horizontal active in bits 19:10, in pixels (138 and 720 for 525-line, 1 (established)
+pub mod video_h {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x40;
+    pub const COUNT: u32 = 2;
+    pub const STRIDE: u64 = 8;
+}
+/// Registers 10 and 11, vertical timing. Output: blank lines at the top in bits 9:0, active lines in bits 19:10, blank lines at the bottom in bits 29:20  (established)
+pub mod video_v {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x50;
+    pub const COUNT: u32 = 2;
+    pub const STRIDE: u64 = 8;
+}
+/// Registers 12 and 13. Output: horizontal place in bits 9:0, vertical place in bits 19:10, horizontal size in bits 29:20, square or non-square filter se (established)
+pub mod video_win {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x60;
+    pub const COUNT: u32 = 2;
+    pub const STRIDE: u64 = 8;
+}
+/// Registers 14 and 15, pixel format. Output: format in bits 3:0, notch filter bit 4, clamp-and-expand in bits 7:5, ten-bit byte order in bits 8 and up.  (established)
+pub mod video_fmt {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x70;
+    pub const COUNT: u32 = 2;
+    pub const STRIDE: u64 = 8;
+}
+/// Genlock delay of an output channel; the driver writes it from the genlock-delay request and from the output control record. (established)
+pub mod video_genlock_delay {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x80;
+}
+/// Global sync and genlock routing word, reached only through the first window (0xf8000000, mapped 0x90 bytes). The driver writes 0xe79 at load and there (established)
+pub mod video_sync_cfg {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x88;
+}
 pub const AUDIO_DMA_CHANNELS: u32 = 0x7; // inferred
 pub const AUDIO_PAGE1: u32 = 0xff00f000; // established
 pub const AUDIO_PAGE2: u32 = 0xff010000; // established
@@ -668,3 +780,10 @@ pub const STATUS_MASTER_ABORT: u32 = 0x2000; // inferred
 pub const TABLE_WINDOW_PHYS: u32 = 0xff018000; // established
 pub const TABLE_WINDOW_SIZE: u32 = 0x4000; // established
 pub const VENDOR_ID: u32 = 0x10a9; // inferred
+pub const VIDEO_IN1_PHYS: u32 = 0xfa000000; // established
+pub const VIDEO_IN2_PHYS: u32 = 0xfb000000; // established
+pub const VIDEO_IRQ_OUT1: u32 = 0x10; // established
+pub const VIDEO_OUT1_PHYS: u32 = 0xf8000000; // established
+pub const VIDEO_OUT2_PHYS: u32 = 0xf9000000; // established
+pub const VIDEO_SYNC_CFG_LOAD: u32 = 0xe79; // established
+pub const VIDEO_WINDOW_MAP_SIZE: u32 = 0x80; // established

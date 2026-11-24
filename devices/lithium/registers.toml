@@ -363,6 +363,180 @@ width = 32
 grade = "inferred"
 doc = "Word at physical 0xff01c004, in a one-page Lithium-side block that no driver touches. The PROM reads it (no HAL or driver read was found) and compares it with four values that decode as Unix times of 30 July, 10 September, 2 November and 7 December 1998 (0x35c0194c, 0x35f7357f, 0x363e4470, 0x366c3dfb) to pick the Cobalt I/O generation 2 to 5; a larger value gives 6, any other value gives -2, and bridge B's revision byte of zero gives 1 before the word is read. PROM 1.1005 also copies a table into the table window (constant TABLE_WINDOW_PHYS) unless the word is above 0x36ffd62f; that gate was read in 1.1005 only. The firmware prints it as the Serial I/O revision. A build stamp is a reading from the values, so the meaning is inferred; the reads are established (PROM 1.1005 and 1.0006, whole functions; see software/visws/boot-path.md). The block's other words are unknown, and so are its reset and write behaviour."
 
+[spaces.video_chan]
+
+[registers.video_ctl]
+space = "video_chan"
+offset = 0x00
+access = "rw"
+width = 32
+grade = "established"
+doc = "Channel control and enable in each 0x80-byte video window (offset from 0xf8000000, 0xf9000000, 0xfa000000 or 0xfb000000; register n is at 8n). The NT video driver writes 0 to stop, 3 to start an output channel and 3 with bit 12 also set to start an input channel, and its interrupt handler reads it first and returns not-mine when bit 1 is clear. Bit 0 must read 1 in the deferred handler or it reports an error. What bit 12 does on input and whether bit 1 is level or latched are software expectations from that use; no reset value is known."
+
+[registers.video_status]
+space = "video_chan"
+offset = 0x08
+access = "r"
+width = 32
+grade = "inferred"
+doc = "Channel status. The handler reads it with a mask of all ones and, when a second read is needed, ORs the new value into the old one, which reads like a read-to-clear status (inferred; no write to it is made). Bit 1 field or frame event, bit 12 an event reported as a general-purpose-input change, bit 17 (input) or bit 12 (output) the field parity, input bit 10 and output bits 8:7 fatal errors that stop the channel, input bits 13, 11, 9, 7:3 and output bits 9:4 error codes the driver turns into messages. The meaning of each error bit is the driver's numbering only. See software/visws/video-io.md."
+
+[registers.video_config]
+space = "video_chan"
+offset = 0x10
+access = "rw"
+width = 32
+grade = "established"
+doc = "Channel configuration, written twice by the driver with bits 1:0 first 0 and then 3 (release from reset, inferred). The remaining bits differ by direction and are listed on the video page: input has the 8-bit D1 flag, D1 error-correct flag, source selects, loopback select, tile-memory, interleave and coherent flags, and a constant bit 11; output has a genlock source, the same two D1 flags, the genlock start-of-field offsets for odd and even fields, tile-memory, interleave and coherent flags, and a constant bit 18. The two reset-style channel fields in the driver's record are never written."
+
+[registers.video_nda]
+space = "video_chan"
+offset = 0x18
+access = "rw"
+width = 32
+grade = "established"
+doc = "Next descriptor address. The driver writes the physical address of a 4 KiB page-frame table shifted right 4, with bit 2 set and bit 1 set, and bit 0 set for the second field of a frame (the table is 128-byte aligned so the low three bits of the shifted address are zero). The handler reads bit 2 back to see whether the engine has taken it. Only the low 32 bits of the physical address are used. Register 0 is written 0 and this register 0 to stop."
+
+[registers.video_off]
+space = "video_chan"
+offset = 0x20
+count = 2
+stride = 8
+access = "rw"
+width = 32
+grade = "established"
+doc = "Per-field offset registers (register 4 for the first field, 5 for the second): the line stride in bytes in bits 31:12 and the byte offset of the field within the first page in bits 11:0. Written as zero when the channel is in tile-memory mode."
+
+[registers.video_size]
+space = "video_chan"
+offset = 0x30
+count = 2
+stride = 8
+access = "rw"
+width = 32
+grade = "established"
+doc = "Registers 6 and 7. Output: the active lines of the field in bits 31:12 and the line width in bytes in bits 11:0. Input: the number of pages in the field's frame table."
+
+[registers.video_h]
+space = "video_chan"
+offset = 0x40
+count = 2
+stride = 8
+access = "rw"
+width = 32
+grade = "established"
+doc = "Registers 8 and 9, horizontal timing. Output: horizontal blank in bits 9:0 and horizontal active in bits 19:10, in pixels (138 and 720 for 525-line, 144 and 720 for 625-line, from the shipped defaults). Input: capture start in bits 9:0, capture end in bits 19:10, a filter count in bits 29:20 and the square or non-square filter select in bits 31:30."
+
+[registers.video_v]
+space = "video_chan"
+offset = 0x50
+count = 2
+stride = 8
+access = "rw"
+width = 32
+grade = "established"
+doc = "Registers 10 and 11, vertical timing. Output: blank lines at the top in bits 9:0, active lines in bits 19:10, blank lines at the bottom in bits 29:20 (6, 254, 2 and 7, 253, 3 for the two 525-line fields; 22, 288, 2 and 23, 288, 2 for 625-line). Input: capture start line in bits 9:0, end line in bits 19:10, start-of-field line in bits 29:20."
+
+[registers.video_win]
+space = "video_chan"
+offset = 0x60
+count = 2
+stride = 8
+access = "rw"
+width = 32
+grade = "established"
+doc = "Registers 12 and 13. Output: horizontal place in bits 9:0, vertical place in bits 19:10, horizontal size in bits 29:20, square or non-square filter select in bits 31:30. Input: horizontal scale in bits 7:0 and vertical scale in bits 15:8."
+
+[registers.video_fmt]
+space = "video_chan"
+offset = 0x70
+count = 2
+stride = 8
+access = "rw"
+width = 32
+grade = "established"
+doc = "Registers 14 and 15, pixel format. Output: format in bits 3:0, notch filter bit 4, clamp-and-expand in bits 7:5, ten-bit byte order in bits 8 and up. Input: pixel alpha in bits 7:0, format in bits 11:8, dither bit 12, ten-bit byte order bit 13. The format numbers are the driver's enumeration and are not decoded (formats 0 to 2, 6 to 8 are four bytes per pixel, 3 to 5 and 10 are two, 9 is one, from the library's size routine)."
+
+[registers.video_genlock_delay]
+space = "video_chan"
+offset = 0x80
+access = "rw"
+width = 32
+grade = "established"
+doc = "Genlock delay of an output channel; the driver writes it from the genlock-delay request and from the output control record."
+
+[registers.video_sync_cfg]
+space = "video_chan"
+offset = 0x88
+access = "rw"
+width = 32
+grade = "established"
+doc = "Global sync and genlock routing word, reached only through the first window (0xf8000000, mapped 0x90 bytes). The driver writes 0xe79 at load and thereafter read-modify-writes groups of bits: each group has a valid bit, a precision bit, an error-correction bit and a source select, for the two outputs' timing, the audio engine's two sync sources, the graphics back end and a fifth sync output; bit 30 drives the general-purpose output. Layout and the unread source numbering are on the video page. Only the first window decodes it (inferred from the mapping)."
+
+[registers.video_in1_ust]
+space = "audio"
+offset = 0x340
+access = "rw"
+width = 32
+grade = "established"
+doc = "Time stamp word of the first video input channel's pair (window 0xfa000000). Same role as the audio channel pairs: the video driver reads it against the high word of the system time counter and zeroes it when a channel starts."
+
+[registers.video_in1_msc]
+space = "audio"
+offset = 0x344
+access = "rw"
+width = 32
+grade = "established"
+doc = "Media stream counter word of the first video input channel: bits 31:1 the count, bit 0 a flag the driver returns separately. The driver extends the 31-bit count to 64 bits in software and writes zero at channel start."
+
+[registers.video_in2_ust]
+space = "audio"
+offset = 0x348
+access = "rw"
+width = 32
+grade = "established"
+doc = "Time stamp word of the second video input channel (window 0xfb000000)."
+
+[registers.video_in2_msc]
+space = "audio"
+offset = 0x34c
+access = "rw"
+width = 32
+grade = "established"
+doc = "Media stream counter word of the second video input channel."
+
+[registers.video_out1_ust]
+space = "audio"
+offset = 0x350
+access = "rw"
+width = 32
+grade = "established"
+doc = "Time stamp word of the first video output channel (window 0xf8000000)."
+
+[registers.video_out1_msc]
+space = "audio"
+offset = 0x354
+access = "rw"
+width = 32
+grade = "established"
+doc = "Media stream counter word of the first video output channel."
+
+[registers.video_out2_ust]
+space = "audio"
+offset = 0x358
+access = "rw"
+width = 32
+grade = "established"
+doc = "Time stamp word of the second video output channel (window 0xf9000000)."
+
+[registers.video_out2_msc]
+space = "audio"
+offset = 0x35c
+access = "rw"
+width = 32
+grade = "established"
+doc = "Media stream counter word of the second video output channel."
+
 [constants]
 AUDIO_DMA_CHANNELS = { value = 7, grade = "inferred", doc = "Number of DMA channel register sets. The NT audio driver carries a seven-entry table, indexed by channel, of the register offsets of each set: each set repeats comm1_base, comm1_ctl and comm1_cfg at a 12-byte stride and each time-stamp and counter pair repeats audio1_ust and audio1_msc at an 8-byte stride (the table is listed in the Lithium page). The driver uses entries 0 (input) and 1 (output), matching Linux. That channels 2 to 6 exist in hardware is inferred from the table alone." }
 PCI_A_PHYS = { value = 0xfc000000, grade = "established", doc = "Physical window of bridge A, the one with the Ethernet device." }
@@ -387,3 +561,10 @@ BUILD_STAMP_GENERATION_5 = { value = 0x366c3dfb, grade = "established", doc = "V
 STATUS_MASTER_ABORT = { value = 0x2000, grade = "inferred", doc = "Bit 13 of bridge_status, the value the HAL stores after every configuration access. That it is the received-master-abort bit that clears on a written one is the standard header's rule and is inferred here." }
 CFG_ENABLE = { value = 0x80000000, grade = "established", doc = "Bit 31 of cfg_addr, set in every configuration address the HAL and the PROM write." }
 TABLE_WINDOW_SIZE = { value = 0x4000, grade = "established", doc = "Size of the table window, four pages, as the PROM maps it." }
+VIDEO_OUT1_PHYS = { value = 0xf8000000, grade = "established", doc = "Physical base of the first video output channel window (0x80 bytes mapped per channel; 0x90 for the first window, which also holds video_sync_cfg). The device name is sgilivideoout1." }
+VIDEO_OUT2_PHYS = { value = 0xf9000000, grade = "established", doc = "Second video output channel window (sgilivideoout2)." }
+VIDEO_IN1_PHYS = { value = 0xfa000000, grade = "established", doc = "First video input channel window (sgilivideoin1)." }
+VIDEO_IN2_PHYS = { value = 0xfb000000, grade = "established", doc = "Second video input channel window (sgilivideoin2)." }
+VIDEO_WINDOW_MAP_SIZE = { value = 0x80, grade = "established", doc = "Bytes of each video channel window the driver maps." }
+VIDEO_IRQ_OUT1 = { value = 16, grade = "established", doc = "Internal-bus level the video driver asks the HAL for, for output channel 1; output 2 is 17, input 1 is 18 and input 2 is 19 (the Cobalt entries Linux names)." }
+VIDEO_SYNC_CFG_LOAD = { value = 0xe79, grade = "established", doc = "Value the video driver writes to video_sync_cfg once all four channels exist." }
