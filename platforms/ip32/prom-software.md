@@ -23,7 +23,8 @@ with or without the 0x100-byte container header: `8c1898c1…`, `3c7cadba…`) r
 dump differs from the shipped 4.18 flash contents.
 
 Routine-level detail for the 4.18 `firmware` segment is on the pages [start](prom-firmware-start.md), [environment](prom-firmware-env.md),
-[console](prom-firmware-console.md), [ARCS](prom-firmware-arcs.md) and [memory](prom-firmware-memory.md).
+[console](prom-firmware-console.md), [ARCS](prom-firmware-arcs.md), [memory](prom-firmware-memory.md),
+[GBE display](prom-firmware-gbe.md), [video i2c](prom-firmware-video-i2c.md) and [keyboard](prom-firmware-keyboard.md).
 
 Everything below is the 4.18 image (newest held) unless a difference from 4.8 is named. Addresses are flash offsets
 (`0xbfc00000` + offset when executing from flash) or run-time addresses of the firmware segment, as marked.
