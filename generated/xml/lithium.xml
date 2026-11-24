@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/lithium/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 cbc969a5305a9cc50f316f28cf7b7d8154a015a08bebb4b1c4536654a6472587 -->
+<!-- input sha256 f55d609fbf3d6ed50536fd22773eb984a1b7fc8ba6392f99942e717583f9017f -->
 <genxml unit="lithium" prefix="LITHIUM" title="Lithium (I/O ASIC of the SGI Visual Workstation 320 and 540): the PCI bridge window and the audio engine, as SGI's Linux platform code names them">
   <doc>Offsets and bits are software definitions from the Linux Visual Workstation code, cross-checked against SGI's shipped Windows NT 4.0 HAL (halborg.dll 1.3), audio driver (sgisound.sys 5.2.2) and unadjusted-system-time driver (sgiust.sys 5.2.2). Grades: established means the Linux code and a shipped Windows binary agree (or the item is a window address both map); inferred means only Linux defines it, a software expectation of Linux and not of the shipped system. The shipped audio driver was read for the register file only where this page says so. Original basis: the bridge interrupt and bus-number registers from the platform setup and PCI code, the audio engine from SGI's own sound driver (copyright 1999 SGI). The chip's specification is not held. Two bridges (A and B) each show a PCI configuration-style header at a fixed physical window; the audio engine sits at a third. Reset values are unknown throughout. Only registers a kernel touches are here.</doc>
   <space name="bridge" unit="byte"/>
@@ -10,7 +10,7 @@
   <space name="audio_page2" unit="byte"/>
   <space name="stamp" unit="byte"/>
   <struct name="HOST_CTL" size="4" grade="established" register="yes" offset="0x0" access="rw" space="audio" reset="unknown">
-    <doc>Audio link controller. The driver resets the codec link by writing reset, waiting a microsecond, then writing link_enable alone, and never reads the register after that in the code read. PROM 1.1005 also stores link enable plus bit 8 here, as a 32-bit write on Lithium generation 5 (software/visws/boot-path.md). The three low bits are named by the driver but never tested.</doc>
+    <doc>Audio link controller. The driver resets the codec link by writing reset, waiting a microsecond, then writing link_enable alone, and never reads the register after that in the code read. PROM 1.1005 also stores link enable plus bit 8 here, as a 32-bit write on Lithium generation 5 (software/visws/boot-path.md). The three low bits are named by the driver but never tested. The codec's INIT flag clears 400 to 800 microseconds after its RESET pin is released (data sheet, pages 28 and 52), so the timer starts at the write that clears reset, not at link_enable (inferred: reset is taken to be the pin; both drivers clear reset and enable the link back to back, so no software tells the two apart).</doc>
     <field name="reset" start="15" size="1" type="uint" grade="established"/>
     <field name="link_enable" start="14" size="1" type="uint" grade="established"/>
     <field name="prom_bit8" start="8" size="1" type="uint" grade="unknown"/>
@@ -19,7 +19,7 @@
     <field name="link_ready" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="INTR_STATUS" size="4" grade="inferred" register="yes" offset="0x10" access="rw" space="audio" reset="unknown">
-    <doc>Audio interrupt status. The driver clears pending bits by writing ones to the bits it wants cleared, and writes all ones to clear everything, so the bits are write-one-to-clear (inferred from the driver's use; no comment says so). It then masks the value it read with the mask register.</doc>
+    <doc>Audio interrupt status. The driver clears pending bits by writing ones to the bits it wants cleared, and writes all ones to clear everything, so the bits are write-one-to-clear (inferred from the driver's use; no comment says so). It then masks the value it read with the mask register. The status therefore holds raw conditions whether or not they are enabled: Linux clears stale bits before it enables a source and again after it disables one, and the handler ANDs the read with the mask, which would be pointless if masked bits stayed clear (inferred; the NT driver never reads the register, and no code reads it with the mask at 0).</doc>
     <field name="link_err" start="15" size="1" type="uint" grade="inferred"/>
     <field name="comm2_trig" start="3" size="1" type="uint" grade="inferred"/>
     <field name="comm2_underflow" start="2" size="1" type="uint" grade="inferred"/>
@@ -27,10 +27,10 @@
     <field name="comm1_overflow" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="INTR_MASK" size="4" grade="inferred" register="yes" offset="0x14" access="rw" space="audio" reset="unknown">
-    <doc>Audio interrupt enable mask, same bit layout as the status. The driver sets bits by read-modify-write and clears them the same way.</doc>
+    <doc>Audio interrupt enable mask, same bit layout as the status. The driver sets bits by read-modify-write and clears them the same way. Reset state unknown; the NT driver never touches it.</doc>
   </struct>
   <struct name="CODEC_COMMAND" size="4" grade="established" register="yes" offset="0x18" access="rw" space="audio" reset="unknown">
-    <doc>Codec register access. A write starts a codec register read or write; the driver waits until busy clears (about two ticks at most) before and after. For a write it puts the data in codec_data first; for a read it reads codec_data afterwards.</doc>
+    <doc>Codec register access. A write starts a codec register read or write; the driver waits until busy clears (about two ticks at most) before and after. For a write it puts the data in codec_data first; for a read it reads codec_data afterwards. What a command does while the link is in reset or not enabled is not shown by any driver (see audio.md).</doc>
     <field name="busy" start="15" size="1" type="uint" grade="established"/>
     <field name="dir" start="7" size="1" type="uint" grade="established"/>
     <field name="addr" start="0" size="7" type="uint" grade="established"/>

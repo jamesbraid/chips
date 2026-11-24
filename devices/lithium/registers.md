@@ -1,6 +1,6 @@
 <!-- generated from devices/lithium/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 cbc969a5305a9cc50f316f28cf7b7d8154a015a08bebb4b1c4536654a6472587 -->
+<!-- input sha256 f55d609fbf3d6ed50536fd22773eb984a1b7fc8ba6392f99942e717583f9017f -->
 
 # Lithium (I/O ASIC of the SGI Visual Workstation 320 and 540): the PCI bridge window and the audio engine, as SGI's Linux platform code names them
 
@@ -58,7 +58,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `host_ctl`
 
-Audio link controller. The driver resets the codec link by writing reset, waiting a microsecond, then writing link_enable alone, and never reads the register after that in the code read. PROM 1.1005 also stores link enable plus bit 8 here, as a 32-bit write on Lithium generation 5 (software/visws/boot-path.md). The three low bits are named by the driver but never tested.
+Audio link controller. The driver resets the codec link by writing reset, waiting a microsecond, then writing link_enable alone, and never reads the register after that in the code read. PROM 1.1005 also stores link enable plus bit 8 here, as a 32-bit write on Lithium generation 5 (software/visws/boot-path.md). The three low bits are named by the driver but never tested. The codec's INIT flag clears 400 to 800 microseconds after its RESET pin is released (data sheet, pages 28 and 52), so the timer starts at the write that clears reset, not at link_enable (inferred: reset is taken to be the pin; both drivers clear reset and enable the link back to back, so no software tells the two apart).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -71,7 +71,7 @@ Audio link controller. The driver resets the codec link by writing reset, waitin
 
 ### Register `intr_status`
 
-Audio interrupt status. The driver clears pending bits by writing ones to the bits it wants cleared, and writes all ones to clear everything, so the bits are write-one-to-clear (inferred from the driver's use; no comment says so). It then masks the value it read with the mask register.
+Audio interrupt status. The driver clears pending bits by writing ones to the bits it wants cleared, and writes all ones to clear everything, so the bits are write-one-to-clear (inferred from the driver's use; no comment says so). It then masks the value it read with the mask register. The status therefore holds raw conditions whether or not they are enabled: Linux clears stale bits before it enables a source and again after it disables one, and the handler ANDs the read with the mask, which would be pointless if masked bits stayed clear (inferred; the NT driver never reads the register, and no code reads it with the mask at 0).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -83,11 +83,11 @@ Audio interrupt status. The driver clears pending bits by writing ones to the bi
 
 ### Register `intr_mask`
 
-Audio interrupt enable mask, same bit layout as the status. The driver sets bits by read-modify-write and clears them the same way.
+Audio interrupt enable mask, same bit layout as the status. The driver sets bits by read-modify-write and clears them the same way. Reset state unknown; the NT driver never touches it.
 
 ### Register `codec_command`
 
-Codec register access. A write starts a codec register read or write; the driver waits until busy clears (about two ticks at most) before and after. For a write it puts the data in codec_data first; for a read it reads codec_data afterwards.
+Codec register access. A write starts a codec register read or write; the driver waits until busy clears (about two ticks at most) before and after. For a write it puts the data in codec_data first; for a read it reads codec_data afterwards. What a command does while the link is in reset or not enabled is not shown by any driver (see audio.md).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -112,8 +112,8 @@ Input DMA control and pointers. The two low bytes are the write and read pointer
 | 31 | `reset` | inferred |  |  | 1 resets the channel; the driver writes it alone before setting up. |
 | 30:28 | `size` | established |  |  | Ring size code: log2(ring bytes) minus 6. Linux writes 7 for 8 KiB; the NT driver writes 7 for an 8 KiB ring and 6 (4 KiB) for any other size it is configured with, and its default is 8 KiB. Codes below 2 are not used by Linux. |
 | 27 | `dma_enable` | established |  |  | 1 runs the channel. The NT driver sets it last, after the base, configuration and size, and clears it again when it stops an input channel. |
-| 26:24 | `tmask` | inferred |  |  | Trigger mask: an interrupt fires when the hardware pointer and the trigger pointer agree after masking the low (8 minus this) bits. 0 means a mask of 0xff. |
-| 23:16 | `tptr` | inferred |  |  | Trigger pointer, 32-byte chunks. |
+| 26:24 | `tmask` | inferred |  |  | Trigger mask. The hardware pointer is compared with tptr on the low (8 minus this) bits only, mask 0xff >> tmask: 0 compares all eight bits (one trigger per pass of the ring), 7 compares bit 0 only (a trigger every 2 steps). The period is 2^(8 - tmask) steps, which is how Linux sizes a fragment (tmask = 13 - log2 of its bytes). The vendor text quoted in Linux gives masks 0xff and 0x01 for 0 and 7; Linux's own formula beside it uses the complement, contradicts its other sentences and its use, and is not followed. The NT driver always leaves tmask 0. |
+| 23:16 | `tptr` | inferred |  |  | Trigger pointer, 32-byte chunks. Linux always writes 0, so triggers fall at multiples of the trigger period; the NT driver never sets it. |
 | 15:8 | `rptr` | established |  |  | Read pointer, 32-byte chunks. Software on input. The NT driver accesses it as the byte at offset +1 (hardware on output, software on input). |
 | 7:0 | `wptr` | established |  |  | Write pointer, 32-byte chunks. Hardware on input. The NT driver reads and writes it as the byte at offset +0 of the register (software on output, hardware on input). |
 
@@ -142,8 +142,8 @@ Output DMA control and pointers, same layout as comm1_ctl. For output the hardwa
 | 31 | `reset` | inferred |  |  | 1 resets the channel; the driver writes it alone before setting up. |
 | 30:28 | `size` | established |  |  | Ring size code: log2(ring bytes) minus 6. Linux writes 7 for 8 KiB; the NT driver writes 7 for an 8 KiB ring and 6 (4 KiB) for any other size it is configured with, and its default is 8 KiB. Codes below 2 are not used by Linux. |
 | 27 | `dma_enable` | established |  |  | 1 runs the channel. The NT driver sets it last, after the base, configuration and size, and clears it again when it stops an input channel. |
-| 26:24 | `tmask` | inferred |  |  | Trigger mask: an interrupt fires when the hardware pointer and the trigger pointer agree after masking the low (8 minus this) bits. 0 means a mask of 0xff. |
-| 23:16 | `tptr` | inferred |  |  | Trigger pointer, 32-byte chunks. |
+| 26:24 | `tmask` | inferred |  |  | Trigger mask. The hardware pointer is compared with tptr on the low (8 minus this) bits only, mask 0xff >> tmask: 0 compares all eight bits (one trigger per pass of the ring), 7 compares bit 0 only (a trigger every 2 steps). The period is 2^(8 - tmask) steps, which is how Linux sizes a fragment (tmask = 13 - log2 of its bytes). The vendor text quoted in Linux gives masks 0xff and 0x01 for 0 and 7; Linux's own formula beside it uses the complement, contradicts its other sentences and its use, and is not followed. The NT driver always leaves tmask 0. |
+| 23:16 | `tptr` | inferred |  |  | Trigger pointer, 32-byte chunks. Linux always writes 0, so triggers fall at multiples of the trigger period; the NT driver never sets it. |
 | 15:8 | `rptr` | established |  |  | Read pointer, 32-byte chunks. Hardware on output. The NT driver reads it as the byte at offset +1. |
 | 7:0 | `wptr` | established |  |  | Write pointer, 32-byte chunks. Software on output. The NT driver reads and writes it as the byte at offset +0 of the register (output: software writes it). |
 

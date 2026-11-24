@@ -13,13 +13,17 @@ two builds were read for the start path only. Next: the Lithium specification, o
 ## 2. What raises the audio interrupt, and whether line 22 is the audio line
 
 [missing source] Only Linux uses the interrupt (Cobalt line 22, status `+0x10`, mask `+0x14`); the NT driver polls. The bit roles
-are Linux's names and the write-one-to-clear behaviour is read from its use. Reset state of the mask, and whether the status
-reflects the raw condition or only enabled ones, are unread. Routes tried: all three NT builds (no use), Linux. Next: the
-Lithium specification, or a Linux boot with a log of the status word.
+are Linux's names and the write-one-to-clear behaviour is read from its use. Settled (inferred): the status shows raw conditions,
+latched whether or not the mask enables them, because Linux clears bits before enabling and after disabling a source and ANDs the
+read with the mask; no code reads the status with the mask at 0 ([audio.md](../devices/lithium/audio.md#4-interrupts)).
+Still open: the reset state of the mask, and that line 22 is the audio line. Routes tried: all three NT builds (no use), Linux.
+Next: the Lithium specification, or a Linux boot with a log of the status word.
 
 ## 3. Trigger pointer and mask, underflow, overflow and the idle state
 
-[missing source] How the trigger pointer and mask raise an interrupt is Linux's description. What the engine does when the
+[missing source] Settled (inferred): the trigger compares the hardware pointer with the trigger pointer on the low (8 minus mask
+value) bits, so the period is 2^(8 - value) steps; Linux's code comment states the complement, which its own fragment sizing
+contradicts ([audio.md](../devices/lithium/audio.md#4-interrupts)). What the engine does when the
 software and hardware pointers meet (stop, repeat the last sample, output the silence word), what the enabled output channel does
 between a stop and the next start (the NT driver leaves it enabled), and when the status word's underflow bit sets, are not read
 from any binary. Next: the specification; a fake that tracks both pointers can model "stall and repeat" and "output silence" and
@@ -29,8 +33,11 @@ the NT driver cannot tell the difference except through the audible result.
 
 [missing source] The NT driver waits up to 360 ms (one read plus up to 36,000) and Linux 2 ticks; the real duration of a codec register transfer is unknown
 (the data sheet sends a control write in slot 1 of the following serial frame, so about a frame, but the engine's own latency is
-not stated). What happens to a transfer when the codec is absent (bit 2 of `+0x00` set) is unread.
-Next: the specification.
+not stated). What happens to a transfer when the link is down or the codec absent (bit 2 of `+0x00` set) is shown by no driver:
+neither retries, and the timeout paths (NT: sticky flag after 0.36 s, load fails; Linux: two ticks, write dropped, read returns
+`-EBUSY`) are the only behaviour; a model's choice is the emulator's ([audio.md](../devices/lithium/audio.md#when-the-codec-link-is-not-up)).
+Also open: whether the codec's INIT window (400 to 800 microseconds from reset release) is hidden by a busy transfer on real
+hardware, since Linux reads register 0 once, microseconds after release, and requires INIT clear. Next: the specification.
 
 ## 5. The three undocumented words and the other five channel rows
 

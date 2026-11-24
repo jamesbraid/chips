@@ -11,9 +11,9 @@ Sources, each read in Ghidra with the vendor's symbol file applied, whole functi
 - `sgisound.sys` 5.2.2 for Windows 2000 (27,168 bytes, build time 2001-10-29 01:43 UTC, sha-256 `289a9c5f7104...`), the build an
   XP port would start from. Addresses below are this build's, image base `0x10000`.
 - The same driver for NT 4.0 (25,360 bytes, 2001-10-29 02:05 UTC, `e791a846d7a1...`) and the 1999 build from the recovery
-  disc (28,720 bytes, 1999-04-27, `396c0f4daf6d...`). In both, `HwInitializeCodec` and `sndStopDMA` were read in full and make the same
-  register writes in the same order as the Windows 2000 build; the rest of those two builds was not re-read for this page.
-- The AD1843 data sheet, revision 0, 1996 (pages 28-29, 32, 37, 41-42, 45-49), for register names and reset values.
+  disc (28,720 bytes, 1999-04-27, `396c0f4daf6d...`). Both were compared with the Windows 2000 build for the whole hardware path
+  (section 7); the mixer and registry code was not compared line by line.
+- The AD1843 data sheet, revision 0, 1996 (pages 28-29, 32, 37, 41-42, 45-49, 52), for register names and reset values.
 - Linux 2.6.33, `sound/oss/vwsnd.c` (the Visual Workstation driver) and `Documentation/sound/oss/vwsnd`; `sound/mips/ad1843.c` and
   `include/sound/ad1843.h` (a later user of the same codec on another machine, used only as a second reading of the codec
   start-up). Linux is a software expectation, as everywhere in this repository.
@@ -48,7 +48,7 @@ Start-up (`HwInitializeCodec` `0x1109c`, established; register names from the da
 | Step | Access | Value | Meaning |
 |---|---|---|---|
 | 1 | host control `+0x00`, 16-bit: write, wait 1 ms, write, write | `0x8000`, then `0`, then `0x4000` | codec reset, release, link enable; link good when bit 2 of `+0x00` reads 0 (`HwCheckLink` `0x10fc2`) |
-| 2 | codec reg 0 (read-only status) | until bit 15 (INIT, clocks not stable) is 0; up to 3 reads, 1 ms apart | data sheet: INIT clears 400 to 800 microseconds after reset |
+| 2 | codec reg 0 (read-only status) | until bit 15 (INIT, clocks not stable) is 0; up to 3 reads, 1 ms apart | data sheet: INIT clears 400 to 800 microseconds after the codec's RESET pin is released (pages 28 and 52). See the timing note below |
 | 3 | reg 26 write | `0x0195` | ADC left and right format 16-bit signed, ADC transmit lock, SCLK 16.384 MHz, DAC1 format 16-bit signed; DAC1 stereo |
 | 4 | wait 6 ms; reg 28 write | `0x4400` | clears converter power-down (PDNI), keeps autocalibration and clock-output enable |
 | 5 | wait 480 ms; reg 0 read | bit 14 (PDNO) must be 0, else wait 100 ms and read once more, else fail | data sheet: about 470 ms to leave power-down |
@@ -57,6 +57,19 @@ Start-up (`HwInitializeCodec` `0x1109c`, established; register names from the da
 | 8 | reg 28 write | `0x5c00` | clock generators 1 and 2 enabled; generator 3 off |
 | 9 | reg 15 write | `0x0205` | ADC left and right take clock generator 1, DAC1 takes clock generator 2, DAC2 stays on the fixed 48 kHz |
 | 10 | reg 9 write; reg 8 write | `0x0808`; `0x8848` | DAC1 output level 0 dB and unmuted; headphone unmuted, mono output left muted |
+
+**Where the INIT timer starts (settled as far as software shows).** The data sheet counts the 400 to 800 microseconds from the
+RESET pin deassertion (page 28, and start-up step 3 on page 52), so a model starts the timer when software clears bit 15 of host
+control, and link enable only gates the command port. The drivers cannot tell the two apart (inferred): `HwInitializeCodec`
+writes `0x8000`, sleeps one tick plus 1 ms, writes `0` and `0x4000` back to back with nothing between them, and then reads
+register 0 at once; Linux's `li_init` writes `0x8000`, waits 1 microsecond, writes `0x4000` (which clears reset and enables the link in
+one store) and waits 1 microsecond. Neither waits on a timer: NT polls bit 15 of register 0 on three reads, 1 ms apart, and
+accepts only a value with bit 15 clear, so INIT must be gone within about 2 ms of the first read. Linux makes one read of
+register 0 and fails the load ("AD1843 won't initialize") if bit 15 is set, with no retry other than the 2-tick busy wait of the
+transfer. Real hardware must therefore either return INIT already clear a few microseconds after release or hold the transfer busy until
+it is (unknown which). A model that clears INIT 400 to 800 microseconds after release satisfies NT with its retries; to satisfy Linux it
+must keep the command busy until INIT clears. Control register writes made while INIT is set are blocked by
+the codec (data sheet page 28), which NT avoids by reading register 0 first.
 
 Around the table:
 
@@ -114,6 +127,8 @@ additions are listed (all established, `sndInitializeWaveSpec` `0x11954`, `sndSt
 | It is timer driven instead: when a stream starts it arms a periodic kernel timer (due almost at once, period 4 ms) whose DPC does the copy; a periodic timer cannot fire faster than the clock tick, which the HAL sets to 10 ms by default, so about 100 DPCs per second per running stream. | established for the call; the 10 ms is the HAL's default | `sndStartTransferDpc` `0x13160`; [nt-hal.md](../../software/visws/nt-hal.md) |
 | The engine's interrupt is Cobalt controller line 22 (Linux's constant; that this is the audio line is a reading of Linux plus the HAL table index, not seen in any NT use). Cause is `+0x10` (bits: input trigger, input overflow, output trigger, output underflow, link error), enable `+0x14`; Linux reads the status then writes ones back to clear, and re-arms by clearing then or-ing the mask. | line, bit roles and write-one-to-clear: inferred | Linux `vwsnd_audio_intr`, `li_enable_interrupts`; [registers.md](registers.md) |
 | In the NT HAL the vector for line 22 is `0xb2`, (entry 22 of the HAL's vector table, which has the same value in all three generations' tables). A driver would obtain it with `HalGetInterruptVector` on the internal bus with level 22; for lines 16 and up the HAL only writes the controller's redirection entry and touches no bridge enable. | vector table value: established; that it is the audio line or that a driver doing so works: inferred | `CobaltInt2Vec` in `halborg.dll` 1.3; [nt-hal.md](../../software/visws/nt-hal.md#interrupt-level-to-cobalt-entry) |
+| The status register shows raw conditions, not only the enabled ones. Linux clears the bits it is about to enable before setting the mask (`li_enable_interrupts`), clears them again after clearing the mask (`li_disable_interrupts`), and its handler (`li_get_clear_intr_status`) writes all ones to the status and returns the read ANDed with the mask. None of that is needed if masked conditions stayed clear. No code reads the status with the mask at 0 and none relies on a masked bit staying clear; the NT driver never reads it. A model should latch a condition into the status regardless of the mask, clear on a written one, and drive the line from status AND mask. | inferred (software expectation) | Linux `vwsnd.c` 2.6.33 and the 2.4 branch |
+| The trigger rule. The engine compares the hardware pointer with the trigger pointer on the low (8 minus trigger-mask) bits only, so the mask value `t` gives an interrupt every 2^(8-t) 32-byte steps: `t` = 0 once per pass of an 8 KiB ring, `t` = 7 every 2 steps. Linux writes the trigger pointer 0 and the trigger mask 13 minus log2 of its fragment size (1 for a 4 KiB fragment), so its triggers fall every fragment and agree with this reading only. The vendor text Linux quotes says a value of 0 implies a mask of 0xff and 7 a mask of 0x01. The formula in Linux's comment, which compares the complement of that mask, would make `t` = 0 trigger on every step and contradicts the sentences beside it. The NT driver leaves both fields 0, so a status bit it never reads would see one trigger per ring pass. | inferred | Linux `li_setup_dma` and the DMA notes before it |
 
 A polling model is enough for the shipped driver. A new driver that wants real interrupts would have to find out what the
 engine actually raises, which no software read here does (questions 2 and 3).
@@ -181,10 +196,10 @@ Ordering that matters (established unless marked):
 The minimum set for `sgisound.sys` to initialise and play (all of this is established from the code except where marked):
 
 - Host control: accept the `0x8000`, `0`, `0x4000` sequence, and the 32-bit `0x4100` that PROM 1.1005 stores on Lithium generation 5
-  ([boot-path.md](../../software/visws/boot-path.md#older-releases-and-reset)): bit 14 is link enable as the NT driver uses it, bit 8 is unknown; bit 2 reads 0 before and after. Linux's probe also wants the value after
-  link enable to differ from a plain `0x4000` (it treats exactly `0x4000`, or bit 1 set, as no codec), so set a ready bit.
+  ([boot-path.md](../../software/visws/boot-path.md#older-releases-and-reset)): bit 14 is link enable as the NT driver uses it, bit 8 is unknown; bit 2 reads 0 before and after. Linux's `li_init` (2.4 branch and 2.6.33) reads no host-control bit after
+  link enable, so no ready bit is needed for it; bits 1:0 are only named (`LI_HC_LINK_CODEC`, `LI_HC_LINK_READY`).
 - Codec port: command word busy bit that is 0 (or clears at once), 16-bit write and read of data and command; register 0 reads
-  `0xc001` for a short time after link enable, then bit 15 clears (within 2 ms: the driver reads at 0, 1 and 2 ms), then after the clear of PDNI in register 28
+  `0xc001` for a short time after the reset release (timer note in section 2), then bit 15 clears (within 2 ms: the driver reads at 0, 1 and 2 ms; Linux reads once, so hold the transfer busy until INIT clears if Linux is to load), then after the clear of PDNI in register 28
   bit 14 clears within 580 ms (a model may clear it at once). The value of registers 1 to 28 can be a plain array with the
   data sheet reset values; no reads except register 0.
 - DMA channels one and two: the three registers each, byte-granular access to the control word's two low bytes, the enable bit;
@@ -194,6 +209,53 @@ The minimum set for `sgisound.sys` to initialise and play (all of this is establ
 - A 32-bit write to a channel's control register must load both pointer bytes (see above).
 - Registry: `Services\sgisound\Parameters` with at least one device subkey, or the driver does not start.
 - No interrupt, no PCI function.
+
+## 7. The 1999 and 5.2.2 NT 4.0 builds against the Windows 2000 build
+
+Read for this page: the 1999 build from Recovery CD-2 (`sgisound.sys` 28,720 bytes, `396c0f4daf6d...`, with its public-symbol
+file; 47 of its 157 public names would not become functions, so some routines are unnamed there) and the 5.2.2 NT 4.0 build from
+`SGIDMediaSW522nt4.exe` (25,360 bytes, `e791a846d7a1...`, with its full symbol file), each against the Windows 2000 5.2.2 build
+(27,168 bytes, `289a9c5f7104...`). Whole functions were read for every routine that touches the engine or the codec. Established as
+differences or the lack of them:
+
+| Item | 1999 NT 4.0 | 5.2.2 NT 4.0 | 5.2.2 Windows 2000 |
+|---|---|---|---|
+| Register traffic: every offset read or written, widths, the three page addresses, the silence and `+0x98`/`+0x9c` words | one set | the same set | the same set; no register is new in any build |
+| `HwInitializeCodec` (1999: unnamed routine at `0x115e0`; 5.2.2 NT 4.0 `0x1192c`; Windows 2000 `0x1109c`) | host control `0x8000`, delay 1 ms, `0`, `0x4000`; reg 0 up to 3 reads 1 ms apart; reg 26 `0x0195`; 6 ms; reg 28 `0x4400`; 480 ms; reg 0 PDNO check with one 100 ms retry; input base; reg 27 `0x01d3`; reg 28 `0x5c00`; reg 15 `0x0205`; reg 9 `0x0808`; reg 8 `0x8848` | identical values and delays | identical |
+| `SoundDelay` | one clock-tick wait, then the requested milliseconds | the same | the same |
+| Codec busy wait (`CODECWaitForReady`) | 10 microsecond polls, 36,000 at most, sticky timeout flag | the same | the same |
+| `HwCheckLink` before the link sequence | present (bit 2 clear required, load fails otherwise) | the same | the same |
+| Channel register table (`HwAssignDmaOffsets`, seven rows, stride 14 bytes) | same bytes | same bytes | same bytes |
+| `sndStartDMA` order and values | pre-clear of enable and `+0x98`/`+0x9c` on output, base, configuration, silence word, control with size 7 and enable | the same | the same |
+| Polling | periodic timer, due at once, period 4 ms, DPC copies | the same | the same |
+| Ring | 8 KiB. The 1999 build allocates and keeps the block as is when its low byte is zero, otherwise reallocates 8 KiB plus 255 and adds the block's low byte (which does not align it; the branch is not reached with page-aligned blocks) | allocates 8 KiB plus 255 and adds 0x100 minus the low byte, so an aligned block moves up by 0x100: the ring base is never page aligned | the same as 5.2.2 NT 4.0 |
+| Per-buffer media-stream history | none | 256 entries of (buffer, counter value) filled as buffers finish in `sndLoadDMABuffer`; software only | the same |
+| Sample rates accepted (`sndQueryFormat`) | 4000, 8000, 11025, 16000, 22050, 32000, 44056, 44100, 44144, 47952, 48000, 48048, 56000 Hz; 8 or 16 bits, one or two channels | the same list | the same list |
+| Wave capability words (`sndWaveOutGetCaps`) | driver version `0x11`, structure size clamp `0x53` | version `0x402`, clamp `0x54` | version `0x402`, clamp `0x54` |
+
+So nothing in register sequences, rates, ring size, codec start-up values, polling interval or register map separates the 1999
+build from the 5.2.2 builds as far as a device model can observe; the visible differences are the ring base alignment (a model
+must not assume page alignment) and the capability words. Two builds of one driver agreeing on every access does not settle the
+open questions: it shows only that SGI did not change how the driver uses the engine between April 1999 and October 2001. Addresses cited in
+this page are the Windows 2000 build's unless a section says otherwise; the 1999 build's are `HwCheckLink` `0x114c0`, `HwInitialize` `0x114f0`,
+`sndStartDMA` `0x10f80`, `CODECWaitForReady` `0x11340`, `sndLoadDMABuffer` `0x12ad0`; the 5.2.2 NT 4.0 build's are `CODECWaitForReady` `0x11726`,
+`HwCheckLink` `0x11852`, `HwInitialize` `0x1186f`, `sndStartDMA` `0x113f2`, `sndLoadDMABuffer` `0x12b6c`.
+
+### When the codec link is not up
+
+No driver shows what the engine does with a codec command while the link is in reset or not enabled, and neither retries:
+
+- NT: `HwInitialize` (`0x10fdf`) calls `HwCheckLink` before it writes host control; bit 2 set fails the load with
+  `0xc000009a` (`SoundCardInstanceInit` `0x116a5`). After that no code tests the link again. A command that leaves busy set is polled for
+  36,000 steps of 10 microseconds (about 0.36 s), after which a sticky flag (`CODECWaitForReady` `0x10e96`) is set: every later
+  write is dropped without touching the engine and every later read returns `0xff` without a transfer. `HwInitialize` returns failure if the flag is
+  set when `HwInitializeCodec` finishes, so a stuck busy bit fails the load.
+- Linux: every access waits up to two ticks for busy to clear (no sticky flag); a write that times out is dropped and a read
+  returns `-EBUSY` in place of the value (`li_ad1843_wait`, `li_read_ad1843_reg`, `li_write_ad1843_reg`).
+- What the real chip does (completes with stale data, drops the command, holds busy, raises the link-error status bit 15) is **unknown**.
+  Treat the choice as the emulator's. The least harmful model, which both drivers survive, is to drop a write and return the
+  data word unchanged for a read, with busy clear, while the link is disabled or in reset; a busy that never clears makes NT
+  stall about 0.36 s and then fail to load.
 
 ## The system time counter and the public driver's line references
 

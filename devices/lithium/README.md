@@ -88,7 +88,8 @@ What a Windows driver needs on top of this section (codec programming values, pe
 The AD1843's 16-bit registers are reached through a command and a data word: write the data, then the command with
 the register number in the low seven bits and the direction in bit 7; wait for the busy bit. The driver waits two
 ticks. A read writes the command, waits, then reads the data word. The codec link is brought up by writing the reset
-bit, a microsecond later the link-enable bit alone. Nothing else of the link is programmed.
+bit, a microsecond later the link-enable bit alone (which also releases reset). Nothing else of the link is programmed.
+The codec's INIT flag then clears 400 to 800 microseconds after the reset release ([audio.md](audio.md#2-how-the-ad1843-is-reached-and-what-the-driver-programs)).
 
 ### DMA
 
@@ -98,9 +99,11 @@ bit, a microsecond later the link-enable bit alone. Nothing else of the link is 
   eight bits, so a ring has at most 256 steps.
 - Direction of each pointer: for input the engine advances the write pointer and software the read pointer; for
   output the reverse. Software writes its pointer as a single byte, the hardware pointer is read as a byte.
-- The trigger pointer and mask raise an interrupt when the hardware pointer matches the trigger pointer on the bits the
-  mask keeps; a mask value of 0 means the whole ring is one section, 7 gives interrupts every 2 steps. The status
-  register reports trigger, overflow and underflow separately.
+- The trigger pointer and mask raise an interrupt when the hardware pointer matches the trigger pointer on the low
+  (8 minus mask value) bits, so the period is 2^(8 - value) steps: 0 is one interrupt per pass of the ring, 7 is one every
+  2 steps (inferred; Linux's own formula in its comment is inverted and its use agrees with this reading, see
+  [registers.md](registers.md)). The status register reports trigger, overflow and underflow separately, raw: a
+  condition sets its bit whether or not the mask enables it (inferred from Linux's clear-before-enable and mask-on-read).
 - Formats: 16-bit two's complement (copied unchanged) and 8-bit unsigned (each byte xored with 0x80 on the way), mono or
   stereo. The codec's mu-law and A-law are the codec's, not the engine's.
 - **Quirks the driver works round (established as the driver's text):** the input channel must be given a base
@@ -113,7 +116,7 @@ bit, a microsecond later the link-enable bit alone. Nothing else of the link is 
 ### Interrupt
 
 One shared line to the Cobalt interrupt controller (line 22, kernel interrupt 38). The handler reads the status
-register, clears all pending bits by writing ones, and masks the result with the enabled set.
+register, clears all pending bits by writing ones, and masks the result with the enabled set; the status is raw (above).
 
 ### What SGI's NT audio driver confirms (sgisound.sys 5.2.2)
 

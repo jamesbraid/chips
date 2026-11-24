@@ -1,6 +1,6 @@
 {
  "generator": "defs-gen 4",
- "input_sha256": "cbc969a5305a9cc50f316f28cf7b7d8154a015a08bebb4b1c4536654a6472587",
+ "input_sha256": "f55d609fbf3d6ed50536fd22773eb984a1b7fc8ba6392f99942e717583f9017f",
  "schema": "defs-flat/1",
  "source": "devices/lithium/registers.toml",
  "profile": "public",

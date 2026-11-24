@@ -1,7 +1,7 @@
 /* generated from devices/lithium/registers.toml by defs-gen - do not edit,
  * change the source */
 /* defs-gen 4 */
-/* input sha256 cbc969a5305a9cc50f316f28cf7b7d8154a015a08bebb4b1c4536654a6472587 */
+/* input sha256 f55d609fbf3d6ed50536fd22773eb984a1b7fc8ba6392f99942e717583f9017f */
 /* Lithium (I/O ASIC of the SGI Visual Workstation 320 and 540): the PCI bridge
  * window and the audio engine, as SGI's Linux platform code names them */
 #ifndef LITHIUM_GEN_H
@@ -16,7 +16,11 @@
  * register after that in the code read. PROM 1.1005 also stores link enable
  * plus bit 8 here, as a 32-bit write on Lithium generation 5
  * (software/visws/boot-path.md). The three low bits are named by the driver but
- * never tested.
+ * never tested. The codec's INIT flag clears 400 to 800 microseconds after its
+ * RESET pin is released (data sheet, pages 28 and 52), so the timer starts at
+ * the write that clears reset, not at link_enable (inferred: reset is taken to
+ * be the pin; both drivers clear reset and enable the link back to back, so no
+ * software tells the two apart).
  */
 /* host_ctl: rw32, space audio, reset unknown */
 #define LITHIUM_HOST_CTL_OFFSET                      0x0u /* established */
@@ -43,7 +47,12 @@
  * Audio interrupt status. The driver clears pending bits by writing ones to the
  * bits it wants cleared, and writes all ones to clear everything, so the bits
  * are write-one-to-clear (inferred from the driver's use; no comment says so).
- * It then masks the value it read with the mask register.
+ * It then masks the value it read with the mask register. The status therefore
+ * holds raw conditions whether or not they are enabled: Linux clears stale bits
+ * before it enables a source and again after it disables one, and the handler
+ * ANDs the read with the mask, which would be pointless if masked bits stayed
+ * clear (inferred; the NT driver never reads the register, and no code reads it
+ * with the mask at 0).
  */
 /* intr_status: rw32, space audio, reset unknown */
 #define LITHIUM_INTR_STATUS_OFFSET                   0x10u /* inferred */
@@ -65,7 +74,8 @@
 
 /*
  * Audio interrupt enable mask, same bit layout as the status. The driver sets
- * bits by read-modify-write and clears them the same way.
+ * bits by read-modify-write and clears them the same way. Reset state unknown;
+ * the NT driver never touches it.
  */
 /* intr_mask: rw32, space audio, reset unknown */
 #define LITHIUM_INTR_MASK_OFFSET                     0x14u /* inferred */
@@ -74,7 +84,8 @@
  * Codec register access. A write starts a codec register read or write; the
  * driver waits until busy clears (about two ticks at most) before and after.
  * For a write it puts the data in codec_data first; for a read it reads
- * codec_data afterwards.
+ * codec_data afterwards. What a command does while the link is in reset or not
+ * enabled is not shown by any driver (see audio.md).
  */
 /* codec_command: rw32, space audio, reset unknown */
 #define LITHIUM_CODEC_COMMAND_OFFSET                 0x18u /* established */
