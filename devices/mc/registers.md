@@ -1,6 +1,6 @@
 <!-- generated from devices/mc/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 d4acc1b5b9516ade89bb3e473f69ebdf9e6535982e99e36a87cf8b1b50de8e9a -->
+<!-- input sha256 a694e140900bebb6e44cb2be68fbaa2a2015c784ba406acf544416ec551c7d4b -->
 
 # SGI MC memory controller of the R4000 Indigo, Indy and Indigo2: CPU control, GIO arbitration, memory configuration, error reporting and the graphics DMA engine
 
@@ -43,24 +43,24 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `sys_semaphore` | 0x104 | rw | 32 |  | mc | 0x0 (established; MC Chip Specification, section 5.18 (reset column)) | established | MC Chip Specification, sections 2.6.1 and 5.18; IRIX sys/mc.h |
 | `lock_memory` | 0x10c | rw | 32 |  | mc | 0x1 (established; MC Chip Specification, section 5.19 (reset column)) | established | MC Chip Specification, section 5.19; IRIX sys/mc.h |
 | `eisa_lock` | 0x114 | rw | 32 |  | mc | 0x1 (established; MC Chip Specification, section 5.20 (reset column)) | established | MC Chip Specification, section 5.20; IRIX sys/mc.h |
-| `dma_gio_mask` | 0x154 | rw | 32 |  | mc | unknown | established | IRIX sys/mc.h (name); IRIX IDE graphics VDMA mask diagnostic; MC Chip Specification page 24 (offset list) |
-| `dma_gio_sub` | 0x15c | rw | 32 |  | mc | unknown | established | IRIX sys/mc.h (name); IRIX IDE graphics VDMA mask diagnostic; MC Chip Specification page 24 |
-| `dma_cause` | 0x164 | rw | 32 |  | mc | unknown | established | IRIX VDMA header and kernel VDMA code; IRIX IDE graphics VDMA diagnostics (virtual-address and context-switch tests); MC Chip Specification page 3 and page 40 (int_dma_done pin) |
-| `dma_ctl` | 0x16c | rw | 32 |  | mc | unknown | established | IRIX VDMA header, kernel VDMA initialisation; IRIX IDE graphics VDMA setup; Indigo PROM source (memory clear) |
-| `dma_tlb_hi` | 0x184 | rw | 32 | 4 | mc | unknown | established | IRIX kernel VDMA code (TLB setup and fault handling); IRIX IDE graphics VDMA TLB helper; MC Chip Specification page 24 |
-| `dma_tlb_lo` | 0x18c | rw | 32 | 4 | mc | unknown | established | IRIX kernel VDMA code (TLB setup and fault handling); IRIX IDE graphics VDMA TLB helper; MC Chip Specification page 24 |
+| `dma_gio_mask` | 0x154 | rw | 32 |  | mc | unknown | established |  |
+| `dma_gio_sub` | 0x15c | rw | 32 |  | mc | unknown | established |  |
+| `dma_cause` | 0x164 | rw | 32 |  | mc | unknown | established |  |
+| `dma_ctl` | 0x16c | rw | 32 |  | mc | unknown | established |  |
+| `dma_tlb_hi` | 0x184 | rw | 32 | 4 | mc | unknown | established |  |
+| `dma_tlb_lo` | 0x18c | rw | 32 | 4 | mc | unknown | established |  |
 | `rpss_ctr` | 0x1004 | r | 32 |  | mc | 0x0 (established; MC Chip Specification, section 5.21 (reset column)) | established | MC Chip Specification, sections 2.6.2 and 5.21; IRIX sys/mc.h |
-| `dma_memadr` | 0x2004 | rw | 32 |  | mc | unknown | established | IRIX sys/mc.h; IRIX kernel VDMA code; IRIX IDE graphics VDMA diagnostics |
-| `dma_memadrd` | 0x200c | w | 32 |  | mc | unknown | inferred | IRIX sys/mc.h (name and note); IRIX IDE graphics VDMA diagnostics (default-register, virtual-address and one-register tests); MC Chip Specification page 24 |
-| `dma_size` | 0x2014 | rw | 32 |  | mc | unknown | established | IRIX kernel VDMA code; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics |
-| `dma_stride` | 0x201c | rw | 32 |  | mc | unknown | established | IRIX VDMA header (vdma_args); IRIX kernel VDMA code; IRIX IDE graphics VDMA stride and zoom diagnostics |
-| `dma_gio_adr` | 0x2024 | rw | 32 |  | mc | unknown | established | IRIX sys/mc.h; IRIX IDE graphics VDMA diagnostics (one-register, context-switch) |
-| `dma_gio_adrs` | 0x202c | w | 32 |  | mc | unknown | established | IRIX sys/mc.h; IRIX kernel VDMA code; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics |
-| `dma_mode` | 0x2034 | rw | 32 |  | mc | unknown | established | IRIX VDMA header; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics; the IRIX 6.5 GR2 kernel driver object (pixel DMA routine) |
-| `dma_count` | 0x203c | rw | 32 |  | mc | unknown | inferred | IRIX sys/mc.h (name); Indigo PROM source (memory clear); IRIX IDE graphics context-switch diagnostic; MC Chip Specification page 24 |
-| `dma_stdma` | 0x2044 | rw | 32 |  | mc | unknown | established | IRIX kernel VDMA code; IRIX IDE graphics VDMA stop/restart and context-switch diagnostics |
-| `dma_run` | 0x204c | r | 32 |  | mc | unknown | established | IRIX VDMA header; IRIX kernel VDMA code; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics |
-| `dma_memadrds` | 0x2074 | w | 32 |  | mc | unknown | inferred | IRIX sys/mc.h (name and note); IRIX IDE graphics VDMA one-register diagnostic |
+| `dma_memadr` | 0x2004 | rw | 32 |  | mc | unknown | established |  |
+| `dma_memadrd` | 0x200c | w | 32 |  | mc | unknown | inferred |  |
+| `dma_size` | 0x2014 | rw | 32 |  | mc | unknown | established |  |
+| `dma_stride` | 0x201c | rw | 32 |  | mc | unknown | established |  |
+| `dma_gio_adr` | 0x2024 | rw | 32 |  | mc | unknown | established |  |
+| `dma_gio_adrs` | 0x202c | w | 32 |  | mc | unknown | established |  |
+| `dma_mode` | 0x2034 | rw | 32 |  | mc | unknown | established |  |
+| `dma_count` | 0x203c | rw | 32 |  | mc | unknown | inferred |  |
+| `dma_stdma` | 0x2044 | rw | 32 |  | mc | unknown | established |  |
+| `dma_run` | 0x204c | r | 32 |  | mc | unknown | established |  |
+| `dma_memadrds` | 0x2074 | w | 32 |  | mc | unknown | inferred |  |
 | `semaphore` | 0x10004 | rw | 32 | 16 | mc | 0x0 (established; MC Chip Specification, section 5.18 (reset column)) | established | MC Chip Specification, sections 2.6.1 and 5.18; IRIX sys/mc.h |
 
 ### Register `cpuctrl0`
@@ -331,7 +331,7 @@ Writing 0 asserts the EISA lock output. The Indigo has no EISA bus, so the regis
 
 ### Register `dma_gio_mask`
 
-GIO address mask of the graphics DMA. Each bit set here takes that bit of the address the engine drives onto the GIO bus from the substitution register instead of from the programmed GIO address: the diagnostic programs a GIO address with the mask bits cleared and the substitution register holding the same bits, and the DMA reaches the same slave. Software that does not use the feature writes zero to both registers (kernel start-up and the diagnostic setup do; the Indigo PROM never touches them), which leaves the address as programmed. Whether the replacement applies to every address the engine generates while a line advances, or only to the programmed start address, is not shown by any held source. The reset value is unknown. A qtest can check that the register stores all 32 bits and that a transfer with mask 0 and substitution 0 reaches the programmed GIO address unchanged.
+GIO address mask of the graphics DMA. Each bit set here takes that bit of the address the engine drives onto the GIO bus from the substitution register instead of from the programmed GIO address: the diagnostic programs a GIO address with the mask bits cleared and the substitution register holding the same bits, and the DMA reaches the same slave. Software that does not use the feature writes zero to both registers (kernel start-up and the diagnostic setup do; the 4.0.5G PROM zeroes them in its DMA test setup and the 4.0.5D PROM never touches them), which leaves the address as programmed. Whether the replacement applies to every address the engine generates while a line advances, or only to the programmed start address, is not shown by any held source. The reset value is unknown. A qtest can check that the register stores all 32 bits and that a transfer with mask 0 and substitution 0 reaches the programmed GIO address unchanged.
 
 ### Register `dma_gio_sub`
 
@@ -343,31 +343,31 @@ Sticky cause bits of the graphics DMA engine. The engine sets a bit when a trans
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 5 | `bpte` | established |  | IRIX VDMA header and kernel VDMA code; IRIX IDE graphics VDMA diagnostics (virtual-address and context-switch tests); MC Chip Specification page 3 and page 40 (int_dma_done pin) | The address of the page table named by a DMA TLB entry is not backed by memory (the diagnostic uses a table a little past 512 KiB). |
-| 4 | `bmem` | established |  | IRIX VDMA header and kernel VDMA code; IRIX IDE graphics VDMA diagnostics (virtual-address and context-switch tests); MC Chip Specification page 3 and page 40 (int_dma_done pin) | The translated physical address is not backed by memory (the diagnostic points a page-table entry 0x80 pages beyond its buffer). |
-| 3 | `complete` | established |  | IRIX VDMA header and kernel VDMA code; IRIX IDE graphics VDMA diagnostics (virtual-address and context-switch tests); MC Chip Specification page 3 and page 40 (int_dma_done pin) | The transfer finished. A stop through dma_stdma does not set it. |
-| 2 | `clean` | established |  | IRIX VDMA header and kernel VDMA code; IRIX IDE graphics VDMA diagnostics (virtual-address and context-switch tests); MC Chip Specification page 3 and page 40 (int_dma_done pin) | The page-table entry lacks the dirty bit. The diagnostic gets this cause on a host-to-graphics (read of memory) transfer through an entry with valid set and dirty clear, so the engine checks the dirty bit at least in that case; whether it checks it for every direction is not settled (the kernel's fault handler only demands the dirty bit for graphics-to-host transfers). |
-| 1 | `utlbmiss` | established |  | IRIX VDMA header and kernel VDMA code; IRIX IDE graphics VDMA diagnostics (virtual-address and context-switch tests); MC Chip Specification page 3 and page 40 (int_dma_done pin) | No valid DMA TLB entry covers the segment of the address. A matching high word whose low word has the valid bit clear counts as a miss. |
-| 0 | `pagefault` | established |  | IRIX VDMA header and kernel VDMA code; IRIX IDE graphics VDMA diagnostics (virtual-address and context-switch tests); MC Chip Specification page 3 and page 40 (int_dma_done pin) | The page-table entry for the page had its valid bit clear. |
+| 5 | `bpte` | established |  |  | The address of the page table named by a DMA TLB entry is not backed by memory (the diagnostic uses a table a little past 512 KiB). |
+| 4 | `bmem` | established |  |  | The translated physical address is not backed by memory (the diagnostic points a page-table entry 0x80 pages beyond its buffer). |
+| 3 | `complete` | established |  |  | The transfer finished. A stop through dma_stdma does not set it. |
+| 2 | `clean` | established |  |  | The page-table entry lacks the dirty bit (the shipped diagnostics print "Attempt to access a write-protected page" for this bit [binary]). The diagnostic gets this cause on a host-to-graphics (read of memory) transfer through an entry with valid set and dirty clear, so the engine checks the dirty bit at least in that case; whether it checks it for every direction is not settled (the kernel's fault handler only demands the dirty bit for graphics-to-host transfers). |
+| 1 | `utlbmiss` | established |  |  | No valid DMA TLB entry covers the segment of the address. A matching high word whose low word has the valid bit clear counts as a miss. |
+| 0 | `pagefault` | established |  |  | The page-table entry for the page had its valid bit clear. |
 
 ### Register `dma_ctl`
 
-Graphics DMA control. Field positions are the diagnostic's own definitions; the kernel writes 0x2000410c for 4 KiB pages and 4-byte page-table entries (0x2000410e for 16 KiB pages), which decodes to a time limit of 512, a slave limit of 4, cache line 32 words, translation off and interrupt off, and then sets translation and interrupt per transfer. The Indigo PROM writes zero before its memory-clear fill (translation off, 4-byte entries, 4 KiB pages, cache line 4 words, both limits 0). What the two limit fields and the cache-line field do inside the engine is not stated by any held source (the names say a TLB-side limit and a slave-side limit; the cache-line size presumably sets the coherency granularity for snooped transfers). The reset value is unknown. A qtest can check that all defined fields store, that clearing xlate makes the memory address physical, and that ie gates the interrupt output.
+Graphics DMA control. Field positions are the diagnostic's own definitions; the kernel start-up writes 0x2000410c for 4 KiB pages and 4-byte page-table entries ([binary]; 0x2000410e for 16 KiB pages is [source] only), which decodes to a time limit of 512, a slave limit of 4, cache line 32 words, 4-byte entries, 4 KiB pages, interrupt off and translation ON (bit 8 is set in that constant). Each transfer then sets or clears the bits [binary]: the virtual path sets bit 8 and sets bit 4 only for a caller that wants the interrupt; the kernel physical path and the revision-0 descriptor path clear bits 8 and 4. The 4.0.5G PROM DMA test and the Diagnostics 5.2 standalone diagnostic image (ide) write 0x2000400d (8-byte entries, translation off, interrupt off) and print the decoding 'Tlim 512 Slim 4' and 'PHYS, No Int, Cache 32 words, Page 4k, PTE 8 bytes'; the 6.5 ide writes 0x2000400c (4-byte entries). Those strings confirm the positions of pte_size, page_size (0 = 4 KiB), cache_size (3 = 32 words), ie, xlate, slim and tlim [binary]. Both Indigo PROMs write zero before their memory-clear fill [binary] (translation off, 4-byte entries, 4 KiB pages, cache line 4 words and both limits 0 by the field layout). What the two limit fields and the cache-line field do inside the engine is not stated by any held source (the names say a TLB-side limit and a slave-side limit; the cache-line size presumably sets the coherency granularity for snooped transfers). The reset value is unknown. A qtest can check that all defined fields store, that clearing xlate makes the memory address physical, and that ie gates the interrupt output.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 29:20 | `tlim` | established |  | IRIX VDMA header, kernel VDMA initialisation; IRIX IDE graphics VDMA setup; Indigo PROM source (memory clear) | TLB limit. The software value is 512. Position from the diagnostic; meaning unknown. |
-| 16:12 | `slim` | established |  | IRIX VDMA header, kernel VDMA initialisation; IRIX IDE graphics VDMA setup; Indigo PROM source (memory clear) | Slave limit. The software value is 4. Position from the diagnostic; meaning unknown. |
-| 9 | `decslv` | established |  | IRIX VDMA header, kernel VDMA initialisation; IRIX IDE graphics VDMA setup; Indigo PROM source (memory clear) | The GIO slave does true decrementing DMA: with the mode increment bit clear, tell the slave to count addresses down (the GIO 64 byte-count cycle carries a DMA count-direction-down bit). With it clear and the increment bit clear, only the memory side goes backwards. |
-| 8 | `xlate` | established |  | IRIX VDMA header, kernel VDMA initialisation; IRIX IDE graphics VDMA setup; Indigo PROM source (memory clear) | Translate the DMA memory address as virtual through the DMA TLB; clear means physical. |
-| 4 | `ie` | established |  | IRIX VDMA header, kernel VDMA initialisation; IRIX IDE graphics VDMA setup; Indigo PROM source (memory clear) | Enable the DMA interrupt output. |
-| 3:2 | `cache_size` | established |  | IRIX VDMA header, kernel VDMA initialisation; IRIX IDE graphics VDMA setup; Indigo PROM source (memory clear) | Cache line size in words: 0 is 4, 1 is 8, 2 is 16, 3 is 32. The effect inside the engine is not stated. |
-| 1 | `page_size` | established |  | IRIX VDMA header, kernel VDMA initialisation; IRIX IDE graphics VDMA setup; Indigo PROM source (memory clear) | Page size: 0 is 4 KiB, 1 is 16 KiB. With the entry size it sets the span of one DMA TLB segment: page size times page size divided by entry size (4 MiB for 4 KiB pages and 4-byte entries). |
-| 0 | `pte_size` | established |  | IRIX VDMA header, kernel VDMA initialisation; IRIX IDE graphics VDMA setup; Indigo PROM source (memory clear) | Size of a page-table entry in the tables the engine walks: 0 is 4 bytes, 1 is 8 bytes. |
+| 29:20 | `tlim` | established |  |  | TLB limit. The software value is 512. Position from the diagnostic; meaning unknown. |
+| 16:12 | `slim` | established |  |  | Slave limit. The software value is 4. Position from the diagnostic; meaning unknown. |
+| 9 | `decslv` | established |  |  | The GIO slave does true decrementing DMA: with the mode increment bit clear, tell the slave to count addresses down (the GIO 64 byte-count cycle carries a DMA count-direction-down bit). With it clear and the increment bit clear, only the memory side goes backwards. |
+| 8 | `xlate` | established |  |  | Translate the DMA memory address as virtual through the DMA TLB; clear means physical. |
+| 4 | `ie` | established |  |  | Enable the DMA interrupt output. |
+| 3:2 | `cache_size` | established |  |  | Cache line size in words: 0 is 4, 1 is 8, 2 is 16, 3 is 32. The effect inside the engine is not stated. |
+| 1 | `page_size` | established |  |  | Page size: 0 is 4 KiB, 1 is 16 KiB. With the entry size it sets the span of one DMA TLB segment: page size times page size divided by entry size (4 MiB for 4 KiB pages and 4-byte entries). |
+| 0 | `pte_size` | established |  |  | Size of a page-table entry in the tables the engine walks: 0 is 4 bytes, 1 is 8 bytes. |
 
 ### Register `dma_tlb_hi`
 
-DMA TLB entry high word, four entries (the pairs sit 0x10 apart, high word first). Holds the virtual address of one segment, the span that one page of page-table entries maps (4 MiB for 4 KiB pages with 4-byte entries), with the low bits clear. An entry matches when its high word equals the segment of the DMA address and its low word is valid. Software clears unused entries by writing zero and fills a spare entry for the segment after the last one when the stride is negative, because the engine looks up the following segment even when it never reads from it. The reset value is unknown. A qtest can check that each of the four pairs stores independently and that a DMA whose segment matches no pair stops with the TLB-miss cause.
+DMA TLB entry high word, four entries (the pairs sit 0x10 apart, high word first). Holds the virtual address of one segment, the span that one page of page-table entries maps (4 MiB for 4 KiB pages with 4-byte entries), with the low bits clear. An entry matches when its high word equals the segment of the DMA address and its low word is valid. Software clears unused entries by writing zero and fills a spare entry for the segment after the last one: the 6.5 kernel does this on every virtual transfer that uses fewer than four entries, not only for negative strides ([binary]: high word = last segment plus 4 MiB, low word = 2, valid with table address 0), and clears the high words of the remaining entries. The reason (the engine looks up the following segment even when it never reads from it) is [source] only. With 8-byte entries the segment is 2 MiB (the Diagnostics 5.2 standalone diagnostic image (ide) masks the address with 0xffe00000, the 6.5 ide with 0xffc00000 for 4-byte entries) [binary]. The reset value is unknown. A qtest can check that each of the four pairs stores independently and that a DMA whose segment matches no pair stops with the TLB-miss cause.
 
 Array of 4 registers, stride 16.
 
@@ -379,8 +379,8 @@ Array of 4 registers, stride 16.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 25:6 | `pt_addr` | established |  | IRIX kernel VDMA code (TLB setup and fault handling); IRIX IDE graphics VDMA TLB helper; MC Chip Specification page 24 | Physical address of the page-table page, divided by 64. |
-| 1 | `valid` | established |  | IRIX kernel VDMA code (TLB setup and fault handling); IRIX IDE graphics VDMA TLB helper; MC Chip Specification page 24 | Entry valid. |
+| 25:6 | `pt_addr` | established |  |  | Frame number (physical address divided by 4096) of the page-table page; with the low six bits clear the register value is the physical address divided by 64 [binary: vdma_set_tlb, ide TLB helper]. |
+| 1 | `valid` | established |  |  | Entry valid. |
 
 ### Register `rpss_ctr`
 
@@ -400,8 +400,8 @@ DMA line width in bytes and line count. The width is in bytes with no alignment 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:16 | `height` | established |  | IRIX kernel VDMA code; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics | Number of lines. |
-| 15:0 | `width` | established |  | IRIX kernel VDMA code; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics | Line width in bytes. |
+| 31:16 | `height` | established |  |  | Number of lines. |
+| 15:0 | `width` | established |  |  | Line width in bytes. |
 
 ### Register `dma_stride`
 
@@ -409,8 +409,8 @@ Memory-side line stride and vertical zoom. The stride is the signed byte distanc
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 25:16 | `zoom` | inferred |  | IRIX VDMA header (vdma_args); IRIX kernel VDMA code; IRIX IDE graphics VDMA stride and zoom diagnostics | Line repeat count; the header's maximum of 1023 gives ten bits. Bits 31:26 are not described. |
-| 15:0 | `stride` | established |  | IRIX VDMA header (vdma_args); IRIX kernel VDMA code; IRIX IDE graphics VDMA stride and zoom diagnostics | Stride in bytes, two's complement. |
+| 25:16 | `zoom` | inferred |  |  | Line repeat count; the header's maximum of 1023 gives ten bits. Bits 31:26 are not described. |
+| 15:0 | `stride` | established |  |  | Stride in bytes, two's complement. |
 
 ### Register `dma_gio_adr`
 
@@ -426,16 +426,16 @@ DMA mode. The Indigo PROM's memory clear writes 0x5a (long burst, increment, fil
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 6 | `lburst` | established |  | IRIX VDMA header; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics; the IRIX 6.5 GR2 kernel driver object (pixel DMA routine) | Long-burst transfers; used when software flushes the cache instead of snooping. |
-| 5 | `snoop` | established |  | IRIX VDMA header; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics; the IRIX 6.5 GR2 kernel driver object (pixel DMA routine) | Snoop the CPU cache during the transfer (short bursts); needs cpuctrl0.snoop_en. |
-| 4 | `inca` | established |  | IRIX VDMA header; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics; the IRIX 6.5 GR2 kernel driver object (pixel DMA routine) | Memory address increments (clear: decrements, 16-bit aligned steps in the diagnostic). |
-| 3 | `fill` | established |  | IRIX VDMA header; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics; the IRIX 6.5 GR2 kernel driver object (pixel DMA routine) | Write a constant (the value in dma_gio_adrs) to memory instead of reading the GIO side. The constant is a 32-bit word whose byte lanes follow the memory address: a two-byte fill that starts at the last byte of a word writes that byte's lane of the constant and the first byte lane of the next word's. |
-| 2 | `sync` | established |  | IRIX VDMA header; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics; the IRIX 6.5 GR2 kernel driver object (pixel DMA routine) | Delay the transfer until the graphics board asserts its DMA synchronisation input (the MC's gio_dmasync_n pin, specification page 39); the Express board uses it to start on vertical retrace. |
-| 1 | `gtoh` | established |  | IRIX VDMA header; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics; the IRIX 6.5 GR2 kernel driver object (pixel DMA routine) | Transfer from graphics to host memory (clear: host to graphics). |
+| 6 | `lburst` | established |  |  | Long-burst transfers; used when software flushes the cache instead of snooping. |
+| 5 | `snoop` | established |  |  | Snoop the CPU cache during the transfer (short bursts); needs cpuctrl0.snoop_en. |
+| 4 | `inca` | established |  |  | Memory address increments (clear: decrements, 16-bit aligned steps in the diagnostic). |
+| 3 | `fill` | established |  |  | Write a constant (the value in dma_gio_adrs) to memory instead of reading the GIO side. The constant is a 32-bit word whose byte lanes follow the memory address: a two-byte fill that starts at the last byte of a word writes that byte's lane of the constant and the first byte lane of the next word's. |
+| 2 | `sync` | established |  |  | Delay the transfer until the graphics board asserts its DMA synchronisation input (the MC's gio_dmasync_n pin, specification page 39); the Express board uses it to start on vertical retrace. |
+| 1 | `gtoh` | established |  |  | Transfer from graphics to host memory (clear: host to graphics). |
 
 ### Register `dma_count`
 
-Working counters of the running transfer: the remaining zoom count and the remaining byte count of the current line. Established: the register reads and writes, the diagnostic saves and restores it with the other state across a stop, and the Indigo PROM writes 1 in bits 31:16 before a fill, commenting that this is the zoom factor of one. Inferred: the high half is the zoom count and the low half the bytes left in the line; the kernel never writes the register and starts transfers correctly, so the start write must reload it from dma_size and dma_stride (the PROM write is then redundant). The reset value is unknown. A qtest can check readback and that it is reloaded when a transfer starts.
+Working counters of the running transfer: the remaining zoom count and the remaining byte count of the current line. Established: the register reads and writes, the diagnostic saves and restores it with the other state across a stop, and the Indigo PROM writes 1 in bits 31:16 before a fill, commenting that this is the zoom factor of one. Inferred: the high half is the zoom count and the low half the bytes left in the line; the kernel never writes the register and starts transfers correctly ([binary]: the 6.5 kernel VDMA object has no write to this register), so the start write must reload it from dma_size and dma_stride (the PROM write is then redundant). The reset value is unknown. A qtest can check readback and that it is reloaded when a transfer starts.
 
 ### Register `dma_stdma`
 
@@ -443,17 +443,17 @@ Start or resume the transfer. A write of 1 resumes a stopped transfer from the s
 
 ### Register `dma_run`
 
-DMA status: the cause bits plus a running bit. The PROM polls the running bit to wait for its memory clear; the kernel polls it with a timeout of about half a second per 4 KiB page. A write is ignored. The reset value is unknown. A qtest can check that bit 6 reads 1 while a long fill runs and 0 afterwards, and that bits 5:0 equal dma_cause.
+DMA status: the cause bits plus a running bit. The PROM polls the running bit to wait for its memory clear; the kernel polls bit 6 up to 500000 times with a one microsecond delay each, about half a second, and restarts the count after each repaired fault ([binary] vdma_wait; the 4.0.5G PROM and ide diagnostics use the same count). A write is ignored. The reset value is unknown. A qtest can check that bit 6 reads 1 while a long fill runs and 0 afterwards, and that bits 5:0 equal dma_cause.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 6 | `running` | established |  | IRIX VDMA header; IRIX kernel VDMA code; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics | A DMA is in progress. |
-| 5 | `bpte` | established |  | IRIX VDMA header; IRIX kernel VDMA code; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics | As in the cause register. |
-| 4 | `bmem` | established |  | IRIX VDMA header; IRIX kernel VDMA code; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics | As in the cause register. |
-| 3 | `complete` | established |  | IRIX VDMA header; IRIX kernel VDMA code; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics | As in the cause register. |
-| 2 | `clean` | established |  | IRIX VDMA header; IRIX kernel VDMA code; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics | As in the cause register. |
-| 1 | `utlbmiss` | established |  | IRIX VDMA header; IRIX kernel VDMA code; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics | As in the cause register. |
-| 0 | `pagefault` | established |  | IRIX VDMA header; IRIX kernel VDMA code; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics | As in the cause register. |
+| 6 | `running` | established |  |  | A DMA is in progress. |
+| 5 | `bpte` | established |  |  | As in the cause register. |
+| 4 | `bmem` | established |  |  | As in the cause register. |
+| 3 | `complete` | established |  |  | As in the cause register. |
+| 2 | `clean` | established |  |  | As in the cause register. |
+| 1 | `utlbmiss` | established |  |  | As in the cause register. |
+| 0 | `pagefault` | established |  |  | As in the cause register. |
 
 ### Register `dma_memadrds`
 

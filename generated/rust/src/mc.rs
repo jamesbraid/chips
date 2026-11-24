@@ -1,6 +1,6 @@
 // @generated from devices/mc/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 d4acc1b5b9516ade89bb3e473f69ebdf9e6535982e99e36a87cf8b1b50de8e9a
+// input sha256 a694e140900bebb6e44cb2be68fbaa2a2015c784ba406acf544416ec551c7d4b
 // SGI MC memory controller of the R4000 Indigo, Indy and Indigo2: CPU control, GIO arbitration, memory configuration, error reporting and the graphics DMA engine
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1311,7 +1311,7 @@ pub mod dma_cause {
         }
     }
 }
-/// Graphics DMA control. Field positions are the diagnostic's own definitions; the kernel writes 0x2000410c for 4 KiB pages and 4-byte page-table entries (established)
+/// Graphics DMA control. Field positions are the diagnostic's own definitions; the kernel start-up writes 0x2000410c for 4 KiB pages and 4-byte page-tabl (established)
 pub mod dma_ctl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x16c;
@@ -1580,7 +1580,7 @@ pub mod dma_stdma {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2044;
 }
-/// DMA status: the cause bits plus a running bit. The PROM polls the running bit to wait for its memory clear; the kernel polls it with a timeout of abou (established)
+/// DMA status: the cause bits plus a running bit. The PROM polls the running bit to wait for its memory clear; the kernel polls bit 6 up to 500000 times  (established)
 pub mod dma_run {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x204c;

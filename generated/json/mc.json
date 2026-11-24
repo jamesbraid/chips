@@ -1,6 +1,6 @@
 {
  "generator": "defs-gen 4",
- "input_sha256": "d4acc1b5b9516ade89bb3e473f69ebdf9e6535982e99e36a87cf8b1b50de8e9a",
+ "input_sha256": "a694e140900bebb6e44cb2be68fbaa2a2015c784ba406acf544416ec551c7d4b",
  "schema": "defs-flat/1",
  "source": "devices/mc/registers.toml",
  "profile": "public",
@@ -1332,8 +1332,7 @@
    "stride": 4,
    "space": "mc",
    "reset": "unknown",
-   "grade": "established",
-   "from": "IRIX sys/mc.h (name); IRIX IDE graphics VDMA mask diagnostic; MC Chip Specification page 24 (offset list)"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1346,8 +1345,7 @@
    "stride": 4,
    "space": "mc",
    "reset": "unknown",
-   "grade": "established",
-   "from": "IRIX sys/mc.h (name); IRIX IDE graphics VDMA mask diagnostic; MC Chip Specification page 24"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1360,8 +1358,7 @@
    "stride": 4,
    "space": "mc",
    "reset": "unknown",
-   "grade": "established",
-   "from": "IRIX VDMA header and kernel VDMA code; IRIX IDE graphics VDMA diagnostics (virtual-address and context-switch tests); MC Chip Specification page 3 and page 40 (int_dma_done pin)"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1369,8 +1366,7 @@
    "name": "dma_cause.bpte",
    "hi": 5,
    "lo": 5,
-   "grade": "established",
-   "from": "IRIX VDMA header and kernel VDMA code; IRIX IDE graphics VDMA diagnostics (virtual-address and context-switch tests); MC Chip Specification page 3 and page 40 (int_dma_done pin)"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1378,8 +1374,7 @@
    "name": "dma_cause.bmem",
    "hi": 4,
    "lo": 4,
-   "grade": "established",
-   "from": "IRIX VDMA header and kernel VDMA code; IRIX IDE graphics VDMA diagnostics (virtual-address and context-switch tests); MC Chip Specification page 3 and page 40 (int_dma_done pin)"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1387,8 +1382,7 @@
    "name": "dma_cause.complete",
    "hi": 3,
    "lo": 3,
-   "grade": "established",
-   "from": "IRIX VDMA header and kernel VDMA code; IRIX IDE graphics VDMA diagnostics (virtual-address and context-switch tests); MC Chip Specification page 3 and page 40 (int_dma_done pin)"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1396,8 +1390,7 @@
    "name": "dma_cause.clean",
    "hi": 2,
    "lo": 2,
-   "grade": "established",
-   "from": "IRIX VDMA header and kernel VDMA code; IRIX IDE graphics VDMA diagnostics (virtual-address and context-switch tests); MC Chip Specification page 3 and page 40 (int_dma_done pin)"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1405,8 +1398,7 @@
    "name": "dma_cause.utlbmiss",
    "hi": 1,
    "lo": 1,
-   "grade": "established",
-   "from": "IRIX VDMA header and kernel VDMA code; IRIX IDE graphics VDMA diagnostics (virtual-address and context-switch tests); MC Chip Specification page 3 and page 40 (int_dma_done pin)"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1414,8 +1406,7 @@
    "name": "dma_cause.pagefault",
    "hi": 0,
    "lo": 0,
-   "grade": "established",
-   "from": "IRIX VDMA header and kernel VDMA code; IRIX IDE graphics VDMA diagnostics (virtual-address and context-switch tests); MC Chip Specification page 3 and page 40 (int_dma_done pin)"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1428,8 +1419,7 @@
    "stride": 4,
    "space": "mc",
    "reset": "unknown",
-   "grade": "established",
-   "from": "IRIX VDMA header, kernel VDMA initialisation; IRIX IDE graphics VDMA setup; Indigo PROM source (memory clear)"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1437,8 +1427,7 @@
    "name": "dma_ctl.tlim",
    "hi": 29,
    "lo": 20,
-   "grade": "established",
-   "from": "IRIX VDMA header, kernel VDMA initialisation; IRIX IDE graphics VDMA setup; Indigo PROM source (memory clear)"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1446,8 +1435,7 @@
    "name": "dma_ctl.slim",
    "hi": 16,
    "lo": 12,
-   "grade": "established",
-   "from": "IRIX VDMA header, kernel VDMA initialisation; IRIX IDE graphics VDMA setup; Indigo PROM source (memory clear)"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1455,8 +1443,7 @@
    "name": "dma_ctl.decslv",
    "hi": 9,
    "lo": 9,
-   "grade": "established",
-   "from": "IRIX VDMA header, kernel VDMA initialisation; IRIX IDE graphics VDMA setup; Indigo PROM source (memory clear)"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1464,8 +1451,7 @@
    "name": "dma_ctl.xlate",
    "hi": 8,
    "lo": 8,
-   "grade": "established",
-   "from": "IRIX VDMA header, kernel VDMA initialisation; IRIX IDE graphics VDMA setup; Indigo PROM source (memory clear)"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1473,8 +1459,7 @@
    "name": "dma_ctl.ie",
    "hi": 4,
    "lo": 4,
-   "grade": "established",
-   "from": "IRIX VDMA header, kernel VDMA initialisation; IRIX IDE graphics VDMA setup; Indigo PROM source (memory clear)"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1482,8 +1467,7 @@
    "name": "dma_ctl.cache_size",
    "hi": 3,
    "lo": 2,
-   "grade": "established",
-   "from": "IRIX VDMA header, kernel VDMA initialisation; IRIX IDE graphics VDMA setup; Indigo PROM source (memory clear)"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1491,8 +1475,7 @@
    "name": "dma_ctl.page_size",
    "hi": 1,
    "lo": 1,
-   "grade": "established",
-   "from": "IRIX VDMA header, kernel VDMA initialisation; IRIX IDE graphics VDMA setup; Indigo PROM source (memory clear)"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1500,8 +1483,7 @@
    "name": "dma_ctl.pte_size",
    "hi": 0,
    "lo": 0,
-   "grade": "established",
-   "from": "IRIX VDMA header, kernel VDMA initialisation; IRIX IDE graphics VDMA setup; Indigo PROM source (memory clear)"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1514,8 +1496,7 @@
    "stride": 16,
    "space": "mc",
    "reset": "unknown",
-   "grade": "established",
-   "from": "IRIX kernel VDMA code (TLB setup and fault handling); IRIX IDE graphics VDMA TLB helper; MC Chip Specification page 24"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1528,8 +1509,7 @@
    "stride": 16,
    "space": "mc",
    "reset": "unknown",
-   "grade": "established",
-   "from": "IRIX kernel VDMA code (TLB setup and fault handling); IRIX IDE graphics VDMA TLB helper; MC Chip Specification page 24"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1537,8 +1517,7 @@
    "name": "dma_tlb_lo.pt_addr",
    "hi": 25,
    "lo": 6,
-   "grade": "established",
-   "from": "IRIX kernel VDMA code (TLB setup and fault handling); IRIX IDE graphics VDMA TLB helper; MC Chip Specification page 24"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1546,8 +1525,7 @@
    "name": "dma_tlb_lo.valid",
    "hi": 1,
    "lo": 1,
-   "grade": "established",
-   "from": "IRIX kernel VDMA code (TLB setup and fault handling); IRIX IDE graphics VDMA TLB helper; MC Chip Specification page 24"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1574,8 +1552,7 @@
    "stride": 4,
    "space": "mc",
    "reset": "unknown",
-   "grade": "established",
-   "from": "IRIX sys/mc.h; IRIX kernel VDMA code; IRIX IDE graphics VDMA diagnostics"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1588,8 +1565,7 @@
    "stride": 4,
    "space": "mc",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "IRIX sys/mc.h (name and note); IRIX IDE graphics VDMA diagnostics (default-register, virtual-address and one-register tests); MC Chip Specification page 24"
+   "grade": "inferred"
   },
   {
    "unit": "mc",
@@ -1602,8 +1578,7 @@
    "stride": 4,
    "space": "mc",
    "reset": "unknown",
-   "grade": "established",
-   "from": "IRIX kernel VDMA code; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1611,8 +1586,7 @@
    "name": "dma_size.height",
    "hi": 31,
    "lo": 16,
-   "grade": "established",
-   "from": "IRIX kernel VDMA code; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1620,8 +1594,7 @@
    "name": "dma_size.width",
    "hi": 15,
    "lo": 0,
-   "grade": "established",
-   "from": "IRIX kernel VDMA code; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1634,8 +1607,7 @@
    "stride": 4,
    "space": "mc",
    "reset": "unknown",
-   "grade": "established",
-   "from": "IRIX VDMA header (vdma_args); IRIX kernel VDMA code; IRIX IDE graphics VDMA stride and zoom diagnostics"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1643,8 +1615,7 @@
    "name": "dma_stride.zoom",
    "hi": 25,
    "lo": 16,
-   "grade": "inferred",
-   "from": "IRIX VDMA header (vdma_args); IRIX kernel VDMA code; IRIX IDE graphics VDMA stride and zoom diagnostics"
+   "grade": "inferred"
   },
   {
    "unit": "mc",
@@ -1652,8 +1623,7 @@
    "name": "dma_stride.stride",
    "hi": 15,
    "lo": 0,
-   "grade": "established",
-   "from": "IRIX VDMA header (vdma_args); IRIX kernel VDMA code; IRIX IDE graphics VDMA stride and zoom diagnostics"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1666,8 +1636,7 @@
    "stride": 4,
    "space": "mc",
    "reset": "unknown",
-   "grade": "established",
-   "from": "IRIX sys/mc.h; IRIX IDE graphics VDMA diagnostics (one-register, context-switch)"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1680,8 +1649,7 @@
    "stride": 4,
    "space": "mc",
    "reset": "unknown",
-   "grade": "established",
-   "from": "IRIX sys/mc.h; IRIX kernel VDMA code; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1694,8 +1662,7 @@
    "stride": 4,
    "space": "mc",
    "reset": "unknown",
-   "grade": "established",
-   "from": "IRIX VDMA header; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics; the IRIX 6.5 GR2 kernel driver object (pixel DMA routine)"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1703,8 +1670,7 @@
    "name": "dma_mode.lburst",
    "hi": 6,
    "lo": 6,
-   "grade": "established",
-   "from": "IRIX VDMA header; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics; the IRIX 6.5 GR2 kernel driver object (pixel DMA routine)"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1712,8 +1678,7 @@
    "name": "dma_mode.snoop",
    "hi": 5,
    "lo": 5,
-   "grade": "established",
-   "from": "IRIX VDMA header; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics; the IRIX 6.5 GR2 kernel driver object (pixel DMA routine)"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1721,8 +1686,7 @@
    "name": "dma_mode.inca",
    "hi": 4,
    "lo": 4,
-   "grade": "established",
-   "from": "IRIX VDMA header; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics; the IRIX 6.5 GR2 kernel driver object (pixel DMA routine)"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1730,8 +1694,7 @@
    "name": "dma_mode.fill",
    "hi": 3,
    "lo": 3,
-   "grade": "established",
-   "from": "IRIX VDMA header; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics; the IRIX 6.5 GR2 kernel driver object (pixel DMA routine)"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1739,8 +1702,7 @@
    "name": "dma_mode.sync",
    "hi": 2,
    "lo": 2,
-   "grade": "established",
-   "from": "IRIX VDMA header; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics; the IRIX 6.5 GR2 kernel driver object (pixel DMA routine)"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1748,8 +1710,7 @@
    "name": "dma_mode.gtoh",
    "hi": 1,
    "lo": 1,
-   "grade": "established",
-   "from": "IRIX VDMA header; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics; the IRIX 6.5 GR2 kernel driver object (pixel DMA routine)"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1762,8 +1723,7 @@
    "stride": 4,
    "space": "mc",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "IRIX sys/mc.h (name); Indigo PROM source (memory clear); IRIX IDE graphics context-switch diagnostic; MC Chip Specification page 24"
+   "grade": "inferred"
   },
   {
    "unit": "mc",
@@ -1776,8 +1736,7 @@
    "stride": 4,
    "space": "mc",
    "reset": "unknown",
-   "grade": "established",
-   "from": "IRIX kernel VDMA code; IRIX IDE graphics VDMA stop/restart and context-switch diagnostics"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1790,8 +1749,7 @@
    "stride": 4,
    "space": "mc",
    "reset": "unknown",
-   "grade": "established",
-   "from": "IRIX VDMA header; IRIX kernel VDMA code; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1799,8 +1757,7 @@
    "name": "dma_run.running",
    "hi": 6,
    "lo": 6,
-   "grade": "established",
-   "from": "IRIX VDMA header; IRIX kernel VDMA code; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1808,8 +1765,7 @@
    "name": "dma_run.bpte",
    "hi": 5,
    "lo": 5,
-   "grade": "established",
-   "from": "IRIX VDMA header; IRIX kernel VDMA code; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1817,8 +1773,7 @@
    "name": "dma_run.bmem",
    "hi": 4,
    "lo": 4,
-   "grade": "established",
-   "from": "IRIX VDMA header; IRIX kernel VDMA code; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1826,8 +1781,7 @@
    "name": "dma_run.complete",
    "hi": 3,
    "lo": 3,
-   "grade": "established",
-   "from": "IRIX VDMA header; IRIX kernel VDMA code; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1835,8 +1789,7 @@
    "name": "dma_run.clean",
    "hi": 2,
    "lo": 2,
-   "grade": "established",
-   "from": "IRIX VDMA header; IRIX kernel VDMA code; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1844,8 +1797,7 @@
    "name": "dma_run.utlbmiss",
    "hi": 1,
    "lo": 1,
-   "grade": "established",
-   "from": "IRIX VDMA header; IRIX kernel VDMA code; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1853,8 +1805,7 @@
    "name": "dma_run.pagefault",
    "hi": 0,
    "lo": 0,
-   "grade": "established",
-   "from": "IRIX VDMA header; IRIX kernel VDMA code; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics"
+   "grade": "established"
   },
   {
    "unit": "mc",
@@ -1867,8 +1818,7 @@
    "stride": 4,
    "space": "mc",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "IRIX sys/mc.h (name and note); IRIX IDE graphics VDMA one-register diagnostic"
+   "grade": "inferred"
   },
   {
    "unit": "mc",

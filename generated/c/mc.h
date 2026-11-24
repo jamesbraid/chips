@@ -1,7 +1,7 @@
 /* generated from devices/mc/registers.toml by defs-gen - do not edit, change
  * the source */
 /* defs-gen 4 */
-/* input sha256 d4acc1b5b9516ade89bb3e473f69ebdf9e6535982e99e36a87cf8b1b50de8e9a */
+/* input sha256 a694e140900bebb6e44cb2be68fbaa2a2015c784ba406acf544416ec551c7d4b */
 /* SGI MC memory controller of the R4000 Indigo, Indy and Indigo2: CPU control,
  * GIO arbitration, memory configuration, error reporting and the graphics DMA
  * engine */
@@ -567,15 +567,15 @@
  * address with the mask bits cleared and the substitution register holding the
  * same bits, and the DMA reaches the same slave. Software that does not use the
  * feature writes zero to both registers (kernel start-up and the diagnostic
- * setup do; the Indigo PROM never touches them), which leaves the address as
- * programmed. Whether the replacement applies to every address the engine
- * generates while a line advances, or only to the programmed start address, is
- * not shown by any held source. The reset value is unknown. A qtest can check
- * that the register stores all 32 bits and that a transfer with mask 0 and
- * substitution 0 reaches the programmed GIO address unchanged.
+ * setup do; the 4.0.5G PROM zeroes them in its DMA test setup and the 4.0.5D
+ * PROM never touches them), which leaves the address as programmed. Whether the
+ * replacement applies to every address the engine generates while a line
+ * advances, or only to the programmed start address, is not shown by any held
+ * source. The reset value is unknown. A qtest can check that the register
+ * stores all 32 bits and that a transfer with mask 0 and substitution 0 reaches
+ * the programmed GIO address unchanged.
  */
-/* dma_gio_mask: rw32, space mc, reset unknown; IRIX sys/mc.h (name); IRIX IDE
- * graphics VDMA mask diagnostic; MC Chip Specification page 24 (offset list) */
+/* dma_gio_mask: rw32, space mc, reset unknown */
 #define MC_DMA_GIO_MASK_OFFSET                       0x154u /* established */
 
 /*
@@ -585,8 +585,7 @@
  * is unknown. A qtest can check readback and, with a mask of 0xffffffff, that a
  * transfer programmed with GIO address 0 lands on the substitution address.
  */
-/* dma_gio_sub: rw32, space mc, reset unknown; IRIX sys/mc.h (name); IRIX IDE
- * graphics VDMA mask diagnostic; MC Chip Specification page 24 */
+/* dma_gio_sub: rw32, space mc, reset unknown */
 #define MC_DMA_GIO_SUB_OFFSET                        0x15cu /* established */
 
 /*
@@ -605,9 +604,7 @@
  * zero clears every cause and deasserts the interrupt output, that a write of a
  * value stores it, and that a finished DMA sets bit 3.
  */
-/* dma_cause: rw32, space mc, reset unknown; IRIX VDMA header and kernel VDMA
- * code; IRIX IDE graphics VDMA diagnostics (virtual-address and context-switch
- * tests); MC Chip Specification page 3 and page 40 (int_dma_done pin) */
+/* dma_cause: rw32, space mc, reset unknown */
 #define MC_DMA_CAUSE_OFFSET                          0x164u /* established */
 #define MC_DMA_CAUSE_BPTE_SHIFT                      5 /* established */
 #define MC_DMA_CAUSE_BPTE_MASK                       0x1u
@@ -630,22 +627,29 @@
 
 /*
  * Graphics DMA control. Field positions are the diagnostic's own definitions;
- * the kernel writes 0x2000410c for 4 KiB pages and 4-byte page-table entries
- * (0x2000410e for 16 KiB pages), which decodes to a time limit of 512, a slave
- * limit of 4, cache line 32 words, translation off and interrupt off, and then
- * sets translation and interrupt per transfer. The Indigo PROM writes zero
- * before its memory-clear fill (translation off, 4-byte entries, 4 KiB pages,
- * cache line 4 words, both limits 0). What the two limit fields and the
- * cache-line field do inside the engine is not stated by any held source (the
- * names say a TLB-side limit and a slave-side limit; the cache-line size
- * presumably sets the coherency granularity for snooped transfers). The reset
- * value is unknown. A qtest can check that all defined fields store, that
- * clearing xlate makes the memory address physical, and that ie gates the
- * interrupt output.
+ * the kernel start-up writes 0x2000410c for 4 KiB pages and 4-byte page-table
+ * entries ([binary]; 0x2000410e for 16 KiB pages is [source] only), which
+ * decodes to a time limit of 512, a slave limit of 4, cache line 32 words,
+ * 4-byte entries, 4 KiB pages, interrupt off and translation ON (bit 8 is set
+ * in that constant). Each transfer then sets or clears the bits [binary]: the
+ * virtual path sets bit 8 and sets bit 4 only for a caller that wants the
+ * interrupt; the kernel physical path and the revision-0 descriptor path clear
+ * bits 8 and 4. The 4.0.5G PROM DMA test and the Diagnostics 5.2 standalone
+ * diagnostic image (ide) write 0x2000400d (8-byte entries, translation off,
+ * interrupt off) and print the decoding 'Tlim 512 Slim 4' and 'PHYS, No Int,
+ * Cache 32 words, Page 4k, PTE 8 bytes'; the 6.5 ide writes 0x2000400c (4-byte
+ * entries). Those strings confirm the positions of pte_size, page_size (0 = 4
+ * KiB), cache_size (3 = 32 words), ie, xlate, slim and tlim [binary]. Both
+ * Indigo PROMs write zero before their memory-clear fill [binary] (translation
+ * off, 4-byte entries, 4 KiB pages, cache line 4 words and both limits 0 by the
+ * field layout). What the two limit fields and the cache-line field do inside
+ * the engine is not stated by any held source (the names say a TLB-side limit
+ * and a slave-side limit; the cache-line size presumably sets the coherency
+ * granularity for snooped transfers). The reset value is unknown. A qtest can
+ * check that all defined fields store, that clearing xlate makes the memory
+ * address physical, and that ie gates the interrupt output.
  */
-/* dma_ctl: rw32, space mc, reset unknown; IRIX VDMA header, kernel VDMA
- * initialisation; IRIX IDE graphics VDMA setup; Indigo PROM source (memory
- * clear) */
+/* dma_ctl: rw32, space mc, reset unknown */
 #define MC_DMA_CTL_OFFSET                            0x16cu /* established */
 #define MC_DMA_CTL_TLIM_SHIFT                        20 /* established */
 #define MC_DMA_CTL_TLIM_MASK                         0x3ffu
@@ -678,15 +682,19 @@
  * page-table entries maps (4 MiB for 4 KiB pages with 4-byte entries), with the
  * low bits clear. An entry matches when its high word equals the segment of the
  * DMA address and its low word is valid. Software clears unused entries by
- * writing zero and fills a spare entry for the segment after the last one when
- * the stride is negative, because the engine looks up the following segment
- * even when it never reads from it. The reset value is unknown. A qtest can
- * check that each of the four pairs stores independently and that a DMA whose
- * segment matches no pair stops with the TLB-miss cause.
+ * writing zero and fills a spare entry for the segment after the last one: the
+ * 6.5 kernel does this on every virtual transfer that uses fewer than four
+ * entries, not only for negative strides ([binary]: high word = last segment
+ * plus 4 MiB, low word = 2, valid with table address 0), and clears the high
+ * words of the remaining entries. The reason (the engine looks up the following
+ * segment even when it never reads from it) is [source] only. With 8-byte
+ * entries the segment is 2 MiB (the Diagnostics 5.2 standalone diagnostic image
+ * (ide) masks the address with 0xffe00000, the 6.5 ide with 0xffc00000 for
+ * 4-byte entries) [binary]. The reset value is unknown. A qtest can check that
+ * each of the four pairs stores independently and that a DMA whose segment
+ * matches no pair stops with the TLB-miss cause.
  */
-/* dma_tlb_hi: rw32, space mc, reset unknown; IRIX kernel VDMA code (TLB setup
- * and fault handling); IRIX IDE graphics VDMA TLB helper; MC Chip Specification
- * page 24 */
+/* dma_tlb_hi: rw32, space mc, reset unknown */
 #define MC_DMA_TLB_HI_OFFSET                         0x184u /* established */
 #define MC_DMA_TLB_HI_COUNT                          4
 #define MC_DMA_TLB_HI_STRIDE                         16
@@ -701,9 +709,7 @@
  * entries must have reached memory (the kernel flushes its cache before
  * starting). The reset value is unknown.
  */
-/* dma_tlb_lo: rw32, space mc, reset unknown; IRIX kernel VDMA code (TLB setup
- * and fault handling); IRIX IDE graphics VDMA TLB helper; MC Chip Specification
- * page 24 */
+/* dma_tlb_lo: rw32, space mc, reset unknown */
 #define MC_DMA_TLB_LO_OFFSET                         0x18cu /* established */
 #define MC_DMA_TLB_LO_COUNT                          4
 #define MC_DMA_TLB_LO_STRIDE                         16
@@ -736,8 +742,7 @@
  * after a physical-mode DMA it has moved by the bytes transferred (inferred for
  * the exact value).
  */
-/* dma_memadr: rw32, space mc, reset unknown; IRIX sys/mc.h; IRIX kernel VDMA
- * code; IRIX IDE graphics VDMA diagnostics */
+/* dma_memadr: rw32, space mc, reset unknown */
 #define MC_DMA_MEMADR_OFFSET                         0x2004u /* established */
 
 /*
@@ -755,9 +760,7 @@
  * snoop set and graphics-to-host clear, and that dma_size reads back one line
  * of 12 bytes.
  */
-/* dma_memadrd: w32, space mc, reset unknown; IRIX sys/mc.h (name and note);
- * IRIX IDE graphics VDMA diagnostics (default-register, virtual-address and
- * one-register tests); MC Chip Specification page 24 */
+/* dma_memadrd: w32, space mc, reset unknown */
 #define MC_DMA_MEMADRD_OFFSET                        0x200cu /* inferred */
 
 /*
@@ -771,8 +774,7 @@
  * can check readback and that a fill of N lines of W bytes writes exactly N * W
  * bytes when the stride is zero.
  */
-/* dma_size: rw32, space mc, reset unknown; IRIX kernel VDMA code; Indigo PROM
- * source (memory clear); IRIX IDE graphics VDMA diagnostics */
+/* dma_size: rw32, space mc, reset unknown */
 #define MC_DMA_SIZE_OFFSET                           0x2014u /* established */
 #define MC_DMA_SIZE_HEIGHT_SHIFT                     16 /* established */
 #define MC_DMA_SIZE_HEIGHT_MASK                      0xffffu
@@ -795,8 +797,7 @@
  * unknown. A qtest can check readback of both halves and that a one-line zoom-N
  * transfer sends N copies.
  */
-/* dma_stride: rw32, space mc, reset unknown; IRIX VDMA header (vdma_args); IRIX
- * kernel VDMA code; IRIX IDE graphics VDMA stride and zoom diagnostics */
+/* dma_stride: rw32, space mc, reset unknown */
 #define MC_DMA_STRIDE_OFFSET                         0x201cu /* established */
 #define MC_DMA_STRIDE_ZOOM_SHIFT                     16 /* inferred */
 #define MC_DMA_STRIDE_ZOOM_MASK                      0x3ffu
@@ -816,8 +817,7 @@
  * addresses itself. The reset value is unknown. A qtest can check that a write
  * does not start a transfer and that dma_run.running stays 0.
  */
-/* dma_gio_adr: rw32, space mc, reset unknown; IRIX sys/mc.h; IRIX IDE graphics
- * VDMA diagnostics (one-register, context-switch) */
+/* dma_gio_adr: rw32, space mc, reset unknown */
 #define MC_DMA_GIO_ADR_OFFSET                        0x2024u /* established */
 
 /*
@@ -831,9 +831,7 @@
  * transfer) and that the transfer uses the registers' contents at the time of
  * the write.
  */
-/* dma_gio_adrs: w32, space mc, reset unknown; IRIX sys/mc.h; IRIX kernel VDMA
- * code; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics
- */
+/* dma_gio_adrs: w32, space mc, reset unknown */
 #define MC_DMA_GIO_ADRS_OFFSET                       0x202cu /* established */
 
 /*
@@ -845,9 +843,7 @@
  * A qtest can check readback and that fill mode writes the constant in
  * dma_gio_adrs over the range.
  */
-/* dma_mode: rw32, space mc, reset unknown; IRIX VDMA header; Indigo PROM source
- * (memory clear); IRIX IDE graphics VDMA diagnostics; the IRIX 6.5 GR2 kernel
- * driver object (pixel DMA routine) */
+/* dma_mode: rw32, space mc, reset unknown */
 #define MC_DMA_MODE_OFFSET                           0x2034u /* established */
 #define MC_DMA_MODE_LBURST_SHIFT                     6 /* established */
 #define MC_DMA_MODE_LBURST_MASK                      0x1u
@@ -875,14 +871,13 @@
  * stop, and the Indigo PROM writes 1 in bits 31:16 before a fill, commenting
  * that this is the zoom factor of one. Inferred: the high half is the zoom
  * count and the low half the bytes left in the line; the kernel never writes
- * the register and starts transfers correctly, so the start write must reload
- * it from dma_size and dma_stride (the PROM write is then redundant). The reset
- * value is unknown. A qtest can check readback and that it is reloaded when a
+ * the register and starts transfers correctly ([binary]: the 6.5 kernel VDMA
+ * object has no write to this register), so the start write must reload it from
+ * dma_size and dma_stride (the PROM write is then redundant). The reset value
+ * is unknown. A qtest can check readback and that it is reloaded when a
  * transfer starts.
  */
-/* dma_count: rw32, space mc, reset unknown; IRIX sys/mc.h (name); Indigo PROM
- * source (memory clear); IRIX IDE graphics context-switch diagnostic; MC Chip
- * Specification page 24 */
+/* dma_count: rw32, space mc, reset unknown */
 #define MC_DMA_COUNT_OFFSET                          0x203cu /* inferred */
 
 /*
@@ -896,20 +891,19 @@
  * write of 0 stops a long fill with dma_run.complete clear and that a write of
  * 1 finishes it with the correct final contents.
  */
-/* dma_stdma: rw32, space mc, reset unknown; IRIX kernel VDMA code; IRIX IDE
- * graphics VDMA stop/restart and context-switch diagnostics */
+/* dma_stdma: rw32, space mc, reset unknown */
 #define MC_DMA_STDMA_OFFSET                          0x2044u /* established */
 
 /*
  * DMA status: the cause bits plus a running bit. The PROM polls the running bit
- * to wait for its memory clear; the kernel polls it with a timeout of about
- * half a second per 4 KiB page. A write is ignored. The reset value is unknown.
- * A qtest can check that bit 6 reads 1 while a long fill runs and 0 afterwards,
- * and that bits 5:0 equal dma_cause.
+ * to wait for its memory clear; the kernel polls bit 6 up to 500000 times with
+ * a one microsecond delay each, about half a second, and restarts the count
+ * after each repaired fault ([binary] vdma_wait; the 4.0.5G PROM and ide
+ * diagnostics use the same count). A write is ignored. The reset value is
+ * unknown. A qtest can check that bit 6 reads 1 while a long fill runs and 0
+ * afterwards, and that bits 5:0 equal dma_cause.
  */
-/* dma_run: r32, space mc, reset unknown; IRIX VDMA header; IRIX kernel VDMA
- * code; Indigo PROM source (memory clear); IRIX IDE graphics VDMA diagnostics
- */
+/* dma_run: r32, space mc, reset unknown */
 #define MC_DMA_RUN_OFFSET                            0x204cu /* established */
 #define MC_DMA_RUN_RUNNING_SHIFT                     6 /* established */
 #define MC_DMA_RUN_RUNNING_MASK                      0x1u
@@ -941,8 +935,7 @@
  * defaults cover is unknown, as for dma_memadrd. A qtest can check that one
  * write after dma_gio_adr runs a default 12-byte transfer to completion.
  */
-/* dma_memadrds: w32, space mc, reset unknown; IRIX sys/mc.h (name and note);
- * IRIX IDE graphics VDMA one-register diagnostic */
+/* dma_memadrds: w32, space mc, reset unknown */
 #define MC_DMA_MEMADRDS_OFFSET                       0x2074u /* inferred */
 
 /*

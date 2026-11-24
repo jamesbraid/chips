@@ -1,6 +1,6 @@
 """generated from devices/mc/registers.toml by defs-gen - do not edit, change the source
 defs-gen 4
-input sha256 d4acc1b5b9516ade89bb3e473f69ebdf9e6535982e99e36a87cf8b1b50de8e9a
+input sha256 a694e140900bebb6e44cb2be68fbaa2a2015c784ba406acf544416ec551c7d4b
 SGI MC memory controller of the R4000 Indigo, Indy and Indigo2: CPU control, GIO arbitration, memory configuration, error reporting and the graphics DMA engine"""
 
 UNIT = 'mc'
