@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 3041903da689cf04029316a6a96431a6c9e4f451628b016930538cb627efa830 -->
+<!-- input sha256 1a4f41fb739e579606a25539449190b265c1c796204554b66426237baee56dc8 -->
 <genxml unit="hpc1" prefix="HPC1" title="SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)" from="IRIX developer header">
   <doc>The first-generation peripheral controller of the Indigo: Ethernet, SCSI and parallel-port DMA channels, the DSP audio interface, an endian and revision byte, the auxiliary byte that bit-bangs the serial EEPROM, and the decode of the peripheral windows behind it (Ethernet, SCSI, serial, clock, interrupt controller). Offsets are from the start of one HPC1 window; the primary HPC1 sits at physical 1fb80000. Every register sits in a 32-bit slot and a narrower register uses the byte lane its field bits name. Grades say how each item was derived: established means read in a shipped IRIX driver object, the shipped developer header, a PROM image or a public driver as the source records; inferred means a reasoned reading, with the reasoning in devices/hpc1/README.md. No specification for the HPC1 is held.</doc>
   <space name="hpc1" unit="byte"/>
@@ -19,7 +19,7 @@
     <doc>Current transmit buffer pointer, by the dump label. Read by the register dump only; no driver writes it.</doc>
   </struct>
   <struct name="ENET_NXBDP" size="4" grade="established" from="IRIX Ethernet driver; NetBSD register header" register="yes" offset="0x10" access="rw" space="hpc1" reset="unknown">
-    <doc>Next transmit buffer descriptor pointer: the physical address of the descriptor the transmit channel fetches next. Software writes the head of the queue here, with bits 31:29 clear, before it starts the channel.</doc>
+    <doc>Next transmit buffer descriptor pointer: the physical address of the descriptor the transmit channel fetches next. Software writes the first posted descriptor here, with bits 31:29 clear, before it starts the channel. NetBSD and the PROM read it back after a stop as the descriptor after the last one sent (the end-of-chain descriptor's next pointer) and restart there; IRIX does not read it. Software expectation; the hardware rule is inferred.</doc>
   </struct>
   <struct name="ENET_XBC" size="4" grade="inferred" from="IRIX Ethernet driver; NetBSD register header" register="yes" offset="0x14" access="rw" space="hpc1" reset="unknown">
     <doc>Transmit byte count of the descriptor in progress. Named by the dump and by the public driver; no driver reads it in a decision.</doc>
@@ -31,13 +31,13 @@
     <doc>Transmit FIFO data port, by the dump label. Only dumped.</doc>
   </struct>
   <struct name="ENET_CXBDP" size="4" grade="established" from="IRIX Ethernet driver; NetBSD register header" register="yes" offset="0x20" access="rw" space="hpc1" reset="unknown">
-    <doc>Current transmit buffer descriptor pointer. Both drivers load it with the same address they put in the next-descriptor pointer when they start or restart the channel.</doc>
+    <doc>Current transmit buffer descriptor pointer. The drivers load it with the same address as the next-descriptor pointer when they start or restart the channel. When the channel is idle IRIX reads it to find the end of the last frame sent and accepts any descriptor inside that frame or the one at its end; hardware update rule inferred.</doc>
   </struct>
   <struct name="ENET_CPFXBDP" size="4" grade="established" from="IRIX Ethernet driver; NetBSD register header" register="yes" offset="0x24" access="rw" space="hpc1" reset="unknown">
-    <doc>Current first transmit buffer descriptor pointer: the first descriptor of the frame being sent. Written with the queue head at a restart.</doc>
+    <doc>Current first transmit buffer descriptor pointer: the first descriptor of the frame being sent. Written with the first posted descriptor at a restart. IRIX uses it as a reclaim bound while the channel runs; PROM 4.0.5D frees every descriptor before it (and, when idle, the one at it), so it has to advance as each frame starts. Software expectation.</doc>
   </struct>
   <struct name="ENET_PPFXBDP" size="4" grade="inferred" from="IRIX Ethernet driver; NetBSD register header" register="yes" offset="0x28" access="rw" space="hpc1" reset="unknown">
-    <doc>Previous first transmit buffer descriptor pointer. Named by the dump and the public header; neither driver writes it.</doc>
+    <doc>Previous first transmit buffer descriptor pointer: the first descriptor of the frame before the one in progress. IRIX reads it as a second reclaim bound while the channel runs (it never writes it); the PROM does not use it. Software expectation.</doc>
   </struct>
   <struct name="ENET_INTDELAY" size="4" grade="established" from="IRIX Ethernet driver; NetBSD register header" register="yes" offset="0x2c" access="rw" space="hpc1" reset="unknown">
     <doc>Receive interrupt delay count. Bit 24 set (0x01000000) disables the delay; the IRIX driver writes that value at initialisation and writes its tunable delay when it re-enables the delay after a received frame.</doc>

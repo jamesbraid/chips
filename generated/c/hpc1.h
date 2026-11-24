@@ -1,7 +1,7 @@
 /* generated from devices/hpc1/registers.toml by defs-gen - do not edit, change
  * the source */
 /* defs-gen 4 */
-/* input sha256 3041903da689cf04029316a6a96431a6c9e4f451628b016930538cb627efa830 */
+/* input sha256 1a4f41fb739e579606a25539449190b265c1c796204554b66426237baee56dc8 */
 /* SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards) */
 #ifndef HPC1_GEN_H
 #define HPC1_GEN_H
@@ -37,8 +37,11 @@
 
 /*
  * Next transmit buffer descriptor pointer: the physical address of the
- * descriptor the transmit channel fetches next. Software writes the head of the
- * queue here, with bits 31:29 clear, before it starts the channel.
+ * descriptor the transmit channel fetches next. Software writes the first
+ * posted descriptor here, with bits 31:29 clear, before it starts the channel.
+ * NetBSD and the PROM read it back after a stop as the descriptor after the
+ * last one sent (the end-of-chain descriptor's next pointer) and restart there;
+ * IRIX does not read it. Software expectation; the hardware rule is inferred.
  */
 /* enet_nxbdp: rw32, space hpc1, reset unknown; IRIX Ethernet driver; NetBSD
  * register header */
@@ -65,9 +68,11 @@
 #define HPC1_ENET_XFIFO_OFFSET                       0x1cu /* unknown */
 
 /*
- * Current transmit buffer descriptor pointer. Both drivers load it with the
- * same address they put in the next-descriptor pointer when they start or
- * restart the channel.
+ * Current transmit buffer descriptor pointer. The drivers load it with the same
+ * address as the next-descriptor pointer when they start or restart the
+ * channel. When the channel is idle IRIX reads it to find the end of the last
+ * frame sent and accepts any descriptor inside that frame or the one at its
+ * end; hardware update rule inferred.
  */
 /* enet_cxbdp: rw32, space hpc1, reset unknown; IRIX Ethernet driver; NetBSD
  * register header */
@@ -75,15 +80,20 @@
 
 /*
  * Current first transmit buffer descriptor pointer: the first descriptor of the
- * frame being sent. Written with the queue head at a restart.
+ * frame being sent. Written with the first posted descriptor at a restart. IRIX
+ * uses it as a reclaim bound while the channel runs; PROM 4.0.5D frees every
+ * descriptor before it (and, when idle, the one at it), so it has to advance as
+ * each frame starts. Software expectation.
  */
 /* enet_cpfxbdp: rw32, space hpc1, reset unknown; IRIX Ethernet driver; NetBSD
  * register header */
 #define HPC1_ENET_CPFXBDP_OFFSET                     0x24u /* established */
 
 /*
- * Previous first transmit buffer descriptor pointer. Named by the dump and the
- * public header; neither driver writes it.
+ * Previous first transmit buffer descriptor pointer: the first descriptor of
+ * the frame before the one in progress. IRIX reads it as a second reclaim bound
+ * while the channel runs (it never writes it); the PROM does not use it.
+ * Software expectation.
  */
 /* enet_ppfxbdp: rw32, space hpc1, reset unknown; IRIX Ethernet driver; NetBSD
  * register header */
