@@ -40,7 +40,7 @@ Census: [census/](census/census.md) (`census.tsv`, `fields.tsv`, `context.tsv`, 
   Callers test only zero versus non-zero (the error decode, `mlreset`, `ecc_meminit`).
 - The PROM and the diagnostic read the identification word at `+4` and compare it with 0xa0 and 0xa1 only: 0xa0
   selects the path for revision 0, 0xa1 the path for revision 1.1. No shipped routine compares it with another value.
-  The PROM's low-level helper at `0xbfc06808` returns `id & 0xf`.
+  The PROM's low-level helper at `0xbfc06708` returns `id & 0xf`. The compares sit in the routine at `0x8102f8d0` (0xa0 builds no graphics record, 0xa1 names it `SGI-CRM, Rev B` or `Rev C` by bit 0 of the engine control word) and `display_init` (0xa1 only; see [platforms/ip32/prom-firmware-gbe.md](../../platforms/ip32/prom-firmware-gbe.md)).
 - Why the kernel reads bits 63:32: the upper word is a minor-revision discriminator of the pre-1.5 parts (0 is 1.1, 1 is 1.3, larger is 1.4), by the IRIX return values and NetBSD's attach text agreeing ([devices/crime/coverage.md](coverage.md)). What a 1.5 holds there is **unknown**; the specification's identification register has only bits 7:0
   (ID value 7:4, revision 3:0). See the open entry.
 
