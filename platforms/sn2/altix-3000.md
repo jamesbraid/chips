@@ -7,7 +7,7 @@ holds no register facts.
 
 Sources: SGI, *SGI Altix 3000 User's Guide*, `007-4579-001` (2003), printed pages; SGI, *Linux Device Driver
 Programmer's Guide, Porting to SGI Altix Systems*, `007-4520-006` (July 2005); Linux v5.3. Grades: see [the SN2
-README](README.md). Cited pages of 007-4579-001: 33, 77, 79, 80, 81, 87, 99, 101, 102, 105, 107, 108, 112 to 121, 123, 135, 136, 137 and 140
+README](README.md). Cited pages of 007-4579-001: 33, 77, 79, 80, 81, 87, 99, 101, 102, 105, 107, 108, 112 to 121, 123, 135, 136, 137, 140, 141 and 142
 (the R-brick chapter's overview and rear panel; the IX-brick chapter in the wiring section). Cited pages of 007-4520-006: 13,
 16 to 19, 38, 52, 54 and 55. Cited pages of the IX addendum 007-4604-001: 2, 4 and 10. Cited page of the PX addendum
 007-4605-001: 3. Page numbers are printed; the PDF index is 24 pages ahead for 007-4579-001 and 22 for 007-4520-006. The
@@ -276,7 +276,7 @@ board value is fetched by a call earlier in the routine (`0xffff` if that call r
 
 No Altix 3000 cabling or installation guide is held. Scoped `techpubs` searches found none; 007-3800-002 is the
 InfiniteStorage Cluster Manager guide and 007-3938-002 the L1 and L2 software guide. The IX and PX addenda
-(007-4604-001, 007-4605-001) returned no hits. No held Usenet post shows an NL3 router register read or a router part
+(007-4604-001, 007-4605-001) are held; the cabling searches did not return them. No held Usenet post shows an NL3 router register read or a router part
 from a 3700. The Usenet hits on Altix routers concern the Altix 350, which has no R-brick.
 
 From the text layer of 007-4579-001:
@@ -293,7 +293,7 @@ From the text layer of 007-4579-001:
 Still unknown from these pages: which C-brick LINK connector reaches which R-brick port, the R-brick to R-brick
 pairings, and the cable layout for two to eight C-bricks. A cabling guide or a configured system would settle them.
 
-Not reviewed. Renewed independent review is needed before these are cleared.
+Reviewed 2026-11-23 against 007-4579-001.
 
 ## Open
 
