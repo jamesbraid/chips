@@ -18,11 +18,10 @@ Status: **unknown** for everything below.
   snoop on, is inferred from diagnostics, and whether the GIO address and `dma_count` are covered is unknown); the exact fields of `dma_count`
   (zoom count high and byte count low is inferred); whether the `dma_gio_mask`/`dma_gio_sub` replacement applies to every generated GIO address or
   to the start address; whether the engine requires the dirty bit on a host-to-graphics transfer (a diagnostic gets the `clean` cause on one; the
-  kernel only demands it for graphics-to-host); the layout of an 8-byte page-table entry and of 16 KiB pages; the zoom field width (ten bits
+  kernel only demands it for graphics-to-host); the layout of an 8-byte page-table entry (shipped diagnostics select 8-byte entries but build their table at a four-byte pitch) and of 16 KiB pages; the zoom field width (ten bits
   inferred); read values of `dma_stdma`, `dma_gio_adrs` and the two defaults registers (the header lists three of them write-only, the
   specification read-write); reset values (no held code relies on one). Route: the Virtual DMA Programmer's Guide the specification names (not
-  held); a read of the registers on a board (never-written registers only, with approval); the 6.5 Indigo kernel VDMA object, which would only
-  confirm the public source. Settled and removed from this list: `dma_gio_mask`/`dma_gio_sub` role, `dma_cause` and `dma_run` bits, all `dma_ctl`
+  held); a read of the registers on a board (never-written registers only, with approval); the 6.5 Indigo kernel VDMA object (now read, as `vdma.o` in the IP20 `io.a`: it settles offsets, order and fault handling, tagged `[binary]` on the MC page, and touches none of the open items above). Settled and removed from this list: `dma_gio_mask`/`dma_gio_sub` role, `dma_cause` and `dma_run` bits, all `dma_ctl`
   field positions, `dma_tlb_*` layout, `dma_size`, `dma_stride`, `dma_mode` bits, start, stop and resume.
 - **What a write to `cpu_err_addr`, `gio_err_addr`, `ref_ctr`, `dogc` read-only offsets does, and what a read of an unused MC offset returns.** The specification says the
   error status registers clear on any write; it does not say whether read-only registers ignore or bus-error writes.
