@@ -1,6 +1,6 @@
 <!-- generated from devices/pic1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 5c44152e8dab5d828492050199b838ad5634720fd3bcb79f9381170bfaf9f292 -->
+<!-- input sha256 48ca2de40dc74f82fae2cbd2f39eaaa12697856665a755c49c848b1a401d13a5 -->
 
 # PIC1 processor interface controller (R3000 Indigo and Personal IRIS 4D/3x)
 
@@ -49,7 +49,7 @@ Board control word. Software changes single bits by read-modify-write and follow
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 15 | `gfx_reset_n` | established |  |  | Reset the graphics subsystem (header). The code drives it active low: clear, wait 5 to 10 microseconds, set. It drives the schematic's GFX.RST line on sheet 8. |
-| 14 | `wdog` | established |  |  | Enable the watchdog timeout (header). No held shipped software sets it; what it does on expiry and the period are unknown. |
+| 14 | `wdog` | established |  |  | Enable the watchdog timeout (header). No held shipped software sets it. The public NetBSD driver sets it at attach and services the watchdog by clearing and re-setting it, so a model should treat a clear-then-set as a restart of the timer (public driver, not code held here). What it does on expiry and the period are unknown. |
 | 13 | `wpr` | established |  |  | Write bad parity. The diagnostic's parity test ORs it in, does one byte, half-word or word store, and restores the old value. The next read of that location, with mpr set, must report a parity error in parity_error. |
 | 12 | `vmearb` | established |  |  | Enable the VME arbiter (header). The PROM clears it on the Indigo (board id bit 15 set) and sets it only for a Personal IRIS board of revision 2 whose sysid.rev is 1. |
 | 11 | `slave` | established |  |  | Allow slave accesses to the board (header). The first PROM store (0x0c00) sets it with mpr; the kernel and diagnostics never write it. |
@@ -80,15 +80,15 @@ System mode, which the header calls the reset configuration register and marks r
 
 ### Register `sysid`
 
-Status and chip identity. Bit 0 is the R3010's FPPRES- pin level; bit 2 flags a graphics DMA error; bit 3 is the graphics DMA done flag; bit 5 is set during a VME read-modify-write; bits 8:6 are the chip revision that the PROM and IRIX copy into their hardware inventory. Other bits are unknown. A qtest can discriminate: a word read returns a stable revision field, and bit 3 rises after a write to gdma_start.
+Status and chip identity. Bit 0 is the R3010's FPPRES- pin level (set means no FPU); bit 2 flags a graphics DMA error; bit 3 is the graphics DMA done flag; bit 5 is set during a VME read-modify-write; bits 8:6 are the chip revision that the PROM and IRIX copy into their hardware inventory. Other bits are unknown. A qtest can discriminate: a word read returns a stable revision field, and bit 3 rises after a write to gdma_start.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 8:6 | `rev` | established |  |  | Chip revision, extracted as (word >> 6) & 7 by the PROM, the GR2 and LG1 drivers and the diagnostic; the header names the three bits. NetBSD prints a letter, 64 plus the field. |
-| 5 | `vme_rmw` | established |  |  | Asserted during a VME read-modify-write (header). NetBSD gives bit 4 for this; the header is the shipped definition. |
+| 5 | `vme_rmw` | established |  |  | Asserted during a VME read-modify-write (header, bit 5). NetBSD gives bit 4 for this. No held code reads the bit, so neither position is tested by software; the header is the shipped definition and is taken over the public driver. |
 | 3 | `gdma_done` | established |  |  | Asserted at the end of a graphics DMA (header). The PROM, kernel graphics drivers and diagnostics start a DMA and poll this bit for set: the PROM up to 100 times with a delay call between polls, the GR2 driver up to 500001 times one microsecond apart, the LG1 driver up to 50000. Whether it clears itself on the next start or by a write to parity_clear is unknown. |
 | 2 | `gdma_err` | established |  |  | Error in graphics DMA (header). No held software reads it; software polls bit 3 only. |
-| 0 | `fp_pin` | inferred |  |  | The R3010 FPPRES- pin level. The header calls the bit 'FP coprocessor present'; the kernel's fp_find reads the FPU's implementation register only when the bit is clear (and stores zero when it is set), and the schematic input is the active-low FPPRES- pin, so clear most likely means an FPU is fitted. The comment and the code disagree, so this stays inferred. |
+| 0 | `fp_pin` | established |  |  | The R3010 FPPRES- pin level, so set means no FPU. The header comment says 'FP coprocessor present', which the code contradicts: the IRIX 5.3 kernel's fp_find (address 0x39c0 in the kernel object) reads the FPU implementation register only when the bit is clear and records no FPU when it is set, and the field diagnostic (0x800abd20, 0x800b3ee4) enables coprocessor 1 in Status only when the bit is clear. Software expectation from two shipped programs; the active-low pin name on schematic sheet 8 agrees. Not measured on a board. |
 
 ### Register `memcfg0`
 
@@ -191,7 +191,7 @@ Three-way transfer address substitute; tested like tw_mask.
 
 ### Register `vme_rmw`
 
-An access here makes the chip turn the next read and write into one locked read-modify-write cycle (the header's wording). The kernel does a byte read here, with interrupts off, before each locked update of a bus word; the value read is unused. sysid bit 5 shows the cycle in progress. A qtest can only check that a byte read returns without a bus error.
+An access here makes the chip turn the next read and write into one locked read-modify-write cycle (the header's wording). The header's legend calls the address a write strobe, but the kernel does a byte read here (lb), with interrupts off, before each locked update of a bus word; the value read is unused. sysid bit 5 shows the cycle in progress. A qtest can only check that a byte read returns without a bus error.
 
 ### Register `dabr`
 
@@ -211,7 +211,7 @@ The current descriptor's graphics-side address, the third word of a descriptor.
 
 ### Register `gdma_stride`
 
-The current descriptor's stride and line count, the fourth word of a descriptor: the IRIX builder stores the stride in bytes in the upper half-word and the number of lines minus one in the lower half-word, and zero in both for a plain transfer.
+The current descriptor's stride and line count, the fourth word of a descriptor: the shipped header's descriptor structure puts the stride in the upper half-word and the line count in the lower. The IRIX LG1 builder (lg1multistride at 0x360 in the LG1 DMA object, read in full) stores the difference between its sixth and fifth arguments (the line pitch less the per-line count that goes in word 1, if the arguments are as their use suggests) in the upper half-word and the total divided by the pitch, less one and at least zero, in the lower; the plain builders store zero in both. Those stores are established; the chip's reading of them is not.
 
 ### Register `gdma_nextdesc`
 
@@ -230,7 +230,7 @@ Starting the graphics DMA: a store of zero here (right after dabr) makes the chi
 | `BASE` | 0x1fa00000 | established |  | Physical base of the register page. Every PROM, kernel and diagnostic access to the offsets below is a kseg1 address 0xbfa0xxxx. |
 | `DESC_SIZE` | 0x14 | established |  | Bytes in one graphics-DMA descriptor. |
 | `GDMA_ACCUM` | 0x1000 | established |  | Mode 01: accumulation DMA. |
-| `GDMA_COUNT_MASK` | 0xfff | inferred |  | Length word bits 11:0, the byte count of a segment shorter than a page; read from the IRIX descriptor builders, which store the count there. |
+| `GDMA_COUNT_MASK` | 0xfff | established |  | Length word bits 11:0, the byte count of a segment shorter than a page. The IRIX LG1 builder (lg1mkudmada) stores the count there and uses bit 30 instead for a whole page; the header's mode bits start at bit 12, so the field cannot be wider. How the chip treats a count of zero is unknown. |
 | `GDMA_FULLPG` | 0x40000000 | established |  | Length word bit 30: the transfer is a whole 4096-byte page. |
 | `GDMA_GTOH` | 0x2000 | established |  | Mode 10: graphics to host. Mode 00 is host to graphics. |
 | `GDMA_LAST` | 0x8000 | established |  | Marks the last entry of the descriptor array. |
@@ -241,7 +241,7 @@ Starting the graphics DMA: a store of zero here (right after dabr) makes the chi
 | `GIO_CONFIG_LONG` | 0x2 | established |  | Slot configuration bit 1: the board is a long-burst device (clear means real-time). |
 | `GIO_CONFIG_SLAVE` | 0x1 | established |  | Slot configuration bit 0: the slot's board is a slave only. |
 | `GIO_DELAY_DEFAULT` | 0xf2 | established |  | The header's default for gio_delay, which it says gives a bus grant period of 2 microseconds. The PROM writes it. |
-| `GIO_PERIOD_STEP_NS` | 0x96 | established |  | The header's unit for both bytes: the period is the complement of the register value times 150 ns. |
+| `GIO_PERIOD_STEP_NS` | 0x96 | inferred |  | The header's unit for both bytes: the period is about the complement of the register value times 150 ns. Header comment only: its own default of 1 gives 254 x 150 ns = 38.1 microseconds against the 38.4 it quotes, so it is approximate; no code or schematic checks it. |
 | `MEMCFG_INIT0` | 0xf000f10 | established |  | Value the PROM writes to memcfg0 before it probes: bank 0 maps 64 MiB at 0 and bank 1 maps 64 MiB at 64 MiB, so every bank decodes a full window while it is tested. |
 | `MEMCFG_INIT1` | 0xf200f30 | established |  | Value the PROM writes to memcfg1 before it probes: bank 2 at 128 MiB and bank 3 at 192 MiB, 64 MiB each. |
 | `MEMCFG_NONE` | 0x3f | established |  | Half-word value that marks a bank with no memory: the header's bad-module word, and what the PROM and the kernel helpers treat as absent. |

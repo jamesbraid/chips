@@ -10,7 +10,7 @@ whether a boot capture is held.
 | IP12 | 4D35 | 070-8086-002 | 4.0.1 Rev C GR1/GR2/LG1, Feb 14 1992 (the first 256 KiB is the PROM, the rest mostly erased) | 524288 | `5fdc6b65cf60b2003b7df20cd85a6c90175fe10da68afa9fcaaf7b0a89ef6659` | no |
 | IP12 | Indigo | 070-8088-xxx | 4.0.1 Rev C LG1/GR2, Jul 9 1992 | 262144 | `00b9565112db09e5d5d8a9592152bdf5bd9207dcc1986dc807e0d3b802754c01` | no |
 | IP12 | Indigo | 070-8088-xxx (16-bit byte-swapped `.u56` dump of the row above) | 4.0.1 Rev C LG1/GR2, Jul 9 1992 | 262144 | `5752bcaf7d66776acc87728ee7cf4669e284b0a12f3535451ddddcf73dc18224` | no |
-| IP12 | Indigo | 070-8088-002 (byte-swapped `.u56` dump; the usable image is the swap, sha256 `3d1abc6a2f82bea43948b62d0b7c9b38834a1c1b2c0869e60f47f50e40bda294`) | 4.0.1 Rev D LG1/GR2, Mar 24 1992 | 262144 | `5c758f4b89dbe5607915c869363af9a231f1a2f4d99baeee7f7fd32739d1d3d0` | no |
+| IP12 | Indigo | 070-8088-002 (the file name; the source's own version note calls it 070-0800-002; byte-swapped `.u56` dump; the usable image is the swap, sha256 `3d1abc6a2f82bea43948b62d0b7c9b38834a1c1b2c0869e60f47f50e40bda294`) | 4.0.1 Rev D LG1/GR2, Mar 24 1992 (banner date, four months before Rev C's) | 262144 | `5c758f4b89dbe5607915c869363af9a231f1a2f4d99baeee7f7fd32739d1d3d0` | no |
 | IP15 | 4D420 | 070-040x-008 | 4.0 IP5/IP7/IP9 OPT, Apr 26 1991 | 131072 | `49036d7d12b022494721b2666a6443306e4610946794043b2b35037d1df84010` | yes |
 | IP17 | Crimson | 070-081x-005 | 4.0.3 Rev, Apr 30 1992 | 524288 | `46217a1c9a73f3e5eaec7eb955945ba4f5634c329e50063a7a08ddfa77d4ba33` | yes |
 | IP20 | Indigo | 070-8116-004.BE | 4.0.5D Rev A, Aug 19 1992 | 524288 | `e6e1f1ed90d5979ef5829f823c2a4ff65ea24c3273a2b065a8b71abeba97f82f` | no |

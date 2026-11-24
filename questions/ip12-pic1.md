@@ -6,14 +6,13 @@ The register map, the memory-bank encoding and sizing, the error registers, the 
 - **Reset values of every register.** No held software reads a PIC1 register before writing it. Route: a physical read-only dump of an R3000 Indigo's PIC1 page at power-on (needs the owner's approval under the
   hardware rules and a plan that avoids `parity_clear`, `gdma_start` and `vme_rmw`), or a PROM revision that reads first.
 - **Address registers' unit.** Does `parity_addr_cpu` hold a full address or the 4 MiB unit the IRIX kernel assumes (the PROM prints the raw word)? Route: the 4.0.1 PROM and kernel disagree, so only hardware or a public document settles it.
-- **`sysid` bit 0.** The header calls it "FP coprocessor present"; the kernel's `fp_find` reads the FPU revision register only when the bit is clear. Route: a hardware read of one board with and without the FPU, or a
-  trace of the FPU-less IRIX path.
+- **`sysid` bit 0 on hardware.** The IRIX 5.3 kernel and the field diagnostic both treat a set bit as no FPU (against the header's comment); only the pin level on a real board is open. Route: a hardware read of one board with and without the FPU.
 - **`gio_burst` and `gio_delay`.** The header's unit is 150 ns; why the kernel swaps `dma_burst` and `dma_delay` into the interrupt-entry values, and what the arbiter does with them, is not shown. Route: the GIO
   specification's arbiter timing section for an Indigo option card (not held beyond chapter 2), or a bus analyser trace.
 - **The three-way transfer registers** (`0x1fa70000` to `0x1fa8000c`): named by the header, tested by the diagnostic, used by no held code. Route: a driver for a GIO option card that uses them; none is held.
 - **Descriptor control flags and the stride semantics**, and which `gdma_*` registers the chip loads from memory. Route: the GR1 driver objects (held, not read beyond their DMA entry points) and the diagnostic's
   "Pic1 Stride DMA" cases, read in full.
 - **The first PROM probe** (`0x1faa0000` word write, byte read) and the extent of the PIC1 register window.
-- **The watchdog**: the header names `cpuctrl.wdog`; what it resets and the period are unknown.
+- **The watchdog**: the header names `cpuctrl.wdog` and NetBSD clears and re-sets it to restart the timer; what it resets on expiry and the period are unknown.
 - **Revision letters.** The header's "pre PIC1.5 (rev <= B)" versus the PROM's treatment of `sysid.rev` 1 and 2.
 - **Board differences**: what a Hollywood Light (HPLC) board lacks; the IRIX 5.3 Ethernet, serial, keyboard and audio drivers compared with their R4000 counterparts.

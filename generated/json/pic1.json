@@ -1,6 +1,6 @@
 {
  "generator": "defs-gen 4",
- "input_sha256": "5c44152e8dab5d828492050199b838ad5634720fd3bcb79f9381170bfaf9f292",
+ "input_sha256": "48ca2de40dc74f82fae2cbd2f39eaaa12697856665a755c49c848b1a401d13a5",
  "schema": "defs-flat/1",
  "source": "devices/pic1/registers.toml",
  "profile": "public",
@@ -258,7 +258,7 @@
    "name": "sysid.fp_pin",
    "hi": 0,
    "lo": 0,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "pic1",
@@ -778,7 +778,7 @@
    "name": "GDMA_COUNT_MASK",
    "value": 4095,
    "count": 1,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "pic1",
@@ -866,7 +866,7 @@
    "name": "GIO_PERIOD_STEP_NS",
    "value": 150,
    "count": 1,
-   "grade": "established"
+   "grade": "inferred"
   },
   {
    "unit": "pic1",
