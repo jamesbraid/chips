@@ -1,6 +1,6 @@
 """generated from devices/lithium/registers.toml by defs-gen - do not edit, change the source
 defs-gen 4
-input sha256 d89a40d75ef24f16f59d754d766f813b993b5cd21cff1d1fa6052589fef38dcd
+input sha256 cbc969a5305a9cc50f316f28cf7b7d8154a015a08bebb4b1c4536654a6472587
 Lithium (I/O ASIC of the SGI Visual Workstation 320 and 540): the PCI bridge window and the audio engine, as SGI's Linux platform code names them"""
 
 UNIT = 'lithium'
