@@ -15,8 +15,10 @@ at the stop was read: it shows what the PROM does with a given CPUID, never what
   for device 5 and `0x3f8` IRQ 4 for device 6, which are the ports the main module's serial driver uses (`1.1005@0x11277d8` fills
   `0x3f8` for port 0 and `0x2f8` otherwise) and the interrupts the HAL steers (`nt-hal.md`).
 - **Only COM1 is published. Established (string search of all unpacked modules).** `COM1` (`1.1005@0x1197aa0`) is the only
-  `COM` string in the image; there is no `COM2`, and the ARC tree gets one serial node. `serial(1)` exists as a name
-  (`0x1190df8`) and is reachable only with `console` beginning `r` (see [boot-path.md](boot-path.md#console-selection-main-module)).
+  port name in the image's ARC data (the self-test module has one more `COM1`, in its serial-manager text); there is no `COM2`,
+  and the ARC tree gets one serial node. `serial(1)` exists as a name (`0x1190df8`), but its only user (`0x1101d40`) runs on the
+  `console` = `d` path, where it returns `serial(1)` only for a first character `r`, so no `console` value reaches it in this
+  image (see [boot-path.md](boot-path.md#console-selection-main-module)).
   The self-test serial manager and the loop-back plug test use `0x3f8` only.
 - **Connectors. Established for the product, inferred for the board.** The owner's guides list one RS-232 port
   ([platforms/visws/README.md](../../platforms/visws/README.md), 320 guide printed pages 24 to 25 and table A-3; 540 guide
@@ -67,17 +69,21 @@ at the stop was read: it shows what the PROM does with a given CPUID, never what
 - **Where it runs. Established.** `1.1005@0x110404d` is the third entry of a null-terminated hook table at `0x1103dce`
   (`0x1131453`, `0x1131239`, `0x110404d`, `0x1131410`, then `-1`), called with interrupts off from the processor wake-up
   (`0x1103c80`, [boot-path.md](boot-path.md#processor-wake-up-110050x1103c80)) on the boot processor, and again by each woken
-  processor's stub. The routine performs the Intel P6 back-side-cache set-up: MSR `0x11e` (control), the command registers
+  processor's stub (that stub runs its own table at `0x1103ee5`: `0x1104007`, `0x1131239`, `0x110404d`, `0x1131410`, `0x1103160`).
+  The routine performs the Intel P6 back-side-cache set-up: MSR `0x11e` (control), the command registers
   `0x116` (address), `0x88` to `0x8b` (data), `0x119` (control), `0x11a` (trigger) and `0x11b` (busy), polled up to `0x100` times
   (`0x110433b`). Names for these registers are Intel's P6 ones (inferred from the access pattern; the manual was not read).
 - **What it does with the results. Established (`0x110404d` to `0x110478d`).**
-  - Sizes the cache: it walks MSR `0x11e` bits 17:13 upward until a bit stops sticking (`0x1104635`), then checks the array with
-    address-walking patterns `0xaa55aa55`, `0xaaaaaaaa`, `0x55555555` through the command registers (`0x1104450`, `0x11047ce`).
-  - Any failed command, busy time-out or pattern mismatch sets carry. The exit at `0x110430d` clears `0x11e` bit 0 (cache
+  - Sizes the cache: when bit 5 of cache command register 0 is clear it walks MSR `0x11e` bits 17:13 upward until a bit stops
+    sticking (`0x1104635`; otherwise it computes the field from register 2), then checks the array with address-walking
+    patterns `0xaaaaaaaa` and `0x55555555` through the command registers (`0x1104450`). A second check (`0x11047ce`) writes
+    `0xaa55aa55` to MSR `0x118`, runs an `0xaaaaaaaa` command and reads `0x118` back.
+  - Any failed command, busy time-out or data mismatch in the sizing check sets carry; a `0x118` mismatch only skips the ECC bit
+    below. The exit at `0x110430d` clears `0x11e` bit 0 (cache
     disabled) and the boot goes on without L2. It is a test with a soft failure.
-  - On success the size in KB (`0x80 << bits 17:13`) is stored per processor at `0x119c490`, `0x11e`'s final value at
+  - On success the size in KB (`0x80` shifted left by the bit length of the `0x11e` bits 17:13 field value, so 128 for an all-zero field) is stored per processor at `0x119c490`, `0x11e`'s final value at
     `0x119c4a0`, and `0x11e` bit 8 is set only if `l2cache` is `on` (`0x1104288`; skipped when the Cobalt byte at `0xc2000008`
-    reads `0xa0` or `0xa8`). `l2cache_ecc` = `on` sets `0x11e` bit 5 (`0x110480e`). The size feeds the self-test's "KB L2 Cache
+    reads `0xa0` or `0xa8`). `l2cache_ecc` = `on` sets `0x11e` bit 5 (`0x110480e`; only if the `0x118` read-back matched). The size feeds the self-test's "KB L2 Cache
     size" report and the processor configuration check (inferred; consumers not all traced).
 - **No fault handler covers it. Observed order, inferred contents.** First-execution order on a PROM run is `0x1103c80`, then
   `0x110404d`, and only afterwards `0x1103400` (which builds the paging tables and the main IDT, through `0x1103a60`). At hook
@@ -90,17 +96,20 @@ at the stop was read: it shows what the PROM does with a given CPUID, never what
   bits above, after the probing. The skips are all in the CPU the PROM sees:
   1. CPUID vendor not `GenuineIntel` (`0x1104052` to `0x110406a`): jump to `0x110430d`, which only reads and writes MSR `0x11e`
      bit 0. This is the route that boots when the guest reports another vendor.
-  2. CPUID signature (masked `& 0xfff0`) below `0x630`, or bit 12 of the signature set (processor type): success exit, no MSR
-     work at all (`0x1104081`, `0x110408b`).
+  2. CPUID signature (masked `& 0xfff0`) below `0x630`, or bit 12 of the signature set (processor type): success exit
+     (`0x1104081`, `0x110408b`). The common exit still reads MSR `0x11e` once and stores it at `0x119c4a0`, but writes nothing.
   3. Signature `0x680` or above: only MSR `0x2a`, `0x11e` and `0x1102330` (no `0x116`/`0x88`/`0x119`/`0x11a`/`0x11b`); size from
      `0x11e` bits 17:13 (`0x11042b6`).
   4. MSR `0x11e` bit 23 set: success exit before any probing (`0x11040ae`).
+  A signature from `0x630` to `0x67f` that passes these still reads MSR `0x2a`: bits 25:22 (`0x3c00000`) equal to `0x0c00000` or
+  `0x3000000` (for exactly `0x630`, mask `0x1c00000` against `0xc00000` or `0x1000000`) send it to the cache-disabled exit
+  (`0x11040d9` to `0x1104125`) without any probe. Their meaning was not worked out (inferred to be a clock-ratio field).
   For signatures `0x670` and above MSR `0x2a` bit 11 set means `cli; jmp $` (`0x11040a5` to `0x11040ac`), a second silent halt.
   A separate, earlier routine at `0x1104007` (called from `0x1100020`) touches only MSR `0x11e` and `0x17`, and only for
   signatures `0x672` to `0x67f` with platform id 2.
   So for a hypervisor the only cheap choice is a CPU the PROM skips (rows 1 to 3); a CPU model of family 6 model 5 or 7 (`0x65x`,
-  `0x67x`) runs the whole probe and needs `0x116`, `0x88` to `0x8b`, `0x119`, `0x11a` and `0x11b` to exist, with `0x11b` bit 0
-  eventually reading 0.
+  `0x67x`) runs the whole probe and needs `0x116`, `0x88` to `0x8b`, `0x118`, `0x119`, `0x11a` and `0x11b` to exist, with `0x11b` bit 0
+  eventually reading 0, plus `0x2a` (and `0x17` above `0x630`) to read, CR0 cache-disable toggling and `wbinvd`/`invd`.
 
 ## `hinv -v` ending in "Unexpected exception in ARCS mode"
 
