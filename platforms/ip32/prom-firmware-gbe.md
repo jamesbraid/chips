@@ -48,7 +48,7 @@ All are words or bytes in the firmware's data, reached by the routines below.
 One byte at `0x81060ab8` is stored last by the register-mapping routine from four CTRLSTAT bits (12, 14, 16, 18) after the register has been masked
 with `0x300aa000`. Those four bits are outside the mask, so the byte is always zero (established).
 
-## `display_init(reason)` (`0x8100dde4`; established)
+## `display_init(reason)` (entry `0x8100dd9c`; `0x8100dde4` is the instruction after its jumper call; established)
 
 1. Map the registers (below).
 2. `getenv("console")`. The display is wanted when the variable is set and starts with `g` or `G`. When it is set and starts with anything else,
@@ -191,6 +191,40 @@ Model behaviour: the model run showed the init's link stores; pop and `freeTile`
 - **A CSI sequence with more than four parameters overruns the terminal record (4.18).** The text terminal on the framebuffer keeps its CSI parameters in five halfwords at record offsets `+0x66` to `+0x6e`, and the parameter index in the fifth (`+0x6e`). The parser (`0x810329b8`) increments the index on `;` and accumulates digits into
   `param[index]` with no bound check. A fifth parameter's digits therefore rewrite the index itself, and a sixth and later parameter writes into the flags (`+0x70`), the attribute word (`+0x72`) and then the 40 line pointers (`+0x74`). Established from the instructions (`0x81032b58` to `0x81032bb4`); the study reports the same stores under an instruction-level emulator run against the stock code, which was not repeated in review.
   The terminal itself has no page here; the finding is recorded because any emulation that gives the shipped PROM an escape sequence with five or more parameters will corrupt state in the same way.
+
+## Identity values the PROM checks, and the board strap (software expectations)
+
+What the 4.18 PROM requires of CRIME and GBE, and what it does with the GBE strap bits. These are software expectations (what the shipped code
+accepts), not statements of what each chip revision reads. Method: the whole 4.18 flash image (first-stage loader, `post1`, `firmware`) was
+disassembled and searched for loads from the CRIME block (`0xb4000000`) and the GBE block (`0xb6000000`) and for immediate compares with the ID
+values; code that reaches a block through a pointer loaded from data is covered only where a page here follows it. 4.8 (`820585be...`) was not
+available to this pass and is not covered.
+
+| What | PROM expectation | Where | Grade |
+|---|---|---|---|
+| CRIME ID, low word at `+4` | must equal exactly `0xa1` (ID `0xa`, revision 1) for `display_init` to go past its first step; any other value, including `0xa0` (the specification's earlier part, revision 0), ends the routine with the display untouched, so the console stays on the serial port | `0x8100ddf0` load, `0x8100ddf8` compare (`li 161`), `0x8100ddfc` exit branch | established |
+| CRIME ID revision nibble (bits 3:0 of the doubleword at `+0`) | zero skips the memory-transfer-engine clear of main memory; any non-zero nibble runs it. Two copies of the helper: first stage `0xbfc06708`, called by the clear at `0xbfc061f0`; `firmware` `0x81004d9c`, called at `0x81006ff8` (`blez` on the result) | as listed | established |
+| any other ID compare | none found: the only immediate compare with `0xa0` or `0xa1` in the image is the one above (the other `0xa0`/`0xa1` immediates in the flash are command bytes of the flash programmer, `0xbfc09670`, `0xbfc19494`, `0xbfc194c4`) | whole image | established for the search, inferred as a statement about all possible compares |
+| CRIME error-status register (`+0x48` on CRIME 1.1, `+0x4048` on 1.5) | not touched at either offset by the register accesses reachable by base-plus-offset scan (offsets seen: `0x0`, `0x4`, `0x8`, `0x10`, `0x18`, `0x20`, `0x28`, `0x38`, `0x50`, `0x200`, `0x208`, `0x210`, `0x270`, `0x400`), so the PROM cannot tell the two locations apart | whole image | inferred (scan limited to direct offsets) |
+| GBE `DEVICE_ID` (`+0x14`, reset value `0x666`) | never read. The only code that forms the GBE base is the register-mapping routine (`0x8100c4a0`, base stored at `0x81060a88`); no routine that loads that word reads `+0x14`, and neither the first stage nor `post1` touches `0xb6000000`. The PROM therefore accepts any value there | `0x8100c47c` (the only `0xb6000000` constant), loads of `0x81060a88` | established |
+| GBE chip revision, CTRLSTAT bits 3:0 | read once and cached (`0x810557c8`); below 2 and from 2 up choose the two colour-map FIFO waits (above). No revision is refused | `0x8100c4a0` | established |
+| GBE `VT_INTR01`, `VT_INTR23` (`+0x10020`, `+0x10024`) | never written or read by `display_init` or the display operations table; no GBE line interrupt is armed by the PROM | `0x8100c4a0`-`0x8100dfff`, `0x81039bbc`-`0x8103a618` (no word access at offset 32 or 36 off a non-stack base) | established for those ranges |
+
+CRIME revisions seen by software: the specification gives ID `0xa` revision 0 for the earliest part and revision 1 for CRIME 1.1 and does not give
+the nibble for later parts; the IRIX kernel reads the upper word of the ID doubleword to tell 1.1, 1.3 and 1.4 apart (see the CRIME page). A 4.18 PROM, which
+shipped years after the later parts, requires the low word `0xa1` and nothing else, so every part that boots it to a display must read `0xa1` there. **Inferred**:
+the later parts differ only in the upper word (the kernel's discriminator), since a part reading any other low word would leave the display dark under this PROM.
+
+### Board strap and the gamma ramp
+
+The strap is CTRLSTAT bits 12, 14, 16 and 18, the data bits of the pins `io_3` to `io_6`. The PROM reads them in the gamma routine (`0x8100d1ac`) after
+the pin directions were set by the register-mapping routine (`0x020aa000` stored when the clock-select and pin bits read zero, which makes bits 13, 15, 17 and 19 outputs-disabled, so the data bits are inputs).
+It combines them to a non-zero test only; the strap's numeric value is never used.
+
+- **Selection** (`0x8100d1c4` to `0x8100d1f4`, established): the table is the identity ramp when the panel code is `0x82` or `0x83`, or when any of the four bits is set. It is the bit-reversed ramp only when the panel code is neither `0x82` nor `0x83` and all four bits read 0. A panel code of `0x84` or "no panel" (code 0) therefore does not exempt.
+- **Table** (`0x8100d1fc` to `0x8100d258`, established): entry `n` takes the byte `v` with the bits of `n` in reverse order (bit 7 to bit 0, bit 6 to bit 1, and so on: `0x01` gives `0x80`, `0x02` gives `0x40`, `0x03` gives `0xc0`, `0x80` gives `0x01`, `0xff` gives `0xff`), and is stored at `0x60000 + 4n` as `v << 24 | v << 16 | v << 8` (the low byte is 0). The identity case stores `n` the same way.
+- **Meaning** (inferred): the reversed table is the PROM's counterpart of the IRIX kernel's workaround. The kernel's driver variable `gbe_gammawar` starts at 1, becomes 1 when the same four strap bits read all zero and 0 when any is set, loads the same 8-bit reversal table when set, and is cleared by its flat-panel request. Both software stages therefore apply the reversal when the strap reads zero and no flat panel is attached. The reversal makes sense only if the gamma RAM data bits reach the DAC in reverse order on boards with that strap; that is a reading of the two stages agreeing, not a stated fact (the kernel side is in the crime repository's GBE page). What the non-zero strap codes mean is unknown to both stages (neither uses more than zero versus non-zero).
+- **O2 default** (software expectation): an O2 whose strap reads 0 and that has no panel gets the reversed ramp from the PROM, and the kernel then has to load the same ramp for the display to look linear. An emulator that reports the strap bits as 1 gets the identity ramp from both, which is the model behaviour recorded above (CTRLSTAT bits set, identity ramp).
 
 ## Not re-read in review
 
