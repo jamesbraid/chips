@@ -199,9 +199,9 @@ base `0xff` (in 4 MiB units), size `0x1f00`, valid `0x2000`, sub-banks `0x4000`.
 `0xbfc0753c` (main routine step 1): primary instruction cache size = `1 << (((Config >> 9) & 7) + 12)` (`0xbfc07564`), primary data cache size =
 `1 << (((Config >> 6) & 7) + 12)` (`0xbfc07594`); both lines 16 bytes (`16`, mask `15`), stored in a table from `0xa87c853c` (I size) and `0xa87c8544` (D size). Secondary line
 defaults to 128 bytes (mask 127). `0xbfc07660` returns 0 (no secondary cache) when Config bit 17 is set; otherwise it loads one word from
-`0x88000000 + size` for `size = 0x10000` doubling to `0x400000`, stores zero tags (cache ops `8`, `9`, `0xb` at `0x88000000`) and then issues
+`0x88000000 + size` for `size = 0x100000` (1 MiB; an earlier edition of this page said `0x10000`, a misread of `lui 0x10`) doubling to `0x400000`, stores zero tags (cache ops `8`, `9`, `0xb` at `0x88000000`) and then issues
 index-load-tag (op `7`, at `0x88000000 + size`) for each doubling, stopping at the first `size` whose TagLo reads back zero; that size is the
-secondary cache size (64 KiB to 4 MiB). If none is found the secondary line values fall back to 16/15. The cache-op numbers are the `rt` field names of the public R4000
+secondary cache size (1 MiB to 4 MiB; the kernel's own copy starts at 128 KiB, see the [board page](README.md#secondary-cache-sizing-established)). If none is found the secondary line values fall back to 16/15. The cache-op numbers are the `rt` field names of the public R4000
 manual (op in bits 4:2, cache in bits 1:0). Reset also derives the secondary line size from Config for CPUCTRL0 (above).
 
 ## Memory descriptors (established)
