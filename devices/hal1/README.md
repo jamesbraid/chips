@@ -14,8 +14,10 @@ interrupt block. The R4000 PROM calls that gate array **HAL1** (the identifier s
 HAL1 has no address on the MIPS or GIO bus. The DSP56001 reaches it through its **port B** pins (15 general-purpose pins, which the
 DSP programs for output) and its **SSI** serial port (the sample path). The MIPS never touches it: it loads a DSP program, starts
 the DSP, and the DSP program drives the part. Every register fact below is therefore a fact about **what a DSP program stores to
-port B**, learned from three DSP programs whose code is known: the PROM's boot-tune program (shipped in both IP20 PROMs) and
-two public IRIX DSP diagnostics. **No HAL1 specification, schematic or data sheet is held.** What a given register value does is
+port B**, learned from two DSP programs that touch it: the PROM's boot-tune program (shipped in both IP20 PROMs) and the public IRIX audio
+diagnostic (`audiotst.asm`; the other public DSP diagnostic, `dsp_diag.asm`, only exercises the HPC1, the serial controllers and the clock).
+**Basis tags** used below: **[PROM]** read in the shipped PROM table; **[source]** stated only by the public 6.5.7 files, no shipped binary
+read; an untagged established fact is **[PROM]** and also in the source. A **[source]** fact is a software expectation. **No HAL1 specification, schematic or data sheet is held.** What a given register value does is
 read from the call order, the surrounding stores and the programs' own comments, never from the part's documentation. A model of
 the part is a model of that observed contract; anything the programs never exercise is unknown.
 
@@ -25,16 +27,16 @@ A cycle is a store (or load) of port B's data register `x:$ffe4`, with the pins'
 
 | Port B bits | Use | Label |
 |---|---|---|
-| 7:0 | data byte (output on a write, input on a read) | established |
-| 11:8 | register index 0 to 12 used | established |
-| 13 | read strobe, idle high, taken low for a read | established (the word that selects a read has it low) |
-| 14 | write strobe, idle high; a write stores the word three times, strobe set, clear, set | established (every write store sequence) |
-| 12, 15 | never set by any word | established (absence) |
+| 7:0 | data byte (output on a write, input on a read) | established **[PROM]** |
+| 11:8 | register index 0 to 12 used | established **[PROM]** (5, 6, 2, 9, 10, 12); 0, 1, 3, 7, 8, 11 **[source]** |
+| 13 | read strobe, idle high, taken low for a read | established **[PROM]** (the read word has it low) |
+| 14 | write strobe, idle high; a write stores the word three times, strobe set, clear, set | established **[PROM]** (every write triple in the table) |
+| 12, 15 | never set by any word | established (absence in the three programs, not a hardware fact) |
 
-`x:$ffe0` (port B control) is set to 0, which makes all pins general-purpose I/O (DSP56001 manual, port B). The direction register
+`x:$ffe0` (port B control) is set to 0, which makes all pins general-purpose I/O (DSP56001 manual, port B). **[PROM]** The direction register
 is `0x7fff` for a write cycle (all outputs) and `0x7f00` for a read cycle (low byte input), restored to `0x7fff` after the read.
 The register file and its observed values are in [registers.md](registers.md). Reads are used for exactly three things:
-the revision key (index 5), the interrupt status (index 8) and received non-audio data (index 3).
+the revision key (index 5, **[PROM]**), the interrupt status (index 8, **[source]**) and received non-audio data (index 3, **[source]**).
 
 ## The sample path (SSI) and converters
 
@@ -42,8 +44,10 @@ The DSP's SSI pins are made the serial port by writing `0x01f8` to the port C co
 SSI pins). The programs configure SSI control register A as `0x6000`: word length bits `11` (**24-bit words**, DSP56001 manual
 11.3.2.1.3), no prescaler, divide ratio one. Control register B is `0x0100` while transfer is off and `0x3100` to run: bit 12
 (transmit enable) and bit 13 (receive enable) set, frame-sync length bit 8 set, clock-direction bit 5 clear (the SSI takes its bit
-clock from the outside, i.e. from HAL1), asynchronous mode. **Established** for the values; the decoded meaning of control register B
-follows the manual and is **inferred**, since no HAL1 document says what the external clock is.
+clock from the outside, i.e. from HAL1), asynchronous mode. **Established [PROM]** for the values (all of them are in the shipped table). The bit decode follows the DSP56001 manual
+(11.3.2.1 and 11.3.2.2) and was checked in review: WL = 11, TE and RE set, FSL bit 8, SCKD and SYN clear: established for the manual. That the
+bit clock then comes from HAL1 is **inferred**, since no HAL1 document says what the external clock is. The PROM program also writes the DSP's
+operating mode register with 6 (mode 2, data ROM on) before touching port B.
 
 The transmit and receive ready flags in the SSI status register (`x:$ffee` bits 6 and 7) are polled; a stereo frame is two
 24-bit words, left then right, in both directions. The headphone and speaker gain converters are not behind HAL1: they are
@@ -76,8 +80,29 @@ for the PROM in SRAM word 1. Details, the pass criterion and what a minimal mode
 
 ## Evidence and open questions
 
-Established: the port word format and every register value stored by the PROM's DSP program (the two PROM builds carry
-identical tables; the port B and SSI constants in them match the public source of the same program). Inferred: the meaning of each value, the field
-layout inside them, the active-low sense of the interrupt enable register. Unknown: everything the three programs do not
+Established **[PROM]**: the port word format and every register value stored by the PROM's DSP program (the two PROM builds carry
+identical tables; the port B and SSI constants in them match the public source of the same program). Established **[source]** only: every
+value the audio diagnostic stores or reads that the PROM does not, including the whole interrupt block and the receive data register.
+Inferred: the meaning of each value, the field layout inside them, the active-low sense of the interrupt enable register and of the interrupt
+status reads. Unknown: everything the three programs do not
 exercise, the part's identity, the revision value any real board returns, and why the host loader names the revision register
-differently from the register index the DSP stores. Listed in [questions/ip20-audio.md](../../questions/ip20-audio.md).
+differently from the register index the DSP stores (the DSP instruction reads index 5; the diagnostic's index 7 is the interrupt enable). Listed in [questions/ip20-audio.md](../../questions/ip20-audio.md).
+
+## Review (2026-11-23)
+
+Examined revision `6dafb53c` against both PROM tables (decoded by hand against the DSP56001 manual), the public audio diagnostic and its
+host-side test source, and the manual. Not re-checked: the PROM's tune player, `dsp_diag.asm`'s remaining tests, the register values the
+IRIX microcode would store (not held).
+
+Confirmed: the two tables are identical; every port B word in the PROM table is as the file lists (registers 6, 2, 9, 10, 12 with
+`0x00`, `0x01`, `0x00`, `0x8d`, `0x00`, the read word with index 5); the three-store write triple with the strobe on bit 14 and the read word
+with bit 13 low; the direction values `0x7fff` and `0x7f00`; the presence test (word 1 bit 7); SSI `0x6000`, `0x3100`, `0x01f8`; index 5 against 7.
+
+Corrected: interrupt status polarity (reads 0 when pending, from the five masked tests; regraded inferred); the transmit and receive control
+rate fields (re-cut to the code layout in the host-side test source, so the PROM's `0x8d` is AES clock source and go); interrupt enable bit 4
+(no support); two missing facts (the calibrate stores to registers 0 and 1, the operating mode write); the basis of each fact now named; the
+revision value note (one hinv capture, revision 3, from the same board family). The page's description of the diagnostics as two sources of
+register facts was wrong: only the audio diagnostic touches HAL1.
+
+Graded: the register 5 versus 7 disagreement stays open; the status polarity, the enable bit 4, and everything about registers 0, 1, 3, 7, 8, 11
+rest on one public diagnostic and no shipped binary.
