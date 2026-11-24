@@ -66,6 +66,7 @@ Platform facts, by what supports them:
 | [boot-and-detection.md](boot-and-detection.md) | How the kernel recognises the machine, board type and revision, the processor table, memory, reboot and power-off |
 | [interrupts.md](interrupts.md) | Interrupt routing end to end: device to Lithium to Cobalt to processor, the PIIX4's cascaded 8259s, board-revision exceptions |
 | [documents.md](documents.md) | What the published documents (owner's, install and audio/video guides, the Microprocessor Report article, the Tech Monitor piece) say about the chips, set against the Windows software |
+| [scsi.md](scsi.md) | The SCSI controller: a stock QLogic ISP1080 (and ISP1240), the NT miniports, the firmware drivers, what a model needs |
 | [model-needs.md](model-needs.md) | What an emulator needs to boot Linux 2.6 on it |
 | [../../devices/cobalt/README.md](../../devices/cobalt/README.md) | The system ASIC: timer, revision, interrupt controller, memory |
 | [../../devices/lithium/README.md](../../devices/lithium/README.md) | The I/O ASIC: the two PCI bridges and the audio engine |
@@ -77,7 +78,7 @@ Platform facts, by what supports them:
 | Processors | One or two Pentium II, Slot 1, 100 MHz front-side bus; a terminator module sits in an empty second slot; both must run at one speed. Later units took Pentium III (posts, inferred) | One to four Pentium III Xeon, Slot 2; a voltage regulator per processor |
 | Memory | Two groups (A, B) of six non-standard DIMMs; each group empty (B only) or six DIMMs of 128, 256 or 512 MB: 128 MB to 1 GB | Four groups (A to D) of six DIMMs, A always populated, filled in order: 128 MB to 2 GB |
 | IDE | Two UltraDMA/33 channels (the PIIX4's): system and option drive; CD or DVD with a removable drive | One UltraDMA/33 channel (CD) |
-| SCSI | Option PCI card | Ultra2 SCSI system drive and bays. The board specification lists no SCSI port, so the controller is a PCI card (inferred; a sales listing names a single-channel Ultra2 SCSI PCI card among the machine's parts). The kernel's QLogic driver has an MMIO setting keyed to this platform |
+| SCSI | Option PCI card | Ultra2 SCSI system drive and bays. The board specification lists no SCSI port, so the controller is a PCI card (inferred; a sales listing names a single-channel Ultra2 SCSI PCI card among the machine's parts). The kernel's QLogic driver has an MMIO setting keyed to this platform (not found when [scsi.md](scsi.md) was written) |
 | PCI slots | "One PCI 64-bit 33 MHz bus ... that supports the PIIX4 IDE interface and the three PCI slots" | "Two PCI buses, one with four slots and one with two. All slots are 33 MHz, 64 bit." Slots 1 to 4 take 5 V and universal cards, 5 and 6 take 3.3 V and universal |
 | Other on-board | Two USB, two IEEE 1394 (400 Mb/s), one RS-232 serial port with separate DMA channels for each direction, parallel, floppy, 10/100 Ethernet, analog audio (line, mic, headphone) and video (composite and S-Video in and out); optional digital flat panel connector | The same list |
 | Board revisions the kernel knows | 4, 5, 6 (derived from a 7-bit board id) | 2 |

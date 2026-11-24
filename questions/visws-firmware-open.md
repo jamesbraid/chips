@@ -56,7 +56,7 @@ memory controller's reset values and the meaning of its `+0x08`, `+0x10`, `+0x18
 `0xf8000000` to `0xfb000000`, `0xfc800000`, `0xfd800000`, `0xfe000000`, `0xff000000`, `0xff004000` and `0xff018000` are for; what the word at
 `0xff01c004` is (the registry's "Serial I/O"); whether ports `0xcf8`/`0xcfc` and the
 Lithium windows are the same configuration route (the PROM's scan uses the ports, its set-up the window); the factory default of `cogfxmem` (none found).
-Next: trace the SCSI, IDE and network drivers' use of the PCI code.
+Next: trace the IDE and network drivers' use of the PCI code; the SCSI driver's attach and probe are read ([scsi.md](../platforms/visws/scsi.md)), its firmware download and target scan are not.
 
 ## What the PROM console needs: points the access-level reading left open
 
