@@ -809,7 +809,7 @@ PCI drivers register through `0x111a6cc` with a `0x18`-byte record (attach, remo
 | Intel 82557 Ethernet (node `Intel 82557`) | `8086:1229` | `0x1115aaf` | PHY names listed for DP83840, i82553, i82555, i82503; register-level use not traced |
 | PIIX4 USB (UHCI) and VIA USB | `8086:7112`, `1106:3038` | `0x111cc6f` | creates the USB keyboard and mouse nodes; register-level use not traced |
 | PIIX4 IDE and VIA IDE | `8086:7111`, `1106:0571` | `0x1124166` | see below |
-| QLogic ISP1080 (`ql1080`) | `1077:1080` only | `0x11218aa` | register-level use not traced; no `1077:1240` or `1077:1020` binding |
+| QLogic ISP1080 (`ql1080`) | `1077:1080` only | `0x11218aa` | attach, reset and probe read: [scsi.md](../../platforms/visws/scsi.md#prom-drivers); firmware download and target scan not traced; no `1077:1240` or `1077:1020` binding |
 
 - **PIIX4 function 3: the SMBus base.** Established (`1.1005@0x11144fd`..`0x11145ef`, read in full; the boot block and the self-test
   were searched for the same configuration offsets and have none). The attach routine for `8086:7113` runs once at PCI scan with the
