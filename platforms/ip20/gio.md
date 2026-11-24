@@ -39,8 +39,8 @@ IRIX, nor NetBSD touches it. **inferred** for what a read there does; the two sp
 `kmem_ioaddr` in `IP20.c` lets IRIX map `0x1f000000` for 4 + 6 MiB (the whole graphics-plus-option span), established.
 The slot windows are 32-bit-wide on this board: `exp0_size_64`, `exp1_size_64` and `grx_size_64` in `gio64_arb` stay 0 (MC spec 5.9,
 p. 30–31: "For Indigo this should be 0"; NetBSD refuses pipelining on this board). The IP12 board has two configuration registers per
-slot at `0x1fa20000` and `0x1fa20004` (GIO spec 2.11.2, p. 2-13, `giobus.h`); they belong to the R3000 board's `PIC1` and are not part
-of the MC's map on this board, **inferred** (the MC page lists no register there).
+slot at `0x1fa20000` and `0x1fa20004` (GIO spec 2.11.2, p. 2-13, `giobus.h`); they belong to the R3000 board's [`PIC1`](../../devices/pic1/README.md#gio-arbitration-and-timing) and are not part
+of the MC's map on this board (the MC page lists no register there; the shipped IP12 header places them in PIC1).
 
 ## Probing a slot: the product identification word
 

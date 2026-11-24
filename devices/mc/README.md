@@ -377,17 +377,11 @@ specification notes.
 
 ## IP12 (R3000 Indigo)
 
-The R3000 Indigo has no MC. The board schematic for the R3000 Indigo CPU board (`032-8044-003`, 36 sheets; table of contents on sheet 2, sheet 8) lists
-a Processor Interface Controller (`PIC1`) with the CPU, tag, GIO, VME and memory-bank lines (`BANK0` to `BANK2`, three banks) and a data buffer
-controller, then memory drivers and three main-memory sheets; no MC appears. `established` that the board has no MC chip (published schematic, sheet 2
-and sheet 8). The MC specification's change log removed R3000 support in February 1992 ("Removed R3K support"), which agrees.
-The 4.0.1 Rev C PROM for the R3000 board (`070-8088-xxx`) touches only a small set of offsets in the `0x1fa00000` page:
-`0x00`, `0x04` (one read at `0xbfc15a20`), `0x08`, then `0x1fa10000`, `0x1fa10004`, `0x1fa10200`-`0x1fa10210`, `0x1fa20008` and `0x1faa0000`,
-`0x1faa0100` (listing scan; accesses through computed bases not seen). No `memcfg`, `*_memacc`, `cpu_err_*` or DMA offset appears, and the register
-at `+0x00` is written with `0x200` and `0xc00` and ORed with `0xc`, `0xe`, `0x80`, `0x40` in ways that do not match `cpuctrl0`'s fields. So for every register in
-[registers.md](registers.md): **IP12 does not use it** (`established` for the chip, `inferred` that the `0x1fa00000` page is the `PIC1`: the schematic names no address,
-and another project's R3000 Indigo model maps the `PIC1` there, a note and not evidence). The `PIC1` is the R3000 Indigo's memory and bus interface; its registers,
-its bank-size encoding and its sizing sequence are `unknown`: see [questions/ip12-pic1.md](../../questions/ip12-pic1.md). Nothing on this page applies to it.
+The R3000 Indigo has no MC. The board schematic for the R3000 Indigo CPU board (`032-8044-003`, 36 sheets; table of contents on sheet 2, sheet 8) lists a Processor Interface Controller (`PIC1`) with the CPU, tag,
+GIO, VME and memory-bank lines (`BANK0` to `BANK2`, three banks), then memory drivers and three main-memory sheets; no MC appears (the table of contents lists a "DBC" on sheet 6, which is a "not stuffed" cache parity
+debugger, not a memory controller). `established` that the board has no MC chip (published schematic, sheets 2, 6 and 8). The MC specification's change log removed R3000 support in February 1992 ("Removed R3K
+support"), which agrees. The `0x1fa00000` page of that board is the `PIC1`, whose register map, bank encoding and sizing sequence are on [the PIC1 page](../pic1/README.md) (the shipped IRIX 5.3 header for the
+board names it `PIC1` and places its registers there). Nothing on this page applies to it: for every register in [registers.md](registers.md), **IP12 does not use it**.
 
 ## Open
 
@@ -407,7 +401,7 @@ storage) and the IRIX 6.5 Indigo kernel object (not held on the reader's storage
 | Probe words `0x3f20`, `0x7f20`, `0x5fff`; readbacks `0x7f207f40`, `0x7f807fa0` | **Confirmed** by `0xbfc00a24`, `0xbfc00e78`, `0xbfc00f1c`, `0xbfc00f58`, `0xbfc00f64` to `0xbfc00ff0`; a flat model that never wraps sizes every bank 128 MiB with two sub-banks. Wrap rule corrected in detail: a wrap is all four words nonzero, not any (`0xbfc00e5c`). |
 | `+0x1004` is the RPSS counter; 625-tick signed wait | **Confirmed**: `0xbfc004e8` to `0xbfc00500` (read, `addiu 0x271`, `subu`, `slt`, branch); specification section 5.21, reset divider `0x0104` is one tick per 100 ns. The PROM page called it the refresh counter in three places (fixed). |
 | 4.0.5D memory-clear defect above 256 MiB | **Grade changed.** The code facts hold (fill from `0x08000000` for the whole total, `0xbfc00b28` to `0xbfc00bb8`). The failure in the Usenet report is the address test at `0xbfc02f30` (`EPC: BFC02F60`, `GioErrorAddr: 18000000`), which runs before the fill and crosses the hole first. Both posts exist, are public, and give the board, PROM `070-8116-004`, "Rev. C" controller and the 4.0.5G fix; the chip marking and the fix are user reports. 4.0.5G fix: **unverified** from the image; stated as the earlier comparison and the poster. |
-| IP12 does not use the MC | **Confirmed and upgraded** to established for the chip: the schematic has no MC, it has a `PIC1` and three memory banks. The `PIC1` is the R3000 Indigo's memory interface; its registers are unknown and filed as [a question](../../questions/ip12-pic1.md). |
+| IP12 does not use the MC | **Confirmed and upgraded** to established for the chip: the schematic has no MC, it has a `PIC1` and three memory banks. The `PIC1` is the R3000 Indigo's memory interface; its registers are on [the PIC1 page](../pic1/README.md). |
 | Offsets and grades sampled against the specification | Every offset in `registers.toml` match the specification's table (page 24, big-endian addresses) including the semaphore pages, TLB pairs and `rpss_ctr`; reset values for `cpuctrl0` (`0x00100012`), `ctrld`, `rpss_divider`, `cpu_time`, `lb_time`, `lock_memory`, `cpu_memacc` (`0x01454333`) and `gio_memacc` (`0x4333`) match the reset columns. No other discrepancy found. Not checked: the kernel `mlreset` constants. |
 
 Exposure note: a Library search for the Linux header names also returned snippets of the vendor IRIX header; the bit meanings above were settled on the specification and NetBSD alone.

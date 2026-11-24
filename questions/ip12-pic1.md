@@ -1,13 +1,19 @@
-# R3000 Indigo (IP12): the PIC1 memory and bus interface
+# R3000 Indigo (IP12): what the PIC1 pages still leave open
 
-Question. What does the Processor Interface Controller (`PIC1`) of the R3000 Indigo do: its register map in the `0x1fa00000` page, how it
-encodes and sizes the three memory banks, error reporting and its part in interrupts? The R3000 Indigo has no MC chip (see [the MC page](../devices/mc/README.md#ip12-r3000-indigo)).
+The register map, the memory-bank encoding and sizing, the error registers, the GIO slot and timing registers and the graphics-DMA descriptor are now on [the PIC1 page](../devices/pic1/README.md) and
+[the board page](../platforms/ip12/README.md), from the shipped IRIX 5.3 header for the board, the IRIX 5.3 kernel objects and field diagnostic, the 4.0.1 PROMs and the HP-1 schematic. What remains:
 
-Status: **unknown**.
-
-- **Register map.** The 4.0.1 Rev C PROM (`070-8088-xxx`) reads `+0x04` once (`0xbfc15a20`), reads `+0x08` at seven sites and stores to `+0x210` (listing
-  scan of constant-address pairs). No held document names the registers. Route: the R3000 Indigo schematic (`032-8044-003`, sheet 8) for the pin names; the 4.0.1 PROM listings
-  for the access order; the IRIX 5.3 or earlier IP12 kernel objects (not held; IRIX 6.5 dropped IP12).
-- **Memory sizing.** Three banks (`BANK0` to `BANK2`, schematic sheets 10 to 12). How the PROM finds their size and where it maps them is not read.
-  Route: a reading of the 4.0.1 PROM's start-up code.
-- **Address of the `PIC1`.** Inferred from the PROM's accesses and another project's model; the schematic states no address. Route: the PROM listing and the IP12 kernel header.
+- **Reset values of every register.** No held software reads a PIC1 register before writing it. Route: a physical read-only dump of an R3000 Indigo's PIC1 page at power-on (needs the owner's approval under the
+  hardware rules and a plan that avoids `parity_clear`, `gdma_start` and `vme_rmw`), or a PROM revision that reads first.
+- **Address registers' unit.** Does `parity_addr_cpu` hold a full address or the 4 MiB unit the IRIX kernel assumes (the PROM prints the raw word)? Route: the 4.0.1 PROM and kernel disagree, so only hardware or a public document settles it.
+- **`sysid` bit 0.** The header calls it "FP coprocessor present"; the kernel's `fp_find` reads the FPU revision register only when the bit is clear. Route: a hardware read of one board with and without the FPU, or a
+  trace of the FPU-less IRIX path.
+- **`gio_burst` and `gio_delay`.** The header's unit is 150 ns; why the kernel swaps `dma_burst` and `dma_delay` into the interrupt-entry values, and what the arbiter does with them, is not shown. Route: the GIO
+  specification's arbiter timing section for an Indigo option card (not held beyond chapter 2), or a bus analyser trace.
+- **The three-way transfer registers** (`0x1fa70000` to `0x1fa8000c`): named by the header, tested by the diagnostic, used by no held code. Route: a driver for a GIO option card that uses them; none is held.
+- **Descriptor control flags and the stride semantics**, and which `gdma_*` registers the chip loads from memory. Route: the GR1 driver objects (held, not read beyond their DMA entry points) and the diagnostic's
+  "Pic1 Stride DMA" cases, read in full.
+- **The first PROM probe** (`0x1faa0000` word write, byte read) and the extent of the PIC1 register window.
+- **The watchdog**: the header names `cpuctrl.wdog`; what it resets and the period are unknown.
+- **Revision letters.** The header's "pre PIC1.5 (rev <= B)" versus the PROM's treatment of `sysid.rev` 1 and 2.
+- **Board differences**: what a Hollywood Light (HPLC) board lacks; the IRIX 5.3 Ethernet, serial, keyboard and audio drivers compared with their R4000 counterparts.
