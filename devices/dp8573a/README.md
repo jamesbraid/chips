@@ -60,7 +60,7 @@ accesses at `+4n+3`. Every shipped reader ignores the upper 24 bits of a word re
 turns a word access into the one-byte peripheral cycle is the HPC1 page's contract; this page only needs the low byte of the word to
 reach the chip.
 
-IP12 uses the same address and stride (inferred from NetBSD and from the 4.0.1C PROM, below).
+IP12 uses the same address and stride (the IP12 kernel's accessor and NetBSD agree; the kernel uses 32-bit word accesses at `4n`, below).
 
 ## Register map
 
@@ -211,8 +211,14 @@ A model that never raises INTR is consistent with every shipped reader. A qtest 
 ## IP12 and 4.0.5G
 
 - **IP12.** The IP12 PROM 070-8086-002 (filed as the 4D/35 image in [references/prom-images.md](../../references/prom-images.md); whether it also served the R3000 Indigo is unknown) (4.0.1 Rev C, sha256 `5fdc6b65...`) contains the same access routine pair (clock routine at `0xbfc0b80c`, read path clearing the five
-  time save bytes as the IP20 routine does) and the same RAM test (the `0xe57` byte at `0xbfc02c8c`), so the window, stride and register use are the same. Inferred: the routine was
-  read for the register sequence only, not in full, and the IP12 kernel was not read. NetBSD uses the same window and lane for both boards.
+  time save bytes as the IP20 routine does) and the same RAM test (the `0xe57` byte at `0xbfc02c8c`), so the window, stride and register use are the same. Inferred for the PROM: the routine was
+  read for the register sequence only, not in full. NetBSD uses the same window and lane for both boards.
+- **IP12 kernel (established, 2026-11-23 review).** The IRIX 5.3 IP12 kernel's clock routine (`_clock_func`, `kernel.o 0x4e14`, read in full) reaches the chip with 32-bit word loads and stores (`lw`/`sw`) at `0x1fb80e00 + 4n`, the same width the IP20 PROM and kernel use
+  (see "Software mixes access widths" above). Read data is truncated to the low byte (`sb` of each word, `andi 0xff` on the status return) and written values are byte values widened to words. Register 0 is changed with a word read-modify-write (`|= 0x40`), so the upper
+  bytes of a word read are written back and must be harmless, as on IP20. This settles the access width the R3000 board's software uses; the byte lane (`4n+3`) is still NetBSD's and the shared layout's, not something this routine shows.
+  By chip register number (the table above): the read path clears register 0, writes register 4 `0x80` then `0` (time save), reads the time-save RAM registers 25 to 29 and the year (register 11), sets bit 6 of register 0 and returns register 1 masked to eight bits. The write
+  path clears registers 0, 4 and 3, sets register 0 to `0x40`, writes register 4 `0x80` and register 2 `0`, clears bits 3 and 4 of register 1, stores seconds, minutes, hours, day of month, month and year into registers 6 to 11, and sets bits 3 and 4 of register 1 again.
+  This sequence was not compared with the IP20 routine.
 - **IP12 messages.** The 4.0.1C image holds neither "Initializing tod clock." nor "Can't set tod clock." (byte search of the whole image), so it has no get-time wrapper of the 4.0.5D kind; whether it has any motion test was not read.
 - **4.0.5G (established).** In 070-8116-005 the get-time routine (`0xbfc32140`), the epoch-reset routine (`0xbfc32330`), the clock access routine (`0xbfc324ec`), the motion test (`0xbfc32628`) and the start-up RAM test (`0xbfc02a68`) are instruction for instruction the 4.0.5D routines
   (compared with absolute addresses masked): the only differences are data and string addresses, and the motion-test flag lives at `0xa8747290` instead of `0xa87456a0`. The same two-attempt structure, the same `0xf423f` read budget and the same messages apply, and there is no failure counter, so an unmoving clock repeats the
