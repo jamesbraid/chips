@@ -222,6 +222,110 @@ Correction to the entry above in [devices/pic/README.md](README.md): the second 
 **What a PIC model needs for these addresses (inferred from the above; not a measurement).** A memory request that arrives as a 64-bit addressed cycle with bits 63:60 nonzero must be forwarded to widget `bits 63:60` with address `bits 47:0`, taking prefetch, virtual channel, barrier and swap from bits 59, 57, 56, 55 and coherent and GBR from Device(n) bits 16 and 14; bits 58 and 54:48 are not used by this kernel. In PCI mode it needs read-response buffers on channel 1 for the slot. The Device and Control state above (bit 16 set after attach, bits 62:61 clear, bit 9 set at reset) is what the kernel assumes before any DMA.
 Unknown, no route short of a PIC specification or a capture: what the PIC does with bit 58, bits 54:48 and prefetch plus precise together; which byte positions swap does inside a data phase (see the swap entries above).
 
+## Four-byte accesses to the PIC window: the IP35 PROM 6.210 and the IRIX 6.5.30 kernel
+
+Question: the PROM reaches PIC registers with 32-bit loads and stores. Which accesses, at which offsets, for what, which
+half of a 64-bit register does it mean at `+0` and `+4`, does the 6.5.30 kernel do the same, and what sets the Device base
+fields? Static readings of the shipped images, nothing run on hardware. Addresses are image addresses; the CPU PROM is the
+`ip35prom.img` segment at image offset `0x1000` (sha256 of the unpacked segment `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`,
+load address `0xc00000001fc00000`), the BaseIO monitor is the gzip ELF at image offset `0x8cbb0` (ELF sha256
+`f903b3ce33b86c286f168ba43395f36a0073c24b1d4e703adce240f683b8c2d7`, load address `0xc000000013000000`). Neither image has symbols, so
+routines are named by address and by the message strings they print. Register names are the public SGI names in the table in
+[README.md](README.md#register-names); "+n" means the byte offset from the head's window base. Disassembly is objdump's (Ghidra loaded the images but exported no functions, so there is no second tool); the control flow of the routines listed in the table was read in full unless
+marked "scanned".
+
+Grades follow the page: **established** is what an instruction does, **inferred** is a reading of purpose or of the chip, **unknown** has its test.
+
+**The convention: `+0` holds bits 63:32, `+4` holds bits 31:0 (inferred).** Every four-byte access to the PIC register file in
+the routines below sits at an offset of the form 8n + 4. The four-byte accesses at 8n that appear are to PCI configuration
+windows (`+0x20000` and up) and to other widgets, not to the head's register file. No routine writes the upper word of a PIC register
+with a four-byte store. Four independent places agree on the lower word being at `+4`:
+
+1. The identification word. The PROM reads `lw +4` and decodes part number (bits 27:12), manufacturer (11:1) and a required
+   bit 0 (`0x1fc42184`). The kernel's PIC branch of its identification reader loads the 64-bit register at `+0` and uses the same decode
+   (`pcibr.o` `0xf050`; the four-byte read at `0xefb0` is the dispatch step that precedes it). So the ID is in bits 31:0 of
+   the register at `+0`.
+2. One routine reads the same register both ways. The register snapshot at `0x1fc17d1c` reads `lw +0x104`, zero-extends it into a
+   64-bit slot, and on the PIC branch overwrites that slot with `ld +0x100` (`0x1fc17e30`, `0x1fc17e3c`, `0x1fc17f38`). The slot is
+   what the other chips' path would have filled, so the two reads are meant to carry the same quantity (inferred: the code does not compare them).
+3. One routine does the same job in both widths. The head reset at `0x1fc41f38` clears the interrupt enable and sets the reset
+   register with `sd 0` to `+0x108` and `sd -1` to `+0x110` when the part is a PIC, and with `sw 0` to `+0x10c` and `sw 0xffff` to `+0x114` for the other
+   Bridge-family parts (`0x1fc41f7c` to `0x1fc41fb4`).
+4. Field positions. The Device offset field the PROM writes with `sw` to `+0x204 + 8n` is bits 11:0, the position the kernel's
+   64-bit view uses; the reset words the PROM checks (`0x18001000`, `0x18001002`, `0x18001004`, `0x18001005`) carry bits 28, 27 and 12, again in the positions the kernel uses for the
+   64-bit Device register.
+
+What is not known: whether the hardware accepts a four-byte access at `+0` of a register (the PROM never makes one), and what it does with the upper word of a four-byte store at `+4`
+(it presumably leaves it alone; nothing here shows it). The PIC has no published specification in this repository for access width.
+
+**Helpers.** The CPU PROM has no helper that takes a window base and a register offset. Every register access is an inline `lw` or `sw`
+with a literal offset (established for the routines in the table). Generic pointer helpers exist (`0x1fc18c84` read32, a store-by-width switch at `0x1fc3a25c`
+to `0x1fc3a2a8`), and callers pass whole addresses; their callers were not enumerated. The BaseIO monitor has the same inline style plus handle-based
+device-window accessors (`0x13020e68` write32, `0x13020e98` read32, base at handle `+40`) used for PCI function windows, and a set of Device-register
+helpers listed below. No PIC accessor of the kernel's `pcireg_*` kind exists in either image.
+
+### What the CPU PROM does, routine by routine
+
+| Routine (image address) | Accesses | What it does | Grade |
+| --- | --- | --- | --- |
+| ID helper `0x1fc42184` (message "Bad bridge id register value (LSB != 1)") | `lw +4` | Requires bit 0 set, returns bits 27:12 (part). Returns -1 for any part other than `0xc002`, `0xd002`, `0xd102`, `0xd112`. | established |
+| Head reset `0x1fc41f38` | `lw +4`; PIC: `sd 0 -> +0x108`, `sd -1 -> +0x110`; always `sw 0 -> +0x12c` (also in the delay slot of the PIC branch) | Clears interrupt enable, resets all interrupt status, clears the host-error number. Non-PIC parts: `sw 0 -> +0x10c`, `sw 0xffff -> +0x114`. | established |
+| Head init `0x1fc4c830` (window base in `a0`) | `lw +0x24`, `sw +0x24`, `lw +0xc`, `sw +0x44 = 0`, `sw +0x84`, `sw +0x284`, `sw +0x28c`, `lw/sw +0xc4`, `lw/sw +0x4c` | Control: replaces bits 3:0 with the window's widget number (base bits 27:24), clears bits 27:24, waits 2000 units, sets them again (a reset pulse; skipped for two parts the routine at `0x1fc4ecf8` returns, 35 and 61). Then calls the head reset. Direct map `+0x84` = (master widget number from the Bedrock register read by `0x1fc53208`) << 20. Response buffer maps `+0x284`, `+0x28c` = `0x88889999` for a PIC (`0xba98` for other parts). Bus timeout `+0xc4` \|= `0x3ff`. Link `+0x4c` = (old & ~`0x3ff`) \| `0x3e0`. Status `+0xc` is read into a local and not used. | established; purpose inferred |
+| Control set `0x1fc4d20c` (called with `0x0f003200` from `0x1fc4bdb4`, `0x04003200` from `0x1fc4dc18`, `0x7f0033ff` from `0x1fc4c80c`) | `lw +4`, `sw +0x24`, `lw +0x24` | Writes Control = (argument & ~0xf) \| widget number. For part `0xd100` it also writes the control word at base + `0x800000` + `0x24`. | established |
+| Control-bit set `0x1fc4bb40` | `lw +4`, `lw +0x24`, `sw +0x24`; head-1 alias at base + `0x800000` for part `0xd102` | Read-modify-write of Control fields chosen by a table (`0x1fc4ba5c`), then a delay of 1000 units. | established; purpose inferred |
+| Attach `0x1fc4c5e4` | `lw +0x54`, `sw +0x3c = 0`, `sw +0x34`, `sw +0x2c = 0x4000`, `sw +0x44 = 0`, `sw +0x24 = 0xbc`, `sw +0x4c = 0x03ff0fe0` | Per crossbar port that has a Bridge-class widget; calls the sanity checks, writes the values listed, then enumerates PCI devices. | established; purpose inferred |
+| Bridge diagnostic `0x1fc4ca98` (prints "Running %s diag", `bridge_sanity`; `a1` = window base, `a0` = mode word) | see below | Register self-test. | established |
+| Config-space slot probe `0x1fc47d44` | `lw +0x104`, `lw +0x174` (XBridge), `lw/sw +0` and `+4` of the slot's configuration window; calls `0x1fc2c340` | Tests status bit 11 (PIC) or error-view bit 11 (XBridge) after a configuration read. | established (the empty-slot reading is above) |
+| Fault-guarded reset write `0x1fc2c340` | `sw 0x41 -> +0x114` | Writes `0x41` to the reset register low word before and after the probe. Bit 6 clears the multiple-error indication, bit 0 is the Bridge group strobe. | established; effect of bit 0 on a PIC unknown |
+| Register snapshot `0x1fc17d1c` | `lw +4,+0x14,+0x1c,+0x44,+0x5c,+0x64,+0x6c,+0x94,+0xa4,+0xd4,+0xdc,+0x104`; PIC only: `ld +0x78,+0xb0,+0x100,+0x600` to `+0x630` | Error dump into a record: widget error address halves, command word error, aux error, response error halves, map fault, arbitration, PCI error address halves, status. | established |
+| Device-window allocators `0x1fc45f7c`, `0x1fc45d10`, `0x1fc4662c` | `lw/sw +0x204 + 8n`, config-window `lw/sw` | Set a function's Device offset and BAR; see the Device section. | established |
+
+The bridge diagnostic `0x1fc4ca98`, in order (all four-byte, all established as instructions; the values to compare against are what the PROM expects, not measurements):
+
+1. Identification through `0x1fc42184`. For a good PIC id the diagnostic takes its PIC branch; a bad id (bit 0 clear) makes the helper return -1, and the diagnostic then runs its Bridge-family branch. Hence the eight-device Device loop and the Control comparison `0x7f0033fc` or `0x7f0043fc` that the emulated IX-brick console printed.
+2. Only when mode bit `0x40` is clear (the branch at `0x1fc4cbe0` to `0x1fc4d010` takes this block, which then returns to step 3 at `0x1fc4cbe8`): read `+0x2c` and require `(value & 0xfffff) == 0xfffff` ("Timeout val reg exp:fffff", `0x1fc4d010`); read `+0x24` and require, for a PIC, `(value & 0xffffff00)` = `0x0f003200` or `0x0f004200` (`0x1fc4d198`), for the other parts exactly `0x7f0033f0` or `0x7f0043f0` plus the widget number; read Device low words `+0x204`, `+0x20c`, `+0x214`, `+0x21c`, and for non-PIC parts `+0x224` to `+0x23c`, and compare with `0x18001000`, `0x18001002`, `0x18001004`, `0x18001005` (then `0x18001006` to `0x18001009`; `0x1fc4d0e4` to `0x1fc4d190`).
+3. Always: read `+0x104` (warn if nonzero), write `0xa5a5a5a5` to `+0x3c` and `0x5a5a5a5a` to `+0x34`, read each back (`+0x3c` whole, `+0x34 & 0xfffff` = `0xa5a5a`, `0x1fc4cc2c` to `0x1fc4cc70`); write `+0x34` = (node-derived 16-bit value) \| (Bedrock widget id read by the routine << 16) and `+0x3c` = the Bedrock interrupt-pending address (the stores at `0x1fc4cd4c` and `0x1fc4cd58`; the emulated run wrote `0xa8000` and `0x01800090`); write `+0x10c` = `0x01000000`.
+4. Test numbers n = 0 and 7 to 19: write n to `+0x12c` and read it back; if equal write `0xdeadbeef` to `+0x7c`; poll `+0x104` up to 1000 times, 100 units apart, until it equals `0x01000000`; poll the Bedrock pending register for bit n; write `8` to `+0x114`; write n to the Bedrock clear register. Whether the routine stops after the first failed test (a test of the error count and mode 3 at `0x1fc4cee4` to `0x1fc4ceec`) was not traced; the emulated run's 1000-poll bursts suggest it does not stop early (inferred).
+5. Exit: write 0 to `+0x10c`, `+0x34`, `+0x3c`.
+
+Messages map to checks one to one: "Interrupt status reg bit not set: exp 0x01000000" is step 4's poll; "Interrupt 0 did not reach PI_INT_PEND0" is the Bedrock poll; "Bridge(wr): Exp: ffffffffa5a5a5a5" and "Exp: a5a5a" are step 3's two read-backs.
+
+Emulator run, a lead and not evidence of hardware: every refused four-byte access in the IX-brick PROM phase is one of the sites above. The mapping of the counts (`/storage/nvme/origami/evidence/o3k-irix-bricks-2026-11-23/ixbrick-absorbed-pic-unsupported-summary.txt`): the reads of `+0x104` are the diagnostic's polls (about 1000 per widget) plus the probe; the `0x114` writes of `0x41` are `0x1fc2c340` from the slot probe; `+0x24`, `+0x44`, `+0x4c`, `+0x84`, `+0xc4`, `+0x284`, `+0x28c` writes and `+0xc` reads are head init; `+0x34`, `+0x3c`, `+0x10c`, `+0x12c`, `+0x7c` and the reads of `+0x2c`, `+0x204` to `+0x23c` are the diagnostic; `+0x204`, `+0x214`, `+0x21c` writes are the Device allocators. Values the run records after a refused read are artefacts (the model returns zero, so a read-modify-write stores only the new bits).
+
+**The emulated head's identification word lacks bit 0.** The PROM's identification helper requires bit 0 of the `+4` word to be 1. The one trace that records the value (`ixbrick-pic-head-reg.trace`, widget 12 head 0) returns `0x3d102048`, and every emulated IX-brick and PX-brick console prints "Bad bridge id register value (LSB != 1)" for widgets 12, 13 and 15, after which the diagnostic runs its Bridge-family branch (eight Devices, Control `0x7f0033fc`). A real PIC must return bit 0 set: the verbose heavy-diagnostic Tezro capture shows no such message (inferred, the bit itself was not read). `0x3d102049` is the lead.
+
+### BaseIO monitor (image `0x8cbb0`)
+
+- It has no register self-test: no `0xa5a5a5a5` and `0xdeadbeef` sequence against a window, and the Bridge diagnostic strings are not in it ("sanity" appears only for the Odyssey tests). Its PIC accesses come from copies of the CPU PROM's routines and its own attach code.
+- Identical copies (instructions equal apart from string addresses): the register snapshot at `0xc0000000130b82e4` (= `0x1fc17d1c`) and the Device-window allocator at `0xc0000000130bb204` (= `0x1fc45f7c`); identification helper at `0xc00000001306b930`.
+- Direct map: the two attach routines that print " Direct Map Register set to 0x%x" write the low word `+0x84` with a read-modify-write (`lw`/`sw` at `0xc000000013097a04` and `0xc000000013097ddc`), selecting the head's window by a conditional move; no branch on the chip type was found, so a PIC head gets a four-byte `+0x84` write (inferred; the chip type test could sit before the routine).
+- Device helpers, all four-byte read-modify-write of `+0x204 + 8n` with the slot at handle `+0x22` and the window base at handle `+8`: `0xc0000000130237a4` sets bit 13 and clears bit 12, then clears the offset field; `0xc000000013023814` sets bits 13 and 12, then clears the offset field; `0xc0000000130238b0`, `0xc0000000130231f4` do the same for other flag combinations; `0xc000000013024028`, `0xc000000013024158`, `0xc000000013027478` restore a saved word. Each records the old word and builds the window address as base + `0x200000` + (2n for n < 2, n + 2 otherwise) << 20. So the monitor leaves the offset field at zero and addresses the function through the short window (inferred).
+- Not read: the widths of the other roughly seventy functions with offsets in the range `0x100` to `0x2ff` (many are Crosstalk link registers at the same offsets); the table above lists only the PIC-specific sites.
+
+### What sets the Device base, and why it reads as 0 after the refusals
+
+The CPU PROM sets a function's Device offset in the allocator `0x1fc45f7c` (and its two siblings) as follows, all established as instructions:
+
+1. Read the function's BAR0 through the head's configuration window (base + `0x20000` + slot << 12) and compare it with the current Device offset << 20 (`0x1fc46090` to `0x1fc460a0`). If equal and the command word has memory and bus-master enabled, nothing is written.
+2. Otherwise `sw` the Device low word with the offset field cleared (`0x1fc460d8`, `sw +0x204 + 8n`), then compute the new field and `sw` again (`0x1fc46144`). For a PIC: field = window index \| (widget number << 4), where widget number is window-base bits 31:24 and window index is `2n` for head 0 and `2n + 8` for head 1 with n < 3, `6` and `0xe` for n = 3 (`0x1fc4621c` to `0x1fc46260`; the head is bit 23 of the base).
+3. Write the configuration command (`0xffff0006`), latency (`0xff00`) and BAR0 = the Device low word << 20 (`0x1fc4614c` to `0x1fc46160`).
+
+So the Device base is written only by four-byte `sw` to `+0x204 + 8n`, twice per function, and the BAR comes from reading it back. The emulated run refused those writes (`+0x204` x6, `+0x214` x1, `+0x21c` x1, the reads return 0), so the read-back is 0, BAR0 = 0 and the short-window accesses that follow use a Device base of 0: this is a consequence of the refusals, not a separate defect (inferred from the code and the counts; the run was not stepped). The kernel writes Device(n) with `sd` at `+0x200 + 8n` and only bits 27, 25, 16, 13 and 12 (see above), never the offset field.
+
+### The IRIX 6.5.30 kernel: four-byte accesses (established as code)
+
+Scope: the census (`pcibr.o`, `pic.o`) plus a symbol scan of all 522 files under `IP35boot` for references to `pcireg_*`, `pcibr_bridge_ptr` and `pic_attach`: only `pcibr.o`, `pic.o`, `xbridge.o` (sha256 `c782e88889d3306a9e874ecdc25f688b9ad9528a67350374e4ddb6ca048f38c9`; it calls the accessors and itself reads `lw +4` at `0xa4`, `0xc8` and `0x2a0`) and `kernel.o` (one call, `pcireg_mode_get`) reference them. Other drivers reach the PIC only through those accessors or through their own PCI function windows.
+
+- Yes, one four-byte PIC access: the identification word at `+4`. It is the first instruction of every `pcireg_*` accessor and of `pcibr_bridge_ptr_get` (108 sites in `pcibr.o` that the census cannot attribute to a variant, plus two on the PIC branch, `0x4628` and `0x4658`), used to choose the chip branch before any other access. `pic.o` has no four-byte window access of its own; the four-byte accesses it makes are to its soft-state record.
+- Everything else four-byte in `pcibr.o` is on the Bridge or XBridge branch. For 80 of the 83 accessors that have a four-byte site at 8n + 4 beyond the ID word the same accessor has a PIC branch with an eight-byte access at 8n (listed by the census). The remaining three: `pcireg_stat_get` loads `ld +8` on the PIC branch (`0xf194`, `0xf1b0`; the census missed the offset), and `pcireg_ssram_size_set` (`lw/sw +0x24` at `0xfabc` to `0xfae0`) and `pcireg_ssram_parity_get` (`lw +0x94` at `0x12308`) reach their four-byte code only for part `0xc002` with manufacturer 54; a PIC takes the branch that calls `panic` (`0xfb58`).
+- So the kernel treats `+4` of a PIC window as the identification word and nothing else, and uses `ld`/`sd` at 8n for every register: the PROM's low-word convention is the PROM's own (the Bridge-family code path), not the kernel's.
+
+### Unknown
+
+- Whether a real PIC accepts four-byte accesses at `+4` of every register the PROM uses, ignores the upper word on a store, and returns a zero-extended or sign-extended value to a `lw` (the PROM zero-extends explicitly at `0x1fc17e34` and `0x1fc4cdb0`, which suggests it does not rely on either). Test: a four-byte store of an asymmetric word to `+0x34` followed by four-byte and eight-byte reads of `+0x30` and `+0x38`, on a spare head, after approval.
+- The values the PROM's own diagnostics expect of Control (`0x0f003200` or `0x0f004200` in the top 24 bits) and Device low words are PROM expectations (inferred, after the fact, to be reset values); the page's rule that a read after initialisation is not a reset value applies to any comparison of them with a capture.
+- Whether the BaseIO monitor ever runs against a PIC at this stage: the emulated PROM-phase accesses are all explained by the CPU PROM routines, so the monitor's sites above are unconfirmed.
+
 ## Force registers
 
 Established, from the public PIC header:
