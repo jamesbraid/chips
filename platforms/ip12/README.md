@@ -1,0 +1,120 @@
+# R3000 Indigo (IP12): what differs from the R4000 Indigo
+
+The first-generation Indigo CPU board, an R3000A with an R3010 FPU and external caches. The same board design, minus the graphics slot and the Indigo-only parts, is the Personal IRIS 4D/30 and 4D/35
+(with a VME bus instead of GIO option slots). IP12 is the board, 4D/3x and the R3000 Indigo are its products. Its memory and bus chip is the [PIC1](../../devices/pic1/README.md); there is no MC.
+Everything else is the Indigo parts list, so this page links the reviewed R4000 Indigo pages ([IP20](../ip20/README.md)) and records only differences.
+
+Provenance tags: **[binary]** a shipped binary read here (the PROM, the IRIX 5.3 R3000-board objects, its field diagnostic); **[public]** a published document or public driver (the HP-1 schematic, GIO
+specification, NetBSD); **[source]** public IRIX source: none for this board (the public tree has no IP12 directory). The shipped IRIX 5.3 header `IP12.h` (a binary-side source, tagged [binary]) names most registers and bits; it is
+read as a software expectation, as the R4000 pages read `IP20.h`. Grades follow [AGENTS.md](../../AGENTS.md). Where a statement rests on NetBSD alone it is **inferred**, because no IRIX source confirms it. Nothing was
+measured on a board. Sources are identified (with hashes) on the PIC1 page.
+
+## Which board
+
+The PROM and kernel read one word at physical `0x1fbd0000` [binary]: bit 15 set means the Indigo (called `HP1` in the kernel's own function names, `is_hp1`), clear means a Personal IRIS; bits 14:12 are the board revision,
+**without** the inversion the R4000 board needs (the R4000 board reads `(~word & 0x7000) >> 12`). The header names the bits `REV_HP1`, `REV_MASK` and says an Indigo of revision 6 or more is really a Hollywood Light (HPLC) and a Personal IRIS of revision 7 or more a 6U VME board (VIP12); the kernel's `is_hplc` and `is_vip12` do exactly that
+(`kernel.o is_hp1 0x5b14`, `board_rev 0x5b3c`, `is_hplc 0x5b58`, `is_vip12 0x5b9c`). A VIP12 board has one more register at `0x1fbd0004` (VME master address nibble, location monitor, arbitration scheme, slave address
+straps); the header warns that on any other board that address decodes like the id word. NetBSD's four names for the same split are the 4D/3x, the VME IP12 (6U), the Indigo (Hollywood) and Hollywood Light [public].
+What an HPLC board lacks is **unknown**. **established** for the decode; the product names are the kernel's symbols and NetBSD's.
+
+## The parts (HP-1 schematic 032-8044-003 revision C, 36 sheets) [public]
+
+| Sheet | Part | Role |
+|---|---|---|
+| 3 | R3000A (U85), R3010 (U96) | CPU and FPU; the INT0 to INT5 inputs come from INT2 |
+| 4 | three 8K x 20 SRAMs (U86, U87, U97) | external cache (size not stated on the sheet) |
+| 6 | two DBG2 (U100, U101) | a cache parity debugger, "not stuffed" |
+| 7 | five FCT373 latches | the read buffer between the GIO bus and the CPU |
+| 8 | PIC1 (U76) | memory, GIO bus, parity, graphics DMA |
+| 9 to 12 | address drivers; four SIMM sockets per bank, three banks | main memory |
+| 13 | HPC1 (U63) | GIO connection to SCSI, Ethernet, printer, serial EEPROM, the peripheral bus |
+| 14 | Ethernet | |
+| 15 | SCSI, keyboard and mouse | |
+| 16 | boot PROM U56 (16 bits wide, 17 address lines: 256 KiB), DP8572A real-time clock (U61) | on the HPC1's peripheral bus |
+| 17, 18 | serial controllers and drivers | |
+| 21 | INT2 (U53) | a gate array on the CPU board, wired to the HPC1's peripheral bus |
+| 22 | graphics registers | latches that pass the graphics board's FIFO-full, vertical-retrace and interrupt lines to the bus |
+| 23 to 28 | backplane connector (graphics board), option card connectors, reset and LEDs, GIO clocks, terminator | |
+| 29 to 36 | audio analogue and digital I/O, DSP56001, an Actel A1020 gate array glue | |
+
+The Indigo CPU board has two GIO option connectors and a backplane connector for the graphics board, as on the R4000 Indigo (GIO specification 2.13.1, [public]).
+
+## Address map
+
+All physical, 32 bits. kseg0 is `0x80000000` plus the address and kseg1 `0xa0000000` plus the address for anything below `0x20000000` (R3000).
+
+| Physical range | Contents | Grade, tag |
+|---|---|---|
+| `0x00000000` upward | **Main memory**, contiguous from 0, banks placed largest first (see [PIC1](../../devices/pic1/README.md#memory-banks-and-sizing)). Not aliased at `0x08000000`: that alias is the MC's. The PROM's work area is `0x380000`-`0x3fffff`; the IRIX kernel loads at `0x80002000`, the restart block is at `0x80000400` and the diagnostics at `0x80080000` (the shipped `IP12addrs.h`; NetBSD agrees on `0x80002000`). | established [binary] |
+| `0x10000000`-`0x1bffffff`, `0x1c000000`-`0x1cffffff`, `0x1d000000`-`0x1d10ffff`, `0x1e000000`-`0x1effffff`, `0x1df00000` | **VME windows, Personal IRIS only**, mapped by PIC1: A32 non-privileged (`0x10000000`, 192 MiB), A24 supervisor (`0x1c000000`, 16 MiB) and non-privileged (`0x1e000000`, 16 MiB), A16 supervisor (`0x1d000000`) and non-privileged (`0x1d100000`), 64 KiB each, interrupt acknowledge (`0x1df00000`) | established [binary]: shipped header; no Indigo code uses them |
+| `0x1f000000`-`0x1f3fffff` | Graphics slot (4 MiB). Probes for the three families: the Entry (LG1) board's registers at `0x1f3f0000` (and `0x1f3f8000` for a second head), the Express (GR2) board at the slot base. | inferred [public]: NetBSD `gio.c` probes the same addresses for IP12 and IP20; the IRIX 5.3 LG1 and GR2 drivers find their boards by the same slot |
+| `0x1f400000`-`0x1f5fffff` | GIO option slot 0 (2 MiB) | established [public]: GIO specification 2.11.1, a section about the Indigo's PIC |
+| `0x1f600000`-`0x1f7fffff` | GIO option slot 1 (2 MiB); `0x1f800000`-`0x1f9fffff` "reserved for future definition" | established [public], same section |
+| `0x1f900000`, `0x1f980000`, `0x1fb00000` | further HPC1 units, on GIO option boards: the header names an id address for each of four HPC1s (`0x1fb80000`, `0x1fb00000`, `0x1f980000`, `0x1f900000`) and the kernel's SCSI initialiser walks the first three, probing each with a guarded read at `+0x1c0` (`wd93_init 0x3fa8`) | established [binary] that these are probed; presence on a board unknown |
+| `0x1fa00000`-`0x1faaffff` | **PIC1 registers**: `0x00`, `0x04`, `0x08`; memory banks `0x10000`; parity `0x10200`; GIO slot and timing `0x20000`; graphics DMA `0x80008`, `0xa0000`, `0xa0100`; locked bus read `0x90000` | see [PIC1](../../devices/pic1/README.md#register-map) |
+| `0x1fb80000`-`0x1fbcffff` | **HPC1** and its peripheral bus, at the same offsets as on the R4000 board (SCSI DMA `+0x88`, WD33C93 `+0x122`/`+0x126`, endian byte `+0xc0`, DSP `+0x180`, serial EEPROM and LED byte `+0x1bf`, INT2 `+0x1c3`-`+0x1e3`, 8254 `+0x1f3`-`+0x1ff`, serial `+0xd03`-`+0xd2b`, clock `+0xe00`); the kernel also reads a free-running counter at `+0x194` as its cycle counter | established [binary]: the PROM (Rev C), the kernel and the diagnostic reach these offsets; offsets from [IP20 address map](../ip20/address-map.md) |
+| `0x1fbd0000` (`0x1fbd0004` on a VIP12) | board id word (above); the header calls the region "modem SRAM memory space" | established [binary] |
+| `0x1fbe0000` | DSP memory, 24 bits by 32K words (header) | established [binary] (PROM `0xbfbe0004`-`0xbfbe8000`) |
+| `0x1fc00000`-`0x1fc3ffff` | Boot PROM, 256 KiB, seen at `0xbfc00000`; the first word is `j 0xbfc00200` | established [binary] |
+
+The MC's EISA and reserved windows have no counterpart here; what an access to an address no one decodes returns is **unknown** (NetBSD says the board does not reliably report bad addresses; see PIC1).
+
+## Interrupts
+
+Six external CPU inputs, all from INT2 (the R3000 has no on-chip timer). The IRIX 5.3 kernel's dispatch table (`kernel.o .data+0x60`, records indexed by the highest pending Cause bit) [binary, established]:
+
+| Cause bit | R3000 line | Source | Kernel handler |
+|---|---|---|---|
+| 8, 9 | SW0, SW1 | software | `timein`, `netintr` |
+| 10 | INT0 | the R3010 FPU | `fp_intr` |
+| 11 | INT1 | INT2 local 0 | the local 0 dispatcher (`0x2d30`) |
+| 12 | INT2 | INT2 local 1 | the local 1 dispatcher (`0x2e50`) |
+| 13 | INT3 | 8254 counter 0 | `clock` |
+| 14 | INT4 | 8254 counter 1 | `ackkgclock` |
+| 15 | INT5 | PIC1 (parity and bus errors that are not synchronous) | `buserror_intr` |
+
+Wiring [public: schematic sheets 3, 8, 21]: the FPU's `FPINT` goes to INT2 (pin `FPINT`), and INT2 returns six `INTR0`..`INTR5` outputs; PIC1's `CPU.PIC.INT` goes to INT2's `CPUIR5` input; GIO interrupt lines
+`GIO.INT0-`, `INT1-`, `INT2-` go to `GIOINT0`, `GIOINT1`, `GIOINT2` (`INT2-` appears to feed `GIOINT5` too); `POWER.FAIL-` to `GIOINT3` and the video option's vertical sync to `GIOINT4`; the HPC1's SCSI, Ethernet, parallel and two
+serial interrupts and its DSP interrupt, the graphics board's FIFO-full, geometry and retrace lines and a second vertical-status line are the other inputs; PIC1's `CPU.INTG` goes to the pin named `FLOPPYINT`. The
+schematic does not say which pin is which local bit; the local bits are those of the [R4000 Indigo table](../ip20/interrupts.md) because the shared code and the IRIX 5.3 drivers use the same vector numbers (below).
+
+Differences from [the IP20 routing table](../ip20/interrupts.md) [binary]:
+
+- CPU numbering: local 0 on INT1, local 1 on INT2, counters on INT3 and INT4, PIC1 on INT5, FPU on INT0. (NetBSD's `int.c` says the same.) This upgrades the IP20 page's IP12 line from inferred to established.
+- Vector numbers are the same: GIO line 0, 1, 2 register through `setgiovector` as local vectors 0, 6 and 0xf (`setgiovector 0x2a30`), AC fail is vector 13 (`mlreset`), the VME groups vectors 7 and 0xb, which `mlreset` always
+  installs (the R4000 kernel has no VME handlers).
+- Local 0 bit 4 is the graphics-DMA-done line here too (the header's `LIO_GDMA`, vector 4, with the mask bit), but no IRIX 5.3 object registers a handler for it, the PROM's name table for local 0 has no entry for it, and every driver polls
+  PIC1's `sysid` instead; PIC1's `CPU.INTG` output goes to the INT2 input that the schematic calls `FLOPPYINT` (inferred to be this bit). Local 0 bit 6 is named `GE` and local 1 bit 7 `VR` (vertical retrace) in the PROM's tables
+  (`0xbfc37c10`, `0xbfc37ce4`) where IP20 says GIO 1 and GIO 2 (same lines, graphics roles).
+- Local 1 bit 1 is `LIO_GR1MODE`: the GR1-mode input on the Personal IRIS and the case interlock on the Indigo (header comment). The PROM reads it at `0xbfc002a8` to set `cpuctrl.gr2_mode` (see PIC1); this is the one INT2 bit PIC1 software reads.
+- The AC-fail handler is chosen by board: on an HPLC board `mlreset` uses a different handler (`0x328c` against `0x3210`) and, for revision 6, also sets INT2 port configuration bit 0, which the header calls the external serial clock for port 0 on an HP1 board
+  (and "cache parity error" on a Personal IRIS, where the register drives LEDs instead of serial and Ethernet configuration).
+- The IRIX interrupt-entry path also reloads the GIO burst and delay bytes (see PIC1); IP20 has no equivalent.
+
+## Differences by device
+
+| Device (IP20 page) | On this board | Grade, tag |
+|---|---|---|
+| [INT2](../../devices/int2/README.md) | Same part, same base `0x1fb801c0`, same byte offsets. Different CPU lines (above). The port register at `+0x1df` carries the serial-port and Ethernet configuration on an Indigo and the three LEDs on a Personal IRIS (header). The clock is the 8254, programmed as on IP20 (counter 2 gets 200, counter 0 gets 50: `startrtclock_8254 0xf200`), because the R3000 has no count and compare. | established [binary] |
+| [HPC1](../../devices/hpc1/README.md) | HPC1 at `0x1fb80000` (a NetBSD boot log prints no ".5": **inferred** that it is not an HPC1.5). The PROM stores zero to `+0xc0` once (Rev C `0xbfc0022c`); the kernel does the same to each extra HPC1 it finds (`wd93_init`). The IRIX kernel finds out whether `+0xc3` exists by a store that provokes a bus error when it does not (`set_endianness 0x282c`, PIC1 error path) and sets `needs_dma_swap` for a little-endian kernel in that case. The kernel reads the HPC1's 24-bit read-only DSP-interface counter (`+0x194`, the header's `HPC1COUNTER`, `dsp_counter` on the HPC1 page) as its cycle counter (`getcyclecounter 0x6178`, `update_ust 0xf1b8`) and reports its period as 30030 or 40000 picoseconds (`query_cyclecntr 0x6104`). | established [binary]; what the counter counts is **unknown** on both boards |
+| [WD33C93](../../devices/wd33c93/README.md) | Same registers through the HPC1 (`+0x122` address, `+0x126` data). The IRIX 5.3 SCSI DMA flush also checks PIC1's DMA parity bit when `sysid.rev` is non-zero (`wd93dma_flush 0x42e0`). | established [binary] |
+| Ethernet (Seeq 8003 behind the HPC1) | Same offsets; the IRIX 5.3 object set has `if_ec2.o` as on IP20. The PROM prints `ec0: late hpc dma start`. No other difference found. | established [binary] that the driver is shared; deeper comparison not done |
+| Serial, keyboard and mouse ([serial](../ip20/serial.md), [keyboard-mouse](../ip20/keyboard-mouse.md)) | The same four register blocks at `+0xd00`. On an Indigo (id bit 15 set) the PROM writes `5` then `0x6a` to the byte at `+0xd0b` early on (`0xbfc00580`); on a Personal IRIS it does not. | established [binary] for the PROM's writes; the keyboard is the same device (**inferred**) |
+| [Real-time clock](../../devices/dp8573a/README.md) | The schematic names the part DP8572A (U61, 32.768 kHz crystal, battery); the page for IP20 names a DP8573A. Same window and lane; the IP12 kernel accesses it as words at `+4n`. | the part name: established [public]; access widths established [binary] |
+| NVRAM | A serial EEPROM driven by the HPC1 auxiliary register (`+0x1bf`) as on IP20; the PROM bit-bangs it (105 accesses to that byte in Rev C). | established [binary]; NetBSD's R3000 Indigo path uses the same register (public) |
+| [HAL1 audio](../../devices/hal1/README.md) | Same DSP56001 and 32K-word SRAM behind the HPC1's DSP interface (`+0x180`-`+0x1b4`, SRAM at `0x1fbe0000`). The schematic puts glue logic in an Actel A1020 (sheet 36), crystals at 22.5792 and 24.576 MHz. The IRIX 5.3 driver object is `hdsp.o`. | established [public] for the glue and crystals; behaviour deltas not read |
+| GIO bus ([gio](../ip20/gio.md)) | PIC1 arbitrates and times it; slot windows as above; the two slot-configuration registers exist (they are in PIC1, not an MC). The IP20 pages' statement that the GIO spec's Indigo section describes the PIC1 is now backed by the PIC1 page. | established [public] |
+| Graphics: LG1, GR2 (IP20 [gio](../ip20/gio.md)) | Same families, plus GR1 (`GFXBOARD=ECLIPSE` in the IRIX 5.3 package list, which has `gr1.a`; it belongs to the 4D/3x). Reset is `cpuctrl` bit 15 (low 5 to 10 microseconds, then high) where the R4000 board pulses an MC bit; DMA is the PIC1 descriptor chain (`gdma_desc`, `gdma_go`, `sysid` bit 3) where the R4000 board has the MC's virtual DMA engine, so the IRIX drivers (`lg1mkudmada`, `gr2` stride routines) build 20-byte descriptors per physical page instead of using the MC's translation. LG1 init also sets INT2 port config bit 3 (the retrace latch) and, for PIC revision 2 or more, `cpuctrl.fast_refresh` by board count. | established [binary] |
+| Memory | PIC1's bank words in place of the MC's (see PIC1): 4 MiB to 32 MiB banks, three sockets of four, contiguous from 0, a 16-bit bank word holding base and size. Parity is one bit per byte lane, checked only after `cpuctrl.mpr`. The SIMM name in messages is bank letter A-D plus lane digit 1-4. | established [binary] |
+| Memory and bus errors | `parity_error` with three registers; INT5; the R3000 bus-error exception from a GIO timeout. | established [binary] |
+
+## PROM
+
+Images held: 070-8088-xxx (4.0.1 Rev C, Jul 9 1992, 256 KiB, the usable file is the `.bin`; its `.u56` twin is the same data with every byte pair swapped), 070-8088-002 (4.0.1 Rev D, Mar 24 1992, only a swapped `.u56` is held; swap
+it to read it), 070-8086-002 (4.0.1 Rev C, Feb 14 1992, a 512 KiB file of which the first 256 KiB is code). The reset vector is `0xbfc00000: j 0xbfc00200`. Their PIC1 behaviour is the sequence on the
+[PIC1 page](../../devices/pic1/README.md#bring-up-as-the-prom-does-it-binary). Hashes are in [references/prom-images.md](../../references/prom-images.md). The PROM has an EEPROM environment, a boot menu and serial and graphics consoles; none was read here.
+
+## Open
+
+See [questions/ip12-pic1.md](../../questions/ip12-pic1.md). Not read for this page: the IRIX 5.3 Ethernet, serial, keyboard and audio drivers against their IP20 counterparts; the PROM's boot menu, environment and console selection; the
+cache and CPU-clock details (the PROM prints the sizes; NetBSD lists 30, 33 or 36 MHz as the CPU frequency [public]).
