@@ -194,3 +194,43 @@ The minimum set for `sgisound.sys` to initialise and play (all of this is establ
 - A 32-bit write to a channel's control register must load both pointer bytes (see above).
 - Registry: `Services\sgisound\Parameters` with at least one device subkey, or the driver does not start.
 - No interrupt, no PCI function.
+
+## The system time counter and the public driver's line references
+
+Added from a re-read of the public driver (linux-mips 2.4 branch `8ef7d46c94d5`, `drivers/sound/vwsnd.c`, 3,477 lines; the same
+file as in 2.6.33). Linux is a software expectation. Nothing here comes from a re-read of the NT binaries.
+
+**The counter at `0xff001200` (`ust_low` `+0x200`, `ust_high` `+0x204`).**
+
+- Width: 64 bits as two 32-bit words, low word first (lines 422-423, 787: the high word shifts left 32 over the low word). Established as Linux's
+  definition; the NT drivers use the same two words ([nt-drivers.md](../../software/visws/nt-drivers.md#unadjusted-system-time-sgiustsys-522)).
+- Rate: the driver calls it "microseconds since boot" (lines 422-423, 518-519) and says the high word "increments every 2^32
+  microseconds" (lines 768-769). The shipped time driver multiplies the read by 1000, which matches a microsecond count scaled to nanoseconds.
+  So a 1 MHz free-running count is the best reading (inferred: two software statements agree, no measurement and no clock source named).
+  The counter's clock is not named anywhere; "since boot" says it starts near zero at reset (inferred), and the time driver's zero write at load shows it is writable.
+- Use by the audio side: it exists to time-stamp media. A channel's time stamp (`+0x300`/`+0x308`) and sample counter (`+0x304`/`+0x30c`) are read as a pair
+  (`li_read_USTMSC`, lines 755-788): high word, low word, counter, channel time stamp, high word again, retry until the two high reads agree. The channel
+  time stamp is only 32 bits; Linux supplies the upper half from the system counter's high word (line 787). Linux reads the low word and discards it
+  (`now_low` is never used); the comment at lines 776-779 says the counter and channel-stamp reads are atomic ("ust will not increment after msc is read").
+  Whether the discarded read is what latches the pair is unknown; the NT driver reads counter then stamp without the low-word read, and works.
+- What happens in a model that does not count: the NT audio driver reads only `ust_high` (and the channel pair), and uses the result only to
+  stamp the media stream counter that the position and A/V-sync calls report. Playback and the driver load do not depend on the count advancing.
+  Anything reading `sgiust.sys` (the A/V sync control panels, video capture time stamps) will see time standing still. Minimum model: a 64-bit
+  counter that advances from the host's clock at 1 MHz and accepts writes. A counter that stays at zero is enough to load the audio driver.
+  Carry between the words and the torn-read behaviour near a carry are unknown ([question 9](../../questions/visws-audio-open.md#9-the-system-time-counter-low-halfword-rule-and-reset)).
+
+**Interrupt routing, with the number 38.** `the_hw_config` (lines 3445-3448) registers the address `0xFF001000` and
+`CO_IRQ(CO_APIC_LI_AUDIO)`; kernel interrupt numbers on this machine are 16 plus the Cobalt line ([interrupts](../../platforms/visws/interrupts.md)),
+so 38 is Cobalt line 22 (established as Linux's arithmetic; the header defining the audio constant was not re-read here). The handler (`vwsnd_audio_intr`, lines 2241-2251) calls
+`li_get_clear_intr_status` (lines 822-829): read `+0x10`, write all ones back, read `+0x14`, return status AND mask. It then runs the read and write halves
+on the bits `COMM1_TRIG | COMM1_OVERFLOW` and `COMM2_TRIG | COMM2_UNDERFLOW` (lines 380-384, 1421-1422). A model that never raises the line is safe for the
+NT driver, which does not connect it.
+
+**Sample rates.** Linux accepts 4,000 to 49,000 frames a second (`MIN_SPEED`, `MAX_SPEED`, lines 1551-1552; clamp at 2490-2493) and writes the
+rate in hertz to codec register 17 (DAC1, `ad1843_setup_dac`, line 1293) and register 20 (ADC, line 1321); the formats are 8-bit signed and unsigned,
+16-bit little endian, mu-law and A-law (lines 129-135, 1277-1281). The NT driver writes the same registers (see section 2) and the guides offer 44.1 and 48 kHz
+([documents](../../platforms/visws/documents.md)). The range the NT driver accepts, and the sample-rate list its multimedia DLL advertises,
+were not read: unknown (route: `HwSetWaveFormat` and `sgisound.dll`'s format table; the 5.2.2 binaries were not available to this pass).
+
+**MIDI and game port: none.** Neither drivers' register files nor the Linux driver (no MIDI or joystick code in 3,477 lines) touch one; the guides call the audio hardware a codec
+with no MIDI synthesis and bundle a software synthesiser (`yamaha`). Established as absence from the software read; whether the ASIC has an unused one is unknown.

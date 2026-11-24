@@ -281,7 +281,7 @@ offset = 0x200
 access = "rw"
 width = 32
 grade = "established"
-doc = "Low word of a 64-bit counter Linux calls unadjusted system time, microseconds since boot (the unit is Linux's comment; the time driver scales the value by 1000). The NT audio driver never reads it. The time driver and the video driver map these eight bytes on their own, and the time driver writes zero to both words at load, so they are writable. Both drivers also retry a read when the low halfword is 0xffff (their rules differ; see the NT drivers page)."
+doc = "Low word of a 64-bit counter Linux calls unadjusted system time, microseconds since boot (the unit is Linux's comment; the time driver scales the value by 1000). Linux's sound driver (its register comments and li_read_USTMSC) says it counts microseconds and carries into the high word every 2^32 of them, so a model may run it at 1 MHz from host time (inferred; no clock source is named); a read of this word between the high-word reads is discarded by Linux (li_read_USTMSC), and the NT audio driver does not need it to advance. The NT audio driver never reads it. The time driver and the video driver map these eight bytes on their own, and the time driver writes zero to both words at load, so they are writable. Both drivers also retry a read when the low halfword is 0xffff (their rules differ; see the NT drivers page)."
 
 [registers.ust_high]
 name_source = "public"
