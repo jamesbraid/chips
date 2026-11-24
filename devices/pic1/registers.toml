@@ -1,0 +1,363 @@
+unit = "pic1"
+prefix = "PIC1"
+title = "PIC1 processor interface controller (R3000 Indigo and Personal IRIS 4D/3x)"
+doc = "The memory, bus and graphics-DMA interface chip of the R3000 Indigo board family: it sits between the R3000, the three or four main-memory banks and the GIO32 bus, and replaces the MC of the R4000 Indigo. Offsets are byte offsets from physical 0x1fa00000 and name the word a big-endian CPU addresses; every register is a 32-bit word. Established means the shipped IRIX 5.3 header for the board names the item and its bits, and shipped code (the IRIX 5.3 kernel objects and field diagnostic for the board, or the 4.0.1 Rev C PROM) agrees or the code alone shows it in a whole function; inferred means a reasoned reading or a name that only the public NetBSD driver supplies; unknown means nothing held settles it. Names follow the public NetBSD sgimips driver where it has one, else are written here. Nothing was measured on a board. The prose is in devices/pic1/README.md."
+from = "IRIX 5.3 IP12.h and IP12addrs.h (shipped headers), IP12boot kernel.o and gr1/gr2/lg1 drivers, IRIX 5.3 IP12 field diagnostics, PROM 070-8088-xxx (4.0.1 Rev C); HP-1 CPU board schematic 032-8044-003 sheets 3 and 8"
+public_from = ["NetBSD sgimips picreg.h and pic.c", "GIO bus specification 1.1 section 2.11.2", "HP-1 schematic 032-8044-003"]
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/dev/picreg.h and pic.c; names with no NetBSD counterpart are descriptive"
+
+[constants]
+BASE = { value = 0x1fa00000, grade = "established", doc = "Physical base of the register page. Every PROM, kernel and diagnostic access to the offsets below is a kseg1 address 0xbfa0xxxx." }
+MEMCFG_NONE = { value = 0x003f, grade = "established", doc = "Half-word value that marks a bank with no memory: the header's bad-module word, and what the PROM and the kernel helpers treat as absent." }
+MEMCFG_INIT0 = { value = 0x0f000f10, grade = "established", doc = "Value the PROM writes to memcfg0 before it probes: bank 0 maps 64 MiB at 0 and bank 1 maps 64 MiB at 64 MiB, so every bank decodes a full window while it is tested." }
+MEMCFG_INIT1 = { value = 0x0f200f30, grade = "established", doc = "Value the PROM writes to memcfg1 before it probes: bank 2 at 128 MiB and bank 3 at 192 MiB, 64 MiB each." }
+BANK_UNIT = { value = 0x400000, grade = "established", doc = "Bytes in one unit of a bank's base address field and in one step of its size field (4 MiB)." }
+GIO_BURST_DEFAULT = { value = 0x01, grade = "established", doc = "The header's default for gio_burst, which it says gives a burst period of 38.4 microseconds. The PROM writes it." }
+GIO_DELAY_DEFAULT = { value = 0xf2, grade = "established", doc = "The header's default for gio_delay, which it says gives a bus grant period of 2 microseconds. The PROM writes it." }
+GIO_PERIOD_STEP_NS = { value = 150, grade = "established", doc = "The header's unit for both bytes: the period is the complement of the register value times 150 ns." }
+GIO_CONFIG_SLAVE = { value = 0x01, grade = "established", doc = "Slot configuration bit 0: the slot's board is a slave only." }
+GIO_CONFIG_LONG = { value = 0x02, grade = "established", doc = "Slot configuration bit 1: the board is a long-burst device (clear means real-time)." }
+DESC_SIZE = { value = 0x14, grade = "established", doc = "Bytes in one graphics-DMA descriptor." }
+GDMA_MODE_MASK = { value = 0x3000, grade = "established", doc = "Mode bits of the length word." }
+GDMA_ACCUM = { value = 0x1000, grade = "established", doc = "Mode 01: accumulation DMA." }
+GDMA_GTOH = { value = 0x2000, grade = "established", doc = "Mode 10: graphics to host. Mode 00 is host to graphics." }
+GDMA_LINC = { value = 0x4000, grade = "established", doc = "Line increment enable." }
+GDMA_LAST = { value = 0x8000, grade = "established", doc = "Marks the last entry of the descriptor array." }
+GDMA_FULLPG = { value = 0x40000000, grade = "established", doc = "Length word bit 30: the transfer is a whole 4096-byte page." }
+GDMA_SINC = { value = 0x80000000, grade = "established", doc = "Length word bit 31: stride increment enable." }
+GDMA_COUNT_MASK = { value = 0x00000fff, grade = "inferred", doc = "Length word bits 11:0, the byte count of a segment shorter than a page; read from the IRIX descriptor builders, which store the count there." }
+ADDR_MASK = { value = 0x1fffffff, grade = "established", doc = "Mask the PROM, the IRIX drivers and the diagnostic apply to a memory address before it goes into the descriptor base register or a descriptor word: a 29-bit physical address." }
+TW_ARM = { value = 0x80000000, grade = "established", doc = "The header's bit that arms a three-way transfer (active high). Which of the three-way registers carries it is not stated." }
+TW_STVALID = { value = 0x20000000, grade = "established", doc = "The header's bit that says the three-way start address is valid. Register not stated." }
+
+[registers.cpuctrl]
+offset = 0x00000
+access = "rw"
+width = 32
+reset = "unknown"
+grade = "established"
+from = "IP12.h CPU_CONFIG and CONFIG_* (names and meanings); PROM 4.0.1C 0xbfc00230-0xbfc002d4, 0xbfc00730-0xbfc00884, 0xbfc0a720-0xbfc0a7f8, 0xbfc05f30, 0xbfc05f80; kernel.o mlreset 0x2624; gr2_init.o Gr2Reset; light_init.o lightInit; light.o lg1_init; IRIX 5.3 field diagnostic 0x800bcd90"
+doc = "Board control word. Software changes single bits by read-modify-write and follows every store with a dummy read of this register (the PROM, kernel and diagnostics all do), which a model may take as a write-buffer flush. The PROM's first store is the whole word 0x0c00. Meanings are the shipped header's comments, which the code agrees with where it uses a bit; the fields say what only the header or NetBSD supplies. Reset value unknown: the first PROM store is a whole-word write and no read precedes it. A qtest can discriminate: write 0x0c00 then read back, set and clear bit 10, and the bit 15 low-then-high pulse."
+
+[registers.cpuctrl.fields]
+refresh = { bits = [0, 0], grade = "established", doc = "Refresh enable. The PROM sets it when sysid.rev is non-zero; the diagnostic sets it with gdma_intr around a graphics DMA test." }
+bigendian = { bits = [1, 1], grade = "established", doc = "Endianness. The PROM ORs 0xe (this bit, dbrefill and ibrefill) into the word." }
+dbrefill = { bits = [2, 2], grade = "established", doc = "Enable data block refill (header). Set by the PROM with bit 1 and bit 3." }
+ibrefill = { bits = [3, 3], grade = "established", doc = "Enable instruction block refill (header). Set together with dbrefill." }
+gdma_intr = { bits = [4, 4], grade = "established", doc = "Graphics DMA complete interrupt enable (header). The diagnostic sets it before a DMA start; the PROM and the IRIX kernel never do, because they poll sysid." }
+gdma_sync = { bits = [5, 5], grade = "established", doc = "Graphics DMA sync enable (header). The PROM sets or clears it from an argument; lg1_init clears it after its set-up; the diagnostic sets and clears it. The effect beyond the name is unknown." }
+fast_refresh = { bits = [6, 6], grade = "established", doc = "Fast refresh, for a GIO clock of 33 MHz or more (header). The PROM sets it when sysid.rev is 2; lg1_init sets it for rev 2 or later when fewer than two LG1 boards are present and clears it otherwise." }
+fast_refresh_old = { bits = [7, 7], grade = "established", doc = "Bit 7 has two header names: disable VME bus error, and the refresh-rate bit for chips older than the 1.5 revision (revision B or earlier). The PROM sets bit 7 instead of bit 6 when sysid.rev is 1, which supports the refresh reading." }
+gr2_mode = { bits = [8, 8], grade = "established", doc = "GR2 GIO bus mode (header). The PROM sets it when INT2 local 1 status bit 1 (the board's GR1 mode input) reads zero; nothing else sets it." }
+sysreset = { bits = [9, 9], grade = "established", doc = "Drive the VME SYSRESET line, which the header says will reset the CPU. The PROM writes 0x200 to the whole register in an endless loop after a failed first probe." }
+mpr = { bits = [10, 10], grade = "established", doc = "Parity check on memory reads. The PROM clears it while it sizes and tests memory and sets it afterwards; mlreset sets it; the diagnostics set it for parity tests." }
+slave = { bits = [11, 11], grade = "established", doc = "Allow slave accesses to the board (header). The first PROM store (0x0c00) sets it with mpr; the kernel and diagnostics never write it." }
+vmearb = { bits = [12, 12], grade = "established", doc = "Enable the VME arbiter (header). The PROM clears it on the Indigo (board id bit 15 set) and sets it only for a Personal IRIS board of revision 2 whose sysid.rev is 1." }
+wpr = { bits = [13, 13], grade = "established", doc = "Write bad parity. The diagnostic's parity test ORs it in, does one byte, half-word or word store, and restores the old value. The next read of that location, with mpr set, must report a parity error in parity_error." }
+wdog = { bits = [14, 14], grade = "established", doc = "Enable the watchdog timeout (header). No held shipped software sets it; what it does on expiry and the period are unknown." }
+gfx_reset_n = { bits = [15, 15], grade = "established", doc = "Reset the graphics subsystem (header). The code drives it active low: clear, wait 5 to 10 microseconds, set. It drives the schematic's GFX.RST line on sheet 8." }
+
+[[registers.cpuctrl.tests]]
+value = 0x0c00
+expect = { mpr = 1, slave = 1, gfx_reset_n = 0, refresh = 0 }
+kind = "example"
+
+[registers.mode]
+offset = 0x00004
+access = "r"
+width = 32
+ro = 0x000000ff
+reset = "unknown"
+grade = "established"
+from = "IP12.h SYS_MODE and MODE_* (read-only, named RSTCONFIG); PROM 0xbfc15a20 (read, low byte kept); IRIX 5.3 field diagnostic 0x800a5278 (read, low byte kept)"
+doc = "System mode, which the header calls the reset configuration register and marks read-only: block sizes and cache options of the R3000, presumably strapped at reset. Only the low eight bits are used. No held software writes it; the PROM reads it once to print it and the diagnostic saves it. A qtest can discriminate: a word read returns without a bus error and a write does not change it."
+
+[registers.mode.fields]
+dbsiz = { bits = [1, 0], grade = "established", doc = "Data block size." }
+ibsiz = { bits = [3, 2], grade = "established", doc = "Instruction block size." }
+istream = { bits = [4, 4], grade = "established", doc = "Instruction streaming enabled." }
+nocache = { bits = [5, 5], grade = "established", doc = "No cache mode." }
+storepartial = { bits = [6, 6], grade = "established", doc = "Store partial enabled." }
+busdrive = { bits = [7, 7], grade = "established", doc = "Bus drive on." }
+
+[registers.sysid]
+offset = 0x00008
+access = "r"
+width = 32
+ro = 0xffffffff
+reset = "unknown"
+grade = "established"
+from = "IP12.h SYSID and SID_* (read-only); kernel.o fp_find 0x39c0; PROM 0xbfc0a840 and 0xbfc00f48 (revision), 0xbfc06ea4 (DMA done poll); gr2_init.o _Gr2ProbeChipRev; light_init.o lightInitInfo; gr2_dma.o _Gr2DMAtrigger"
+doc = "Status and chip identity. Bit 0 is the R3010's FPPRES- pin level; bit 2 flags a graphics DMA error; bit 3 is the graphics DMA done flag; bit 5 is set during a VME read-modify-write; bits 8:6 are the chip revision that the PROM and IRIX copy into their hardware inventory. Other bits are unknown. A qtest can discriminate: a word read returns a stable revision field, and bit 3 rises after a write to gdma_start."
+
+[registers.sysid.fields]
+fp_pin = { bits = [0, 0], grade = "inferred", doc = "The R3010 FPPRES- pin level. The header calls the bit 'FP coprocessor present'; the kernel's fp_find reads the FPU's implementation register only when the bit is clear (and stores zero when it is set), and the schematic input is the active-low FPPRES- pin, so clear most likely means an FPU is fitted. The comment and the code disagree, so this stays inferred." }
+gdma_err = { bits = [2, 2], grade = "established", doc = "Error in graphics DMA (header). No held software reads it; software polls bit 3 only." }
+gdma_done = { bits = [3, 3], grade = "established", doc = "Asserted at the end of a graphics DMA (header). The PROM, kernel graphics drivers and diagnostics start a DMA and poll this bit for set: the PROM up to 100 times with a delay call between polls, the GR2 driver up to 500001 times one microsecond apart, the LG1 driver up to 50000. Whether it clears itself on the next start or by a write to parity_clear is unknown." }
+vme_rmw = { bits = [5, 5], grade = "established", doc = "Asserted during a VME read-modify-write (header). NetBSD gives bit 4 for this; the header is the shipped definition." }
+rev = { bits = [8, 6], grade = "established", doc = "Chip revision, extracted as (word >> 6) & 7 by the PROM, the GR2 and LG1 drivers and the diagnostic; the header names the three bits. NetBSD prints a letter, 64 plus the field." }
+
+[registers.memcfg0]
+offset = 0x10000
+access = "rw"
+width = 32
+reset = "unknown"
+grade = "established"
+from = "IP12.h MEM_CONF_ADDR0, MCF_*; kernel.o bank helpers 0x240c, 0x2444, 0x2468, szmem 0x257c, addr_to_bank 0x24e8; PROM 0xbfc00730-0xbfc00c54 (probe, place, read), 0xbfc00c7c (top of memory), 0xbfc00bd8 (write one bank)"
+doc = "Configuration of banks 0 and 1. The high half is bank 0 and the low half bank 1 (kernel helper 0x240c: for bank n it reads memcfg0 for n < 2, memcfg1 otherwise, and shifts right 16 when n is even). Each half is a bank descriptor: bits 5:0 the bank's base address in 4 MiB units, bits 11:8 the size minus one in 4 MiB units (the header's size codes 0, 1, 3, 7 and 0xf are 4, 8, 16, 32 and 64 MiB), other bits not used by software (the PROM masks them with 0xf3f). A half equal to 0x3f is the header's 'bad module' word, no memory. The IRIX helpers also treat a bank other than 0 whose base equals bank 0's as empty. Writes are whole-word read-modify-write followed by a dummy read of cpuctrl. A qtest can discriminate: write 0x0f000f10 and read it back, then check that an access at 64 MiB reaches bank 1."
+
+[registers.memcfg0.fields]
+bank0_addr = { bits = [21, 16], grade = "established", doc = "Bank 0 base, 4 MiB units." }
+bank0_size = { bits = [27, 24], grade = "established", doc = "Bank 0 size minus one, 4 MiB units." }
+bank1_addr = { bits = [5, 0], grade = "established", doc = "Bank 1 base, 4 MiB units." }
+bank1_size = { bits = [11, 8], grade = "established", doc = "Bank 1 size minus one, 4 MiB units." }
+
+[[registers.memcfg0.tests]]
+value = 0x0f000f10
+expect = { bank0_addr = 0, bank0_size = 15, bank1_addr = 16, bank1_size = 15 }
+
+[registers.memcfg1]
+offset = 0x10004
+access = "rw"
+width = 32
+reset = "unknown"
+grade = "established"
+from = "IP12.h MEM_CONF_ADDR1; same code as memcfg0"
+doc = "Configuration of banks 2 (high half) and 3 (low half), same layout as memcfg0. The HP-1 board wires only three banks (schematic sheets 10 to 12; the bank 3 select on sheet 8 has no net drawn), but the PROM and kernel size all four and the IRIX diagnostic prints four."
+
+[registers.memcfg1.fields]
+bank2_addr = { bits = [21, 16], grade = "established", doc = "Bank 2 base, 4 MiB units." }
+bank2_size = { bits = [27, 24], grade = "established", doc = "Bank 2 size minus one, 4 MiB units." }
+bank3_addr = { bits = [5, 0], grade = "established", doc = "Bank 3 base, 4 MiB units." }
+bank3_size = { bits = [11, 8], grade = "established", doc = "Bank 3 size minus one, 4 MiB units." }
+
+[[registers.memcfg1.tests]]
+value = 0x0f200f30
+expect = { bank2_addr = 32, bank2_size = 15, bank3_addr = 48, bank3_size = 15 }
+
+[registers.refresh_timer]
+offset = 0x10100
+access = "w"
+width = 32
+reset = "unknown"
+grade = "inferred"
+from = "IP12.h WRITEONLY_REFRESH_TIMER (write-only); NetBSD picreg.h"
+doc = "A write-only refresh timer, in the header and NetBSD. No held PROM, kernel or diagnostic writes it, so the value and effect are unknown; software relies on cpuctrl.refresh and the fast-refresh bits instead."
+
+[registers.parity_error]
+offset = 0x10200
+access = "r"
+width = 32
+ro = 0xffffffff
+reset = "unknown"
+grade = "established"
+from = "IP12.h PAR_ERR_ADDR and PAR_*; PROM 0xbfc0e9d4 (read, low byte saved) and decode 0xbfc1f6f0-0xbfc1f920 with the %R name table at 0xbfc37b98; kernel.o dobuserre 0x35c4, log_perr 0x349c, wd93dma_flush 0x42e0"
+doc = "Latched cause of a memory parity or bus error. Only the low byte is used (the header's mask is 0xff; the PROM stores it with a byte store). Bits 3:0 say which master saw the error and bits 7:4 which byte lane; the address registers below are latched with it. The register stays set until a write to parity_clear. A qtest can discriminate: after a bad-parity write (cpuctrl bit 13) and a read with cpuctrl bit 10 set, a bit in 3:0 and a lane bit rise and parity_addr_cpu is non-zero, and a write to parity_clear drops them."
+
+[registers.parity_error.fields]
+gdma = { bits = [0, 0], grade = "established", doc = "Graphics DMA parity error (header; the PROM's name table calls it GDMA)." }
+dma = { bits = [1, 1], grade = "established", doc = "DMA-generated parity error: a master other than the CPU and graphics DMA, in practice the HPC1. The PROM dump prints it as 'HPC1 parity error: address, device'; wd93dma_flush tests it when the chip revision is non-zero." }
+cpu = { bits = [2, 2], grade = "established", doc = "CPU-generated parity error. IRIX reports 'Parity Error' for this bit and 'Bus Error' for the others." }
+vme = { bits = [3, 3], grade = "established", doc = "VME-generated parity error (a Personal IRIS bit)." }
+byte3 = { bits = [4, 4], grade = "established", doc = "Parity error in byte 3 (header). IRIX names the failing SIMM from this bit with the lane digit 1, and the PROM prints 'Check or replace: SIMM %c1'." }
+byte2 = { bits = [5, 5], grade = "established", doc = "Parity error in byte 2; SIMM lane digit 2." }
+byte1 = { bits = [6, 6], grade = "established", doc = "Parity error in byte 1; SIMM lane digit 3." }
+byte0 = { bits = [7, 7], grade = "established", doc = "Parity error in byte 0; SIMM lane digit 4." }
+
+[registers.parity_addr_cpu]
+offset = 0x10204
+access = "r"
+width = 32
+ro = 0xffffffff
+reset = "unknown"
+grade = "inferred"
+from = "IP12.h CPU_PAR_ADDR (read-only); kernel.o dobuserre 0x35c4 and log_perr 0x349c (shifts the value left by 22 before looking up a bank); PROM 0xbfc0ea3c and 0xbfc1f7b4 (prints the raw word)"
+doc = "Address latched with a CPU error. IRIX treats the word as the physical address of a 4 MiB unit: it shifts it left 22 bits to find the bank, prints the range from that to that plus 0x3fffff, and so prints 'Physical Addresses 0x%x and 0x%x'. The PROM prints the raw word as an address. The two uses disagree about whether the low 22 bits are present; this register is graded inferred for that reason, and the first reading (a 4 MiB unit) is the kernel's."
+
+[registers.parity_addr_dma]
+offset = 0x10208
+access = "r"
+width = 32
+ro = 0xffffffff
+reset = "unknown"
+grade = "inferred"
+from = "IP12.h DMA_PAR_ADDR (read-only, 'DMA slave parity error address'); PROM 0xbfc1f7d4-0xbfc1f820 (HPC1 case splits the word), 0xbfc0ea4c; kernel.o dobuserre prints it raw as 'DMA addr', wd93dma_flush 0x42e0 reads it and shifts it left 22"
+doc = "Address latched with a DMA error. For the HPC1 case the PROM prints bits 27:0 as the address and bits 31:28 as the 'device' number. IRIX instead shifts the whole word left 22 bits, as it does for parity_addr_cpu, which drops bits 31:10 and so cannot also be reading a 28-bit address. The two readings conflict; see parity_addr_cpu."
+
+[registers.parity_clear]
+offset = 0x10210
+access = "w"
+width = 32
+reset = "unknown"
+grade = "established"
+from = "IP12.h PAR_CL_ADDR (write strobe); kernel.o mlreset 0x2624, dobuserre (byte store), baerror 0x8bd0, badaddr_val 0x8838, hpcplp.o plp_stop_dma; PROM 0xbfc00250, 0xbfc00274, 0xbfc00408, 0xbfc0ea64"
+doc = "Any write clears parity_error and the latched addresses (the header calls the address a write strobe). Both a word store of zero and a byte store of zero are used. The PROM, the kernel's bus-error paths, the badaddr and wbadaddr probes and the diagnostics write zero here before and after an access that may fail, followed by a dummy read of cpuctrl. Whether the same write drops a pending INT5 request is not shown by any code: the kernel's wait-for-interrupt test (0x2794) writes this register first and then polls Cause bit 15 for up to 100 rounds. A qtest can discriminate: the write drops parity_error."
+
+[registers.gio_slot0]
+offset = 0x20000
+access = "rw"
+width = 32
+reset = "unknown"
+grade = "established"
+from = "IP12.h GIO_SLOT0_ADDR, GIO_CONFIG_SLAVE and GIO_CONFIG_LONG; kernel.o setgioconfig 0x2be8 (raw store of the argument); IRIX 5.3 field diagnostic 0x800ad8c0 (two-bit pattern test); GIO bus specification 1.1 section 2.11.2"
+doc = "GIO slot 0 arbitration configuration (the register the GIO specification names as Slot 0's, physical 0x1FA20000). The kernel's setgioconfig stores its argument unmodified; the diagnostic writes patterns and reads them back through a mask of 3, so exactly bits 1:0 are implemented. Bit 0 marks a slave-only board and bit 1 a long-burst board (clear means real-time), per the shipped header's flag values; NetBSD and the specification's own setgioconfig text say the same. The specification's figure 2-15 has the opposite sense for bit 1 (1 means real-time) and calls bit 0 unused, which the other three sources contradict. A qtest can discriminate: write 3 and read 3, write 0xfffffffc and read 0."
+
+[registers.gio_slot0.fields]
+slave_only = { bits = [0, 0], grade = "established", doc = "Configure the slot as slave only." }
+long_burst = { bits = [1, 1], grade = "established", doc = "Device is a long-burst device; clear is real-time. The specification's figure says the reverse." }
+
+[registers.gio_slot1]
+offset = 0x20004
+access = "rw"
+width = 32
+reset = "unknown"
+grade = "established"
+from = "IP12.h GIO_SLOT1_ADDR; kernel.o setgioconfig 0x2c0c; diagnostic 0x800ad8c0"
+doc = "GIO slot 1 arbitration configuration, same two bits as gio_slot0."
+
+[registers.gio_slot1.fields]
+slave_only = { bits = [0, 0], grade = "established", doc = "As gio_slot0." }
+long_burst = { bits = [1, 1], grade = "established", doc = "As gio_slot0." }
+
+[registers.gio_burst]
+offset = 0x20008
+access = "rw"
+width = 32
+reset = "unknown"
+grade = "established"
+from = "IP12.h GIO_BURST_ADDR and GDMA_BURST_DEFAULT; PROM 0xbfc00f1c and 0xbfc0a73c (write 1); kernel.o intrnorm 0x776c and the VEC_int path 0x7b88; IRIX 5.3 field diagnostic 0x800ad7f0 (eight-bit pattern test)"
+doc = "GIO arbiter burst register: the length of a long-burst bus tenure. The header gives the period as the complement of the register value times 150 ns and quotes 38.4 microseconds for the default of 1. Eight bits are implemented and read back (the diagnostic tests through a mask of 0xff). Values written: the PROM writes 1; the IRIX kernel writes the dma_burst variable (initially 0x5f) when it leaves the interrupt path and i_dma_burst on interrupt entry; the diagnostic writes 0xfd. Every write is followed by a dummy read of cpuctrl. A qtest can discriminate: write 0xa5 and read 0xa5."
+
+[registers.gio_delay]
+offset = 0x2000c
+access = "rw"
+width = 32
+reset = "unknown"
+grade = "established"
+from = "IP12.h GIO_DELAY_ADDR and GDMA_DELAY_DEFAULT; PROM 0xbfc00f24 and 0xbfc0a74c (write 0xf2); kernel.o intrnorm 0x776c and 0x7ba4; IRIX 5.3 field diagnostic 0x800ad7f0"
+doc = "GIO arbiter delay register: the period for which the bus is granted back to real-time devices (the header's 'bus grant period', 2 microseconds for the default 0xf2), in the same 150 ns units as gio_burst. Same width and test. Values written: the PROM 0xf2; the IRIX dma_delay variable (initially 0xf0), which mlreset also copies into i_dma_burst; i_dma_delay, which mlreset sets to dma_burst or, on a VME-based board (board id bit 15 clear and board revision 7 or more), to 0xaf."
+
+[registers.tw_trig]
+offset = 0x70000
+access = "w"
+width = 32
+reset = "unknown"
+grade = "inferred"
+from = "IP12.h TW_TRIG_ADDR ('3-way transfer trigger data'); no held code writes it"
+doc = "Trigger data for the 'three-way' transfer, a facility the header lists beside the graphics DMA and no held code uses; schematic sheet 8 has the pins CPU.3WAY- and GATED.3WAY-. Left inferred: only the header's names exist."
+
+[registers.tw_status]
+offset = 0x80000
+access = "r"
+width = 32
+ro = 0xffffffff
+reset = "unknown"
+grade = "inferred"
+from = "IP12.h TW_STATUS_ADDR (read-only); no held code reads it"
+doc = "Three-way transfer status, read-only. The header defines bit 31 as arm (active high) and bit 29 as start address valid, without saying which register carries them."
+
+[registers.tw_start]
+offset = 0x80004
+access = "r"
+width = 32
+ro = 0xffffffff
+reset = "unknown"
+grade = "inferred"
+from = "IP12.h TW_START_ADDR (read-only); no held code reads it"
+doc = "Three-way transfer start address, read-only."
+
+[registers.tw_mask]
+offset = 0x80008
+access = "rw"
+width = 32
+reset = "unknown"
+grade = "inferred"
+from = "IP12.h TW_MASK_ADDR; IRIX 5.3 field diagnostic 0x800ad6e0-0x800ad790 (word pattern test of three registers it calls the graphics DMA channel registers)"
+doc = "Three-way transfer address mask. The diagnostic writes word patterns to it and reads them back in full. Meaning beyond the header's name unknown."
+
+[registers.tw_subs]
+offset = 0x8000c
+access = "rw"
+width = 32
+reset = "unknown"
+grade = "inferred"
+from = "IP12.h TW_SUBS_ADDR; diagnostic 0x800ad6e0"
+doc = "Three-way transfer address substitute; tested like tw_mask."
+
+[registers.vme_rmw]
+offset = 0x90000
+access = "r"
+width = 8
+reset = "unknown"
+grade = "established"
+from = "IP12.h VME_RMW_ADDR (write strobe: causes a read-modify-write cycle with the next read and write); kernel.o orw_rmw/orh_rmw/orb_rmw/andw_rmw/andh_rmw/andb_rmw 0x98c0-0x99c4; IRIX 5.3 field diagnostic (six byte reads)"
+doc = "An access here makes the chip turn the next read and write into one locked read-modify-write cycle (the header's wording). The kernel does a byte read here, with interrupts off, before each locked update of a bus word; the value read is unused. sysid bit 5 shows the cycle in progress. A qtest can only check that a byte read returns without a bus error."
+
+[registers.dabr]
+offset = 0xa0000
+access = "rw"
+width = 32
+reset = "unknown"
+grade = "established"
+from = "IP12.h GDMA_DABR_PHYS (descriptor array base register); PROM 0xbfc06e64-0xbfc06ec0; gr2_dma.o _Gr2DMAtrigger 0xa60; light_dma.o Lg1PixelDma; gr1_dma.o Gr1PixelDma; IRIX 5.3 field diagnostic 0x800adc20-0x800ae004 (Pic1 DMA and Pic1 Stride DMA tests)"
+doc = "Physical address of the first graphics-DMA descriptor, masked with 0x1fffffff by every caller and stored as a whole word (the diagnostic reads it back in its register test). The write only loads the pointer; the transfer begins at gdma_start. A qtest can discriminate: write and read back."
+
+[registers.gdma_bufadr]
+offset = 0xa0004
+access = "r"
+width = 32
+ro = 0xffffffff
+reset = "unknown"
+grade = "inferred"
+from = "IP12.h GDMA_BUFADR_PHYS (read-only: 'buffer address register')"
+doc = "The current descriptor's memory address as loaded by the chip: the first word of a descriptor. Software never reads it; the header lists it read-only."
+
+[registers.gdma_buflen]
+offset = 0xa0008
+access = "r"
+width = 32
+ro = 0xffffffff
+reset = "unknown"
+grade = "inferred"
+from = "IP12.h GDMA_BUFLEN_PHYS and the GDMA_* mode, line increment, last and full-page bits (read-only)"
+doc = "The current descriptor's length-and-control word, the second word of a descriptor. Bits 13:12 select the mode (00 host to graphics, 10 graphics to host, 01 accumulate), bit 14 enables line increment, bit 15 marks the last entry, bit 30 means a full 4096-byte page and bit 31 enables stride increment; IRIX puts the byte count of a shorter segment in bits 11:0."
+
+[registers.gdma_dest]
+offset = 0xa000c
+access = "r"
+width = 32
+ro = 0xffffffff
+reset = "unknown"
+grade = "inferred"
+from = "IP12.h GDMA_DEST_PHYS ('graphics operand address', read-only)"
+doc = "The current descriptor's graphics-side address, the third word of a descriptor."
+
+[registers.gdma_stride]
+offset = 0xa0010
+access = "r"
+width = 32
+ro = 0xffffffff
+reset = "unknown"
+grade = "inferred"
+from = "IP12.h GDMA_STRIDE_PHYS ('stride/line count', read-only); lg1multistride in the IRIX 5.3 LG1 driver (stride in the upper half-word, line count minus one in the lower)"
+doc = "The current descriptor's stride and line count, the fourth word of a descriptor: the IRIX builder stores the stride in bytes in the upper half-word and the number of lines minus one in the lower half-word, and zero in both for a plain transfer."
+
+[registers.gdma_nextdesc]
+offset = 0xa0014
+access = "r"
+width = 32
+ro = 0xffffffff
+reset = "unknown"
+grade = "inferred"
+from = "IP12.h GDMA_NEXTDESC (read-only)"
+doc = "The next-descriptor pointer, the fifth word of a descriptor: the physical address of the following entry of the chain."
+
+[registers.gdma_start]
+offset = 0xa0100
+access = "w"
+width = 32
+reset = "unknown"
+grade = "established"
+from = "IP12.h GDMA_START_PHYS (write strobe); as dabr"
+doc = "Starting the graphics DMA: a store of zero here (right after dabr) makes the chip fetch the descriptor chain. The value written is zero in the PROM, the IRIX drivers and the diagnostic. Software then polls sysid.gdma_done and clears parity_error by writing parity_clear. A qtest can discriminate: after the write sysid bit 3 sets once the chain ends."

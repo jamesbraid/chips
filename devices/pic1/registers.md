@@ -1,0 +1,259 @@
+<!-- generated from devices/pic1/registers.toml by defs-gen - do not edit, change the source -->
+<!-- defs-gen 4 -->
+<!-- input sha256 5c44152e8dab5d828492050199b838ad5634720fd3bcb79f9381170bfaf9f292 -->
+
+# PIC1 processor interface controller (R3000 Indigo and Personal IRIS 4D/3x)
+
+The memory, bus and graphics-DMA interface chip of the R3000 Indigo board family: it sits between the R3000, the three or four main-memory banks and the GIO32 bus, and replaces the MC of the R4000 Indigo. Offsets are byte offsets from physical 0x1fa00000 and name the word a big-endian CPU addresses; every register is a 32-bit word. Established means the shipped IRIX 5.3 header for the board names the item and its bits, and shipped code (the IRIX 5.3 kernel objects and field diagnostic for the board, or the 4.0.1 Rev C PROM) agrees or the code alone shows it in a whole function; inferred means a reasoned reading or a name that only the public NetBSD driver supplies; unknown means nothing held settles it. Names follow the public NetBSD sgimips driver where it has one, else are written here. Nothing was measured on a board. The prose is in devices/pic1/README.md.
+
+Unit `pic1`, macro prefix `PIC1`.
+
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+
+## Registers
+
+| Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
+|---|---|---|---|---|---|---|---|---|
+| `cpuctrl` | 0x0 | rw | 32 |  |  | unknown | established |  |
+| `mode` | 0x4 | r | 32 |  |  | unknown | established |  |
+| `sysid` | 0x8 | r | 32 |  |  | unknown | established |  |
+| `memcfg0` | 0x10000 | rw | 32 |  |  | unknown | established |  |
+| `memcfg1` | 0x10004 | rw | 32 |  |  | unknown | established |  |
+| `refresh_timer` | 0x10100 | w | 32 |  |  | unknown | inferred |  |
+| `parity_error` | 0x10200 | r | 32 |  |  | unknown | established |  |
+| `parity_addr_cpu` | 0x10204 | r | 32 |  |  | unknown | inferred |  |
+| `parity_addr_dma` | 0x10208 | r | 32 |  |  | unknown | inferred |  |
+| `parity_clear` | 0x10210 | w | 32 |  |  | unknown | established |  |
+| `gio_slot0` | 0x20000 | rw | 32 |  |  | unknown | established |  |
+| `gio_slot1` | 0x20004 | rw | 32 |  |  | unknown | established |  |
+| `gio_burst` | 0x20008 | rw | 32 |  |  | unknown | established |  |
+| `gio_delay` | 0x2000c | rw | 32 |  |  | unknown | established |  |
+| `tw_trig` | 0x70000 | w | 32 |  |  | unknown | inferred |  |
+| `tw_status` | 0x80000 | r | 32 |  |  | unknown | inferred |  |
+| `tw_start` | 0x80004 | r | 32 |  |  | unknown | inferred |  |
+| `tw_mask` | 0x80008 | rw | 32 |  |  | unknown | inferred |  |
+| `tw_subs` | 0x8000c | rw | 32 |  |  | unknown | inferred |  |
+| `vme_rmw` | 0x90000 | r | 8 |  |  | unknown | established |  |
+| `dabr` | 0xa0000 | rw | 32 |  |  | unknown | established |  |
+| `gdma_bufadr` | 0xa0004 | r | 32 |  |  | unknown | inferred |  |
+| `gdma_buflen` | 0xa0008 | r | 32 |  |  | unknown | inferred |  |
+| `gdma_dest` | 0xa000c | r | 32 |  |  | unknown | inferred |  |
+| `gdma_stride` | 0xa0010 | r | 32 |  |  | unknown | inferred |  |
+| `gdma_nextdesc` | 0xa0014 | r | 32 |  |  | unknown | inferred |  |
+| `gdma_start` | 0xa0100 | w | 32 |  |  | unknown | established |  |
+
+### Register `cpuctrl`
+
+Board control word. Software changes single bits by read-modify-write and follows every store with a dummy read of this register (the PROM, kernel and diagnostics all do), which a model may take as a write-buffer flush. The PROM's first store is the whole word 0x0c00. Meanings are the shipped header's comments, which the code agrees with where it uses a bit; the fields say what only the header or NetBSD supplies. Reset value unknown: the first PROM store is a whole-word write and no read precedes it. A qtest can discriminate: write 0x0c00 then read back, set and clear bit 10, and the bit 15 low-then-high pulse.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 15 | `gfx_reset_n` | established |  |  | Reset the graphics subsystem (header). The code drives it active low: clear, wait 5 to 10 microseconds, set. It drives the schematic's GFX.RST line on sheet 8. |
+| 14 | `wdog` | established |  |  | Enable the watchdog timeout (header). No held shipped software sets it; what it does on expiry and the period are unknown. |
+| 13 | `wpr` | established |  |  | Write bad parity. The diagnostic's parity test ORs it in, does one byte, half-word or word store, and restores the old value. The next read of that location, with mpr set, must report a parity error in parity_error. |
+| 12 | `vmearb` | established |  |  | Enable the VME arbiter (header). The PROM clears it on the Indigo (board id bit 15 set) and sets it only for a Personal IRIS board of revision 2 whose sysid.rev is 1. |
+| 11 | `slave` | established |  |  | Allow slave accesses to the board (header). The first PROM store (0x0c00) sets it with mpr; the kernel and diagnostics never write it. |
+| 10 | `mpr` | established |  |  | Parity check on memory reads. The PROM clears it while it sizes and tests memory and sets it afterwards; mlreset sets it; the diagnostics set it for parity tests. |
+| 9 | `sysreset` | established |  |  | Drive the VME SYSRESET line, which the header says will reset the CPU. The PROM writes 0x200 to the whole register in an endless loop after a failed first probe. |
+| 8 | `gr2_mode` | established |  |  | GR2 GIO bus mode (header). The PROM sets it when INT2 local 1 status bit 1 (the board's GR1 mode input) reads zero; nothing else sets it. |
+| 7 | `fast_refresh_old` | established |  |  | Bit 7 has two header names: disable VME bus error, and the refresh-rate bit for chips older than the 1.5 revision (revision B or earlier). The PROM sets bit 7 instead of bit 6 when sysid.rev is 1, which supports the refresh reading. |
+| 6 | `fast_refresh` | established |  |  | Fast refresh, for a GIO clock of 33 MHz or more (header). The PROM sets it when sysid.rev is 2; lg1_init sets it for rev 2 or later when fewer than two LG1 boards are present and clears it otherwise. |
+| 5 | `gdma_sync` | established |  |  | Graphics DMA sync enable (header). The PROM sets or clears it from an argument; lg1_init clears it after its set-up; the diagnostic sets and clears it. The effect beyond the name is unknown. |
+| 4 | `gdma_intr` | established |  |  | Graphics DMA complete interrupt enable (header). The diagnostic sets it before a DMA start; the PROM and the IRIX kernel never do, because they poll sysid. |
+| 3 | `ibrefill` | established |  |  | Enable instruction block refill (header). Set together with dbrefill. |
+| 2 | `dbrefill` | established |  |  | Enable data block refill (header). Set by the PROM with bit 1 and bit 3. |
+| 1 | `bigendian` | established |  |  | Endianness. The PROM ORs 0xe (this bit, dbrefill and ibrefill) into the word. |
+| 0 | `refresh` | established |  |  | Refresh enable. The PROM sets it when sysid.rev is non-zero; the diagnostic sets it with gdma_intr around a graphics DMA test. |
+
+### Register `mode`
+
+System mode, which the header calls the reset configuration register and marks read-only: block sizes and cache options of the R3000, presumably strapped at reset. Only the low eight bits are used. No held software writes it; the PROM reads it once to print it and the diagnostic saves it. A qtest can discriminate: a word read returns without a bus error and a write does not change it.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7 | `busdrive` | established |  |  | Bus drive on. |
+| 6 | `storepartial` | established |  |  | Store partial enabled. |
+| 5 | `nocache` | established |  |  | No cache mode. |
+| 4 | `istream` | established |  |  | Instruction streaming enabled. |
+| 3:2 | `ibsiz` | established |  |  | Instruction block size. |
+| 1:0 | `dbsiz` | established |  |  | Data block size. |
+
+### Register `sysid`
+
+Status and chip identity. Bit 0 is the R3010's FPPRES- pin level; bit 2 flags a graphics DMA error; bit 3 is the graphics DMA done flag; bit 5 is set during a VME read-modify-write; bits 8:6 are the chip revision that the PROM and IRIX copy into their hardware inventory. Other bits are unknown. A qtest can discriminate: a word read returns a stable revision field, and bit 3 rises after a write to gdma_start.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 8:6 | `rev` | established |  |  | Chip revision, extracted as (word >> 6) & 7 by the PROM, the GR2 and LG1 drivers and the diagnostic; the header names the three bits. NetBSD prints a letter, 64 plus the field. |
+| 5 | `vme_rmw` | established |  |  | Asserted during a VME read-modify-write (header). NetBSD gives bit 4 for this; the header is the shipped definition. |
+| 3 | `gdma_done` | established |  |  | Asserted at the end of a graphics DMA (header). The PROM, kernel graphics drivers and diagnostics start a DMA and poll this bit for set: the PROM up to 100 times with a delay call between polls, the GR2 driver up to 500001 times one microsecond apart, the LG1 driver up to 50000. Whether it clears itself on the next start or by a write to parity_clear is unknown. |
+| 2 | `gdma_err` | established |  |  | Error in graphics DMA (header). No held software reads it; software polls bit 3 only. |
+| 0 | `fp_pin` | inferred |  |  | The R3010 FPPRES- pin level. The header calls the bit 'FP coprocessor present'; the kernel's fp_find reads the FPU's implementation register only when the bit is clear (and stores zero when it is set), and the schematic input is the active-low FPPRES- pin, so clear most likely means an FPU is fitted. The comment and the code disagree, so this stays inferred. |
+
+### Register `memcfg0`
+
+Configuration of banks 0 and 1. The high half is bank 0 and the low half bank 1 (kernel helper 0x240c: for bank n it reads memcfg0 for n < 2, memcfg1 otherwise, and shifts right 16 when n is even). Each half is a bank descriptor: bits 5:0 the bank's base address in 4 MiB units, bits 11:8 the size minus one in 4 MiB units (the header's size codes 0, 1, 3, 7 and 0xf are 4, 8, 16, 32 and 64 MiB), other bits not used by software (the PROM masks them with 0xf3f). A half equal to 0x3f is the header's 'bad module' word, no memory. The IRIX helpers also treat a bank other than 0 whose base equals bank 0's as empty. Writes are whole-word read-modify-write followed by a dummy read of cpuctrl. A qtest can discriminate: write 0x0f000f10 and read it back, then check that an access at 64 MiB reaches bank 1.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 27:24 | `bank0_size` | established |  |  | Bank 0 size minus one, 4 MiB units. |
+| 21:16 | `bank0_addr` | established |  |  | Bank 0 base, 4 MiB units. |
+| 11:8 | `bank1_size` | established |  |  | Bank 1 size minus one, 4 MiB units. |
+| 5:0 | `bank1_addr` | established |  |  | Bank 1 base, 4 MiB units. |
+
+### Register `memcfg1`
+
+Configuration of banks 2 (high half) and 3 (low half), same layout as memcfg0. The HP-1 board wires only three banks (schematic sheets 10 to 12; the bank 3 select on sheet 8 has no net drawn), but the PROM and kernel size all four and the IRIX diagnostic prints four.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 27:24 | `bank2_size` | established |  |  | Bank 2 size minus one, 4 MiB units. |
+| 21:16 | `bank2_addr` | established |  |  | Bank 2 base, 4 MiB units. |
+| 11:8 | `bank3_size` | established |  |  | Bank 3 size minus one, 4 MiB units. |
+| 5:0 | `bank3_addr` | established |  |  | Bank 3 base, 4 MiB units. |
+
+### Register `refresh_timer`
+
+A write-only refresh timer, in the header and NetBSD. No held PROM, kernel or diagnostic writes it, so the value and effect are unknown; software relies on cpuctrl.refresh and the fast-refresh bits instead.
+
+### Register `parity_error`
+
+Latched cause of a memory parity or bus error. Only the low byte is used (the header's mask is 0xff; the PROM stores it with a byte store). Bits 3:0 say which master saw the error and bits 7:4 which byte lane; the address registers below are latched with it. The register stays set until a write to parity_clear. A qtest can discriminate: after a bad-parity write (cpuctrl bit 13) and a read with cpuctrl bit 10 set, a bit in 3:0 and a lane bit rise and parity_addr_cpu is non-zero, and a write to parity_clear drops them.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7 | `byte0` | established |  |  | Parity error in byte 0; SIMM lane digit 4. |
+| 6 | `byte1` | established |  |  | Parity error in byte 1; SIMM lane digit 3. |
+| 5 | `byte2` | established |  |  | Parity error in byte 2; SIMM lane digit 2. |
+| 4 | `byte3` | established |  |  | Parity error in byte 3 (header). IRIX names the failing SIMM from this bit with the lane digit 1, and the PROM prints 'Check or replace: SIMM %c1'. |
+| 3 | `vme` | established |  |  | VME-generated parity error (a Personal IRIS bit). |
+| 2 | `cpu` | established |  |  | CPU-generated parity error. IRIX reports 'Parity Error' for this bit and 'Bus Error' for the others. |
+| 1 | `dma` | established |  |  | DMA-generated parity error: a master other than the CPU and graphics DMA, in practice the HPC1. The PROM dump prints it as 'HPC1 parity error: address, device'; wd93dma_flush tests it when the chip revision is non-zero. |
+| 0 | `gdma` | established |  |  | Graphics DMA parity error (header; the PROM's name table calls it GDMA). |
+
+### Register `parity_addr_cpu`
+
+Address latched with a CPU error. IRIX treats the word as the physical address of a 4 MiB unit: it shifts it left 22 bits to find the bank, prints the range from that to that plus 0x3fffff, and so prints 'Physical Addresses 0x%x and 0x%x'. The PROM prints the raw word as an address. The two uses disagree about whether the low 22 bits are present; this register is graded inferred for that reason, and the first reading (a 4 MiB unit) is the kernel's.
+
+### Register `parity_addr_dma`
+
+Address latched with a DMA error. For the HPC1 case the PROM prints bits 27:0 as the address and bits 31:28 as the 'device' number. IRIX instead shifts the whole word left 22 bits, as it does for parity_addr_cpu, which drops bits 31:10 and so cannot also be reading a 28-bit address. The two readings conflict; see parity_addr_cpu.
+
+### Register `parity_clear`
+
+Any write clears parity_error and the latched addresses (the header calls the address a write strobe). Both a word store of zero and a byte store of zero are used. The PROM, the kernel's bus-error paths, the badaddr and wbadaddr probes and the diagnostics write zero here before and after an access that may fail, followed by a dummy read of cpuctrl. Whether the same write drops a pending INT5 request is not shown by any code: the kernel's wait-for-interrupt test (0x2794) writes this register first and then polls Cause bit 15 for up to 100 rounds. A qtest can discriminate: the write drops parity_error.
+
+### Register `gio_slot0`
+
+GIO slot 0 arbitration configuration (the register the GIO specification names as Slot 0's, physical 0x1FA20000). The kernel's setgioconfig stores its argument unmodified; the diagnostic writes patterns and reads them back through a mask of 3, so exactly bits 1:0 are implemented. Bit 0 marks a slave-only board and bit 1 a long-burst board (clear means real-time), per the shipped header's flag values; NetBSD and the specification's own setgioconfig text say the same. The specification's figure 2-15 has the opposite sense for bit 1 (1 means real-time) and calls bit 0 unused, which the other three sources contradict. A qtest can discriminate: write 3 and read 3, write 0xfffffffc and read 0.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 1 | `long_burst` | established |  |  | Device is a long-burst device; clear is real-time. The specification's figure says the reverse. |
+| 0 | `slave_only` | established |  |  | Configure the slot as slave only. |
+
+### Register `gio_slot1`
+
+GIO slot 1 arbitration configuration, same two bits as gio_slot0.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 1 | `long_burst` | established |  |  | As gio_slot0. |
+| 0 | `slave_only` | established |  |  | As gio_slot0. |
+
+### Register `gio_burst`
+
+GIO arbiter burst register: the length of a long-burst bus tenure. The header gives the period as the complement of the register value times 150 ns and quotes 38.4 microseconds for the default of 1. Eight bits are implemented and read back (the diagnostic tests through a mask of 0xff). Values written: the PROM writes 1; the IRIX kernel writes the dma_burst variable (initially 0x5f) when it leaves the interrupt path and i_dma_burst on interrupt entry; the diagnostic writes 0xfd. Every write is followed by a dummy read of cpuctrl. A qtest can discriminate: write 0xa5 and read 0xa5.
+
+### Register `gio_delay`
+
+GIO arbiter delay register: the period for which the bus is granted back to real-time devices (the header's 'bus grant period', 2 microseconds for the default 0xf2), in the same 150 ns units as gio_burst. Same width and test. Values written: the PROM 0xf2; the IRIX dma_delay variable (initially 0xf0), which mlreset also copies into i_dma_burst; i_dma_delay, which mlreset sets to dma_burst or, on a VME-based board (board id bit 15 clear and board revision 7 or more), to 0xaf.
+
+### Register `tw_trig`
+
+Trigger data for the 'three-way' transfer, a facility the header lists beside the graphics DMA and no held code uses; schematic sheet 8 has the pins CPU.3WAY- and GATED.3WAY-. Left inferred: only the header's names exist.
+
+### Register `tw_status`
+
+Three-way transfer status, read-only. The header defines bit 31 as arm (active high) and bit 29 as start address valid, without saying which register carries them.
+
+### Register `tw_start`
+
+Three-way transfer start address, read-only.
+
+### Register `tw_mask`
+
+Three-way transfer address mask. The diagnostic writes word patterns to it and reads them back in full. Meaning beyond the header's name unknown.
+
+### Register `tw_subs`
+
+Three-way transfer address substitute; tested like tw_mask.
+
+### Register `vme_rmw`
+
+An access here makes the chip turn the next read and write into one locked read-modify-write cycle (the header's wording). The kernel does a byte read here, with interrupts off, before each locked update of a bus word; the value read is unused. sysid bit 5 shows the cycle in progress. A qtest can only check that a byte read returns without a bus error.
+
+### Register `dabr`
+
+Physical address of the first graphics-DMA descriptor, masked with 0x1fffffff by every caller and stored as a whole word (the diagnostic reads it back in its register test). The write only loads the pointer; the transfer begins at gdma_start. A qtest can discriminate: write and read back.
+
+### Register `gdma_bufadr`
+
+The current descriptor's memory address as loaded by the chip: the first word of a descriptor. Software never reads it; the header lists it read-only.
+
+### Register `gdma_buflen`
+
+The current descriptor's length-and-control word, the second word of a descriptor. Bits 13:12 select the mode (00 host to graphics, 10 graphics to host, 01 accumulate), bit 14 enables line increment, bit 15 marks the last entry, bit 30 means a full 4096-byte page and bit 31 enables stride increment; IRIX puts the byte count of a shorter segment in bits 11:0.
+
+### Register `gdma_dest`
+
+The current descriptor's graphics-side address, the third word of a descriptor.
+
+### Register `gdma_stride`
+
+The current descriptor's stride and line count, the fourth word of a descriptor: the IRIX builder stores the stride in bytes in the upper half-word and the number of lines minus one in the lower half-word, and zero in both for a plain transfer.
+
+### Register `gdma_nextdesc`
+
+The next-descriptor pointer, the fifth word of a descriptor: the physical address of the following entry of the chain.
+
+### Register `gdma_start`
+
+Starting the graphics DMA: a store of zero here (right after dabr) makes the chip fetch the descriptor chain. The value written is zero in the PROM, the IRIX drivers and the diagnostic. Software then polls sysid.gdma_done and clears parity_error by writing parity_clear. A qtest can discriminate: after the write sysid bit 3 sets once the chain ends.
+
+## Constants
+
+| Constant | Value | Grade | Source | Description |
+|---|---|---|---|---|
+| `ADDR_MASK` | 0x1fffffff | established |  | Mask the PROM, the IRIX drivers and the diagnostic apply to a memory address before it goes into the descriptor base register or a descriptor word: a 29-bit physical address. |
+| `BANK_UNIT` | 0x400000 | established |  | Bytes in one unit of a bank's base address field and in one step of its size field (4 MiB). |
+| `BASE` | 0x1fa00000 | established |  | Physical base of the register page. Every PROM, kernel and diagnostic access to the offsets below is a kseg1 address 0xbfa0xxxx. |
+| `DESC_SIZE` | 0x14 | established |  | Bytes in one graphics-DMA descriptor. |
+| `GDMA_ACCUM` | 0x1000 | established |  | Mode 01: accumulation DMA. |
+| `GDMA_COUNT_MASK` | 0xfff | inferred |  | Length word bits 11:0, the byte count of a segment shorter than a page; read from the IRIX descriptor builders, which store the count there. |
+| `GDMA_FULLPG` | 0x40000000 | established |  | Length word bit 30: the transfer is a whole 4096-byte page. |
+| `GDMA_GTOH` | 0x2000 | established |  | Mode 10: graphics to host. Mode 00 is host to graphics. |
+| `GDMA_LAST` | 0x8000 | established |  | Marks the last entry of the descriptor array. |
+| `GDMA_LINC` | 0x4000 | established |  | Line increment enable. |
+| `GDMA_MODE_MASK` | 0x3000 | established |  | Mode bits of the length word. |
+| `GDMA_SINC` | 0x80000000 | established |  | Length word bit 31: stride increment enable. |
+| `GIO_BURST_DEFAULT` | 0x1 | established |  | The header's default for gio_burst, which it says gives a burst period of 38.4 microseconds. The PROM writes it. |
+| `GIO_CONFIG_LONG` | 0x2 | established |  | Slot configuration bit 1: the board is a long-burst device (clear means real-time). |
+| `GIO_CONFIG_SLAVE` | 0x1 | established |  | Slot configuration bit 0: the slot's board is a slave only. |
+| `GIO_DELAY_DEFAULT` | 0xf2 | established |  | The header's default for gio_delay, which it says gives a bus grant period of 2 microseconds. The PROM writes it. |
+| `GIO_PERIOD_STEP_NS` | 0x96 | established |  | The header's unit for both bytes: the period is the complement of the register value times 150 ns. |
+| `MEMCFG_INIT0` | 0xf000f10 | established |  | Value the PROM writes to memcfg0 before it probes: bank 0 maps 64 MiB at 0 and bank 1 maps 64 MiB at 64 MiB, so every bank decodes a full window while it is tested. |
+| `MEMCFG_INIT1` | 0xf200f30 | established |  | Value the PROM writes to memcfg1 before it probes: bank 2 at 128 MiB and bank 3 at 192 MiB, 64 MiB each. |
+| `MEMCFG_NONE` | 0x3f | established |  | Half-word value that marks a bank with no memory: the header's bad-module word, and what the PROM and the kernel helpers treat as absent. |
+| `TW_ARM` | 0x80000000 | established |  | The header's bit that arms a three-way transfer (active high). Which of the three-way registers carries it is not stated. |
+| `TW_STVALID` | 0x20000000 | established |  | The header's bit that says the three-way start address is valid. Register not stated. |
+
+## Test vectors
+
+A vector is a value recorded from a source. An example only shows the layout.
+
+| Target | Value | Kind | Decoded |
+|---|---|---|---|
+| `cpuctrl` | 0xc00 | example | mpr=1, slave=1, gfx_reset_n=0, refresh=0 |
+| `memcfg0` | 0xf000f10 | vector | bank0_addr=0, bank0_size=15, bank1_addr=16, bank1_size=15 |
+| `memcfg1` | 0xf200f30 | vector | bank2_addr=32, bank2_size=15, bank3_addr=48, bank3_size=15 |
