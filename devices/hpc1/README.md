@@ -124,9 +124,12 @@ and the buffer size in the count (NetBSD `SQ_INIT_RXDESC`; IRIX `ec_reset` sets 
 queue has bit 31 set in **word 1** (end of chain). The IRIX receive path treats a clear bit 31 in word 0 as "frame received"; the NetBSD path
 treats a clear bit 30 as "frame received"; the IRIX transmit path treats a set bit 30 as "still queued". So the bits are established as
 flags and their hardware set and clear rules are **inferred only**: which bit the HPC clears on completion, and whether it writes the
-unused count back over the size field, is **unknown** without a model run or a read of the channel logic. A model should clear both bit 31 and
-bit 30 of word 0 on a completed receive and clear bit 30 on a completed transmit, which satisfies both public drivers; this is an
-approximation, not a fact.
+unused count back over the size field, is **unknown** without a model run or a read of the channel logic. For receive, a model should clear
+both bit 31 and bit 30 of word 0 and write the remaining count into bits 12:0, which satisfies both public drivers and the PROM; this is an
+approximation, not a fact. For transmit the model must **leave the descriptor untouched**: the IRIX driver sets bit 30 itself when posting
+and clears it itself when reclaiming, and stops reclaiming (and never frees a slot) if it finds the bit clear on a descriptor it has not
+reclaimed; NetBSD states that the HPC1 does not tag sent descriptors. The transmit pointer registers and the whole lifecycle are on
+[the Indigo Ethernet page](../../platforms/ip20/ethernet.md#transmit-descriptor-lifecycle-and-ring-wrap).
 
 Both drivers pass physical addresses with bits 31:29 clear (`and 0x1fffffff`, `if_ec2.o+0xf8`) and keep the top nibble of word 1 for the flag
 that they set separately (`and 0xf0000000` at `if_ec2.o+0x1ac`). Whether memory above 128 MiB is reachable at all is **unknown**; the SCSI

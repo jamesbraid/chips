@@ -1,6 +1,6 @@
 // @generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 3041903da689cf04029316a6a96431a6c9e4f451628b016930538cb627efa830
+// input sha256 1a4f41fb739e579606a25539449190b265c1c796204554b66426237baee56dc8
 // SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -50,7 +50,7 @@ pub mod enet_cxbp {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xc;
 }
-/// Next transmit buffer descriptor pointer: the physical address of the descriptor the transmit channel fetches next. Software writes the head of the que (established)
+/// Next transmit buffer descriptor pointer: the physical address of the descriptor the transmit channel fetches next. Software writes the first posted de (established)
 pub mod enet_nxbdp {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x10;
@@ -70,17 +70,17 @@ pub mod enet_xfifo {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1c;
 }
-/// Current transmit buffer descriptor pointer. Both drivers load it with the same address they put in the next-descriptor pointer when they start or rest (established)
+/// Current transmit buffer descriptor pointer. The drivers load it with the same address as the next-descriptor pointer when they start or restart the ch (established)
 pub mod enet_cxbdp {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x20;
 }
-/// Current first transmit buffer descriptor pointer: the first descriptor of the frame being sent. Written with the queue head at a restart. (established)
+/// Current first transmit buffer descriptor pointer: the first descriptor of the frame being sent. Written with the first posted descriptor at a restart. (established)
 pub mod enet_cpfxbdp {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x24;
 }
-/// Previous first transmit buffer descriptor pointer. Named by the dump and the public header; neither driver writes it. (inferred)
+/// Previous first transmit buffer descriptor pointer: the first descriptor of the frame before the one in progress. IRIX reads it as a second reclaim bou (inferred)
 pub mod enet_ppfxbdp {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x28;

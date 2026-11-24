@@ -193,6 +193,151 @@ underflow", bit 18 (chip bit 2) "16 xmit collisions", bit 19 (chip bit 3) succes
 (underflow, collision, 16 collisions, success from bit 0). The PROM pads every transmitted frame to 60 bytes
 (a call with arguments 60 and the length at `0xbfc11140`, read as a maximum, inferred), the minimum without FCS.
 
+## Transmit descriptor lifecycle and ring wrap
+
+Read in the shipped drivers, for a model that has to run an IRIX guest past the first lap of the transmit ring. Offsets are from the start
+of the object's text. **Objects read** (all IP20 kernel driver objects, `if_ec2.o`):
+
+| Build | Where from | sha256 | Read |
+|---|---|---|---|
+| IRIX 5.3 | the 5.3 network-install tree, subsystem `eoe1.sw.unix`, path `usr/cpu/sysgen/IP20boot/` | `e16fe770...eaa63`, 26304 bytes | whole functions `ec_reset` (`+0x4e4`), `ec_transmit` (`+0x17e8`), the transmit half of `if_ecintr` (`+0xa30`), `ec_watchdog` (`+0x870`), `ec_hang_recovery`, `ec_recover` |
+| IRIX 6.2 | the 6.2 install CD set for the Indigo2 (same IP20 objects), subsystem `eoe.sw.unix` | `36f6a0f4...9199a`, 31140 bytes | the transmit-completion function (local symbols are stripped, so offsets only) |
+| IRIX 6.5 | the object already cited above | `b2da4407...6dc9f` | the same completion code |
+| PROM 4.0.5D | as above | as above | transmit `0xbfc11044` and reclaim `0xbfc112e8` |
+
+The three IRIX builds differ in layout, locking and structure offsets, but make the same decisions on the same registers and the same
+descriptor bits. PROM 4.0.5G's transmit path was not compared (**unknown**; its restart is at `0xbfc14c7c` onward).
+
+### What the driver builds (established, 5.3 `ec_reset`)
+
+- 256 transmit descriptors in one 16-byte-stride ring (`+0x750` to `+0x84c`). Every one gets: w0 bit 30 clear, w1 bit 31
+  (end of chain) **set**, software word at `+12` zero, and w2 holding the physical address of the next descriptor; the last one points
+  back at the first. The ring is a closed circle from the moment of reset and is never relinked. Software state: head (oldest
+  unreclaimed) is the first descriptor, tail (last posted) is the last descriptor, free count is 255.
+- `ec_init` then writes the HPC (`+0x278` to `+0x2a0`): `+0x20` <- tail (the *last* descriptor), `+0x10` <- head, and the receive pair
+  `+0x54` and `+0x50`. It writes neither `+0x24` nor `+0x28`; both keep whatever they held before the reset.
+- Descriptors that are not part of a posted frame therefore look exactly like the "gap" at the end of a partly used ring: bit 30
+  clear, end-of-chain set, valid next pointer. Nothing in the driver requires the HPC to read them.
+
+### Posting a frame (established, 5.3 `ec_transmit`)
+
+1. **Reclaim first** (free-count test `+0x1824` to `+0x1830`, loop `+0x1844` to `+0x198c`, only when the free count is not 255), the same walk as completion below.
+2. **Room check** (`+0x1a94` to `+0x1ad8`): fragments are counted, a fragment that crosses a 4 KiB page needs two descriptors, and the
+   frame is accepted only if twice the fragment count is strictly less than the free count. Otherwise the frame is dropped, nothing is
+   written to the HPC, and the call returns 132.
+3. **Fill one descriptor per piece**: w0 count in bits 12:0 (the `0x1fff` mask), w1 buffer address in bits 27:0, and **w0 bit 30 set**
+   on every descriptor of the frame (`ori 0x40`, `+0x1ea8`, `+0x1f7c`); the first descriptor of the frame also holds the mbuf chain
+   pointer at `+12`, the others hold zero. A frame under 60 bytes is padded by raising the last count (a 60-byte frame is count `0x3c`).
+4. **Close the frame** (`+0x2124` to `+0x2144`): the last descriptor of the frame gets w0 bit 31 (end of packet), w0 bit 15
+   (interrupt when finished) and w1 bit 31 (end of chain). Every earlier descriptor of the frame has those three bits cleared
+   (`+0x1f20` to `+0x1f40`). So a single-descriptor 60-byte frame reads `w0 = 0xc000803c`.
+5. **Chain onto what is already queued** (`+0x2148` to `+0x2164`): the *previous* tail's w1 bit 31 and w0 bit 15 are cleared, then
+   the software tail moves to the new last descriptor (`+0x2310`).
+6. **Start decision** (`+0x216c`): the driver reads `+0x34` once. If bit 22 (active) is **set** it does nothing more: the running
+   channel is expected to pass the cleared end-of-chain bit of the old tail and carry on into the new frame. If bit 22 is **clear** it
+   finds the first posted descriptor after the frame that finished, writes that physical address (bits 31:29 clear) to `+0x10`, `+0x20`
+   and `+0x24`, then `0x400000` to `+0x34` (`+0x22f8` to `+0x2304`). It looks at no descriptor bit to decide this; the descriptor
+   walk (`+0x220c` to `+0x2280`) starts from `+0x20`, skips to the end-of-packet descriptor if that one is posted, steps to the next
+   descriptor, and then steps on until it finds one with bit 30 set.
+7. It arms a 5-second hang timer if none is armed (`+0x2314` to `+0x2328`; 500 ticks).
+
+### Completion and reclaim (established; same in 5.3, 6.2 and 6.5)
+
+Run from the Ethernet interrupt and from the 2-second watchdog tick (`ec_watchdog` calls it, `+0x958`). It returns at once when the free
+count is 255 (`+0x134c`). Then it reads `+0x34` (`+0x1418`):
+
+- **Channel idle (bit 22 clear)**: reads `+0x20`, applies the same walk as above (a descriptor with bit 30 clear sends it to the software
+  tail's next pointer; a posted one is walked to its end-of-packet descriptor and stepped past), writes the result back to `+0x20` and
+  `+0x10` (`+0x14f8`, `+0x14fc`) and, if that descriptor is posted, also `+0x24` and `0x400000` to `+0x34` (`+0x1514`, `+0x151c`). That
+  descriptor is the reclaim bound. 6.2 has the same code at `+0x1514` to `+0x15ac`, 6.5 at `+0x1464` to `+0x1510`.
+- **Channel active (bit 22 set)**: the reclaim bounds are `+0x24` and `+0x28` (`+0x1520`, `+0x1524`; 6.2 `+0x15b0`, `+0x15b4`; 6.5
+  `+0xc9c`, `+0xca8`).
+- **Reclaim loop** (`+0x153c` to `+0x1710`) walks from the software head until it reaches either bound. For each descriptor it
+  tests w0 bit 30:
+  - **clear**: the driver treats the ring as inconsistent, writes **`+0x34` <- 0 then `+0x10` <- that descriptor** (`+0x157c`, `+0x1584`)
+    and stops without freeing anything. 6.2 does this at `+0x1608` to `+0x1618`, 6.5 at `+0x15d8` and `+0x15e0`.
+  - **set**: for a frame's first descriptor, `+12` must equal the software mbuf list head or the driver does a full re-initialisation
+    (`+0x1598`, same test in `ec_transmit` at `+0x18b8`); it frees the chain, then walks the frame's descriptors up to the one with w0 bit 31
+    set, and for each clears w0 bit 30, sets w1 bit 31, zeroes `+12` and adds one to the free count (`+0x1694` to `+0x16bc`).
+- Status copy in `+0x34` is only counted (bits 16, 18, 19) and the 80C03 carrier flag handled; it does not drive reclaim.
+
+**What the driver reads back from descriptors on completion: only w0 bit 30 and bit 31 (and `+12`), both as it left them. It never reads
+the count, and tests no done flag.** The driver owns bit 30: it sets it when posting and clears it itself at reclaim.
+
+### Consequence for the model (inferred from the software expectation, discriminating)
+
+- **The HPC1 must not write transmit descriptor memory at all.** If a model clears bit 30 (or bit 31) of a descriptor it has sent, the
+  driver's head descriptor reads as "not posted" and every reclaim ends in the `+0x34` <- 0, `+0x10` <- head pair above; nothing is ever
+  freed. The free count then falls by one per posted descriptor, the room check fails when it reaches 2 (after 253 single-descriptor
+  frames: 0 to 252 used, 253 to 255 never used), and the guest keeps receiving but never transmits again. A re-initialisation
+  (`+0x3c` 7 then 4) rebuilds the ring and the count and the same wall arrives 253 descriptors later. The public NetBSD driver agrees that
+  the hardware does not tag sent descriptors (`sq_txring_hpc1`: when idle it reclaims up to `+0x10` and restarts at `+0x10`).
+  The earlier suggestion on the HPC1 page to clear bit 30 on a completed transmit was wrong for IRIX and is withdrawn there.
+- **Register contract the three software stacks rely on** (software expectation; hardware rules are **inferred**):
+  - `+0x10` (next descriptor): on fetching a descriptor the HPC loads that descriptor's w2 here. After the chain stops at an end-of-chain
+    descriptor X, `+0x10` is X's w2 (the descriptor *after* X, even though it was never posted). NetBSD and PROM 4.0.5D reclaim and restart
+    from this value (`0xbfc1156c` to `0xbfc11590`).
+  - `+0x20` (current descriptor): the last descriptor being or having been processed. Anywhere inside the frame, or at its end, is accepted
+    by IRIX; a descriptor with bit 30 clear sends IRIX to its software tail, which is also correct after a clean stop.
+  - `+0x24` (first descriptor of the frame in progress): advanced as each frame starts. IRIX uses it as a reclaim bound only while the
+    channel is active; PROM 4.0.5D frees every descriptor before it and, when idle, the one at it as well (`0xbfc113ec` to
+    `0xbfc11444`), so a model that never advances it leaves the PROM with unreclaimed descriptors. `+0x28` (previous such descriptor) is used by IRIX
+    as a second bound and never by the PROM.
+  - `+0x34`: bit 22 clears when the chain stops; the Seeq status byte lands in bits 23:16. The driver reads it after clearing the old
+    tail's end-of-chain bit, so a model that runs the whole chain inside the start write and reports idle is correct.
+- **End of chain is sampled when a descriptor finishes**, not when it is fetched: a driver that finds the channel active relies on the
+  cleared bit being seen.
+- **No read-ahead is needed.** The three unposted descriptors at the end of a partly used ring are not a hardware requirement and the
+  driver does not post them as a terminator. The HPC may stop at the end-of-chain descriptor and read nothing past it (only its w2).
+- A model must not stop the channel for any reason the driver did not ask for: IRIX restarts only through the `+0x34` write, never
+  waits for a self-restart, and re-initialises if the channel is inactive when its timer ticks.
+
+### What triggers a full re-initialisation (`ec_init`, which calls `ec_reset`: `+0x34` and `+0x38` to 0, `+0x3c` 7, 10 us, 4)
+
+Each is an explicit test in the driver. None reads a Seeq register; the receive status byte lives in `+0x38` bits 15:8.
+
+1. **Watchdog tick** (`ec_watchdog`, every 2 s, `+0x8b0` to `+0x950`): receive DMA inactive (`+0x38` bit 14 clear) at the tick, with the
+   receive pointer `+0x54` equal to the software receive tail (`+0x8c0` to `+0x8dc`) and buffers allocated; or receive DMA inactive again
+   on the second test (`+0x91c`). Either one re-initialises.
+2. **Transmit hang timer** (`ec_hang_recovery`, 5 s after the last post): re-initialises. It is cancelled when any frame is received
+   (`+0xea8` to `+0xec4`) and by every re-initialisation. A transmit-only stall on a network that keeps delivering frames never fires it.
+3. **Reclaim mismatch**: the mbuf pointer in the head descriptor differs from the software list (`+0x1598`, `ec_transmit+0x18b8`).
+4. **Receive stop rate limiter** (`+0xfe8` to `+0x10b8`): more than `ec_oflow_limit` receive-stop events inside
+   `ec_oflow_period` seconds (tunables, per unit) re-initialises into the larger-ring mode and schedules `ec_recover` after the period.
+5. **Interface changes** from the ioctl handler (`seeq_ioctl` `+0x2404`, `+0x24cc`, `+0x2548`).
+6. Not a trigger: receive overflow (`+0x3c` bit 3) alone only gets `0xc` written to `+0x3c` and the overflow-enable timer (`ec_oflow`).
+
+Both rings are rebuilt together with every software index (above), so a re-initialisation that leaves HPC pointer registers behind still
+works for IRIX provided `+0x10` and `+0x20` are loaded from the writes it makes immediately after.
+
+## Receive descriptor lifecycle
+
+Short answers to the four questions raised against the receive ring (5.3 `if_ecintr` and `ec_init`; 6.2 and 6.5 make the same
+tests). **Established** as software expectation; the hardware side is **inferred**.
+
+1. **What the HPC writes back.** IRIX reads only w0 bit 31 ("still armed" while set, `+0xb50` to `+0xb5c`) and the low 13 bits as the
+   count remaining (`+0xb88`). Nothing else in w0 or w1 is read after a receive. The driver never writes the receive count
+   registers `+0x44` and `+0x48`, so the HPC must load its count from the descriptor it fetches (w0 bits 12:0) and write the
+   remaining count back to the same bits when it finishes, clearing bit 31 then.
+2. **How IRIX derives and checks a frame.** Length is `0x62f` minus the remaining count (`+0xb68`, `+0xb8c`); a length of zero is
+   dropped as a zero-length frame (`+0xb94`). The status byte is at buffer offset `26 + length` (`+0xcf0`), the frame at offset `26`;
+   good means bit `0x20` set, with the extra checks for the multicast and station filters when the interface is not promiscuous
+   (`+0xc04` to `+0xcdc`). Consumed descriptors are re-marked with **one byte store that ORs `0x80` into w0's top byte** (`+0xe58` to
+   `+0xe64`); the count in w0 is left stale, which is harmless because the descriptor is not exposed again until the replenish step
+   stores a fresh count: a halfword store at `w0+2` of `(old & 0xe000) | 0x632` together with a new buffer address in w1 and a fresh
+   mbuf in `+12` (`+0x1150` to `+0x115c`; `ec_init` `+0x160` to `+0x16c`). Bits 15:13 of that halfword are preserved.
+3. **What `0x5ed` and `0x632` count.** Each is the number of bytes the receive DMA may write into one armed buffer: lead bytes plus frame plus
+   status byte. The PROM's `0x5ed` (1517) is `2 + 1514 + 1`, exactly the largest frame without CRC. IRIX's `0x632` (1586) is the
+   rest of a 1612-byte buffer after its 24-byte header and 2 lead bytes (`m_vget` size `+0xf4`, cache flush of 1586 bytes at buffer + 24
+   `+0x200`), so there are 69 spare bytes; frame length is `armed - remaining - 3`.
+4. **Ring shape.** The receive ring is also a 256-descriptor circle (`ec_reset` `+0x684` to `+0x74c`), but only a window of
+   buffers is armed: 10 by default, `ec_rbuf_num` for promiscuous or after the rate limiter trips (`ec_init` `+0x84` to `+0xac`; the 6.5
+   default was not read). The window's last descriptor carries w1 bit 31 and the driver clears that bit on the old tail when it arms a new
+   one (`+0x1220`), so the channel stops after filling the tail if the driver has not kept up. When the channel is found stopped the
+   driver steps past its current descriptor (marks it consumed with count `0x62f` and bit 31 clear, so it reads as a zero-length frame),
+   points `+0x50` at the next descriptor and starts again with `0x4000` to `+0x38` (`+0x12b8` to `+0x1348`). A model needs no read-ahead
+   past an end-of-chain descriptor here either.
+
 ## Pre-transmit carrier test (4.0.5G only)
 
 Before each frame 4.0.5G (`0xbfc13ff4` to `0xbfc14064`) branches on a state word set to 1 at attach (`0xa8741b78`, store at `0xbfc13460`):
@@ -225,6 +370,9 @@ only its register accesses were compared:
   not delivered.
 - After a read of register 0 following reset the value is 0 (80C03) and registers 0 and 1 count collisions.
 - Receive command `0xbe` and `+0x38 = 0x4000` start the DMA; mode bits 7:6 zero stop reception.
+- Post a two-frame transmit chain (last descriptor of each frame `w0 = 0xc000xxxx`, `w1` bit 31 on the second only), start with `+0x34 = 0x400000`:
+  both frames leave, `+0x34` bit 22 reads 0, descriptor words read back **unchanged**, `+0x10` equals the second descriptor's w2.
+- Repeat 300 frames around a 256-descriptor ring with a driver-style reclaim (clear bit 30 and set w1 bit 31 only in software): all 300 leave.
 
 ## Unknowns
 
@@ -235,6 +383,9 @@ Also in [questions/ip20-ethernet.md](../../questions/ip20-ethernet.md).
 - What the PROM does with INT2 local bit 3, and which Z85C30 channel's input carries the carrier or fault signal that 4.0.5G samples.
 - The default value of the IRIX tunable `ec_ipg_delay`.
 - Where the IRIX kernel's `eaddr` variable is set.
+- Whether the HPC1 loads `+0x24` and `+0x28` as described under the transmit lifecycle, and what `+0x20` holds after a clean stop; only the
+  software expectation is read. Route: a read of those registers after a short transmit burst on a real board, planned per the repository rules.
+- PROM 4.0.5G's transmit reclaim (not compared with 4.0.5D).
 
 ## Review (2026-11-23)
 
