@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/pic1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 5c44152e8dab5d828492050199b838ad5634720fd3bcb79f9381170bfaf9f292 -->
+<!-- input sha256 48ca2de40dc74f82fae2cbd2f39eaaa12697856665a755c49c848b1a401d13a5 -->
 <genxml unit="pic1" prefix="PIC1" title="PIC1 processor interface controller (R3000 Indigo and Personal IRIS 4D/3x)">
   <doc>The memory, bus and graphics-DMA interface chip of the R3000 Indigo board family: it sits between the R3000, the three or four main-memory banks and the GIO32 bus, and replaces the MC of the R4000 Indigo. Offsets are byte offsets from physical 0x1fa00000 and name the word a big-endian CPU addresses; every register is a 32-bit word. Established means the shipped IRIX 5.3 header for the board names the item and its bits, and shipped code (the IRIX 5.3 kernel objects and field diagnostic for the board, or the 4.0.1 Rev C PROM) agrees or the code alone shows it in a whole function; inferred means a reasoned reading or a name that only the public NetBSD driver supplies; unknown means nothing held settles it. Names follow the public NetBSD sgimips driver where it has one, else are written here. Nothing was measured on a board. The prose is in devices/pic1/README.md.</doc>
   <struct name="CPUCTRL" size="4" grade="established" register="yes" offset="0x0" access="rw" reset="unknown">
@@ -39,12 +39,12 @@
     <field name="dbsiz" start="0" size="2" type="uint" grade="established"/>
   </struct>
   <struct name="SYSID" size="4" grade="established" register="yes" offset="0x8" access="r" reset="unknown">
-    <doc>Status and chip identity. Bit 0 is the R3010's FPPRES- pin level; bit 2 flags a graphics DMA error; bit 3 is the graphics DMA done flag; bit 5 is set during a VME read-modify-write; bits 8:6 are the chip revision that the PROM and IRIX copy into their hardware inventory. Other bits are unknown. A qtest can discriminate: a word read returns a stable revision field, and bit 3 rises after a write to gdma_start.</doc>
+    <doc>Status and chip identity. Bit 0 is the R3010's FPPRES- pin level (set means no FPU); bit 2 flags a graphics DMA error; bit 3 is the graphics DMA done flag; bit 5 is set during a VME read-modify-write; bits 8:6 are the chip revision that the PROM and IRIX copy into their hardware inventory. Other bits are unknown. A qtest can discriminate: a word read returns a stable revision field, and bit 3 rises after a write to gdma_start.</doc>
     <field name="rev" start="6" size="3" type="uint" grade="established"/>
     <field name="vme_rmw" start="5" size="1" type="uint" grade="established"/>
     <field name="gdma_done" start="3" size="1" type="uint" grade="established"/>
     <field name="gdma_err" start="2" size="1" type="uint" grade="established"/>
-    <field name="fp_pin" start="0" size="1" type="uint" grade="inferred"/>
+    <field name="fp_pin" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="MEMCFG0" size="4" grade="established" register="yes" offset="0x10000" access="rw" reset="unknown">
     <doc>Configuration of banks 0 and 1. The high half is bank 0 and the low half bank 1 (kernel helper 0x240c: for bank n it reads memcfg0 for n &lt; 2, memcfg1 otherwise, and shifts right 16 when n is even). Each half is a bank descriptor: bits 5:0 the bank's base address in 4 MiB units, bits 11:8 the size minus one in 4 MiB units (the header's size codes 0, 1, 3, 7 and 0xf are 4, 8, 16, 32 and 64 MiB), other bits not used by software (the PROM masks them with 0xf3f). A half equal to 0x3f is the header's 'bad module' word, no memory. The IRIX helpers also treat a bank other than 0 whose base equals bank 0's as empty. Writes are whole-word read-modify-write followed by a dummy read of cpuctrl. A qtest can discriminate: write 0x0f000f10 and read it back, then check that an access at 64 MiB reaches bank 1.</doc>
@@ -127,7 +127,7 @@
     <doc>Three-way transfer address substitute; tested like tw_mask.</doc>
   </struct>
   <struct name="VME_RMW" size="1" grade="established" register="yes" offset="0x90000" access="r" reset="unknown">
-    <doc>An access here makes the chip turn the next read and write into one locked read-modify-write cycle (the header's wording). The kernel does a byte read here, with interrupts off, before each locked update of a bus word; the value read is unused. sysid bit 5 shows the cycle in progress. A qtest can only check that a byte read returns without a bus error.</doc>
+    <doc>An access here makes the chip turn the next read and write into one locked read-modify-write cycle (the header's wording). The header's legend calls the address a write strobe, but the kernel does a byte read here (lb), with interrupts off, before each locked update of a bus word; the value read is unused. sysid bit 5 shows the cycle in progress. A qtest can only check that a byte read returns without a bus error.</doc>
   </struct>
   <struct name="DABR" size="4" grade="established" register="yes" offset="0xa0000" access="rw" reset="unknown">
     <doc>Physical address of the first graphics-DMA descriptor, masked with 0x1fffffff by every caller and stored as a whole word (the diagnostic reads it back in its register test). The write only loads the pointer; the transfer begins at gdma_start. A qtest can discriminate: write and read back.</doc>
@@ -142,7 +142,7 @@
     <doc>The current descriptor's graphics-side address, the third word of a descriptor.</doc>
   </struct>
   <struct name="GDMA_STRIDE" size="4" grade="inferred" register="yes" offset="0xa0010" access="r" reset="unknown">
-    <doc>The current descriptor's stride and line count, the fourth word of a descriptor: the IRIX builder stores the stride in bytes in the upper half-word and the number of lines minus one in the lower half-word, and zero in both for a plain transfer.</doc>
+    <doc>The current descriptor's stride and line count, the fourth word of a descriptor: the shipped header's descriptor structure puts the stride in the upper half-word and the line count in the lower. The IRIX LG1 builder (lg1multistride at 0x360 in the LG1 DMA object, read in full) stores the difference between its sixth and fifth arguments (the line pitch less the per-line count that goes in word 1, if the arguments are as their use suggests) in the upper half-word and the total divided by the pitch, less one and at least zero, in the lower; the plain builders store zero in both. Those stores are established; the chip's reading of them is not.</doc>
   </struct>
   <struct name="GDMA_NEXTDESC" size="4" grade="inferred" register="yes" offset="0xa0014" access="r" reset="unknown">
     <doc>The next-descriptor pointer, the fifth word of a descriptor: the physical address of the following entry of the chain.</doc>
@@ -155,7 +155,7 @@
   <constant name="BASE" value="0x1fa00000" grade="established"/>
   <constant name="DESC_SIZE" value="0x14" grade="established"/>
   <constant name="GDMA_ACCUM" value="0x1000" grade="established"/>
-  <constant name="GDMA_COUNT_MASK" value="0xfff" grade="inferred"/>
+  <constant name="GDMA_COUNT_MASK" value="0xfff" grade="established"/>
   <constant name="GDMA_FULLPG" value="0x40000000" grade="established"/>
   <constant name="GDMA_GTOH" value="0x2000" grade="established"/>
   <constant name="GDMA_LAST" value="0x8000" grade="established"/>
@@ -166,7 +166,7 @@
   <constant name="GIO_CONFIG_LONG" value="0x2" grade="established"/>
   <constant name="GIO_CONFIG_SLAVE" value="0x1" grade="established"/>
   <constant name="GIO_DELAY_DEFAULT" value="0xf2" grade="established"/>
-  <constant name="GIO_PERIOD_STEP_NS" value="0x96" grade="established"/>
+  <constant name="GIO_PERIOD_STEP_NS" value="0x96" grade="inferred"/>
   <constant name="MEMCFG_INIT0" value="0xf000f10" grade="established"/>
   <constant name="MEMCFG_INIT1" value="0xf200f30" grade="established"/>
   <constant name="MEMCFG_NONE" value="0x3f" grade="established"/>

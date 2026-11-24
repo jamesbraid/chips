@@ -15,7 +15,7 @@ MEMCFG_INIT1 = { value = 0x0f200f30, grade = "established", doc = "Value the PRO
 BANK_UNIT = { value = 0x400000, grade = "established", doc = "Bytes in one unit of a bank's base address field and in one step of its size field (4 MiB)." }
 GIO_BURST_DEFAULT = { value = 0x01, grade = "established", doc = "The header's default for gio_burst, which it says gives a burst period of 38.4 microseconds. The PROM writes it." }
 GIO_DELAY_DEFAULT = { value = 0xf2, grade = "established", doc = "The header's default for gio_delay, which it says gives a bus grant period of 2 microseconds. The PROM writes it." }
-GIO_PERIOD_STEP_NS = { value = 150, grade = "established", doc = "The header's unit for both bytes: the period is the complement of the register value times 150 ns." }
+GIO_PERIOD_STEP_NS = { value = 150, grade = "inferred", doc = "The header's unit for both bytes: the period is about the complement of the register value times 150 ns. Header comment only: its own default of 1 gives 254 x 150 ns = 38.1 microseconds against the 38.4 it quotes, so it is approximate; no code or schematic checks it." }
 GIO_CONFIG_SLAVE = { value = 0x01, grade = "established", doc = "Slot configuration bit 0: the slot's board is a slave only." }
 GIO_CONFIG_LONG = { value = 0x02, grade = "established", doc = "Slot configuration bit 1: the board is a long-burst device (clear means real-time)." }
 DESC_SIZE = { value = 0x14, grade = "established", doc = "Bytes in one graphics-DMA descriptor." }
@@ -26,7 +26,7 @@ GDMA_LINC = { value = 0x4000, grade = "established", doc = "Line increment enabl
 GDMA_LAST = { value = 0x8000, grade = "established", doc = "Marks the last entry of the descriptor array." }
 GDMA_FULLPG = { value = 0x40000000, grade = "established", doc = "Length word bit 30: the transfer is a whole 4096-byte page." }
 GDMA_SINC = { value = 0x80000000, grade = "established", doc = "Length word bit 31: stride increment enable." }
-GDMA_COUNT_MASK = { value = 0x00000fff, grade = "inferred", doc = "Length word bits 11:0, the byte count of a segment shorter than a page; read from the IRIX descriptor builders, which store the count there." }
+GDMA_COUNT_MASK = { value = 0x00000fff, grade = "established", doc = "Length word bits 11:0, the byte count of a segment shorter than a page. The IRIX LG1 builder (lg1mkudmada) stores the count there and uses bit 30 instead for a whole page; the header's mode bits start at bit 12, so the field cannot be wider. How the chip treats a count of zero is unknown." }
 ADDR_MASK = { value = 0x1fffffff, grade = "established", doc = "Mask the PROM, the IRIX drivers and the diagnostic apply to a memory address before it goes into the descriptor base register or a descriptor word: a 29-bit physical address." }
 TW_ARM = { value = 0x80000000, grade = "established", doc = "The header's bit that arms a three-way transfer (active high). Which of the three-way registers carries it is not stated." }
 TW_STVALID = { value = 0x20000000, grade = "established", doc = "The header's bit that says the three-way start address is valid. Register not stated." }
@@ -55,7 +55,7 @@ mpr = { bits = [10, 10], grade = "established", doc = "Parity check on memory re
 slave = { bits = [11, 11], grade = "established", doc = "Allow slave accesses to the board (header). The first PROM store (0x0c00) sets it with mpr; the kernel and diagnostics never write it." }
 vmearb = { bits = [12, 12], grade = "established", doc = "Enable the VME arbiter (header). The PROM clears it on the Indigo (board id bit 15 set) and sets it only for a Personal IRIS board of revision 2 whose sysid.rev is 1." }
 wpr = { bits = [13, 13], grade = "established", doc = "Write bad parity. The diagnostic's parity test ORs it in, does one byte, half-word or word store, and restores the old value. The next read of that location, with mpr set, must report a parity error in parity_error." }
-wdog = { bits = [14, 14], grade = "established", doc = "Enable the watchdog timeout (header). No held shipped software sets it; what it does on expiry and the period are unknown." }
+wdog = { bits = [14, 14], grade = "established", doc = "Enable the watchdog timeout (header). No held shipped software sets it. The public NetBSD driver sets it at attach and services the watchdog by clearing and re-setting it, so a model should treat a clear-then-set as a restart of the timer (public driver, not code held here). What it does on expiry and the period are unknown." }
 gfx_reset_n = { bits = [15, 15], grade = "established", doc = "Reset the graphics subsystem (header). The code drives it active low: clear, wait 5 to 10 microseconds, set. It drives the schematic's GFX.RST line on sheet 8." }
 
 [[registers.cpuctrl.tests]]
@@ -89,13 +89,13 @@ ro = 0xffffffff
 reset = "unknown"
 grade = "established"
 from = "IP12.h SYSID and SID_* (read-only); kernel.o fp_find 0x39c0; PROM 0xbfc0a840 and 0xbfc00f48 (revision), 0xbfc06ea4 (DMA done poll); gr2_init.o _Gr2ProbeChipRev; light_init.o lightInitInfo; gr2_dma.o _Gr2DMAtrigger"
-doc = "Status and chip identity. Bit 0 is the R3010's FPPRES- pin level; bit 2 flags a graphics DMA error; bit 3 is the graphics DMA done flag; bit 5 is set during a VME read-modify-write; bits 8:6 are the chip revision that the PROM and IRIX copy into their hardware inventory. Other bits are unknown. A qtest can discriminate: a word read returns a stable revision field, and bit 3 rises after a write to gdma_start."
+doc = "Status and chip identity. Bit 0 is the R3010's FPPRES- pin level (set means no FPU); bit 2 flags a graphics DMA error; bit 3 is the graphics DMA done flag; bit 5 is set during a VME read-modify-write; bits 8:6 are the chip revision that the PROM and IRIX copy into their hardware inventory. Other bits are unknown. A qtest can discriminate: a word read returns a stable revision field, and bit 3 rises after a write to gdma_start."
 
 [registers.sysid.fields]
-fp_pin = { bits = [0, 0], grade = "inferred", doc = "The R3010 FPPRES- pin level. The header calls the bit 'FP coprocessor present'; the kernel's fp_find reads the FPU's implementation register only when the bit is clear (and stores zero when it is set), and the schematic input is the active-low FPPRES- pin, so clear most likely means an FPU is fitted. The comment and the code disagree, so this stays inferred." }
+fp_pin = { bits = [0, 0], grade = "established", doc = "The R3010 FPPRES- pin level, so set means no FPU. The header comment says 'FP coprocessor present', which the code contradicts: the IRIX 5.3 kernel's fp_find (address 0x39c0 in the kernel object) reads the FPU implementation register only when the bit is clear and records no FPU when it is set, and the field diagnostic (0x800abd20, 0x800b3ee4) enables coprocessor 1 in Status only when the bit is clear. Software expectation from two shipped programs; the active-low pin name on schematic sheet 8 agrees. Not measured on a board." }
 gdma_err = { bits = [2, 2], grade = "established", doc = "Error in graphics DMA (header). No held software reads it; software polls bit 3 only." }
 gdma_done = { bits = [3, 3], grade = "established", doc = "Asserted at the end of a graphics DMA (header). The PROM, kernel graphics drivers and diagnostics start a DMA and poll this bit for set: the PROM up to 100 times with a delay call between polls, the GR2 driver up to 500001 times one microsecond apart, the LG1 driver up to 50000. Whether it clears itself on the next start or by a write to parity_clear is unknown." }
-vme_rmw = { bits = [5, 5], grade = "established", doc = "Asserted during a VME read-modify-write (header). NetBSD gives bit 4 for this; the header is the shipped definition." }
+vme_rmw = { bits = [5, 5], grade = "established", doc = "Asserted during a VME read-modify-write (header, bit 5). NetBSD gives bit 4 for this. No held code reads the bit, so neither position is tested by software; the header is the shipped definition and is taken over the public driver." }
 rev = { bits = [8, 6], grade = "established", doc = "Chip revision, extracted as (word >> 6) & 7 by the PROM, the GR2 and LG1 drivers and the diagnostic; the header names the three bits. NetBSD prints a letter, 64 plus the field." }
 
 [registers.memcfg0]
@@ -292,7 +292,7 @@ width = 8
 reset = "unknown"
 grade = "established"
 from = "IP12.h VME_RMW_ADDR (write strobe: causes a read-modify-write cycle with the next read and write); kernel.o orw_rmw/orh_rmw/orb_rmw/andw_rmw/andh_rmw/andb_rmw 0x98c0-0x99c4; IRIX 5.3 field diagnostic (six byte reads)"
-doc = "An access here makes the chip turn the next read and write into one locked read-modify-write cycle (the header's wording). The kernel does a byte read here, with interrupts off, before each locked update of a bus word; the value read is unused. sysid bit 5 shows the cycle in progress. A qtest can only check that a byte read returns without a bus error."
+doc = "An access here makes the chip turn the next read and write into one locked read-modify-write cycle (the header's wording). The header's legend calls the address a write strobe, but the kernel does a byte read here (lb), with interrupts off, before each locked update of a bus word; the value read is unused. sysid bit 5 shows the cycle in progress. A qtest can only check that a byte read returns without a bus error."
 
 [registers.dabr]
 offset = 0xa0000
@@ -341,7 +341,7 @@ ro = 0xffffffff
 reset = "unknown"
 grade = "inferred"
 from = "IP12.h GDMA_STRIDE_PHYS ('stride/line count', read-only); lg1multistride in the IRIX 5.3 LG1 driver (stride in the upper half-word, line count minus one in the lower)"
-doc = "The current descriptor's stride and line count, the fourth word of a descriptor: the IRIX builder stores the stride in bytes in the upper half-word and the number of lines minus one in the lower half-word, and zero in both for a plain transfer."
+doc = "The current descriptor's stride and line count, the fourth word of a descriptor: the shipped header's descriptor structure puts the stride in the upper half-word and the line count in the lower. The IRIX LG1 builder (lg1multistride at 0x360 in the LG1 DMA object, read in full) stores the difference between its sixth and fifth arguments (the line pitch less the per-line count that goes in word 1, if the arguments are as their use suggests) in the upper half-word and the total divided by the pitch, less one and at least zero, in the lower; the plain builders store zero in both. Those stores are established; the chip's reading of them is not."
 
 [registers.gdma_nextdesc]
 offset = 0xa0014

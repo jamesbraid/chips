@@ -1,6 +1,6 @@
 // @generated from devices/pic1/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 5c44152e8dab5d828492050199b838ad5634720fd3bcb79f9381170bfaf9f292
+// input sha256 48ca2de40dc74f82fae2cbd2f39eaaa12697856665a755c49c848b1a401d13a5
 // PIC1 processor interface controller (R3000 Indigo and Personal IRIS 4D/3x)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -236,7 +236,7 @@ pub mod mode {
         }
     }
 }
-/// Status and chip identity. Bit 0 is the R3010's FPPRES- pin level; bit 2 flags a graphics DMA error; bit 3 is the graphics DMA done flag; bit 5 is set  (established)
+/// Status and chip identity. Bit 0 is the R3010's FPPRES- pin level (set means no FPU); bit 2 flags a graphics DMA error; bit 3 is the graphics DMA done  (established)
 pub mod sysid {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x8;
@@ -280,7 +280,7 @@ pub mod sysid {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod fp_pin { // bits 0:0, inferred
+    pub mod fp_pin { // bits 0:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -571,7 +571,7 @@ pub mod tw_subs {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x8000c;
 }
-/// An access here makes the chip turn the next read and write into one locked read-modify-write cycle (the header's wording). The kernel does a byte read (established)
+/// An access here makes the chip turn the next read and write into one locked read-modify-write cycle (the header's wording). The header's legend calls t (established)
 pub mod vme_rmw {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x90000;
@@ -596,7 +596,7 @@ pub mod gdma_dest {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xa000c;
 }
-/// The current descriptor's stride and line count, the fourth word of a descriptor: the IRIX builder stores the stride in bytes in the upper half-word an (inferred)
+/// The current descriptor's stride and line count, the fourth word of a descriptor: the shipped header's descriptor structure puts the stride in the uppe (inferred)
 pub mod gdma_stride {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xa0010;
@@ -616,7 +616,7 @@ pub const BANK_UNIT: u32 = 0x400000; // established
 pub const BASE: u32 = 0x1fa00000; // established
 pub const DESC_SIZE: u32 = 0x14; // established
 pub const GDMA_ACCUM: u32 = 0x1000; // established
-pub const GDMA_COUNT_MASK: u32 = 0xfff; // inferred
+pub const GDMA_COUNT_MASK: u32 = 0xfff; // established
 pub const GDMA_FULLPG: u32 = 0x40000000; // established
 pub const GDMA_GTOH: u32 = 0x2000; // established
 pub const GDMA_LAST: u32 = 0x8000; // established
@@ -627,7 +627,7 @@ pub const GIO_BURST_DEFAULT: u32 = 0x1; // established
 pub const GIO_CONFIG_LONG: u32 = 0x2; // established
 pub const GIO_CONFIG_SLAVE: u32 = 0x1; // established
 pub const GIO_DELAY_DEFAULT: u32 = 0xf2; // established
-pub const GIO_PERIOD_STEP_NS: u32 = 0x96; // established
+pub const GIO_PERIOD_STEP_NS: u32 = 0x96; // inferred
 pub const MEMCFG_INIT0: u32 = 0xf000f10; // established
 pub const MEMCFG_INIT1: u32 = 0xf200f30; // established
 pub const MEMCFG_NONE: u32 = 0x3f; // established

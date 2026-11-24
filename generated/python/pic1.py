@@ -1,6 +1,6 @@
 """generated from devices/pic1/registers.toml by defs-gen - do not edit, change the source
 defs-gen 4
-input sha256 5c44152e8dab5d828492050199b838ad5634720fd3bcb79f9381170bfaf9f292
+input sha256 48ca2de40dc74f82fae2cbd2f39eaaa12697856665a755c49c848b1a401d13a5
 PIC1 processor interface controller (R3000 Indigo and Personal IRIS 4D/3x)"""
 
 UNIT = 'pic1'

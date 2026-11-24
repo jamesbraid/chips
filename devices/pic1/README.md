@@ -24,6 +24,11 @@ no directory for this board; the only names in it that mention the board are an 
 | GIO bus specification 1.1, chapter 2 (6 May 1992) | the two slot configuration registers (2.11.2), the PIC as the GIO arbiter (2.1, 2.12). [public] | |
 | NetBSD sgimips `dev/picreg.h`, `dev/pic.c`, `sgimips/machdep.c`, `sgimips/arcemu.c` (checkout 07004b2a) | register and bit names, defaults, board-id decode, observed hardware quirks. [public] | |
 
+**Status of the shipped headers.** `IP12.h` and `IP12addrs.h` are installed with the base operating system (subsystem `eoe1.sw.unix`, under `usr/include/sys`), so they are shipped, not unreleased. Both carry an SGI copyright notice that calls the text
+unpublished proprietary information. Treat them like a shipped binary: register and bit names, values and the structure layout are citable as the software's own expectation (a QEMU page may name `CONFIG_*`-style
+bits and offsets and cite "IRIX 5.3 `IP12.h` rev 1.53"); their comments and layout are not to be copied, and the one comment that the code contradicts (sysid bit 0) is recorded as such. A fact that rests on the
+header alone, with no shipped code using it and a public driver disagreeing, is not settled by the header (sysid bit 5 below).
+
 The 4.0.1C PROM addresses below are Rev C (`070-8088-xxx`). The kernel addresses are `.text` offsets in `kernel.o` as the object is linked (virtual address minus `0x10000000`). The
 diagnostic addresses are virtual addresses in `hw_field.ide`.
 
@@ -54,7 +59,7 @@ Physical `0x1fa00000` plus the offset; every register is a 32-bit word. [registe
 |---|---|---|---|---|
 | `0x00000` | `cpuctrl` | rw | board control: refresh, endianness, refill, graphics DMA interrupt and sync, VME bits, parity enable and write-bad-parity, watchdog, graphics reset | established (all sixteen bits named by the header; PROM, kernel and diagnostic use most) |
 | `0x00004` | `mode` | r | reset-configuration straps: block sizes, streaming, no-cache, store-partial, bus drive | established, read-only |
-| `0x00008` | `sysid` | r | FPPRES- pin, graphics DMA error and done, VME read-modify-write, chip revision | established (bit 0's sense inferred) |
+| `0x00008` | `sysid` | r | FPPRES- pin (set means no FPU), graphics DMA error and done, VME read-modify-write, chip revision | established (bit 0 sense from kernel and diagnostic; bit 5 from the header alone) |
 | `0x10000`, `0x10004` | `memcfg0`, `memcfg1` | rw | four 16-bit bank descriptors | established |
 | `0x10100` | `refresh_timer` | w | write-only refresh timer | inferred (header: write-only; unused by held code) |
 | `0x10200` | `parity_error` | r | who and which byte lane | established |
@@ -90,7 +95,8 @@ A model must give this sequence its expected answers. Rev C addresses:
 9. Graphics: `cpuctrl` bit 15 low, a delay (5 µs at `0xbfc05f30`, 10 µs at `0xbfc1faa0`), bit 15 high.
 10. Graphics DMA (`0xbfc06e64`): address & `0x1fffffff` to `dabr`, zero to `gdma_start`, poll `sysid` bit 3.
 
-The Rev D image and the 070-8086-002 image make the same accesses in the same places (compared by scan, not instruction by instruction).
+The Rev D image and the 070-8086-002 image carry the same constants (`0x3c020f00`/`0x34420f10` for the first bank word, the `0x3366cc99` probe pattern, the `0xc00` first store) at shifted addresses; the Rev D probe loop was read and is the same as Rev C's. The three images
+do not make identical accesses: a scan of `0x1fa0xxxx` immediates finds a `sysid` access count of 8 (Rev C), 7 (Rev D) and 8 (070-8086-002), so the rest was not compared instruction by instruction.
 
 ## Memory banks and sizing
 
@@ -121,8 +127,8 @@ loop and in the diagnostic's four-bank pictures, but no socket answers its selec
   all three in the order `0x204`, `0x200`, `0x208`, then stores a **byte** zero to `parity_clear` (`dobuserre 0x35c4`), prints which SIMM failed from the lane bit and the bank that contains the address, and for a user process sends SIGBUS. [binary]
 - Two paths reach the CPU. A synchronous bus error exception (the R3000's bus-error vector, driven by `/CPU.BUSERROR`) enters the kernel's trap handler through `VEC_dbe` and `VEC_ibe`; `dobuserr` and
   `idle_err` call `dobuserre`, but the call from the trap handler itself was not traced. An asynchronous report (a DMA or write error) is `CPU.PIC.INT`, which INT2 takes on its `CPUIR5` input (schematic sheet 21) and
-  the kernel's interrupt dispatch table binds to Cause bit 15 and `buserror_intr` (table at `.data+0x60`, [binary]); that INT2 passes `CPUIR5` straight to the CPU's interrupt 5 is **inferred** from the names.
-- The kernel's `badaddr`, `wbadaddr` and their `_val` forms clear `parity_clear`, flush with a dummy read of `cpuctrl`, run an access under a no-fault vector and test for a bus error afterwards. NetBSD says the board
+  the kernel's interrupt dispatch table binds to Cause bit 15 and `buserror_intr` (table at `.data+0x70`, [binary]); that INT2 passes `CPUIR5` straight to the CPU's interrupt 5 is **inferred** from the names.
+- The kernel's `badaddr`, `wbadaddr` and their `_val` forms clear `parity_clear`, flush with a dummy read of `cpuctrl`, run an access twice under a no-fault flag, each followed by a dummy read of `cpuctrl`, and then test Cause bit 15 (the INT5 line); a set bit sends the probe to its failure path (`badaddr 0x8778`, `badaddr_val 0x8844`, both read in full). So a read of an absent GIO address must raise INT5 as well as, or instead of, a bus error exception. NetBSD says the board
   does not reliably report bad addresses: about 1.8 per cent of probes of an absent address returned good, never the other way, so it repeats each probe 100 times. [public, observed by NetBSD's author]
 - A kernel routine waits for INT5: it writes zero to `parity_clear` and to an HPC1 register byte (`0x1fb800c3`, the endian byte), then polls Cause bit 15 for up to 100 rounds (`0x2794`, used by `set_endianness`). It
   is how the kernel finds out whether the HPC1 has an endian register: an HPC1 without one answers with a bus error. [binary; the conclusion is inferred]
@@ -135,7 +141,7 @@ loop and in the diagnostic's four-bank pictures, but no socket answers its selec
   the specification's own `setgioconfig` description repeat; the specification's register figure 2-15 gives bit 1 the reverse sense (1 is real-time) and is the odd one out. [binary, public]
 - `gio_burst` and `gio_delay` are single bytes in units of 150 ns: the header says the period is about the complement of the byte times 150 ns, 38.4 µs for the default burst of 1 and 2 µs for the default delay `0xf2`.
   The PROM writes those defaults. The kernel, on every interrupt entry, writes `i_dma_burst` and `i_dma_delay` and, when it returns to a normal context, `dma_burst` (initial `0x5f`) and `dma_delay` (initial
-  `0xf0`); the diagnostic writes `0xfd` to both. On a Personal IRIS board the interrupt-entry delay is `0xaf`. (`mlreset` copies `dma_delay`, not `dma_burst`, into `i_dma_burst`: the code is plain about it, whatever was
+  `0xf0`); the diagnostic writes `0xfd` to both. On a VME-only board (board id bit 15 clear and revision 7 or more, the kernel's `is_vip12`) the interrupt-entry delay is `0xaf`. (`mlreset` copies `dma_delay`, not `dma_burst`, into `i_dma_burst`: the code is plain about it, whatever was
   intended.) What the arbiter does with them beyond the header's wording is **unknown**; they must store and read back.
 - The GIO specification says PIC timing needs about fifteen bus clocks for a single-word CPU read, and that a long burst read from memory takes seven clocks of RAS and CAS before the first word (2.12.1, 2.12.2). [public]
   GIO interrupts are not PIC1's: they go to INT2 ([platforms/ip12](../../platforms/ip12/README.md#interrupts)).
@@ -152,9 +158,9 @@ kernel memory (`lg1mkudmada`, `lg1singlestride`, `lg1multistride`, `lg1stridemku
 | Word | Content | Grade |
 |---|---|---|
 | 0 | physical address in memory, `(page frame << 12) | offset within page`; one descriptor per physical page, so a segment never crosses a page | established (IRIX builder, header register order) |
-| 1 | length and control: bits 11:0 byte count (IRIX), bits 13:12 mode (00 host to graphics, 10 graphics to host, 01 accumulate), bit 14 line increment, bit 15 last entry, bit 30 a whole 4096-byte page (used instead of a count), bit 31 stride increment | modes and bits 14, 15, 30, 31 established (header); the count field inferred |
+| 1 | length and control: bits 11:0 byte count (IRIX), bits 13:12 mode (00 host to graphics, 10 graphics to host, 01 accumulate), bit 14 line increment, bit 15 last entry, bit 30 a whole 4096-byte page (used instead of a count), bit 31 stride increment | established: modes and bits 14, 15, 30, 31 from the header; the count in 11:0 and bit 30 in place of it from `lg1mkudmada` (read in full) |
 | 2 | graphics-side address (a GIO address in the graphics slot, for example a bitplane or FIFO aperture) | established |
-| 3 | stride in bytes (upper half-word) and number of lines minus one (lower half-word); zero for a plain transfer | inferred (`lg1multistride`; the header says "stride/line count") |
+| 3 | stride (upper half-word) and line count (lower half-word) | layout established (the header's descriptor structure); `lg1multistride` stores the difference of its pitch and per-line count arguments and the line count minus one (at least zero); plain builders store zero in both; what the chip does with them **inferred** |
 | 4 | physical address of the next descriptor, written into the previous descriptor as each is added | established |
 
 The IRIX builder keeps a descriptor from straddling a page boundary (`dmaerror`). The diagnostic's tests use a stride of `0x20` with count field 7 and a negative-stride case (`0x80`, 1). Which fields the chip reads
@@ -167,7 +173,7 @@ The header defines a local interrupt for "graphics DMA done" (INT2 local 0 bit 4
 
 - `cpuctrl`: write `0x0c00`, read `0x0c00`; set and clear bit 10; bit 15 low then high; the dummy-read pattern needs no side effect.
 - `mode`: a word read returns without a bus error; a write leaves the value unchanged (header: read-only).
-- `sysid`: a word read returns the same value twice, with `rev` (8:6) non-zero for a model that wants the PROM to set refresh; bit 3 clear at rest and set after `gdma_start`.
+- `sysid`: a word read returns the same value twice, with `rev` (8:6) non-zero for a model that wants the PROM to set refresh; bit 0 clear if the model has an R3010 (set makes IRIX record no FPU); bit 3 clear at rest and set after `gdma_start`.
 - `memcfg0`/`memcfg1`: store `0x0f000f10` and `0x0f200f30` and read them back unchanged; then smaller sizes with bases by the placement rule; a half of `0x3f` reads as no memory. What an access to an unmapped
   physical address returns is **unknown**, but the PROM's probe relies on a read-back mismatch and no bus error, so a bank window with no memory must return something other than the written pattern.
 - `parity_error`, addresses and `parity_clear`: after a write with `cpuctrl.wpr` and a read with `mpr`, the fields set; a write of zero to `parity_clear` clears them.
@@ -179,10 +185,42 @@ The header defines a local interrupt for "graphics DMA done" (INT2 local 0 bit 4
 - **Reset values.** None established. The PROM writes the whole of `cpuctrl` before it reads anything, and does not read `memcfg0`/`memcfg1` until after it writes them.
 - **The address registers** (`parity_addr_cpu`, `parity_addr_dma`): the kernel treats them as a 4 MiB-granular address and the PROM prints them raw.
 - **Burst and delay**: what the arbiter does with the two bytes, and why interrupt entry swaps them.
-- **`sysid` bit 0**: the header comment and the kernel code disagree about its sense; no held hardware read settles it.
+- **`sysid` bit 0** (hardware): the kernel and diagnostic agree that set means no FPU, against the header's comment; whether the pin really is active low on a board is from the schematic's pin name only.
 - **The three-way transfer** registers and the descriptor's stride semantics beyond the IRIX builder's use.
 - **The first PROM probe** of `dabr` and the extent of the register window.
-- **The watchdog**: the header names the enable bit; what it resets and the period are unknown.
+- **The watchdog**: the header names the enable bit and NetBSD toggles it to restart the timer; what it resets on expiry and the period are unknown.
 - **Revision differences**: the header's "pre PIC1.5 (rev <= B)" for the refresh bit and the PROM's rev 1 and rev 2 cases do not map cleanly onto the revision field; which field value is which letter is unknown.
 
 Questions are in [questions/ip12-pic1.md](../../questions/ip12-pic1.md).
+
+## Review (2026-11-23)
+
+Independent review of the PIC1 page and register map (commits `623b5ec8`, `f8d6ae80`, `59e969d3`). The reviewer re-extracted `IP12.h`, `IP12addrs.h`, `kernel.o`, the four driver archives and objects read here and both diagnostics from `eoe1.sw`/`eoe1.idb`
+with a separate reader, and disassembled `kernel.o`, the LG1 and GR2 DMA objects, `hw_field.ide` and the three PROMs with a different decoder. Verdicts: CONFIRMED (read and agrees), WRONG (corrected above), GRADE (label changed), UNVERIFIED (not re-read).
+
+- **Extraction and hashes: CONFIRMED.** Every sha256 in [references/ip12-binaries.md](../../references/ip12-binaries.md) and [prom-images.md](../../references/prom-images.md) reproduces, including the swapped Rev D hash. Two slips fixed: the abbreviated `gr1.a` hash
+  ended `94d2` (it is `66d9`), and the archive is not in `.idb` order.
+- **Header status: GRADE.** The page did not say what the headers may be cited for. They are base-system files that carry a proprietary notice; the page now says to cite names, values and layout and not comments.
+- **`cpuctrl`: CONFIRMED.** All sixteen bits match `CONFIG_*` and NetBSD's `PIC_CPUCTRL_*`. PROM `0xbfc00200` to `0xbfc002d4` reads as described: Status to BEV, `0xf` to `dabr` and a byte read back (zero passes), `0x200` loop on failure, `parity_clear`, `0xc00`,
+  `|= 0xe`, `0x100` when INT2 local 1 bit 1 is clear, `1` when `rev` is non-zero, about 50 loop rounds. Kernel `mlreset` sets bit 10. UNVERIFIED: the LG1 and diagnostic uses of bits 4, 5, 6 and 13. The effect of clearing bit 1 is unknown (no code does).
+- **`mode`: CONFIRMED** names and masks against `MODE_*`, PROM `0xbfc15a20` and diagnostic `0x800a5278` (low byte kept). "Strap" is inferred from the header's name `RSTCONFIG`.
+- **`sysid`.** Bit 3 (done), bits 8:6 (revision) and bit 2: CONFIRMED (PROM `0xbfc002ac`, `0xbfc06ea4`; GR2 trigger; NetBSD). Bit 5 as VME read-modify-write: CONFIRMED as the header's value; NetBSD says bit 4 and no held code reads the bit, so it rests on the header alone. Bit 0:
+  the page was **WRONG to leave the sense inferred**: `fp_find` (`0x39c0`) and the diagnostic (`0x800abd20`, `0x800b3ee4`) both treat set as no FPU, so the header comment is the odd one out. Upgraded.
+- **`memcfg0/1`: CONFIRMED.** Kernel helpers `0x240c` (even bank is the high half), `0x2444` (base `<< 22`), `0x2468` (`0x3f` is none, a bank other than 0 with bank 0's base is empty, size `(field+1) << 22` from bits 11:8), `addr_to_bank`, `szmem`; PROM `0xbfc00c28`, `0xbfc00bd8`; NetBSD
+  `arcemu.c` and `picreg.h` agree. The probe at `0xbfc00a10` was read in full: pattern `0x3366cc99` at the base, then `0xcc993366` at +4, +8, +16 and +32 MiB with a wrap check, so a 32 MiB and a 64 MiB bank both return 8 units: the indistinguishability claim is **CONFIRMED**.
+  Placement (`0xbfc00b30`, sizes 64 down to 4 MiB, each pass assigns bases in bank order, absent banks stay `0x3f`) is CONFIRMED. The Rev D probe loop is the same code; the 070-8086-002 image was matched only by constants. The earlier "equal access counts" sentence was **WRONG** (counts differ) and is corrected.
+- **Parity: CONFIRMED.** `dobuserre` (`0x35c4`) reads `0x204`, `0x200`, `0x208` and stores a byte zero to `0x210`; `log_perr` maps bits 4 to 7 to the SIMM digits 1 to 4 (strings `"1 "`..`"4 "`); `wd93dma_flush` returns at once when `sysid.rev` is zero. Both kernel paths
+  shift the address registers left by 22 (`log_perr`, `wd93dma_flush`). NetBSD's `pic_bus_reset` writes `0x10200`, the header's read-only error register, not `0x10210`: the header, the IRIX kernel, the PROM and the diagnostic all use `0x210`, so NetBSD's write is probably a slip (unverified on hardware).
+- **GIO slots: CONFIRMED** against the header, `setgioconfig` (`0x2be8`, raw store), the diagnostic (mask 3) and NetBSD `pic_gio32_arb_config` (bit 1 long burst, bit 0 slave). UNVERIFIED: the specification's figure 2-15; the specification was not located in the Library by this review.
+- **`gio_burst`/`gio_delay`: GRADE.** Eight bits read back (diagnostic mask `0xff`) is CONFIRMED. The 150 ns unit is a header comment whose own default (1) gives 38.1 microseconds, not the 38.4 it quotes, so the unit is approximate and now graded inferred. `mlreset` copying `dma_delay` into
+  `i_dma_burst` is CONFIRMED; the interrupt-entry delay `0xaf` applies to `is_vip12` (not hp1, revision 7 or more), not to every Personal IRIS board as one sentence said (fixed).
+- **`vme_rmw`: CONFIRMED** as a byte read (`lb` at `0xbfa90000`) taken with interrupts off before each locked update (`orw_rmw 0x98c0` and the others). The header's legend calls it a write strobe; the code reads it.
+- **Graphics DMA: CONFIRMED.** PROM `0xbfc06e64`: mask `0x1fffffff`, `dabr`, zero to `gdma_start`, up to 100 polls of `sysid` bit 3 with a delay call; the GR2 trigger polls the same bit with a 1 microsecond delay. `lg1mkudmada` builds twenty-byte descriptors: word 0 `(pfn << 12) | offset`, word 1 count or bit 30 plus
+  the caller's flags, last entry gets bit 15, word 2 the graphics address, word 3 two zero half-words, word 4 the next descriptor's physical address. Word 3 and the count field are upgraded as the tables say. UNVERIFIED: the 500001 and 50000 poll limits.
+- **Interrupts: CONFIRMED.** The dispatch records start at `.data+0x70` (not `0x60`), one 16-byte record per Cause bit 8 to 15: `timein`, `netintr`, `fp_intr`, the local 0 dispatcher (reads INT2 `+0x1c3`, `+0x1c7`), the local 1 dispatcher (`+0x1cb`, `+0x1cf`), `clock`, `ackkgclock`, `buserror_intr`.
+  The counter assignment follows the 8254 acknowledge bits (`ackrtclock_8254` bit 0, `ackkgclock_8254` bit 1 at `+0x1e3`). The kernel's `badaddr` and `badaddr_val` finish by testing Cause bit 15: INT5 is how a probe of an absent address fails, which the page now says.
+- **No data buffer controller: CONFIRMED.** Schematic sheet 6 is titled "Cache Parity Debugger", carries the note "These parts are not stuffed", and holds two DBG2 parts on the CPU data and tag buses; the table of contents calls it "DBC".
+- **HPC1 `+0x194` as the cycle counter: CONFIRMED** (`getcyclecounter 0x6178` loads that word; `query_cyclecntr 0x6104` returns 30030 or 40000; the header names it `HPC1COUNTER`, 24 bits, read-only). UNVERIFIED: that no IP20 code reads it.
+- **Watchdog: GRADE.** "No software sets it" holds for shipped code, but NetBSD enables it at attach and restarts it by clearing and setting the bit; added.
+- **Edits to the mc, int2 and ip20 pages were not pointers only.** They upgrade the IP12 interrupt numbering from inferred to established, replace the "PROM touches no `memcfg` offset" paragraph (that statement was wrong: the 070-8088 PROM writes `0x1fa10000` and `0x1fa10004` at `0xbfc00730`), and correct the
+  "data buffer controller" reading. Each changed claim was re-checked here and stands; only the `.data` offset in the int2 page was wrong and is fixed.

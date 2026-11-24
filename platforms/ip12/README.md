@@ -51,7 +51,7 @@ All physical, 32 bits. kseg0 is `0x80000000` plus the address and kseg1 `0xa0000
 | `0x1f400000`-`0x1f5fffff` | GIO option slot 0 (2 MiB) | established [public]: GIO specification 2.11.1, a section about the Indigo's PIC |
 | `0x1f600000`-`0x1f7fffff` | GIO option slot 1 (2 MiB); `0x1f800000`-`0x1f9fffff` "reserved for future definition" | established [public], same section |
 | `0x1f900000`, `0x1f980000`, `0x1fb00000` | further HPC1 units, on GIO option boards: the header names an id address for each of four HPC1s (`0x1fb80000`, `0x1fb00000`, `0x1f980000`, `0x1f900000`) and the kernel's SCSI initialiser walks the first three, probing each with a guarded read at `+0x1c0` (`wd93_init 0x3fa8`) | established [binary] that these are probed; presence on a board unknown |
-| `0x1fa00000`-`0x1faaffff` | **PIC1 registers**: `0x00`, `0x04`, `0x08`; memory banks `0x10000`; parity `0x10200`; GIO slot and timing `0x20000`; graphics DMA `0x80008`, `0xa0000`, `0xa0100`; locked bus read `0x90000` | see [PIC1](../../devices/pic1/README.md#register-map) |
+| `0x1fa00000`-`0x1faaffff` | **PIC1 registers**: `0x00`, `0x04`, `0x08`; memory banks `0x10000`; parity `0x10200`; GIO slot and timing `0x20000`; three-way transfer `0x70000`, `0x80000`-`0x8000c`; locked bus read `0x90000`; graphics DMA `0xa0000`-`0xa0014`, `0xa0100` | see [PIC1](../../devices/pic1/README.md#register-map) |
 | `0x1fb80000`-`0x1fbcffff` | **HPC1** and its peripheral bus, at the same offsets as on the R4000 board (SCSI DMA `+0x88`, WD33C93 `+0x122`/`+0x126`, endian byte `+0xc0`, DSP `+0x180`, serial EEPROM and LED byte `+0x1bf`, INT2 `+0x1c3`-`+0x1e3`, 8254 `+0x1f3`-`+0x1ff`, serial `+0xd03`-`+0xd2b`, clock `+0xe00`); the kernel also reads a free-running counter at `+0x194` as its cycle counter | established [binary]: the PROM (Rev C), the kernel and the diagnostic reach these offsets; offsets from [IP20 address map](../ip20/address-map.md) |
 | `0x1fbd0000` (`0x1fbd0004` on a VIP12) | board id word (above); the header calls the region "modem SRAM memory space" | established [binary] |
 | `0x1fbe0000` | DSP memory, 24 bits by 32K words (header) | established [binary] (PROM `0xbfbe0004`-`0xbfbe8000`) |
@@ -61,7 +61,7 @@ The MC's EISA and reserved windows have no counterpart here; what an access to a
 
 ## Interrupts
 
-Six external CPU inputs, all from INT2 (the R3000 has no on-chip timer). The IRIX 5.3 kernel's dispatch table (`kernel.o .data+0x60`, records indexed by the highest pending Cause bit) [binary, established]:
+Six external CPU inputs, all from INT2 (the R3000 has no on-chip timer). The IRIX 5.3 kernel's dispatch table (`kernel.o .data+0x70`, records indexed by the highest pending Cause bit) [binary, established]:
 
 | Cause bit | R3000 line | Source | Kernel handler |
 |---|---|---|---|
@@ -69,8 +69,8 @@ Six external CPU inputs, all from INT2 (the R3000 has no on-chip timer). The IRI
 | 10 | INT0 | the R3010 FPU | `fp_intr` |
 | 11 | INT1 | INT2 local 0 | the local 0 dispatcher (`0x2d30`) |
 | 12 | INT2 | INT2 local 1 | the local 1 dispatcher (`0x2e50`) |
-| 13 | INT3 | 8254 counter 0 | `clock` |
-| 14 | INT4 | 8254 counter 1 | `ackkgclock` |
+| 13 | INT3 | 8254 counter 0 (the kernel's `ackrtclock_8254`, `0xf3e0`, clears INT2 timer bit 0 at `+0x1e3`) | `clock` |
+| 14 | INT4 | 8254 counter 1 (`ackkgclock_8254`, `0xf408`, clears timer bit 1) | `ackkgclock` |
 | 15 | INT5 | PIC1 (parity and bus errors that are not synchronous) | `buserror_intr` |
 
 Wiring [public: schematic sheets 3, 8, 21]: the FPU's `FPINT` goes to INT2 (pin `FPINT`), and INT2 returns six `INTR0`..`INTR5` outputs; PIC1's `CPU.PIC.INT` goes to INT2's `CPUIR5` input; GIO interrupt lines
@@ -100,7 +100,7 @@ Differences from [the IP20 routing table](../ip20/interrupts.md) [binary]:
 | [WD33C93](../../devices/wd33c93/README.md) | Same registers through the HPC1 (`+0x122` address, `+0x126` data). The IRIX 5.3 SCSI DMA flush also checks PIC1's DMA parity bit when `sysid.rev` is non-zero (`wd93dma_flush 0x42e0`). | established [binary] |
 | Ethernet (Seeq 8003 behind the HPC1) | Same offsets; the IRIX 5.3 object set has `if_ec2.o` as on IP20. The PROM prints `ec0: late hpc dma start`. No other difference found. | established [binary] that the driver is shared; deeper comparison not done |
 | Serial, keyboard and mouse ([serial](../ip20/serial.md), [keyboard-mouse](../ip20/keyboard-mouse.md)) | The same four register blocks at `+0xd00`. On an Indigo (id bit 15 set) the PROM writes `5` then `0x6a` to the byte at `+0xd0b` early on (`0xbfc00580`); on a Personal IRIS it does not. | established [binary] for the PROM's writes; the keyboard is the same device (**inferred**) |
-| [Real-time clock](../../devices/dp8573a/README.md) | The schematic names the part DP8572A (U61, 32.768 kHz crystal, battery); the page for IP20 names a DP8573A. Same window and lane; the IP12 kernel accesses it as words at `+4n`. | the part name: established [public]; access widths established [binary] |
+| [Real-time clock](../../devices/dp8573a/README.md) | The schematic names the part DP8572A (U61, 32.768 kHz crystal, battery); the page for IP20 names a DP8573A. Same window and lane; the IP12 kernel accesses it as 32-bit words at `+4n` and uses the low byte (`_clock_func`, `kernel.o 0x4e14`), the width the IP20 software uses too. | the part name: established [public]; access widths established [binary] |
 | NVRAM | A serial EEPROM driven by the HPC1 auxiliary register (`+0x1bf`) as on IP20; the PROM bit-bangs it (105 accesses to that byte in Rev C). | established [binary]; NetBSD's R3000 Indigo path uses the same register (public) |
 | [HAL1 audio](../../devices/hal1/README.md) | Same DSP56001 and 32K-word SRAM behind the HPC1's DSP interface (`+0x180`-`+0x1b4`, SRAM at `0x1fbe0000`). The schematic puts glue logic in an Actel A1020 (sheet 36), crystals at 22.5792 and 24.576 MHz. The IRIX 5.3 driver object is `hdsp.o`. | established [public] for the glue and crystals; behaviour deltas not read |
 | GIO bus ([gio](../ip20/gio.md)) | PIC1 arbitrates and times it; slot windows as above; the two slot-configuration registers exist (they are in PIC1, not an MC). The IP20 pages' statement that the GIO spec's Indigo section describes the PIC1 is now backed by the PIC1 page. | established [public] |
@@ -118,3 +118,14 @@ it to read it), 070-8086-002 (4.0.1 Rev C, Feb 14 1992, a 512 KiB file of which 
 
 See [questions/ip12-pic1.md](../../questions/ip12-pic1.md). Not read for this page: the IRIX 5.3 Ethernet, serial, keyboard and audio drivers against their IP20 counterparts; the PROM's boot menu, environment and console selection; the
 cache and CPU-clock details (the PROM prints the sizes; NetBSD lists 30, 33 or 36 MHz as the CPU frequency [public]).
+
+## Review (2026-11-23)
+
+Independent review of this page (commit `f8d6ae80`) and the edits `59e969d3` made to the reviewed MC, INT2 and IP20 pages. Method and the register-level verdicts are on the [PIC1 page](../../devices/pic1/README.md#review-2026-11-23). Page-specific verdicts:
+
+- **Board id word: CONFIRMED.** `is_hp1 0x5b14` reads `0x1fbd0000` and tests bit 15; `board_rev 0x5b3c` takes bits 14:12 without inversion; `is_hplc` is Indigo with revision 6 or more, `is_vip12` is not-Indigo with revision 7 or more.
+- **CPU interrupt numbering: CONFIRMED** from the dispatch table (records at `.data+0x70`, not `0x60`; fixed). The 8254 counter attribution is now backed by the INT2 acknowledge bits the two clock routines write.
+- **Address map: one WRONG row.** The PIC1 row listed `0x80008` as graphics DMA; it is the three-way mask register. Fixed. The other PIC1 offsets match the header. The HPC1 offsets, the HPC1 `+0xc0` store (`0xbfc0022c`, in the delay slot of the first probe branch) and the INT2 offsets match the code read.
+- **Differences by device.** Real-time clock: the IP12 kernel uses 32-bit word accesses at `+4n` (read in full); this is the same width IP20 software uses, not a difference (the dp8573a page now says so). Cycle counter: CONFIRMED. UNVERIFIED, not re-read: the SCSI flush check beyond `wd93dma_flush`,
+  the Ethernet and serial rows, the PROM's `+0xd0b` writes, the `GE` and `VR` names in the PROM tables, NVRAM access counts, and the schematic part table beyond sheets 6 and 8.
+- **PROM images: CONFIRMED** hashes and banners (Rev C Jul 9 1992, Rev D Mar 24 1992, 070-8086-002 Feb 14 1992). The Rev D banner date is earlier than Rev C's and the mirror's own version note names that file 070-0800-002; both are recorded in `references/prom-images.md`.

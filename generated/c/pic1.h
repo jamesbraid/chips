@@ -1,7 +1,7 @@
 /* generated from devices/pic1/registers.toml by defs-gen - do not edit, change
  * the source */
 /* defs-gen 4 */
-/* input sha256 5c44152e8dab5d828492050199b838ad5634720fd3bcb79f9381170bfaf9f292 */
+/* input sha256 48ca2de40dc74f82fae2cbd2f39eaaa12697856665a755c49c848b1a401d13a5 */
 /* PIC1 processor interface controller (R3000 Indigo and Personal IRIS 4D/3x) */
 #ifndef PIC1_GEN_H
 #define PIC1_GEN_H
@@ -101,12 +101,12 @@
 #define PIC1_MODE_DBSIZ_INPLACE (PIC1_MODE_DBSIZ_MASK << PIC1_MODE_DBSIZ_SHIFT)
 
 /*
- * Status and chip identity. Bit 0 is the R3010's FPPRES- pin level; bit 2 flags
- * a graphics DMA error; bit 3 is the graphics DMA done flag; bit 5 is set
- * during a VME read-modify-write; bits 8:6 are the chip revision that the PROM
- * and IRIX copy into their hardware inventory. Other bits are unknown. A qtest
- * can discriminate: a word read returns a stable revision field, and bit 3
- * rises after a write to gdma_start.
+ * Status and chip identity. Bit 0 is the R3010's FPPRES- pin level (set means
+ * no FPU); bit 2 flags a graphics DMA error; bit 3 is the graphics DMA done
+ * flag; bit 5 is set during a VME read-modify-write; bits 8:6 are the chip
+ * revision that the PROM and IRIX copy into their hardware inventory. Other
+ * bits are unknown. A qtest can discriminate: a word read returns a stable
+ * revision field, and bit 3 rises after a write to gdma_start.
  */
 /* sysid: r32, reset unknown */
 #define PIC1_SYSID_OFFSET                            0x8u /* established */
@@ -122,7 +122,7 @@
 #define PIC1_SYSID_GDMA_ERR_SHIFT                    2 /* established */
 #define PIC1_SYSID_GDMA_ERR_MASK                     0x1u
 #define PIC1_SYSID_GDMA_ERR_INPLACE (PIC1_SYSID_GDMA_ERR_MASK << PIC1_SYSID_GDMA_ERR_SHIFT)
-#define PIC1_SYSID_FP_PIN_SHIFT                      0 /* inferred */
+#define PIC1_SYSID_FP_PIN_SHIFT                      0 /* established */
 #define PIC1_SYSID_FP_PIN_MASK                       0x1u
 #define PIC1_SYSID_FP_PIN_INPLACE (PIC1_SYSID_FP_PIN_MASK << PIC1_SYSID_FP_PIN_SHIFT)
 
@@ -350,10 +350,11 @@
 
 /*
  * An access here makes the chip turn the next read and write into one locked
- * read-modify-write cycle (the header's wording). The kernel does a byte read
- * here, with interrupts off, before each locked update of a bus word; the value
- * read is unused. sysid bit 5 shows the cycle in progress. A qtest can only
- * check that a byte read returns without a bus error.
+ * read-modify-write cycle (the header's wording). The header's legend calls the
+ * address a write strobe, but the kernel does a byte read here (lb), with
+ * interrupts off, before each locked update of a bus word; the value read is
+ * unused. sysid bit 5 shows the cycle in progress. A qtest can only check that
+ * a byte read returns without a bus error.
  */
 /* vme_rmw: r8, reset unknown */
 #define PIC1_VME_RMW_OFFSET                          0x90000u /* established */
@@ -393,9 +394,14 @@
 
 /*
  * The current descriptor's stride and line count, the fourth word of a
- * descriptor: the IRIX builder stores the stride in bytes in the upper
- * half-word and the number of lines minus one in the lower half-word, and zero
- * in both for a plain transfer.
+ * descriptor: the shipped header's descriptor structure puts the stride in the
+ * upper half-word and the line count in the lower. The IRIX LG1 builder
+ * (lg1multistride at 0x360 in the LG1 DMA object, read in full) stores the
+ * difference between its sixth and fifth arguments (the line pitch less the
+ * per-line count that goes in word 1, if the arguments are as their use
+ * suggests) in the upper half-word and the total divided by the pitch, less one
+ * and at least zero, in the lower; the plain builders store zero in both. Those
+ * stores are established; the chip's reading of them is not.
  */
 /* gdma_stride: r32, reset unknown */
 #define PIC1_GDMA_STRIDE_OFFSET                      0xa0010u /* inferred */
@@ -424,7 +430,7 @@
 #define PIC1_BASE                                    0x1fa00000u
 #define PIC1_DESC_SIZE                               0x14u /* established */
 #define PIC1_GDMA_ACCUM                              0x1000u /* established */
-#define PIC1_GDMA_COUNT_MASK                         0xfffu /* inferred */
+#define PIC1_GDMA_COUNT_MASK                         0xfffu /* established */
 /* established */
 #define PIC1_GDMA_FULLPG                             0x40000000u
 #define PIC1_GDMA_GTOH                               0x2000u /* established */
@@ -437,7 +443,7 @@
 #define PIC1_GIO_CONFIG_LONG                         0x2u /* established */
 #define PIC1_GIO_CONFIG_SLAVE                        0x1u /* established */
 #define PIC1_GIO_DELAY_DEFAULT                       0xf2u /* established */
-#define PIC1_GIO_PERIOD_STEP_NS                      0x96u /* established */
+#define PIC1_GIO_PERIOD_STEP_NS                      0x96u /* inferred */
 /* established */
 #define PIC1_MEMCFG_INIT0                            0xf000f10u
 /* established */
