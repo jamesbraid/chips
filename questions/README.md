@@ -463,6 +463,8 @@ Checked the "Madison L3 cache-as-RAM: what PAL 520's commands do in silicon" ent
 
 - **Video input and output open points.** *[route: missing source for chip behaviour; software now for the pixel formats and sync-source numbering]* Which chip decodes the video windows; pixel format meanings and the pixel clock; status bit meanings; the sync word's source numbers; the jack-to-channel binding and the board-presence rule; the I2C master's bit meanings. See [questions/visws-video-open.md](visws-video-open.md).
 
+- **Ethernet interrupt control, NT 4.0 pointer and Server service open points.** *[route: missing source (Intel's 8255x manual) for the first; a host-controller trace for the second; the guest's System event log for the third]* Whether the 8255x's software-interrupt bit reads back as 0 and when it deasserts its level line; why a relative USB mouse does nothing under NT 4.0 although the driver's descriptor conditions are met; the cause of system error 1130 when the Server service starts. See [questions/visws-firmware-open.md](visws-firmware-open.md#ethernet-interrupt-control-nt-40-pointer-and-server-service).
+
 ## O2 PROM software (added with platforms/ip32/prom-software.md)
 
 - **O2 PROM software.** *[route: software now]* Unknown: what writes the XFER marker the reset-time path tests, seven private ARCS vector entries, three unwalked driver records, whether the second `IP32.c` builder copy runs, the menu flag bit, and how the raw 4.18 flash dump (`a60e19b6…`) differs from the shipped image. See [questions/ip32-prom-software.md](ip32-prom-software.md).
