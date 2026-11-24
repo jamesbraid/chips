@@ -1,6 +1,6 @@
 // @generated from devices/mc/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 dae392f2b3e15a33aee9340388e677b1c60d361b28987e437dd2dd4709e5ba5a
+// input sha256 d4acc1b5b9516ade89bb3e473f69ebdf9e6535982e99e36a87cf8b1b50de8e9a
 // SGI MC memory controller of the R4000 Indigo, Indy and Indigo2: CPU control, GIO arbitration, memory configuration, error reporting and the graphics DMA engine
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1236,17 +1236,17 @@ pub mod eisa_lock {
         }
     }
 }
-/// Mask applied to the GIO address of a graphics DMA to translate it, with the substitution register. The kernel and the Indigo PROM store zero in both,  (inferred)
+/// GIO address mask of the graphics DMA. Each bit set here takes that bit of the address the engine drives onto the GIO bus from the substitution registe (established)
 pub mod dma_gio_mask {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x154;
 }
-/// Substitution bits for the GIO address translation; see the mask register. (inferred)
+/// GIO address substitution bits: the values the mask register's set bits take in the GIO address of a graphics DMA. The diagnostic loads it with the phy (established)
 pub mod dma_gio_sub {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x15c;
 }
-/// Sticky cause bits of the graphics DMA engine, the same bits the run register shows below the running bit. Software writes zero to clear them and to dr (established)
+/// Sticky cause bits of the graphics DMA engine. The engine sets a bit when a transfer stops for that reason; the low six bits of dma_run show the same b (established)
 pub mod dma_cause {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x164;
@@ -1311,10 +1311,30 @@ pub mod dma_cause {
         }
     }
 }
-/// Graphics DMA control. The kernel initialises it to a constant that also carries fields no source names (the kernel's comment lists a TLB limit of 512, (established)
+/// Graphics DMA control. Field positions are the diagnostic's own definitions; the kernel writes 0x2000410c for 4 KiB pages and 4-byte page-table entries (established)
 pub mod dma_ctl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x16c;
+    pub mod tlim { // bits 29:20, established
+        pub const SHIFT: u32 = 20;
+        pub const MASK: u32 = 0x3ff;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod slim { // bits 16:12, established
+        pub const SHIFT: u32 = 12;
+        pub const MASK: u32 = 0x1f;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
     pub mod decslv { // bits 9:9, established
         pub const SHIFT: u32 = 9;
         pub const MASK: u32 = 0x1;
@@ -1345,15 +1365,45 @@ pub mod dma_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
+    pub mod cache_size { // bits 3:2, established
+        pub const SHIFT: u32 = 2;
+        pub const MASK: u32 = 0x3;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod page_size { // bits 1:1, established
+        pub const SHIFT: u32 = 1;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod pte_size { // bits 0:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
-/// DMA TLB entry high word, four entries. Holds the virtual address of one segment (the span one page of page-table entries maps), aligned to that span.  (established)
+/// DMA TLB entry high word, four entries (the pairs sit 0x10 apart, high word first). Holds the virtual address of one segment, the span that one page of (established)
 pub mod dma_tlb_hi {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x184;
     pub const COUNT: u32 = 4;
     pub const STRIDE: u64 = 16;
 }
-/// DMA TLB entry low word, four entries. Names the physical page of page-table entries for the segment in the matching high word. Bits 25 to 6 are the ph (established)
+/// DMA TLB entry low word, four entries. Names the page of page-table entries that covers the segment in the matching high word, in the same layout as a  (established)
 pub mod dma_tlb_lo {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x18c;
@@ -1385,17 +1435,17 @@ pub mod rpss_ctr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1004;
 }
-/// DMA memory address, virtual or physical according to the translate bit. It advances as the DMA runs, so after a stop or fault it names the next byte;  (established)
+/// DMA memory address in bytes, virtual or physical according to dma_ctl.xlate. Any byte alignment is accepted for the start. It advances as the DMA runs (established)
 pub mod dma_memadr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2004;
 }
-/// Writes the memory address register and also sets default values for the other DMA parameters. Which defaults is not stated by any source held, and no  (inferred)
+/// Writes dma_memadr and loads default values into the other parameters. Established: the write sets the memory address, and one comment in the diagnosti (inferred)
 pub mod dma_memadrd {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x200c;
 }
-/// DMA line width in bytes and line count. The kernel splits transfers over 65535 bytes into lines of 32768. (established)
+/// DMA line width in bytes and line count. The width is in bytes with no alignment requirement (the diagnostic fills two bytes that straddle a word bound (established)
 pub mod dma_size {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2014;
@@ -1420,13 +1470,13 @@ pub mod dma_size {
         }
     }
 }
-/// Signed byte distance from the end of one line to the start of the next, and the vertical zoom factor (how many times each line repeats, at most 1023). (established)
+/// Memory-side line stride and vertical zoom. The stride is the signed byte distance from the end of one line to the start of the next (positive for line (established)
 pub mod dma_stride {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x201c;
-    pub mod zoom { // bits 31:16, established
+    pub mod zoom { // bits 25:16, inferred
         pub const SHIFT: u32 = 16;
-        pub const MASK: u32 = 0xffff;
+        pub const MASK: u32 = 0x3ff;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
         }
@@ -1445,17 +1495,17 @@ pub mod dma_stride {
         }
     }
 }
-/// GIO slave address of the DMA, or the constant to write in fill mode. Writing it does not start the DMA. (established)
+/// GIO slave address of the DMA, or the constant to store in fill mode. Writing it does not start the DMA. The context-switch diagnostic reads it after s (established)
 pub mod dma_gio_adr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2024;
 }
-/// Writes the GIO address (or fill constant) and starts the DMA. The kernel writes it last, after the other parameters. (established)
+/// Writes the GIO address (or fill constant) and starts the DMA with the parameters now in the other registers. The kernel and diagnostics write it last. (established)
 pub mod dma_gio_adrs {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x202c;
 }
-/// DMA mode. The Indigo PROM's memory clear uses long burst, incrementing address, fill and graphics-to-host. (established)
+/// DMA mode. The Indigo PROM's memory clear writes 0x5a (long burst, increment, fill, graphics-to-host). The IRIX 6.5 GR2 kernel driver writes 0x54 for h (established)
 pub mod dma_mode {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2034;
@@ -1520,17 +1570,17 @@ pub mod dma_mode {
         }
     }
 }
-/// Working counters of the running DMA: the remaining zoom count and byte count. The Indigo PROM writes 1 in the upper half before starting a fill, comme (inferred)
+/// Working counters of the running transfer: the remaining zoom count and the remaining byte count of the current line. Established: the register reads a (inferred)
 pub mod dma_count {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x203c;
 }
-/// Start or resume the virtual DMA. The kernel writes 1 after fixing a page fault to resume and 0 to stop a timed-out transfer. (established)
+/// Start or resume the transfer. A write of 1 resumes a stopped transfer from the saved state (kernel after a page-fault fix; a diagnostic uses it to sta (established)
 pub mod dma_stdma {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2044;
 }
-/// DMA status: the cause bits plus a running bit. The PROM polls the running bit to wait for its memory clear. (established)
+/// DMA status: the cause bits plus a running bit. The PROM polls the running bit to wait for its memory clear; the kernel polls it with a timeout of abou (established)
 pub mod dma_run {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x204c;
@@ -1605,7 +1655,7 @@ pub mod dma_run {
         }
     }
 }
-/// Writes the memory address, sets the default DMA parameters and starts the DMA. No held code writes it. (inferred)
+/// Writes dma_memadr, loads the same defaults as dma_memadrd and starts the transfer: with dma_gio_adr already written, the one write runs a default tran (inferred)
 pub mod dma_memadrds {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2074;
