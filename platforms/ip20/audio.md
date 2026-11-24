@@ -118,8 +118,8 @@ constants (the review diffed the two listings of the function).
 A model needs: the HPC1 `+0x1b0` register storing the written value (bit 0 reset, bit 3 32K; **[source]** header names), 32K words of read/write SRAM at
 `HPC1+0x60000` keeping the low 24 bits (reads return 0 in the top byte; the PROM masks anyway), and a hook on the store that
 moves `+0x1b0` from reset (bit 0) to run (bit 0 clear): when it happens write word 1 = a revision byte with bit 7 clear (value
-unknown for this board: a 1994 Usenet post quotes `hinv` on a 4D/35 as "Iris Audio Processor: revision 3", so 3 is the best-supported
-choice; the PROM only prints it) and word 0 = 1, or 2 if word 2 is 0. The
+10 for the Indigo R4000: every published R4000 and R4400 Indigo `hinv` that lists audio says "Iris Audio Processor: revision 10"; the 3 from a 4D/35 post is an R3000 board; **observed**.
+The PROM stores it as the audio node's `Key` and IRIX prints it, and without the node IRIX also reports a VME adapter, see [vme.md](vme.md)) and word 0 = 1, or 2 if word 2 is 0. The
 PROM waits only 50 microseconds, so the hook must be synchronous with the store. Nothing else of HPC1's DSP block is read or written
 by the PROM. No interrupt is taken. That model **passes the PROM check**: the PROM then adds its audio node to the configuration tree. It
 produces no sound and the boot chime is silent, which is a hardware-visible difference only to someone listening.
