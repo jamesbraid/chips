@@ -65,5 +65,5 @@ Within one register the order is therefore bit 7 down to bit 0 (inferred from th
 ## IP12 (R3000) differences
 
 - The case interlock input replaces the GR1 mode input on local 1 bit 1 (shipped header comment only).
-- NetBSD numbers the CPU lines one higher than IP20 and routes timer 0 and 1 to its lines 3 and 4 (inferred, NetBSD `int.c`), and NetBSD uses the 8254 for the clock on IP12.
-- The IP12 PROM (070-8086-002, 070-8088-xxx) and kernel were not read for this page; every IP12 line here is inferred.
+- The CPU lines are numbered one higher than on IP20: local 0 on INT1, local 1 on INT2, timer 0 and 1 on INT3 and INT4, the FPU on INT0 and the PIC1 error line on INT5 (established from the IRIX 5.3 IP12 kernel's dispatch table; NetBSD `int.c` agrees).
+  The clock is the 8254 on IP12 (the R3000 has no count and compare). The full IP12 routing, with the other differences, is on [the IP12 platform page](../ip12/README.md#interrupts).

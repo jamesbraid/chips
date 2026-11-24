@@ -82,10 +82,9 @@ The shipped header names the Cause bits `CAUSE_IP3` to `CAUSE_IP8` (bit 10 to bi
 numbers the same bits IP2 to IP7. Cause bit 14 is bound to the bus-error handler by the dispatch table (established). No INT2 register shows a bus-error
 status, and the source of the signal is not in INT2 (inferred: the MC reports the error); it belongs on the MC page.
 
-IP12 (R3000 board): inferred. NetBSD numbers the IP12 lines one higher than the IP20 ones (local 0 on interrupt 1, local 1 on 2, timer 0
-on 3, timer 1 on 4) and installs nothing on line 0, which on the R3000 is the first external input. No other source says what drives that
-line. The R4000 FPU raises its exception internally, so IP20 has no FPU line. No IP12 kernel object is held, so the R3000 mapping rests on
-NetBSD (`int.c`, IP12 case) only.
+IP12 (R3000 board), **established** from the IRIX 5.3 IP12 kernel's dispatch table (`kernel.o .data+0x60`): software interrupts on Cause bits 8 and 9, INT0 (bit 10) the R3010 FPU (`fp_intr`), INT1 local 0, INT2 local 1,
+INT3 8254 counter 0 (`clock`), INT4 counter 1 (`ackkgclock`) and INT5 (bit 15) the PIC1's error line (`buserror_intr`). NetBSD's `int.c` agrees. The R4000 FPU raises its exception internally, so IP20 has no FPU line. The wiring behind
+these (the FPU's `FPINT` and PIC1's `CPU.PIC.INT` are INT2 inputs) is on [the IP12 platform page](../../platforms/ip12/README.md#interrupts).
 
 ## Vector registration in the IP20 kernel (established)
 
