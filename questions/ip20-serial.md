@@ -12,11 +12,15 @@ Status: **unknown** for everything below.
 - **The third controller at `+0xd20`.** The PROM resets it and writes write register 5 zero; IRIX never initialises or services it. Both PROMs
   size their port loop from a routine that always returns 1, which selects four ports, and nothing reads the chip, so it is inferred absent.
   Whether the R4000 board fits it is not shown. Route: a hardware read, or the R3000 board's use of it.
-- **Keyboard commands other than the lamp, bell and the reset handshake.** The state byte's bit 0 and bit 7 meaning, and what a real
-  keyboard answers to commands other than `0x10`. Tried: `keyboard.o`, `kern_kb.o`, the PROM's keyboard code was not followed past the
-  baud and format. Route: the PROM keyboard routines (`0xbfc188xx` onward) and the keyboard's own documentation.
-- **Mouse line format on the wire.** IRIX programs 4800 baud, 8N1 (the consumer was followed through `du_tcset` and `mips_du_config`), but
-  that is the host's setting, not a measurement of the mouse. Route: the PROM's mouse path or the mouse's documentation.
+- **Keyboard behaviour the published page does not give.** Settled by the published keyboard reference page and both PROMs, see
+  [the keyboard and mouse page](../platforms/ip20/keyboard-mouse.md): the control byte layout, the `0x10` request and the id byte. Still
+  open: what a keyboard sends at power-up, which keyboards answer `0xaa`, the effect of group-1 bit 1, how a hardware repeat looks on
+  the wire, whether a lone control byte is accepted by every keyboard, and the DIP values of the non-US layouts (IRIX and the PROM
+  disagree with OpenBSD from id 6). Route: a keyboard capture or the keyboard's own documentation.
+- **Mouse resolution and packet rate.** The wire format is settled (4800 baud, 8N1, five-byte packets; see
+  [the keyboard and mouse page](../platforms/ip20/keyboard-mouse.md#mouse)). The mouse's counts per unit and how often it sends, and the
+  IRIX pointer transform defaults (`idev.o`, not decoded), are not given by any source. Route: decode `idevDfltAccel` and
+  `idevDfltScale`, or the mouse's documentation.
 
 - **Why the mouse channel enables CTS and external/status interrupts, and what the keyboard channel's RTS drives.** Route: handler
   reading in `du_handle_intr`'s modem-status branch, or the schematic.
