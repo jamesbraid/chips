@@ -27,9 +27,10 @@ public diagnostic); **[source]** stated only by the public 6.5.7 source or its h
   the tune player and tune data, was not decoded. The program bytes are not reproduced here.
 - **Shipped kernel objects:** the IP20 `kdsp.a` archive holds three objects (`kdsp_di.o`, `kdsp_events.o`, `audutil.o`). They are
   the **device-independent** audio framework (resources, ports, connections, sample-rate conversion helpers, event queues); a
-  list of their symbols shows no `HPC1` register access and no DSP loader, and `strings` finds no hardware names in them. The
-  Indigo-specific driver is `hdsp.o`, a separate object that is **not held** for any release. So the host driver's register
-  sequence is **unknown**; what follows about it comes from headers and the diagnostics.
+  list of their symbols shows no `HPC1` register access and no DSP loader. The Indigo-specific driver **is held**, which an earlier
+  revision of this page denied: `hdsp.o` in the IRIX 5.3 `IP20boot` and `IP12boot` directories (read in full, see
+  [the driver section](#irix-hdsp-driver-and-dsploader)), and in IRIX 6.5 the same code inside `indigo_dd.o`, a kdsp-framework driver in
+  `IP20boot`. The 6.5 `IP20boot` directory has no `hdsp.o`; the 6.5 `master.d/hdsp` entry names no object there.
 - **Shipped developer headers** `hdsp.h`, `hdsp_kern.h`, `IP20.h` (names, structure, limits): software expectation, **inferred** where
   no code confirms.
 - **Shipped `ide.IP20` of Diagnostics 5.2** (sha256 `744fdebc...fedf14`): the host side of the DSP functional test and the SRAM test
@@ -37,10 +38,9 @@ public diagnostic); **[source]** stated only by the public 6.5.7 source or its h
   (419 words) and Y data (48 words) are in the image; its opening words and the SRAM-map test's address constants match the source.
 - **DSP56001 user's manual** (1990): the SSI, port B and OMR bits and the mode 2 reset vector (sections 3.3.5.1 and 8, reset
   processing state), **established** for the manual.
-- **Not available:** any HAL1 or HPC1 specification, a DSP disassembler (none held or installed here; I decoded the few
-  instruction words I needed by hand against the manual's encoding and the matching source), the microcode IRIX loads
-  (`hdsp.lod`, named in 1994 Usenet posts for IRIX 5.x, message `3cko8h$833@gazette.engr.sgi.com`; not held), any Indigo `hinv`
-  capture, any hardware read.
+- **Not available:** any HAL1 or HPC1 specification, a DSP56001 disassembler (the DSP56300-family one in the shared tooling decodes
+  the 56001 code in these images, see the driver section), any Indigo `hinv` capture, any hardware read. The microcode IRIX loads
+  (`hdsp.lod`) **is held** in the IRIX 5.3 and 6.5 `dmedia_eoe` audio packages (an earlier revision said it was not).
 
 ## HPC1 DSP registers: what the diagnostics add
 
@@ -126,23 +126,21 @@ produces no sound and the boot chime is silent, which is a hardware-visible diff
 
 ### Minimal model, IRIX attach
 
-**Unknown.** The IRIX 6.5 object that attaches the hardware (`hdsp.o`, and `kdsp.a` above it) is not held for IP20, so what the
-probe reads and writes is not read. What is established from the headers and the diagnostics is the contract the driver must be
-using: reset and release through `+0x1b0`; microcode load through the SRAM window or DMA; two ring buffers of host-memory commands
-carried by the handshake registers (`CMDBUFSIZE` 300 and `REPLYBUFSIZE` 20 locations in the header; the driver's states are
-reset, initialising and running); the interrupt through the DSP bit of the local interrupt status. A conservative guess for a
-model: attach needs the microcode running and answering at least the handshake. Without a DSP core there is no microcode to run,
-so **IRIX audio on a no-core model most likely fails attach or reports no audio**; whether that is a clean failure (hinv shows
-no audio, boot continues) is **unknown**. The cheapest way to find out is a model run of the 6.5 miniroot on a PROM-level model.
+Read from the held objects, see [the driver section](#irix-hdsp-driver-and-dsploader). With the PROM's audio node present, IRIX 5.3
+(`hdsp.o`) and 6.5 (`indigo_dd.o`) both release the DSP and then **sleep, with no timeout, until the DSP writes a handshake word of
+30 or more and interrupts**. A model with no DSP core hangs the boot there; it needs the small synthetic answer described in that
+section, or no audio node at all.
 
 ## The DSP software IRIX loads
 
 The 1994 Usenet post names three files for the IRIX 5.x driver: `hdsp.o` in `/usr/sysgen/boot`, and a loader (`dsploader`) and
-`hdsp.lod` under `/usr/etc/audio`. So the microcode lived in a file, was loaded by a userland tool, and reached the DSP by the driver
-(**inferred** for the mechanism from file names). A second 1994 post (message-id `2l7r6d$4g8@linus.mitre.org`) quotes the head of `hdsp.lod` as a load record for `P E000` starting
-`08F4BE 000004`, the same first word as the PROM's table; the rest of the quote is the start of a different program. None is held; the 6.5 packaging lists `hdsp` and `kdsp` master files and `mtune/kdsp`
-but no microcode file name in what was read. **Unknown:** the file name in 6.5, the load method and the commands the microcode
-accepts. The shipped header gives the command numbers and shared-memory offsets, below.
+`hdsp.lod` under `/usr/etc/audio`. All three are held: the IRIX 5.3 and 6.5 `dmedia_eoe` audio packages carry `usr/etc/audio/dsploader`
+and `usr/etc/audio/hdsp.lod` (identical `hdsp.lod` in both releases, 46621 bytes, 6418 words; `dsploader` differs by build), and the
+objects above carry the driver. The mechanism is **established** from them: the loader writes the microcode into the SRAM window through a
+mapping of physical memory and then asks the driver to run it. A Usenet quote of the head of `hdsp.lod` (message-id
+`2l7r6d$4g8@linus.mitre.org`) matches the held file's first load record, `P E000` starting `08F4BE 000004`, the same first word as the PROM's table.
+The held file is a DSP56000-family load file (`_START INITIALIZE ... DSP56000 3.1`, then `_DATA` records by memory space and address). The
+commands the microcode accepts are carried by the ring buffers below and were not decoded.
 
 ### Host-to-DSP protocol, as the headers state it (inferred)
 
@@ -158,13 +156,136 @@ accepts. The shipped header gives the command numbers and shared-memory offsets,
   **unknown** (queried at run time from the driver; held framework strings name only Alesis, video and SMPTE clocks that belong to
   other hardware). The only rates the Indigo programs show are the internal 48 kHz clock and the AES-derived clock.
 
+## IRIX hdsp driver and dsploader
+
+Read on 2026-11-24 from the IRIX 5.3 install disc (the Indigo-capable general disc, sha256 `a194caea63d280109c37d50be929c34a0f80a23c3e951c3cfa2af1315a0d8cad`; its `dist/eoe1.sw` and `dist/dmedia_eoe.sw` archives
+with their `.idb` manifests, extracted with the repository's tooling as described in [ip12-binaries](../../references/ip12-binaries.md)) and from the IRIX 6.5 base
+media. Labels as above; the basis tags are **[5.3 hdsp.o]**, **[5.3 dsploader]**, **[6.5 indigo_dd.o]** and **[lod]** (the microcode, decoded with the
+DSP56300-family disassembler in the shared tooling: its decode of the 56001 words checks out against the PROM program already read by hand, but it is not a
+56001 tool, so [lod] facts are **inferred** unless a hand check is noted). Disassembly used a MIPS decoder, not Ghidra, with the ECOFF and ELF
+relocations applied by hand-written readers, so each reading is a single-tool read; offsets for `hdsp.o` are `.text` offsets, for `dsploader` virtual addresses.
+
+| Object (install path) | Release | Size | sha256 |
+|---|---|---|---|
+| `usr/cpu/sysgen/IP20boot/hdsp.o` (`eoe1.sw.unix`, `CPUBOARD=IP20`) | 5.3 | 17992 | `37ccd66aafb43ca974b5ebf1875ff81c9c22d0346dad328286c2af4bfc6384da` |
+| `usr/cpu/sysgen/IP12boot/hdsp.o` | 5.3 | 18356 | `5c8067e46ef916e8a53d5d6e065b65280c8556060d9ea48739a36d825965fdd4` |
+| `usr/cpu/sysgen/IP20boot/kernel.o` | 5.3 | 1180072 | `499ce905329b5a9888db2db6d23c3f1679144f9ecb35c63ef7d03820b883c2d2` |
+| `usr/etc/audio/dsploader` (`dmedia_eoe.sw.audio`, `IP12` and `IP20`) | 5.3 | 31352 | `7a42e97046f689616a836821bc5d2838be5e56b65f1a4fd9d0c3b7bcf70caf4a` |
+| `usr/etc/audio/hdsp.lod` | 5.3 and 6.5 | 46621 | `9bf17b8e33492c02b3eeb3d81e7e060ac1ce501468ac5b3930ab542607985223` |
+| `etc/init.d/audio`, link `etc/rc2.d/S83audio` (`dmedia_eoe`) | 5.3 and 6.5 | 575 | `106618084e66248b168e009e22b584962ca168d57c6b9aeef30a289834461f65` |
+| `usr/include/sys/hdsp.h`, `hdsp_kern.h` | 5.3 | 11279, 7292 | `e731518e6c8e6b81c542dc59ca7de9345422fd7f9ca672d5d826e6101d8eb245`, `4d4a69bd5272a31d5bf90518239d1c831a883be9ff9bceb982b844951285f4c5` |
+| `usr/cpu/sysgen/IP20boot/indigo_dd.o` (`dmedia_eoe.sw.audio`, 6.5 `irix6.5_foundation1` disc) | 6.5 | 38340 | `050f6076c862644b935b570365b9d0c08d4539250d1df996a76aa586ebfa082c` |
+| `usr/etc/audio/dsploader` | 6.5 | 31892 | `c96365986550ce75fd54ea9cfe9b67142adadf03a656ded06b4733c60bd2cd62` |
+| `usr/cpu/sysgen/IP20boot/kdsp.a` | 6.5 | 183220 | `f13d2065d3d6382ba37fb87a3e8da5754fb00ceadcf2f34bb8f0c504340dddb2` |
+
+The `eoe1.sw` and `dmedia_eoe.sw` archive hashes are `070ab3b3447879f5c7e44fbe27430d9d2bc6db7d2983b096e2010e1ea7b45780` and
+`5628b7e48c6022cf6475269b139c8ed80b8f8bfca408f579f708e887940588ac`; the 5.3 `.idb` files `b2db306f...` (`eoe1`) and `e69e2e14f853d6681a2d2b0bd688fe539ae2c8159ec8a6d9951cc4b1a5dc9f0d` (`dmedia_eoe`).
+The 6.5 `IP20boot` directory has `indigo_dd.o` and `kdsp.a` but **no `hdsp.o`**: the 5.3 and 6.5 drivers are different objects with the same protocol.
+
+### What runs at boot
+
+**[5.3 dsploader]** `etc/rc2.d/S83audio` (machine tag `IP12` and `IP20`, no `chkconfig` gate) runs `/usr/etc/audio/dsploader -a /usr/etc/audio/hdsp.lod` **in the
+foreground**, and `/etc/rc2` is a `wait` entry of `/etc/inittab` that precedes the respawning `getty` entries, so a `dsploader` that does not return stops the boot before login. The first
+boot from the miniroot never runs it, which fits a hang on the second boot only.
+
+`dsploader` (`main` `0x4013f0`; options `-p` print only, `-a` run after load, `-d level`):
+
+1. `open("/dev/hdsp/hdsp0control", O_RDWR)` (`0x4015b4`); failure prints "`<argv0>: Can't open /dev/hdsp/hdsp0control`" and exits 2.
+2. `open("/dev/mmem", O_RDWR)`, then `mmap(0, 0x20000, PROT_READ|PROT_WRITE, MAP_SHARED, fd, 0xbfbe0000)` (`0x4016ac`): the 128 KB SRAM window (the driver's own SRAM pointer is the same KSEG1 address `0xbfbe0000`).
+3. Parses the `.lod` file, then `ioctl(hdspfd, 0)` (`0x401930`): reset.
+4. `LoadTheDSP` (`0x4019bc`, `writetodsp` `0x401d0c`): plain 32-bit stores of the 24-bit words into the window, no read-back, no verify. 6418 words for this file.
+5. Only with `-a`: `ioctl(hdspfd, 1)` (`0x401978`): run. It **returns only after the driver returns**. Nothing else follows; exit status is 0 on success.
+
+Placement rule, **established [5.3 dsploader]** (`getsgiaddress` `0x405b44`): for the memory space letter `X` or `P` the DSP address `a` lands at host word `((a ^ 0x4000) - 0x8000)`, for `Y` at `(a - 0x8000)`;
+for `L` (a pair) the X half goes to the `X` rule and the Y half to the `Y` rule at the same address (`LoadTheDSP` `0x401ba0`). A second letter `I` or `B` makes the function return -1 (what the caller does with it was not traced).
+That is the same rule the page inferred above, now read in the loader: it upgrades the P/X/Y relation to **established for every address a loader record can name** (`0x8000` to `0xffff`). The PROM's 80 pairs are
+`L:` data: the PROM program reads them with `move l:(r1)+,a10` from `l:$e18c` (**[lod]/PROM table decode, inferred**), X half at host word `0x218c` and Y half at `0x618c`, which is what the PROM copies.
+
+### What `hdsp.o` does (5.3)
+
+Register table at `hdsp` (`.data`), **established [5.3 hdsp.o]**: HPC1 `+0x180`, `+0x184`, `+0x188`, `+0x18c`, `+0x190`, `+0x198`, `+0x19c`, `+0x1a0`, `+0x1a4`, `+0x1b0`, `+0x1b4` as KSEG1 pointers, then the SRAM base `0xbfbe0000`.
+**Every HPC1 DSP register the driver touches:**
+
+| Register | Access | Where | Label |
+|---|---|---|---|
+| `+0x1b0` misc control | store 9 at `hdspinit`+`0x2c`, ioctl 0 `+0x660`, ioctl 1 `+0x69c`; store **8** at ioctl 1 `+0x89c` (the run store, in the delay slot of the `splhi` call) | reset with 32K, then run with 32K | established |
+| `+0x1a0` CPU interrupt status | store 0 at `hdspinit`+`0x3c`; in `hdspintr` read `+0x1828`, store `0xfffffffd` `+0x1838` (bit 1), read-modify-write clear of bit 2 (`+0x18e8`) and bit 0 (`+0x190c`) | bit 1: DSP wrote the handshake word | established for the accesses; **inferred** that the bits are write-zero-to-clear (the all-ones-except-bit-1 store would otherwise set the other two bits) |
+| `+0x1a4` CPU interrupt mask | store 0 at `hdspinit`+`0x4c`; **never written again** | a model must deliver the interrupt with this value, so a 0 enables (or the register is not a gate): **inferred** by necessity; polarity unknown |
+| `+0x198` handshake transmit | read once per interrupt (`hdspintr`+`0x183c`) | DSP to host word | established |
+| SRAM words | see below | | established |
+| `+0x180`..`+0x194`, `+0x19c`, `+0x1b4` | **never accessed** (complete scan of `hdspinit`, `hdspioctl`, `hdspintr`; the DMA registers are programmed only by the DSP side) | | established (absence) |
+
+`hdspinit` (`+0x0`): reads the kernel variable `dsp_rev_level` (set from the PROM's audio node `Key` by `get_dsp_hinv_info`, `-1` when there is no node; see [vme](vme.md)). With a node it adds the
+"Iris Audio Processor" inventory entry and skips any probe; without one it runs a short SRAM pattern test (`0x555555`, `0xaaaaaa` at words 0 and 1; as disassembled it reads word 0 twice, so it
+always ends with the driver marked absent). It then clears the ring table, and calls `setlclvector(12, hdspintr, 0)`: local interrupt source 12, the DSP line of [interrupts](interrupts.md).
+
+`hdspopen` (`+0x1b0`): returns `ENODEV` (19) when the driver is marked absent **or `dsp_rev_level` is -1**; `EBUSY` (16) for a second client of the same minor.
+
+`hdspioctl` (`+0x5a8`) serialises callers with a busy flag (a `sleep` at priority 0x18) and dispatches on a 18-entry table (commands above 17 return `EINVAL`); commands 0 and 1 require the control minor:
+
+- **Command 0** (`+0x62c`): reset, store 9 to `+0x1b0`.
+- **Command 1** (`+0x664`): store 9, `us_delay(50)`; create two kernel ring buffers (`hrb_kerncreate`, 301 words for commands and 21 for replies, in host memory); fill the shared SRAM
+  words: word 0 and 1 the low and high 16 bits of the command ring's physical address, word 2 its size (301), words 3 to 5 the same triple for the reply ring (physical address, size 21), word `0x18` 0, words `0x30` and `0x31` `0x7fffff` (the monitor attenuation words the header names); set bit 0 of a wait flag in kernel memory; **store 8 to `+0x1b0`**;
+  then **`sleep(&hdsp, 0x18)` in a loop while the flag bit is set** (`+0x8b4`), with the interrupt level raised around the test so the wake cannot be lost.
+- Commands 2 to 7 and 14 to 17 (client slots, parameter get and set, direct SRAM word get and set) are used only by audio applications; none runs at boot. Setting parameters (command 4) writes a command into the ring and **immediately reads a reply from the reply ring, sleeping until the DSP answers**: without a DSP, any client that sets a parameter hangs the same way.
+
+`hdspintr` (`+0x180c`): if status bit 1 is set, clear it (store `0xfffffffd`), read `+0x198`. A value **below 30** is a ring-buffer id: the matching client's service routine runs (`hrb_kernel_isr` wakes a sleeper on that ring, `hrb_user_isr` calls `pollwakeup`). A value **of 30 or more** is the "DSP is up" word:
+if the wait flag is set, clear it and `wakeup(&hdsp)`. Bits 2 and 0 are cleared by read-modify-write and ignored.
+
+**Does the wait time out?** **No, established [5.3 hdsp.o].** No `timeout`, `itimeout` or timed sleep appears among the object's undefined symbols, and the sleep priority 0x18 (24) is at or below `PZERO` (25 in the shipped `param.h`) with no `PCATCH`,
+so a signal does not interrupt it either. `dsploader` therefore cannot be interrupted by a signal, and `rc2` waits forever. Without the interrupt the call never returns. It reads no DSP register and polls no SRAM word, which is exactly what the model run showed (6418 words, `9` then `8`, then idle).
+
+### What the shipped microcode answers
+
+**[lod], inferred** (decoded; not run): the first two instructions at `p:$e000` set the bus control register, and the next words load `0xffff` and **store it to `y:$ffe6`, the DSP's side of `+0x198`** (`p:$e002` to `$e004`), before anything else is configured. That is
+the 30-or-more word `hdspintr` waits for. A second site (`p:$e574`) stores a ring id (a small number) to `y:$ffe6` and sets a flag: that is the per-ring interrupt. The microcode reads the six SRAM words the driver filled
+(`y:$8000` to `$8005`, host words 0 to 5) into internal variables, and never reads the host handshake receive word's data; its interrupt dispatch tests the receive-full flag (bit 6 of `y:$ffe8`), but the driver never writes `+0x19c`.
+
+### What a model without a DSP core can do
+
+**Minimal response, an approximation** (stated as such, not hardware behaviour): on a store to `+0x1b0` that releases the DSP (bit 0 changes from 1 to 0), set `+0x198` to `0xffff`, set bit 1 of `+0x1a0`, and let the local DSP line (interrupt source 12, the INT2 local-1 `LIO_DSP` bit) follow
+status bit 1 (with a store of 0 to `+0x1a4`, as the driver leaves it). Clear bit 1 when software stores 0 to it, treating the three status bits as write-zero-to-clear. That is one observable act of the shipped microcode (its first), so what it fakes is exactly the "alive" word and nothing later; the command ring is never answered, so audio applications
+(anything that sets a parameter) block on the first parameter set, and nothing reads the reply ring. The hook must not also feed the PROM check: the PROM writes `0xffffffff` to SRAM word 0 before its run store and expects 1 or 2 back, while IRIX writes a ring address there, so a model can tell the two apart; the PROM level hook above still applies to the PROM's run.
+Limitation, evidence, the discriminating check and review follow the repository rule for approximations: limitation above; evidence: the driver paths and the first microcode instructions read here; the check: a boot of the installed 5.3 disk past `S83audio` to the login prompt, and a `dsploader` run that returns exit 0.
+A qtest can discriminate: (1) after a store of 9 then 8 to `+0x1b0`, `+0x198` reads `0xffff` and `+0x1a0` bit 1 is set; (2) the line follows status bit 1; (3) a store of `0xfffffffd` clears bit 1 and leaves bits 0 and 2 unchanged; (4) SRAM word reads return what was written, 24 bits, for every word of `0xbfbe0000` to `0xbfbfffff`.
+**Not a model of the DSP**: it is a stand-in until a core runs `hdsp.lod`, which needs the HPC1 DMA engine, the DSP-side interrupt registers and the HAL1 behind port B.
+
+### Does a normal boot need the attach?
+
+**No, established [5.3 hdsp.o, 5.3 dsploader, 5.3 kernel.o]** for 5.3. If the PROM presents no audio node, `dsp_rev_level` is -1, `hdspopen` fails with `ENODEV`, `dsploader` prints its "Can't open /dev/hdsp/hdsp0control" line on the console and exits 2, `rc2` continues, and `hinv` lists no audio. The same absence makes IRIX report a VME adapter
+([vme](vme.md): `mlreset` sets a flag at `kernel.o` `+0x51ec` when `dsp_rev_level` is -1). With the node present the boot **hangs at `S83audio`** unless the DSP answers as above. So two consistent models exist: no node (boots, no audio, VME adapter shown) or node plus the synthetic "alive" answer (boots, audio shown, silent).
+
+### IRIX 6.5
+
+**[6.5 indigo_dd.o]** The 6.5 Indigo driver is `indigo_dd.o` under the kdsp framework, with the same protocol: `dsp_activate` stores 9, waits 50 microseconds, builds the same two rings and SRAM words (including `0x7fffff` in words `0x30` and `0x31`), stores 8, and **sleeps at priority 0x18 until a state word becomes 2**
+(`+0x1170`); `hdspintr` (`+0x118c`) is the same split at 30 (below 30 a ring id, otherwise it sets the state to 2 and wakes). Its acknowledge is a read-modify-write of bit 1, not the all-ones store of 5.3. `dsp_probe` skips everything when `dsp_rev_level` is -1. What calls `dsp_activate` in 6.5 (the kdsp framework's first use,
+not boot) was not traced; the 6.5 `dsploader` opens the same `/dev/hdsp/hdsp0control`, and no 6.5 `IP20boot` object defines that device's entry points, so a 6.5 boot is expected to fail the open and continue (**inferred**, not confirmed).
+
+### Can a DSP56300-family core run the PROM chime?
+
+**Yes, with 56001 specifics; inferred from the decode and the manual.** The 396-word table (the page's `0xbfc43360` and `0xbfc46480` copies, identical) decodes as ordinary DSP56000-family code (the 56300 decoder rejects only 13 words, all the data tables at `p:$e179` to `$e18b`); the program and its 80 L-pairs are self-contained
+(it copies its own player to internal program RAM at `p:$40`, its parameters to `y:$0`, the pairs to `l:$1a`, and reads only SRAM words 2 and 3 as inputs and writes words 0 and 1 as outputs). What it needs:
+
+- **The DSP56001's on-chip Y data ROM.** It writes `6` to the operating mode register (`movec #6,omr`: mode 2 plus the data-ROM-enable bit, bit 2, **established** in the 56001 manual, section 6.4.3.2, and the manual's own example uses the same instruction) and then runs four interpolating oscillators over `y:(r0+n0)` with `r0` to `r3` at `y:$100`, `$120`, `$140`, `$160` and modulo 256:
+  the table at `y:$100`-`$1ff` is the 56001's factory **four-quadrant sine ROM** (manual, memory section: Y ROM is a sine table; the values are in the part's data sheet, which is not held, so the contents are **unknown** here). The usual 56300 core has no such ROM, so the table has to be supplied; the chime's pitch and timbre depend on it. No program copies a table to `y:$100`: **inferred** from that, not read.
+- **56001 peripheral addresses and semantics**, not the 56300's: bus control `x:$fffe`; port B `x:$ffe0` (control, cleared: general-purpose pins, **no host port**), `x:$ffe2` (direction), `x:$ffe4` (data: the bit-banged HAL1 writes and the one read); port C control `x:$ffe1` (`0x1f8`: SSI pins);
+  SSI `x:$ffec` and `$ffed` (control, 24-bit asynchronous words), `$ffee` (status, polled on bit 6), `$ffef` (data). Its address space also has the HPC1 peripheral bus at `y:$fffc` and `$fffd` (headphone converters) and the host SRAM at `y:$8000` and `p:$e000`.
+- **Reset and memory map**: mode 2 reset fetch at `p:$e000` (external program memory, the SRAM), internal program RAM at `p:$0000` to `$01ff`, internal X and Y RAM at `$0000` to `$00ff`.
+- **No interrupts, no host port, no timer, no DMA**: it polls the SSI transmit-ready bit and never enables an interrupt, so the interrupt vector layout differences do not matter to it. It does use modulo addressing, the `do` loop, `rep`, `movem` to program memory, long (`l:`) moves, `macr` and `mpyr`: all in the 56300 instruction set and encodings the decoder accepts, but status-register and loop-flag corner cases were not checked.
+
+The IRIX microcode `hdsp.lod` needs far more: DSP interrupts and the vector table (`jset` on `y:$ffe8` bits 0, 5, 6 and 7), HPC1 DMA (`y:$ffe0` to `$ffe4`, `$ffec`), the handshake, HAL1 through port B, and the SSI. It is not needed to boot.
+
+### Open after this reading
+
+The polarity and meaning of `+0x1a4`; whether the status bits are write-zero-to-clear; the sine ROM contents; the commands and replies of the ring protocol (the microcode's command loop was not decoded); what first calls `dsp_activate` in 6.5. Filed in [questions/ip20-audio.md](../../questions/ip20-audio.md).
+
 ## What a full model needs
 
 A real DSP56001 core (a user's manual is held, **no** core is implemented anywhere we hold): X, Y and P memory and the three
 external spaces mapped as above; the on-chip peripherals the programs use (SSI, port B, port C control, bus control, interrupt
 priority, the two external interrupts); the HPC1 DMA engine, handshake and interrupt block with the DSP-side registers at
 `y:$ffe0`..`$ffed`; HAL1's register file behind port B ([HAL1](../../devices/hal1/README.md)); the SSI sample path with
-transmit and receive ready flags; the microcode file the 6.5 driver loads (not held); and an audio output. The boot chime is the one
+transmit and receive ready flags; the microcode file the driver loads (`hdsp.lod`, held); and an audio output. The boot chime is the one
 program that would run end to end, because its microcode is **held** in the PROM and its behaviour is documented; it is the natural
 first test of a core.
 
@@ -177,7 +298,7 @@ See [questions/ip20-audio.md](../../questions/ip20-audio.md).
 Examined revision `d1fdfb18` against both PROM images (4.0.5D `e6e1f1ed...`, 4.0.5G `ae35c097...`), the shipped `ide.IP20` of Diagnostics 5.2
 (sha256 `744fdebc31843998a3e7d1452873eb8eaf0560c17b8f051da79564ba28fedf14`, disassembled with capstone, not Ghidra), the 6.5.7 files the page
 cites, the DSP56001 manual and the Usenet posts. Not re-checked: the tune player and tune data in the PROM table, the DSP echo handler in the
-diagnostic's DSP text, `kdsp.a` and the claim that `hdsp.o` is not held for any release.
+diagnostic's DSP text, `kdsp.a` and the claim that `hdsp.o` is not held for any release (the claim was wrong; see the driver section).
 
 Confirmed from the binaries: the 396-word table is identical in both PROMs (`0xbfc43360`, `0xbfc46480`) and followed by the same 80 pairs; the
 player's whole sequence in both builds (stores of 1 and 8 to `+0x1b0`, word 0 = -1, `volume` into word 2, tune type into word 3, the copy

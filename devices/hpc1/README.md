@@ -233,8 +233,8 @@ up to `0xbfbf876c`). Both PROMs hold identical table bytes and lengths, 24-bit v
 the audio revision is then word 1 masked with `0xff`, any other result is -1. A model without a DSP core must therefore make word 0 become 1 or 2 after the run store, or the PROM reports no audio.
 The PROM also stores two words ahead of the tables: word 2 (from an environment variable, or 0 when the caller's first argument is 1) and word 3 (the caller's second argument). The DSP-to-host interrupt is local interrupt source 12 (`VECTOR_DSP`, header).
 
-**Unknown:** every DMA, handshake and burst field (open question in [questions/hpc1.md](../../questions/hpc1.md)). The chips page for the DSP says the
-driver object is not held; the IP20 `kdsp` archive in this reading reaches the block only through a pointer table and was not decoded.
+**Unknown:** every DMA, handshake and burst field (open question in [questions/hpc1.md](../../questions/hpc1.md)). The chips page for the DSP said the
+driver object **is** held (IRIX 5.3 `IP20boot/hdsp.o`, IRIX 6.5 `indigo_dd.o`): [the audio page](../../platforms/ip20/audio.md#irix-hdsp-driver-and-dsploader) records every register it touches (`+0x198`, `+0x1a0`, `+0x1a4`, `+0x1b0`) and that it never touches the DMA registers. The IP20 `kdsp` archive reaches no register.
 
 ## Serial windows, keyboard and mouse, clock
 

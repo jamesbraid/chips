@@ -10,15 +10,15 @@ The software that drives it, its ioctl surface and ring-buffer protocol are in k
 
 ## Evidence and its limits
 
-- The driver object for this block is **not held** for any build (no `hdsp` object in the 6.5.22 `IP22` directory or any other; the
-  `IP20` and `IP12` object directories are not held at all). The 6.5.22 configuration trees for IP27, IP30 and IP35 carry the
+- The driver object for this block **is held**, which an earlier revision of this page denied: IRIX 5.3 `usr/cpu/sysgen/IP20boot/hdsp.o` and `IP12boot/hdsp.o`, and in IRIX 6.5 the IP20 `indigo_dd.o` (no `hdsp` object exists in the 6.5 IP20 or IP22 directories).
+  The register accesses it makes, the microcode loader and the wait for the DSP are on [the IP20 audio page](../../platforms/ip20/audio.md#irix-hdsp-driver-and-dsploader). The 6.5.22 configuration trees for IP27, IP30 and IP35 carry the
   `master.d/hdsp` entry, which says only: character device, prefix `hdsp`, major 53, comment "Hollywood DSP". **Established**
   (read in full).
 - Every register fact below comes from three shipped developer headers (the IP20 board header, the controller header and the driver's
   private header) and one public emulator source file for the controller (cited below without the project name, as the repository rules
   require). No binary I hold touches these registers. By this repository's labels that makes the register facts **inferred**, not
   established: the shipped headers agree with each other, and with the emulator source where it overlaps, but nothing confirms them
-  at an instruction address. The settling route is the driver object (open question 1).
+  at an instruction address. The settling route is the driver object (open question 1). That route is now open: `hdsp.o` touches `+0x198`, `+0x1a0`, `+0x1a4` and `+0x1b0` at instruction addresses recorded on the IP20 audio page; the grades below were not revised.
 - Published SGI owner and hardware guides: the document library was unreachable when this page was written (connection refused on all
   three search backends), so no guide was read. Open question 7.
 
