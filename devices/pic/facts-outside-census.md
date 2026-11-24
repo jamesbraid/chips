@@ -283,7 +283,7 @@ helpers listed below. No PIC accessor of the kernel's `pcireg_*` kind exists in 
 The bridge diagnostic `0x1fc4ca98`, in order (all four-byte, all established as instructions; the values to compare against are what the PROM expects, not measurements):
 
 1. Identification through `0x1fc42184`. For a good PIC id the diagnostic takes its PIC branch; a bad id (bit 0 clear) makes the helper return -1, and the diagnostic then runs its Bridge-family branch. Hence the eight-device Device loop and the Control comparison `0x7f0033fc` or `0x7f0043fc` that the emulated IX-brick console printed.
-2. Only when mode bit `0x40` is clear (the branch at `0x1fc4cbe0` to `0x1fc4d010` takes this block, which then returns to step 3 at `0x1fc4cbe8`): read `+0x2c` and require `(value & 0xfffff) == 0xfffff` ("Timeout val reg exp:fffff", `0x1fc4d010`); read `+0x24` and require, for a PIC, `(value & 0xffffff00)` = `0x0f003200` or `0x0f004200` (`0x1fc4d198`), for the other parts exactly `0x7f0033f0` or `0x7f0043f0` plus the widget number; read Device low words `+0x204`, `+0x20c`, `+0x214`, `+0x21c`, and for non-PIC parts `+0x224` to `+0x23c`, and compare with `0x18001000`, `0x18001002`, `0x18001004`, `0x18001005` (then `0x18001006` to `0x18001009`; `0x1fc4d0e4` to `0x1fc4d190`).
+2. Only when mode bit `0x40` is clear (the branch at `0x1fc4cbe0` to `0x1fc4d010` takes this block, which then returns to step 3 at `0x1fc4cbe8`): read `+0x2c` and require `(value & 0xfffff) == 0xfffff` ("Timeout val reg exp:fffff", `0x1fc4d010`); read `+0x24` and require, for parts `0xd002`, `0xd102` and `0xd112`, `(value & 0xffffff00)` = `0x0f003200` or `0x0f004200` (`0x1fc4d198`), for the other parts exactly `0x7f0033f0` or `0x7f0043f0` plus the widget number; read Device low words `+0x204`, `+0x20c`, `+0x214`, `+0x21c`, and for non-PIC parts `+0x224` to `+0x23c`, and compare with `0x18001000`, `0x18001002`, `0x18001004`, `0x18001005` (then `0x18001006` to `0x18001009`; `0x1fc4d0e4` to `0x1fc4d190`).
 3. Always: read `+0x104` (warn if nonzero), write `0xa5a5a5a5` to `+0x3c` and `0x5a5a5a5a` to `+0x34`, read each back (`+0x3c` whole, `+0x34 & 0xfffff` = `0xa5a5a`, `0x1fc4cc2c` to `0x1fc4cc70`); write `+0x34` = (node-derived 16-bit value) \| (Bedrock widget id read by the routine << 16) and `+0x3c` = the Bedrock interrupt-pending address (the stores at `0x1fc4cd4c` and `0x1fc4cd58`; the emulated run wrote `0xa8000` and `0x01800090`); write `+0x10c` = `0x01000000`.
 4. Test numbers n = 0 and 7 to 19: write n to `+0x12c` and read it back; if equal write `0xdeadbeef` to `+0x7c`; poll `+0x104` up to 1000 times, 100 units apart, until it equals `0x01000000`; poll the Bedrock pending register for bit n; write `8` to `+0x114`; write n to the Bedrock clear register. Whether the routine stops after the first failed test (a test of the error count and mode 3 at `0x1fc4cee4` to `0x1fc4ceec`) was not traced; the emulated run's 1000-poll bursts suggest it does not stop early (inferred).
 5. Exit: write 0 to `+0x10c`, `+0x34`, `+0x3c`.
@@ -323,8 +323,112 @@ Scope: the census (`pcibr.o`, `pic.o`) plus a symbol scan of all 522 files under
 ### Unknown
 
 - Whether a real PIC accepts four-byte accesses at `+4` of every register the PROM uses, ignores the upper word on a store, and returns a zero-extended or sign-extended value to a `lw` (the PROM zero-extends explicitly at `0x1fc17e34` and `0x1fc4cdb0`, which suggests it does not rely on either). Test: a four-byte store of an asymmetric word to `+0x34` followed by four-byte and eight-byte reads of `+0x30` and `+0x38`, on a spare head, after approval.
-- The values the PROM's own diagnostics expect of Control (`0x0f003200` or `0x0f004200` in the top 24 bits) and Device low words are PROM expectations (inferred, after the fact, to be reset values); the page's rule that a read after initialisation is not a reset value applies to any comparison of them with a capture.
+- The values the PROM's own diagnostics expect of Control (`0x0f003200` or `0x0f004200` in the top 24 bits) and Device low words are PROM expectations. Whether they are reset values is worked through in [Reset values bridge_sanity expects](#reset-values-bridge_sanity-expects): Control is also what the PROM stores before the check, the others match the XBridge reset words (inferred); the page's rule that a read after initialisation is not a reset value applies to any comparison of them with a capture.
 - Whether the BaseIO monitor ever runs against a PIC at this stage: the emulated PROM-phase accesses are all explained by the CPU PROM routines, so the monitor's sites above are unconfirmed.
+
+## Reset values bridge_sanity expects
+
+Question: the IP35 PROM 6.210 register self-test `bridge_sanity` (`0x1fc4ca98`, described above) compares the timeout register,
+Control and Device 0 to 3 of a PIC against fixed values. Are those the chip's power-on values? Static readings of the PROM image
+(same sha256 as above) and the 6.5.30 IP35 objects (`pic.o`, `pcibr.o`, `xbridge.o`, sha256 in Sources), plus the published
+Bridge and XBridge specifications. Nothing was run. "+n" is the offset from the head's window base; the PROM reads the low word of
+each 64-bit register at `+8k+4`.
+
+### What `bridge_sanity` compares (established, instructions read in full)
+
+The register block runs only when bit `0x40` of the mode word in `a0` is clear (`0x1fc4cbd4` to `0x1fc4cbe0` branch to
+`0x1fc4d010` when it is clear). A mode word whose low nibble is 2 returns before any register access (`0x1fc4cb6c`, `0x1fc4cb70`).
+The ID helper's result `s0` selects the branches: part `0xd002` (XBridge), `0xd102` (PIC) and `0xd112` (TIOCP) share the masked
+Control compare and the short PIC-style Device list is taken only for `0xd102` and `0xd112`; `0xc002` (Bridge) and the helper's -1
+take the exact compare and the long list. A mismatch never aborts the register block: each one adds 1 to the error count in
+`s7` and prints; at the end a nonzero count prints "%d errors occured" and the routine returns 51 (`0x1fc4cf18` to `0x1fc4cf78`).
+
+| Register | Load | Compare | Pass branch | Mismatch |
+| --- | --- | --- | --- | --- |
+| Request timeout, `+0x2c` (low word of `+0x28`) | `lw` `0x1fc4d010` | `(v & 0xfffff) == 0xfffff` (`and` `0x1fc4d014`, `beq` `0x1fc4d018` to `0x1fc4d050`); applies to every part | `0x1fc4d050` | count, print "Timeout val reg exp:fffff recv: %x" (string `0x1fc889f8`; `recv` is the whole word) |
+| Control, `+0x24`, parts `0xd002`, `0xd102`, `0xd112` | `lw` `0x1fc4d058` (branch delay slot) | `v & 0xffffff00` equals `0x0f003200` (`beq` `0x1fc4d1a8` to `0x1fc4d0d8`) or `0x0f004200` (`bne` `0x1fc4d1b0` falls to `0x1fc4d1b8`, then `0x1fc4d0dc`) | `0x1fc4d0d8` or `0x1fc4d0dc` | `0x1fc4d090` onward: count, print "Bridge control reg exp:%6xxx or %6xxx recv: %x" with both expected values shifted right 8 |
+| Control, `+0x24`, parts `0xc002` and -1 | same load | the whole word equals `0x7f0033f0` or `0x7f0043f0` plus the window base's bits 31:24 (`0x1fc4d074` to `0x1fc4d088`) | `0x1fc4d0d8` | count, print the 8-digit message |
+| Device 0, `+0x204` | `lw` `0x1fc4d0e4` | whole word equals `0x18001000` (`beq` `0x1fc4d0fc`) | `0x1fc4d114` | count, print "Bad reset val in dev reg exp: %x recv: %x" |
+| Device 1, `+0x20c` | `lw` `0x1fc4d118` | equals `0x18001002` (`beq` `0x1fc4d120`) | `0x1fc4d138` | same |
+| Device 2, 3, `+0x214`, `+0x21c`, parts `0xd102`, `0xd112` | `lw` `0x1fc4d170` | equals `0x18001004`, then `0x18001005`; the loop count comes from `li v0,4` at `0x1fc4d1c4` and stops at base + `0x10` | `0x1fc4d164` loop | same |
+| Devices 2 to 7 for the other parts | same loop, `li v0,8` at `0x1fc4d144` | `0x18001004` to `0x18001009` at `+0x214` to `+0x23c` | | same |
+
+The Device constants set bits 28, 27 and 12 plus a 12-bit field of 0, 2, 4 and 5; no mask is applied. Bit 19 is clear in all four.
+The two Control constants differ in bits 15:12 (3 against 4).
+
+### What the PROM writes before `bridge_sanity` (established for the code order; inferred for the Xbow ports)
+
+Call chain on the main widget walk (all established, `jal` sites): the walk at `0x1fc69ff8` calls the per-widget routine `0x1fc66b08`;
+for an Xbow (part 0, `0xd000`, `0xd100`) that routine calls the Xbow attach `0x1fc4c5e4` (`0x1fc66c4c`). Afterwards `0x1fc6a02c`
+calls the discovery routine `0x1fc66978`, which reaches `0x1fc43598` (`0x1fc66a10`), the port walker `0x1fc43044` (`0x1fc436e4`),
+the per-port routine `0x1fc43194` (`0x1fc43168`) and `bridge_sanity` (`0x1fc431f8`). The same per-port routine runs the head init
+`0x1fc4c830` afterwards (`0x1fc434d4`, and `0x1fc43514` for head 1). The per-port call is skipped when bit 17 of a global flag word
+is set (`0x1fc431d0` to `0x1fc431ec`; the word was not identified). A Bridge or XBridge that sits directly on a hub widget
+goes through `0x1fc66c9c` instead, which also calls `bridge_sanity` before the head init.
+
+- **Control: written first (established that the store is issued before; inferred that it reaches the IX-brick PICs).**
+  Inside the Xbow attach, every port whose link test `0x1fc4bdd4` returns 0 (`beqz` `0x1fc4c6f4`) gets `0x1fc4bdb4` at `0x1fc4c774`,
+  which stores `(0x0f003200 & ~0xf) | port` into the port widget's `+0x24` (`0x1fc4d20c`, store `0x1fc4d270`; the port window is the Xbow base with
+  bits 27:24 replaced by the port). For a Bridge the attach then stores `0x7f0033f0 | port` (`0x1fc4c80c`). Both are exactly the
+  values `bridge_sanity` compares against, so for a part behind an Xbow the Control compare checks the PROM's own earlier store, not a
+  power-on state. What the link test bit means was not read, so which ports it selects is open. The source of the `0x0f004200` variant was
+  not found: no store of it exists in the routines read (**unknown**).
+- **Timeout `+0x2c`: no earlier write to a PIC (established for the routines read, inferred overall).** The attach's `sw 0x4000 -> +0x2c` (`0x1fc4c6b0`)
+  addresses the Xbow's own window (`s1` is the attach argument), not a port. The head init after the diagnostic writes `+0xc4`, not `+0x28`. Of the other
+  four-byte stores to `+0x2c` with a non-stack base in the image, `0x1fc2b0b4` (with writes to `+0x20`/`+0x28`/`+0x34`/`+0x3c`) sits in code for a PCI
+  function behind the head (it maps its base with `0x1fc45c2c`), and the rest are record fields; none was shown to reach a PIC window.
+- **Device `+0x204` to `+0x23c`: no earlier write (established for the stores, inferred for their order).** The image's only stores to these low words are the
+  allocator sites `0x1fc45e4c`, `0x1fc45ee4`, `0x1fc460d8`, `0x1fc46144`, `0x1fc46724` (all in PCI-function setup) and record fields
+  (`0x1fc2729c`, `0x1fc2ea54`, `0x1fc4f2d8`). The per-port routine reaches PCI-function setup only after `bridge_sanity` returns.
+  The allocator would have written `2n | widget << 4`-style offsets (head 0, n < 3: 0, 2, 4, then 6 for n = 3), which is not the
+  `0, 2, 4, 5` the check expects, so the constants are not copies of an allocator result.
+
+### Public sources for the hardware reset values
+
+| Source | What it says | Grade for PIC |
+| --- | --- | --- |
+| XBridge ASIC Specification rev 0.5 (10/1/98), printed pages 134 to 135, Table 42 | Control reset: RST_PIN_N 27:24 = `0xF`; IO_SWAP, MEM_SWAP, PAGE_SIZE, F_BAD_PKT, CLR_RLLP_CNT, CLR_TLLP_CNT = 0; LLP_XBAR_CRD 15:12 = 3; SYS_END 9 = 1; PCI_SPEED 5:4 an input; WIDGET_ID 3:0 = `0xF`. Together `0x0f00320f` with 5:4 read as 0 | established for XBridge, inferred for PIC |
+| same, page 135, Table 43 | Request time-out, TIME_OUT 19:0 reset `0xFFFFF` | established for XBridge, inferred for PIC |
+| same, pages 161 to 163, Table 68 | Device(x) reset: EN_ERROR_LOCK 28 = 1, EN_PAGE_CHK 27 = 1, DEV_IO_MEM 12 = 1; every other defined bit 0 (including SWAP_DIRECT 19, COHERENT 16, DEV_SWAP 13, REAL_TIME 21); DEV_OFF 11:0 "See Chapter 3". Together `0x18001000` plus the offset | bits 28, 27, 12 established for XBridge; offsets unknown |
+| Bridge ASIC Specification rev 4.0 (3/27/97), Control (Table 11) and Request time-out (Table 12) | Same reset words for TIME_OUT (`0xFFFFF`), SYS_END 1, WIDGET_ID `0xF`, LLP_XBAR_CRD 3; adds MAX_TRANS 8:4 `0x1F` and SSRAM_SIZE 18:17 = 0 (XBridge drops both). Device(x) Table 36 has the same reset values for bits 27 and 12 (bit 28 is not in that table) | established for Bridge |
+| Linux `include/asm-ia64/sn/pci/pic.h` (pinned `linux-2.4.37`), comment above the interrupt-enable register (line 1353) | "All bits are zero after reset" for the interrupt enable only | established for that register; nothing on Control, timeout or Device |
+| same file, header comment (lines 11 to 17, 22 to 36) | PIC "shares many of the same registers" as Bridge and XBridge and has four devices, not eight. It quotes the PIC manual for the device count; it quotes no reset values | not a source for these fields |
+| Linux `arch/ia64/sn/io/sn2/pcibr/pcibr_dvr.c` lines 1312 to 1333, 1617 | Control is read, bits changed, written back; the request timeout is only written (`0x750`, behind a PIC bring-up workaround) | software expectation |
+| OpenBSD `sys/arch/sgi/xbow/xbridge.c` (pinned `openbsd`, commit `2df91d80c104`) lines 2010, 2082 to 2095, 2447 to 2467 | Control and Device(n) are read, adjusted and written; a comment says the swap bits "should not have been enabled by ARCS", i.e. it expects firmware state, not a reset state | software expectation |
+| IRIX 6.5.7 `irix/kern/io/pcibr.c` (Bridge and XBridge era) | never writes the request timeout; Control and Device are read-modify-write | software expectation (no PIC in that release) |
+
+No PIC specification, and no PIC reset-value column, is held (see [README.md](README.md#reset-expectations)), and no public PIC source states a reset value
+for Control, the timeout register or Device(n). Linux and OpenBSD hold only read-modify-write on the PIC. The hardware reset values of the sibling chips
+are the one source, and by the repository rule a sibling is a hypothesis: it stays **inferred** for PIC and no field in `registers.toml` is filled.
+How strong the inference is: all three PROM constants match the XBridge reset words bit for bit where the specification gives a value (timeout
+`0xFFFFF`; Control `0x0f003200` in bits 31:8; Device bits 28, 27, 12), the check was written for a Bridge family that shares these registers, and the
+Device offsets 0, 2, 4, 5 are not the allocator's values. Against it: for Control the PROM's own earlier store produces the same word, so the compare cannot
+tell a reset state from the PROM's write (the point of the first bullet above); the PIC is a later chip with fewer devices; Device offsets and
+the `0x4200` variant have no source.
+
+### What the 6.5.30 kernel does with these registers before writing them (established as code)
+
+- Control: `pic_attach2` (`pic.o` `0xb70`, `pcireg_control_get`) reads the doubleword and keeps every bit except 55:48, 62:61 and 47:40, which it clears, then
+  ORs bits 31:30, 21 and, unless revision 1, 29 and writes it back (`pcireg_control_set`, `pic.o` `0xbbc`). It does not write a fresh value, so bits 39:0 other than those
+  (widget number 3:0, bits 27:24, 15:12, 9) reach the kernel as the firmware left them. `pcibr.o` also reads Control in the mapping routines (`0x6c4`) and sets or clears single bits (`0x668`, `0x6e0`, `0x19c4`, `0x1ae4`).
+- Device(n): `pcibr_slot_info_init` reads it (`0xc8f0`, `pcireg_device_get`) and tests bit 21 (REAL_TIME) in a decision on the slot's configuration data (`0xcd74`);
+  this is before any kernel write to Device. `pcibr_slot_device_init` (`0xdc18`) then reads it (`0xdc70`), clears bit 27, sets bits 25 and 16 and writes it back
+  (`0xdcb0`). So bit 19, bit 13 and the offset field survive from the firmware. Other `pcireg_device_set` sites (`0x37c`, `0x1aa8`, `0x3e38`, `0x3f44`, `0x41a4`) do
+  not call `pcireg_device_get`; they write a value built from the kernel's per-slot copy (inferred from the absence of a read).
+- Request timeout: written once, `0x750` on revision 1 (`pic.o` `0x10f0`, `pcireg_req_timeout_set`). `pcireg_req_timeout_get` and `pcireg_timeout_get` have no
+  caller in `pcibr.o`, `pic.o` or `xbridge.o` (searched by relocation). The kernel never uses a value it has not written.
+
+### Consequence for a model
+
+- Established: the PROM expects the three constants at `bridge_sanity`; mismatches are counted and make the routine return 51.
+- Not established for a PIC: that these are power-on values. For Control the evidence is neutral between reset and the PROM's own store. For the timeout and Device
+  words no PROM write was found before the check, and the XBridge reset words equal the compared values, which supports (inferred, by sibling) reset values of timeout
+  `0xFFFFF`, Control `0x0f00320f` and Device 0 to 3 bits 28, 27 and 12 set with offsets 0, 2, 4, 5.
+- A model that returns zero for these registers fails `bridge_sanity` on every head; one that returns the sibling reset words passes it. A model that loads the values is
+  an approximation of the hardware for those registers, not an established contract, and should say so.
+- Open: the Device offset reset values (the XBridge table defers to a chapter whose address map was not searched for defaults), the `0x0f004200` origin, whether the
+  hub-flag word at `0x1fc431d0` ever suppresses the check on an IX brick, and the mode word's 0x40 bit (not traced to its source). A read of the registers on a real PIC
+  before any firmware write is not possible; an Origin 350 or Octane2 PIC would need the owner's approval and a plan that avoids the registers with side effects.
 
 ## Force registers
 
