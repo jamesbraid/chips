@@ -10,6 +10,7 @@ Pages for this board:
 - [gio.md](gio.md): GIO32 slots, product-ID probing, graphics-board probes, arbitration.
 - [prom-software.md](prom-software.md): what PROM 4.0.5D (and the changes in 4.0.5G) does.
 - [serial.md](serial.md): the three Z85C30 chips, the console, keyboard and mouse.
+- [keyboard-mouse.md](keyboard-mouse.md): the keyboard's key numbers, control bytes, reset handshake, layout ids and repeat, and the mouse packet.
 - [audio.md](audio.md): the DSP56001 audio block as the host sees it: HPC1 DSP registers and SRAM, the PROM's probe and boot chime, what a model needs.
 - Chips on the board: [MC](../../devices/mc/README.md), [INT2](../../devices/int2/README.md), [HPC1](../../devices/hpc1/README.md),
   [WD33C93](../../devices/wd33c93/README.md), [DP8573A clock](../../devices/dp8573a/README.md).
