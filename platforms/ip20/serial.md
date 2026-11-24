@@ -158,8 +158,9 @@ the PROM writes `0x16` there). The INT2 page labels the bits "RTS and TX+" from 
   bits 5 and 6 the Num Lock and Caps Lock lamps, bit 7 hardware repeat enable, with bit 0 selecting a second group for the other
   lamps), set out with its sources on the [keyboard and mouse page](keyboard-mouse.md#host-to-keyboard-control-bytes). The STREAMS module
   picks the short beep for a duration under 201 and the long one above; the console routine only uses the short one.
-- **Console reset handshake (established, `keyboard_init` in `kern_kb.o`):** the host sends `0x10`; a keyboard answers `0xaa` (self-test
-  passed) or `0x6e` followed by one id byte (below 16) that selects the keymap; the host retries up to five times with 10 ms between tries.
+- **Console reset handshake (established, `keyboard_init` in `kern_kb.o`):** the host sends `0x10`; a keyboard answers `0xaa` (the PROM
+  takes that as an older keyboard model; no source says it is a self-test result) or `0x6e` followed by one id byte (below 16) that selects the
+  keymap; the host tries up to five times, pausing 10 ms after a byte it does not recognise.
   After `0x6e` and an id it sends `0x80` and keeps `0x80` as its state byte; after `0xaa` it sends `0x00` (id 0, state 0); after five
   silent tries it sends `0x80`. The STREAMS keyboard module (`kbd_init_device`) instead starts from a state byte of zero and sends it,
   then a second byte of `0x01`. `0x10` is the published "return configuration byte" request, not a reset; the id byte is a DIP switch

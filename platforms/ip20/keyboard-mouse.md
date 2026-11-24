@@ -5,16 +5,25 @@ sources show it. How the two devices reach the host (the Z85C30 channels, baud r
 formats, port numbers, interrupts) is on [the serial page](serial.md) and is not repeated here; the chip is on [its own page](../../devices/z85c30/README.md).
 
 Labels are **established**, **inferred** and **unknown** per [AGENTS.md](../../AGENTS.md). Each fact also carries a source tag so a QEMU
-manual page knows what it may cite: **[public]** is a published manual page or a public source file (IRIX public tree by path, NetBSD or
-OpenBSD file and revision); **[binary]** is read from a shipped object or PROM image and can only be cited as a software expectation.
+manual page knows what it may cite:
+
+- **[public]**: a published document (the reference pages as shipped with IRIX, vendor manuals) or a NetBSD or OpenBSD source file
+  (name and revision). May be cited from a QEMU manual page.
+- **[binary]**: read from a shipped object, file or PROM image. Can only be cited as a software expectation.
+- **[source]**: read in the IRIX source tree. Fine in this repository, but **[source] facts must not be cited from QEMU manual
+  pages**; a fact that rests only on [source] says so. Where a fact has a [binary] or [public] basis too, that tag is the one to cite.
+
 Nothing was measured on a keyboard or mouse.
 
 ## Sources
 
-- **[public]** IRIX public tree: `irix/man/man7m/keyboard.7` (electrical interface, key codes, control bytes), `irix/man/man7m/mouse.7`
-  (packet), `stand/arcs/lib/libsk/io/sgi_kbd.c` (the PROM's keyboard driver for IP20: handshake order, keymap selection, translation).
-  The two header files that driver includes (`sys/kbd.h`, `sys/gfx_kb.h`) are not in the public tree, so the numeric values of the
-  protocol constants come from the man page and the binaries below.
+- **[public]** The reference pages keyboard(7) and mouse(7) (electrical interface, key codes, control bytes, packet) and pckeyboard(7), as
+  shipped in the IRIX 6.5 base installation (`usr/share/catman/a_man/cat7/keyboard`, `mouse`, `pckeyboard`). An earlier version of this
+  page read the same text from the source tree's manual-page directory; the shipped pages carry every fact used here.
+- **[source]** IRIX source tree `stand/arcs/lib/libsk/io/sgi_kbd.c` (the PROM's keyboard driver for IP20). Used only for names (the
+  type names, `US_KBD`, the `_prom` build flag) and for the delay constant of the lamp chase; every behaviour on this page was re-read
+  from the binaries. The two header files that driver includes (`sys/kbd.h`, `sys/gfx_kb.h`) are not in the tree, so the numeric values
+  of the protocol constants come from the reference pages and the binaries below.
 - **[public]** NetBSD `sys/arch/sgimips/dev/zs_kbd.c` 1.14 and `zs_ms.c` 1.10 (written for IP12 and IP20: keyboard on channel A at 600
   baud, mouse on channel B at 4800), `wskbdmap_sgi.c` 1.5 (key number to key symbol). OpenBSD `sys/arch/sgi/hpc/z8530kbd.c` 1.7 (the same
   driver grown to handle the configuration byte, a DIP-to-layout table and one quirk of key 110; OpenBSD does not run on IP12 or IP20, its
@@ -165,30 +174,32 @@ keyboard; no repeat: not part of the hardware auto-repeat set; no click: no key 
 | 107 | `0x6b` / `0xeb` | Keypad / |  |
 | 108 | `0x6c` / `0xec` | Keypad * |  |
 | 109 | `0x6d` / `0xed` | Keypad + |  |
-| 110 | `0x6e` / `0xee` | International (&lt; &gt;) |  |
+| 110 | `0x6e` / `0xee` | International (`<` `>`) |  |
 
 With Num Lock on the keypad keys send their digits; with it off the PROM sends cursor sequences for 8, 2, 6 and 4 and nothing for the other
 keypad digits. Keys 70, 71, 76 (comma), 77 and 78 are keyboard(7)'s "PF1" to "PF4" and comma pad keys, marked reserved: the PROM and kernel
 tables carry records for them but the keyboard is not documented to have them.
 
-### What the maps do with the keys (established) [binary: `kb_translate`, PROM translate] [public: `sgi_kbd.c`]
+### What the maps do with the keys (established) [binary: `kb_translate`, PROM translate]
 
 The tables are `{key code, type, normal, shift, control, alt}` records indexed by key number, where the stored code is the number plus 1 for
 numbers 0 to 82 and plus 60 for 83 to 110 (so the left Alt record carries 143). A record's type decides what the key does: 0 shift,
-1 control, 2 and 9 alt (9 is the left Alt/compose key), 4 Caps Lock, 5 Num Lock, 6 letter (Caps Lock selects the shift column), 7 keypad
+1 control, 2 and 9 alt (the binary treats them alike; the source names 9 the compose type, used only by the left Alt key **[source]**), 4 Caps Lock, 5 Num Lock, 6 letter (Caps Lock selects the shift column), 7 keypad
 (Num Lock selects the shift column), 8 plain, 10 a non-US key that Caps Lock sends through the control column. A release does nothing except
 clear a modifier; Caps Lock and Num Lock toggle on release and drive the lamps. Alt wins over control, control over shift. Key 0 (Break),
-and control with a type 10 key, return a break indication (a count of -1 with a zero byte) instead of a character.
+control with a type 10 key, and any press whose selected column is empty (most of the kernel map's function, cursor and editing keys) return a
+break indication (a count of -1 with a zero byte) instead of a character.
 
 The PROM sends the function keys, cursor keys and editing keys as ANSI-like strings, which is what a PROM console user sees: F1 to F12 are
 `ESC [ 001 q` to `ESC [ 012 q`, Shift adds 12, Control adds 24 and Alt adds 36; Home is `ESC [ H`, Insert `ESC [ @`, Page Up `ESC [ 150 q`,
 End `ESC [ 146 q`, Page Down `ESC [ 154 q`, Print Screen `ESC [ 209 q`, Pause `ESC [ 217 q`; the cursor keys `ESC [ A` up, `B` down, `C`
 right, `D` left (the keypad 8, 2, 6, 4 do the same with Num Lock off); Shift-Tab is `ESC [ Z`. **[binary]** PROM map strings, both builds.
 
-**IRIX console map differences (established, [binary]).** The kernel's US map in `table.o` differs from the PROM's in three places: its
+**IRIX console map differences (established, [binary]).** The kernel's US map in `table.o` differs from the PROM's in the single-character columns in three places: its
 apostrophe key (key 49) has the double quote unshifted and the apostrophe shifted (swapped), Shift-Esc yields Esc, and Control-minus yields
 nothing where the PROM yields `0x1f`. The keypad records' alt column holds the key's digit value as a binary byte in both maps, except
-that the PROM leaves it out for keypad 9. Only the kernel's own console translation uses `table.o`.
+that the PROM leaves it out for keypad 9. The kernel map has no entries at all where the PROM has strings (F1 to F12, the cursor, editing and
+Print Screen and Pause keys, Shift-Tab, the keypad cursor sequences). Only the kernel's own console translation uses `table.o`.
 
 ## Host to keyboard: control bytes
 
@@ -227,14 +238,14 @@ and the PROM lamp routines in [binary]:
   value of an eight-bit DIP switch in the keyboard. Both PROM builds and IRIX accept a DIP value below 16 as the layout id. A value of 16 or more is ignored:
   the PROM counts the keyboard as found and leaves its layout alone, the IRIX console retries.
 - **Old keyboards (established as software behaviour, inferred as hardware).** A keyboard that answers `0xaa` instead is taken as an older
-  model: the PROM records a keyboard type of its own (204 in the binary, `US_KBD` in the source),
+  model: the PROM records a keyboard type of its own (204 in the binary; the source calls it `US_KBD` **[source]**),
   loads no layout patch and drives four lamps. Which keyboards do this is **unknown**; `0xaa` is also the release
   byte of key 42 (semicolon), so an old keyboard cannot be told from a stray byte by value alone.
-- **PROM (established, [binary + public]).** Sends `0x10` first; no receive drain was seen before it (4.0.5D `0xbfc18bc8`). Reads wait up to
+- **PROM (established, [binary]).** Sends `0x10` first; no receive drain was seen before it (4.0.5D `0xbfc18bc8`). Reads wait up to
   99 polls of 1 ms; a byte other than `0x6e` or `0xaa` costs a further 10 ms; up to five reads per request and three requests. On a
-  DIP id it sets the layout and, when it is the PROM (not the kernel), runs a lamp chase and a short beep once: the bytes `0x11 0x21 0x41
+  DIP id it sets the layout and, when a build flag is set (nonzero in both PROM images; the source calls it `_prom` **[source]**), runs a lamp chase and a short beep once: the bytes `0x11 0x21 0x41
   0x01` at 5 ms intervals (L2, L3, L4, off; the first lamp is skipped: the binary waits 9 where the old-keyboard path sends `0x09`, and
-  the source passes the same constant to its delay call, **inferred** to be a slip), then `0x82` (auto-repeat on, short beep) on the first call and `0x80` on later ones. After `0xaa` the PROM chases all four
+  the source passes the same constant to its delay call **[source]**, **inferred** to be a slip), then `0x82` (auto-repeat on, short beep) on the first call and `0x80` on later ones. After `0xaa` the PROM chases all four
   (`0x09 0x11 0x21 0x41 0x01`) and ends with `0x02` or `0x00`; it never enables hardware auto-repeat for those keyboards.
 - **IRIX console (established, [binary: `keyboard_init`]).** Up to five tries: drain the receiver, send `0x10`, wait up to 100 ms for a
   byte, and for `0x6e` up to 100 ms more for the id. Id below 16: set the layout, send `0x80`. `0xaa`: US, send `0x00`. Anything else: wait
@@ -245,8 +256,7 @@ and the PROM lamp routines in [binary]:
 
 ### Layout ids (the byte after `0x6e`)
 
-Both PROM builds and IRIX use the same id order. **Established** [binary: PROM id table, `kbd_types`], with the names matching the PROM
-source's table [public: `sgi_kbd.c`]:
+Both PROM builds and IRIX use the same id order. **Established** [binary: PROM id table and its name strings, `kbd_types`]:
 
 | Id | Layout | Id | Layout |
 |---|---|---|---|
@@ -264,8 +274,9 @@ source's table [public: `sgi_kbd.c`]:
 - **Id 6 is Swiss German only if** the PROM's `keybd` variable starts with `d` or `D`; otherwise it becomes id 15 (Swiss French). the IRIX
   console does the same with `arg_keybd` (the PROM's `keybd` setting as handed to the kernel, **inferred**). **Established** for the code.
 - The PROM's `keybd` variable overrides the id: a case-insensitive match against the names above (`USA`, `DEU`, ...) selects that layout
-  whatever the keyboard said. **Established** (`0xbfc191a8`).
-- Ids 11 to 13 have no map. The PROM source and binary return (US stays); IRIX's loader reads the missing table's count without testing it,
+  whatever the keyboard said. **Established** (`0xbfc191a8`). The id-6 test above runs on the result, so `keybd=CHE-D` matches entry 6 and
+  then fails the `d` test on its first letter `C`, giving Swiss French (**inferred** from the code, not exercised).
+- Ids 11 to 13 have no map. The PROM returns with the US map in place (`0xbfc19380`); IRIX's loader reads the missing table's count without testing it,
   so an IRIX console on such a keyboard would fault. **Inferred** from the code, not exercised.
 - The two PROMs' Belgian entry points at the French table (both 26 keys); IRIX has its own 26-key Belgian table. Differences between
   the two are not followed.
@@ -279,7 +290,7 @@ source's table [public: `sgi_kbd.c`]:
 - **Hardware auto-repeat (established)** [public: keyboard(7), NetBSD comment]. When bit 7 of a group-0 byte is set, the keyboard repeats
   held keys itself, outside the no-repeat marks, starting after **0.65 s** and then **28 times a second**. How a repeat looks on the wire
   (a further press byte, presumably) is **unknown**.
-- **PROM relies on the keyboard (established)** [binary + public]: it sends bit 7 set in its init byte (`0x80`, `0x82`) and nothing in
+- **PROM relies on the keyboard (established)** [binary: PROM init byte; public: keyboard(7)]: it sends bit 7 set in its init byte (`0x80`, `0x82`) and nothing in
   its translation routine repeats a key. The old-keyboard path never sets bit 7.
 - **IRIX console relies on it too (established, `keyboard_init`)**: it sends `0x80`.
 - **IRIX STREAMS keyboard module repeats on the host (established, [binary: `kbd_open`, `kbd_intr`, `autorepeat`])** and turns hardware
@@ -320,8 +331,9 @@ page's open item about the wire format.
   mouse plugged into the keyboard; the Indy, Indigo2, O2, Octane and Onyx2 use a PS/2 keyboard with a different scan code set
   (pckeyboard(7)). The mouse is likewise the serial mouse on the same systems and a PS/2 mouse on the others (mouse(7)). So the protocol
   on this page is the 4D-series protocol, not the Indy's.
-- **[public]** NetBSD's driver comment targets IP12 and IP20 together. The PROM driver `sgi_kbd.c` is built for IP20 and Everest. It sends
-  the same request and reads the same id, so the R3000 Indigo's keyboard is the same device (**inferred**; the R3000 PROM was not read here).
+- **[public]** NetBSD's driver comment targets IP12 and IP20 together. **[source]** The PROM driver `sgi_kbd.c` is built for IP20 and Everest
+  and sends the same request. So the R3000 Indigo's keyboard is the same device (**inferred**, from the NetBSD comment alone for QEMU
+  purposes; the R3000 PROM was not read here).
 - **[public]** The keyboard connector differs between systems (DB-15, DB-9 on the 4D/20 and 4D/25, DIN-6 on newer boards); the signals
   are a keyboard transmit, a keyboard receive, a mouse transmit and power. keyboard(7) has the pin tables; the Indigo's own connector
   is **unknown** from these sources.
@@ -343,3 +355,32 @@ Filed in [questions/ip20-serial.md](../../questions/ip20-serial.md): what a real
 reply; the effect of group-1 bit 1; whether a lone control byte is accepted by every keyboard; the DIP values for the non-US layouts
 (IRIX and PROM against OpenBSD); the mouse's resolution and packet rate and the IRIX pointer transform defaults; the physical connector
 pinout on the Indigo.
+
+## Review (2026-11-23)
+
+Independent check of the page as first written. Re-read: the shipped keyboard(7), mouse(7) and pckeyboard(7) text, the NetBSD and OpenBSD
+files, the IP20 objects `keyboard.o`, `kern_kb.o`, `gfx_kb.o`, `table.o`, `mouse.o` (disassembled, offsets object-relative) and both PROM images
+(4.0.5D and 4.0.5G; the keyboard configuration, keymap selection, translation and mouse routines are the same code in both apart from data addresses).
+
+- **Provenance fixed.** The manual pages had been read from the source tree and tagged [public], and `sgi_kbd.c` was tagged [public] in several
+  places. The shipped reference pages carry every fact taken from them (key legends and marks, control bytes, 0.65 s and 28 a second, the
+  two-byte configuration reply, mouse packet), so they are cited as published. `sgi_kbd.c` is now [source], and only the names `US_KBD`, the
+  compose type and `_prom`, the claim that the driver is built for Everest, and the delay constant behind the lamp-chase slip rest on it alone.
+- **Confirmed against the binaries.** All 111 key records (kernel table, +1 and +60 storage, types, strings; the two PROM maps are identical
+  to each other); key bytes and the reserved, no-repeat and no-click marks for keys 0 to 109 against the shipped legend list; the XKB offset of
+  8 (keys 6, 9, 54, 56, 82, 83, 110); both control-byte groups in `kbd_keybd_control`; the handshake in `keyboard_init` and the PROM routine
+  (`0x10`, `0x6e` then DIP below 16, `0xaa`, 99 polls of 1 ms, five reads, three requests, 10 ms penalty, the `0x82` and `0x80` finishing
+  bytes); the id table in both PROMs and `kbd_types`; the 66 and 4 tick host repeat with the clamps; mouse sync mask, signed samples, X = X1 + X2,
+  Y = -(Y1 + Y2) in `ms_intr`, the PROM's negate then double, the button table `07 03 05 01 06 02 04 00` and the mid-packet resync.
+- **Hardware repeat figures.** 0.65 s and 28 a second are in the shipped keyboard(7) and in a NetBSD comment; neither says how a repeat looks
+  on the wire.
+- **Corrected.** The kernel map returns the break indication for any press whose selected column is empty, not only Break and type 10. The map
+  comparison covers only single-character columns; the kernel has no strings where the PROM has them. The serial page called `0xaa` a self-test
+  result; no source says so. Key 110's cap was an HTML entity.
+- **Beyond the brief, confirmed.** The kernel map swaps the quote on key 49 (`0x22` unshifted, `0x27` shifted), maps Shift-Esc to Esc and Control-minus
+  to nothing. The PROM's DIP-path lamp chase calls its delay routine with 9 where the old-keyboard path sends the byte `0x09`, so L1 is skipped.
+  `kbd_set_LEDs` shifts its four-bit mask into bits 6:3 of the group-0 byte, and sends that one byte.
+- **New, inferred.** `keybd=CHE-D` in the PROM selects Swiss French, because the id-6 test looks at the first letter of the variable (see the
+  layout id notes).
+- **Not checked.** The tick rate of the STREAMS timer; the PROM compare routine at `0xbfc3cbb8` was seen to fold case per character but its
+  case-folding helper was not read; NetBSD and OpenBSD revision numbers were taken from the files' own headers.
