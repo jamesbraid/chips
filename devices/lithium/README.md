@@ -164,6 +164,8 @@ through two small routines, `READ_LITHIUM` and `WRITE_LITHIUM` (offset, width 1,
 
 ### Window offsets beyond the audio file (sgilivid.sys 5.2.2)
 
+The video channel registers and the global sync word are in [registers.md](registers.md) and [video-io.md](../../software/visws/video-io.md).
+
 The NT video capture driver pairs each of four video channel windows (`0xf8000000` to `0xfb000000`) with an eight-byte control
 pair in the audio window's page at `0xff001340`, `0xff001348`, `0xff001350` and `0xff001358` (the whole page is at
 `0xff001000`; Linux names nothing above `+0x30c`). Established as mappings. The driver uses each pair the way the audio engine's

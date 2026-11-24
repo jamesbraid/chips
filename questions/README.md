@@ -461,6 +461,8 @@ Checked the "Madison L3 cache-as-RAM: what PAL 520's commands do in silicon" ent
 
 - **HAL requirements open points.** *[route: design decision for the loader and x64; missing source for the XP HAL contract; software now for unread HAL routines]* What loads XP and what it hands the HAL; XP HAL contract items without public Microsoft documentation; XP x64 on a long-mode board and non-ACPI x64; time-stamp counter agreement; unread HAL routines; cache-operation interrupt; host bridge ranges; power button without ACPI; boot video. See [questions/visws-hal-requirements-open.md](visws-hal-requirements-open.md).
 
+- **Video input and output open points.** *[route: missing source for chip behaviour; software now for the pixel formats and sync-source numbering]* Which chip decodes the video windows; pixel format meanings and the pixel clock; status bit meanings; the sync word's source numbers; the jack-to-channel binding and the board-presence rule; the I2C master's bit meanings. See [questions/visws-video-open.md](visws-video-open.md).
+
 ## O2 PROM software (added with platforms/ip32/prom-software.md)
 
 - **O2 PROM software.** *[route: software now]* Unknown: what writes the XFER marker the reset-time path tests, seven private ARCS vector entries, three unwalked driver records, whether the second `IP32.c` builder copy runs, the menu flag bit, and how the raw 4.18 flash dump (`a60e19b6…`) differs from the shipped image. See [questions/ip32-prom-software.md](ip32-prom-software.md).
