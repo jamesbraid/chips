@@ -1,6 +1,6 @@
 // @generated from devices/lithium/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 cbc969a5305a9cc50f316f28cf7b7d8154a015a08bebb4b1c4536654a6472587
+// input sha256 f55d609fbf3d6ed50536fd22773eb984a1b7fc8ba6392f99942e717583f9017f
 // Lithium (I/O ASIC of the SGI Visual Workstation 320 and 540): the PCI bridge window and the audio engine, as SGI's Linux platform code names them
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -126,7 +126,7 @@ pub mod intr_status {
         }
     }
 }
-/// Audio interrupt enable mask, same bit layout as the status. The driver sets bits by read-modify-write and clears them the same way. (inferred)
+/// Audio interrupt enable mask, same bit layout as the status. The driver sets bits by read-modify-write and clears them the same way. Reset state unknow (inferred)
 pub mod intr_mask {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x14;
