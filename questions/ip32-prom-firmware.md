@@ -31,3 +31,14 @@ repository owner's agreement and a plan that names each register's side effects.
   Route: the CRIME specification's status text, then a model that delays completion.
 - **Graphical menu and `ESC[35h`.** What the console-mode escape selects on a display and how the graphical menu behaves; no model
   has run it. Route: a display-console model run with the menu on screen.
+
+## GBE, video i2c and keyboard pages (2026-11-23)
+
+Status: **unknown**. Routes: read the named routine in the held image, or a model run that exercises it.
+
+- **Quiesce polls for 1, the kernel's stop routine for 0.** [The GBE firmware page](../platforms/ip32/prom-firmware-gbe.md) records the PROM quiesce (`0x8100db6c`) waiting for the three DMA enables to read 1; the kernel routine on [the GBE page](../devices/gbe/README.md) waits for them to read clear. Route: read both loops again for polarity, then the specification's status text.
+- **GBE i2c register polarity.** The PROM treats a written 1 as pulling a line low; the specification gives reset state 1. See [the video i2c page](../platforms/ip32/prom-firmware-video-i2c.md). Route: the specification section 2.11 text.
+- **Colour-map FIFO wait.** The PROM waits for the field to read 0 on revision 1 and 0x3f otherwise, though the specification calls it free entries. Route: the specification's FIFO text.
+- **Meaning of CRIME rendering-engine `0x400` bit 0.** The PROM takes it as the CRM revision. Route: the CRIME specification and the driver-side use.
+- **Fill, pixel, glyph and copy display operations, the EDID timing path, brightness-down, byte-read routines, MACE video block loader and chip register routines, keyboard decoder string selection and `poll_input`.** Read once only. Route: read each in full.
+- **fr_CH layout write past the map.** What the word at `0x81062310` is used for beyond the two loads at `0x810201b4` and `0x810201f8`, and whether choosing `fr_CH` damages it. Route: read those two routines in full.
