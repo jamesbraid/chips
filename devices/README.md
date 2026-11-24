@@ -95,6 +95,8 @@
 | [router_origin3000/](router_origin3000/registers.md) | network router as the Origin 3000 kernel reaches it (register numbers of a vector access) | Offsets and widths are established: a load or store in the cited routine reaches that offset with that width. |
 | [router_origin3000_rbrick/](router_origin3000_rbrick/registers.md) | Origin 3000 R-brick router registers outside the census (vector space) | Router register fields and link addresses that the shipped firmware and kernel use, and that the census of the... |
 | [router_sn1/](router_sn1/registers.md) | SN1 network router: port block, local routing table and remote reset mask (public header positions) | Addresses are port-relative: a port's block starts at the base the header computes from the link number L (1 to 8)... |
+| [saa7111/](saa7111/README.md) | Philips SAA7111A video decoder (analogue video input of the SGI Visual Workstation 320 and 540) | The analogue video input of the Visual Workstation is an I2C-controlled video decoder. |
+| [saa7121/](saa7121/README.md) | Philips SAA7121-class digital video encoder (analogue video output of the SGI Visual Workstation 320 and 540) | The analogue video output is an I2C-controlled digital video encoder. |
 | [scan/](scan/README.md) | Router scan-chain tunnel through the L1 (IP35) | Mode: no-spec (see references/documents/specs.md: no specification is held). |
 | [seeq_8003/](seeq_8003/README.md) | SEEQ 8003 and 80C03 Ethernet controller | The SEEQ 8003 is an 8-bit Ethernet data link controller. |
 | [shub/](shub/README.md) | SHub (SN2 node controller), SHub 1 and SHub 2 | SHub is the node controller of the Altix 3000 family and its successors (SGI's SN2 platform): one chip per node that... |
