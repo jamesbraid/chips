@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/bcm5701/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 436efa22dfbd338b59ab045de75aa7964b5b59e72228c2dd02f78cf733bc56ce -->
+<!-- input sha256 b5e566b6764828de2a6a84d011da9ac203600b9408a51e1e3144d9e9bdc71c19 -->
 <genxml unit="bcm5701" prefix="BCM5701" title="Broadcom BCM5701 gigabit Ethernet controller (PCI 14e4:1645), identity and the values IRIX's driver programs" from="Broadcom BCM57XX Host Programmer Interface Specification 57XX-PG105-R (2008-01-29); IRIX 6.5 Origin 350 gigabit Ethernet driver object; Linux tg3; OpenBSD bge">
   <doc>Constants only. The BCM5701's register map is Broadcom's programmer's guide (57XX-PG105-R) and is not repeated here. This unit records the identity values, the PHY address and the values the shipped IRIX driver writes at reset and init on the IO9, each with the register it goes to in its doc text, so that a driver or model author can compare them with PG105's recommendations and with the public drivers. Grades say how each item was derived: established means the shipped object or PG105 states it; inferred means a reading of what a value does. The values are software expectations of one driver, not measurements of the chip.</doc>
   <constant name="CHIP_ID_A0" value="0x0" grade="established" from="Broadcom BCM57XX Host Programmer Interface Specification Table 2; Linux tg3; OpenBSD bge"/>
@@ -11,8 +11,8 @@
   <constant name="FIRMWARE_MAILBOX_DONE" value="0xb49a89ab" grade="established" from="Broadcom BCM57XX Host Programmer Interface Specification (initialisation step 17); IRIX 6.5 Origin 350 gigabit Ethernet driver object"/>
   <constant name="FIRMWARE_MAILBOX_MAGIC" value="0x4b657654" grade="established" from="Broadcom BCM57XX Host Programmer Interface Specification (initialisation step 17); IRIX 6.5 Origin 350 gigabit Ethernet driver object; Linux tg3"/>
   <constant name="FIRMWARE_MAILBOX_NIC_ADDRESS" value="0xb50" grade="established" from="Broadcom BCM57XX Host Programmer Interface Specification (initialisation step 17); IRIX 6.5 Origin 350 gigabit Ethernet driver object"/>
-  <constant name="IRIX_DMA_RW_CTRL_PCI" value="0x761b0480" grade="established" from="IRIX 6.5 Origin 350 gigabit Ethernet driver object"/>
-  <constant name="IRIX_DMA_RW_CTRL_PCIX" value="0x760b0080" grade="established" from="IRIX 6.5 Origin 350 gigabit Ethernet driver object"/>
+  <constant name="IRIX_DMA_RW_CTRL_PCI" value="0x765b0480" grade="established" from="IRIX 6.5 Origin 350 gigabit Ethernet driver object"/>
+  <constant name="IRIX_DMA_RW_CTRL_PCIX" value="0x764b0080" grade="established" from="IRIX 6.5 Origin 350 gigabit Ethernet driver object"/>
   <constant name="IRIX_GRC_MODE_CLEAR" value="0x36" grade="established" from="IRIX 6.5 Origin 350 gigabit Ethernet driver object"/>
   <constant name="IRIX_GRC_MODE_SET" value="0x10030000" grade="established" from="IRIX 6.5 Origin 350 gigabit Ethernet driver object"/>
   <constant name="IRIX_HOSTCC_MODE" value="0x502" grade="established" from="IRIX 6.5 Origin 350 gigabit Ethernet driver object"/>

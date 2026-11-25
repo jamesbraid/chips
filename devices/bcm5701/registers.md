@@ -1,6 +1,6 @@
 <!-- generated from devices/bcm5701/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 436efa22dfbd338b59ab045de75aa7964b5b59e72228c2dd02f78cf733bc56ce -->
+<!-- input sha256 b5e566b6764828de2a6a84d011da9ac203600b9408a51e1e3144d9e9bdc71c19 -->
 
 # Broadcom BCM5701 gigabit Ethernet controller (PCI 14e4:1645), identity and the values IRIX's driver programs
 
@@ -22,8 +22,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `FIRMWARE_MAILBOX_DONE` | 0xb49a89ab | established | Broadcom BCM57XX Host Programmer Interface Specification (initialisation step 17); IRIX 6.5 Origin 350 gigabit Ethernet driver object | One's complement of the magic: the boot code writes it when it has finished. PG105 allows 1 s for flash parts and 10 s for serial EEPROM parts; IRIX waits 750 ms. |
 | `FIRMWARE_MAILBOX_MAGIC` | 0x4b657654 | established | Broadcom BCM57XX Host Programmer Interface Specification (initialisation step 17); IRIX 6.5 Origin 350 gigabit Ethernet driver object; Linux tg3 | Value the driver writes to the firmware mailbox before reset. |
 | `FIRMWARE_MAILBOX_NIC_ADDRESS` | 0xb50 | established | Broadcom BCM57XX Host Programmer Interface Specification (initialisation step 17); IRIX 6.5 Origin 350 gigabit Ethernet driver object | NIC SRAM address of the firmware handshake mailbox. The driver writes 0x4b657654 and waits for the boot code to replace it with the complement. |
-| `IRIX_DMA_RW_CTRL_PCI` | 0x761b0480 | established | IRIX 6.5 Origin 350 gigabit Ethernet driver object | Config 0x6c value for conventional PCI mode on the BCM5701 (bit 2 of config 0x70 set). PG105 recommends 0x763f000f for the BCM5700 and BCM5701. |
-| `IRIX_DMA_RW_CTRL_PCIX` | 0x760b0080 | established | IRIX 6.5 Origin 350 gigabit Ethernet driver object | Config 0x6c value for PCI-X mode on the BCM5701. PG105 recommends 0x761b000f. |
+| `IRIX_DMA_RW_CTRL_PCI` | 0x765b0480 | established | IRIX 6.5 Origin 350 gigabit Ethernet driver object | Config 0x6c value for conventional PCI mode on the BCM5701 (bit 2 of config 0x70 set). The value includes the memory-read-multiple bit (0x400000); the assert-all-byte-enables bit is clear. PG105 recommends 0x763f000f for the BCM5700 and BCM5701. |
+| `IRIX_DMA_RW_CTRL_PCIX` | 0x764b0080 | established | IRIX 6.5 Origin 350 gigabit Ethernet driver object | Config 0x6c value for PCI-X mode on the BCM5701. The value includes the memory-read-multiple bit (0x400000). PG105 recommends 0x761b000f. |
 | `IRIX_GRC_MODE_CLEAR` | 0x36 | established | IRIX 6.5 Origin 350 gigabit Ethernet driver object | Mode control (0x6800) bits cleared after reset: byte and word swap of non-frame data and of frame data. |
 | `IRIX_GRC_MODE_SET` | 0x10030000 | established | IRIX 6.5 Origin 350 gigabit Ethernet driver object | Mode control (0x6800) bits set at init: host stack-up, host send BDs and the flow-control attention interrupt. The force-32-bit-PCI bit (0x8000) is not set. |
 | `IRIX_HOSTCC_MODE` | 0x502 | established | IRIX 6.5 Origin 350 gigabit Ethernet driver object | Host coalescing mode (0x3c00): enable, clear ticks on send BD events, 32-byte status block. |
