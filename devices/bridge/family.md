@@ -286,7 +286,7 @@ Octane, Origin 200 and Origin 2000 run the first; the Origin 350 runs the second
 | PCI I/O window | `0x1_0000_0000`, rev 4+ only | `0x1_0000_0000`, no revision gate (OpenBSD gates only Bridge; the captured Xbridge is rev 2) | not available | established (OpenBSD) |
 | configuration windows | `0x20000`, 8 devices | same | same, off by one | established |
 
-Interrupt line routing (which board trace feeds which pin) is a board property, not a chip property. See the board pages.
+Interrupt line routing (which board trace feeds which pin) is a board property, not a chip property. See the board pages (for example [the Origin 300 head E option slots](../../platforms/ip35/origin300-head-e-option-slots.md)).
 
 ## Interrupt delivery as Crosstalk writes
 
