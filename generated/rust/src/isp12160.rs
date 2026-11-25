@@ -1,6 +1,6 @@
 // @generated from devices/isp12160/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 cc345df57574c39b0c2860a5cc07349b367f0135bb0f3f97b591905016fd7b7e
+// input sha256 c3f0b6ec38aa2747d863993cbe87f8d6cfc4401b033091cf4cc494aa71fdec08
 // QLogic ISP12160 dual-channel Ultra3 SCSI host adapter (PCI 1077:1216), host registers, mailbox protocol and queue entry formats
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -238,7 +238,7 @@ pub mod cdma_control {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x82;
 }
-/// Data DMA channel 0 configuration, bank 3 only. Same bits as the command channel. (established)
+/// Data DMA channel 0 configuration, bank 3 only. Same bits as the command channel. Inferred because only the two public drivers, which share ancestry, t (inferred)
 pub mod ddma0_cfg {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0xa0;

@@ -203,7 +203,7 @@ doc = "Host command and control register in the default bank. A write carries a 
 host_int = { bits = [7, 7], grade = "established", doc = "Read: a host-to-RISC interrupt (a mailbox command) is pending. Set by command 5, cleared by the RISC or by command 6." }
 risc_reset = { bits = [6, 6], grade = "established", doc = "Read: RISC reset in progress. IRIX polls it clear for up to 1 s after a reset and release." }
 risc_paused = { bits = [5, 5], grade = "established", doc = "Read: RISC paused. IRIX polls it set after a pause command." }
-bios_enable = { bits = [0, 0], grade = "inferred", doc = "Data bit of the BIOS command (0x9): all drivers send the command with it clear. IRIX's header names the command write-BIOS-enable and the BSDs and Linux name it disable, so the polarity is not settled." }
+bios_enable = { bits = [0, 0], grade = "inferred", doc = "Data bit of the BIOS command (0x9): the IRIX source, OpenBSD and NetBSD send the command with it clear, Linux ORs it into a larger write, and the shipped IRIX controller object does not send it. IRIX's header names the command write-BIOS-enable and the BSDs and Linux name it disable, so the polarity is not settled." }
 
 [registers.gpio_data]
 offset = 0xcc
@@ -252,9 +252,9 @@ access = "rw"
 width = 16
 reset = "unknown"
 space = "dma_bank"
-grade = "established"
-from = "OpenBSD qlw (QLW_DDMA_CFG_1080); NetBSD isp; IRIX 6.5 Bedrock-class controller object ql_reset_interface"
-doc = "Data DMA channel 0 configuration, bank 3 only. Same bits as the command channel."
+grade = "inferred"
+from = "OpenBSD qlw (QLW_DDMA_CFG_1080); NetBSD isp (DDMA_CONF)"
+doc = "Data DMA channel 0 configuration, bank 3 only. Same bits as the command channel. Inferred because only the two public drivers, which share ancestry, touch it: IRIX sets the burst bit in the command channel and in the register at 0xc0 and leaves this one alone."
 
 [registers.ddma0_control]
 offset = 0xa2
@@ -331,7 +331,7 @@ doc = "Report the firmware version: mailboxes 1 to 3 return major, minor and sub
 [constants.OP_LOAD_RAM_A64]
 value = 0x9
 grade = "established"
-from = "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+from = "IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
 doc = "Load RISC RAM from host memory with a 64-bit address: mailbox 1 RISC address, mailbox 2 address bits 31:16, mailbox 3 bits 15:0, mailbox 4 word count, mailbox 6 bits 63:48, mailbox 7 bits 47:32. Linux and NetBSD send it and the shipped IRIX object uses it for this part (it uses word-by-word writes only for the ISP1040). The IRIX source names a different 64-bit load opcode, 0x50, which the shipped object does not send."
 
 [constants.OP_DUMP_RAM_A64]
@@ -445,8 +445,8 @@ doc = "Clear the RISC-to-host interrupt, after releasing the semaphore."
 [constants.HC_BIOS]
 value = 0x9000
 grade = "established"
-from = "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
-doc = "The BIOS command; sent with the data bit clear after a reset so that the RISC runs from RAM. Polarity naming is disputed (see hccr.bios_enable)."
+from = "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+doc = "The BIOS command; the IRIX source, OpenBSD and NetBSD send it with the data bit clear after a reset so that the RISC runs from RAM, and Linux ORs it into one write with reset and release. The shipped IRIX controller object does not send it. Polarity naming is disputed (see hccr.bios_enable)."
 
 [constants.MBS_BUSY]
 value = 0x4
