@@ -211,9 +211,10 @@ write it to Config, read Config back and compare:
 - IP27 6.156 payload: `lw` of the word at `0x9000000010000064` (`0xbfc00c80`), `mtc0` to Config (`0xbfc00c84`), `mfc0` back
   (`0xbfc00c8c`), compare bits 15:0 (`andi 0xffff` both sides, `bne` at `0xbfc00c94`), then compare bits 24:16 (`srl 16`,
   `andi 0x1ff`, `beq` at `0xbfc00ccc`). A mismatch stores the progress code `0xb4` (`0xbfc00d04`, again at `0xbfc00d80`) and calls the routine at `0xbfc38fe0`, which
-  was not read. Established for the compare; unknown for what the routine does.
+  zeroes the slice's CPU-enable doubleword and returns (read in [reset-mode-bits.md](../../platforms/ip35/reset-mode-bits.md)). Established
+  for the compare and the callee; unknown whether the processor stops on silicon.
 - IP35 6.210 payload: the same sequence with the word at `0x9000000018000064` (`0xbfc006a8`), `mtc0` at `0xbfc006ac`,
-  compare at `0xbfc006bc` and `0xbfc006f4`, failure code `0xb4` stored at `0xbfc00730` and `0xbfc00770`, then a call to `0xbfc50c34` (not read). The word is read at physical `0x18000064`, not
+  compare at `0xbfc006bc` and `0xbfc006f4`, failure code `0xb4` stored at `0xbfc00730` and `0xbfc00770`, then a call to `0xbfc50c34` (read in [reset-mode-bits.md](../../platforms/ip35/reset-mode-bits.md)). The word is read at physical `0x18000064`, not
   `0x10000064`. Established. The IP27 4.9 and 5.x PROMs do not write Config at all at reset (their Config reads are the cache-size
   helpers at `0xbfc02ca0` to `0xbfc02ce4`).
 
@@ -228,12 +229,13 @@ is what the images say they do:
 - 16 IP27 PROM images (6.57, 6.60, 6.62, 6.64, 6.69, 6.75, 6.80, 6.94 and 6.103 to 6.156) carry an interactive menu that asks for the secondary cache size, CPU and hub frequency,
   machine type, CPU type, then either individual fields (DDR SRAM, tandem mode bit, SysClk divisor, SCClk divisor, SCClk tap,
   outstanding requests) or the prompt "Enter raw MIPS mode bits" (format `[  0x%x] : `, string at payload `0x69538` in 6.156). The
-  raw prompt can supply a word with any bit 15 value. No code reference to these strings was found by the usual `lui`/`ori`/pointer
-  searches, so where the answer is stored was not traced. The strings are established; the code is unread, so what it does is unknown.
+  raw prompt can supply a word with any bit 15 value. The prompt is reached from the `powerflash` command and stores the word unmasked
+  at record `+4` (traced in [reset-mode-bits.md](../../platforms/ip35/reset-mode-bits.md); the references go through a global pool, which is why
+  the `lui`/`ori` searches missed it).
 - 18 IP35 PROM images (6.131 to 6.211) list the command `setmodebits NODE [...]` ("Prgm modebits with values"), the prompt "Enter raw
   mode bits", and name the stored fields `HubModeBits` and `CpuCfg0Reg` to `CpuCfg3Reg`; there is also `verify_modebits`. The
-  command table entry is at payload `0x13f9c0`; its handler was not located (the table entry carries a small id word, not a
-  pointer). The strings are established; the code is unknown.
+  command table entry is at payload `0x13f9c0`; the table entry carries a small id word, and the handler is found through a separate pointer array (handler
+  `0xbfc202a8` in 6.210, traced in [reset-mode-bits.md](../../platforms/ip35/reset-mode-bits.md)).
 - 15 IO6 PROMs print the Config word with named fields (the line `<15>    MemEnd` is the bit 15 entry), 28 carry the message "CPU and PROM modebits
   mismatch."; the six IP27 images 4.9 to 5.19 carry a symbol-name table with
   `get_endian` (its code was not located). The strings are established; the behaviour is unknown.
@@ -325,6 +327,7 @@ fields; no little-endian MIPS ARC firmware is held).
   register map for the CPU board and a run; no image or capture answers it.
 - Which command in `ide.IP22` could reach the flip routine, and what `set_endianness` and `bset_endianness` set in the IP20, IP22
   and IP28 kernels: decode the kernel objects.
-- Where the IP27 raw-mode-bits prompt and the IP35 `setmodebits` command store the word, and what their handlers do with bit 15.
+- Whether the Hub and Bedrock replay the flash mode word at a cold reset (the stores are traced: the raw prompts keep bit 15 as
+  typed; see [reset-mode-bits.md](../../platforms/ip35/reset-mode-bits.md)).
 - Whether any shipped software writes the O2 or Octane CPU mode word or the CRIME or HEART cold-reset bits: not found in the PROMs;
   the IRIX kernels and the IP30/IP32 diagnostics were not searched for them.

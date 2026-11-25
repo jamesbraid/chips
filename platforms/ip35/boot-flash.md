@@ -82,7 +82,7 @@ grades the same offsets established.
 | +0x28 | 1 (ECC enable) | observed |
 | +0x2c | 0x10 (flash timing) | observed |
 | +0x30 | machine type: 0, 1 or 2 | observed |
-| +0x34 | 0 (checksum adjustment; rule unknown) | observed |
+| +0x34 | 0 (checksum adjustment; the flashers set it so the record's byte sum equals the running PROM's, see [reset-mode-bits.md](reset-mode-bits.md)) | observed |
 | +0x3c | 0x10 (flash write timing) | observed |
 
 The comparison, graded observed as reported: the PROM checks +0x00, 0x04, 0x08, 0x10, 0x18,
