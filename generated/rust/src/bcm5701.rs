@@ -1,6 +1,6 @@
 // @generated from devices/bcm5701/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 436efa22dfbd338b59ab045de75aa7964b5b59e72228c2dd02f78cf733bc56ce
+// input sha256 b5e566b6764828de2a6a84d011da9ac203600b9408a51e1e3144d9e9bdc71c19
 // Broadcom BCM5701 gigabit Ethernet controller (PCI 14e4:1645), identity and the values IRIX's driver programs
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -13,8 +13,8 @@ pub const CHIP_ID_B5: u32 = 0x105; // established
 pub const FIRMWARE_MAILBOX_DONE: u32 = 0xb49a89ab; // established
 pub const FIRMWARE_MAILBOX_MAGIC: u32 = 0x4b657654; // established
 pub const FIRMWARE_MAILBOX_NIC_ADDRESS: u32 = 0xb50; // established
-pub const IRIX_DMA_RW_CTRL_PCI: u32 = 0x761b0480; // established
-pub const IRIX_DMA_RW_CTRL_PCIX: u32 = 0x760b0080; // established
+pub const IRIX_DMA_RW_CTRL_PCI: u32 = 0x765b0480; // established
+pub const IRIX_DMA_RW_CTRL_PCIX: u32 = 0x764b0080; // established
 pub const IRIX_GRC_MODE_CLEAR: u32 = 0x36; // established
 pub const IRIX_GRC_MODE_SET: u32 = 0x10030000; // established
 pub const IRIX_HOSTCC_MODE: u32 = 0x502; // established

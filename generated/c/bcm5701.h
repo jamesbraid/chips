@@ -1,7 +1,7 @@
 /* generated from devices/bcm5701/registers.toml by defs-gen - do not edit,
  * change the source */
 /* defs-gen 4 */
-/* input sha256 436efa22dfbd338b59ab045de75aa7964b5b59e72228c2dd02f78cf733bc56ce */
+/* input sha256 b5e566b6764828de2a6a84d011da9ac203600b9408a51e1e3144d9e9bdc71c19 */
 /* Broadcom BCM5701 gigabit Ethernet controller (PCI 14e4:1645), identity and
  * the values IRIX's driver programs */
 #ifndef BCM5701_GEN_H
@@ -20,9 +20,9 @@
 #define BCM5701_FIRMWARE_MAILBOX_MAGIC               0x4b657654u
 #define BCM5701_FIRMWARE_MAILBOX_NIC_ADDRESS         0xb50u /* established */
 /* established */
-#define BCM5701_IRIX_DMA_RW_CTRL_PCI                 0x761b0480u
+#define BCM5701_IRIX_DMA_RW_CTRL_PCI                 0x765b0480u
 /* established */
-#define BCM5701_IRIX_DMA_RW_CTRL_PCIX                0x760b0080u
+#define BCM5701_IRIX_DMA_RW_CTRL_PCIX                0x764b0080u
 #define BCM5701_IRIX_GRC_MODE_CLEAR                  0x36u /* established */
 /* established */
 #define BCM5701_IRIX_GRC_MODE_SET                    0x10030000u

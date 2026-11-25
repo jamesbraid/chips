@@ -103,16 +103,16 @@ from = "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
 doc = "Config 0x68 value IRIX keeps: indirect access, clock control and PCI state read-write, endian word swap, interrupt masked. Written as 0xbb (clear interrupt set) at the start of reset."
 
 [constants.IRIX_DMA_RW_CTRL_PCI]
-value = 0x761b0480
+value = 0x765b0480
 grade = "established"
 from = "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
-doc = "Config 0x6c value for conventional PCI mode on the BCM5701 (bit 2 of config 0x70 set). PG105 recommends 0x763f000f for the BCM5700 and BCM5701."
+doc = "Config 0x6c value for conventional PCI mode on the BCM5701 (bit 2 of config 0x70 set). The value includes the memory-read-multiple bit (0x400000); the assert-all-byte-enables bit is clear. PG105 recommends 0x763f000f for the BCM5700 and BCM5701."
 
 [constants.IRIX_DMA_RW_CTRL_PCIX]
-value = 0x760b0080
+value = 0x764b0080
 grade = "established"
 from = "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
-doc = "Config 0x6c value for PCI-X mode on the BCM5701. PG105 recommends 0x761b000f."
+doc = "Config 0x6c value for PCI-X mode on the BCM5701. The value includes the memory-read-multiple bit (0x400000). PG105 recommends 0x761b000f."
 
 [constants.IRIX_GRC_MODE_CLEAR]
 value = 0x36

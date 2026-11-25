@@ -33,7 +33,7 @@ The IRIX id table (five rows in the object's data) accepts only these four-tuple
 
 ## PCI-X and the bus
 
-The part has PCI 2.2 and PCI-X 1.0 interfaces and a 64-bit data path. PCI state (config `0x70`) bit 2 clear means PCI-X. `tg3` refuses a 5700-to-5704 part with no PCI-X capability even on a conventional bus, so a model must present one. IRIX reads the state dword and branches on bit 2 to choose the DMA control word (below). Which mode each IO9 head runs is open (RE-5 on the design's list; not settled here).
+The part has PCI 2.2 and PCI-X 1.0 interfaces and a 64-bit data path. PCI state (config `0x70`) bit 2 clear means PCI-X (PG105 Table 177, `tg3` and IRIX agree; PG105's Table 61 states the opposite condition for its two DMA control values, so its labels there are suspect). `tg3` refuses a 5700-to-5704 part with no PCI-X capability even on a conventional bus, so a model must present one. IRIX reads the state dword and branches on bit 2 to choose the DMA control word (below). Which mode each IO9 head runs is open (RE-5 on the design's list; not settled here).
 
 ## Station address and EEPROM
 
@@ -60,7 +60,7 @@ All offsets are BAR offsets (the driver maps the 64 KiB standard window, PCI sta
 | config `0x68` misc host control | `0xba`: indirect access (bit 7), clock control read-write (5), PCI state read-write (4), endian word swap (3), mask interrupt (1; cleared to enable interrupts) | endian byte swap (bit 2) and register word swap (bit 6) never set |
 | `0x6800` mode control | bits `0x36` cleared at reset; later `|= 0x10030000`: host stack-up (bit 16), host send BDs (bit 17), flow-control attention interrupt (bit 28) | no byte or word swap of data or non-frame data; bit 15 (force 32-bit PCI) not set |
 | `0x6804` misc configuration | bits 7:1 set to `0x42` (a prescaler of 66, so the `0x680c` timer ticks per microsecond at 66 MHz) | PG105 step 32 says write 65 |
-| config `0x6c` DMA read/write control | conventional PCI `0x761b0480`, PCI-X `0x760b0080` (read command 6, write command 7; watermarks 128 bytes conventional, 384 read and 128 write PCI-X; read boundary 128 only in conventional mode) | PG105 Table 61: `0x763f000f` conventional, `0x761b000f` PCI-X. IRIX leaves minimum-DMA at 0 or `0x80`, and does not set the assert-all-byte-enables or memory-read-multiple bits that `tg3` sets on the 5700 and 5701. A record word can replace the low 24 bits |
+| config `0x6c` DMA read/write control | conventional PCI `0x765b0480`, PCI-X `0x764b0080` (read command 6, write command 7, memory-read-multiple bit `0x400000` set for device `0x1645`; read boundary 128 only in conventional mode; watermark fields as encoded, their byte meanings not checked against PG105) | PG105 Table 61: `0x763f000f` and `0x761b000f` (see the note below on which is which). IRIX sets memory-read-multiple, as `tg3` does on the 5700 and 5701, but not assert-all-byte-enables (`0x800000`), which it sets only for the 5704 and 5800 parts; the low byte is `0x80` in both values where PG105 has `0x0f`. A record word can replace the low 24 bits |
 | `0x6808` local control | `|= 0x9008`: attention interrupts (bit 3), GPIO 1 output enable and output high | no other GPIO |
 | `0x4000` memory arbiter | `|= 2` | |
 

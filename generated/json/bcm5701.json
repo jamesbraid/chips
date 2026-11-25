@@ -1,6 +1,6 @@
 {
  "generator": "defs-gen 4",
- "input_sha256": "436efa22dfbd338b59ab045de75aa7964b5b59e72228c2dd02f78cf733bc56ce",
+ "input_sha256": "b5e566b6764828de2a6a84d011da9ac203600b9408a51e1e3144d9e9bdc71c19",
  "schema": "defs-flat/1",
  "source": "devices/bcm5701/registers.toml",
  "profile": "public",
@@ -72,7 +72,7 @@
    "unit": "bcm5701",
    "kind": "constant",
    "name": "IRIX_DMA_RW_CTRL_PCI",
-   "value": 1981482112,
+   "value": 1985676416,
    "count": 1,
    "grade": "established",
    "from": "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
@@ -81,7 +81,7 @@
    "unit": "bcm5701",
    "kind": "constant",
    "name": "IRIX_DMA_RW_CTRL_PCIX",
-   "value": 1980432512,
+   "value": 1984626816,
    "count": 1,
    "grade": "established",
    "from": "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
