@@ -196,7 +196,7 @@ public `pciio.h` and `pcibr.h`; the binary tests the same bit positions.
 
 So the brief's pair is two different mappings, not one transformed into the other. `0xaa80_0000_00bf_0000` is the firmware image and is what the card must be given for Load RAM; `0xa380_...` is the queue
 area, whose address is passed by the queue-initialise mailbox commands (which command carries it is **inferred** from the call sites; the opcodes were not decoded). Both decode correctly under the table above with target `0xa`, so the run's
-PIC was in conventional PCI mode (a PCI-X mode PIC would have cleared bits 59 and 57 and produced `0xa180...` for both) and the master widget number was `0xa` (established for the arithmetic; inferred for what the run's attach stored).
+PIC was in conventional PCI mode (a PCI-X mode PIC would have cleared bits 59 and 57 and produced `0xa080...` for the firmware image and `0xa180...` for the queues) and the master widget number was `0xa` (established for the arithmetic; inferred for what the run's attach stored).
 Correction to the entry above in [devices/pic/README.md](README.md): the second scatter word `0x1001460` still carries the 64-bit flag (`0x40` is in `0x1460`); what differs is channel 0 against channel 1 (`ori` at `0x5638`, selected by a byte at `+417` of the caller's record, `0x5624` to `0x564c`).
 
 **Node number (established for the shift; inferred for the meaning).** `pcibr_directmap_init` (`pcibr.o` `0x1080`) builds its own probe address as `nasid << 33` (`dsll32 .., 1` at `0x10d4`), and one path of `kvtophys` keeps only the low 40 bits of its argument (`ddmap.o` `0x2408` to `0x2414`; which path a kernel buffer takes was not traced). The observed offset
@@ -490,6 +490,36 @@ Question: which mode does each PIC head run in on the IO9, the Tezro and the Ony
 An IO9 bus therefore runs conventional PCI, so the 32-bit direct window exists there; an option bus fitted only with PCI-X cards runs PCI-X and has no 32-bit direct window. Software reads the mode from `+0x08` bit 33 at attach (IRIX, SN2 PROM) or from the firmware's description (SN2 Linux). Where the L2 `pci` command gets its mode column from (the PIC or the system controller's own sensing) is not known here; the sysco repository holds the controller side. The text "100 MHz PCI-X" in `hinv` comes from a driver or the inventory tool; the kernel objects searched (`pcibr.o`, `qlfc.o`, `if_tg.o`, `ioc4.o`) do not contain it, and `qlfc.o` prints its own "CTLRMODE" line from the card's mode bits, so the source of that text is unread.
 
 **Not settled.** The chip's strap or sensing logic for the mode, and whether bits 35:34 duplicate Control 5:4: a PIC specification or a read of both registers on a bus of each mode. The mode of a Tezro or Onyx 350 head: a `pci` capture from those machines.
+
+## Direct map and 64-bit direct attributes for node 0
+
+**Direct-map register (`+0x80`): fields.** Widget bits 23:20, add-512-MiB bit 17, offset bits 16:0, as above. The PROM and IRIX write it differently:
+
+| Writer | Value for node 0 | How | Grade |
+| --- | --- | --- | --- |
+| IP35 PROM 6.210, head init `0x1fc4c830` (`sw` at `0x1fc4c920`, in the delay slot of the branch at `0x1fc4c91c`, so always executed) | `hub_widget_id << 20`: offset 0, bit 17 clear. The id is `II_WCR` bits 3:0 read through `0x1fc53208`; the PROM writes the low word (`+0x84`) with a four-byte store, and writes no offset, so a remote node's offset is also 0 here | `sw a1, 0x84(s0)`; 6.211 has the same store at `0x1fc4c924` (instruction match) | established |
+| BaseIO monitor (image `0x8cbb0`) | `(nasid << 2) \| (old & 0xf00000)`, so widget field kept, bit 17 cleared; 0 for node 0 | two attach routines | inferred (the chip-type test was not traced) |
+| IRIX 6.5.30 `pcibr_directmap_init` (`pcibr.o` `0x1080`) | widget = the master widget id the attach stored, offset = `(nasid << 33) >> 31` = `nasid << 2`, bit 17 clear: `hub_widget_id << 20` for node 0. The bit-17 branch needs the node layer to return exactly `0x20000000`; `hub_dmatrans_addr` (`kernel.o` `0x277c`) returns its third argument unchanged, which is `nasid << 33`, so bit 17 is never set (inferred from the call, since a different caller is not excluded). Written with a 64-bit read-modify-write through the field setters | established for the code |
+| SN2 PROM (reference) | writes 0, then bits 23:20 = the hub's `II_WCR` widget id | `0xffab0d6c`, `0xffab0d9c` | established |
+
+The hub widget id that fills bits 23:20 is a property of the node, not of the PIC: observed 0xa on a Tezro and 0xb on an Onyx 350 graphics blade (see [prom-host-xio-port.md](../../platforms/ip35/prom-host-xio-port.md)); a plain Origin 350's is unread (inferred 0xb). So node 0's direct-map word is `0x00a00000` on a Tezro and `0x00b00000` on an Onyx 350. The window it serves is PCI `0x8000_0000` to `0xffff_ffff` mapped to the first 2 GiB of that node's memory: crosstalk address `(offset << 31) + (PCI address - 0x8000_0000)`, target the widget field. The two firmware paths and IRIX agree for node 0, so a model needs the widget field and nothing more.
+
+**64-bit direct address attributes, as IRIX builds them (`pcibr.o` `0x2228`, plus the `0x3330` and `0x3494` steps of `pcibr_dmatrans_addr`; read in full).** Same bits as the table at the start of the Direct64 section; the new content is the whole set that the three IO9 drivers produce for target widget `W`, and the meaning of each bit.
+
+| Bit | Name | What IRIX sets it for | What it means | Grade |
+| --- | --- | --- | --- | --- |
+| 63:60 | target widget | the master widget id (`W`); a request whose node-layer address already has these bits uses them | the crosstalk widget that receives the request (the hub) | established (code); meaning from the XBridge table sibling |
+| 59 | prefetch | data-class and prefetch flags | the bridge may prefetch and keeps the read buffer valid across cycles | established as set by software; meaning inferred (XBridge Table 88) |
+| 58 | precise | the provider's precise flag only; none of the three drivers asks | not described for the sibling; effect unknown | established as set by software; meaning unknown |
+| 57 | virtual request (virtual channel 1) | the channel-1 flag, which the ISP12160 and BCM5701 drivers pass (a request without a channel flag gets channel 0) | the request uses the second crosstalk virtual channel; PCI mode needs a read-response buffer on that channel | established as set by software; meaning inferred |
+| 56 | barrier | command-class and barrier flags | the barrier-transaction bit in the crosstalk packet (XBridge Table 88: passed to the crosstalk interface) | established as set by software; meaning inferred |
+| 55 | swap | byte-stream flag (set), word-values flag (clear) | per-request swapper, the 64-bit counterpart of Device bit 19; byte positions unknown for the PIC | established as set by software; effect inferred |
+| 54:48 | unused | never set | | established |
+| 47:0 | address | physical address of the buffer (`kvtophys`), masked to 48 bits | | established |
+
+Per driver, with target `W = 0xa` (the top two bytes; the low 48 bits are the physical address): ISP12160 firmware image `0xaa80` (prefetch, virtual, swap); its request and response queues `0xa380` (barrier, virtual, swap); scatter-gather entries `0xaa80` on channel 1 or `0xa880` on channel 0. BCM5701 (`if_tg.o`): the descriptor and status rings use the command-class flags `0x2000050` and give `0xa300` (barrier, virtual, no swap); the buffers use the data-class flags `0x2000061` and give `0xaa00` (prefetch, virtual, no swap). The IOC4 IDE driver uses the 32-bit direct window, not these addresses. In PCI-X mode only barrier and swap survive: the ISP12160 firmware image becomes `0xa080`, its queues `0xa180`, the BCM5701 rings `0xa100` and buffers `0xa000`.
+
+**Not settled.** Whether an IP53 kernel differs from the held IP35 objects (no IP53 kernel object set is held; the 6.5.30 IP35 objects are the ones the Origin 350 and Tezro boot, which is inferred); what bit 58 and the unused bits do; and which byte positions the swap bits produce.
 
 ## Force registers
 
