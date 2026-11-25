@@ -445,7 +445,7 @@ vendor driver's flag routine and what public software sets; no PIC specification
   exercised by these three drivers except for the IOC4, whose value is whatever the PROM left.
 - **What the PROM expects in the Device registers (established for the comparison; what it implies is inferred).**
   Conflict: the check below sits on the path where the mode word's 0x40 bit is clear, while this page says a PIC takes the
-  0x40-set path (see the identification-word paths above), so it may never run for a PIC and the conclusion may be vacuous.
+  0x40-set path (see the identification-word paths above), so it may never run for a PIC and the conclusion may be vacuous. Part answer: the 0x40 bit is `DIAG_FLAG_NORESET`, and the widget-initialisation caller passes mode 0, so the check runs on that path ([sys_end section](facts-outside-census.md#system-endianness-sys_end-and-the-swap-controls-on-a-little-endian-host)); the capture is of the verbose diagnostic command, which the IP27 PROM source runs with the flag set (not checked in the IP35 binary).
   On the path where the mode word's 0x40 bit is clear, `bridge_sanity` (0xc00000001fc4d0d8 to 0xc00000001fc4d174) compares
   the low words at +0x204, +0x20c, +0x214 and +0x21c with `0x18001000`, `0x18001002`, `0x18001004` and `0x18001005`, and
   counts and prints a mismatch. Bit 19 (`0x80000`) is clear in all four, so a part passing that check has bit 19 clear
