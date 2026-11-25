@@ -111,6 +111,7 @@ Held in the project's document library, not committed here. Cited by document nu
 |---|---|---|---|
 | S16265EJ4V0DS (4th edition, June 2004) | NEC µPD720101 USB2.0 Host Controller data sheet | the whole data sheet, printed pp. 1 to 6 | Three cores on one PCI interface (two OHCI, one EHCI), two to five ports, port routing, INTA to INTC order, legacy support, clock set by BIOS or EEPROM. No ids and no register map: both are in the user's manual `S16336E`, which is not held. |
 | 57XX-PG105-R (2008-01-29) | Broadcom BCM57XX Host Programmer Interface Specification for the NetXtreme Family | contents; Table 1 (p.4), Table 2 (pp.5 to 7), "Dual MAC Modes of Operation" (p.25) | Family features, revision levels with device ids for BCM5701, BCM5704C/S, BCM5714 and BCM5715, and the dual-MAC function modes. The register chapters were not re-read for the 330. |
+| DB15-000333-02 (version 2.1, June 2006) | LSI Logic PCI-X to 3.0 Gbits/s Serial Attached SCSI (SAS) Host Adapters User's Guide | preface, printed p.vi | Card-level guide. Its preface names the LSISAS1064 as a PCI-X to 4-port and the LSISAS1068 as an 8-port SAS/SATA controller, and the LSISAS1064 technical manual `DB14-000274-xx`, which is not held. Nothing on registers. |
 | `pci.ids` version 2026.09.23 | The public PCI ID database | entries for `1000:0050`, `1095:0680`, `14e4:1644` to `16a8` and `1033:0035`, `1033:00e0` | Names of the ids. Not a statement of what any machine carries. |
 
 ## Published specifications held in this repository

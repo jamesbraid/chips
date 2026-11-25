@@ -8,7 +8,7 @@ has a register-contract page of its own. The machine itself, its guide and the c
 
 | Part | Contract page | Ids | Rating of the identification |
 |---|---|---|---|
-| LSI SAS/SATA controller | lsisas1064 | `1000:0050`, LSISAS1064, driver line observed | part observed; ids software expectation |
+| LSI SAS/SATA controller | [lsisas1064](../../devices/lsisas1064/README.md) | `1000:0050`, LSISAS1064, driver line observed | part observed; ids software expectation |
 | Silicon Image PCI to IDE | sii680 | `1095:0680`, SiI680 revision 2, driver line observed | part and revision observed; ids software expectation |
 | Broadcom Dual GigE | bcm5704 | vendor `14e4` inferred; device **unknown**, BCM5704C `1648` the leading candidate | inferred, weak |
 | NEC USB Host Controller | upd720101 | `1033:0035` (two OHCI) and `1033:00e0` (EHCI), µPD720101 | inferred from three functions and INTA/B/C; ids established as the family's |
@@ -74,7 +74,7 @@ picture in [the 330 page](altix-330.md#base-io-parts). The console gives the sam
 
 In the order the kernel meets them. Each line is the minimum; the detail is on the part's page.
 
-1. **LSI SAS1064** (lsisas1064): vendor `1000` device `0050`; one memory BAR with the
+1. **LSI SAS1064** ([lsisas1064](../../devices/lsisas1064/README.md)): vendor `1000` device `0050`; one memory BAR with the
    system interface registers at `0x00` to `0x93`; Doorbell reading READY (`0x10000000`) at power-up; the doorbell handshake
    for IOCFacts, PortFacts, IOCInit, PortEnable and EventNotification; IOCFacts with the download-boot flag clear,
    `NumberOfPorts = 1`, a non-zero request frame size and credits; PortFacts reporting initiator protocol and a non-zero
