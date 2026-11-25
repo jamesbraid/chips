@@ -51,7 +51,7 @@ and reads each back; later at `0xbfc03824` it zeroes both masks and then reads t
 bit 0 and bit 6 to be zero and local 1 bits 0, 2, 3 and 4 to be zero (it allows bit 1, bits 5, 6, 7, and the two GIO bits on local 0). IRIX
 computes `status AND mask` in software (`kernel.o` local 0 handler at `0x28c8`, local 1 at `0x2a1c`), and the PROM tolerates some set status bits
 with both masks zero. That is consistent with a status that ignores the mask, but a status that the part masks itself would be consistent with it too,
-so the unmasked reading is inferred. No shipped code ever writes a status register, so a write-1-to-clear is not used (a write has no known effect). Whether a status read has side effects is unknown; the shipped code reads status without ill effect repeatedly
+so the unmasked reading is inferred. Shipped code does write local 0 status: the IRIX 5.3 `lg1.a` member `lightInitInfo` reads the byte at `0x1fb801c3`, then writes it back with bit 4 cleared, at its +0x258 to +0x270 (established, from the binary; the newport repository's `platforms/lg1/prototype-hp2-warning.md` at 5330c10 records it). Whether the hardware clears a latched bit on that write is unknown. Whether a status read has side effects is unknown; the shipped code reads status without ill effect repeatedly
 (the PROM polls local 0 bit 5 for serial input).
 
 **Mask registers are plain 8-bit latches (established).** All bits read back what was written. A qtest should write and read `0xaa`
