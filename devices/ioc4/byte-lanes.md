@@ -36,7 +36,7 @@ Both layouts put UART `n` at `0x380 + 8n`. The Linux layout is the IRIX one with
 
 - IRIX side. The IRIX 6.5.30 development header `usr/include/sys/PCI/ioc4.h` declares the UART block in natural
   16550 order (receive, enable, identification, line control, modem control, line status, modem status, scratch) and
-  gives the two clock constants (see the UART clock page). The IP35 kernel object agrees:
+  gives the two clock constants (see [the UART clock page](uart-clock.md)). The IP35 kernel object agrees:
   `set_baud_ti` (`sio_ioc4.o` in `sduart.a`, sha256 `e68b526b...` for the archive, `0x83c`) reads line control at `+3`, sets
   its top bit, stores the divisor low byte at `+0` and the high byte at `+1`, and restores line control. The IP35 PROM
   6.210 serial set-up (`0x1fc45624`) does the same: `0x80` to `+3`, the divisor to `+1` and `+0`, then `+3` again, `0` to

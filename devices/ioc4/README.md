@@ -18,6 +18,7 @@ ATAPI, installer): [ata.md](ata.md).
 The OpenBSD driver for the serial ports, PS/2 controller and clock: [openbsd.md](openbsd.md).
 Which registers depend on the byte lane, for a little-endian host: [byte-lanes.md](byte-lanes.md).
 The NVRAM and calendar clock on the byte bus: [bytebus-clock.md](bytebus-clock.md).
+The UART input clock: [uart-clock.md](uart-clock.md).
 
 Census: [census/](census/census.md) (`census.tsv`, `fields.tsv`, `context.tsv`, `census-sites.tsv`), config
 [`tools/configs/ioc4.json`](../../tools/configs/ioc4.json), header [`generated/c/ioc4.h`](../../generated/c/ioc4.h).
@@ -422,7 +423,9 @@ None read. `ioc4_attach` writes the control, GPIO control, enables and both stat
 
 ## Open
 
-- **`0x24`**: the role is inferred (bus speed field). Open: why the clear is gated on revision 79 and what values above 1 mean.
+- **`0x24`**: the role is inferred (bus speed field). The IP35 PROM 6.210 makes the same revision 79 and speed field 0 clear, and picks the UART clock
+  from the PIC speed field, not from this register ([uart-clock.md](uart-clock.md)). Open: why the clear is gated on revision 79, the reset value and what
+  values above 1 mean.
 - **ATA DMA block**: roles are established by the Linux driver and the IRIX accesses agree ([devices/ioc4/coverage.md](coverage.md));
   index 8 is the end-of-transfer flag area, not a second table. Open: whether IRIX waits on that area, and the request's list layout.
 - **ATA error line**: the interrupt service is read in full (the `xide_intr_clear` entry above): mask 3 on the other-interrupt word, bit 1 the memory error, and the `(low word & 0x1e) == 8` test only selects a debug line. What is left is that the compare value 8 differs from where the public driver's table puts the ATA master (a field that masks to `0x10`). The two request words at +0xa4 and +0xa8 are the leading and trailing byte counts of a block-size rewrite ([devices/ioc4/coverage.md](coverage.md)).
