@@ -49,7 +49,7 @@ All paths are under `sys/arch/sgi/`; line numbers are at `7011342f6a72`.
 - A bug worth knowing before copying the file: `dsrtc_iof_ca` in `dsrtc.c` (lines 77 to 79) names `dsrtc_attach_ioc`, so
   the IOC4-specific `dsrtc_attach_iof` (lines 189 to 225) is never called. The IOC3 routine runs for the IOC4 and works because
   the two attach structures start with the same five fields and the byte bus base is the same `0x80000` that routine tests for.
-- The driver reads and writes all registers at plain offsets on a big-endian processor, which agrees with IRIX (byte lanes).
+- The driver reads and writes all registers at plain offsets on a big-endian processor, which agrees with IRIX ([byte lanes](byte-lanes.md)).
   A reading list for an operating system with its own IOC4 driver is `iof.c`, `iofreg.h`, `com_iof.c`, `dsrtc.c` and the IOC4 parts of
   `iockbc.c` and `ip27_machdep.c`, plus `xbridge.c` for the Device register choice. For the ATA channel, ring DMA and the pin blocks,
   use SGI's Linux ([notes](linux-driver-notes.md), [ATA](ata.md)) and the IRIX objects on [the chip page](README.md).
