@@ -15,6 +15,7 @@ the offsets the code reached.
 Field layouts and driver behaviour from the SGI Linux drivers: [registers-extra.md](registers-extra.md), [linux-driver-notes.md](linux-driver-notes.md).
 The ATA channel as the SLES 9 kernel, later Linux and the PROM's EFI use it (task file, DMA table and sequences, interrupts,
 ATAPI, installer): [ata.md](ata.md).
+The OpenBSD driver for the serial ports, PS/2 controller and clock: [openbsd.md](openbsd.md).
 
 Census: [census/](census/census.md) (`census.tsv`, `fields.tsv`, `context.tsv`, `census-sites.tsv`), config
 [`tools/configs/ioc4.json`](../../tools/configs/ioc4.json), header [`generated/c/ioc4.h`](../../generated/c/ioc4.h).
@@ -295,8 +296,9 @@ come from `objdump -dr` on the object.
 ## Against the public drivers (reported after the reading above)
 
 Sources: Linux v5.3 `include/linux/ioc4.h`, `drivers/misc/ioc4.c`, `drivers/tty/serial/ioc4_serial.c`, `drivers/ide/sgiioc4.c`
-(the `linux-5.3` pin) and the 2.4 `arch/ia64/sn/io/sn2/ioc4` code (the `linux-2.4.37` pin). No OpenBSD or NetBSD IOC4 driver
-exists. The PIC and Bedrock side of IP35 is in [../pic/README.md](../pic/README.md).
+(the `linux-5.3` pin) and the 2.4 `arch/ia64/sn/io/sn2/ioc4` code (the `linux-2.4.37` pin). OpenBSD's `iof` driver
+(serial, PS/2 and clock, no ATA) is listed in [openbsd.md](openbsd.md); NetBSD has no IOC4 driver. The PIC and Bedrock side of IP35 is in
+[../pic/README.md](../pic/README.md).
 
 | point | IRIX reading | public drivers | result |
 |---|---|---|---|
