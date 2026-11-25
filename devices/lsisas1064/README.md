@@ -32,7 +32,7 @@ Sources, each cited where used:
 | PCI ids | `1000:0050` (LSI Logic, "SAS1064 PCI-X Fusion-MPT SAS") | established for the name (`pci.ids`); software expectation for the match (`mptsas_pci_table`, `mptsas.c@c339f4010dea`) |
 | Present on a real 330 | one IOC, bus `0000:01`, device 1, function 0, INTA, driver line "LSISAS1064" | observed (the 330 console) |
 | Ports | `NumberOfPorts = 1` in IOCFacts; four phys (SAS IO Unit page 0 `NumPhys`) | observed for the port count; established that the part is a four-port controller and the 1068 an eight-port one (`p.vi@DB15-000333-02`); how many phys the 330 board wires out is unknown |
-| Firmware | runs from the chip's own non-volatile store; the driver neither uploads nor downloads firmware unless IOCFacts sets the download-boot flag | software expectation; observed that the IOC went operational at the first bring-up with no host-side firmware step |
+| Firmware | runs from the chip's own non-volatile store; the driver neither uploads nor downloads firmware unless IOCFacts sets the download-boot flag | software expectation; the console shows no firmware error, which does not rule out a silent host-side step, so the flag being clear is inferred |
 | Firmware version | `FWVersion.Word = 0x00040200` (major 0, minor 4, unit 2, dev 0) | observed |
 | Request queue depth | `MaxQ=203` | observed; `GlobalCredits = 203` inferred |
 | Chip revision (PCI revision id) | not known | unknown |
@@ -70,7 +70,7 @@ Nothing else about the chip was printed: no PCI revision, no firmware date, no p
 - Memory BAR: `mpt_mapresources` requests only memory BARs (`pci_select_bars(IORESOURCE_MEM)`), walks the resources in
   index order, and maps the first memory resource it finds with `ioremap(start, len)` (`mpt_mapresources`, `mptbase.c`, line 1636).
   An empty or absent memory BAR fails the probe with `-EINVAL`. On a 1064 the lowest-numbered memory BAR is the system
-  interface register block; the driver touches offsets `0x00` to `0x93` only, so the BAR must cover at least 0x94 bytes.
+  interface register block; the highest register the driver touches is RequestHiPriFifo at `0x48`, so the BAR must cover at least `0x4c` bytes.
   Its real size and the presence of a second memory BAR (diagnostic memory) are **unknown**. The driver uses a second
   one only through the diagnostic read/write registers below.
 - I/O BAR: remembered for the download-boot path (`pio_mem_phys`) and otherwise unused. Because the 1064 and 1068 share
@@ -103,7 +103,7 @@ All accesses are 32-bit. Software expectation throughout; what a register does b
 | `0x34` | IntMask | `0xffffffff` masks everything; the driver enables replies by writing `0x00000001`, that is, reply interrupt unmasked (bit 3 clear) and doorbell interrupt masked. |
 | `0x40` | RequestFifo | Post a request: frame bus address (low 32 bits) with a 2-bit block count in bits 1:0, see below. |
 | `0x44` | ReplyFifo | Write: return a free reply frame (address) or an address-reply acknowledgement. Read: next reply, or `0xffffffff` when empty. |
-| `0x48` | RequestHiPriFifo | not used by `mptsas` |
+| `0x48` | RequestHiPriFifo | Post a task-management request when `IOCFacts.IOCCapabilities` bit 0 is set and `MsgVersion >= 0x0105` (below); otherwise unused |
 | `0x50` | HostIndex | not used |
 | `0x90` | Fubar | not used |
 
@@ -124,8 +124,8 @@ Software expectation.
 5. `request_irq`, `pci_set_master`.
 6. Allocation of the reply frames (`reply_depth` of them, `0x50` bytes each) and post each address to `ReplyFifo`.
 7. `IOCInit` over the handshake, then `PortEnable` over the handshake. `PortEnable` may take a long time: the driver
-   waits up to 300 seconds for a SAS part. Then Doorbell must read `0x20000000` (operational); the driver polls once a
-   millisecond for `60 * HZ` iterations, which is 15 seconds at 250 Hz.
+   waits up to 300 seconds for a SAS part. Then Doorbell must read `0x20000000` (operational); the driver loops `60 * HZ`
+   times on `msleep(1)` (the source comment says 60 seconds; each sleep lasts at least a jiffy, so it is not shorter).
 8. `EventNotification` over the handshake (only if `IOCFacts.EventState` is 0).
 9. Config pages through the message queue: IOC page 1, IO Unit page 2 and Manufacturing page 0 (all optional, below),
    and IOC pages 2 and 3 only for a firmware that reports integrated RAID.
@@ -160,7 +160,7 @@ The driver's own checks and uses, so a model knows which values matter:
 | `IOCExceptions` | bit `0x0008` (persistent table full) triggers a persistent-table clear | clear |
 | `MaxChainDepth` | scatter-gather table size in `mptsas_probe` | unknown |
 | `WhoInit` | saved on first bring-up | unknown |
-| `BlockSize` | with the frame size, gives the 2-bit block count the driver ORs into the request FIFO value: `((63 / (BlockSize * 4)) + 1) & 3` | unknown |
+| `BlockSize` | the driver divides by it to get the 2-bit block count it ORs into the request FIFO value: `((63 / (BlockSize * 4)) + 1) & 3`; zero divides by zero | unknown; must be non-zero |
 | `Flags` | `0x01` download-boot (see Firmware), `0x04` host page buffer persistent | `0x01` must be clear; see below |
 | `ReplyQueueDepth` | `reply_depth = min(128, this)` | unknown |
 | `RequestFrameSize` | in dwords, must be non-zero; `req_sz = min(128, 4 * this)` | unknown |
@@ -170,7 +170,7 @@ The driver's own checks and uses, so a model knows which values matter:
 | `EventState` | 0 makes the driver send EventNotification | unknown |
 | `FWImageSize` | upload size when download-boot is set | unused when the flag is clear |
 | `FWVersion` | printed | `0x00040200` (observed) |
-| `IOCCapabilities` | not read by `mptsas` | unknown |
+| `IOCCapabilities` | bit 0 (high-priority queue) with `MsgVersion >= 0x0105` sends task management through `RequestHiPriFifo`, else through the doorbell handshake (see task management below); `mptscsih` is the reader | unknown |
 | `HostPageBufferSGE` | read for `MsgVersion >= 0x0105` when the buffer is not persistent: its length says how much host memory the driver must donate | unknown |
 
 ### PortFacts (request `Function = 5`, port 0; reply 0x28 bytes)
@@ -204,8 +204,9 @@ three-dword request; the reply is a plain default reply and the driver ignores i
   boots from host-held code. For a 1064 that boots from its own flash, the flag is clear, `ioc->upload_fw` is 0,
   `FWImageSize` is never used, and after a diagnostic reset the driver only waits up to 60 seconds for the doorbell to
   read READY (`mpt_diag_reset`, `mptbase.c`, line 3958). Software expectation.
-- On the real 330 the first line after the facts was the capability line, then operational; no upload or download
-  message appeared. Observed. Whether the chip has a flash part of its own, or the node board loads it, is
+- The 330 console shows the capability line and then a working host, with no firmware message. That is weak
+  evidence: a successful upload or download is silent at the default log level, and the 3.02.18 driver is not held, so
+  inferred only. Whether the chip has a flash part of its own, or the node board loads it, is
   **unknown**. Either way the model should set the flag clear and present READY after reset.
 - The firmware version word and ProductID above are the only identity values to reproduce. The 330 value
   (`0x00040200`) is observed and is not the version of any firmware image held here.
@@ -223,7 +224,8 @@ All frames are in host memory; the model reads and writes them by DMA. Software 
 - Completion, two forms. A context reply (bit 31 clear in the value read from `ReplyFifo`) carries the request index
   in bits 15:0, the callback index in bits 23:16 and a type in bits 30:29 (`0` SCSI initiator success reply). An address
   reply (bit 31 set) carries the reply frame address shifted right by one; the driver reads the reply frame, then
-  writes the same value back to `ReplyFifo` to return the frame. Only successful, error-free SCSI I/O may use a context
+  writes the frame's bus address (the value read, shifted left by one, so without the address-reply bit) back to
+  `ReplyFifo` to return the frame. Only successful, error-free SCSI I/O may use a context
   reply; everything with status, sense or a config page uses an address reply.
 - The reply path interrupts through INTx whenever `ReplyFifo` is non-empty and `IntMask` bit 3 is clear.
 
@@ -259,7 +261,13 @@ The numbers of handles, target ids and SAS addresses are the firmware's choice; 
 ## SCSI and task management
 
 `mptscsih` posts `SCSI IO` requests (`Function = 0`, a 16-byte CDB, a 32-bit or 64-bit scatter list, a sense buffer
-bus address) and sees completions as above. Task management (`Function = 0x01`, abort, target reset, bus reset) and
+bus address) and sees completions as above. Task management (`Function = 0x01`, abort, target reset, bus reset) is posted one of two ways. With the
+high-priority queue capability and `MsgVersion >= 0x0105` the driver writes the frame address (no block count) to
+`RequestHiPriFifo` (`mpt_put_msg_frame_hi_pri`). Otherwise it sends the request over the doorbell handshake
+(`mpt_send_handshake_request`, `mptbase.c`, line 1180): the same request-word sequence as above, then it waits up to 10
+seconds for `IntStatus` bit 0 and clears it, reading no reply words; the reply follows later through `ReplyFifo`. A model
+that implements only the reply-reading handshake fails here, and the driver refuses to start task management while
+Doorbell bit 27 is set unless the queue is present (`mptscsih_IssueTaskMgmt`, `mptscsih.c`). Task-management and
 `EventNotification` replies arrive as address replies to the driver's callbacks. `mptsas` handles SAS discovery and
 device-status-change events from the event queue; a model that never raises one never triggers hot plug. The IOC
 reply to `EventAck` is needed only if it asks for one. Software expectation.
