@@ -8,7 +8,7 @@ PIC's own structure. It repeats nothing those pages settled. Slot and device num
 [pic-option-connector-map.md](pic-option-connector-map.md).
 
 Method: the guides 007-4377-001 (IX-brick, printed p. 67 and Figure 6-2), 007-4564-001 (Tezro tower, printed pp. 29, 32, 37 to 38),
-007-4643-003 (Tezro rackmount, printed p. 32 and block diagram) and 007-4566-001 (Origin 350, printed pp. 112 to 113, 138), read as text
+007-4643-003 (Tezro rackmount, printed pp. 27 and 32) and 007-4566-001 (Origin 350, printed pp. 113 and 119 to 120), read as text
 and as the rendered figure; the already-recorded PROM readings and published captures. No new binary was read and nothing was run.
 
 ## What a PIC contains, from the IX-brick figure. Established (guide figure), with the reading below inferred
@@ -30,8 +30,9 @@ on record fit that reading with no exception:
 | D | 13 | the second XIO slot's DM3 video board (widget 13 in two records); the Tezro guide has two XIO slots, p. 29 |
 | F | 15 | the PIC's own PCI bridge ("IXBRICK Bridge ... widget 15") |
 
-So a PIC is an XIO crossbar with its PCI bridge on link 15, and the crossbar part the PROM calls "XBOW Rev 3, on CBrick" at
-widget 0 is that PIC's crossbar face. The shipped crossbar header glosses part `0xd100` as "PIC"
+So, on that reading (**inferred**), a PIC is an XIO crossbar with its PCI bridge on link 15, and the crossbar part the PROM calls
+"XBOW Rev 3, on CBrick" at widget 0 is that PIC's crossbar face. The figure is of an Altix brick, where the PIC's host ports go to
+SHub chips rather than a Bedrock, so only the PIC's own structure carries over. The shipped crossbar header glosses part `0xd100` as "PIC"
 ([devices/xbow/family.md](../../devices/xbow/family.md)), which is the only place a part number names a PIC, and the PROM waives the
 link-15 presence check for exactly that part. Both are consistent with the reading; neither proves it.
 
@@ -54,8 +55,7 @@ link-15 presence check for exactly that part. Both are consistent with the readi
    the crossbar diagnostic on a two-PIC tower, or a board photograph naming the chips.
 4. **PIC count on a one-processor Tezro. Inferred: one, at widget 15.** The one-processor tower interface board has four PCI-X
    slots in two buses and one XIO slot (007-4564-001 pp. 29 and 38); two buses are one PIC's two heads. The rackmount Tezro, a
-   one-node enclosure with two buses of two slots and the PIC on a riser, shows the same count (007-4643-003 p. 32, with a block
-   diagram that draws one PIC). The two- and four-processor tower has eight slots in four buses (p. 38), which is two PICs, and
+   one-node enclosure with two buses of two slots and the PIC on a riser, shows the same count (007-4643-003 p. 32; Figure 2-4 on p. 27 draws one PIC). The two- and four-processor tower has eight slots in four buses (p. 38), which is two PICs, and
    its inventory shows widgets 11 and 15. No one-processor inventory record was found; the thirteen records are two- and
    four-processor boards.
 5. **What the TI bridge carries. Inferred, and narrowed: it is the tower's I/O daughtercard side of the IO9, most likely the audio.**
@@ -66,8 +66,8 @@ link-15 presence check for exactly that part. Both are consistent with the readi
    instead. Together this places a bridge on the interface board's bus 1 where the second slot would be, feeding the daughtercard's
    audio. That the audio chip is the only thing behind it, and the chip's secondary-bus device numbers, stay **unknown**
    ([tezro-ti-bridge.md](../../questions/tezro-ti-bridge.md) has the IRIX enumeration path and what to look for).
-6. **The other widgets. Established.** Widget 12 is the graphics board in all thirteen inventory records and on the Origin 350 riser
-   it is the V12 slot (007-4566-001 p. 138); widget 13 appears in two records as a video board; widgets 8, 9, 10 (the Bedrock), and
+6. **The other widgets. Established.** Widget 12 is the graphics board in all thirteen inventory records and the Origin 350 riser has a
+   V12 slot (007-4566-001 p. 120; that this slot is widget 12 is **inferred**: the guide numbers no widgets); widget 13 appears in two records as a video board; widgets 8, 9, 10 (the Bedrock), and
    14 are never listed.
 
 ## What stays unknown
