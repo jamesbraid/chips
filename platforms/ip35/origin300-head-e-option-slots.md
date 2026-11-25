@@ -110,7 +110,7 @@ is rated:
 
 | Item | What would settle it |
 |---|---|
-| Whether INTB, INTC and INTD of head E's option connectors reach inputs 5, 2/1 and 6/5 as the software rule says | the riser board's published schematic or net list, or an owner's boot log or IRIX interrupt listing from an Origin 300 with a dual-function or dual-port adapter in an option slot, showing which input its second function uses and that it fires |
+| Whether INTB, INTC and INTD of head E's option connectors reach inputs 5 and 6 (INTB, INTD) and 1 and 2 (INTC) for devices 1 and 2, as the software rule says | the riser board's published schematic or net list, or an owner's boot log or IRIX interrupt listing from an Origin 300 with a dual-function or dual-port adapter in an option slot, showing which input its second function uses and that it fires |
 | Which guide label ("PCI slot 1", "PCI slot 2") is device 1 | a published riser drawing with the IDSEL wiring, or an owner log naming the slot label beside the device number |
 | Whether an interrupt is delivered from an Origin 300 option card on INTA | an owner log of a single module with an interrupt-driven option card in use (disk or network traffic) and its interrupt count or a loaded NFS session |
 | Whether the PROM writes interrupt registers or the PCI interrupt line anywhere | a read of the remaining PROM stores to bridge offsets `0x108` to `0x130` and to configuration offset `0x3c`; software only |
