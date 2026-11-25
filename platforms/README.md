@@ -111,6 +111,7 @@
 | [memory-population.md](ip35/memory-population.md) | IP35 node board: which DIMM pair is populated, and what the PROM and the kernel do when pair 0 is empty | Question. |
 | [metarouter-route-and-roles.md](ip35/metarouter-route-and-roles.md) | IP35 PROM on MetaRouter systems: route calculation, role values and size limits | Question. nasid-numbering.md and the router number walk stop at the numbers. |
 | [nasid-numbering.md](ip35/nasid-numbering.md) | Origin 3000 NASID numbering | This page covers how the IP35 (Bedrock) PROM numbers the hubs of a Bedrock system (their NASIDs), what it does with... |
+| [origin300-head-e-option-slots.md](ip35/origin300-head-e-option-slots.md) | Origin 300 option slots on XBridge head E: which interrupt input each INTx reaches | Question. |
 | [prom-boot-waits-and-reply-parser.md](ip35/prom-boot-waits-and-reply-parser.md) | IP35 PROM 6.210: the waits behind the stall, the L1 reply parser and the UART inputs | Question. |
 | [prom-console-input.md](ip35/prom-console-input.md) | IP35 PROM 6.210: what the boot PROM does when no PS/2 keyboard or mouse answers | Question. |
 | [prom-environment.md](ip35/prom-environment.md) | IP35 PROM environment: the base I/O NVRAM and the CPU PROM log in node flash | Question answered: on a Fuel, a Tezro or Origin 350, or an Origin 3200 or Onyx 3000, where do the PROMs keep their... |
