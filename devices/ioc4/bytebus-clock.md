@@ -64,7 +64,7 @@ it for an IOC4, so neither need the HAL.
 
 | Software | Base | Where | Rating |
 |---|---|---|---|
-| IRIX 6.5.30 IP35 kernel | 1968 | `rtodc` adds `0x7b0` to the BCD year (`kernel.o` `0x2a438`); `wtodc` subtracts it (`0x2aa5c`, `0x2ab84`) | established |
+| IRIX 6.5.30 IP35 kernel | 1968 | `rtodc` adds `0x7b0` to the BCD year (`kernel.o` `0x2a434`); `wtodc` subtracts it (`0x2aa5c`, `0x2ab84`) | established |
 | IP35 PROM 6.210 BaseIO monitor | **1970** | `cpu_get_tod` (`0xc000000013040560`) adds `0x7b2` (`0xc0000000130405c8`); one addition after both layouts | established; 6.211 not read |
 | OpenBSD | 1968 on IP35, 1970 on IP27 | `dsrtc.c` lines 173 to 174 and 213 to 214 (`POSIX_BASE_YEAR - 2` when the system type is IP35) | established as software |
 | 2015 Linux IP35 port | 1968 | `drivers/rtc/rtc-ioc4.c` adds 68 to the year since 1900 | established as software |

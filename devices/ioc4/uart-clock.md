@@ -39,8 +39,8 @@ otherwise, and compute the divisor as IRIX does (below). Fall back to 66,666,667
   5 (PCI-X, field 2) gives 3; 7 (field 3) gives 4; halfwords 1, 4 and 6 give no value, which the record keeps as 0. See
   [the `+0x24` section of the chip page](README.md#control-gpio-and-the-unnamed-0x24). Value 0 is also not 1, so it gets 66.67 MHz.
 - `set_baud_ti` (`0x83c`) takes the divisor as (clock plus 8 times the baud rate) divided by (16 times the baud rate), truncated to 16
-  bits, and refuses it (returns 1, writes nothing) when the resulting rate, clock divided by 16 and by the divisor, is more than 1 percent
-  from the request. It sets the divisor latch bit in line control, stores the low byte at UART `+0` and the high byte at `+1`, and
+  bits, and refuses it (returns 1, writes nothing) when the resulting rate, clock divided by 16 and by the divisor, differs from the request by more than
+  1 percent of that resulting rate. It sets the divisor latch bit in line control, stores the low byte at UART `+0` and the high byte at `+1`, and
   restores line control. Established.
 
 | Baud | Divisor at 33,333,333 Hz | at 66,666,667 Hz |
@@ -60,7 +60,7 @@ All are within half a percent of the request.
   33,333,333 when the result is zero and 66,666,667 otherwise (`0x1fc29cbc` to `0x1fc29ce0`). It then computes the divisor with the same
   formula as IRIX and programs it (`0x1fc29d44` to `0x1fc29dc4`). Established as code.
   The descriptor builder (`0x1fc2c39c`) stores its first argument at `+0x30`. It takes the widget number from bits 31:24 and the node
-  from bits 40:33 of that argument, and builds the IOC4's configuration address from the same value as `+0x20000` (`+0x820000` for the second bus)
+  from bits 39:33 (seven bits) of that argument, and builds the IOC4's configuration address from the same value as `+0x20000` (`+0x820000` for the second bus)
   plus `0x1000` per device (`0x1fc2c488` to `0x1fc2c4e4`). So the argument is the widget's register-space base, the PIC's. That the word at
   `+0x24` is the low half of the 64-bit Control register at `+0x20`, whose bits 5:4 IRIX reads as the speed field, is inferred from that and
   from the matching IRIX rule.
@@ -68,10 +68,11 @@ All are within half a percent of the request.
   compared with `0x4f` (79); at 79 or more, if the same speed field bits are zero, bits 3:0 of the IOC4's `+0x24` are cleared by a read, mask
   and write. This is the condition IRIX's `ioc4_attach` uses (see the chip page). Established as code; it closes the open question there about
   what the PROM does: it does the same clear.
-- Early serial set-up, `0x1fc45624`, run for each of the four UARTs from `0x1fc4757c`: line control gets `0x80`, divisor high gets 1 and
-  low gets `0xad` (a divisor of 429), line control gets 7, enable 0, modem control 3 and FIFO control 7. No register is read.
+- Early serial set-up, `0x1fc45624`, run for each of the four UARTs from `0x1fc4757c`: it writes 0 to `+6`, `0x80` to line control, 1 to divisor
+  high and `0xad` to low (a divisor of 429), 6 to `+7`, 7 to line control, 0 to enable, 3 to modem control and 7 to FIFO control, waits, writes 1 to
+  FIFO control, then reads `+5`, `+0`, `+5` and `+6` once and discards the values. The divisor does not depend on a read.
   A divisor of 429 is 9600 baud from 65.9 MHz; the nearest round clock is 66.0 MHz (the value SGI's 2.4 Linux header calls the UART
-  clock, `IOC4_SER_XIN_CLK 66000000`), which gives 9593 baud. At 33.33 MHz it would give 4856 baud. Where the PROM prints its first
+  clock, `IOC4_SER_XIN_CLK 66000000`), which gives 9615 baud (66,666,667 Hz gives 9712). At 33.33 MHz it would give 4856 baud. Where the PROM prints its first
   banner this way, a readable 9600 baud banner on a real IO9 implies a 66 MHz clock. **Inferred**: I did not trace which of the two
   paths prints first.
 

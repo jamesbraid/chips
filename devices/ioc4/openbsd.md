@@ -11,7 +11,8 @@ driver exists while citing OpenBSD's `iof` files for IOC4 behaviour. The first h
   **no** driver for the IOC4's ATA channel, serial ring DMA, GPIO pins or external interrupt. Established.
 - The files are in the last upstream OpenBSD tree that carried `sys/arch/sgi`, commit `7011342f6a72` (2021-05-01). The next commit
   upstream, `bfc185c1fc3` ("Retire OpenBSD/sgi"), deleted them; later OpenBSD trees do not have them. This repository's `openbsd` pin is that commit.
-  A maintained fork continues the port; the files named here differ from the pin only in constification and format strings.
+  A maintained fork continues the port; the IOC4 code in the files named here differs from the pin only by constification, a changed
+  keyboard-translation call in `iockbc.c` and an added DMA hook in `xbridge.c` (`ip27_machdep.c` also has unrelated clock changes).
 - NetBSD has no IOC4 driver. A search of the whole NetBSD tree (`07004b2a9dac`, 2026-08-09) for the chip name finds nothing about this chip:
   the only hits are a Fusion-MPT header's `Ioc4Sep_t` page type and two test certificates. The `sgimips` port names IP27 and IP35 only in a model table
   (`README.IPn`) and machine-type constants (`include/machtype.h`). Established as absence of any IOC4 code.
