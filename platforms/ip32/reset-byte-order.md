@@ -58,4 +58,4 @@ The CRIME 1.5 spec is the only CRIME specification held. It says (section 9.2.5)
 - The other sixteen PROM images' first-stage Config handling (inferred identical).
 - Whether SGI built or tested any little-endian O2 hardware or software. None is held.
 
-Sibling page: [IP22 and IP24](../ip22/reset-byte-order.md).
+Sibling pages: [IP22 and IP24](../ip22/reset-byte-order.md), [IP30 (Octane)](../ip30/reset-byte-order.md).
