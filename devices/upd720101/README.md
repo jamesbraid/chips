@@ -31,7 +31,7 @@ Sources, each cited where used:
 | What the 330 console shows | one PCI device, bus `0000:d0`, device 2, three functions: `d0:02.0` INTA, `d0:02.1` INTB, `d0:02.2` INTC | observed |
 | Part | µPD720101: a three-function chip, two OHCI cores and one EHCI core, INTA/INTB/INTC in that order | established for the chip (`p.2` and `p.3@S16265EJ4V0DS`); inferred that the 330 carries it (the match is exact on three functions, three pins, 33 MHz PCI and the NEC name; no id was printed) |
 | Predecessor with the same structure | µPD720100A (EHCI revision 0.95, parallel IRQ out support) | established as a comparison row (`p.3@S16265EJ4V0DS`); not excluded for the 330 |
-| PCI ids | OHCI functions `1033:0035`; EHCI function `1033:00e0` ("uPD72010x USB 2.0 Controller") | established (`pci.ids`); software expectation for the Linux quirk match |
+| PCI ids | OHCI functions `1033:0035`; EHCI function `1033:00e0` ("uPD72010x USB 2.0 Controller") | established as `pci.ids` entries for the chip family; inferred for the 330 (no id was printed); software expectation for the Linux quirk match |
 | Class codes | OHCI `0x0c0310`, EHCI `0x0c0320` (Linux binds by class) | software expectation |
 | Ports | 2 to 5, set by a bit in config space; the 330 has two | established for the range; established for the 330's count (`p.70@007-4790-001`) |
 | Port routing | EHCI sees every port; OHCI #1 takes ports 1, 3, 5 and OHCI #2 ports 2, 4 | established (`p.3@S16265EJ4V0DS`) |
@@ -63,7 +63,7 @@ The driver messages for these functions were not in the capture, so no revision,
 - Three host controller cores on one PCI interface: two OHCI cores for full and low speed and one EHCI core for high
   speed, a root hub with up to five downstream ports shared by all three, 3.3 V, 144-pin package (`p.1`).
 - Compliant with USB 2.0, OpenHCI 1.0a and EHCI 1.0 (`p.1`). The µPD720100A is EHCI 0.95 (`p.3`).
-- Number of ports configurable from 2 to 5 (`p.1`); the PCI interface block "sets the number of enabled ports by a bit
+- Number of ports configurable from 2 to 5 (`p.1`); the PCI interface block: "The number of enabled ports is set by bit
   in configuration space" (`p.3`).
 - Port routing: OHCI #1 handles ports 1, 3 and 5; OHCI #2 handles ports 2 and 4; EHCI handles all five at high speed (`p.3`).
 - Legacy support for all downstream ports, with no parallel IRQ out (unlike the 720100A) (`p.1` and `p.3`). Legacy
@@ -96,8 +96,8 @@ The driver messages for these functions were not in the capture, so no revision,
   `N_CC` = 2 (inferred from the data sheet's two OHCI cores) and `N_PORTS` equal to the enabled port count.
   `N_PCC`, the ports per companion controller, is a function of the routing above: for two enabled ports, 1 each
   (inferred; for five ports it would be 3 and 2, which `HCS_N_PCC` cannot express as one number). Linux checks
-  only that `N_CC * N_PCC >= N_PORTS` when `N_CC * N_PCC` is non-zero (`ehci-pci.c`, line 199), and the check only acts on
-  Genesys and NVIDIA parts; nothing breaks if a model gets `N_PCC` wrong for NEC, but the port-ownership handoff
+  only that `N_CC * N_PCC >= N_PORTS` when `N_CC * N_PCC` is non-zero (`ehci-pci.c`, line 287, with the product masked to four bits), and the check only changes anything
+  for Genesys parts; nothing breaks if a model gets `N_PCC` wrong for NEC, but the port-ownership handoff
   (`PORT_OWNER`) must put port 1 with function 0 and port 2 with function 1 for the companion routing the data sheet gives.
 
 ## What the Linux drivers do with a NEC part
@@ -128,7 +128,7 @@ EHCI (`ehci-pci.c`, `ehci-hcd.c`):
   others need CMD_RUN before the root hub will detect new devices (why?); NEC doesn't" (`ehci-hcd.c`, line 610); the
   driver does it for every part, so a model that works only after `CMD_RUN` is fine.
 - The driver reads `SBRN` from config `0x60` (a model returns `0x20` for USB 2.0) and, when the device is not
-  wake-capable, config `0x62` (`PORT_WAKE`) (`ehci-pci.c`, lines 220 to 240). Read-only in the model.
+  wake-capable, config `0x62` (`PORT_WAKE`) (`ehci-pci.c`, lines 308 to 326). Read-only in the model.
 - The EHCI controller walks asynchronous and periodic schedules by DMA, with 32-bit pointers unless `HCCPARAMS` bit 0
   (64-bit capability) is set; the driver enables 64-bit DMA only on a 64-bit capable chip. The data sheet does not say
   whether the 720101 has the 64-bit bit. Unknown; clear is safe.
