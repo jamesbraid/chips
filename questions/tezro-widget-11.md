@@ -53,7 +53,8 @@ xtalk/11 and xtalk/15.
    elsewhere: a hub error collector at 0x1fc631a4 to 0x1fc631ac loads the crossbar first-error register
    (offset 0x700090), reached from 0x1fc0b7b0 and 0x1fc67b5c. Scan method: linear disassembly of the payload,
    lui immediates 0x70..0x7f, 0x1f0..0x1f7 and 0x40..0x4f, each hit read by hand.
-6. **Unknown.** Widget 0's part on a Tezro; the exact part at widget 0xb; whether the second PIC has its own
+6. **Unknown** (see also [tezro-widgets.md](../platforms/ip35/tezro-widgets.md), which adds the owner's-guide evidence on what a PIC
+   contains). Widget 0's part on a Tezro; the exact part at widget 0xb; whether the second PIC has its own
    crossbar in front of it; link 0xb auxiliary bits other than bit 5; whether the PROM's explicit link 0xa/0xb handling (0x1fc4d65c, called
    from 0x1fc4def0, which writes the register value or'ed with 5 or 9 into arbitration-upper registers in some
    topologies) runs on a Tezro; which register the inventory reader uses
