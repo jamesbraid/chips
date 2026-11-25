@@ -72,6 +72,7 @@
 | [ns-pc87307/](ns-pc87307/README.md) | National Semiconductor PC87307 Super I/O (marked NS87307) as wired in the Visual Workstation 320 and 540 | Mode: spec-backed. |
 | [octane-digital-video/](octane-digital-video/README.md) | Scoping datasheet: OCTANE Digital Video option (Galileo 1.5 board on the XIO module; IRIX driver `srv`, VL module `mgv`) | Status: scoping draft, not independently reviewed. |
 | [octane-pci-module/](octane-pci-module/README.md) | OCTANE PCI module (the Octane PCI card cage) | The OCTANE PCI module is the optional three-slot PCI card cage of the Octane and Octane2. |
+| [opti_82c861/](opti_82c861/README.md) | OPTi FireLink 82C861 OHCI USB host controller (some Fuel system boards) | PCI vendor `0x1045`, device `0xc861`. |
 | [pci-shoebox/](pci-shoebox/README.md) | PCI shoebox: the Origin 2000 PCI carrier assembly | The PCI shoebox is an XIO board for the Origin 2000 and Onyx2. |
 | [pci-shoehorn/](pci-shoehorn/README.md) | PCI shoehorn (the single-slot XIO-to-PCI adapter, 030-1275) | The PCI shoehorn is an SGI XIO option board with one Bridge and one PCI slot. |
 | [pic/](pic/README.md) | PIC | Mode: no-spec (see references/documents/specs.md: no specification is held). |
