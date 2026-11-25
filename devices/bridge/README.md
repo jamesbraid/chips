@@ -454,7 +454,7 @@ the direct window, and one that is cannot reach past it.
   plus size below `0x80000000` (0xa800000020045aec; 0x2003e068 to 0x2003e07c), so the A32 view reaches physical
   `0x20000000` to just under `0x80000000`, not the 2 GiB the window nominally spans. Established for the code in the
   6.5.22, 6.5.23 and 6.5.30 objects; why the IP30 build has the test is not known.
-- IP35: separate object, not read here.
+- IP35: separate object. `pcibr_directmap_init` asks for the node's memory address as `nasid << 33` and `hub_dmatrans_addr` returns the physical address unchanged; the rest of `pcibr_dmatrans_addr` was not compared. See [the IP35 graphics widget DMA page](../../platforms/ip35/xio-graphics-dma.md).
 
 **Cross-checks (software expectations).** OpenBSD `sys/arch/sgi/xbow/xbridge.c` (`xbridge_pa_to_device`, direct-map setup)
 confines DMA memory to physical 0 to 2 GiB on both IP27 and IP30 (`sgi/ip27_machdep.c`, `ip30_machdep.c`: `ucr_high = 2^31 - 1`), programs
