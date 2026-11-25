@@ -467,6 +467,30 @@ This is the rule the little-endian machines' software follows and nothing in it 
 
 **Host side.** SHub 1 (the Itanium side) has its own DMA byte-swap control, wrapper control bit 0 (`dma_byte_swap`), which the SN2 PROM clears ([SHub interface page](../shub_ii/README.md)). The IP35 PROM's register-name table for the Bedrock I/O interface (`II_WID`, `II_WSTAT`, `II_WCR` and the rest) has no wrapper-control name, and the Bedrock I/O interface page lists no such register. That is a negative result for the Bedrock's own host byte-order control, limited to names; it does not settle the question.
 
+## PCI or PCI-X mode of a head, and where software reads it
+
+Question: which mode does each PIC head run in on the IO9, the Tezro and the Onyx 350, and which register reports it?
+
+**The registers (established).**
+- Mode: widget status (`+0x08`) bit 33, 1 = PCI-X. IRIX's `pcireg_mode_get` (`pcibr.o` `0xfd1c`) loads the 64-bit register at `+0x08` and returns bit 33 for chip types 2 (PIC) and 3; the Bridge family returns 0. The SN2 SAL runtime reads the same bit (`+0x08` bit 33, `0xffb6dd1c`). SGI's header names bits 35:34 `pci_x_speed` and 33 `pci_x_active`; no software read here uses 35:34.
+- Speed: Control (`+0x20`) bits 5:4 (`pcireg_speed_get`, `0xfba4`, loads the 64-bit register, `& 0x30`, `>> 4`). Both modes use this field.
+- IRIX stores `mode | speed << 1` in the halfword at record `+116` (`pic_attach2` `0x8a8`), and `pcibr_businfo_get` (`0x44ec`) builds from it a record at `+2728`: ASIC type 4, a multiple-masters flag, bus type (2 for PCI-X, 1 for PCI) and a speed code. PCI speed field 0 gives code 1 and field 1 code 2; PCI-X speed fields 1, 2 and 3 give codes 2, 3 and 4 (field 0 stores nothing for PCI-X). The codes line up with 33, 66, 100 and 133 MHz (inferred, as in the IOC4 page). The IOC4 driver reads the speed code (`pciio_businfo_bus_speed_get`).
+- What the mode changes in IRIX: in PCI-X mode every DMA request carries the 64-bit-address flag, the prefetch, precise and virtual-channel address bits are masked off, no read-response buffers are assigned on a channel, and a request that cannot use a 64-bit direct address returns 0 rather than falling back to the 32-bit direct window (`pcibr_dmatrans_addr` and its neighbours, read above). SGI's Linux 5.3 provider agrees: `pcibr_dmatrans_direct32` returns 0 and `pcibr_dmamap_ate32` fails for a PIC in PCI-X mode, and it takes the mode from the PROM's bus description (`pbi_bridge_mode`) rather than a register read (`pcibr_dma.c`, `pcibr_provider.h`).
+
+**What each head runs.** The mode is not a board constant. It follows what is on the bus: the guides say a PCI card and a PCI-X card on one bus run both in PCI mode, and a bus with only PCI-X cards runs PCI-X at 66, 100 or 133 MHz by population. The one capture that reports the mode per bus is an Origin 350 pair on PROM 6.211: the L2 `pci` command prints, per module, bus, slot, status, power, mode and speed.
+
+| System | Bus (PIC head + 1) | Population | Mode and speed | Grade |
+| --- | --- | --- | --- | --- |
+| Origin 350, module with IO9 | 1 (head 0) | IO9 (IOC4, ISP12160, BCM5701), slot 2 empty | PCI, 66 MHz | observed, one capture; also the Origin 350 guide (007-4566-001 p.110: bus 1 slot 2 shares the IO9's bus and runs PCI at 66 MHz or slower) |
+| same module | 2 (head 1) | a dual-U320 SCSI card and a Gigabit Ethernet card, both PCI-X | PCI-X, 100 MHz | observed, one capture |
+| Origin 350, expansion module with no IO9 | 1 and 2 | one PCI-X card per bus (SAS controller; dual Fibre Channel QL2342) | PCI-X, 100 MHz on both | observed, one capture; the QL2342 ports also print "100 MHz PCI-X" in `hinv` |
+| Tezro, Onyx 350 | head 0 (IO9) | IO9 plus a TI bridge on the Tezro | PCI, by the IO9's PCI-only parts | inferred (same IO9 parts as the Origin 350); no Tezro or Onyx 350 capture reports a mode |
+| Tezro, Onyx 350 | other head | whatever is fitted | PCI or PCI-X by population | unknown; no capture |
+
+An IO9 bus therefore runs conventional PCI, so the 32-bit direct window exists there; an option bus fitted only with PCI-X cards runs PCI-X and has no 32-bit direct window. Software reads the mode from `+0x08` bit 33 at attach (IRIX, SN2 PROM) or from the firmware's description (SN2 Linux). Where the L2 `pci` command gets its mode column from (the PIC or the system controller's own sensing) is not known here; the sysco repository holds the controller side. The text "100 MHz PCI-X" in `hinv` comes from a driver or the inventory tool; the kernel objects searched (`pcibr.o`, `qlfc.o`, `if_tg.o`, `ioc4.o`) do not contain it, and `qlfc.o` prints its own "CTLRMODE" line from the card's mode bits, so the source of that text is unread.
+
+**Not settled.** The chip's strap or sensing logic for the mode, and whether bits 35:34 duplicate Control 5:4: a PIC specification or a read of both registers on a bus of each mode. The mode of a Tezro or Onyx 350 head: a `pci` capture from those machines.
+
 ## Force registers
 
 Established, from the public PIC header:
