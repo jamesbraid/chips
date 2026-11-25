@@ -9,7 +9,7 @@ has a register-contract page of its own. The machine itself, its guide and the c
 | Part | Contract page | Ids | Rating of the identification |
 |---|---|---|---|
 | LSI SAS/SATA controller | [lsisas1064](../../devices/lsisas1064/README.md) | `1000:0050`, LSISAS1064, driver line observed | part observed; ids software expectation |
-| Silicon Image PCI to IDE | sii680 | `1095:0680`, SiI680 revision 2, driver line observed | part and revision observed; ids software expectation |
+| Silicon Image PCI to IDE | [sii680](../../devices/sii680/README.md) | `1095:0680`, SiI680 revision 2, driver line observed | part and revision observed; ids software expectation |
 | Broadcom Dual GigE | bcm5704 | vendor `14e4` inferred; device **unknown**, BCM5704C `1648` the leading candidate | inferred, weak |
 | NEC USB Host Controller | upd720101 | `1033:0035` (two OHCI) and `1033:00e0` (EHCI), µPD720101 | inferred from three functions and INTA/B/C; ids established as the family's |
 
@@ -80,7 +80,7 @@ In the order the kernel meets them. Each line is the minimum; the detail is on t
    `NumberOfPorts = 1`, a non-zero request frame size and credits; PortFacts reporting initiator protocol and a non-zero
    `PortSCSIID`; request and reply FIFOs; config pages: SAS IO Unit 0 and 1, SAS PHY 0, SAS Device 0; one SATA disk. No
    firmware file is ever loaded.
-2. **Silicon Image SiI680** (sii680): vendor `1095` device `0680` revision 2, IDE class in
+2. **Silicon Image SiI680** ([sii680](../../devices/sii680/README.md)): vendor `1095` device `0680` revision 2, IDE class in
    native mode on both channels, BAR 0 to 5 (I/O for 0 to 4 and memory for 5), the config registers `0x80` to `0xbf`
    readable and writable, `0x8a` with the clock field, `0xa0` and `0xb0` bit 0 for the cable, `0xa1` and `0xb1` bit 3 for
    channel interrupt pending, bus-master DMA, one ATAPI DVD-ROM as primary master.
