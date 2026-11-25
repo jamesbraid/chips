@@ -28,7 +28,7 @@ SAS1064 are observed. Not known: PCI revision, memory BAR sizes, whether the chi
 phy table, and how many of the four phys the board wires out. Tried: the console; the guide; Linux's MPI headers and drivers; no
 LSI data sheet is held. Next: `/proc/mpt/ioc0/info` and `summary`, `lsscsi -t` and `/sys/class/sas_phy` from a 330; LSI's
 LSISAS1064 data sheet and the PCI-X host adapter guide `DB15-000333-02` if they can be added to the holdings. See
-the SAS1064 page.
+[the SAS1064 page](../devices/lsisas1064/README.md).
 
 ## The Silicon Image part's class code, BARs and clocking
 
