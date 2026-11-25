@@ -35,7 +35,7 @@ LSISAS1064 data sheet and the PCI-X host adapter guide `DB15-000333-02` if they 
 [missing source] The 330 console gives the revision (2), the base clock (133) and native mode, and shows the old driver using
 BAR 5 as memory. Not known: the prog-if value, BAR sizes, whether the PROM assigns I/O BARs 0 to 4 (current `pata_sil680`
 needs them on ia64), the DVD-ROM's DMA mode, the subsystem ids. Tried: the console; both Linux drivers. Next:
-`lspci -nnvv`, `/proc/ioports` and the rest of the boot log from a 330. See the SiI680 page.
+`lspci -nnvv`, `/proc/ioports` and the rest of the boot log from a 330. See [the SiI680 page](../devices/sii680/README.md).
 
 ## The two PCI bridges on the 66 MHz bus
 
