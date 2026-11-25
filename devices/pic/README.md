@@ -1128,7 +1128,8 @@ states it (head 1 offset, the four aliases, no I/O alias, device-window sizes) a
 Reaching them from the SHub: widget offsets below 16 MiB (registers, config, device windows) go through the widget's small
 window `w` (`0x8_0000_0000 | nasid << 38 | w << 24`); the `0x4000_0000` and `0xc000_0000` memory aliases need a big window,
 so a PIC memory BAR is reached at `0x8_0000_0000 | nasid << 38 | n << 29 | (PCI address & 0x1fff_ffff)`, `n` being the big window whose ITTE the mapper set
-([PIO windows](../shub_ii/README.md#pio-windows)). Example: widget 15, head 0, PCI memory `0x70_0008` is
+([PIO windows](../shub_ii/README.md#pio-windows)). On a Bedrock the same big-window mechanism applies with a 33-bit node shift; the shipped IP35 kernel's sequence and addresses are in
+[pic-alias-big-window.md](../../platforms/ip35/pic-alias-big-window.md). Example: widget 15, head 0, PCI memory `0x70_0008` is
 `0x4070_0008` on the widget, ITTE offset 2, window-relative `0x70_0008`; the first mapping gets window 6, giving
 `0x8_c070_0008` (the BAR address is read off a stop, **inferred**). Whether the alias is a 1:1 map of PCI memory and what
 bits 31:30 of a device window's PCI address do (`Device(n)` window base) is **inferred** from the PROM's arithmetic only.
