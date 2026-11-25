@@ -47,7 +47,7 @@ The manuals rarely name the generation:
 | Altix 3300, 3700 | 1 | established that SGI's `README.snprom` lists them for the SHub 1 image and not the SHub 2 one; the SHub 2 image refuses XIO, which the C-brick uses; see [altix-3000.md](altix-3000.md#shub-generation) |
 | Altix 350 | 1 | established as the same README assignment (SHub 1 image); the 350 manuals do not name the generation |
 | Altix 450 | 2 | established: the guide's compute-blade figures are labelled "SHub 2.0 ASIC" and "SHUB 2" (007-4857-003 Figure 3-5, p.73; 007-4857-001 Figure 6-10, p.118); SGI's `README.snprom` agrees (SHub 2 image). See [altix-450.md](altix-450.md) |
-| Altix 3700 Bx2 | 1 (SHub 1.2) | established: the guide's CR-brick block diagram labels the four nodes "SHUB 1.2" (007-4377-002 Figure 3-3, printed pp.50 and 68); `README.snprom` lists the Bx2 for the SHub 1 image; the Linux SHub 2 series of 1 December 2004 (message `20041201203852.GA26131@sgi.com`) calls SHub 2 a future chipset. See [altix-3700-bx2.md](altix-3700-bx2.md) |
+| Altix 3700 Bx2 | 1 (SHub 1.2, revision field 3) | established: the guide's CR-brick block diagram labels the four nodes "SHUB 1.2" (007-4377-002 Figure 3-3, printed pp.50 and 68); `README.snprom` lists the Bx2 for the SHub 1 image; the Linux SHub 2 series of 1 December 2004 (message `20041201203852.GA26131@sgi.com`) calls SHub 2 a future chipset. See [altix-3700-bx2.md](altix-3700-bx2.md) |
 
 The 350 and 330 guides list the same SHub blocks: a crossbar (XN), a processor interface
 (PI), a memory and directory interface (MD), two network interfaces (NI), an I/O interface (II) and a local block
