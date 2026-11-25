@@ -85,7 +85,7 @@ Suspend and resume (`usb_ohci_bus_suspend` 0x3b14, `usb_ohci_bus_resume` 0x3b7c)
 
 `xbridge_attach` (`xbridge.o`, the block at 0x9c8 to 0xdac; the rest of the function is covered by [the bridge driver page](../bridge-pci-driver-windows.md)) runs after every device on the bus has been attached. It looks at each slot's first function; when the vendor is `0x11c1` and the device is `0x5801` or `0x5802` (Lucent USB host controllers) it:
 
-1. prints the notice "pcibr_attach: <path> Bus holds a usb part - setting bridge PCI_RETRY_HLD to 4";
+1. prints the notice "pcibr_attach: <path> Bus holds a usb part - settingbridge PCI_RETRY_HLD to 4" (the missing space is in the shipped string and in the published console log);
 2. clears bits 20:16 of the bridge's bus timeout register (offset `0xc0`) and sets the field to 4 (`pcireg_timeout_bit_clr` with `0x1f0000`, `pcireg_timeout_bit_set` with `0x40000`). The field is the PCI retry hold interval in the public OpenBSD header (`xbridgereg.h`, `BRIDGE_BUS_PCI_RETRY_HOLD_*`);
 3. reads the Hub register the kernel calls `ixtt`, replaces a field in its high word with `0x4e20` and writes it back (`hubii_ixtt_get`, `hubii_ixtt_set`), and prints "Setting hub ixtt.rrsp_ps field to 0x4e20" with the value read back.
 
