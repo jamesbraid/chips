@@ -1,12 +1,12 @@
 // @generated from devices/int2/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 29645b43ee4985139264014550a8e1993073007c6bdd414538f5005486db0086
+// input sha256 9aa2d84c7045671ff7d877978639141d6992092f1dffcab422872c449039f3c6
 // INT2 local interrupt controller and 8254 timer block (Indigo, R3000 and R4000 boards)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 
-/// Raw state of the eight local 0 sources, one bit each, high while the source asserts. It appears not to be gated by the mask (inferred): the PROM clear (established)
+/// Raw state of the eight local 0 sources, one bit each, high while the source asserts. The header calls it read-only. A masked source still shows (infer (established)
 pub mod local0_status {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x3;

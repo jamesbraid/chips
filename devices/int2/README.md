@@ -46,12 +46,25 @@ access. The PROM's one exception is that it writes the first 8254 counter at `+0
 
 ## Status and mask behaviour
 
-**Status is read-only (established); raw, not hardware-masked (inferred).** The PROM at `0xbfc03780` writes both mask registers with `00 aa cc f0 ff 55 33 0f`
-and reads each back; later at `0xbfc03824` it zeroes both masks and then reads the status registers, requiring the local 0 bits other than
-bit 0 and bit 6 to be zero and local 1 bits 0, 2, 3 and 4 to be zero (it allows bit 1, bits 5, 6, 7, and the two GIO bits on local 0). IRIX
-computes `status AND mask` in software (`kernel.o` local 0 handler at `0x28c8`, local 1 at `0x2a1c`), and the PROM tolerates some set status bits
-with both masks zero. That is consistent with a status that ignores the mask, but a status that the part masks itself would be consistent with it too,
-so the unmasked reading is inferred. Shipped code does write local 0 status: the IRIX 5.3 `lg1.a` member `lightInitInfo` reads the byte at `0x1fb801c3`, then writes it back with bit 4 cleared, at its +0x258 to +0x270 (established, from the binary; the newport repository's `platforms/lg1/prototype-hp2-warning.md` at 5330c10 records it). Whether the hardware clears a latched bit on that write is unknown. Whether a status read has side effects is unknown; the shipped code reads status without ill effect repeatedly
+**Status registers: documented read-only, and a masked source still shows in them (inferred); the effect of a write is unknown.** The shipped
+header marks both status bytes "(b,ro)", byte-wide and read-only (source: `irix/kern/sys/IP20.h`, the `LIO_0_ISR_ADDR` and `LIO_1_ISR_ADDR` lines).
+The reading that a masked source still shows rests on four things. IRIX computes `status AND mask` itself (`kernel.o` local 0 handler at `0x28c8`,
+local 1 at `0x2a1c`; source `irix/kern/ml/IP20.c`, `lcl0_intr` and `lcl1_intr`), which a status that the part masks would not need. The
+interrupt-mask diagnostic (`stand/arcs/ide/fforward/int2/int2_mask.c`, source) writes both masks to zero and then requires no pending
+bit except the GIO ones, which its comments say may float: a floating input shows in status with the mask clear. The PROM tolerates some set
+status bits with both masks zero (`0xbfc03824`). And the Entry board's FIFO handler (`lg1.a` `lightFIFO`, +0x0 of `light.o`) clears local 0
+mask bit 0 and then polls local 0 status bit 0 until it falls, which only waits for something if a masked source shows. None of the four
+proves it (a masked status would also pass the PROM's check), so the reading stays **inferred**. One
+exception is recorded in the IRIX kernel source: the handler for local 0 notes that INT2 does not show the FIFO-full (GIO line 0) condition in
+the status register although it latches the condition internally, where only masking it clears it, and treats an interrupt whose
+`status AND mask` is zero as FIFO full (`lcl0_intr`, `irix/kern/ml/IP20.c`). So **for local 0 bit 0 the output can be asserted while its status
+bit reads 0**; the other bits' behaviour is only inferred.
+
+Shipped code does write local 0 status once: the IRIX 5.3 `lg1.a` member `lightInitInfo` reads the byte at `0x1fb801c3` after its graphics-DMA
+self-test and writes it back with bit 4 cleared, at its +0x258 to +0x270 (established, from the binary; the newport repository's
+`platforms/lg1/prototype-hp2-warning.md` at 5330c10 records it; the same routine then clears the MC's DMA cause register). The header calls the
+register read-only and nothing else writes it, so what the hardware does with the write is **unknown**: it may be ignored or it may clear a latched
+bit 4. Whether a status read has side effects is also unknown; the shipped code reads status without ill effect repeatedly
 (the PROM polls local 0 bit 5 for serial input).
 
 **Mask registers are plain 8-bit latches (established).** All bits read back what was written. A qtest should write and read `0xaa`
@@ -59,8 +72,9 @@ and `0x55` to each. Power-on value: inferred zero; IRIX zeroes all of them in `m
 INT2 initialiser at `0xbfc008f8` also zeroes all four before anything enables a source, so nothing depends on a reset value.
 
 **Output lines.** Local 0 asserts its CPU interrupt while any bit of `status & mask` (local 0) is set; local 1 likewise. The outputs
-follow the sources: the CPU line falls when the device drops its request (inferred: no shipped code clears a local status bit in INT2, every
-driver acknowledges in its own device, and the PROM's polled-serial loop sees the bit fall without touching INT2). The IRIX dispatchers take one
+follow the sources: the CPU line falls when the device drops its request (inferred: every driver acknowledges in its own device, the PROM's
+polled-serial loop sees the bit fall without touching INT2, and the one shipped write to a local status register, which clears bit 4 in the Entry
+board's setup, is followed by an acknowledge in the MC; its own effect is unknown). The IRIX dispatchers take one
 snapshot of `status AND mask`, serve it from the highest bit down, and return to the CPU-level loop, which re-reads Cause. Which register clears each
 source is in the routing table.
 
@@ -163,7 +177,8 @@ interrupt exist on the Indigo; the Indigo's `0x13` to `0x1f` are the VME block a
 ## What a qtest can discriminate
 
 - Mask registers: byte write then read of `0xaa`, `0x55`, `0xff`, `0x00`.
-- Status registers: writes are ignored; a source line raises its bit regardless of the mask; the CPU output follows `status & mask`.
+- Status registers: a source line raises its bit regardless of the mask (inferred; the exception is local 0 bit 0, above); the CPU output follows
+  `status & mask`. What a write does is unknown, so a qtest should not assert it (a model may ignore writes).
 - Timer acknowledge: write `1` drops timer 0's output, `2` drops timer 1's; writes of zero do nothing.
 - Port register bit 3 pulse clears local 1 bit 7.
 - 8254: control `0x34` then two byte writes to counter 0 load a 16-bit divisor; counter 2 loaded with `200` and counter 0 with `50` yield 100 Hz at a 1 MHz input.

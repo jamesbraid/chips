@@ -16,3 +16,4 @@
    listed by checksum in `references/prom-images.md` but the Library search by part number finds only the 4.0.5D image and an unrelated parts list, so the INT2 init (`0xbfc008f8` in 4.0.5D) and
    the delay routine could not be diffed.
 8. **VME status bits 1 to 7 and local 0 bit 7 behaviour.** *[route: an IP20 board with a VME option, or the V30/35 guide]* No IP20 code reads `0x13` for VME.
+9. **What a write to local 0 status does, and how bit 0 latches.** *[route: the HP-1 schematic or an INT2 data sheet; the IRIX 5.3 kernel and drivers were read]* The header calls status read-only, but the 5.3 Entry-board driver writes it once with bit 4 cleared, and the IRIX kernel source says the FIFO-full condition is latched inside INT2 and absent from status. Whether the write clears a latched bit, and whether other bits have such a hidden latch, are unknown.
