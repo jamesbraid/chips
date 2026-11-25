@@ -33,8 +33,8 @@ width = 8
 ro = 0xff
 reset = "unknown"
 grade = "established"
-from = "IP20.h LIO_0_ISR_ADDR (read-only, byte); kernel.o local 0 handler at 0x28c8 (status AND mask in software); PROM 4.0.5D 0xbfc03720 interrupt test"
-doc = "Raw state of the eight local 0 sources, one bit each, high while the source asserts. It appears not to be gated by the mask (inferred): the PROM clears both masks and then reads status, tolerating some set bits, and IRIX ANDs status with the mask in software. Bit layout is the LOCAL0 constants. A qtest can discriminate: a write has no effect; the bit follows the source signal."
+from = "IP20.h LIO_0_ISR_ADDR (header marks it byte, read-only); kernel.o local 0 handler at 0x28c8 (status AND mask in software); IRIX source irix/kern/ml/IP20.c lcl0_intr; ide int2_mask.c; PROM 4.0.5D 0xbfc03720 interrupt test; lg1.a lightInitInfo (one write, bit 4 cleared) and lightFIFO"
+doc = "Raw state of the eight local 0 sources, one bit each, high while the source asserts. The header calls it read-only. A masked source still shows (inferred): IRIX ANDs status with the mask in software, the ide mask test lets the floating GIO bits show with both masks clear, the PROM tolerates set bits with both masks clear, and lightFIFO waits on status bit 0 after clearing its mask bit. Exception from the IRIX source: INT2 does not show the FIFO-full (bit 0) condition in status although it latches it internally and masking clears it, so bit 0 of the output can be asserted while status bit 0 reads 0. The IRIX 5.3 Entry-board driver writes the byte back once with bit 4 cleared (lightInitInfo, after its graphics-DMA test); what a write does is unknown. Bit layout is the LOCAL0 constants. A qtest can discriminate: with a mask bit clear a raised source still reads in status; do not assert the effect of a write."
 
 [registers.local0_mask]
 offset = 0x07

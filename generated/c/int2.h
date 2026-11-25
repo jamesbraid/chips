@@ -1,7 +1,7 @@
 /* generated from devices/int2/registers.toml by defs-gen - do not edit, change
  * the source */
 /* defs-gen 4 */
-/* input sha256 29645b43ee4985139264014550a8e1993073007c6bdd414538f5005486db0086 */
+/* input sha256 9aa2d84c7045671ff7d877978639141d6992092f1dffcab422872c449039f3c6 */
 /* INT2 local interrupt controller and 8254 timer block (Indigo, R3000 and R4000
  * boards) */
 #ifndef INT2_GEN_H
@@ -12,10 +12,18 @@
 
 /*
  * Raw state of the eight local 0 sources, one bit each, high while the source
- * asserts. It appears not to be gated by the mask (inferred): the PROM clears
- * both masks and then reads status, tolerating some set bits, and IRIX ANDs
- * status with the mask in software. Bit layout is the LOCAL0 constants. A qtest
- * can discriminate: a write has no effect; the bit follows the source signal.
+ * asserts. The header calls it read-only. A masked source still shows
+ * (inferred): IRIX ANDs status with the mask in software, the ide mask test
+ * lets the floating GIO bits show with both masks clear, the PROM tolerates set
+ * bits with both masks clear, and lightFIFO waits on status bit 0 after
+ * clearing its mask bit. Exception from the IRIX source: INT2 does not show the
+ * FIFO-full (bit 0) condition in status although it latches it internally and
+ * masking clears it, so bit 0 of the output can be asserted while status bit 0
+ * reads 0. The IRIX 5.3 Entry-board driver writes the byte back once with bit 4
+ * cleared (lightInitInfo, after its graphics-DMA test); what a write does is
+ * unknown. Bit layout is the LOCAL0 constants. A qtest can discriminate: with a
+ * mask bit clear a raised source still reads in status; do not assert the
+ * effect of a write.
  */
 /* local0_status: r8, reset unknown */
 #define INT2_LOCAL0_STATUS_OFFSET                    0x3u /* established */
