@@ -80,7 +80,7 @@ Reading it against the driver:
   subsystem id is unknown.
 - Neither driver reads the class code; the IDE class is implied. Native mode needs prog-if bits 0 and 2 set. If the
   bits read 0 the generic IDE setup tries to set them by writing prog-if `|5` when the capable bits (1 and 3) are set
-  (`setup-pci.c`, line 40). The chip's native-mode capability is therefore established as the driver's expectation
+  (`setup-pci.c`, line 49). The chip's native-mode capability is therefore established as the driver's expectation
   only.
 - BAR 0 and 1: channel 0 task file (8 bytes) and control (4 bytes, address + 2), BAR 2 and 3: channel 1, BAR 4:
   bus-master DMA registers (16 bytes; 8 per channel). These are the standard native PCI IDE BARs, I/O space. BAR 5 is
@@ -104,10 +104,10 @@ expectation throughout. The driver reads back what it writes, so a model needs r
 |---|---|---|
 | `0x0c` (cache line size) | both | written 1 (revision non-zero) or 255 (revision 0) at init |
 | `0x80`, `0x84` | 0, 1 | mode mask: a 2-bit field per device at bit `4 * devno`: 1 PIO with IORDY, 2 multiword DMA, 3 UDMA, 0 PIO without IORDY. Written 0 at init. |
-| `0x8a` | both | bit 0 BA5 enable (BAR 5 usable); bits 5:4 clock: `00` 100 MHz, `01` 133 MHz, `10` PCI clock x2, `11` disabled. Init: `00` is changed to `01` by writing `0x10` ORed in; `11` is changed by clearing bit 5. `10` and `01` are left. Read after the write to pick UDMA limits. |
+| `0x8a` | both | bit 0 BA5 enable (BAR 5 usable); bits 5:4 clock: `00` 100 MHz, `01` 133 MHz, `10` PCI clock x2, `11` disabled. Init: `00` is changed to `01` by writing `0x10` ORed in; `11` is changed by clearing bit 5. `10` and `01` are left. Read after the write to pick UDMA limits; if the field still reads `11` after that write, `pata_sil680` fails the probe with `-ENODEV`, so a model must let the write take. |
 | `0xa0`, `0xb0` | 0, 1 | bit 0: 80-conductor cable detected (read). The same word's bit `0x0200` is IORDY enable, set or cleared by `set_piomode`. |
 | `0xa1`, `0xb1` | 0, 1 | written `0x72` at init. Read: **bit 3 is the interrupt-pending flag** that `sil680_sff_irq_check` uses on every interrupt (`val & 0x08`). |
-| `0xa2`, `0xb2` | 0, 1 | task file timing, word: `0x328a` at init, then the lowest PIO value of the two devices |
+| `0xa2`, `0xb2` | 0, 1 | task file timing, word: `0x328a` at init, then the value for the lower PIO mode of the two devices: `0x328a`, `0x2283`, `0x1281`, `0x10c3`, `0x10c1` by mode 0 to 4 (the mode 2 value differs from the data timing word's `0x1104`) |
 | `0xa4`/`0xa6`, `0xb4`/`0xb6` | device 0 / 1 | data (PIO) timing word per device; `0x62dd` at init, `0x328a`, `0x2283`, `0x1104`, `0x10c3` or `0x10c1` by PIO mode 0 to 4 |
 | `0xa8`/`0xaa`, `0xb8`/`0xba` | device 0 / 1 | multiword DMA timing; `0x4392` at init, `0x2208`, `0x10c2` or `0x10c1` by mode 0 to 2, `0x10c1` when the device uses UDMA |
 | `0xac`/`0xae`, `0xbc`/`0xbe` | device 0 / 1 | UDMA timing; `0x4009` at init; the low six bits (mask `0x3f`) take a table value by mode |
