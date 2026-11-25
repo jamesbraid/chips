@@ -27,10 +27,13 @@ recorded in the kudzu repository's `docs/ip35-tg-driver.md`. Nothing was run.
    long ago, a lone frame is reported as soon as its DMA completes; a frame arriving within the tick period of the last update waits out the remainder.
    A send consumer index advances when the frame's data has crossed the PCI bus, not when it has left on the wire (page 453).
 
-3. **What the IRIX driver programs. Established (code), see kudzu `docs/ip35-tg-driver.md`.**
-   HOSTCC_MODE 0x402 (enable and clear ticks on send BD events only), the during-interrupt registers 0x3c18 to 0x3c24 zero, receive ticks
-   starting at 28 (adaptive, first step 14, bounds 28 to 896), receive max frames 2 on the path read. So the coalescing wait after a
-   quiet period is at most 28 microseconds, rising under load (first step to 42; later steps not worked out).
+3. **What the IRIX driver programs. Established (code), see [the BCM5701 page](../devices/bcm5701/README.md).**
+   HOSTCC_MODE 0x502 (enable, clear ticks on send BD events only, 32-byte status block), the during-interrupt registers 0x3c18 to
+   0x3c24 zero, and at a standard MTU receive ticks 900 microseconds, receive max frames 130, send ticks 4500 and send max frames 64
+   (336, 32, 256 and 32 above a 1500-byte MTU). An earlier version of this item quoted receive ticks starting at 28 with an adaptive
+   range; that scheme is behind a driver-record byte the shipped object only ever stores as zero, so it does not run in
+   `if_tg.o`. So the coalescing wait after a quiet period is bounded by 900 microseconds, not 28, when the receive tick timer is
+   running and fewer than 130 frames have arrived.
 
 4. **What the Linux driver assumes. Established (tg3.c v7.2-rc7).**
    The MAC-loopback self test (`tg3_run_loopback`, line 13494) rings the send mailbox (line 13616), waits 10 microseconds, then
@@ -48,7 +51,7 @@ recorded in the kudzu repository's `docs/ip35-tg-driver.md`. Nothing was run.
 6. **Sum. Inferred shape, unknown DMA terms.**
    completion = send-BD and frame DMA read + t_wire(out) + (peer, if any) + t_wire(in) + receive DMA write + return BD and status
    DMA + coalescing wait (item 2). The DMA terms are unknown; the other terms are established. For a lone frame on an idle ring the wait is zero; for a
-   frame inside the tick period it is up to 28 microseconds under IRIX's initial setting.
+   frame inside the tick period it is up to 900 microseconds under IRIX's default setting (see item 3).
 
 ## What would settle it
 
