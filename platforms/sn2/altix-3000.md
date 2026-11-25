@@ -384,7 +384,7 @@ of 3.32 and 4.43 already carry `HWREGS_SHUB_II`, `CONFIG_TIO` and `CONFIG_NL4R`;
 verdict now states that the image-to-chip step is inferred. Fixed a "quoted above" reference with no quote, a "next
 section" that is the previous one, and the claim that `0xa00` was newly found (the SHub 2 pages already list it).
 
-Not settled: whether the Bx2 is SHub 1 or 2; the 3000 C-brick's L1 type; the SHub 1 stepping.
+Not settled: the 3000 C-brick's L1 type; the SHub 1 stepping. The Bx2 is SHub 1.2 (see the generation section above).
 
 ### IX-brick wiring (2026-11-21)
 
