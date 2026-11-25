@@ -122,3 +122,4 @@
 | [prom-md-config.md](ip35/prom-md-config.md) | IP35 PROM: every write to the memory controller's bank configuration during boot | Question. |
 | [prom-module-ids.md](ip35/prom-module-ids.md) | IP35 PROM: how module ids are formed, and what the duplicate rack/bay check compares | Question. |
 | [prom-tod-clock.md](ip35/prom-tod-clock.md) | IP35 PROM 6.210: reading the time-of-day clock | Scope. |
+| [usb-ohci.md](ip35/usb-ohci.md) | IP35: the USB OHCI controller on the Origin 300, Onyx 300, Fuel, Origin 350 and Tezro | Question. |
