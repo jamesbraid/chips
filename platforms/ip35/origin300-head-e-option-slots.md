@@ -93,10 +93,11 @@ software expectation of the hardware, not a measurement of it.
   configuration offsets `0x3c` or `0x3d`. The rest of the PROM was not searched, so "the PROM never assigns interrupt
   inputs" is inferred, not established. The PROM's console path polls, which is consistent.
 
-## Does this contradict the expansion-module map?
+## Does this contradict the PCI expansion module's slot map?
 
-Nothing read here contradicts INTA to inputs 1 and 2 for devices 1 and 2. Three points to keep straight when that map
-is rated:
+The slot map in question gives each of devices 1 and 2 behind an XBridge the inputs d and d xor 4 (INTA to INTD:
+1, 5, 1, 5 for device 1 and 2, 6, 2, 6 for device 2), as the PCI expansion module's slots use. Nothing read here
+contradicts INTA to inputs 1 and 2 for devices 1 and 2. Three points to keep straight when that map is rated:
 
 1. "Observed" for INTA rests on a driver's assignment in a boot log plus delivery on a Fuel; for an Origin 300 option
    card it is the software rule agreeing with the devices seen, so inferred in this repository's terms.
