@@ -266,8 +266,9 @@ before the first L1 request, and the order of the identity queries (unknown on b
 3. **Board name.** All SHub 1 images say IP41; the Altix 350 guide and the L1 say IP57. The PROM has no branch on the
    name, so behaviour does not contradict, but the label cannot be used as a selector.
 4. **SHub revision for Prism.** The Extreme guide's figure labels "SHUB 1.2" and "IP57 Node Card" (007-4774-001 p.60)
-   while its text says NUMAlink-4, and the Altix 3700 Bx2 is inferred SHub 2 (`platforms/sn2/README.md`).
-   `README.snprom` puts Prism on the SHub 1 image, which agrees with the figure.
+   while its text says NUMAlink-4. The Altix 3700 Bx2 guide's CR-brick figure carries the same "SHUB 1.2" label
+   (007-4377-002 p.50), and `README.snprom` puts both the Bx2 and Prism on the SHub 1 image, which agrees with the
+   figures (`platforms/sn2/README.md`).
 5. **`prism.md` was stale.** It said no PROM image is held and that the meaning of "snprom supports Prism" is unknown; the
    held 10.54 `README.snprom` states it. Corrected in the review commit to point here and to
    [the holdings page](../../../references/sn2-holdings.md).
