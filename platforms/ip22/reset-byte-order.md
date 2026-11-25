@@ -84,3 +84,5 @@ No NT-era PROM, ARCS extension or kernel for IP22 or IP24 is in the held sources
 - Whether any MC revision other than A and B (the Indy and Indigo2 parts are not named in the specification) resets differently.
 - Whether SGI ever produced a little-endian IP22 or IP24 PROM image. None is held.
 - The HPC3 and device side of a little-endian CPU (the PROM clears the descriptor-endian flag, the kernel sets it); not read beyond the two lines above.
+
+Sibling pages for the other machines: [IP32 (O2)](../ip32/reset-byte-order.md), [IP30 (Octane)](../ip30/reset-byte-order.md).
