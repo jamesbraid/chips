@@ -53,6 +53,10 @@ Not vendored: the upstream is gone, is a tarball, or duplicates code that a subm
 | Linux/MIPS `linux-2.4` branch, SN2 code | Linux/MIPS community (Ralf Baechle's tree) | https://git.kernel.org/pub/scm/linux/kernel/git/ralf/linux.git (branch `linux-2.4`, commit `8ef7d46c94d5`) | `arch/ia64/sn/io/sn2/pcibr` and `include/asm-ia64/sn/pci` (`pcibr_dvr.c`, `pcibr_intr.c`, `pic.h`, `bridge.h`, `pciio.h`): the SN2 PIC driver and header as of that commit, cited by the PIC page. | A branch of a tree no submodule carries; pinned by commit for the PIC citations. |
 | `linux-ip35` at `9f613a321ea0` | Linux/MIPS community | see the IP35 row above | `arch/mips/pci/pci-sgipic.c`: PIC slot set-up and Device register bits, cited by the PIC page. | Same dead server; the pin names the commit the citations were read at. |
 | OpenBSD `sgi` tree at `2df91d80c104` | OpenBSD | https://github.com/the-machine-hall/openbsd-sgi | `sys/arch/sgi/xbow/xbridge.c` as of that commit, cited by the PIC page for Device register set-up. | Differs from the `openbsd` submodule pin; the submodule was not used for these citations. |
+| debian-ia64 list post "Has anyone ever got Debian to install on an SGI Altix?" (2005-08-26) | Debian project mailing list | https://lists.debian.org/debian-ia64/2005/08/msg00016.html (message-id `64028F45-B91F-4490-A8F2-DB35EC4BF796@chiark.greenend.org.uk`) | The only boot console of an Altix 330 held: SAL 4.30, the LSI SAS1064 and Silicon Image SiI680 driver lines, and an ACPI interrupt line per PCI function. Cited by the Altix 330 onboard devices page and the four part pages. | A mailing-list post, not a tree. |
+| `sn2_defconfig` update for the Altix 330 (2005-12-02) | linux-ia64 list, Robin Holt | message-id `20051202171441.GB10211@lnx-holt.americas.sgi.com` | Enables `FUSION_SAS` and `SCSI_SAS_ATTRS` for the 330 and leaves `TIGON3`. A build setting, not a parts list. | A patch posting, not a tree. |
+| SUSE YES bulletin 124841, SGI Altix 4700 (2009-04-15) | SUSE | https://www.suse.com/nbswebapp/yesbulletin/124841.htm | Lists "LSI Logic SAS1064 PCI-X Fusion-MPT" under `mptsas.ko` and "Silicon Image SiI 0680" under `pata_sil680.ko` on an Itanium SGI system; not an Altix 330. | A web page. |
+| SUSE YES bulletin 85896, SGI Altix XE240 (2006-09-11) | SUSE | https://www.suse.com/nbswebapp/yesBulletin.jsp?bulletinNumber=85896 | Lists "Broadcom NetXtreme BCM5704 Gigabit" under `tg3.ko` on an x86 SGI server. | A web page. |
 
 Considered and not added: `sgi-demos/sgi-docs` (the other repositories carry it) holds only IRIS GL manual pages,
 nothing on these chips.
@@ -78,7 +82,7 @@ use them. The facts column is what the pages read state.
 | 007-4823-002, -003 | SGI Altix 4700 System User's Guide | not read | Later revisions. |
 | 007-4857-001 (001), -002, -003 | SGI Altix 450 System User's Guide | contents; printed pp. 64, 66 (001) | Five-blade 5U IRU, two internal routers, SHub nodes of one or two sockets, NUMAlink 4, up to 76 cores in a rack. The only held Altix 450 guide. |
 | 007-4954-001 | SGI Altix 4700 and Altix 450 3D Graphics Option User's Guide | not read | Graphics option shared by both. |
-| 007-4790-001 (001, 2005) | SGI Altix 330 System User's Guide | contents; printed pp. 57-58, 70, 79 | 1U base compute module, one PCI/PCI-X slot, SAS or SATA disks, one NUMAlink-4 port, optional router for up to eight modules, SHub block list. |
+| 007-4790-001 (001, 2005) | SGI Altix 330 System User's Guide | contents; printed pp. 47, 57-58, 70, 75, 76, 78, 79 | 1U base compute module, one PCI/PCI-X slot, SAS or SATA disks, one NUMAlink-4 port, optional router for up to eight modules, SHub block list; Figure 3-4 (p.76) labels the base I/O parts (LSI, Broadcom, NEC, Silicon Image) without numbers. |
 | 007-4805-001 | Connecting a System Console to an SGI Altix 330 System | not read | Console connection note for the 330. |
 | 007-4637-001 | Site Planning Guide for the Altix 3300 and the Altix 3700 Supercluster | not read | Site planning for the 3000 family. |
 | 007-4520-006 (006, Jul 2005) | Linux Device Driver Programmer's Guide, Porting to SGI Altix Systems | contents; revision record; printed pp. 15-19 | SC-brick (two SHub nodes, four Itanium 2, sixteen DIMM slots per SHub), IX-brick as a PX-brick plus BaseIO card (IOC4, Ethernet, SCSI), PX-brick with six PCI-X buses; contents list the SHub physical address map, global MMR space and AMO space. Revisions 001 (Feb 2003) to 006 follow ProPack releases 2.2 to 3 SP6. |
@@ -97,6 +101,17 @@ use them. The facts column is what the pages read state.
 Not held as manuals: any guide for the Altix 3700 as a model apart from the 3000 guide, the
 IR- and M-brick, a NUMAlink 3 or NUMAlink 4 specification, and any SHub, TIO or router datasheet. The Altix UV guides
 and the RASC guide (007-4718-007) are outside this list.
+
+## Vendor data sheets and ID lists for the Altix 330 onboard parts
+
+Read for [the Altix 330 onboard devices page](../../platforms/sn2/altix-330-onboard-devices.md) and its four part pages.
+Held in the project's document library, not committed here. Cited by document number, revision and printed page.
+
+| Document (revision) | Title | Read | What it establishes |
+|---|---|---|---|
+| S16265EJ4V0DS (4th edition, June 2004) | NEC µPD720101 USB2.0 Host Controller data sheet | the whole data sheet, printed pp. 1 to 6 | Three cores on one PCI interface (two OHCI, one EHCI), two to five ports, port routing, INTA to INTC order, legacy support, clock set by BIOS or EEPROM. No ids and no register map: both are in the user's manual `S16336E`, which is not held. |
+| 57XX-PG105-R (2008-01-29) | Broadcom BCM57XX Host Programmer Interface Specification for the NetXtreme Family | contents; Table 1 (p.4), Table 2 (pp.5 to 7), "Dual MAC Modes of Operation" (p.25) | Family features, revision levels with device ids for BCM5701, BCM5704C/S, BCM5714 and BCM5715, and the dual-MAC function modes. The register chapters were not re-read for the 330. |
+| `pci.ids` version 2026.09.23 | The public PCI ID database | entries for `1000:0050`, `1095:0680`, `14e4:1644` to `16a8` and `1033:0035`, `1033:00e0` | Names of the ids. Not a statement of what any machine carries. |
 
 ## Published specifications held in this repository
 

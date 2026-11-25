@@ -430,6 +430,10 @@ Corrections found while tagging. These are not fixed here.
 - **Altix 350 base I/O cards.** *[route: mixed]* Unknown: the Ethernet part and slot on the IO9 and IO10, the PCI slot numbers of the riser, the L1 module type byte of the 350, which device the PROM's I/O record comes from, and the IOC4 NVRAM and time-of-day access. See [questions/altix-base-io-cards.md](altix-base-io-cards.md).
 - **SHub 1 inbound DMA (II side).** *[route: missing source; hardware residue]* Unknown: how the II maps a Crosstalk memory address (NASID bits 46:36, offset 35:0) to a node memory request and which address space it chooses; the reset values of the inbound widget and device masks; what a refused or failed inbound request returns to the PIC; the packet type and header of 32 and 128 byte DMA writes; whether the buses of an Altix 350 run in PCI or PCI-X mode. Routes tried: the Linux SN2 headers and PCI bridge provider, the PIC and Bridge specifications, the SNPROM 10.54 PIC attach. Next: an SHub specification, or a capture of one DMA write and one refused request. Page: devices/shub_ii/inbound-dma.md.
 
+## Altix 330 onboard devices (added with platforms/sn2/altix-330-onboard-devices)
+
+- **Altix 330 onboard devices.** *[route: missing source]* Unknown: the exact Broadcom and NEC parts, the LSI SAS1064's facts and phy wiring, the SiI680's class code and BARs, and the two PCI bridges on the 66 MHz bus. See [questions/altix-330-onboard-devices.md](altix-330-onboard-devices.md).
+
 ## Visual Workstation 320 and 540 graphics (added with devices/cobalt-graphics)
 
 - **Cobalt graphics: rendering-engine packets and registers, the display back end's unread blocks, reset values.** Moved to the cobalt repository: [questions/open-questions.md](https://github.com/jamesbraid/cobalt/blob/main/questions/open-questions.md).

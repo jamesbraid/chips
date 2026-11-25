@@ -84,6 +84,9 @@ Searches that found no part number or capture for these chips:
 Open: the Broadcom and NEC parts and IDs. A boot log or `lspci` from a 330 would settle them. Not yet independently
 reviewed.
 
+The register contracts of these four parts, the evidence behind the Broadcom and NEC guesses and what a model needs
+for Linux to probe each are on [the onboard devices page](altix-330-onboard-devices.md).
+
 ## Review
 
 Independent review, 2026-11-14, by a reviewer who did not write these pages. Reviewed chips revision 15a5a4e (pages as of 54d699c, db2c26d, 939a0d4; manual index 60a97bd).
