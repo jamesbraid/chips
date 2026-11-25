@@ -1,9 +1,10 @@
 // @generated from devices/ and formats/ by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 75aca9caa4a372bae55d29c47c9382c9fdbaf5fe668c298344ac666906e7c95b
+// input sha256 3286386b032fe5405f4690363a351e8e6dabcf77b33f62094afbc1a933ae7f9f
 #![no_std]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 pub mod aic7880;
+pub mod bcm5701;
 pub mod bedrock;
 pub mod bedrock_extra;
 pub mod bedrock_ii;

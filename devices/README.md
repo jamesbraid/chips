@@ -10,6 +10,7 @@
 | [ak5380/](ak5380/README.md) | AKM AK5380 stereo ADC (DMediaPro DM8, unverified) | Mode: no-spec. |
 | [at29c040a/](at29c040a/README.md) | AT29C040A: byte-load program cycle, polling and block locks | Status: transcribed from the published Atmel datasheet and checked against the PDF (SHA-256... |
 | [baseio/](baseio/README.md) | BaseIO and BaseIO-G: the XIO I/O board of the Origin 2000 and Onyx2 | Status: research draft, not independently reviewed. |
+| [bcm5701/](bcm5701/README.md) | Broadcom BCM5701 gigabit Ethernet controller on the IO9 | The BCM5701 is the single-port 10/100/1000 Ethernet MAC with an integrated PHY that sits on the Origin 350, Onyx 350... |
 | [bcm5704/](bcm5704/README.md) | Broadcom BCM5704 dual-MAC gigabit Ethernet controller (candidate for the Altix 330's "Broadcom Dual GigE"), under tg3 | The Altix 330's two Gigabit Ethernet ports are one dual-function Broadcom part whose number no source read prints... |
 | [bedrock/](bedrock/README.md) | Bedrock | Mode: no-spec (no specification is held for Bedrock; the system-architecture document that was reviewed has no... |
 | [bedrock_ii/](bedrock_ii/README.md) | Bedrock I/O interface (II) | The I/O interface is the Bedrock's crosstalk port: the unit a crossbar or XBridge talks to, and the unit that... |
