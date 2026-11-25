@@ -113,6 +113,7 @@
 | [tiocx/](tiocx/README.md) | TIOCX | Mode: no-spec. |
 | [tl16pir552/](tl16pir552/README.md) | TI TL16PIR552 parallel port (Fuel and Origin 200) | The TL16PIR552 is a dual UART and IEEE 1284 parallel-port controller with ECP and EPP support, with a 16-byte... |
 | [tsb12lv22/](tsb12lv22/README.md) | TI TSB12LV22 PCI-to-IEEE 1394 link controller | The TSB12LV22 is Texas Instruments' PCI-to-1394 link controller. |
+| [upd720101/](upd720101/README.md) | NEC µPD720101 USB 2.0 host controller (the Altix 330's "NEC USB Host Controller"), under ohci-pci and ehci-pci | The µPD720101 is NEC's three-function USB 2.0 host controller (two OHCI cores and one EHCI core), and the working... |
 | [uv1/](uv1/README.md) | UV1 (UV 1000 generation) hub registers | Per-generation hub MMR map: part number 0x88a5. |
 | [uv2/](uv2/README.md) | UV2 (UV 2000 and 3000 generation) hub registers | Per-generation hub MMR map: part numbers 0x8eb8 and 0x1111. |
 | [uv3/](uv3/README.md) | UV3 (UV 300 generation) hub registers | Per-generation hub MMR map: part numbers 0x9578 and 0x4321. |

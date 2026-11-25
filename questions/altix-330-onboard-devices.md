@@ -18,7 +18,7 @@ chip); SUSE hardware bulletins (none for the 330). Narrowed to a dual-MAC Broadc
 µPD720100A has the same structure and the ids in `pci.ids` do not separate them. The data sheet says the system clock must be
 set by BIOS or EEPROM; Linux does not. Tried: the data sheet (`S16265EJ4V0DS`, no ids, no configuration space); `pci.ids`; the
 Linux drivers. Next: `lspci -nnvv` of a 330 (revisions, EHCI `HCIVERSION`); the user's manual `S16336E`; the PROM's PCI
-set-up of that device. See the µPD720101 page.
+set-up of that device. See [the µPD720101 page](../devices/upd720101/README.md).
 
 ## The LSI part's identity values and phy wiring
 

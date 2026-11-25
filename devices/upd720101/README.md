@@ -1,0 +1,160 @@
+# NEC µPD720101 USB 2.0 host controller (the Altix 330's "NEC USB Host Controller"), under ohci-pci and ehci-pci
+
+The µPD720101 is NEC's three-function USB 2.0 host controller (two OHCI cores and one EHCI core), and the working identification of the Altix 330's USB host. Mode: **partly spec-backed**. NEC's data sheet for the µPD720101 is held (`S16265EJ4V0DS`, 4th edition, June 2004). It
+describes the chip's structure, pins and port routing, and carries no register map and no PCI ids: both are in the
+µPD720101 user's manual `S16336E`, which is not held. The register interface behind those functions is the published
+OpenHCI 1.0a and EHCI 1.0 interface; the OpenHCI specification is held and used on
+[the Lucent OHCI page](../lucent_ohci/README.md); the EHCI specification is not held and is not read here. Linux
+supplies the rest.
+
+The part is the "NEC USB Host Controller" that Figure 3-4 of the Altix 330 guide draws on a 33 MHz PCI segment behind a
+PCI bridge, with two USB 2.0 ports (`p.76@007-4790-001`; the faceplate has "two USB type A ports", `p.70`). The other
+base I/O parts and the ratings used here (**established**, **observed**, **software expectation**, **inferred**,
+**approximation**, **unknown**) are on
+[the Altix 330 onboard devices page](../../platforms/sn2/altix-330-onboard-devices.md).
+
+Sources, each cited where used:
+
+- NEC *µPD720101 USB2.0 Host Controller* data sheet, `S16265EJ4V0DS` (4th edition, June 2004). Cited as
+  `p.N@S16265EJ4V0DS` by printed page; the PDF page is the printed page plus 1 (the first data sheet page, the feature list, is p.1).
+- Linux `c339f4010dea` (current mainline, 2026-10-28): `drivers/usb/host/ohci-pci.c`, `ohci-hcd.c`, `ohci.h`,
+  `ehci-pci.c`, `ehci-hcd.c`, `include/linux/pci_ids.h`. Cited as `path@c339f4010dea`.
+- The debian-ia64 list post "Has anyone ever got Debian to install on an SGI Altix?", message-id
+  `64028F45-B91F-4490-A8F2-DB35EC4BF796@chiark.greenend.org.uk` (2005-08-26): the kernel log of an Altix 330. Cited as
+  "the 330 console".
+- `pci.ids` version 2026.09.23.
+
+## Short answer
+
+| Question | Answer | Rating |
+|---|---|---|
+| What the 330 console shows | one PCI device, bus `0000:d0`, device 2, three functions: `d0:02.0` INTA, `d0:02.1` INTB, `d0:02.2` INTC | observed |
+| Part | µPD720101: a three-function chip, two OHCI cores and one EHCI core, INTA/INTB/INTC in that order | established for the chip (`p.2` and `p.3@S16265EJ4V0DS`); inferred that the 330 carries it (the match is exact on three functions, three pins, 33 MHz PCI and the NEC name; no id was printed) |
+| Predecessor with the same structure | µPD720100A (EHCI revision 0.95, parallel IRQ out support) | established as a comparison row (`p.3@S16265EJ4V0DS`); not excluded for the 330 |
+| PCI ids | OHCI functions `1033:0035`; EHCI function `1033:00e0` ("uPD72010x USB 2.0 Controller") | established (`pci.ids`); software expectation for the Linux quirk match |
+| Class codes | OHCI `0x0c0310`, EHCI `0x0c0320` (Linux binds by class) | software expectation |
+| Ports | 2 to 5, set by a bit in config space; the 330 has two | established for the range; established for the 330's count (`p.70@007-4790-001`) |
+| Port routing | EHCI sees every port; OHCI #1 takes ports 1, 3, 5 and OHCI #2 ports 2, 4 | established (`p.3@S16265EJ4V0DS`) |
+| Interrupts | INTA = OHCI #1, INTB = OHCI #2, INTC = EHCI | established (`p.3@S16265EJ4V0DS`); observed on the 330 as A, B, C |
+| NEC quirks in Linux | one OHCI quirk (restart on unrecoverable error) for `1033:0035`; one EHCI setting (`need_io_watchdog = 0`) for vendor NEC | software expectation |
+| PCI revisions, BAR sizes, subsystem ids | not seen | unknown |
+
+## What the real 330 showed
+
+From the 330 console (the ACPI interrupt lines of the SUSE 2.6.8 kernel; the module list was cut before any USB driver):
+
+```
+ACPI: PCI interrupt 0000:d0:02.0[A]: no GSI
+ACPI: PCI interrupt 0000:d0:02.1[B]: no GSI
+ACPI: PCI interrupt 0000:d0:02.2[C]: no GSI
+```
+
+Three functions of one device on bus `d0`, interrupt pins A, B and C. The chip's data sheet maps the three pins to
+functions in the same order (INTA0 to OHCI #1, INTB0 to OHCI #2, INTC0 to EHCI; `p.3@S16265EJ4V0DS`). That fit of
+function count, pin order, vendor and bus speed (the chip is a 32-bit, 33 MHz PCI part, `p.1`; the figure puts the NEC on a
+33 MHz segment) is why the µPD720101 is the working identification. Nothing printed names the chip, so the rating is
+inferred. The function numbers also tell us which function is which: INTC on function 2 is the EHCI core, the one
+Linux's `ehci-pci` binds to by class code; functions 0 and 1 are OHCI.
+
+The driver messages for these functions were not in the capture, so no revision, port count or clock is observed.
+
+## What the data sheet establishes (`S16265EJ4V0DS`)
+
+- Three host controller cores on one PCI interface: two OHCI cores for full and low speed and one EHCI core for high
+  speed, a root hub with up to five downstream ports shared by all three, 3.3 V, 144-pin package (`p.1`).
+- Compliant with USB 2.0, OpenHCI 1.0a and EHCI 1.0 (`p.1`). The µPD720100A is EHCI 0.95 (`p.3`).
+- Number of ports configurable from 2 to 5 (`p.1`); the PCI interface block "sets the number of enabled ports by a bit
+  in configuration space" (`p.3`).
+- Port routing: OHCI #1 handles ports 1, 3 and 5; OHCI #2 handles ports 2 and 4; EHCI handles all five at high speed (`p.3`).
+- Legacy support for all downstream ports, with no parallel IRQ out (unlike the 720100A) (`p.1` and `p.3`). Legacy
+  support here is the keyboard and mouse emulation of the BIOS era; the `SMI0` pin carries the SMI of each OHCI and EHCI
+  core (`p.3`).
+- PCI power management 1.1: the `PME0` pin carries the wakeup of each core (`p.1`, `p.3`).
+- Clock: "System clock frequency should be set from system software (BIOS) or EEPROM" (`p.1`); a 30 MHz crystal or a
+  48 MHz clock input; the serial EEPROM pins are `SRCLK`, `SRMOD`, `SRDTA` (`p.5`). Linux has no code for it (no NEC
+  clock programming in the host drivers read), so on a real 330 the PROM or an EEPROM sets it. A model that powers up
+  with the clock already running is the same thing to the guest. Software expectation for the absence of Linux code;
+  unknown how the 330 does it.
+- The data sheet gives no PCI configuration space, no BARs and no device ids; those are in the user's manual `S16336E`
+  (named on `p.1`, not held).
+
+## PCI identity
+
+- `1033:0035` is "OHCI USB Controller" and `1033:00e0` is "uPD72010x USB 2.0 Controller" in `pci.ids`. Linux's `pci_ids.h`
+  calls `0x0035` `PCI_DEVICE_ID_NEC_USB` ("PCI-USB Host", `include/linux/pci_ids.h`, line 714) and has no name for
+  `0x00e0`. The "x" in the `pci.ids` name covers both the 720100 and the 720101, so the ids do not separate the two chips.
+  Established as list entries; the revision ids that would separate them are **unknown**.
+- The data sheet's block diagram remarks that INTB0 and INTC0 "can be shared with INTA0 through BIOS setting", marked
+  "(Planning)" (`p.2@S16265EJ4V0DS`). The 330 console shows three distinct pins, A, B and C, so the board does not share them. Observed.
+- Both Linux drivers bind by class code, not id: `ohci-pci.c` matches `PCI_CLASS_SERIAL_USB_OHCI` (`0x0c0310`) and
+  `ehci-pci.c` matches `PCI_CLASS_SERIAL_USB_EHCI` (`0x0c0320`) (`ohci-pci.c` line 298; `ehci-pci.c` line 397). A model
+  must present those class codes.
+- Each function has one memory BAR with the operational registers directly mapped ("operational registers direct-mapped
+  to PCI memory space", `p.1`); the size is not in the data sheet. The OHCI register block is 4 KB by OpenHCI; the EHCI
+  block's size is unknown here.
+- Two OHCI functions and an EHCI function in one PCI device means two companion controllers: the EHCI `HCSPARAMS` has
+  `N_CC` = 2 (inferred from the data sheet's two OHCI cores) and `N_PORTS` equal to the enabled port count.
+  `N_PCC`, the ports per companion controller, is a function of the routing above: for two enabled ports, 1 each
+  (inferred; for five ports it would be 3 and 2, which `HCS_N_PCC` cannot express as one number). Linux checks
+  only that `N_CC * N_PCC >= N_PORTS` when `N_CC * N_PCC` is non-zero (`ehci-pci.c`, line 199), and the check only acts on
+  Genesys and NVIDIA parts; nothing breaks if a model gets `N_PCC` wrong for NEC, but the port-ownership handoff
+  (`PORT_OWNER`) must put port 1 with function 0 and port 2 with function 1 for the companion routing the data sheet gives.
+
+## What the Linux drivers do with a NEC part
+
+OHCI (`ohci-pci.c`, `ohci-hcd.c`, `ohci.h`):
+
+- Match `1033:0035` in the quirk table and run `ohci_quirk_nec` (`ohci-pci.c`, lines 129 to 148, 219 to 221): sets
+  `OHCI_QUIRK_NEC` and a worker `ohci_restart`.
+- The only use of the flag is in the interrupt handler: when `HcInterruptStatus & OHCI_INTR_UE` (unrecoverable error) is set
+  with the quirk, the driver masks that interrupt (`HcInterruptDisable = UE`) and schedules a restart instead of halting
+  the controller as it does for every other part (`ohci-hcd.c`, lines 887 to 925). The comment calls it a workaround for
+  "a silicon bug in some NEC chips used in Apple's PowerBooks" and "allegedly lost interrupts". A model never raising
+  `UE` never sees the quirk. Software expectation; whether the 720101 has the bug is **unknown**.
+- Everything else is plain OpenHCI 1.0a: the driver reads `HcRhDescriptorA` for the port count (`RH_A_NDP`, line 508),
+  runs a host-controller reset and waits for `HCR` to clear, then checks `HcFmInterval` and `HcPeriodicStart` are non-zero;
+  zero after the reset makes it retry once with a reset quirk and then fail setup with `-EOVERFLOW` (`ohci-hcd.c`,
+  lines 636 to 653). What `HcRhDescriptorA.NDP` reports for each OHCI core of a
+  partly-routed chip (all enabled ports, or only that core's) is **unknown**; the driver accepts either.
+- The data sheet lists legacy support as a chip feature (`p.1`). At setup the Linux OHCI driver checks the
+  interrupt-routing bit (`HcControl.IR`); if set it asks for ownership (`OCR`) and waits up to five seconds for the bit to
+  clear (`ohci-hcd.c`, lines 472 to 492). A model that starts with the bit clear skips the handoff.
+
+EHCI (`ehci-pci.c`, `ehci-hcd.c`):
+
+- `ehci-pci.c` line 265 handles `PCI_VENDOR_ID_NEC` together with Intel and AMD: `need_io_watchdog = 0`, which turns off
+  the driver's I/O watchdog timer (it exists for chips that lose interrupts). That is the only NEC special case.
+- `ehci_run` writes `CMD_RUN` before the root hub reports connections, with a comment that "Philips, Intel, and maybe
+  others need CMD_RUN before the root hub will detect new devices (why?); NEC doesn't" (`ehci-hcd.c`, line 610); the
+  driver does it for every part, so a model that works only after `CMD_RUN` is fine.
+- The driver reads `SBRN` from config `0x60` (a model returns `0x20` for USB 2.0) and, when the device is not
+  wake-capable, config `0x62` (`PORT_WAKE`) (`ehci-pci.c`, lines 220 to 240). Read-only in the model.
+- The EHCI controller walks asynchronous and periodic schedules by DMA, with 32-bit pointers unless `HCCPARAMS` bit 0
+  (64-bit capability) is set; the driver enables 64-bit DMA only on a 64-bit capable chip. The data sheet does not say
+  whether the 720101 has the 64-bit bit. Unknown; clear is safe.
+- The EHCI core on a chip with companion controllers hands low-speed and full-speed ports to the OHCI cores through
+  `CONFIGFLAG` and `PORT_OWNER`; Linux does this with its standard companion code. Software expectation.
+
+## Differences from the Altix 350
+
+The 350's base I/O pages list no USB host controller on the IO9 or IO10; the only USB on a 350 module is the L1 port,
+which belongs to the system controller and is not a PCI function ([the 350 page](../../platforms/sn2/altix-350.md)). So
+the 330's NEC part is new to this repository. The SHub 1 PROM image the 350 page read types two USB host ids for its
+configuration records, `11c1:5801` and `11c1:5802` (Lucent), and none of NEC's
+([the 350 base I/O page](../../platforms/sn2/altix-350-base-io.md), "typing table"); that table is of PROM 4.43 and the
+330 console shows SAL 4.30, so whether the 330's PROM records the NEC part in its configuration graph is **unknown**.
+The Lucent OHCI on the Origin 300 IO-8 board is a different vendor and a single OHCI core
+([lucent_ohci](../lucent_ohci/README.md)).
+
+## Not known
+
+| What | What would settle it |
+|---|---|
+| Whether the part is a µPD720101 or a µPD720100/A | `lspci -nnvv` of a 330 (revision ids, EHCI `HCIVERSION` 0x0100 versus 0x0095) |
+| PCI revisions of the three functions, subsystem ids, BAR sizes | the same `lspci -vv` |
+| Enabled port count and which ports are wired out | `/sys/bus/usb/devices/usb*/maxchild` of a 330; `HCSPARAMS` |
+| `N_PCC`, and NDP of each OHCI core | register dump of a 330 (`ohci-pci` debugfs, `ehci_dbg`) |
+| Which firmware sets the 30 MHz or 48 MHz clock | the PROM's PCI initialisation of this device; the user's manual `S16336E` |
+| The µPD720101 user's manual's PCI configuration section | acquiring `S16336E` |
+
+Not yet independently reviewed.
