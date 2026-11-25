@@ -623,8 +623,8 @@ strings of four bytes or more; `AGP` and `TIO` as whole words). They equal the t
 | EFI (type 0x1f) | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 3 |
 | archive (type 0x22) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-The `SHub 1.2` string is in the SAL runtime only, with `SHub 1.1` and `SHub 1.x` next to it (the same three in 5.04's runtime). Its use was not
-read, so no revision preference is claimed (unknown).
+The `SHub 1.2` string is in the SAL runtime only, with `SHub 1.1` and `SHub 1.x` next to it (the same three in 5.04's runtime). Its use is read: the
+runtime prints it for chip revision 3 ([boot-sequence](../../software/firmware/snprom/boot-sequence.md)). Which revision the PROM prefers is not decoded (unknown).
 
 **Question 2: what each needs at reset (established unless marked).**
 
