@@ -54,10 +54,7 @@ r4k"; bits PRE `1`, CS `2`, SK `4`, data written to the chip `8`, data read back
   in 16 bits. The write at `0xbfc02070` sends EWEN (`0x9800`), then WRITE (`0xa000` plus the word number), 16 data bits, waits for
   ready with `0xbfc0212c` (it polls bit `0x10` and, every 100000 polls, toggles a front-panel register at `0xbfbd9870` between `7` and `0x27`; there is no timeout),
   then EWDS (`0x8000`). This is the standard 93C56-family microwire sequence. Established (sequence); the part number is inferred.
-- Inferred: bit 15 of the stream is the endianness bit that reaches `Config.BE` after the next CPU reset, and the store of `0x10000`
-  to the MC is the reset that makes it take effect. The public header has `0x10000` as `WRESETPMEM` (warm reset, memory preserved), but
-  at register offset `+4`; this PROM stores at offset `0`. Inferred: the routine runs with the CPU little-endian, so a word store at `+0` plausibly reaches the register that big-endian code sees at `+4` (CPUCTRL0 bit `0x10000`).
-- Unknown: what bit 10 of the `0x8400` mask does. It is XORed together with bit 15 and no other code names it.
+- Established ([reset-byte-order.md](reset-byte-order.md)): the MC's endian bit is word-0 bit 15 and the R4000's own endian mode bit is word-0 bit 10, so the `0x8400` mask toggles both. The store of `0x10000` is the MC's `WR_ST` restart, which re-runs the R4000 reset sequence and re-reads the EEPROM; the offset-`0` address is the little-endian view of CPUCTRL0, because every MC register answers at two addresses four bytes apart (MC specification 5.1, 2.9).
 - Other callers (checked by a scan of every `jal`): `0xbfc01f00` is called only from the reset routine. `0xbfc02070` is called only from
   `0xbfc01f00`. `0xbfc01ff4` is also called from `0xbfc0ea14`, which reads word `0x11` of the same EEPROM when the CPU is an R4600
   (PRId implementation `0x20`, that part alone) and uses it as a secondary-cache size, see below. No other writer of the MC EEPROM register
