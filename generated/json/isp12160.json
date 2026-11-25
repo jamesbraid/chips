@@ -1,10 +1,425 @@
 {
  "generator": "defs-gen 4",
- "input_sha256": "76b80bad40a1f9ab19f16c3d95e98399a2589c9f44ea0003211709b2b5ea1212",
+ "input_sha256": "cc345df57574c39b0c2860a5cc07349b367f0135bb0f3f97b591905016fd7b7e",
  "schema": "defs-flat/1",
  "source": "devices/isp12160/registers.toml",
  "profile": "public",
  "rows": [
+  {
+   "unit": "isp12160",
+   "kind": "register",
+   "name": "id_l",
+   "offset": 0,
+   "access": "r",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred",
+   "from": "Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header (the first 16-bit register of the bus block, named id_l or BIU_ID_LO)"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "register",
+   "name": "id_h",
+   "offset": 2,
+   "access": "r",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred",
+   "from": "Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "register",
+   "name": "cfg_0",
+   "offset": 4,
+   "access": "r",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred",
+   "from": "Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; Linux and NetBSD read its low four bits as the hardware revision of the ISP1040 family"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "register",
+   "name": "cfg_1",
+   "offset": 6,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object ql_reset_interface; OpenBSD qlw and NetBSD isp (burst, FIFO threshold and bank select)"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "field",
+   "name": "cfg_1.bank_select",
+   "hi": 9,
+   "lo": 8,
+   "grade": "inferred",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object ql_reset_interface; OpenBSD qlw and NetBSD isp (burst, FIFO threshold and bank select)"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "field",
+   "name": "cfg_1.fifo_threshold",
+   "hi": 6,
+   "lo": 4,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object ql_reset_interface; OpenBSD qlw and NetBSD isp (burst, FIFO threshold and bank select)"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "field",
+   "name": "cfg_1.burst_enable",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object ql_reset_interface; OpenBSD qlw and NetBSD isp (burst, FIFO threshold and bank select)"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "register",
+   "name": "ictrl",
+   "offset": 8,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "field",
+   "name": "ictrl.risc_int_enable",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "field",
+   "name": "ictrl.int_enable",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "field",
+   "name": "ictrl.soft_reset",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "register",
+   "name": "istatus",
+   "offset": 10,
+   "access": "r",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "field",
+   "name": "istatus.pci_64bit_slot",
+   "hi": 14,
+   "lo": 14,
+   "grade": "inferred",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "field",
+   "name": "istatus.risc_int",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "field",
+   "name": "istatus.pci_int",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "register",
+   "name": "semaphore",
+   "offset": 12,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "field",
+   "name": "semaphore.status",
+   "hi": 1,
+   "lo": 1,
+   "grade": "inferred",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "field",
+   "name": "semaphore.lock",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "register",
+   "name": "nvram",
+   "offset": 14,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "register",
+   "name": "flash_data",
+   "offset": 16,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred",
+   "from": "Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "register",
+   "name": "flash_address",
+   "offset": 18,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred",
+   "from": "Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "register",
+   "name": "mailbox",
+   "offset": 112,
+   "access": "rw",
+   "width": 16,
+   "count": 8,
+   "stride": 2,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "register",
+   "name": "hccr",
+   "offset": 192,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object ql_download_fw and ql_reset_interface; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "field",
+   "name": "hccr.host_int",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object ql_download_fw and ql_reset_interface; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "field",
+   "name": "hccr.risc_reset",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object ql_download_fw and ql_reset_interface; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "field",
+   "name": "hccr.risc_paused",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object ql_download_fw and ql_reset_interface; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "field",
+   "name": "hccr.bios_enable",
+   "hi": 0,
+   "lo": 0,
+   "grade": "inferred",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object ql_download_fw and ql_reset_interface; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "register",
+   "name": "gpio_data",
+   "offset": 204,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred",
+   "from": "Linux qla1280 driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "register",
+   "name": "gpio_enable",
+   "offset": 206,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred",
+   "from": "Linux qla1280 driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "register",
+   "name": "cdma_cfg",
+   "offset": 128,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": "dma_bank",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "OpenBSD qlw (QLW_CDMA_CFG_1080); NetBSD isp (CDMA_CONF at DMA bank offset 0x20 from the 0x60 base); IRIX 6.5 Bedrock-class controller object ql_reset_interface"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "register",
+   "name": "cdma_control",
+   "offset": 130,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": "dma_bank",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "NetBSD isp (CDMA_CONTROL); IRIX 6.5 Bedrock-class controller object ql_reset_interface"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "register",
+   "name": "ddma0_cfg",
+   "offset": 160,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": "dma_bank",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "OpenBSD qlw (QLW_DDMA_CFG_1080); NetBSD isp; IRIX 6.5 Bedrock-class controller object ql_reset_interface"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "register",
+   "name": "ddma0_control",
+   "offset": 162,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": "dma_bank",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "NetBSD isp (DDMA_CONTROL); IRIX 6.5 Bedrock-class controller object ql_reset_interface"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "register",
+   "name": "ddma1_cfg",
+   "offset": 192,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": "dma_bank",
+   "reset": "unknown",
+   "grade": "inferred",
+   "from": "IRIX 6.5 Bedrock-class controller object ql_reset_interface writes the same burst bit at this offset in bank 3; the data sheet calls the DMA controller triple-channel"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "register",
+   "name": "ddma1_control",
+   "offset": 194,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": "dma_bank",
+   "reset": "unknown",
+   "grade": "inferred",
+   "from": "IRIX 6.5 Bedrock-class controller object ql_reset_interface"
+  },
   {
    "unit": "isp12160",
    "kind": "constant",
@@ -33,11 +448,83 @@
   {
    "unit": "isp12160",
    "kind": "constant",
+   "name": "CMD_CDB_LENGTH_OFFSET",
+   "value": 10,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "CMD_CDB_OFFSET",
+   "value": 20,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "CMD_CONTROL_FLAGS_OFFSET",
+   "value": 12,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "CMD_LUN_OFFSET",
+   "value": 8,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "CMD_SEGMENTS_OFFSET",
+   "value": 32,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "CMD_SEGMENT_COUNT_OFFSET",
+   "value": 18,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "CMD_TIMEOUT_OFFSET",
+   "value": 16,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
    "name": "CONTROLLER_PROGRAM_WORDS",
    "value": 13853,
    "count": 1,
    "grade": "inferred",
    "from": "IRIX 6.5 Bedrock-class controller object: the separate ISP12160 controller program it carries is 27,706 bytes, and the program's image header word at index 3 is this value"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "CONT_SEGMENTS_OFFSET",
+   "value": 4,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"
   },
   {
    "unit": "isp12160",
@@ -51,11 +538,317 @@
   {
    "unit": "isp12160",
    "kind": "constant",
+   "name": "ENTRY_HANDLE_OFFSET",
+   "value": 4,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "ENTRY_HDR_COUNT_OFFSET",
+   "value": 1,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "ENTRY_SIZE",
+   "value": 64,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "ENTRY_TYPE_COMMAND",
+   "value": 1,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "ENTRY_TYPE_COMMAND_A64",
+   "value": 9,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "ENTRY_TYPE_CONTINUATION",
+   "value": 2,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "ENTRY_TYPE_CONTINUATION_A64",
+   "value": 10,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "ENTRY_TYPE_MARKER",
+   "value": 4,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "ENTRY_TYPE_STATUS",
+   "value": 3,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "FIRMWARE_LOAD_ADDRESS",
+   "value": 4096,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "HC_BIOS",
+   "value": 36864,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "HC_CLR_HOST_INT",
+   "value": 24576,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "HC_CLR_RISC_INT",
+   "value": 28672,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "HC_PAUSE_RISC",
+   "value": 8192,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "HC_RELEASE_RISC",
+   "value": 12288,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "HC_RESET_RISC",
+   "value": 4096,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "HC_SET_HOST_INT",
+   "value": 20480,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "MARKER_MODIFIER_OFFSET",
+   "value": 10,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "MBA_BUS_MODE_CHANGE",
+   "value": 32782,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "MBA_BUS_RESET",
+   "value": 32769,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "MBA_EXEC_TIMEOUT_RESET",
+   "value": 32774,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "MBA_FAST_POST",
+   "value": 32800,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "MBA_REQ_QUEUE_WAKEUP",
+   "value": 32773,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "MBA_REQ_TRANSFER_ERROR",
+   "value": 32771,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "MBA_RSP_TRANSFER_ERROR",
+   "value": 32772,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "MBA_SYSTEM_ERROR",
+   "value": 32770,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "MBS_BUSY",
+   "value": 4,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "MBS_CMD_ERROR",
+   "value": 16389,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "MBS_COMPLETE",
+   "value": 16384,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "MBS_HOST_IF_ERROR",
+   "value": 16386,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "MBS_INVALID",
+   "value": 16385,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "MBS_PARAM_ERROR",
+   "value": 16390,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "MBS_TEST_FAILED",
+   "value": 16387,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
    "name": "OP_ABORT_DEVICE",
    "value": 22,
    "count": 1,
    "grade": "inferred",
    "from": "IRIX 6.5 Bedrock-class controller object, which constructs this request and calls the recovery helper that issues it; the Linux qla1280 driver header names the same opcode"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "OP_ABOUT_FIRMWARE",
+   "value": 8,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
   },
   {
    "unit": "isp12160",
@@ -72,8 +865,71 @@
    "name": "OP_DUMP_RAM",
    "value": 3,
    "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280, NetBSD isp and OpenBSD qlw driver headers; stock PROM 6.210 SCSI diagnostic prepares it against this chip"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "OP_DUMP_RAM_A64",
+   "value": 10,
+   "count": 1,
    "grade": "inferred",
-   "from": "stock PROM 6.210 SCSI diagnostic, which prepares this opcode against the ISP12160 when it tests DMA"
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "OP_EXEC_FIRMWARE",
+   "value": 2,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "OP_GET_FIRMWARE_STATUS",
+   "value": 31,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "OP_INIT_REQ_QUEUE",
+   "value": 16,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "OP_INIT_REQ_QUEUE_A64",
+   "value": 82,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "OP_INIT_RSP_QUEUE",
+   "value": 17,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "OP_INIT_RSP_QUEUE_A64",
+   "value": 83,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
   },
   {
    "unit": "isp12160",
@@ -81,8 +937,89 @@
    "name": "OP_LOAD_RAM",
    "value": 1,
    "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source (firmware download by DMA); Linux qla1280, NetBSD isp and OpenBSD qlw driver headers; stock PROM 6.210 SCSI diagnostic prepares it against this chip"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "OP_LOAD_RAM_A64",
+   "value": 9,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "OP_NOP",
+   "value": 0,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "OP_READ_RAM_WORD",
+   "value": 5,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "OP_REGISTER_TEST",
+   "value": 6,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "OP_SET_CLOCK_RATE",
+   "value": 52,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "OP_SET_DATA_OVERRUN_RECOVERY",
+   "value": 90,
+   "count": 1,
    "grade": "inferred",
-   "from": "stock PROM 6.210 SCSI diagnostic, which prepares this opcode against the ISP12160 when it tests DMA"
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "OP_SET_FIRMWARE_FEATURES",
+   "value": 74,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "OP_SET_INITIATOR_ID",
+   "value": 48,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "OP_SET_PCI_CONTROL",
+   "value": 55,
+   "count": 1,
+   "grade": "inferred",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
   },
   {
    "unit": "isp12160",
@@ -92,6 +1029,33 @@
    "count": 1,
    "grade": "inferred",
    "from": "Linux qla1280 (its driver header and controller set-up code, a driver for the QLA12160 as well), and the NetBSD isp and OpenBSD qlw drivers; IRIX 6.5 Octane SCSI driver object for device 0x1216"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "OP_SET_SYSTEM_PARAMETER",
+   "value": 69,
+   "count": 1,
+   "grade": "inferred",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "OP_VERIFY_CHECKSUM",
+   "value": 7,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "OP_WRITE_RAM_WORD",
+   "value": 4,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
   },
   {
    "unit": "isp12160",
@@ -118,6 +1082,78 @@
    "value": 4630,
    "count": 1,
    "grade": "established"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "QUEUE_ENTRIES_IRIX",
+   "value": 256,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "STATUS_COMPLETION_OFFSET",
+   "value": 10,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "STATUS_FLAGS_OFFSET",
+   "value": 14,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "STATUS_RESIDUAL_OFFSET",
+   "value": 20,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "STATUS_SCSI_STATUS_OFFSET",
+   "value": 8,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "STATUS_SENSE_LENGTH_OFFSET",
+   "value": 18,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "STATUS_SENSE_OFFSET",
+   "value": 32,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"
+  },
+  {
+   "unit": "isp12160",
+   "kind": "constant",
+   "name": "STATUS_STATE_FLAGS_OFFSET",
+   "value": 12,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"
   }
  ]
 }
