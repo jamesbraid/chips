@@ -255,7 +255,7 @@ Things that would block the route, none found:
   order control, but their names are inferred from accessor names.
 - **Where byte-order controls do exist: the I/O bridge.** The Bridge family has per-window and per-device swap bits and a
   system-endianness bit in its Control register; see [family.md](../../devices/bridge/family.md) and the PIC fields in
-  [registers-extra.md](../../devices/pic/registers-extra.md) (`sys_end`, bit 9, whose sense is not stated in what is held). They
+  [registers-extra.md](../../devices/pic/registers-extra.md) (`sys_end`, bit 9; its sense is inferred from the sibling Bridge and XBridge specifications, see [the sys_end section](../../devices/pic/facts-outside-census.md#system-endianness-sys_end-and-the-swap-controls-on-a-little-endian-host)). They
   convert between a PCI device and the Crosstalk packet; they do not change the processor's view of the node controller.
 - **A sibling system that pairs a Bedrock with little-endian processors:** SN1 on IA-64 (see [synergy.md](../sn1-ia64/synergy.md)).
   Its kernel reaches registers and I/O through paired address views that differ in physical address bit 43, and XORs
