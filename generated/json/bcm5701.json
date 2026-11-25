@@ -1,0 +1,279 @@
+{
+ "generator": "defs-gen 4",
+ "input_sha256": "436efa22dfbd338b59ab045de75aa7964b5b59e72228c2dd02f78cf733bc56ce",
+ "schema": "defs-flat/1",
+ "source": "devices/bcm5701/registers.toml",
+ "profile": "public",
+ "rows": [
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "CHIP_ID_A0",
+   "value": 0,
+   "count": 1,
+   "grade": "established",
+   "from": "Broadcom BCM57XX Host Programmer Interface Specification Table 2; Linux tg3; OpenBSD bge"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "CHIP_ID_B0",
+   "value": 256,
+   "count": 1,
+   "grade": "established",
+   "from": "Linux tg3; OpenBSD bge"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "CHIP_ID_B2",
+   "value": 258,
+   "count": 1,
+   "grade": "established",
+   "from": "Linux tg3; OpenBSD bge"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "CHIP_ID_B5",
+   "value": 261,
+   "count": 1,
+   "grade": "established",
+   "from": "Broadcom BCM57XX Host Programmer Interface Specification Table 2; OpenBSD boot capture of an Origin 350"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "FIRMWARE_MAILBOX_DONE",
+   "value": 3030026667,
+   "count": 1,
+   "grade": "established",
+   "from": "Broadcom BCM57XX Host Programmer Interface Specification (initialisation step 17); IRIX 6.5 Origin 350 gigabit Ethernet driver object"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "FIRMWARE_MAILBOX_MAGIC",
+   "value": 1264940628,
+   "count": 1,
+   "grade": "established",
+   "from": "Broadcom BCM57XX Host Programmer Interface Specification (initialisation step 17); IRIX 6.5 Origin 350 gigabit Ethernet driver object; Linux tg3"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "FIRMWARE_MAILBOX_NIC_ADDRESS",
+   "value": 2896,
+   "count": 1,
+   "grade": "established",
+   "from": "Broadcom BCM57XX Host Programmer Interface Specification (initialisation step 17); IRIX 6.5 Origin 350 gigabit Ethernet driver object"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "IRIX_DMA_RW_CTRL_PCI",
+   "value": 1981482112,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "IRIX_DMA_RW_CTRL_PCIX",
+   "value": 1980432512,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "IRIX_GRC_MODE_CLEAR",
+   "value": 54,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "IRIX_GRC_MODE_SET",
+   "value": 268632064,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "IRIX_HOSTCC_MODE",
+   "value": 1282,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "IRIX_MBUF_POOL_BASE",
+   "value": 32768,
+   "count": 1,
+   "grade": "established",
+   "from": "Broadcom BCM57XX Host Programmer Interface Specification Table 62; IRIX 6.5 Origin 350 gigabit Ethernet driver object"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "IRIX_MBUF_POOL_LENGTH",
+   "value": 98304,
+   "count": 1,
+   "grade": "established",
+   "from": "Broadcom BCM57XX Host Programmer Interface Specification Table 62; IRIX 6.5 Origin 350 gigabit Ethernet driver object"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "IRIX_MISC_HOST_CTRL",
+   "value": 186,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "IRIX_RECEIVE_MAX_FRAME",
+   "value": 1518,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "IRIX_RETURN_RING_ENTRIES",
+   "value": 2048,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "IRIX_RX_COAL_TICKS",
+   "value": 900,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "IRIX_RX_MAX_FRAMES",
+   "value": 130,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "IRIX_SEND_RING_ENTRIES",
+   "value": 512,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "IRIX_SUBSYSTEM_DEVICE_A",
+   "value": 32784,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "IRIX_SUBSYSTEM_DEVICE_B",
+   "value": 32785,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "IRIX_SUBSYSTEM_DEVICE_C",
+   "value": 32786,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "IRIX_SUBSYSTEM_VENDOR",
+   "value": 4265,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "IRIX_TX_COAL_TICKS",
+   "value": 4500,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "IRIX_TX_MAX_FRAMES",
+   "value": 64,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "MAC_ADDRESS_0_OFFSET",
+   "value": 1040,
+   "count": 1,
+   "grade": "established",
+   "from": "Broadcom BCM57XX Host Programmer Interface Specification (MAC address chapter); IRIX 6.5 Origin 350 gigabit Ethernet driver object"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "PCI_DEVICE_ID",
+   "value": 5701,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX 6.5 Origin 350 gigabit Ethernet driver object device table; Broadcom BCM57XX Host Programmer Interface Specification Table 2; OpenBSD boot capture of an Origin 350"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "PCI_VENDOR_ID",
+   "value": 5348,
+   "count": 1,
+   "grade": "established",
+   "from": "Broadcom BCM57XX Host Programmer Interface Specification 57XX-PG105-R (2008-01-29); IRIX 6.5 Origin 350 gigabit Ethernet driver object; Linux tg3; OpenBSD bge"
+  },
+  {
+   "unit": "bcm5701",
+   "kind": "constant",
+   "name": "PHY_MII_ADDRESS",
+   "value": 1,
+   "count": 1,
+   "grade": "established",
+   "from": "Broadcom BCM57XX Host Programmer Interface Specification (PHY registers given as PHY_Addr 0x1); IRIX 6.5 Origin 350 gigabit Ethernet driver object MII command; OpenBSD boot capture of an Origin 350"
+  }
+ ]
+}

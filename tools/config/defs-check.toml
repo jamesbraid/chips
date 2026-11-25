@@ -181,6 +181,10 @@ prose_offsets = false
 group = "hpc3_enet.h"
 prose_offsets = false
 
+[units.bcm5701]
+group = "bcm5701.h"
+prose_offsets = false
+
 [units.isp1040]
 group = "isp1040.h"
 prose_offsets = false
