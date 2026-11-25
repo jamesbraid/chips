@@ -105,6 +105,9 @@ seven Origin 350 and Onyx 350 postings with an IO9 board line); the Tezro guides
    board. Graphics is on XIO (widget 12), not behind any PCI bridge. USB on the Tezro is an optional card in the free
    buses (a NEC OHCI function appears on head 1 slot 3). **Unknown** whether any of this changes the answer.
 
+The owner's-guide slot counts that narrow the bridge's position (the tower's bus 1 has no second slot) are in
+[tezro-widgets.md](../platforms/ip35/tezro-widgets.md) and [pic-option-connector-map.md](../platforms/ip35/pic-option-connector-map.md).
+
 ## Grades in one place
 
 | Claim | Grade |

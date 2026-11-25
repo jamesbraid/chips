@@ -47,6 +47,9 @@ read beyond those string offsets. Register names for the Ethernet controller are
   naming the IOC4 and Ethernet component builders and the console choice ("IOC4 found, but is not the console") sit at
   6.210 offsets 0x7e360, 0x7e3c8 and 0x788b8.
 
+The slot-to-device map for every option connector, board by board, is in
+[pic-option-connector-map.md](../platforms/ip35/pic-option-connector-map.md).
+
 ## What is not settled
 
 | Item | Grade | What would settle it |
