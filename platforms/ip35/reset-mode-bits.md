@@ -39,8 +39,8 @@ Nothing was run and no hardware was read.
    `0x64`. **Established** for that placement. That the Hub (IP27) or Bedrock (IP35) reads the flash word at each cold reset and drives it
    onto SysAD is **inferred**; the mechanism, and whether any board strap can override it, is **unknown**.
 2. **What the PROM and IRIX write.** The only writers found are the flash programmers: `setmodebits` in the IP35 PROM (read in
-   full), `flash` and `fflash` in the IP27 PROM (read in the source; their strings are in the 6.156 image), the IO6 PROM `flash`
-   command and IRIX `flash` (source). Each reprograms the node's whole boot flash
+   full), `flash`, `fflash` and `powerflash` in the IP27 PROM (the first two read in the source; all three are in the 6.156
+   image, and `powerflash` is not in the 6.5.7 source), the IO6 PROM `flash` command and IRIX `flash` (source). Each reprograms the node's whole boot flash
    with an 80-byte configuration record laid over bytes `0x60` to `0xaf`, so the mode word lands at `0x64`. Nothing writes a Hub
    or Bedrock register to apply it. It takes effect only at the next cold reset. **Established** (code read), except that
    the effect on the next reset rests on answer 1.
@@ -48,10 +48,11 @@ Nothing was run and no hardware was read.
    then bits 24:16 (so bits 24:0, mask `0x01ffffff`). Any difference stores `0xb4` as that processor's progress code and
    calls a routine that disables the processor (whether the disable works on silicon is unknown, below). **Established**,
    addresses in the tables below.
-4. **Can firmware alone select little-endian?** The write sequence exists and the stock PROMs can carry it out with one
-   caveat on the raw-entry prompt (below). Whether the next cold reset then comes up little-endian depends on the unknown in
-   answer 1. If the hardware replays the flash word, yes; if the bits are strapped, the stock PROM reports `0xb4` and disables
-   the processor. No source, binary or manual held settles which. **Unknown.**
+4. **Can firmware alone select little-endian?** The write sequence exists: the stock PROMs can store a word with bit 15
+   clear through their raw-entry prompts (below). Whether the next cold reset then comes up little-endian is conditional on the
+   replay in answer 1, which is only **inferred**. If the hardware replays the flash word, yes; if the bits are strapped, the
+   stock PROM reports `0xb4` and starts to disable the processor. No source, binary or manual held excludes the strap, so
+   the outcome is **inferred** under the replay and **unknown** otherwise.
 5. **Evidence that SGI ran these machines little-endian.** None. **Established** as an absence in what is held: every mode-word
    table row and default has bit 15 set, the one fixed-field prompt for it is commented out in the IRIX source, and no byte-order
    test exists in either PROM. The raw-entry prompts accept any word, so the tooling does not forbid it.
@@ -79,7 +80,7 @@ Nothing was run and no hardware was read.
 | The flash image carries the mode word at offset `0x64`: the first word at `0x60` is a time constant, the second is `r10k_mode` ("R10k boot mode bits"), then the magic `ip27conf`, CPU, Hub and real-time clocks, ECC flag, flash timing, machine type, a checksum-adjust word at `0x94`, a flash counter, the PROM version and revision. | established | `irix/kern/sys/SN/SN0/ip27config.h` (`ip27config_t`, `CONFIG_INFO_OFFSET` `0x60`); `stand/arcs/IP27prom/start.s` (the block is assembled at offset `0x60`) |
 | The source gives the reason for the placement: the board has no EAROM for the processor's mode bits, so a per-configuration object holding them is linked into the PROM at offset `0x60`, in the exception-vector area. | established (design statement, in a comment) | `stand/arcs/IP27prom/Makefile`, above the configuration list |
 | The word's layout is the Config layout, with the field starts at bits 0 (K0), 3, 5, 6, 7, 9, 13, 14, **15 (memory endianness, `MemEnd`)**, 16, 19, 23, 25, 29, 30 and 31, as in R10000 manual Table 8-1. | established | `irix/kern/sys/SN/SN0/ip27config.h` field definitions; R10000 manual Table 8-1 |
-| All 22 rows of the source's table of known clock and cache configurations set the endianness field to 1 (big-endian); none sets it to 0. The PROM 6.156 payload's own table (`0x1fcd1fb8`, stride 16) has 8 populated rows, all with bit 15 set, and the image's default word `0x1211a785` has it set. | established | `ip27config.h` (22 rows, 22 uses of the set form, none of the clear form); PROM 6.156 payload, read |
+| All 22 mode-word definitions in the source set the endianness field to 1 (big-endian): the 17 rows of the table of known clock and cache configurations, and 5 per-configuration words in the assembler block; none sets it to 0. The PROM 6.156 payload's own table (`0x1fcd1fb8`, stride 16) has 8 populated rows, all with bit 15 set, and the image's default word `0x1211a785` has it set. | established | `ip27config.h` (22 rows, 22 uses of the set form, none of the clear form); PROM 6.156 payload, read |
 | The processor module identifies itself through a 4-bit code that software reads, not through the mode word: on the later R12000 node boards (IP31) the Hub's slot-ID and status register at local offset `0x220048` carries it in bits 7:4, and the PROM maps it through a table to a full configuration row, mode word included. A 4-bit code cannot be the whole 25-bit word, so the word is either supplied from a software-held row (the flash record) or from straps not seen in software. The IP35 board word's low nibble does the same job (see below). | established for the register, the field and the table; the reading about the source of the word is **inferred** | `irix/kern/sys/SN/SN0/IP31.h`, `hubmd.h` (register `0x220048`, field at bit 4), `ip27config.h` (the code-to-row table), `stand/arcs/lib/libkl/ml/IP31.c` (the row is copied into the record) |
 | The hardware drives the flash word onto SysAD at cold reset. | **inferred** from the Makefile statement and from the fact that no software can supply the bits before the first instruction fetch; the Hub is the only agent on the processor's system interface | no register in the Hub headers (`hubpi.h`, `hubmd.h`) names a mode word |
 | The Hub's own reset reaches the processor as a cold reset, so a Hub reset reloads the bits. | **inferred** | `stand/arcs/IP27prom/entry.s`: the cold path (Status `SR` clear) does a first pass that records a marker in a processor-interface register and writes the network-interface port reset (the port-reset and local-reset bits together), then relies on the second pass reaching the same cold path |
@@ -110,8 +111,12 @@ the header and with the shipped images. The diagnostic text for it is "CPU and P
   halt routine (`stand/arcs/lib/libkl/ml/hub.c`) does the same job: it marks the processor not alive, zeroes the same enable
   doubleword, and notes that control does not return.
 - **Unknown:** whether the shipped arm halts the processor on silicon. The callee starts with global-pointer loads, and the global
-  pointer is first set at `0x1fc02154`, after this call. The same ordering holds in IP35 6.210 and 6.211 (global pointer at
-  `0x1fc01920`). Route: a cold start with a deliberately wrong flash word, which is a physical test and is not proposed here.
+  pointer is first set at `0x1fc02154`, after this call; no instruction on the straight path from the reset vector to the check
+  writes it. The same ordering holds in IP35 6.210 and 6.211 (global pointer at `0x1fc01920`). The R10000 manual (printed p. 336)
+  says every register is undefined at a cold reset except the fields it lists, and the global pointer is not among them, so the
+  callee's first loads use an undefined base. If the callee returns, both PROMs fall through into the normal start-up code (IP27
+  `0x1fc00d90`, IP35 `0x1fc00780`). Route: a cold start with a deliberately wrong flash word, which is a physical test and is not
+  proposed here.
 - **Established:** the `0xb4` store happens before that call, so a mismatch is always visible as `0xb4` in the progress
   register and on the LEDs. Later, `stand/arcs/lib/libkl/ml/klconfig.c` turns a slice whose progress code is `0xb4` into a
   `DisableA` or `DisableB` environment record carrying the diagnostic text.
@@ -125,13 +130,13 @@ instructions at the same addresses in the early check, and a second address is g
 |---|---|---|
 | The 80-byte configuration record sits at flash `0x60`; its mode word is at `0x64` and its layout matches the public SN1 `ip27config_t`. | established | [boot-flash.md](boot-flash.md#cpu-configuration-block-at-0x60); Linux v2.5.40 `include/asm-ia64/sn/sn1/ip27config.h` (`r10k_mode` after `time_const`) |
 | The early check is the IP27 check again, with the word at `0x9000000018000064`: load `0x1fc006a8`, `mtc0` Config `0x1fc006ac`, `mfc0` `0x1fc006b4`, compare bits 15:0 `0x1fc006bc`, reload and compare bits 24:16 `0x1fc006dc` to `0x1fc006f4`, equal goes on at `0x1fc00780`. | established | PROM 6.210 and 6.211 |
-| The failure arm (`0x1fc006fc`) stores `0xb4` at `0x1fc00730` and `0x1fc00770` (progress register and a per-slice copy at `0x9000000010000000 + 0xc0 + 8 * slice`) and calls `0x1fc50c34` (6.211: `0x1fc50c2c`). The callee prints a notice, clears the slice's bit in the present-processors mask, zeroes its CPU-enable doublewords, stores `0x86`, and returns into the normal path. | established | [ip35-board-class-and-flash-record.md](../../questions/ip35-board-class-and-flash-record.md#5-the-early-flash-check-and-the-0x1fc006fc-arm), re-read here |
+| The failure arm (`0x1fc006fc`) stores `0xb4` at `0x1fc00730` and `0x1fc00770` (progress register and a per-slice copy at `0x9000000010000000 + 0xc0 + 8 * slice`) and calls `0x1fc50c34` (6.211: `0x1fc50c2c`). The callee prints a notice, clears the slice's bit in the present-processors mask, zeroes the slice's one CPU-enable doubleword (`+0x50` plus 8 times the slice's low bit, on the interface its second bit selects), stores `0x86`, and returns into the normal path. | established | [ip35-board-class-and-flash-record.md](../../questions/ip35-board-class-and-flash-record.md#5-the-early-flash-check-and-the-0x1fc006fc-arm), re-read here |
 | The board word (the register at `0x9000000014000000`) carries a class in bits 15:12 and a processor-module code in the low nibble; the PROM maps them through a 29-row table to a full configuration row, mode word included. | established | [ip35-board-word-and-config-block.md](../../questions/ip35-board-word-and-config-block.md) |
 | The processor board's node EEPROM text record carries `HubModeBits`, `CpuCfg0Reg` to `CpuCfg3Reg`, `HubSpeed` and `CpuSpeed`. The PROM has three sources for a node's configuration word: the flash record (used at early start), the EEPROM record, and the board-code table as the last resort. After diagnostics it compares the flash record with that reference field by field (offsets `0x00`, `0x04`, `0x08`, `0x10`, `0x18`, `0x28`, `0x2c`, `0x30`, `0x3c`) and prints "CPU configuration values from board EEPROM/PSC did not match", asking for a reflash. | established | [ip35-prom-cpu-config-table.md](../../questions/ip35-prom-cpu-config-table.md), [ip35-board-word-and-config-block.md](../../questions/ip35-board-word-and-config-block.md) |
 | Every row of the 29-row board table (word at `0x1fd52020`, stride 16) has bit 15 set, as does the PROM's own default word `0x5219a785`. | established | PROM 6.210, re-read here; [ip35-prom-cpu-config-table.md](../../questions/ip35-prom-cpu-config-table.md) |
 | The Bedrock drives the flash word onto SysAD at cold reset. | **inferred**, with the same reasoning as IP27: the Bedrock's processor interface is the only agent on the system interface, `setmodebits` ends with "reset required", and a flash word that a strap could contradict would let the stock flash tools make a node report `0xb4` | no register in the Bedrock headers names a mode word |
 | What `HubModeBits` configures, and who consumes it. | **unknown** | the field name and its text-record key are read; no code that uses the parsed value was found (no pool-relative reference reaches the key strings at `0x1fc843c0` or `0x1fc89450`) |
-| The L1 controller does not set the bits. | established, bounded: the 1.44.0 firmware has console commands for `reset`, `softreset`, `nmi`, `enable cpu`, `disable cpu`, `power up, hold reset` and `clkmode`, and its strings hold no mode-bit, endian or CPU-configuration command; the controller code was not read in full | L1 1.44.0 strings; [ip35-prom-cpu-config-table.md](../../questions/ip35-prom-cpu-config-table.md) |
+| The L1 controller does not set the bits. | established, bounded: the 1.44.0 firmware has console commands for `reset`, `softreset`, `nmi`, `enable cpu`, `disable cpu`, `power up, hold reset` and `clkmode`, and its strings hold no mode-bit, endian or CPU-configuration command (it does carry the progress-code name for `0xb4`, "Error copying modebits.", and an `endian` field in its scan-command dump, which is a JTAG scan field); the controller code was not read in full | L1 1.44.0 strings; [ip35-prom-cpu-config-table.md](../../questions/ip35-prom-cpu-config-table.md) |
 
 ## What writes the word
 
@@ -155,28 +160,42 @@ Command number `0x177`, table entry at payload offset `0x13f9c0` (6.211: `0x13f9
 5. Runs the flasher (`0x1fc1ef10`): probes the flash part, erases the code sectors, programs the running PROM's image 256 bytes
    at a time, and in the first chunk replaces bytes `0x60` to `0xaf` with the record (`0x1fc1f270` to `0x1fc1f27c`: a 0x50-byte copy
    to buffer offset `0x60`), then verifies. Images above 2 MB are refused. Messages match the IP27 source flasher below.
-6. Sets the enables back and prints "Restarting CPU(s); reset required." (`0x1fc20690`).
-7. It writes no Hub or Bedrock register to apply the word. The registers it does write are the CPU-enable doublewords and the
-   flash timing from the record words at `+0x2c` and `+0x3c`.
+6. Prints "Restarting CPU(s); reset required." (`0x1fc20690`), then per target stores 1 to the CPU-enable doublewords (`+0x50`,
+   `+0x58`) and the NMI doublewords (`+0x70`, `+0x78`, `PI_NMI_A` and `_B`) of both interfaces, and 1 to `+0x1e04018` of the node
+   (`0x1fc206d4`), the store the PROM's `softreset` command makes. A soft reset does not reload the mode bits (R10000 manual p. 163), so
+   the message's "reset required" still means a cold reset.
+7. It writes no Hub or Bedrock register to apply the word. The registers it does write are the CPU enables, the NMI and
+   soft-reset stores above, and the flash timing from the record words at `+0x2c` and `+0x3c`.
 
 ### IP27 PROM flash commands
 
 - **Established** (source, the flash command handler in `stand/arcs/IP27prom/exec.c`): the POD `flash` and `fflash` commands reprogram a remote
   node's flash from the running PROM's text, overlaying `ip27config_t` at offset `0x60` of the first block, after zeroing the
   target's CPU enables; the local node is refused ("Can't flash local node"). `flash` copies the running PROM's own record
-  (re-adjusting the checksum word); `fflash` prompts. The editor edits fields by mask and never touches `ME`. The same messages
+  (re-adjusting the checksum word); `fflash` prompts. The editor edits fields by mask and never touches `ME`. After the flash it sets both CPU enables to 1 and sends each CPU an NMI;
+  its soft-reset store is compiled out, with a comment that a soft reset made memory unreliable. The same messages
   ("Erasing code sectors", "Can't flash local node", "Quiescing CPU", "reset required", "Do you wish to proceed") are in the 6.156
-  payload at `0x1fc69836`, `0x1fc69a76`, `0x1fc69a96`, `0x1fc68d89` and `0x1fc69a50`.
+  payload at `0x1fc69836`, `0x1fc69a76`, `0x1fc69a96`, `0x1fc69af1` and `0x1fc69a50`.
 - **Established** (PROM 6.156 listing): a raw-entry prompt, "Enter raw MIPS mode bits" (`0x1fc69538`, referenced at `0x1fc1c9f8`
   and `0x1fc1ca04`), reads a line, converts it as base-16 text, and stores the 32-bit value unmasked at record `+4`
-  (`0x1fc1cc5c` to `0x1fc1cc80`). It also sets the checksum word to zero and increments the flash counter (`0x1fc1ca40` to `0x1fc1ca50`).
-  This is the first writer found that can put bit 15 clear into the record. The source of 6.5.7 has no such prompt.
+  (`0x1fc1cc5c` to `0x1fc1cc80`). It also sets the checksum word to zero and increments the flash counter (`0x1fc1ca40` to `0x1fc1ca50`),
+  and the editor's tail recomputes the checksum word (call at `0x1fc1cd40`). This is the first writer found that can put bit 15
+  clear into the record. The source of 6.5.7 has no such prompt.
+- **Inferred** (PROM 6.156 listing, command table): the raw prompt is reached by a third flash command, `powerflash` ("Power
+  flash [engineering only]", string `0x1fc66e08`, table entry `0x1fcd1490`) that the 6.5.7 source lacks. The flash command handler
+  (`0x1fc1d368`) calls the record editor (`0x1fc1c8d0`) with its raw argument set when its operation code is 2 (`0x1fc1d790`) and
+  with it clear when the code is 1 (`0x1fc1d4e8`); the source passes 0 for `flash` and 1 for `fflash`. Three grammar actions pass
+  the codes 2, 1 and 0 (`0x1fc35b60`, `0x1fc35b90`, `0x1fc35bc0`). Which action belongs to which command was not decoded from the
+  grammar tables; code 2 for `powerflash` is the reading that fits.
 - **Established** (`stand/arcs/IO6prom/flashprom.c`, the full-configuration entry of the `flash` command, `-F`): the word starts from fixed
   defaults, K0 algorithm 5, secondary-cache block size 1 and memory endianness 1 (big-endian), which a comment calls
   unnecessary to change, and the prompts cover only cache size, the tandem bit, the two clock divisors, the cache tap and
   outstanding requests.
-- **Established** (`irix/cmd/flashio/flashio_sn0.c`, lines 1940 to 1990): IRIX `flash` fixes the memory-endianness
-  field to 1. The prompt for it is present only inside a block comment that disables a group of prompts as fixed settings. The local
+- **Established** (`irix/cmd/flashio/flashio_sn0.c`, lines 1940 to 1990): IRIX `flash` with its configuration options (`-f`,
+  `-F`) fixes the memory-endianness field to 1. The prompt for it is present only inside a block comment that disables a group of
+  prompts as fixed settings. Without those options (lines 1185 to 1250) it copies the node's existing flash record into the new
+  image, so a mode word with bit 15 clear survives an ordinary IRIX flash; only the R12000 module table (`ip31_get_config`, every
+  row big-endian) and a forced outstanding-request field (bits 8:7 set to 3) overwrite mode bits there. The local
   node can be flashed from IRIX. The tool ignores an interrupt while flashing because a flash killed midway leaves the node
   unable to boot after reset.
 - **Inferred:** the shipped IRIX 6.5.30 `flash` (`flashio_sn1`) behaves the same for IP35. The strings name `HubModeBits`,
@@ -189,10 +208,12 @@ The sequence the stock code supports, in order:
 
 1. Build a record whose mode word has bit 15 clear: the stock PROM's own default word becomes `0x52192785` on IP35 and
    `0x12112785` on IP27 (the shipped default `0x5219a785` and `0x1211a785` with `0x8000` cleared; derived arithmetic). Only the
-   raw-entry prompts (IP35 `setmodebits`, IP27 6.156 editor) can produce it; the menus and IRIX `flash` force `ME` to 1.
+   raw-entry prompts (IP35 `setmodebits`, IP27 6.156 `powerflash`) can produce it; the menus and IRIX `flash -f` or `-F` force `ME` to 1.
 2. Keep the image sum right. The PROM text must add to zero modulo 256: the PROM's copy-to-RAM step (`stand/arcs/IP27prom/memory.c`) sums
    the copy in RAM and, when diagnostics are on, reports "PROM checksum is incorrect" otherwise, and both PROMs carry the same
-   strings. The record's own checksum word (`+0x34`) exists to keep the sum unchanged after an edit. The stock payloads sum to zero.
+   strings. The record's own checksum word (`+0x34`) exists to keep the sum unchanged after an edit: each writer sets it to the running
+   PROM record's byte sum minus the new record's byte sum, modulo 256 (IP27 source `copy_buffer_adj_sum` and IRIX `flash`; IP35 6.210
+   routine `0x1fc1f32c`, called at `0x1fc1fd2c` and `0x1fc20404`). The stock payloads sum to zero.
    **Established** for the check and for the image sums; the record sums to non-zero alone, so no check of the record by itself exists.
 3. Reprogram the node's boot flash, from another node (`setmodebits`, and the IP27 source's flash command, refuse the local
    node), or from IRIX, which can flash the local node. An interrupted flash leaves the node unable to boot.
@@ -222,10 +243,11 @@ Things that would block the route, none found:
 - **No control found in the Bedrock registers.** A name search of the shipped IRIX 6.5.30 Bedrock headers (`hubpi.h`, `hubio.h`,
   `hubmd.h`, `hubni.h`, `hublb.h`, `hubxb.h`, `bdrkhspecregs.h`, `addrs.h`) for endian, swap, swizzle, byte order and lane finds
   no register or field. The nearby hits are a "Synergy mode" bit (source processor number carried in SysAD bit 52), "big and
-  little windows" in `addrs.h` (address windows), and a comment that the backdoor ECC bytes are packed little-endian and "require a
-  swizzle". None is a host byte-order control. **Established** for the names in those headers; an unnamed control is **unknown**.
-- **No write found.** The IP35 early reset path (`0x1fc00680` to `0x1fc00780`) writes only progress codes, and `setmodebits` writes
-  only CPU enables and the flash timing. The Hub headers for IP27 name no mode, endian or boot-configuration register either.
+  little windows" in `addrs.h` (address windows), a comment that the backdoor ECC bytes are packed little-endian and "require a
+  swizzle", and, in `xtalkaddrs.h` and `nvram.h` (outside the register headers), a comment on which half of a widget ID doubleword
+  is the low 32 bits "in big endian mode" and the unused PROM-endianness byte of the NVRAM layout. None is a host byte-order control. **Established** for the names in those headers; an unnamed control is **unknown**.
+- **No write found.** The IP35 early reset path (`0x1fc00680` to `0x1fc00780`) writes only progress codes (and Config), and `setmodebits` writes
+  only CPU enables, the NMI and soft-reset stores and the flash timing. The Hub headers for IP27 name no mode, endian or boot-configuration register either.
 - **The crossbar names bytes by data section, not by host order.** The Bridge specification, as quoted in
   [packets.md](../../devices/crosstalk/packets.md), numbers a doubleword's bytes from the most significant end whatever the
   processor's endianness, and a little-endian system renumbers them in the bridge. **Established** for that statement. The
@@ -271,7 +293,7 @@ None for IP27 or IP35. **Established as absences in the held material:**
 |---|---|
 | Whether the Hub or Bedrock replays the flash word onto SysAD at cold reset, or the bits are strapped | A Hub or Bedrock specification or node-board schematic, or a physical test of one cold reset with a changed flash word (needs the owner's agreement as a proposal; not made here) |
 | How the Hub and Bedrock read flash and handle narrow or register accesses when `MemEnd` is 0 | The same documents, or a bus capture of an uncached narrow store from a little-endian processor |
-| Whether the mismatch arm halts or returns on silicon, given that the global pointer is unset at the call | A cold start with a wrong flash word (physical), or the processor's documented register state at reset if a manual gives it |
+| Whether the mismatch arm halts or returns on silicon, given that the global pointer is unset at the call | A cold start with a wrong flash word (physical). The R10000 manual says only that general registers are undefined at a cold reset |
 | What `HubModeBits` configures and what reads it | Read the code that parses the EEPROM text record's later keys, or the IRIX `flashio_sn1` routine that composes the value |
 | Whether Config bit 15 is software-writable on the R12000, R14000 and R16000 | The R14000 and R16000 manuals, or a write-and-read test (the PROM's write-and-compare cannot tell, because it compares against the same word) |
 | Whether a Hub local reset (IP27) and an L1 `reset` (IP35) give the processor a cold entry | A trace of Status at the reset vector after each; the IP27 two-pass reset in `entry.s` implies cold, which is inferred |
