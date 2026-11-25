@@ -124,9 +124,10 @@ the node board.
   `CONFIG_NL4R`, `CONFIG_TIO`, `SHUB1`, `SN2IA`, `OPUS_P0_WAR` and many `SHUB_*_WAR` workarounds. 4.90 and 5.04 carry
   no command line. Established as strings. That `OPUS_P0_WAR` concerns the 350's node is inferred from sysco reading the
   350 compute module as an "Opus" family board.
-- Chip names in the 5.04 SAL runtime: `SHub 1.1`, `SHub 1.2`, `SHub 1.x`, `NL3router` (re-read). SAL_B warns "SHUB 1.1
-  present" when it cannot target an interrupt, so 1.1 is a degraded case. Which revision the PROM prefers or rejects is
-  not decoded (unknown).
+- Chip names in the 5.04 SAL runtime: `SHub 1.1`, `SHub 1.2`, `SHub 1.x`, `NL3router` (re-read). Revision 2 prints
+  "SHub 1.1", revision 3 prints "SHub 1.2" and any other value "SHub 1.x" (see [the chip identity
+  note](boot-sequence.md)). SAL_B warns "SHUB 1.1 present" when it cannot target an interrupt, so 1.1 is a degraded case.
+  Which revision the PROM prefers or rejects is not decoded (unknown).
 - Processors, all three SHub 1 images (re-read from each SAL_A, reader's correction folded in). SAL_A holds two tables.
   The first has three rows, each three 64-bit words: a `cpuid[3]` value and two version words: `0x1f000404` with
   7.31/7.79, `0x1f010504` with 5.37/5.73 and `0x1f020104` with 1.27/2.25 (4.43 has 2.15 in the last). The lookup masks
