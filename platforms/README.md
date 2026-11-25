@@ -98,7 +98,7 @@
 | [prom-rom.md](ip32/prom-rom.md) | O2 system ROM: decode, flash aliasing and reset fetch | This page covers the O2's system ROM window as CRIME and MACE expose it, the external flash that MACE drives, and... |
 | [prom-sloader.md](ip32/prom-sloader.md) | O2 PROM first-stage loader (`sloader`): reset sequence, re-entry, segment finder and serial recovery loader | This page records what the first segment of the O2 (IP32) system PROM does, in the order it does it, read from the... |
 | [prom-software.md](ip32/prom-software.md) | O2 PROM software: layout, environment, console, ARCS tables, configuration tree, boot menu | This page records what the O2 (IP32) system PROM's own code does, read from the shipped flash images with a MIPS... |
-| [reset-byte-order.md](ip32/reset-byte-order.md) | O2: what sets the CPU's byte order at reset, and whether firmware can change it | Question. |
+| [reset-byte-order.md](ip32/reset-byte-order.md) | O2: what sets the CPU's byte order at reset, and whether firmware can change it | Question answered: where the R5000, RM5200, RM7000 and R10000/R12000 in the O2 (IP32) get their byte order and mode... |
 
 ## ip34
 
