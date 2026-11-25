@@ -1,7 +1,7 @@
 /* generated from devices/isp12160/registers.toml by defs-gen - do not edit,
  * change the source */
 /* defs-gen 4 */
-/* input sha256 cc345df57574c39b0c2860a5cc07349b367f0135bb0f3f97b591905016fd7b7e */
+/* input sha256 c3f0b6ec38aa2747d863993cbe87f8d6cfc4401b033091cf4cc494aa71fdec08 */
 /* QLogic ISP12160 dual-channel Ultra3 SCSI host adapter (PCI 1077:1216), host
  * registers, mailbox protocol and queue entry formats */
 #ifndef ISP12160_GEN_H
@@ -200,12 +200,13 @@
 
 /*
  * Data DMA channel 0 configuration, bank 3 only. Same bits as the command
- * channel.
+ * channel. Inferred because only the two public drivers, which share ancestry,
+ * touch it: IRIX sets the burst bit in the command channel and in the register
+ * at 0xc0 and leaves this one alone.
  */
 /* ddma0_cfg: rw16, space dma_bank, reset unknown; OpenBSD qlw
- * (QLW_DDMA_CFG_1080); NetBSD isp; IRIX 6.5 Bedrock-class controller object
- * ql_reset_interface */
-#define ISP12160_DDMA0_CFG_OFFSET                    0xa0u /* established */
+ * (QLW_DDMA_CFG_1080); NetBSD isp (DDMA_CONF) */
+#define ISP12160_DDMA0_CFG_OFFSET                    0xa0u /* inferred */
 
 /*
  * Data DMA channel 0 control, bank 3 only. IRIX writes 0xe during reset.

@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/isp12160/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 cc345df57574c39b0c2860a5cc07349b367f0135bb0f3f97b591905016fd7b7e -->
+<!-- input sha256 c3f0b6ec38aa2747d863993cbe87f8d6cfc4401b033091cf4cc494aa71fdec08 -->
 <genxml unit="isp12160" prefix="ISP12160" title="QLogic ISP12160 dual-channel Ultra3 SCSI host adapter (PCI 1077:1216), host registers, mailbox protocol and queue entry formats" from="QLogic ISP12160A data sheet (1999); QLogic QLA12160 hardware installation guide (2001); IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; IRIX 6.5 Octane SCSI driver object; Linux qla1280, NetBSD isp and OpenBSD qlw drivers (pins in references/documents/INDEX.md); stock PROM 6.210 SCSI diagnostic">
   <doc>The two-channel QLogic SCSI host adapter on the Origin 300 IO-8 board and the Origin 350 IO9 board (PCI 1077:1216). No vendor programming manual is held, so the host register map, mailbox protocol and queue entry formats rest on the IRIX source and shipped controller object and on three public drivers that agree. Grades say how each item was derived: established means the IRIX source or shipped object and at least one public driver state it, or a vendor document does; inferred means one source only, a name without a use, or a reading of a value's meaning; reset values are unknown throughout. The RISC firmware is not described here.</doc>
   <space name="dma_bank" unit="byte"/>
@@ -68,8 +68,8 @@
   <struct name="CDMA_CONTROL" size="2" grade="established" from="NetBSD isp (CDMA_CONTROL); IRIX 6.5 Bedrock-class controller object ql_reset_interface" register="yes" offset="0x82" access="rw" space="dma_bank" reset="unknown">
     <doc>Command DMA channel control. IRIX writes 0xe (clear channel 8, clear FIFO 4, reset interrupt 2) to it during reset; bit 0 starts a transfer and bit 4 suspends (NetBSD).</doc>
   </struct>
-  <struct name="DDMA0_CFG" size="2" grade="established" from="OpenBSD qlw (QLW_DDMA_CFG_1080); NetBSD isp; IRIX 6.5 Bedrock-class controller object ql_reset_interface" register="yes" offset="0xa0" access="rw" space="dma_bank" reset="unknown">
-    <doc>Data DMA channel 0 configuration, bank 3 only. Same bits as the command channel.</doc>
+  <struct name="DDMA0_CFG" size="2" grade="inferred" from="OpenBSD qlw (QLW_DDMA_CFG_1080); NetBSD isp (DDMA_CONF)" register="yes" offset="0xa0" access="rw" space="dma_bank" reset="unknown">
+    <doc>Data DMA channel 0 configuration, bank 3 only. Same bits as the command channel. Inferred because only the two public drivers, which share ancestry, touch it: IRIX sets the burst bit in the command channel and in the register at 0xc0 and leaves this one alone.</doc>
   </struct>
   <struct name="DDMA0_CONTROL" size="2" grade="established" from="NetBSD isp (DDMA_CONTROL); IRIX 6.5 Bedrock-class controller object ql_reset_interface" register="yes" offset="0xa2" access="rw" space="dma_bank" reset="unknown">
     <doc>Data DMA channel 0 control, bank 3 only. IRIX writes 0xe during reset.</doc>
@@ -103,7 +103,7 @@
   <constant name="ENTRY_TYPE_MARKER" value="0x4" grade="established" from="IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"/>
   <constant name="ENTRY_TYPE_STATUS" value="0x3" grade="established" from="IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"/>
   <constant name="FIRMWARE_LOAD_ADDRESS" value="0x1000" grade="established" from="IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header; IRIX 6.5 Bedrock-class controller object"/>
-  <constant name="HC_BIOS" value="0x9000" grade="established" from="IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"/>
+  <constant name="HC_BIOS" value="0x9000" grade="established" from="IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"/>
   <constant name="HC_CLR_HOST_INT" value="0x6000" grade="established" from="IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"/>
   <constant name="HC_CLR_RISC_INT" value="0x7000" grade="established" from="IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"/>
   <constant name="HC_PAUSE_RISC" value="0x2000" grade="established" from="IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"/>
@@ -138,7 +138,7 @@
   <constant name="OP_INIT_RSP_QUEUE" value="0x11" grade="established" from="IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"/>
   <constant name="OP_INIT_RSP_QUEUE_A64" value="0x53" grade="established" from="IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"/>
   <constant name="OP_LOAD_RAM" value="0x1" grade="established" from="IRIX 6.5 SCSI driver source (firmware download by DMA); Linux qla1280, NetBSD isp and OpenBSD qlw driver headers; stock PROM 6.210 SCSI diagnostic prepares it against this chip"/>
-  <constant name="OP_LOAD_RAM_A64" value="0x9" grade="established" from="IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"/>
+  <constant name="OP_LOAD_RAM_A64" value="0x9" grade="established" from="IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"/>
   <constant name="OP_NOP" value="0x0" grade="established" from="IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"/>
   <constant name="OP_READ_RAM_WORD" value="0x5" grade="established" from="IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"/>
   <constant name="OP_REGISTER_TEST" value="0x6" grade="established" from="IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"/>

@@ -1,6 +1,6 @@
 {
  "generator": "defs-gen 4",
- "input_sha256": "cc345df57574c39b0c2860a5cc07349b367f0135bb0f3f97b591905016fd7b7e",
+ "input_sha256": "c3f0b6ec38aa2747d863993cbe87f8d6cfc4401b033091cf4cc494aa71fdec08",
  "schema": "defs-flat/1",
  "source": "devices/isp12160/registers.toml",
  "profile": "public",
@@ -375,8 +375,8 @@
    "stride": 2,
    "space": "dma_bank",
    "reset": "unknown",
-   "grade": "established",
-   "from": "OpenBSD qlw (QLW_DDMA_CFG_1080); NetBSD isp; IRIX 6.5 Bedrock-class controller object ql_reset_interface"
+   "grade": "inferred",
+   "from": "OpenBSD qlw (QLW_DDMA_CFG_1080); NetBSD isp (DDMA_CONF)"
   },
   {
    "unit": "isp12160",
@@ -632,7 +632,7 @@
    "value": 36864,
    "count": 1,
    "grade": "established",
-   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+   "from": "IRIX 6.5 SCSI driver source; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
   },
   {
    "unit": "isp12160",
@@ -947,7 +947,7 @@
    "value": 9,
    "count": 1,
    "grade": "established",
-   "from": "IRIX 6.5 SCSI driver source; IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
+   "from": "IRIX 6.5 Bedrock-class controller object; Linux qla1280 driver header and driver; NetBSD isp driver header; OpenBSD qlw driver header"
   },
   {
    "unit": "isp12160",
