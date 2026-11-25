@@ -31,8 +31,8 @@ Sources, each cited where used:
 | What the 330 console shows | one PCI device, bus `0000:02`, device 1, two functions (`02:01.0` INTA and `02:01.1` INTB); no driver line | observed |
 | Vendor | `14e4` (Broadcom) | inferred from the figure's label "Broadcom"; no id was printed |
 | Part | BCM5704C (copper) is the best fit; BCM5704S, BCM5714 and BCM5715 also present two functions | inferred; **unknown** which |
-| BCM5704C ids | `14e4:1648`; PCI revisions `0x00` to `0x03` (A0 to A3) and `0x10` (B0); chip ids `0x2000` to `0x2003`, `0x2100` | established (`p.6@PG105`, Table 2) |
-| BCM5704S ids | `14e4:16a8` (boot code 3.04 and later; earlier boot code reports `1648`); `pci.ids` also lists `1649` as "BCM5704S_2" and `tg3` matches it | established for `16a8` and the boot-code rule (`p.7@PG105`, note e); software expectation for `1649` |
+| BCM5704C ids | `14e4:1648`; PCI revisions `0x00` to `0x03` (A0 to A3) and `0x10` (B0); chip ids `0x2000` to `0x2003`, `0x2100` | established for the chip (`p.6@PG105`, Table 2); that the 330 carries it is inferred |
+| BCM5704S ids | `14e4:16a8` (boot code 3.04 and later; earlier boot code reports `1648`); `pci.ids` also lists `1649` as "BCM5704S_2" and `tg3` matches it | established for `16a8` and the boot-code rule (`p.7@PG105`, note e) and for `1649` as the post-reset default (`p.301@PG105`, Table 136); software expectation for the driver's match |
 | Driver | `tg3`, one instance per function | software expectation |
 | What differs from the BCM5701 | the part is a dual-MAC chip with two PCI functions, an integrated transceiver (copper) and a real NVRAM interface; the driver reads the function number from the PCI-X status register and finds its sibling function | software expectation, rows below |
 
@@ -109,8 +109,9 @@ what differs or must be present for the 5704 is listed here.
 - Function number: `pci_fn` is `PCI_FUNC(devfn)`, but for a 5704 in PCI-X mode the driver takes it from the low three bits
   of the PCI-X status register (`tp->pcix_cap + PCI_X_STATUS`, line 16756). A model in PCI-X mode must report the
   function number there.
-- Dual-MAC control: config `0xb8` (`TG3PCI_DUAL_MAC_CTRL`): bit 2 is "which MAC am I", bits 1:0 the channel mask. The driver uses
-  bit 2 to pick the NVRAM station-address offset (below). The dual-MAC modes of the chip are on `p.25@PG105`, Figure 8: both
+- Dual-MAC control: config `0xb8` (`TG3PCI_DUAL_MAC_CTRL`; `p.346@PG105`, Table 194): bit 2 is "which MAC am I", bits 1:0 the
+  channel mask. The driver reads it through the memory BAR, not config space (`tr32`, `tg3_get_device_address`), so BAR 0
+  offset `0xb8` must show the same value. It uses bit 2 to pick the NVRAM station-address offset (below). The dual-MAC modes of the chip are on `p.25@PG105`, Figure 8: both
   MACs as functions 0 and 1; only A as function 0; only B, answering as function 0; or one config space with two BARs.
   The 330 shows the first. Established for the modes; observed for the 330's choice.
 - Sibling function: `tg3_find_peer` (line 16113) looks for another function in the same device slot; if there is none the
