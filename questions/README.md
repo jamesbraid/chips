@@ -433,7 +433,7 @@ Corrections found while tagging. These are not fixed here.
 
 ## IP35 USB OHCI (added with platforms/ip35/usb-ohci.md)
 
-- **IP35 USB OHCI controllers.** *[route: software now for the first, missing source for the rest]* Unknown: what the I/O PROM's own USB driver writes to the controller (its attach and root hub routines were not read); which Fuel board revisions carry the Lucent and which the OPTi 82C861 part; what OPTi configuration byte `0x52` and the Lucent bridge retry hold and Hub `ixtt` changes do; the vendor, device and connector of the IO9's two USB functions on the Origin 350 and whether a Tezro IO9 has one; whether the IRIX descriptor and data mappings use the direct window or translated maps on an XBridge. See [platforms/ip35/usb-ohci.md](../platforms/ip35/usb-ohci.md) (last table) and [devices/opti_82c861/README.md](../devices/opti_82c861/README.md).
+- **IP35 USB OHCI controllers.** *[route: software now for the first, missing source for the rest]* Unknown: what the I/O PROM's own USB driver writes to the controller (its attach and root hub routines were not read); which Fuel board revisions carry the Lucent and which the OPTi 82C861 part; what OPTi configuration byte `0x52` and the Lucent bridge retry hold and Hub `ixtt` changes do; the vendor, device and connector of the IO9's two USB functions on the Origin 350 and whether a Tezro IO9 has one; whether the IRIX descriptor and data mappings use the direct window or translated maps on an XBridge, and how IRIX maps bulk and isochronous data buffers. See [platforms/ip35/usb-ohci.md](../platforms/ip35/usb-ohci.md) (last table) and [devices/opti_82c861/README.md](../devices/opti_82c861/README.md).
 
 ## Altix 330 onboard devices (added with platforms/sn2/altix-330-onboard-devices)
 
