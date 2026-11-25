@@ -203,4 +203,5 @@ requirement is not new with Bedrock. The IP35 values (local boot at +0x18000000,
    instruction cache, hits the secondary line the routine staged and is refilled from it, with no system-interface read, under the
    page's stated word-order assumption for secondary-cache doublewords (the manual does not settle that order; the page
    lists what changes if it is swapped). Point 6 above stays "inferred" for the same reason.
-3. The full ordered list of memory configuration writes up to bank 0 enable (needs the remaining helpers read).
+3. The full ordered list of memory configuration writes up to bank 0 enable (needs the remaining helpers read). **Answered** in
+   [prom-memory-bringup.md](../platforms/ip35/prom-memory-bringup.md).
