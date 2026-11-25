@@ -11,7 +11,7 @@ has a register-contract page of its own. The machine itself, its guide and the c
 | LSI SAS/SATA controller | [lsisas1064](../../devices/lsisas1064/README.md) | `1000:0050`, LSISAS1064, driver line observed | part observed; ids software expectation |
 | Silicon Image PCI to IDE | [sii680](../../devices/sii680/README.md) | `1095:0680`, SiI680 revision 2, driver line observed | part and revision observed; ids software expectation |
 | Broadcom Dual GigE | [bcm5704](../../devices/bcm5704/README.md) | vendor `14e4` inferred; device **unknown**, BCM5704C `1648` the leading candidate | inferred, weak |
-| NEC USB Host Controller | upd720101 | `1033:0035` (two OHCI) and `1033:00e0` (EHCI), µPD720101 | inferred from three functions and INTA/B/C; ids established as the family's |
+| NEC USB Host Controller | [upd720101](../../devices/upd720101/README.md) | `1033:0035` (two OHCI) and `1033:00e0` (EHCI), µPD720101 | inferred from three functions and INTA/B/C; ids established as the family's |
 
 ## Ratings
 
@@ -88,7 +88,7 @@ In the order the kernel meets them. Each line is the minimum; the detail is on t
    device each with a PCI-X capability, config `0x68` chip revision, `0x70` PCISTATE, `0xb8` dual-MAC control, the NIC
    SRAM firmware handshake and signature, an NVRAM interface with the arbitration lock, and an MII PHY at address 1
    reporting id `0x60008190`.
-4. **NEC USB** (upd720101): three functions with class codes `0x0c0310`,
+4. **NEC USB** ([upd720101](../../devices/upd720101/README.md)): three functions with class codes `0x0c0310`,
    `0x0c0310` and `0x0c0320`, INTA, INTB, INTC; OpenHCI 1.0a and EHCI 1.0 register blocks; two enabled ports routed one to
    each OHCI core, all to the EHCI core.
 
