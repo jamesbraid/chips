@@ -48,8 +48,8 @@ access. The PROM's one exception is that it writes the first 8254 counter at `+0
 
 **Status registers: documented read-only, and a masked source still shows in them (inferred); the effect of a write is unknown.** The shipped
 header marks both status bytes "(b,ro)", byte-wide and read-only (source: `irix/kern/sys/IP20.h`, the `LIO_0_ISR_ADDR` and `LIO_1_ISR_ADDR` lines).
-The reading that a masked source still shows rests on four things. IRIX computes `status AND mask` itself (`kernel.o` local 0 handler at `0x28c8`,
-local 1 at `0x2a1c`; source `irix/kern/ml/IP20.c`, `lcl0_intr` and `lcl1_intr`), which a status that the part masks would not need. The
+The reading that a masked source still shows rests on four things. IRIX computes `status AND mask` itself (the 6.5 `IP20boot/kernel.o` local 0 handler at `.text` +0x28c8,
+local 1 at +0x2a1c, each reading the status and mask bytes and ANDing them; source `irix/kern/ml/IP20.c`, `lcl0_intr` and `lcl1_intr`), which a status that the part masks would not need. The
 interrupt-mask diagnostic (`stand/arcs/ide/fforward/int2/int2_mask.c`, source) writes both masks to zero and then requires no pending
 bit except the GIO ones, which its comments say may float: a floating input shows in status with the mask clear. The PROM tolerates some set
 status bits with both masks zero (`0xbfc03824`). And the Entry board's FIFO handler (`lg1.a` `lightFIFO`, +0x0 of `light.o`) clears local 0
