@@ -15,6 +15,13 @@ from it is inferred.
 
 The register offsets used here are confirmed by the USS-312 data sheet's register tables (Tables 31, 40, 42, 45 and 46 give offsets 10h, 34h, 3Ch, 48h and 4Ch) and match the word indexes the board test names in its messages, multiplied by four.
 
+## Where it sits and what software does to it
+
+- **Placement** (established). Widget 15 (XBridge head F), bus 0, PCI device 5, function 0, on the Origin 300 and, in one Fuel inventory, on the Fuel. Two OpenBSD boots of an Origin 300 print `"AT&T/Lucent USB 2-port" rev 0x10: irq 5, version 1.0, legacy support`, so the PCI revision is `0x10`, the OHCI revision is 1.0 and the legacy-support bit is set. Interrupt input 5 follows the bridge's rule for INTA of device 5. Details, the connectors and the other machines: [platforms/ip35/usb-ohci.md](../../platforms/ip35/usb-ohci.md). The Fuel Hardware User's Guide (007-4480-001, appendix A) names the part a USS-312 behind a 32-bit, 33 MHz PCI interface.
+- **IRIX register set-up** (established, [the driver page](../../software/kernel/ip35/usb-ohci-driver.md)). `HcRhDescriptorA` is written `0x900` (per-port power switching, per-port over-current reporting, power-on-to-power-good time zero; the USS-312 reset word above is `0x10000902`, so the mode bits are written as they reset and the time is cleared) and `HcRhDescriptorB` `0xffff0000`. Every port's power is cleared, then set one port at a time. `FSLargestDataPacket` is set from the frame interval by the specification's formula, which this part's reset value of zero (Table 40) needs.
+- **Bridge workaround** (established for the code). IRIX raises the bridge's PCI retry hold field to 4 and a Hub timeout field to `0x4e20` when it finds `11c1:5801` or `11c1:5802` on a bus; OpenBSD does the retry hold part with the comment that the USS-302 and USS-312 need a larger retry hold. The cause is **unknown**.
+- **Byte order** (established flags, inferred effect). Registers are accessed as 32-bit words through base address register 0 with the bridge's word-values setting. The communication area, endpoint descriptors and transfer descriptors are word-value memory; packet data is byte-stream memory. A part driven this way sees a big-endian host's descriptor words as their numeric values.
+
 ## Identity and PCI configuration
 
 The vendor and device IDs come from the public hinv capture. The subsystem vendor and ID, Min_Gnt and Max_Lat come from
@@ -77,5 +84,7 @@ any published document, so they are held here only as the inferred expectations 
 - What a driver write to the frame number register does while the controller is operational.
 - Which bits of the four fields the board test's narrower masks cover the part keeps.
 - Whether USBRESET keeps the root hub descriptor B port bits, which the specification's prose argues against.
-- Whether the Fuel system board carries this part too, as one source states. No capture held here shows it.
+- Which Fuel boards carry this part: an IRIX inventory of an IP34 `030-1707-003` revision G lists it, and the Fuel guide names a USS-312, but a Fuel running OpenBSD reports an [OPTi 82C861](../opti_82c861/README.md) at the same device. The revision split is not known beyond two boards.
+- What the Hub timeout field IRIX sets for this part does, and why the part needs the larger retry hold.
+- Whether the IO-8 firmware's own USB driver repeats the IRIX set-up (the stand-alone driver inside the I/O PROM was not read).
 - Whether the two-port count holds on every board that carries the part.
