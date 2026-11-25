@@ -144,7 +144,11 @@ exit come from the public IA-64 PAL specification, not this image; marked *archi
 - **Chip identity at run time (inferred, partly established).** The NASID comes from bits 42:32 of the SHub ID register
   `0x81_1006_0580` (`chipset_get_nasid`, established, read on almost every call). Bits 52:48 give the region size
   (`GET_SN_INFO`, firmware page), bits 45:44 are used by memory presence. `shub_probe` accepts a part number field of
-  17251 (0x4363); the SHub 1.1, 1.2 and "1.x" names and `shub_name` come from the revision field. The part number
+  17251 (0x4363); `shub_name` (`0x10000fb20` in the runtime) returns the fixed string "SHub", and the versioned names come from the
+  revision field: `shub_hwperf_object_info` (`0x100019550`, SAL 5.04 runtime, read in Ghidra) picks "SHub 1.1" for revision 2,
+  "SHub 1.2" for revision 3 and "SHub 1.x" for any other value (established). The revision it tests is the descriptor byte
+  that `chipset_init_chip` (`0x100011630`) stores from bits 31:28 of the identification word at node offset `0x1_0000_0000`
+  (established); that this field equals the one in `SH1_SHUB_ID` is inferred. The part number
   is not read from `0x81_1006_0580`: `chipset_init_chip` reads it from bits 27:12 of the word at node offset
   `0x1_0000_0000` and offers it to four method tables, which accept `0x4363`, `0x3017`, `0x239` and `0x4422`; any other
   value leaves a null table that later calls go through (chips `45fae66`). The revision the PROM expects is not decoded.
