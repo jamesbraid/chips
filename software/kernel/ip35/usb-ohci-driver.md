@@ -1,6 +1,6 @@
 # IRIX 6.5.30 IP35: how the USB OHCI host driver sets up the controller
 
-What the IRIX 6.5.30 IP35 kernel does to a PCI OHCI USB controller, and what it asks of the bridge so the controller can reach memory. It is the software expectation that [the Lucent page](../../../devices/lucent_ohci/README.md), the OPTi page and the IP35 placement page rest on. Nothing was run, and a reading of shipped code is not a measurement of the part.
+What the IRIX 6.5.30 IP35 kernel does to a PCI OHCI USB controller, and what it asks of the bridge so the controller can reach memory. It is the software expectation that [the Lucent page](../../../devices/lucent_ohci/README.md), the OPTi page and [the IP35 placement page](../../../platforms/ip35/usb-ohci.md) rest on. Nothing was run, and a reading of shipped code is not a measurement of the part.
 
 Evidence: the objects `usb_irix.o`, `usb_ohci.o`, `usb_hub.o` and `usb.o`, members of `usr/cpu/sysgen/IP35boot/usb.a` of IRIX 6.5.30, and `xbridge.o`, `pciio.o` in the same directory. All are relocatable objects with symbols. Offsets are into each object's `.text`. The public 6.5.7 source tree holds no USB driver (no file there mentions OHCI), so nothing below has a source citation; the PCI layer's flag meanings are from `irix/kern/sys/PCI/pciio.h` and `irix/kern/io/pcibr.c` of that tree. Routines were read with the repository's Capstone-based host tools and a plain listing of each function, relocations named.
 
@@ -88,7 +88,7 @@ Suspend and resume (`usb_ohci_bus_suspend` 0x3b14, `usb_ohci_bus_resume` 0x3b7c)
 2. clears bits 20:16 of the bridge's bus timeout register (offset `0xc0`) and sets the field to 4 (`pcireg_timeout_bit_clr` with `0x1f0000`, `pcireg_timeout_bit_set` with `0x40000`). The field is the PCI retry hold interval in the public OpenBSD header (`xbridgereg.h`, `BRIDGE_BUS_PCI_RETRY_HOLD_*`);
 3. reads the Hub register the kernel calls `ixtt`, replaces a field in its high word with `0x4e20` and writes it back (`hubii_ixtt_get`, `hubii_ixtt_set`), and prints "Setting hub ixtt.rrsp_ps field to 0x4e20" with the value read back.
 
-It stops at the first matching slot, and the OPTi 82C861 does not trigger it. Both the notice and the second print appear in a published IRIX 6.5.22 console log of a Fuel (see the placement page). OpenBSD does the retry-hold part for the same two ids with the comment that the USS-302 and USS-312 need a larger retry hold interval (`xbridge.c` lines 2115 to 2133); it does not touch the Hub register. Established for the code and the notice; what the Hub field is and why the part needs it is **unknown**.
+It stops at the first matching slot, and the OPTi 82C861 does not trigger it. Both the notice and the second print appear in a published IRIX 6.5.22 console log of a Fuel (see [the placement page](../../../platforms/ip35/usb-ohci.md)). OpenBSD does the retry-hold part for the same two ids with the comment that the USS-302 and USS-312 need a larger retry hold interval (`xbridge.c` lines 2115 to 2133); it does not touch the Hub register. Established for the code and the notice; what the Hub field is and why the part needs it is **unknown**.
 
 ## Open
 
