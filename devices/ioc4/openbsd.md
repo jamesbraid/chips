@@ -27,7 +27,7 @@ All paths are under `sys/arch/sgi/`; line numbers are at `7011342f6a72`.
 | `pci/iofvar.h` | The attach structure handed to children (name, bus space, DMA tag, base, device number, UART clock, location) and the `iof_intr_establish` prototype |
 | `dev/com_iof.c` | `com(4)` attach for the four UARTs. Plain bus-space accesses from the attach base, clock from the parent, console re-use through the early console handle. Interrupts through `iof_intr_establish` |
 | `dev/iockbc.c`, `dev/iockbcreg.h`, `dev/iockbcvar.h` | The PS/2 controller, shared with the IOC3. IOC4 attach at lines 287 to 304; register offset tables `iockbc_iof` and `iockbc_iof_inverted` (lines 251 to 285; the second swaps the keyboard and auxiliary ports); 32-bit accesses only |
-| `dev/dsrtc.c`, `dev/dsrtcvar.h` | The clock. The IOC4's byte bus device 0 is used as an M48T35-style clock at its offset `0x7ff0` for `0x10` bytes, year base `POSIX_BASE_YEAR - 2` (1968) on an IP35 system (lines 173 to 174, 213 to 214). See the byte bus page. Registered once for the IOC4 in `files.sgi` as `dsrtc_iof` |
+| `dev/dsrtc.c`, `dev/dsrtcvar.h` | The clock. The IOC4's byte bus device 0 is used as an M48T35-style clock at its offset `0x7ff0` for `0x10` bytes, year base `POSIX_BASE_YEAR - 2` (1968) on an IP35 system (lines 173 to 174, 213 to 214). See [the byte bus page](bytebus-clock.md). Registered once for the IOC4 in `files.sgi` as `dsrtc_iof` |
 | `sgi/ip27_machdep.c` | Early console set-up (lines 250 to 290): a UART offset of `0x380` or more selects an IOC4 and a direct read of `+0x24` bit 0 selects its clock; below that an IOC3 and a fixed 22 MHz divided by 3 |
 | `sgi/sginode.c`, `include/mnode.h`, `sgi/autoconf.c` | Hardware-graph support: the IOC4 component types 41 to 46 (`mnode.h` lines 313 to 318), their name table (`sginode.c` lines 210 to 215), and the console location rule for an IOC4 behind a PIC (`sginode.c` lines 655 to 690, "a disgusting hack" by its own comment). The ATA component type is listed in a disabled block (`autoconf.c` line 631) |
 | `xbow/xbridge.c` | Device register set-up for a PIC or Bridge: for the IOC3, IOC4 and RAD1 the two swap bits are cleared and an unswapped bus-space tag is chosen, all other devices get them set (lines 1139 to 1147, 2448 to 2467) |
@@ -45,7 +45,7 @@ All paths are under `sys/arch/sgi/`; line numbers are at `7011342f6a72`.
 
 - Interrupt layout: the pass-through bits and the keyboard bit. Already used on [the chip page](README.md#interrupt-registers-0x8-to-0x1c-established).
 - The UART clock register OpenBSD trusts (`+0x24` bit 0): see the UART clock page.
-- The year base and the byte bus use: byte bus page.
+- The year base and the byte bus use: [byte bus page](bytebus-clock.md).
 - A bug worth knowing before copying the file: `dsrtc_iof_ca` in `dsrtc.c` (lines 77 to 79) names `dsrtc_attach_ioc`, so
   the IOC4-specific `dsrtc_attach_iof` (lines 189 to 225) is never called. The IOC3 routine runs for the IOC4 and works because
   the two attach structures start with the same five fields and the byte bus base is the same `0x80000` that routine tests for.

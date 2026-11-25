@@ -9,7 +9,7 @@ processor reach them when the shipped IRIX code on a big-endian processor uses p
 | Part of the BAR | Lane-dependent? | Big-endian host (IRIX, PROM, OpenBSD) | Little-endian host | Rating |
 |---|---|---|---|---|
 | UART blocks `0x380` to `0x39f` (byte registers) | yes | 16550 register `r` of UART `n` at `0x380 + 8n + r`, byte access | the same register at `0x380 + 8n + (r XOR 3)`, byte access | layouts established; the rule that fixes the lane inferred |
-| Byte bus window `0x80000` to `0xfffff` (clock and NVRAM, see the byte bus page) | yes | natural offsets, byte access | offset XOR 3, byte access | established for the big-endian side; the XOR inferred |
+| Byte bus window `0x80000` to `0xfffff` (clock and NVRAM, see [the byte bus page](bytebus-clock.md)) | yes | natural offsets, byte access | offset XOR 3, byte access | established for the big-endian side; the XOR inferred |
 | ATA task file `0x100` to `0x11c` and device control `0x120` | yes, in a different way | each register is the low byte of a 32-bit slot (the data register the low halfword); IRIX loads the whole word and masks | byte access at the slot base `0x100 + 4i` (halfword for the data register), or a 32-bit access | Linux accesses established; lane inferred |
 | Everything else (interrupt, control, GPIO, keyboard and mouse, serial ring, shadow, ATA DMA block, `0x24`) | no | 32-bit access at the plain offset | 32-bit access at the plain offset, value unchanged | established as what both drivers do |
 

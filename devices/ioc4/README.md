@@ -17,6 +17,7 @@ The ATA channel as the SLES 9 kernel, later Linux and the PROM's EFI use it (tas
 ATAPI, installer): [ata.md](ata.md).
 The OpenBSD driver for the serial ports, PS/2 controller and clock: [openbsd.md](openbsd.md).
 Which registers depend on the byte lane, for a little-endian host: [byte-lanes.md](byte-lanes.md).
+The NVRAM and calendar clock on the byte bus: [bytebus-clock.md](bytebus-clock.md).
 
 Census: [census/](census/census.md) (`census.tsv`, `fields.tsv`, `context.tsv`, `census-sites.tsv`), config
 [`tools/configs/ioc4.json`](../../tools/configs/ioc4.json), header [`generated/c/ioc4.h`](../../generated/c/ioc4.h).
