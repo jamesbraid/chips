@@ -9,7 +9,7 @@ and the [PROM environment](prom-environment.md).
 
 Sources, in addition to those pages: the public IRIX 6.5.7 tree `stand/arcs/IP22prom/csu.s`, `r4k_eerom.s`, `Makefile`, `main.c` and
 `stand/arcs/lib/libsk/cmd/endian_cmd.c`; the IP22 5.3 Rev E and IP24 5.3 Rev B10 images (listed in [prom-images.md](../../references/prom-images.md));
-*HPC3 Chip Specification* 1.4 section 2.6.3.1; *MC Chip Specification* 1.15 sections 1.3, 2.9, 5.1 and 5.6; *MUX Chip Specification* 1.2. Nothing was run
+*HPC3 Chip Specification* 1.4 section 2.6.3.1; *MC Chip Specification* 1.15 sections 1.3, 2.9, 5.1 and 5.6; *MUX Chip Specification* (describing MUX revision 1.2). Nothing was run
 and no hardware was read.
 
 Ratings: the six ratings of the emulator manual-page format (*established*, *observed*, *software expectation*, *inferred*, *approximation*, *unknown*). Nothing here
@@ -23,7 +23,7 @@ is *observed* or an *approximation*: no capture of a little-endian Indy or Indig
 | Can firmware set the next reset's byte order? | Yes on an R4000 or R4400: read-modify-write EEROM word 0 (bit 15 set and bit 10 clear for little-endian, the reverse for big-endian), then start an R4000 reset sequence. The write path is SGI's own, in both shipped images. R4600, R4700 and R5000 modules: the bit position is not settled. | write path *established*; reload by `WR_ST` *software expectation*; R4600, R4700 and R5000 *unknown* |
 | Does a reset reload it? | A power cycle, the MC `SIN` bit and the watchdog do. `WR_ST` does by the source's stated purpose, and not by any specification text. `WRST` and a CPU warm reset do not. | *established* for power-on, `SIN`, `WRST`; *software expectation* for `WR_ST` |
 | Where is the first instruction fetched, and in which order? | `0xbfc00000` (physical `0x1fc00000`) through the MC and HPC3 boot-PROM window, for every reset kind. Byte order does not change which instruction word comes back: the HPC3 returns the same bits to either order. | *established* (specification text); never observed |
-| Can both builds coexist in one image? | Yes for execution: the reset vector and the order test are common, and the test the stock PROM already makes (`Config.BE`) can branch to the build that matches instead of flipping the EEROM. The image does not fit today: both shipped images already fill the 512 KiB part. | order-neutral fetch *established*; coexistence *inferred*; capacity *established* for the images, part *unknown* |
+| Can both builds coexist in one image? | Yes for execution: the reset vector and the order test are common, and the test the stock PROM already makes (`Config.BE`) can branch to the build that matches instead of flipping the EEROM. The image does not fit today: both shipped images are 512 KiB dumps with about 17 KB (IP22) and 1.5 KB (IP24) left past their last non-zero byte. | order-neutral fetch *established*; coexistence *inferred*; capacity *established* for the images, part *unknown* |
 | How does the stock PROM detect the wrong order? | One test, `Config.BE`, read back after a write of Config. It then flips the EEROM and restarts the CPU. It checks nothing else. | *established* |
 | What can remember the choice? | The EEROM itself: it is the choice, it survives every reset kind and a power-off, and software writes it. The PROM environment (EEPROM on the Indigo2, battery RAM on the Indy) holds a request or an OS name. | EEROM as source *established*; persistence *inferred*; environment *established* |
 
@@ -39,8 +39,10 @@ word access. Each build uses its own address view of the MC registers (reset-byt
    bit alone: bit 14 is the HPC3 width, and the rest of the stream is the processor's other mode bits.
 3. Write-enable (`0x9800`), write word 0 (`0xa000`), wait for `SI` to go high (about 10 ms worst case; the stock code has no timeout, so a dual PROM
    should add one), write-disable (`0x8000`).
-4. Start the restart: store `0x00010000` (`WR_ST`) to CPUCTRL0. The stock flip stores the whole register, which also zeroes `LITTLE`, refresh and
-   every other field. That is harmless for a restart because the PROM rewrites CPUCTRL0 from the start.
+4. Start the restart: store `0x00010000` (`WR_ST`) to CPUCTRL0. The stock flip stores the whole register, which also zeroes `LITTLE`, the refresh enable (`RFE`, bit 4), the burst size and
+   every other field (`r4k_eerom.s`; the stores are at `0xbfc01f20` in IP22 5.3 Rev E and `0xbfc0a830` in IP24 5.3 Rev B10). The restart does not need them, since the PROM rewrites CPUCTRL0
+   from the start. MC spec 5.1 says `WR_ST` leaves refresh running, but not whether a stored `RFE` of 0 overrides that, so a change that must keep memory
+   contents should OR `WR_ST` into the value it read.
 5. After the restart the CPU's `Config.BE` is the new order; the PROM's first test sees it. The little-endian build writes CPUCTRL0 with `LITTLE`
    set itself (`csu.s`).
 
@@ -66,8 +68,8 @@ An R4000 takes cold reset, soft reset and NMI at `0xbfc00000` (R4000 manual chap
 `0x1fc00000`, which the MC passes to the HPC3's boot-PROM chip select (HPC3 spec section 2.6.3.1: two 16-bit PROMs, up to 2 MiB each). The first
 word of both shipped images is a `j` to `0xbfc003c0` and a `nop`.
 
-The HPC3 text: even PROM addresses return bits 31:16 of a word, odd ones bits 15:0, "so a piece of code that is in the PROM [can] be executed by a
-big or little endian processor since bits, not bytes, are read from the same location". The PROM read is by halfword, word or doubleword, chosen by
+The HPC3 text: even PROM addresses return bits 31:16 of a word, odd ones bits 15:0. The text says this lets code in the PROM run on a big- or little-endian
+processor, "since bits, not bytes, are read from the same location". The PROM read is by halfword, word or doubleword, chosen by
 the byte-count bits. So an instruction word has the same value at the same address for a CPU of either order. *Established* for the text. What it
 leaves open is whether a doubleword PROM read puts the two words on the lanes a little-endian CPU expects; the text says so by intent and no run shows
 it (**unknown**, needs hardware or the HPC3 logic). Main memory behaves differently (doubleword-invariant, reset-byte-order section 7.2); the PROM
@@ -88,8 +90,8 @@ before it restarts it. *Software expectation*, never run.
 - **Two links.** The stock link puts text at `0x9fc00000` (cached view of the PROM; `Makefile`). A second build needs its own text address inside the
   4 MiB boot window. The source builds little-endian through the same Makefile (`ENDIAN` selects the library directories), so the tool chain exists;
   no little-endian image is held. *Established* for the build rule, *unknown* for a working image.
-- **Capacity.** Both held images are 524288 bytes with content out to `0x7bd01` (IP22 5.3 Rev E) and `0x7f9f1` (IP24 5.3 Rev B10). Two builds need about
-  1 MiB. The HPC3 supports 2 MiB per chip select; the part on the board is not documented here and no shipped software reprograms it (reset-byte-order
+- **Capacity.** Both held images are 524288 bytes with the last non-zero byte at `0x7bd01` (IP22 5.3 Rev E, zeros to the end) and `0x7f9f1` (IP24 5.3 Rev B10, zeros to `0x7f9ff`, then `0xff`
+  from `0x7fa00`). Two builds need about 1 MiB. The HPC3 supports 2 MiB per chip select; the part on the board is not documented here and no shipped software reprograms it (reset-byte-order
   section 5). So the choice is a larger drop-in part (**unknown** whether the socket takes one) or a small little-endian stub that loads the rest of its
   firmware from disk. *Unknown*.
 - **The flip becomes unnecessary for the choice and remains the way to change it.** With both builds present, the order test jumps to the build that
@@ -113,7 +115,7 @@ PROM that gives each build its own view. The little-endian build running on a bi
 | MC EEROM, word 0 bits 15 and 10 | the CPU's byte order and the MC's | kept | kept, and re-read | kept; re-read by the CPU's restart | kept; not re-read | nothing in held software except the flip and `endian` command rewriting it; the stock PROM rewrites little-endian back to big-endian | source of the mode *established*; persistence *inferred*; "kept" across every reset kind follows from it being a separate part, *inferred* |
 | Indigo2 PROM environment (93CS56 on the HPC3) | `OSLoader`, `OSLoadFilename`, `SystemPartition`, `AutoLoad` and the rest | kept | kept | kept | kept | a bad checksum or a bad revision byte (the PROM reinitialises to defaults); an interrupted `setenv` leaves a stale checksum; `resetenv` not decoded | layout *established* ([PROM environment](prom-environment.md)); clearing rules *established* and *inferred* as stated there |
 | Indy PROM environment (battery RAM behind the DS1386 path) | the same records | kept while the battery lasts | kept | kept | kept | the same checksum rule; battery failure | record table *established*, write path not decoded; battery *inferred* |
-| Main memory | anything a loaded program left | lost | lost | refresh continues, so contents are plausibly kept | kept | the PROM re-sizes every bank on each start and may overwrite it | refresh *established*; contents kept *inferred*; whether the PROM clears RAM *unknown* |
+| Main memory | anything a loaded program left | lost | lost | refresh continues by the specification, so contents are plausibly kept; the stock flip clears `RFE` (section 1) | kept | the PROM re-sizes every bank on each start and may overwrite it | refresh *established*; contents kept *inferred*; whether the PROM clears RAM *unknown* |
 | MC and HPC3 registers | CPUCTRL0 and the rest | reset | reset | "most of MC" kept | kept | by the PROM's own set-up | *unknown* which registers `WR_ST` keeps |
 
 Consequences for a selector:
@@ -123,7 +125,7 @@ Consequences for a selector:
 - **A one-shot request ("next boot NT, then return") needs a byte that survives the restart.** The environment has 8 bytes labelled free at offset
   242 inside the checksummed area on the layout this repository reads; nothing held says IRIX or the PROM uses them. A new variable name has no
   home in the PROM's 27-row table. The OS-specific variables the PROM already has (`OSLoadFilename`, `OSLoader`, `SystemPartition`) can name the
-  other OS's loader without any new field. *Inferred* from the layout; whether IRIX leaves those 8 bytes alone is **unknown**.
+  other OS's loader without any new field. *Inferred* from the layout; whether a shipped binary uses those 8 bytes is **unknown**: the IRIX 6.5.7 source (`IP22nvram.h`, `IP22.c`) never names them and its checksum covers all 256 bytes, so a write there needs the checksum byte redone.
 - **RAM is not a mailbox** until a run shows the PROM leaves it alone across `WR_ST`.
 - A stock PROM put back in the machine undoes the choice: it rewrites little-endian to big-endian at its first reset (and may stall, section 7.1 of
   [reset-byte-order](reset-byte-order.md)). *Established* for the code.
@@ -141,5 +143,5 @@ Consequences for a selector:
 | Whether any little-endian PROM of the source ever ran | SGI-era evidence; none is held (reset-byte-order section 4) | no |
 | What an interrupted EEROM write leaves, and the part's write endurance | the part's data sheet (the part number is unknown) | no |
 | Whether the PROM clears RAM across `WR_ST`, and which MC registers survive it | the PROM's memory test code (read for the clearing), the MC's reset logic for the registers | the code: no; the registers: yes |
-| Whether IRIX or the PROM uses environment offset 242 to 249 | a read of the IRIX nvram code (not read here) | no |
+| Whether any shipped binary uses environment offset 242 to 249 | the IRIX 6.5.7 source never names them (`IP22nvram.h` marks them free; `IP22.c` writes by named offset and re-checksums all 256 bytes); only a raw-offset use in a binary is left | no |
 | IP22 5.1 Rev B and IP24 5.0 Rev B6 behave like the two images read | read the routine in both (images held) | no |
