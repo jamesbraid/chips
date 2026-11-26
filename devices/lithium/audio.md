@@ -78,11 +78,11 @@ the codec (data sheet page 28), which NT avoids by reading register 0 first.
    `0x4000` or bit 1 (`LI_HC_LINK_CODEC`) is set, and with "can't init audio codec" if bit 2 (`LI_HC_LINK_FAILURE`) is set. So the link must report a status bit within that window.
 2. Attach then calls `li_init`: store `0x8000`, wait 1 microsecond, store `0x4000`, wait 1 microsecond. The second store is reset release and link enable in one write; there is no gap between them.
 3. `ad1843_init` reads register 0 once, through `li_read_ad1843_reg`: poll the busy bit (bit 15 of `+0x18`) clear for at most two ticks, store `0x80 | register` to `+0x18`, poll busy clear again
-   for at most two ticks, read `+0x1c` once. The first poll happens about 2 microseconds plus bus time after the release.
+   for at most two ticks, read `+0x1c` once. The first poll happens about 1 microsecond (the one `udelay` after the release store) plus bus time after the release.
 4. It fails with "AD1843 won't initialize" if bit 15 of the returned value is set. A busy timeout returns `-EBUSY`, which is negative, so its bit 15 is set too: a command that stays busy for the whole wait
    prints the same message. The earlier reading, one read of register 0 and no retry, is right; it missed that a busy that lasts too long and an INIT that lasts too long look the same to the driver.
 
-So the first read is about 2 microseconds after release, against an INIT of 400 to 800 microseconds from release (data sheet). Linux works only if either INIT is already clear at that read, or the command is held busy
+So the first read is no earlier than about 1 microsecond after release (later by the busy wait and the command), against an INIT of 400 to 800 microseconds from release (data sheet). Linux works only if either INIT is already clear at that read, or the command is held busy
 until INIT clears and for less than the poll limit (no more than about 1 ms to be safe at `HZ` 1000, whatever the poll start within a tick). Which of the two real hardware does is unknown. One possibility the data sheet might settle:
 the probe already enabled the link before attach, so INIT had cleared once, and whether a reset pulse of 1 microsecond restarts the codec's initialisation is not stated by any page held here. A model
 that restarts INIT on any reset pulse and never reports busy fails this read; one that holds busy from release until INIT clears (400 to 800 microseconds) or ignores a pulse that short passes.
