@@ -1,6 +1,6 @@
 """generated from devices/hal1/registers.toml by defs-gen - do not edit, change the source
 defs-gen 4
-input sha256 26cb26a04fc0871b0ef4efabb9845b9e225c32e5bafe12e2d2a7a4a4b1b6a783
+input sha256 03f507a0cfd9f693f12924f381924e3e3dd8871703061b8de684e3539405c280
 HAL1 audio gate array behind the Indigo's DSP56001 (R3000 and R4000 boards)"""
 
 UNIT = 'hal1'

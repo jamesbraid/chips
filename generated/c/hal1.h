@@ -1,7 +1,7 @@
 /* generated from devices/hal1/registers.toml by defs-gen - do not edit, change
  * the source */
 /* defs-gen 4 */
-/* input sha256 26cb26a04fc0871b0ef4efabb9845b9e225c32e5bafe12e2d2a7a4a4b1b6a783 */
+/* input sha256 03f507a0cfd9f693f12924f381924e3e3dd8871703061b8de684e3539405c280 */
 /* HAL1 audio gate array behind the Indigo's DSP56001 (R3000 and R4000 boards)
  */
 #ifndef HAL1_GEN_H
@@ -136,9 +136,10 @@
  * enabled and the receive non-audio source masked, which is what a
  * transmitter-driven microcode needs (it polls and services exactly those). The
  * opposite sense would enable only the one source the microcode has no use for.
- * Bit 4 is never set: the microcode stores only 0x0f and 0x02 here, and no
- * program stores a value with bit 4 set; its function, and whether the soft
- * interrupt is maskable at all, is unknown.
+ * Bit 4 is never set: the microcode stores only 0x0f, 0x02 and 0x00 here (0x00
+ * in its receive block handler, enabling the receive non-audio source until
+ * that handler stores 0x02), and no program stores a value with bit 4 set; its
+ * function, and whether the soft interrupt is maskable at all, is unknown.
  */
 /* int_enable: w8, space hal1, reset unknown */
 #define HAL1_INT_ENABLE_OFFSET                       0x7u /* inferred */
