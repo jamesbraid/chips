@@ -271,10 +271,27 @@ divided by entry size, 4 MiB for 4 KiB pages and 4-byte entries; four entries, s
 virtual base, the low word the physical address of that page of entries divided by 64 (bits 25:6) plus valid at bit 1. For each page
 the engine reads the page-table entry from main memory (through the GIO memory path, not the CPU cache: software must flush the table
 lines first), checks it, and uses the page frame number in the entry (R4000 EntryLo layout: frame number at bit 6; valid at bit 1, dirty at
-bit 2). Entry layout details past valid and dirty and the 16 KiB page case are not exercised by any held binary (unknown). The Diagnostics 5.2 `ide` image and the 4.0.5G PROM program 8-byte entries (`dma_ctl.pte_size` set) with a 2 MiB segment mask, so the segment formula holds for both entry sizes [binary]; but their table builder writes the same word twice at a four-byte pitch, so the 8-byte entry layout itself is still unknown. Causes, all in `dma_cause`, stopping the transfer: no valid segment match (`utlbmiss`), entry valid bit clear
+bit 2; the whole 4-byte layout is in the next paragraph). The 16 KiB page case is not exercised by any held binary (unknown). The Diagnostics 5.2 `ide` image and the 4.0.5G PROM program 8-byte entries (`dma_ctl.pte_size` set) with a 2 MiB segment mask, so the segment formula holds for both entry sizes [binary]; but their table builder writes the same word twice at a four-byte pitch, so the 8-byte entry layout itself is still unknown. Causes, all in `dma_cause`, stopping the transfer: no valid segment match (`utlbmiss`), entry valid bit clear
 (`pagefault`), dirty bit clear (`clean`), translated address with no memory behind it (`bmem`), page-table address with no memory behind
 it (`bpte`). The kernel always fills a spare entry for the segment after the last one when it uses fewer than four entries (high word = last segment plus 4 MiB, low word = 2) [binary]; the reason, that the engine looks up the following segment even for a negative stride without reading it, is `[source]` only. `dma_ctl` carries the entry size, the page size and the cache line size so the engine can decode the table;
 translation needs MC revision 1 or later (revision 0 translates nothing and the kernel then runs the older descriptor path).
+
+**The 4-byte page-table entry (established for the layout, inferred for what the engine ignores).** The engine reads the process's own page-table
+entries, the same words the CPU's TLB refill uses, so the entry is the R4000 EntryLo word with the kernel's software bits above it. Layout for the Indigo
+(bit 31 down): 31 software "page dirty with respect to the entry" (`PG_D`), 30 software valid (`PG_SV`), 29:27 software reference count (`PG_NDREF`, three
+bits in the 5.3 header; the 6.5 header splits them into a two-bit count and a lock bit), 26 software end-of-page workaround bit (`PG_EOP`, no use found), **25:6 page frame number
+(20 bits, so physical address bits 31:12 of a 4 KiB page; the mask is `0x03ffffc0`)**, 5:3 cache attribute, 2 modified (the "dirty" the engine checks), 1
+valid, 0 global. Sources: the published IRIX 5.3 header `usr/include/sys/immu.h` (disc `eoe1.sw`; `PG_ADDR`, `PG_D`, `PG_SV`, `PG_NDREF`, `PG_EOP`, `PG_M`,
+`PG_VR`, `PG_G` and the IP20 `pte_t` field list), and the same layout in the 6.5.7 tree (`[source]` `irix/kern/sys/immu.h`, 20-bit `PFNDWIDTH`). The kernel
+fault handler agrees (`[binary]` 5.3 `IP20boot/io.a` `vdma.o` `vdma_fault` `0x100000e4`, which reads the entry: bit 30 must be set or the fault is refused, bit 2
+must be set for a graphics-to-host transfer, then it sets bit 1 and stores the word back; and its table-address arithmetic, the low word with the valid bit cleared shifted
+left by 6, is the same bits 25:6). Worked example, an entry reported from a model run of the 5.3 Express guest (not re-observed here), `0xf823aa5e`: software bits 31:27 all set
+(dirty, software valid, reference count 7), end-of-page bit clear, frame `0x8ea9` (physical `0x08ea9000`), cache attribute 3, modified, valid, not global. **A
+model must take the frame from bits 25:6 only and must look at nothing in bits 31:26.** That the hardware ignores them is inferred, not read from a
+document: the specification has no description of the engine's table format (page 11 refers to a separate Virtual DMA document that is not held), but the kernel
+hands the engine the live process page tables, whose entries carry these software bits on every resident page, so an engine that read the address from more than
+bits 25:6 would misaddress every transfer. Only valid (bit 1) and, for graphics to host, modified (bit 2) are tested; the cache attribute and global bits are
+not known to matter. A qtest can store the entry above and one with the same frame and bits 31:26 clear and require the same physical address for the transfer.
 
 **Completion, stop and resume (established).** When the last byte moves the engine sets `complete` in `dma_cause`, clears `running`
 and, if `ie` is set, asserts `int_dma_done`. The error causes set their bit, clear `running` and (with `ie`) interrupt. The MC output
