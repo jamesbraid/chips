@@ -57,6 +57,7 @@ router board as `DUAL_ROUTER`, and a compute blade by a board name with a speed 
 is a sample, not a rule: **unknown** whether the base I/O must sit in slot 0.
 
 Board codes the Linux kernel names for these boards are on [the discovery page](altix-4700-discovery.md#board-and-brick-codes).
+Which code an IA blade reports to the SHub 2 PROM, and the PROM's own names for each code, are on [the I/O chain page](altix-4700-io-chain.md#e1-what-the-ia-blade-reports-to-the-prom) (inferred: `0x0300`).
 
 ## Routers and the NUMAlink ports
 
