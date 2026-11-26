@@ -444,6 +444,50 @@ port whose nibble reads other than 9 gives (inferred: the model's NI1 values wer
 word `0x901d_0080` that the crawl reads as the link mask. Slot `0x1c8` (`0xffa61aa0`, the port bring-up) also calls it, then reads `0xd000_0010 + 0x2000 n` and sets two flag bits per port record
 (bit 0 from the mask, bit 1 from the inverse of bit 0 of that read); slot `0x1f0` (`0xffa63670`) later writes `0xd000_0010 + 0x2000 n` := 0 or 1.
 
+## 10. The host search for a headless node, "No TIO lboard" and "Unable to find host" (read 2026-11-25)
+
+Same image and method; nothing was run. [Section 7.3](#73-the-tio-board-record-and-no-tio-lboard-established) named `0xffaa95a0` and `0xffaa98c0` without reading them. A TIO has no memory, so its klconfig board is kept in
+another node's memory, the "host". Everything below is established from the decompile and the listing unless marked.
+
+**The mapping, `0xffaa3960(nasid)`.** It builds the record of the NASID and asks `0xffa99b80` whether the node is headless: yes when the node's advertisement word (TIO `0x901d_0080`, through class slot `0x168`) has bit 58 set, or
+bit 39 set with bit 57 clear; always no for the local node. Not headless: the host is the node itself. Headless: it takes the object index from the halfword table `[[0x1000038] + 0x10] + 2 + 2 * nasid` (filled by
+`intcon_assign_numbers`), asks for the object's geoid (`0xffa12430`) and kind (`0xffa12250`), then
+- kind 4 (a router): `0xffaa98c0`; on failure it prints "WARNING: Unable to find host for router %d!";
+- anything else, a TIO included: `0xffaa95a0`; on failure it prints "WARNING: Unable to find host for memless node %d!";
+and returns -1 after either warning.
+
+**The memless-node search, `0xffaa95a0(nasid, geoid, ...)`.** It walks the objects of kind 1 only (`0xffa13980` starts at -1 and steps through the object table in order; the kind mask comes from `0xffa13740`: bit 0 kind 1, bit 1 kind 3, bit 2 kind 2),
+copying each object's record (`0xffa14870`). The first object that passes all three tests is the host, and its NASID is returned:
+
+1. byte `+5` of its record equals byte `+5` of the local node's record (the partition byte, [SCRATCH2 bits 15:8](../../software/firmware/snprom/numalink-neighbours.md#candidate-arrays-and-the-election-0xffa42640));
+2. the candidate is not itself headless (`0xffa99b80` returns 0);
+3. `0xffaa74e0` succeeds on the candidate's own klconfig: its configuration base is `[[0x1000038 of the candidate] + 0x20] + 0x10014` (zero until that node has built its hardware-configuration block), and it must hold a
+   board with the headless node's geoid (`0xffaa8ff0`; a geoid with byte 4 clear takes the first node-class board instead) that has a component of struct type 2 (`0xffaa9150`). Why the host's board list already carries the geoid is
+   inferred: the TIO sits in the same brick as its host SHub and shares the brick's geoid; the console lines of the emulator runs print the same `module/001c01/slab/0/node` for both.
+
+No object passes: -1, the warning above. Called for a node that is not headless it only runs test 3 on the node itself. The router search `0xffaa98c0` has the same shape with different tests: test 1 is skipped when the local
+byte is `0xff`; test 2 is bit 25 of the object's property word (`0xffa129f0` case `0x15`, the memory-less flag `0x2000000`) being clear; test 3 is `0xffaa8010`, a board for the geoid (the first board of type `0x31`, Linux's `KLTYPE_ROUTER`, when the geoid's byte 4 is clear) with a component of type 9; the host's NASID is read
+out of the board's address (bits 48:38).
+
+**What the board lookup needs, `0xffaa94c0(nasid, 0x12)`.** It is `0xffaa8a40(nasid)` followed by `0xffaa8e30(base, 0x12)`:
+
+- `0xffaa8a40`: host -1 gives no base. Host equal to the NASID gives that node's configuration base (the pointer above, zero when unbuilt). Otherwise `0xffaa7bf0(nasid, host)` walks the host's board list for a board whose NASID field (`+0x30`)
+  equals the NASID and whose class nibble (`type & 0xf0`) is `0x10` (Linux's `KLCLASS_NODE`; `KLTYPE_SNIA` is `0x11` and `KLTYPE_TIO` `0x12`); none gives no base.
+- `0xffaa8e30` follows the board's same-NASID chain (the NASID of the next host at `+0xe2`, its offset at `+0xe4`) for the exact type byte at `+5`.
+
+**What prints "tio_init: No TIO lboard for NASID 0x%x found!"** (`0xffaaf110`, when `0xffaa94c0` returns 0), in the order the code reaches them:
+
+1. the host search failed (the memless warning is printed first);
+2. the host's configuration block is not built, so there is no base;
+3. the host's list has no node-class board for the NASID: TIO slot `0x318` (`0xffaad610`, in early init) did not create one. Its own failures print "ERROR: failed to create lboard for headless node %d!", "WARNING: Can't add %I lboard to nasid %d" or
+   "hwcfg_io_board_init: Cannot allocate lboard.";
+4. the chain holds a node-class board but none of type `0x12`.
+
+`tio_init` runs in late init, after slot `0x318`. The emulator runs of 2026-11-25 printed none of these lines, which means the search found node 0 as the host.
+
+**What a model must keep (established).** The TIO's `0x901d_0080` must read back what the PROM wrote, with bit 58 set (early init and the advertisement step set it). If it read as zero the PROM would count the TIO as a node with memory,
+return the TIO's own NASID as its host and read the TIO's RAM pointer at `0x8000_0030_0100_0038 | nasid << 38`, an address a TIO does not answer.
+
 ## Differences between our two pages, and what really differs in the firmware
 
 Several items first appeared as differences only because the SHub 2 page had not listed them. The SHub 2 10.54 image has all of these as well: the ITTE map writer
