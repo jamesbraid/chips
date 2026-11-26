@@ -82,7 +82,7 @@ for the PROM in SRAM word 1. Details, the pass criterion and what a minimal mode
 
 `hdsp.lod`, the IRIX microcode, is a fourth program that drives this part and the only one that runs while IRIX is up. Compared with the PROM program it writes `tx_ctl` = 1
 (internal 48 kHz clock) at start-up rather than `0x8d`, sets `aes_ctl` to 6 then 7, `adc_left` to `0x32` and `adc_right` to `0x30`, and then runs a transmit-block and transmit
-non-audio sequence. Its interrupt handling shows the status read is active low and acknowledged by writing ones, and `int_enable` is active low as well. The rate fields of registers 9 and 10 are the `HDSP_RATE_*` fields of the
+non-audio sequence. Its interrupt handling reads as active low on the status and acknowledged by writing ones, and `int_enable` as active low as well (both **inferred**: the microcode and the diagnostic agree, nothing documents the part). The rate fields of registers 9 and 10 are the `HDSP_RATE_*` fields of the
 shipped `hdsp.h`. The input gain index is 1.5 dB per step (the shipped diagnostic names an AD7118). Details, with evidence and what a qtest can discriminate, are on the
 [microcode page](../../platforms/ip20/audio-microcode.md); the host-to-DSP command words that select these values are on the [ring page](../../platforms/ip20/audio-rings.md).
 
