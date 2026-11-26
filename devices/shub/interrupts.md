@@ -56,7 +56,7 @@ and the decompile reads no argument, so every reset type takes the same path (in
 |---|---|---|---|---|
 | send | 63 | 1 | 1 | the pulse that sends the message |
 | idx | 59:52 | 0 | 0 | vector, unused for INIT |
-| base | 53:21 | 0 | 0 | the PROM sends no vector-area base (Linux's `sn_send_IPI_phys` ORs `0xfee << 21`) |
+| base | 49:21 | 0 | 0 | the PROM sends no vector-area base (Linux's `sn_send_IPI_phys` ORs `0xfee << 21`) |
 | pid | 19:4 | `0x0000` | `0x0100` | target processor, in the PROM's layout above |
 | agt | 3 | 0 | 0 | agent, 0 for a SHub |
 | type | 2:0 | 5 | 5 | **INIT** |
@@ -74,6 +74,7 @@ and the decompile reads no argument, so every reset type takes the same path (in
   After a successful request and its reply (3,000,000 ticks) the sender spins for ever, waiting for the reset to take it. The fallback, also taken when the request fails, writes 1 to `0x8000_0081_1006_0300` (the SHub's own `0x1_1006_0300`, an unnamed register) and spins. The sender never returns to the OS.
 - **What an INIT target does.** The message makes the target processor take its INIT vector into PAL and then into the SAL INIT handler ([the INIT path below](#the-init-and-machine-check-path)); no reply goes back to the sender. A model that accepts the type-5 message and
   delivers INIT to the named processor, and stays silent on `0x1_1006_0300`, matches what the PROM reads.
+- **Unknown (route: a SHub register specification, or the controller's reply format).** What the `0x1_101d_0208` lock protocol around the bit-`0x3b` set does; what the INIT handler needs from that bit (no reader of it was traced in the INIT path); and what counts as a reply on L1 slot 18, the open handle `0xffa0d3d0` uses (the sender never parses the reply, only waits for one to be marked ready; the receive state machine at `0xffa87830` was not read for that).
 
 What receives the message is a processor in the PROM's own state, which has an external-interrupt handler installed in the PROM's vector table (`cr.iva` is set to `0xffb98000` by the reset entry before `main()` is called, sites `0xffa1e650` and `0xffa1ecd0`). The external-interrupt entry at `0xffb9b000` reads `cr.ivr` and calls `0xffa21470` (runtime `plat_ivt_handler`), which handles three vectors and returns "not handled" for every other:
 
