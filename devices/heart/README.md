@@ -608,6 +608,15 @@ entry ends with the route that would settle it. Collected in [questions/README.m
   widget (8) has no vector of its own and shares 58. Unknown: which CAUSE bits assert 59 to 62 and which assert
   63, and whether bit 16 asserts a widget vector or HEART_EXC. Next: the PROM error dump and the diagnostic's
   interrupt-register tests ("Heart Interrupt Registers").
+- **A widget interrupt packet whose vector is 64 or more.** **Unknown: no shipped software or published source depends on it.**
+  The packet's vector is eight bits wide (data bits 7:0 in the Crossbow and Bridge specifications; IRIX packs it at bits 31:24 of
+  a widget's interrupt destination upper word, `INT_DEST_UPPER` in `irix/kern/sys/RACER/heart.h`), and HEART's interrupt status
+  register has 64 bits. Whether HEART ignores the packet, masks the vector to six bits or raises an error is not stated anywhere
+  read. No software here can send one: IRIX 6.5.7 `heart_intr_alloc` takes device vectors from 64-bit level masks (never above 63)
+  and widget errors from the fixed 51 to 58, OpenBSD `xheart.c` allocates bits 3 to 15 for Bridge sources, and the census has no
+  access to the widget's interrupt register at widget offset `0x80`, the register a widget's packet writes. Routes tried: IRIX 6.5.7
+  `heart.h`, `heartio.h` and `io/heart.c`, the 6.5.30 `heart.o` readings, the PROM and `ide` census, OpenBSD. A model
+  should log such a packet as unexpected and pick no behaviour.
 - **Registers no held code reaches.** FC0_TIMER, FC1_TIMER, MLAN_CLK_DIV, MLAN_CTL, COMPARE, WID_STAT, WID_CONTROL, WID_LLP,
   WID_TARG_FLUSH: only the diagnostic's table names them. (SDRAM_MODE and MEM_REF were in this list; the PROM's memory
   set-up writes both, see the table. The earlier census missed those stores.) A second pass folded constant addresses linearly through the
