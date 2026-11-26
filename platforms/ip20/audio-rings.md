@@ -58,11 +58,25 @@ zero to size minus one, and one location is never filled: the ring is empty when
 - **Interrupt request** (`intreq`, header word 2): the host stores 1 when it is about to sleep waiting for space (writer) or data (reader),
   and the host interrupt routine stores 0 when it wakes the sleeper. **Established [6.5 indigo_dd]** (`hrb_write_unfolded`, `hrb_read_unfolded`,
   `hdspintr`).
-- **Fill point** (`fillpt`, header word 3): after each header fetch and after each update, if `intreq` is not zero the DSP raises the
-  interrupt when a measure is below `fillpt`. The measure is the number of words the host has queued and the DSP has not yet fetched for a
-  ring the host fills, and the free space in the host ring (head minus tail minus one, modulo size) for a ring the DSP fills. **Inferred
-  [lod]** (compare at `p:$e24a`, `$e30f`, `$e4d9`, `$e514`). With `fillpt` 200 the reply ring (21 locations, so at most 20 free) interrupts whenever `intreq` is set; the command ring interrupts once fewer
-  than 200 of its words are queued, so a host sleeping on a full command ring is woken after the DSP has drained it below that.
+- **Fill point** (`fillpt`, header word 3) and the interrupt rule. Re-checked on 2026-11-26 against the microcode, the 6.5 drivers and the 5.3 driver, one reader per source, not against the guest run.
+  The rule, in both directions: define the **measure** as the part of the ring the DSP still has to work through, that is the words the host has queued and the DSP has not yet fetched for a ring
+  the host fills, and the free space in the host ring (head minus tail minus one, modulo the ring size, counting the DSP's own producer index) for a ring the DSP fills. The DSP raises the interrupt
+  (queues the ring id for the handshake register, below) when `intreq` is not zero and the measure is below `fillpt`. It never writes `intreq`; the host clears it.
+  - **DSP side [lod], established.** Four places do the test, each reading `intreq` (y:$c153) then `fillpt` (y:$c154) from the fetched header and comparing with the measure: after a header fetch of a ring the host
+    fills when nothing is queued (p:$e24a to $e259, measure in y:$c142) and when the fetched amount is used up at the end of a data transfer (p:$e4d9 to $e4e5); the same two for a ring the DSP fills (p:$e30f to $e31b and
+    p:$e514 to $e520, measure in y:$c141). Each is `cmp b,a` then `jge` past the interrupt, so the interrupt is taken only when the measure is below `fillpt`, and each loads the ring id from descriptor word 6 into the
+    queueing routine at p:$e56e. The end-of-transfer sites subtract the words just moved (y:$c147) first. A zero `intreq` skips the test.
+  - **Host side [6.5 indigo_dd] [6.5 kdsp_di] [5.3 hdsp], established.** The writer (`hrb_write_unfolded`) and reader (`hrb_read_unfolded`) compute their free or available count from head and tail, and when it
+    is too small they set the sleep flag and store 1 to `intreq` (header word 2) and sleep. The control-ring interrupt routine (`hdspintr` in both drivers; `hrb_kernel_isr` and `hrb_user_isr` in 5.3) clears the sleep flag,
+    stores 0 to `intreq` and wakes the sleeper when the handshake value equals the ring's DSP id; any other value below 30 is ignored (the 6.5 routine compares only the two control rings; sample rings are not woken by
+    the interrupt but by the kdsp timer callback, which for every ring with `intreq` set applies the same comparison against `fillpt`, clears `intreq` and flags the ring for wakeup: `kdsp_timercallback`). The poll entry
+    points (`kdsppoll`, `hdsppoll`) call a ring ready when the same measure is below `fillpt`, and otherwise store 1 to `intreq` so the next DSP interrupt wakes the poller: queued words for a ring the host
+    fills (a writer wants room), free space for a ring the DSP fills.
+  - So both ends use one predicate and `fillpt` is a threshold on the same measure; the host sets `intreq` and `fillpt`, the DSP reads them, the host clears `intreq`. With `fillpt` 200 the reply ring
+    (21 locations, so at most 20 free) interrupts whenever `intreq` is set; the command ring interrupts once fewer than 200 of its words are queued, so a host sleeping on a full command ring is woken after the DSP has
+    drained it below that.
+  - Not checked: that the DSP's measure counts the same locations as the host's (the host subtracts a per-port slack, `+0x160` in the port record, whose value was not extracted); a test with an unusually small `fillpt`
+    on a sample ring would settle an off-by-one. Grade **established** for the rule and the direction of each comparison; the one-location slack is **inferred**.
 - The interrupt is a store of the DSP ring id into the handshake transmit register (`y:$ffe6`, host `+0x198`). The microcode keeps a 100-entry
   queue of pending ids (read and write pointers `y:$c181` and `$c182`, entries from `y:$c200`) because the register holds one id until the host reads it; the read raises DSP interrupt bit 5, which
   sends the next queued id (`p:$e5b1`, `$e56e`). The host routine (`hdspintr`) treats a value below 30 as a ring id and walks its rings for
