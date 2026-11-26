@@ -509,4 +509,4 @@ Checked the "Madison L3 cache-as-RAM: what PAL 520's commands do in silicon" ent
 
 ## Indigo audio (added with devices/hal1)
 
-- **Indigo audio: the DSP56001 block and HAL1.** *[route: software now for the remaining diagnostic source; a held IRIX 5.x or 6.x dmedia package for the driver and microcode]* Unknown: the IRIX `hdsp` driver's sequence and the microcode it loads, HAL1's register meanings beyond the three programs read, the revision value of any board, the DSP-to-SRAM address fold and folded DMA. See [ip20-audio.md](ip20-audio.md).
+- **Indigo audio: the DSP56001 block and HAL1.** *[route: the HPC1 and HAL1 documentation, which is not held; the DSP56001 data sheet for the ROM contents]* Unknown: folded DMA, the HPC1 burst, interrupt configuration and polarity registers and counter rate, HAL1's fields beyond the programs read, the SSI clock with no digital input, which edge latches a HAL1 write, the converters, the DSP56001 ROM tables, the crystal frequency, the revision value of any R4000 board. See [ip20-audio.md](ip20-audio.md).

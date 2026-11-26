@@ -1,34 +1,38 @@
 # Indigo audio: what the DSP block pages leave open
 
 Question. What does the Indigo's audio block (DSP56001, its SRAM, the HPC1 DSP interface and the HAL1 gate array) do where the held
-sources stop? The settled parts are on [the audio platform page](../platforms/ip20/audio.md) and [the HAL1 page](../devices/hal1/README.md).
+sources stop? The settled parts are on [the audio platform page](../platforms/ip20/audio.md), the [ring protocol](../platforms/ip20/audio-rings.md),
+the [microcode page](../platforms/ip20/audio-microcode.md), the [DSP56001 page](../platforms/ip20/audio-dsp56001.md) and [the HAL1 page](../devices/hal1/README.md).
 
-Status: **unknown** for everything below.
+Status: **unknown** for everything below. Answered since the last revision of this page: the driver's register sequence and the polarity of `+0x1a4`
+(both drivers store 6, and 1 enables), the ring command and reply words, the microcode's HAL1 traffic and its use of the HPC1 DMA, the
+tune player and its call sites, what calls `dsp_activate` in 6.5, and the boards without audio.
 
-- **The IRIX driver's register sequence: answered for boot, open for the command protocol.** The 5.3 `hdsp.o`, the 6.5 `indigo_dd.o` and `dsploader` are held and read
-  ([IRIX hdsp driver and dsploader](../platforms/ip20/audio.md#irix-hdsp-driver-and-dsploader)): reset and run through `+0x1b0`, the shared SRAM words, the wait for a handshake word of
-  30 or more. Still unknown: the polarity of the CPU interrupt mask (`+0x1a4`, the driver only writes 0), whether the status bits are write-zero-to-clear, the ring-buffer command
-  and reply words, and what first calls the 6.5 `dsp_activate`. Route: decode the microcode's command loop, a model run of the 5.3 install with the synthetic "alive" answer.
-- **The microcode IRIX loads: held, not decoded.** `hdsp.lod` (identical in 5.3 and 6.5, 6418 words) is read for its first words only. Unknown: the command protocol, its
-  register writes to HAL1 beyond the three programs read. Route: a DSP56001 disassembly of the whole file (the 56300 decoder in the shared tooling reads it) cross-checked against the
-  public diagnostic's HAL1 comments.
-- **HAL1's identity and register meanings.** No data sheet or schematic is held; the part is called Actel by the diagnostics. Unknown: the bit fields
-  of the AES control, the receive and transmit rate selectors, the interrupt enable polarity, which registers are readable besides three, what the
-  register the PROM clears first is for. Route: the Indigo hardware guide or schematic; the 6.5.7 DSP diagnostic's remaining tests, which were not
-  all read (`audiotst.asm` after the analogue tests, `dsp_diag.asm` after the real-time clock test).
-- **Which register index is the revision key.** The instruction the DSP executes reads register field 5; the PROM's host loader describes it as
-  register 7 of the part. Route: the remaining diagnostic source or a hardware read (a hardware read needs agreement first).
-- **The revision value of an IP20 board.** One `hinv` line was found: "Iris Audio Processor: revision 3" on a 4D/35, with the reply that revision 3 is
-  fine and revision 2 is not for the digital input (Usenet message-id `310u3v$493@fido.asd.sgi.com`, 1994). That is the same audio family on an R3000
-  board, not an IP20 capture. Route: an owner's capture of an R4000 Indigo.
-- **How the DSP's address spaces fold onto the host SRAM window, and the peripheral-bus address meaning in a DMA.** The points the code uses are
-  established; the P = X and bit-14 swap relation over four 4K ranges is established by the diagnostic's SRAM-map test (read in review); the rule over the
-  whole 32K array and the peripheral-bus address meaning stay inferred and unknown. Route: the HPC1 specification.
-- **Folded DMA mode, the burst register fields, the counter register, the interrupt configuration and polarity registers.** No held code
-  exercises folded mode; the DSP programs store fixed values to the others. Route: the HPC1 specification, not held.
-- **What reaches each of the PROM's player calls.** The flag-0 calls (tune 0 at `0xbfc015fc`, tune 1 at three sites, tune 2 at `0xbfc0306c` in 4.0.5D) are
-  established; which boot or shutdown path runs each, and under what volume setting, was not traced. Route: trace the callers in the 4.0.5D listing.
-- **Interrupt status and enable polarity of HAL1.** Status reads 0 for a pending source and the enable bits are active low, from one public
-  diagnostic (inferred). Route: a DSP56001 model running that diagnostic, or the part's documentation.
-- **Whether every IP20 board carries the DSP.** A third-party note says boards with the VME option have none; the diagnostics skip the DSP tests
-  when the VME-option test passes. Route: that test in the source (`is_v50`).
+- **Folded DMA mode.** No held program selects it. The packing of two 24-bit DSP words into a 32-bit memory word, and which half carries which, are unknown.
+  Route: the HPC1 specification; nothing in shipped software decides it.
+- **The HPC1 burst register and the interrupt configuration and polarity registers** (`+0x1b4`, `+0x1a8`, `+0x1ac`). Every DSP program writes fixed values (`$4100`; `$61` or
+  `$3e1`; `0` then `$80` on bit 7 for a software-raised interrupt) and the host drivers never touch them. Route: the HPC1 specification.
+- **The rate of the HPC1 counter** (`+0x194`). The diagnostic's comment says the GIO bus clock; no held document gives its frequency, and the diagnostic's own timing arithmetic
+  disagrees with itself. Route: the HPC1 specification, or a measurement on an Indigo (none is owned).
+- **Whether the status bits at `+0x1a0` are write-zero-to-clear.** Inferred from the 5.3 driver's store; not measured.
+- **HAL1's identity and register fields beyond the programs.** No data sheet or schematic is held. Unknown: the AES clock behaviour when no digital input is present, the sense of
+  `tx_ctl` bit 7, what register 6 (called a simulation register) does, and which register index is the revision key (the DSP reads index 5; the PROM's host loader calls it 7).
+  Route: the Indigo hardware guide or schematic, or the part's data sheet.
+- **What clock the SSI gets when the PROM writes `tx_ctl` = `0x8d`.** The source selects the AES receiver and assumes 48 kHz; the chime is audible with no digital input. Route: a
+  hardware measurement or the gate array's documentation.
+- **Which edge latches a HAL1 write.** Not decidable from software: only bit 14 changes between the three stores. Route: the gate array's timing.
+- **The SSI word clock and frame format.** The programs fix the DSP side (24-bit words, one per frame, slave to external clock and sync, left word first); the rate follows `tx_ctl` and the
+  bit clock multiple is not stated. Route: the gate array's documentation.
+- **The converters.** The shipped diagnostic names an AD7118 for the input attenuators (1.5 dB per step); the DACs, ADCs, the headphone converters' part and resolution and the digital
+  transceiver are not named in any held software. Route: the Indigo hardware guide or schematic.
+- **The factory Y and X ROM contents of the DSP56001** (sine, mu-law, A-law). The Library lacks the Motorola DSP56001 Advance Information Data Sheet (ADI1290) that the held manual cites for them
+  and the later data sheet; no shipped program carries the tables. Route: ingest that data sheet.
+- **The DSP crystal frequency.** 20 MHz is inferred from a comment in the PROM source; the diagnostic's calibration disagrees. Route: a board photograph of the crystal marking, or the hardware guide.
+- **The 6.5 gain tables.** The mapping from a client's decibel gain to the converter value is computed at attach time from tables that were not extracted. Route: dump the `indigo_dd` parameter tables
+  or run the driver.
+- **What reaches each PROM tune call in a particular boot.** The call sites are named by the public source; which are reached depends on the environment (`volume`, the graphics diagnostic result).
+  Route: boot captures of a model with each condition.
+- **The revision value of an IP20 board.** One published Usenet `hinv` line gives revision 3 on an R3000 board and R4000 boards print 10 (cited on the HAL1 page); the diagnostic requires more than 1.
+  Route: an owner's capture of an R4000 Indigo.
+- **How the DSP's address spaces fold onto the host SRAM window** over the whole 32K array outside the four 4K ranges the diagnostic tests and the addresses a loader record can name, and whether the DMA reaches on-chip DSP
+  memory or the peripherals. Route: the HPC1 specification.
