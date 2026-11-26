@@ -166,7 +166,7 @@ each route, and which object the kernel sees, was not settled (unknown).
 ### The type-5 provider table and its callers (established)
 
 The three provider tables are at `0xff650910` (type 3, TIOCP), `0xff6509f8` (4, TIOCA) and `0xff650ac8` (5, TIOCE), about 26 slots each, with the type in
-slot 0; the TIOCE one holds the interrupt-allocate function `0xff5b0290` in slot 5 and the guarded-access function `0xff5b0420` in slot 6.
+slot 0; the TIOCE one holds the PIO address translation function `0xff5b0290` (string `tioce_piotrans_addr`, not interrupt code: [bridge interrupts](../../devices/tio/bridge-interrupts-prom.md)) in slot 5 and the guarded-access function `0xff5b0420` in slot 6.
 They are indexed by ASIC type through an array at `0xff650890` (type 3 at `0xff6508a8`, 4 at `0xff6508b0`, 5 at `0xff6508b8`). References:
 
 - The array: 11 `addl` sites, all dispatch by ASIC type: `0xff543250`, `0xff543326`, `0xff5433ec`, `0xff543686` (inside the I/O dispatcher), `0xff550a3c`,
