@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 16c36d70be49e4364dcf3e3cb40a96d3e14a3edc0754290a0237c4f3e98edaee -->
+<!-- input sha256 719a9b171df8ccab07088348d8792f84e47fa893a7f89fb48354db5ee29b3bfe -->
 <genxml unit="shub2" prefix="SHUB2" title="SHub 2 registers outside the I/O interface, differences from SHub 1">
   <doc>SHub 2 offsets the SGI Linux ia64 platform header defines (SH2_ names) cite it; the rest are read from the SHub 2 PROM and cite no published source. Registers the header defines only for SHub 1 are removed; for those, SHub 2's address is not in the sources read (unknown). Field layouts not patched here are the SHub 1 ones: the header gives one set of field macros for both chips. Registers added from the SHub 2 firmware (grade and site named on each) give the 32-bit offset in the local window; add 0x2_0000_0000 for the address the firmware uses.</doc>
   <struct name="X_DIMM_CFG" size="8" grade="established" register="yes" offset="0x10000" access="rw" reset="unknown">
@@ -325,10 +325,10 @@
     <field name="compare" start="0" size="55" type="uint" grade="established"/>
   </struct>
   <struct name="SCRATCH1" size="8" grade="established" register="yes" offset="0x101d0080" access="rw" reset="unknown">
-    <doc>Node election word: each slice writes slice + 1 through the alias and reads it back; the winner is the one that reads its own value. Plain storage satisfies the code. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.</doc>
+    <doc>Node election word: each slice stores slice + 1 through the alias and loads this word; it wins if it reads its own value, and a loser carries on without the winner's set-up. The code needs the first store to stick, so plain storage behind both addresses lets every slice win. How the alias does that (a store that lands only on a zero word, or an OR) is unknown. This address is plain read-write storage for the later bit-41 and fatal-path updates. The load is a plain load, not read-to-set. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.</doc>
   </struct>
   <struct name="SCRATCH1_ALIAS" size="8" grade="established" register="yes" offset="0x101d0088" access="w" reset="unknown">
-    <doc>Write path onto the SCRATCH1 word; the relation is inferred from the use. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.</doc>
+    <doc>Write path onto the SCRATCH1 word; the relation is inferred from the use. The PROM only stores here (slice + 1), never loads it; a model should make the first store stick. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.</doc>
   </struct>
   <struct name="SCRATCH2" size="8" grade="established" register="yes" offset="0x101d0100" access="rw" reset="unknown">
     <doc>Firmware mailbox word for the L1 console link. Plain storage satisfies the code; the fields are how the 10.54 firmware uses it, names are ours. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.</doc>
@@ -351,7 +351,7 @@
     <doc>Take side of the node lock; a plain register that always reads 0 satisfies every access. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.</doc>
   </struct>
   <struct name="SCRATCH5" size="8" grade="established" register="yes" offset="0x101d0280" access="rw" reset="unknown">
-    <doc>Claim bits of the second firmware lock: the firmware sets a bit to claim a resource (bit 0 for the barrier, bit 7 for the console link, bit 0xf for a packet exchange). Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.</doc>
+    <doc>Claim bits of the second firmware lock: the firmware sets a bit to claim a resource (bit 0 for the barrier, bit 2 for the flash PROM, bit 7 for the console link, bit 0xf for a packet exchange). Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.</doc>
   </struct>
   <struct name="SCRATCH6" size="8" grade="established" register="yes" offset="0x101d0300" access="rw" reset="unknown">
     <doc>Shared firmware word guarded by the node lock: slice present and arrival bits, the barrier flag and a per-slice-pair field. Plain storage; names of the fields are ours. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.</doc>
