@@ -1,6 +1,6 @@
 // @generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 b26a148bb2bcfe478dcba717497c1132ccff1308547b8a302a07e4d9f875fce9
+// input sha256 dcb7a0488693e921e9353c1ed81edb0b282a15b6f16ff02b78032a93b27eb761
 // SHub 2 registers outside the I/O interface, differences from SHub 1
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -2005,6 +2005,41 @@ pub mod scratch7 {
 pub mod scratch24 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x101d0c00;
+}
+/// Coherent request buffer timeout skid, the SHub 2 counterpart of SHub 1's register of the same name (0x1_2000_0180). The node set-up method reads it on (established)
+pub mod crb_timeout_skid {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x20000180;
+    pub mod reset_skid_count { // bits 63:63, inferred
+        pub const SHIFT: u32 = 63;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod timeout_enables { // bits 11:8, inferred
+        pub const SHIFT: u32 = 8;
+        pub const MASK: u64 = 0xf;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod skid { // bits 5:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0x3f;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 /// Which processor slices of the node are present. The firmware tests bit 0 and bit 1 for slices 0 and 1 and wants two equal non-zero reads in a row. Off (established)
 pub mod fsb_symmetric_agent_status {
