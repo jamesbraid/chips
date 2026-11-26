@@ -13,7 +13,7 @@ Sources: the public IRIX 6.5.7 source tree, read from `refs/irix-source/irix-6.5
 | How does IRIX set the wake alarm? | Command `wakeupat`, which calls `syssgi(SGI_SET_AUTOPWRON)`. The kernel stores the time and programs the clock's hour and minute alarm at halt. | established (code) |
 | Does IRIX power the machine off? | `shutdown -p -i0` (and `halt -p`) set the power-off flag, then the kernel's halt path programs the alarm and calls its own `cpu_powerdown`. | established (code) |
 | Does the stock PROM 4.18 hold an alarm-set routine? | Source: yes. `off` with a date (`poweroff_cmd`) sets the alarm and powers off. The image holds the message strings. The code that prints them was not located in the shipped image. | established (source); observed (strings); unknown (shipped code address) |
-| Does the PROM have a power-off entry? | Yes: ARCS PowerDown (vector 4, `0x810005d0`) and the monitor command `off` with no arguments. Both reach `cpu_powerdown` with no alarm. | established (source; vector address from [prom-software.md](prom-software.md)) |
+| Does the PROM have a power-off entry? | Yes: the ARCS PowerDown vector (index 4) and the monitor command `off` with no arguments. The patcher at `0x81000530` stores `0xbfc01648` in that vector, so the running entry is the flash routine there, not `0x810005d0` (a stub that the patcher overwrites). The source path from either reaches `cpu_powerdown`; the shipped image's path past its start-reason dispatch is unknown. | established (source); established (disassembly of the 4.18 patcher and stub, from [prom-software.md](prom-software.md)); unknown (shipped path to `cpu_powerdown`) |
 
 ## 1. What holds power through a power-off
 
@@ -46,7 +46,7 @@ Sources: the public IRIX 6.5.7 source tree, read from `refs/irix-source/irix-6.5
 
 - `stand/arcs/lib/libsk/cmd/poweroff_cmd.c` is registered as the monitor command `off` in the IP32 PROM's command table (`stand/arcs/IP32prom/fw/main.c`, entry text "power off machine:\toff").
 - `off` with no argument calls `cpu_powerdown(0)`, which powers off with no alarm. `off` with a date, either `mmddhhmm[ccyy|yy][.ss]` or `day hour minute`, writes the hour, minute and date alarm registers and calls `cpu_powerdown(1)`. That is the PROM's alarm-set routine, reachable from the serial console prompt.
-- The PROM's ARCS PowerDown entry is `powerdown()` in `stand/arcs/IP32prom/fw/finit.c`. It calls `cpu_powerdown()` with no alarm. Source inconsistency: `finit.c` declares `cpu_powerdown(void)`, but `IP32k.c` defines `cpu_powerdown(int setwie)`. The call passes no argument, so the value of `setwie` at the call is whatever register holds it. Effect on the wake-interrupt-enable bit: unknown.
+- The source's PowerDown dispatch (`powerdown()` in `stand/arcs/IP32prom/fw/finit.c`) calls `cpu_powerdown()` and writes no alarm. In the 4.18 image the vector holds the flash routine `0xbfc01648`, which re-enters with start reason 4 ([prom-sloader.md](prom-sloader.md)). The reason-4 entry (`0x81000880`) calls `0x810000e0`, which was not traced, so the shipped path to `powerdown()` is unknown. Source inconsistency: `finit.c` declares `cpu_powerdown(void)`, but `IP32k.c` defines `cpu_powerdown(int setwie)`. The call passes no argument, so the value of `setwie` at the call is whatever register holds it. Effect on the wake-interrupt-enable bit: unknown.
 
 **Shipped PROM 4.18 (observed for strings; code unknown).**
 
