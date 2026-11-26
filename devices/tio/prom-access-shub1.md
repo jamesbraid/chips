@@ -533,7 +533,7 @@ interrupt-slot registers are in section 2. The SAL runtime, which runs later, wa
 
 Same image and method; nothing was run. An emulator run logged 34,745 "a lock read takes the lock" reads of the TIO's `0x901d_0188`. What does the PROM do when the lock never frees, and which path does a real machine take?
 
-**The lock (established).** `0xffa99200` (TIO class slot `0xc8`, `0xffa992b0` for the same call) calls `0xffa0ad80(object, 0x40_901d_0188, timeout)`. With interrupts masked it reads `0x901d_0188` through the object's route (direct or vector) in a loop:
+**The lock (established).** `0xffa99200` (TIO class slot `0xc8`, `0xffa992b0` for the same call) calls `0xffa0ad80(object, 0x40_901d_0188, timeout)`. It first saves the slice's progress word (`0xffa0e020`, rewritten on exit through the progress writer `0xffa0ddb0`), then reads `0x901d_0188` through the object's route (direct or vector) in a loop:
 
 1. a read that fails (negative accessor result) or whose bit 0 is clear ends the loop: the lock is taken;
 2. otherwise, if the clock has reached the entry time plus the timeout, it returns -9 (`0xfffffffffffffff7`);
