@@ -1,7 +1,7 @@
 /* generated from devices/tpu/registers.toml by defs-gen - do not edit, change
  * the source */
 /* defs-gen 4 */
-/* input sha256 ca781af7a8ac02cedb7f2e8f2a342ed62188990308e102457bac92d9124ff26c */
+/* input sha256 162d70e78801a8cf2afed4e789ef8d8108ea662a9434ed7a6806ea9c09b81408 */
 /* SGI Tensor Processing Unit (TPU) XIO board: widget, address translation, DMA
  * and sequencer registers */
 #ifndef TPU_GEN_H
@@ -128,7 +128,7 @@
  * Request time-out value. Read only in the register dump; the driver never
  * writes it.
  */
-/* req_timeout: rw32, reset unknown; shipped register header and shipped driver
+/* req_timeout: r32, reset unknown; shipped register header and shipped driver
  * objects, read in full */
 #define TPU_REQ_TIMEOUT                              0x00002c /* established */
 #define TPU_REQ_TIMEOUT_VALUE_SHIFT                  0 /* established */
@@ -526,10 +526,10 @@
 
 /*
  * Auxiliary interrupt destination, one per aux interrupt (0 to 6, stride 8).
- * Holds address bits 39:24 in bits 23:8 and the vector in bits 7:0; the target
- * widget is not in this register. The driver programs 0 (barrier), 1 (sequencer
- * error) and 2 (channel error), and leaves 3 to 6 at the invalid value
- * 0x00ffffff written at attach.
+ * Holds address bits 47:32 in bits 23:8 (address bits 31:24 are not carried)
+ * and the vector in bits 7:0; the target widget is not in this register. The
+ * driver programs 0 (barrier), 1 (sequencer error) and 2 (channel error), and
+ * leaves 3 to 6 at the invalid value 0x00ffffff written at attach.
  */
 /* int_addr: w32, reset unknown; shipped register header and shipped driver
  * objects, read in full */
@@ -759,7 +759,8 @@
 
 /*
  * Sequencer register 0 (register address 92). Host loaded instruction. Cleared
- * by the driver at attach and before each run.
+ * by the driver at attach; every run writes 0xfff to it before the boot
+ * sequence.
  */
 /* ldi_risc_i_opcode: rw64, reset unknown; shipped register header and shipped
  * driver objects, read in full */
