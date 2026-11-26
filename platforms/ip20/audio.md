@@ -109,10 +109,10 @@ constants (the review diffed the two listings of the function).
    RAM, ramp the headphone converters up one step at a time, play the tune selected by word 3 (0 the power-on chime, 1 the power-off
    chime, 2 a graphics-failure tone) from tables in the L pairs through a four-voice linear-interpolating oscillator mixed to the
    SSI, and set word 0 to 2 when it finishes. The program is a boot chime and a revision probe, **not** a self-test of the DSP.
-   (The path after the volume test is **[source]**: the tune player and its data in the PROM table were not decoded. The chime is
+   (The path after the volume test is described in [the tune player section](#the-prom-tune-player) below. The chime is
    not only a source feature: 4.0.5D calls the same player with flag 0 and tune 0 at `0xbfc015fc` (start-up function at `0xbfc015c0`),
-   with tune 1 at `0xbfc019e4`, `0xbfc01a10` and `0xbfc01a44`, and tune 2 at `0xbfc0306c` (4.0.5G has the same six call sites, arguments not checked); what reaches
-   each site was not traced. Each call returns after the same 50 microsecond wait, so one hook serves them all. Whether the
+   with tune 1 at `0xbfc019e4`, `0xbfc01a10` and `0xbfc01a44`, and tune 2 at `0xbfc0306c` (4.0.5G has the same six call sites, arguments not checked); the source names what reaches
+   each site (see the tune player section). Each call returns after the same 50 microsecond wait, so one hook serves them all. Whether the
    volume variable is nonzero on a given boot is the environment's business.)
 
 ### Minimal model, PROM level
@@ -132,6 +132,39 @@ Read from the held objects, see [the driver section](#irix-hdsp-driver-and-dsplo
 (`hdsp.o`) and 6.5 (`indigo_dd.o`) both release the DSP and then **sleep, with no timeout, until the DSP writes a handshake word of
 30 or more and interrupts**. A model with no DSP core hangs the boot there; it needs the small synthetic answer described in that
 section, or no audio node at all.
+
+## The PROM tune player
+
+The PROM's DSP program, tune data included, is the program of the public source `stand/arcs/IP20prom/hello_tune.asm` (its assembled form is
+`hello_tune.lod.uue` in the same directory). **Established, by comparison**: the 396 program words of that assembled file equal the 396-word table of both
+shipped PROMs word for word (4.0.5D at `0xbfc43360`, 4.0.5G at `0xbfc46480`), and its long-memory data equals the 79 leading pairs of the 80 the PROMs copy (the 80th is a pair of zeros, the
+space the player keeps for amplitude state). The host side is `hello_tune.c` in the same directory, which matches the PROM function read above. The tune player is therefore a **[source]** fact
+with a **[PROM]** identity check, not a separate decode.
+
+**What it plays.** Four oscillators, each stepping through the Y ROM's 256-entry sine with linear interpolation, advance by `f * 256 / 48000` table entries per sample; each has a piecewise-linear amplitude envelope; the four are summed and
+sent through the SSI as left and right words (the same value twice) one sample at a time. A tune is a list of notes; a note is an attack of 100 samples, a sustain of 5000 and a decay of 100
+(the first note is silence) or a long decay of 48,000 for the last note of a tune.
+
+| Tune | Notes in order | Samples | At 48 kHz |
+|---|---|---|---|
+| 0, power-on | silence; C4 with a faint C6; C4 and E4; C4, E4 and G4; C4, E4, G4 and C5 (the last with the 48,000-sample decay) | 83,782 | 1.745 s |
+| 1, power-off | silence, then the same four notes in reverse order | 83,782 | 1.745 s |
+| 2, graphics failure | silence; one F-sharp chord of F#4, F#5, F#6 and F#3 | 68,182 | 1.42 s |
+
+The first silent note lasts 15,082 samples (0.314 s), the next three notes 5,200 samples each and the last 53,100. Frequencies are those of equal temperament at A220 (C4 261.63 Hz, E4 329.63 Hz, G4 391.99 Hz,
+C5 523.25 Hz, F#4 369.99 Hz). A run of the chime in the QEMU model found tones at 260, 328, 392 and 524 Hz, which agrees (a model result, not hardware evidence). The unit of every duration is a sample, so the
+chime's length and pitch follow the SSI word clock: **the PROM source assumes 48 kHz** (see [audio-microcode](audio-microcode.md#clocks-and-timing) for the clock source the PROM selects).
+
+**Who calls it** (public source, `stand/arcs/IP20prom/IP20.c` and `stand/arcs/ide/IP20/pon/pon_more.c`, flag 0):
+
+- Tune 0 plays in the PROM's `main`, after the environment is initialised and before the remaining power-on diagnostics run (`IP20.c`, line 68 of the 6.5.7 file); it is the one the `volume` variable
+  controls.
+- Tune 1 plays in the PROM's `halt`, `powerdown` and `restart` routines, before the "Okay to power off" dialogue (three call sites; the binary has three, listed above).
+- Tune 2 plays when the power-on graphics diagnostic reports a bad graphics board, immediately and before the power-on message is printed (`pon_more.c`; one call site in the binary at `0xbfc0306c`).
+- The audio probe in the PROM's inventory code calls it with flag 1 (volume forced to zero, so no tune), which is the call that decides whether the audio node exists.
+
+The default `volume` is read from the environment variable of that name; 0 means no tune and the probe's run reads the revision only. The default is 128 in 4.0.5D and 80 in 4.0.5G
+([prom-software](prom-software.md)), so the chime plays on a default boot. Which callers are reached on a given boot is the PROM's control flow, not the audio block's.
 
 ## The DSP software IRIX loads
 
@@ -256,6 +289,13 @@ A qtest can discriminate: (1) after a store of 9 then 8 to `+0x1b0`, `+0x198` re
 
 **No, established [5.3 hdsp.o, 5.3 dsploader, 5.3 kernel.o]** for 5.3. If the PROM presents no audio node, `dsp_rev_level` is -1, `hdspopen` fails with `ENODEV`, `dsploader` prints its "Can't open /dev/hdsp/hdsp0control" line on the console and exits 2, `rc2` continues, and `hinv` lists no audio. The same absence makes IRIX report a VME adapter
 ([vme](vme.md): `mlreset` sets a flag at `kernel.o` `+0x51ec` when `dsp_rev_level` is -1). With the node present the boot **hangs at `S83audio`** unless the DSP answers as above. So two consistent models exist: no node (boots, no audio, VME adapter shown) or node plus the synthetic "alive" answer (boots, audio shown, silent).
+
+### Does every IP20 board carry the DSP?
+
+**No, per the public source, but the source's only test is the PROM's own audio probe.** The IRIX kernel board file (`irix/kern/ml/IP20.c`) calls the VME-based variant of the board the "V50" and notes that it has no audio; it
+decides it with a single rule: `has_vmax` is set when `dsp_rev_level` is -1, that is, when the PROM presented no audio node (`is_v50()`, same file). The standalone diagnostics skip every DSP test when that
+function returns 1 (`audiosa.c`, `dsp_diag.c`, `dsp_sram.c`). A V50 board therefore has either no DSP block or one whose revision byte fails the PROM's check; the source does not say which. An Indigo with the audio block
+fitted always has the node (the probe above is the whole test). **Established [source]** for the rule, **unknown** for the hardware difference.
 
 ### IRIX 6.5
 
