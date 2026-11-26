@@ -12,8 +12,8 @@ the call that loads it in [boot-sequence.md](boot-sequence.md#hand-off-to-efi).
 reading from names, call shape or a sibling, with the reasoning. *unknown*: not settled, with the route that would settle it.
 Decompiler output was used for navigation and every constant quoted here was re-read from the image bytes or the
 disassembly. Function addresses other than `MainEntry` (`0x5000`) are Ghidra-export addresses, the ELF address plus `0x100000`; section bounds, symbol values and data addresses are ELF addresses. The EFI component is a little-endian IA-64 ELF; the retools Ghidra export reads it directly (`re-run
---ghidra-export`, IA-64 ELF support). It refuses non-ELF input, so the three PE32+ drivers in the type 0x22 archive were
-checked with a header parser only; **gap:** the export has no PE32+ import, and those drivers are not read beyond their headers.
+--ghidra-export`, IA-64 ELF support). It also reads an IA-64 PE32+ image, which the three drivers in the type 0x22 archive are; of those only
+`drv_lsisas.efi` is read, in [efi-lsisas.md](efi-lsisas.md), and the other two are checked with a header parser only.
 
 Sources besides the image: the SAL specification rev 3.4 (Intel 245359-009) section 3.2.3 step 18 and section 3.2.6 with
 Tables 3-3 to 3-5; the UEFI PI specification 1.8 volume III section 2 (firmware volume format) and volume I section 16 (Itanium
@@ -286,7 +286,7 @@ PROM is bypassed or already ran to `0xffaf8c50`; a synthetic SAL_B must supply w
 11. PAL: EFI calls PAL for cache flushing (`RtPlCacheFlush`) and cache preload ("cache preloading PAL call failed" is a message, not a stop);
     exact calls and their tolerance were not read (**unknown**).
 
-The boot options, the variable-store access path, the device paths the disk drivers build and what the shell needs to run a loader from a CD or disk are in [efi-boot.md](efi-boot.md); the runtime services Linux calls are tabulated in [the runtime-services page](../../sal/runtime-services.md). The QLogic ISP12160 driver's initialisation sequence and its `ql2.c` assert are in [efi-qlogic.md](efi-qlogic.md).
+The boot options, the variable-store access path, the device paths the disk drivers build and what the shell needs to run a loader from a CD or disk are in [efi-boot.md](efi-boot.md); the runtime services Linux calls are tabulated in [the runtime-services page](../../sal/runtime-services.md). The QLogic ISP12160 driver's initialisation sequence and its `ql2.c` assert are in [efi-qlogic.md](efi-qlogic.md). The LSI Fusion MPT SAS driver's PCI configuration test and what makes it publish a disk are in [efi-lsisas.md](efi-lsisas.md).
 
 ## Unknowns and routes
 
