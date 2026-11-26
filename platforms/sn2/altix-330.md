@@ -64,8 +64,8 @@ list post quoting the kernel log. The device IDs are inferred from Linux's PCI a
 |---|---|---|---|---|
 | LSI SAS/SATA Controller | bus B0, 133 MHz PCI-X; the SAS/SATA II port and the internal disks | LSISAS1064 (`scsi0 : ioc0: LSISAS1064, FwRev=00040200h, Ports=1, MaxQ=203, IRQ=62`); at 0000:01:01.0 (mptbase, IRQ 62) | 1000:0050 (vendor `PCI_VENDOR_ID_LSI_LOGIC`, device `MPI_MANUFACTPAGE_DEVID_SAS1064`) | part observed at 0000:01:01.0; IDs inferred |
 | Silicon Image PCI to IDE | 33 MHz PCI behind the other bridge; feeds the DVD-ROM drive | SiI680 (`SiI680: IDE controller at PCI slot 0000:d1:04.0`, chipset revision 2, base clock 133, native mode, driving the DVD-ROM on hda); at 0000:d1:04.0 | 1095:0680 (vendor `PCI_VENDOR_ID_CMD`, device `PCI_DEVICE_ID_SII_680`) | part and location observed at 0000:d1:04.0; IDs inferred |
-| Broadcom Dual GigE | bus B1, 66 MHz PCI; the two GigE ports | unknown | vendor 14e4 (Broadcom, inferred from the name); device unknown | unknown. Circumstantial only: a dual-function device at 0000:02:01.0 and .1, no driver line |
-| NEC USB Host Controller | 33 MHz PCI behind a bridge on B1; the two USB 2.0 ports | unknown | vendor 1033 (NEC, inferred from the name); device unknown | unknown. Circumstantial only: a three-function device at 0000:d0:02.0, .1 and .2, no driver line |
+| Broadcom Dual GigE | bus B1, 66 MHz PCI; the two GigE ports | unknown | vendor 14e4 (Broadcom, inferred from the name); device unknown | part unknown. Location observed in the 330 console log (a dual-function device at 0000:02:01.0 and .1, no driver line); matching it to this label is inferred from the bus layout |
+| NEC USB Host Controller | 33 MHz PCI behind a bridge on B1; the two USB 2.0 ports | unknown | vendor 1033 (NEC, inferred from the name); device unknown | part unknown. Location observed in the 330 console log (a three-function device at 0000:d0:02.0, .1 and .2, no driver line); matching it to this label is inferred from the bridge layout |
 
 The kernel log names no driver for the Broadcom or NEC functions (the module list was cut short), so their
 locations do not identify the chips.
