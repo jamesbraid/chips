@@ -1,0 +1,5045 @@
+{
+ "generator": "defs-gen 4",
+ "input_sha256": "ca781af7a8ac02cedb7f2e8f2a342ed62188990308e102457bac92d9124ff26c",
+ "schema": "defs-flat/1",
+ "source": "devices/tpu/registers.toml",
+ "profile": "public",
+ "rows": [
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "id",
+   "offset": 4,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "id.rev",
+   "hi": 31,
+   "lo": 28,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "id.part",
+   "hi": 27,
+   "lo": 12,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "id.mfg",
+   "hi": 11,
+   "lo": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "id.one",
+   "hi": 0,
+   "lo": 0,
+   "grade": "inferred",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "status",
+   "offset": 12,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "status.llp_rec_cnt",
+   "hi": 31,
+   "lo": 24,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "status.llp_tx_cnt",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "status.tx_credit_cnt",
+   "hi": 15,
+   "lo": 12,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "status.rx_credit_cnt",
+   "hi": 11,
+   "lo": 10,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "status.llp_bitmode_8",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "status.ldi_enable",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "status.pending",
+   "hi": 4,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "err_upper_addr",
+   "offset": 20,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "err_upper_addr.addr",
+   "hi": 15,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "err_lower_addr",
+   "offset": 28,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "control",
+   "offset": 36,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "control.llp_xbar_credit",
+   "hi": 31,
+   "lo": 24,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "control.soft_reset",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "control.tag_mode",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "control.gbr_mode",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "control.wr_resp_mode",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "control.force_bad_pkt",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "control.clr_rllp_cnt",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "control.clr_tllp_cnt",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "control.sys_end",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "control.max_trans",
+   "hi": 8,
+   "lo": 4,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "control.widget_id",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "req_timeout",
+   "offset": 44,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "req_timeout.value",
+   "hi": 19,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "intdest_upper_addr",
+   "offset": 52,
+   "access": "w",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "intdest_upper_addr.vector",
+   "hi": 31,
+   "lo": 24,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "intdest_upper_addr.target_id",
+   "hi": 19,
+   "lo": 16,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "intdest_upper_addr.addr_upper",
+   "hi": 15,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "intdest_lower_addr",
+   "offset": 60,
+   "access": "w",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "err_cmd_word",
+   "offset": 68,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "err_cmd_word.didn",
+   "hi": 31,
+   "lo": 28,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "err_cmd_word.sidn",
+   "hi": 27,
+   "lo": 24,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "err_cmd_word.pactyp",
+   "hi": 23,
+   "lo": 20,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "err_cmd_word.tnum",
+   "hi": 19,
+   "lo": 15,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "err_cmd_word.coherent",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "err_cmd_word.ds",
+   "hi": 13,
+   "lo": 12,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "err_cmd_word.gbr",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "err_cmd_word.vbpm",
+   "hi": 10,
+   "lo": 10,
+   "grade": "inferred",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "err_cmd_word.error",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "err_cmd_word.barrier",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "llp_cfg",
+   "offset": 76,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "llp_cfg.max_retry",
+   "hi": 25,
+   "lo": 16,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "llp_cfg.null_to",
+   "hi": 15,
+   "lo": 10,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "llp_cfg.max_burst",
+   "hi": 9,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "tflush",
+   "offset": 84,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "nic",
+   "offset": 92,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "nic.bmp",
+   "hi": 19,
+   "lo": 10,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "nic.offset",
+   "hi": 9,
+   "lo": 2,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "nic.data_valid",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "nic.data",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ede",
+   "offset": 100,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ede.value",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "int_status",
+   "offset": 260,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status.link_reset",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status.unexp_resp",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status.bad_xrsp_pkt",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status.bad_xreq_pkt",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status.resp_err",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status.req_err",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status.bad_addr",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status.uns_xop",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status.xreq_oflow",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status.llp_rec_sn_err",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status.llp_rec_cb_err",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status.llp_rr_cnt_int",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status.llp_tx_retry",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status.llp_tr_cnt_int",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status.xlate_err",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status.dma1_err",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status.dma0_err",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status.xrd_req_to",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status.xwr_req_to",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status.aux_int_6",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status.aux_int_5",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status.aux_int_4",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status.aux_int_3",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status.aux_int_2",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status.aux_int_1",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status.aux_int_0",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "int_enable",
+   "offset": 268,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_enable.link_reset",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_enable.unexp_resp",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_enable.bad_xrsp_pkt",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_enable.bad_xreq_pkt",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_enable.resp_err",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_enable.req_err",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_enable.bad_addr",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_enable.uns_xop",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_enable.xreq_oflow",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_enable.llp_rec_sn_err",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_enable.llp_rec_cb_err",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_enable.llp_rr_cnt_int",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_enable.llp_tx_retry",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_enable.llp_tr_cnt_int",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_enable.xlate_err",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_enable.dma1_err",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_enable.dma0_err",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_enable.xrd_req_to",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_enable.xwr_req_to",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_enable.aux_int_6",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_enable.aux_int_5",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_enable.aux_int_4",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_enable.aux_int_3",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_enable.aux_int_2",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_enable.aux_int_1",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_enable.aux_int_0",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "int_status_reset",
+   "offset": 276,
+   "access": "w",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status_reset.link_reset",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status_reset.unexp_resp",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status_reset.bad_xrsp_pkt",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status_reset.bad_xreq_pkt",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status_reset.resp_err",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status_reset.req_err",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status_reset.bad_addr",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status_reset.uns_xop",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status_reset.xreq_oflow",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status_reset.llp_rec_sn_err",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status_reset.llp_rec_cb_err",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status_reset.llp_rr_cnt_int",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status_reset.llp_tx_retry",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status_reset.llp_tr_cnt_int",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status_reset.xlate_err",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status_reset.dma1_err",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status_reset.dma0_err",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status_reset.xrd_req_to",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status_reset.xwr_req_to",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status_reset.aux_int_6",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status_reset.aux_int_5",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status_reset.aux_int_4",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status_reset.aux_int_3",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status_reset.aux_int_2",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status_reset.aux_int_1",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_status_reset.aux_int_0",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "int_addr",
+   "offset": 308,
+   "access": "w",
+   "width": 32,
+   "count": 7,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_addr.addr",
+   "hi": 23,
+   "lo": 8,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "int_addr.vector",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "sense",
+   "offset": 388,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "sense.pin",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "leds",
+   "offset": 396,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "leds.select",
+   "hi": 31,
+   "lo": 8,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "leds.pin_enable",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "att_config",
+   "offset": 524292,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "att_config.enable_1",
+   "hi": 5,
+   "lo": 5,
+   "grade": "inferred",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "att_config.enable_0",
+   "hi": 4,
+   "lo": 4,
+   "grade": "inferred",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "att_config.page_size",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "att_diag",
+   "offset": 524300,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "att_diag.parity_force",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "att_entry",
+   "offset": 525312,
+   "access": "rw",
+   "width": 64,
+   "count": 128,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "att_entry.pe",
+   "hi": 53,
+   "lo": 50,
+   "grade": "inferred",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "att_entry.valid",
+   "hi": 49,
+   "lo": 49,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "att_entry.ro",
+   "hi": 48,
+   "lo": 48,
+   "grade": "inferred",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "att_entry.page_addr",
+   "hi": 47,
+   "lo": 14,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "dma_config0",
+   "offset": 1048576,
+   "access": "rw",
+   "width": 64,
+   "count": 2,
+   "stride": 1048576,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "dma_config0.coherent",
+   "hi": 20,
+   "lo": 20,
+   "grade": "inferred",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "dma_config0.target_id",
+   "hi": 19,
+   "lo": 16,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "dma_config1",
+   "offset": 1048584,
+   "access": "rw",
+   "width": 64,
+   "count": 2,
+   "stride": 1048576,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "dma_config1.coherent",
+   "hi": 20,
+   "lo": 20,
+   "grade": "inferred",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "dma_config1.target_id",
+   "hi": 19,
+   "lo": 16,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "dma_status",
+   "offset": 1048592,
+   "access": "r",
+   "width": 64,
+   "count": 2,
+   "stride": 1048576,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "dma_status.xlate_oob",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "dma_status.xlate_inv",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "dma_status.xlate_pe",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "dma_status.prot_err",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "dma_status.wr_req_to",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "dma_status.rd_req_to",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "dma_status.pbuf_uflow",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "dma_status.xpkt_err",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "dma_status.pbuf_oflow",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "dma_status.resp_err",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "dma_status.stale_pkt",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "dma_status.ppg_pe",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "dma_status.pbuf_pe",
+   "hi": 11,
+   "lo": 8,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "dma_status.credit_cnt",
+   "hi": 7,
+   "lo": 4,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "dma_status.req_out",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "dma_diag_mode",
+   "offset": 1048600,
+   "access": "rw",
+   "width": 64,
+   "count": 2,
+   "stride": 1048576,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "dma_perf_timer",
+   "offset": 1048608,
+   "access": "rw",
+   "width": 64,
+   "count": 2,
+   "stride": 1048576,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "dma_perf_count",
+   "offset": 1048616,
+   "access": "rw",
+   "width": 64,
+   "count": 2,
+   "stride": 1048576,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "dma_perf_config",
+   "offset": 1048624,
+   "access": "rw",
+   "width": 64,
+   "count": 2,
+   "stride": 1048576,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_risc_i_opcode",
+   "offset": 3146464,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_risc_i_opcode.msw",
+   "hi": 63,
+   "lo": 32,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_risc_i_opcode.lsw",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_risc_mode",
+   "offset": 3146472,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_risc_mode.s_risc_mode",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_risc_mode.x_risc_opcode",
+   "hi": 62,
+   "lo": 59,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_risc_mode.x_risc_i_code",
+   "hi": 58,
+   "lo": 55,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_risc_mode.x_port_bit",
+   "hi": 54,
+   "lo": 54,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_risc_mode.r_port_bit",
+   "hi": 53,
+   "lo": 53,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_risc_mode.s_reset_msk",
+   "hi": 52,
+   "lo": 52,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_risc_mode.s_sel_tp",
+   "hi": 51,
+   "lo": 50,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_risc_mode.barrier_r_done",
+   "hi": 48,
+   "lo": 48,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_risc_mode.barrier_x_done",
+   "hi": 47,
+   "lo": 47,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_risc_mode.barrier_single_cycle",
+   "hi": 46,
+   "lo": 46,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_risc_mode.barrier_risc",
+   "hi": 45,
+   "lo": 45,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_risc_mode.barrier_interrupt",
+   "hi": 44,
+   "lo": 44,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_risc_mode.barrier_clear_select",
+   "hi": 43,
+   "lo": 43,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_risc_mode.barrier_cnd_select",
+   "hi": 42,
+   "lo": 42,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_risc_mode.barrier_lsp_pend",
+   "hi": 41,
+   "lo": 41,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_risc_mode.barrier_lsp",
+   "hi": 40,
+   "lo": 40,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_risc_mode.barrier_status_code",
+   "hi": 39,
+   "lo": 32,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_risc_mode.s_c_done_code",
+   "hi": 31,
+   "lo": 24,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_risc_mode.x_risc_blk_size",
+   "hi": 21,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_x_risc_sadr",
+   "offset": 3146480,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_x_risc_sadr.x_risc_s_adr",
+   "hi": 60,
+   "lo": 32,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_x_risc_sadr.s_par_force_lsp",
+   "hi": 31,
+   "lo": 31,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_x_risc_sadr.s_par_force_i",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_x_risc_sadr.s_read_back",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_x_risc_sadr.s_loop_back",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_x_risc_sadr.s_iee",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_x_risc_sadr.s_par_force_x",
+   "hi": 19,
+   "lo": 16,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_x_risc_sadr.s_x_port_off",
+   "hi": 15,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_coef_bs",
+   "offset": 3146488,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_coef_bs.s_bk_dmp_code",
+   "hi": 63,
+   "lo": 56,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_coef_bs.s_coef_bs_2",
+   "hi": 53,
+   "lo": 32,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_coef_bs.s_jump_code_7",
+   "hi": 29,
+   "lo": 22,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_coef_bs.s_coef_bs_1",
+   "hi": 21,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_coef_inc",
+   "offset": 3146496,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_coef_inc.s_coef_inc_2",
+   "hi": 60,
+   "lo": 32,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_coef_inc.s_coef_inc_1",
+   "hi": 28,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_coef_init",
+   "offset": 3146504,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_coef_init.s_coef_init_2",
+   "hi": 60,
+   "lo": 32,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_coef_init.s_coef_init_1",
+   "hi": 28,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_data_bs",
+   "offset": 3146512,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_data_bs.s_x_pen_code",
+   "hi": 63,
+   "lo": 56,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_data_bs.s_data_bs_2",
+   "hi": 53,
+   "lo": 32,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_data_bs.s_data_bs_1",
+   "hi": 21,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_sa_blk_inc",
+   "offset": 3146520,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_sa_blk_inc.s_sa_blk_inc_2",
+   "hi": 60,
+   "lo": 32,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_sa_blk_inc.s_sa_blk_inc_1",
+   "hi": 28,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_sa_blk_size",
+   "offset": 3146528,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_sa_blk_size.s_sa_blk_size_2",
+   "hi": 60,
+   "lo": 32,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_sa_blk_size.s_sa_blk_size_1",
+   "hi": 28,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_sa_blk_init",
+   "offset": 3146536,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_sa_blk_init.s_sa_blk_init_2",
+   "hi": 60,
+   "lo": 32,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_sa_blk_init.s_sa_blk_init_1",
+   "hi": 28,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_status",
+   "offset": 3146544,
+   "access": "r",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.diag_set",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.wrt_err_inst",
+   "hi": 60,
+   "lo": 60,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.r_warning",
+   "hi": 59,
+   "lo": 59,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.x_warning",
+   "hi": 58,
+   "lo": 58,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.x_fifo_overflow",
+   "hi": 57,
+   "lo": 57,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.x_fifo_underflow",
+   "hi": 56,
+   "lo": 56,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.r_fifo_overflow",
+   "hi": 55,
+   "lo": 55,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.r_fifo_underflow",
+   "hi": 54,
+   "lo": 54,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.pc_overflow",
+   "hi": 53,
+   "lo": 53,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.xmit_pe",
+   "hi": 52,
+   "lo": 49,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.lsp_in_pe",
+   "hi": 48,
+   "lo": 48,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.rd_err_inst",
+   "hi": 47,
+   "lo": 47,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.inst_pe",
+   "hi": 46,
+   "lo": 46,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.r_err",
+   "hi": 45,
+   "lo": 45,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.x_err",
+   "hi": 44,
+   "lo": 44,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.force_pe",
+   "hi": 43,
+   "lo": 43,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.disable_parity",
+   "hi": 42,
+   "lo": 42,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.cpf_done",
+   "hi": 41,
+   "lo": 41,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.bulk_mem_dump_ready",
+   "hi": 40,
+   "lo": 40,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.input_opcode_err",
+   "hi": 39,
+   "lo": 39,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.input_ieee_err",
+   "hi": 38,
+   "lo": 38,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.input_pe",
+   "hi": 37,
+   "lo": 37,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.u_mem_odd_pe",
+   "hi": 36,
+   "lo": 36,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.mem_a_upper_pe",
+   "hi": 35,
+   "lo": 35,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.mem_a_lower_pe",
+   "hi": 34,
+   "lo": 34,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.mem_b_upper_pe",
+   "hi": 33,
+   "lo": 33,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.mem_b_lower_pe",
+   "hi": 32,
+   "lo": 32,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.mem_c_upper_pe",
+   "hi": 31,
+   "lo": 31,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.mem_c_lower_pe",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.mem_d_upper_pe",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.mem_d_lower_pe",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.mem_e_upper_pe",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.mem_e_lower_pe",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.mem_f_upper_pe",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.mem_f_lower_pe",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.mem_g_upper_pe",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.mem_g_lower_pe",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.mem_h_upper_pe",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.mem_h_lower_pe",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.fp_a_overflow_err",
+   "hi": 19,
+   "lo": 17,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.fp_b_overflow_err",
+   "hi": 16,
+   "lo": 14,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.fx_add_overflow_err",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.port_1_overflow_err",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.port_2_overflow_err",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_status.sm_status",
+   "hi": 10,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_samp_init",
+   "offset": 3146552,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_samp_init.r_samp_init_2",
+   "hi": 60,
+   "lo": 32,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_samp_init.r_samp_init_1",
+   "hi": 28,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_vect_init_inc",
+   "offset": 3146560,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_vect_init_inc.r_vect_init_inc_2",
+   "hi": 60,
+   "lo": 32,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_vect_init_inc.r_vect_init_inc_1",
+   "hi": 28,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_vect_init",
+   "offset": 3146568,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_vect_init.r_vect_init_2",
+   "hi": 60,
+   "lo": 32,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_vect_init.r_vect_init_1",
+   "hi": 28,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_vect_inc",
+   "offset": 3146576,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_vect_inc.r_vect_inc_2",
+   "hi": 60,
+   "lo": 32,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_vect_inc.r_vect_inc_1",
+   "hi": 28,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_error_mask",
+   "offset": 3146584,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.diag_set",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.wrt_err_inst",
+   "hi": 60,
+   "lo": 60,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.r_warning",
+   "hi": 59,
+   "lo": 59,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.x_warning",
+   "hi": 58,
+   "lo": 58,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.x_fifo_overflow",
+   "hi": 57,
+   "lo": 57,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.x_fifo_underflow",
+   "hi": 56,
+   "lo": 56,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.r_fifo_overflow",
+   "hi": 55,
+   "lo": 55,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.r_fifo_underflow",
+   "hi": 54,
+   "lo": 54,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.pc_overflow",
+   "hi": 53,
+   "lo": 53,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.xmit_pe",
+   "hi": 52,
+   "lo": 49,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.lsp_in_pe",
+   "hi": 48,
+   "lo": 48,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.rd_err_inst",
+   "hi": 47,
+   "lo": 47,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.inst_pe",
+   "hi": 46,
+   "lo": 46,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.r_err",
+   "hi": 45,
+   "lo": 45,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.x_err",
+   "hi": 44,
+   "lo": 44,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.force_pe",
+   "hi": 43,
+   "lo": 43,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.disable_parity",
+   "hi": 42,
+   "lo": 42,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.cpf_done",
+   "hi": 41,
+   "lo": 41,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.bulk_mem_dump_ready",
+   "hi": 40,
+   "lo": 40,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.input_opcode_err",
+   "hi": 39,
+   "lo": 39,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.input_ieee_err",
+   "hi": 38,
+   "lo": 38,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.input_pe",
+   "hi": 37,
+   "lo": 37,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.u_mem_odd_pe",
+   "hi": 36,
+   "lo": 36,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.mem_a_upper_pe",
+   "hi": 35,
+   "lo": 35,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.mem_a_lower_pe",
+   "hi": 34,
+   "lo": 34,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.mem_b_upper_pe",
+   "hi": 33,
+   "lo": 33,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.mem_b_lower_pe",
+   "hi": 32,
+   "lo": 32,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.mem_c_upper_pe",
+   "hi": 31,
+   "lo": 31,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.mem_c_lower_pe",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.mem_d_upper_pe",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.mem_d_lower_pe",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.mem_e_upper_pe",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.mem_e_lower_pe",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.mem_f_upper_pe",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.mem_f_lower_pe",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.mem_g_upper_pe",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.mem_g_lower_pe",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.mem_h_upper_pe",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.mem_h_lower_pe",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.fp_a_overflow_err",
+   "hi": 19,
+   "lo": 17,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.fp_b_overflow_err",
+   "hi": 16,
+   "lo": 14,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.fx_add_overflow_err",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.port_1_overflow_err",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.port_2_overflow_err",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_error_mask.sm_status",
+   "hi": 10,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_lba_blk_size",
+   "offset": 3146592,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_lba_blk_size.s_lba_blk_size",
+   "hi": 63,
+   "lo": 48,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_lba_blk_size.s_j_3",
+   "hi": 47,
+   "lo": 40,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_lba_blk_size.s_j_2",
+   "hi": 39,
+   "lo": 32,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_lba_blk_size.s_j_1",
+   "hi": 31,
+   "lo": 24,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_lba_blk_size.s_j_0",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_lba_blk_size.s_jump_code_3",
+   "hi": 15,
+   "lo": 8,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_lba_blk_size.s_jump_code_2",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_loop_cnt",
+   "offset": 3146600,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_loop_cnt.s_loop_cnt",
+   "hi": 63,
+   "lo": 32,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_loop_cnt.s_loop_sel_1",
+   "hi": 31,
+   "lo": 31,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_loop_cnt.s_loop_sel_2",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_loop_cnt.s_manual",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_loop_cnt.s_jump_code_1",
+   "hi": 27,
+   "lo": 20,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_loop_cnt.s_jump_code_0",
+   "hi": 19,
+   "lo": 12,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_loop_cnt.s_b_branch_addr_0",
+   "hi": 11,
+   "lo": 6,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_loop_cnt.s_a_branch_addr_0",
+   "hi": 5,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_diag_reg",
+   "offset": 3146608,
+   "access": "r",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_diag_reg.value",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_source",
+   "offset": 3146616,
+   "access": "r",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_source.timer",
+   "hi": 63,
+   "lo": 32,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_source.ibar_stat",
+   "hi": 30,
+   "lo": 25,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_source.pend_hold_src",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_source.ibar_wait_src",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_source.lsp_barrier_src",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_source.pend_src",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_source.risc_src",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_source.single_cycle_src",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_source.x_done_src",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_source.r_done_src",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_source.barrier_r_done",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_source.barrier_x_done",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_source.barrier_single_cycle",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_source.barrier_risc",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_source.barrier_interrupt",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_source.barrier_clear_select",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_source.barrier_cnd_select",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_source.barrier_lsp",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_source.barrier_status_code",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_pipe_in_bus",
+   "offset": 3146624,
+   "access": "rw",
+   "width": 64,
+   "count": 8,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_pipe_in_bus.start_addr",
+   "hi": 60,
+   "lo": 32,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_pipe_in_bus.blk_size",
+   "hi": 21,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_r_risc_sadr",
+   "offset": 3146688,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_r_risc_sadr.s_c_done",
+   "hi": 63,
+   "lo": 56,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_r_risc_sadr.s_bk_dmp",
+   "hi": 55,
+   "lo": 48,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_r_risc_sadr.s_rcv_blk_size",
+   "hi": 47,
+   "lo": 32,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_r_risc_sadr.r_risc_s_adr",
+   "hi": 28,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_samp_inc",
+   "offset": 3146696,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_samp_inc.r_samp_inc_2",
+   "hi": 60,
+   "lo": 32,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_samp_inc.r_samp_inc_1",
+   "hi": 28,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_o_line_size",
+   "offset": 3146704,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_o_line_size.r_o_line_size_2",
+   "hi": 60,
+   "lo": 32,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_o_line_size.r_o_line_size_1",
+   "hi": 28,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_i_mask",
+   "offset": 3146712,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_i_mask.s_r_port_off",
+   "hi": 63,
+   "lo": 48,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_i_mask.s_angle_mem",
+   "hi": 47,
+   "lo": 47,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_i_mask.s_par_force_r",
+   "hi": 46,
+   "lo": 43,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_i_mask.s_r_wrn_msk",
+   "hi": 42,
+   "lo": 42,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_i_mask.s_x_wrn_msk",
+   "hi": 41,
+   "lo": 41,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_i_mask.s_host_barrier_pend",
+   "hi": 39,
+   "lo": 39,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_i_mask.s_host_barrier_disable",
+   "hi": 38,
+   "lo": 38,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_i_mask.s_host_barrier_logic_cnd",
+   "hi": 37,
+   "lo": 37,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_i_mask.s_host_barrier_ibar_wait",
+   "hi": 36,
+   "lo": 36,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_i_mask.s_host_barrier_lsp_barrier",
+   "hi": 35,
+   "lo": 35,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_i_mask.s_host_barrier_single_cycle",
+   "hi": 34,
+   "lo": 34,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_i_mask.s_host_barrier_x_done",
+   "hi": 33,
+   "lo": 33,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_i_mask.s_host_barrier_r_done",
+   "hi": 32,
+   "lo": 32,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_i_mask.s_add_line_count",
+   "hi": 28,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_t_flag",
+   "offset": 3146720,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_t_flag.lsp_bp_rst",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_t_flag.jmp_rst",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_t_flag.c_err_stat_clear",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_t_flag.r_sys_go",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_t_flag.risc_barrier_set",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_t_flag.chain_go",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_t_flag.boot",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_t_flag.p_override",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_t_flag.diag_stat_clear",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_t_flag.err_stat_clear",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_t_flag.sys_go",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_t_flag.advance_adr",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_t_flag.b_interrupt_clear",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_t_flag.p_reset",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_t_flag.timer_stat_clear",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_t_flag.timer_start",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_b_flag",
+   "offset": 3146728,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_b_flag.lsp_bp_rst",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_b_flag.jmp_rst",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_b_flag.c_err_stat_clear",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_b_flag.r_sys_go",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_b_flag.risc_barrier_set",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_b_flag.chain_go",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_b_flag.boot",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_b_flag.p_override",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_b_flag.diag_stat_clear",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_b_flag.err_stat_clear",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_b_flag.sys_go",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_b_flag.advance_adr",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_b_flag.b_interrupt_clear",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_b_flag.p_reset",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_b_flag.timer_stat_clear",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_b_flag.timer_start",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_diag_part",
+   "offset": 3146736,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_diag_part.value",
+   "hi": 63,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_jmp_cnd",
+   "offset": 3146744,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_jmp_cnd.s_j_7",
+   "hi": 63,
+   "lo": 56,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_jmp_cnd.s_j_6",
+   "hi": 55,
+   "lo": 48,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_jmp_cnd.s_j_5",
+   "hi": 47,
+   "lo": 40,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_jmp_cnd.s_j_4",
+   "hi": 39,
+   "lo": 32,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_jmp_cnd.s_jump_code_6",
+   "hi": 31,
+   "lo": 24,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_jmp_cnd.s_jump_code_5",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_jmp_cnd.s_jump_code_4",
+   "hi": 15,
+   "lo": 8,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "ldi_jmp_cnd.s_timer_code",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "register",
+   "name": "ldi_inst",
+   "offset": 3146752,
+   "access": "rw",
+   "width": 64,
+   "count": 128,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "word",
+   "name": "LDI_INST_LOWER",
+   "width": 64,
+   "grade": "established",
+   "from": "shipped register header (instruction word macros)"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "LDI_INST_LOWER.host_addr",
+   "hi": 63,
+   "lo": 32,
+   "grade": "established",
+   "from": "shipped register header (instruction word macros)"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "LDI_INST_LOWER.block",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header (instruction word macros)"
+  },
+  {
+   "unit": "tpu",
+   "kind": "word",
+   "name": "LDI_INST_UPPER",
+   "width": 64,
+   "grade": "established",
+   "from": "shipped register header (instruction word macros); driver objects build exactly two instructions"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "LDI_INST_UPPER.icode",
+   "hi": 30,
+   "lo": 27,
+   "grade": "established",
+   "from": "shipped register header (instruction word macros); driver objects build exactly two instructions"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "LDI_INST_UPPER.xsel",
+   "hi": 26,
+   "lo": 25,
+   "grade": "established",
+   "from": "shipped register header (instruction word macros); driver objects build exactly two instructions"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "LDI_INST_UPPER.mask",
+   "hi": 24,
+   "lo": 8,
+   "grade": "established",
+   "from": "shipped register header (instruction word macros); driver objects build exactly two instructions"
+  },
+  {
+   "unit": "tpu",
+   "kind": "field",
+   "name": "LDI_INST_UPPER.reg_addr",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped register header (instruction word macros); driver objects build exactly two instructions"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "ATT_PAGE_16K",
+   "value": 0,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "ATT_PAGE_16M",
+   "value": 5,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "ATT_PAGE_1M",
+   "value": 3,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "ATT_PAGE_256K",
+   "value": 2,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "ATT_PAGE_256M",
+   "value": 7,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "ATT_PAGE_4M",
+   "value": 4,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "ATT_PAGE_64K",
+   "value": 1,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "ATT_PAGE_64M",
+   "value": 6,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "ATT_REGS_OFFSET",
+   "value": 524288,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "ATT_SIZE",
+   "value": 128,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "DMA0_REGS_OFFSET",
+   "value": 1048576,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "DMA1_REGS_OFFSET",
+   "value": 2097152,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "ICODE_BARRIER_WAIT",
+   "value": 10,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "ICODE_BLOCK",
+   "value": 1,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "ICODE_CPF",
+   "value": 2,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "ICODE_C_WRITE",
+   "value": 11,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "ICODE_DMA",
+   "value": 6,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "ICODE_DMA_RESET",
+   "value": 8,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "ICODE_I_DMA_CTR",
+   "value": 12,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "ICODE_JUMP2",
+   "value": 3,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "ICODE_JUMP3",
+   "value": 4,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "ICODE_L_SREG",
+   "value": 5,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "ICODE_MIS_CLK",
+   "value": 7,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "ICODE_NOP",
+   "value": 9,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "ICODE_OPCODE",
+   "value": 0,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "ICODE_R_SEL",
+   "value": 14,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "ICODE_TST",
+   "value": 15,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "ICODE_X_SEL",
+   "value": 13,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "IM_BIT_B_INTERRUPT",
+   "value": 12,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "IM_BIT_CLEAR_SELECT",
+   "value": 11,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "IM_BIT_CND_SELECT",
+   "value": 10,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "IM_BIT_LSP_ENABLE",
+   "value": 8,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "IM_BIT_RISC",
+   "value": 13,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "IM_BIT_R_DONE",
+   "value": 16,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "IM_BIT_SINGLE_CYCLE",
+   "value": 14,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "IM_BIT_X_DONE",
+   "value": 15,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "INST_MEM_COUNT",
+   "value": 64,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "LDI_BOOT_BLOCK",
+   "value": 164,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "LDI_BOOT_REG_ADDR",
+   "value": 92,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "LDI_REGS_OFFSET",
+   "value": 3145728,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "LSP_IO_LBA",
+   "value": 3,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "LSP_IO_LCA",
+   "value": 1,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "LSP_IO_LMA",
+   "value": 7,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "LSP_IO_LRA",
+   "value": 5,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "LSP_IO_LSA",
+   "value": 2,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "LSP_IO_NOP",
+   "value": 0,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "LSP_IO_PAR",
+   "value": 4,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "LSP_IO_SBA",
+   "value": 9,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "LSP_IO_SCA",
+   "value": 8,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "LSP_IO_SMA",
+   "value": 10,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "LSP_IO_SRA",
+   "value": 11,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "LSP_IO_SST",
+   "value": 15,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "STATE_IDLE",
+   "value": 1,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "WIDGET_MFGR_NUM",
+   "value": 36,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "WIDGET_NIC",
+   "value": 92,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "WIDGET_PART_NUM",
+   "value": 49666,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "XSEL_COEF",
+   "value": 1,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "XSEL_DATA",
+   "value": 2,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "XSEL_INST",
+   "value": 3,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "XSEL_PIPE",
+   "value": 0,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  },
+  {
+   "unit": "tpu",
+   "kind": "constant",
+   "name": "XTK_REGS_OFFSET",
+   "value": 0,
+   "count": 1,
+   "grade": "established",
+   "from": "shipped register header and shipped driver objects, read in full"
+  }
+ ]
+}

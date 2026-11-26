@@ -1,6 +1,6 @@
 // @generated from devices/ and formats/ by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 4297ed6c8adc067c9d9ed24e5f8e47fe468c8804990e426f1b8b36ef8eeab30d
+// input sha256 29b0c18be1364c5e0f876e44abc5fea4fd8fc3f2ed482fcbc188100cec849f95
 #![no_std]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 pub mod aic7880;
@@ -90,6 +90,7 @@ pub mod tioce;
 pub mod tiocp;
 pub mod tiocp_extra;
 pub mod tl16pir552;
+pub mod tpu;
 pub mod tsb12lv22;
 pub mod uv1;
 pub mod uv2;
