@@ -162,6 +162,38 @@ repair direction, and no help for a byte-order change toward little-endian), and
 set at the start of every run (section 4). A little-endian rebuild must therefore set the bit itself; if the bit does follow the EEROM,
 setting it again is harmless. *Inferred*.
 
+## 6. The byte mapping when the CPU runs little-endian
+
+Added to answer how the MC, the HPC3 and the GIO64 bus map bytes for a little-endian R4x00, and what a wrong-view MC register access does.
+Grades as in section 5. Sources: MC specification 1.3, 5 (note under the register list), 5.14 and 5.15, the memory map text; GIO64
+specification 4.2.1; HPC3 specification pp. 3 and 5 ([HPC3 byte order](../../devices/hpc3/byte-order.md)); `irix/kern/sys/mc.h` and
+`hpc3.h`; the PROM's little-endian build paths (section 4). Nothing was run.
+
+| Path | Mapping for a little-endian CPU | Grade | QEMU rating |
+|---|---|---|---|
+| MC registers | Word accesses carry the same 32-bit value in either order, on the MC's low 32 SysAD lines. The register has two word addresses four apart, and the programmer uses the even one in little-endian mode and the odd one in big-endian (`0x...30` against `0x...34` for the EEROM). So **word-invariant in value, address exclusive-or 4**. Byte and halfword accesses to MC registers are not described. | established for words; unknown for narrower | *established*, *unknown* |
+| HPC3, devices behind it (SCSI, Ethernet, serial, RTC) and GIO slots | A processor access reaches the 32-bit GIO64 bus with its order in the endian bit of the byte-count cycle; the MC is the master for it (inferred). Word accesses are order-insensitive at one address, so **word-invariant at the same address**; byte and halfword accesses are order-sensitive, because the device register is bits 7:0 or 15:0 of its word (little-endian byte at the word address, big-endian byte at the word address plus 3). `hpc3.h` has one address map for both builds, where `mc.h` has two. | established (HPC3 spec p. 5, GIO64 spec 4.2.1); the master and the single map are inferred and a *software expectation* | *established*, *software expectation* |
+| Main memory, CPU access | Nothing in the MC or MUX descriptions swaps lanes for the CPU. The R4x00's lane rule then decides: a little-endian byte at address *A* sits on the lane a big-endian CPU calls address *A* exclusive-or 7, a halfword exclusive-or 6, a word exclusive-or 4, a doubleword unchanged. So memory is **doubleword-invariant, not address-invariant**: the same bits, relabelled. The MUX chip specification is not held. | inferred | *inferred* |
+| DMA masters | The hardware can follow either order. The GIO64 bus swaps nothing (4.2.1); each DMA channel and the descriptor fetch carry their own order bit, so a driver sets them to the CPU's order and the data matches what the CPU sees. The MC's CPUCTRL1 has fixed-order modes for old HPC1.5 and the expansion slots. | established | *established* |
+| Boot PROM fetches | Bits, not bytes: instruction words read the same in either order (HPC3 spec p. 26). | established | *established* |
+
+So the mapping is "the same bits on the same lines, with byte addresses relabelled" and not a swap in a chip: neither the MC nor the HPC3
+converts for the CPU. An emulator that models a little-endian CPU on this machine should therefore keep word-sized device and register
+values unchanged, apply the exclusive-or only to sub-word accesses, use the second address map for the MC, and set DMA order from the
+channel and descriptor bits. That is the *inferred* reading for memory and the *established* one for registers and DMA.
+
+**A wrong-view MC register access.** The MC sets bit 10 (`ADDR`) of `CPU_ERROR_STAT`, described as a "memory bus error" for an address that
+maps to no memory bank or "for an MC register read or write [that] was not correct for MC's endian mode", and records the address in
+`CPU_ERROR_ADDR` (MC specification 5.14 and 5.15). Established, *established*. The memory map text gives the response for an unmapped
+or reserved address: a bus-error response on a read and a bus-error interrupt on a write. That the wrong-view access gets the same
+response is **inferred** from sharing the `ADDR` bit, *inferred*. What data a faulting read returns, and whether the PROM's handler is
+armed at that point of the repair path, is **unknown**. So the access does not reach the EEROM register, and the stock repair cannot succeed through it (*inferred*). What
+happens instead is **unknown**: a bus-error exception taken by the PROM's handler, an ignored access that leaves the EEROM ready-wait
+(which has no timeout) spinning, or something else.
+
+**NT on the Indy or Indigo2.** No new evidence: the sources named in section 4 are all there is. The held PROM source builds little-endian
+and flips the MC's `LITTLE` bit, but no little-endian image, NT-era ARC extension or run log for IP22 or IP24 is held. **Unknown**.
+
 ## What remains unknown
 
 - Whether the shipped little-endian repair path works on the Indy and Indigo2 MC (the wrong-view EEROM access above). Settling it needs a run of the PROM on a machine whose EEROM was written little-endian: hardware, not assumed here.
@@ -169,6 +201,6 @@ setting it again is harmless. *Inferred*.
 - Whether any MC revision other than A and B (the Indy and Indigo2 parts are not named in the specification) resets differently.
 - Whether `WR_ST` re-reads the EEROM on the hardware: no held document says so in words (sections 3 and 5 give the reading, **inferred**), and no hardware run shows it.
 - Whether SGI ever produced a little-endian IP22 or IP24 PROM image. None is held.
-- The HPC3 and device side of a little-endian CPU (the PROM clears the descriptor-endian flag, the kernel sets it); not read beyond the two lines above.
+- Whether the MC or MUX chips swap lanes for DMA data under a little-endian CPU, and the reset values of the HPC3 endian bits: see [HPC3 byte order](../../devices/hpc3/byte-order.md) and section 6.
 
 Sibling pages for the other machines: [IP32 (O2)](../ip32/reset-byte-order.md), [IP30 (Octane)](../ip30/reset-byte-order.md).
