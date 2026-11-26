@@ -21,7 +21,7 @@ and no function descriptor in the image points at it (searched in `.text`, `.rda
 |---|---|---|
 | What does the PCI configuration test read? | Fixed offsets, not the capability list: the dword at `0x6c`, bit 17, must be 1 ("not configured at 133 MHz"). Offset `0x6c` is the status dword of a PCI-X capability at `0x68`; capability id `0x07` is never looked up. | software expectation (offsets); inferred (that the real part keeps PCI-X at `0x68`) |
 | Does the test stop anything? | No. It runs only from the driver's diagnostics entry, for the standard diagnostic, and its result is dropped, so the driver returns success whatever the test finds; the shell's `drvdiag` prints PASSED or FAILED from the returned status (shell code not traced). | software expectation |
-| What stops the child handle? | `0x405fa0`: a child is refused once the number of children already made reaches *NumberOfDevices*, a 16-bit field at offset `0x14` of the controller's BIOS Page 1. The PROM fills that page with a default that leaves the field 0, and reads the real page only if IOC Page 0 reports a non-zero *TotalNVStore*. | software expectation (the PROM's code); that a given model returns zero for both fields is an observation of the model; that setting them cures the symptom is **unknown** until run |
+| What stops the child handle? | `0x405fa0`: a child is refused once the count of children already published through the controller object reaches *NumberOfDevices*, a 16-bit field at offset `0x14` of the controller's BIOS Page 1. It is a total cap, not a minimum. The PROM fills that page with a default that leaves the field 0, and reads the real page only if IOC Page 0 reports a non-zero *TotalNVStore*. | software expectation (the PROM's code); that a given model returns zero for both fields is an observation of the model; that setting them cures the symptom is **unknown** until run |
 | Are the supported-device check, device class, VPD 0x83 or SAS Device page 0 bits involved? | No for class and VPD. The supported-device check passes for id `1000:0050`. DeviceInfo bit 7 only chooses whether VPD 0x83 is asked for. | software expectation |
 | What must it see after VPD 0x83? | The two limits above, an INQUIRY byte 0 of peripheral qualifier 0 and type other than `0x1f`, then up to three TEST UNIT READY (good, or no-media) and one READ CAPACITY(10) that transfers 8 bytes with a non-zero last block and block length. | software expectation |
 
@@ -77,11 +77,12 @@ code.
 | Bring-up finished: IOCFacts `MsgVersion` high byte 1, `ProductID & 0xf000 == 0x2000` and `ProductID & 0xf00` in `{0x100, 0x200, 0x400, 0x500, 0x700}`, `FWVersion` major at most 2; PortFacts `PortType == 0x30` and initiator protocol bit; `MaxBuses` non-zero (it divides by it) | `0x407740`, `0x405100`, `0x404ca0` | controller flag 0 set and the binding's skip-install and skip-enumerate flags set; nothing is installed or enumerated | software expectation |
 | BIOS Page 1 *IOCSettings* (offset 8) bit 4 (BIOS support) is set; the PROM's default `0x30` has it | `0x4049c0` with bit 2, called by `0x407740` after the page is read or defaulted | controller flag 1 set, so the next row enumerates nothing | software expectation |
 | Controller flags `& 3 == 0`; target count (`MaxDevices / MaxBuses`) non-zero | `0x405580` | nothing enumerated | software expectation |
-| Per target other than the initiator's own id (PortFacts `PortSCSIID`): SAS Device page 0 by bus and target (address form 1, bus and target id, `MPI_SAS_DEVICE_PGAD_FORM_BUS_TARGET_ID` in `lsi/mpi_cnfg.h`; `0x416120` bit 42) completes. `0x4047a0` first reads IOC Page 2 (a failure is tolerated) and, for a target that is a RAID volume, builds the page itself from RAID Volume page 1 instead | `0x4047a0`, `0x405580` | target skipped | software expectation |
+| Per target other than the initiator's own id (PortFacts `PortSCSIID`): `0x4047a0` reads IOC Page 2 (`0x416120` mask bit 37, type 1 number 2, `0x44` bytes) and walks its volume list: the count is the byte at offset 8 and the entries are 8 bytes each from offset 12, the first byte of an entry being compared with the target id. A failed IOC Page 2 read, a zero count or no match returns 0. On a match it reads the per-volume page (bit 54, type 8 number 1, `0x50` bytes, addressed by the volume id), fills the device record from it and returns 1; a failed volume read goes on to the next entry | `0x4047a0` | none: no volume means the next row | software expectation (what the code does); inferred (the page names, from the page types and sizes against Linux's `lsi/mpi_cnfg.h`) |
+| Only when `0x4047a0` returned 0: SAS Device page 0 by bus and target (address form 1, bus and target id, `MPI_SAS_DEVICE_PGAD_FORM_BUS_TARGET_ID` in `lsi/mpi_cnfg.h`; `0x416120` bit 42, `0x24` bytes) completes. A target that matched a volume skips this read | `0x405580` (call at `0x40564c`, the read at `0x40566c`) | target skipped | software expectation |
 | Two device objects built (a SCSI path and a SAS path node) and each passes `0x410cc0`: INQUIRY (allocation `0x3a`) succeeds, byte 0 bits 6:5 are not both set; the check issues one more INQUIRY, so four in all | `0x410cc0`, `0x410700`, `0x419020` | no child | software expectation |
-| If SAS Device page 0 `DeviceInfo` bit 7 (SATA device) is clear: INQUIRY VPD 0x83 (allocation `0xff`); the result is **ignored** by this path | `0x410020`, called from `0x405580` | none | software expectation |
+| If bit 7 of the dword at offset `0x1c` of the device record is clear: INQUIRY VPD 0x83 (allocation `0xff`); the result is **ignored** by this path. That the record is SAS Device page 0, the dword its *DeviceInfo* and the bit the SATA-device flag is read off the offset and Linux's page layout, not from a header the PROM names | `0x410020`, called from `0x405580` (test at `0x40589c`) | none | software expectation (the offset and bit); inferred (the *DeviceInfo* and SATA reading) |
 | INQUIRY byte 0: qualifier bits 7:5 are 0 and type is not `0x1f` | `0x4111e0` via `0x405220` | no child | software expectation |
-| **Children made so far is below BIOS Page 1 NumberOfDevices** | **`0x405fa0`**, called by `0x403900` | `EFI_UNSUPPORTED`, no child | software expectation |
+| **Children published so far is below BIOS Page 1 NumberOfDevices.** The count is the byte at offset `0x7a` of the controller object; `0x409120` raises it by one after the publish routine `0x408e20` succeeds. A missing BIOS Page 1 buffer passes the check. I did not trace whether anything lowers the count | **`0x405fa0`**, called by `0x403900` | `EFI_UNSUPPORTED`, no child | software expectation |
 | Child initialisation succeeds (section 3) | `0x409120`, `0x408da0` | child dropped | software expectation |
 
 Only LUN 0 is tried when enumerating with a null path (`0x405580` leaves the LUN loop after the first LUN whose objects built).
@@ -96,13 +97,12 @@ at offset `0x890` of its DMA page (set at `0x407ce0`, read by `0x405fa0` at `+0x
 
 1. The constructor calls `0x407200` with its defaults bit, which calls `0x415580` to fill five cached pages with defaults (below). For BIOS Page 1 the defaults are IOCSettings
    `0x30`, DeviceSettings `0x0f` and four I/O timeouts of 10; **NumberOfDevices stays 0** (`0x415580`).
-2. Bring-up reads the real page only if the controller flag `0x10` is set (`0x407200`: `flags & 0x10` and `param & 2`), and then in one call, `0x416120` with mask `0x31600000000`: IO Unit pages 1 and 2, IOC Page 0, BIOS Page 1 and SAS IO Unit page 2. The flag is
+2. Bring-up reads the real page only if the controller flag `0x10` is set (`0x407200`: `flags & 0x10` and `param & 2`), and then in one call, `0x416120` with mask `0x31600000000` (bits 33, 34, 36, 40 and 41): IO Unit pages 1 and 2, IOC Page 0, BIOS Page 1 and SAS IO Unit page 2. The flag is
    set by `0x4049c0` when `0x416e40` is true, and `0x416e40` reads IOC Page 0 and returns true only if its dword at offset 4,
    *TotalNVStore*, is non-zero (`ld4 [r30+4]`, `cmp4.ltu 0,r28`, bundles at `0x416e80` and `0x416e90`). With a zero NV store the BIOS page is never requested.
 3. If any of those five pages fails (`0x416120` tries them all and reports failure if one did), the PROM logs message `9` "Error reading
    Serial EEPROM" (level 4, printed at the default level 6) and restores the defaults for all five, so NumberOfDevices goes back to 0 even
-   if the BIOS page itself was answered. If all succeed the PROM also writes its own BIOS version `0x02000900` into IO Unit Page 2 and
-   asks for the page to be stored (config Action 4); the status of that write is ignored.
+   if the BIOS page itself was answered. If all succeed (which needs the non-zero *TotalNVStore* above, since the read sits behind it) the PROM also puts its own BIOS version `0x02000900` at offset 8 of its IO Unit Page 2 copy and writes that page (`0x416ae0`, mask bit 34, `0x20` bytes) with config Action 4; the code goes on without testing the status of that write (`0x4072ec`, then the branch to `0x407330`).
 
 So a controller model that returns IOC Page 0 with *TotalNVStore* 0 (the common emulated Fusion-MPT SAS model does, and its page
 table has no BIOS page either) leaves NumberOfDevices at 0; `0x405fa0` then returns true for the first child (0 >= 0) and every
@@ -110,7 +110,7 @@ child is refused after the INQUIRYs. That matches the symptom "INQUIRY four time
 prints no "Error reading Serial EEPROM", which fits step 2 (the read was never attempted). The model behaviour is an observation of
 an emulator, not a hardware fact; the PROM side is software expectation; no run with the two fields set has been made, so that setting
 them cures the symptom is unknown until run. What a real SAS1064 reports in these two fields is
-**unknown**: only that the first is non-zero and the second at least 1 on any part that gets a disk published (inferred).
+**unknown**: only that the first is non-zero and the second at least the number of disks published through the controller (inferred).
 
 **Not conditions.** The PCI test (section 1) never feeds these checks. Neither does the VPD 0x83 page: `0x410020` parses designators
 only to extract a 16-bit relative target port number (the first designator whose type nibble is 4, default 1), which `0x405580`
@@ -143,7 +143,9 @@ here. Software expectation.
 The smallest change the reading predicts to work (not run): IOC Page 0 *TotalNVStore* non-zero, and BIOS Page 1 (page type 2,
 number 1, 0x20 bytes, headers answered for `Action` 0 and 1, `NumberOfDevices` at offset `0x14` at least 1, *IOCSettings* at offset 8 with
 bit 4 set). The same read also asks for IO Unit pages 1 and 2 and SAS IO Unit page 2, which must be answered too, and the PROM then
-writes IO Unit Page 2 back with `Action` 4 (status ignored). The pages and the
+writes IO Unit Page 2 back with `Action` 4 (status ignored). IOC Page 2 (type 1, number 2, `0x44` bytes) may go unanswered: a failed
+read counts as no volume. If it is answered, a non-zero active-volume count at offset 8 with an entry whose first byte equals a target
+id sends that target down the RAID volume path, which reads a per-volume page and not SAS Device page 0. The pages and the
 fields are the PROM's expectation; the values are an approximation until a real part's pages are held. Also needed once the child is
 tried: a good TEST UNIT READY, and READ CAPACITY(10) with a non-zero last block. For the PCI test, a PCI-X status dword at `0x6c` with
 bit 17 set, plus (to pass the later checks) subsystem vendor `0x1000`, latency timer at least `0x40`, header type 0, class `0x010000`, interrupt
