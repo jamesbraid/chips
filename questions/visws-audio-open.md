@@ -37,7 +37,7 @@ not stated). What happens to a transfer when the link is down or the codec absen
 neither retries, and the timeout paths (NT: sticky flag after 0.36 s, load fails; Linux: two ticks, write dropped, read returns
 `-EBUSY`) are the only behaviour; a model's choice is the emulator's ([audio.md](../devices/lithium/audio.md#when-the-codec-link-is-not-up)).
 Also open: whether the codec's INIT window (400 to 800 microseconds from reset release) is hidden by a busy transfer on real
-hardware, since Linux reads register 0 once, microseconds after release, and requires INIT clear. Next: the specification.
+hardware, since Linux reads register 0 once, microseconds after release, and requires INIT clear (a command still busy after two ticks prints the same message, because `-EBUSY` has bit 15 set; the sequence is in [audio.md](../devices/lithium/audio.md)). Also open: the minimum reset pulse the codec needs to restart INIT, since Linux's pulse is 1 microsecond. Next: the specification.
 
 ## 5. The three undocumented words and the other five channel rows
 
