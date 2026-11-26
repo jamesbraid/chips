@@ -1,0 +1,110 @@
+# TIO system-controller word link at `0x9003_8000`: what the SHub 1 firmware sends and expects
+
+Question. The Prism's SAL 5.04 PROM writes `0x030006f0ff0f057e` and `0x7e7e7e7e7e7e2769` to `0x9003_8000` of the TIO. What is that block, what do the words encode, which code sends them and chooses
+the route, what does the PROM do on a reply and on silence, and what does the PROM-version request `0x100b` over it ask?
+
+**Image and method.** `shub1snprom.bin` of snprom 10.54 (SAL 5.04, sha256 `51ccf9ad...34617`, flat at `0xffa00000`). Ghidra (IA-64 module, `--sn2-prom --sal-runtime`) for the control flow, `ia64-linux-gnu-objdump`
+for every address and constant quoted. Nothing was run and no hardware was read. The SHub 2 image's copy of this layout was not re-read. Grades: established is the instruction-level fact; a software expectation
+is a value the code needs, never a silicon measurement. Companion pages: [what the PROM does to a TIO](prom-access-shub1.md), [the L1 request list](../../software/firmware/snprom/l1-requests.md).
+
+## Answer in brief
+
+- **It is a word link, not a UART (established).** Four 8-byte registers 0x80 apart: transmit word `0x9003_8000`, transmit status `0x9003_8080`, receive word `0x9003_8100`, receive status `0x9003_8180`. Bit 0 of
+  each status word is the only bit the PROM tests. The layout is the SHub 2 one the question names. Code: class slot `0x260` (`0xffa90d10`) returns `base + (n << 7)` for n = 0 to 3; the base is stored in the object at
+  `+0x60` by slot `0x228` (`0xffa90430`) as `0x8000_0008_9003_8000 | nasid << 38`, the direct global window of the TIO's own NASID (route 0).
+- **The two words are one framed request (established).** Bytes go out lowest byte first. `0x030006f0ff0f057e` is `7e 05 0f ff f0 06 00 03`: frame flag `7e`, header byte `05` (the open slot, 5 + processor slice),
+  destination word `0x0ffff006` (big-endian), request code `0x0003`. `0x7e7e7e7e7e7e2769` is `69 27 7e 7e 7e 7e 7e 7e`: the two CRC bytes (`0x2769`, low byte first), the closing flag and five idle flags to fill the
+  word. It is the whole of the argument-less `0x0003` request (rack, bay and board type), the same eleven bytes as the wire example on [the L1 page](../../software/firmware/snprom/l1-requests.md#conventions-used-below).
+- **Silence is survivable (established for the code).** A request with no reply frame ends after 3,000,000 ticks with `-24`; the PROM then runs the node-die routine for the TIO's NASID and goes on
+  ([section 8 of the TIO page](prom-access-shub1.md#8-the-0x1_5003_15xx-block-at-a-tios-nasid-the-node-die-routine-not-a-peer-read-2026-11-25)). A transmitter that never goes idle costs 5 s per word first.
+- **The route is the object's chip class (established).** No routine on the path picks a port or a path; see [route](#how-the-route-is-chosen).
+
+## Register contract
+
+| Offset | n | PROM access | What the PROM needs | Grade |
+|---|---|---|---|---|
+| `0x9003_8000` | 0 | 8-byte store, once per 8 frame bytes (`0xffa8e550`) | accept; the value is the next 8 frame bytes, first byte in bits 7:0 | established |
+| `0x9003_8080` | 1 | 8-byte load, polled (`0xffa8e8d0`) before every word | bit 0 clear: the transmitter is idle and the next word may be stored. A set bit is waited out for 5,000,000 us, 10 us steps; then the rest of the frame is dropped (the frame index is set to its length) and the send returns as if it had succeeded | established |
+| `0x9003_8100` | 2 | 8-byte load, only after a status read saw bit 0 set (`0xffa8ec60`, `0xffa8f3b0`) | the next 8 reply bytes, first byte in bits 7:0 | established |
+| `0x9003_8180` | 3 | 8-byte load, polled by the receiver; store of 0 after the word is taken (`0xffa8f3b0`, `0xffa8ec60` after the eighth byte); store of 0 once in early init (`0xffa90430`, skipped under the simulator signature) | bit 0 set means a word is waiting. It must go back to 0 when the PROM writes 0, or the same word is read again | established (access), inferred (that a write of 0 is what clears it in hardware) |
+
+Related words the same code touches (all 8 bytes):
+
+- `0x9001_0000` and `0x9001_0080` (read), `0x9001_0008` and `0x9001_0088` (write): the status helper (class slot `0x258`, `0xffa90dc0` calling `0xffa90170` and `0xffa90320`) returns a two-bit mask. Bit 0 is
+  set when transmit status bit 0 reads clear, or when bit 23 of either status word is set. Bit 1 is set when receive status bit 0 is set, or when bit 20 of either word is set. It then writes `0x10_0000` (bit 20) for
+  mask bit 1 and `0x80_0000` (bit 23) for mask bit 0 to both write words, and 0 for a clear bit. Bits 20 and 23 are therefore the receive and transmit events, and the two writes acknowledge them (inferred). The request path never calls
+  the helper; callers of slot `0x258` were not traced. The same bits are the ones early init writes `0x90_0000` to (`0x9001_0008`, `0x9001_0088`).
+- `0x901d_0100`, the object's state word (address at object `+0x58`, set by slot `0x270` returning `0x40_901d_0100`). Early init sets bits 62:58 to 7 (`and 0x83ffffffffffffff, or 0x1c00000000000000`).
+  The receiver keeps its byte counter there (bits 62:58, counting down from 7, so the byte read from a word is `(word >> ((7 - counter) * 8)) & 0xff`: lowest byte first; at counter -1 it writes 0 to `0x9003_8180` and
+  resets the counter to 7), its parse state (bits 41:39), the header byte it saw (bits 57:50) and a sequence count (bits 49:42, bumped at object build `0xffa8b5d0`). A model must keep the whole word as plain 64-bit storage;
+  nothing outside the PROM writes it (established for the fields, inferred for their names).
+- The interrupt pair `0x9000_0980` (`pid << 4 | 0xe9 << 52`) and `0x9000_0a00` (0) and the status clears `0x9001_0008`, `0x9001_0088` := `0x90_0000`, written by the same early-init step, are in [the TIO page](prom-access-shub1.md#2-route-rows-itte-and-error-interrupt-rows-early-init-stores).
+
+## The send path (established)
+
+`sysctl_cmd_command` (`0xffa82c10`, which is `0xffa82a10` with a 3,000,000-tick wait) calls `0xffa82630`, which calls the sender `0xffa86ed0(object, payload, length, slot)`:
+
+1. `0xffa8ca50` takes the object's software lock (see below); the class lock method `+0x238` (for a TIO `0xffa8f770`) claims bit 7 of the TIO word `0x901d_0000` around the transfer: wait for the bit to read
+   clear for up to 10 s, take the short spin lock (`0x901d_0188` and `0x901d_0180`), set the bit, release the spin lock; if the 10 s run out, clear the bit by force (class `+0xf0`) and try again. The unlock method `+0x240` clears it.
+2. `0xffa86c90` builds the frame in the object at `+0x108`: flag `7e`, the header byte (the slot), the payload with `7e` and `7d` escaped as `7d` plus the byte xor `0x20`, the complemented CRC-16 (table at `0xffbe1190`), low byte
+   first, and a closing `7e`; the length is kept at `+0x6c` and the send index at `+0x68`. Payloads over 127 bytes are cut.
+3. The class transmit method `+0x208` (TIO: `0xffa8e8d0`) loops while the index is below the length: poll transmit status (`0x9003_8080`) for bit 0 clear, then `0xffa8e550` packs the next eight frame bytes into one word,
+   padding with `7e` after the frame's end, and stores it at `0x9003_8000`. Eleven frame bytes therefore take two stores.
+4. The sender returns the payload length. The wait loop (`0xffa82730`) then calls the receiver (`0xffa87830`) until the slot's reply-ready byte is set or the deadline passes.
+
+**`0xffa8ca50` is not a route routine.** It is a lock acquire: `lock(flag, object, id)` spins on `0xffa14b40(flag)` until it succeeds; after 15,000,000 ticks it records the event (when the object's trace bit is set) and
+force-releases (`0xffa14a90`), then tries again. **`0xffa7d1f0` is not one either.** It is the `0x0003` wrapper: it asks the object's cache (`0xffa81510`), and on a miss sends request `0x0003` through `0xffa7ca10` with the
+open target `0x0ffff000`, reads the board type character, for type `o` (`0x6f`) also reads the board EEPROM (up to 10 tries), stores the answer in the cache (`0xffa81630`), and splits the rack and bay words for its caller.
+The eight stores in the run (two words each, eight requests) are that request, asked again for every object that has no cached answer.
+
+## How the route is chosen
+
+- The object records its chip class: `0xffa8d630` calls the class selector `0xffa0f7e0` (each class's accept method over the part number) and keeps the class pointer at object `+0x20`. Every transmit, receive and lock call is
+  a method of that class. A SHub-class object (part `0x4363`) sends through the junk-bus UART; a TIO-class object (part `0x4422`) sends through the word link above. The class slots, from the table at `0xffbd8698` and
+  the methods read, are `0x208` transmit loop, `0x210` store one word, `0x218` receive one byte, `0x220` receive words into the ring, `0x228` state set-up, `0x238` and `0x240` lock and unlock, `0x248` and `0x250`
+  interrupt enable and mask (`0xffa90930`, `0xffa90b20`, which set or clear bits 13 and 16 of `0x9000_0a00` and send the `0xe9` message when a source is pending, as [the TIO page](prom-access.md#interrupt-delivery-established-access-inferred-meaning)
+  records), `0x258` status, `0x260` word address, `0x268` word address (TIO form) and `0x270` state word address (established).
+- The object comes from the request's NASID, not from a port. Until the TIO's own early init has run slot `0x288` (`0xffa94570`), a request for the TIO uses the sending processor's scratch object, re-initialised for the TIO's record
+  (`0xffa8f960`, `0xffa8b5d0`), which is how the first `0x100b` reaches the TIO. Afterwards `0xffa7fcb0(nasid)` returns the per-NASID object from `[[0x1000040] + 0x108]`, because a node whose `0x901d_0080` has bit 58 set counts as headless.
+- The address is the direct global window of the TIO's NASID (route 0), not the vector path of [section 7.2 of the TIO page](prom-access-shub1.md#72-node-number-where-the-nasid-comes-from-and-the-order-of-the-install-established).
+  So the NUMAlink route and the NASID write must already be in place when the first request goes out. They are: the route install and node-number write run in the distribution step (progress 29), the TIO's early init in
+  the later walk (progress 35).
+- Which L1 the TIO's system controller is, and how the word reaches it, is outside the PROM: unknown here.
+
+## The reply the PROM accepts
+
+- The receiver reads bytes through `0xffa8ec60` (one byte, by the counter above) or `0xffa8f3b0` (eight bytes at a time into a 2 KiB ring, while eight bytes of room remain), both gated on receive status bit 0. It sees the
+  same frame format as for a UART: flag `7e`, header `0x20 | n` (or `0x40 | n`) with n the request's slot, payload, CRC residue `0xf0b8`, closing `7e`. Idle `7e` bytes between frames are ignored (the parse state returns to
+  "waiting for header" on a repeated flag). The payload is the status (4 bytes, big-endian), the argument count and the arguments, as on [the L1 page](../../software/firmware/snprom/l1-requests.md#conventions-used-below).
+- A frame split across words is fine: the receiver is byte-driven and the counter carries across words. A shorter last word is padded with anything; padding with `7e` mirrors the transmitter and is the natural choice (inferred).
+- A word is taken as soon as receive status bit 0 reads 1; the PROM writes 0 to the status word right after reading the word, so a model must treat that write as "word consumed" and raise bit 0 again only for the next word.
+
+## What silence does
+
+| Silence on | Result | Grade |
+|---|---|---|
+| receive status never set | the wait of `0xffa82730` ends after 3,000,000 ticks of the sender's RTC with `-24`; `0xffa82a10` calls the die routine `0xffad2cb0(nasid, 0x8d)` for the TIO's NASID; for a non-local node it returns after about 3.3 s and the caller drops the `-24` | established |
+| transmit status stuck at 1 | per word: 5 s, then the rest of the frame is dropped and the send "succeeds"; the reply wait then runs as above | established |
+
+## L1 request `0x100b` over the word link: what it asks, and what the PROM does with silence
+
+- **What it asks (established for the encoding, unknown for the meaning of the first integer).** The PROM-version report: request code `0x100b` with three integers, 1, 5 and 4 (the first is a constant, `mov r45=1`
+  at `0xffa90f0c`; the other two are the PROM's version bytes, 5.04, read from the image at `0xffa90ee0`). On the wire, with the open target `0x0ffff000` and header byte 5 for the boot processor:
+  `7e 05 0f ff f0 06 10 0b 03 00 00 00 00 01 00 00 00 00 05 00 00 00 00 04 <crc> 7e`, count byte 3, each integer a `00` tag plus four bytes big-endian. That is the three-integer, count-3 frame an emulator run logged on the TIO's
+  link (arguments `000000000100000000050000000004`). What the first integer means to the controller is unknown; the controller side is in the sysco repository's L1 notes.
+- **Who sends it and when.** TIO class slot `0x2f8` (`0xffa1efd0`) jumps to `sysctl_init` (`0xffa1f430`), whose remote branch re-initialises the sending processor's scratch object for the TIO's record (`0xffa8fb80` sets the state word's
+  bits 41:39 to 7, `0xffa8f960` builds the object) and calls `0xffa90e60`. Slot `0x2f8` is the second step of the TIO's early init (slot `0x28`, `0xffad01e0`). In the emulator run it came after the five identity
+  requests (`0x0003`, `0x000e`, `0x0013`, `0x000e`, `0x0009`). The same routine sends it once per node object: `main` for the local node, class slot `0x2f8` for every other node.
+- **Does the PROM wait for the answer? Yes, and it drops the result (established).** `0xffa90e60` calls `0xffa82c10` (3,000,000 ticks) and then parses the reply with an empty expected list; `sysctl_init` ignores the return value.
+  An answer needs header `0x20 | 5` (`0x25`), status 0 and any argument count (a different count only changes a status nobody reads): `25 00 00 00 00 00` is accepted. No answer means the `-24` path above. The real
+  L1 sends no reply to `0x100b` (sysco, ARM L1 1.62.1, established there for a compute node; for a TIO's controller unknown), so on a real Prism the PROM probably waits the 3 s and runs the die routine for the TIO (inferred;
+  no log held shows it).
+- **What a model should do (approximation).** Either answer with status 0 and no arguments, which skips the wait and the die routine, or stay silent and accept the die routine's accesses at the TIO's NASID. The second is
+  the only one that mimics the real controller and needs the SHub-form offsets of the TIO page's section 8; the first is an approximation and should say so.
+
+## Unknowns and what would settle each
+
+- **The hardware's answer to a stuck or absent controller.** Nothing held; route: a TIO and controller specification.
+- **What the first integer of `0x100b` means, and whether a TIO's controller answers `0x100b`.** Route: the controller firmware for the TIO brick (sysco repository); a Prism boot log with the controller attached.
+- **The callers of class slot `0x258` (the status helper).** Route: finish the call-site census in the listing.
+- **The SHub 2 image's copy of this layout.** The same slot numbers exist ([the SHub 2 page](prom-access.md)); the bodies were not re-read here.
