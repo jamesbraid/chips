@@ -6,7 +6,8 @@ programs that run on the DSP do, how IRIX's driver is organised as far as the he
 at two levels. Labels as in [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**. The older
 [Hollywood DSP page](../../devices/hollywood-dsp/README.md) lists the same registers from the shipped headers alone; this page
 supersedes its **inferred** grades where cited. Register offsets are in [the HPC1 page](../../devices/hpc1/README.md#dsp-audio-interface);
-the interrupt wiring is in [interrupts](interrupts.md).
+the interrupt wiring is in [interrupts](interrupts.md). The ring protocol, the DSP-side registers and the DSP56001 comparison are on
+[audio-rings](audio-rings.md), [audio-microcode](audio-microcode.md) and [audio-dsp56001](audio-dsp56001.md).
 
 **Basis tags.** An **established** fact says what it rests on, so a hardware page knows what it may cite: **[PROM]** read in both shipped
 PROM images; **[diag image]** read in the shipped Diagnostics 5.2 `ide.IP20` (a 1994 build, so the DSP text in it is an earlier build of the
@@ -38,8 +39,9 @@ public diagnostic); **[source]** stated only by the public 6.5.7 source or its h
   (419 words) and Y data (48 words) are in the image; its opening words and the SRAM-map test's address constants match the source.
 - **DSP56001 user's manual** (1990): the SSI, port B and OMR bits and the mode 2 reset vector (sections 3.3.5.1 and 8, reset
   processing state), **established** for the manual.
-- **Not available:** any HAL1 or HPC1 specification, a DSP56001 disassembler (the DSP56300-family one in the shared tooling decodes
-  the 56001 code in these images, see the driver section), any Indigo `hinv` capture, any hardware read. The microcode IRIX loads
+- **Not available:** any HAL1 or HPC1 specification, the DSP56001 data sheet (the sine and companding ROM listings; see
+  [audio-dsp56001](audio-dsp56001.md)), a DSP56001 disassembler (the DSP56300-family one in the shared tooling decodes the 56001 code in these
+  images), any Indigo `hinv` capture, any hardware read. The microcode IRIX loads
   (`hdsp.lod`) **is held** in the IRIX 5.3 and 6.5 `dmedia_eoe` audio packages (an earlier revision said it was not).
 
 ## HPC1 DSP registers: what the diagnostics add
@@ -209,8 +211,8 @@ Register table at `hdsp` (`.data`), **established [5.3 hdsp.o]**: HPC1 `+0x180`,
 | Register | Access | Where | Label |
 |---|---|---|---|
 | `+0x1b0` misc control | store 9 at `hdspinit`+`0x2c`, ioctl 0 `+0x660`, ioctl 1 `+0x69c`; store **8** at ioctl 1 `+0x89c` (the run store, in the delay slot of the `splhi` call) | reset with 32K, then run with 32K | established |
-| `+0x1a0` CPU interrupt status | store 0 at `hdspinit`+`0x3c`; in `hdspintr` read `+0x1828`, store `0xfffffffd` `+0x1838` (bit 1), read-modify-write clear of bit 2 (`+0x18e8`) and bit 0 (`+0x190c`) | bit 1: DSP wrote the handshake word | established for the accesses; **inferred** that the bits are write-zero-to-clear (the all-ones-except-bit-1 store would otherwise set the other two bits) |
-| `+0x1a4` CPU interrupt mask | store 0 at `hdspinit`+`0x4c`; **never written again** | a model must deliver the interrupt with this value, so a 0 enables (or the register is not a gate): **inferred** by necessity; polarity unknown |
+| `+0x1a0` CPU interrupt status | store 0 at `hdspinit`+`0x3c`; in `hdspintr` read `+0x1828`, store `0xfffffffd` `+0x1838` (bit 1), read-modify-write clear of bit 2 (`+0x18e8`) and bit 0 (`+0x190c`) | bit 1: DSP wrote the handshake word | established for the accesses; **inferred** that the bits are write-zero-to-clear: with the mask at 6 (next row), a plain read-write register would take the `0xfffffffd` store as setting bits 0 and 2 and raise the handshake-read interrupt at once, so 5.3 only works if a store of 0 clears and a 1 leaves a bit alone. Both DSP programs clear their own status the same way |
+| `+0x1a4` CPU interrupt mask | store 0 at `hdspinit`+`0x4c`, then **store 6 at `hdspinit`+`0x18c` after the `setlclvector` call at +`0x17c`**; not written again | **1 enables**: the shipped header `hdsp_kern.h` documents each bit as "1 enables, 0 disables" (end of DMA 1, DSP wrote the handshake transmit word 2, DSP read the receive word 4), and `indigo_dd.o` `dsp_init` stores 0 then 6 the same way, so 6 enables the two handshake sources and leaves end of DMA off. **Established [source] [5.3 hdsp.o] [6.5 indigo_dd.o]**. The earlier reading of this row found only the store of 0 and concluded the register was never enabled; that was a missed store |
 | `+0x198` handshake transmit | read once per interrupt (`hdspintr`+`0x183c`) | DSP to host word | established |
 | SRAM words | see below | | established |
 | `+0x180`..`+0x194`, `+0x19c`, `+0x1b4` | **never accessed** (complete scan of `hdspinit`, `hdspioctl`, `hdspintr`; the DMA registers are programmed only by the DSP side) | | established (absence) |
@@ -244,7 +246,7 @@ the 30-or-more word `hdspintr` waits for. A second site (`p:$e574`) stores a rin
 ### What a model without a DSP core can do
 
 **Minimal response, an approximation** (stated as such, not hardware behaviour): on a store to `+0x1b0` that releases the DSP (bit 0 changes from 1 to 0), set `+0x198` to `0xffff`, set bit 1 of `+0x1a0`, and let the local DSP line (interrupt source 12, the INT2 local-1 `LIO_DSP` bit) follow
-status bit 1 (with a store of 0 to `+0x1a4`, as the driver leaves it). Clear bit 1 when software stores 0 to it, treating the three status bits as write-zero-to-clear. That is one observable act of the shipped microcode (its first), so what it fakes is exactly the "alive" word and nothing later; the command ring is never answered, so audio applications
+status bit 1 (with `+0x1a4` at 6, as the driver leaves it). Clear bit 1 when software stores 0 to it, treating the three status bits as write-zero-to-clear. That is one observable act of the shipped microcode (its first), so what it fakes is exactly the "alive" word and nothing later; the command ring is never answered, so audio applications
 (anything that sets a parameter) block on the first parameter set, and nothing reads the reply ring. The hook must not also feed the PROM check: the PROM writes `0xffffffff` to SRAM word 0 before its run store and expects 1 or 2 back, while IRIX writes a ring address there, so a model can tell the two apart; the PROM level hook above still applies to the PROM's run.
 Limitation, evidence, the discriminating check and review follow the repository rule for approximations: limitation above; evidence: the driver paths and the first microcode instructions read here; the check: a boot of the installed 5.3 disk past `S83audio` to the login prompt, and a `dsploader` run that returns exit 0.
 A qtest can discriminate: (1) after a store of 9 then 8 to `+0x1b0`, `+0x198` reads `0xffff` and `+0x1a0` bit 1 is set; (2) the line follows status bit 1; (3) a store of `0xfffffffd` clears bit 1 and leaves bits 0 and 2 unchanged; (4) SRAM word reads return what was written, 24 bits, for every word of `0xbfbe0000` to `0xbfbfffff`.
@@ -258,8 +260,14 @@ A qtest can discriminate: (1) after a store of 9 then 8 to `+0x1b0`, `+0x198` re
 ### IRIX 6.5
 
 **[6.5 indigo_dd.o]** The 6.5 Indigo driver is `indigo_dd.o` under the kdsp framework, with the same protocol: `dsp_activate` stores 9, waits 50 microseconds, builds the same two rings and SRAM words (including `0x7fffff` in words `0x30` and `0x31`), stores 8, and **sleeps at priority 0x18 until a state word becomes 2**
-(`+0x1170`); `hdspintr` (`+0x118c`) is the same split at 30 (below 30 a ring id, otherwise it sets the state to 2 and wakes). Its acknowledge is a read-modify-write of bit 1, not the all-ones store of 5.3. `dsp_probe` skips everything when `dsp_rev_level` is -1. What calls `dsp_activate` in 6.5 (the kdsp framework's first use,
-not boot) was not traced; the 6.5 `dsploader` opens the same `/dev/hdsp/hdsp0control`, and no 6.5 `IP20boot` object defines that device's entry points, so a 6.5 boot is expected to fail the open and continue (**inferred**, not confirmed).
+(`+0x1170`); `hdspintr` (`+0x118c`) is the same split at 30 (below 30 a ring id, otherwise it sets the state to 2 and wakes). Its acknowledge is a read-modify-write of bit 1, not the all-ones store of 5.3. `dsp_probe` skips everything when `dsp_rev_level` is -1.
+
+What runs when, in 6.5 (**[6.5 indigo_dd.o] [kdsp_di.o]**, read on 2026-11-25): at boot `indigo_edtinit` calls `dsp_probe`, which with an audio node adds the inventory entry and registers the subsystem with the kdsp
+framework; `kdspstart` calls the driver's `dsp_init` (store 9 to `+0x1b0`, clear the status, hook local source 12, store 6 to `+0x1a4`). `dsp_activate` is reached only from the framework's ioctl
+handler, in the second of two adjacent arms that call the driver's reset and activate operations (ioctl 0 and 1 by their order and by `dsploader`'s two calls; the arms were not tied to the numbers
+through a jump table, so **inferred**). The caller is therefore the same user program as in 5.3: `/etc/rc2.d/S83audio` (the same script, hash above) runs `dsploader -a hdsp.lod`, which opens
+`/dev/hdsp/hdsp0control` and issues ioctl 1. A 6.5 boot with the audio package installed and an audio node present runs the same wait with no timeout. The earlier note expected the open to fail on 6.5; the framework's
+`kdspopen` is part of `kdsp.a`, so that expectation had no support. Whether a given 6.5 install lays the device nodes and the `dmedia_eoe` package is a property of the install.
 
 ### Can a DSP56300-family core run the PROM chime?
 
@@ -277,7 +285,7 @@ The IRIX microcode `hdsp.lod` needs far more: DSP interrupts and the vector tabl
 
 ### Open after this reading
 
-The polarity and meaning of `+0x1a4`; whether the status bits are write-zero-to-clear; the sine ROM contents; the commands and replies of the ring protocol (the microcode's command loop was not decoded); what first calls `dsp_activate` in 6.5. Filed in [questions/ip20-audio.md](../../questions/ip20-audio.md).
+Whether the status bits are write-zero-to-clear (inferred above, with a reason, not measured); the sine and companding ROM contents ([audio-dsp56001](audio-dsp56001.md)). The command loop is decoded on [audio-rings](audio-rings.md) and the polarity of `+0x1a4` is settled above. Filed in [questions/ip20-audio.md](../../questions/ip20-audio.md).
 
 ## What a full model needs
 
