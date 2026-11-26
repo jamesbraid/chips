@@ -160,11 +160,11 @@ dispatch on, so it is the best stable key for a name.
 | 0xc003 | 0x2aa | HQ4 (MardiGras / Impact graphics) | H (6.5 base) | inferred |
 | 0xc102 | 0x2aa | XG (Kona / InfiniteReality graphics) | H (6.5 base) | inferred |
 | 0xc013 | 0x023 (O) | Odyssey | O `xbowdevs` | inferred |
-| 0xc202 | 0x024 | TPU | H; O `xbowdevs` | inferred |
+| 0xc202 | 0x024 | TPU | H; O `xbowdevs`; `tpu_reg` in the shipped TPU driver | established |
 
 Grades: established means a shipped kernel routine that registers a driver for the part was read and passes that part and
 manufacturer number (`xbow_init` and `xbridge_init` in the IP27 kernel, the HEART initialiser in the IP30 kernel,
-`pic_init` in the IP35 object); the other rows are inferred, resting on published headers or tables with no binary read.
+`pic_init` in the IP35 object, `tpu_reg` in the TPU driver of all three kernels); the other rows are inferred, resting on published headers or tables with no binary read.
 The "H" source column records where a number is also printed, for provenance only; no text from it is reproduced.
 
 No widget ids for the GSN graphics boards are given here: the only source

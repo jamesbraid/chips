@@ -381,7 +381,7 @@ section 2):
 | `0xc110` | `0x36` published | Bedrock (Linux `xwidget.h` and OpenBSD both say `0x36`; no hardware read; no consumer found that tests it) | inferred (published headers only; no consumer in anything held) |
 | `0xc003` / `0xc102` | `0x2aa` | MardiGras (HQ4) / Kona (XG) graphics | inferred (published headers only, not re-read in a binary) |
 | `0xc013` | `0x23` | Odyssey graphics | inferred (published table only, not re-read in a binary) |
-| `0xc202` | `0x24` | TPU | inferred (published tables only, not re-read in a binary) |
+| `0xc202` | `0x24` | TPU | established (the shipped TPU driver registers for this pair in the IP27, IP30 and IP35 kernels; see [the TPU page](../tpu/README.md)) |
 
 What the manufacturer numbers identify (a design group or a fab) is unknown; test: a
 published Crosstalk specification page defining the field.
