@@ -85,6 +85,9 @@ Nothing else about the chip was printed: no PCI revision, no firmware date, no p
   `mpt_msi_enable_sas` is set. The handler starts by reading the reply FIFO, not the interrupt status register, and
   returns "not mine" when the read gives `0xffffffff` (`mpt_interrupt`, `mptbase.c`). So an empty reply FIFO must read
   all ones. Software expectation.
+- PCI-X: Linux does nothing with it for this part (no capability lookup, no PCI-X register access; `mpt_attach` touches config byte
+  `0x6a` only for the FC929X, FC919X and 53C1030). The PROM's driver does read PCI-X status, at fixed offset `0x6c`; see
+  [the EFI LSI driver page](../../software/firmware/snprom/efi-lsisas.md#1-the-pci-configuration-test). Software expectation.
 - Bus-master enable: the driver calls `pci_set_master` only after the IOC reported READY and facts were read.
 
 ## System interface registers (memory BAR, little-endian 32-bit)
@@ -272,6 +275,23 @@ Doorbell bit 27 is set unless the queue is present (`mptscsih_IssueTaskMgmt`, `m
 device-status-change events from the event queue; a model that never raises one never triggers hot plug. The IOC
 reply to `EventAck` is needed only if it asks for one. Software expectation.
 
+## What the stock PROM's EFI driver requires
+
+The Altix PROM carries its own Fusion MPT SAS driver (`drv_lsisas.efi`, version `v2.00.09.00`); it is read in
+[the EFI LSI driver page](../../software/firmware/snprom/efi-lsisas.md) and differs from Linux's in what it checks. Software
+expectation throughout (the PROM's code, not the chip).
+
+| Item | What the PROM needs | Rating |
+|---|---|---|
+| Binding | vendor `1000`, device `0050` (also `54 56 58 5a 5c 5e 62`), any revision, no class-code test | software expectation |
+| PCI configuration test (`drvdiag`, standard type) | diagnostic only, result dropped. Reads fixed offsets: dword `0x6c` bit 17 set (a PCI-X status at `0x68` with 133 MHz capable), dword `0x54` zero, subsystem vendor `0x1000`, latency timer at least `0x40`, class `0x010000`, header type 0, interrupt pin 1, min grant `0x40`, max latency `0x0a`. Never walks the capability list | software expectation; offsets `0x68` and `0x50` for the capabilities are inferred |
+| IOC Page 0 *TotalNVStore* (offset 4) | non-zero, or the PROM never reads BIOS Page 1 | software expectation |
+| BIOS Page 1 *NumberOfDevices* (offset `0x14`, config type 2 number 1) | at least 1; the PROM refuses to publish more disks than this, and its default leaves 0, so with 0 it publishes none | software expectation |
+| IOCFacts and PortFacts | `MsgVersion` high byte 1, `ProductID` `0x2xxx` with bits 11:8 in `{1,2,4,5,7}`, `FWVersion` major at most 2, `PortType` `0x30`, initiator bit, `MaxBuses` non-zero | software expectation |
+| After INQUIRY and VPD 0x83 | up to three TEST UNIT READY, then READ CAPACITY(10) with a non-zero last block and block length; VPD 0x83 contents are not checked | software expectation |
+
+What a real SAS1064 reports for the two config-page fields, and where its PCI-X capability sits, is **unknown** (below).
+
 ## What differs from a 1068 (the part the Altix 350 side does not have)
 
 | Item | LSISAS1064 | LSISAS1068 | Rating |
@@ -295,6 +315,7 @@ IO10 a Vitesse VSC 7174 ([vsc7174](../vsc7174/README.md)). Nothing in those regi
 | Whether the chip holds firmware in its own flash on the 330 | an LSI data sheet or the controller's firmware settings in a 330 PROM log |
 | IOCFacts values apart from the three observed ones (`MsgVersion`, `GlobalCredits`, `ReplyQueueDepth`, `RequestFrameSize`, `BlockSize`) | `/proc/mpt/ioc0/info` from a 330 |
 | SAS IO Unit page 0 and SAS Device page 0 contents (phy rates, handles, target ids) | `/proc/mpt/ioc0/summary` and `lsscsi -t` from a 330; the driver's debug level `mpt_debug_level` set to dump the pages |
+| The PCI-X and power-management capability offsets, IOC Page 0 *TotalNVStore* and BIOS Page 1 *NumberOfDevices* of a real part | a published configuration-space dump or page capture of any SAS1064; the LSI manual `DB14-000274-xx` |
 | How many of the four phys the node board wires out (two internal disk bays plus the external SAS connector, `p.70@007-4790-001`) | the node board schematic (not public); `/sys/class/sas_phy` of a 330 |
 | Whether the 330 runs IT or IR firmware | `ProductID` in `/proc/mpt/ioc0/info` |
 
