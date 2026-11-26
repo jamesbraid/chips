@@ -238,7 +238,8 @@ is what the images say they do:
   `0xbfc202a8` in 6.210, traced in [reset-mode-bits.md](../../platforms/ip35/reset-mode-bits.md)).
 - 15 IO6 PROMs print the Config word with named fields (the line `<15>    MemEnd` is the bit 15 entry), 28 carry the message "CPU and PROM modebits
   mismatch."; the six IP27 images 4.9 to 5.19 carry a symbol-name table with
-  `get_endian` (its code was not located). The strings are established; the behaviour is unknown.
+  `get_endian`. The strings are established. The routine is located and read in other builds, see "The `get_endian` routine" below; the
+  4.9 to 5.19 images themselves were not available to read it in.
 - IRIX `/usr/sbin/flash` (6.5.30: identical bytes to `/usr/sbin/flashio`; the 6.5-base copy carries the same "Mode bit setting definitions" text; N32 big-endian) knows four board families
   (`flashio_everest`, `flashio_racer`, `flashio_sn0`, `flashio_sn1`). With `-f` it offers an overlay of configuration, prompting for
   CPU type (R10K/R12K or R14K), L2 HSTL mode, SysAD HSTL mode, secondary cache size code, tandem mode, the SysClk-to-cache-clock
@@ -248,6 +249,23 @@ is what the images say they do:
   image's own header text (two of them multiplied by one million) into a structure; it does not touch bit 15. The routine that
   composes `HubModeBits` was not read. Established for the prompts and for `get_config_fields`; unknown for the composition.
 - `/sbin/nvram` and `lsflash` contain no byte-order, EEPROM or mode-bit strings (strings scan).
+
+## The `get_endian` routine (IP27 and IP35 PROMs)
+
+The IP27 PROM source has a four-instruction leaf routine named `get_endian` that returns 1 when Config bit 15 is clear (little-endian)
+and 0 when it is set (`stand/arcs/IP27prom/libasm.s`, declared in `libasm.h`). It only reads: `mfc0` Config, shift right 15, mask 1, exclusive-or
+with 1, return. Established, rated *software expectation*. It sets, selects and drives nothing, so it is not an agent that loads or changes the
+mode bits.
+
+- **The same 24 bytes are in the shipped payloads.** A byte-pattern search finds the routine once in each of the IP27 6.11 payload (`0x1fc04660`),
+  the IP27 6.156 payload (`0x1fc045e0`) and the IP35 6.210 and 6.211 payloads (`0x1fc04104`), and at `0x1fc04660` with a symbol of that name and
+  size 24 in the unstripped PROM 6.48 executable the source tree carries (the 6.11 and 6.48 addresses agree). Established, *software expectation*.
+- **Nothing calls it.** In all four payloads and in the 6.48 executable no `jal` or `j` targets it, no `ori`, `addiu` or `daddiu` forms its
+  low address, and the source has no caller. The only 8-byte matches of its address in the 6.48 executable are in its symbol table and debug sections. So it is
+  carried as dead code, and no IP27 or IP35 PROM tests the byte order it reports. An indirect call through a computed pointer is not
+  excluded by the scan; no data pointer to it was found. Established for the scan, *software expectation*.
+- **Not read:** the IP27 4.9 to 5.19 images that carry its name. Whether any of them calls it is **unknown**; the route is to read those
+  six images with the same pattern search. The held 6.11 and later builds do not call it.
 
 ## IRIX boot and diagnostic binaries
 
