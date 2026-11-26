@@ -47,10 +47,11 @@ and the Bridge, which IRIX programs the same way).
   applies to a widget's request. Bit 47 set marks a register access, bits 46:38 are the destination node, the small-window field
   1 names the Hub itself, bit 23 selects remote, and the low bits are the register offset. The 6.5.30 kernel builds every widget
   interrupt address as the target CPU's node number shifted left by 38 plus 0x0000_8000_0180_0090 (the interrupt-modify register
-  at PI `0x90`; the doubleword occurs once in `IP27boot/kernel.o`, `hub_intr_alloc` stores the sum). The kernel can pick a CPU
+  at PI `0x90`; the doubleword occurs once in `IP27boot/kernel.o`, in `.lit8` at +0x2f0, loaded at text 0x22cac by the helper `hub_intr_alloc` calls, which stores the sum). The kernel can pick a CPU
   on any node while the widget's target stays the master Hub, so the Hub must forward by the node bits.
 - **The crossbar picks the Hub by the packet's target id.** **Established** (published, Crossbow ASIC specification rev 12.0,
-  section 4.3.6): the destination field is the target id and selects the link. The address plays no part there.
+  section 4.3.6, Table 26): the request queue entry's destination field is the target id and selects the link. The entry has no
+  address field and no passage routes by address; that part is the text's silence, not a statement.
 - **The data is the interrupt level**, with bit 8 raising and clear lowering in the Crossbow's own packets (same specification,
   section 3.1.1). The kernel's level numbers run to 127 (see `PI_INT_PEND_MOD` above).
 - **Unknown:** whether the Hub applies its inbound widget access bit (`IIO_IIWA`) to an interrupt write, and what it does with a
