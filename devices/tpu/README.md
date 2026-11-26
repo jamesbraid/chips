@@ -1,6 +1,6 @@
 # TPU: the SGI Tensor Processing Unit XIO board
 
-The SGI Tensor Processing Unit (TPU) is a real, documented XIO option board for the Origin 2000 family, announced in 1999. This page records what the held
+The SGI Tensor Processing Unit (TPU) is a real, documented XIO option board for the Origin 2000 family, documented by SGI in 1999 and 2000 (the guide's copyright years). This page records what the held
 public documents and shipped IRIX 6.5.30 software say about it, with ratings, and what is not held. It is a scoping stub: no register, ASIC or firmware
 fact is held, and nothing here is a hardware measurement.
 
