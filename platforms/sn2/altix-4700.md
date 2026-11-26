@@ -33,6 +33,10 @@ Established (007-4823-001):
   double-height PCI-X, PCIe or graphics), RC (FPGA compute) (007-3938-005 pp.50 to 51; the table prints "14E", an
   evident misprint of I4E).
 
+Inferred (SUSE YES certification bulletin 124841, 15 Apr 2009, SLES 11 for Itanium): a certified Altix 4700 at BIOS/uEFI
+1.54 lists six LSI SAS1064 adapters (driver `mptsas`) and five Silicon Image SiI 0680 IDE adapters (`pata_sil680`). It is
+a vendor listing of one configuration, not a bill of materials for other 4700s.
+
 ## Altix 450
 
 Established (007-4857-001): the IRU is 5U and holds five blades with two internal routers; four IRUs go in a rack, up
