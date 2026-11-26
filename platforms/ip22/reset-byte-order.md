@@ -77,12 +77,97 @@ The flip routine in the **IP20** PROM source derives its EEROM address by flippi
 
 No NT-era PROM, ARCS extension or kernel for IP22 or IP24 is in the held sources. Searches of the document library for NT on the Indy and Indigo2 found nothing.
 
+## 5. The EEROM word map, the other processors and what each MC reset bit restarts
+
+Added to answer which MC reset bits reach what, what the EEROM words hold, how R4600 and R5000 modules differ, and whether the EEROM is
+a real EEPROM. Ratings: the grades above, and the QEMU manual-page rating (*established* for a published specification, *software
+expectation* for what the stock PROM or IRIX reads or relies on, *inferred*, *unknown*). The MC specification is the one cited at the top.
+Nothing was run and no hardware was read.
+
+### EEROM words
+
+The stream is clocked out most significant bit first, so stream bit *s* is word *s* div 16, bit 15 minus (*s* mod 16). The MC takes
+stream bits 0 to 2; the R4000 mode bit *n* is stream bit *n* + 3. *Established* (MC specification 2.9; the PROM's read routine, section 3).
+
+| Word and bits | Content | Grade | QEMU rating |
+|---|---|---|---|
+| word 0 bit 15 | first MC bit: the machine's endian mode, 1 = little (the source's constant) | established | *established* for the role, *software expectation* for the sense |
+| word 0 bit 14 | second MC bit: HPC GIO64 width, 0 = 32-bit, 1 = 64-bit; the MC uses it for boot ROM fetches before software runs (MC specification 2.9 and the GIO64 arbitration register text) | established | *established* |
+| word 0 bit 13 | third MC bit: reserved, nothing held uses it | established as reserved | *established* |
+| word 0 bit 10 | the R4000's own `EndBit`, 1 = big-endian (R4000 mode bit 2) | established | *established* |
+| word 0, other bits, and words 1 to 15 and the first three bits of word 16 | the rest of the R4000 mode stream, as the R4000 manual's boot-mode table defines it | established for the layout rule; the shipped values were never read | *established* |
+| word `0x11` (17) | for an R4600 or R4700 with a secondary cache: the cache size in 4 KiB pages; zero for the primary-cache-only part. Read by the PROM's secondary-cache sizing routine for those parts and by the kernel's cache set-up; the PROM image reads it at `0xbfc0ea14` (IP22 5.3 Rev E, already above) | established | *software expectation* |
+| word `0x11` position | beyond the 259-bit stream, so the processor never clocks it; it is a software-only field in the same part | inferred from the arithmetic | *inferred* |
+
+The same serial interface and part also hold the system-identification data (MC specification 5.6: "the interface is the same as the
+interface to the system identification EEROM"). Which words those occupy is **unknown**.
+
+### What kind of part it is
+
+- **It keeps its writes.** The MC specification's design depends on it: the processor writes the EEROM, forces a cold reset, "when the
+  processor comes back up it will be using the new values", and the EEROM is the only source of the mode bits at power-on
+  (specification 2.9, 5.6). The write sequence is the standard serial-EEPROM one (write enable, write with a ready poll, write disable) and the
+  ready wait is the self-timed write of a non-volatile part (specification 5.6: SI reads high when done). Established for the design and the
+  protocol, *established*; that a value survives a power cycle is inferred from it being the power-on source, *inferred*.
+- **Part number and endurance:** the protocol is the 93C56-family microwire sequence (inferred); no part number, capacity or write
+  endurance is stated. **Unknown**, *unknown*.
+- **The boot PROM is a separate part and its type is not settled.** HPC3 provides a write-enable register for the boot PROM, resetting to
+  writes disabled, and says it exists "to provide support for future use of a FLASH PROM"; the MC's `PROM_WR_EN` bit only chooses whether a
+  PROM write raises a bus-error interrupt (HPC3 specification, PBUS section; MC specification 5.1). Established for the registers,
+  *established*. The kernel header names the write-enable address and no use was found in the PROM, IP22 kernel and header sources, and the shipped `flash` tool
+  knows only the Everest, Racer and SN boards; so no shipped software reprograms an IP22 or IP24 PROM in place (the tool strings are
+  established, the absence in other code is inferred). A PROM swap is therefore the way to change the PROM, *inferred*; the part type
+  (mask ROM, EPROM or flash) is **unknown**.
+
+### The other processors
+
+- **R4000 and R4400.** The layout above is the R4000's. Established, *established* (R4000 manual, boot-mode table).
+- **R5000 and the QED RM52xx family.** The boot-mode stream has a different layout: stream bit 0 is reserved zero, bits 1 to 4 the block
+  write data pattern, bits 5 to 7 the clock multiplier, **bit 8 `EndBit`** (byte order, ORed with the `BigEndian` pin), bits 9 and 10 the
+  non-block-write mode, and so on to bit 38, with bits 39 to 255 reserved and required to be zero (VR5000 User's Manual, Table 10-1; the
+  RM5271 data sheet's Table 4 has the same byte-order bit and a different multiplier encoding). Established, *established*.
+- **If an R5000 module clocks the same EEROM** from stream bit 3 as the MC does, its `EndBit` would be EEROM stream bit 11, word 0 bit 4
+  (`0x0010`), not word 0 bit 10. The stock flip toggles word 0 bit 10, which for an R5000 would be stream bit 5, inside the block-write
+  data-pattern field, and never touches bit 4. **Inferred**, conditional on the shared EEROM. The 5.3 Rev B10 image
+  that ships for R4x00 and R5000 modules flips the same two bits for every processor and tests no PRId before it (IP24 `0xbfc003c0` to
+  `0xbfc003f4`, flip routine `0xbfc0a810`; read for this page, the same instructions as IP22's at the same addresses up to the call).
+  Established for the image. So SGI's own repair path is only known to be right for the R4000 layout.
+- **How an R5000 module takes its byte order is unknown.** Three readings fit: its own mode ROM on the module with the MC's EEROM
+  unused by it, the shared EEROM with a different bit position, or the `BigEndian` pin tied to the MC's endian signal. The PROM's R5000 cache
+  code reads the secondary-cache configuration from Config, not from EEROM word `0x11` (the sizing routine's R4600 and R4700 branch is the
+  only one that reads it; shared PROM library source, not checked in the IP24 image), *software expectation*. Route: a CPU-module schematic or a
+  continuity record of the R5000 module, or the R5000 daughter-card EEROM contents. **Unknown**, *unknown*.
+- **R4600 and R4700.** No manual is held. The EEROM word `0x11` shows the module EEROM carries processor-specific data for them. Whether their
+  mode stream has the R4000's layout is **unknown**.
+
+### The MC reset bits
+
+| Bit | Specification text | What it restarts | Rereads the EEROM | Grade | QEMU rating |
+|---|---|---|---|---|---|
+| `SIN` (CPUCTRL0 bit 9) | resets the entire system, "the same effect as cycling power" | the whole machine, the MC included | yes, as at power-on | established | *established* |
+| `WR_ST` (bit 16) | "warm restart": starts an R4000 reset sequence without resetting any other chip and most of the MC; refresh continues | the R4000, by what is **inferred** to be the sequence of 2.9 steps 3 to 10 (power-OK, 256-bit read, cold reset, reset) | yes, **inferred**: the specification calls the sequence a restart of the R4000's initialisation, the adjacent bit says "does not reread", 2.9 and 5.6 say a forced cold reset reloads the EEROM, and the PROM source's stated purpose is to reload it | the text established; the reread inferred | *established*, *inferred* |
+| `WRST` (bit 19) | warm reset to the R4000 | the R4000's reset pin only | no (stated) | established | *established* |
+| `DOG` watchdog (bit 8 enable) | on expiry resets the machine "as if power was cycled" | the whole machine | yes, as `SIN` | established | *established* |
+
+Which MC registers `WR_ST` leaves alone is **unknown**: the specification says "most of" the MC and lists none. DRAM refresh keeps
+running (established). **MEMCFG** is not stated either way; the stock PROM does not depend on it, because its reset path stores zero to
+both bank registers and re-probes every bank before any use (IP22 `0xbfc00f70` to `0xbfc00f80`, read for this page).
+That makes the choice invisible to the stock PROM: established for the PROM, *software expectation*.
+
+**CPUCTRL0 bit 18 (`LITTLE`) on `WR_ST`.** The specification says the bit is set automatically by the boot-time EEROM and that the
+BIG/LITTLE pin follows the register. It does not say a `WR_ST` reloads it, and the MC's three leading EEROM bits are read in the MC's own
+reset sequence (2.9 step 2), which `WR_ST` does not run. So `WR_ST` leaving bit 18 as software wrote it is the likelier reading, *inferred*.
+Two facts agree with it: the stock flip stores a whole-register value of `0x10000`, which clears bit 18 whatever it was (right for the
+repair direction, and no help for a byte-order change toward little-endian), and SGI's own little-endian PROM build writes CPUCTRL0 with bit 18
+set at the start of every run (section 4). A little-endian rebuild must therefore set the bit itself; if the bit does follow the EEROM,
+setting it again is harmless. *Inferred*.
+
 ## What remains unknown
 
 - Whether the shipped little-endian repair path works on the Indy and Indigo2 MC (the wrong-view EEROM access above). Settling it needs a run of the PROM on a machine whose EEROM was written little-endian: hardware, not assumed here.
 - The behaviour of IP22 5.1 Rev B and IP24 5.0 Rev B6 (images held, routine not read).
 - Whether any MC revision other than A and B (the Indy and Indigo2 parts are not named in the specification) resets differently.
-- Whether `WR_ST` re-reads the EEROM on the hardware: no held document says so in words (section 3), and no hardware run shows it.
+- Whether `WR_ST` re-reads the EEROM on the hardware: no held document says so in words (sections 3 and 5 give the reading, **inferred**), and no hardware run shows it.
 - Whether SGI ever produced a little-endian IP22 or IP24 PROM image. None is held.
 - The HPC3 and device side of a little-endian CPU (the PROM clears the descriptor-endian flag, the kernel sets it); not read beyond the two lines above.
 
