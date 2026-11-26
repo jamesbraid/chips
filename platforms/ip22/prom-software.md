@@ -77,6 +77,50 @@ After that the reset path (established as call order, roles inferred):
 6. `0xbfc008fc` stores `0xfeeddead` at `0xa87c7d40` (an "initialised" marker, tested later by `0xbfc00638`), puts the stack at `0x087ffff0 - 4096 - 24` in the segment
    the return address came from, calls `0xbfc0195c`, then `j 0xbfc021a0` (the main routine).
 
+## The IP24 5.3 Rev B10 reset path, and what a restart after the flip runs
+
+Added to give a second reading of the pre-flip path in both images, the same path for the Indy image, and what the PROM does on the far side of
+a flip-induced restart. Both images are the flat 524288-byte files listed in [prom-images.md](../../references/prom-images.md), loaded at
+`0xbfc00000` with no container to unpack. The IP24 image is `SGI Version 5.3 Rev B10 R4X00/R5000 IP24 Feb 12, 1996` (sha256 `333a0b2e39bb828a28a758b6f633ae7290030129dc747297a1be68dc317b86ae`).
+Both were disassembled again for this page with a second disassembler; nothing differs from the reading above. Grades: established
+(read), and the QEMU manual-page rating *software expectation* for what a stock PROM does or relies on. Nothing was run.
+
+**The pre-flip path agrees in both images.** `0xbfc00000` is `j 0xbfc003c0`. From there: Status is written with `0x30410000` (`SR`, bit 20, clear), Cause, PageMask, WatchLo and WatchHi are
+cleared, Config is written with `2`, read back, bit 15 is masked, and a clear bit calls the flip: `jal` at `0xbfc003f4` to `0xbfc01f00` in
+IP22 5.3 Rev E and to `0xbfc0a810` in IP24 5.3 Rev B10. The instructions from `0xbfc003c0` to `0xbfc003f4` are identical in the two images.
+
+**The restart is not told from a power-on.** The reset routine itself, from `0xbfc003c0` to its jump to the main routine, reads no Status, Cause, RAM
+word or MC reset-cause register before or after the flip: the first Status access is the write above, which overwrites `SR`, and the
+`0xfeeddead` marker it stores is rewritten unconditionally and is tested only by the interactive-mode entry, for PROM-RAM validity. So a
+restart that `WR_ST` causes takes the same straight-line start-up as a power-on. Established for the reset routine in both images. The
+routines it calls and the main routine (`0xbfc021a0`, IP24 `0xbfc02000`) were not read line by line for such a test; the source's versions have none, so
+that part is inferred for the images.
+
+**What the restart redoes** (call order read in both images; roles are as inferred above and from the source's order):
+
+| Step | IP22 5.3 Rev E | IP24 5.3 Rev B10 | What it touches |
+|---|---|---|---|
+| MC clear, `CPUCTRL0`, `CPUCTRL1`, memory timing, refresh wait | `0xbfc00404` to `0xbfc00550` | `0xbfc00404` to `0xbfc00520` | every MC control word is written in full, so the restart leaves nothing of the previous value; the 625-tick wait on the refresh counter is repeated |
+| HPC3 / peripheral bus set-up | `0xbfc00964` | `0xbfc00a3c` | PBUS and HPC3 registers |
+| Audio transmit start | `0xbfc00b2c` | `0xbfc00bd0` | |
+| On-board SCSI controller | `0xbfc00d4c` | `0xbfc00dcc` | |
+| Interrupt controller | `0xbfc00cb4` | `0xbfc00d58` | INT2/INT3 |
+| Serial console set-up | `0xbfc03e00` (with the BEV handler `0xbfc03a80`) | `0xbfc039e0` | the console UART |
+| MC and HPC3 path tests | `0xbfc04200`, `0xbfc042d0` | `0xbfc03de0`, `0xbfc03eb0` | print only on failure |
+| Memory configuration | `0xbfc00f50` | `0xbfc01070` | `MEMCFG0` and `MEMCFG1` zeroed, then every bank probed, programmed and tested; the sub-bank refresh nibble adjusted |
+| PROM RAM and stack | `0xbfc008fc` | `0xbfc009d4` | marker word and stack rewritten |
+| Main routine | `0xbfc021a0` | `0xbfc02000` | |
+
+So after a flip the machine re-sizes and re-tests memory and rewrites `MEMCFG`: whatever the restart left in the MC's bank registers is
+irrelevant to the stock PROM. DRAM contents are kept alive by refresh through the restart but the PROM's memory diagnostic and clear then
+overwrite them (the clear is a decompiler reading above, inferred). No restart marker, no handed-over entry and no stored byte-order intent is
+carried across: a program that wants to run after the flip has to be reloaded from media by the restarted PROM. Established for the call order;
+inferred for the clear.
+
+**Where the first console line comes from** was not mapped: the serial set-up is the sixth step above, and the first normal line is printed from
+the main routine (the path tests print only on failure). Unknown for the images. The functions inside the main routine, the test order and the console-selection logic are described in the later sections of this page
+for IP22 5.3 Rev E; IP24 5.3 Rev B10 has not been mapped past the table above.
+
 ## Memory and cache initialisation
 
 Memory (established as flow, inferred as roles). `0xbfc00f50` zeroes the two MC bank configuration registers (`+0xc4`, `+0xcc`), then
