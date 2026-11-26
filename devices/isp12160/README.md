@@ -68,6 +68,51 @@ Image header, as read in all the images here: word 1 is `0x1041`, word 2 zero, w
 
 Licence of the public image. The Linux firmware repository's `WHENCE` lists `qlogic/12160.bin` (with `1040.bin` and `1280.bin`) as "Licence: Redistributable. See LICENCE.qla1280 for details", SPDX BSD-3-Clause. Ben Hutchings added that in commit `a817a9b8707153ac723ddb1a534f451ff78c9ee8` (2015-10-18), whose message says the files had been available from QLogic's ftp site under a BSD-ish licence. `LICENCE.qla1280` is the three-clause BSD text with QLogic's copyright for 1995 to 2000: redistribution in source or binary form is permitted if source redistributions keep the notice and disclaimer and binary ones reproduce them in the documentation, and the author's name is not used to endorse derived products. The BSD source files carry the identical text in the header of `asm_12160.h`. Linux's earlier `firmware/WHENCE` (before that commit) read "Allegedly GPLv2+, but no source visible". Established: the terms as published in those headers and in `LICENCE.qla1280` permit redistribution with notices. Not established: the original publication by QLogic beyond the 2015 commit message. A project that ships the image reproduces the notice. The IRIX image is SGI's and carries no such licence.
 
+## Microcode carried in the CPU PROMs
+
+Added to answer whether the Origin and Fuel PROMs carry QLogic microcode and how they load it. Grades are this repository's; the
+QEMU manual-page rating for what a stock PROM carries or relies on is *software expectation*. Nothing was run and no hardware was read.
+
+**Yes: the I/O firmware is inside the base I/O image each CPU PROM nests.** The IP27 PROMs 6.11 and 6.156 and the IP35 PROMs 6.210 and 6.211
+each hold a gzip stream of the base I/O PROM in their payload (payload offsets `0x66370` in 6.11, `0x75e00` in 6.156, `0x8bbb0` in 6.210 and
+6.211; the IO6 PROM's whole payload is such a stream). Inflated, each image carries its own copy of QLogic RISC microcode, in the vendor's array
+form: a branch word `0x0078`, then `0x1041`, zero, the length in 16-bit words, zero, a banner string, and the code, big-endian, the words summing
+to zero modulo 65536 (all checked). Established, *software expectation*; the images are not committed.
+
+| PROM | Inflated image offset of the array | Banner | Length (words) |
+|---|---|---|---|
+| IP27 6.11 | `0x9c8c8` | ISP1020 Firmware Version 02.26 | `0x2bda` |
+| IP27 6.156 | `0xa9aa0` | ISP1020 Firmware Version 02.55 | `0x2bb6` |
+| IP35 6.210 | `0x13ad60`, `0x140478`, `0x1473f0`, and the Fibre Channel image near `0x14df9d` | ISP1020 02.55, ISP1240 08.03, ISP1216 10.04, ISP2200 02.00.35 | `0x2b87`, `0x37b5`, `0x3537`, not read |
+| IP35 6.211 | the same four, 40 bytes earlier | the same | the same |
+
+- **The part's own image is among them.** The ISP12160 image in IP35 6.210 and 6.211 is "ISP1216 Firmware Version 10.04", 13,623 words (`0x3537`), loaded
+  at RISC address `0x1000` like every other. The IRIX 6.5.30 kernel object's copy of the same banner is 13,853 words, so the PROM and the kernel copies of the 10.04 banner differ in length. Established; why is unknown.
+- **The older images also hold a QLogic self-test image.** "ISP1020 Self Test Firmware Version 01.00" sits in the 6.11, 6.156 and IO6 images beside the
+  ISP1020 one. The 6.5.30 Octane PROM image carries the ISP1020 02.55 array twice and the self-test image once.
+- **The IP27 ISP1020 array is the one in the source tree.** The 11,191-word array in the standalone-driver header equals the 6.156 image word for word
+  over the first `0x2bb6` words; the banner inside says 02.55. Established.
+
+**How the PROM loads it.** The IP27 base I/O PROM's driver, whose source is in the tree, does the following, and the 6.156 image carries the matching messages:
+soft-reset the chip (the interface control register's soft-reset bit, then the RISC reset and release commands, then the BIOS-enable write);
+poll mailbox 0 until it reads zero (the self-test has finished); run the mailbox register test (command `0x0006`, mailboxes 1 to 7 loaded with `0x1111` to
+`0x7777`, each compared on return); set the bus configuration register; then load the image. The source offers two loads: one transfer by DMA
+(command `0x0001`, risc address in mailbox 1, the DMA address halves in mailboxes 2 and 3, the length in mailbox 4) and one word at a time (command
+`0x0004`, mailbox 1 the address, mailbox 2 the word). The 6.156 image carries the **word-at-a-time** failure string ("WRITE RAM WORD Command Failed") and no DMA-load
+string, so it loads word by word. It then verifies: it sums the words as it writes them and compares the sum with the chip's verify-checksum command
+(`0x0007`; the image has "ISP Firmware Checksum mismatch: theirs, mine"), executes the firmware at the load address (command `0x0002`, the
+image carries "EXECUTE FIRMWARE Command Failed") and asks the chip about the firmware (`0x0008`). The image also has a word-by-word read-back message
+("Firmware Data Mismatch") that the source's default build leaves out; whether the image runs it is unknown. Established for the source and the strings; the image's
+exact order of calls was not traced instruction by instruction, so the order is **inferred** from the source.
+
+The IP35 base I/O image carries a different driver ("qlfc_load_firmware failed", "Verify Checksum Command Failed", "RESET: starting firmware at address"), with
+messages for a load, a verify and an execute, and a Fibre Channel path. Whether its ISP12160 load is the word-at-a-time or the 64-bit DMA load, and its order
+of calls, were **not read**; the likely reading is the IRIX object's DMA load above (*inferred*, from the shared firmware source). The checksum the chip
+verifies is the 16-bit word sum of the whole array including the leading branch word, zero modulo 65536 (all images checked).
+
+**What a model needs.** A QLogic model has to accept the chip's own sequence: soft reset, mailbox register test, load at `0x1000`, verify checksum, execute, about-firmware.
+The checksum rule above is the one the images satisfy. Whether the chip requires the self-test to finish before the first mailbox command is **unknown**.
+
 ## Channels and bus resets
 
 Two channels, each a separate SCSI bus with its own selection timeout, reset delay and target state. The data sheet
