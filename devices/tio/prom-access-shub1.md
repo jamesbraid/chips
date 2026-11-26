@@ -351,6 +351,55 @@ the part at `+2`, the revision byte at `+4`, the route word at `+24`, the class 
   bus word = 0; the 2019 `0006:00` is segment 6, bus 0, which fits this (the kernel in those logs is not identified, so which of the two requests it sent is unknown).
   Unknown: the first caller of `0xffb2d450` with a zero third argument (the PROM's own I/O discovery step), the value the SAL `0x02000065` read side returns, and whether the shipped Prism kernels of the 2019 logs send either request.
 
+## 8. The `0x1_5003_15xx` block at a TIO's NASID: the node-die routine, not a peer (read 2026-11-25)
+
+Same image and method as above (Ghidra decompile for the control flow, `ia64-linux-gnu-objdump` listing for every address and constant quoted). Nothing was run and no
+hardware was read. Question: an emulator run of the stock PROM on a two-node Prism model stops with a read at physical `0x4950031500` (NASID 1, the TIO, global window,
+`0x8000_0009_5003_1500`). What is that block on a TIO, and does the PROM wait on a TIO there?
+
+**Answer.** The block is the SHub 1 firmware-word block ([`cpu_hist`, `fw_word_1540`, `cpu_bits`, `fw_debug_word` and the barrier words](../shub/registers.md)). It is the SHub's local-block form of
+the offset (bit 32 set, `0x1_5003_1500` to `0x1_5003_1580`). A TIO has no such register in any source held (**unknown** whether the hardware decodes it). **No peer wait or barrier treats a
+TIO as a peer** (established). The only code that reaches that block at a TIO's NASID is the node-die routine, and the TIO reaches it only when a request to the TIO's system controller
+gets no reply. The PROM goes on afterwards whatever the words read, because it tests none of them.
+
+**No peer wait (established).**
+
+- The discovery barrier (`0xffa47870`, "Waiting for peers to complete discovery", message string `0xffbb0f00`) loops over the discovered objects from the second one. It takes an object
+  only when the 64-bit word at object `+0x58`, masked with `0x1ff0000`, equals `0x10000` (listing: `movl r47=0x1ff0000` and `mov r48=65536` at `0xffa47af0`, `and` and `cmp.eq` at `0xffa47d46` and `0xffa47d50`).
+  That is object kind byte `+0x5a` equal to 1 with bit 0 of `+0x5b` clear. Kind is the class's slot `0x190` answer: SHub 1, router 2, TIO 3 ([7.1](#71-attachment-over-numalink-established-for-the-prom-not-through-the-shubs-xio-port)),
+  so a TIO is skipped. For each SHub it takes it reads the peer's `SCRATCH1` through class slot `0x168` (`0x1_101d_0080`) and its progress count at `0x1_5003_1580` (`0xffa469f0`, `movl` at `0xffa46a16`).
+- The master election arrays and the tree and global barriers take class-1 entries only ([the barrier section](../../software/firmware/snprom/numalink-neighbours.md#barriers-master-election-and-the-stages-after-distribution-with-a-second-node);
+  not re-read here).
+- The early and late init walks (`0xffa1a9e0`, `0xffa1ac80`) do include class 3, and call the TIO's own slots `0x28` and `0x30`. Those touch the TIO words of section 2 (`0x901d_0080` and friends), not `0x1_5003_15xx`.
+
+**The die routine at a TIO (established for the code).** The trigger is the L1 request `0x100b` that TIO class slot `0x2f8` (`0xffa1efd0`, a jump to `sysctl_init` `0xffa1f430`) sends for the TIO's own object
+(the PROM-version report: three integers, 1, 5 and 4). With no reply for 3,000,000 ticks, `0xffa82a10` calls `0xffad2cb0(nasid, 0x8d)` with the object's
+NASID, which is the TIO's. The routine then, in order, all through the global window of that NASID (`0x8000_0008_0000_0000 | nasid << 38 | offset`). Rows 2, 2b and 3 repeat for k = 0 to 3:
+
+| # | Access | Address (offset) | Value |
+|---|---|---|---|
+| 1 | read the identity word (record build `0xffa0f8c0`) | `0x1_0000_0000` | the TIO's `0x4422` picks the TIO class for the steps below |
+| 2 | for slice k = 0 to 3 (`0xffa0e0d0`): 8-byte read, then 8-byte write | `0x1_5003_1500 + 0x10 k` | write `old << 8 \| 0x8d` |
+| 2b | same call: two 16-bit stores (the LED words) | `0xf_fed0_0000 + ((k >> 1 & 1) << 16)` and `0xf_fed2_0000 + (((k >> 1 & 1) ^ 1) << 16)` | `0x8d` with bits 5 and 6 added when that bit is 1 |
+| 3 | TIO class method `+0xf8` (`0xffa99000`) with bit 26 + k, value 0: spin-lock read of `0x901d_0188` (limit 1,000,000 us), read-modify-write of `0x901d_0000` clearing bit 32 + 26 + k (bits 58 to 61), write 0 to `0x901d_0180` | TIO form | any |
+| 4 | `0xffa0aee0`: read-modify-write, bit 39 set | `0x1_101d_0080` | any |
+| 5 | `0xffa9fc70(nasid, 0, 0)`: write | `0x1_2000_0000` | `0x1_0001_0000_0000` |
+| 6 | same: read, then write with bits 29:26 cleared | `0x1_5003_1550` | any |
+| 7 | wait 300,000 us (`0xffa0db90`) | | |
+
+The display step in front (the `ERR 8d` text) is skipped for a TIO: its condition is the object's tag word and display flag, and the TIO's object is the scratch one the failing request still holds (the same reasoning
+as [the stand-in section](../../software/firmware/snprom/numalink-neighbours.md#time-retries-failure-established); inferred for the TIO, since no TIO object was traced).
+
+- **No value is tested.** Rows 2 to 6 keep or rewrite what they read; the only loops are the spin lock of row 3 (`0xffa0ad80`: poll `0x901d_0188` bit 0 for up to 1,000,000 us per bit, four bits, then go on regardless: it returns -9 and every caller here drops it).
+  Established (decompile of `0xffad2cb0`, `0xffa0e0d0`, `0xffa99000`, `0xffa0aee0`, `0xffa9fc70`; listing for the addresses and the `shl` at `0xffa99056`).
+- **No park.** `0xffa9fc70` halts the processor only for route 0, its own NASID and its own slice (`0xffa9fba0`). A TIO's NASID is never the local one, so the routine returns after the delay and `sysctl_init` drops the `-24`
+  (the caller at `0xffa1f62c` ignores it). Established. A silent `0x100b` at a TIO costs about 3.3 s of the node's RTC plus up to 4 s of lock waits.
+- **Rows 2, 4, 5, 6 and 2b use the SHub's offsets on a TIO.** The die routine never asks the class for them. Nothing on the TIO side of the PROM touches `0x1_5003_15xx`, `0x1_101d_0080` or `0x1_2000_0000` otherwise, so a TIO model that
+  has no such registers is not wrong for the boot; it only has to survive these accesses (accept the stores, return any word for the loads) or never have a request time out.
+- **What the hardware does** with a load or store to those offsets at a TIO (error response, ignore, alias) is **unknown**. Route: a TIO register specification, or the system controller's behaviour on `0x100b` (below).
+- **The reset path touches the TIO too (established).** SAL `0x02000002` (`SN_SAL_SYSTEM_RESET`, `0xffb1ba90`) calls the class `+0xf8` method of every NASID in the node table with bit `0x3b` and value 1. For the TIO that is `0xffa99000` again:
+  lock `0x901d_0188`, read-modify-write of `0x901d_0000` (unchanged: the mask is `1 << 91`, and an IA-64 `shl` by more than 63 gives 0), release `0x901d_0180`. A model keeping the pair as plain storage satisfies it.
+
 ## Differences between our two pages, and what really differs in the firmware
 
 Several items first appeared as differences only because the SHub 2 page had not listed them. The SHub 2 10.54 image has all of these as well: the ITTE map writer
