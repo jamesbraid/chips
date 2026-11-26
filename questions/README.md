@@ -514,3 +514,7 @@ Checked the "Madison L3 cache-as-RAM: what PAL 520's commands do in silicon" ent
 ## TPU (added with devices/tpu)
 
 - **TPU: instruction semantics, microcode, library and arithmetic.** *[route: missing source; no hardware route planned]* Unknown: what the sequencer instructions beyond the bootstrap and barrier do, the datapath microcode format, the user library, number formats, interrupt condition routing, reset values, the board type code history, the Plus revision, shipments and withdrawal. See [questions/tpu-open.md](tpu-open.md).
+
+## O2 CPU module and mode PROM (added with platforms/ip32/cpu-module-connector.md)
+
+- **O2 R5000-family modules: the mode-PROM pad wiring and the software cold reset.** *[route: missing source]* Unknown: what each of the eight mode-PROM pads connects to (in particular the output-enable and chip-enable pads and the two spare pads), which net feeds the processor's `VccOk`, and whether CRIME 1.1 pulses `DCOK` on control bit 11. CRIME 1.5 leaves `DCOK` asserted on a cold reset (established). Next: the R5000 and RM-series module schematic or a CRIME 1.1 specification; a measured capture of `VccOk` across a bit-11 write only under a plan the owner agrees ([platforms/ip32/cpu-module-connector.md](../platforms/ip32/cpu-module-connector.md)).
