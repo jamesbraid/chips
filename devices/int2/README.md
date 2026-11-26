@@ -36,7 +36,7 @@ access. The PROM's one exception is that it writes the first 8254 counter at `+0
 | `0x07` | local 0 mask | rw | enable per source |
 | `0x0b` | local 1 status | r | raw level of eight sources |
 | `0x0f` | local 1 mask | rw | enable per source |
-| `0x13` | VME status | r | VME request levels; bit 0 is also the vertical-retrace status |
+| `0x13` | VME status | r | VME request levels; bit 0 is also the graphics slot's vertical-blanking status, high during blanking ([below](#vertical-blanking-status-in-vme-status-bit-0-established-as-software-behaviour)) |
 | `0x17` | VME 0 mask | rw | which VME levels reach local 0 bit 7 |
 | `0x1b` | VME 1 mask | rw | which VME levels reach local 1 bit 3 |
 | `0x1f` | port config | rw | five bits: serial port select, retrace latch, power |
@@ -136,6 +136,39 @@ read-modify-write:
 - **Bit 0.** Header names it a cache-parity flag on IP20; no shipped code touches it. Unknown.
 
 NetBSD names this offset the map polarity register and Linux the VME polarity register for the Indy generation; no Indigo code treats it that way, and the bytes at `0x13` to `0x1f` are the VME block plus this port here.
+
+## Vertical-blanking status in VME status bit 0 (established as software behaviour)
+
+Bit 0 of the VME status byte (`0x1fb801d3`) is the graphics slot's live vertical status. **It reads 1 while the picture is in vertical blanking and 0
+while lines are being scanned out.** Three independent software uses agree:
+
+- The Express (GR2) power-on test waits for the bit to read 0 and then for it to read 1, and a comment on the
+  second loop saying it waits for vertical blanking to begin before it touches the XMAP5 colour tables; the VDMA diagnostics that read the XMAP colour table wait for 1 under a comment saying they
+  wait for the vertical blanking state (`[source]` `stand/arcs/ide/fforward/graphics/EXPRESS/gr2_pon.c` `chk_xmap_regs`, and `.../EXPRESS/vdma/gr2_stpstrt.c`
+  and `gr2_skpbyte.c`). The header comment on the bit (`IP20.h` `VRSTAT_MASK`, which calls it a "no interrupt" status) does not say which level is blanking; the diagnostics do.
+- The IRIX 5.3 kernel's retrace handler (`[binary]` `IP20boot/gr2.a`, `gr2_retrace.o`, `Gr2RetraceHandler` `0x100000dc` to `0x10000104`) reads the bit and,
+  while it reads 0, waits one microsecond and reads again, at most ten times; it then carries on whatever the bit says. It runs this at the head of a
+  retrace interrupt, before it rewrites XMAP5 mode words. So the 0-to-1 edge of this bit and the latch in local 1 bit 7 arrive together (inferred: the
+  handler would otherwise burn 10 microseconds every frame).
+- The 4.0.5D PROM waits for the bit before its XMAP5 setup, with a bound (`[binary]` `0xbfc0ea9c`, taken when its second argument is 1; loop `0xbfc0ead0` to
+  `0xbfc0eaf0`: at most 20000 polls with the delay routine `0xbfc0a9cc` called with 1 in between) and carries on when the bound runs out. The 4.0.5G PROM's
+  Express power-on test (`0xbfc0687c`; loops at `0xbfc068f4`, `0xbfc06908`, `0xbfc06a24`, `0xbfc06a38`) has **no bound**: it spins until the bit reads 0,
+  then until it reads 1, and hangs if the bit never changes.
+
+How long it stays high: the blanking interval of the frame. The only numbers in the tree are a diagnostic's: it treats lines 1059 onwards, and lines up to
+about 29, as safe for XMAP5 writes (`[source]` `xmaptest1.c`: `HI_FRNTPORCH_START` 1059, `HI_BCKPORCH_END` 34 less a margin of 5) with a 1024-line active
+picture, so blanking is roughly 40 of about 1065 lines, a few percent of the frame, under a millisecond at 60 Hz (inferred; no document gives the vertical
+totals and the timing images are not decoded). Nothing reads the bit for its duration or its edges beyond the uses above.
+
+The Entry (LG1) does not use it: no load of `0x1fb801d3` appears in the IRIX 5.3 `lg1.a` or `kernel.o` (the same search finds the Express handler), and in
+both PROMs only the Express routines above read it. Whether the Entry board drives the line is **unknown**; the retrace latch in local 1 bit 7 is the same
+GIO line 2 the Entry's retrace handler uses.
+
+**What the model must do (inferred from the above).** Express board: raise the bit at the start of vertical blanking together with the local 1 bit 7
+latch and drop it at the end, in virtual time, so that a PROM spinning in a tight loop sees 0 then 1 every frame. A model that holds the bit at 1 passes the
+bounded 4.0.5D wait and hangs the 4.0.5G test at `0xbfc068f4`. A qtest can read the byte across two frame times and see both levels, and check that the
+local 1 bit 7 latch sets at the 0-to-1 edge and clears only on the port register pulse. Entry board: no shipped software depends on the bit; leaving it at 1
+is safe.
 
 ## 8254 timer block (established)
 

@@ -1,6 +1,6 @@
 # generated from devices/ and formats/ by defs-gen - do not edit, change the source
 # defs-gen 4
-# input sha256 dc65ea659bb99218afb9427b770a315cc4c3153b45c82074c4cfd7048d3c89f9
+# input sha256 68e19645a412018946d04d57b2c80481447afe960a98ac89db1c4fc62f11fd19
 [package]
 name = "hwdefs"
 version = "0.1.0"

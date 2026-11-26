@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/int2/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 9aa2d84c7045671ff7d877978639141d6992092f1dffcab422872c449039f3c6 -->
+<!-- input sha256 99065b9f8608587252309fddf900787d132106f24c22a030e04cbdea380b531a -->
 <genxml unit="int2" prefix="INT2" title="INT2 local interrupt controller and 8254 timer block (Indigo, R3000 and R4000 boards)">
   <doc>The Indigo's interrupt multiplexer: two local interrupt status and mask registers, the VME interrupt status and masks, a five-bit port register that also acknowledges the vertical-retrace latch, a timer acknowledge strobe and an 8254 timer block. Offsets are from the INT2 base, physical 0x1fb801c0 on both the R3000 and R4000 Indigo boards, and name the byte a big-endian CPU addresses: each register is one byte on a 4-byte stride and sits in the low byte lane, so a little-endian CPU addresses the same register 3 bytes lower (0x1fb801c0 for local 0 status). Names follow the shipped IRIX header for the R4000 Indigo and, for the 8254, the standard part; NetBSD's names for the same offsets are in the page. Grades: established means read in full in the R4000 Indigo kernel object or the 4.0.5D PROM (the README cites the addresses) or stated by a public header; inferred means a reasoned reading; unknown means nothing shipped settles it. Nothing was measured on a board. The prose is in devices/int2/README.md and the interrupt routing table in the R4000 Indigo platform directory.</doc>
   <struct name="LOCAL0_STATUS" size="1" grade="established" register="yes" offset="0x3" access="r" reset="unknown">
@@ -17,7 +17,7 @@
     <doc>Enables local 1 sources toward the CPU. All eight bits read back.</doc>
   </struct>
   <struct name="VME_STATUS" size="1" grade="established" register="yes" offset="0x13" access="r" reset="unknown">
-    <doc>VME interrupt request levels 1 to 7 in bits 1 to 7 (inferred from the header names; no shipped R4000 Indigo code reads it for VME). Bit 0 is read by the GR2 retrace handler as the vertical-retrace status, active low (the header says 'no interrupt' when set): the handler polls it up to ten times 1 microsecond apart. NetBSD names this offset the map status register of the Indy's INT3 and gives it a different meaning.</doc>
+    <doc>VME interrupt request levels 1 to 7 in bits 1 to 7 (inferred from the header names; no shipped R4000 Indigo code reads them for VME). Bit 0 is the graphics slot's live vertical status: it reads 1 during vertical blanking and 0 while lines are scanned out (established as software behaviour: the Express power-on test waits for 0 then 1, the diagnostics wait for 1 under a comment about vertical blanking, and the kernel retrace handler polls up to ten times, one microsecond apart, for 1; the header's "no interrupt" comment does not say which level). The 4.0.5G PROM spins on it without a bound, so a model must toggle it every frame in virtual time. Only the Express board is known to drive it. NetBSD names this offset the map status register of the Indy's INT3 and gives it a different meaning. A qtest can read it across two frame times and see both levels.</doc>
   </struct>
   <struct name="VME0_MASK" size="1" grade="established" register="yes" offset="0x17" access="rw" reset="0x0">
     <doc>Which VME levels may raise local 0 bit 7. The IRIX routine that targets an I/O interrupt at the CPU sets bit n in this register. The PROM never reads this register back.</doc>

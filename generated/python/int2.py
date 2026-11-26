@@ -1,6 +1,6 @@
 """generated from devices/int2/registers.toml by defs-gen - do not edit, change the source
 defs-gen 4
-input sha256 9aa2d84c7045671ff7d877978639141d6992092f1dffcab422872c449039f3c6
+input sha256 99065b9f8608587252309fddf900787d132106f24c22a030e04cbdea380b531a
 INT2 local interrupt controller and 8254 timer block (Indigo, R3000 and R4000 boards)"""
 
 UNIT = 'int2'
