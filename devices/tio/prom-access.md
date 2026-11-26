@@ -199,10 +199,11 @@ Late init calls `0xff4cc2d0` (the TIO bring-up, "tio_init"; same logic as the SH
   inferred). The register `0x1000_0380` on a SHub is not named in any held source.
 - **Bridge interrupts are allocated by the SAL runtime, not by TIO registers.** The call `SN_SAL_IOIF_INTERRUPT` (`0x0200004a`, `0xff544130`)
   dispatches alloc (`+0x28`), free (`+0x30`) and redirect (`+0x38`) through a per-widget provider object found from the node record (offset `0x958`,
-  `0x30` bytes per widget); which functions those are was not identified. (The bridge-type tables `0xff650910`, `0xff6509f8` and `0xff650ac8`, for
+  `0x30` bytes per widget); which functions those are was identified later: the TIO hub provider's allocate, free and redirect (`0xff59b0d0`, `0xff59b3a0`, `0xff59b560`), and the address a bridge writes is a slot of the TIO's own interrupt block ([bridge interrupts](bridge-interrupts-prom.md)). (The bridge-type tables `0xff650910`, `0xff6509f8` and `0xff650ac8`, for
   TIOCP, TIOCA and TIOCE, are a different table: `SN_SAL_IOIF_PCI_SAFE` calls offset `+0x30` of it, which for the TIOCA is `0xff59ff90`, the guarded
-  PCI access method that touches `0xb000_8100`.) The functions fill the `sn_irq_info` record Linux reads back (vector, bit, cpu, crosstalk address); the address
-  computation was not read, so the target address a TIOCP, TIOCA or TIOCE writes is unknown.
+  PCI access method that touches `0xb000_8100`.) The functions fill the `sn_irq_info` record Linux reads back (vector, bit, cpu, crosstalk address); the three
+  entries `0xff556670`, `0xff59fe30` and `0xff5b0290` named in the unknowns below are PIO address translation, not interrupt code
+  (see [bridge interrupts](bridge-interrupts-prom.md)).
 - Linux's own TIO-side expectations are on [the TIO page](README.md#interrupts-established-unless-marked). The kernel's error handler makes one
   SAL call and panics on a non-zero result, so a model that returns success from `SN_SAL_HUB_ERROR_INTERRUPT` (`0x02000060`) is enough
   for Linux; the PROM-side handler for it was not read.
@@ -241,8 +242,8 @@ established here: no image was run, and the TIO is only one of the chips the PRO
 | 12 | SHub target register at global offset `0x1000_0380` | accept a 64-bit store when the TIO's interrupt is forwarded by hand | inferred |
 | 13 | The vector path registers `0x1006_7000/7080/7100`, `0x1007_4000/4100` on the TIO | needed only when a node's route word is non-zero; unknown whether it is for a TIO | unknown |
 
-The TIOCP and TIOCA bridges' own set-up by the PROM (`0xff4cae30`, `0xff514a30`, `0xff59ece0` and the provider tables) was listed but not read
-register by register, so rows for the bridges' own registers are not on this list; the TIOCA and TIOCP kernel pages and the
+The TIOCP bridge's own set-up by the PROM (`0xff4cae30`, `0xff513d10`, `tiocp_attach`) is read register by register on [the TIOCP attach page](../tiocp/prom-attach.md);
+the TIOCA set-up (`0xff514a30`, `0xff59ece0`) was listed but not read, so rows for the TIOCA's own registers are not on this list; the TIOCA and TIOCP kernel pages and the
 [SAL 4.65 against 5.04 reading](../../platforms/sn2/prism.md#sal-465-against-sal-504-ghidra-read-2026-11-22) are the sources until a
 register-level reading exists.
 
@@ -265,9 +266,10 @@ register-level reading exists.
   read of a register the PROM never writes (the identity word qualifies).
 - **How the node reaches a TIO before routes exist** (vector path or direct): the route word's source in the node record and its value for a
   TIO were not traced. Route: trace the node-record builder `0xff4231e0`'s callers `0xff4192d0` and `0xff491d90`.
-- **The address a bridge writes to raise an interrupt** (the crosstalk address in `sn_irq_info`): the allocation functions of the three
-  providers (`0xff556670`, `0xff59fe30`, `0xff5b0290` and the helpers they call at `0xff555600`, `0xff59f3e0`, `0xff5af950`) were opened
-  but not followed. Route: read those helpers; settles the open point on [the TIO interrupt question](../../questions/tio-open.md#tio-interrupt-delivery).
+- **The address a bridge writes to raise an interrupt** (the crosstalk address in `sn_irq_info`): settled on the
+  [bridge interrupts page](bridge-interrupts-prom.md): `tio_nasid << 40 | 1 << 38 | 0x9000_1000 + 0x100 * slot`, a slot of the TIO's own
+  interrupt block. The three functions named here earlier are piotrans methods, not allocators. What remains unknown is the data the bridge
+  sends and the TIO's conversion of the write.
 - **TIOCE discovery in SAL_B** (no `0xce00` test found) and the SHub 2 PROM's TIOCE provider (`0xff650ac8`). Route: the callers of the type-5
   provider table.
 - **Meaning of the `0x901d0180` and `0x901d0188` pair, `0x90060700`, `0x90060f00`, the 4-word vectors at `0x90060000`, `0x90060280`,
