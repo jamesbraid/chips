@@ -1,6 +1,6 @@
 // @generated from devices/int2/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 9aa2d84c7045671ff7d877978639141d6992092f1dffcab422872c449039f3c6
+// input sha256 99065b9f8608587252309fddf900787d132106f24c22a030e04cbdea380b531a
 // INT2 local interrupt controller and 8254 timer block (Indigo, R3000 and R4000 boards)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -26,7 +26,7 @@ pub mod local1_mask {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0xf;
 }
-/// VME interrupt request levels 1 to 7 in bits 1 to 7 (inferred from the header names; no shipped R4000 Indigo code reads it for VME). Bit 0 is read by t (established)
+/// VME interrupt request levels 1 to 7 in bits 1 to 7 (inferred from the header names; no shipped R4000 Indigo code reads them for VME). Bit 0 is the gra (established)
 pub mod vme_status {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x13;

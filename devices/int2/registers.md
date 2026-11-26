@@ -1,6 +1,6 @@
 <!-- generated from devices/int2/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 9aa2d84c7045671ff7d877978639141d6992092f1dffcab422872c449039f3c6 -->
+<!-- input sha256 99065b9f8608587252309fddf900787d132106f24c22a030e04cbdea380b531a -->
 
 # INT2 local interrupt controller and 8254 timer block (Indigo, R3000 and R4000 boards)
 
@@ -47,7 +47,7 @@ Enables local 1 sources toward the CPU. All eight bits read back.
 
 ### Register `vme_status`
 
-VME interrupt request levels 1 to 7 in bits 1 to 7 (inferred from the header names; no shipped R4000 Indigo code reads it for VME). Bit 0 is read by the GR2 retrace handler as the vertical-retrace status, active low (the header says 'no interrupt' when set): the handler polls it up to ten times 1 microsecond apart. NetBSD names this offset the map status register of the Indy's INT3 and gives it a different meaning.
+VME interrupt request levels 1 to 7 in bits 1 to 7 (inferred from the header names; no shipped R4000 Indigo code reads them for VME). Bit 0 is the graphics slot's live vertical status: it reads 1 during vertical blanking and 0 while lines are scanned out (established as software behaviour: the Express power-on test waits for 0 then 1, the diagnostics wait for 1 under a comment about vertical blanking, and the kernel retrace handler polls up to ten times, one microsecond apart, for 1; the header's "no interrupt" comment does not say which level). The 4.0.5G PROM spins on it without a bound, so a model must toggle it every frame in virtual time. Only the Express board is known to drive it. NetBSD names this offset the map status register of the Indy's INT3 and gives it a different meaning. A qtest can read it across two frame times and see both levels.
 
 ### Register `vme0_mask`
 

@@ -44,8 +44,10 @@ From the IRIX `kernel.o` dispatch table (see the INT2 page). Cause bits are numb
 | 6 | `0x40` | LIO_VIDEO | video option board | the video option | established name (vector 14); no handler found in the IP20 objects |
 | 7 | `0x80` | LIO_GIO_2 | GIO bus interrupt line 2, shared by all slots; the graphics board's retrace handler registers here | port register `0x1fb801df` bit 3 pulse (clear then set) | established for the retrace use (`gr2_retr_intr`, `light.o`); handler at `0x2c84` |
 
-The vertical-retrace status can also be read in VME status bit 0 (`0x1fb801d3`), which the GR2 retrace handler polls (up to ten times, leaving the loop when the bit reads 1; the active-low reading is from the header comment, not from the code) (`LIO1`
-bit 7 is the latched interrupt, VME status bit 0 is the live status; the two relationships are from the header comment and the polling code).
+The live vertical status is VME status bit 0 (`0x1fb801d3`), which reads 1 during vertical blanking and 0 while lines are scanned out; the GR2 retrace
+handler polls it for a 1 (at most ten times, one microsecond apart) and the PROM diagnostics wait for 0 then 1 (see
+[INT2](../../devices/int2/README.md#vertical-blanking-status-in-vme-status-bit-0-established-as-software-behaviour)). `LIO1` bit 7 is the latched
+interrupt, VME status bit 0 the live level; the latch sets with the bit's 0-to-1 edge (inferred).
 
 ## Other INT2 signals
 
