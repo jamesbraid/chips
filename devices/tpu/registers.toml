@@ -1,0 +1,1032 @@
+unit = "tpu"
+prefix = "TPU"
+title = "SGI Tensor Processing Unit (TPU) XIO board: widget, address translation, DMA and sequencer registers"
+doc = "Offsets, widths and field positions are the shipped register header; the driver objects read in full confirm every register the driver touches. The header gives names and masks, not behaviour: where a bit's effect is not shown by driver code it is unknown. Reset values are unknown throughout (the driver writes values after its own reset pulse; it reads no register before writing). Access letters record what the driver does, not what the hardware allows. The board is a Crosstalk widget with 32-bit widget registers, each at the odd word of an 8-byte slot (big-endian low word), and 64-bit sequencer registers."
+from = "shipped register header and shipped driver objects, read in full"
+public_from = ["shipped register header"]
+name_source = "public"
+name_cite = "shipped register header"
+
+[c]
+offset_macro = "bare"
+
+[registers.id]
+offset = 0x4
+access = "r"
+width = 32
+grade = "established"
+doc = "Widget identification: revision, part number and manufacturer number. The driver registers for part 0xc202, manufacturer 0x24, and reads the revision nibble to tell the first ASIC revision (0) from later ones. Bit 0 is set in the header's revision-0 value, as in other Crosstalk widgets."
+
+[registers.id.fields]
+rev = { bits = [31, 28], grade = "established", doc = "revision; 0 in the first ASIC, nonzero in the later \"Plus\" board as the late driver classifies it" }
+part = { bits = [27, 12], grade = "established", doc = "0xc202" }
+mfg = { bits = [11, 1], grade = "established", doc = "0x24" }
+one = { bits = [0, 0], grade = "inferred", doc = "set in the revision-0 value the header builds; the standard widget id format has a constant one here (a hypothesis from the format, not read from this board)" }
+
+[registers.status]
+offset = 0xc
+access = "r"
+width = 32
+grade = "established"
+doc = "Crosstalk widget status. The shipped driver only copies it into a register dump (the TPU_REGS ioctl); no code branches on any bit."
+
+[registers.status.fields]
+llp_rec_cnt = { bits = [31, 24], grade = "established" }
+llp_tx_cnt = { bits = [23, 16], grade = "established" }
+tx_credit_cnt = { bits = [15, 12], grade = "established" }
+rx_credit_cnt = { bits = [11, 10], grade = "established" }
+llp_bitmode_8 = { bits = [6, 6], grade = "established" }
+ldi_enable = { bits = [5, 5], grade = "established" }
+pending = { bits = [4, 0], grade = "established" }
+
+[registers.err_upper_addr]
+offset = 0x14
+access = "r"
+width = 32
+grade = "established"
+doc = "Error address, upper part (bits 47:32 of the address in the low 16 bits). Read only in the register dump."
+
+[registers.err_upper_addr.fields]
+addr = { bits = [15, 0], grade = "established" }
+
+[registers.err_lower_addr]
+offset = 0x1c
+access = "r"
+width = 32
+grade = "established"
+doc = "Error address, lower 32 bits. Read only in the register dump."
+
+[registers.control]
+offset = 0x24
+access = "rw"
+width = 32
+grade = "established"
+doc = "Crosstalk widget control. The driver pulses soft_reset (set, clear, read back) to stop the sequencer, writes the widget id nibble, and at attach writes xbar_credit (default 4, or the DRIVER_ADMIN value; the installation guide says 3), tag_mode, sys_end and max_trans = 31 while clearing every other bit but the id. The boot firmware writes the id nibble, and in the Origin 3000 firmware tag_mode and max_trans = 31 as well."
+
+[registers.control.fields]
+widget_id = { bits = [3, 0], grade = "established" }
+max_trans = { bits = [8, 4], grade = "established" }
+sys_end = { bits = [9, 9], grade = "established" }
+clr_tllp_cnt = { bits = [10, 10], grade = "established" }
+clr_rllp_cnt = { bits = [11, 11], grade = "established" }
+force_bad_pkt = { bits = [16, 16], grade = "established" }
+wr_resp_mode = { bits = [17, 17], grade = "established" }
+gbr_mode = { bits = [18, 18], grade = "established" }
+tag_mode = { bits = [19, 19], grade = "established" }
+soft_reset = { bits = [20, 20], grade = "established" }
+llp_xbar_credit = { bits = [31, 24], grade = "established" }
+
+[registers.req_timeout]
+offset = 0x2c
+access = "rw"
+width = 32
+grade = "established"
+doc = "Request time-out value. Read only in the register dump; the driver never writes it."
+
+[registers.req_timeout.fields]
+value = { bits = [19, 0], grade = "established" }
+
+[registers.intdest_upper_addr]
+offset = 0x34
+access = "w"
+width = 32
+grade = "established"
+doc = "Interrupt destination, upper word, for the widget (DMA error) interrupt: vector, target widget id and address bits 47:32. Written by the interrupt connect callback for that interrupt."
+
+[registers.intdest_upper_addr.fields]
+vector = { bits = [31, 24], grade = "established" }
+target_id = { bits = [19, 16], grade = "established" }
+addr_upper = { bits = [15, 0], grade = "established" }
+
+[registers.intdest_lower_addr]
+offset = 0x3c
+access = "w"
+width = 32
+grade = "established"
+doc = "Interrupt destination, lower 32 address bits, for the widget (DMA error) interrupt."
+
+[registers.err_cmd_word]
+offset = 0x44
+access = "r"
+width = 32
+grade = "established"
+doc = "Error command word (low word of a 64-bit register). The header places a 32-bit data-enable field above bit 31, so that field is in the word at offset 0x40; the driver never reads it. Read only in the register dump."
+
+[registers.err_cmd_word.fields]
+didn = { bits = [31, 28], grade = "established" }
+sidn = { bits = [27, 24], grade = "established" }
+pactyp = { bits = [23, 20], grade = "established" }
+tnum = { bits = [19, 15], grade = "established" }
+coherent = { bits = [14, 14], grade = "established" }
+ds = { bits = [13, 12], grade = "established" }
+gbr = { bits = [11, 11], grade = "established" }
+vbpm = { bits = [10, 10], grade = "inferred", doc = "the header's macro for this bit is malformed (unbalanced parenthesis); the position is read from the pattern of its neighbours" }
+error = { bits = [9, 9], grade = "established" }
+barrier = { bits = [8, 8], grade = "established" }
+
+[registers.llp_cfg]
+offset = 0x4c
+access = "r"
+width = 32
+grade = "established"
+doc = "LLP configuration. Read only in the register dump."
+
+[registers.llp_cfg.fields]
+max_retry = { bits = [25, 16], grade = "established" }
+null_to = { bits = [15, 10], grade = "established" }
+max_burst = { bits = [9, 0], grade = "established" }
+
+[registers.tflush]
+offset = 0x54
+access = "rw"
+width = 32
+grade = "established"
+doc = "Target flush. The header defines an empty mask and the driver never touches it."
+
+[registers.nic]
+offset = 0x5c
+access = "rw"
+width = 32
+grade = "established"
+doc = "Number-in-a-can (serial identification chip) access register. Software bit-bangs it to read the board's identification string, which carries Part, Name and Laser tokens; the PROM stores the string in the KLCONFIG record and the kernel matches the Part token to classify the board. The bit-level protocol is the same register used by other Crosstalk boards and is not re-derived here."
+
+[registers.nic.fields]
+bmp = { bits = [19, 10], grade = "established" }
+offset = { bits = [9, 2], grade = "established" }
+data_valid = { bits = [1, 1], grade = "established" }
+data = { bits = [0, 0], grade = "established" }
+
+[registers.ede]
+offset = 0x64
+access = "r"
+width = 32
+grade = "established"
+doc = "Error data enable. Read only in the register dump."
+
+[registers.ede.fields]
+value = { bits = [31, 0], grade = "established" }
+
+[registers.int_status]
+offset = 0x104
+access = "r"
+width = 32
+grade = "established"
+doc = "Interrupt status. aux_int_0 is the sequencer barrier interrupt, aux_int_1 the sequencer error interrupt and aux_int_2 the DMA channel error interrupt, each delivered through its own aux address register; the other defined bits are widget and DMA errors reported through the widget interrupt destination. Bits 3 to 6 are never used by the driver."
+
+[registers.int_status.fields]
+link_reset = { bits = [30, 30], grade = "established" }
+unexp_resp = { bits = [29, 29], grade = "established" }
+bad_xrsp_pkt = { bits = [28, 28], grade = "established" }
+bad_xreq_pkt = { bits = [27, 27], grade = "established" }
+resp_err = { bits = [26, 26], grade = "established" }
+req_err = { bits = [25, 25], grade = "established" }
+bad_addr = { bits = [24, 24], grade = "established" }
+uns_xop = { bits = [23, 23], grade = "established" }
+xreq_oflow = { bits = [22, 22], grade = "established" }
+llp_rec_sn_err = { bits = [21, 21], grade = "established" }
+llp_rec_cb_err = { bits = [20, 20], grade = "established" }
+llp_rr_cnt_int = { bits = [19, 19], grade = "established" }
+llp_tx_retry = { bits = [18, 18], grade = "established" }
+llp_tr_cnt_int = { bits = [17, 17], grade = "established" }
+xlate_err = { bits = [14, 14], grade = "established" }
+dma1_err = { bits = [13, 13], grade = "established" }
+dma0_err = { bits = [12, 12], grade = "established" }
+xrd_req_to = { bits = [9, 9], grade = "established" }
+xwr_req_to = { bits = [8, 8], grade = "established" }
+aux_int_6 = { bits = [6, 6], grade = "established" }
+aux_int_5 = { bits = [5, 5], grade = "established" }
+aux_int_4 = { bits = [4, 4], grade = "established" }
+aux_int_3 = { bits = [3, 3], grade = "established" }
+aux_int_2 = { bits = [2, 2], grade = "established" }
+aux_int_1 = { bits = [1, 1], grade = "established" }
+aux_int_0 = { bits = [0, 0], grade = "established" }
+
+[registers.int_enable]
+offset = 0x10c
+access = "r"
+width = 32
+grade = "established"
+doc = "Interrupt enable. The driver never writes it and the three aux interrupts it relies on fire without it, so the reset value or the board default enables at least aux_int_0 to aux_int_2. The header's mask for this register excludes link_reset and the seven aux bits. Same bit layout as int_status."
+
+[registers.int_enable.fields]
+link_reset = { bits = [30, 30], grade = "established" }
+unexp_resp = { bits = [29, 29], grade = "established" }
+bad_xrsp_pkt = { bits = [28, 28], grade = "established" }
+bad_xreq_pkt = { bits = [27, 27], grade = "established" }
+resp_err = { bits = [26, 26], grade = "established" }
+req_err = { bits = [25, 25], grade = "established" }
+bad_addr = { bits = [24, 24], grade = "established" }
+uns_xop = { bits = [23, 23], grade = "established" }
+xreq_oflow = { bits = [22, 22], grade = "established" }
+llp_rec_sn_err = { bits = [21, 21], grade = "established" }
+llp_rec_cb_err = { bits = [20, 20], grade = "established" }
+llp_rr_cnt_int = { bits = [19, 19], grade = "established" }
+llp_tx_retry = { bits = [18, 18], grade = "established" }
+llp_tr_cnt_int = { bits = [17, 17], grade = "established" }
+xlate_err = { bits = [14, 14], grade = "established" }
+dma1_err = { bits = [13, 13], grade = "established" }
+dma0_err = { bits = [12, 12], grade = "established" }
+xrd_req_to = { bits = [9, 9], grade = "established" }
+xwr_req_to = { bits = [8, 8], grade = "established" }
+aux_int_6 = { bits = [6, 6], grade = "established" }
+aux_int_5 = { bits = [5, 5], grade = "established" }
+aux_int_4 = { bits = [4, 4], grade = "established" }
+aux_int_3 = { bits = [3, 3], grade = "established" }
+aux_int_2 = { bits = [2, 2], grade = "established" }
+aux_int_1 = { bits = [1, 1], grade = "established" }
+aux_int_0 = { bits = [0, 0], grade = "established" }
+
+[registers.int_status_reset]
+offset = 0x114
+access = "w"
+width = 32
+grade = "established"
+doc = "Interrupt status reset: writing a bit acknowledges it. The driver writes the full defined mask at attach, 1 to acknowledge the barrier interrupt, 2 for the sequencer error interrupt and the saved status for the widget and channel error interrupts, so aux bits are writable here although the header's mask for this register excludes them. Same bit layout as int_status."
+
+[registers.int_status_reset.fields]
+link_reset = { bits = [30, 30], grade = "established" }
+unexp_resp = { bits = [29, 29], grade = "established" }
+bad_xrsp_pkt = { bits = [28, 28], grade = "established" }
+bad_xreq_pkt = { bits = [27, 27], grade = "established" }
+resp_err = { bits = [26, 26], grade = "established" }
+req_err = { bits = [25, 25], grade = "established" }
+bad_addr = { bits = [24, 24], grade = "established" }
+uns_xop = { bits = [23, 23], grade = "established" }
+xreq_oflow = { bits = [22, 22], grade = "established" }
+llp_rec_sn_err = { bits = [21, 21], grade = "established" }
+llp_rec_cb_err = { bits = [20, 20], grade = "established" }
+llp_rr_cnt_int = { bits = [19, 19], grade = "established" }
+llp_tx_retry = { bits = [18, 18], grade = "established" }
+llp_tr_cnt_int = { bits = [17, 17], grade = "established" }
+xlate_err = { bits = [14, 14], grade = "established" }
+dma1_err = { bits = [13, 13], grade = "established" }
+dma0_err = { bits = [12, 12], grade = "established" }
+xrd_req_to = { bits = [9, 9], grade = "established" }
+xwr_req_to = { bits = [8, 8], grade = "established" }
+aux_int_6 = { bits = [6, 6], grade = "established" }
+aux_int_5 = { bits = [5, 5], grade = "established" }
+aux_int_4 = { bits = [4, 4], grade = "established" }
+aux_int_3 = { bits = [3, 3], grade = "established" }
+aux_int_2 = { bits = [2, 2], grade = "established" }
+aux_int_1 = { bits = [1, 1], grade = "established" }
+aux_int_0 = { bits = [0, 0], grade = "established" }
+
+[registers.int_addr]
+offset = 0x134
+access = "w"
+width = 32
+count = 7
+stride = 0x8
+grade = "established"
+doc = "Auxiliary interrupt destination, one per aux interrupt (0 to 6, stride 8). Holds address bits 39:24 in bits 23:8 and the vector in bits 7:0; the target widget is not in this register. The driver programs 0 (barrier), 1 (sequencer error) and 2 (channel error), and leaves 3 to 6 at the invalid value 0x00ffffff written at attach."
+
+[registers.int_addr.fields]
+addr = { bits = [23, 8], grade = "established" }
+vector = { bits = [7, 0], grade = "established" }
+
+[registers.sense]
+offset = 0x184
+access = "r"
+width = 32
+grade = "established"
+doc = "User definable sense pins, eight external test pins. Read only in the register dump."
+
+[registers.sense.fields]
+pin = { bits = [7, 0], grade = "established" }
+
+[registers.leds]
+offset = 0x18c
+access = "rw"
+width = 32
+grade = "established"
+doc = "User definable enable for the eight external test pins (the header names them LED drivers). The driver writes 0xffffff00 at attach to gate a constant zero onto the pins, and the privileged external-test ioctl writes an arbitrary pattern."
+
+[registers.leds.fields]
+pin_enable = { bits = [7, 0], grade = "established" }
+select = { bits = [31, 8], grade = "established" }
+
+[registers.att_config]
+offset = 0x80004
+access = "rw"
+width = 32
+grade = "established"
+doc = "Address translation configuration: page size code and a per-DMA-engine enable. The driver writes both enables and the page size code of the run before loading the table."
+
+[registers.att_config.fields]
+page_size = { bits = [2, 0], grade = "established", doc = "0 16 KB, 1 64 KB, 2 256 KB, 3 1 MB, 4 4 MB, 5 16 MB, 6 64 MB, 7 256 MB; the driver accepts only codes 0 to 5" }
+enable_0 = { bits = [4, 4], grade = "inferred", doc = "name from the header; that it enables translation for DMA engine 0 is a reading of the name and the init order" }
+enable_1 = { bits = [5, 5], grade = "inferred", doc = "likewise for DMA engine 1" }
+
+[registers.att_diag]
+offset = 0x8000c
+access = "rw"
+width = 32
+grade = "established"
+doc = "Address translation diagnostic. The driver writes 0."
+
+[registers.att_diag.fields]
+parity_force = { bits = [4, 4], grade = "established" }
+
+[registers.att_entry]
+offset = 0x80400
+access = "rw"
+width = 64
+count = 128
+stride = 0x8
+grade = "established"
+doc = "Translation table, 128 entries, one per page of the run. Entry i translates the TPU-side address range [i * page size, (i + 1) * page size). The driver writes the page's DMA address OR valid for each page of the run and zeroes the entries after the run and at attach. The page_addr field is bits 47:14, so 16 KB is the smallest granule."
+
+[registers.att_entry.fields]
+pe = { bits = [53, 50], grade = "inferred", doc = "parity bits by the header's naming (it uses PE for parity error elsewhere); the driver leaves them 0" }
+valid = { bits = [49, 49], grade = "established" }
+ro = { bits = [48, 48], grade = "inferred", doc = "read-only page flag by name; the driver never sets it" }
+page_addr = { bits = [47, 14], grade = "established" }
+
+[registers.dma_config0]
+offset = 0x100000
+access = "rw"
+width = 64
+count = 2
+stride = 0x100000
+grade = "established"
+doc = "DMA engine configuration 0 (engine 0 base 0x100000, engine 1 base 0x200000, same layout). The driver writes 0x100000 at attach and later rewrites bits 19:16 with the target widget of the interrupt, so DMA data follows the same path as the interrupt. Bit 20 is the coherent-transaction bit by the driver author's comment."
+
+[registers.dma_config0.fields]
+coherent = { bits = [20, 20], grade = "inferred", doc = "name from a driver source comment; the shipped objects write the bit and the header does not name it" }
+target_id = { bits = [19, 16], grade = "established" }
+
+[registers.dma_config1]
+offset = 0x100008
+access = "rw"
+width = 64
+count = 2
+stride = 0x100000
+grade = "established"
+doc = "DMA engine configuration 1. Initialised and updated exactly like dma_config0; what the two registers separate (read and write direction is the obvious guess) is unknown."
+
+[registers.dma_config1.fields]
+coherent = { bits = [20, 20], grade = "inferred", doc = "name from a driver source comment" }
+target_id = { bits = [19, 16], grade = "established" }
+
+[registers.dma_status]
+offset = 0x100010
+access = "r"
+width = 64
+count = 2
+stride = 0x100000
+grade = "established"
+doc = "DMA engine status, read by the interrupt handlers and returned to the user after each run. Field names are the header's; the bit effects are not exercised by driver code."
+
+[registers.dma_status.fields]
+xlate_oob = { bits = [26, 26], grade = "established" }
+xlate_inv = { bits = [25, 25], grade = "established" }
+xlate_pe = { bits = [24, 24], grade = "established" }
+prot_err = { bits = [22, 22], grade = "established" }
+wr_req_to = { bits = [21, 21], grade = "established" }
+rd_req_to = { bits = [20, 20], grade = "established" }
+pbuf_uflow = { bits = [19, 19], grade = "established" }
+xpkt_err = { bits = [18, 18], grade = "established" }
+pbuf_oflow = { bits = [17, 17], grade = "established" }
+resp_err = { bits = [16, 16], grade = "established" }
+stale_pkt = { bits = [13, 13], grade = "established" }
+ppg_pe = { bits = [12, 12], grade = "established" }
+pbuf_pe = { bits = [11, 8], grade = "established" }
+credit_cnt = { bits = [7, 4], grade = "established" }
+req_out = { bits = [3, 0], grade = "established" }
+
+[registers.dma_diag_mode]
+offset = 0x100018
+access = "rw"
+width = 64
+count = 2
+stride = 0x100000
+grade = "established"
+doc = "DMA engine diagnostic mode. The driver writes 0 at attach."
+
+[registers.dma_perf_timer]
+offset = 0x100020
+access = "rw"
+width = 64
+count = 2
+stride = 0x100000
+grade = "established"
+doc = "DMA engine performance timer, reset to 0 before each run. The driver and its debug code treat one tick as 10 ns (the debug output computes MB/s from words and ticks)."
+
+[registers.dma_perf_count]
+offset = 0x100028
+access = "rw"
+width = 64
+count = 2
+stride = 0x100000
+grade = "established"
+doc = "DMA engine performance counter, reset to 0 before each run; counts 8-byte words moved (the debug output multiplies by 8). Engine 0 is the host-to-TPU direction and engine 1 the TPU-to-host direction by the driver's statistics names."
+
+[registers.dma_perf_config]
+offset = 0x100030
+access = "rw"
+width = 64
+count = 2
+stride = 0x100000
+grade = "established"
+doc = "DMA engine performance configuration. The driver writes 0x1d at attach and before every run; the fields are not decoded anywhere."
+
+[registers.ldi_risc_i_opcode]
+offset = 0x3002e0
+access = "rw"
+width = 64
+grade = "established"
+doc = "Sequencer register 0 (register address 92). Host loaded instruction. Cleared by the driver at attach and before each run."
+
+[registers.ldi_risc_i_opcode.fields]
+msw = { bits = [63, 32], grade = "established" }
+lsw = { bits = [31, 0], grade = "established" }
+
+[registers.ldi_risc_mode]
+offset = 0x3002e8
+access = "rw"
+width = 64
+grade = "established"
+doc = "Sequencer register 1 (register address 93). Mode and barrier control of the sequencer's two data ports. Cleared by the driver at attach and before each run; the fields are the header's, and no driver code sets any of them."
+
+[registers.ldi_risc_mode.fields]
+s_risc_mode = { bits = [63, 63], grade = "established" }
+x_risc_opcode = { bits = [62, 59], grade = "established" }
+x_risc_i_code = { bits = [58, 55], grade = "established" }
+x_port_bit = { bits = [54, 54], grade = "established" }
+r_port_bit = { bits = [53, 53], grade = "established" }
+s_reset_msk = { bits = [52, 52], grade = "established" }
+s_sel_tp = { bits = [51, 50], grade = "established" }
+barrier_r_done = { bits = [48, 48], grade = "established" }
+barrier_x_done = { bits = [47, 47], grade = "established" }
+barrier_single_cycle = { bits = [46, 46], grade = "established" }
+barrier_risc = { bits = [45, 45], grade = "established" }
+barrier_interrupt = { bits = [44, 44], grade = "established" }
+barrier_clear_select = { bits = [43, 43], grade = "established" }
+barrier_cnd_select = { bits = [42, 42], grade = "established" }
+barrier_lsp_pend = { bits = [41, 41], grade = "established" }
+barrier_lsp = { bits = [40, 40], grade = "established" }
+barrier_status_code = { bits = [39, 32], grade = "established" }
+s_c_done_code = { bits = [31, 24], grade = "established" }
+x_risc_blk_size = { bits = [21, 0], grade = "established" }
+
+[registers.ldi_x_risc_sadr]
+offset = 0x3002f0
+access = "rw"
+width = 64
+grade = "established"
+doc = "Sequencer register 2 (register address 94). Start address of the transmit port plus test controls. The driver sets read_back here (and p_override in the flag register) while it reads the instruction memory back."
+
+[registers.ldi_x_risc_sadr.fields]
+x_risc_s_adr = { bits = [60, 32], grade = "established" }
+s_par_force_lsp = { bits = [31, 31], grade = "established" }
+s_par_force_i = { bits = [30, 30], grade = "established" }
+s_read_back = { bits = [29, 29], grade = "established" }
+s_loop_back = { bits = [28, 28], grade = "established" }
+s_iee = { bits = [20, 20], grade = "established" }
+s_par_force_x = { bits = [19, 16], grade = "established" }
+s_x_port_off = { bits = [15, 0], grade = "established" }
+
+[registers.ldi_coef_bs]
+offset = 0x3002f8
+access = "rw"
+width = 64
+grade = "established"
+doc = "Sequencer register 3 (register address 95). Coefficient block size and two jump codes."
+
+[registers.ldi_coef_bs.fields]
+s_bk_dmp_code = { bits = [63, 56], grade = "established" }
+s_coef_bs_2 = { bits = [53, 32], grade = "established" }
+s_jump_code_7 = { bits = [29, 22], grade = "established" }
+s_coef_bs_1 = { bits = [21, 0], grade = "established" }
+
+[registers.ldi_coef_inc]
+offset = 0x300300
+access = "rw"
+width = 64
+grade = "established"
+doc = "Sequencer register 4 (register address 96). Coefficient incrementer."
+
+[registers.ldi_coef_inc.fields]
+s_coef_inc_2 = { bits = [60, 32], grade = "established" }
+s_coef_inc_1 = { bits = [28, 0], grade = "established" }
+
+[registers.ldi_coef_init]
+offset = 0x300308
+access = "rw"
+width = 64
+grade = "established"
+doc = "Sequencer register 5 (register address 97). Coefficient initial value."
+
+[registers.ldi_coef_init.fields]
+s_coef_init_2 = { bits = [60, 32], grade = "established" }
+s_coef_init_1 = { bits = [28, 0], grade = "established" }
+
+[registers.ldi_data_bs]
+offset = 0x300310
+access = "rw"
+width = 64
+grade = "established"
+doc = "Sequencer register 6 (register address 98). Data block size."
+
+[registers.ldi_data_bs.fields]
+s_x_pen_code = { bits = [63, 56], grade = "established" }
+s_data_bs_2 = { bits = [53, 32], grade = "established" }
+s_data_bs_1 = { bits = [21, 0], grade = "established" }
+
+[registers.ldi_sa_blk_inc]
+offset = 0x300318
+access = "rw"
+width = 64
+grade = "established"
+doc = "Sequencer register 7 (register address 99). Start address block incrementer."
+
+[registers.ldi_sa_blk_inc.fields]
+s_sa_blk_inc_2 = { bits = [60, 32], grade = "established" }
+s_sa_blk_inc_1 = { bits = [28, 0], grade = "established" }
+
+[registers.ldi_sa_blk_size]
+offset = 0x300320
+access = "rw"
+width = 64
+grade = "established"
+doc = "Sequencer register 8 (register address 100). Start address block size."
+
+[registers.ldi_sa_blk_size.fields]
+s_sa_blk_size_2 = { bits = [60, 32], grade = "established" }
+s_sa_blk_size_1 = { bits = [28, 0], grade = "established" }
+
+[registers.ldi_sa_blk_init]
+offset = 0x300328
+access = "rw"
+width = 64
+grade = "established"
+doc = "Sequencer register 9 (register address 101). Start address block initial value."
+
+[registers.ldi_sa_blk_init.fields]
+s_sa_blk_init_2 = { bits = [60, 32], grade = "established" }
+s_sa_blk_init_1 = { bits = [28, 0], grade = "established" }
+
+[registers.ldi_status]
+offset = 0x300330
+access = "r"
+width = 64
+grade = "established"
+doc = "Sequencer register 10 (register address 102). Status readback; the driver reads it in every sequencer interrupt and returns it to the user. The header defines one status layout beside register 15 and no layout of its own for this register, so applying it here is a reading of the header; the driver never tests a bit. Eight memories A to H carry two parity bits each."
+
+[registers.ldi_status.fields]
+diag_set = { bits = [63, 63], grade = "established" }
+wrt_err_inst = { bits = [60, 60], grade = "established" }
+r_warning = { bits = [59, 59], grade = "established" }
+x_warning = { bits = [58, 58], grade = "established" }
+x_fifo_overflow = { bits = [57, 57], grade = "established" }
+x_fifo_underflow = { bits = [56, 56], grade = "established" }
+r_fifo_overflow = { bits = [55, 55], grade = "established" }
+r_fifo_underflow = { bits = [54, 54], grade = "established" }
+pc_overflow = { bits = [53, 53], grade = "established" }
+xmit_pe = { bits = [52, 49], grade = "established" }
+lsp_in_pe = { bits = [48, 48], grade = "established" }
+rd_err_inst = { bits = [47, 47], grade = "established" }
+inst_pe = { bits = [46, 46], grade = "established" }
+r_err = { bits = [45, 45], grade = "established" }
+x_err = { bits = [44, 44], grade = "established" }
+force_pe = { bits = [43, 43], grade = "established" }
+disable_parity = { bits = [42, 42], grade = "established" }
+cpf_done = { bits = [41, 41], grade = "established" }
+bulk_mem_dump_ready = { bits = [40, 40], grade = "established" }
+input_opcode_err = { bits = [39, 39], grade = "established" }
+input_ieee_err = { bits = [38, 38], grade = "established" }
+input_pe = { bits = [37, 37], grade = "established" }
+u_mem_odd_pe = { bits = [36, 36], grade = "established" }
+mem_a_upper_pe = { bits = [35, 35], grade = "established" }
+mem_a_lower_pe = { bits = [34, 34], grade = "established" }
+mem_b_upper_pe = { bits = [33, 33], grade = "established" }
+mem_b_lower_pe = { bits = [32, 32], grade = "established" }
+mem_c_upper_pe = { bits = [31, 31], grade = "established" }
+mem_c_lower_pe = { bits = [30, 30], grade = "established" }
+mem_d_upper_pe = { bits = [29, 29], grade = "established" }
+mem_d_lower_pe = { bits = [28, 28], grade = "established" }
+mem_e_upper_pe = { bits = [27, 27], grade = "established" }
+mem_e_lower_pe = { bits = [26, 26], grade = "established" }
+mem_f_upper_pe = { bits = [25, 25], grade = "established" }
+mem_f_lower_pe = { bits = [24, 24], grade = "established" }
+mem_g_upper_pe = { bits = [23, 23], grade = "established" }
+mem_g_lower_pe = { bits = [22, 22], grade = "established" }
+mem_h_upper_pe = { bits = [21, 21], grade = "established" }
+mem_h_lower_pe = { bits = [20, 20], grade = "established" }
+fp_a_overflow_err = { bits = [19, 17], grade = "established" }
+fp_b_overflow_err = { bits = [16, 14], grade = "established" }
+fx_add_overflow_err = { bits = [13, 13], grade = "established" }
+port_1_overflow_err = { bits = [12, 12], grade = "established" }
+port_2_overflow_err = { bits = [11, 11], grade = "established" }
+sm_status = { bits = [10, 0], grade = "established" }
+
+[registers.ldi_samp_init]
+offset = 0x300338
+access = "rw"
+width = 64
+grade = "established"
+doc = "Sequencer register 11 (register address 103). Receive sample initial value."
+
+[registers.ldi_samp_init.fields]
+r_samp_init_2 = { bits = [60, 32], grade = "established" }
+r_samp_init_1 = { bits = [28, 0], grade = "established" }
+
+[registers.ldi_vect_init_inc]
+offset = 0x300340
+access = "rw"
+width = 64
+grade = "established"
+doc = "Sequencer register 12 (register address 104). Receive vector initial incrementer."
+
+[registers.ldi_vect_init_inc.fields]
+r_vect_init_inc_2 = { bits = [60, 32], grade = "established" }
+r_vect_init_inc_1 = { bits = [28, 0], grade = "established" }
+
+[registers.ldi_vect_init]
+offset = 0x300348
+access = "rw"
+width = 64
+grade = "established"
+doc = "Sequencer register 13 (register address 105). Receive vector initial value."
+
+[registers.ldi_vect_init.fields]
+r_vect_init_2 = { bits = [60, 32], grade = "established" }
+r_vect_init_1 = { bits = [28, 0], grade = "established" }
+
+[registers.ldi_vect_inc]
+offset = 0x300350
+access = "rw"
+width = 64
+grade = "established"
+doc = "Sequencer register 14 (register address 106). Receive vector incrementer."
+
+[registers.ldi_vect_inc.fields]
+r_vect_inc_2 = { bits = [60, 32], grade = "established" }
+r_vect_inc_1 = { bits = [28, 0], grade = "established" }
+
+[registers.ldi_error_mask]
+offset = 0x300358
+access = "rw"
+width = 64
+grade = "established"
+doc = "Sequencer register 15 (register address 107). Error interrupt mask, cleared by the driver; same layout as the status register. The header's mask for it omits diag_set."
+
+[registers.ldi_error_mask.fields]
+diag_set = { bits = [63, 63], grade = "established" }
+wrt_err_inst = { bits = [60, 60], grade = "established" }
+r_warning = { bits = [59, 59], grade = "established" }
+x_warning = { bits = [58, 58], grade = "established" }
+x_fifo_overflow = { bits = [57, 57], grade = "established" }
+x_fifo_underflow = { bits = [56, 56], grade = "established" }
+r_fifo_overflow = { bits = [55, 55], grade = "established" }
+r_fifo_underflow = { bits = [54, 54], grade = "established" }
+pc_overflow = { bits = [53, 53], grade = "established" }
+xmit_pe = { bits = [52, 49], grade = "established" }
+lsp_in_pe = { bits = [48, 48], grade = "established" }
+rd_err_inst = { bits = [47, 47], grade = "established" }
+inst_pe = { bits = [46, 46], grade = "established" }
+r_err = { bits = [45, 45], grade = "established" }
+x_err = { bits = [44, 44], grade = "established" }
+force_pe = { bits = [43, 43], grade = "established" }
+disable_parity = { bits = [42, 42], grade = "established" }
+cpf_done = { bits = [41, 41], grade = "established" }
+bulk_mem_dump_ready = { bits = [40, 40], grade = "established" }
+input_opcode_err = { bits = [39, 39], grade = "established" }
+input_ieee_err = { bits = [38, 38], grade = "established" }
+input_pe = { bits = [37, 37], grade = "established" }
+u_mem_odd_pe = { bits = [36, 36], grade = "established" }
+mem_a_upper_pe = { bits = [35, 35], grade = "established" }
+mem_a_lower_pe = { bits = [34, 34], grade = "established" }
+mem_b_upper_pe = { bits = [33, 33], grade = "established" }
+mem_b_lower_pe = { bits = [32, 32], grade = "established" }
+mem_c_upper_pe = { bits = [31, 31], grade = "established" }
+mem_c_lower_pe = { bits = [30, 30], grade = "established" }
+mem_d_upper_pe = { bits = [29, 29], grade = "established" }
+mem_d_lower_pe = { bits = [28, 28], grade = "established" }
+mem_e_upper_pe = { bits = [27, 27], grade = "established" }
+mem_e_lower_pe = { bits = [26, 26], grade = "established" }
+mem_f_upper_pe = { bits = [25, 25], grade = "established" }
+mem_f_lower_pe = { bits = [24, 24], grade = "established" }
+mem_g_upper_pe = { bits = [23, 23], grade = "established" }
+mem_g_lower_pe = { bits = [22, 22], grade = "established" }
+mem_h_upper_pe = { bits = [21, 21], grade = "established" }
+mem_h_lower_pe = { bits = [20, 20], grade = "established" }
+fp_a_overflow_err = { bits = [19, 17], grade = "established" }
+fp_b_overflow_err = { bits = [16, 14], grade = "established" }
+fx_add_overflow_err = { bits = [13, 13], grade = "established" }
+port_1_overflow_err = { bits = [12, 12], grade = "established" }
+port_2_overflow_err = { bits = [11, 11], grade = "established" }
+sm_status = { bits = [10, 0], grade = "established" }
+
+[registers.ldi_lba_blk_size]
+offset = 0x300360
+access = "rw"
+width = 64
+grade = "established"
+doc = "Sequencer register 16 (register address 108). Block size and jump-code bytes."
+
+[registers.ldi_lba_blk_size.fields]
+s_lba_blk_size = { bits = [63, 48], grade = "established" }
+s_j_3 = { bits = [47, 40], grade = "established" }
+s_j_2 = { bits = [39, 32], grade = "established" }
+s_j_1 = { bits = [31, 24], grade = "established" }
+s_j_0 = { bits = [23, 16], grade = "established" }
+s_jump_code_3 = { bits = [15, 8], grade = "established" }
+s_jump_code_2 = { bits = [7, 0], grade = "established" }
+
+[registers.ldi_loop_cnt]
+offset = 0x300368
+access = "rw"
+width = 64
+grade = "established"
+doc = "Sequencer register 17 (register address 109). Loop counter for the instruction queue plus jump and branch controls."
+
+[registers.ldi_loop_cnt.fields]
+s_loop_cnt = { bits = [63, 32], grade = "established" }
+s_loop_sel_1 = { bits = [31, 31], grade = "established" }
+s_loop_sel_2 = { bits = [30, 30], grade = "established" }
+s_manual = { bits = [28, 28], grade = "established" }
+s_jump_code_1 = { bits = [27, 20], grade = "established" }
+s_jump_code_0 = { bits = [19, 12], grade = "established" }
+s_b_branch_addr_0 = { bits = [11, 6], grade = "established" }
+s_a_branch_addr_0 = { bits = [5, 0], grade = "established" }
+
+[registers.ldi_diag_reg]
+offset = 0x300370
+access = "r"
+width = 64
+grade = "established"
+doc = "Sequencer register 18 (register address 110). Diagnostic readback."
+
+[registers.ldi_diag_reg.fields]
+value = { bits = [63, 0], grade = "established" }
+
+[registers.ldi_source]
+offset = 0x300378
+access = "r"
+width = 64
+grade = "established"
+doc = "Sequencer register 19 (register address 111). Timer and barrier source, read in the barrier interrupt and returned to the user as the timer word. The barrier status bits repeat the barrier bits of register 1 shifted down by 32."
+
+[registers.ldi_source.fields]
+timer = { bits = [63, 32], grade = "established" }
+ibar_stat = { bits = [30, 25], grade = "established" }
+pend_hold_src = { bits = [24, 24], grade = "established" }
+ibar_wait_src = { bits = [23, 23], grade = "established" }
+lsp_barrier_src = { bits = [22, 22], grade = "established" }
+pend_src = { bits = [21, 21], grade = "established" }
+risc_src = { bits = [20, 20], grade = "established" }
+single_cycle_src = { bits = [19, 19], grade = "established" }
+x_done_src = { bits = [18, 18], grade = "established" }
+r_done_src = { bits = [17, 17], grade = "established" }
+barrier_r_done = { bits = [16, 16], grade = "established" }
+barrier_x_done = { bits = [15, 15], grade = "established" }
+barrier_single_cycle = { bits = [14, 14], grade = "established" }
+barrier_risc = { bits = [13, 13], grade = "established" }
+barrier_interrupt = { bits = [12, 12], grade = "established" }
+barrier_clear_select = { bits = [11, 11], grade = "established" }
+barrier_cnd_select = { bits = [10, 10], grade = "established" }
+barrier_lsp = { bits = [8, 8], grade = "established" }
+barrier_status_code = { bits = [7, 0], grade = "established" }
+
+[registers.ldi_pipe_in_bus]
+offset = 0x300380
+access = "rw"
+width = 64
+count = 8
+stride = 8
+grade = "established"
+doc = "Sequencer registers 20 to 27 (register addresses 112 to 119): input pipe start address and block size, eight buses. The header builds a value from a byte address (shifted right by 3, so the unit is 8-byte words) and a block size. Cleared by the driver."
+
+[registers.ldi_pipe_in_bus.fields]
+start_addr = { bits = [60, 32], grade = "established" }
+blk_size = { bits = [21, 0], grade = "established" }
+
+[registers.ldi_r_risc_sadr]
+offset = 0x3003c0
+access = "rw"
+width = 64
+grade = "established"
+doc = "Sequencer register 28 (register address 120). Receive block size and start address (the header calls this register the receive block size)."
+
+[registers.ldi_r_risc_sadr.fields]
+s_c_done = { bits = [63, 56], grade = "established" }
+s_bk_dmp = { bits = [55, 48], grade = "established" }
+s_rcv_blk_size = { bits = [47, 32], grade = "established" }
+r_risc_s_adr = { bits = [28, 0], grade = "established" }
+
+[registers.ldi_samp_inc]
+offset = 0x3003c8
+access = "rw"
+width = 64
+grade = "established"
+doc = "Sequencer register 29 (register address 121). Receive sample increment."
+
+[registers.ldi_samp_inc.fields]
+r_samp_inc_2 = { bits = [60, 32], grade = "established" }
+r_samp_inc_1 = { bits = [28, 0], grade = "established" }
+
+[registers.ldi_o_line_size]
+offset = 0x3003d0
+access = "rw"
+width = 64
+grade = "established"
+doc = "Sequencer register 30 (register address 122). Receive output line size."
+
+[registers.ldi_o_line_size.fields]
+r_o_line_size_2 = { bits = [60, 32], grade = "established" }
+r_o_line_size_1 = { bits = [28, 0], grade = "established" }
+
+[registers.ldi_i_mask]
+offset = 0x3003d8
+access = "rw"
+width = 64
+grade = "established"
+doc = "Sequencer register 31 (register address 123). Port offsets, warning masks and host barrier controls. The driver writes host_barrier_disable at attach and before each run; the other fields are the header's."
+
+[registers.ldi_i_mask.fields]
+s_r_port_off = { bits = [63, 48], grade = "established" }
+s_angle_mem = { bits = [47, 47], grade = "established" }
+s_par_force_r = { bits = [46, 43], grade = "established" }
+s_r_wrn_msk = { bits = [42, 42], grade = "established" }
+s_x_wrn_msk = { bits = [41, 41], grade = "established" }
+s_host_barrier_pend = { bits = [39, 39], grade = "established" }
+s_host_barrier_disable = { bits = [38, 38], grade = "established" }
+s_host_barrier_logic_cnd = { bits = [37, 37], grade = "established" }
+s_host_barrier_ibar_wait = { bits = [36, 36], grade = "established" }
+s_host_barrier_lsp_barrier = { bits = [35, 35], grade = "established" }
+s_host_barrier_single_cycle = { bits = [34, 34], grade = "established" }
+s_host_barrier_x_done = { bits = [33, 33], grade = "established" }
+s_host_barrier_r_done = { bits = [32, 32], grade = "established" }
+s_add_line_count = { bits = [28, 0], grade = "established" }
+
+[registers.ldi_t_flag]
+offset = 0x3003e0
+access = "rw"
+width = 64
+grade = "established"
+doc = "Sequencer register 32 (register address 124). Flag register T. The driver clears it and otherwise never writes it; same layout as the B flag."
+
+[registers.ldi_t_flag.fields]
+lsp_bp_rst = { bits = [15, 15], grade = "established" }
+jmp_rst = { bits = [14, 14], grade = "established" }
+c_err_stat_clear = { bits = [13, 13], grade = "established" }
+r_sys_go = { bits = [12, 12], grade = "established" }
+risc_barrier_set = { bits = [11, 11], grade = "established" }
+chain_go = { bits = [10, 10], grade = "established" }
+boot = { bits = [9, 9], grade = "established" }
+p_override = { bits = [8, 8], grade = "established" }
+diag_stat_clear = { bits = [7, 7], grade = "established" }
+err_stat_clear = { bits = [6, 6], grade = "established" }
+sys_go = { bits = [5, 5], grade = "established" }
+advance_adr = { bits = [4, 4], grade = "established" }
+b_interrupt_clear = { bits = [3, 3], grade = "established" }
+p_reset = { bits = [2, 2], grade = "established" }
+timer_stat_clear = { bits = [1, 1], grade = "established" }
+timer_start = { bits = [0, 0], grade = "established" }
+
+[registers.ldi_b_flag]
+offset = 0x3003e8
+access = "rw"
+width = 64
+grade = "established"
+doc = "Sequencer register 33 (register address 125). Flag register B, the driver's control register. Bits are strobes or levels written in sequence: attach pulses sys_go then chain_go with p_override held; a run writes boot with p_override and then boot, r_sys_go and 0; the interrupt handlers set and clear one clear bit each (read-modify-write, set then toggle off)."
+
+[registers.ldi_b_flag.fields]
+lsp_bp_rst = { bits = [15, 15], grade = "established" }
+jmp_rst = { bits = [14, 14], grade = "established" }
+c_err_stat_clear = { bits = [13, 13], grade = "established" }
+r_sys_go = { bits = [12, 12], grade = "established" }
+risc_barrier_set = { bits = [11, 11], grade = "established" }
+chain_go = { bits = [10, 10], grade = "established" }
+boot = { bits = [9, 9], grade = "established" }
+p_override = { bits = [8, 8], grade = "established" }
+diag_stat_clear = { bits = [7, 7], grade = "established" }
+err_stat_clear = { bits = [6, 6], grade = "established" }
+sys_go = { bits = [5, 5], grade = "established" }
+advance_adr = { bits = [4, 4], grade = "established" }
+b_interrupt_clear = { bits = [3, 3], grade = "established" }
+p_reset = { bits = [2, 2], grade = "established" }
+timer_stat_clear = { bits = [1, 1], grade = "established" }
+timer_start = { bits = [0, 0], grade = "established" }
+
+[registers.ldi_diag_part]
+offset = 0x3003f0
+access = "rw"
+width = 64
+grade = "established"
+doc = "Sequencer register 34 (register address 126). Diagnostic compare. The driver writes 0xdeadbeefcafefeed here at attach and before each run; the value is a pattern, not a field layout."
+
+[registers.ldi_diag_part.fields]
+value = { bits = [63, 0], grade = "established" }
+
+[registers.ldi_jmp_cnd]
+offset = 0x3003f8
+access = "rw"
+width = 64
+grade = "established"
+doc = "Sequencer register 35 (register address 127). Jump condition masks."
+
+[registers.ldi_jmp_cnd.fields]
+s_j_7 = { bits = [63, 56], grade = "established" }
+s_j_6 = { bits = [55, 48], grade = "established" }
+s_j_5 = { bits = [47, 40], grade = "established" }
+s_j_4 = { bits = [39, 32], grade = "established" }
+s_jump_code_6 = { bits = [31, 24], grade = "established" }
+s_jump_code_5 = { bits = [23, 16], grade = "established" }
+s_jump_code_4 = { bits = [15, 8], grade = "established" }
+s_timer_code = { bits = [7, 0], grade = "established" }
+
+[registers.ldi_inst]
+offset = 0x300400
+access = "rw"
+width = 64
+count = 128
+stride = 8
+grade = "established"
+doc = "Sequencer instruction memory: 64 instructions of two 64-bit words, upper word first (element 2i is the upper word of instruction i, element 2i + 1 the lower word); register addresses 128 to 255. Layout of the two words is the LDI_INST_UPPER and LDI_INST_LOWER words below. The driver fills every instruction with the barrier-wait instruction at attach and loads instruction 0 with a bootstrap DMA before a run; reading instruction memory needs read_back in the x_risc_sadr register and p_override in the B flag."
+
+[words.LDI_INST_UPPER]
+width = 64
+grade = "established"
+from = "shipped register header (instruction word macros); driver objects build exactly two instructions"
+doc = "Upper word of a sequencer instruction; only bits 30:0 are defined (the header masks the stored word with 0x7fffffff). The register-address field overlays the low byte; instructions that carry an LSP opcode use its low 4 bits instead (the header gives the opcode the same shift as the register address)."
+
+[words.LDI_INST_UPPER.fields]
+icode = { bits = [30, 27], grade = "established", doc = "instruction class, see the ICODE constants" }
+xsel = { bits = [26, 25], grade = "established", doc = "destination select of a DMA instruction: 0 pipe, 1 coefficient, 2 data, 3 instruction memory" }
+mask = { bits = [24, 8], grade = "established", doc = "17-bit barrier and status mask; bit positions match the barrier bits of the source register" }
+reg_addr = { bits = [7, 0], grade = "established", doc = "sequencer register address for register-load and DMA-reset instructions" }
+
+[words.LDI_INST_LOWER]
+width = 64
+grade = "established"
+from = "shipped register header (instruction word macros)"
+doc = "Lower word of a sequencer instruction."
+
+[words.LDI_INST_LOWER.fields]
+host_addr = { bits = [63, 32], grade = "established", doc = "host (TPU-side translated) byte address shifted right by 3, an 8-byte word number" }
+block = { bits = [31, 0], grade = "established", doc = "block length in 8-byte words" }
+
+[constants]
+WIDGET_PART_NUM = { value = 0xc202, grade = "established", doc = "Crosstalk widget part number; the driver registers for it and the boot firmware matches it" }
+WIDGET_MFGR_NUM = { value = 0x24, grade = "established", doc = "Crosstalk widget manufacturer number" }
+WIDGET_NIC = { value = 0x5c, grade = "established", doc = "offset of the number-in-a-can register" }
+XTK_REGS_OFFSET = { value = 0x0, grade = "established", doc = "widget register block" }
+ATT_REGS_OFFSET = { value = 0x80000, grade = "established", doc = "address translation block" }
+DMA0_REGS_OFFSET = { value = 0x100000, grade = "established", doc = "DMA engine 0 block" }
+DMA1_REGS_OFFSET = { value = 0x200000, grade = "established", doc = "DMA engine 1 block" }
+LDI_REGS_OFFSET = { value = 0x300000, grade = "established", doc = "sequencer block" }
+ATT_SIZE = { value = 0x80, grade = "established", doc = "translation table entries" }
+INST_MEM_COUNT = { value = 0x40, grade = "established", doc = "sequencer instructions" }
+LDI_BOOT_BLOCK = { value = 0xa4, grade = "established", doc = "words fetched by the bootstrap DMA: 36 register words plus 128 instruction words" }
+LDI_BOOT_REG_ADDR = { value = 0x5c, grade = "established", doc = "register address where the bootstrap DMA lands, the first of the 36 loadable sequencer registers" }
+ICODE_OPCODE = { value = 0x0, grade = "established", doc = "instruction class name from the header" }
+ICODE_BLOCK = { value = 0x1, grade = "established", doc = "instruction class name from the header" }
+ICODE_CPF = { value = 0x2, grade = "established", doc = "instruction class name from the header" }
+ICODE_JUMP2 = { value = 0x3, grade = "established", doc = "instruction class name from the header" }
+ICODE_JUMP3 = { value = 0x4, grade = "established", doc = "instruction class name from the header" }
+ICODE_L_SREG = { value = 0x5, grade = "established", doc = "instruction class name from the header" }
+ICODE_DMA = { value = 0x6, grade = "established", doc = "instruction class name from the header" }
+ICODE_MIS_CLK = { value = 0x7, grade = "established", doc = "instruction class name from the header, which also gives it the name PIPE_CLK" }
+ICODE_DMA_RESET = { value = 0x8, grade = "established", doc = "instruction class used by the driver: the bootstrap load of instruction memory and registers" }
+ICODE_NOP = { value = 0x9, grade = "established", doc = "instruction class name from the header" }
+ICODE_BARRIER_WAIT = { value = 0xa, grade = "established", doc = "instruction class used by the driver: fills unused instruction memory; waits for the barrier and interrupts the host" }
+ICODE_C_WRITE = { value = 0xb, grade = "established", doc = "instruction class name from the header" }
+ICODE_I_DMA_CTR = { value = 0xc, grade = "established", doc = "instruction class name from the header" }
+ICODE_X_SEL = { value = 0xd, grade = "established", doc = "instruction class name from the header" }
+ICODE_R_SEL = { value = 0xe, grade = "established", doc = "instruction class name from the header" }
+ICODE_TST = { value = 0xf, grade = "established", doc = "instruction class name from the header" }
+XSEL_PIPE = { value = 0x0, grade = "established", doc = "xsel field value name from the header; INST is used by the bootstrap DMA" }
+XSEL_COEF = { value = 0x1, grade = "established", doc = "xsel field value name from the header; INST is used by the bootstrap DMA" }
+XSEL_DATA = { value = 0x2, grade = "established", doc = "xsel field value name from the header; INST is used by the bootstrap DMA" }
+XSEL_INST = { value = 0x3, grade = "established", doc = "xsel field value name from the header; INST is used by the bootstrap DMA" }
+LSP_IO_NOP = { value = 0x0, grade = "established", doc = "opcode name from the header; the driver never issues one and the header does not say what any does" }
+LSP_IO_LCA = { value = 0x1, grade = "established", doc = "opcode name from the header; the driver never issues one and the header does not say what any does" }
+LSP_IO_LSA = { value = 0x2, grade = "established", doc = "opcode name from the header; the driver never issues one and the header does not say what any does" }
+LSP_IO_LBA = { value = 0x3, grade = "established", doc = "opcode name from the header; the driver never issues one and the header does not say what any does" }
+LSP_IO_PAR = { value = 0x4, grade = "established", doc = "opcode name from the header; the driver never issues one and the header does not say what any does" }
+LSP_IO_LRA = { value = 0x5, grade = "established", doc = "opcode name from the header; the driver never issues one and the header does not say what any does" }
+LSP_IO_LMA = { value = 0x7, grade = "established", doc = "opcode name from the header; the driver never issues one and the header does not say what any does" }
+LSP_IO_SCA = { value = 0x8, grade = "established", doc = "opcode name from the header; the driver never issues one and the header does not say what any does" }
+LSP_IO_SBA = { value = 0x9, grade = "established", doc = "opcode name from the header; the driver never issues one and the header does not say what any does" }
+LSP_IO_SMA = { value = 0xa, grade = "established", doc = "opcode name from the header; the driver never issues one and the header does not say what any does" }
+LSP_IO_SRA = { value = 0xb, grade = "established", doc = "opcode name from the header; the driver never issues one and the header does not say what any does" }
+LSP_IO_SST = { value = 0xf, grade = "established", doc = "opcode name from the header; the driver never issues one and the header does not say what any does" }
+IM_BIT_R_DONE = { value = 0x10, grade = "established", doc = "bit number in the instruction mask field (field bit 0 is instruction bit 8); the driver uses X_DONE on the bootstrap and B_INTERRUPT with RISC on the barrier-wait" }
+IM_BIT_X_DONE = { value = 0xf, grade = "established", doc = "bit number in the instruction mask field (field bit 0 is instruction bit 8); the driver uses X_DONE on the bootstrap and B_INTERRUPT with RISC on the barrier-wait" }
+IM_BIT_SINGLE_CYCLE = { value = 0xe, grade = "established", doc = "bit number in the instruction mask field (field bit 0 is instruction bit 8); the driver uses X_DONE on the bootstrap and B_INTERRUPT with RISC on the barrier-wait" }
+IM_BIT_RISC = { value = 0xd, grade = "established", doc = "bit number in the instruction mask field (field bit 0 is instruction bit 8); the driver uses X_DONE on the bootstrap and B_INTERRUPT with RISC on the barrier-wait" }
+IM_BIT_B_INTERRUPT = { value = 0xc, grade = "established", doc = "bit number in the instruction mask field (field bit 0 is instruction bit 8); the driver uses X_DONE on the bootstrap and B_INTERRUPT with RISC on the barrier-wait" }
+IM_BIT_CLEAR_SELECT = { value = 0xb, grade = "established", doc = "bit number in the instruction mask field (field bit 0 is instruction bit 8); the driver uses X_DONE on the bootstrap and B_INTERRUPT with RISC on the barrier-wait" }
+IM_BIT_CND_SELECT = { value = 0xa, grade = "established", doc = "bit number in the instruction mask field (field bit 0 is instruction bit 8); the driver uses X_DONE on the bootstrap and B_INTERRUPT with RISC on the barrier-wait" }
+IM_BIT_LSP_ENABLE = { value = 0x8, grade = "established", doc = "bit number in the instruction mask field (field bit 0 is instruction bit 8); the driver uses X_DONE on the bootstrap and B_INTERRUPT with RISC on the barrier-wait" }
+ATT_PAGE_16K = { value = 0x0, grade = "established", doc = "page size code" }
+ATT_PAGE_64K = { value = 0x1, grade = "established", doc = "page size code" }
+ATT_PAGE_256K = { value = 0x2, grade = "established", doc = "page size code" }
+ATT_PAGE_1M = { value = 0x3, grade = "established", doc = "page size code" }
+ATT_PAGE_4M = { value = 0x4, grade = "established", doc = "page size code" }
+ATT_PAGE_16M = { value = 0x5, grade = "established", doc = "page size code" }
+ATT_PAGE_64M = { value = 0x6, grade = "established", doc = "page size code defined by the header; the driver rejects it" }
+ATT_PAGE_256M = { value = 0x7, grade = "established", doc = "page size code defined by the header; the driver rejects it" }
+STATE_IDLE = { value = 0x1, grade = "established", doc = "driver device state; not a hardware value" }

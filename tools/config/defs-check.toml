@@ -413,3 +413,8 @@ prose_offsets = false
 [units.ns_pc87307]
 group = "ns_pc87307"
 prose_offsets = false
+
+# prose_offsets = false: the register docs quote written values and widget part numbers that collide with register offsets.
+[units.tpu]
+group = "tpu.h"
+prose_offsets = false
