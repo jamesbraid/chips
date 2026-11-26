@@ -137,8 +137,8 @@ section, or no audio node at all.
 
 The PROM's DSP program, tune data included, is the program of the public source `stand/arcs/IP20prom/hello_tune.asm` (its assembled form is
 `hello_tune.lod.uue` in the same directory). **Established, by comparison**: the 396 program words of that assembled file equal the 396-word table of both
-shipped PROMs word for word (4.0.5D at `0xbfc43360`, 4.0.5G at `0xbfc46480`), and its long-memory data equals the 79 leading pairs of the 80 the PROMs copy (the 80th is a pair of zeros, the
-space the player keeps for amplitude state). The host side is `hello_tune.c` in the same directory, which matches the PROM function read above. The tune player is therefore a **[source]** fact
+shipped PROMs word for word (4.0.5D at `0xbfc43360`, 4.0.5G at `0xbfc46480`), and its long-memory data (80 pairs) equals the 80 pairs the PROMs copy (the last two are zero-filled slots, `amp0` and `amp2` in the source, that
+the player uses for amplitude state). The host side is `hello_tune.c` in the same directory, which matches the PROM function read above. The tune player is therefore a **[source]** fact
 with a **[PROM]** identity check, not a separate decode.
 
 **What it plays.** Four oscillators, each stepping through the Y ROM's 256-entry sine with linear interpolation, advance by `f * 256 / 48000` table entries per sample; each has a piecewise-linear amplitude envelope; the four are summed and
@@ -157,9 +157,9 @@ chime's length and pitch follow the SSI word clock: **the PROM source assumes 48
 
 **Who calls it** (public source, `stand/arcs/IP20prom/IP20.c` and `stand/arcs/ide/IP20/pon/pon_more.c`, flag 0):
 
-- Tune 0 plays in the PROM's `main`, after the environment is initialised and before the remaining power-on diagnostics run (`IP20.c`, line 68 of the 6.5.7 file); it is the one the `volume` variable
-  controls.
-- Tune 1 plays in the PROM's `halt`, `powerdown` and `restart` routines, before the "Okay to power off" dialogue (three call sites; the binary has three, listed above).
+- Tune 0 plays in the PROM's `main`, after the environment is initialised and before the remaining power-on diagnostics run (`IP20.c`, line 68 of the 6.5.7 file). The `volume` variable
+  scales every tune, and a volume of 0 plays none.
+- Tune 1 plays first in the PROM's `halt`, `powerdown` and `restart` routines (three call sites; the binary has three, listed above); `restart` then shows the "Okay to power off" dialogue.
 - Tune 2 plays when the power-on graphics diagnostic reports a bad graphics board, immediately and before the power-on message is printed (`pon_more.c`; one call site in the binary at `0xbfc0306c`).
 - The audio probe in the PROM's inventory code calls it with flag 1 (volume forced to zero, so no tune), which is the call that decides whether the audio node exists.
 
@@ -304,8 +304,8 @@ fitted always has the node (the probe above is the whole test). **Established [s
 
 What runs when, in 6.5 (**[6.5 indigo_dd.o] [kdsp_di.o]**, read on 2026-11-25): at boot `indigo_edtinit` calls `dsp_probe`, which with an audio node adds the inventory entry and registers the subsystem with the kdsp
 framework; `kdspstart` calls the driver's `dsp_init` (store 9 to `+0x1b0`, clear the status, hook local source 12, store 6 to `+0x1a4`). `dsp_activate` is reached only from the framework's ioctl
-handler, in the second of two adjacent arms that call the driver's reset and activate operations (ioctl 0 and 1 by their order and by `dsploader`'s two calls; the arms were not tied to the numbers
-through a jump table, so **inferred**). The caller is therefore the same user program as in 5.3: `/etc/rc2.d/S83audio` (the same script, hash above) runs `dsploader -a hdsp.lod`, which opens
+handler. **Established [kdsp_di.o]**: the jump table behind `kdspioctl` sends request 0 to the subsystem table's `+0x11c` operation and request 1 to `+0x120`, each only for the control minor, and
+`dsp_probe` allocates that table and fills it by copying `indigo_dd.o`'s `.data` template (`kdsp_init_resource`), whose `+0x11c` and `+0x120` are `dsp_reset` and `dsp_activate`; `dsploader` issues requests 0 and 1. The caller is therefore the same user program as in 5.3: `/etc/rc2.d/S83audio` (the same script, hash above) runs `dsploader -a hdsp.lod`, which opens
 `/dev/hdsp/hdsp0control` and issues ioctl 1. A 6.5 boot with the audio package installed and an audio node present runs the same wait with no timeout. The earlier note expected the open to fail on 6.5; the framework's
 `kdspopen` is part of `kdsp.a`, so that expectation had no support. Whether a given 6.5 install lays the device nodes and the `dmedia_eoe` package is a property of the install.
 

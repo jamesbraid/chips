@@ -61,8 +61,8 @@ zero to size minus one, and one location is never filled: the ring is empty when
 - **Fill point** (`fillpt`, header word 3): after each header fetch and after each update, if `intreq` is not zero the DSP raises the
   interrupt when a measure is below `fillpt`. The measure is the number of words the host has queued and the DSP has not yet fetched for a
   ring the host fills, and the free space in the host ring (head minus tail minus one, modulo size) for a ring the DSP fills. **Inferred
-  [lod]** (compare at `p:$e24a`, `$e30f`, `$e4d9`, `$e514`). With `fillpt` 200 on rings of 301 and 21 locations the condition is met
-  whenever `intreq` is set, so the control rings interrupt on request.
+  [lod]** (compare at `p:$e24a`, `$e30f`, `$e4d9`, `$e514`). With `fillpt` 200 the reply ring (21 locations, so at most 20 free) interrupts whenever `intreq` is set; the command ring interrupts once fewer
+  than 200 of its words are queued, so a host sleeping on a full command ring is woken after the DSP has drained it below that.
 - The interrupt is a store of the DSP ring id into the handshake transmit register (`y:$ffe6`, host `+0x198`). The microcode keeps a 100-entry
   queue of pending ids (read and write pointers `y:$c181` and `$c182`, entries from `y:$c200`) because the register holds one id until the host reads it; the read raises DSP interrupt bit 5, which
   sends the next queued id (`p:$e5b1`, `$e56e`). The host routine (`hdspintr`) treats a value below 30 as a ring id and walks its rings for
@@ -92,7 +92,8 @@ unobserved.
 **Command 4, as the 6.5 driver builds it** (`dsp_start_dma`, ten words): length 10, command 4, `rbnum`, the ring's size in locations, a
 direction word (1 if the host fills the ring), the high then low 16 bits of the physical address of the ring header, the low 12 bits of
 the physical address of the data, the data's physical page number (address shifted right 12), and a zero. The 5.3 driver builds the same words
-but sends one page number for every 4 KB page the data covers, so its length is 8 plus the page count. The microcode copies the words from
+but sends one page number for every 4 KB page the data covers, so its length is 8 plus the page count (a ring that fits one page would send 9 words, which the microcode's
+minimum of 10 refuses with status 1; whether such rings occur is **unknown**). The microcode copies the words from
 index 8 on into the descriptor as a page list and moves to the next list entry whenever the in-page offset reaches 4096. A 6.5 ring that
 crossed a page would therefore continue at page 0 (the trailing zero): either such rings do not occur or the case is never reached.
 **Established** for the word layout, **inferred** for the page-list reading.
