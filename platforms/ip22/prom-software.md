@@ -89,8 +89,10 @@ Both were disassembled again for this page with a second disassembler; nothing d
 cleared, Config is written with `2`, read back, bit 15 is masked, and a clear bit calls the flip: `jal` at `0xbfc003f4` to `0xbfc01f00` in
 IP22 5.3 Rev E and to `0xbfc0a810` in IP24 5.3 Rev B10. The instructions from `0xbfc003c0` to `0xbfc003f4` are identical in the two images.
 
-**The restart is not told from a power-on.** The reset routine itself, from `0xbfc003c0` to its jump to the main routine, reads no Status, Cause, RAM
-word or MC reset-cause register before or after the flip: the first Status access is the write above, which overwrites `SR`, and the
+**The restart is not told from a power-on.** The reset routine itself, from `0xbfc003c0` to its jump to the main routine, tests no Status or Cause bit, RAM
+flag or MC error or reset-cause register, before or after the flip: the first Status access is the write above, which overwrites `SR`. The
+only Status read in the path is a read-modify-write that sets CU1 at the start of the memory-configuration routine (IP22 `0xbfc00f54`,
+IP24 `0xbfc01074`), and the MC error-status registers are written (cleared) at `0xbfc003fc` to `0xbfc00408` and not read by the routine. The
 `0xfeeddead` marker it stores is rewritten unconditionally and is tested only by the interactive-mode entry, for PROM-RAM validity. So a
 restart that `WR_ST` causes takes the same straight-line start-up as a power-on. Established for the reset routine in both images. The
 routines it calls and the main routine (`0xbfc021a0`, IP24 `0xbfc02000`) were not read line by line for such a test; the source's versions have none, so
