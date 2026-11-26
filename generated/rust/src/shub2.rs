@@ -1,6 +1,6 @@
 // @generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 25a65e6adabd41724ca20aa7682efa4524185c9de88bf41c87116f7cdc9663a8
+// input sha256 16c36d70be49e4364dcf3e3cb40a96d3e14a3edc0754290a0237c4f3e98edaee
 // SHub 2 registers outside the I/O interface, differences from SHub 1
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -2329,6 +2329,46 @@ pub mod junk_bus_led {
     pub const OFFSET: u64 = 0xf0000000;
     pub const COUNT: u32 = 4;
     pub const STRIDE: u64 = 65536;
+}
+/// LBI control byte, in the node's global window (0x3_0000_0000 form, or the TIO form for an odd node). The flash driver of the PROM's "SHub2 LBI Device" (established)
+pub mod lbi_control {
+    pub const WIDTH: u32 = 8;
+    pub const OFFSET: u64 = 0xf0040000;
+    pub mod write_enable { // bits 0:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// LBI status byte. The node's flash open reads it once, with no poll or timeout, and picks the flash driver from bit 3: clear gives the PROM's "SHub2 LB (established)
+pub mod lbi_status {
+    pub const WIDTH: u32 = 8;
+    pub const OFFSET: u64 = 0xf0040008;
+    pub mod device_class { // bits 3:3, inferred
+        pub const SHIFT: u32 = 3;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod error { // bits 2:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0x7;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 /// Purge translation cache message, SHub 2 (header SH2_PTC). One 64-bit store per target node replaces SHub 1's two. The region id and region number do n (established)
 pub mod ptc {

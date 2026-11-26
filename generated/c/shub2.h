@@ -1,7 +1,7 @@
 /* generated from devices/shub/registers.shub2.toml by defs-gen - do not edit,
  * change the source */
 /* defs-gen 4 */
-/* input sha256 25a65e6adabd41724ca20aa7682efa4524185c9de88bf41c87116f7cdc9663a8 */
+/* input sha256 16c36d70be49e4364dcf3e3cb40a96d3e14a3edc0754290a0237c4f3e98edaee */
 /* SHub 2 registers outside the I/O interface, differences from SHub 1 */
 #ifndef SHUB2_GEN_H
 #define SHUB2_GEN_H
@@ -1556,6 +1556,41 @@
 #define SHUB2_JUNK_BUS_LED                           0xf0000000
 #define SHUB2_JUNK_BUS_LED_COUNT                     4
 #define SHUB2_JUNK_BUS_LED_STRIDE                    65536
+
+/*
+ * LBI control byte, in the node's global window (0x3_0000_0000 form, or the TIO
+ * form for an odd node). The flash driver of the PROM's "SHub2 LBI Device"
+ * class sets bit 0 before its erase and write stores to the flash window and
+ * clears it afterwards, and clears it again on every open. Both accesses are
+ * single bytes; the other bits are written back as read. Name and meaning of
+ * bit 0 are inferred from that use; the name LBI is the PROM's string. Offset
+ * in the window (add 0x3_0000_0000 for node 0).
+ */
+/* lbi_control: rw8, reset unknown */
+/* established */
+#define SHUB2_LBI_CONTROL                            0xf0040000
+#define SHUB2_LBI_CONTROL_WRITE_ENABLE_SHIFT         0 /* inferred */
+#define SHUB2_LBI_CONTROL_WRITE_ENABLE_MASK          0x1u
+#define SHUB2_LBI_CONTROL_WRITE_ENABLE_INPLACE (SHUB2_LBI_CONTROL_WRITE_ENABLE_MASK << SHUB2_LBI_CONTROL_WRITE_ENABLE_SHIFT)
+
+/*
+ * LBI status byte. The node's flash open reads it once, with no poll or
+ * timeout, and picks the flash driver from bit 3: clear gives the PROM's "SHub2
+ * LBI Device" class, set a CFI flash class. The LBI class's status method reads
+ * it again and returns an error ("A LBI hardware error was detected") when bits
+ * 2:0 are not all clear. Any byte lets the PROM continue; 0x00 selects the LBI
+ * class. Field meanings are inferred from those two tests. The real value on an
+ * Altix 4700 is unknown. Offset in the window (add 0x3_0000_0000 for node 0).
+ */
+/* lbi_status: r8, reset unknown */
+/* established */
+#define SHUB2_LBI_STATUS                             0xf0040008
+#define SHUB2_LBI_STATUS_DEVICE_CLASS_SHIFT          3 /* inferred */
+#define SHUB2_LBI_STATUS_DEVICE_CLASS_MASK           0x1u
+#define SHUB2_LBI_STATUS_DEVICE_CLASS_INPLACE (SHUB2_LBI_STATUS_DEVICE_CLASS_MASK << SHUB2_LBI_STATUS_DEVICE_CLASS_SHIFT)
+#define SHUB2_LBI_STATUS_ERROR_SHIFT                 0 /* inferred */
+#define SHUB2_LBI_STATUS_ERROR_MASK                  0x7u
+#define SHUB2_LBI_STATUS_ERROR_INPLACE (SHUB2_LBI_STATUS_ERROR_MASK << SHUB2_LBI_STATUS_ERROR_SHIFT)
 
 /*
  * Purge translation cache message, SHub 2 (header SH2_PTC). One 64-bit store
