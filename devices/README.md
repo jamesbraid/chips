@@ -114,7 +114,7 @@
 | [tiocp/](tiocp/README.md) | TIOCP | Mode: no-spec (see references/documents/specs.md). |
 | [tiocx/](tiocx/README.md) | TIOCX | Mode: no-spec. |
 | [tl16pir552/](tl16pir552/README.md) | TI TL16PIR552 parallel port (Fuel and Origin 200) | The TL16PIR552 is a dual UART and IEEE 1284 parallel-port controller with ECP and EPP support, with a 16-byte... |
-| [tpu/](tpu/README.md) | TPU: the SGI Tensor Processing Unit XIO board | The SGI Tensor Processing Unit (TPU) is a real, documented XIO option board for the Origin 2000 family, documented... |
+| [tpu/](tpu/README.md) | TPU: the SGI Tensor Processing Unit XIO board | The SGI Tensor Processing Unit (TPU) is a signal and image processing coprocessor on a Crosstalk I/O (XIO) option... |
 | [tsb12lv22/](tsb12lv22/README.md) | TI TSB12LV22 PCI-to-IEEE 1394 link controller | The TSB12LV22 is Texas Instruments' PCI-to-1394 link controller. |
 | [upd720101/](upd720101/README.md) | NEC µPD720101 USB 2.0 host controller (the Altix 330's "NEC USB Host Controller"), under ohci-pci and ehci-pci | The µPD720101 is NEC's three-function USB 2.0 host controller (two OHCI cores and one EHCI core), and the working... |
 | [uv1/](uv1/README.md) | UV1 (UV 1000 generation) hub registers | Per-generation hub MMR map: part number 0x88a5. |
