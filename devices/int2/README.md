@@ -157,8 +157,9 @@ while lines are being scanned out.** Three independent software uses agree:
 
 How long it stays high: the blanking interval of the frame. The only numbers in the tree are a diagnostic's: it treats lines 1059 onwards, and lines up to
 about 29, as safe for XMAP5 writes (`[source]` `xmaptest1.c`: `HI_FRNTPORCH_START` 1059, `HI_BCKPORCH_END` 34 less a margin of 5) with a 1024-line active
-picture, so blanking is roughly 40 of about 1065 lines, a few percent of the frame, under a millisecond at 60 Hz (inferred; no document gives the vertical
-totals and the timing images are not decoded). Nothing reads the bit for its duration or its edges beyond the uses above.
+picture. The frame's total line count is in no document held and the timing images are not decoded, so a total of about 1065 is assumed here; with it, blanking is
+roughly 40 lines, a few percent of the frame, under a millisecond at 60 Hz (inferred, and only as good as that assumed total). Nothing reads the bit for its
+duration or its edges beyond the uses above.
 
 The Entry (LG1) does not use it: no load of `0x1fb801d3` appears in the IRIX 5.3 `lg1.a` or `kernel.o` (the same search finds the Express handler), and in
 both PROMs only the Express routines above read it. Whether the Entry board drives the line is **unknown**; the retrace latch in local 1 bit 7 is the same
