@@ -373,7 +373,7 @@ gets no reply. The PROM goes on afterwards whatever the words read, because it t
 - The early and late init walks (`0xffa1a9e0`, `0xffa1ac80`) do include class 3, and call the TIO's own slots `0x28` and `0x30`. Those touch the TIO words of section 2 (`0x901d_0080` and friends), not `0x1_5003_15xx`.
 
 **The die routine at a TIO (established for the code).** The trigger is the L1 request `0x100b` that TIO class slot `0x2f8` (`0xffa1efd0`, a jump to `sysctl_init` `0xffa1f430`) sends for the TIO's own object
-(the PROM-version report: three integers, 1, 5 and 4). With no reply for 3,000,000 ticks, `0xffa82a10` calls `0xffad2cb0(nasid, 0x8d)` with the object's
+([the PROM-version report](word-link-shub1.md#l1-request-0x100b-over-the-word-link-what-it-asks-and-what-the-prom-does-with-silence): three integers, 1, 5 and 4). With no reply for 3,000,000 ticks, `0xffa82a10` calls `0xffad2cb0(nasid, 0x8d)` with the object's
 NASID, which is the TIO's. The routine then, in order, all through the global window of that NASID (`0x8000_0008_0000_0000 | nasid << 38 | offset`). Rows 2, 2b and 3 repeat for k = 0 to 3:
 
 | # | Access | Address (offset) | Value |
