@@ -1,6 +1,6 @@
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 571985ad174c9dd1210eca2b3d5f41ac65ba2f1aa04da100640780740cfbfc07 -->
+<!-- input sha256 19006fa28154180e45cdb0beff9f80635661a09c871b296b34b76bb9930581e2 -->
 
 # SHub 2 registers outside the I/O interface, differences from SHub 1
 
@@ -69,6 +69,11 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `gc_src_ctrl` | 0x10060700 | rw | 64 |  |  | unknown | established |  |
 | `ipi_access` | 0x10060c00 | rw | 64 | 4 |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `node_id` | 0x10060f00 | rw | 64 |  |  | unknown | established |  |
+| `vec_data` | 0x10067000 | rw | 64 |  |  | unknown | established |  |
+| `vec_parms` | 0x10067080 | rw | 64 |  |  | unknown | established |  |
+| `vec_route` | 0x10067100 | rw | 64 |  |  | unknown | established |  |
+| `vec_rddata` | 0x10074000 | rw | 64 |  |  | unknown | established |  |
+| `vec_status` | 0x10074100 | rw | 64 |  |  | unknown | established |  |
 | `int_cmp` | 0x101b0080 | rw | 64 | 3 |  | 0x0 (inferred) | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `scratch1` | 0x101d0080 | rw | 64 |  |  | unknown | established |  |
 | `scratch1_alias` | 0x101d0088 | w | 64 |  |  | unknown | established |  |
@@ -92,6 +97,13 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `bt_eng_src` | 0x30040080 | rw | 64 | 4 |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `bt_eng_dest` | 0x30040100 | rw | 64 | 4 |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `bt_eng_notify` | 0x30040180 | rw | 64 | 4 |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
+| `ni_llp_stat` | 0x50000000 | rw | 64 | 2 |  | unknown | established |  |
+| `ni_llp_reset_en` | 0x50000010 | rw | 64 | 2 |  | unknown | established |  |
+| `ni_llp_err` | 0x50000048 | rw | 64 | 2 |  | unknown | established |  |
+| `ni_llp_err1` | 0x50000050 | rw | 64 | 2 |  | unknown | established |  |
+| `ni_llp_err2` | 0x50000058 | rw | 64 | 2 |  | unknown | established |  |
+| `ni0_link_probe` | 0x50001040 | r | 64 | 4 |  | unknown | established |  |
+| `ni1_link_probe` | 0x50003040 | r | 64 | 4 |  | unknown | established |  |
 | `xn_iilb_pi_cmp_exp_data0` | 0x50031240 | rw | 64 |  |  | unknown | established |  |
 | `xn_iilb_ni0_cmp_exp_data0` | 0x50031280 | rw | 64 |  |  | unknown | established |  |
 | `xn_iilb_ni0_cmp_exp_data1` | 0x50031290 | rw | 64 |  |  | unknown | established |  |
@@ -623,6 +635,43 @@ The node's identification word. Read by the firmware to find its own node number
 | 45:32 | `node_id` | established |  |  | This node's number. |
 | 31:28 | `revision` | established |  |  | Chip revision, returned by a method of the node table and stored; no test of its value found. |
 
+### Register `vec_data`
+
+Vector request data: the PROM stores the value to write here before a vector write. Plain storage satisfies it. Offset in the local window (add 0x2_0000_0000, or the node's global form); the name is the PROM's own register-name table, not Linux.
+
+### Register `vec_parms`
+
+Vector request command. The PROM polls bit 63 (busy) until it reads 0, up to 1024 reads, then stores the command: start bit 62, PIO id in bits 45:35 (0x1c8 for a read, 0x7b for a write), the remote register's byte offset in bits 34:3 (mask 0x7_ffff_fff8), the local network port in bit 1 (first route nibble minus one) and the request type in bit 0 (0 read, 1 write). A read command word is 0x4000_0e40_0000_0000 and a write command word 0x4000_03d8_0000_0001, ORed with the offset and port. Offset in the local window (add 0x2_0000_0000, or the node's global form); the name is the PROM's own register-name table, not Linux.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `busy` | established |  |  | Reads 0 when the engine is idle; the PROM waits for 0 before it sends. |
+| 62 | `start` | established |  |  | Set in every command the PROM stores. |
+| 45:35 | `pio_id` | established |  |  | Request tag; the reply repeats it. 0x1c8 for a read, 0x7b for a write. |
+| 34:3 | `address` | established |  |  | The remote register's byte offset. |
+| 1 | `ni_port` | inferred |  |  | Local network port the request leaves by (0 = NI0, 1 = NI1); the field's name is from the PROM's register table, the bit from the value the PROM stores. |
+| 0 | `type` | established |  |  | Request type: 0 read, 1 write. |
+
+### Register `vec_route`
+
+Vector request route: the PROM stores the route with its first nibble dropped (route >> 4), or 0xf_0000_0000 when nothing is left. Offset in the local window (add 0x2_0000_0000, or the node's global form); the name is the PROM's own register-name table, not Linux.
+
+### Register `vec_rddata`
+
+Vector reply data. The PROM stores 0xdeadbeefdeadbeef here before a read request and reads the answer when the status turns valid. Offset in the local window (add 0x2_0000_0000, or the node's global form); the name is the PROM's own register-name table, not Linux.
+
+### Register `vec_status`
+
+Vector reply status. The PROM stores 0 (clears valid) and requires bit 63 to read 0, then polls it up to 1024 times at 100 microsecond steps; on a valid reply it checks bit 62, the type in bits 2:0, the PIO id in bits 45:35 and the address echo in bits 34:3. Offset in the local window (add 0x2_0000_0000, or the node's global form); the name is the PROM's own register-name table, not Linux.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63 | `valid` | established |  |  | Reply received; cleared by a store of 0. |
+| 62 | `overrun` | established |  |  | Set means the PROM returns -2. |
+| 45:35 | `pio_id` | established |  |  | The request's tag repeated: 0x1c8 for a read reply, 0x7b for a write reply. |
+| 34:3 | `address` | established |  |  | The request's address repeated. |
+| 2:0 | `type` | established |  |  | Reply type: 0 for a read reply, 1 for a write reply; 4, 5 and 6 are errors the PROM maps to -4, -5, -6; every other value is -3. What hardware means by 4 to 6 is unknown. |
+
 ### Register `int_cmp`
 
 Compare values for RTC comparators 1, 2 and 3 (header names SH_INT_CMPB, SH_INT_CMPC, SH_INT_CMPD; the header titles them 'RTC compare value for processor B, C, D'). The interrupt fires when the clock reaches the value. The comparator for RTC 0 would sit 0x80 below these and is not defined in the header (unknown).
@@ -787,6 +836,52 @@ Array of 4 registers, stride 65536.
 BTE notification address, per engine; same conversion.
 
 Array of 4 registers, stride 65536.
+
+### Register `ni_llp_stat`
+
+Link status. The PROM treats a low nibble of 0xe as a link that is up and any other value as down. One register per network port, NI0 at this offset and NI1 0x2000 further on. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
+
+Array of 2 registers, stride 8192.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 3:0 | `link_state` | established |  |  | 0xe: up. The SHub 1 and the TIO's link block use 9 for the same test. |
+
+### Register `ni_llp_reset_en`
+
+Link reset enable. The PROM reads bit 0 of it for each port of a neighbour and of the local node (0xff46a120) and records the inverse; a model returns bit 0 set. One register per network port, NI0 at this offset and NI1 0x2000 further on. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
+
+Array of 2 registers, stride 8192.
+
+### Register `ni_llp_err`
+
+Link error register. The PROM reads it; when bit 35 is set it stores the value back with bit 35 cleared and reads again, and a bit that stays set means the port is down. One register per network port, NI0 at this offset and NI1 0x2000 further on. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
+
+Array of 2 registers, stride 8192.
+
+### Register `ni_llp_err1`
+
+Link error counter word 1, read by the link-quality check (0xff469760); a rise of more than 50 between two reads fails the link. Low 32 bits kept. One register per network port, NI0 at this offset and NI1 0x2000 further on. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
+
+Array of 2 registers, stride 8192.
+
+### Register `ni_llp_err2`
+
+Link error counter word 2, read by the link-quality check; as ni_llp_err1. One register per network port, NI0 at this offset and NI1 0x2000 further on. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
+
+Array of 2 registers, stride 8192.
+
+### Register `ni0_link_probe`
+
+Four 64-bit words the port test reads, each up to 128 times until bits 22:16 are non-zero (skipped when CPU ID register 2 holds the simulator marker). Their meaning is unknown; the name is ours. Offset in the local window (add 0x2_0000_0000).
+
+Array of 4 registers, stride 16.
+
+### Register `ni1_link_probe`
+
+Four 64-bit words the port test reads, each up to 128 times until bits 22:16 are non-zero (skipped when CPU ID register 2 holds the simulator marker). Their meaning is unknown; the name is ours. Offset in the local window (add 0x2_0000_0000).
+
+Array of 4 registers, stride 16.
 
 ### Register `xn_iilb_pi_cmp_exp_data0`
 

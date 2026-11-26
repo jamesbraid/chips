@@ -1,7 +1,7 @@
 /* generated from devices/shub/registers.shub2.toml by defs-gen - do not edit,
  * change the source */
 /* defs-gen 4 */
-/* input sha256 571985ad174c9dd1210eca2b3d5f41ac65ba2f1aa04da100640780740cfbfc07 */
+/* input sha256 19006fa28154180e45cdb0beff9f80635661a09c871b296b34b76bb9930581e2 */
 /* SHub 2 registers outside the I/O interface, differences from SHub 1 */
 #ifndef SHUB2_GEN_H
 #define SHUB2_GEN_H
@@ -1014,6 +1014,96 @@
 #define SHUB2_NODE_ID_REVISION_INPLACE (SHUB2_NODE_ID_REVISION_MASK << SHUB2_NODE_ID_REVISION_SHIFT)
 
 /*
+ * Vector request data: the PROM stores the value to write here before a vector
+ * write. Plain storage satisfies it. Offset in the local window (add
+ * 0x2_0000_0000, or the node's global form); the name is the PROM's own
+ * register-name table, not Linux.
+ */
+/* vec_data: rw64, reset unknown */
+/* established */
+#define SHUB2_VEC_DATA                               0x10067000
+
+/*
+ * Vector request command. The PROM polls bit 63 (busy) until it reads 0, up to
+ * 1024 reads, then stores the command: start bit 62, PIO id in bits 45:35
+ * (0x1c8 for a read, 0x7b for a write), the remote register's byte offset in
+ * bits 34:3 (mask 0x7_ffff_fff8), the local network port in bit 1 (first route
+ * nibble minus one) and the request type in bit 0 (0 read, 1 write). A read
+ * command word is 0x4000_0e40_0000_0000 and a write command word
+ * 0x4000_03d8_0000_0001, ORed with the offset and port. Offset in the local
+ * window (add 0x2_0000_0000, or the node's global form); the name is the PROM's
+ * own register-name table, not Linux.
+ */
+/* vec_parms: rw64, reset unknown */
+/* established */
+#define SHUB2_VEC_PARMS                              0x10067080
+#define SHUB2_VEC_PARMS_BUSY_SHIFT                   63 /* established */
+#define SHUB2_VEC_PARMS_BUSY_MASK                    0x1ull
+#define SHUB2_VEC_PARMS_BUSY_INPLACE (SHUB2_VEC_PARMS_BUSY_MASK << SHUB2_VEC_PARMS_BUSY_SHIFT)
+#define SHUB2_VEC_PARMS_START_SHIFT                  62 /* established */
+#define SHUB2_VEC_PARMS_START_MASK                   0x1ull
+#define SHUB2_VEC_PARMS_START_INPLACE (SHUB2_VEC_PARMS_START_MASK << SHUB2_VEC_PARMS_START_SHIFT)
+#define SHUB2_VEC_PARMS_PIO_ID_SHIFT                 35 /* established */
+#define SHUB2_VEC_PARMS_PIO_ID_MASK                  0x7ffull
+#define SHUB2_VEC_PARMS_PIO_ID_INPLACE (SHUB2_VEC_PARMS_PIO_ID_MASK << SHUB2_VEC_PARMS_PIO_ID_SHIFT)
+#define SHUB2_VEC_PARMS_ADDRESS_SHIFT                3 /* established */
+#define SHUB2_VEC_PARMS_ADDRESS_MASK                 0xffffffffull
+#define SHUB2_VEC_PARMS_ADDRESS_INPLACE (SHUB2_VEC_PARMS_ADDRESS_MASK << SHUB2_VEC_PARMS_ADDRESS_SHIFT)
+#define SHUB2_VEC_PARMS_NI_PORT_SHIFT                1 /* inferred */
+#define SHUB2_VEC_PARMS_NI_PORT_MASK                 0x1ull
+#define SHUB2_VEC_PARMS_NI_PORT_INPLACE (SHUB2_VEC_PARMS_NI_PORT_MASK << SHUB2_VEC_PARMS_NI_PORT_SHIFT)
+#define SHUB2_VEC_PARMS_TYPE_SHIFT                   0 /* established */
+#define SHUB2_VEC_PARMS_TYPE_MASK                    0x1ull
+#define SHUB2_VEC_PARMS_TYPE_INPLACE (SHUB2_VEC_PARMS_TYPE_MASK << SHUB2_VEC_PARMS_TYPE_SHIFT)
+
+/*
+ * Vector request route: the PROM stores the route with its first nibble dropped
+ * (route >> 4), or 0xf_0000_0000 when nothing is left. Offset in the local
+ * window (add 0x2_0000_0000, or the node's global form); the name is the PROM's
+ * own register-name table, not Linux.
+ */
+/* vec_route: rw64, reset unknown */
+/* established */
+#define SHUB2_VEC_ROUTE                              0x10067100
+
+/*
+ * Vector reply data. The PROM stores 0xdeadbeefdeadbeef here before a read
+ * request and reads the answer when the status turns valid. Offset in the local
+ * window (add 0x2_0000_0000, or the node's global form); the name is the PROM's
+ * own register-name table, not Linux.
+ */
+/* vec_rddata: rw64, reset unknown */
+/* established */
+#define SHUB2_VEC_RDDATA                             0x10074000
+
+/*
+ * Vector reply status. The PROM stores 0 (clears valid) and requires bit 63 to
+ * read 0, then polls it up to 1024 times at 100 microsecond steps; on a valid
+ * reply it checks bit 62, the type in bits 2:0, the PIO id in bits 45:35 and
+ * the address echo in bits 34:3. Offset in the local window (add 0x2_0000_0000,
+ * or the node's global form); the name is the PROM's own register-name table,
+ * not Linux.
+ */
+/* vec_status: rw64, reset unknown */
+/* established */
+#define SHUB2_VEC_STATUS                             0x10074100
+#define SHUB2_VEC_STATUS_VALID_SHIFT                 63 /* established */
+#define SHUB2_VEC_STATUS_VALID_MASK                  0x1ull
+#define SHUB2_VEC_STATUS_VALID_INPLACE (SHUB2_VEC_STATUS_VALID_MASK << SHUB2_VEC_STATUS_VALID_SHIFT)
+#define SHUB2_VEC_STATUS_OVERRUN_SHIFT               62 /* established */
+#define SHUB2_VEC_STATUS_OVERRUN_MASK                0x1ull
+#define SHUB2_VEC_STATUS_OVERRUN_INPLACE (SHUB2_VEC_STATUS_OVERRUN_MASK << SHUB2_VEC_STATUS_OVERRUN_SHIFT)
+#define SHUB2_VEC_STATUS_PIO_ID_SHIFT                35 /* established */
+#define SHUB2_VEC_STATUS_PIO_ID_MASK                 0x7ffull
+#define SHUB2_VEC_STATUS_PIO_ID_INPLACE (SHUB2_VEC_STATUS_PIO_ID_MASK << SHUB2_VEC_STATUS_PIO_ID_SHIFT)
+#define SHUB2_VEC_STATUS_ADDRESS_SHIFT               3 /* established */
+#define SHUB2_VEC_STATUS_ADDRESS_MASK                0xffffffffull
+#define SHUB2_VEC_STATUS_ADDRESS_INPLACE (SHUB2_VEC_STATUS_ADDRESS_MASK << SHUB2_VEC_STATUS_ADDRESS_SHIFT)
+#define SHUB2_VEC_STATUS_TYPE_SHIFT                  0 /* established */
+#define SHUB2_VEC_STATUS_TYPE_MASK                   0x7ull
+#define SHUB2_VEC_STATUS_TYPE_INPLACE (SHUB2_VEC_STATUS_TYPE_MASK << SHUB2_VEC_STATUS_TYPE_SHIFT)
+
+/*
  * Compare values for RTC comparators 1, 2 and 3 (header names SH_INT_CMPB,
  * SH_INT_CMPC, SH_INT_CMPD; the header titles them 'RTC compare value for
  * processor B, C, D'). The interrupt fires when the clock reaches the value.
@@ -1370,6 +1460,96 @@
 #define SHUB2_BT_ENG_NOTIFY                          0x30040180
 #define SHUB2_BT_ENG_NOTIFY_COUNT                    4
 #define SHUB2_BT_ENG_NOTIFY_STRIDE                   65536
+
+/*
+ * Link status. The PROM treats a low nibble of 0xe as a link that is up and any
+ * other value as down. One register per network port, NI0 at this offset and
+ * NI1 0x2000 further on. Offset in the local window (add 0x2_0000_0000); the
+ * name is the PROM's own register-name table, not Linux.
+ */
+/* ni_llp_stat: rw64, reset unknown */
+/* established */
+#define SHUB2_NI_LLP_STAT                            0x50000000
+#define SHUB2_NI_LLP_STAT_COUNT                      2
+#define SHUB2_NI_LLP_STAT_STRIDE                     8192
+#define SHUB2_NI_LLP_STAT_LINK_STATE_SHIFT           0 /* established */
+#define SHUB2_NI_LLP_STAT_LINK_STATE_MASK            0xfull
+#define SHUB2_NI_LLP_STAT_LINK_STATE_INPLACE (SHUB2_NI_LLP_STAT_LINK_STATE_MASK << SHUB2_NI_LLP_STAT_LINK_STATE_SHIFT)
+
+/*
+ * Link reset enable. The PROM reads bit 0 of it for each port of a neighbour
+ * and of the local node (0xff46a120) and records the inverse; a model returns
+ * bit 0 set. One register per network port, NI0 at this offset and NI1 0x2000
+ * further on. Offset in the local window (add 0x2_0000_0000); the name is the
+ * PROM's own register-name table, not Linux.
+ */
+/* ni_llp_reset_en: rw64, reset unknown */
+/* established */
+#define SHUB2_NI_LLP_RESET_EN                        0x50000010
+#define SHUB2_NI_LLP_RESET_EN_COUNT                  2
+#define SHUB2_NI_LLP_RESET_EN_STRIDE                 8192
+
+/*
+ * Link error register. The PROM reads it; when bit 35 is set it stores the
+ * value back with bit 35 cleared and reads again, and a bit that stays set
+ * means the port is down. One register per network port, NI0 at this offset and
+ * NI1 0x2000 further on. Offset in the local window (add 0x2_0000_0000); the
+ * name is the PROM's own register-name table, not Linux.
+ */
+/* ni_llp_err: rw64, reset unknown */
+/* established */
+#define SHUB2_NI_LLP_ERR                             0x50000048
+#define SHUB2_NI_LLP_ERR_COUNT                       2
+#define SHUB2_NI_LLP_ERR_STRIDE                      8192
+
+/*
+ * Link error counter word 1, read by the link-quality check (0xff469760); a
+ * rise of more than 50 between two reads fails the link. Low 32 bits kept. One
+ * register per network port, NI0 at this offset and NI1 0x2000 further on.
+ * Offset in the local window (add 0x2_0000_0000); the name is the PROM's own
+ * register-name table, not Linux.
+ */
+/* ni_llp_err1: rw64, reset unknown */
+/* established */
+#define SHUB2_NI_LLP_ERR1                            0x50000050
+#define SHUB2_NI_LLP_ERR1_COUNT                      2
+#define SHUB2_NI_LLP_ERR1_STRIDE                     8192
+
+/*
+ * Link error counter word 2, read by the link-quality check; as ni_llp_err1.
+ * One register per network port, NI0 at this offset and NI1 0x2000 further on.
+ * Offset in the local window (add 0x2_0000_0000); the name is the PROM's own
+ * register-name table, not Linux.
+ */
+/* ni_llp_err2: rw64, reset unknown */
+/* established */
+#define SHUB2_NI_LLP_ERR2                            0x50000058
+#define SHUB2_NI_LLP_ERR2_COUNT                      2
+#define SHUB2_NI_LLP_ERR2_STRIDE                     8192
+
+/*
+ * Four 64-bit words the port test reads, each up to 128 times until bits 22:16
+ * are non-zero (skipped when CPU ID register 2 holds the simulator marker).
+ * Their meaning is unknown; the name is ours. Offset in the local window (add
+ * 0x2_0000_0000).
+ */
+/* ni0_link_probe: r64, reset unknown */
+/* established */
+#define SHUB2_NI0_LINK_PROBE                         0x50001040
+#define SHUB2_NI0_LINK_PROBE_COUNT                   4
+#define SHUB2_NI0_LINK_PROBE_STRIDE                  16
+
+/*
+ * Four 64-bit words the port test reads, each up to 128 times until bits 22:16
+ * are non-zero (skipped when CPU ID register 2 holds the simulator marker).
+ * Their meaning is unknown; the name is ours. Offset in the local window (add
+ * 0x2_0000_0000).
+ */
+/* ni1_link_probe: r64, reset unknown */
+/* established */
+#define SHUB2_NI1_LINK_PROBE                         0x50003040
+#define SHUB2_NI1_LINK_PROBE_COUNT                   4
+#define SHUB2_NI1_LINK_PROBE_STRIDE                  16
 
 /*
  * Board type word. The PROM stores the board type here and then checks it
