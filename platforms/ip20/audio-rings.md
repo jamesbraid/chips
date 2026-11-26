@@ -63,8 +63,8 @@ zero to size minus one, and one location is never filled: the ring is empty when
   the host fills, and the free space in the host ring (head minus tail minus one, modulo the ring size, counting the DSP's own producer index) for a ring the DSP fills. The DSP raises the interrupt
   (queues the ring id for the handshake register, below) when `intreq` is not zero and the measure is below `fillpt`. It never writes `intreq`; the host clears it.
   - **DSP side [lod], established.** Four places do the test, each reading `intreq` (y:$c153) then `fillpt` (y:$c154) from the fetched header and comparing with the measure: after a header fetch of a ring the host
-    fills when nothing is queued (p:$e24a to $e259, measure in y:$c142) and when the fetched amount is used up at the end of a data transfer (p:$e4d9 to $e4e5); the same two for a ring the DSP fills (p:$e30f to $e31b and
-    p:$e514 to $e520, measure in y:$c141). Each is `cmp b,a` then `jge` past the interrupt, so the interrupt is taken only when the measure is below `fillpt`, and each loads the ring id from descriptor word 6 into the
+    fills when nothing is queued (p:$e24a to $e259, measure in y:$c142) and when the fetched amount is used up at the end of a data transfer (p:$e4d9 to $e4e8); the same two for a ring the DSP fills (p:$e30f to $e31e and
+    p:$e514 to $e523, measure in y:$c141). Each is `cmp b,a` then `jge` past the interrupt, so the interrupt is taken only when the measure is below `fillpt`, and each loads the ring id from descriptor word 6 into the
     queueing routine at p:$e56e. The end-of-transfer sites subtract the words just moved (y:$c147) first. A zero `intreq` skips the test.
   - **Host side [6.5 indigo_dd] [6.5 kdsp_di] [5.3 hdsp], established.** The writer (`hrb_write_unfolded`) and reader (`hrb_read_unfolded`) compute their free or available count from head and tail, and when it
     is too small they set the sleep flag and store 1 to `intreq` (header word 2) and sleep. The control-ring interrupt routine (`hdspintr` in both drivers; `hrb_kernel_isr` and `hrb_user_isr` in 5.3) clears the sleep flag,
