@@ -59,6 +59,7 @@
 
 | Page | Title | Summary |
 |---|---|---|
+| [dual-boot.md](ip27/dual-boot.md) | Origin 200 and 2000: can one PROM carry a big-endian and a little-endian build, and what remembers the choice | Question answered: on the Origin 200, Origin 2000 and Onyx2 node board (IP27, Hub), can firmware choose the byte... |
 | [node-configuration.md](ip27/node-configuration.md) | Origin 2000 node board: processor, Hub and secondary-cache configuration | Each Origin 2000 node board takes its processor clock, Hub clock, machine type and secondary-cache size from... |
 | [pci-discovery.md](ip27/pci-discovery.md) | PCI discovery and the Origin 200 device-number map | Status: imported from published sources, not independently reviewed. |
 | [power-and-reset-domains.md](ip27/power-and-reset-domains.md) | SN0 power domains and reset reach | Status: draft. |
