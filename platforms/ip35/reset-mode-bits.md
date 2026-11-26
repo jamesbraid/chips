@@ -37,7 +37,8 @@ Nothing was run and no hardware was read.
    diagnostics. Where the word comes from is the flash image: the IP27
    source says the node board has no separate non-volatile store for the mode bits and keeps the word in the flash image, at offset
    `0x64`. **Established** for that placement. That the Hub (IP27) or Bedrock (IP35) reads the flash word at each cold reset and drives it
-   onto SysAD is **inferred**; the mechanism, and whether any board strap can override it, is **unknown**.
+   onto SysAD is **inferred**; the mechanism, and whether any board strap can override it, is **unknown**. For IP27 the later
+reading in [Who loads the mode word at reset](#who-loads-the-mode-word-at-reset) strengthens the replay reading without naming the chip that does it.
 2. **What the PROM and IRIX write.** The only writers found are the flash programmers: `setmodebits` in the IP35 PROM (read in
    full), `flash`, `fflash` and `powerflash` in the IP27 PROM (the first two read in the source; all three are in the 6.156
    image, and `powerflash` is not in the 6.5.7 source), the IO6 PROM `flash` command and IRIX `flash` (source). Each reprograms the node's whole boot flash
@@ -137,6 +138,53 @@ instructions at the same addresses in the early check, and a second address is g
 | The Bedrock drives the flash word onto SysAD at cold reset. | **inferred**, with the same reasoning as IP27: the Bedrock's processor interface is the only agent on the system interface, `setmodebits` ends with "reset required", and a flash word that a strap could contradict would let the stock flash tools make a node report `0xb4` | no register in the Bedrock headers names a mode word |
 | What `HubModeBits` configures, and who consumes it. | **unknown** | the field name and its text-record key are read; no code that uses the parsed value was found (no pool-relative reference reaches the key strings at `0x1fc843c0` or `0x1fc89450`) |
 | The L1 controller does not set the bits. | established, bounded: the 1.44.0 firmware has console commands for `reset`, `softreset`, `nmi`, `enable cpu`, `disable cpu`, `power up, hold reset` and `clkmode`, and its strings hold no mode-bit, endian or CPU-configuration command (it does carry the progress-code name for `0xb4`, "Error copying modebits.", and an `endian` field in its scan-command dump, which is a JTAG scan field); the controller code was not read in full | L1 1.44.0 strings; [ip35-prom-cpu-config-table.md](../../questions/ip35-prom-cpu-config-table.md) |
+
+## Who loads the mode word at reset
+
+Added to answer which agent puts the mode word on the processor at a cold reset: a strap on the node board, a chip that replays
+the flash word (the Hub on IP27, the Bedrock on IP35), or software writing Config. Each fact carries the grade used in this
+repository and the rating the QEMU manual pages use (*established*, *software expectation*, *inferred*, *unknown*): a statement in a
+published manual is *established*; what the stock PROM, IRIX or its source does or relies on is a *software expectation*. Nothing was run
+and no hardware was read.
+
+**Short answer.** On IP27 the flash block at offset `0x60` is read by hardware, not only by the PROM: the mode word is replayed from
+flash, not strapped. **Established** as a design statement in the source, a *software expectation*. Which chip performs the replay is
+not stated anywhere held and stays **inferred** (the Hub, because it owns the flash interface and is the only agent on the
+processor's system interface). A node-board strap as the only source is contradicted by the first three rows below, and stays
+**unknown** as a supplement. IP35 uses the same record layout, so replay there is **inferred** from IP27.
+
+| # | Fact | Grade | QEMU rating | Source |
+|---|---|---|---|---|
+| 1 | The configuration structure at flash offset `0x60` is described as used by hardware and software. Its first two words are a time constant, which the source says must sit at `0x60`, and the mode word, labelled as the R10000 mode bits. | established | *software expectation* | `stand/arcs/IP27prom/README` (entry for the configuration header), `stand/arcs/IP27prom/start.s`, `irix/kern/sys/SN/SN0/ip27config.h` |
+| 2 | Two minimal sources in the tree, an LED flasher (`ledprom.s`) and a sample start-up file (`csu.s`, marked unused by real PROMs), carry those two words at `0x60` and nothing else of the block. The LED flasher never reads or writes Config, so a word its code never uses is still placed in the image: something other than PROM code consumes it. | established for the content and for the flasher not touching Config; **inferred** for the conclusion | *software expectation* for the content, *inferred* for the conclusion | `stand/arcs/IP27prom/ledprom.s`, `csu.s` (read; the CP0 accesses in `ledprom.s` are Cause, Cache Error, Status and BrDiag only) |
+| 3 | The Makefile says the node board has no non-volatile store for the processor's mode bits and that a per-configuration object holding them is linked into the PROM at `0x60`. | established | *software expectation* | `stand/arcs/IP27prom/Makefile` |
+| 4 | The manual's remote-flash procedure says a PROM must not be copied to a node with a different secondary-cache size or clock speed, and that the IO6 and IRIX flash commands reconfigure the image themselves. Cache size and clock divisors are mode-word fields, so the manual treats them as part of the flash image. | established | *established* | Origin200/2000 IP27 PROM Technical Reference Manual, 108-0170-001, section 4.5.4, printed p. 4-34 |
+| 5 | The source's flash command warns and asks before overwriting when the time constant or mode word of the target differs from the running PROM's. It treats the pair as configuration that has to match the node. | established | *software expectation* | `stand/arcs/IP27prom/exec.c` (flash command, field comparison) |
+| 6 | The Hub has a flash-PROM interface with its own cycle and write-timing fields, set to reset defaults before any software runs, and the flash record carries matching cycle fields. The Hub can therefore read the flash with no software help. | established for the fields and defaults | *software expectation* | `irix/kern/sys/SN/SN0/hubmd.h` (`MMC_FPROM_*`, reset defaults), `ip27config.h` (`fprom_cyc`, `fprom_wr`) |
+| 7 | No Hub register, header, source file or manual page held names a strap, a switch or a software-writable mode-word register. | established as a named absence | *unknown* for the strap | name search of `hubpi.h`, `hubmd.h`, `hubio.h`, `hubni.h`, `ip27config.h` and the PROM source |
+| 8 | The Origin2000 and Onyx2 power-on diagnostics manual lists `0xb4` (an error copying the mode bits) and diagnostic value 36 (the CPU and PROM mode bits do not match), both with the node board as the failing part. That fits replay (the word failed to arrive) and a strap (the PROM does not match the board) equally, so it does not discriminate. | established for the text | *established* | Origin2000 and Onyx2 Power-On Diagnostics, 108-0161-002, Appendix A table, printed p. A-30, and Table B-1, printed p. B-2 |
+| 9 | The Everest R10000 board's PROM source also builds the mode word for its processor into the image (`stand/arcs/IP25prom/ip25config.s`), and Everest R4400 boards kept their byte-order bit in an EAROM. SGI therefore already read mode words out of PROM images on a sibling machine. | established for the content; sibling context only | *software expectation* | `ip25config.s`, `irix/kern/sys/EVEREST/IP19.h` |
+
+What the rows leave open: the time-constant word's meaning (a count of unknown unit, the same in every configuration the source
+builds), which chip drives SysAD, how the read is timed against the processor's reset release, and whether a mode word with bit 15
+clear is accepted, since no little-endian word was ever built. All **unknown**. Routes: a Hub specification (not held), a node-board
+schematic, or a cold start with a changed word (a physical test, not proposed here).
+
+**IP35.** The 6.210 and 6.211 PROMs read the same record at flash `0x60` (node-local `0x18000064`), and `setmodebits` rebuilds it and ends
+with "reset required" (above). The L1 firmware strings name no mode-bit command. The Bedrock replaying the word is **inferred**
+(*inferred*) from the IP27 rows; no IP35 source is held, so rows 1 to 3 have no IP35 counterpart. The EEPROM copy
+(`CpuCfg0Reg`) is a second record the PROM compares after diagnostics; it is not on the path that sets the processor's bits.
+
+**What QEMU should model.** This is the discriminating contract, stated as the model's choice:
+
+- A cold reset latches the processor's mode word from the node's boot flash at `0x64`, and a soft reset or NMI keeps what was
+  latched. The cold side is *inferred* (replay) and the soft side is *established* (R10000 manual p. 163). The model should
+  state in its page that the reader of the flash is not identified, as an *approximation*, and not name the Hub as the agent.
+- Which events are cold is in the table in [power-and-reset-domains.md](../ip27/power-and-reset-domains.md#reset-kinds-per-source-and-whether-the-mode-word-reloads).
+- Observable difference: a flash word with bit 15 clear. Under replay the next cold start comes up little-endian and the stock
+  early check passes. Under a strap it stops at `0xb4`. No run exists for either, so the model must not present the replay outcome
+  as observed.
+- No Hub or Bedrock register carries the mode word (row 7). The model should not add one.
 
 ## What writes the word
 
@@ -291,7 +339,7 @@ None for IP27 or IP35. **Established as absences in the held material:**
 
 | Unknown | Route |
 |---|---|
-| Whether the Hub or Bedrock replays the flash word onto SysAD at cold reset, or the bits are strapped | A Hub or Bedrock specification or node-board schematic, or a physical test of one cold reset with a changed flash word (needs the owner's agreement as a proposal; not made here) |
+| Which chip replays the flash word onto SysAD at cold reset (the flash is the source on IP27: see [Who loads the mode word at reset](#who-loads-the-mode-word-at-reset)), and whether a board strap also exists | A Hub or Bedrock specification or node-board schematic, or a physical test of one cold reset with a changed flash word (needs the owner's agreement as a proposal; not made here) |
 | How the Hub and Bedrock read flash and handle narrow or register accesses when `MemEnd` is 0 | The same documents, or a bus capture of an uncached narrow store from a little-endian processor |
 | Whether the mismatch arm halts or returns on silicon, given that the global pointer is unset at the call | A cold start with a wrong flash word (physical). The R10000 manual says only that general registers are undefined at a cold reset |
 | What `HubModeBits` configures and what reads it | Read the code that parses the EEPROM text record's later keys, or the IRIX `flashio_sn1` routine that composes the value |
