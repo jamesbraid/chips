@@ -131,3 +131,9 @@
 | [xio_fc/](xio_fc/README.md) | Datasheet: SGI XIO Fibre Channel board (XT-FC-2P / X9-FC-2P family, Adaptec AIC-1160) | Status: research draft, not independently reviewed. |
 | [xthd/](xthd/README.md) | XT-HD (XT-DIGVID): the present, enumerates, opens, passes-start-up contract | Status: scoping draft, not independently reviewed. |
 | [z85c30/](z85c30/README.md) | Z85C30 serial communications controller | The Zilog Z85C30 is a two-channel serial controller (an SCC: two independent full-duplex channels, A and B, each... |
+
+## hpc3
+
+| Page | Title | Summary |
+|---|---|---|
+| [byte-order.md](hpc3/byte-order.md) | HPC3: byte order for a little-endian CPU, and for DMA | How the Indy and Indigo2's HPC3 treats byte order: programmed I/O from a processor running either order, DMA data on... |
