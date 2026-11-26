@@ -57,7 +57,8 @@ Figure 3-4 (p.76, PDF page 100) is the only place the guide names the base I/O c
 PCI ID for any of them. The two parts and their PCI locations below come from a boot console of a real 330, not from
 the guide: the Library capture `captures/ia64/altix330-debian-ia64-2005-08-26-boot-console-wb2015.html`, sha256
 `98ba4ec045609497893cf880485887d82c64cb2a4d711e776d4d627b3751c476`. That capture is a Wayback copy of a debian-ia64
-list post quoting the kernel log. The device IDs are inferred from Linux's PCI and driver ID tables (`include/linux/pci_ids.h`,
+list post quoting the kernel log (message-id `64028F45-B91F-4490-A8F2-DB35EC4BF796@chiark.greenend.org.uk`,
+lists.debian.org/debian-ia64/2005/08/msg00016.html); the capture path does not resolve in the Library as of 2026-11-26. The device IDs are inferred from Linux's PCI and driver ID tables (`include/linux/pci_ids.h`,
 `drivers/ata/pata_sil680.c`, `drivers/message/fusion/lsi/mpi_cnfg.h`).
 
 | Name in Figure 3-4 | Where the figure puts it | Part number | PCI vendor:device | Grade |
