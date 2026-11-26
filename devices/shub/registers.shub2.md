@@ -1,6 +1,6 @@
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 19006fa28154180e45cdb0beff9f80635661a09c871b296b34b76bb9930581e2 -->
+<!-- input sha256 4d6c29d6f783ee6bc019be83c3ad8e044086b98dbe891bb676c16709321aa97f -->
 
 # SHub 2 registers outside the I/O interface, differences from SHub 1
 
@@ -637,11 +637,11 @@ The node's identification word. Read by the firmware to find its own node number
 
 ### Register `vec_data`
 
-Vector request data: the PROM stores the value to write here before a vector write. Plain storage satisfies it. Offset in the local window (add 0x2_0000_0000, or the node's global form); the name is the PROM's own register-name table, not Linux.
+Vector request data: the PROM stores the value to write here before a vector write. Plain storage satisfies it. The PROM reaches it only through the node's global window (even node id 0x3_0000_0000 | id << (40 - V), odd id the TIO form) and never forms the 0x2_ address; the offset is relative to that window. The name is the PROM's own register-name table, not Linux.
 
 ### Register `vec_parms`
 
-Vector request command. The PROM polls bit 63 (busy) until it reads 0, up to 1024 reads, then stores the command: start bit 62, PIO id in bits 45:35 (0x1c8 for a read, 0x7b for a write), the remote register's byte offset in bits 34:3 (mask 0x7_ffff_fff8), the local network port in bit 1 (first route nibble minus one) and the request type in bit 0 (0 read, 1 write). A read command word is 0x4000_0e40_0000_0000 and a write command word 0x4000_03d8_0000_0001, ORed with the offset and port. Offset in the local window (add 0x2_0000_0000, or the node's global form); the name is the PROM's own register-name table, not Linux.
+Vector request command. The PROM polls bit 63 (busy) until it reads 0, up to 1024 reads, then stores the command: start bit 62, PIO id in bits 45:35 (0x1c8 for a read, 0x7b for a write), the remote register's byte offset in bits 34:3 (mask 0x7_ffff_fff8), the local network port in bit 1 (first route nibble minus one) and the request type in bit 0 (0 read, 1 write). A read command word is 0x4000_0e40_0000_0000 and a write command word 0x4000_03d8_0000_0001, ORed with the offset and port. The PROM reaches it only through the node's global window (even node id 0x3_0000_0000 | id << (40 - V), odd id the TIO form) and never forms the 0x2_ address; the offset is relative to that window. The name is the PROM's own register-name table, not Linux.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -654,15 +654,15 @@ Vector request command. The PROM polls bit 63 (busy) until it reads 0, up to 102
 
 ### Register `vec_route`
 
-Vector request route: the PROM stores the route with its first nibble dropped (route >> 4), or 0xf_0000_0000 when nothing is left. Offset in the local window (add 0x2_0000_0000, or the node's global form); the name is the PROM's own register-name table, not Linux.
+Vector request route: the PROM stores the route with its first nibble dropped (route >> 4), or 0xf_0000_0000 when nothing is left. The PROM reaches it only through the node's global window (even node id 0x3_0000_0000 | id << (40 - V), odd id the TIO form) and never forms the 0x2_ address; the offset is relative to that window. The name is the PROM's own register-name table, not Linux.
 
 ### Register `vec_rddata`
 
-Vector reply data. The PROM stores 0xdeadbeefdeadbeef here before a read request and reads the answer when the status turns valid. Offset in the local window (add 0x2_0000_0000, or the node's global form); the name is the PROM's own register-name table, not Linux.
+Vector reply data. The PROM stores 0xdeadbeefdeadbeef here before a read request and reads the answer when the status turns valid. The PROM reaches it only through the node's global window (even node id 0x3_0000_0000 | id << (40 - V), odd id the TIO form) and never forms the 0x2_ address; the offset is relative to that window. The name is the PROM's own register-name table, not Linux.
 
 ### Register `vec_status`
 
-Vector reply status. The PROM stores 0 (clears valid) and requires bit 63 to read 0, then polls it up to 1024 times at 100 microsecond steps; on a valid reply it checks bit 62, the type in bits 2:0, the PIO id in bits 45:35 and the address echo in bits 34:3. Offset in the local window (add 0x2_0000_0000, or the node's global form); the name is the PROM's own register-name table, not Linux.
+Vector reply status. The PROM stores 0 (clears valid) and requires bit 63 to read 0, then polls it up to 1024 times, waiting 100 before each read (unit of the delay routine inferred as microseconds); on a valid reply it checks bit 62, the type in bits 2:0, the PIO id in bits 45:35 and the address echo in bits 34:3. The PROM reaches it only through the node's global window (even node id 0x3_0000_0000 | id << (40 - V), odd id the TIO form) and never forms the 0x2_ address; the offset is relative to that window. The name is the PROM's own register-name table, not Linux.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -839,7 +839,7 @@ Array of 4 registers, stride 65536.
 
 ### Register `ni_llp_stat`
 
-Link status. The PROM treats a low nibble of 0xe as a link that is up and any other value as down. One register per network port, NI0 at this offset and NI1 0x2000 further on. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
+Link status. The PROM treats a low nibble of 0xe as a link that is up and any other value as down. One register per network port, NI0 at this offset and NI1 0x2000 further on. The PROM reaches it through the vector routines (a plain access at the node's global window for the local node, a vector request for a remote one), never at the 0x2_ address; the name is the PROM's own register-name table, not Linux.
 
 Array of 2 registers, stride 8192.
 
@@ -849,25 +849,25 @@ Array of 2 registers, stride 8192.
 
 ### Register `ni_llp_reset_en`
 
-Link reset enable. The PROM reads bit 0 of it for each port of a neighbour and of the local node (0xff46a120) and records the inverse; a model returns bit 0 set. One register per network port, NI0 at this offset and NI1 0x2000 further on. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
+Link reset enable. The PROM reads bit 0 of it for each port of a node whose SCRATCH1 bit 40 is set (0xff46a120) and records the inverse; the local node's word has bit 40 clear in the first crawl, so it is read only for a neighbour that was already numbered. A model returns bit 0 set. One register per network port, NI0 at this offset and NI1 0x2000 further on. Reached through the vector routines, never at the 0x2_ address; the name is the PROM's own register-name table, not Linux.
 
 Array of 2 registers, stride 8192.
 
 ### Register `ni_llp_err`
 
-Link error register. The PROM reads it; when bit 35 is set it stores the value back with bit 35 cleared and reads again, and a bit that stays set means the port is down. One register per network port, NI0 at this offset and NI1 0x2000 further on. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
+Link error register. The PROM reads it; when bit 35 is set it stores the value back with bit 35 cleared and reads again, and a bit that stays set means the port is down. One register per network port, NI0 at this offset and NI1 0x2000 further on. Reached through the vector routines, never at the 0x2_ address; the name is the PROM's own register-name table, not Linux.
 
 Array of 2 registers, stride 8192.
 
 ### Register `ni_llp_err1`
 
-Link error counter word 1, read by the link-quality check (0xff469760); a rise of more than 50 between two reads fails the link. Low 32 bits kept. One register per network port, NI0 at this offset and NI1 0x2000 further on. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
+Link error counter word 1, read by the link-quality check (0xff469760); a rise of more than 50 between two reads fails the link. Low 32 bits kept. One register per network port, NI0 at this offset and NI1 0x2000 further on. Reached through the vector routines, never at the 0x2_ address; the name is the PROM's own register-name table, not Linux.
 
 Array of 2 registers, stride 8192.
 
 ### Register `ni_llp_err2`
 
-Link error counter word 2, read by the link-quality check; as ni_llp_err1. One register per network port, NI0 at this offset and NI1 0x2000 further on. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
+Link error counter word 2, read by the link-quality check; as ni_llp_err1. One register per network port, NI0 at this offset and NI1 0x2000 further on. Reached through the vector routines, never at the 0x2_ address; the name is the PROM's own register-name table, not Linux.
 
 Array of 2 registers, stride 8192.
 

@@ -1,6 +1,6 @@
 // @generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 19006fa28154180e45cdb0beff9f80635661a09c871b296b34b76bb9930581e2
+// input sha256 4d6c29d6f783ee6bc019be83c3ad8e044086b98dbe891bb676c16709321aa97f
 // SHub 2 registers outside the I/O interface, differences from SHub 1
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1824,7 +1824,7 @@ pub mod node_id {
         }
     }
 }
-/// Vector request data: the PROM stores the value to write here before a vector write. Plain storage satisfies it. Offset in the local window (add 0x2_00 (established)
+/// Vector request data: the PROM stores the value to write here before a vector write. Plain storage satisfies it. The PROM reaches it only through the n (established)
 pub mod vec_data {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x10067000;
@@ -1894,17 +1894,17 @@ pub mod vec_parms {
         }
     }
 }
-/// Vector request route: the PROM stores the route with its first nibble dropped (route >> 4), or 0xf_0000_0000 when nothing is left. Offset in the local (established)
+/// Vector request route: the PROM stores the route with its first nibble dropped (route >> 4), or 0xf_0000_0000 when nothing is left. The PROM reaches it (established)
 pub mod vec_route {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x10067100;
 }
-/// Vector reply data. The PROM stores 0xdeadbeefdeadbeef here before a read request and reads the answer when the status turns valid. Offset in the local (established)
+/// Vector reply data. The PROM stores 0xdeadbeefdeadbeef here before a read request and reads the answer when the status turns valid. The PROM reaches it (established)
 pub mod vec_rddata {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x10074000;
 }
-/// Vector reply status. The PROM stores 0 (clears valid) and requires bit 63 to read 0, then polls it up to 1024 times at 100 microsecond steps; on a val (established)
+/// Vector reply status. The PROM stores 0 (clears valid) and requires bit 63 to read 0, then polls it up to 1024 times, waiting 100 before each read (uni (established)
 pub mod vec_status {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x10074100;
@@ -2425,7 +2425,7 @@ pub mod ni_llp_stat {
         }
     }
 }
-/// Link reset enable. The PROM reads bit 0 of it for each port of a neighbour and of the local node (0xff46a120) and records the inverse; a model returns (established)
+/// Link reset enable. The PROM reads bit 0 of it for each port of a node whose SCRATCH1 bit 40 is set (0xff46a120) and records the inverse; the local nod (established)
 pub mod ni_llp_reset_en {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x50000010;
