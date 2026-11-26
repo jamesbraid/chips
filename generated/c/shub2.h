@@ -1,7 +1,7 @@
 /* generated from devices/shub/registers.shub2.toml by defs-gen - do not edit,
  * change the source */
 /* defs-gen 4 */
-/* input sha256 16c36d70be49e4364dcf3e3cb40a96d3e14a3edc0754290a0237c4f3e98edaee */
+/* input sha256 719a9b171df8ccab07088348d8792f84e47fa893a7f89fb48354db5ee29b3bfe */
 /* SHub 2 registers outside the I/O interface, differences from SHub 1 */
 #ifndef SHUB2_GEN_H
 #define SHUB2_GEN_H
@@ -1031,19 +1031,24 @@
 #define SHUB2_INT_CMP_COMPARE_INPLACE (SHUB2_INT_CMP_COMPARE_MASK << SHUB2_INT_CMP_COMPARE_SHIFT)
 
 /*
- * Node election word: each slice writes slice + 1 through the alias and reads
- * it back; the winner is the one that reads its own value. Plain storage
- * satisfies the code. Offset in the local window (add 0x2_0000_0000); the name
- * is the PROM's own register-name table, not Linux.
+ * Node election word: each slice stores slice + 1 through the alias and loads
+ * this word; it wins if it reads its own value, and a loser carries on without
+ * the winner's set-up. The code needs the first store to stick, so plain
+ * storage behind both addresses lets every slice win. How the alias does that
+ * (a store that lands only on a zero word, or an OR) is unknown. This address
+ * is plain read-write storage for the later bit-41 and fatal-path updates. The
+ * load is a plain load, not read-to-set. Offset in the local window (add
+ * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
  */
 /* scratch1: rw64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH1                               0x101d0080
 
 /*
- * Write path onto the SCRATCH1 word; the relation is inferred from the use.
- * Offset in the local window (add 0x2_0000_0000); the name is the PROM's own
- * register-name table, not Linux.
+ * Write path onto the SCRATCH1 word; the relation is inferred from the use. The
+ * PROM only stores here (slice + 1), never loads it; a model should make the
+ * first store stick. Offset in the local window (add 0x2_0000_0000); the name
+ * is the PROM's own register-name table, not Linux.
  */
 /* scratch1_alias: w64, reset unknown */
 /* established */
@@ -1113,9 +1118,9 @@
 
 /*
  * Claim bits of the second firmware lock: the firmware sets a bit to claim a
- * resource (bit 0 for the barrier, bit 7 for the console link, bit 0xf for a
- * packet exchange). Offset in the local window (add 0x2_0000_0000); the name is
- * the PROM's own register-name table, not Linux.
+ * resource (bit 0 for the barrier, bit 2 for the flash PROM, bit 7 for the
+ * console link, bit 0xf for a packet exchange). Offset in the local window (add
+ * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
  */
 /* scratch5: rw64, reset unknown */
 /* established */

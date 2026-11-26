@@ -1,6 +1,6 @@
 // @generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 16c36d70be49e4364dcf3e3cb40a96d3e14a3edc0754290a0237c4f3e98edaee
+// input sha256 719a9b171df8ccab07088348d8792f84e47fa893a7f89fb48354db5ee29b3bfe
 // SHub 2 registers outside the I/O interface, differences from SHub 1
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1841,12 +1841,12 @@ pub mod int_cmp {
         }
     }
 }
-/// Node election word: each slice writes slice + 1 through the alias and reads it back; the winner is the one that reads its own value. Plain storage sat (established)
+/// Node election word: each slice stores slice + 1 through the alias and loads this word; it wins if it reads its own value, and a loser carries on witho (established)
 pub mod scratch1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x101d0080;
 }
-/// Write path onto the SCRATCH1 word; the relation is inferred from the use. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own r (established)
+/// Write path onto the SCRATCH1 word; the relation is inferred from the use. The PROM only stores here (slice + 1), never loads it; a model should make t (established)
 pub mod scratch1_alias {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x101d0088;
@@ -1926,7 +1926,7 @@ pub mod scratch4_alias {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x101d0208;
 }
-/// Claim bits of the second firmware lock: the firmware sets a bit to claim a resource (bit 0 for the barrier, bit 7 for the console link, bit 0xf for a  (established)
+/// Claim bits of the second firmware lock: the firmware sets a bit to claim a resource (bit 0 for the barrier, bit 2 for the flash PROM, bit 7 for the co (established)
 pub mod scratch5 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x101d0280;
