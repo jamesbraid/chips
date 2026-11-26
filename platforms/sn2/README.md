@@ -19,7 +19,7 @@ lists each with what was read. Nothing here comes from IRIX: Altix and Prism ran
 | Altix 330 | 007-4790-001 (2005) | 1U compute module | NUMAlink-4, one port | [altix-330.md](altix-330.md) ; onboard devices: [altix-330-onboard-devices.md](altix-330-onboard-devices.md) |
 | Altix 3300, 3700 | 007-4579-001 (2003) | C-brick, 3U, two nodes | "NUMA 3"; R-brick routers on the 3700, "no routers" on the 3300 (p.77) | [altix-3000.md](altix-3000.md) |
 | Altix 3700 Bx2 | 007-4377-002 (2004) | CR-brick, 4U, up to four nodes and two routers | NUMAlink-4 | [altix-3700-bx2.md](altix-3700-bx2.md) |
-| Altix 4700, Altix 450 | 007-4823-001 (2006), 007-4857-001 (-001 to -003) | blades in a 10U or 5U IRU | NUMAlink 4 | [altix-4700.md](altix-4700.md), [IRU](altix-4700-iru.md), [discovery](altix-4700-discovery.md); the 450 against the 4700: [altix-450.md](altix-450.md) |
+| Altix 4700, Altix 450 | 007-4823-001 (2006), 007-4857-001 (-001 to -003) | blades in a 10U or 5U IRU | NUMAlink 4 | [altix-4700.md](altix-4700.md), [IRU](altix-4700-iru.md), [discovery](altix-4700-discovery.md), [I/O chain in the SHub 2 PROM](altix-4700-io-chain.md); the 450 against the 4700: [altix-450.md](altix-450.md) |
 | Silicon Graphics Prism | 007-4772-001 | deskside node board | not read | [prism-deskside.md](prism-deskside.md), [graphics](graphics-attachment.md) |
 
 The rackmount and scalable Prism guides (007-4701, 007-4774) were only partly read, and the Altix 450 guide's body was read for the node, blade, router and topology facts on [altix-450.md](altix-450.md); the
