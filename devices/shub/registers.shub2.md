@@ -1,6 +1,6 @@
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 25a65e6adabd41724ca20aa7682efa4524185c9de88bf41c87116f7cdc9663a8 -->
+<!-- input sha256 16c36d70be49e4364dcf3e3cb40a96d3e14a3edc0754290a0237c4f3e98edaee -->
 
 # SHub 2 registers outside the I/O interface, differences from SHub 1
 
@@ -109,6 +109,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `xn_ni0_md_cmp_exp_hdr0` | 0x50031b40 | rw | 64 |  |  | unknown | established |  |
 | `xn_ni0_md_cmp_exp_hdr1` | 0x50031b50 | rw | 64 |  |  | unknown | established |  |
 | `junk_bus_led` | 0xf0000000 | w | 16 | 4 |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
+| `lbi_control` | 0xf0040000 | rw | 8 |  |  | unknown | established |  |
+| `lbi_status` | 0xf0040008 | r | 8 |  |  | unknown | established |  |
 | `ptc` | 0x170000000 | w | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `rtc` | 0x2101c0000 | r | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 
@@ -848,6 +850,23 @@ Firmware scratch word, slot 1 of the group-a list the node set-up zeroes (three 
 Junk bus LED registers, one per processor slice (header SH1_REAL_JUNK_BUS_LED0 to 3, 64 KiB apart). The kernel keeps an 8-bit LED state per processor and stores it with a 16-bit write at LED0 plus slice times 64 KiB: bit 0 is the heartbeat, toggled twice a second from the timer interrupt, bit 1 an activity flag. The junk bus also holds the UART whose interrupt is event_occurred bit 20.
 
 Array of 4 registers, stride 65536.
+
+### Register `lbi_control`
+
+LBI control byte, in the node's global window (0x3_0000_0000 form, or the TIO form for an odd node). The flash driver of the PROM's "SHub2 LBI Device" class sets bit 0 before its erase and write stores to the flash window and clears it afterwards, and clears it again on every open. Both accesses are single bytes; the other bits are written back as read. Name and meaning of bit 0 are inferred from that use; the name LBI is the PROM's string. Offset in the window (add 0x3_0000_0000 for node 0).
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 0 | `write_enable` | inferred |  |  | Set around stores to the flash window, clear otherwise. |
+
+### Register `lbi_status`
+
+LBI status byte. The node's flash open reads it once, with no poll or timeout, and picks the flash driver from bit 3: clear gives the PROM's "SHub2 LBI Device" class, set a CFI flash class. The LBI class's status method reads it again and returns an error ("A LBI hardware error was detected") when bits 2:0 are not all clear. Any byte lets the PROM continue; 0x00 selects the LBI class. Field meanings are inferred from those two tests. The real value on an Altix 4700 is unknown. Offset in the window (add 0x3_0000_0000 for node 0).
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 3 | `device_class` | inferred |  |  | Clear selects the LBI flash class, set a CFI flash class. |
+| 2:0 | `error` | inferred |  |  | Any set bit is a hardware error of the LBI class. |
 
 ### Register `ptc`
 

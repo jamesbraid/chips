@@ -74,6 +74,31 @@ stride = 0x80
 from = "Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset"
 offset = 0xf0000000
 
+[add.registers.lbi_control]
+offset = 0xf0040000
+access = "rw"
+width = 8
+grade = "established"
+reset = "unknown"
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routines 0xff4de1f0 (read, write back with bit 0 set) and 0xff4de490 (read, write back with bit 0 clear)"
+doc = "LBI control byte, in the node's global window (0x3_0000_0000 form, or the TIO form for an odd node). The flash driver of the PROM's \"SHub2 LBI Device\" class sets bit 0 before its erase and write stores to the flash window and clears it afterwards, and clears it again on every open. Both accesses are single bytes; the other bits are written back as read. Name and meaning of bit 0 are inferred from that use; the name LBI is the PROM's string. Offset in the window (add 0x3_0000_0000 for node 0)."
+
+[add.registers.lbi_control.fields]
+write_enable = { bits = [0, 0], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routines 0xff4de1f0, 0xff4de490, 0xff4dea10 (erase) and 0xff4deb10 (write) call the set and clear routines around their stores", doc = "Set around stores to the flash window, clear otherwise." }
+
+[add.registers.lbi_status]
+offset = 0xf0040008
+access = "r"
+width = 8
+grade = "established"
+reset = "unknown"
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routines 0xff4dcde0 (one ld1 at 0xff420800, bit 3 tested) and 0xff4de8a0 (bits 2:0 tested)"
+doc = "LBI status byte. The node's flash open reads it once, with no poll or timeout, and picks the flash driver from bit 3: clear gives the PROM's \"SHub2 LBI Device\" class, set a CFI flash class. The LBI class's status method reads it again and returns an error (\"A LBI hardware error was detected\") when bits 2:0 are not all clear. Any byte lets the PROM continue; 0x00 selects the LBI class. Field meanings are inferred from those two tests. The real value on an Altix 4700 is unknown. Offset in the window (add 0x3_0000_0000 for node 0)."
+
+[add.registers.lbi_status.fields]
+error = { bits = [2, 0], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4de8a0 (returns -1 unless the three bits are clear; the error text of -1 is 'A LBI hardware error was detected', 0xff4deea0)", doc = "Any set bit is a hardware error of the LBI class." }
+device_class = { bits = [3, 3], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4dcde0 (returns (byte & 8) == 0 as the class index)", doc = "Clear selects the LBI flash class, set a CFI flash class." }
+
 [patch."constants.PIO_WRITE_STATUS_IDLE"]
 value = 0
 doc = "What the kernel waits for the masked pending-write count to equal on SHub 2: zero."
