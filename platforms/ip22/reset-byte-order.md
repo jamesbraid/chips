@@ -125,7 +125,8 @@ interface to the system identification EEROM"). Which words those occupy is **un
 - **R5000 and the QED RM52xx family.** The boot-mode stream has a different layout: stream bit 0 is reserved zero, bits 1 to 4 the block
   write data pattern, bits 5 to 7 the clock multiplier, **bit 8 `EndBit`** (byte order, ORed with the `BigEndian` pin), bits 9 and 10 the
   non-block-write mode, and so on to bit 38, with bits 39 to 255 reserved and required to be zero (VR5000 User's Manual, Table 10-1; the
-  RM5271 data sheet's Table 4 has the same byte-order bit and a different multiplier encoding). Established, *established*.
+  RM5271 data sheet's Table 4 has the same byte-order bit and a different multiplier encoding). Established for those two parts, *established*. The
+  IDT R5000 the Indy and Indigo2 modules carry has no manual held here; that its stream matches is **inferred** (same core family), *inferred*.
 - **If an R5000 module clocks the same EEROM** from stream bit 3 as the MC does, its `EndBit` would be EEROM stream bit 11, word 0 bit 4
   (`0x0010`), not word 0 bit 10. The stock flip toggles word 0 bit 10, which for an R5000 would be stream bit 5, inside the block-write
   data-pattern field, and never touches bit 4. **Inferred**, conditional on the shared EEROM. The 5.3 Rev B10 image
