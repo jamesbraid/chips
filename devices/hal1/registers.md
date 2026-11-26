@@ -1,6 +1,6 @@
 <!-- generated from devices/hal1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 b7361b8924701c7aa3c02853af1a8dd1d77b09ba3e35cf19f59280eac581b5b0 -->
+<!-- input sha256 4a5f7013c395e9e0609092e32aca975af33b7742d438976f0708f9097fb53370 -->
 
 # HAL1 audio gate array behind the Indigo's DSP56001 (R3000 and R4000 boards)
 
@@ -35,7 +35,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `adc_left`
 
-Left analogue input: input select in bits 1:0 and a gain field above it. The diagnostics build the byte as the host's gain value shifted left two bits OR the select, one word for microphone and one for line. The diagnostic also stores 0xfe to this register and then 0xfc and 0xfe to register 1 under the comment 'calibrate the ADC' before anything else (audiotst.asm only; the PROM program never writes registers 0 or 1). Which gain steps mean which dB is unknown. A model can ignore the register unless it produces sound; a qtest of the DSP-visible side can write and read nothing back (there is no read path). The microcode writes 0x32 at start-up (gain index 12, microphone) and later masks the client's value with 0xfc, so bits 7:2 are the index. The shipped audio diagnostic names the gain part as an AD7118 and expects 1.5 dB of attenuation per index (its expected powers fall by 10^0.15 per index; index 11 is 16.5 dB, index 14 21.0 dB), over 45 indices (0 to 44).
+Left analogue input: input select in bits 1:0 and a gain field above it. The diagnostics build the byte as the host's gain value shifted left two bits OR the select, one word for microphone and one for line. The diagnostic also stores 0xfe to this register and then 0xfc and 0xfe to register 1 under the comment 'calibrate the ADC' before anything else (audiotst.asm only; the PROM program never writes registers 0 or 1). A model can ignore the register unless it produces sound; a qtest of the DSP-visible side can write and read nothing back (there is no read path). The microcode writes 0x32 at start-up (gain index 12, microphone) and later masks the client's value with 0xfc, so bits 7:2 are the index. The shipped audio diagnostic names the gain part as an AD7118 and expects 1.5 dB of attenuation per index (its expected powers fall by 10^0.15 per index; index 11 is 16.5 dB, index 14 21.0 dB), over 45 indices (0 to 44).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -93,16 +93,16 @@ Interrupt status, bits 4:0 as the INT_STATUS constants. The handler reads with r
 
 ### Register `adc_ctl`
 
-Analogue-to-digital converter control. Both programs store 0x00 to disable the converter before configuration (the PROM's comment and the diagnostics agree). The diagnostics enable it with 0x01 OR the host's receive sample-rate selector shifted left one. The width and encoding of the rate field are not shown. The IRIX microcode writes (rate & 0x7e) | 1 for the client's input rate and 0x01 at start-up; the HDSP_RATE_* values of the shipped audio header have exactly the fields below.
+Analogue-to-digital converter control. Both programs store 0x00 to disable the converter before configuration (the PROM's comment and the diagnostics agree). The diagnostics enable it with 0x01 OR the host's receive sample-rate selector shifted left one. The IRIX microcode writes (rate & 0x7e) | 1 for the client's input rate and 0x01 at start-up; the HDSP_RATE_* values of the shipped audio header have exactly the fields below.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 6:1 | `rate` | established |  |  | Receive sample-rate selector, the host test's code shifted left one; same layout as the transmit side (tx_ctl: bit 1 multiply by 2/3, bits 3:2 clock source, bits 6:4 divide). Layout from comments in the public host-side audio test source and audiotst.asm; no shipped binary writes a nonzero rate here. |
+| 6:1 | `rate` | established |  |  | Receive sample-rate selector, the host test's code shifted left one; same layout as the transmit side (tx_ctl: bit 1 multiply by 2/3, bits 3:2 clock source, bits 6:4 divide). Layout from comments in the public host-side audio test source and audiotst.asm, and from the IRIX microcode, which writes (rate & 0x7e) \| 1 with the shipped header's rate value. |
 | 0 | `enable` | established |  |  | 1 enables the A/D converter. |
 
 ### Register `tx_ctl`
 
-Transmit control: the digital-to-analogue and digital-output side. The PROM stores 0x8d (binary, both builds; its comment: no diagnostic mode, use the AES clock, go). The diagnostics store 0x80 (no diagnostic mode, 48 kHz clock, do not start) in the dispatch prologue and 0x81 or'd with the host's transmit sample-rate code shifted left one to start a test. The code layout is described in a comment in the public host-side audio test source: bit 0 multiply by 2/3, bits 2:1 clock source (00 is 48 kHz, 01 44.1 kHz, 10 video, 11 AES receiver), bits 5:3 divide; shifted left one that gives the fields below. The PROM's 0x8d is then source 3 (AES receiver), no multiply, no divide, go. Source-only for the layout; the PROM binary shows only the value. The IRIX microcode, the IRIX microcode, writes 0x01 at start-up (internal 48 kHz clock, transmit on) and (rate & 0x7e) | 1 for the client's output rate, or 0x0d when the output follows an active digital input; it never sets bit 7 and the PROM program and diagnostics always do, so the sense of bit 7 on the production path is unknown (the name 'no diagnostic mode' sits oddly with a bit that is clear in normal use). The shipped audio header defines the rate fields exactly as below.
+Transmit control: the digital-to-analogue and digital-output side. The PROM stores 0x8d (binary, both builds; its comment: no diagnostic mode, use the AES clock, go). The diagnostics store 0x80 (no diagnostic mode, 48 kHz clock, do not start) in the dispatch prologue and 0x81 or'd with the host's transmit sample-rate code shifted left one to start a test. The code layout is described in a comment in the public host-side audio test source: bit 0 multiply by 2/3, bits 2:1 clock source (00 is 48 kHz, 01 44.1 kHz, 10 video, 11 AES receiver), bits 5:3 divide; shifted left one that gives the fields below. The PROM's 0x8d is then source 3 (AES receiver), no multiply, no divide, go. Source-only for the layout; the PROM binary shows only the value. The IRIX microcode writes 0x01 at start-up (internal 48 kHz clock, transmit on) and (rate & 0x7e) | 1 for the client's output rate, or 0x0d when the output follows an active digital input; it never sets bit 7 and the PROM program and diagnostics always do, so the sense of bit 7 on the production path is unknown (the name 'no diagnostic mode' sits oddly with a bit that is clear in normal use). The shipped audio header defines the rate fields exactly as below.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
