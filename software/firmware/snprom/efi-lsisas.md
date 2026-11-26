@@ -20,7 +20,7 @@ and no function descriptor in the image points at it (searched in `.text`, `.rda
 | Question | Answer | Rating |
 |---|---|---|
 | What does the PCI configuration test read? | Fixed offsets, not the capability list: the dword at `0x6c`, bit 17, must be 1 ("not configured at 133 MHz"). Offset `0x6c` is the status dword of a PCI-X capability at `0x68`; capability id `0x07` is never looked up. | software expectation (offsets); inferred (that the real part keeps PCI-X at `0x68`) |
-| Does the test stop anything? | No. It runs only from the driver's diagnostics entry, for the standard diagnostic, and its result is dropped; `drvdiag` still reports PASSED. | software expectation |
+| Does the test stop anything? | No. It runs only from the driver's diagnostics entry, for the standard diagnostic, and its result is dropped, so the driver returns success whatever the test finds; the shell's `drvdiag` prints PASSED or FAILED from the returned status (shell code not traced). | software expectation |
 | What stops the child handle? | `0x405fa0`: a child is refused once the number of children already made reaches *NumberOfDevices*, a 16-bit field at offset `0x14` of the controller's BIOS Page 1. The PROM fills that page with a default that leaves the field 0, and reads the real page only if IOC Page 0 reports a non-zero *TotalNVStore*. | software expectation (the PROM's code); that a given model returns zero for both fields is an observation of the model; that setting them cures the symptom is **unknown** until run |
 | Are the supported-device check, device class, VPD 0x83 or SAS Device page 0 bits involved? | No for class and VPD. The supported-device check passes for id `1000:0050`. DeviceInfo bit 7 only chooses whether VPD 0x83 is asked for. | software expectation |
 | What must it see after VPD 0x83? | The two limits above, an INQUIRY byte 0 of peripheral qualifier 0 and type other than `0x1f`, then up to three TEST UNIT READY (good, or no-media) and one READ CAPACITY(10) that transfers 8 bytes with a non-zero last block and block length. | software expectation |
@@ -50,13 +50,13 @@ message, then `Expected Value` (message `0x24`) or `Expected Value is greater th
 | 7 | `0x3c`, 4 | interrupt pin 1, min grant `0x40`, max latency `0x0a` | msgs `0x37`, `0x38`, `0x39` | software expectation |
 | 8 | `0x00`, 4 | bits 31:16 are `0x50` or `0x54` | msg `0x3a` | software expectation |
 
-It also reads `0x04` (command, unused) and `0x08` once more, then returns 1. The message of check 2 is the one the console shows
+It also reads `0x04` twice (command, unused) and `0x08` once more at the end, then returns 1. The message of check 2 is the one the console shows
 for a controller that has no PCI-X status at `0x6c`; checks 3 to 8 are **not reached** when check 2 fails, so a model that fixes
 `0x6c` will next be told about whichever of checks 3 to 8 it also gets wrong (a latency timer left at 0 fails check 4).
 
 Notes. (a) The test never walks the capability list and never reads PCI status bit 5 (66 MHz); the image holds strings for
-"PCI-X 64-Bit", "PCI-X Device Number", "PCI-X Function Number", "Test 66 MHz Capable", "Test Designed Maximum Cumulative Read Size"
-and "Test Designed Maximum Memory Read Byte Count" (messages `0x2a` to `0x2c`, `0x2e` to `0x31`, `0x34` and `0x3b`) that no code in this build
+"PCI-X 64-Bit", "PCI-X Device Number", "PCI-X Function Number", "Test 66 MHz Capable", "Test Designed Maximum Cumulative Read Size",
+"Test Designed Maximum Memory Read Byte Count", "Test PCI Subsystem ID 0", "Test PCI Config Command 0" and "Test PCI Rev ID 0" (messages `0x2a` to `0x2c`, `0x2e` to `0x31`, `0x34` and `0x3b`) that no code in this build
 logs. (b) Offsets `0x54` and `0x6c` are fixed. `0x54` fits a power-management capability at `0x50` (PMCSR at +4) and `0x6c` a PCI-X
 capability at `0x68` (status at +4); both are inferred from the offsets alone, since the test never reads the capability ids or
 pointers. A capability placed anywhere else, at `0x40` for instance, leaves the dword at `0x6c` zero. (c) Linux treats `0x6a` on
@@ -75,8 +75,9 @@ code.
 |---|---|---|---|
 | Vendor `0x1000` and a device id in `{0x50, 0x54, 0x56, 0x58, 0x5a, 0x5c, 0x5e, 0x62}` (SAS1064, 1068, 1064E, 1068E, 1066E, 1064A, 1066, 1078), any revision; no class-code test | `Supported`: `0x402f60`, `0x408200`, table at `0x45a010` | driver does not bind (it does bind in the case at hand) | software expectation |
 | Bring-up finished: IOCFacts `MsgVersion` high byte 1, `ProductID & 0xf000 == 0x2000` and `ProductID & 0xf00` in `{0x100, 0x200, 0x400, 0x500, 0x700}`, `FWVersion` major at most 2; PortFacts `PortType == 0x30` and initiator protocol bit; `MaxBuses` non-zero (it divides by it) | `0x407740`, `0x405100`, `0x404ca0` | controller flag 0 set and the binding's skip-install and skip-enumerate flags set; nothing is installed or enumerated | software expectation |
+| BIOS Page 1 *IOCSettings* (offset 8) bit 4 (BIOS support) is set; the PROM's default `0x30` has it | `0x4049c0` with bit 2, called by `0x407740` after the page is read or defaulted | controller flag 1 set, so the next row enumerates nothing | software expectation |
 | Controller flags `& 3 == 0`; target count (`MaxDevices / MaxBuses`) non-zero | `0x405580` | nothing enumerated | software expectation |
-| Per target other than the initiator's own id (PortFacts `PortSCSIID`): SAS Device page 0 by bus and target (address form 1, bus and target id, `MPI_SAS_DEVICE_PGAD_FORM_BUS_TARGET_ID` in `lsi/mpi_cnfg.h`; `0x416120` bit 42) completes | `0x4047a0`, `0x405580` | target skipped | software expectation |
+| Per target other than the initiator's own id (PortFacts `PortSCSIID`): SAS Device page 0 by bus and target (address form 1, bus and target id, `MPI_SAS_DEVICE_PGAD_FORM_BUS_TARGET_ID` in `lsi/mpi_cnfg.h`; `0x416120` bit 42) completes. `0x4047a0` first reads IOC Page 2 (a failure is tolerated) and, for a target that is a RAID volume, builds the page itself from RAID Volume page 1 instead | `0x4047a0`, `0x405580` | target skipped | software expectation |
 | Two device objects built (a SCSI path and a SAS path node) and each passes `0x410cc0`: INQUIRY (allocation `0x3a`) succeeds, byte 0 bits 6:5 are not both set; the check issues one more INQUIRY, so four in all | `0x410cc0`, `0x410700`, `0x419020` | no child | software expectation |
 | If SAS Device page 0 `DeviceInfo` bit 7 (SATA device) is clear: INQUIRY VPD 0x83 (allocation `0xff`); the result is **ignored** by this path | `0x410020`, called from `0x405580` | none | software expectation |
 | INQUIRY byte 0: qualifier bits 7:5 are 0 and type is not `0x1f` | `0x4111e0` via `0x405220` | no child | software expectation |
@@ -87,27 +88,28 @@ Only LUN 0 is tried when enumerating with a null path (`0x405580` leaves the LUN
 Per LUN it builds two device objects: one whose path node is a SCSI node (`Scsi(Pun,Lun)`, type 3 subtype 2, `0x40ef20`) and one with
 a vendor messaging node that holds the SAS address and LUN (type 3 subtype 10, GUID `d487ddb4-008b-11d9-afdc-001083ffca4d`,
 `0x410420`). The second is used for the printed `Sas(Pun,Lun)` line and for VPD 0x83; the handle that is published is made from the
-first, with the SAS node as the fallback (`0x405220`). `Pun` is the SAS Device page 0 target id.
+first, with the SAS node as the fallback (`0x405220`). `Pun` is the target number the enumerator loops over, which is also the number it asks the SAS Device page for.
 
 **Where NumberOfDevices comes from.** The controller object keeps a 0x20-byte buffer for BIOS Page 1 (config page type 2, number 1)
 at offset `0x890` of its DMA page (set at `0x407ce0`, read by `0x405fa0` at `+0x14`; Linux's `CONFIG_PAGE_BIOS_1` puts
 `NumberOfDevices` at `0x14`, `lsi/mpi_cnfg.h`). Three things decide its value:
 
-1. The constructor calls `0x415580`, which fills every cached page with defaults. For BIOS Page 1 the defaults are IOCSettings
+1. The constructor calls `0x407200` with its defaults bit, which calls `0x415580` to fill five cached pages with defaults (below). For BIOS Page 1 the defaults are IOCSettings
    `0x30`, DeviceSettings `0x0f` and four I/O timeouts of 10; **NumberOfDevices stays 0** (`0x415580`).
-2. Bring-up reads the real page only if the controller flag `0x10` is set (`0x407200`: `flags & 0x10` and `param & 2`). The flag is
+2. Bring-up reads the real page only if the controller flag `0x10` is set (`0x407200`: `flags & 0x10` and `param & 2`), and then in one call, `0x416120` with mask `0x31600000000`: IO Unit pages 1 and 2, IOC Page 0, BIOS Page 1 and SAS IO Unit page 2. The flag is
    set by `0x4049c0` when `0x416e40` is true, and `0x416e40` reads IOC Page 0 and returns true only if its dword at offset 4,
    *TotalNVStore*, is non-zero (`ld4 [r30+4]`, `cmp4.ltu 0,r28`, bundles at `0x416e80` and `0x416e90`). With a zero NV store the BIOS page is never requested.
-3. If the page is requested and fails, the PROM logs message `9` "Error reading Serial EEPROM" (level 4, printed at the default
-   level 6) and restores the defaults. If it succeeds the PROM also writes its own BIOS version `0x02000900` into IO Unit Page 2 and
+3. If any of those five pages fails (`0x416120` tries them all and reports failure if one did), the PROM logs message `9` "Error reading
+   Serial EEPROM" (level 4, printed at the default level 6) and restores the defaults for all five, so NumberOfDevices goes back to 0 even
+   if the BIOS page itself was answered. If all succeed the PROM also writes its own BIOS version `0x02000900` into IO Unit Page 2 and
    asks for the page to be stored (config Action 4); the status of that write is ignored.
 
 So a controller model that returns IOC Page 0 with *TotalNVStore* 0 (the common emulated Fusion-MPT SAS model does, and its page
 table has no BIOS page either) leaves NumberOfDevices at 0; `0x405fa0` then returns true for the first child (0 >= 0) and every
 child is refused after the INQUIRYs. That matches the symptom "INQUIRY four times, VPD 0x83, then silence" (no TEST UNIT READY). A boot against such a model
 prints no "Error reading Serial EEPROM", which fits step 2 (the read was never attempted). The model behaviour is an observation of
-an emulator, not a hardware fact; the PROM side is software expectation; no run with the two fields set has been made, so the cure
-is inferred. What a real SAS1064 reports in these two fields is
+an emulator, not a hardware fact; the PROM side is software expectation; no run with the two fields set has been made, so that setting
+them cures the symptom is unknown until run. What a real SAS1064 reports in these two fields is
 **unknown**: only that the first is non-zero and the second at least 1 on any part that gets a disk published (inferred).
 
 **Not conditions.** The PCI test (section 1) never feeds these checks. Neither does the VPD 0x83 page: `0x410020` parses designators
@@ -139,8 +141,10 @@ here. Software expectation.
 ## 4. For a model of the controller
 
 The smallest change the reading predicts to work (not run): IOC Page 0 *TotalNVStore* non-zero, and BIOS Page 1 (page type 2,
-number 1, 0x20 bytes, headers answered for `Action` 0 and 1, `NumberOfDevices` at offset `0x14` at least 1). The page and the
-field are the PROM's expectation; the values are an approximation until a real part's pages are held. Also needed once the child is
+number 1, 0x20 bytes, headers answered for `Action` 0 and 1, `NumberOfDevices` at offset `0x14` at least 1, *IOCSettings* at offset 8 with
+bit 4 set). The same read also asks for IO Unit pages 1 and 2 and SAS IO Unit page 2, which must be answered too, and the PROM then
+writes IO Unit Page 2 back with `Action` 4 (status ignored). The pages and the
+fields are the PROM's expectation; the values are an approximation until a real part's pages are held. Also needed once the child is
 tried: a good TEST UNIT READY, and READ CAPACITY(10) with a non-zero last block. For the PCI test, a PCI-X status dword at `0x6c` with
 bit 17 set, plus (to pass the later checks) subsystem vendor `0x1000`, latency timer at least `0x40`, header type 0, class `0x010000`, interrupt
 pin 1, min grant `0x40`, max latency `0x0a` and a zero dword at `0x54`. The test is optional: the disk does not depend on it.
@@ -149,7 +153,7 @@ What would settle the real values: a published configuration-space dump or MPI p
 ## 5. What mainline Linux does with PCI-X
 
 Library copy of Linux `db2ddb87143519e20a95aa36c60b36107b736a58`, `drivers/message/fusion` (a search for `pci_set_mwi`, `PCI_CAP_ID_PCIX`
-and `pcix` in that directory finds only `mptbase.c`). `mpt_attach` does a read-modify-write of config byte `0x6a` for three parts
+and `pcix` in that directory finds only `mptbase.c`, plus a comment in `mptbase.h`). `mpt_attach` does a read-modify-write of config byte `0x6a` for three parts
 only: the FC929X (clears the maximum-outstanding-splits bits below revision XL_929, else sets `0x08`), the FC919X (clears them) and the
 53C1030 below revision C0. For SAS1064 and SAS1068 it sets `errata_flag_1064` and clears I/O decode, which `mpt_downloadboot` reverses
 only for a firmware download; SAS1064E, 1068E and 1078 get nothing. `mptsas.c` has no PCI-X code, and no part reads a capability id or
