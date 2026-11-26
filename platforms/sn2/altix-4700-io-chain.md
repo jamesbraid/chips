@@ -18,7 +18,8 @@ tables below land on their `addl` offsets). Nothing was run and no hardware was 
 ### The routine that produces the slot-type word (established)
 
 The word that gates the TIOCP attach in the TIO bring-up (`0xff4cc2d0`, see [the TIO PROM page](../../devices/tio/prom-access.md#corelet-discovery-and-ice-registers-established))
-comes from `0xff4cc5c0`. It is the flash copy of the runtime's exported `ioboard_type_get_nasid` (`rt:0x18290`, same instruction sequence)
+comes from `0xff4cc5c0`. The compares themselves are in `0xff4cbbc0` (the call is at `0xff4cbc5c`), which `0xff4cc2d0` reaches by a branch at `0xff4cc34c`.
+`0xff4cc5c0` is the flash copy of the runtime's exported `ioboard_type_get_nasid` (`rt:0x18290`, same instruction sequence)
 and has two paths, chosen by bit 0 of the NASID:
 
 | NASID | Path | Cache fields | Link target |
@@ -26,7 +27,9 @@ and has two paths, chosen by bit 0 of the NASID:
 | odd (a TIO) | `0xff492540` (`sysctl_slot_get_by_nasid`) to `0xff48f620` (`sysctl_slot_get`) | 3 (slot), 2 (type) | `0x0ffff000` |
 | even (a SHub) | `0xff492760` (`sysctl_iobrick_slot_get_by_nasid`) to `0xff490880` (`sysctl_iobrick_slot_get`) | 11, 10 | `0x4ffff000` |
 
-Both end in `0xff48ebb0`, which opens the link to that node's controller and sends one request. A status byte of 255 makes `0xff4cc5c0` return
+Both end in `0xff48ebb0`, which opens the link to that node's controller and sends one request. The link open (`0xff493dd0`, then `0xff4941a0`) rewrites
+a `0x4ffff000` target to `0x0ffff000` when the node's cached type (cache field 1) is `m` or `o`, as the SHub 1 PROM does, so an even-NASID request goes to
+`0x4ffff006` or `0x0ffff006` by node type. The slot byte is 255 when the query failed, and then `0xff4cc5c0` returns
 `0xffff`; otherwise it returns the 16-bit type. The Linux call `SN_SAL_SYSCTL_OP` op 1 (`ia64_sn_sysctl_ioboard_get`) runs the same routine
 (`salruntime_sysctl_op` case 1, call at `rt:0x1106c`), so the word the PROM gates on is the word the kernel's hotplug code sees.
 
@@ -143,8 +146,8 @@ takes from the kernel header; here they are PROM data. (Established; the entry l
 1. `0xff58e240` is the lookup: it walks the entries until the low word is `0xffffffff`, compares the low 32 bits with the part and the high 32 with the
    source id, and on a match calls the attach through the descriptor (entry address and global pointer) with one context argument; with no match it
    returns 0.
-2. Its only caller is `0xff56cb90`, which takes one widget's record (48-byte entries from node-object offset 2368: part at `+2368`, source id at
-   `+2376`) and passes both to the lookup.
+2. Its only caller is `0xff56cb90`, which takes one widget's record (48-byte entries from node-object offset 2368: source id at `+2368`, revision at
+   `+2372`, part at `+2376`, copied in by `0xff58f350` from the three words the scan below extracts) and passes part and source id to the lookup.
 3. `0xff56cb90` has one caller, `0xff56cc50`. For widgets 0, 1 and 2 it reads the 4-byte identification word at `n * 0x1000_0000` of the node (`ld4.acq`,
    address as on the [TIO page](../../devices/tio/prom-access.md#how-the-prom-addresses-a-tio-established)): revision bits 31:28, part 27:12, source id 11:1. For
    widget 3 it tests `0xb000_be18` (must read `0xf`, else the id is taken as zero), runs the CX set-up `0xff492850` and, when that succeeds, reads the id
@@ -177,7 +180,7 @@ They are indexed by ASIC type through an array at `0xff650890` (type 3 at `0xff6
 
 ### The attach (`0xff588620`) (partly read)
 
-The routine is `0xff588620` to `0xff58d8b0` (about 18 KiB, 41 input registers); only its structure was read.
+The routine is `0xff588620` to `0xff58d8b0` (21,136 bytes, a 41-register frame); only its structure was read.
 
 - It reads the SHub 2 node-shift register at `0x2_2011_0000` (several times), asks `0xff4cc5c0` for the I/O board type and stores it in the bus
   object at `+88`. Under the simulator CPU-id marker (`cpuid[2]` = `0xaeeeeeee8badbeef`) it stores `0x0600` instead, so the simulator's TIOCE sits on the
@@ -185,7 +188,9 @@ The routine is `0xff588620` to `0xff58d8b0` (about 18 KiB, 41 input registers); 
 - It fills window sizes in the bus object (stores of `0x1000`, `0xffffff`, `0xc0000`, `0xfffff`, `0x100000` at object offsets 176 to 248: PROM memory, not
   registers), then calls the record constructor for the host bridge and the per-port virtual bridges.
 - Register accesses go through accessor sequences that take a spin lock at object `+288` and reproduce the revision A workaround of the
-  [TIOCE page](../../devices/tioce/README.md#register-access-workaround-established-provider-revision-a-only) exactly: for an offset up to `0x44fff`,
+  [TIOCE page](../../devices/tioce/README.md#register-access-workaround-established-provider-revision-a-only), taken only when the word at object `+48` is 1
+  (`TIOCE_REV_A`; for example `0xff585fc6`, `0xff5868a6`). The PROM's cutoff constant is `0x44fff` with an unsigned compare that skips the workaround above it,
+  the same set as the kernel's `< 0x45000`: for an offset up to `0x44fff`,
   a dummy read of `0xc0` (offset `0` or `0x80`), `0x28` (offset `0x148` or `0x200`) or `0x158` (any other) before it, and of `0x38` (after offset `0x100`)
   and `0xb050` (after any) following it. The PROM therefore expects the same registers to be readable, and the same erratum, as the kernel (software expectation).
 - The register-by-register list (which offsets the attach writes, in which order, with which values) was **not** read; that is the open part of this
@@ -202,8 +207,9 @@ The routine is `0xff588620` to `0xff58d8b0` (about 18 KiB, 41 input registers); 
 | An IA blade reports `0x0300` | inferred |
 | 10.54 and 10.40 carry the same three driver members, differing in timestamps only | established |
 | The 10.54 loader loads the archive's members | software expectation |
-| TIOCE is matched by data (source id 1, part `0xce00`) in a registry run by the generic widget scan at deferred I/O initialisation | established |
+| TIOCE is matched by data (source id 1, part `0xce00`) in a four-entry registry, looked up by a scan of widgets 0 to 3 whose call chain up to the I/O dispatcher cases `0x55` and `0x5b` was read | established |
+| That scan is the deferred hub and bus initialisation the first `0x55` call runs, and so the route by which the kernel sees a TIOCE | inferred (callers read, behaviour not traced) |
 | The TIOCE appears as a host bridge plus virtual bridges (`0x10a9:0x4001`, `0x4002`) | constants established; the reading inferred |
 | The attach's own register list | unknown |
 
-Not independently reviewed.
+Independently reviewed against the 10.54 and 10.40 images: the E1 compares, the E2 hashes and the G1 chain were re-derived from the listing and the firmware interface table. The review corrected the record layout in G1, the even-NASID link target, the workaround's revision gate and the grade of the dispatcher route; the hotplug and controller-firmware cross-references were not re-checked.
