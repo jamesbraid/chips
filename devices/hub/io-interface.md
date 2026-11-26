@@ -37,6 +37,28 @@ masks. It gives no access types and no reset values, so every reset here is unkn
 - **Interrupt destination** at `0x400138`: sent bit 28, enable bit 24, destination node in bits 15:8
   and interrupt number in bits 5:0 (established from the header's masks).
 
+## Incoming interrupt writes from a widget
+
+A widget raises an interrupt by writing to a Hub register. This is how the Hub treats that write (checked for the graphics pipe
+and the Bridge, which IRIX programs the same way).
+
+- **The Hub routes the write by its address, not by the widget that sent it.** Software expectation (**established** as one,
+  no Hub specification held): the IRIX 6.5.7 header `irix/kern/sys/SN/xtalkaddrs.h` gives the convention the Hub's I/O interface
+  applies to a widget's request. Bit 47 set marks a register access, bits 46:38 are the destination node, the small-window field
+  1 names the Hub itself, bit 23 selects remote, and the low bits are the register offset. The 6.5.30 kernel builds every widget
+  interrupt address as the target CPU's node number shifted left by 38 plus 0x0000_8000_0180_0090 (the interrupt-modify register
+  at PI `0x90`; the doubleword occurs once in `IP27boot/kernel.o`, `hub_intr_alloc` stores the sum). The kernel can pick a CPU
+  on any node while the widget's target stays the master Hub, so the Hub must forward by the node bits.
+- **The crossbar picks the Hub by the packet's target id.** **Established** (published, Crossbow ASIC specification rev 12.0,
+  section 4.3.6): the destination field is the target id and selects the link. The address plays no part there.
+- **The data is the interrupt level**, with bit 8 raising and clear lowering in the Crossbow's own packets (same specification,
+  section 3.1.1). The kernel's level numbers run to 127 (see `PI_INT_PEND_MOD` above).
+- **Unknown:** whether the Hub applies its inbound widget access bit (`IIO_IIWA`) to an interrupt write, and what it does with a
+  write whose node field is unreachable. Routes tried: the 6.5.7 headers, the kernel's Hub routines, the Crossbow and Bridge
+  specifications; no Hub specification is held.
+
+The graphics pipe's side is in the kona workspace's `devices/xg`.
+
 ## Open
 
 - **Entry 0 and entry 6 overlap the census.** The census has `hub_piomap_alloc` at `0x400160`
