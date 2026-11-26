@@ -69,7 +69,7 @@ All offsets are from the HPC0 base; widths are the valid bits of the 32-bit slot
 | `+0x198` | Handshake transmit | 16 | The word the DSP writes for the host; a DSP write raises interrupt source 2. | inferred |
 | `+0x19c` | Handshake receive | 16 | The word the host writes for the DSP; a DSP read of it raises interrupt source 4. | inferred |
 | `+0x1a0` | CPU interrupt status | 3 | One bit per source: 1 end of DMA, 2 DSP wrote the transmit word, 4 DSP read the receive word. How a bit is cleared is not stated. | inferred (clear: unknown) |
-| `+0x1a4` | CPU interrupt mask | 3 | Same three bits; 1 enables the source. | inferred |
+| `+0x1a4` | CPU interrupt mask | 3 | Same three bits; 1 enables the source. Both IRIX drivers store 6 (see [the audio page](../../platforms/ip20/audio.md#what-hdspo-does-53)). | established |
 | `+0x1b0` | Miscellaneous control and status | 8 | Bit 0 hard-resets the DSP; bit 1 forces the DSP's IRQA input at the polarity in bit 2 (1 is high); bit 3 selects 32K (1) or 8K (0) of SRAM; bits 6:4 select how a narrow peripheral-bus read is widened to 32 bits (`0x70` 8-bit signed, `0x60` 16-bit signed, `0x40` 24-bit signed, `0` unsigned). | inferred |
 | `+0x1b4` | Burst control | 16 | The DMA "ballistics" register: burst length and spacing of the DMA on the GIO bus. Field layout not stated. | inferred (fields unknown) |
 
