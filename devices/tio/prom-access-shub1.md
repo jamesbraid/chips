@@ -517,7 +517,7 @@ and above) against sections 1 to 7 found these offsets with no row. All are 8-by
 | Offset | Access | What touches it | Grade |
 |---|---|---|---|
 | `0x901d_0000` | read-modify-write; two writes of 0 | A flag word with two sets of bits. Class methods `+0xd8` (`0xffa99340`: wait for bit n clear, then set it, with an optional deadline), `+0xe0` (test bit n, `0xffa99540`), `+0xe8` (set bit n if clear, `0xffa995d0`), `+0xf0` (clear bit n, `0xffa99710`) work on bit n; `+0xf8` (`0xffa99000`) and `+0x100` (`0xffa99170`) set, clear and test bit n + 32. Bit 7 is the transmit/receive lock of [the word-link page](word-link-shub1.md#the-send-path-established) (10 s deadline, then cleared by force); bit 17 is the latch of `0xffa1a6d0` (taken, then bit 56 of `0x901d_0080` set, then released). The advertisement step writes the whole word 0 twice (`0xffa60a70`). The node-die loop clears bits 58 to 61, SAL system reset passes bit `0x3b` | established |
-| `0x901d_0180`, `0x901d_0188` | write 0; read | The spin-lock pair around every read-modify-write above and around the advertisement step: poll `0x901d_0188` bit 0, release by writing 0 to `0x901d_0180`. The acquire gives up after 1,000,000 us and the PROM goes on without the lock | established (access), unknown (hardware meaning) |
+| `0x901d_0180`, `0x901d_0188` | write 0; read | The spin-lock pair around every read-modify-write above and around the advertisement step: poll `0x901d_0188` bit 0, release by writing 0 to `0x901d_0180`. [Section 13](#13-the-0x901d_0188-spin-lock-and-the-timeouts-that-carry-on-read-2026-11-25) has the timeouts | established (access), unknown (hardware meaning) |
 | `0x901d_0080` (more than section 2 lists) | vector read-modify-write in discovery | `cache_advert` (`0xffa60a70`) sets bit 58 and bit 39, puts the port mask in bits 55:54 and the module id byte in bits 30:23, and writes the word back through class slot `0x170`, after the identity requests; the latch sets bit 56. Bit 58 is what makes `0xffa99b80` call the node headless | established (the bits written), inferred (the names) |
 | `0x9003_8000`, `0x9003_8080`, `0x9003_8100`, `0x9003_8180` | the word link | [the word-link page](word-link-shub1.md); section 2 listed only `0x9003_8180` | established |
 | `0x9001_0000`, `0x9001_0080` read; `0x9001_0008`, `0x9001_0088` write | status helper | bits 20 and 23 read, `0x10_0000` and `0x80_0000` written ([word-link page](word-link-shub1.md#register-contract)) | established (access), inferred (meaning) |
@@ -528,6 +528,38 @@ and above) against sections 1 to 7 found these offsets with no row. All are 8-by
 
 The scan also lists the `0x91xx_xxxx` and `0xb180_xxxx` immediates of section "Addressing": the dead-branch twins of `0x9000_xxxx` and `0xb000_xxxx` offsets, never reached with bit 38 set. The tables A and B, the three further offset lists and the
 interrupt-slot registers are in section 2. The SAL runtime, which runs later, was not scanned.
+
+## 13. The `0x901d_0188` spin lock, and the timeouts that carry on (read 2026-11-25)
+
+Same image and method; nothing was run. An emulator run logged 34,745 "a lock read takes the lock" reads of the TIO's `0x901d_0188`. What does the PROM do when the lock never frees, and which path does a real machine take?
+
+**The lock (established).** `0xffa99200` (TIO class slot `0xc8`, `0xffa992b0` for the same call) calls `0xffa0ad80(object, 0x40_901d_0188, timeout)`. With interrupts masked it reads `0x901d_0188` through the object's route (direct or vector) in a loop:
+
+1. a read that fails (negative accessor result) or whose bit 0 is clear ends the loop: the lock is taken;
+2. otherwise, if the clock has reached the entry time plus the timeout, it returns -9 (`0xfffffffffffffff7`);
+3. otherwise it waits (`0xffa0fc90`: a delay of 1000 units, and every 100,000 us the progress display toggles) and reads again.
+
+The release is `0xffa99250` (slot `0xd0`, `0xffa99300`): a write of 0 to `0x901d_0180`. It is made after every acquire, whether or not the acquire timed out. Nothing in the PROM writes `0x901d_0188` or sets bit 0 itself.
+
+**The carry-on path (established).** The callers read in this page throw the -9 away: `0xffa99000`, `0xffa99710`, `0xffa995d0` and `0xffa99340` call the acquire as a statement, do their read-modify-write and release. A timed-out
+acquire therefore costs its timeout (1,000,000 us) and the PROM goes on without the lock, then writes 0 to `0x901d_0180`. The other waits around it:
+
+| Wait | Where | Limit | On expiry |
+|---|---|---|---|
+| spin lock | `0xffa0ad80`, all the callers above | 1,000,000 us | -9, ignored, proceed |
+| the advertisement step's lock | `0xffa60a70` calls the acquire with timeout 0 (so one read) and repeats every 10,000 delay units | 10,000,000 us of the RTC | prints "cache_advert: timed out locking 0x%lx from %I", takes the lock as held, goes on |
+| claim of bit n of `0x901d_0000` | `0xffa99340` | the caller's deadline, 0 for none | -1 for a deadline; with none it waits for ever (the latch `0xffa1a6d0` passes 0 for bit 17) |
+| transfer lock, bit 7 | `0xffa8f770` | 10,000,000 us | clears bit 7 by force (`+0xf0`) and claims again, so it never fails |
+| object software lock | `0xffa8ca50` | 15,000,000 us | force-release, trace entry, claims again |
+
+The die loop makes four spin-lock acquires (one per bit), so a stuck lock adds up to 4 s to its roughly 3.3 s.
+
+**Which path a real machine takes.** Unknown by measurement; **inferred** the immediate one. The PROM is the only agent that touches `0x901d_0188` in anything read, and it pairs every acquire with the release write, so the status reads bit 0 clear at each
+acquire whether the register is plain storage or a read-to-take lock that the write of 0 releases. Neither reading is contradicted by any code: a model with plain storage that always reads 0 satisfies every access, and so does a lock that
+sets bit 0 on a read of 0 and clears it on a write to `0x901d_0180`. The timeout path is the PROM's guard for a lock held by something else, and nothing read says what that would be.
+
+**What a long run of lock reads means.** A model that sets bit 0 on every read but clears it on a different register or offset makes every later acquire run its whole second, which is the pattern an emulator run logged. Check that the write of 0 at
+`0x901d_0180` is the clear, and that the read the PROM makes at `0x901d_0188` is the only one that sets it; the same pair on a SHub is `0x1_101d_0188` and `0x1_101d_0180` ([SHub registers](../shub/registers.md)).
 
 ## Differences between our two pages, and what really differs in the firmware
 
