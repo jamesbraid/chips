@@ -1,6 +1,6 @@
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 dcb7a0488693e921e9353c1ed81edb0b282a15b6f16ff02b78032a93b27eb761 -->
+<!-- input sha256 571985ad174c9dd1210eca2b3d5f41ac65ba2f1aa04da100640780740cfbfc07 -->
 
 # SHub 2 registers outside the I/O interface, differences from SHub 1
 
@@ -696,7 +696,7 @@ Holds the address of the firmware's node-addressing table row (the low 32 bits o
 
 ### Register `crb_timeout_skid`
 
-Coherent request buffer timeout skid, the SHub 2 counterpart of SHub 1's register of the same name (0x1_2000_0180). The node set-up method reads it once, ignores the value, and writes back (value with bits 63, 62 and 5:0 cleared) | 0xf00 | 6: bits 11:8 set, 6 in bits 5:0. Nothing reads it back. Any 64-bit value lets the PROM continue; plain storage satisfies it. The reset value is unknown (SHub 1's 7 comes from a different chip's header). Offset in the local window (add 0x2_0000_0000).
+Coherent request buffer timeout skid, the SHub 2 counterpart of SHub 1's register of the same name (0x1_2000_0180). The node set-up method reads it once, ignores the value, and writes back (value with bits 63, 62 and 5:0 cleared) | 0xf00 | 6: bits 11:8 set, 6 in bits 5:0. Nothing reads it back. Any 64-bit value lets the PROM continue; plain storage satisfies it. The reset value is unknown (SHub 1's 7 comes from a different chip's header). The PROM reaches it through the node's global window (0x3_0000_0000 | nasid << (40 - V) for an even NASID: 0x3_2000_0180 for node 0). The PROM name table lists nine fields after the register name: RESET_SKID_COUNT, INCREMENT_ICC, DECREMENT_ICC, SKID_COUNT, the four timeout enables and SKID; the bit ranges of INCREMENT_ICC, DECREMENT_ICC and SKID_COUNT were not decoded (bit 62, which the PROM clears, may belong to one of them).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
