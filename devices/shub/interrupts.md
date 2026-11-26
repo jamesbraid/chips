@@ -46,6 +46,35 @@ Every site that stores to it. Message = `send | idx << 52 | pid << 4 | type`, ba
 | "Bus error" assertion, immediate form (delay argument 0) | `send + 8 + pid << 4`: type 0, **agent bit set**, `idx` 0 | own pid, through the local window address `0x81_1000_0380` | `0xffa318a0` (`0xffa31a66`); runtime `plat_assert_berr` +0x1c6. Sets bit 3 of `0x1_2001_0100` first | established (instructions); inferred (the role comes from the symbol and from `plat_berr_asserted`, which reads that bit 3) |
 | (not a store) a check that a request is not aimed at `ipi_int` or `ipi_access` of an absent node: compares the address with both | | | `0xffa2d2e0` (`0xffa2d346`); runtime `xp_pio` +0x66 | established |
 
+### The system-reset INIT message, decoded (read 2026-11-25)
+
+Question from emulator runs of a guest `reboot`: the PROM stores `0x8000_0000_0000_0005` (and `0x8000_0000_0000_1005` after a ProPack 4 guest) to `0x1_1000_0380`. Same image and method as the rest of this page (Ghidra decompile of `sal_02000002`,
+listing for the constants); nothing was run. The routine is `0xffb1ba90`, SAL `0x02000002` (`SN_SAL_SYSTEM_RESET`); the EFI `ResetSystem` of the PROM reaches it through callback `0x5000` ([os-handoff-tables.md](../../software/firmware/snprom/os-handoff-tables.md)),
+and the decompile reads no argument, so every reset type takes the same path (inferred for the EFI hop, established for the routine).
+
+| Field | Bits | `0x8000_0000_0000_0005` | `0x8000_0000_0000_1005` | Meaning |
+|---|---|---|---|---|
+| send | 63 | 1 | 1 | the pulse that sends the message |
+| idx | 59:52 | 0 | 0 | vector, unused for INIT |
+| base | 53:21 | 0 | 0 | the PROM sends no vector-area base (Linux's `sn_send_IPI_phys` ORs `0xfee << 21`) |
+| pid | 19:4 | `0x0000` | `0x0100` | target processor, in the PROM's layout above |
+| agt | 3 | 0 | 0 | agent, 0 for a SHub |
+| type | 2:0 | 5 | 5 | **INIT** |
+
+- **Type 5 is INIT (established).** SGI's Linux platform code describes the field as "Type of Interrupt: 0=INT, 2=PMI, 4=NMI, 5=INIT" (`arch/ia64/include/asm/sn/shub_mmr.h`, `SH_IPI_INT_TYPE`), and `IA64_IPI_DM_INIT` is 5 in `arch/ia64/include/asm/hw_irq.h`
+  (linux-sn2 reference tree; `sn_send_IPI_phys` in `arch/ia64/sn/kernel/sn2/sn2_smp.c` builds the same word with `delivery_mode << 0`). It is not NMI (type 4). The PROM stores the same shape for INIT at the other sites in the table above.
+- **Who the target is (established).** `sal_02000002` walks the PROM's processor table (`[[0x1000038] + 0x18]`, 16-bit pid then 16-bit flags, ended by pid `0xffff`) and, for every entry whose present flag (bit 0) is set and whose pid differs from the caller's own
+  (`cr.lid >> 16`), stores `pid << 4 | 0x8000_0000_0000_0005` to `0x8000_0009_1000_0380 | nasid << 38`, where nasid is rebuilt from the pid (bits 6:0, then bits 15:11 shifted up). So it is one store per other present processor of every node, never the sender.
+  In the PROM's pid layout `0x0000` is slice 0 of NASID 0 and `0x0100` slice 2 of NASID 0 (bits 10:7 give the slice). The two runs therefore sent INIT to different processors: the RHEL guest's sender was not slice 0, the ProPack guest's sender was not slice 2. That fits
+  a two-processor node whose processors sit on slices 0 and 2 (inferred; the model's `cr.lid` values were not read).
+- **Before the stores,** the routine visits every NASID in the node table (`[[0x1000038] + 0x10]`) and sets bit `0x3b` of that node's `0x1_5003_1550` through class method `+0xf8` (`0xffa0e880` for a SHub: under the `0x1_101d_0208` lock). Name and meaning are inferred (a "reset in progress" mark).
+- **What the PROM expects next: nothing from the SHub, then the system controller (established).** The register is a write-only message port; the PROM reads no acknowledge and does not wait for the INIT targets. After the loop it calls `0xffa0d3d0`, which asks the controller to reset: request code 0 with
+  one string argument (the frame builder's argument list is one string; reading code 0 as "run this console command" is inferred), `* rst` to the L1 (destination `0x0ffff000`), or `p N rst`, N the partition number, to the L2 (`0x1ffff000`) when the L2 is reachable.
+  With a non-zero partition number and no reachable L2 it prints "WARNING: system is partitioned but L2 is unreachable. This reset may not fully reset the partition." and takes the fallback.
+  After a successful request and its reply (3,000,000 ticks) the sender spins for ever, waiting for the reset to take it. The fallback, also taken when the request fails, writes 1 to `0x8000_0081_1006_0300` (the SHub's own `0x1_1006_0300`, an unnamed register) and spins. The sender never returns to the OS.
+- **What an INIT target does.** The message makes the target processor take its INIT vector into PAL and then into the SAL INIT handler ([the INIT path below](#the-init-and-machine-check-path)); no reply goes back to the sender. A model that accepts the type-5 message and
+  delivers INIT to the named processor, and stays silent on `0x1_1006_0300`, matches what the PROM reads.
+
 What receives the message is a processor in the PROM's own state, which has an external-interrupt handler installed in the PROM's vector table (`cr.iva` is set to `0xffb98000` by the reset entry before `main()` is called, sites `0xffa1e650` and `0xffa1ecd0`). The external-interrupt entry at `0xffb9b000` reads `cr.ivr` and calls `0xffa21470` (runtime `plat_ivt_handler`), which handles three vectors and returns "not handled" for every other:
 
 | Vector | Handled by | Meaning | Grade |
