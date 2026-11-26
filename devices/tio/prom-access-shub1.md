@@ -401,6 +401,49 @@ as [the stand-in section](../../software/firmware/snprom/numalink-neighbours.md#
 - **The reset path touches the TIO too (established).** SAL `0x02000002` (`SN_SAL_SYSTEM_RESET`, `0xffb1ba90`) calls the class `+0xf8` method of every NASID in the node table with bit `0x3b` and value 1. For the TIO that is `0xffa99000` again:
   lock `0x901d_0188`, read-modify-write of `0x901d_0000` (unchanged: the mask is `1 << 91`, and an IA-64 `shl` by more than 63 gives 0), release `0x901d_0180`. A model keeping the pair as plain storage satisfies it.
 
+## 9. `tio_port_status`: what a TIO's two NUMAlink ports must answer (read 2026-11-25)
+
+Same image and method as above; nothing was run. Question: an emulator run prints `tio_port_status: vector 0x21/0 NI1 from module/001c01/slab/0/node failed: Hub got HW err accessing rtr.`.
+What must a port behind NI0 and NI1 answer, and is the line fatal?
+
+**Answer (established).** `tio_port_status` (TIO class slot `0x1b0`, `0xffa61330`) probes port n = 0 and 1 with `0xffa60710(record, n)`. A negative result prints the line and the loop goes on with the next port; a port that
+returns 1 sets bit n of the returned mask. Nothing in the routine aborts, retries or halts, so the line is not fatal there. "Hub got HW err accessing rtr." is the text of result -1, and `0xffa60710` returns -1 for a port whose
+link nibble is not 9, so it is the PROM's ordinary report for **a port with no link** (the SHub's `shub_port_status` prints the same text for its own unused NI1: [node bring-up](../../software/firmware/snprom/node-bringup.md)).
+The text names a hardware error, but nothing in this path measured one. Whether later steps need both bits of the mask was not traced (unknown); the callers below store or use it as a link mask.
+
+**What port n must answer.** All accesses are 8-byte, through the record's route word (the vector path: the TIO has no node number yet during discovery), at the port block `0xd000_0000 + 0x2000 n`:
+
+| # | Access | The PROM needs | Else |
+|---|---|---|---|
+| 1 | read `+0x48` | any value. If bit 35 is set it writes the value back with bit 35 clear and reads again | still set: result 0, port down, no message |
+| 2 | read `+0x00` | bits 3:0 equal 9 | result -1, message |
+| 3 | unless `cpuid[2]` is the simulator signature: for i = 0 to 3 read `+0x1040 + 0x10 i` | bits 22:16 non-zero within 128 reads of each | result -1, message |
+| 4 | result 1 | | |
+
+The meaning is inferred: 9 is the link-up state (the only value that lets the port continue), the `+0x1040` words are link-quality counters. A model that answers 9 must also answer step 3 and, because the crawl then follows
+the port, the far end's identity word; a far end that does not answer ends the crawl with "LLP link was up but could not talk to router." after four failures ([7.1](#71-attachment-over-numalink-established-for-the-prom-not-through-the-shubs-xio-port)). A model that does not want a link
+on a port returns any nibble but 9 at `+0x00` and accepts the message.
+
+**What the line prints (established).** `vector 0x%lx` is the record's route word (`+0x18`). The vector accessors read it as 4-bit fields: the low nibble is the hop count and each further nibble one turn
+(`0xffa0cec0`, `0xffa0cf20`), so `0x21` is one hop with turn 2 (the turn's meaning is inferred). `/%d` is the record's NASID, which is the local node's placeholder until numbering. `NI%d` is n, `%I` the geoid of the record. The text
+comes from the result code (`0xffa0cfd0` maps it to a code, `0xffa17d00` looks the code up in the 19-entry table at `0xffbd7820`):
+
+| Result | Code | Text | Produced by |
+|---|---|---|---|
+| -1 | `0xca` | Hub got HW err accessing rtr. | `0xffa60710` for nibble not 9 or the `+0x1040` poll; the vector accessor when its result register still reads with bit 63 set after the PROM wrote 0 to it |
+| -2, -3 | `0xc9` | Hub got overrun/mismatch rply. | accessor: bit 62 of the reply word (-2); a reply whose address or count check fails, or an unexpected status (-3) |
+| -4, -5 | `0x96` | Hub NI saw too many link errors. | accessor: reply status 4 or 5 |
+| -6 | `0xcb` | Hub got protection err from rtr. | accessor: reply status 6 |
+| -7 | `0xc8` | Rtr is not replying--may be dead. | accessor: no reply after eight tries of 1,024 polls |
+| other | `0x97` | Hub NI got a misc err from Rtr. | (`0xffa0cfd0` also maps -8 to `0xcc`, "Hub got invalid vector err from rtr.", and -9 to `0xc8`; the accessor was not seen returning them) |
+
+This fits the emulator runs: before the model answered the TIO's port reads, NI0 printed "Rtr is not replying" (-7, no answer at all); once it answered, NI0 passed and NI1 printed the -1 line, which is what a
+port whose nibble reads other than 9 gives (inferred: the model's NI1 values were not read for this page).
+
+**Callers (established for the calls, inferred for the use).** The TIO's advertisement step `0xffa60a70` (`cache_advert`, from the discovery slot `0x1c0`) calls it under the TIO's lock and stores `mask & 3` into bits 55:54 of the
+word `0x901d_0080` that the crawl reads as the link mask. Slot `0x1c8` (`0xffa61aa0`, the port bring-up) also calls it, then reads `0xd000_0010 + 0x2000 n` and sets two flag bits per port record
+(bit 0 from the mask, bit 1 from the inverse of bit 0 of that read); slot `0x1f0` (`0xffa63670`) later writes `0xd000_0010 + 0x2000 n` := 0 or 1.
+
 ## Differences between our two pages, and what really differs in the firmware
 
 Several items first appeared as differences only because the SHub 2 page had not listed them. The SHub 2 10.54 image has all of these as well: the ITTE map writer
