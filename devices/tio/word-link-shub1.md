@@ -48,7 +48,7 @@ Related words the same code touches (all 8 bytes):
 
 `sysctl_cmd_command` (`0xffa82c10`, which is `0xffa82a10` with a 3,000,000-tick wait) calls `0xffa82630`, which calls the sender `0xffa86ed0(object, payload, length, slot)`:
 
-1. `0xffa8ca50` takes the object's software lock (see below); the class lock method `+0x238` (for a TIO `0xffa8f770`) claims bit 7 of the TIO word `0x901d_0000` around the transfer: wait for the bit to read
+1. `0xffa8ca50` takes the object's software lock (see below); the class lock method `+0x238` (for a TIO `0xffa8f770`; a direct object only, a vector object skips it) claims bit 7 of the TIO word `0x901d_0000` around the transfer: wait for the bit to read
    clear for up to 10 s, take the short spin lock (`0x901d_0188` and `0x901d_0180`), set the bit, release the spin lock; if the 10 s run out, clear the bit by force (class `+0xf0`) and try again. The unlock method `+0x240` clears it.
 2. `0xffa86c90` builds the frame in the object at `+0x108`: flag `7e`, the header byte (the slot), the payload with `7e` and `7d` escaped as `7d` plus the byte xor `0x20`, the complemented CRC-16 (table at `0xffbe1190`), low byte
    first, and a closing `7e`; the length is kept at `+0x6c` and the send index at `+0x68`. Payloads over 127 bytes are cut.
@@ -59,7 +59,7 @@ Related words the same code touches (all 8 bytes):
 **`0xffa8ca50` is not a route routine.** It is a lock acquire: `lock(flag, object, id)` spins on `0xffa14b40(flag)` until it succeeds; after 15,000,000 ticks it records the event (when the object's trace bit is set) and
 force-releases (`0xffa14a90`), then tries again. **`0xffa7d1f0` is not one either.** It is the `0x0003` wrapper: it asks the object's cache (`0xffa81510`), and on a miss sends request `0x0003` through `0xffa7ca10` with the
 open target `0x0ffff000`, reads the board type character, for type `o` (`0x6f`) also reads the board EEPROM (up to 10 tries), stores the answer in the cache (`0xffa81630`), and splits the rack and bay words for its caller.
-The eight stores in the run (two words each, eight requests) are that request, asked again for every object that has no cached answer.
+The eight identical stores of each word in the third emulator run are one request, not eight: with nothing answering, the vector write accessor (`0xffa0c560`) tries each word eight times before it returns -7, which the sender ignores.
 
 ## How the route is chosen
 
@@ -96,13 +96,13 @@ The eight stores in the run (two words each, eight requests) are that request, a
 | Silence on | Result | Grade |
 |---|---|---|
 | receive status never set, direct object (the `0x100b`, after numbering) | the wait of `0xffa82730` ends after 3,000,000 ticks of the sender's RTC with `-24`; `0xffa82a10` calls the die routine `0xffad2cb0(nasid, 0x8d)` for the TIO's NASID; for a non-local node it returns after about 3.3 s and the caller drops the `-24` | established |
-| receive status never set, vector object (the identity requests at discovery) | the same `-24`, but the object's NASID is the record's placeholder, which discovery fills with the local node's NASID (`0xffa45780` stores `0xffa0dcf0()` at `local_70[0]`; [section 7.2](prom-access-shub1.md#72-node-number-where-the-nasid-comes-from-and-the-order-of-the-install-established)). The die routine therefore runs for the local node and its own slice: after the progress stores it writes `0x1_0001_0000_0000` to `0x1_2000_0000` of the local SHub and enters the halt loop (`0xffa9fba0`, `0xffaeb7c0`). The boot stops there. An emulator run without a controller behind the link stopped exactly so, with the first unmodelled access at the local SHub's `0x1_2000_0000` | established (code); inferred (that the placeholder is still in place at that point, from the same page) |
+| receive status never set, vector object (the identity requests at discovery) | the same `-24`, but the object's NASID is the record's placeholder, which discovery fills with the local node's NASID (`0xffa45780` stores `0xffa0dcf0()` at `local_70[0]`; [section 7.2](prom-access-shub1.md#72-node-number-where-the-nasid-comes-from-and-the-order-of-the-install-established)). The die routine therefore runs for the local node and its own slice: after the progress stores it writes `0x1_0001_0000_0000` to `0x1_2000_0000` of the local SHub and enters the halt loop (`0xffa9fba0`, `0xffaeb7c0`). The boot stops there. In the third emulator run (no controller behind the link; model output) the local L1 display showed `ERR 8d` once and the first unmodelled access was the store to the local SHub's `0x1_2000_0000`, which the model refused, so the run ended before the halt loop | established (code); inferred (that the placeholder is still in place at that point, and that this path is what the run took: the display line and the store fit it, the halt loop was not reached) |
 | transmit status stuck at 1 | per word: 5 s, then the rest of the frame is dropped and the send "succeeds"; the reply wait then runs as above | established |
 
 ## L1 request `0x100b` over the word link: what it asks, and what the PROM does with silence
 
 - **What it asks (established for the encoding, unknown for the meaning of the first integer).** The PROM-version report: request code `0x100b` with three integers, 1, 5 and 4 (the first is a constant, `mov r45=1`
-  at `0xffa90f0c`; the other two are the PROM's version bytes, 5.04, read from the image at `0xffa90ee0`). On the wire, with the open target `0x0ffff000` and header byte 5 for the boot processor:
+  at `0xffa90f0c`; the other two are the first two of the bytes `05 04 03 02` at `0xffba20e8`, which the code at `0xffa90ee0` addresses; 5 and 4 match the SAL version 5.04, the name is inferred and the other two bytes are not read). On the wire, with the open target `0x0ffff000` and header byte 5 for the boot processor:
   `7e 05 0f ff f0 06 10 0b 03 00 00 00 00 01 00 00 00 00 05 00 00 00 00 04 <crc> 7e`, count byte 3, each integer a `00` tag plus four bytes big-endian. That is the three-integer, count-3 frame an emulator run logged on the TIO's
   link (arguments `000000000100000000050000000004`). What the first integer means to the controller is unknown; the controller side is in the sysco repository's L1 notes.
 - **Who sends it and when.** TIO class slot `0x2f8` (`0xffa1efd0`) jumps to `sysctl_init` (`0xffa1f430`), whose remote branch re-initialises the sending processor's scratch object for the TIO's record (`0xffa8fb80` sets the state word's

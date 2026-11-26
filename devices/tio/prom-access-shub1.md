@@ -243,7 +243,7 @@ Revision and closest NASID sit where Linux's `struct tioca_common` expects `ca_r
 | 16 | I/O window `base + 0x300_0000` | reads and writes through `tioca_pio_safe` with the rev 1 or 2 `0xb000_8100` bracket | established |
 
 What does not appear on any row (no store or load found in the functions read): `0xe8` `agp_dma_addr_extn`, `0xe0` `pci_dma_addr_extn`, `0x28` and `0x200` (the GART), `0x30`
-(`gfx_detach`). The kernel sets the GART ones. Nothing in the PROM or in Linux sets `0xe8` ([section 7.5](#75-agp_dma_addr_extn-0xe8-no-writer-in-the-prom-established-negative-unknown-who-sets-it)); who does is unknown.
+(`gfx_detach`). The kernel sets the GART ones. Nothing in the PROM or in Linux sets `0xe8` ([section 7.5](#75-agp_dma_addr_extn-0xe8-no-writer-in-the-prom-inferred-negative-unknown-who-sets-it)); who does is unknown.
 
 ### For Linux's TIOCA provider (`tioca_bus_fixup` and `tioca_gart_init`)
 
@@ -393,8 +393,8 @@ as [the stand-in section](../../software/firmware/snprom/numalink-neighbours.md#
 
 - **No value is tested.** Rows 2 to 6 keep or rewrite what they read; the only loops are the spin lock of row 3 (`0xffa0ad80`: poll `0x901d_0188` bit 0 for up to 1,000,000 us per bit, four bits, then go on regardless: it returns -9 and every caller here drops it).
   Established (decompile of `0xffad2cb0`, `0xffa0e0d0`, `0xffa99000`, `0xffa0aee0`, `0xffa9fc70`; listing for the addresses and the `shl` at `0xffa99056`).
-- **No park.** `0xffa9fc70` halts the processor only for route 0, its own NASID and its own slice (`0xffa9fba0`). A TIO's NASID is never the local one, so the routine returns after the delay and `sysctl_init` drops the `-24`
-  (the caller at `0xffa1f62c` ignores it). Established. A silent `0x100b` at a TIO costs about 3.3 s of the node's RTC plus up to 4 s of lock waits.
+- **No park.** `0xffa9fc70` halts the processor only for route 0, its own NASID and a zero second argument (`0xffa9fba0`, which also compares the processor's own slice; the die routine passes 0). A TIO's NASID is never the local one, so the routine returns after the delay and `sysctl_init` drops the `-24`
+  (`sysctl_init` returns the value of the call at `0xffa1f62c`; the TIO's early-init slot `0x28`, `0xffad01e0`, ignores what slot `0x2f8` returns). Established. A silent `0x100b` at a TIO costs about 3.3 s of the node's RTC plus up to 4 s of lock waits.
 - **Rows 2, 4, 5, 6 and 2b use the SHub's offsets on a TIO.** The die routine never asks the class for them. Nothing on the TIO side of the PROM touches `0x1_5003_15xx`, `0x1_101d_0080` or `0x1_2000_0000` otherwise, so a TIO model that
   has no such registers is not wrong for the boot; it only has to survive these accesses (accept the stores, return any word for the loads) or never have a request time out.
 - **What the hardware does** with a load or store to those offsets at a TIO (error response, ignore, alias) is **unknown**. Route: a TIO register specification, or the system controller's behaviour on `0x100b` (below).
@@ -450,7 +450,7 @@ Same image and method; nothing was run. [Section 7.3](#73-the-tio-board-record-a
 another node's memory, the "host". Everything below is established from the decompile and the listing unless marked.
 
 **The mapping, `0xffaa3960(nasid)`.** It builds the record of the NASID and asks `0xffa99b80` whether the node is headless: yes when the node's advertisement word (TIO `0x901d_0080`, through class slot `0x168`) has bit 58 set, or
-bit 39 set with bit 57 clear; always no for the local node. Not headless: the host is the node itself. Headless: it takes the object index from the halfword table `[[0x1000038] + 0x10] + 2 + 2 * nasid` (filled by
+bit 39 set with bit 57 clear, or the read fails (it prints "Error: reading advertisement register"); always no for the local node. Not headless: the host is the node itself. Headless: it takes the object index from the halfword table `[[0x1000038] + 0x10] + 2 + 2 * nasid` (filled by
 `intcon_assign_numbers`), asks for the object's geoid (`0xffa12430`) and kind (`0xffa12250`), then
 - kind 4 (a router): `0xffaa98c0`; on failure it prints "WARNING: Unable to find host for router %d!";
 - anything else, a TIO included: `0xffaa95a0`; on failure it prints "WARNING: Unable to find host for memless node %d!";
@@ -463,7 +463,7 @@ copying each object's record (`0xffa14870`). The first object that passes all th
 2. the candidate is not itself headless (`0xffa99b80` returns 0);
 3. `0xffaa74e0` succeeds on the candidate's own klconfig: its configuration base is `[[0x1000038 of the candidate] + 0x20] + 0x10014` (zero until that node has built its hardware-configuration block), and it must hold a
    board with the headless node's geoid (`0xffaa8ff0`; a geoid with byte 4 clear takes the first node-class board instead) that has a component of struct type 2 (`0xffaa9150`). Why the host's board list already carries the geoid is
-   inferred: the TIO sits in the same brick as its host SHub and shares the brick's geoid; the console lines of the emulator runs print the same `module/001c01/slab/0/node` for both.
+   inferred: the TIO sits in the same brick as its host SHub and the console lines of the emulator runs print the same `module/001c01/slab/0/node` for both. That does not make the compared geoids equal: the compare (`0xffa11ab0`) also reads the geoid's type byte at +4, and equal geoids would make [section 11](#11-what-found-n-objects-x-chipsets-y-routers-z-iochipsets-counts-read-2026-11-25) count the TIO and its SHub once, which the runs did not. So the board that carries the TIO's geoid is more likely the one slot `0x318` creates (cause 3 below).
 
 No object passes: -1, the warning above. Called for a node that is not headless it only runs test 3 on the node itself. The router search `0xffaa98c0` has the same shape with different tests: test 1 is skipped when the local
 byte is `0xff`; test 2 is bit 25 of the object's property word (`0xffa129f0` case `0x15`, the memory-less flag `0x2000000`) being clear; test 3 is `0xffaa8010`, a board for the geoid (the first board of type `0x31`, Linux's `KLTYPE_ROUTER`, when the geoid's byte 4 is clear) with a component of type 9; the host's NASID is read
@@ -486,7 +486,7 @@ out of the board's address (bits 48:38).
 `tio_init` runs in late init, after slot `0x318`. The emulator runs of 2026-11-25 printed none of these lines, which means the search found node 0 as the host.
 
 **What a model must keep (established).** The TIO's `0x901d_0080` must read back what the PROM wrote, with bit 58 set (early init and the advertisement step set it). If it read as zero the PROM would count the TIO as a node with memory,
-return the TIO's own NASID as its host and read the TIO's RAM pointer at `0x8000_0030_0100_0038 | nasid << 38`, an address a TIO does not answer.
+return the TIO's own NASID as its host and read the TIO's RAM pointer at `0x8000_0030_0100_0038 | nasid << 38` (established for the code; that a TIO does not answer there is inferred, from its having no memory).
 
 ## 11. What "Found N objects (X chipsets, Y routers, Z iochipsets)" counts (read 2026-11-25)
 
@@ -535,7 +535,7 @@ Same image and method; nothing was run. An emulator run logged 34,745 "a lock re
 
 **The lock (established).** `0xffa99200` (TIO class slot `0xc8`, `0xffa992b0` for the same call) calls `0xffa0ad80(object, 0x40_901d_0188, timeout)`. It first saves the slice's progress word (`0xffa0e020`, rewritten on exit through the progress writer `0xffa0ddb0`), then reads `0x901d_0188` through the object's route (direct or vector) in a loop:
 
-1. a read that fails (negative accessor result) or whose bit 0 is clear ends the loop: the lock is taken;
+1. a read that fails (negative accessor result) or whose bit 0 is clear ends the loop: the lock is taken. A clear bit returns 0; a failed read returns the accessor's negative code, which a caller that tests for 0 (the advertisement step) does not take as success;
 2. otherwise, if the clock has reached the entry time plus the timeout, it returns -9 (`0xfffffffffffffff7`);
 3. otherwise it waits (`0xffa0fc90`: a delay of 1000 units, and every 100,000 us the progress display toggles) and reads again.
 
