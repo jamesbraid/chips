@@ -511,7 +511,7 @@ doc = "DSP DMA control."
 [registers.dsp_dma_ctrl.fields]
 go = { bits = [0, 0], grade = "established", doc = "Start the DMA. Every program writes 1 (memory to DSP) or 3 (DSP to memory) afresh for each transfer and waits for the end-of-DMA status bit; whether the bit clears itself is not shown." }
 direction = { bits = [1, 1], grade = "established", doc = "0 moves memory to the DSP, 1 moves DSP to memory. The shipped Indigo diagnostic image (Diagnostics 5.2 release) stores 1 for its memory-to-DSP run and 3 for its DSP-to-memory run (labelled by its own timeout messages), as does the public diagnostic source, and the shipped header comment agrees. See the audio platform page." }
-folded = { bits = [2, 2], grade = "inferred", doc = "1 selects folded mode (two DSP words per memory word, the shipped header's name). No held program selects it, so the packing is unknown." }
+folded = { bits = [2, 2], grade = "inferred", doc = "1 selects folded mode (the kernel header: 0 normal, 1 folded; the shipped audio header pairs two 24-bit DSP words with one 32-bit memory word). No shipped or published program selects it (the microcode only ever stores 1 or 3), so the packing is unknown." }
 
 [registers.dsp_counter]
 offset = 0x194
@@ -575,8 +575,8 @@ doc = "DSP miscellaneous control, shared with the DSP, which stores 8 or 0x48 th
 
 [registers.dsp_misc.fields]
 reset = { bits = [0, 0], grade = "established", doc = "Hard reset the DSP." }
-irqa = { bits = [1, 1], grade = "inferred", doc = "Force IRQA at the polarity of bit 2." }
-irqa_high = { bits = [2, 2], grade = "inferred", doc = "IRQA polarity, 1 is high." }
+irqa = { bits = [1, 1], grade = "inferred", doc = "Force IRQA at the polarity of bit 2 (the kernel header's words). No shipped or published program sets it, so its behaviour is untested by software." }
+irqa_high = { bits = [2, 2], grade = "inferred", doc = "IRQA polarity, 1 is high (the kernel header's words). Never set by any program." }
 sram_32k = { bits = [3, 3], grade = "established", doc = "1 selects 32K words of DSP SRAM, 0 selects 8K." }
 pbus_extend = { bits = [6, 4], grade = "established", doc = "Sign extension of a narrow peripheral-bus read: 0x70 8-bit, 0x60 16-bit, 0x40 24-bit, 0 none (the shipped header's names). The IRIX microcode stores 0x48 before DSP-to-memory moves of its sample rings; the packing of unextended data is not shown." }
 
@@ -588,7 +588,7 @@ width = 32
 reset = "unknown"
 grade = "inferred"
 from = "IRIX developer header; NetBSD register header"
-doc = "DMA burst length and spacing; the fields are not stated. All three DSP programs write 0x4100 at start-up and the host drivers never write it."
+doc = "The kernel header's 'DMA ballistics register (16 bit)'; the fields are not stated. The microcode and both diagnostics' DSP programs write 0x4100 once at start-up and never read it (the audio diagnostic calls the store a workaround for an HPC1 bug); the PROM's chime program and the host drivers never touch it."
 
 # ---------------------------------------------------------------- auxiliary byte
 
