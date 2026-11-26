@@ -20,7 +20,7 @@ doc = "Widget identification: revision, part number and manufacturer number. The
 [registers.id.fields]
 rev = { bits = [31, 28], grade = "established", doc = "revision; 0 in the first ASIC, nonzero in the later \"Plus\" board as the late driver classifies it" }
 part = { bits = [27, 12], grade = "established", doc = "0xc202" }
-mfg = { bits = [11, 1], grade = "established", doc = "0x24" }
+mfg = { bits = [11, 1], grade = "established", doc = "0x24; the standard widget header gives bits 11:1, this unit's own header mask covers 10:1, and 0x24 fits either" }
 one = { bits = [0, 0], grade = "inferred", doc = "set in the revision-0 value the header builds; the standard widget id format has a constant one here (a hypothesis from the format, not read from this board)" }
 
 [registers.status]
@@ -78,7 +78,7 @@ llp_xbar_credit = { bits = [31, 24], grade = "established" }
 
 [registers.req_timeout]
 offset = 0x2c
-access = "rw"
+access = "r"
 width = 32
 grade = "established"
 doc = "Request time-out value. Read only in the register dump; the driver never writes it."
@@ -278,7 +278,7 @@ width = 32
 count = 7
 stride = 0x8
 grade = "established"
-doc = "Auxiliary interrupt destination, one per aux interrupt (0 to 6, stride 8). Holds address bits 39:24 in bits 23:8 and the vector in bits 7:0; the target widget is not in this register. The driver programs 0 (barrier), 1 (sequencer error) and 2 (channel error), and leaves 3 to 6 at the invalid value 0x00ffffff written at attach."
+doc = "Auxiliary interrupt destination, one per aux interrupt (0 to 6, stride 8). Holds address bits 47:32 in bits 23:8 (address bits 31:24 are not carried) and the vector in bits 7:0; the target widget is not in this register. The driver programs 0 (barrier), 1 (sequencer error) and 2 (channel error), and leaves 3 to 6 at the invalid value 0x00ffffff written at attach."
 
 [registers.int_addr.fields]
 addr = { bits = [23, 8], grade = "established" }
@@ -435,7 +435,7 @@ offset = 0x3002e0
 access = "rw"
 width = 64
 grade = "established"
-doc = "Sequencer register 0 (register address 92). Host loaded instruction. Cleared by the driver at attach and before each run."
+doc = "Sequencer register 0 (register address 92). Host loaded instruction. Cleared by the driver at attach; every run writes 0xfff to it before the boot sequence."
 
 [registers.ldi_risc_i_opcode.fields]
 msw = { bits = [63, 32], grade = "established" }

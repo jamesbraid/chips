@@ -1,6 +1,6 @@
 <!-- generated from devices/tpu/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 ca781af7a8ac02cedb7f2e8f2a342ed62188990308e102457bac92d9124ff26c -->
+<!-- input sha256 162d70e78801a8cf2afed4e789ef8d8108ea662a9434ed7a6806ea9c09b81408 -->
 
 # SGI Tensor Processing Unit (TPU) XIO board: widget, address translation, DMA and sequencer registers
 
@@ -20,7 +20,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `err_upper_addr` | 0x14 | r | 32 |  |  | unknown | established | shipped register header and shipped driver objects, read in full |
 | `err_lower_addr` | 0x1c | r | 32 |  |  | unknown | established | shipped register header and shipped driver objects, read in full |
 | `control` | 0x24 | rw | 32 |  |  | unknown | established | shipped register header and shipped driver objects, read in full |
-| `req_timeout` | 0x2c | rw | 32 |  |  | unknown | established | shipped register header and shipped driver objects, read in full |
+| `req_timeout` | 0x2c | r | 32 |  |  | unknown | established | shipped register header and shipped driver objects, read in full |
 | `intdest_upper_addr` | 0x34 | w | 32 |  |  | unknown | established | shipped register header and shipped driver objects, read in full |
 | `intdest_lower_addr` | 0x3c | w | 32 |  |  | unknown | established | shipped register header and shipped driver objects, read in full |
 | `err_cmd_word` | 0x44 | r | 32 |  |  | unknown | established | shipped register header and shipped driver objects, read in full |
@@ -83,7 +83,7 @@ Widget identification: revision, part number and manufacturer number. The driver
 |---|---|---|---|---|---|
 | 31:28 | `rev` | established |  | shipped register header and shipped driver objects, read in full | revision; 0 in the first ASIC, nonzero in the later "Plus" board as the late driver classifies it |
 | 27:12 | `part` | established |  | shipped register header and shipped driver objects, read in full | 0xc202 |
-| 11:1 | `mfg` | established |  | shipped register header and shipped driver objects, read in full | 0x24 |
+| 11:1 | `mfg` | established |  | shipped register header and shipped driver objects, read in full | 0x24; the standard widget header gives bits 11:1, this unit's own header mask covers 10:1, and 0x24 fits either |
 | 0 | `one` | inferred |  | shipped register header and shipped driver objects, read in full | set in the revision-0 value the header builds; the standard widget id format has a constant one here (a hypothesis from the format, not read from this board) |
 
 ### Register `status`
@@ -303,7 +303,7 @@ Interrupt status reset: writing a bit acknowledges it. The driver writes the ful
 
 ### Register `int_addr`
 
-Auxiliary interrupt destination, one per aux interrupt (0 to 6, stride 8). Holds address bits 39:24 in bits 23:8 and the vector in bits 7:0; the target widget is not in this register. The driver programs 0 (barrier), 1 (sequencer error) and 2 (channel error), and leaves 3 to 6 at the invalid value 0x00ffffff written at attach.
+Auxiliary interrupt destination, one per aux interrupt (0 to 6, stride 8). Holds address bits 47:32 in bits 23:8 (address bits 31:24 are not carried) and the vector in bits 7:0; the target widget is not in this register. The driver programs 0 (barrier), 1 (sequencer error) and 2 (channel error), and leaves 3 to 6 at the invalid value 0x00ffffff written at attach.
 
 Array of 7 registers, stride 8.
 
@@ -432,7 +432,7 @@ Array of 2 registers, stride 1048576.
 
 ### Register `ldi_risc_i_opcode`
 
-Sequencer register 0 (register address 92). Host loaded instruction. Cleared by the driver at attach and before each run.
+Sequencer register 0 (register address 92). Host loaded instruction. Cleared by the driver at attach; every run writes 0xfff to it before the boot sequence.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
