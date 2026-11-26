@@ -59,6 +59,21 @@ at the stop was read: it shows what the PROM does with a given CPUID, never what
   spin forever), writes command `0xd2` to `0x64` and a byte to `0x60`. Around it are `KBD:` strings (`kbd_enQ`, "controller passed
   byte to kbd"). The reading is that the firmware feeds USB-keyboard scan codes into the controller for the embedded legacy BIOS
   (`0x1107e40`); that path is skipped when `console` begins with `d`.
+- **The keyboard queue and the repeated "buffer full" line. Established for the code (read in full from `1.1005@0x1109780` to `0x110a120` and the USB report routine), inferred for what fills it in a run.**
+  The firmware carries a software PC-keyboard model for that legacy BIOS (strings `KBD: ...` at `0x1191884` to `0x1191df4`).
+  - `kbd_enQ` (`1.1005@0x1109e80`) is a 16-entry byte ring: count at `0x1148620`, head at `0x1148634`, storage at `0x1148624`. With 16 entries held it prints
+    "KBD: kbd_enQ(): internal keyboard buffer full, ignoring scancode.(%02x)" (`0x1191cd8`) and drops the byte, always. The "putting %02x in keyboard internal buffer" line (`0x1191c9c`) prints only
+    when the debug word `0x114863c` is set.
+  - The only drain is the timer routine at `0x110a0a0` (the count is otherwise written only by `kbd_enQ` and by the reset at `0x110970f`). It does nothing unless the keyboard-enabled word `0x1156c5c` is set (the enable and disable routine is `0x1109d90`) and the count is not zero, and it returns without
+    dequeuing while bit 0 of port `0x64` (output buffer full) is set. Otherwise it hands the head byte to `0x1109e20` and decrements the count. That is the `0xd2` path: `0x1109e20` first reads and discards any byte waiting at `0x60`,
+    waits for the input buffer to empty (`0x1109780`), writes `0xd2` to `0x64`, waits, writes the byte to `0x60`, waits. So the ring holds one byte for every byte nobody has read from `0x60` since the previous hand-off.
+  - The producers are `0x1109d80` (called only from the USB keyboard report routine `0x111c687`) and six sites in the controller-command handler (`0x1109f98`, `0x1109fff`, `0x110a00e`, `0x110a018`, `0x110a036`, `0x110a054`) that queue the keyboard's replies.
+    The report routine is called from the BIOS-time poll at `0x1108257` with a null argument, which sets the BIOS-mode word `0x114bcc8`; with a non-null argument (the USB completion, `0x111c85e`) the same bytes go to the ARC console input instead.
+    In BIOS mode, when the new-data bit of `0x1188dbc` is set, it queues every non-zero byte of the six at `0x1188dc0` on every call; the loop (`0x111c6c3` to `0x111c6f5`) does not clear them.
+  - **What the run shows (model behaviour).** In the Linux 2.6.0-test2 boot through the PROM and `arclx2` with `DosBoot=y` and one Esc key sent over the monitor at 42 s, the serial log holds 2,832 of these lines, every one for scancode `0x81` (the break code of Esc),
+    no "putting" line, and all of them before the "Linux version" banner: they come from the PROM's BIOS-time loop while the DOS-style loader runs, not from Linux. The reading (inferred) is that nobody reads port `0x60` during the loader, so the output buffer
+    stays full after the first hand-off, the ring fills, and the break code that stays in the report buffer is offered again on every poll and refused every time. The ring's contents are not in the log, and whether the report routine's callee `0x111de41` clears the buffer was not read, so the polling rate and the cause of
+    the stale byte are unknown. That an earlier archive of the same run has no such lines is unexplained (the keys sent then are not recorded here).
 - **Connectors. Unknown for PS/2.** The ARC tree names `USB KEYBOARD` and `USB PS2 MOUSE` (`0x1196ba0`, `0x1196b80`) next to
   the `pckbd`/`pcms` templates, `sgiusb00.sys` turns USB keys into i8042 events, and the 320 guide's USB keyboard-and-mouse
   combination is the one supported input ([documents.md](../../platforms/visws/documents.md)). No guide or PROM text found
