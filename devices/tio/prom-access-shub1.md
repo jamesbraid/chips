@@ -488,6 +488,27 @@ out of the board's address (bits 48:38).
 **What a model must keep (established).** The TIO's `0x901d_0080` must read back what the PROM wrote, with bit 58 set (early init and the advertisement step set it). If it read as zero the PROM would count the TIO as a node with memory,
 return the TIO's own NASID as its host and read the TIO's RAM pointer at `0x8000_0030_0100_0038 | nasid << 38`, an address a TIO does not answer.
 
+## 11. What "Found N objects (X chipsets, Y routers, Z iochipsets)" counts (read 2026-11-25)
+
+Same image and method; nothing was run. The line is printed by `intcon_run_discover` (`0xffa47870`, through the crawl `0xffa47290`, format string `0xffbb0e40`) after "Discovering NUMAlink connectivity" and before
+"Waiting for peers to complete discovery".
+
+**Answer (established).** N is the number of distinct chips in the PROM's object table, the local node included, and X, Y and Z split it by the kind the chip's class reports. They are not boards, widgets or ports.
+
+- **The table and the counters.** The crawl starts with one entry, the local node, added by `intcon_add_object` (`0xffa450e0`). For each entry it asks the class for its port count (slot `0x188`: SHub 2, routers 8, TIO 2) and, for every port
+  whose record flag (byte `+3`, bit 0) is set, calls `discover_object` (`0xffa45780`) with that port's path vector. `discover_object` reads the far chip's identity word (`0xffa46a50`), runs the class's discovery slot `0x1c0` on it
+  (for a TIO the advertisement step of section 9, `0xffa60a70`), and only if that returns 0 or more adds the chip. A failure prints "discover_object: vector 0x%lx from %I failed: %s" and returns an error; the crawl
+  counts such errors (the count is never reset) and on the fourth fails with "LLP link was up but could not talk to router.".
+- **Kind (established).** `intcon_add_object` stores the class's slot `0x190` answer at object `+0x5a` and bumps the counter for that kind at `table + 0x14 + 4 * kind`: kind 1 is a SHub ("chipsets", X), kind 2 an NL3 or NL4 router ("routers", Y)
+  and kind 3 a TIO ("iochipsets", Z). The total printed first is the table's entry count (`table + 0x10`).
+- **Distinct.** Before storing, the routine compares the new record's geoid with every entry already linked (`0xffa11ab0`, a three-way compare that treats equal keys as the same chip). A chip reached again over a second port or from a second
+  neighbour is not added; the existing entry's index is returned. So a TIO with two ports linked to the SHubs is counted once.
+- **Limit.** The table has room for a fixed number of 72-byte entries; one more prints "PCFG_SIZE is too small!" and fails.
+
+An emulator run printed "Found 3 objects (2 chipsets, 0 routers, 1 iochipsets) in 43747 usec": two SHubs and the TIO. The TIO is in the count only because its identity word answered `0x4422` and the advertisement step succeeded, which needs the
+five identity requests of [the word-link page](word-link-shub1.md#how-the-route-is-chosen) to have been answered. Nothing below a TIO (its TIOCP, TIOCA or TIOCE corelets) is counted here; those are found later by `tio_init`
+([section 3](#3-corelet-probing-and-the-0xe020-test-established)).
+
 ## Differences between our two pages, and what really differs in the firmware
 
 Several items first appeared as differences only because the SHub 2 page had not listed them. The SHub 2 10.54 image has all of these as well: the ITTE map writer
