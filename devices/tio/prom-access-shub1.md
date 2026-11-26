@@ -360,7 +360,8 @@ hardware was read. Question: an emulator run of the stock PROM on a two-node Pri
 **Answer.** The block is the SHub 1 firmware-word block ([`cpu_hist`, `fw_word_1540`, `cpu_bits`, `fw_debug_word` and the barrier words](../shub/registers.md)). It is the SHub's local-block form of
 the offset (bit 32 set, `0x1_5003_1500` to `0x1_5003_1580`). A TIO has no such register in any source held (**unknown** whether the hardware decodes it). **No peer wait or barrier treats a
 TIO as a peer** (established). The only code that reaches that block at a TIO's NASID is the node-die routine, and the TIO reaches it only when a request to the TIO's system controller
-gets no reply. The PROM goes on afterwards whatever the words read, because it tests none of them.
+gets no reply. The PROM goes on afterwards whatever the words read, because it tests none of them. (Silence on the earlier, vector-addressed identity requests ends differently: the die routine then
+runs for the local node and halts the boot processor, see [the word-link page](word-link-shub1.md#what-silence-does).)
 
 **No peer wait (established).**
 

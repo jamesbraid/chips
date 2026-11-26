@@ -11,12 +11,15 @@ is a value the code needs, never a silicon measurement. Companion pages: [what t
 
 - **It is a word link, not a UART (established).** Four 8-byte registers 0x80 apart: transmit word `0x9003_8000`, transmit status `0x9003_8080`, receive word `0x9003_8100`, receive status `0x9003_8180`. Bit 0 of
   each status word is the only bit the PROM tests. The layout is the SHub 2 one the question names. Code: class slot `0x260` (`0xffa90d10`) returns `base + (n << 7)` for n = 0 to 3; the base is stored in the object at
-  `+0x60` by slot `0x228` (`0xffa90430`) as `0x8000_0008_9003_8000 | nasid << 38`, the direct global window of the TIO's own NASID (route 0).
+  `+0x60` by slot `0x228` (`0xffa90430`) as `0x8000_0008_9003_8000 | nasid << 38`, the direct global window of the TIO's own NASID (route 0). The PROM reaches the same four registers
+  a second way, before the TIO has a node number: by vector, with the TIO's route word and the offsets of class slot `0x268` ([two kinds of object](#how-the-route-is-chosen)).
 - **The two words are one framed request (established).** Bytes go out lowest byte first. `0x030006f0ff0f057e` is `7e 05 0f ff f0 06 00 03`: frame flag `7e`, header byte `05` (the open slot, 5 + processor slice),
   destination word `0x0ffff006` (big-endian), request code `0x0003`. `0x7e7e7e7e7e7e2769` is `69 27 7e 7e 7e 7e 7e 7e`: the two CRC bytes (`0x2769`, low byte first), the closing flag and five idle flags to fill the
   word. It is the whole of the argument-less `0x0003` request (rack, bay and board type), the same eleven bytes as the wire example on [the L1 page](../../software/firmware/snprom/l1-requests.md#conventions-used-below).
-- **Silence is survivable (established for the code).** A request with no reply frame ends after 3,000,000 ticks with `-24`; the PROM then runs the node-die routine for the TIO's NASID and goes on
-  ([section 8 of the TIO page](prom-access-shub1.md#8-the-0x1_5003_15xx-block-at-a-tios-nasid-the-node-die-routine-not-a-peer-read-2026-11-25)). A transmitter that never goes idle costs 5 s per word first.
+- **Silence is survivable after numbering, and parks the boot processor before it (established for the code).** A request with no reply frame ends after 3,000,000 ticks with `-24`, and the PROM runs the node-die routine for
+  the object's NASID. For a TIO that already has its node number the NASID is the TIO's and the PROM goes on
+  ([section 8 of the TIO page](prom-access-shub1.md#8-the-0x1_5003_15xx-block-at-a-tios-nasid-the-node-die-routine-not-a-peer-read-2026-11-25)). The first five requests, sent by vector during discovery,
+  carry the placeholder NASID of the local node, so the same silence runs the die routine for the local node and halts the boot processor ([what silence does](#what-silence-does)). A transmitter that never goes idle costs 5 s per word first.
 - **The route is the object's chip class (established).** No routine on the path picks a port or a path; see [route](#how-the-route-is-chosen).
 
 ## Register contract
@@ -35,8 +38,9 @@ Related words the same code touches (all 8 bytes):
   mask bit 1 and `0x80_0000` (bit 23) for mask bit 0 to both write words, and 0 for a clear bit. Bits 20 and 23 are therefore the receive and transmit events, and the two writes acknowledge them (inferred). The request path never calls
   the helper; callers of slot `0x258` were not traced. The same bits are the ones early init writes `0x90_0000` to (`0x9001_0008`, `0x9001_0088`).
 - `0x901d_0100`, the object's state word (address at object `+0x58`, set by slot `0x270` returning `0x40_901d_0100`). Early init sets bits 62:58 to 7 (`and 0x83ffffffffffffff, or 0x1c00000000000000`).
-  The receiver keeps its byte counter there (bits 62:58, counting down from 7, so the byte read from a word is `(word >> ((7 - counter) * 8)) & 0xff`: lowest byte first; at counter -1 it writes 0 to `0x9003_8180` and
-  resets the counter to 7), its parse state (bits 41:39), the header byte it saw (bits 57:50) and a sequence count (bits 49:42, bumped at object build `0xffa8b5d0`). A model must keep the whole word as plain 64-bit storage;
+  A direct object keeps its receiver state there (a vector object keeps it in a RAM word instead): the byte counter in bits 62:58, counting down from 7, so the byte read from a word is
+  `(word >> ((7 - counter) * 8)) & 0xff` (lowest byte first; at counter -1 the PROM writes 0 to `0x9003_8180` and resets the counter to 7); the parse state in bits 41:39; the header byte it saw in bits 57:50; and a sequence
+  count in bits 49:42, bumped at object build `0xffa8b5d0`. A model must keep the whole word as plain 64-bit storage;
   nothing outside the PROM writes it (established for the fields, inferred for their names).
 - The interrupt pair `0x9000_0980` (`pid << 4 | 0xe9 << 52`) and `0x9000_0a00` (0) and the status clears `0x9001_0008`, `0x9001_0088` := `0x90_0000`, written by the same early-init step, are in [the TIO page](prom-access-shub1.md#2-route-rows-itte-and-error-interrupt-rows-early-init-stores).
 
@@ -66,9 +70,17 @@ The eight stores in the run (two words each, eight requests) are that request, a
   records), `0x258` status, `0x260` word address, `0x268` word address (TIO form) and `0x270` state word address (established).
 - The object comes from the request's NASID, not from a port. Until the TIO's own early init has run slot `0x288` (`0xffa94570`), a request for the TIO uses the sending processor's scratch object, re-initialised for the TIO's record
   (`0xffa8f960`, `0xffa8b5d0`), which is how the first `0x100b` reaches the TIO. Afterwards `0xffa7fcb0(nasid)` returns the per-NASID object from `[[0x1000040] + 0x108]`, because a node whose `0x901d_0080` has bit 58 set counts as headless.
-- The address is the direct global window of the TIO's NASID (route 0), not the vector path of [section 7.2 of the TIO page](prom-access-shub1.md#72-node-number-where-the-nasid-comes-from-and-the-order-of-the-install-established).
-  So the NUMAlink route and the NASID write must already be in place when the first request goes out. They are: the route install and node-number write run in the distribution step (progress 29), the TIO's early init in
-  the later walk (progress 35).
+- **Two kinds of object use the four registers (established).** The kind is bit 5 of the object's flag word at `+0x50`, set from the last argument of the object builder `0xffa8b5d0`.
+  - *Direct object* (bit 5 clear; builder `0xffa8f960`): plain stores and loads at the TIO's global window, `0x8000_0008_9003_8000 | nasid << 38 + n * 0x80` (class slot `0x260`), with the receive state in the word `0x901d_0100`. The
+    `0x100b` of slot `0x2f8` and every request after the TIO's numbering use it. It needs the NUMAlink route and the NASID write of [section 7.2](prom-access-shub1.md#72-node-number-where-the-nasid-comes-from-and-the-order-of-the-install-established)
+    in place: the route install and node-number write run in the distribution step (progress 29), the TIO's early init in the later walk (progress 35).
+  - *Vector object* (bit 5 set; builder `0xffa8f900`): the same four registers reached through the vector accessors `0xffa0bd20` and `0xffa0c560` with the record's route word (object `+0x18`), the NASID at `+0x28`, and
+    the offsets of class slot `0x268` (`0x40_9003_8000 + n * 0x80`, the bit-38 form). The transmit loop is `0xffa8d870` (poll `0x9003_8080` bit 0 clear, 5 s) and `0xffa8d720` (pack and store), the receive routines are
+    `0xffa8daa0` and `0xffa8dff0`, and the receive state sits in a RAM word of the object (`+0x98`, bits 62:58 set to 7 by `0xffa8e290`) because the object's state-word address is 0. Slot `0x228` for it (`0xffa8e290`)
+    writes 0 to the receive status by vector. The identity requests of the TIO's advertisement step (`cache_advert`, `0xffa60a70`, from the TIO class's discovery slot `0x1c0` called by `discover_object` `0xffa45780`) use it:
+    `sysctl_vec_moduleid_get`, `_slot_get`, `_slab_get` and `_partition_get` (`0xffa80dd0`, `0xffa80f90`, `0xffa81170`, `0xffa81340`) each rebuild the processor's scratch object as a vector object for the TIO's record and send
+    request `0x0003` (then `0x000e` for board types `l`, `b`, `{` and `f`), `0x0013`, `0x000e` and `0x0009`. That is the order an emulator run logged on the TIO's link: `0x0003`, `0x000e`, `0x0013`, `0x000e`, `0x0009`.
+    The route word is the discovery path: in that run `0x21`, a one-hop path (low nibble 1 is the hop count, the next nibble 2 the turn; the turn's meaning is inferred).
 - Which L1 the TIO's system controller is, and how the word reaches it, is outside the PROM: unknown here.
 
 ## The reply the PROM accepts
@@ -83,7 +95,8 @@ The eight stores in the run (two words each, eight requests) are that request, a
 
 | Silence on | Result | Grade |
 |---|---|---|
-| receive status never set | the wait of `0xffa82730` ends after 3,000,000 ticks of the sender's RTC with `-24`; `0xffa82a10` calls the die routine `0xffad2cb0(nasid, 0x8d)` for the TIO's NASID; for a non-local node it returns after about 3.3 s and the caller drops the `-24` | established |
+| receive status never set, direct object (the `0x100b`, after numbering) | the wait of `0xffa82730` ends after 3,000,000 ticks of the sender's RTC with `-24`; `0xffa82a10` calls the die routine `0xffad2cb0(nasid, 0x8d)` for the TIO's NASID; for a non-local node it returns after about 3.3 s and the caller drops the `-24` | established |
+| receive status never set, vector object (the identity requests at discovery) | the same `-24`, but the object's NASID is the record's placeholder, which discovery fills with the local node's NASID (`0xffa45780` stores `0xffa0dcf0()` at `local_70[0]`; [section 7.2](prom-access-shub1.md#72-node-number-where-the-nasid-comes-from-and-the-order-of-the-install-established)). The die routine therefore runs for the local node and its own slice: after the progress stores it writes `0x1_0001_0000_0000` to `0x1_2000_0000` of the local SHub and enters the halt loop (`0xffa9fba0`, `0xffaeb7c0`). The boot stops there. An emulator run without a controller behind the link stopped exactly so, with the first unmodelled access at the local SHub's `0x1_2000_0000` | established (code); inferred (that the placeholder is still in place at that point, from the same page) |
 | transmit status stuck at 1 | per word: 5 s, then the rest of the frame is dropped and the send "succeeds"; the reply wait then runs as above | established |
 
 ## L1 request `0x100b` over the word link: what it asks, and what the PROM does with silence
