@@ -84,7 +84,7 @@ Offsets are from the bridge's widget window (`bit 63 | NASID << (40 - V) | corel
 | Internal translation RAM | `0x10000 + 8 * entry`, 1024 entries | `0xff5132d0` |
 | Write-request RAM | `0x18000`, `0x18800`, `0x19000`, 256 entries each | attach step 5 |
 
-The widget offset `0x4000_0000` is past the 256 MiB small window of the corelet, so a CPU reaches it through a TIO big window (an ITTE entry, [TIO page](../tio/prom-access.md#itte-established-for-the-prom-unknown-for-hardware-use)); the PROM asks the TIO provider's piotrans method (`+0x18` of the hub provider table, `0xff593d40`) for the CPU address. The three provider entries the TIO page listed as possible interrupt allocators (`0xff556670`, `0xff59fe30`, `0xff5b0290`) are the TIOCP, TIOCA and TIOCE `piotrans_addr` methods (their strings are `pcibr_piotrans_addr`, `tioca_piotrans_addr`), not interrupt code: see the interrupt page.
+The widget offset `0x4000_0000` is past the 256 MiB small window of the corelet, so a CPU reaches it through a TIO big window (an ITTE entry, [TIO page](../tio/prom-access.md#itte-established-for-the-prom-unknown-for-hardware-use)); the PROM asks the TIO provider's piotrans method (`+0x18` of the hub provider table, `0xff593d40`) for the CPU address. The three provider entries the TIO page listed as possible interrupt allocators (`0xff556670`, `0xff59fe30`, `0xff5b0290`) are the TIOCP, TIOCA and TIOCE `piotrans_addr` methods (their strings are `pcibr_piotrans_addr`, `tioca_piotrans_addr`), not interrupt code: see [the interrupt page](../tio/bridge-interrupts-prom.md).
 
 ## The bus record (established)
 
@@ -164,7 +164,7 @@ The widget offset `0x4000_0000` is past the 256 MiB small window of the corelet,
 | Type-0 configuration reads of devices 0 to 3 | `0xffffffff` for an empty slot (vendor `0xffff`), otherwise the device's registers; a write to `+0x110` of `0x40` after each access must be accepted and, in hardware terms, clears the latched bus error | established (access); software expectation (empty reads) |
 | Type-1 configuration | `cp_pci_cfg` stored and used by the window at `0x28000` | established |
 | TIO node-number register | `0x9006_0e80`, revision in bits 31:28 (the model's choice of revision decides bit 30 of `cp_control` and the scan width) | established |
-| Interrupt target | see the interrupt page | |
+| Interrupt target | see [the interrupt page](../tio/bridge-interrupts-prom.md) | |
 
 ## Open
 
