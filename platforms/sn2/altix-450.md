@@ -95,9 +95,9 @@ The PROM asks the L1 for each node's type and keeps the answer in a 16-bit word.
 request with the constant 19 (`0xff48ec20`, `mov r43=19`) and destination word or-ed with 6 (`0xff494350`); the
 second returned integer is the type. If it is at most 255 and an upper-case letter it is lower-cased (`0xff48ed10` to
 `0xff48ed2c`); a value above 255 is stored as it came (`0xff48ed10` branches around the fold). A reply status of -101
-takes a fallback path (`0xff48edb6`). The request is `0x0013`, the code the SHub 1 PROM sends for the same purpose:
-the encoding matches, so it is **inferred** that the two are the same request, since the SHub 2 frame builder was not
-read to the wire.
+takes a fallback path (`0xff48edb6`). The request is `0x0013`, the code the SHub 1 PROM sends for the same purpose;
+the frame builder was read to the wire (destination word `0x0ffff006`, bytes `00 13`, no arguments), so the two are
+the same request (established; see [the I/O chain page](altix-4700-io-chain.md#e1-what-the-ia-blade-reports-to-the-prom)).
 
 The type is then stored into the global-window word at `0x5003_1240` (routine `0xff4824e0`, the write helper called at
 `0xff48271c`; routine `0xff4824e0` is called once, from `0xff4868dc`) and compared:
@@ -128,8 +128,8 @@ Other routines read the stored word and branch on it (established as branches; t
   `0xff478036`, `0xff47e846`, `0xff480f86`); not all were read.
 
 Two details of the first part: the type routine `0xff4824e0` returns at `0xff48250c` before any of this when `cpuid[2]` holds
-the simulator marker `0xaeeeeeee8badbeef`, and in `0xff48ebb0` a reply above 255 first calls an unidentified routine
-(`0xff4c9580`, from `0xff48ed9c`) before the 16-bit store.
+the simulator marker `0xaeeeeeee8badbeef`, and in `0xff48ebb0` a reply above 255 first calls a routine
+(`0xff4c9580`, from `0xff48ed9c`) that sets a PROM-global flag byte, before the 16-bit store.
 
 **Which products those are.** `0x0200` is Linux's `L1_BOARDTYPE_IP63`, "CB", a 4700-generation compute board
 (`v5.3:arch/ia64/include/asm/sn/l1.h`; established as the constant, the blade pairing is inferred, see the
