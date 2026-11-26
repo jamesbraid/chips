@@ -25,7 +25,7 @@ Sources: *HPC3 Chip Specification*, revision 1.4, 22 January 1993 (cited "HPC3 s
 
 **What a little-endian CPU needs.** Word accesses to HPC3 and the devices behind it work with the same addresses and values in both
 orders (row 3). A byte or halfword access to a device register goes to the byte lane the CPU's order puts at that address, which is the
-address with its two low bits inverted relative to the other order (inferred from rows 2 and 3: bits 7:0 of the word are the device
+address exclusive-ored with 3 for a byte or 2 for a halfword, relative to the other order (inferred from rows 2 and 3: bits 7:0 of the word are the device
 register in both cases). For DMA the driver sets each channel's bit and the global descriptor bit to the CPU's order, or leaves them
 big-endian and byte-swaps data in software: the hardware allows either (rows 5 and 6). *Inferred*.
 
