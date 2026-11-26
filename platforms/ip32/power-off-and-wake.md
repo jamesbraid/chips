@@ -45,7 +45,7 @@ Sources: the public IRIX 6.5.7 source tree, read from `refs/irix-source/irix-6.5
 **From the PROM (established, source; shipped code unknown).**
 
 - `stand/arcs/lib/libsk/cmd/poweroff_cmd.c` is registered as the monitor command `off` in the IP32 PROM's command table (`stand/arcs/IP32prom/fw/main.c`, entry text "power off machine:\toff").
-- `off` with no argument calls `cpu_powerdown(0)`, which powers off with no alarm. `off` with a date, either `mmddhhmm[ccyy|yy][.ss]` or `day hour minute`, writes the hour, minute and date alarm registers and calls `cpu_powerdown(1)`. That is the PROM's alarm-set routine, reachable from the serial console prompt.
+- `off` with no argument calls `cpu_powerdown(0)`, which powers off with no alarm. `off` with a date, either `mmddhhmm[ccyy|yy][.ss]` or `day hour minute`, writes the hour and minute alarms and the bank-1 date byte, then calls `cpu_powerdown(1)`. That is the PROM's alarm-set routine, reachable from the serial console prompt. The date byte is written before `cpu_powerdown` selects bank 1, and the PROM does not select it first, so the write reaches the bank-1 alarm only if the caller left bank 1 selected (inferred from the source; the IRIX kernel selects bank 1 before its write; not run).
 - The source's PowerDown dispatch (`powerdown()` in `stand/arcs/IP32prom/fw/finit.c`) calls `cpu_powerdown()` and writes no alarm. In the 4.18 image the vector holds the flash routine `0xbfc01648`, which re-enters with start reason 4 ([prom-sloader.md](prom-sloader.md)). The reason-4 entry (`0x81000880`) calls `0x810000e0`, which was not traced, so the shipped path to `powerdown()` is unknown. Source inconsistency: `finit.c` declares `cpu_powerdown(void)`, but `IP32k.c` defines `cpu_powerdown(int setwie)`. The call passes no argument, so the value of `setwie` at the call is whatever register holds it. Effect on the wake-interrupt-enable bit: unknown.
 
 **Shipped PROM 4.18 (observed for strings; code unknown).**
@@ -58,4 +58,4 @@ Sources: the public IRIX 6.5.7 source tree, read from `refs/irix-source/irix-6.5
 
 ## 3. What this changes for the emulator flow
 
-A design that powers the O2 off and wakes it from the calendar alarm relies on two facts here: the alarm matches only hour and minute, and the PROM's `off` routine exists in source. The source part is established; the shipped part is observed only as strings. Whether the module is still powered at the wake depends on pad 8, which is unknown (section 1).
+A design that powers the O2 off and wakes it from the calendar alarm relies on two facts here: the alarm IRIX sets matches hour and minute on any day, and the PROM's `off` routine exists in source. A PROM alarm set with a date is meant to match that day too, but that is inferred (see section 2). The source part is established; the shipped part is observed only as strings. Whether the module is still powered at the wake depends on pad 8, which is unknown (section 1).
