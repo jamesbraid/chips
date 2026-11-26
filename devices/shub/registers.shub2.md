@@ -1,6 +1,6 @@
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 719a9b171df8ccab07088348d8792f84e47fa893a7f89fb48354db5ee29b3bfe -->
+<!-- input sha256 b26a148bb2bcfe478dcba717497c1132ccff1308547b8a302a07e4d9f875fce9 -->
 
 # SHub 2 registers outside the I/O interface, differences from SHub 1
 
@@ -634,7 +634,7 @@ Array of 3 registers, stride 128.
 
 ### Register `scratch1`
 
-Node election word: each slice stores slice + 1 through the alias and loads this word; it wins if it reads its own value, and a loser carries on without the winner's set-up. The code needs the first store to stick, so plain storage behind both addresses lets every slice win. How the alias does that (a store that lands only on a zero word, or an OR) is unknown. This address is plain read-write storage for the later bit-41 and fatal-path updates. The load is a plain load, not read-to-set. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
+Node election word: each slice stores slice + 1 through the alias and loads this word; it wins if it reads its own value, and a loser carries on without the winner's set-up. The code needs the first store to stick, so plain storage behind both addresses lets every slice win. How the alias does that (a store that lands only on a zero word, or an OR) is unknown. This address is plain read-write storage for the later bit-41 and fatal-path updates. Neither load (ld8.acq at the first check, plain ld8 at the second) is a read-to-set instruction; that the chip does not treat a read of this address as read-to-set is inferred from the PROM using the alias for its writes. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
 
 ### Register `scratch1_alias`
 
@@ -853,7 +853,7 @@ Array of 4 registers, stride 65536.
 
 ### Register `lbi_control`
 
-LBI control byte, in the node's global window (0x3_0000_0000 form, or the TIO form for an odd node). The flash driver of the PROM's "SHub2 LBI Device" class sets bit 0 before its erase and write stores to the flash window and clears it afterwards, and clears it again on every open. Both accesses are single bytes; the other bits are written back as read. Name and meaning of bit 0 are inferred from that use; the name LBI is the PROM's string. Offset in the window (add 0x3_0000_0000 for node 0).
+LBI control byte, in the node's global window (0x3_0000_0000 form, or the TIO form for an odd node). The flash driver of the PROM's "SHub2 LBI Device" class sets bit 0 before its erase and write stores to the flash window and clears it afterwards. The PROM's variable-read core (0xff4e69b0, through method slot 0x48) also reads and clears bit 0 on every getenv that reaches the open, not the open itself. Both accesses are single bytes; the other bits are written back as read. Name and meaning of bit 0 are inferred from that use; the name LBI is the PROM's string. Offset in the window (add 0x3_0000_0000 for node 0).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -861,7 +861,7 @@ LBI control byte, in the node's global window (0x3_0000_0000 form, or the TIO fo
 
 ### Register `lbi_status`
 
-LBI status byte. The node's flash open reads it once, with no poll or timeout, and picks the flash driver from bit 3: clear gives the PROM's "SHub2 LBI Device" class, set a CFI flash class. The LBI class's status method reads it again and returns an error ("A LBI hardware error was detected") when bits 2:0 are not all clear. Any byte lets the PROM continue; 0x00 selects the LBI class. Field meanings are inferred from those two tests. The real value on an Altix 4700 is unknown. Offset in the window (add 0x3_0000_0000 for node 0).
+LBI status byte. The node's flash open reads it once, with no poll or timeout, and picks the flash driver from bit 3: clear gives the PROM's "SHub2 LBI Device" class, set a CFI flash class. The LBI class's status method reads it again and returns an error ("A LBI hardware error was detected") when bits 2:0 are not all clear. Any byte with bit 3 clear lets the PROM continue (the status method is not called on the getenv path); with bit 3 set the CFI class is used and its accesses were not followed for a model. 0x00 selects the LBI class. Field meanings are inferred from those two tests. The real value on an Altix 4700 is unknown. Offset in the window (add 0x3_0000_0000 for node 0).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
