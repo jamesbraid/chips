@@ -1,6 +1,6 @@
 // @generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 571985ad174c9dd1210eca2b3d5f41ac65ba2f1aa04da100640780740cfbfc07
+// input sha256 19006fa28154180e45cdb0beff9f80635661a09c871b296b34b76bb9930581e2
 // SHub 2 registers outside the I/O interface, differences from SHub 1
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1824,6 +1824,141 @@ pub mod node_id {
         }
     }
 }
+/// Vector request data: the PROM stores the value to write here before a vector write. Plain storage satisfies it. Offset in the local window (add 0x2_00 (established)
+pub mod vec_data {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x10067000;
+}
+/// Vector request command. The PROM polls bit 63 (busy) until it reads 0, up to 1024 reads, then stores the command: start bit 62, PIO id in bits 45:35 ( (established)
+pub mod vec_parms {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x10067080;
+    pub mod busy { // bits 63:63, established
+        pub const SHIFT: u32 = 63;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod start { // bits 62:62, established
+        pub const SHIFT: u32 = 62;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod pio_id { // bits 45:35, established
+        pub const SHIFT: u32 = 35;
+        pub const MASK: u64 = 0x7ff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod address { // bits 34:3, established
+        pub const SHIFT: u32 = 3;
+        pub const MASK: u64 = 0xffffffff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod ni_port { // bits 1:1, inferred
+        pub const SHIFT: u32 = 1;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod r#type { // bits 0:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// Vector request route: the PROM stores the route with its first nibble dropped (route >> 4), or 0xf_0000_0000 when nothing is left. Offset in the local (established)
+pub mod vec_route {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x10067100;
+}
+/// Vector reply data. The PROM stores 0xdeadbeefdeadbeef here before a read request and reads the answer when the status turns valid. Offset in the local (established)
+pub mod vec_rddata {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x10074000;
+}
+/// Vector reply status. The PROM stores 0 (clears valid) and requires bit 63 to read 0, then polls it up to 1024 times at 100 microsecond steps; on a val (established)
+pub mod vec_status {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x10074100;
+    pub mod valid { // bits 63:63, established
+        pub const SHIFT: u32 = 63;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod overrun { // bits 62:62, established
+        pub const SHIFT: u32 = 62;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod pio_id { // bits 45:35, established
+        pub const SHIFT: u32 = 35;
+        pub const MASK: u64 = 0x7ff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod address { // bits 34:3, established
+        pub const SHIFT: u32 = 3;
+        pub const MASK: u64 = 0xffffffff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod r#type { // bits 2:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0x7;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
 /// Compare values for RTC comparators 1, 2 and 3 (header names SH_INT_CMPB, SH_INT_CMPC, SH_INT_CMPD; the header titles them 'RTC compare value for proce (established)
 pub mod int_cmp {
     pub const WIDTH: u32 = 64;
@@ -2272,6 +2407,65 @@ pub mod bt_eng_notify {
     pub const OFFSET: u64 = 0x30040180;
     pub const COUNT: u32 = 4;
     pub const STRIDE: u64 = 65536;
+}
+/// Link status. The PROM treats a low nibble of 0xe as a link that is up and any other value as down. One register per network port, NI0 at this offset a (established)
+pub mod ni_llp_stat {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x50000000;
+    pub const COUNT: u32 = 2;
+    pub const STRIDE: u64 = 8192;
+    pub mod link_state { // bits 3:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xf;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// Link reset enable. The PROM reads bit 0 of it for each port of a neighbour and of the local node (0xff46a120) and records the inverse; a model returns (established)
+pub mod ni_llp_reset_en {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x50000010;
+    pub const COUNT: u32 = 2;
+    pub const STRIDE: u64 = 8192;
+}
+/// Link error register. The PROM reads it; when bit 35 is set it stores the value back with bit 35 cleared and reads again, and a bit that stays set mean (established)
+pub mod ni_llp_err {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x50000048;
+    pub const COUNT: u32 = 2;
+    pub const STRIDE: u64 = 8192;
+}
+/// Link error counter word 1, read by the link-quality check (0xff469760); a rise of more than 50 between two reads fails the link. Low 32 bits kept. One (established)
+pub mod ni_llp_err1 {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x50000050;
+    pub const COUNT: u32 = 2;
+    pub const STRIDE: u64 = 8192;
+}
+/// Link error counter word 2, read by the link-quality check; as ni_llp_err1. One register per network port, NI0 at this offset and NI1 0x2000 further on (established)
+pub mod ni_llp_err2 {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x50000058;
+    pub const COUNT: u32 = 2;
+    pub const STRIDE: u64 = 8192;
+}
+/// Four 64-bit words the port test reads, each up to 128 times until bits 22:16 are non-zero (skipped when CPU ID register 2 holds the simulator marker). (established)
+pub mod ni0_link_probe {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x50001040;
+    pub const COUNT: u32 = 4;
+    pub const STRIDE: u64 = 16;
+}
+/// Four 64-bit words the port test reads, each up to 128 times until bits 22:16 are non-zero (skipped when CPU ID register 2 holds the simulator marker). (established)
+pub mod ni1_link_probe {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x50003040;
+    pub const COUNT: u32 = 4;
+    pub const STRIDE: u64 = 16;
 }
 /// Board type word. The PROM stores the board type here and then checks it (accepted values 0x7b, 0x200, 0xa00, 0xe00; any other prints "unknown board ty (established)
 pub mod xn_iilb_pi_cmp_exp_data0 {

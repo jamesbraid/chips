@@ -1,6 +1,6 @@
 {
  "generator": "defs-gen 4",
- "input_sha256": "571985ad174c9dd1210eca2b3d5f41ac65ba2f1aa04da100640780740cfbfc07",
+ "input_sha256": "19006fa28154180e45cdb0beff9f80635661a09c871b296b34b76bb9930581e2",
  "schema": "defs-flat/1",
  "source": "devices/shub/registers.shub2.toml",
  "profile": "public",
@@ -1961,6 +1961,159 @@
   {
    "unit": "shub2",
    "kind": "register",
+   "name": "vec_data",
+   "offset": 268857344,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "vec_parms",
+   "offset": 268857472,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "vec_parms.busy",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "vec_parms.start",
+   "hi": 62,
+   "lo": 62,
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "vec_parms.pio_id",
+   "hi": 45,
+   "lo": 35,
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "vec_parms.address",
+   "hi": 34,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "vec_parms.ni_port",
+   "hi": 1,
+   "lo": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "vec_parms.type",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "vec_route",
+   "offset": 268857600,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "vec_rddata",
+   "offset": 268910592,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "vec_status",
+   "offset": 268910848,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "vec_status.valid",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "vec_status.overrun",
+   "hi": 62,
+   "lo": 62,
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "vec_status.pio_id",
+   "hi": 45,
+   "lo": 35,
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "vec_status.address",
+   "hi": 34,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "vec_status.type",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
    "name": "int_cmp",
    "offset": 270205056,
    "access": "rw",
@@ -2532,6 +2685,105 @@
    "reset": "unknown",
    "grade": "established",
    "from": "Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "ni_llp_stat",
+   "offset": 1342177280,
+   "access": "rw",
+   "width": 64,
+   "count": 2,
+   "stride": 8192,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "ni_llp_stat.link_state",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "ni_llp_reset_en",
+   "offset": 1342177296,
+   "access": "rw",
+   "width": 64,
+   "count": 2,
+   "stride": 8192,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "ni_llp_err",
+   "offset": 1342177352,
+   "access": "rw",
+   "width": 64,
+   "count": 2,
+   "stride": 8192,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "ni_llp_err1",
+   "offset": 1342177360,
+   "access": "rw",
+   "width": 64,
+   "count": 2,
+   "stride": 8192,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "ni_llp_err2",
+   "offset": 1342177368,
+   "access": "rw",
+   "width": 64,
+   "count": 2,
+   "stride": 8192,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "ni0_link_probe",
+   "offset": 1342181440,
+   "access": "r",
+   "width": 64,
+   "count": 4,
+   "stride": 16,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "ni1_link_probe",
+   "offset": 1342189632,
+   "access": "r",
+   "width": 64,
+   "count": 4,
+   "stride": 16,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
   },
   {
    "unit": "shub2",

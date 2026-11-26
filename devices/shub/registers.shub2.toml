@@ -256,6 +256,148 @@ channel = { bits = [54, 50], grade = "inferred", from = "SAL 1.54 PROM (shub2snp
 rx_index = { bits = [62, 58], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4a7a20 (set to 7), routine 0xff4a30b0 (read, decrement)", doc = "Index of the next byte to take from the current 8-byte receive word; 7 after reset of the link." }
 clear_bit = { bits = [63, 63], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff49ef20 (cleared), routine 0xff499650 (tested)", doc = "Cleared once by the firmware's handshake; the send routine 0xff499650 tests it and only when it is set toggles bit 16 of 0x1000_0e00 around a transmit." }
 
+[add.registers.vec_data]
+offset = 0x10067000
+access = "rw"
+width = 64
+grade = "established"
+reset = "unknown"
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) vector read 0xff419e80 and vector write 0xff41ad30; sequence on devices/shub/shub2-numalink-neighbour.md"
+doc = "Vector request data: the PROM stores the value to write here before a vector write. Plain storage satisfies it. Offset in the local window (add 0x2_0000_0000, or the node's global form); the name is the PROM's own register-name table, not Linux."
+
+[add.registers.vec_parms]
+offset = 0x10067080
+access = "rw"
+width = 64
+grade = "established"
+reset = "unknown"
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) vector read 0xff419e80 and vector write 0xff41ad30; sequence on devices/shub/shub2-numalink-neighbour.md"
+doc = "Vector request command. The PROM polls bit 63 (busy) until it reads 0, up to 1024 reads, then stores the command: start bit 62, PIO id in bits 45:35 (0x1c8 for a read, 0x7b for a write), the remote register's byte offset in bits 34:3 (mask 0x7_ffff_fff8), the local network port in bit 1 (first route nibble minus one) and the request type in bit 0 (0 read, 1 write). A read command word is 0x4000_0e40_0000_0000 and a write command word 0x4000_03d8_0000_0001, ORed with the offset and port. Offset in the local window (add 0x2_0000_0000, or the node's global form); the name is the PROM's own register-name table, not Linux."
+
+[add.registers.vec_parms.fields]
+busy = { bits = [63, 63], grade = "established", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) vector read 0xff419e80 (poll, branch on sign)", doc = "Reads 0 when the engine is idle; the PROM waits for 0 before it sends." }
+start = { bits = [62, 62], grade = "established", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) command constants 0x4000_0e40_0000_0000 and 0x4000_03d8_0000_0001", doc = "Set in every command the PROM stores." }
+pio_id = { bits = [45, 35], grade = "established", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) status check (extr.u 35,11 compared with 456 at 0xff41ab06; 0x7b for a write)", doc = "Request tag; the reply repeats it. 0x1c8 for a read, 0x7b for a write." }
+address = { bits = [34, 3], grade = "established", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) address mask 0x7_ffff_fff8", doc = "The remote register's byte offset." }
+ni_port = { bits = [1, 1], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) low bits (first route nibble - 1) * 2", doc = "Local network port the request leaves by (0 = NI0, 1 = NI1); the field's name is from the PROM's register table, the bit from the value the PROM stores." }
+type = { bits = [0, 0], grade = "established", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) command constants (write ends in 1, read in 0)", doc = "Request type: 0 read, 1 write." }
+
+[add.registers.vec_route]
+offset = 0x10067100
+access = "rw"
+width = 64
+grade = "established"
+reset = "unknown"
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) vector read 0xff419e80 and vector write 0xff41ad30; sequence on devices/shub/shub2-numalink-neighbour.md"
+doc = "Vector request route: the PROM stores the route with its first nibble dropped (route >> 4), or 0xf_0000_0000 when nothing is left. Offset in the local window (add 0x2_0000_0000, or the node's global form); the name is the PROM's own register-name table, not Linux."
+
+[add.registers.vec_rddata]
+offset = 0x10074000
+access = "rw"
+width = 64
+grade = "established"
+reset = "unknown"
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) vector read 0xff419e80 and vector write 0xff41ad30; sequence on devices/shub/shub2-numalink-neighbour.md"
+doc = "Vector reply data. The PROM stores 0xdeadbeefdeadbeef here before a read request and reads the answer when the status turns valid. Offset in the local window (add 0x2_0000_0000, or the node's global form); the name is the PROM's own register-name table, not Linux."
+
+[add.registers.vec_status]
+offset = 0x10074100
+access = "rw"
+width = 64
+grade = "established"
+reset = "unknown"
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) vector read 0xff419e80 and vector write 0xff41ad30; sequence on devices/shub/shub2-numalink-neighbour.md"
+doc = "Vector reply status. The PROM stores 0 (clears valid) and requires bit 63 to read 0, then polls it up to 1024 times at 100 microsecond steps; on a valid reply it checks bit 62, the type in bits 2:0, the PIO id in bits 45:35 and the address echo in bits 34:3. Offset in the local window (add 0x2_0000_0000, or the node's global form); the name is the PROM's own register-name table, not Linux."
+
+[add.registers.vec_status.fields]
+valid = { bits = [63, 63], grade = "established", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) vector read 0xff419e80 (sign test)", doc = "Reply received; cleared by a store of 0." }
+overrun = { bits = [62, 62], grade = "established", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) tbit 62 at 0xff41aa96", doc = "Set means the PROM returns -2." }
+pio_id = { bits = [45, 35], grade = "established", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) extr.u 35,11 at 0xff41ab06", doc = "The request's tag repeated: 0x1c8 for a read reply, 0x7b for a write reply." }
+address = { bits = [34, 3], grade = "established", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) xor and mask 0x7_ffff_fff8 at 0xff41ab20", doc = "The request's address repeated." }
+type = { bits = [2, 0], grade = "established", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) and 7 at 0xff41aab0", doc = "Reply type: 0 for a read reply, 1 for a write reply; 4, 5 and 6 are errors the PROM maps to -4, -5, -6; every other value is -3. What hardware means by 4 to 6 is unknown." }
+
+[add.registers.ni_llp_stat]
+offset = 0x50000000
+access = "rw"
+width = 64
+grade = "established"
+reset = "unknown"
+count = 2
+stride = 0x2000
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) port test 0xff4690b0, object set-up 0xff46a120, counter read 0xff469760; sequence on devices/shub/shub2-numalink-neighbour.md"
+doc = "Link status. The PROM treats a low nibble of 0xe as a link that is up and any other value as down. One register per network port, NI0 at this offset and NI1 0x2000 further on. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux."
+
+[add.registers.ni_llp_stat.fields]
+link_state = { bits = [3, 0], grade = "established", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) port test 0xff4690b0", doc = "0xe: up. The SHub 1 and the TIO's link block use 9 for the same test." }
+
+[add.registers.ni_llp_reset_en]
+offset = 0x50000010
+access = "rw"
+width = 64
+grade = "established"
+reset = "unknown"
+count = 2
+stride = 0x2000
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) port test 0xff4690b0, object set-up 0xff46a120, counter read 0xff469760; sequence on devices/shub/shub2-numalink-neighbour.md"
+doc = "Link reset enable. The PROM reads bit 0 of it for each port of a neighbour and of the local node (0xff46a120) and records the inverse; a model returns bit 0 set. One register per network port, NI0 at this offset and NI1 0x2000 further on. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux."
+
+[add.registers.ni_llp_err]
+offset = 0x50000048
+access = "rw"
+width = 64
+grade = "established"
+reset = "unknown"
+count = 2
+stride = 0x2000
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) port test 0xff4690b0, object set-up 0xff46a120, counter read 0xff469760; sequence on devices/shub/shub2-numalink-neighbour.md"
+doc = "Link error register. The PROM reads it; when bit 35 is set it stores the value back with bit 35 cleared and reads again, and a bit that stays set means the port is down. One register per network port, NI0 at this offset and NI1 0x2000 further on. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux."
+
+[add.registers.ni_llp_err1]
+offset = 0x50000050
+access = "rw"
+width = 64
+grade = "established"
+reset = "unknown"
+count = 2
+stride = 0x2000
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) port test 0xff4690b0, object set-up 0xff46a120, counter read 0xff469760; sequence on devices/shub/shub2-numalink-neighbour.md"
+doc = "Link error counter word 1, read by the link-quality check (0xff469760); a rise of more than 50 between two reads fails the link. Low 32 bits kept. One register per network port, NI0 at this offset and NI1 0x2000 further on. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux."
+
+[add.registers.ni_llp_err2]
+offset = 0x50000058
+access = "rw"
+width = 64
+grade = "established"
+reset = "unknown"
+count = 2
+stride = 0x2000
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) port test 0xff4690b0, object set-up 0xff46a120, counter read 0xff469760; sequence on devices/shub/shub2-numalink-neighbour.md"
+doc = "Link error counter word 2, read by the link-quality check; as ni_llp_err1. One register per network port, NI0 at this offset and NI1 0x2000 further on. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux."
+
+[add.registers.ni0_link_probe]
+offset = 0x50001040
+access = "r"
+width = 64
+grade = "established"
+reset = "unknown"
+count = 4
+stride = 0x10
+name_source = "ours"
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) port test 0xff4690b0, object set-up 0xff46a120, counter read 0xff469760; sequence on devices/shub/shub2-numalink-neighbour.md"
+doc = "Four 64-bit words the port test reads, each up to 128 times until bits 22:16 are non-zero (skipped when CPU ID register 2 holds the simulator marker). Their meaning is unknown; the name is ours. Offset in the local window (add 0x2_0000_0000)."
+
+[add.registers.ni1_link_probe]
+offset = 0x50003040
+access = "r"
+width = 64
+grade = "established"
+reset = "unknown"
+count = 4
+stride = 0x10
+name_source = "ours"
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) port test 0xff4690b0, object set-up 0xff46a120, counter read 0xff469760; sequence on devices/shub/shub2-numalink-neighbour.md"
+doc = "Four 64-bit words the port test reads, each up to 128 times until bits 22:16 are non-zero (skipped when CPU ID register 2 holds the simulator marker). Their meaning is unknown; the name is ours. Offset in the local window (add 0x2_0000_0000)."
+
 [add.registers.scratch3]
 offset = 0x101d0180
 access = "w"
