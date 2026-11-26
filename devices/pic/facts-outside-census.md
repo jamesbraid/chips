@@ -537,6 +537,20 @@ Two registers carry an interrupt's destination, and the target widget is in only
 
 **Not settled.** Bits 63:56 of the pin word (no writer, no reader); the data word the PIC sends (inferred); the level range IRIX draws on; the interrupt behaviour on an IP53 node specifically (no IP53 kernel is held).
 
+## Source widget id of a PIC DMA request
+
+Question: for a DMA request from a PIC, which source widget id does the node controller see: the widget number in the head's Control register, or the PIC's port number on the crossbar?
+
+**Answer (inferred): the Control register's widget-number field (bits 3:0), which the firmware sets to the port number, so on a booted machine the two are the same value.** They differ only before Control is written.
+
+- **A widget fills the source field of the packet from its own widget number.** The command word has a four-bit source id (bits 27:24) next to the destination id (Crossbow ASIC specification rev 12.0, Table 1; Bridge specification rev 4.0, error command word). The widget's own number is the Control field at bits 3:0 (reset `0xF`, "Widget ID number", Bridge specification Table 11; same reset in the XBridge specification Table 42). The crossbar does not rewrite it: the Crossbow specification describes no source-id substitution, and its error handling only logs the command word as it arrived. Established for those texts; that the PIC uses the field for the source id is **inferred**, since no PIC specification is held and the Bridge and XBridge texts do not say in one sentence that the field is the packet's source id.
+- **The firmware writes the port number there.** The IP35 PROM 6.210 attach for each crossbar port stores `(0x0f003200 & ~0xf) | port` into the PIC's Control (low word, `0x1fc4d20c`, store at `0x1fc4d270`; see "What the PROM writes before `bridge_sanity`" above, established for the store). So after the crossbar-port attach the field equals the port number, and a DMA request carries it as the source.
+- **The kernel keeps it.** `pic_attach2` clears and sets other Control bits and leaves bits 3:0 as the firmware wrote them (see above), so IRIX sees the same value.
+- **Hardware and software rely on the two agreeing (inferred).** A response goes back with the request's source id as its destination (inferred in the crosstalk packet page) and the crossbar routes by destination, so a PIC whose Control field differed from its port would lose its responses. IRIX's crossbar error handler (6.5.30 `xbow.o`, `xbow_errintr_handler`) likewise hands a packet error to the DMA error path only when the packet's source id equals the port it is examining ([crosstalk packets](../crosstalk/packets.md), "Widget numbers are assigned by software"). Both are software expectations, not measurements.
+- **Before Control is written** the source id would be the reset value, `0xF` for Bridge and XBridge and unknown for the PIC. No shipped software starts a DMA before the PROM's store, so nothing observable depends on it. A model that sends DMA from a head whose Control it has not seen written should use the field, not the port, and treat a mismatch as unexpected.
+
+**Unknown: no shipped software or published source depends on it.** The PIC's reset value for the field, and whether a node controller or crossbar ever substitutes the port number for the source id. Routes tried: the Crossbow, Bridge and XBridge specifications, the IP35 PROM and 6.5.30 kernel readings above, the crosstalk packet page.
+
 ## Force registers
 
 Established, from the public PIC header:
