@@ -684,6 +684,25 @@ filled contiguously because the bank mask check prints the fatal text first.
   the UART lock, reads line status `+0x28` and the byte at `+0x00` until no byte is ready, then drops the lock. It returns -24 only
   through the wait above.
 
+### A node with no processor: where the store to `0x1_2000_0000` comes from (read 2026-11-25)
+
+Question from an emulator run: a second node with no processors made the model refuse an 8-byte store of `0x1_0001_0000_0000` at offset `0x1_2000_0000` of that node's SHub (global window, `0x8000_0009_2000_0000 | nasid << 38`,
+logged as "PAL reported a fault"), and the run ended. Same image and method as above; nothing was run. Established unless marked.
+
+- **Why the node is "headless".** A node with no processor never runs SAL_A or its own SAL_B, so it never publishes `SCRATCH1` bits 55:54. The PROM on the booted node claims it (flag `0x10000`) and, in the early-init walk (progress 35), calls
+  SHub class slot 5 (`0xffacc6e0`) on it, which prints "Initializing headless node %I". A node with processors runs its own PROM and is not claimed: the run that gave node 1 two processors did not print the line.
+- **What slot 5 sends first.** In order: class slot `0x120` (register set-up), slot `0x2f8` (`0xffa1ef70`, a jump to `sysctl_init` `0xffa1f430`, whose remote branch sends the `0x100b` PROM-version request to the node's L1, row 1 of the table above), slot `0x2a8`,
+  slot `0x308`, the memory step `0xffa788b0` and the later slots. The first request that can time out is therefore the `0x100b`, which the real L1 never answers, so after 3,000,000 ticks `0xffa82a10` runs the die routine for the node's NASID.
+- **The store.** The die routine ends in `0xffa9fc70(nasid, 0, 0)`, which writes `0x1_0001_0000_0000` to `0x1_2000_0000` through the direct global window of that NASID, clears bits 29:26 of `0x1_5003_1550`, and returns after 300,000 us because the node is not
+  the local one. That is the direct form. The write the run logged was a direct store (a bus error on a store at the node's own window, not a vector write at the booted node's registers), so it is this path or the flash code, and the flash code does not run at boot.
+  The same value is also stored at progress 29 for every claimed node by the route install (`0xffa5e880`, call at `0xffa5f82c`, with the route word, so as a **vector** write); a model that implements the vector path to the target must accept that one too.
+- **No fault is reported.** `SH_CRB_MESSAGE_CONTROL` has no reset or fault meaning in any source held ([l1-requests.md](l1-requests.md)); the PROM prints nothing for the store. "PAL reported a fault" is the model's own text for an offset it does not decode. SAL_A's "PAL early self-test failed" store is the
+  same value in the local window `0x81_2000_0000`, but it needs a processor on the node, which this node lacks.
+- **What the model must do.** Accept the 8-byte store (and the reads and writes in the die routine's list: [the TIO page, section 8](../../../devices/tio/prom-access-shub1.md#8-the-0x1_5003_15xx-block-at-a-tios-nasid-the-node-die-routine-not-a-peer-read-2026-11-25), which are the same accesses against a SHub), or answer the `0x100b`
+  so the die routine never runs (an approximation).
+- **To tell the two causes apart (unknown which ran).** The die routine first rewrites `0x1_5003_1500 + 0x10 k`, k = 0 to 3, with a low byte of `0x8d`, and stores `0x8d` to the node's LED words (`0xf_fed0_0000`, `0xf_fed2_0000`); a log of the node's stores shows those four writes
+  before the `0x1_2000_0000` one if the die routine ran. Without them the direct store came from another caller.
+
 ### The lock the spin takes (established)
 
 Each receiver call starts with `0xffa8d630` > class method `+0x238` (`0xffa93cd0`) and ends with `+0x240` (`0xffa93d80`). **The bit is
