@@ -315,7 +315,7 @@ handler. **Established [kdsp_di.o]**: the jump table behind `kdspioctl` sends re
 (it copies its own player to internal program RAM at `p:$40`, its parameters to `y:$0`, the pairs to `l:$1a`, and reads only SRAM words 2 and 3 as inputs and writes words 0 and 1 as outputs). What it needs:
 
 - **The DSP56001's on-chip Y data ROM.** It writes `6` to the operating mode register (`movec #6,omr`: mode 2 plus the data-ROM-enable bit, bit 2, **established** in the 56001 manual, section 6.4.3.2, and the manual's own example uses the same instruction) and then runs four interpolating oscillators over `y:(r0+n0)` with `r0` to `r3` at `y:$100`, `$120`, `$140`, `$160` and modulo 256:
-  the table at `y:$100`-`$1ff` is the 56001's factory **four-quadrant sine ROM** (manual, memory section: Y ROM is a sine table; the values are in the part's data sheet, which is not held, so the contents are **unknown** here). The usual 56300 core has no such ROM, so the table has to be supplied; the chime's pitch and timbre depend on it. No program copies a table to `y:$100`: **inferred** from that, not read.
+  the table at `y:$100`-`$1ff` is the 56001's factory **four-quadrant sine ROM**. Its 256 values are tabulated in the part's data sheet, now held, and are reproduced by round-to-nearest of 2^23 x sin(2 pi n / 256) with +1.0 clamped (checked 2026-11-26; [audio-dsp56001](audio-dsp56001.md#the-factory-roms)). The usual 56300 core has no such ROM, so the table has to be supplied; the chime's pitch and timbre depend on it. No program copies a table to `y:$100`: **inferred** from that, not read.
 - **56001 peripheral addresses and semantics**, not the 56300's: bus control `x:$fffe`; port B `x:$ffe0` (control, cleared: general-purpose pins, **no host port**), `x:$ffe2` (direction), `x:$ffe4` (data: the bit-banged HAL1 writes and the one read); port C control `x:$ffe1` (`0x1f8`: SSI pins);
   SSI `x:$ffec` and `$ffed` (control, 24-bit asynchronous words), `$ffee` (status, polled on bit 6), `$ffef` (data). Its address space also has the HPC1 peripheral bus at `y:$fffc` and `$fffd` (headphone converters) and the host SRAM at `y:$8000` and `p:$e000`.
 - **Reset and memory map**: mode 2 reset fetch at `p:$e000` (external program memory, the SRAM), internal program RAM at `p:$0000` to `$01ff`, internal X and Y RAM at `$0000` to `$00ff`.
@@ -325,7 +325,7 @@ The IRIX microcode `hdsp.lod` needs far more: DSP interrupts and the vector tabl
 
 ### Open after this reading
 
-Whether the status bits are write-zero-to-clear (inferred above, with a reason, not measured); the sine and companding ROM contents ([audio-dsp56001](audio-dsp56001.md)). The command loop is decoded on [audio-rings](audio-rings.md) and the polarity of `+0x1a4` is settled above. Filed in [questions/ip20-audio.md](../../questions/ip20-audio.md).
+Whether the status bits are write-zero-to-clear (inferred above, with a reason, not measured); the sine and companding ROM contents are now settled in [audio-dsp56001](audio-dsp56001.md#the-factory-roms). The command loop is decoded on [audio-rings](audio-rings.md) and the polarity of `+0x1a4` is settled above. Filed in [questions/ip20-audio.md](../../questions/ip20-audio.md).
 
 ## What a full model needs
 
