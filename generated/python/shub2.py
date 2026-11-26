@@ -1,6 +1,6 @@
 """generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source
 defs-gen 4
-input sha256 dcb7a0488693e921e9353c1ed81edb0b282a15b6f16ff02b78032a93b27eb761
+input sha256 571985ad174c9dd1210eca2b3d5f41ac65ba2f1aa04da100640780740cfbfc07
 SHub 2 registers outside the I/O interface, differences from SHub 1"""
 
 UNIT = 'shub2'
