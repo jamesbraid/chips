@@ -33,7 +33,7 @@ Word 0 is the first 16 bits clocked out, most significant first. The MC takes th
 | 14 | `0x4000` | HPC GIO64 width; left alone by the endian code | established (spec 2.9, 5.9) |
 | 10 | `0x0400` | R4000 `EndBit`; 1 = big-endian | established (position derived from spec 2.9 and R4000 table 9-1; matches the source constant for "big") |
 
-The source defines little-endian as `0x8000` set with `0x0400` clear, and big-endian as the reverse, with a mask of `0x8400` over both (`endian_cmd.c`, `r4k_eerom.s`). The PROM's flip XORs the mask, so it toggles both bits without checking which state they were in. This also settles the open item in [prom-software.md](prom-software.md): the "bit 10 of the `0x8400` mask" is the R4000's own endian bit. If the two bits disagree the spec says (CPUCTRL0 `LITTLE` description) "the machine will not work". Word 0x11, which the PROM reads for the R4600 secondary-cache size, lies beyond the 259-bit stream (word 16 is the last word the stream touches); inferred from the arithmetic.
+The source defines little-endian as `0x8000` set with `0x0400` clear, and big-endian as the reverse, with a mask of `0x8400` over both (`endian_cmd.c`, `r4k_eerom.s`). The PROM's flip XORs the mask, so it toggles both bits without checking which state they were in. This also settles the open item in [prom-software.md](prom-software.md): the "bit 10 of the `0x8400` mask" is the R4000's own endian bit. If the two bits disagree the spec says (CPUCTRL0 `LITTLE` description) "the machine will not work". Word 0x11, which the PROM reads for the secondary-cache size of the R4600, R4700 and R5000 (section 5), lies beyond the 259-bit stream (word 16 is the last word the stream touches); inferred from the arithmetic.
 
 ## 2. How software writes the EEROM
 
@@ -96,7 +96,7 @@ stream bits 0 to 2; the R4000 mode bit *n* is stream bit *n* + 3. *Established* 
 | word 0 bit 13 | third MC bit: reserved, nothing held uses it | established as reserved | *established* |
 | word 0 bit 10 | the R4000's own `EndBit`, 1 = big-endian (R4000 mode bit 2) | established | *established* |
 | word 0, other bits, and words 1 to 15 and the first three bits of word 16 | the rest of the R4000 mode stream, as the R4000 manual's boot-mode table defines it | established for the layout rule; the shipped values were never read | *established* |
-| word `0x11` (17) | for an R4600 or R4700 with a secondary cache: the cache size in 4 KiB pages; zero for the primary-cache-only part. Read by the PROM's secondary-cache sizing routine for those parts and by the kernel's cache set-up; the PROM image reads it at `0xbfc0ea14` (IP22 5.3 Rev E, already above) | established | *software expectation* |
+| word `0x11` (17) | for an R4600, R4700 or R5000 with a secondary cache: the cache size in 4 KiB pages; zero for the primary-cache-only part. Read by the PROM's secondary-cache sizing routine for those parts (PRId implementation `0x20`, `0x21`, `0x23`) and by the kernel's cache set-up; the images read it at `0xbfc0ea14` (IP22 5.3 Rev E, `0x20` only) and `0xbfc0e408` to `0xbfc0e41c` (IP24 5.3 Rev B10, all three) | established | *software expectation* |
 | word `0x11` position | beyond the 259-bit stream, so the processor never clocks it; it is a software-only field in the same part | inferred from the arithmetic | *inferred* |
 
 The same serial interface and part also hold the system-identification data (MC specification 5.6: "the interface is the same as the
@@ -134,9 +134,10 @@ interface to the system identification EEROM"). Which words those occupy is **un
   `0xbfc003f4`, flip routine `0xbfc0a810`; read for this page, the same instructions as IP22's at the same addresses up to the call).
   Established for the image. So SGI's own repair path is only known to be right for the R4000 layout.
 - **How an R5000 module takes its byte order is unknown.** Three readings fit: its own mode ROM on the module with the MC's EEROM
-  unused by it, the shared EEROM with a different bit position, or the `BigEndian` pin tied to the MC's endian signal. The PROM's R5000 cache
-  code reads the secondary-cache configuration from Config, not from EEROM word `0x11` (the sizing routine's R4600 and R4700 branch is the
-  only one that reads it; shared PROM library source, not checked in the IP24 image), *software expectation*. Route: a CPU-module schematic or a
+  unused for the mode stream (software still reads word `0x11` from the EEROM), the shared EEROM with a different bit position, or the `BigEndian` pin tied to the MC's endian signal. The IP24 5.3 Rev B10 image reads EEROM word `0x11` for the R5000 too: the
+  sizing code tests the processor id (`0xbfc0e3cc` to `0xbfc0e404`: implementation byte `0x20`, `0x21` or `0x23`, that is R4600, R4700 and R5000)
+  and all three go to one read of word 17 at `0xbfc0e408` to `0xbfc0e41c`, stored shifted left 12 as the secondary-cache size. So an R5000
+  module has the part and a cache size in it ([section 7.1](#71-which-view-the-flip-routine-uses)), *established* for the image. Route: a CPU-module schematic or a
   continuity record of the R5000 module, or the R5000 daughter-card EEROM contents. **Unknown**, *unknown*.
 - **R4600 and R4700.** No manual is held. The EEROM word `0x11` shows the module EEROM carries processor-specific data for them. Whether their
   mode stream has the R4000's layout is **unknown**.
