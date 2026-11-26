@@ -58,7 +58,8 @@ The reset vector, the first words and the early check are the IP35 ones (`j` and
 
 - **Vector table.** The first `0x60` bytes are `j` (or `jal`) and `nop` pairs (6.156 `0x1fc00000` to `0x1fc0005c`), each with a `nop` delay slot. A
   pair swapped in order runs as `nop` and then the jump, taking the first word of the next pair as its delay slot, which is another `nop`; the last pair,
-  at `0x58`, would instead take the record's first word as its delay slot. *Inferred* from the instructions; the stock table was not built for it.
+  at `0x58`, takes the image word at `0x64` as its delay slot, which is the mode word: `0x1211a785` decodes as a `beq`, and a branch in a delay slot is
+  not allowed. Under the lane-following reading nothing is swapped and none of this applies. *Inferred* from the instructions; the stock table was not built for it.
 - **Two more binaries per build.** The CPU PROM is the 6.156 payload (908,752 bytes). The base I/O PROM (the IO6 monitor, loaded at `0x11c00000`) lives
   in the base I/O board's flash, 1 MiB, code only. A little-endian system needs a little-endian build of each, and a little-endian `sash` and kernel. The
   IO6 source already prints `BE` or `LE` from the compiler's byte-order macro (reset mode bits). *Established* for the macro; no little-endian image is
