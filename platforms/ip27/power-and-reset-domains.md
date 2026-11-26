@@ -122,7 +122,7 @@ set in the routers (section 4.3.6, printed p. 4-12; section 4.4.1, printed p. 4-
 **It resets the processors.** The cold path of the PROM's reset entry (`stand/arcs/IP27prom/entry.s`) does the following on its first
 pass: it stores a marker word (`0x52737430`) to a processor-interface register, stores `0x81` to the port reset register, sets
 the progress code "waiting for reset to go" and spins forever. The spin has no exit. The same code runs again after the reset, finds the
-marker, and carries on with normal start-up. So the PROM relies on the Hub reset restarting the very processor that wrote it. That
+marker, and carries on with normal start-up. So the PROM relies on the Hub reset restarting the very processor that wrote it. That the other processor restarts too is **inferred**: the source says either processor may do the store. That
 processor then reaches the cold path again, not the soft-reset path, because the soft-reset test (Status `SR` set) comes first in the same
 entry code and sends such a restart to its soft-reset handler. Established for the code, which PROM 6.156 carries at `0x1fc00e98` to `0x1fc00f18`
 (marker store `0x1fc00ec0`, `0x81` store `0x1fc00ee0`, progress code `0xa6` at `0x1fc00f18`, all ahead of the memory bring-up); *software expectation* for the hardware behaviour: a Hub reset gives both processors a **cold** entry with `SR` clear.
@@ -145,7 +145,7 @@ the Hub reset reloads the word. *Inferred*.
 |---|---|---|---|---|---|
 | Power-on, AC cycle | the module | cold, `SR` clear | yes | established ([above](#power-on)) | *established* |
 | Controller `rst`, front reset button | every node in the module, propagating over the links to the partition | cold, from the PROM's two-pass logic | yes, by replay | cold: software expectation; reload: inferred | *software expectation*, *inferred* |
-| POD `reset`, IRIX restart, `0x81` to the port reset register | this Hub and both processors, plus a warm reset out the port to the partition | cold | yes, by replay | cold: software expectation (the PROM spins until reset and expects the cold path); reload: inferred | *software expectation*, *inferred* |
+| POD `reset`, IRIX restart, `0x81` to the port reset register | this Hub and the processor that wrote it (the other one: inferred), plus a warm reset out the port to the partition | cold | yes, by replay | cold: software expectation (the PROM spins until reset and expects the cold path); reload: inferred | *software expectation*, *inferred* |
 | Port reset register, bit 0 alone | this Hub | not stated; cold if it is the same reset as `0x81` | not stated | unknown | *unknown* |
 | Port reset register, bit 7 alone | a warm reset on the link; the local effect is not stated | not stated | not stated | unknown | *unknown* |
 | Hub built-in self test (`bist le`, `bist ae`) | this Hub, then the node resets itself because the Hub state is randomised | not stated | not stated | the manual says the node is reset automatically (section 4.3, printed p. 4-15) | *established* for the reset, *unknown* for the entry |

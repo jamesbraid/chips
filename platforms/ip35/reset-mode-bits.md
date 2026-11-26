@@ -35,7 +35,7 @@ Nothing was run and no hardware was read.
    boards the shipped software only compares: it never drives the bits. The processor reads them at the reset edge, in hardware;
    the PROM reads the same flash word again in its first instructions, and the IP35 PROM reads the EEPROM copy later, after
    diagnostics. Where the word comes from is the flash image: the IP27
-   source says the node board has no separate non-volatile store for the mode bits and keeps the word in the flash image, at offset
+   source says the IP27 has no EAROM for the mode bits and keeps the word in the flash image instead, at offset
    `0x64`. **Established** for that placement. That the Hub (IP27) or Bedrock (IP35) reads the flash word at each cold reset and drives it
    onto SysAD is **inferred**; the mechanism, and whether any board strap can override it, is **unknown**. For IP27 the later
 reading in [Who loads the mode word at reset](#who-loads-the-mode-word-at-reset) strengthens the replay reading without naming the chip that does it.
@@ -147,26 +147,29 @@ repository and the rating the QEMU manual pages use (*established*, *software ex
 published manual is *established*; what the stock PROM, IRIX or its source does or relies on is a *software expectation*. Nothing was run
 and no hardware was read.
 
-**Short answer.** On IP27 the flash block at offset `0x60` is read by hardware, not only by the PROM: the mode word is replayed from
-flash, not strapped. **Established** as a design statement in the source, a *software expectation*. Which chip performs the replay is
+**Short answer.** On IP27 the source puts the mode word in the flash image at offset `0x60` instead of an EAROM and says the record is
+used by hardware as well as software. That the word is replayed from flash, not strapped, is **inferred** from this (the source
+states the placement and the hardware use of the record, not the replay), a *software expectation* for the statements. Which chip performs the replay is
 not stated anywhere held and stays **inferred** (the Hub, because it owns the flash interface and is the only agent on the
-processor's system interface). A node-board strap as the only source is contradicted by the first three rows below, and stays
-**unknown** as a supplement. IP35 uses the same record layout, so replay there is **inferred** from IP27.
+processor's system interface). A node-board strap as the only source is disfavoured by rows 1, 3 and 10 below (a design statement
+and a word no software reads, not a measurement), so it is **inferred** against, not excluded, and a strap as a supplement stays
+**unknown**. IP35 uses the same record layout, so replay there is **inferred** from IP27.
 
 | # | Fact | Grade | QEMU rating | Source |
 |---|---|---|---|---|
-| 1 | The configuration structure at flash offset `0x60` is described as used by hardware and software. Its first two words are a time constant, which the source says must sit at `0x60`, and the mode word, labelled as the R10000 mode bits. | established | *software expectation* | `stand/arcs/IP27prom/README` (entry for the configuration header), `stand/arcs/IP27prom/start.s`, `irix/kern/sys/SN/SN0/ip27config.h` |
+| 1 | The configuration structure at flash offset `0x60` is described as used by hardware and software; the README says this of the whole record, not of the mode word alone. Its first two words are a time constant, which the source says must sit at `0x60`, and the mode word, labelled as the R10000 mode bits. | established | *software expectation* | `stand/arcs/IP27prom/README` (entry for the configuration header), `stand/arcs/IP27prom/start.s`, `irix/kern/sys/SN/SN0/ip27config.h` |
 | 2 | Two minimal sources in the tree, an LED flasher (`ledprom.s`) and a sample start-up file (`csu.s`, marked unused by real PROMs), carry those two words at `0x60` and nothing else of the block. The LED flasher never reads or writes Config, so a word its code never uses is still placed in the image: something other than PROM code consumes it. | established for the content and for the flasher not touching Config; **inferred** for the conclusion | *software expectation* for the content, *inferred* for the conclusion | `stand/arcs/IP27prom/ledprom.s`, `csu.s` (read; the CP0 accesses in `ledprom.s` are Cause, Cache Error, Status and BrDiag only) |
-| 3 | The Makefile says the node board has no non-volatile store for the processor's mode bits and that a per-configuration object holding them is linked into the PROM at `0x60`. | established | *software expectation* | `stand/arcs/IP27prom/Makefile` |
-| 4 | The manual's remote-flash procedure says a PROM must not be copied to a node with a different secondary-cache size or clock speed, and that the IO6 and IRIX flash commands reconfigure the image themselves. Cache size and clock divisors are mode-word fields, so the manual treats them as part of the flash image. | established | *established* | Origin200/2000 IP27 PROM Technical Reference Manual, 108-0170-001, section 4.5.4, printed p. 4-34 |
+| 3 | The Makefile says the IP27 has no EAROM for the R10000 mode bits and that, instead, a per-configuration object holding them is linked in at `0x60`. The flash is non-volatile, so the statement is about where the bits live, not about volatility. | established | *software expectation* | `stand/arcs/IP27prom/Makefile` |
+| 4 | The manual's remote-flash procedure says a PROM must not be copied to a node with a different secondary-cache size or clock speed, and that the IO6 and IRIX flash commands reconfigure the image themselves. Cache size and clock divisors are mode-word fields, but the record also holds the CPU and Hub frequencies and the flash timing, so the text does not single out the mode word. | established for the text; the link to the mode word is **inferred** | *established*, *inferred* | Origin200/2000 IP27 PROM Technical Reference Manual, 108-0170-001, section 4.5.4, printed p. 4-34 |
 | 5 | The source's flash command warns and asks before overwriting when the time constant or mode word of the target differs from the running PROM's. It treats the pair as configuration that has to match the node. | established | *software expectation* | `stand/arcs/IP27prom/exec.c` (flash command, field comparison) |
 | 6 | The Hub has a flash-PROM interface with its own cycle and write-timing fields, set to reset defaults before any software runs, and the flash record carries matching cycle fields. The Hub can therefore read the flash with no software help. | established for the fields and defaults | *software expectation* | `irix/kern/sys/SN/SN0/hubmd.h` (`MMC_FPROM_*`, reset defaults), `ip27config.h` (`fprom_cyc`, `fprom_wr`) |
 | 7 | No Hub register, header, source file or manual page held names a strap, a switch or a software-writable mode-word register. | established as a named absence | *unknown* for the strap | name search of `hubpi.h`, `hubmd.h`, `hubio.h`, `hubni.h`, `ip27config.h` and the PROM source |
 | 8 | The Origin2000 and Onyx2 power-on diagnostics manual lists `0xb4` (an error copying the mode bits) and diagnostic value 36 (the CPU and PROM mode bits do not match), both with the node board as the failing part. That fits replay (the word failed to arrive) and a strap (the PROM does not match the board) equally, so it does not discriminate. | established for the text | *established* | Origin2000 and Onyx2 Power-On Diagnostics, 108-0161-002, Appendix A table, printed p. A-30, and Table B-1, printed p. B-2 |
 | 9 | The Everest R10000 board's PROM source also builds the mode word for its processor into the image (`stand/arcs/IP25prom/ip25config.s`), and Everest R4400 boards kept their byte-order bit in an EAROM. SGI therefore already read mode words out of PROM images on a sibling machine. | established for the content; sibling context only | *software expectation* | `ip25config.s`, `irix/kern/sys/EVEREST/IP19.h` |
+| 10 | `time_const` (value `0xb`, which the source says must sit at `0x60`) has no software reader in the tree: the flash tools and the PROM's flash command only write it or compare it between PROM images, and no code uses the parsed value. A field that must sit at a fixed flash offset and that no code consumes points to a hardware reader of the record. | established for the absence of a reader (name search of `irix/kern`, `stand/arcs`, `irix/cmd/flashio`); **inferred** for the conclusion | *software expectation* for the absence, *inferred* for the conclusion | `ip27config.h` (`CONFIG_TIME_CONST`), `stand/arcs/IP27prom/exec.c`, `stand/arcs/IO6prom/flashprom.c`, `irix/cmd/flashio/flashio_sn0.c`, `stand/arcs/lib/libkl/ml/IP31.c` |
 
 What the rows leave open: the time-constant word's meaning (a count of unknown unit, the same in every configuration the source
-builds), which chip drives SysAD, how the read is timed against the processor's reset release, and whether a mode word with bit 15
+builds; row 10 suggests hardware reads it), which chip drives SysAD, how the read is timed against the processor's reset release, and whether a mode word with bit 15
 clear is accepted, since no little-endian word was ever built. All **unknown**. Routes: a Hub specification (not held), a node-board
 schematic, or a cold start with a changed word (a physical test, not proposed here).
 
