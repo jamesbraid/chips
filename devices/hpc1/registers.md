@@ -1,6 +1,6 @@
 <!-- generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 1a4f41fb739e579606a25539449190b265c1c796204554b66426237baee56dc8 -->
+<!-- input sha256 c3b7a588b9768cd8ebf10c2d37226d47e561103796ecd6ba2f3fbb306d0cd886 -->
 
 # SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)
 
@@ -59,16 +59,16 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `wd33c93_address` | 0x120 | rw | 32 |  | hpc1 | unknown | established | IRIX developer header; IRIX kernel; Indigo PROM |
 | `wd33c93_data` | 0x124 | rw | 32 |  | hpc1 | unknown | established | IRIX developer header; IRIX kernel; Indigo PROM |
 | `par_status` | 0x134 | rw | 32 |  | hpc1 | unknown | established | IRIX developer header; IRIX parallel driver |
-| `dsp_dma_count` | 0x180 | rw | 32 |  | hpc1 | unknown | inferred | IRIX developer header; NetBSD register header |
-| `dsp_gio_low` | 0x184 | rw | 32 |  | hpc1 | unknown | inferred | IRIX developer header |
-| `dsp_gio_high` | 0x188 | rw | 32 |  | hpc1 | unknown | inferred | IRIX developer header |
-| `dsp_pbus_addr` | 0x18c | rw | 32 |  | hpc1 | unknown | inferred | IRIX developer header |
-| `dsp_dma_ctrl` | 0x190 | rw | 32 |  | hpc1 | unknown | inferred | IRIX developer header; NetBSD register header |
-| `dsp_counter` | 0x194 | r | 32 |  | hpc1 | unknown | unknown | IRIX developer header |
-| `dsp_hand_tx` | 0x198 | rw | 32 |  | hpc1 | unknown | inferred | IRIX developer header |
-| `dsp_hand_rx` | 0x19c | rw | 32 |  | hpc1 | unknown | inferred | IRIX developer header |
-| `dsp_int_status` | 0x1a0 | r | 32 |  | hpc1 | unknown | inferred | IRIX developer header |
-| `dsp_int_mask` | 0x1a4 | rw | 32 |  | hpc1 | unknown | inferred | IRIX developer header |
+| `dsp_dma_count` | 0x180 | rw | 32 |  | hpc1 | unknown | established | IRIX developer headers; public IRIX diagnostics (host and DSP sides); IRIX microcode |
+| `dsp_gio_low` | 0x184 | rw | 32 |  | hpc1 | unknown | established | IRIX developer header; public IRIX diagnostic; the IRIX microcode |
+| `dsp_gio_high` | 0x188 | rw | 32 |  | hpc1 | unknown | established | IRIX developer header; public IRIX diagnostic; the IRIX microcode |
+| `dsp_pbus_addr` | 0x18c | rw | 32 |  | hpc1 | unknown | established | IRIX developer header; public IRIX diagnostic (host and DSP sides); IRIX microcode |
+| `dsp_dma_ctrl` | 0x190 | rw | 32 |  | hpc1 | unknown | established | IRIX developer header; NetBSD register header; public IRIX diagnostic; the IRIX microcode |
+| `dsp_counter` | 0x194 | r | 32 |  | hpc1 | unknown | inferred | IRIX developer header; public IRIX diagnostic audiotst.asm; the IRIX microcode |
+| `dsp_hand_tx` | 0x198 | rw | 32 |  | hpc1 | unknown | established | IRIX developer header; public IRIX diagnostic; both IRIX drivers; the IRIX microcode |
+| `dsp_hand_rx` | 0x19c | rw | 32 |  | hpc1 | unknown | established | IRIX developer header; public IRIX diagnostic |
+| `dsp_int_status` | 0x1a0 | r | 32 |  | hpc1 | unknown | established | IRIX developer header; public IRIX diagnostic; both IRIX drivers |
+| `dsp_int_mask` | 0x1a4 | rw | 32 |  | hpc1 | unknown | established | IRIX developer header; the IRIX 5.3 and 6.5 audio drivers |
 | `dsp_misc` | 0x1b0 | rw | 32 |  | hpc1 | unknown | inferred | IRIX developer header; NetBSD register header; Indigo PROM |
 | `dsp_burst` | 0x1b4 | rw | 32 |  | hpc1 | unknown | inferred | IRIX developer header; NetBSD register header |
 | `aux` | 0x1bc | rw | 32 |  | hpc1 | unknown | established | IRIX developer header; IRIX kernel; NetBSD register header; Indigo PROM |
@@ -294,19 +294,19 @@ Parallel port external status and remote register, one byte in bits 23:16 of the
 
 ### Register `dsp_dma_count`
 
-DSP DMA transfer length in SRAM words. See devices/hollywood-dsp.
+DSP DMA transfer length in DSP words (the shipped header says SRAM words and 16 bits; the microcode never exceeds 1024, the diagnostics use 48). The DSP programs it at y:$ffe0. See platforms/ip20/audio-microcode.md.
 
 ### Register `dsp_gio_low`
 
-Low 16 bits of the memory-side DMA address.
+Bits 15:0 of the memory-side DMA byte address. A DSP store at y:$ffe1 of a 24-bit value must keep only bits 15:0: the IRIX microcode writes an accumulator whose bits 23:16 are not zero.
 
 ### Register `dsp_gio_high`
 
-High 16 bits of the memory-side DMA address.
+Bits 27:16 of the memory-side DMA byte address (28 bits in all): the diagnostic writes 0x840 for 0x08400000 and masks the host value with 0xfff; the IRIX microcode writes at most 0xfff.
 
 ### Register `dsp_pbus_addr`
 
-16-bit peripheral-bus (DSP SRAM) address of the DMA.
+Start address of the DMA in the DSP's Y-space view of the SRAM, in DSP words, counting up one per word. The diagnostic's host test programs 0xc030, the address of its DSP-side buffer read_back (y:$c030); the IRIX microcode also points it at its own descriptor words. Whether on-chip DSP memory or the peripherals are reachable is unknown.
 
 ### Register `dsp_dma_ctrl`
 
@@ -314,37 +314,37 @@ DSP DMA control.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 2 | `folded` | inferred |  | IRIX developer header; NetBSD register header | 1 selects folded mode. |
-| 1 | `direction` | established |  | IRIX developer header; NetBSD register header | 0 moves memory to the DSP, 1 moves DSP to memory. The shipped Indigo diagnostic image (Diagnostics 5.2 release) stores 1 for its memory-to-DSP run and 3 for its DSP-to-memory run (labelled by its own timeout messages), as does the public diagnostic source, and the shipped header comment agrees. See the audio platform page. |
-| 0 | `go` | inferred |  | IRIX developer header; NetBSD register header | Start the DMA. |
+| 2 | `folded` | inferred |  | IRIX developer header; NetBSD register header; public IRIX diagnostic; the IRIX microcode | 1 selects folded mode (two DSP words per memory word, the shipped header's name). No held program selects it, so the packing is unknown. |
+| 1 | `direction` | established |  | IRIX developer header; NetBSD register header; public IRIX diagnostic; the IRIX microcode | 0 moves memory to the DSP, 1 moves DSP to memory. The shipped Indigo diagnostic image (Diagnostics 5.2 release) stores 1 for its memory-to-DSP run and 3 for its DSP-to-memory run (labelled by its own timeout messages), as does the public diagnostic source, and the shipped header comment agrees. See the audio platform page. |
+| 0 | `go` | established |  | IRIX developer header; NetBSD register header; public IRIX diagnostic; the IRIX microcode | Start the DMA. Every program writes 1 (memory to DSP) or 3 (DSP to memory) afresh for each transfer and waits for the end-of-DMA status bit; whether the bit clears itself is not shown. |
 
 ### Register `dsp_counter`
 
-A free-running 24-bit counter; what it counts is not stated.
+A free-running 24-bit counter, read only. The IRIX microcode timestamps sample times with it and times its own instruction rate against it; the public audio diagnostic's comment calls it the GIO bus clock. Its rate is not stated in any held source.
 
 ### Register `dsp_hand_tx`
 
-Handshake transmit word, written by the DSP for the host.
+Handshake transmit word, written by the DSP for the host. A DSP store sets host status bit 1; a host read of this word sets the DSP's own status bit 5 (the IRIX microcode queues further words behind that event).
 
 ### Register `dsp_hand_rx`
 
-Handshake receive word, written by the host for the DSP.
+Handshake receive word, written by the host for the DSP. A host store sets the DSP's status bit 6; a DSP read of it sets host status bit 2.
 
 ### Register `dsp_int_status`
 
-DSP-to-CPU interrupt status: bit 0 end of DMA, bit 1 the DSP wrote the transmit word, bit 2 the DSP read the receive word.
+DSP-to-CPU interrupt status: bit 0 end of DMA, bit 1 the DSP wrote the transmit word, bit 2 the DSP read the receive word. A set bit stays set until software clears it; the drivers' stores (all ones except one bit) require write-zero-to-clear, which is inferred, not measured. The DSP's own status register at the same index has different bit numbers (0 DMA done, 5 host read transmit, 6 host wrote receive, 7 software yield) and clears by storing zero.
 
 ### Register `dsp_int_mask`
 
-Enable bits for the three DSP interrupt sources.
+Enable bits for the three DSP interrupt sources: 1 enables (the shipped header's comment). Both IRIX drivers store 6 once the interrupt is hooked, enabling the two handshake sources and not end of DMA.
 
 ### Register `dsp_misc`
 
-DSP miscellaneous control. The PROM stores 9 (reset with 32K SRAM) at start-up, 1 (reset) while it loads the DSP and 8 (run, 32K SRAM) afterwards.
+DSP miscellaneous control, shared with the DSP, which stores 8 or 0x48 through it before each DMA. The PROM stores 9 (reset with 32K SRAM) at start-up, 1 (reset) while it loads the DSP and 8 (run, 32K SRAM) afterwards; the DSP must never write bit 0.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 6:4 | `pbus_extend` | inferred |  | IRIX developer header; NetBSD register header; Indigo PROM | Sign extension of a narrow peripheral-bus read: 0x70 8-bit, 0x60 16-bit, 0x40 24-bit, 0 none. |
+| 6:4 | `pbus_extend` | established |  | IRIX developer header; NetBSD register header; Indigo PROM | Sign extension of a narrow peripheral-bus read: 0x70 8-bit, 0x60 16-bit, 0x40 24-bit, 0 none (the shipped header's names). The IRIX microcode stores 0x48 before DSP-to-memory moves of its sample rings; the packing of unextended data is not shown. |
 | 3 | `sram_32k` | established |  | IRIX developer header; NetBSD register header; Indigo PROM | 1 selects 32K words of DSP SRAM, 0 selects 8K. |
 | 2 | `irqa_high` | inferred |  | IRIX developer header; NetBSD register header; Indigo PROM | IRQA polarity, 1 is high. |
 | 1 | `irqa` | inferred |  | IRIX developer header; NetBSD register header; Indigo PROM | Force IRQA at the polarity of bit 2. |
@@ -352,7 +352,7 @@ DSP miscellaneous control. The PROM stores 9 (reset with 32K SRAM) at start-up, 
 
 ### Register `dsp_burst`
 
-DMA burst length and spacing; the fields are not stated.
+DMA burst length and spacing; the fields are not stated. All three DSP programs write 0x4100 at start-up and the host drivers never write it.
 
 ### Register `aux`
 

@@ -1,7 +1,7 @@
 /* generated from devices/hpc1/registers.toml by defs-gen - do not edit, change
  * the source */
 /* defs-gen 4 */
-/* input sha256 1a4f41fb739e579606a25539449190b265c1c796204554b66426237baee56dc8 */
+/* input sha256 c3b7a588b9768cd8ebf10c2d37226d47e561103796ecd6ba2f3fbb306d0cd886 */
 /* SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards) */
 #ifndef HPC1_GEN_H
 #define HPC1_GEN_H
@@ -433,85 +433,117 @@
 #define HPC1_PAR_STATUS_OFFSET                       0x134u /* established */
 
 /*
- * DSP DMA transfer length in SRAM words. See devices/hollywood-dsp.
+ * DSP DMA transfer length in DSP words (the shipped header says SRAM words and
+ * 16 bits; the microcode never exceeds 1024, the diagnostics use 48). The DSP
+ * programs it at y:$ffe0. See platforms/ip20/audio-microcode.md.
  */
-/* dsp_dma_count: rw32, space hpc1, reset unknown; IRIX developer header; NetBSD
- * register header */
-#define HPC1_DSP_DMA_COUNT_OFFSET                    0x180u /* inferred */
+/* dsp_dma_count: rw32, space hpc1, reset unknown; IRIX developer headers;
+ * public IRIX diagnostics (host and DSP sides); IRIX microcode */
+#define HPC1_DSP_DMA_COUNT_OFFSET                    0x180u /* established */
 
 /*
- * Low 16 bits of the memory-side DMA address.
+ * Bits 15:0 of the memory-side DMA byte address. A DSP store at y:$ffe1 of a
+ * 24-bit value must keep only bits 15:0: the IRIX microcode writes an
+ * accumulator whose bits 23:16 are not zero.
  */
-/* dsp_gio_low: rw32, space hpc1, reset unknown; IRIX developer header */
-#define HPC1_DSP_GIO_LOW_OFFSET                      0x184u /* inferred */
+/* dsp_gio_low: rw32, space hpc1, reset unknown; IRIX developer header; public
+ * IRIX diagnostic; the IRIX microcode */
+#define HPC1_DSP_GIO_LOW_OFFSET                      0x184u /* established */
 
 /*
- * High 16 bits of the memory-side DMA address.
+ * Bits 27:16 of the memory-side DMA byte address (28 bits in all): the
+ * diagnostic writes 0x840 for 0x08400000 and masks the host value with 0xfff;
+ * the IRIX microcode writes at most 0xfff.
  */
-/* dsp_gio_high: rw32, space hpc1, reset unknown; IRIX developer header */
-#define HPC1_DSP_GIO_HIGH_OFFSET                     0x188u /* inferred */
+/* dsp_gio_high: rw32, space hpc1, reset unknown; IRIX developer header; public
+ * IRIX diagnostic; the IRIX microcode */
+#define HPC1_DSP_GIO_HIGH_OFFSET                     0x188u /* established */
 
 /*
- * 16-bit peripheral-bus (DSP SRAM) address of the DMA.
+ * Start address of the DMA in the DSP's Y-space view of the SRAM, in DSP words,
+ * counting up one per word. The diagnostic's host test programs 0xc030, the
+ * address of its DSP-side buffer read_back (y:$c030); the IRIX microcode also
+ * points it at its own descriptor words. Whether on-chip DSP memory or the
+ * peripherals are reachable is unknown.
  */
-/* dsp_pbus_addr: rw32, space hpc1, reset unknown; IRIX developer header */
-#define HPC1_DSP_PBUS_ADDR_OFFSET                    0x18cu /* inferred */
+/* dsp_pbus_addr: rw32, space hpc1, reset unknown; IRIX developer header; public
+ * IRIX diagnostic (host and DSP sides); IRIX microcode */
+#define HPC1_DSP_PBUS_ADDR_OFFSET                    0x18cu /* established */
 
 /*
  * DSP DMA control.
  */
 /* dsp_dma_ctrl: rw32, space hpc1, reset unknown; IRIX developer header; NetBSD
- * register header */
-#define HPC1_DSP_DMA_CTRL_OFFSET                     0x190u /* inferred */
+ * register header; public IRIX diagnostic; the IRIX microcode */
+#define HPC1_DSP_DMA_CTRL_OFFSET                     0x190u /* established */
 #define HPC1_DSP_DMA_CTRL_FOLDED_SHIFT               2 /* inferred */
 #define HPC1_DSP_DMA_CTRL_FOLDED_MASK                0x1u
 #define HPC1_DSP_DMA_CTRL_FOLDED_INPLACE (HPC1_DSP_DMA_CTRL_FOLDED_MASK << HPC1_DSP_DMA_CTRL_FOLDED_SHIFT)
 #define HPC1_DSP_DMA_CTRL_DIRECTION_SHIFT            1 /* established */
 #define HPC1_DSP_DMA_CTRL_DIRECTION_MASK             0x1u
 #define HPC1_DSP_DMA_CTRL_DIRECTION_INPLACE (HPC1_DSP_DMA_CTRL_DIRECTION_MASK << HPC1_DSP_DMA_CTRL_DIRECTION_SHIFT)
-#define HPC1_DSP_DMA_CTRL_GO_SHIFT                   0 /* inferred */
+#define HPC1_DSP_DMA_CTRL_GO_SHIFT                   0 /* established */
 #define HPC1_DSP_DMA_CTRL_GO_MASK                    0x1u
 #define HPC1_DSP_DMA_CTRL_GO_INPLACE (HPC1_DSP_DMA_CTRL_GO_MASK << HPC1_DSP_DMA_CTRL_GO_SHIFT)
 
 /*
- * A free-running 24-bit counter; what it counts is not stated.
+ * A free-running 24-bit counter, read only. The IRIX microcode timestamps
+ * sample times with it and times its own instruction rate against it; the
+ * public audio diagnostic's comment calls it the GIO bus clock. Its rate is not
+ * stated in any held source.
  */
-/* dsp_counter: r32, space hpc1, reset unknown; IRIX developer header */
-#define HPC1_DSP_COUNTER_OFFSET                      0x194u /* unknown */
+/* dsp_counter: r32, space hpc1, reset unknown; IRIX developer header; public
+ * IRIX diagnostic audiotst.asm; the IRIX microcode */
+#define HPC1_DSP_COUNTER_OFFSET                      0x194u /* inferred */
 
 /*
- * Handshake transmit word, written by the DSP for the host.
+ * Handshake transmit word, written by the DSP for the host. A DSP store sets
+ * host status bit 1; a host read of this word sets the DSP's own status bit 5
+ * (the IRIX microcode queues further words behind that event).
  */
-/* dsp_hand_tx: rw32, space hpc1, reset unknown; IRIX developer header */
-#define HPC1_DSP_HAND_TX_OFFSET                      0x198u /* inferred */
+/* dsp_hand_tx: rw32, space hpc1, reset unknown; IRIX developer header; public
+ * IRIX diagnostic; both IRIX drivers; the IRIX microcode */
+#define HPC1_DSP_HAND_TX_OFFSET                      0x198u /* established */
 
 /*
- * Handshake receive word, written by the host for the DSP.
+ * Handshake receive word, written by the host for the DSP. A host store sets
+ * the DSP's status bit 6; a DSP read of it sets host status bit 2.
  */
-/* dsp_hand_rx: rw32, space hpc1, reset unknown; IRIX developer header */
-#define HPC1_DSP_HAND_RX_OFFSET                      0x19cu /* inferred */
+/* dsp_hand_rx: rw32, space hpc1, reset unknown; IRIX developer header; public
+ * IRIX diagnostic */
+#define HPC1_DSP_HAND_RX_OFFSET                      0x19cu /* established */
 
 /*
  * DSP-to-CPU interrupt status: bit 0 end of DMA, bit 1 the DSP wrote the
- * transmit word, bit 2 the DSP read the receive word.
+ * transmit word, bit 2 the DSP read the receive word. A set bit stays set until
+ * software clears it; the drivers' stores (all ones except one bit) require
+ * write-zero-to-clear, which is inferred, not measured. The DSP's own status
+ * register at the same index has different bit numbers (0 DMA done, 5 host read
+ * transmit, 6 host wrote receive, 7 software yield) and clears by storing zero.
  */
-/* dsp_int_status: r32, space hpc1, reset unknown; IRIX developer header */
-#define HPC1_DSP_INT_STATUS_OFFSET                   0x1a0u /* inferred */
+/* dsp_int_status: r32, space hpc1, reset unknown; IRIX developer header; public
+ * IRIX diagnostic; both IRIX drivers */
+#define HPC1_DSP_INT_STATUS_OFFSET                   0x1a0u /* established */
 
 /*
- * Enable bits for the three DSP interrupt sources.
+ * Enable bits for the three DSP interrupt sources: 1 enables (the shipped
+ * header's comment). Both IRIX drivers store 6 once the interrupt is hooked,
+ * enabling the two handshake sources and not end of DMA.
  */
-/* dsp_int_mask: rw32, space hpc1, reset unknown; IRIX developer header */
-#define HPC1_DSP_INT_MASK_OFFSET                     0x1a4u /* inferred */
+/* dsp_int_mask: rw32, space hpc1, reset unknown; IRIX developer header; the
+ * IRIX 5.3 and 6.5 audio drivers */
+#define HPC1_DSP_INT_MASK_OFFSET                     0x1a4u /* established */
 
 /*
- * DSP miscellaneous control. The PROM stores 9 (reset with 32K SRAM) at
- * start-up, 1 (reset) while it loads the DSP and 8 (run, 32K SRAM) afterwards.
+ * DSP miscellaneous control, shared with the DSP, which stores 8 or 0x48
+ * through it before each DMA. The PROM stores 9 (reset with 32K SRAM) at
+ * start-up, 1 (reset) while it loads the DSP and 8 (run, 32K SRAM) afterwards;
+ * the DSP must never write bit 0.
  */
 /* dsp_misc: rw32, space hpc1, reset unknown; IRIX developer header; NetBSD
  * register header; Indigo PROM */
 #define HPC1_DSP_MISC_OFFSET                         0x1b0u /* inferred */
-#define HPC1_DSP_MISC_PBUS_EXTEND_SHIFT              4 /* inferred */
+#define HPC1_DSP_MISC_PBUS_EXTEND_SHIFT              4 /* established */
 #define HPC1_DSP_MISC_PBUS_EXTEND_MASK               0x7u
 #define HPC1_DSP_MISC_PBUS_EXTEND_INPLACE (HPC1_DSP_MISC_PBUS_EXTEND_MASK << HPC1_DSP_MISC_PBUS_EXTEND_SHIFT)
 #define HPC1_DSP_MISC_SRAM_32K_SHIFT                 3 /* established */
@@ -528,7 +560,8 @@
 #define HPC1_DSP_MISC_RESET_INPLACE (HPC1_DSP_MISC_RESET_MASK << HPC1_DSP_MISC_RESET_SHIFT)
 
 /*
- * DMA burst length and spacing; the fields are not stated.
+ * DMA burst length and spacing; the fields are not stated. All three DSP
+ * programs write 0x4100 at start-up and the host drivers never write it.
  */
 /* dsp_burst: rw32, space hpc1, reset unknown; IRIX developer header; NetBSD
  * register header */

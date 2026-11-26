@@ -75,8 +75,16 @@ for the PROM in SRAM word 1. Details, the pass criterion and what a minimal mode
 - **With a DSP56001 core executing real microcode:** register index 5 must read a value with bit 7 clear (present), register 8 must
   report and clear the five interrupt sources (with the IRQB output raised to the DSP), registers 2, 9 and 10 gate the receive and
   transmit sides and must change the SSI ready flags the programs poll (the diagnostics time out if the ready flags never rise), and
-  the sample clock must come from this part (SSI clock input). That is a full model and is written against **unknown** behaviour;
-  expect to need the IRIX audio microcode (not held) to know what else it reads.
+  the sample clock must come from this part (SSI clock input). The IRIX microcode is held and decoded ([microcode page](../../platforms/ip20/audio-microcode.md#hal1-as-the-microcode-drives-it)); beyond the above it needs a
+  transmit-block event (status bit 2 reading 0) after the transmitter starts, because its start-up loop polls for it, then a transmit non-audio event (bit 3), and it reads register 5 once.
+
+## What the production microcode adds
+
+`hdsp.lod`, the IRIX microcode, is a fourth program that drives this part and the only one that runs while IRIX is up. Compared with the PROM program it writes `tx_ctl` = 1
+(internal 48 kHz clock) at start-up rather than `0x8d`, sets `aes_ctl` to 6 then 7, `adc_left` to `0x32` and `adc_right` to `0x30`, and then runs a transmit-block and transmit
+non-audio sequence. Its interrupt handling shows the status read is active low and acknowledged by writing ones, and `int_enable` is active low as well. The rate fields of registers 9 and 10 are the `HDSP_RATE_*` fields of the
+shipped `hdsp.h`. The input gain index is 1.5 dB per step (the shipped diagnostic names an AD7118). Details, with evidence and what a qtest can discriminate, are on the
+[microcode page](../../platforms/ip20/audio-microcode.md); the host-to-DSP command words that select these values are on the [ring page](../../platforms/ip20/audio-rings.md).
 
 ## Evidence and open questions
 

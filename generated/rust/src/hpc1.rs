@@ -1,6 +1,6 @@
 // @generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 1a4f41fb739e579606a25539449190b265c1c796204554b66426237baee56dc8
+// input sha256 c3b7a588b9768cd8ebf10c2d37226d47e561103796ecd6ba2f3fbb306d0cd886
 // SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -559,27 +559,27 @@ pub mod par_status {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x134;
 }
-/// DSP DMA transfer length in SRAM words. See devices/hollywood-dsp. (inferred)
+/// DSP DMA transfer length in DSP words (the shipped header says SRAM words and 16 bits; the microcode never exceeds 1024, the diagnostics use 48). The D (established)
 pub mod dsp_dma_count {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x180;
 }
-/// Low 16 bits of the memory-side DMA address. (inferred)
+/// Bits 15:0 of the memory-side DMA byte address. A DSP store at y:$ffe1 of a 24-bit value must keep only bits 15:0: the IRIX microcode writes an accumul (established)
 pub mod dsp_gio_low {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x184;
 }
-/// High 16 bits of the memory-side DMA address. (inferred)
+/// Bits 27:16 of the memory-side DMA byte address (28 bits in all): the diagnostic writes 0x840 for 0x08400000 and masks the host value with 0xfff; the I (established)
 pub mod dsp_gio_high {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x188;
 }
-/// 16-bit peripheral-bus (DSP SRAM) address of the DMA. (inferred)
+/// Start address of the DMA in the DSP's Y-space view of the SRAM, in DSP words, counting up one per word. The diagnostic's host test programs 0xc030, th (established)
 pub mod dsp_pbus_addr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x18c;
 }
-/// DSP DMA control. (inferred)
+/// DSP DMA control. (established)
 pub mod dsp_dma_ctrl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x190;
@@ -603,7 +603,7 @@ pub mod dsp_dma_ctrl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod go { // bits 0:0, inferred
+    pub mod go { // bits 0:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -614,36 +614,36 @@ pub mod dsp_dma_ctrl {
         }
     }
 }
-/// A free-running 24-bit counter; what it counts is not stated. (unknown)
+/// A free-running 24-bit counter, read only. The IRIX microcode timestamps sample times with it and times its own instruction rate against it; the public (inferred)
 pub mod dsp_counter {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x194;
 }
-/// Handshake transmit word, written by the DSP for the host. (inferred)
+/// Handshake transmit word, written by the DSP for the host. A DSP store sets host status bit 1; a host read of this word sets the DSP's own status bit 5 (established)
 pub mod dsp_hand_tx {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x198;
 }
-/// Handshake receive word, written by the host for the DSP. (inferred)
+/// Handshake receive word, written by the host for the DSP. A host store sets the DSP's status bit 6; a DSP read of it sets host status bit 2. (established)
 pub mod dsp_hand_rx {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x19c;
 }
-/// DSP-to-CPU interrupt status: bit 0 end of DMA, bit 1 the DSP wrote the transmit word, bit 2 the DSP read the receive word. (inferred)
+/// DSP-to-CPU interrupt status: bit 0 end of DMA, bit 1 the DSP wrote the transmit word, bit 2 the DSP read the receive word. A set bit stays set until s (established)
 pub mod dsp_int_status {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1a0;
 }
-/// Enable bits for the three DSP interrupt sources. (inferred)
+/// Enable bits for the three DSP interrupt sources: 1 enables (the shipped header's comment). Both IRIX drivers store 6 once the interrupt is hooked, ena (established)
 pub mod dsp_int_mask {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1a4;
 }
-/// DSP miscellaneous control. The PROM stores 9 (reset with 32K SRAM) at start-up, 1 (reset) while it loads the DSP and 8 (run, 32K SRAM) afterwards. (inferred)
+/// DSP miscellaneous control, shared with the DSP, which stores 8 or 0x48 through it before each DMA. The PROM stores 9 (reset with 32K SRAM) at start-up (inferred)
 pub mod dsp_misc {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1b0;
-    pub mod pbus_extend { // bits 6:4, inferred
+    pub mod pbus_extend { // bits 6:4, established
         pub const SHIFT: u32 = 4;
         pub const MASK: u32 = 0x7;
         pub const fn get(v: u32) -> u32 {
@@ -694,7 +694,7 @@ pub mod dsp_misc {
         }
     }
 }
-/// DMA burst length and spacing; the fields are not stated. (inferred)
+/// DMA burst length and spacing; the fields are not stated. All three DSP programs write 0x4100 at start-up and the host drivers never write it. (inferred)
 pub mod dsp_burst {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1b4;

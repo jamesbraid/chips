@@ -1,6 +1,6 @@
 {
  "generator": "defs-gen 4",
- "input_sha256": "b396313e787aa345daede108dd656f8d17c2c6d1f003aec5b858c2de640ffe08",
+ "input_sha256": "b7361b8924701c7aa3c02853af1a8dd1d77b09ba3e35cf19f59280eac581b5b0",
  "schema": "defs-flat/1",
  "source": "devices/hal1/registers.toml",
  "profile": "public",
@@ -24,7 +24,7 @@
    "name": "adc_left.gain",
    "hi": 7,
    "lo": 2,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "hal1",
@@ -53,7 +53,7 @@
    "name": "adc_right.gain",
    "hi": 7,
    "lo": 2,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "hal1",
@@ -216,7 +216,7 @@
    "name": "adc_ctl.rate",
    "hi": 6,
    "lo": 1,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "hal1",
@@ -253,7 +253,7 @@
    "name": "tx_ctl.divide",
    "hi": 6,
    "lo": 4,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "hal1",
@@ -261,7 +261,7 @@
    "name": "tx_ctl.clock_source",
    "hi": 3,
    "lo": 2,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "hal1",
@@ -269,7 +269,7 @@
    "name": "tx_ctl.ratio",
    "hi": 1,
    "lo": 1,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "hal1",

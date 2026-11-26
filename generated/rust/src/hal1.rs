@@ -1,6 +1,6 @@
 // @generated from devices/hal1/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 b396313e787aa345daede108dd656f8d17c2c6d1f003aec5b858c2de640ffe08
+// input sha256 b7361b8924701c7aa3c02853af1a8dd1d77b09ba3e35cf19f59280eac581b5b0
 // HAL1 audio gate array behind the Indigo's DSP56001 (R3000 and R4000 boards)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -10,7 +10,7 @@
 pub mod adc_left {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x0;
-    pub mod gain { // bits 7:2, inferred
+    pub mod gain { // bits 7:2, established
         pub const SHIFT: u32 = 2;
         pub const MASK: u32 = 0x3f;
         pub const fn get(v: u32) -> u32 {
@@ -35,7 +35,7 @@ pub mod adc_left {
 pub mod adc_right {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x1;
-    pub mod gain { // bits 7:2, inferred
+    pub mod gain { // bits 7:2, established
         pub const SHIFT: u32 = 2;
         pub const MASK: u32 = 0x3f;
         pub const fn get(v: u32) -> u32 {
@@ -161,7 +161,7 @@ pub mod int_status {
 pub mod adc_ctl {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x9;
-    pub mod rate { // bits 6:1, inferred
+    pub mod rate { // bits 6:1, established
         pub const SHIFT: u32 = 1;
         pub const MASK: u32 = 0x3f;
         pub const fn get(v: u32) -> u32 {
@@ -196,7 +196,7 @@ pub mod tx_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod divide { // bits 6:4, inferred
+    pub mod divide { // bits 6:4, established
         pub const SHIFT: u32 = 4;
         pub const MASK: u32 = 0x7;
         pub const fn get(v: u32) -> u32 {
@@ -206,7 +206,7 @@ pub mod tx_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod clock_source { // bits 3:2, inferred
+    pub mod clock_source { // bits 3:2, established
         pub const SHIFT: u32 = 2;
         pub const MASK: u32 = 0x3;
         pub const fn get(v: u32) -> u32 {
@@ -216,7 +216,7 @@ pub mod tx_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod ratio { // bits 1:1, inferred
+    pub mod ratio { // bits 1:1, established
         pub const SHIFT: u32 = 1;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {

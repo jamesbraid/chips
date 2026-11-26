@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 1a4f41fb739e579606a25539449190b265c1c796204554b66426237baee56dc8 -->
+<!-- input sha256 c3b7a588b9768cd8ebf10c2d37226d47e561103796ecd6ba2f3fbb306d0cd886 -->
 <genxml unit="hpc1" prefix="HPC1" title="SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)" from="IRIX developer header">
   <doc>The first-generation peripheral controller of the Indigo: Ethernet, SCSI and parallel-port DMA channels, the DSP audio interface, an endian and revision byte, the auxiliary byte that bit-bangs the serial EEPROM, and the decode of the peripheral windows behind it (Ethernet, SCSI, serial, clock, interrupt controller). Offsets are from the start of one HPC1 window; the primary HPC1 sits at physical 1fb80000. Every register sits in a 32-bit slot and a narrower register uses the byte lane its field bits name. Grades say how each item was derived: established means read in a shipped IRIX driver object, the shipped developer header, a PROM image or a public driver as the source records; inferred means a reasoned reading, with the reasoning in devices/hpc1/README.md. No specification for the HPC1 is held.</doc>
   <space name="hpc1" unit="byte"/>
@@ -156,49 +156,49 @@
   <struct name="PAR_STATUS" size="4" grade="established" from="IRIX developer header; IRIX parallel driver" register="yes" offset="0x134" access="rw" space="hpc1" reset="unknown">
     <doc>Parallel port external status and remote register, one byte in bits 23:16 of the word. A DMA read start stores 1 and a write start stores 3; the reset routine clears it then stores 3.</doc>
   </struct>
-  <struct name="DSP_DMA_COUNT" size="4" grade="inferred" from="IRIX developer header; NetBSD register header" register="yes" offset="0x180" access="rw" space="hpc1" reset="unknown">
-    <doc>DSP DMA transfer length in SRAM words. See devices/hollywood-dsp.</doc>
+  <struct name="DSP_DMA_COUNT" size="4" grade="established" from="IRIX developer headers; public IRIX diagnostics (host and DSP sides); IRIX microcode" register="yes" offset="0x180" access="rw" space="hpc1" reset="unknown">
+    <doc>DSP DMA transfer length in DSP words (the shipped header says SRAM words and 16 bits; the microcode never exceeds 1024, the diagnostics use 48). The DSP programs it at y:$ffe0. See platforms/ip20/audio-microcode.md.</doc>
   </struct>
-  <struct name="DSP_GIO_LOW" size="4" grade="inferred" from="IRIX developer header" register="yes" offset="0x184" access="rw" space="hpc1" reset="unknown">
-    <doc>Low 16 bits of the memory-side DMA address.</doc>
+  <struct name="DSP_GIO_LOW" size="4" grade="established" from="IRIX developer header; public IRIX diagnostic; the IRIX microcode" register="yes" offset="0x184" access="rw" space="hpc1" reset="unknown">
+    <doc>Bits 15:0 of the memory-side DMA byte address. A DSP store at y:$ffe1 of a 24-bit value must keep only bits 15:0: the IRIX microcode writes an accumulator whose bits 23:16 are not zero.</doc>
   </struct>
-  <struct name="DSP_GIO_HIGH" size="4" grade="inferred" from="IRIX developer header" register="yes" offset="0x188" access="rw" space="hpc1" reset="unknown">
-    <doc>High 16 bits of the memory-side DMA address.</doc>
+  <struct name="DSP_GIO_HIGH" size="4" grade="established" from="IRIX developer header; public IRIX diagnostic; the IRIX microcode" register="yes" offset="0x188" access="rw" space="hpc1" reset="unknown">
+    <doc>Bits 27:16 of the memory-side DMA byte address (28 bits in all): the diagnostic writes 0x840 for 0x08400000 and masks the host value with 0xfff; the IRIX microcode writes at most 0xfff.</doc>
   </struct>
-  <struct name="DSP_PBUS_ADDR" size="4" grade="inferred" from="IRIX developer header" register="yes" offset="0x18c" access="rw" space="hpc1" reset="unknown">
-    <doc>16-bit peripheral-bus (DSP SRAM) address of the DMA.</doc>
+  <struct name="DSP_PBUS_ADDR" size="4" grade="established" from="IRIX developer header; public IRIX diagnostic (host and DSP sides); IRIX microcode" register="yes" offset="0x18c" access="rw" space="hpc1" reset="unknown">
+    <doc>Start address of the DMA in the DSP's Y-space view of the SRAM, in DSP words, counting up one per word. The diagnostic's host test programs 0xc030, the address of its DSP-side buffer read_back (y:$c030); the IRIX microcode also points it at its own descriptor words. Whether on-chip DSP memory or the peripherals are reachable is unknown.</doc>
   </struct>
-  <struct name="DSP_DMA_CTRL" size="4" grade="inferred" from="IRIX developer header; NetBSD register header" register="yes" offset="0x190" access="rw" space="hpc1" reset="unknown">
+  <struct name="DSP_DMA_CTRL" size="4" grade="established" from="IRIX developer header; NetBSD register header; public IRIX diagnostic; the IRIX microcode" register="yes" offset="0x190" access="rw" space="hpc1" reset="unknown">
     <doc>DSP DMA control.</doc>
     <field name="folded" start="2" size="1" type="uint" grade="inferred"/>
     <field name="direction" start="1" size="1" type="uint" grade="established"/>
-    <field name="go" start="0" size="1" type="uint" grade="inferred"/>
+    <field name="go" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="DSP_COUNTER" size="4" grade="unknown" from="IRIX developer header" register="yes" offset="0x194" access="r" space="hpc1" reset="unknown">
-    <doc>A free-running 24-bit counter; what it counts is not stated.</doc>
+  <struct name="DSP_COUNTER" size="4" grade="inferred" from="IRIX developer header; public IRIX diagnostic audiotst.asm; the IRIX microcode" register="yes" offset="0x194" access="r" space="hpc1" reset="unknown">
+    <doc>A free-running 24-bit counter, read only. The IRIX microcode timestamps sample times with it and times its own instruction rate against it; the public audio diagnostic's comment calls it the GIO bus clock. Its rate is not stated in any held source.</doc>
   </struct>
-  <struct name="DSP_HAND_TX" size="4" grade="inferred" from="IRIX developer header" register="yes" offset="0x198" access="rw" space="hpc1" reset="unknown">
-    <doc>Handshake transmit word, written by the DSP for the host.</doc>
+  <struct name="DSP_HAND_TX" size="4" grade="established" from="IRIX developer header; public IRIX diagnostic; both IRIX drivers; the IRIX microcode" register="yes" offset="0x198" access="rw" space="hpc1" reset="unknown">
+    <doc>Handshake transmit word, written by the DSP for the host. A DSP store sets host status bit 1; a host read of this word sets the DSP's own status bit 5 (the IRIX microcode queues further words behind that event).</doc>
   </struct>
-  <struct name="DSP_HAND_RX" size="4" grade="inferred" from="IRIX developer header" register="yes" offset="0x19c" access="rw" space="hpc1" reset="unknown">
-    <doc>Handshake receive word, written by the host for the DSP.</doc>
+  <struct name="DSP_HAND_RX" size="4" grade="established" from="IRIX developer header; public IRIX diagnostic" register="yes" offset="0x19c" access="rw" space="hpc1" reset="unknown">
+    <doc>Handshake receive word, written by the host for the DSP. A host store sets the DSP's status bit 6; a DSP read of it sets host status bit 2.</doc>
   </struct>
-  <struct name="DSP_INT_STATUS" size="4" grade="inferred" from="IRIX developer header" register="yes" offset="0x1a0" access="r" space="hpc1" reset="unknown">
-    <doc>DSP-to-CPU interrupt status: bit 0 end of DMA, bit 1 the DSP wrote the transmit word, bit 2 the DSP read the receive word.</doc>
+  <struct name="DSP_INT_STATUS" size="4" grade="established" from="IRIX developer header; public IRIX diagnostic; both IRIX drivers" register="yes" offset="0x1a0" access="r" space="hpc1" reset="unknown">
+    <doc>DSP-to-CPU interrupt status: bit 0 end of DMA, bit 1 the DSP wrote the transmit word, bit 2 the DSP read the receive word. A set bit stays set until software clears it; the drivers' stores (all ones except one bit) require write-zero-to-clear, which is inferred, not measured. The DSP's own status register at the same index has different bit numbers (0 DMA done, 5 host read transmit, 6 host wrote receive, 7 software yield) and clears by storing zero.</doc>
   </struct>
-  <struct name="DSP_INT_MASK" size="4" grade="inferred" from="IRIX developer header" register="yes" offset="0x1a4" access="rw" space="hpc1" reset="unknown">
-    <doc>Enable bits for the three DSP interrupt sources.</doc>
+  <struct name="DSP_INT_MASK" size="4" grade="established" from="IRIX developer header; the IRIX 5.3 and 6.5 audio drivers" register="yes" offset="0x1a4" access="rw" space="hpc1" reset="unknown">
+    <doc>Enable bits for the three DSP interrupt sources: 1 enables (the shipped header's comment). Both IRIX drivers store 6 once the interrupt is hooked, enabling the two handshake sources and not end of DMA.</doc>
   </struct>
   <struct name="DSP_MISC" size="4" grade="inferred" from="IRIX developer header; NetBSD register header; Indigo PROM" register="yes" offset="0x1b0" access="rw" space="hpc1" reset="unknown">
-    <doc>DSP miscellaneous control. The PROM stores 9 (reset with 32K SRAM) at start-up, 1 (reset) while it loads the DSP and 8 (run, 32K SRAM) afterwards.</doc>
-    <field name="pbus_extend" start="4" size="3" type="uint" grade="inferred"/>
+    <doc>DSP miscellaneous control, shared with the DSP, which stores 8 or 0x48 through it before each DMA. The PROM stores 9 (reset with 32K SRAM) at start-up, 1 (reset) while it loads the DSP and 8 (run, 32K SRAM) afterwards; the DSP must never write bit 0.</doc>
+    <field name="pbus_extend" start="4" size="3" type="uint" grade="established"/>
     <field name="sram_32k" start="3" size="1" type="uint" grade="established"/>
     <field name="irqa_high" start="2" size="1" type="uint" grade="inferred"/>
     <field name="irqa" start="1" size="1" type="uint" grade="inferred"/>
     <field name="reset" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="DSP_BURST" size="4" grade="inferred" from="IRIX developer header; NetBSD register header" register="yes" offset="0x1b4" access="rw" space="hpc1" reset="unknown">
-    <doc>DMA burst length and spacing; the fields are not stated.</doc>
+    <doc>DMA burst length and spacing; the fields are not stated. All three DSP programs write 0x4100 at start-up and the host drivers never write it.</doc>
   </struct>
   <struct name="AUX" size="4" grade="established" from="IRIX developer header; IRIX kernel; NetBSD register header; Indigo PROM" register="yes" offset="0x1bc" access="rw" space="hpc1" reset="unknown">
     <doc>The auxiliary byte: the console LED and the four wires of the serial EEPROM. Bit 0 is shared by the LED and the EEPROM protect-register enable.</doc>
