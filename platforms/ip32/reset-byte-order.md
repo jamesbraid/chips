@@ -130,6 +130,8 @@ The processor manuals close the other doors: byte order is a reset-time setting,
 | Whether a little-endian CPU gets correct lanes from CRIME and MACE | The same, or a documented little-endian O2 run. None is held |
 | Whether SGI ever ran an O2 little-endian | Nothing held says so (section 4) |
 
+**Module-level detail.** [cpu-module-connector.md](cpu-module-connector.md) records what the held documents say about the eight pads of the R5000-family mode PROM, the reset path from CRIME to the processor's power-OK input (CRIME 1.5 leaves `DCOK` asserted on a software cold reset; CRIME 1.1 is undocumented), and which restarts certainly re-read the stream (a power cycle, which the front-panel reset button performs).
+
 ## What remains unknown
 
 The settle routes are in the table in section 6.
