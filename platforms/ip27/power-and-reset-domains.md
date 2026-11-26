@@ -82,7 +82,7 @@ The R5000 family has the same three entries and the same vector. Its details are
 - **Timing.** The controller answers `rst`, waits about 1 s, then pulses reset for 100 ms. A second `rst` during the wait restarts the wait. **Unknown** for this page: the controller command set comes from the module controller, not from a published manual held here, so the timing is not settled by anything cited.
 - **Reach.** The rack guide says the reset button "initiates a system-wide reset" and needs the key in Diagnostic position (page 112). That module reset reaches every node in the module is **established** only as far as that sentence goes. An earlier version quoted "all node cards in this module"; no such wording appears in the guide. That no command selects one node is **inferred** from the Roadmap command table.
 - **Routers, Crossbows and XIO boards.** Whether the module reset line reaches them is **unknown**. A midplane schematic or a register read before and after reset would settle it. Software does not depend on it: the processor's reset path sends its own warm reset down the XIO link.
-- **Processor entry.** Whether the reset line gives a cold or a soft entry is **unknown**. The O200 guide says the reset button reboots and skips the automatic power-on diagnostic tests (page 97). That fits either entry. A trace of processor Status at the reset vector after a module reset would settle it.
+- **Processor entry.** Whether the reset line gives a cold or a soft entry is **unknown** from the manuals. The O200 guide says the reset button reboots and skips the automatic power-on diagnostic tests (page 97). That fits either entry. The PROM's own two-pass reset logic treats a controller reset as one that reaches its cold path (a *software expectation*, see [above](#reset-kinds-per-source-and-whether-the-mode-word-reloads)). A trace of processor Status at the reset vector after a module reset would settle it.
 - **Memory.** Inferred preserved, because no power is removed. Whether the reset line interrupts refresh is **unknown**.
 
 ### NMI
@@ -99,6 +99,63 @@ Register layout and bit meanings are on [hub-network-interface](../../devices/hu
 - Bit 7 carries the reset over the link. A Hub that receives it resets its node unless its protection bit 0 is clear. A Router forwards it according to its permits and port reset masks. Bits 7 and 0 together reach every node the fences admit. **inferred**. Bit 7 alone is **unknown**.
 - Bit 1 resets one link and nothing else. **inferred**.
 - Port reset bits act on Hubs and Routers. Nothing in the controller's state changes. **inferred**: the controller is on standby power and no Hub register drives it except through its serial and I2C commands.
+
+## Reset kinds per source, and whether the mode word reloads
+
+Added to answer what the whole-Hub reset (the value `0x81` stored to the network interface's port reset register) resets, the
+processors included, and which reset sources reload the R10000's mode word. Ratings: the grades above, and in the table the rating the
+QEMU manual pages use (*established* for a published manual, *software expectation* for what the stock PROM or IRIX relies on,
+*inferred*, *unknown*). Nothing was run and no hardware was read.
+
+**What `0x81` is.** The shipped Hub header names the register's bit 0 "reset entire hub" and bit 7 "send warm reset" (`hubni.h`
+from the IRIX 6.5 media). The IP27 manual's vector-write example uses `0x80` as the "warm reset code" written to a remote Hub's port reset
+register (Origin200/2000 IP27 PROM Technical Reference Manual, 108-0170-001, chapter 6, printed p. 6-2). So `0x81` is a whole-Hub
+reset plus a warm reset sent out the network port. Established for the names and the example, *established*.
+
+**Who writes it.** The PROM's POD `reset` command is this store (the command prints "Resetting the system" and calls the routine that
+stores `0x81` after a delay; `stand/arcs/IP27prom/exec.c`, `pod.c`). IRIX's restart path stores it, as does its fallback when the
+controller's reset command fails (`irix/kern/ml/SN/klarcs.c`, `SN0/sysctlr.c`, `SN0/IP27.c`), and so do the PROM's partition code and its
+main routine, through the same routine. Established (read), *software expectation*. The manual says the POD `reset` command "causes the local node to reset"
+and that the signal propagates over the CrayLinks to the other nodes of the partition, stopping at barriers the operating system has
+set in the routers (section 4.3.6, printed p. 4-12; section 4.4.1, printed p. 4-27, says the same for the controller's reset). *Established*.
+
+**It resets the processors.** The cold path of the PROM's reset entry (`stand/arcs/IP27prom/entry.s`) does the following on its first
+pass: it stores a marker word (`0x52737430`) to a processor-interface register, stores `0x81` to the port reset register, sets
+the progress code "waiting for reset to go" and spins forever. The spin has no exit. The same code runs again after the reset, finds the
+marker, and carries on with normal start-up. So the PROM relies on the Hub reset restarting the very processor that wrote it. That
+processor then reaches the cold path again, not the soft-reset path, because the soft-reset test (Status `SR` set) comes first in the same
+entry code and sends such a restart to its soft-reset handler. Established for the code, which PROM 6.156 carries at `0x1fc00e98` to `0x1fc00f18`
+(marker store `0x1fc00ec0`, `0x81` store `0x1fc00ee0`, progress code `0xa6` at `0x1fc00f18`, all ahead of the memory bring-up); *software expectation* for the hardware behaviour: a Hub reset gives both processors a **cold** entry with `SR` clear.
+The source comment says why there are two passes: a reset that comes from the system controller does not propagate cleanly outside
+its module, and the PROM cannot tell controller resets from network resets, so it always repeats the Hub reset once.
+
+**What survives it.** The marker register is read on the second pass, so it survives a Hub reset. The kernel's restart marker, which
+IRIX stores to another processor-interface register before storing `0x81` and the PROM reads on the next start to skip diagnostics, relies on the
+same thing (see [prom-node-numbering.md](prom-node-numbering.md#reboot-reset-type-ip27-kernel-restart-path-and-what-prom-6156-reads-to-tell-a-restart-from-a-power-on)).
+Both are *software expectations*. What else the Hub keeps (memory contents, the other processor-interface registers, node
+numbering) is **unknown**: the PROM redoes memory configuration, directory initialisation and node numbering on each pass.
+
+**The mode word.** The stock PROM compares Config with the flash word on every cold pass, before the Hub reset
+([reset-mode-bits.md](../ip35/reset-mode-bits.md)). The second pass repeats that check, so a processor that reloaded the flash word passes it again. With replay from flash (see that page)
+the Hub reset reloads the word. *Inferred*.
+
+### Reset kinds per source, and whether the mode word reloads
+
+| Source | Reaches | Processor entry | Mode word reloaded | Grade | QEMU rating |
+|---|---|---|---|---|---|
+| Power-on, AC cycle | the module | cold, `SR` clear | yes | established ([above](#power-on)) | *established* |
+| Controller `rst`, front reset button | every node in the module, propagating over the links to the partition | cold, from the PROM's two-pass logic | yes, by replay | cold: software expectation; reload: inferred | *software expectation*, *inferred* |
+| POD `reset`, IRIX restart, `0x81` to the port reset register | this Hub and both processors, plus a warm reset out the port to the partition | cold | yes, by replay | cold: software expectation (the PROM spins until reset and expects the cold path); reload: inferred | *software expectation*, *inferred* |
+| Port reset register, bit 0 alone | this Hub | not stated; cold if it is the same reset as `0x81` | not stated | unknown | *unknown* |
+| Port reset register, bit 7 alone | a warm reset on the link; the local effect is not stated | not stated | not stated | unknown | *unknown* |
+| Hub built-in self test (`bist le`, `bist ae`) | this Hub, then the node resets itself because the Hub state is randomised | not stated | not stated | the manual says the node is reset automatically (section 4.3, printed p. 4-15) | *established* for the reset, *unknown* for the entry |
+| Hub soft reset register (`PI_SOFTRESET`), after the hard-reset flag is cleared | both processors on the node only | soft, `SR` set: the PROM prints that it is taking over POD mode | no | software expectation (the POD and monitor `softreset` commands clear the flag first, then store 1; the processor reset is soft because the PROM routes `SR` set to its soft-reset path) | *software expectation* |
+| Hub NMI registers, controller `nmi` | one processor, or all in the module | NMI, `SR` and `NMI` set | no | established (R10000 manual; controller `nmi`) | *established* |
+| The flash tools' "restart CPUs" step (CPU enable then NMI per node) | the flashed node's processors | NMI, not a reset | no | software expectation: the tool prints "reset required", and its soft-reset store is compiled out because a soft reset made memory unreliable | *software expectation* |
+
+The hard-reset flag (`PI_HARDRESET_BIT`) is a bit that software clears before a soft reset; its set state is the power-on state.
+That the Hub uses it to choose which reset line the processor gets is **inferred** from the clear-then-store order in both soft-reset
+commands; no source says so.
 
 ## Power-on
 
@@ -119,7 +176,8 @@ The base I/O timekeeper's clock and its SRAM are on a battery and keep running w
 
 | Unknown | What would settle it |
 |---|---|
-| Whether `rst` and the reset button give the processors a cold or a soft entry | A trace of processor Status at the reset vector after a module reset, on hardware |
+| Whether `rst` and the reset button give the processors a cold or a soft entry (the PROM expects cold) | A trace of processor Status at the reset vector after a module reset, on hardware |
+| Whether the whole-Hub reset also resets memory contents, and which processor-interface registers it leaves alone | The Hub specification (not held), or register reads before and after one reset |
 | Whether the module reset line reaches Routers, Crossbows and XIO boards | Midplane schematics, or register reads before and after a module reset |
 | Whether a separate power-fail interrupt wire reaches the Hubs, besides the controller's message | Node board schematics or the Hub specification |
 | What the 5 V auxiliary rail feeds on the Origin 2000 midplane besides the controller | Midplane documentation |
