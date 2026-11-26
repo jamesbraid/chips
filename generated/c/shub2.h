@@ -1,7 +1,7 @@
 /* generated from devices/shub/registers.shub2.toml by defs-gen - do not edit,
  * change the source */
 /* defs-gen 4 */
-/* input sha256 b26a148bb2bcfe478dcba717497c1132ccff1308547b8a302a07e4d9f875fce9 */
+/* input sha256 dcb7a0488693e921e9353c1ed81edb0b282a15b6f16ff02b78032a93b27eb761 */
 /* SHub 2 registers outside the I/O interface, differences from SHub 1 */
 #ifndef SHUB2_GEN_H
 #define SHUB2_GEN_H
@@ -1176,6 +1176,28 @@
 /* scratch24: rw64, reset unknown */
 /* established */
 #define SHUB2_SCRATCH24                              0x101d0c00
+
+/*
+ * Coherent request buffer timeout skid, the SHub 2 counterpart of SHub 1's
+ * register of the same name (0x1_2000_0180). The node set-up method reads it
+ * once, ignores the value, and writes back (value with bits 63, 62 and 5:0
+ * cleared) | 0xf00 | 6: bits 11:8 set, 6 in bits 5:0. Nothing reads it back.
+ * Any 64-bit value lets the PROM continue; plain storage satisfies it. The
+ * reset value is unknown (SHub 1's 7 comes from a different chip's header).
+ * Offset in the local window (add 0x2_0000_0000).
+ */
+/* crb_timeout_skid: rw64, reset unknown */
+/* established */
+#define SHUB2_CRB_TIMEOUT_SKID                       0x20000180
+#define SHUB2_CRB_TIMEOUT_SKID_RESET_SKID_COUNT_SHIFT 63 /* inferred */
+#define SHUB2_CRB_TIMEOUT_SKID_RESET_SKID_COUNT_MASK 0x1ull
+#define SHUB2_CRB_TIMEOUT_SKID_RESET_SKID_COUNT_INPLACE (SHUB2_CRB_TIMEOUT_SKID_RESET_SKID_COUNT_MASK << SHUB2_CRB_TIMEOUT_SKID_RESET_SKID_COUNT_SHIFT)
+#define SHUB2_CRB_TIMEOUT_SKID_TIMEOUT_ENABLES_SHIFT 8 /* inferred */
+#define SHUB2_CRB_TIMEOUT_SKID_TIMEOUT_ENABLES_MASK  0xfull
+#define SHUB2_CRB_TIMEOUT_SKID_TIMEOUT_ENABLES_INPLACE (SHUB2_CRB_TIMEOUT_SKID_TIMEOUT_ENABLES_MASK << SHUB2_CRB_TIMEOUT_SKID_TIMEOUT_ENABLES_SHIFT)
+#define SHUB2_CRB_TIMEOUT_SKID_SKID_SHIFT            0 /* inferred */
+#define SHUB2_CRB_TIMEOUT_SKID_SKID_MASK             0x3full
+#define SHUB2_CRB_TIMEOUT_SKID_SKID_INPLACE (SHUB2_CRB_TIMEOUT_SKID_SKID_MASK << SHUB2_CRB_TIMEOUT_SKID_SKID_SHIFT)
 
 /*
  * Which processor slices of the node are present. The firmware tests bit 0 and
