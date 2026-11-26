@@ -28,9 +28,9 @@ access and takes the four wait states the programs configure (below).
 | `y:$ffe6` | `+0x198` | handshake transmit: a DSP store sets host interrupt status bit 1; a host read sets DSP interrupt status bit 5 | established |
 | `y:$ffe7` | `+0x19c` | handshake receive: a host store sets DSP interrupt status bit 6 (the microcode clears it and ignores it); a DSP read sets host interrupt status bit 2 | established |
 | `y:$ffe8` | `+0x1a0` (the host's own status register there numbers its bits 0 to 2) | DSP interrupt status: bit 0 end of DMA, bit 5 host read the transmit word, bit 6 host wrote the receive word, bit 7 software yield (below). **Write zero to clear**: every program clears a bit by storing the complement of its mask. | established **[source] [lod]** |
-| `y:$ffe9` | `+0x1a4` (the host's mask register there has its own bits) | DSP interrupt mask, **1 enables**: the diagnostic enables bits 5 and 6 with `(1<<5)\|(1<<6)`; the microcode enables bits 0, 5, 6, 7 (`$e1`). | established **[source] [lod]** |
-| `y:$ffea` | `+0x1a8`, not named by any header | interrupt configuration: `$61` in the DSP diagnostic, `$3e1` in the audio diagnostic and the microcode (bits 0, 5, 6 always; 7, 8, 9 added). Never read back. | meaning **unknown** |
-| `y:$ffeb` | `+0x1ac`, not named by any header | interrupt polarity: `0` at start-up; the microcode toggles bit 7 (`0` then `$80`) to raise its software-yield interrupt | bit 7 inferred, others **unknown** |
+| `y:$ffe9` | `+0x1a4` (the host's mask register there has its own bits) | DSP interrupt mask, **1 enables**: the diagnostic enables bits 5 and 6 with `(1<<5)\|(1<<6)`; the microcode starts with bits 0, 5, 6, 7 enabled (`$e1`) and sets and clears bits 1 to 3 around its HAL1 interrupt work (`p:$e9bf` to `$ea3a`; what those bits are is **unknown**). | established **[source] [lod]** |
+| `y:$ffea` | `+0x1a8`, not named by any shipped IRIX header (the diagnostics' include file names it) | interrupt configuration: `$61` in the DSP diagnostic, `$3e1` in the audio diagnostic and the microcode (bits 0, 5, 6 always; 7, 8, 9 added). Never read back. The microcode also clears status bits 8 and 9 (`p:$e5e7`, `$e5ea`); what they are is **unknown**. | meaning **unknown** |
+| `y:$ffeb` | `+0x1ac`, not named by any shipped IRIX header (the diagnostics' include file names it) | interrupt polarity: `0` at start-up; the microcode toggles bit 7 (`0` then `$80`) to raise its software-yield interrupt | bit 7 inferred, others **unknown** |
 | `y:$ffec` | `+0x1b0` | the miscellaneous register the host also writes. The microcode stores `8` at start and before every header fetch and index update, and the ring descriptor's value before each data move (`8` for the control rings, `$48` for a sample ring: 24-to-32 bit sign extension on DSP-to-memory moves). Bit 0 is the host's DSP reset, so the DSP must never write 1. | established for the values; shared register inferred from the identical meaning |
 | `y:$ffed` | `+0x1b4` | DMA ballistics: `$4100` in all three programs; the host driver never writes `+0x1b4`. The fields are **unknown**. | unknown |
 
@@ -38,7 +38,7 @@ The host side values: `+0x1a4` the host interrupt mask. **Both IRIX drivers stor
 `hdspinit`: a store of 0, then 6 once `setlclvector` has run) and the shipped header says "1 enables" for the three sources, so the
 polarity is **1 enables**, bit 1 (the DSP wrote the handshake word) and bit 2 (the DSP read it) are enabled and end of DMA (bit 0) is not.
 This corrects the earlier reading, which found only the store of 0. **Established [source] [6.5 indigo_dd] [5.3 hdsp]**. `+0x1a0` host status:
-both drivers clear bit 1 with a store of all ones but bit 1 in `hdsp.o`, which sets bits 0 and 2 if the register held a plain value; the
+the 5.3 `hdsp.o` clears bit 1 with a store of all ones but bit 1 (the 6.5 driver uses a read-modify-write), which sets bits 0 and 2 if the register held a plain value; the
 driver would then see its handshake-read interrupt at once and storm. Write-zero-to-clear is therefore required for 5.3 to work: **inferred**
 (software expectation, one reading each).
 
@@ -137,10 +137,10 @@ A model may latch at the rising edge of bit 14, as it does now. A hardware measu
 
 - **The PROM's `tx_ctl = 0x8d`.** The write selects source 3, the AES receiver, with no scaling and transmit enabled, and the PROM source's comment says so. The tune data in the
   same source assumes 48 kHz: every note frequency is scaled by `256/48000`, and the full chime lasts 83,782 samples, so it plays for 1.745 s at 48 kHz.
-  The chime is audible on boards with no digital input connected, so the AES source must still deliver a usable clock then, or the chime plays at whatever
+  The PROM plays the chime on every boot with the default volume, with no check for a digital input, so on a board with none connected the AES source must still deliver a usable clock, or the chime plays at whatever
   a free-running receiver yields. Which is true is **unknown**; **48 kHz is the only rate the software assumes**, **inferred**, and a model should use it for source 3 when no digital input exists.
 - **Bus control** `x:$fffe` = `$0004` in the PROM program and the microcode: the register holds four 4-bit wait-state fields, X memory, Y memory, P memory and I/O from the top
-  nibble down (DSP56001 manual, figure 9-9). So the **external SRAM has zero wait states in all three spaces and external I/O has four**. Established for the
+  nibble down (DSP56001 manual, section 9.2.2 and figure 9-10). So the **external SRAM has zero wait states in all three spaces and external I/O has four**. Established for the
   register value and the manual's layout **[PROM] [lod]**. The I/O wait states apply to the HPC1 interface, the Z85C30s, the clock chip and the converters at `y:$ffc0` and above.
 - **DSP clock.** No source states the crystal. The PROM source gives its 100-iteration `do` loop of `nop` as a 10 microsecond delay, which makes an instruction cycle 100 ns and the clock
   20 MHz, the figure the earlier note took from a third-party emulator. The audio diagnostic times a 99,996-cycle loop against the HPC1 counter, but its comment, its variable name and its arithmetic imply three different durations (0.1 s, 10 ms and 20 ms), so it

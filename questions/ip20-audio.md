@@ -18,7 +18,7 @@ tune player and its call sites, what calls `dsp_activate` in 6.5, and the boards
 - **HAL1's identity and register fields beyond the programs.** No data sheet or schematic is held. Unknown: the AES clock behaviour when no digital input is present, the sense of
   `tx_ctl` bit 7, what register 6 (called a simulation register) does, and which register index is the revision key (the DSP reads index 5; the PROM's host loader calls it 7).
   Route: the Indigo hardware guide or schematic, or the part's data sheet.
-- **What clock the SSI gets when the PROM writes `tx_ctl` = `0x8d`.** The source selects the AES receiver and assumes 48 kHz; the chime is audible with no digital input. Route: a
+- **What clock the SSI gets when the PROM writes `tx_ctl` = `0x8d`.** The source selects the AES receiver and assumes 48 kHz, and the PROM plays the chime without checking for a digital input. Route: a
   hardware measurement or the gate array's documentation.
 - **Which edge latches a HAL1 write.** Not decidable from software: only bit 14 changes between the three stores. Route: the gate array's timing.
 - **The SSI word clock and frame format.** The programs fix the DSP side (24-bit words, one per frame, slave to external clock and sync, left word first); the rate follows `tx_ctl` and the

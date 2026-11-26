@@ -41,7 +41,7 @@ decode. With the glue rules above the program should run; it was not run by this
 ## The factory ROMs
 
 - **X ROM, `$100` to `$1ff`**: positive mu-law expansion table (128 entries) and A-law expansion table (128 entries), 24-bit values. **Unknown values**: the held manual
-  refers to them as listed in "Appendix D" of a later edition and in a data sheet.
+  points to an "Appendix D" that this copy does not contain and to a data sheet.
 - **Y ROM, `$100` to `$1ff`**: a full four-quadrant 24-bit sine, 256 entries, one cycle across the table. What the shipped software tells us is
   only: it is read at 256 entries with modulo 256 by the PROM chime program (frequency `f` is added as `f * 256 / 48000` of a table step per sample);
   the audio diagnostic copies it to RAM, sends it through the SSI and expects the result at a full-scale 16-bit sine's power to about 0.01 percent in amplitude. Entry 0 is at
