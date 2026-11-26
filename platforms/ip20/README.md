@@ -14,6 +14,9 @@ Pages for this board:
 - [graphics-dma.md](graphics-dma.md): how the Express (GR2) driver uses the MC graphics DMA engine: GIO port address, modes `0x54`/`0x56`, geometry, completion polling.
 - [vme.md](vme.md): why IRIX prints "VME bus: adapter 0" on an Indigo that has no VME slot, and what makes it stop.
 - [audio.md](audio.md): the DSP56001 audio block as the host sees it: HPC1 DSP registers and SRAM, the PROM's probe and boot chime, what a model needs.
+- [audio-microcode.md](audio-microcode.md): what the IRIX microcode and the DSP diagnostics do to the HPC1 DSP registers, HAL1, the SSI and the timer: interrupts, start-up polls, transmit rate decode, folded DMA and the unexplained bits.
+- [audio-rings.md](audio-rings.md): the ring protocol between the IRIX audio driver and the microcode: layouts, who moves which index, the `intreq` and `fillpt` interrupt rule, command and reply words.
+- [audio-dsp56001.md](audio-dsp56001.md): the DSP56001 against a 56300-family core: the priority register, the SCI timer and the factory sine, mu-law and A-law ROM contents.
 - Chips on the board: [MC](../../devices/mc/README.md), [INT2](../../devices/int2/README.md), [HPC1](../../devices/hpc1/README.md),
   [WD33C93](../../devices/wd33c93/README.md), [DP8573A clock](../../devices/dp8573a/README.md).
 

@@ -8,10 +8,11 @@ Status: **unknown** for everything below. Answered since the last revision of th
 (both drivers store 6, and 1 enables), the ring command and reply words, the microcode's HAL1 traffic and its use of the HPC1 DMA, the
 tune player and its call sites, what calls `dsp_activate` in 6.5, and the boards without audio.
 
-- **Folded DMA mode.** No held program selects it. The packing of two 24-bit DSP words into a 32-bit memory word, and which half carries which, are unknown.
+- **Folded DMA mode.** No shipped or published program selects it (re-checked 2026-11-26: the microcode's DMA control words are the constants 1 and 3; the 5.3 and 6.5 drivers have only unfolded movers). The packing of two 24-bit DSP words into a 32-bit memory word, and which half carries which, are unknown.
   Route: the HPC1 specification; nothing in shipped software decides it.
 - **The HPC1 burst register and the interrupt configuration and polarity registers** (`+0x1b4`, `+0x1a8`, `+0x1ac`). Every DSP program writes fixed values (`$4100`; `$61` or
-  `$3e1`; `0` then `$80` on bit 7 for a software-raised interrupt) and the host drivers never touch them. Route: the HPC1 specification.
+  `$3e1`; `0` then `$80` on bit 7 for a software-raised interrupt) and the host drivers never touch them. The burst fields and configuration bits 8 and 9 are unknown; a set configuration bit means edge sensing for bits 0, 5, 6 (one comment in the slot test program), and miscellaneous bits 1 and 2 are never set by any program.
+  Route: the HPC1 specification.
 - **The rate of the HPC1 counter** (`+0x194`). The diagnostic's comment says the GIO bus clock; no held document gives its frequency, and the diagnostic's own timing arithmetic
   disagrees with itself. Route: the HPC1 specification, or a measurement on an Indigo (none is owned).
 - **Whether the status bits at `+0x1a0` are write-zero-to-clear.** Inferred from the 5.3 driver's store; not measured.
@@ -25,8 +26,8 @@ tune player and its call sites, what calls `dsp_activate` in 6.5, and the boards
   bit clock multiple is not stated. Route: the gate array's documentation.
 - **The converters.** The shipped diagnostic names an AD7118 for the input attenuators (1.5 dB per step); the DACs, ADCs, the headphone converters' part and resolution and the digital
   transceiver are not named in any held software. Route: the Indigo hardware guide or schematic.
-- **The factory Y and X ROM contents of the DSP56001** (sine, mu-law, A-law). The Library lacks the Motorola DSP56001 Advance Information Data Sheet (ADI1290) that the held manual cites for them
-  and the later data sheet; no shipped program carries the tables. Route: ingest that data sheet.
+- **The factory Y and X ROM contents of the DSP56001** (sine, mu-law, A-law): **answered 2026-11-26.** The Motorola DSP56001 data sheet (Rev. 2, 1991) is now held and tabulates them (Appendices C and D); the contents, with the formulas that reproduce them, are on
+  [the DSP56001 page](../platforms/ip20/audio-dsp56001.md#the-factory-roms). Still unknown: the bootstrap ROM, which no IP20 program uses.
 - **The DSP crystal frequency.** 20 MHz is inferred from a comment in the PROM source; the diagnostic's calibration disagrees. Route: a board photograph of the crystal marking, or the hardware guide.
 - **The 6.5 gain tables.** The mapping from a client's decibel gain to the converter value is computed at attach time from tables that were not extracted. Route: dump the `indigo_dd` parameter tables
   or run the driver.
