@@ -1,6 +1,6 @@
 // @generated from devices/hal1/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 4a5f7013c395e9e0609092e32aca975af33b7742d438976f0708f9097fb53370
+// input sha256 26cb26a04fc0871b0ef4efabb9845b9e225c32e5bafe12e2d2a7a4a4b1b6a783
 // HAL1 audio gate array behind the Indigo's DSP56001 (R3000 and R4000 boards)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

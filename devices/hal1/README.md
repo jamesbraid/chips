@@ -76,7 +76,8 @@ for the PROM in SRAM word 1. Details, the pass criterion and what a minimal mode
   report and clear the five interrupt sources (with the IRQB output raised to the DSP), registers 2, 9 and 10 gate the receive and
   transmit sides and must change the SSI ready flags the programs poll (the diagnostics time out if the ready flags never rise), and
   the sample clock must come from this part (SSI clock input). The IRIX microcode is held and decoded ([microcode page](../../platforms/ip20/audio-microcode.md#hal1-as-the-microcode-drives-it)); beyond the above it needs a
-  transmit-block event (status bit 2 reading 0) after the transmitter starts, because its start-up loop polls for it, then a transmit non-audio event (bit 3), and it reads register 5 once.
+  transmit-block event (status bit 2 reading 0) after the transmitter starts, because its start-up loop polls for it, then a transmit non-audio event (bit 3), and it reads register 5 once and discards the value. The polls have no timeout and need no particular timing or clock
+  rate ([the microcode page](../../platforms/ip20/audio-microcode.md#the-start-up-poll-and-the-transmit-rate) also has the transmit rate decode).
 
 ## What the production microcode adds
 
@@ -114,3 +115,9 @@ register facts was wrong: only the audio diagnostic touches HAL1.
 
 Graded: the register 5 versus 7 disagreement stays open; the status polarity, the enable bit 4, and everything about registers 0, 1, 3, 7, 8, 11
 rest on one public diagnostic and no shipped binary.
+
+## Follow-up (2026-11-26)
+
+Re-read the whole of `hdsp.lod` for HAL1 traffic. New facts: the register 5 read at start-up is discarded; the start-up polls (status bit 2, then bit 3) are unbounded and independent of the clock rate (internal 48 kHz source); register 7 bit 4 is never set and the
+soft interrupt is never raised; the rate fields of registers 9 and 10 match the shipped header's macros, with the 2/3 scaling applied before the divide, and 44.1 kHz is `0x05`. Grades are unchanged (inferred for the meaning of each value). Details, with the code addresses, are on
+[the microcode page](../../platforms/ip20/audio-microcode.md).

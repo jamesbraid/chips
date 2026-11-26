@@ -1,7 +1,7 @@
 /* generated from devices/hal1/registers.toml by defs-gen - do not edit, change
  * the source */
 /* defs-gen 4 */
-/* input sha256 4a5f7013c395e9e0609092e32aca975af33b7742d438976f0708f9097fb53370 */
+/* input sha256 26cb26a04fc0871b0ef4efabb9845b9e225c32e5bafe12e2d2a7a4a4b1b6a783 */
 /* HAL1 audio gate array behind the Indigo's DSP56001 (R3000 and R4000 boards)
  */
 #ifndef HAL1_GEN_H
@@ -96,7 +96,9 @@
  * low before the read. The audio diagnostic refuses to continue unless the
  * revision is above 1 (its message says the revision should be greater than
  * one), so revision 1 or 0 is an old part; hinv captures of R4000 boards print
- * revision 10.
+ * revision 10. The IRIX microcode reads this register once at start-up (p:$ec93
+ * to $ec98) and discards the value, so under IRIX only the PROM's probe depends
+ * on it.
  */
 /* revision: r8, space hal1, reset unknown */
 #define HAL1_REVISION_OFFSET                         0x5u /* inferred */
@@ -134,6 +136,9 @@
  * enabled and the receive non-audio source masked, which is what a
  * transmitter-driven microcode needs (it polls and services exactly those). The
  * opposite sense would enable only the one source the microcode has no use for.
+ * Bit 4 is never set: the microcode stores only 0x0f and 0x02 here, and no
+ * program stores a value with bit 4 set; its function, and whether the soft
+ * interrupt is maskable at all, is unknown.
  */
 /* int_enable: w8, space hal1, reset unknown */
 #define HAL1_INT_ENABLE_OFFSET                       0x7u /* inferred */
@@ -210,7 +215,9 @@
  * program and diagnostics always do, so the sense of bit 7 on the production
  * path is unknown (the name 'no diagnostic mode' sits oddly with a bit that is
  * clear in normal use). The shipped audio header defines the rate fields
- * exactly as below.
+ * exactly as below; the rate is the clock source's rate times 2/3 if bit 1,
+ * divided by the field in bits 6:4 plus one (the 2/3 applied first), so 0x05 is
+ * 44,100 Hz and 0x01 is 48,000 Hz.
  */
 /* tx_ctl: w8, space hal1, reset unknown */
 #define HAL1_TX_CTL_OFFSET                           0xau /* inferred */

@@ -1,6 +1,6 @@
 // @generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 c3b7a588b9768cd8ebf10c2d37226d47e561103796ecd6ba2f3fbb306d0cd886
+// input sha256 c945098be39a31626319f729aee1adf6dbb1de95a499b4cd9e73efa192e5cdeb
 // SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -694,7 +694,7 @@ pub mod dsp_misc {
         }
     }
 }
-/// DMA burst length and spacing; the fields are not stated. All three DSP programs write 0x4100 at start-up and the host drivers never write it. (inferred)
+/// The kernel header's 'DMA ballistics register (16 bit)'; the fields are not stated. The microcode and both diagnostics' DSP programs write 0x4100 once  (inferred)
 pub mod dsp_burst {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1b4;
