@@ -1,6 +1,6 @@
 {
  "generator": "defs-gen 4",
- "input_sha256": "1a4f41fb739e579606a25539449190b265c1c796204554b66426237baee56dc8",
+ "input_sha256": "c3b7a588b9768cd8ebf10c2d37226d47e561103796ecd6ba2f3fbb306d0cd886",
  "schema": "defs-flat/1",
  "source": "devices/hpc1/registers.toml",
  "profile": "public",
@@ -861,8 +861,8 @@
    "stride": 4,
    "space": "hpc1",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "IRIX developer header; NetBSD register header"
+   "grade": "established",
+   "from": "IRIX developer headers; public IRIX diagnostics (host and DSP sides); IRIX microcode"
   },
   {
    "unit": "hpc1",
@@ -875,8 +875,8 @@
    "stride": 4,
    "space": "hpc1",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "IRIX developer header"
+   "grade": "established",
+   "from": "IRIX developer header; public IRIX diagnostic; the IRIX microcode"
   },
   {
    "unit": "hpc1",
@@ -889,8 +889,8 @@
    "stride": 4,
    "space": "hpc1",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "IRIX developer header"
+   "grade": "established",
+   "from": "IRIX developer header; public IRIX diagnostic; the IRIX microcode"
   },
   {
    "unit": "hpc1",
@@ -903,8 +903,8 @@
    "stride": 4,
    "space": "hpc1",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "IRIX developer header"
+   "grade": "established",
+   "from": "IRIX developer header; public IRIX diagnostic (host and DSP sides); IRIX microcode"
   },
   {
    "unit": "hpc1",
@@ -917,8 +917,8 @@
    "stride": 4,
    "space": "hpc1",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "IRIX developer header; NetBSD register header"
+   "grade": "established",
+   "from": "IRIX developer header; NetBSD register header; public IRIX diagnostic; the IRIX microcode"
   },
   {
    "unit": "hpc1",
@@ -927,7 +927,7 @@
    "hi": 2,
    "lo": 2,
    "grade": "inferred",
-   "from": "IRIX developer header; NetBSD register header"
+   "from": "IRIX developer header; NetBSD register header; public IRIX diagnostic; the IRIX microcode"
   },
   {
    "unit": "hpc1",
@@ -936,7 +936,7 @@
    "hi": 1,
    "lo": 1,
    "grade": "established",
-   "from": "IRIX developer header; NetBSD register header"
+   "from": "IRIX developer header; NetBSD register header; public IRIX diagnostic; the IRIX microcode"
   },
   {
    "unit": "hpc1",
@@ -944,8 +944,8 @@
    "name": "dsp_dma_ctrl.go",
    "hi": 0,
    "lo": 0,
-   "grade": "inferred",
-   "from": "IRIX developer header; NetBSD register header"
+   "grade": "established",
+   "from": "IRIX developer header; NetBSD register header; public IRIX diagnostic; the IRIX microcode"
   },
   {
    "unit": "hpc1",
@@ -958,8 +958,8 @@
    "stride": 4,
    "space": "hpc1",
    "reset": "unknown",
-   "grade": "unknown",
-   "from": "IRIX developer header"
+   "grade": "inferred",
+   "from": "IRIX developer header; public IRIX diagnostic audiotst.asm; the IRIX microcode"
   },
   {
    "unit": "hpc1",
@@ -972,8 +972,8 @@
    "stride": 4,
    "space": "hpc1",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "IRIX developer header"
+   "grade": "established",
+   "from": "IRIX developer header; public IRIX diagnostic; both IRIX drivers; the IRIX microcode"
   },
   {
    "unit": "hpc1",
@@ -986,8 +986,8 @@
    "stride": 4,
    "space": "hpc1",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "IRIX developer header"
+   "grade": "established",
+   "from": "IRIX developer header; public IRIX diagnostic"
   },
   {
    "unit": "hpc1",
@@ -1000,8 +1000,8 @@
    "stride": 4,
    "space": "hpc1",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "IRIX developer header"
+   "grade": "established",
+   "from": "IRIX developer header; public IRIX diagnostic; both IRIX drivers"
   },
   {
    "unit": "hpc1",
@@ -1014,8 +1014,8 @@
    "stride": 4,
    "space": "hpc1",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "IRIX developer header"
+   "grade": "established",
+   "from": "IRIX developer header; the IRIX 5.3 and 6.5 audio drivers"
   },
   {
    "unit": "hpc1",
@@ -1037,7 +1037,7 @@
    "name": "dsp_misc.pbus_extend",
    "hi": 6,
    "lo": 4,
-   "grade": "inferred",
+   "grade": "established",
    "from": "IRIX developer header; NetBSD register header; Indigo PROM"
   },
   {

@@ -464,9 +464,9 @@ space = "hpc1"
 access = "rw"
 width = 32
 reset = "unknown"
-grade = "inferred"
-from = "IRIX developer header; NetBSD register header"
-doc = "DSP DMA transfer length in SRAM words. See devices/hollywood-dsp."
+grade = "established"
+from = "IRIX developer headers; public IRIX diagnostics (host and DSP sides); IRIX microcode"
+doc = "DSP DMA transfer length in DSP words (the shipped header says SRAM words and 16 bits; the microcode never exceeds 1024, the diagnostics use 48). The DSP programs it at y:$ffe0. See platforms/ip20/audio-microcode.md."
 
 [registers.dsp_gio_low]
 offset = 0x184
@@ -474,9 +474,9 @@ space = "hpc1"
 access = "rw"
 width = 32
 reset = "unknown"
-grade = "inferred"
-from = "IRIX developer header"
-doc = "Low 16 bits of the memory-side DMA address."
+grade = "established"
+from = "IRIX developer header; public IRIX diagnostic; the IRIX microcode"
+doc = "Bits 15:0 of the memory-side DMA byte address. A DSP store at y:$ffe1 of a 24-bit value must keep only bits 15:0: the IRIX microcode writes an accumulator whose bits 23:16 are not zero."
 
 [registers.dsp_gio_high]
 offset = 0x188
@@ -484,9 +484,9 @@ space = "hpc1"
 access = "rw"
 width = 32
 reset = "unknown"
-grade = "inferred"
-from = "IRIX developer header"
-doc = "High 16 bits of the memory-side DMA address."
+grade = "established"
+from = "IRIX developer header; public IRIX diagnostic; the IRIX microcode"
+doc = "Bits 27:16 of the memory-side DMA byte address (28 bits in all): the diagnostic writes 0x840 for 0x08400000 and masks the host value with 0xfff; the IRIX microcode writes at most 0xfff."
 
 [registers.dsp_pbus_addr]
 offset = 0x18c
@@ -494,9 +494,9 @@ space = "hpc1"
 access = "rw"
 width = 32
 reset = "unknown"
-grade = "inferred"
-from = "IRIX developer header"
-doc = "16-bit peripheral-bus (DSP SRAM) address of the DMA."
+grade = "established"
+from = "IRIX developer header; public IRIX diagnostic (host and DSP sides); IRIX microcode"
+doc = "Start address of the DMA in the DSP's Y-space view of the SRAM, in DSP words, counting up one per word. The diagnostic's host test programs 0xc030, the address of its DSP-side buffer read_back (y:$c030); the IRIX microcode also points it at its own descriptor words. Whether on-chip DSP memory or the peripherals are reachable is unknown."
 
 [registers.dsp_dma_ctrl]
 offset = 0x190
@@ -504,14 +504,14 @@ space = "hpc1"
 access = "rw"
 width = 32
 reset = "unknown"
-grade = "inferred"
-from = "IRIX developer header; NetBSD register header"
+grade = "established"
+from = "IRIX developer header; NetBSD register header; public IRIX diagnostic; the IRIX microcode"
 doc = "DSP DMA control."
 
 [registers.dsp_dma_ctrl.fields]
-go = { bits = [0, 0], grade = "inferred", doc = "Start the DMA." }
+go = { bits = [0, 0], grade = "established", doc = "Start the DMA. Every program writes 1 (memory to DSP) or 3 (DSP to memory) afresh for each transfer and waits for the end-of-DMA status bit; whether the bit clears itself is not shown." }
 direction = { bits = [1, 1], grade = "established", doc = "0 moves memory to the DSP, 1 moves DSP to memory. The shipped Indigo diagnostic image (Diagnostics 5.2 release) stores 1 for its memory-to-DSP run and 3 for its DSP-to-memory run (labelled by its own timeout messages), as does the public diagnostic source, and the shipped header comment agrees. See the audio platform page." }
-folded = { bits = [2, 2], grade = "inferred", doc = "1 selects folded mode." }
+folded = { bits = [2, 2], grade = "inferred", doc = "1 selects folded mode (two DSP words per memory word, the shipped header's name). No held program selects it, so the packing is unknown." }
 
 [registers.dsp_counter]
 offset = 0x194
@@ -519,9 +519,9 @@ space = "hpc1"
 access = "r"
 width = 32
 reset = "unknown"
-grade = "unknown"
-from = "IRIX developer header"
-doc = "A free-running 24-bit counter; what it counts is not stated."
+grade = "inferred"
+from = "IRIX developer header; public IRIX diagnostic audiotst.asm; the IRIX microcode"
+doc = "A free-running 24-bit counter, read only. The IRIX microcode timestamps sample times with it and times its own instruction rate against it; the public audio diagnostic's comment calls it the GIO bus clock. Its rate is not stated in any held source."
 
 [registers.dsp_hand_tx]
 offset = 0x198
@@ -529,9 +529,9 @@ space = "hpc1"
 access = "rw"
 width = 32
 reset = "unknown"
-grade = "inferred"
-from = "IRIX developer header"
-doc = "Handshake transmit word, written by the DSP for the host."
+grade = "established"
+from = "IRIX developer header; public IRIX diagnostic; both IRIX drivers; the IRIX microcode"
+doc = "Handshake transmit word, written by the DSP for the host. A DSP store sets host status bit 1; a host read of this word sets the DSP's own status bit 5 (the IRIX microcode queues further words behind that event)."
 
 [registers.dsp_hand_rx]
 offset = 0x19c
@@ -539,9 +539,9 @@ space = "hpc1"
 access = "rw"
 width = 32
 reset = "unknown"
-grade = "inferred"
-from = "IRIX developer header"
-doc = "Handshake receive word, written by the host for the DSP."
+grade = "established"
+from = "IRIX developer header; public IRIX diagnostic"
+doc = "Handshake receive word, written by the host for the DSP. A host store sets the DSP's status bit 6; a DSP read of it sets host status bit 2."
 
 [registers.dsp_int_status]
 offset = 0x1a0
@@ -549,9 +549,9 @@ space = "hpc1"
 access = "r"
 width = 32
 reset = "unknown"
-grade = "inferred"
-from = "IRIX developer header"
-doc = "DSP-to-CPU interrupt status: bit 0 end of DMA, bit 1 the DSP wrote the transmit word, bit 2 the DSP read the receive word."
+grade = "established"
+from = "IRIX developer header; public IRIX diagnostic; both IRIX drivers"
+doc = "DSP-to-CPU interrupt status: bit 0 end of DMA, bit 1 the DSP wrote the transmit word, bit 2 the DSP read the receive word. A set bit stays set until software clears it; the drivers' stores (all ones except one bit) require write-zero-to-clear, which is inferred, not measured. The DSP's own status register at the same index has different bit numbers (0 DMA done, 5 host read transmit, 6 host wrote receive, 7 software yield) and clears by storing zero."
 
 [registers.dsp_int_mask]
 offset = 0x1a4
@@ -559,9 +559,9 @@ space = "hpc1"
 access = "rw"
 width = 32
 reset = "unknown"
-grade = "inferred"
-from = "IRIX developer header"
-doc = "Enable bits for the three DSP interrupt sources."
+grade = "established"
+from = "IRIX developer header; the IRIX 5.3 and 6.5 audio drivers"
+doc = "Enable bits for the three DSP interrupt sources: 1 enables (the shipped header's comment). Both IRIX drivers store 6 once the interrupt is hooked, enabling the two handshake sources and not end of DMA."
 
 [registers.dsp_misc]
 offset = 0x1b0
@@ -571,14 +571,14 @@ width = 32
 reset = "unknown"
 grade = "inferred"
 from = "IRIX developer header; NetBSD register header; Indigo PROM"
-doc = "DSP miscellaneous control. The PROM stores 9 (reset with 32K SRAM) at start-up, 1 (reset) while it loads the DSP and 8 (run, 32K SRAM) afterwards."
+doc = "DSP miscellaneous control, shared with the DSP, which stores 8 or 0x48 through it before each DMA. The PROM stores 9 (reset with 32K SRAM) at start-up, 1 (reset) while it loads the DSP and 8 (run, 32K SRAM) afterwards; the DSP must never write bit 0."
 
 [registers.dsp_misc.fields]
 reset = { bits = [0, 0], grade = "established", doc = "Hard reset the DSP." }
 irqa = { bits = [1, 1], grade = "inferred", doc = "Force IRQA at the polarity of bit 2." }
 irqa_high = { bits = [2, 2], grade = "inferred", doc = "IRQA polarity, 1 is high." }
 sram_32k = { bits = [3, 3], grade = "established", doc = "1 selects 32K words of DSP SRAM, 0 selects 8K." }
-pbus_extend = { bits = [6, 4], grade = "inferred", doc = "Sign extension of a narrow peripheral-bus read: 0x70 8-bit, 0x60 16-bit, 0x40 24-bit, 0 none." }
+pbus_extend = { bits = [6, 4], grade = "established", doc = "Sign extension of a narrow peripheral-bus read: 0x70 8-bit, 0x60 16-bit, 0x40 24-bit, 0 none (the shipped header's names). The IRIX microcode stores 0x48 before DSP-to-memory moves of its sample rings; the packing of unextended data is not shown." }
 
 [registers.dsp_burst]
 offset = 0x1b4
@@ -588,7 +588,7 @@ width = 32
 reset = "unknown"
 grade = "inferred"
 from = "IRIX developer header; NetBSD register header"
-doc = "DMA burst length and spacing; the fields are not stated."
+doc = "DMA burst length and spacing; the fields are not stated. All three DSP programs write 0x4100 at start-up and the host drivers never write it."
 
 # ---------------------------------------------------------------- auxiliary byte
 

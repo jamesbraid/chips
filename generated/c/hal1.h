@@ -1,7 +1,7 @@
 /* generated from devices/hal1/registers.toml by defs-gen - do not edit, change
  * the source */
 /* defs-gen 4 */
-/* input sha256 b396313e787aa345daede108dd656f8d17c2c6d1f003aec5b858c2de640ffe08 */
+/* input sha256 b7361b8924701c7aa3c02853af1a8dd1d77b09ba3e35cf19f59280eac581b5b0 */
 /* HAL1 audio gate array behind the Indigo's DSP56001 (R3000 and R4000 boards)
  */
 #ifndef HAL1_GEN_H
@@ -19,10 +19,15 @@
  * program never writes registers 0 or 1). Which gain steps mean which dB is
  * unknown. A model can ignore the register unless it produces sound; a qtest of
  * the DSP-visible side can write and read nothing back (there is no read path).
+ * The microcode writes 0x32 at start-up (gain index 12, microphone) and later
+ * masks the client's value with 0xfc, so bits 7:2 are the index. The shipped
+ * audio diagnostic names the gain part as an AD7118 and expects 1.5 dB of
+ * attenuation per index (its expected powers fall by 10^0.15 per index; index
+ * 11 is 16.5 dB, index 14 21.0 dB), over 45 indices (0 to 44).
  */
 /* adc_left: w8, space hal1, reset unknown */
 #define HAL1_ADC_LEFT_OFFSET                         0x0u /* inferred */
-#define HAL1_ADC_LEFT_GAIN_SHIFT                     2 /* inferred */
+#define HAL1_ADC_LEFT_GAIN_SHIFT                     2 /* established */
 #define HAL1_ADC_LEFT_GAIN_MASK                      0x3fu
 #define HAL1_ADC_LEFT_GAIN_INPLACE (HAL1_ADC_LEFT_GAIN_MASK << HAL1_ADC_LEFT_GAIN_SHIFT)
 #define HAL1_ADC_LEFT_INPUT_SELECT_SHIFT             0 /* established */
@@ -32,11 +37,13 @@
 /*
  * Right analogue input gain; the diagnostics write the host gain shifted left
  * two, with no select bits (0xfc then 0xfe in the calibrate sequence, see
- * adc_left). The input select is held by register 0.
+ * adc_left). The input select is held by register 0. The microcode writes 0x30
+ * at start-up (index 12) and masks the client's value with 0xfc; the step is
+ * 1.5 dB per index as for register 0.
  */
 /* adc_right: w8, space hal1, reset unknown */
 #define HAL1_ADC_RIGHT_OFFSET                        0x1u /* inferred */
-#define HAL1_ADC_RIGHT_GAIN_SHIFT                    2 /* inferred */
+#define HAL1_ADC_RIGHT_GAIN_SHIFT                    2 /* established */
 #define HAL1_ADC_RIGHT_GAIN_MASK                     0x3fu
 #define HAL1_ADC_RIGHT_GAIN_INPLACE (HAL1_ADC_RIGHT_GAIN_MASK << HAL1_ADC_RIGHT_GAIN_SHIFT)
 
@@ -48,7 +55,11 @@
  * not start' ones; the low three bits take the values 0, 1 and 7; bits 3 and 6
  * appear only in the 0x1f and 0x5f test variants. What the individual bits do
  * is unknown. The PROM program stores 0x01 (binary, both builds); the other
- * values are audiotst.asm only. A model needs only to accept the writes.
+ * values are audiotst.asm only. A model needs only to accept the writes. The
+ * IRIX microcode writes 6 then 7 at start-up and keeps its copy of the register
+ * in a variable whose bit 4 it sets when the digital input is selected and
+ * clears when an analogue input is, so bit 4 is the receiver go bit it uses (as
+ * the diagnostics' values suggest); the microcode changes nothing else.
  */
 /* aes_ctl: w8, space hal1, reset unknown */
 #define HAL1_AES_CTL_OFFSET                          0x2u /* inferred */
@@ -60,7 +71,9 @@
  * Read-only. After a receive non-audio interrupt the DSP reads this register
  * thirteen times to collect the received channel-status bytes; the diagnostics
  * store each byte. Writes not seen. The read address is established from the
- * port word the programs store before the read, whose register field is 3.
+ * port word the programs store before the read, whose register field is 3. The
+ * IRIX microcode reads it four times per block from its receive non-audio
+ * handler; the audio diagnostic reads it thirteen times.
  */
 /* rx_nonaudio_data: r8, space hal1, reset unknown */
 #define HAL1_RX_NONAUDIO_DATA_OFFSET                 0x3u /* established */
@@ -80,7 +93,10 @@
  * family but not an R4000-board capture, so 3 is the best-supported value
  * without being a reading from this board. Basis for the index: the PROM binary
  * (both builds) stores the read word with register field 5 and the read strobe
- * low before the read.
+ * low before the read. The audio diagnostic refuses to continue unless the
+ * revision is above 1 (its message says the revision should be greater than
+ * one), so revision 1 or 0 is an old part; hinv captures of R4000 boards print
+ * revision 10.
  */
 /* revision: r8, space hal1, reset unknown */
 #define HAL1_REVISION_OFFSET                         0x5u /* inferred */
@@ -112,7 +128,12 @@
  * never maskable by this register or enabled by the same bits-3:0-high value;
  * bit 4 itself has no demonstrated role. Basis: audiotst.asm only; the PROM
  * program never writes this register. The interrupt output reaches the DSP's
- * IRQB pin.
+ * IRQB pin. The IRIX microcode writes 0x0f (all four masked) at start-up and
+ * 0x02 once its transmit sequence is running; with the active-low sense that
+ * leaves the receive block, transmit block and transmit non-audio sources
+ * enabled and the receive non-audio source masked, which is what a
+ * transmitter-driven microcode needs (it polls and services exactly those). The
+ * opposite sense would enable only the one source the microcode has no use for.
  */
 /* int_enable: w8, space hal1, reset unknown */
 #define HAL1_INT_ENABLE_OFFSET                       0x7u /* inferred */
@@ -129,7 +150,13 @@
  * pending' and 0x00 as 'force'. Whether a 0x00 store forces all five bits or
  * only the soft one is unknown. A qtest cannot decide the polarity from the
  * host side; once a DSP model exists, read after a clear and after a force
- * store and compare with the five tests.
+ * store and compare with the five tests. The IRIX microcode agrees with the
+ * diagnostic on both the read and the write sense: its interrupt routine reads
+ * this register and dispatches on the source whose bit reads 0 (tests on bits
+ * 2, 3, 0 and 1 that jump when the bit is clear), and each handler acknowledges
+ * by writing the source's bit together with bit 4 (0x14, 0x18, 0x11, 0x12), so
+ * a written 1 returns a source to idle and the diagnostic's 0x1f clears all
+ * five. Two independent programs, one reading each.
  */
 /* int_status: rw8, space hal1, reset unknown */
 #define HAL1_INT_STATUS_OFFSET                       0x8u /* inferred */
@@ -154,11 +181,13 @@
  * the converter before configuration (the PROM's comment and the diagnostics
  * agree). The diagnostics enable it with 0x01 OR the host's receive sample-rate
  * selector shifted left one. The width and encoding of the rate field are not
- * shown.
+ * shown. The IRIX microcode writes (rate & 0x7e) | 1 for the client's input
+ * rate and 0x01 at start-up; the HDSP_RATE_* values of the shipped audio header
+ * have exactly the fields below.
  */
 /* adc_ctl: w8, space hal1, reset unknown */
 #define HAL1_ADC_CTL_OFFSET                          0x9u /* inferred */
-#define HAL1_ADC_CTL_RATE_SHIFT                      1 /* inferred */
+#define HAL1_ADC_CTL_RATE_SHIFT                      1 /* established */
 #define HAL1_ADC_CTL_RATE_MASK                       0x3fu
 #define HAL1_ADC_CTL_RATE_INPLACE (HAL1_ADC_CTL_RATE_MASK << HAL1_ADC_CTL_RATE_SHIFT)
 #define HAL1_ADC_CTL_ENABLE_SHIFT                    0 /* established */
@@ -176,19 +205,26 @@
  * 11 AES receiver), bits 5:3 divide; shifted left one that gives the fields
  * below. The PROM's 0x8d is then source 3 (AES receiver), no multiply, no
  * divide, go. Source-only for the layout; the PROM binary shows only the value.
+ * The IRIX microcode, the IRIX microcode, writes 0x01 at start-up (internal 48
+ * kHz clock, transmit on) and (rate & 0x7e) | 1 for the client's output rate,
+ * or 0x0d when the output follows an active digital input; it never sets bit 7
+ * and the PROM program and diagnostics always do, so the sense of bit 7 on the
+ * production path is unknown (the name 'no diagnostic mode' sits oddly with a
+ * bit that is clear in normal use). The shipped audio header defines the rate
+ * fields exactly as below.
  */
 /* tx_ctl: w8, space hal1, reset unknown */
 #define HAL1_TX_CTL_OFFSET                           0xau /* inferred */
 #define HAL1_TX_CTL_NO_DIAG_SHIFT                    7 /* inferred */
 #define HAL1_TX_CTL_NO_DIAG_MASK                     0x1u
 #define HAL1_TX_CTL_NO_DIAG_INPLACE (HAL1_TX_CTL_NO_DIAG_MASK << HAL1_TX_CTL_NO_DIAG_SHIFT)
-#define HAL1_TX_CTL_DIVIDE_SHIFT                     4 /* inferred */
+#define HAL1_TX_CTL_DIVIDE_SHIFT                     4 /* established */
 #define HAL1_TX_CTL_DIVIDE_MASK                      0x7u
 #define HAL1_TX_CTL_DIVIDE_INPLACE (HAL1_TX_CTL_DIVIDE_MASK << HAL1_TX_CTL_DIVIDE_SHIFT)
-#define HAL1_TX_CTL_CLOCK_SOURCE_SHIFT               2 /* inferred */
+#define HAL1_TX_CTL_CLOCK_SOURCE_SHIFT               2 /* established */
 #define HAL1_TX_CTL_CLOCK_SOURCE_MASK                0x3u
 #define HAL1_TX_CTL_CLOCK_SOURCE_INPLACE (HAL1_TX_CTL_CLOCK_SOURCE_MASK << HAL1_TX_CTL_CLOCK_SOURCE_SHIFT)
-#define HAL1_TX_CTL_RATIO_SHIFT                      1 /* inferred */
+#define HAL1_TX_CTL_RATIO_SHIFT                      1 /* established */
 #define HAL1_TX_CTL_RATIO_MASK                       0x1u
 #define HAL1_TX_CTL_RATIO_INPLACE (HAL1_TX_CTL_RATIO_MASK << HAL1_TX_CTL_RATIO_SHIFT)
 #define HAL1_TX_CTL_GO_SHIFT                         0 /* established */
