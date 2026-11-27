@@ -52,8 +52,8 @@ mapping is left open there; none was settled by guessing.
 | **All accepted names** | **420** |
 | Searched and not accepted | 10 |
 
-By best rating: PUBLIC 255, SHIPPED 81, RESTRICTED 54, UNCLASSIFIED 30.
-111 names have only unsure mappings.
+By best rating: PUBLIC 258, SHIPPED 84, RESTRICTED 48, UNCLASSIFIED 30.
+118 names have only unsure mappings.
 
 
 ## Systems, boards and IP numbers
@@ -84,7 +84,7 @@ Products, boards, IP numbers (the number after "IP" is the SGI CPU-board number)
 | IP21 | PowerOnyx R8K board<br>75 and 90 MHz R8000 processor (MIB table)<br>Power Challenge, Power Onyx (R8000) | IP21 | wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (IP table)<br>irix-657m-src:eoe/books/Diskless_AG/ch04.sgm:221<br>irix-657m-src:irix/include/make/4D2000Edefs:2<br>irix-657m-src:irix/cmd/snmp/test/ucd_apps_3.5/mibs/mib.txt:5947 | PUBLIC (also RESTRICTED) |
 | IP22 | Indigo2 PROM banner "SGI Version 5.1 Rev B IP22"<br>Indigo2 and Indy board (Newport, Express, Impact)<br>with EISA bus (MIB table)<br>SGI Indigo2 R4x00 (R4x00) | IP22 | prom mirror (mirror.rqsall.com/prom) IP22_Indigo2/ip22prom.070-8127-002.bin@303632<br>wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (IP table)<br>irix-657m-src:eoe/books/Diskless_AG/ch04.sgm:131<br>irix-657m-src:irix/include/make/4DACE1defs:2<br>irix-657m-src:irix/cmd/snmp/test/ucd_apps_3.5/mibs/mib.txt:5948 | PUBLIC (also RESTRICTED) |
 | IP24 | Indy PROM banner "SGI Version 5.3 Rev B10 R4X00/R5000 IP24"<br>Indy board (Newport)<br>SGI Indy R4x00, R5000 (R4x00, R5000); software IP is IP22 | IP24 | prom mirror (mirror.rqsall.com/prom) IP24_Indy/ip24prom.070-9101-011.bin@305892<br>wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (IP table)<br>irix-657m-src:irix/include/make/4DCTdefs:2 | PUBLIC (also RESTRICTED) |
-| IP25 | Onyx R10K board (SHIVA product)<br>190/195 MHz R10K (MIB table)<br>SGI Challenge R10000, Onyx R10000 (R10000) | IP25 | wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (IP table)<br>irix-657m-src:eoe/books/Diskless_AG/ch04.sgm:214<br>irix-657m-src:irix/include/make/T5_EVCELLONLYdefs:6<br>irix-657m-src:irix/cmd/snmp/test/ucd_apps_3.5/mibs/mib.txt:5949 | PUBLIC (also RESTRICTED) |
+| IP25 | (?) Onyx R10K board (SHIVA product)<br>190/195 MHz R10K (MIB table)<br>SGI Challenge R10000, Onyx R10000 (R10000) | IP25 | wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (IP table)<br>irix-657m-src:eoe/books/Diskless_AG/ch04.sgm:214<br>irix-657m-src:irix/include/make/T5_EVCELLONLYdefs:6<br>irix-657m-src:irix/cmd/snmp/test/ucd_apps_3.5/mibs/mib.txt:5949 | PUBLIC (also RESTRICTED); mapping unsure |
 | IP26 | Power Indigo2 PROM banner "SGI Version 6.0.1 Rev A IP26"<br>Power Indigo2 R8K board (Teton)<br>190/195 MHz R10K (MIB table)<br>Power Indigo2 (R8000) | IP26 | prom mirror (mirror.rqsall.com/prom) IP26_Indigo2/ip26prom.070-1361-003.bin@313927<br>wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (IP table)<br>irix-657m-src:eoe/books/Diskless_AG/ch04.sgm:226<br>irix-657m-src:stand/arcs/IP26prom/Makefile:3<br>irix-657m-src:irix/cmd/snmp/test/ucd_apps_3.5/mibs/mib.txt:5950 | PUBLIC (also RESTRICTED) |
 | IP27 | SN0 Origin2000 and Onyx2 board (IP27 defs and boot tree)<br>190/195 MHz R10K (MIB table)<br>SGI Origin 2000, SGI Onyx2 (<200MHz) (R10000) | IP27 | wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (IP table)<br>irix-media 6.5-base:usr/cpu/sysgen/IP27boot/kdsp.a<br>irix-657m-src:irix/include/make/SN0defs:2<br>irix-657m-src:irix/cmd/snmp/test/ucd_apps_3.5/mibs/mib.txt:5951 | PUBLIC (also SHIPPED, RESTRICTED) |
 | IP28 | Indigo2 R10000 PROM banner "SGI Version 6.2 Rev A IP28"<br>Indigo2 R10K board (aka pacecar)<br>R10K Indigo2 (MIB table)<br>SGI Indigo2 R10000 (R10000) | IP28 | prom mirror (mirror.rqsall.com/prom) IP28_Indigo2/ip28prom.070-1477-001.bin@316260<br>wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (IP table)<br>irix-657m-src:eoe/books/Diskless_AG/ch04.sgm:145<br>irix-657m-src:irix/kern/ml/LOCORE/README.IP28:3<br>irix-657m-src:irix/cmd/snmp/test/ucd_apps_3.5/mibs/mib.txt:5952 | PUBLIC (also RESTRICTED) |
@@ -141,7 +141,7 @@ Products, boards, IP numbers (the number after "IP" is the SGI CPU-board number)
 | CGNbrick | (?) topology script: any IP53/59 node with a CGbrick is a CGNbrick | IP53, IP59 | irix-media 6.5.30:usr/sbin/topology@4426 | SHIPPED; mapping unsure |
 | Chimera | IP35 subtype IP35_O350 (Origin 350) in the OpenBSD boot banner Note: the Wiki and OpenBSD agree on Chimera; OpenBSD says Origin 350, the Wiki says Tezro and Origin 3900 too<br>L1 prints "Chimera WS", "Chimera Server" and "Chimera Blade" for brick types 9, 7, 8<br>Tezro (Origin 3900, Origin 350, Onyx4 class) | IP35, IP53, IP59 | openbsd-sgi:sys/arch/sgi/sgi/ip27_machdep.c:175@2df91d80c104<br>firmware 6.5.30/l1.bin@385828<br>wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (IP table, code names table) | PUBLIC |
 | CloudBurst | SGI 1400 | - | wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (code names table) | PUBLIC |
-| Colgate | Altix ICE 8400 nodeboard (pre Prism XL prototype) | IP112 | wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (IP table) | PUBLIC |
+| Colgate | (?) Altix ICE 8400 nodeboard (pre Prism XL prototype) | IP112 | wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (IP table) | PUBLIC; mapping unsure |
 | Crosstown | XIO-over-cable conversion boards Crosstown, KTOWN, Ktown2, Xtown2 Note: the K in KTOWN is unknown | IP27, IP29, IP35 | chips:COVERAGE.md:127@b807987 | UNCLASSIFIED |
 | Cx-brick | Origin 3900 compute brick, one to four IP53 node boards behind an internal router | IP53 | SGI 007-4653-001 pp.46-47 | PUBLIC |
 | D-brick | Fibre Channel disk enclosure Note: brick letter in the L1 firmware tables | IP35 | SGI 007-4264-002 p.128 | PUBLIC |
@@ -168,7 +168,7 @@ Products, boards, IP numbers (the number after "IP" is the SGI CPU-board number)
 | IA | L1_BRICKTYPE_IA, brick letter k | - | linux-sn2:arch/ia64/include/asm/sn/l1.h:34@641358e48ce9 | PUBLIC |
 | IO10 | (?) IO board in the SN0 slot map Note: unsure (slot-map label only)<br>(?) IO10 SVF image Note: unsure (file name only) | IP27 | firmware 6.5.30/io10.svf<br>irix-657m-src:irix/kern/ml/SN/SN0/slots.c:55 | SHIPPED (also RESTRICTED); mapping unsure |
 | IO4 | hinv: "IO4 revision 1", "No working IO4 is present"<br>EVEREST I/O board | IP19, IP21, IP25 | irix-media 6.5.30:sbin/hinv@54712<br>irix-657m-src:stand/arcs/ide/doc/everest/io4.README<br>irix-657m-src:eoe/books/DevDriver_PG/06-ei.sgm:16 | SHIPPED (also RESTRICTED) |
-| IO6 | Origin200 IO6 board | IP29 | firmware 6.5-base/io6prom.img<br>irix-657m-src:eoe/books/DevDriver_PG/06-ei.sgm:175 | SHIPPED (also RESTRICTED) |
+| IO6 | Origin200 IO6 board | IP29 | linux:arch/mips/include/asm/sn/klconfig.h:725@db2ddb871435<br>firmware 6.5-base/io6prom.img<br>irix-657m-src:eoe/books/DevDriver_PG/06-ei.sgm:175 | PUBLIC (also SHIPPED, RESTRICTED) |
 | IO7 | (?) IO7 PROM for the IP35 I/O board Note: unsure (file name and banner only) | IP35 | firmware 6.5.30/io7prom.bin | SHIPPED; mapping unsure |
 | IO9 | (?) IO9 SVF image Note: unsure (file name only) | - | firmware 6.5.30/io9.svf | SHIPPED; mapping unsure |
 | IOBRICK_XBOW | (?) IO brick with xbow in the IO7 PROM table | IP35 | firmware 6.5.30/io7prom.bin@1002632 | SHIPPED; mapping unsure |
@@ -201,7 +201,7 @@ Products, boards, IP numbers (the number after "IP" is the SGI CPU-board number)
 | PX-brick | PIC-based I/O brick with twelve slots Note: brick letter in the L1 firmware tables<br>(?) brick type name in the IO7 PROM table | IP35 | SGI 007-4605-001<br>firmware 6.5.30/io7prom.bin@1002728 | PUBLIC (also SHIPPED) |
 | Quad Dense Router | (?) L1 prints "Quad Dense Router" (type -); product not stated by the firmware | - | firmware 6.5.30/l1.bin@9811906 | PUBLIC; mapping unsure |
 | R-brick | Origin 3400/3800 router brick Note: brick letter in the L1 firmware tables | IP35 | SGI 007-4311-002 pp.36,55 | PUBLIC |
-| RACER | IP30 kernel product defs (R10000 MP) and SpeedRacer kernel dir<br>graphics subgroup on Octane rows | IP30 | irix-657m-src:irix/include/make/RACERdefs:2<br>irix-657m-src:irix/kern/ml/RACER<br>irix-657m-src:eoe/books/Diskless_AG/ch04.sgm:151 | RESTRICTED |
+| RACER | IP30 kernel product defs (R10000 MP) and SpeedRacer kernel dir<br>graphics subgroup on Octane rows | IP30 | irix-657m-src:irix/include/make/RACERdefs:2<br>irix-657m-src:irix/kern/ml/RACER<br>irix-657m-src:eoe/books/Diskless_AG/ch04.sgm:151<br>irix-media 6.5.30:sbin/stand/symmon.IP30@219167 | SHIPPED (also RESTRICTED) |
 | Rackmount WS | (?) L1 prints "Rackmount WS" (type Q), a Chimera-family workstation brick Note: product unnamed | - | firmware 6.5.30/l1.bin@398815 | PUBLIC; mapping unsure |
 | RackTezro | topology script name for an O350 with serial number prefix P | IP53, IP59 | irix-media 6.5.30:usr/sbin/topology@3766 | SHIPPED |
 | REPEATER_ROUTER | (?) router type name in the IO7 PROM table | IP35 | firmware 6.5.30/io7prom.bin@1002616 | SHIPPED; mapping unsure |
@@ -209,7 +209,7 @@ Products, boards, IP numbers (the number after "IP" is the SGI CPU-board number)
 | SHIVA | IP25 64-bit kernel product (SHIVA) | IP25 | irix-657m-src:irix/include/make/T5_EVCELLONLYdefs:6<br>irix-657m-src:irix/include/make/SHIVAEdefs (file name only) | RESTRICTED |
 | Shoebox | PCI shoebox: the Origin 2000 XIO-to-PCI carrier (KLCONFIG calls it Harold) Note: see Harold<br>IP27 PROM message "corresponds to a HAROLD(PCI SHOEBOX) board"<br>SN0 PCI "Shoebox": the Origin 2000 PCI carrier, three slots 0 to 2<br>hinv recognises a PCI shoebox | IP27 | linux:arch/mips/include/asm/sn/klconfig.h:363@db2ddb871435<br>firmware 6.5-base/ip27prom.img@834562<br>irix-657m-src:irix/kern/io/pciiox.c:14<br>irix-657m-src:irix/cmd/hinv/hinv.c:347 | PUBLIC (also SHIPPED, RESTRICTED) |
 | Shoehorn | PCI Shoehorn, part prefix 030-1275 (XIO to PCI, one slot)<br>IO6 PROM and IO7 PROM carry the name Shoehorn Note: in the type-name table of the IO7 PROM | IP27, IP29, IP35 | firmware 6.5.30/io7prom.bin@1002784<br>irix-657m-src:irix/kern/sys/SN/SN0/klhwinit.h:105 | SHIPPED (also RESTRICTED) |
-| SN0 | SN0 product defs (R10K with KONA) | IP27 | irix-657m-src:irix/include/make/SN0defs:4 | RESTRICTED |
+| SN0 | SN0 product defs (R10K with KONA) | IP27 | linux:arch/mips/include/asm/sn/gda.h:24@db2ddb871435<br>irix-657m-src:irix/include/make/SN0defs:4<br>irix-media 6.5.30:etc/init.d/sn0start@31 | PUBLIC (also SHIPPED, RESTRICTED) |
 | SN0XXL | large IP27 (more than 128p) product defs | IP27 | irix-657m-src:irix/include/make/SN0XXLdefs:4 | RESTRICTED |
 | SN1 | SN1 product defs (IP33 multi-processor) | IP33 | irix-657m-src:irix/include/make/SN1defs:2 | RESTRICTED |
 | SN122U | (?) topology script board name "SN122U", IP53/59 with no CPU plus 2U gives MPX | IP53, IP59 | irix-media 6.5.30:usr/sbin/topology@2638 | SHIPPED; mapping unsure |
@@ -301,7 +301,7 @@ Graphics families, board names printed by `gfxinfo` and `hinv`, and shipped grap
 | REV | (?) board name printed by gfxinfo for RealityEngine2 / VTX Note: single post that calls itself a first draft<br>(?) arch directory IP19REV (RealityEngine2/VTX on IP19, per the REV board name in the chart) | IP19 | usenet <4k84dq$vj@canopus.cc.umanitoba.ca> (Walter Roberson, comp.sys.sgi.hardware, 1996-04-07; he calls it a first draft)<br>irix-media 6.5-base:usr/gfx/arch/IP19REV/libGL.so | PUBLIC (also SHIPPED); mapping unsure |
 | SERVER | (?) arch directory SERVER (no graphics hardware, server-side GL) Note: software layer name | - | irix-media 6.5.30:usr/gfx/arch/SERVER/libGL.so | SHIPPED; mapping unsure |
 | SG2 | (?) hinv "Graphics board: SG2" Note: no source says which board this is | - | irix-media 6.5.30/sbin/hinv@58600 | SHIPPED; mapping unsure |
-| SKYWR | subgroup for the SKY graphics row; ucode directory in the boot config | IP5, IP7, IP9 | irix-657m-src:eoe/books/Diskless_AG/ch04.sgm:177<br>irix-657m-src:eoe/cmd/initpkg/init.d/configmsg:108 | RESTRICTED |
+| SKYWR | subgroup for the SKY graphics row; ucode directory in the boot config | IP5, IP7, IP9 | irix-657m-src:eoe/books/Diskless_AG/ch04.sgm:177<br>irix-657m-src:eoe/cmd/initpkg/init.d/configmsg:108<br>irix-media 6.5.30:etc/init.d/configmsg@4311 | SHIPPED (also RESTRICTED) |
 | SkyWriter | (?) SGI market name used with VGXT ("Skywriter and VGXT" launched with a terrain demo); chart lists VGXT/SKY under Stapuft Note: Skywriter is a product name in public posts; its link to the VGXT/SKY board rests on the chart | IP7, IP17 | usenet <3E743774.1040600@inet.hr> (2003-03-16) | PUBLIC; mapping unsure |
 | Solid Impact | SGI OCTANE Channel Option guide: Solid IMPACT is an MGRAS population (also written SI)<br>hinv prints "Solid Impact" for the IMPACT graphics board population<br>(?) Lowest Impact variant, one GE11 and one RE4, Indigo2 and Octane Note: Variant label from a product table; codename status not established | IP28, IP30, GR4 | SGI 007-3546-001<br>irix-media 6.5.30:sbin/hinv@58904<br>gr4:AGENTS.md:20@433bc0c | PUBLIC (also SHIPPED, UNCLASSIFIED) |
 | Stapuft | (?) gfx code name for the VGX and VGXT/SKY graphics (4D/1x0 to 4D/4x0, Crimson); the seed spelling Starpuft occurs nowhere Note: single post that calls itself a first draft<br>(?) same chart as quoted in a reply Note: single post that calls itself a first draft<br>graphics tag on the VGX and SKY rows | IP5, IP7, IP9, IP17 | usenet <4k84dq$vj@canopus.cc.umanitoba.ca> (Walter Roberson, comp.sys.sgi.hardware, 1996-04-07; he calls it a first draft)<br>usenet <4k8hu2$p3o@sun168.rz.ruhr-uni-bochum.de> (Lukas Wunner, 1996-04-07, quotes the same chart)<br>irix-657m-src:eoe/books/Diskless_AG/ch04.sgm:177 | PUBLIC (also RESTRICTED) |
@@ -351,7 +351,7 @@ SGI-designed ASICs and the buses they sit on, with the block names that graphics
 | GE4 | (?) Clover2 geometry engine (named in the graphics chart) Note: single post that calls itself a first draft; role from the chart only | - | usenet <4k84dq$vj@canopus.cc.umanitoba.ca> (Walter Roberson, comp.sys.sgi.hardware, 1996-04-07; he calls it a first draft) | PUBLIC; mapping unsure |
 | GE7 | (?) Express geometry engine (named in the graphics chart) Note: single post that calls itself a first draft; role from the chart only<br>Express geometry engine (the Express chips: GE7, RE3, VC1, XMAP5)<br>Express geometry engines (eight of them) in the GR2 register map | IP20, IP22 | usenet <4k84dq$vj@canopus.cc.umanitoba.ca> (Walter Roberson, comp.sys.sgi.hardware, 1996-04-07; he calls it a first draft)<br>netbsd-src:sys/arch/sgimips/gio/grtworeg.h:42@07004b2a9dac<br>chips:COVERAGE.md:187@b807987 | PUBLIC (also UNCLASSIFIED) |
 | GE8 | (?) RealityEngine geometry engine (named in the graphics chart) Note: single post that calls itself a first draft; role from the chart only | - | usenet <4k84dq$vj@canopus.cc.umanitoba.ca> (Walter Roberson, comp.sys.sgi.hardware, 1996-04-07; he calls it a first draft) | PUBLIC; mapping unsure |
-| GIO | GIO and GIO64 bus (Indigo, Indy, Indigo2, Challenge M)<br>SGI GIO bus (IP12 IP20 IP22 IP30 era) | IP12, IP20, IP22, IP30 | irix-657m-src:irix/kern/sys/GIO<br>chips:COVERAGE.md:87@b807987 | RESTRICTED (also UNCLASSIFIED) |
+| GIO | GIO and GIO64 bus (Indigo, Indy, Indigo2, Challenge M)<br>SGI GIO bus (IP12 IP20 IP22 IP30 era) | IP12, IP20, IP22, IP30 | linux:arch/mips/include/asm/sgi/gio.h:6@db2ddb871435<br>irix-657m-src:irix/kern/sys/GIO<br>chips:COVERAGE.md:87@b807987 | PUBLIC (also RESTRICTED, UNCLASSIFIED) |
 | GM2 | (?) Clover2 graphics manager (named in the graphics chart) Note: single post that calls itself a first draft; role from the chart only | - | usenet <4k84dq$vj@canopus.cc.umanitoba.ca> (Walter Roberson, comp.sys.sgi.hardware, 1996-04-07; he calls it a first draft) | PUBLIC; mapping unsure |
 | GRU | (?) Altix UV global reference unit driver Note: sub-block of the UV hub; not read by the chips repo | IP93 | linux:drivers/misc/sgi-gru/gru.h:19@db2ddb871435 | PUBLIC; mapping unsure |
 | HAL2 | Indy and Indigo2 audio chip<br>(?) Audio chip of Indy and Indigo2 Note: Part name; codename status not checked | IP22, IP24 | netbsd-src:sys/arch/sgimips/hpc/haltwo.c:97@07004b2a9dac<br>linux:CREDITS:974@db2ddb871435 | PUBLIC |
@@ -377,11 +377,11 @@ SGI-designed ASICs and the buses they sit on, with the block names that graphics
 | IOC4 | IP35 base I/O controller<br>IOC4 I/O controller | IP30, IP35 | openbsd-sgi:sys/arch/sgi/conf/GENERIC-IP27:69@2df91d80c104<br>firmware 6.5.30/IP30prom.bin@642225<br>firmware 6.5.30/io7prom.bin@971449 | PUBLIC (also SHIPPED) |
 | Lithium | Visual Workstation 320/540 I/O ASIC (two PCI bridges, audio)<br>Visual Workstation 320 and 540 I/O ASIC, quoted from the Linux kernel documentation<br>Visual Workstation 320 and 540 I/O ASIC (two PCI bridges, audio)<br>(?) Name in a 1999 cached article title | - | Tech Monitor 1999 article on SGI Lithium, Cobalt and Arsenic (title only; body not read)<br>chips:COVERAGE.md:178@b807987<br>chips:platforms/visws/README.md:99@b807987 | PUBLIC (also UNCLASSIFIED) |
 | MACE | O2 I/O ASIC<br>IP32 MACE Ethernet ASIC<br>mace_ec ide directory<br>mace_ec.c name in IP32 PROM | IP32 | linux:arch/mips/sgi-ip32/crime.c:82@db2ddb871435<br>firmware 6.5-base/ip32prom.image@338208<br>irix-657m-src:irix/kern/bsd/mips/Makefile:48<br>irix-657m-src:stand/arcs/ide/IP32/mace<br>chips:COVERAGE.md:172@b807987 | PUBLIC (also SHIPPED, RESTRICTED, UNCLASSIFIED) |
-| MC | Indy, Indigo2 and Challenge M memory controller Note: Linux asm/sgi/mc.h names it<br>Linux mc.h: "Definitions for SGI Memory Controller" (Indy and Indigo2) | IP22, IP24 | linux:arch/mips/include/asm/sgi/mc.h:6@db2ddb871435<br>chips:COVERAGE.md:84@b807987 | PUBLIC (also UNCLASSIFIED) |
+| MC | (?) Indy, Indigo2 and Challenge M memory controller Note: Linux asm/sgi/mc.h names it<br>Linux mc.h: "Definitions for SGI Memory Controller" (Indy and Indigo2) | IP22, IP24 | linux:arch/mips/include/asm/sgi/mc.h:6@db2ddb871435<br>chips:COVERAGE.md:84@b807987 | PUBLIC (also UNCLASSIFIED); mapping unsure |
 | MC3 | hinv diagnostic text "A bus error occurred during MC3 config"<br>EVEREST memory controller (MC3 readme) | IP19, IP21, IP25 | irix-media 6.5.30:sbin/hinv@66140<br>irix-657m-src:stand/arcs/ide/doc/everest/mc3.README | SHIPPED (also RESTRICTED) |
 | Moosehead | (?) CRIME graphics board name in an inventory header Note: A comment on the CRIME class define; ia64 header, mapping not checked further | - | linux-mips:include/asm-ia64/sn/invent.h:324 (repo linux-2.4-mips, revision not recorded) | PUBLIC; mapping unsure |
 | NUMAlink 3 | SN1 and Origin 3000 router generation, R-brick router (Origin 3000, Onyx 3000, Altix 3300 and 3700) | IP35 | chips:COVERAGE.md:148@b807987 | UNCLASSIFIED |
-| NUMAlink 4 | Altix 350, 330, 3700 Bx2, 4700 and 450 router (NL4) | IP57 | chips:COVERAGE.md:149@b807987 | SHIPPED |
+| NUMAlink 4 | (?) Altix 350, 330, 3700 Bx2, 4700 and 450 router (NL4) | IP57 | firmware 6.5.30/l1.bin@398942<br>chips:COVERAGE.md:149@b807987 | SHIPPED; mapping unsure |
 | NUMAlink 5, 6, 7 | (?) UV-generation routers; nothing held | IP93 | chips:COVERAGE.md:150@b807987 | UNCLASSIFIED; mapping unsure |
 | PB&J | (?) inferred to be the Odyssey display back end behind the display FIFO Note: inferred only | IP30 | odsy:AGENTS.md:9@23bc3a0 | SHIPPED; mapping unsure |
 | PBUS | Indy and Indigo2 peripheral bus behind HPC3<br>OpenBSD hpcreg.h: HPC3 "DMA registers for PBus" channels 0 to 7 | IP22, IP24 | openbsd-sgi:sys/arch/sgi/hpc/hpcreg.h:89@2df91d80c104<br>chips:COVERAGE.md:88@b807987 | PUBLIC (also UNCLASSIFIED) |
@@ -414,7 +414,7 @@ SGI-designed ASICs and the buses they sit on, with the block names that graphics
 | TIO:CP | TIO PCI-X bridge widgets 0xe000 and 0xe010 | - | openbsd-sgi:sys/arch/sgi/xbow/xbowdevs:66@2df91d80c104 | PUBLIC |
 | TIOCA | TIO AGP bridge | - | openbsd-sgi:sys/arch/sgi/xbow/xbowdevs:68@2df91d80c104 | PUBLIC |
 | TIOCE | TIO PCI Express bridge | IP57 | linux-sn2:arch/ia64/sn/kernel/io_common.c:529@641358e48ce9 | PUBLIC |
-| TIOCP | TIO PCI-X bridge | IP57 | linux-sn2:arch/ia64/sn/kernel/io_common.c:529@641358e48ce9 | PUBLIC |
+| TIOCP | (?) TIO PCI-X bridge | IP57 | linux-sn2:arch/ia64/sn/kernel/io_common.c:529@641358e48ce9 | PUBLIC; mapping unsure |
 | TIOCX | (?) TIO FPGA-port bus glue (SA, Athena, Daytona boards) Note: a glue layer, not a chip | - | linux-sn2:arch/ia64/sn/kernel/tiocx.c:23@641358e48ce9 | PUBLIC; mapping unsure |
 | UV hub | Altix UV hub ("SGI UV architectural definitions")<br>Altix UV hub family UV1 to UV5 | IP93 | linux:arch/x86/include/asm/uv/uv_hub.h:6@db2ddb871435<br>chips:COVERAGE.md:164@b807987 | PUBLIC (also UNCLASSIFIED) |
 | VC1 | Express video timing, cursor and display ID chip<br>Express video controller registers | IP20, IP22 | netbsd-src:sys/arch/sgimips/gio/grtworeg.h:46@07004b2a9dac<br>gr2:AGENTS.md:14@b47e9b4 | PUBLIC (also UNCLASSIFIED) |
@@ -438,7 +438,7 @@ Video, audio, compression, network and bus-adapter options, as IRIX prints them 
 
 | Codename | What it names | IP or part | Sources | Rating |
 |---|---|---|---|---|
-| 7OF9 | flat panel adapter board and panel | - | irix-657m-src:irix/kern/sys/invent.h:574 | RESTRICTED |
+| 7OF9 | flat panel adapter board and panel | - | irix-657m-src:irix/kern/sys/invent.h:574<br>irix-media 6.5.30:sbin/stand/ide.IP32@676409 | SHIPPED (also RESTRICTED) |
 | Cad Duo | (?) XIO and PCI option board with no SGI ASIC of its own | IP27, IP30 | chips:COVERAGE.md:201@b807987 | UNCLASSIFIED; mapping unsure |
 | CG2 | composite video and genlock board | - | irix-657m-src:irix/kern/sys/invent.h:308 | RESTRICTED |
 | Clover | (?) serial driver note: "Clover ports are misnumbered" (cdsio), a board name unrelated to the 4D graphics Clover Note: homonym: Clover1/Clover2 name 4D/50..GTX graphics; this use is for a serial board | - | irix-657m-src:irix/kern/io/cdsio.c:435 | RESTRICTED; mapping unsure |
@@ -457,7 +457,7 @@ Video, audio, compression, network and bus-adapter options, as IRIX prints them 
 | EVO | EVO Personal Video option | - | irix-657m-src:irix/kern/sys/invent.h:503 | RESTRICTED |
 | Galileo | hinv line "Galileo video"<br>(?) Indigo2 IMPACT video option, SGI ASIC or board unsure<br>Galileo 1.5 video board (video class MGRAS)<br>GALILEO 1.5 register init in IP22 option script<br>video diag directory<br>graphics option note in the machine table (galileo is an option) | IP22, IP28, IP30 | irix-media 6.5.30/sbin/hinv@54384<br>irix-657m-src:irix/kern/sys/invent.h:500<br>irix-657m-src:stand/arcs/ide/IP22/ip22option:1898<br>irix-657m-src:stand/arcs/ide/isddevices/video/GALILEO<br>irix-657m-src:eoe/books/Diskless_AG/ch04.sgm:137<br>chips:COVERAGE.md:197@b807987 | SHIPPED (also RESTRICTED, UNCLASSIFIED) |
 | Gigachannel | hinv "Gigachannel unit on" (Origin 200 GIGAchannel adapter) | IP29 | irix-media 6.5.30:sbin/hinv@65064 | SHIPPED |
-| GSN | KLCONFIG classes KLTYPE_GSN_A and KLTYPE_GSN_B, the main and auxiliary GSN (HIPPI-6400) board<br>GSN / HIPPI-6400 XIO adapter | IP27 | linux:arch/mips/include/asm/sn/klconfig.h:370@db2ddb871435<br>chips:COVERAGE.md:131@b807987 | PUBLIC (also UNCLASSIFIED) |
+| GSN | KLCONFIG classes KLTYPE_GSN_A and KLTYPE_GSN_B, the main and auxiliary GSN (HIPPI-6400) board<br>GSN / HIPPI-6400 XIO adapter | IP27 | linux:arch/mips/include/asm/sn/klconfig.h:370@db2ddb871435<br>chips:COVERAGE.md:131@b807987 | PUBLIC (also UNCLASSIFIED); mapping unsure |
 | GSNA | (?) GSN type name in the IO7 PROM table | IP35 | firmware 6.5.30/io7prom.bin@1002768 | SHIPPED; mapping unsure |
 | GSNB | (?) GSN type name in the IO7 PROM table | IP35 | firmware 6.5.30/io7prom.bin@1002776 | SHIPPED; mapping unsure |
 | GTR | GIO-bus token ring board | - | irix-657m-src:irix/kern/sys/invent.h:428 | RESTRICTED |
@@ -470,7 +470,7 @@ Video, audio, compression, network and bus-adapter options, as IRIX prints them 
 | Iris Audio Processor | hinv "Iris Audio Processor" versions EMU, MAD, RAD, A3, A2, USB | - | irix-media 6.5.30/sbin/hinv@55160 | SHIPPED |
 | Linc | (?) KLCONFIG name for the LINC class of I/O board (DIVO pair uses PCI 10a9:0002 LINC) Note: product not stated by the header | IP27 | linux:arch/mips/include/asm/sn/klconfig.h:368@db2ddb871435 | PUBLIC; mapping unsure |
 | ME | Moosehead internal fast Ethernet interface | IP32 | irix-6.5.5:6.5.5/f/irix/kern/bsd/sys/if_me.h:2 | RESTRICTED |
-| MENET | MENET: KLCONFIG name of the XIO four-port Ethernet board<br>XIO four-port Ethernet option board with no SGI ASIC | IP27 | linux:arch/mips/include/asm/sn/klconfig.h:360@db2ddb871435<br>chips:COVERAGE.md:201@b807987 | PUBLIC (also UNCLASSIFIED) |
+| MENET | (?) MENET: KLCONFIG name of the XIO four-port Ethernet board<br>XIO four-port Ethernet option board with no SGI ASIC | IP27 | linux:arch/mips/include/asm/sn/klconfig.h:360@db2ddb871435<br>chips:COVERAGE.md:201@b807987 | PUBLIC (also UNCLASSIFIED); mapping unsure |
 | mgv | hinv driver tag "IMPACT Video (mgv)" | - | irix-media 6.5.30/sbin/hinv@53728 | SHIPPED |
 | MSCSI | MSCSI: KLCONFIG name of the XIO four-channel SCSI board<br>XIO four-channel SCSI option board with no SGI ASIC | IP27 | linux:arch/mips/include/asm/sn/klconfig.h:358@db2ddb871435<br>chips:COVERAGE.md:201@b807987 | PUBLIC (also UNCLASSIFIED) |
 | MVP | hinv line "Video: MVP unit"<br>Moosehead video ports (video class MVP) | IP32 | irix-media 6.5.30/sbin/hinv@53848<br>irix-media 6.5-base:var/sysgen/system/mvp.sm<br>irix-657m-src:irix/kern/sys/invent.h:497 | SHIPPED (also RESTRICTED) |
@@ -498,7 +498,7 @@ Video, audio, compression, network and bus-adapter options, as IRIX prints them 
 | VIGRA | ViGRA 110 and 210 audio boards | - | irix-657m-src:irix/kern/sys/invent.h:482 | RESTRICTED |
 | VINO | hinv line "Vino video"<br>video input board (Indy)<br>IP22 video directory<br>shipped sysgen subsystem vino.sm | IP22, IP24 | irix-media 6.5.30/sbin/hinv@54240<br>irix-media 6.5-base:var/sysgen/system/vino.sm<br>irix-657m-src:irix/kern/sys/invent.h:514<br>irix-657m-src:eoe/books/Diskless_AG/ch04.sgm:140<br>irix-657m-src:stand/arcs/ide/IP22/video/VINO | SHIPPED (also RESTRICTED) |
 | VO2 | Sirius video option | - | irix-657m-src:irix/kern/sys/invent.h:494 | RESTRICTED |
-| VS2 | MultiChannel video option | - | irix-657m-src:irix/kern/sys/invent.h:491 | RESTRICTED |
+| VS2 | MultiChannel video option | - | irix-657m-src:irix/kern/sys/invent.h:491<br>irix-media 6.5.30:usr/sbin/vout@469319 | SHIPPED (also RESTRICTED) |
 | XPI | GIO-bus FDDI board | - | irix-657m-src:irix/kern/sys/invent.h:427 | RESTRICTED |
 | XT-DIGVID | hinv "XT-DIGVID Multi-standard Digital Video" | - | irix-media 6.5.30/sbin/hinv@53336 | SHIPPED |
 | XTHD | KLCONFIG KLTYPE_XTHD, the XT-HDTV video option<br>XIO XT-HDTV video option | IP27 | linux:arch/mips/include/asm/sn/klconfig.h:401@db2ddb871435<br>irix-657m-src:irix/kern/sys/invent.h:504 | PUBLIC (also RESTRICTED) |
@@ -520,7 +520,7 @@ System controllers and the firmware that carries them.
 | MMSC | console prompt "MMSC> " and "Entering MMSC mode" printed by the rack controller firmware<br>MMSC controller firmware Note: sure for the name; unsure for the role | IP27, IP35 | firmware 6.5.30/mmscfw.bin@76904<br>firmware 6.5.30/mmscfw.bin@86098 | PUBLIC (also SHIPPED) |
 | MSC | (?) Origin 2000 and Onyx2 module controller (MSC) and rack controller (MMSC) Note: unsure whether MSC is an ASIC or a microcontroller board<br>rack controller messages "<<MSC %c COMING ONLINE>>" and "Entering MSC mode" | IP27 | firmware 6.5.30/mmscfw.bin@112930<br>chips:COVERAGE.md:129@b807987 | PUBLIC (also UNCLASSIFIED) |
 | PBAY | (?) power bay image name Note: unsure (file name only) | - | firmware 6.5.30/pbay.bin | SHIPPED; mapping unsure |
-| SYSCO | (?) name in the L1 and L2 firmware and the RE root name | IP27, IP35 | firmware 6.5.30/l2.bin@23589<br>firmware 6.5.30/l1.bin@135631 | SHIPPED; mapping unsure |
+| SYSCO | (?) name in the L1 and L2 firmware and the RE root name | IP27, IP35 | firmware 6.5.30/l2.bin@23589<br>firmware 6.5.30/l1.bin@6267764 | SHIPPED; mapping unsure |
 
 ## Software projects and release names
 
