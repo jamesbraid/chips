@@ -8,7 +8,12 @@ drivers/net/ethernet/sgi/ioc3-eth.c	name in published Linux source
 drivers/video/fbdev/gbefb.c	name in published Linux source
 hal2.h	name in published Linux or OpenBSD source
 hub.h	name in published Linux or OpenBSD source
+if_mecreg.h	name in published NetBSD source
+ip32-platform.c	name in published Linux source
 libglcore/asm/ODYSSEY/x.s	path to a file in this workspace
+mace.h	name in published Linux source
+macereg.h	name in published NetBSD source
+mavbreg.h	name in published NetBSD source
 pci-xtalk-bridge.c	name in published Linux or OpenBSD source
 revo.h	name in published Linux or OpenBSD source
 router.h	name in published Linux or OpenBSD source
