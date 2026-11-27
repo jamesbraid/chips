@@ -1,6 +1,6 @@
 // @generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 9f5345e6fea3f284ba6528e0aea86be7f891f854b2263330318760df9a3c3645
+// input sha256 8db8d839c0ae4affebc69178f7da2d032a70f6af0a01491bf9c86ee210a6e2a7
 // SHub 2 registers outside the I/O interface, differences from SHub 1
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -2559,6 +2559,66 @@ pub mod ni_llp_err {
     pub const OFFSET: u64 = 0x50000048;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 8192;
+    pub mod wire_overflow { // bits 60:60, established
+        pub const SHIFT: u32 = 60;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod wire_cnt { // bits 59:36, established
+        pub const SHIFT: u32 = 36;
+        pub const MASK: u64 = 0xffffff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod power_not_ok { // bits 35:35, established
+        pub const SHIFT: u32 = 35;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod squash { // bits 34:34, established
+        pub const SHIFT: u32 = 34;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod rcv_link_reset { // bits 33:33, established
+        pub const SHIFT: u32 = 33;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod retry_timeout { // bits 32:32, established
+        pub const SHIFT: u32 = 32;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 /// Link error counter word 1, read by the link-quality check (0xff469760); a rise of more than 50 between two reads fails the link. Low 32 bits kept. One (established)
 pub mod ni_llp_err1 {

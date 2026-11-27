@@ -1,6 +1,6 @@
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 9f5345e6fea3f284ba6528e0aea86be7f891f854b2263330318760df9a3c3645 -->
+<!-- input sha256 8db8d839c0ae4affebc69178f7da2d032a70f6af0a01491bf9c86ee210a6e2a7 -->
 
 # SHub 2 registers outside the I/O interface, differences from SHub 1
 
@@ -925,6 +925,15 @@ Array of 2 registers, stride 8192.
 Link error register. The PROM reads it; when bit 35 is set it stores the value back with bit 35 cleared and reads again, and a bit that stays set means the port is down. One register per network port, NI0 at this offset and NI1 0x2000 further on. Reached through the vector routines, never at the 0x2_ address; the name is the PROM's own register-name table, not Linux.
 
 Array of 2 registers, stride 8192.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 60 | `wire_overflow` | established |  |  | Field WIRE_OVERFLOW. Name only: the table gives the name and the bit range, not the meaning. |
+| 59:36 | `wire_cnt` | established |  |  | Field WIRE_CNT. Name only: the table gives the name and the bit range, not the meaning. |
+| 35 | `power_not_ok` | established |  |  | Field POWER_NOT_OK. The bit the PROM tests, clears by writing back and re-reads (a bit that stays set means the port is down). Name only: the table gives the name and the bit range, not the meaning. |
+| 34 | `squash` | established |  |  | Field SQUASH. Name only: the table gives the name and the bit range, not the meaning. |
+| 33 | `rcv_link_reset` | established |  |  | Field RCV_LINK_RESET. Name only: the table gives the name and the bit range, not the meaning. |
+| 32 | `retry_timeout` | established |  |  | Field RETRY_TIMEOUT. Name only: the table gives the name and the bit range, not the meaning. |
 
 ### Register `ni_llp_err1`
 
