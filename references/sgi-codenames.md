@@ -4,7 +4,7 @@ Every SGI codename for a system, board, IP number, chip, graphics family, option
 found, with every source we found it in and a rating for how public that source is. It includes names that only the
 IRIX source tree carries. A name is a fact here; the surrounding source text is not copied.
 
-431 distinct names (58 of them IP numbers). Counts by category are in the table below.
+424 distinct names (58 of them IP numbers). Counts by category are in the table below.
 Names that appear in two categories (Eclipse is both a system and a graphics board) are counted in each.
 
 ## How to read the tables
@@ -17,7 +17,7 @@ rating, and the other kinds are listed after "also".
 - **SHIPPED**: in a shipped IRIX binary, script or firmware image, with no public document naming it.
 - **RESTRICTED**: in the IRIX source tree only. The name is a fact; the text around it is not copied here.
 - **UNCLASSIFIED**: the only source is a page in this repository whose own evidence we could not trace to one of the
-  three kinds above. These names need a primary source (29 names, listed under Gaps).
+  three kinds above. These names need a primary source (26 names, listed under Gaps).
 
 **Mapping** is what the name refers to. A "(?)" before a description marks a mapping that is unsure: one source, a
 source that calls itself a draft, or sources that disagree. "mapping unsure" in the rating column means every row for
@@ -43,24 +43,24 @@ Conflicts and unsure mappings. Nothing was settled by guessing.
 
 | Category | Distinct codenames |
 |---|---:|
-| Systems, boards and IP numbers | 172 |
-| Graphics | 78 |
-| Chips, ASICs and buses | 106 |
-| Options and I/O boards | 65 |
+| Systems, boards and IP numbers | 169 |
+| Graphics | 77 |
+| Chips, ASICs and buses | 104 |
+| Options and I/O boards | 64 |
 | Controllers and firmware images | 10 |
-| Software projects and release names | 11 |
-| **All accepted names** | **431** |
-| Searched and not accepted | 12 |
+| Software projects and release names | 10 |
+| **All accepted names** | **424** |
+| Searched and not accepted | 19 |
 
-By best rating: PUBLIC 262, SHIPPED 91, RESTRICTED 49, UNCLASSIFIED 29.
-110 names have only unsure mappings.
+By best rating: PUBLIC 262, SHIPPED 91, RESTRICTED 45, UNCLASSIFIED 26.
+105 names have only unsure mappings.
 
 
 ## Systems, boards and IP numbers
 
 Products, boards, IP numbers (the number after "IP" is the SGI CPU-board number), Altix and Origin 3000 brick types, and I/O boards.
 
-172 codenames.
+169 codenames.
 
 | Codename | What it names | IP or part | Sources | Rating |
 |---|---|---|---|---|
@@ -152,7 +152,6 @@ Products, boards, IP numbers (the number after "IP" is the SGI CPU-board number)
 | Diehard 2 | IRIS Crimson single tower | IP17 | wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (code names table) | PUBLIC |
 | Dorado | (?) L1 prints "Dorado" (type L); the identity record is WSINT2_TIOAGP | - | firmware 6.5.30/l1.bin@398868 | PUBLIC; mapping unsure |
 | Eclipse | Personal IRIS 4D/2x<br>Personal IRIS 4D/2x (IP6 and IP10 boards)<br>IP6 ethernet driver name ec, usenet post says Eclipse driver Note: post quotes the driver source comment | IP6, IP10 | netbsd-src:sys/arch/sgimips/README.IPn@07004b2a9dac<br>wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (IP table)<br>usenet <61rg6p$6tc$1@canopus.cc.umanitoba.ca> (Walter Roberson, 1997-10-12) | PUBLIC |
-| EPICURUS | (?) IP30 debug tool report contact name Note: unsure (a contact or team name, purpose not stated) | IP30 | irix-657m-src:stand/arcs/ide/IP30/debugtool/regs.c:75 | RESTRICTED; mapping unsure |
 | Eveready | Everest deskside chassis: CHALLENGE L server and Onyx (L) deskside; small status panel with a two-line display, one blower; takes IP19 boards, and the IP21 and IP25 upgrades fit its backplane<br>a chassis name, not a board name: the Wiki IP table attaches it to IP19 | IP19, IP21, IP25 | SGI 108-7039-020 Table 1-1 "CHALLENGE/Onyx Multiname Terms"<br>SGI 108-7047-040 ch.2 ("Onyx (Eveready)")<br>SGI 108-0109-004 ch.2 ("Challenge L (Eveready)")<br>SGI 108-0122-003 ch.1 (IP21 connects to the existing CHALLENGE and Onyx backplanes)<br>irix-657m-src:stand/arcs/everest_sysctlr/hdr/sys_hw.h:103<br>irix-657m-src:irix/cmd/sysctlrd/sysctlrd.c:62<br>wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (code names table) | PUBLIC (also RESTRICTED) |
 | Everest | Challenge and Onyx, Power Challenge and Power Onyx platform family Note: Family name, not one product<br>multi-processor platform (IP19 R4K, IP21 R8K, IP25 R10K)<br>EVEREST sysctlr stand tree | IP19, IP21, IP25 | netbsd-src:sys/arch/sgimips/README.IPn@07004b2a9dac<br>irix-657m-src:irix/include/make/4D1000Edefs:4<br>irix-657m-src:irix/kern/ml/EVEREST<br>irix-657m-src:stand/arcs/everest_sysctlr | PUBLIC (also RESTRICTED) |
 | Fuel | L1 target-name table lists Fuel<br>retail name of the IP34 workstation; not a codename Note: product name; Asterix is the codename<br>topology script: "Ibrick standard on Fuel"; product name Fuel | IP34 | firmware 6.5.30/l1.bin@143630<br>wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (code names table: Asterix = Fuel)<br>irix-media 6.5.30:usr/sbin/topology@2514 | PUBLIC (also SHIPPED) |
@@ -163,7 +162,7 @@ Products, boards, IP numbers (the number after "IP" is the SGI CPU-board number)
 | Guinness | Indy and Challenge S (IP24)<br>Indy (Guinness) label in the IOC driver<br>Indy and Challenge S | IP24 | netbsd-src:sys/arch/sgimips/README.IPn@07004b2a9dac<br>netbsd-src:sys/arch/sgimips/ioc/ioc.c:126@07004b2a9dac<br>wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (IP table, code names table) | PUBLIC |
 | Harold | KLCONFIG name for the PCI shoebox I/O board ("PCI SHOE BOX")<br>IP27 PROM message "corresponds to a HAROLD(PCI SHOEBOX) board" | IP27 | linux:arch/mips/include/asm/sn/klconfig.h:363@db2ddb871435<br>firmware 6.5-base/ip27prom.img@834562 | PUBLIC (also SHIPPED) |
 | Hollywood | HPC-1 SCSI and control register comments name Hollywood HPC-1 #1 and #2<br>Indigo R3000 (IP12)<br>Indigo R3000; posts say Hollywood was the Indigo | IP12, IP20 | netbsd-src:sys/arch/sgimips/README.IPn@07004b2a9dac<br>usenet <643ie6$dj3o@gazette.engr.sgi.com> (Steve Alexander, 1997-11-09)<br>wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (IP table, code names table)<br>irix-657m-src:irix/kern/sys/hpc1.h:19 | PUBLIC (also RESTRICTED) |
-| Hollywood Light | (?) ethernet driver comment: "HPLC (Hollywood light) uses cabletron's addresses" Note: single comment; seen in both the 6.5.5 and 6.5.7 trees; product (the Indigo light variant) not stated<br>(?) same comment in the 6.5.5 tree | IP20 | irix-657m-src:irix/kern/bsd/mips/if_ec2.c:132<br>irix-6.5.5:6.5.5/f/irix/kern/bsd/mips/if_ec2.c:132 | RESTRICTED; mapping unsure |
+| Hollywood Light | (?) ethernet driver comment: "HPLC (Hollywood light) uses cabletron's addresses"; Hollywood is the Indigo board family, but this comment names no board or IP number Note: single comment, seen in both the 6.5.5 and 6.5.7 trees; the earlier IP20 attribution was not in the source | - | irix-657m-src:irix/kern/bsd/mips/if_ec2.c:132<br>irix-6.5.5:6.5.5/f/irix/kern/bsd/mips/if_ec2.c:132 | RESTRICTED; mapping unsure |
 | Hugh | Visual Workstation 320 | - | wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (code names table) | PUBLIC |
 | I-brick | base I/O brick Note: brick letter in the L1 firmware tables<br>(?) brick or widget type name in the IO7 PROM table Note: unsure (name in a list, role not stated) | IP35 | SGI Origin 3000 System Architecture 108-0240-002<br>firmware 6.5.30/io7prom.bin@993050 | PUBLIC (also SHIPPED) |
 | IA | L1_BRICKTYPE_IA, brick letter k | - | linux-sn2:arch/ia64/include/asm/sn/l1.h:34@641358e48ce9 | PUBLIC |
@@ -195,8 +194,6 @@ Products, boards, IP numbers (the number after "IP" is the SGI CPU-board number)
 | P-brick | PCI expansion brick Note: brick letter in the L1 firmware tables<br>(?) brick type name in the IO7 PROM table | IP35 | SGI 108-0240-002 pp.2-30 to 2-33<br>firmware 6.5.30/io7prom.bin@1002696<br>irix-media 6.5.30:usr/cpu/sysgen/IP35boot/l1_command.o@29064 | PUBLIC (also SHIPPED) |
 | PA | L1_BRICKTYPE_PA, brick letter j | - | linux-sn2:arch/ia64/include/asm/sn/l1.h:33@641358e48ce9 | PUBLIC |
 | Pacecar | Power Indigo2 R10000 (IP28)<br>Indigo2 R10000<br>IP28 (aka pacecar) PROM and kernel name<br>IP28 floor test IDE document | IP28 | netbsd-src:sys/arch/sgimips/include/machtype.h:53@07004b2a9dac<br>netbsd-src:sys/arch/sgimips/README.IPn@07004b2a9dac<br>wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (IP table, code names table)<br>irix-657m-src:irix/kern/ml/LOCORE/README.IP28:3<br>irix-657m-src:irix/kern/ml/IP28.c:874<br>irix-657m-src:stand/arcs/ide/doc/mfg/floor_pacecar_ide | PUBLIC (also RESTRICTED) |
-| PCI shoebox | Origin 2000 PCI carrier assembly; see Harold and Shoebox Note: KLCONFIG calls the same board Harold | IP27 | chips:COVERAGE.md:133@b807987 | UNCLASSIFIED |
-| PCI shoehorn | single-slot XIO-to-PCI board 030-1275; see Shoehorn | IP27, IP29 | chips:COVERAGE.md:134@b807987 | UNCLASSIFIED |
 | PEBRICK | (?) brick type name in the IO7 PROM table | IP35 | firmware 6.5.30/io7prom.bin@1002720 | SHIPPED; mapping unsure |
 | Predator | POWER Series rackmount chassis ("POWER Center"), the MP-bus generation that the Everest rack replaced; holds IP5, IP7, IP9 and IP15 boards; not an Everest chassis and not IP21<br>a chassis name; the Wiki IP table attaches it to IP21 | IP5, IP7, IP9, IP15 | SGI 108-7039-020 ch.4 (Ebus replaces the MP bus in "the Single Tower and POWER Center (Predator)")<br>SGI 108-7040-040 ch.1 ("replacements for the POWER Center (Predator) system")<br>SGI 108-7047-040 ch.3 ("POWER Series (Predator)")<br>irix-657m-src:eoe/cmd/ktools/portsfile.new:2369<br>wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (code names table) | PUBLIC (also RESTRICTED) |
 | PX-brick | PIC-based I/O brick with twelve slots Note: brick letter in the L1 firmware tables<br>(?) brick type name in the IO7 PROM table | IP35 | SGI 007-4605-001<br>firmware 6.5.30/io7prom.bin@1002728<br>irix-media 6.5.30:usr/cpu/sysgen/IP35boot/l1_command.o@29072 | PUBLIC (also SHIPPED) |
@@ -241,7 +238,7 @@ Products, boards, IP numbers (the number after "IP" is the SGI CPU-board number)
 
 Graphics families, board names printed by `gfxinfo` and `hinv`, and shipped graphics directories. "GR" and similar are board names; family names (Express, Newport) are the codenames.
 
-78 codenames.
+77 codenames.
 
 | Codename | What it names | IP or part | Sources | Rating |
 |---|---|---|---|---|
@@ -282,7 +279,6 @@ Graphics families, board names printed by `gfxinfo` and `hinv`, and shipped grap
 | IR | InfiniteReality graphics (INV_IR) | IP19, IP21, IP25 | irix-657m-src:irix/kern/sys/invent.h:318 | RESTRICTED |
 | IR2 | InfiniteReality2 graphics | IP19, IP21, IP25 | irix-657m-src:irix/kern/sys/invent.h:320 | RESTRICTED |
 | IR2E | InfiniteReality2e graphics | IP25 | irix-657m-src:irix/kern/sys/invent.h:322 | RESTRICTED |
-| IR2LITE | (?) graphics class labelled Reality Note: unsure (comment says Reality, class name says IR2LITE) | IP25 | irix-657m-src:irix/kern/sys/invent.h:321 | RESTRICTED; mapping unsure |
 | IR3 | InfiniteReality3 graphics | - | irix-657m-src:irix/kern/sys/invent.h:324 | RESTRICTED |
 | KONA | KLCONFIG graphics class KLTYPE_GFX_KONA, InfiniteReality on IP27<br>XIO graphics widget 0xc102 (InfiniteReality)<br>Linux xtalk widget manufacturer number WIDGET_KONA_MFGR_NUM<br>Usenet answer: "Kona == Infinite Reality (which you can't get in Octanes)"<br>InfiniteReality graphics for Onyx, Onyx2 and Onyx3000 (IR1 to IR4)<br>InfiniteReality, software name kona.a and konal.so<br>InfiniteReality board (table rows IP19, IP21, IP25 map InfiniteReality to KONA)<br>SN0 product defs for KONA graphics<br>shipped gfx directory and IP27 arch dir<br>KONA name in the IO7 PROM graphics list<br>stand graphics directory<br>ucode directory KONA | IP19, IP21, IP25, IP27, IP35 | linux:arch/mips/include/asm/sn/klconfig.h:374@db2ddb871435<br>openbsd-sgi:sys/arch/sgi/xbow/xbowdevs:42@2df91d80c104<br>linux:arch/mips/include/asm/xtalk/xwidget.h:98@db2ddb871435<br>usenet <ca74qb$9o6$1@pump1.york.ac.uk> (Lewis Saunders, comp.sys.sgi.graphics, 2004-06-09)<br>http://www.sgistuff.net/hardware/graphics/infinitereality.html<br>irix-media 6.5-base:usr/gfx/KONA/bin/ireeprom<br>irix-media 6.5-base:usr/gfx/arch/IP27KONA/libGL.so<br>firmware 6.5.30/io7prom.bin@1002648<br>irix-media 6.5-base:usr/gfx/ucode/KONA/arm1.u<br>irix-657m-src:eoe/books/Diskless_AG/ch04.sgm:217<br>irix-657m-src:irix/include/make/SN0Kdefs:4<br>irix-657m-src:stand/arcs/lib/libsk/graphics/KONA<br>kona:AGENTS.md:9@1b1d2df | PUBLIC (also SHIPPED, RESTRICTED, UNCLASSIFIED) |
 | LG1 | (?) board name printed by gfxinfo for Light entry graphics Note: single post that calls itself a first draft<br>hinv "Graphics board: LG1"<br>alias of LIGHT in product defs | IP20 | usenet <4k84dq$vj@canopus.cc.umanitoba.ca> (Walter Roberson, comp.sys.sgi.hardware, 1996-04-07; he calls it a first draft)<br>irix-media 6.5.30/sbin/hinv@59520<br>irix-657m-src:irix/include/make/4D40Ldefs:2 | PUBLIC (also SHIPPED, RESTRICTED) |
@@ -328,7 +324,7 @@ Graphics families, board names printed by `gfxinfo` and `hinv`, and shipped grap
 
 SGI-designed ASICs and the buses they sit on, with the block names that graphics repositories take from software. Third-party parts are left out unless SGI gave them a name.
 
-106 codenames.
+104 codenames.
 
 | Codename | What it names | IP or part | Sources | Rating |
 |---|---|---|---|---|
@@ -351,7 +347,6 @@ SGI-designed ASICs and the buses they sit on, with the block names that graphics
 | DG | InfiniteReality geometry distributor; the InfiniteReality chips are GE, RM, DG | IP27 | chips:COVERAGE.md:189@b807987 | UNCLASSIFIED |
 | EBUS | (?) EVEREST EBUS (interrupt bus) Note: unsure (directory name only) | IP19, IP21, IP25 | irix-657m-src:stand/arcs/ide/EVEREST/ebus | RESTRICTED; mapping unsure |
 | EPC | (?) Everest peripheral controller, role unverified<br>hinv diagnostic text "No EPC chip found on master IO4" | IP19, IP21, IP25 | irix-media 6.5.30:sbin/hinv@66704<br>chips:COVERAGE.md:108@b807987 | SHIPPED (also UNCLASSIFIED) |
-| Everest | (?) Everest memory-bus ASIC set (CC, A, D, EPC); role "from the brief", unverified Note: the chips repo marks the expansions unverified<br>(?) Everest memory-bus ASIC set (CC, A, D, EPC) Note: Role taken from the brief in the chips repo; that page marks it unverified | IP19, IP21, IP25 | chips:COVERAGE.md:103@b807987 | UNCLASSIFIED; mapping unsure |
 | FCHIP | EVEREST FCHIP TLB and registers | IP19, IP21, IP25 | irix-657m-src:irix/kern/sys/EVEREST/fchip.h:70 | RESTRICTED |
 | FCI | (?) VMEbus and HIO interface ("F / FCI"), expansions not verified | IP19, IP21, IP25 | chips:COVERAGE.md:110@b807987 | UNCLASSIFIED; mapping unsure |
 | GBE | O2 display back end | IP32 | linux:arch/mips/sgi-ip32/crime.c:78@db2ddb871435 | PUBLIC |
@@ -414,7 +409,6 @@ SGI-designed ASICs and the buses they sit on, with the block names that graphics
 | SHub 1 | SN2 node controller, first generation (Altix 330, 350, 3300, 3700 Bx2, Prism)<br>linux-sn2 comment: "WAR addresses for SHUB 1" | IP41, IP57 | linux-sn2:arch/ia64/sn/kernel/setup.c:688@641358e48ce9<br>chips:COVERAGE.md:151@b807987 | PUBLIC (also UNCLASSIFIED) |
 | SHub 2 | SN2 node controller, second generation (Altix 4700, 450)<br>linux-sn2: BTE_SHUB2_ERROR error decoding for SHub 2 | IP73, IP75, IP81 | linux-sn2:arch/ia64/include/asm/sn/bte.h:174@641358e48ce9<br>chips:COVERAGE.md:152@b807987 | PUBLIC (also UNCLASSIFIED) |
 | SNC | (?) register block name in the SN1 local-block header ("Reset the SNC"); one comment, no description | IP33 | irix-657m-src:irix/kern/sys/SN/SN1/snaclbregs.h:43 | RESTRICTED; mapping unsure |
-| SPIDER | (?) Origin 2000 router ASIC, name from recall of public Linux router headers Note: not checked against any header | IP27 | chips:COVERAGE.md:119@b807987 | UNCLASSIFIED; mapping unsure |
 | Synergy | (?) SN1 IA-64 processor-side ASIC (Altix 3000 SN1) Note: COVERAGE grades it a stub; public evidence is the Linux 2.5 SN1 IA-64 headers; not found in the current public linux-sn2 tree<br>OpenBSD comment: "access the Synergy registers through the remote HUB interface", brick identification on IP35 | IP35, IP41 | openbsd-sgi:sys/arch/sgi/sgi/ip27_machdep.c:168@2df91d80c104<br>chips:COVERAGE.md:146@b807987 | PUBLIC (also UNCLASSIFIED) |
 | TCC | TFP cache controller of the R8000: the name exists on IP26, with registers at TCC_BASE ("Base of TCC registers") and a design memo that treats the TCC as one of the Teton ASICs<br>(?) its exact function is inferred from TCC_LINESIZE ("IP26 GCache line size") and a kernel comment that the TCC is an asynchronous boundary to the TFP | IP21, IP26 | irix-media 6.5-base:usr/include/sys/IP26.h:55<br>irix-657m-src:irix/kern/ml/IP26.c:4028<br>irix-657m-src:stand/arcs/IP26prom/teton.docs/tcc-gfxfifo:21<br>chips:COVERAGE.md:92@b807987 | SHIPPED (also RESTRICTED, UNCLASSIFIED) |
 | TE1 | IMPACT texture engine (Texture Engine TE1) | IP22 | gr4:AGENTS.md:11@433bc0c | UNCLASSIFIED |
@@ -443,14 +437,13 @@ SGI-designed ASICs and the buses they sit on, with the block names that graphics
 
 Video, audio, compression, network and bus-adapter options, as IRIX prints them or as drivers and PROMs name them.
 
-65 codenames.
+64 codenames.
 
 | Codename | What it names | IP or part | Sources | Rating |
 |---|---|---|---|---|
 | 7OF9 | flat panel adapter board and panel | - | irix-657m-src:irix/kern/sys/invent.h:574<br>irix-media 6.5.30:sbin/stand/ide.IP32@676409 | SHIPPED (also RESTRICTED) |
 | Cad Duo | (?) XIO and PCI option board with no SGI ASIC of its own | IP27, IP30 | chips:COVERAGE.md:201@b807987 | UNCLASSIFIED; mapping unsure |
 | CG2 | composite video and genlock board | - | irix-657m-src:irix/kern/sys/invent.h:308 | RESTRICTED |
-| Clover | (?) serial driver note: "Clover ports are misnumbered" (cdsio), a board name unrelated to the 4D graphics Clover Note: homonym: Clover1/Clover2 name 4D/50..GTX graphics; this use is for a serial board | - | irix-657m-src:irix/kern/io/cdsio.c:435 | RESTRICTED; mapping unsure |
 | CMC | CMC Ethernet board | - | irix-657m-src:irix/kern/sys/invent.h:418 | RESTRICTED |
 | Cosmo | Cosmo compression board: kernel major number, MAKEDEV entry and hinv line "Cosmo Compression" Note: Cosmo is a GIO compression option board (C-Cube JPEG); the 6.5.5 header says "Cosmo Compression GIO option board"<br>MAKEDEV entry cosmo<br>Cosmo Compression Indy board in public posts<br>hinv line "Cosmo Compression"<br>compression board (COSMO) | IP22, IP32 | usenet <3u2rcs$are@avalon.imaginet.fr> (1995)<br>irix-media 6.5.30/sbin/hinv@52272<br>irix-6.5.5:6.5.5/f/irix/kern/sys/major.h:186<br>irix-657m-src:eoe/cmd/dev/MAKEDEV:452<br>irix-657m-src:stand/arcs/ide/isddevices/compression/COSMO/cosmo_misc.c:97 | PUBLIC (also SHIPPED, RESTRICTED) |
 | Cosmo2 | (?) Cosmo and Cosmo2 video compression boards (C-Cube JPEG with SGI interface ASICs); the audit found nothing<br>cosmo2 (aka impact compression) | IP22, IP27, IP30 | irix-657m-src:irix/kern/sys/invent.h:566<br>chips:COVERAGE.md:202@b807987 | RESTRICTED (also UNCLASSIFIED) |
@@ -536,7 +529,7 @@ System controllers and the firmware that carries them.
 
 IRIX release trees, machine tables and API projects. These are not hardware.
 
-11 codenames.
+10 codenames.
 
 | Codename | What it names | IP or part | Sources | Rating |
 |---|---|---|---|---|
@@ -549,7 +542,6 @@ IRIX release trees, machine tables and API projects. These are not hardware.
 | OpenGL++ | SGI scene-graph toolkit that was "never finished nor released" (public posts by SGI engineers) | - | usenet <7v1o6k$83hpe@fido.engr.sgi.com> (SGI engineer, 1999) | PUBLIC |
 | Project Reality | Nintendo N64 project Note: Not an SGI product name | - | wiki.preterhuman.net/IP_Numbers(Module_and_system_names) rev 9805 (code names table) | PUBLIC |
 | PULPWOOD | IP32 PROM branch (merged up to debugcard v2.4) Note: sure (a branch name of the IP32 PROM source) | IP32 | irix-657m-src:stand/arcs/IP32prom/lib/DBCuartio.c:351 | RESTRICTED |
-| SABLE | (?) config name (ifdef SABLE) in SN0 flash tool and IP30 PROM sable dir Note: unsure (the ifdef does not say what SABLE is) | IP30, SN0 | irix-657m-src:irix/cmd/flashio/fprom_sn0.c:332<br>irix-657m-src:stand/arcs/IP30prom/sable | RESTRICTED; mapping unsure |
 | Sherwood | the IRIX 5.0 release (SVR4, ELF, 1993) and its source tree<br>the name stayed on as the build tree and build account name through IRIX 6.5 (RCS check-ins by "sherwood" in the 6.5.7 tree, "sherwood-root" in the Kona ARM1 banner and in the RealityEngine GE ucode banner); a "sherwood-root" string does not date a release | - | usenet <gh4v798@zola.esd.sgi.com> (Aaron Schuman, SGI, 1993-03-08)<br>irix-657m-src:eoe/cmd/acceptance:9<br>irix-657m-src:eoe/cmd/spell/Makefile:18<br>irix-media 6.5-base:usr/gfx/ucode/KONA/ge11.u@86<br>kona:software/ucode/arm1_functions.md:45@1b1d2df<br>usenet <mdm-0702961248590001@dolphin.mc.duke.edu> (Objectserver and mediad fix thread)<br>http://www.sgistuff.net/hardware/tables/index.html (code names, misc: "Sherwood IRIX 5.0") | PUBLIC (also SHIPPED, RESTRICTED) |
 
 ## Conflicts and unsure mappings
@@ -727,12 +719,21 @@ release names; why an ELF machine-type label reads "MIPS (Cypress Proto)" is not
 
 ## Searched and not accepted as SGI codenames
 
-Names the search turned up that are not SGI codenames, or that no source supports. Each says why.
+Names the search turned up that are not SGI codenames, or that no source supports. Each says why. The recheck of the
+restricted and unclassified rows moved the first seven rows below here from the accepted tables. It also dropped a
+chips-repo row that listed an Everest memory-bus ASIC set (CC, A, D, EPC) whose role its page marks as unverified.
 
-12 codenames.
+19 codenames.
 
 | Codename | What it names | IP or part | Sources | Rating |
 |---|---|---|---|---|
+| EPICURUS | the only use is "report bugs to Epicurus" in the usage text of an IP30 debug tool: a contact, not the name of a product, board or chip | IP30 | irix-657m-src:stand/arcs/ide/IP30/debugtool/regs.c:75 | not accepted (RESTRICTED source) |
+| SABLE | only a build flag (ifdef SABLE) in the SN0 flash tool and a directory under the IP30 PROM tree; the source does not say what it names | IP30, SN0 | irix-657m-src:irix/cmd/flashio/fprom_sn0.c:332<br>irix-657m-src:stand/arcs/IP30prom/sable | not accepted (RESTRICTED source) |
+| Clover (serial board) | one serial-driver comment, "Clover ports are misnumbered"; it does not say which board, so it is not tied to the 4D graphics family Clover1 and Clover2 | - | irix-657m-src:irix/kern/io/cdsio.c:435 | not accepted (RESTRICTED source) |
+| IR2LITE | the inventory header comment says "Reality" for this class while the class name says IR2LITE; no source says which board it is | IP25 | irix-657m-src:irix/kern/sys/invent.h:321 | not accepted (RESTRICTED source) |
+| SPIDER | the name came from memory of public Linux router headers; the IRIX 6.5.7 kernel headers under sys/SN, sys/xtalk and ml carry no router chip of that name, and no other source was found | IP27 | none | not accepted |
+| PCI shoebox | duplicate of Shoebox, which has better sources; the only source of this row was an audit page we could not trace | IP27 | chips:COVERAGE.md:133@b807987 | not accepted (UNCLASSIFIED source) |
+| PCI shoehorn | duplicate of Shoehorn, same reason as PCI shoebox | IP27, IP29 | chips:COVERAGE.md:134@b807987 | not accepted (UNCLASSIFIED source) |
 | Cherokee | not an SGI codename: Cherokee International is the maker of the 747 W Octane power supply ("Cherokee PSU") Note: vendor name found by the seed search | IP30 | gr4:references/documents/web-pages/preterhuman-sgi-octane.html:743 | not accepted (PUBLIC source) |
 | Flame | Discreet software product on IRIX (framestore Stone+Wire); third party, not an SGI name Note: Discreet Logic product name | - | stonewire:README.md:3@46604d3 | not accepted (PUBLIC source) |
 | Inferno | Discreet software product on IRIX; third party, not an SGI name | - | stonewire:README.md:3@46604d3 | not accepted (PUBLIC source) |
@@ -796,7 +797,7 @@ Names the search turned up that are not SGI codenames, or that no source support
   pages were searched for the seed names only. Chip block names in graphics repositories (HQ2, RE3, GE11 and the like) are
   included from their top-level pages; the full per-chip register lists are not. The kudzu, crime, cobalt, newport and gr2
   repositories were not searched for the resolution pass's names.
-- 29 names are UNCLASSIFIED because the only source is an audit page whose basis we could not trace: AV1 / AV2, BAU, Cad Duo, CMAP, CrayLink, DG, DM2, DM3, DM8, FCI, FireGL, HIO, IA / ID, NUMAlink 3, NUMAlink 5, 6, 7, Octane Digital Video, Octane PCI module, PCI shoebox, PCI shoehorn, RA, REX1, RM, RSS, S1, SPIDER, TE1, TRAM, VCAM, VM2.
+- 26 names are UNCLASSIFIED because the only source is an audit page whose basis we could not trace: AV1 / AV2, BAU, Cad Duo, CMAP, CrayLink, DG, DM2, DM3, DM8, FCI, FireGL, HIO, IA / ID, NUMAlink 3, NUMAlink 5, 6, 7, Octane Digital Video, Octane PCI module, RA, REX1, RM, RSS, S1, TE1, TRAM, VCAM, VM2.
 - Wiki rows for the Altix ICE and UV IP numbers (IP83 to IP119) have the Wiki as their only source.
 - Most rows rest on captured copies of the Wiki and sgistuff pages. The sgistuff graphics pages, SGI Depot and the mail
   archives beyond public-inbox hits were not read.
