@@ -1,7 +1,7 @@
 // @generated from devices/hub_md/registers-extra.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 df97b661d44b747c810d4490e53a5804b7bb12cb4a2de043edf26b3990c7f0d1
+// input sha256 1e46b403f57fc9be3986ca4660a1aae6f0681f01c3f28cb3d66e9730722dcf19
 // Hub memory and directory register layouts and constants outside the census
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1165,40 +1165,40 @@ pub mod md_mig_candidate_format {
         }
     }
 }
-pub const HUB_MD_BANK_MASK: u32 = 0xe0000000; // established
-pub const HUB_MD_BANK_SHIFT: u32 = 0x1d; // established
-pub const HUB_MD_BASE: u32 = 0x200000; // established
-pub const HUB_MD_BASE_JUNK: u32 = 0x220000; // established
-pub const HUB_MD_BASE_PERF: u32 = 0x210000; // established
-pub const HUB_MD_DIRTYPE_PREMIUM: u32 = 0x1; // established
-pub const HUB_MD_DIRTYPE_STANDARD: u32 = 0x0; // established
-pub const HUB_MD_DIR_BUSY_EXCL: u32 = 0x4; // established
-pub const HUB_MD_DIR_BUSY_SHARED: u32 = 0x3; // established
-pub const HUB_MD_DIR_EXCLUSIVE: u32 = 0x2; // established
-pub const HUB_MD_DIR_POISONED: u32 = 0x1; // established
-pub const HUB_MD_DIR_SHARED: u32 = 0x0; // established
-pub const HUB_MD_DIR_UNOWNED: u32 = 0x7; // established
-pub const HUB_MD_DIR_WAIT: u32 = 0x5; // established
-pub const HUB_MD_MEMORY_CONFIG_RESET_DEFAULTS: u64 = 0x1e7fbc3fffffff; // established
-pub const HUB_MD_MEM_BANKS_M_MODE: u32 = 0x8; // established
-pub const HUB_MD_MEM_BANKS_N_MODE: u32 = 0x4; // established
-pub const HUB_MD_MLAN_CTL_ACCESS_BYTES: u32 = 0x8; // established
-pub const HUB_MD_MLAN_CTL_RESET_DEFAULTS: u64 = 0x18b100000; // established
-pub const HUB_MD_MOQ_SIZE_RESET_DEFAULTS: u32 = 0x3212; // established
-pub const HUB_MD_PAGE_NUM_SHIFT: u32 = 0xc; // established
-pub const HUB_MD_PAGE_SIZE: u32 = 0x1000; // established
-pub const HUB_MD_REFCNT_COUNT_MASK_PREMIUM: u32 = 0x7ffff; // established
-pub const HUB_MD_REFCNT_COUNT_MASK_STANDARD: u32 = 0x7ff; // established
-pub const HUB_MD_REFCNT_COUNT_SHIFT: u32 = 0x5; // established
-pub const HUB_MD_REFRESH_CONTROL_RESET_DEFAULTS: u32 = 0x400; // established
-pub const HUB_MD_SIZE_128MB: u32 = 0x5; // established
-pub const HUB_MD_SIZE_16MB: u32 = 0x2; // established
-pub const HUB_MD_SIZE_1GB: u32 = 0x8; // established
-pub const HUB_MD_SIZE_256MB: u32 = 0x6; // established
-pub const HUB_MD_SIZE_2GB: u32 = 0x9; // established
-pub const HUB_MD_SIZE_32MB: u32 = 0x3; // established
-pub const HUB_MD_SIZE_4GB: u32 = 0xa; // established
-pub const HUB_MD_SIZE_512MB: u32 = 0x7; // established
-pub const HUB_MD_SIZE_64MB: u32 = 0x4; // established
-pub const HUB_MD_SIZE_8MB: u32 = 0x1; // established
-pub const HUB_MD_SIZE_EMPTY: u32 = 0x0; // established
+pub const MD_BANK_MASK: u32 = 0xe0000000; // established
+pub const MD_BANK_SHIFT: u32 = 0x1d; // established
+pub const MD_BASE: u32 = 0x200000; // established
+pub const MD_BASE_JUNK: u32 = 0x220000; // established
+pub const MD_BASE_PERF: u32 = 0x210000; // established
+pub const MD_DIRTYPE_PREMIUM: u32 = 0x1; // established
+pub const MD_DIRTYPE_STANDARD: u32 = 0x0; // established
+pub const MD_DIR_BUSY_EXCL: u32 = 0x4; // established
+pub const MD_DIR_BUSY_SHARED: u32 = 0x3; // established
+pub const MD_DIR_EXCLUSIVE: u32 = 0x2; // established
+pub const MD_DIR_POISONED: u32 = 0x1; // established
+pub const MD_DIR_SHARED: u32 = 0x0; // established
+pub const MD_DIR_UNOWNED: u32 = 0x7; // established
+pub const MD_DIR_WAIT: u32 = 0x5; // established
+pub const MD_MEMORY_CONFIG_RESET_DEFAULTS: u64 = 0x1e7fbc3fffffff; // established
+pub const MD_MEM_BANKS_M_MODE: u32 = 0x8; // established
+pub const MD_MEM_BANKS_N_MODE: u32 = 0x4; // established
+pub const MD_MLAN_CTL_ACCESS_BYTES: u32 = 0x8; // established
+pub const MD_MLAN_CTL_RESET_DEFAULTS: u64 = 0x18b100000; // established
+pub const MD_MOQ_SIZE_RESET_DEFAULTS: u32 = 0x3212; // established
+pub const MD_PAGE_NUM_SHIFT: u32 = 0xc; // established
+pub const MD_PAGE_SIZE: u32 = 0x1000; // established
+pub const MD_REFCNT_COUNT_MASK_PREMIUM: u32 = 0x7ffff; // established
+pub const MD_REFCNT_COUNT_MASK_STANDARD: u32 = 0x7ff; // established
+pub const MD_REFCNT_COUNT_SHIFT: u32 = 0x5; // established
+pub const MD_REFRESH_CONTROL_RESET_DEFAULTS: u32 = 0x400; // established
+pub const MD_SIZE_128MB: u32 = 0x5; // established
+pub const MD_SIZE_16MB: u32 = 0x2; // established
+pub const MD_SIZE_1GB: u32 = 0x8; // established
+pub const MD_SIZE_256MB: u32 = 0x6; // established
+pub const MD_SIZE_2GB: u32 = 0x9; // established
+pub const MD_SIZE_32MB: u32 = 0x3; // established
+pub const MD_SIZE_4GB: u32 = 0xa; // established
+pub const MD_SIZE_512MB: u32 = 0x7; // established
+pub const MD_SIZE_64MB: u32 = 0x4; // established
+pub const MD_SIZE_8MB: u32 = 0x1; // established
+pub const MD_SIZE_EMPTY: u32 = 0x0; // established

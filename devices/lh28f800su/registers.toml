@@ -6,30 +6,30 @@ from = "Sharp, LH28F800SU 8M Flash Memory, SMT96107 (May 1996)"
 public_from = ["Sharp, LH28F800SU 8M Flash Memory"]
 
 [constants]
-LH28F800SU_ARRAY_BYTES = { value = 0x100000, grade = "established", doc = "Array size: 8 Mbit, 1 MiB, in sixteen blocks. Printed pp. 2, 4 to 7." }
-LH28F800SU_BLOCK_COUNT = { value = 16, grade = "established", doc = "Independently lockable blocks in the array. Printed p. 2." }
-LH28F800SU_BLOCK_BYTES = { value = 0x10000, grade = "inferred", doc = "Bytes per block: the array size divided by the block count, 64 KiB. Arithmetic on the two values above." }
-LH28F800SU_BLOCK_WORDS = { value = 32768, grade = "established", doc = "Words per block in x16 mode. Printed pp. 2 and 4 to 7." }
+ARRAY_BYTES = { value = 0x100000, grade = "established", doc = "Array size: 8 Mbit, 1 MiB, in sixteen blocks. Printed pp. 2, 4 to 7." }
+BLOCK_COUNT = { value = 16, grade = "established", doc = "Independently lockable blocks in the array. Printed p. 2." }
+BLOCK_BYTES = { value = 0x10000, grade = "inferred", doc = "Bytes per block: the array size divided by the block count, 64 KiB. Arithmetic on the two values above." }
+BLOCK_WORDS = { value = 32768, grade = "established", doc = "Words per block in x16 mode. Printed pp. 2 and 4 to 7." }
 
-LH28F800SU_CMD_READ_ARRAY = { value = 0xff, grade = "established", doc = "Write cycle that selects array output. The next read at any address returns array data. Printed p. 10." }
-LH28F800SU_CMD_IDENTIFY = { value = 0x90, grade = "established", doc = "Write cycle that selects identifier output. The next read at word address 0 or 1 returns an identifier word. Printed p. 10." }
-LH28F800SU_CMD_READ_STATUS = { value = 0x70, grade = "established", doc = "Write cycle that selects compatible status output. Printed p. 10." }
-LH28F800SU_CMD_CLEAR_STATUS = { value = 0x50, grade = "established", doc = "Write cycle with no following read. Clears CSR bits 3 to 5, GSR bit 5, and bits 5 and 2 of every BSR. It does not change the array or the stored lock bits. Printed p. 10." }
-LH28F800SU_CMD_PROGRAM = { value = 0x40, grade = "established", doc = "Word program setup. The next write cycle, at the destination word, carries the data. Printed p. 10." }
-LH28F800SU_CMD_PROGRAM_ALT = { value = 0x10, grade = "established", doc = "Second word program setup code, with the same sequence as 0x40. Printed p. 10." }
-LH28F800SU_CMD_ERASE_SETUP = { value = 0x20, grade = "established", doc = "Block erase setup. Written at any address. The address of this cycle is not used. Printed p. 10." }
-LH28F800SU_CMD_CONFIRM = { value = 0xd0, grade = "established", doc = "Erase confirm, written after 0x20 at an address in the target block. The block containing this address is the one erased. It also resumes a suspended erase. Printed p. 10." }
-LH28F800SU_CMD_SUSPEND = { value = 0xb0, grade = "established", doc = "Erase suspend. Resumed by a write of 0xd0. Printed p. 10." }
-LH28F800SU_CMD_EXT_STATUS = { value = 0x71, grade = "established", doc = "Extended status mode. The read address that follows, not this write address, selects a GSR or a BSR. Printed pp. 6, 8, 11 to 14." }
-LH28F800SU_CMD_BLOCK_LOCK = { value = 0x77, grade = "established", doc = "Block lock setup in the enhanced command set, confirmed by 0xd0. Named here for its opcode only; the lock contract is not imported. Printed pp. 6, 8, 11 to 14." }
-LH28F800SU_CMD_UPLOAD_STATUS = { value = 0x97, grade = "established", doc = "Status upload setup, confirmed by 0xd0. Copies the stored lock bits to the displayed BSR bit 6 fields. Both write addresses are not used. Printed p. 11." }
+CMD_READ_ARRAY = { value = 0xff, grade = "established", doc = "Write cycle that selects array output. The next read at any address returns array data. Printed p. 10." }
+CMD_IDENTIFY = { value = 0x90, grade = "established", doc = "Write cycle that selects identifier output. The next read at word address 0 or 1 returns an identifier word. Printed p. 10." }
+CMD_READ_STATUS = { value = 0x70, grade = "established", doc = "Write cycle that selects compatible status output. Printed p. 10." }
+CMD_CLEAR_STATUS = { value = 0x50, grade = "established", doc = "Write cycle with no following read. Clears CSR bits 3 to 5, GSR bit 5, and bits 5 and 2 of every BSR. It does not change the array or the stored lock bits. Printed p. 10." }
+CMD_PROGRAM = { value = 0x40, grade = "established", doc = "Word program setup. The next write cycle, at the destination word, carries the data. Printed p. 10." }
+CMD_PROGRAM_ALT = { value = 0x10, grade = "established", doc = "Second word program setup code, with the same sequence as 0x40. Printed p. 10." }
+CMD_ERASE_SETUP = { value = 0x20, grade = "established", doc = "Block erase setup. Written at any address. The address of this cycle is not used. Printed p. 10." }
+CMD_CONFIRM = { value = 0xd0, grade = "established", doc = "Erase confirm, written after 0x20 at an address in the target block. The block containing this address is the one erased. It also resumes a suspended erase. Printed p. 10." }
+CMD_SUSPEND = { value = 0xb0, grade = "established", doc = "Erase suspend. Resumed by a write of 0xd0. Printed p. 10." }
+CMD_EXT_STATUS = { value = 0x71, grade = "established", doc = "Extended status mode. The read address that follows, not this write address, selects a GSR or a BSR. Printed pp. 6, 8, 11 to 14." }
+CMD_BLOCK_LOCK = { value = 0x77, grade = "established", doc = "Block lock setup in the enhanced command set, confirmed by 0xd0. Named here for its opcode only; the lock contract is not imported. Printed pp. 6, 8, 11 to 14." }
+CMD_UPLOAD_STATUS = { value = 0x97, grade = "established", doc = "Status upload setup, confirmed by 0xd0. Copies the stored lock bits to the displayed BSR bit 6 fields. Both write addresses are not used. Printed p. 11." }
 
-LH28F800SU_ID_WORD0 = { value = 0x00b0, grade = "established", doc = "Identifier word read at word address 0 after 0x90, with all other address pins zero. Printed p. 9." }
-LH28F800SU_ID_WORD1 = { value = 0x66a8, grade = "established", doc = "Identifier word read at word address 1 after 0x90, with all other address pins zero. Printed p. 9." }
+ID_WORD0 = { value = 0x00b0, grade = "established", doc = "Identifier word read at word address 0 after 0x90, with all other address pins zero. Printed p. 9." }
+ID_WORD1 = { value = 0x66a8, grade = "established", doc = "Identifier word read at word address 1 after 0x90, with all other address pins zero. Printed p. 9." }
 
-LH28F800SU_WORD_PROGRAM_TYP_US = { value = 8, grade = "established", doc = "Typical word program time. The datasheet says it is a typical figure, not a guaranteed limit. Printed p. 6." }
-LH28F800SU_BLOCK_ERASE_TYP_MS = { value = 700, grade = "established", doc = "Typical block erase time, 0.7 s. The datasheet says it is a typical figure, not a guaranteed limit. Printed p. 6." }
-LH28F800SU_RP_RECOVERY_NS = { value = 400, grade = "established", doc = "Recovery interval after RP is released before the device returns to array mode. Printed reset section, pp. 4 and 7." }
+WORD_PROGRAM_TYP_US = { value = 8, grade = "established", doc = "Typical word program time. The datasheet says it is a typical figure, not a guaranteed limit. Printed p. 6." }
+BLOCK_ERASE_TYP_MS = { value = 700, grade = "established", doc = "Typical block erase time, 0.7 s. The datasheet says it is a typical figure, not a guaranteed limit. Printed p. 6." }
+RP_RECOVERY_NS = { value = 400, grade = "established", doc = "Recovery interval after RP is released before the device returns to array mode. Printed reset section, pp. 4 and 7." }
 
 [enums.gsr_op]
 values = { ok_or_running = { value = 0, grade = "established" }, sleep = { value = 1, grade = "established" }, failure = { value = 2, grade = "established" }, failure_or_abort = { value = 3, grade = "established" } }

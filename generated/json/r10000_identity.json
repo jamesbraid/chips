@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "d2842a5c402c77293eed3a25235d7f9e4e9e93075e76f5b4f972fabfc15d48aa",
+ "input_sha256": "abb1b3abd97d59d4ba9c7a342fd4485a13e354f6747152bbc419863e0e64b7bc",
  "schema": "defs-flat/1",
  "source": "devices/r10000_identity/registers.toml",
  "profile": "public",
@@ -9,7 +9,7 @@
   {
    "unit": "r10000_identity",
    "kind": "constant",
-   "name": "R10K_CONF_SB_BIT",
+   "name": "CONF_SB_BIT",
    "value": 13,
    "count": 1,
    "grade": "established",
@@ -18,7 +18,7 @@
   {
    "unit": "r10000_identity",
    "kind": "constant",
-   "name": "R10K_CONF_SB_MASK",
+   "name": "CONF_SB_MASK",
    "value": 8192,
    "count": 1,
    "grade": "established",
@@ -27,7 +27,7 @@
   {
    "unit": "r10000_identity",
    "kind": "constant",
-   "name": "R10K_CONF_SS_MASK",
+   "name": "CONF_SS_MASK",
    "value": 458752,
    "count": 1,
    "grade": "established",
@@ -36,7 +36,7 @@
   {
    "unit": "r10000_identity",
    "kind": "constant",
-   "name": "R10K_CONF_SS_SHIFT",
+   "name": "CONF_SS_SHIFT",
    "value": 16,
    "count": 1,
    "grade": "established",
@@ -45,7 +45,7 @@
   {
    "unit": "r10000_identity",
    "kind": "constant",
-   "name": "R10K_IMP_R10000",
+   "name": "IMP_R10000",
    "value": 9,
    "count": 1,
    "grade": "established",
@@ -54,7 +54,7 @@
   {
    "unit": "r10000_identity",
    "kind": "constant",
-   "name": "R10K_IMP_R12000",
+   "name": "IMP_R12000",
    "value": 14,
    "count": 1,
    "grade": "established",
@@ -63,7 +63,7 @@
   {
    "unit": "r10000_identity",
    "kind": "constant",
-   "name": "R10K_IMP_R14000",
+   "name": "IMP_R14000",
    "value": 15,
    "count": 1,
    "grade": "established",
@@ -72,7 +72,7 @@
   {
    "unit": "r10000_identity",
    "kind": "constant",
-   "name": "R10K_PRID_IMP_MASK",
+   "name": "PRID_IMP_MASK",
    "value": 65280,
    "count": 1,
    "grade": "established",
@@ -81,7 +81,7 @@
   {
    "unit": "r10000_identity",
    "kind": "constant",
-   "name": "R10K_PRID_IMP_SHIFT",
+   "name": "PRID_IMP_SHIFT",
    "value": 8,
    "count": 1,
    "grade": "established",
@@ -90,7 +90,7 @@
   {
    "unit": "r10000_identity",
    "kind": "constant",
-   "name": "R10K_PRID_REV_MASK",
+   "name": "PRID_REV_MASK",
    "value": 255,
    "count": 1,
    "grade": "established",
@@ -99,7 +99,7 @@
   {
    "unit": "r10000_identity",
    "kind": "constant",
-   "name": "R10K_R16000_DISPLAY_MAJOR_OFFSET",
+   "name": "R16000_DISPLAY_MAJOR_OFFSET",
    "value": 2,
    "count": 1,
    "grade": "inferred"
@@ -107,7 +107,7 @@
   {
    "unit": "r10000_identity",
    "kind": "constant",
-   "name": "R10K_R16000_PRID_1GHZ",
+   "name": "R16000_PRID_1GHZ",
    "value": 3920,
    "count": 1,
    "grade": "inferred"
@@ -115,7 +115,7 @@
   {
    "unit": "r10000_identity",
    "kind": "constant",
-   "name": "R10K_R16000_REV_MAJOR_MIN",
+   "name": "R16000_REV_MAJOR_MIN",
    "value": 3,
    "count": 1,
    "grade": "established",
@@ -124,7 +124,7 @@
   {
    "unit": "r10000_identity",
    "kind": "constant",
-   "name": "R10K_R16000_TLB_ENTRIES",
+   "name": "R16000_TLB_ENTRIES",
    "value": 64,
    "count": 1,
    "grade": "inferred"
@@ -132,7 +132,7 @@
   {
    "unit": "r10000_identity",
    "kind": "constant",
-   "name": "R10K_SCACHE_LINE_BASE_BYTES",
+   "name": "SCACHE_LINE_BASE_BYTES",
    "value": 64,
    "count": 1,
    "grade": "established",
@@ -141,7 +141,7 @@
   {
    "unit": "r10000_identity",
    "kind": "constant",
-   "name": "R10K_SCACHE_SIZE_UNIT",
+   "name": "SCACHE_SIZE_UNIT",
    "value": 524288,
    "count": 1,
    "grade": "established",
@@ -150,7 +150,7 @@
   {
    "unit": "r10000_identity",
    "kind": "constant",
-   "name": "R10K_SCACHE_WAYS",
+   "name": "SCACHE_WAYS",
    "value": 2,
    "count": 1,
    "grade": "established",

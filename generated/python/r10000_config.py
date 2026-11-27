@@ -1,7 +1,7 @@
 """generated from devices/r10000_config/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 362dcb7df00a43068f61a7a68c09c0919ae82e712b4e06d619267bedd01d0bee
+input sha256 0580d249b5551d941ad5b2a7331cd807379aa9f82693a2fb7fecba176b04363a
 R10000 family CP0 Config register field positions and hardwired primary-cache codes"""
 
 UNIT = 'r10000_config'
@@ -10,7 +10,7 @@ WORDS = {}
 FIELDS = {}
 ENUMS = {}
 FIELD_ENUM = {}
-CONSTANTS = {'R10KCFG_BE_BIT': {'value': 15, 'count': 1, 'stride': 1}, 'R10KCFG_BE_MASK': {'value': 32768, 'count': 1, 'stride': 1}, 'R10KCFG_CACHE_32K_CODE': {'value': 3, 'count': 1, 'stride': 1}, 'R10KCFG_DC_MASK': {'value': 469762048, 'count': 1, 'stride': 1}, 'R10KCFG_DC_SHIFT': {'value': 26, 'count': 1, 'stride': 1}, 'R10KCFG_DSD_BIT': {'value': 24, 'count': 1, 'stride': 1}, 'R10KCFG_DSD_MASK': {'value': 16777216, 'count': 1, 'stride': 1}, 'R10KCFG_EC_MASK': {'value': 7680, 'count': 1, 'stride': 1}, 'R10KCFG_EC_SHIFT': {'value': 9, 'count': 1, 'stride': 1}, 'R10KCFG_IC_MASK': {'value': 3758096384, 'count': 1, 'stride': 1}, 'R10KCFG_IC_SHIFT': {'value': 29, 'count': 1, 'stride': 1}, 'R10KCFG_MODE_BITS_MASK': {'value': 33554431, 'count': 1, 'stride': 1}, 'R10KCFG_PM_MASK': {'value': 384, 'count': 1, 'stride': 1}, 'R10KCFG_PM_SHIFT': {'value': 7, 'count': 1, 'stride': 1}, 'R10KCFG_SC_MASK': {'value': 3670016, 'count': 1, 'stride': 1}, 'R10KCFG_SC_SHIFT': {'value': 19, 'count': 1, 'stride': 1}, 'R10KCFG_SK_BIT': {'value': 14, 'count': 1, 'stride': 1}, 'R10KCFG_SK_MASK': {'value': 16384, 'count': 1, 'stride': 1}}
+CONSTANTS = {'BE_BIT': {'value': 15, 'count': 1, 'stride': 1}, 'BE_MASK': {'value': 32768, 'count': 1, 'stride': 1}, 'CACHE_32K_CODE': {'value': 3, 'count': 1, 'stride': 1}, 'DC_MASK': {'value': 469762048, 'count': 1, 'stride': 1}, 'DC_SHIFT': {'value': 26, 'count': 1, 'stride': 1}, 'DSD_BIT': {'value': 24, 'count': 1, 'stride': 1}, 'DSD_MASK': {'value': 16777216, 'count': 1, 'stride': 1}, 'EC_MASK': {'value': 7680, 'count': 1, 'stride': 1}, 'EC_SHIFT': {'value': 9, 'count': 1, 'stride': 1}, 'IC_MASK': {'value': 3758096384, 'count': 1, 'stride': 1}, 'IC_SHIFT': {'value': 29, 'count': 1, 'stride': 1}, 'MODE_BITS_MASK': {'value': 33554431, 'count': 1, 'stride': 1}, 'PM_MASK': {'value': 384, 'count': 1, 'stride': 1}, 'PM_SHIFT': {'value': 7, 'count': 1, 'stride': 1}, 'SC_MASK': {'value': 3670016, 'count': 1, 'stride': 1}, 'SC_SHIFT': {'value': 19, 'count': 1, 'stride': 1}, 'SK_BIT': {'value': 14, 'count': 1, 'stride': 1}, 'SK_MASK': {'value': 16384, 'count': 1, 'stride': 1}}
 TESTS = []
 
 

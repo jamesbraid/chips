@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 7704657248a0fc8036bec883c4fcec87a565d969ba87cc19c1e9bc8d2ae9aa05 */
+/* input sha256 17f8dfe9dc73545b31d6ddca8a1a51feccc11f22bbad6c914e57f384d28f5dc9 */
 /* Hub block transfer engine registers and control bits outside the census */
 #ifndef HUB_GEN_H
 #define HUB_GEN_H
@@ -512,9 +512,6 @@
 #define HUB_IIO_IPPR_COUNT_MASK                      0xfffffull
 #define HUB_IIO_IPPR_COUNT_INPLACE (HUB_IIO_IPPR_COUNT_MASK << HUB_IIO_IPPR_COUNT_SHIFT)
 
-#define HUB_HUB_NUM_WIDGET                           0x9u /* established */
-#define HUB_HUB_WIDGET_ID_MAX                        0xfu /* established */
-#define HUB_HUB_WIDGET_ID_MIN                        0x8u /* established */
 #define HUB_IIO_BASE                                 0x400000u /* established */
 #define HUB_IIO_BASE_BTE0                            0x410000u /* established */
 #define HUB_IIO_BASE_BTE1                            0x420000u /* established */
@@ -555,5 +552,8 @@
 #define HUB_IIO_WSTAT_TXRETRY                        0x200u /* established */
 #define HUB_IIO_WSTAT_TXRETRY_MASK                   0x7f0000u /* established */
 #define HUB_LNK_STAT_WORKING                         0x2u /* established */
+#define HUB_NUM_WIDGET                               0x9u /* established */
+#define HUB_WIDGET_ID_MAX                            0xfu /* established */
+#define HUB_WIDGET_ID_MIN                            0x8u /* established */
 
 #endif /* HUB_GEN_H */

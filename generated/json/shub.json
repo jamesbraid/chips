@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "c27c4ba4b09b56b6270264238125032654f58c5a4b6632a33d80294f299d9aed",
+ "input_sha256": "5dfa5d6136b4c08fae308128945a80b9894d121bfe2998c1cf84611b70a906e3",
  "schema": "defs-flat/1",
  "source": "devices/shub/registers.toml",
  "profile": "public",
@@ -4435,6 +4435,15 @@
   {
    "unit": "shub",
    "kind": "constant",
+   "name": "1_1_MAX_REVISION",
+   "value": 2,
+   "count": 1,
+   "grade": "established",
+   "from": "Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use"
+  },
+  {
+   "unit": "shub",
+   "kind": "constant",
    "name": "IPI_BASE_VALUE",
    "value": 4078,
    "count": 1,
@@ -4491,15 +4500,6 @@
    "kind": "constant",
    "name": "RTC_MASK",
    "value": 36028797018963967,
-   "count": 1,
-   "grade": "established",
-   "from": "Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use"
-  },
-  {
-   "unit": "shub",
-   "kind": "constant",
-   "name": "SHUB_1_1_MAX_REVISION",
-   "value": 2,
    "count": 1,
    "grade": "established",
    "from": "Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use"

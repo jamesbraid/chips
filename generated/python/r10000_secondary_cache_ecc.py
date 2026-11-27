@@ -1,7 +1,7 @@
 """generated from devices/r10000_secondary_cache_ecc/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 cc78ff4915b50584aa672ca71dabf3234b0b505cd47089cee5a3062c63bbc60e
+input sha256 27a7ecca935c44c38fa96c7a974eae2637b410f9d46035c08aaa70aa3d34e2f3
 R10000 family CP0 CacheErr fields for secondary-cache errors"""
 
 UNIT = 'r10000_secondary_cache_ecc'
@@ -10,7 +10,7 @@ WORDS = {}
 FIELDS = {}
 ENUMS = {}
 FIELD_ENUM = {}
-CONSTANTS = {'R10K_CACHEERR_D_MASK': {'value': 201326592, 'count': 1, 'stride': 1}, 'R10K_CACHEERR_D_SHIFT': {'value': 26, 'count': 1, 'stride': 1}, 'R10K_CACHEERR_SIDX_MASK': {'value': 8388544, 'count': 1, 'stride': 1}, 'R10K_CACHEERR_SIDX_SHIFT': {'value': 6, 'count': 1, 'stride': 1}, 'R10K_CACHEERR_TA_MASK': {'value': 50331648, 'count': 1, 'stride': 1}, 'R10K_CACHEERR_TA_SHIFT': {'value': 24, 'count': 1, 'stride': 1}, 'R10K_CACHEERR_UNIT_SECONDARY': {'value': 2, 'count': 1, 'stride': 1}, 'R10K_CACHEERR_UNIT_SHIFT': {'value': 30, 'count': 1, 'stride': 1}}
+CONSTANTS = {'CACHEERR_D_MASK': {'value': 201326592, 'count': 1, 'stride': 1}, 'CACHEERR_D_SHIFT': {'value': 26, 'count': 1, 'stride': 1}, 'CACHEERR_SIDX_MASK': {'value': 8388544, 'count': 1, 'stride': 1}, 'CACHEERR_SIDX_SHIFT': {'value': 6, 'count': 1, 'stride': 1}, 'CACHEERR_TA_MASK': {'value': 50331648, 'count': 1, 'stride': 1}, 'CACHEERR_TA_SHIFT': {'value': 24, 'count': 1, 'stride': 1}, 'CACHEERR_UNIT_SECONDARY': {'value': 2, 'count': 1, 'stride': 1}, 'CACHEERR_UNIT_SHIFT': {'value': 30, 'count': 1, 'stride': 1}}
 TESTS = []
 
 

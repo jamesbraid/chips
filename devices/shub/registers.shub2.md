@@ -1,7 +1,7 @@
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 55ac5491117b069a69e15f33963de778ef6bba1a5aaf62359708e36362cef5f5 -->
+<!-- input sha256 5c0bc9e512e684b9476875aa9cb6b9f454da05d47b5535ab60a9f085dc7d5e94 -->
 
 # SHub 2 registers outside the I/O interface, differences from SHub 1
 
@@ -1164,6 +1164,7 @@ Real-time clock: a 55-bit counter, read by the kernel as its clock source (clock
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
+| `1_1_MAX_REVISION` | 0x2 | established | Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use | Revision field value at or below which the kernel enables its SHub 1.1 workarounds. |
 | `EVENT_OCCURRED_EXTIO_INT2` | 0x200000000 | established | Linux v5.3 SGI SN2 platform MMR header (GPL): field mask | Bit 33 of the event register: pending SHub 2 external I/O interrupt 2 (header SH2_EVENT_OCCURRED_EXTIO_INT2). The base unit's field table has no entry for it because overlays cannot add fields. |
 | `EVENT_OCCURRED_EXTIO_INT3` | 0x400000000 | established | Linux v5.3 SGI SN2 platform MMR header (GPL): field mask | Bit 34 of the event register: pending SHub 2 external I/O interrupt 3. |
 | `IPI_BASE_VALUE` | 0xfee | established | Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use | Constant the kernel puts in the base field of every IPI message: 0xfee in units of the field (2 MiB, from bit 21), which is 0x1_fdc0_0000 as an address (0xfee << 21; inferred arithmetic). It is not the 0xfee00000 of the kernel's generic interrupt base constant: that equivalence does not follow from the field position. Used with the vector in the idx field. |
@@ -1173,4 +1174,3 @@ Real-time clock: a 55-bit counter, read by the kernel as its clock source (clock
 | `RTC_CONFIG_MASK` | 0xff3ffffffefffff | established | Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use | Valid bits of an RTC interrupt configuration register (header SH_RTC1_INT_CONFIG_MASK): bits 59:52 and 49:0 except bit 20. |
 | `RTC_ENABLE_MASK` | 0x1 | established | Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use | Valid bits of an RTC interrupt enable register. |
 | `RTC_MASK` | 0x7fffffffffffff | established | Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use | Valid bits of the real-time clock and of each comparator: 55 bits. The mmtimer driver reports 55 as the clock width. |
-| `SHUB_1_1_MAX_REVISION` | 0x2 | established | Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use | Revision field value at or below which the kernel enables its SHub 1.1 workarounds. |

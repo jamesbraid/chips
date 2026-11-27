@@ -1,7 +1,7 @@
 <!-- generated from devices/hub/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 7704657248a0fc8036bec883c4fcec87a565d969ba87cc19c1e9bc8d2ae9aa05 -->
+<!-- input sha256 17f8dfe9dc73545b31d6ddca8a1a51feccc11f22bbad6c914e57f384d28f5dc9 -->
 
 # Hub block transfer engine registers and control bits outside the census
 
@@ -344,9 +344,6 @@ Layout is the header's performance-count structure; its offset equals the header
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `HUB_NUM_WIDGET` | 0x9 | established |  | Widgets the Hub supports, from the header. |
-| `HUB_WIDGET_ID_MAX` | 0xf | established |  | Highest widget number, from the header. |
-| `HUB_WIDGET_ID_MIN` | 0x8 | established |  | Lowest widget number, from the header. |
 | `IIO_BASE` | 0x400000 | established |  | Start of the I/O interface registers, from the header. |
 | `IIO_BASE_BTE0` | 0x410000 | established |  | Start of the registers of block transfer engine 0. |
 | `IIO_BASE_BTE1` | 0x420000 | established |  | Start of the registers of block transfer engine 1. |
@@ -382,3 +379,6 @@ Layout is the header's performance-count structure; its offset equals the header
 | `IIO_WSTAT_TXRETRY` | 0x200 | established |  | Transmit retry timeout bit of the widget status register, bit 9, from the public header's mask. |
 | `IIO_WSTAT_TXRETRY_MASK` | 0x7f0000 | established |  | Transmit retry counter, bits 22:16: mask 0x7f at shift 16 in the public header. The same header's bit-field structure gives eight bits at 23:16, so the width is disputed inside the header and not settled here. |
 | `LNK_STAT_WORKING` | 0x2 | established |  | Value of the link status field the public header names WORKING. The name is the driver's expectation. The header names no other value of the field. The IRIX header defines the name with this value. |
+| `NUM_WIDGET` | 0x9 | established |  | Widgets the Hub supports, from the header. |
+| `WIDGET_ID_MAX` | 0xf | established |  | Highest widget number, from the header. |
+| `WIDGET_ID_MIN` | 0x8 | established |  | Lowest widget number, from the header. |

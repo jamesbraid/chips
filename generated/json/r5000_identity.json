@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "07e1068ce26ce0f77cf78067f4062c9a866cd127df6ad62dd0ea79185aebe2d0",
+ "input_sha256": "b661e19ac0f2503a69143c90953d6db07d8de73bedb16a679748668e0b9f29c6",
  "schema": "defs-flat/1",
  "source": "devices/r5000_identity/registers.toml",
  "profile": "public",
@@ -9,7 +9,7 @@
   {
    "unit": "r5000_identity",
    "kind": "constant",
-   "name": "R5K_COLD_RANDOM",
+   "name": "COLD_RANDOM",
    "value": 47,
    "count": 1,
    "grade": "established"
@@ -17,7 +17,7 @@
   {
    "unit": "r5000_identity",
    "kind": "constant",
-   "name": "R5K_COLD_WIRED",
+   "name": "COLD_WIRED",
    "value": 0,
    "count": 1,
    "grade": "established"
@@ -25,7 +25,7 @@
   {
    "unit": "r5000_identity",
    "kind": "constant",
-   "name": "R5K_FCR0_OBSERVED",
+   "name": "FCR0_OBSERVED",
    "value": 8976,
    "count": 1,
    "grade": "inferred",
@@ -34,7 +34,7 @@
   {
    "unit": "r5000_identity",
    "kind": "constant",
-   "name": "R5K_IMP_VR5000",
+   "name": "IMP_VR5000",
    "value": 35,
    "count": 1,
    "grade": "established"
@@ -42,7 +42,7 @@
   {
    "unit": "r5000_identity",
    "kind": "constant",
-   "name": "R5K_PHYS_ADDR_BITS",
+   "name": "PHYS_ADDR_BITS",
    "value": 36,
    "count": 1,
    "grade": "established"
@@ -50,7 +50,7 @@
   {
    "unit": "r5000_identity",
    "kind": "constant",
-   "name": "R5K_PRID_IMP_MASK",
+   "name": "PRID_IMP_MASK",
    "value": 65280,
    "count": 1,
    "grade": "established"
@@ -58,7 +58,7 @@
   {
    "unit": "r5000_identity",
    "kind": "constant",
-   "name": "R5K_PRID_IMP_SHIFT",
+   "name": "PRID_IMP_SHIFT",
    "value": 8,
    "count": 1,
    "grade": "established"
@@ -66,7 +66,7 @@
   {
    "unit": "r5000_identity",
    "kind": "constant",
-   "name": "R5K_PRID_OBSERVED",
+   "name": "PRID_OBSERVED",
    "value": 8993,
    "count": 1,
    "grade": "inferred",
@@ -75,7 +75,7 @@
   {
    "unit": "r5000_identity",
    "kind": "constant",
-   "name": "R5K_PRID_REV_MASK",
+   "name": "PRID_REV_MASK",
    "value": 255,
    "count": 1,
    "grade": "established"
@@ -83,7 +83,7 @@
   {
    "unit": "r5000_identity",
    "kind": "constant",
-   "name": "R5K_PRIMARY_CACHE_BYTES",
+   "name": "PRIMARY_CACHE_BYTES",
    "value": 32768,
    "count": 1,
    "grade": "established"
@@ -91,7 +91,7 @@
   {
    "unit": "r5000_identity",
    "kind": "constant",
-   "name": "R5K_PRIMARY_LINE_BYTES",
+   "name": "PRIMARY_LINE_BYTES",
    "value": 32,
    "count": 1,
    "grade": "established"
@@ -99,7 +99,7 @@
   {
    "unit": "r5000_identity",
    "kind": "constant",
-   "name": "R5K_PRIMARY_SETS",
+   "name": "PRIMARY_SETS",
    "value": 512,
    "count": 1,
    "grade": "established"
@@ -107,7 +107,7 @@
   {
    "unit": "r5000_identity",
    "kind": "constant",
-   "name": "R5K_PRIMARY_WAYS",
+   "name": "PRIMARY_WAYS",
    "value": 2,
    "count": 1,
    "grade": "established"
@@ -115,7 +115,7 @@
   {
    "unit": "r5000_identity",
    "kind": "constant",
-   "name": "R5K_RESET_VECTOR",
+   "name": "RESET_VECTOR",
    "value": 18446744072631615488,
    "count": 1,
    "grade": "established"
@@ -123,7 +123,7 @@
   {
    "unit": "r5000_identity",
    "kind": "constant",
-   "name": "R5K_SECONDARY_LINE_BYTES",
+   "name": "SECONDARY_LINE_BYTES",
    "value": 32,
    "count": 1,
    "grade": "established"
@@ -131,7 +131,7 @@
   {
    "unit": "r5000_identity",
    "kind": "constant",
-   "name": "R5K_SECONDARY_WAYS",
+   "name": "SECONDARY_WAYS",
    "value": 1,
    "count": 1,
    "grade": "established"
@@ -139,7 +139,7 @@
   {
    "unit": "r5000_identity",
    "kind": "constant",
-   "name": "R5K_SYSCLK_MAX_MHZ",
+   "name": "SYSCLK_MAX_MHZ",
    "value": 100,
    "count": 1,
    "grade": "established"
@@ -147,7 +147,7 @@
   {
    "unit": "r5000_identity",
    "kind": "constant",
-   "name": "R5K_TLB_ENTRIES",
+   "name": "TLB_ENTRIES",
    "value": 48,
    "count": 1,
    "grade": "established"
@@ -155,7 +155,7 @@
   {
    "unit": "r5000_identity",
    "kind": "constant",
-   "name": "R5K_USER_ADDR_BITS",
+   "name": "USER_ADDR_BITS",
    "value": 40,
    "count": 1,
    "grade": "established"
@@ -163,7 +163,7 @@
   {
    "unit": "r5000_identity",
    "kind": "constant",
-   "name": "R5K_WARM_STATUS_SET",
+   "name": "WARM_STATUS_SET",
    "value": 5242884,
    "count": 1,
    "grade": "established"

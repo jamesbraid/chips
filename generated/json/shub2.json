@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "55ac5491117b069a69e15f33963de778ef6bba1a5aaf62359708e36362cef5f5",
+ "input_sha256": "5c0bc9e512e684b9476875aa9cb6b9f454da05d47b5535ab60a9f085dc7d5e94",
  "schema": "defs-flat/1",
  "source": "devices/shub/registers.shub2.toml",
  "profile": "public",
@@ -3838,6 +3838,15 @@
   {
    "unit": "shub2",
    "kind": "constant",
+   "name": "1_1_MAX_REVISION",
+   "value": 2,
+   "count": 1,
+   "grade": "established",
+   "from": "Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use"
+  },
+  {
+   "unit": "shub2",
+   "kind": "constant",
    "name": "EVENT_OCCURRED_EXTIO_INT2",
    "value": 8589934592,
    "count": 1,
@@ -3912,15 +3921,6 @@
    "kind": "constant",
    "name": "RTC_MASK",
    "value": 36028797018963967,
-   "count": 1,
-   "grade": "established",
-   "from": "Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use"
-  },
-  {
-   "unit": "shub2",
-   "kind": "constant",
-   "name": "SHUB_1_1_MAX_REVISION",
-   "value": 2,
    "count": 1,
    "grade": "established",
    "from": "Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use"

@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "b579a850c58bc05686fec1b9296982607d8c3a5d3888146f832100b4f86abb89",
+ "input_sha256": "1dd6f62e6fb7ce9e9adc46e478b0bb16a29539e4559d4119d2bf01a88583747c",
  "schema": "defs-flat/1",
  "source": "devices/at29c040a/registers.toml",
  "profile": "public",
@@ -225,7 +225,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_ADDRESS_BITS",
+   "name": "ADDRESS_BITS",
    "value": 19,
    "count": 1,
    "grade": "established"
@@ -233,7 +233,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_ARRAY_BYTES",
+   "name": "ARRAY_BYTES",
    "value": 524288,
    "count": 1,
    "grade": "established"
@@ -241,7 +241,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_BOOT_BLOCK_BYTES",
+   "name": "BOOT_BLOCK_BYTES",
    "value": 16384,
    "count": 1,
    "grade": "established"
@@ -249,7 +249,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_BOOT_BLOCK_LOWER_BASE",
+   "name": "BOOT_BLOCK_LOWER_BASE",
    "value": 0,
    "count": 1,
    "grade": "established"
@@ -257,7 +257,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_BOOT_BLOCK_UPPER_BASE",
+   "name": "BOOT_BLOCK_UPPER_BASE",
    "value": 507904,
    "count": 1,
    "grade": "inferred"
@@ -265,7 +265,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_CMD_ADDR_FIRST",
+   "name": "CMD_ADDR_FIRST",
    "value": 21845,
    "count": 1,
    "grade": "established"
@@ -273,7 +273,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_CMD_ADDR_MASK",
+   "name": "CMD_ADDR_MASK",
    "value": 32767,
    "count": 1,
    "grade": "established"
@@ -281,7 +281,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_CMD_ADDR_SECOND",
+   "name": "CMD_ADDR_SECOND",
    "value": 10922,
    "count": 1,
    "grade": "established"
@@ -289,7 +289,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_CMD_UNLOCK_FIRST",
+   "name": "CMD_UNLOCK_FIRST",
    "value": 170,
    "count": 1,
    "grade": "established"
@@ -297,7 +297,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_CMD_UNLOCK_SECOND",
+   "name": "CMD_UNLOCK_SECOND",
    "value": 85,
    "count": 1,
    "grade": "established"
@@ -305,7 +305,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_DEVICE_CODE",
+   "name": "DEVICE_CODE",
    "value": 164,
    "count": 1,
    "grade": "established"
@@ -313,7 +313,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_ENDURANCE_TYP_CYCLES",
+   "name": "ENDURANCE_TYP_CYCLES",
    "value": 10000,
    "count": 1,
    "grade": "established"
@@ -321,7 +321,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_HW_ID_VH_MV",
+   "name": "HW_ID_VH_MV",
    "value": 12000,
    "count": 1,
    "grade": "established"
@@ -329,7 +329,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_LOCKOUT_LOWER_ADDR",
+   "name": "LOCKOUT_LOWER_ADDR",
    "value": 0,
    "count": 1,
    "grade": "established"
@@ -337,7 +337,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_LOCKOUT_LOWER_DATA",
+   "name": "LOCKOUT_LOWER_DATA",
    "value": 0,
    "count": 1,
    "grade": "established"
@@ -345,7 +345,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_LOCKOUT_LOWER_ID_ADDR",
+   "name": "LOCKOUT_LOWER_ID_ADDR",
    "value": 2,
    "count": 1,
    "grade": "established"
@@ -353,7 +353,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_LOCKOUT_UPPER_ADDR",
+   "name": "LOCKOUT_UPPER_ADDR",
    "value": 524287,
    "count": 1,
    "grade": "established"
@@ -361,7 +361,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_LOCKOUT_UPPER_DATA",
+   "name": "LOCKOUT_UPPER_DATA",
    "value": 255,
    "count": 1,
    "grade": "established"
@@ -369,7 +369,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_LOCKOUT_UPPER_ID_ADDR",
+   "name": "LOCKOUT_UPPER_ID_ADDR",
    "value": 524274,
    "count": 1,
    "grade": "established"
@@ -377,7 +377,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_MANUFACTURER_CODE",
+   "name": "MANUFACTURER_CODE",
    "value": 31,
    "count": 1,
    "grade": "established"
@@ -385,7 +385,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_NOISE_FILTER_TYP_NS",
+   "name": "NOISE_FILTER_TYP_NS",
    "value": 15,
    "count": 1,
    "grade": "established"
@@ -393,7 +393,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_PROGRAM_SEQUENCE_CYCLES",
+   "name": "PROGRAM_SEQUENCE_CYCLES",
    "value": 3,
    "count": 1,
    "grade": "established"
@@ -401,7 +401,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_SECTOR_BYTES",
+   "name": "SECTOR_BYTES",
    "value": 256,
    "count": 1,
    "grade": "established"
@@ -409,7 +409,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_SECTOR_COUNT",
+   "name": "SECTOR_COUNT",
    "value": 2048,
    "count": 1,
    "grade": "established"
@@ -417,7 +417,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_T_ACC_120_MAX_NS",
+   "name": "T_ACC_120_MAX_NS",
    "value": 120,
    "count": 1,
    "grade": "established"
@@ -425,7 +425,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_T_ACC_150_MAX_NS",
+   "name": "T_ACC_150_MAX_NS",
    "value": 150,
    "count": 1,
    "grade": "established"
@@ -433,7 +433,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_T_ACC_200_MAX_NS",
+   "name": "T_ACC_200_MAX_NS",
    "value": 200,
    "count": 1,
    "grade": "established"
@@ -441,7 +441,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_T_ACC_90_MAX_NS",
+   "name": "T_ACC_90_MAX_NS",
    "value": 90,
    "count": 1,
    "grade": "established"
@@ -449,7 +449,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_T_AH_MIN_NS",
+   "name": "T_AH_MIN_NS",
    "value": 50,
    "count": 1,
    "grade": "established"
@@ -457,7 +457,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_T_AS_MIN_NS",
+   "name": "T_AS_MIN_NS",
    "value": 10,
    "count": 1,
    "grade": "established"
@@ -465,7 +465,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_T_BLC_MAX_US",
+   "name": "T_BLC_MAX_US",
    "value": 150,
    "count": 1,
    "grade": "established"
@@ -473,7 +473,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_T_DH_MIN_NS",
+   "name": "T_DH_MIN_NS",
    "value": 10,
    "count": 1,
    "grade": "established"
@@ -481,7 +481,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_T_DS_MIN_NS",
+   "name": "T_DS_MIN_NS",
    "value": 50,
    "count": 1,
    "grade": "established"
@@ -489,7 +489,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_T_ID_PAUSE_US",
+   "name": "T_ID_PAUSE_US",
    "value": 10000,
    "count": 1,
    "grade": "established"
@@ -497,7 +497,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_T_OEHP_MIN_NS",
+   "name": "T_OEHP_MIN_NS",
    "value": 150,
    "count": 1,
    "grade": "established"
@@ -505,7 +505,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_T_WC_MAX_US",
+   "name": "T_WC_MAX_US",
    "value": 10000,
    "count": 1,
    "grade": "established"
@@ -513,7 +513,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_T_WPH_MIN_NS",
+   "name": "T_WPH_MIN_NS",
    "value": 100,
    "count": 1,
    "grade": "established"
@@ -521,7 +521,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_T_WP_MIN_NS",
+   "name": "T_WP_MIN_NS",
    "value": 90,
    "count": 1,
    "grade": "established"
@@ -529,7 +529,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_VCC_POWER_ON_DELAY_TYP_US",
+   "name": "VCC_POWER_ON_DELAY_TYP_US",
    "value": 5000,
    "count": 1,
    "grade": "established"
@@ -537,7 +537,7 @@
   {
    "unit": "at29c040a",
    "kind": "constant",
-   "name": "AT29C040A_VCC_SENSE_TYP_MV",
+   "name": "VCC_SENSE_TYP_MV",
    "value": 3800,
    "count": 1,
    "grade": "established"

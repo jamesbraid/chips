@@ -1,7 +1,7 @@
 """generated from devices/r5000_identity/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 07e1068ce26ce0f77cf78067f4062c9a866cd127df6ad62dd0ea79185aebe2d0
+input sha256 b661e19ac0f2503a69143c90953d6db07d8de73bedb16a679748668e0b9f29c6
 MIPS R5000 family processor identity, reset entries, cache geometry and TLB size"""
 
 UNIT = 'r5000_identity'
@@ -10,7 +10,7 @@ WORDS = {}
 FIELDS = {}
 ENUMS = {}
 FIELD_ENUM = {}
-CONSTANTS = {'R5K_COLD_RANDOM': {'value': 47, 'count': 1, 'stride': 1}, 'R5K_COLD_WIRED': {'value': 0, 'count': 1, 'stride': 1}, 'R5K_FCR0_OBSERVED': {'value': 8976, 'count': 1, 'stride': 1}, 'R5K_IMP_VR5000': {'value': 35, 'count': 1, 'stride': 1}, 'R5K_PHYS_ADDR_BITS': {'value': 36, 'count': 1, 'stride': 1}, 'R5K_PRID_IMP_MASK': {'value': 65280, 'count': 1, 'stride': 1}, 'R5K_PRID_IMP_SHIFT': {'value': 8, 'count': 1, 'stride': 1}, 'R5K_PRID_OBSERVED': {'value': 8993, 'count': 1, 'stride': 1}, 'R5K_PRID_REV_MASK': {'value': 255, 'count': 1, 'stride': 1}, 'R5K_PRIMARY_CACHE_BYTES': {'value': 32768, 'count': 1, 'stride': 1}, 'R5K_PRIMARY_LINE_BYTES': {'value': 32, 'count': 1, 'stride': 1}, 'R5K_PRIMARY_SETS': {'value': 512, 'count': 1, 'stride': 1}, 'R5K_PRIMARY_WAYS': {'value': 2, 'count': 1, 'stride': 1}, 'R5K_RESET_VECTOR': {'value': 18446744072631615488, 'count': 1, 'stride': 1}, 'R5K_SECONDARY_LINE_BYTES': {'value': 32, 'count': 1, 'stride': 1}, 'R5K_SECONDARY_WAYS': {'value': 1, 'count': 1, 'stride': 1}, 'R5K_SYSCLK_MAX_MHZ': {'value': 100, 'count': 1, 'stride': 1}, 'R5K_TLB_ENTRIES': {'value': 48, 'count': 1, 'stride': 1}, 'R5K_USER_ADDR_BITS': {'value': 40, 'count': 1, 'stride': 1}, 'R5K_WARM_STATUS_SET': {'value': 5242884, 'count': 1, 'stride': 1}}
+CONSTANTS = {'COLD_RANDOM': {'value': 47, 'count': 1, 'stride': 1}, 'COLD_WIRED': {'value': 0, 'count': 1, 'stride': 1}, 'FCR0_OBSERVED': {'value': 8976, 'count': 1, 'stride': 1}, 'IMP_VR5000': {'value': 35, 'count': 1, 'stride': 1}, 'PHYS_ADDR_BITS': {'value': 36, 'count': 1, 'stride': 1}, 'PRID_IMP_MASK': {'value': 65280, 'count': 1, 'stride': 1}, 'PRID_IMP_SHIFT': {'value': 8, 'count': 1, 'stride': 1}, 'PRID_OBSERVED': {'value': 8993, 'count': 1, 'stride': 1}, 'PRID_REV_MASK': {'value': 255, 'count': 1, 'stride': 1}, 'PRIMARY_CACHE_BYTES': {'value': 32768, 'count': 1, 'stride': 1}, 'PRIMARY_LINE_BYTES': {'value': 32, 'count': 1, 'stride': 1}, 'PRIMARY_SETS': {'value': 512, 'count': 1, 'stride': 1}, 'PRIMARY_WAYS': {'value': 2, 'count': 1, 'stride': 1}, 'RESET_VECTOR': {'value': 18446744072631615488, 'count': 1, 'stride': 1}, 'SECONDARY_LINE_BYTES': {'value': 32, 'count': 1, 'stride': 1}, 'SECONDARY_WAYS': {'value': 1, 'count': 1, 'stride': 1}, 'SYSCLK_MAX_MHZ': {'value': 100, 'count': 1, 'stride': 1}, 'TLB_ENTRIES': {'value': 48, 'count': 1, 'stride': 1}, 'USER_ADDR_BITS': {'value': 40, 'count': 1, 'stride': 1}, 'WARM_STATUS_SET': {'value': 5242884, 'count': 1, 'stride': 1}}
 TESTS = []
 
 

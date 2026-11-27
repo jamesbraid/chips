@@ -1,7 +1,7 @@
 <!-- generated from devices/at29c040a/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 b579a850c58bc05686fec1b9296982607d8c3a5d3888146f832100b4f86abb89 -->
+<!-- input sha256 1dd6f62e6fb7ce9e9adc46e478b0bb16a29539e4559d4119d2bf01a88583747c -->
 
 # Atmel AT29C040A 4-megabit 5-volt flash (512K x 8, 256-byte sectors): command cycles, product identification, polling and timing (O2 system ROM)
 
@@ -111,43 +111,43 @@ Data bytes written to the command address 0x5555 in the software command sequenc
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `AT29C040A_ADDRESS_BITS` | 0x13 | established |  | Address pins. |
-| `AT29C040A_ARRAY_BYTES` | 0x80000 | established |  | Flash array size, 512 KiB. |
-| `AT29C040A_BOOT_BLOCK_BYTES` | 0x4000 | established |  | Size of each of the two boot blocks, 16 KiB, each with its own programming lockout. |
-| `AT29C040A_BOOT_BLOCK_LOWER_BASE` | 0x0 | established |  | Start of the lower boot block. |
-| `AT29C040A_BOOT_BLOCK_UPPER_BASE` | 0x7c000 | inferred |  | Start of the upper boot block. |
-| `AT29C040A_CMD_ADDR_FIRST` | 0x5555 | established |  | Address of the first, third, fourth and sixth command cycles. |
-| `AT29C040A_CMD_ADDR_MASK` | 0x7fff | established |  | Address bits the command cycles are given in. |
-| `AT29C040A_CMD_ADDR_SECOND` | 0x2aaa | established |  | Address of the second and fifth command cycles. |
-| `AT29C040A_CMD_UNLOCK_FIRST` | 0xaa | established |  | Data of the first command cycle (and the fourth in two-prefix sequences). |
-| `AT29C040A_CMD_UNLOCK_SECOND` | 0x55 | established |  | Data of the second command cycle (and the fifth in two-prefix sequences). |
-| `AT29C040A_DEVICE_CODE` | 0xa4 | established |  | Device code of the AT29C040A. |
-| `AT29C040A_ENDURANCE_TYP_CYCLES` | 0x2710 | established |  | Typical endurance: a sector can be written in excess of this many times. |
-| `AT29C040A_HW_ID_VH_MV` | 0x2ee0 | established |  | Voltage on A9 that selects the hardware product identification mode; an external programmer uses it. |
-| `AT29C040A_LOCKOUT_LOWER_ADDR` | 0x0 | established |  | Address written with data 0x00 after the lockout command to lock the lower boot block. |
-| `AT29C040A_LOCKOUT_LOWER_DATA` | 0x0 | established |  | Data written to the lower boot block address to lock it. |
-| `AT29C040A_LOCKOUT_LOWER_ID_ADDR` | 0x2 | established |  | Product-identification address that reports the lower boot block lockout state. |
-| `AT29C040A_LOCKOUT_UPPER_ADDR` | 0x7ffff | established |  | Address written with data 0xff after the lockout command to lock the upper boot block. |
-| `AT29C040A_LOCKOUT_UPPER_DATA` | 0xff | established |  | Data written to the upper boot block address to lock it. |
-| `AT29C040A_LOCKOUT_UPPER_ID_ADDR` | 0x7fff2 | established |  | Product-identification address that reports the upper boot block lockout state. |
-| `AT29C040A_MANUFACTURER_CODE` | 0x1f | established |  | Manufacturer code, Atmel. |
-| `AT29C040A_NOISE_FILTER_TYP_NS` | 0xf | established |  | Pulses shorter than this (typical) on WE or CE do not start a program cycle. |
-| `AT29C040A_PROGRAM_SEQUENCE_CYCLES` | 0x3 | established |  | Program commands that begin every program cycle once software data protection is enabled: aa at 5555, 55 at 2aaa, a0 at 5555. |
-| `AT29C040A_SECTOR_BYTES` | 0x100 | established |  | Program sector: 256 bytes, the unit that is erased and reprogrammed together; A0 to A7 select the byte inside it, A8 to A18 the sector. |
-| `AT29C040A_SECTOR_COUNT` | 0x800 | established |  | Sectors in the array. |
-| `AT29C040A_T_ACC_120_MAX_NS` | 0x78 | established |  | Address to output delay, -12 grade. |
-| `AT29C040A_T_ACC_150_MAX_NS` | 0x96 | established |  | Address to output delay, -15 grade. |
-| `AT29C040A_T_ACC_200_MAX_NS` | 0xc8 | established |  | Address to output delay, -20 grade. |
-| `AT29C040A_T_ACC_90_MAX_NS` | 0x5a | established |  | Address to output delay, -90 grade. |
-| `AT29C040A_T_AH_MIN_NS` | 0x32 | established |  | Address hold, at least 50 ns. |
-| `AT29C040A_T_AS_MIN_NS` | 0xa | established |  | Address and OE setup, at least 10 ns. |
-| `AT29C040A_T_BLC_MAX_US` | 0x96 | established |  | Byte load cycle time: each byte must have its write-low edge within 150 us of the previous byte's write-high edge, or the load period ends and the internal programming period starts. |
-| `AT29C040A_T_DH_MIN_NS` | 0xa | established |  | Data and OE hold, at least 10 ns. |
-| `AT29C040A_T_DS_MIN_NS` | 0x32 | established |  | Data setup, at least 50 ns. |
-| `AT29C040A_T_ID_PAUSE_US` | 0x2710 | established |  | Pause after the product identification entry or exit sequence, and after each lockout write: 10 ms. |
-| `AT29C040A_T_OEHP_MIN_NS` | 0x96 | established |  | OE high pulse for toggle bit polling, at least 150 ns, met by the toggling input. |
-| `AT29C040A_T_WC_MAX_US` | 0x2710 | established |  | Write cycle time: the sector erase and program completes within 10 ms of the end of the load period. Reads during the cycle are polls. |
-| `AT29C040A_T_WPH_MIN_NS` | 0x64 | established |  | Write pulse width high, at least 100 ns. |
-| `AT29C040A_T_WP_MIN_NS` | 0x5a | established |  | Write pulse width (WE or CE), at least 90 ns. |
-| `AT29C040A_VCC_POWER_ON_DELAY_TYP_US` | 0x1388 | established |  | After VCC reaches the sense level the part times out about 5 ms (typical) before programming. |
-| `AT29C040A_VCC_SENSE_TYP_MV` | 0xed8 | established |  | Below this VCC (typical) the program function is inhibited. |
+| `ADDRESS_BITS` | 0x13 | established |  | Address pins. |
+| `ARRAY_BYTES` | 0x80000 | established |  | Flash array size, 512 KiB. |
+| `BOOT_BLOCK_BYTES` | 0x4000 | established |  | Size of each of the two boot blocks, 16 KiB, each with its own programming lockout. |
+| `BOOT_BLOCK_LOWER_BASE` | 0x0 | established |  | Start of the lower boot block. |
+| `BOOT_BLOCK_UPPER_BASE` | 0x7c000 | inferred |  | Start of the upper boot block. |
+| `CMD_ADDR_FIRST` | 0x5555 | established |  | Address of the first, third, fourth and sixth command cycles. |
+| `CMD_ADDR_MASK` | 0x7fff | established |  | Address bits the command cycles are given in. |
+| `CMD_ADDR_SECOND` | 0x2aaa | established |  | Address of the second and fifth command cycles. |
+| `CMD_UNLOCK_FIRST` | 0xaa | established |  | Data of the first command cycle (and the fourth in two-prefix sequences). |
+| `CMD_UNLOCK_SECOND` | 0x55 | established |  | Data of the second command cycle (and the fifth in two-prefix sequences). |
+| `DEVICE_CODE` | 0xa4 | established |  | Device code of the AT29C040A. |
+| `ENDURANCE_TYP_CYCLES` | 0x2710 | established |  | Typical endurance: a sector can be written in excess of this many times. |
+| `HW_ID_VH_MV` | 0x2ee0 | established |  | Voltage on A9 that selects the hardware product identification mode; an external programmer uses it. |
+| `LOCKOUT_LOWER_ADDR` | 0x0 | established |  | Address written with data 0x00 after the lockout command to lock the lower boot block. |
+| `LOCKOUT_LOWER_DATA` | 0x0 | established |  | Data written to the lower boot block address to lock it. |
+| `LOCKOUT_LOWER_ID_ADDR` | 0x2 | established |  | Product-identification address that reports the lower boot block lockout state. |
+| `LOCKOUT_UPPER_ADDR` | 0x7ffff | established |  | Address written with data 0xff after the lockout command to lock the upper boot block. |
+| `LOCKOUT_UPPER_DATA` | 0xff | established |  | Data written to the upper boot block address to lock it. |
+| `LOCKOUT_UPPER_ID_ADDR` | 0x7fff2 | established |  | Product-identification address that reports the upper boot block lockout state. |
+| `MANUFACTURER_CODE` | 0x1f | established |  | Manufacturer code, Atmel. |
+| `NOISE_FILTER_TYP_NS` | 0xf | established |  | Pulses shorter than this (typical) on WE or CE do not start a program cycle. |
+| `PROGRAM_SEQUENCE_CYCLES` | 0x3 | established |  | Program commands that begin every program cycle once software data protection is enabled: aa at 5555, 55 at 2aaa, a0 at 5555. |
+| `SECTOR_BYTES` | 0x100 | established |  | Program sector: 256 bytes, the unit that is erased and reprogrammed together; A0 to A7 select the byte inside it, A8 to A18 the sector. |
+| `SECTOR_COUNT` | 0x800 | established |  | Sectors in the array. |
+| `T_ACC_120_MAX_NS` | 0x78 | established |  | Address to output delay, -12 grade. |
+| `T_ACC_150_MAX_NS` | 0x96 | established |  | Address to output delay, -15 grade. |
+| `T_ACC_200_MAX_NS` | 0xc8 | established |  | Address to output delay, -20 grade. |
+| `T_ACC_90_MAX_NS` | 0x5a | established |  | Address to output delay, -90 grade. |
+| `T_AH_MIN_NS` | 0x32 | established |  | Address hold, at least 50 ns. |
+| `T_AS_MIN_NS` | 0xa | established |  | Address and OE setup, at least 10 ns. |
+| `T_BLC_MAX_US` | 0x96 | established |  | Byte load cycle time: each byte must have its write-low edge within 150 us of the previous byte's write-high edge, or the load period ends and the internal programming period starts. |
+| `T_DH_MIN_NS` | 0xa | established |  | Data and OE hold, at least 10 ns. |
+| `T_DS_MIN_NS` | 0x32 | established |  | Data setup, at least 50 ns. |
+| `T_ID_PAUSE_US` | 0x2710 | established |  | Pause after the product identification entry or exit sequence, and after each lockout write: 10 ms. |
+| `T_OEHP_MIN_NS` | 0x96 | established |  | OE high pulse for toggle bit polling, at least 150 ns, met by the toggling input. |
+| `T_WC_MAX_US` | 0x2710 | established |  | Write cycle time: the sector erase and program completes within 10 ms of the end of the load period. Reads during the cycle are polls. |
+| `T_WPH_MIN_NS` | 0x64 | established |  | Write pulse width high, at least 100 ns. |
+| `T_WP_MIN_NS` | 0x5a | established |  | Write pulse width (WE or CE), at least 90 ns. |
+| `VCC_POWER_ON_DELAY_TYP_US` | 0x1388 | established |  | After VCC reaches the sense level the part times out about 5 ms (typical) before programming. |
+| `VCC_SENSE_TYP_MV` | 0xed8 | established |  | Below this VCC (typical) the program function is inhibited. |

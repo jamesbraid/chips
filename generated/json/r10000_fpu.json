@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "6556388524af7b6b68b45becad7a8cfc3d75f031da023673fac4a68edcda9251",
+ "input_sha256": "399d5864bd8ab57cf0af5f0672967bab876bf144d91fa10aca3b39b899e52250",
  "schema": "defs-flat/1",
  "source": "devices/r10000_fpu/registers.toml",
  "profile": "public",
@@ -9,7 +9,7 @@
   {
    "unit": "r10000_fpu",
    "kind": "constant",
-   "name": "R10K_FCSR_CAUSE_E_BIT",
+   "name": "FCSR_CAUSE_E_BIT",
    "value": 17,
    "count": 1,
    "grade": "established"
@@ -17,7 +17,7 @@
   {
    "unit": "r10000_fpu",
    "kind": "constant",
-   "name": "R10K_FCSR_CAUSE_E_MASK",
+   "name": "FCSR_CAUSE_E_MASK",
    "value": 131072,
    "count": 1,
    "grade": "established"

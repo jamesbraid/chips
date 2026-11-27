@@ -1,7 +1,7 @@
 """generated from devices/r10000_fpu/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 6556388524af7b6b68b45becad7a8cfc3d75f031da023673fac4a68edcda9251
+input sha256 399d5864bd8ab57cf0af5f0672967bab876bf144d91fa10aca3b39b899e52250
 R10000 family floating-point control register cause bits"""
 
 UNIT = 'r10000_fpu'
@@ -10,7 +10,7 @@ WORDS = {}
 FIELDS = {}
 ENUMS = {}
 FIELD_ENUM = {}
-CONSTANTS = {'R10K_FCSR_CAUSE_E_BIT': {'value': 17, 'count': 1, 'stride': 1}, 'R10K_FCSR_CAUSE_E_MASK': {'value': 131072, 'count': 1, 'stride': 1}}
+CONSTANTS = {'FCSR_CAUSE_E_BIT': {'value': 17, 'count': 1, 'stride': 1}, 'FCSR_CAUSE_E_MASK': {'value': 131072, 'count': 1, 'stride': 1}}
 TESTS = []
 
 

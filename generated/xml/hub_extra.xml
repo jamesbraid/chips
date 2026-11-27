@@ -2,7 +2,7 @@
 <!-- generated from devices/hub/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 7704657248a0fc8036bec883c4fcec87a565d969ba87cc19c1e9bc8d2ae9aa05 -->
+<!-- input sha256 17f8dfe9dc73545b31d6ddca8a1a51feccc11f22bbad6c914e57f384d28f5dc9 -->
 <genxml unit="hub_extra" prefix="HUB" title="Hub block transfer engine registers and control bits outside the census">
   <enum name="iio_lnk_stat">
     <value name="working" value="2" grade="established"/>
@@ -190,9 +190,6 @@
     <doc>Layout is the header's performance-count structure; its offset equals the header's IIO_PERF_CNT, 0x430008.</doc>
     <field name="count" start="0" size="20" type="uint" grade="inferred" from="public Linux SN0 Hub I/O header: field layout and masks"/>
   </struct>
-  <constant name="HUB_NUM_WIDGET" value="0x9" grade="established"/>
-  <constant name="HUB_WIDGET_ID_MAX" value="0xf" grade="established"/>
-  <constant name="HUB_WIDGET_ID_MIN" value="0x8" grade="established"/>
   <constant name="IIO_BASE" value="0x400000" grade="established"/>
   <constant name="IIO_BASE_BTE0" value="0x410000" grade="established"/>
   <constant name="IIO_BASE_BTE1" value="0x420000" grade="established"/>
@@ -228,4 +225,7 @@
   <constant name="IIO_WSTAT_TXRETRY" value="0x200" grade="established"/>
   <constant name="IIO_WSTAT_TXRETRY_MASK" value="0x7f0000" grade="established"/>
   <constant name="LNK_STAT_WORKING" value="0x2" grade="established"/>
+  <constant name="NUM_WIDGET" value="0x9" grade="established"/>
+  <constant name="WIDGET_ID_MAX" value="0xf" grade="established"/>
+  <constant name="WIDGET_ID_MIN" value="0x8" grade="established"/>
 </genxml>

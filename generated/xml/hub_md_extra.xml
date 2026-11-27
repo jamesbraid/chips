@@ -2,7 +2,7 @@
 <!-- generated from devices/hub_md/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 df97b661d44b747c810d4490e53a5804b7bb12cb4a2de043edf26b3990c7f0d1 -->
+<!-- input sha256 1e46b403f57fc9be3986ca4660a1aae6f0681f01c3f28cb3d66e9730722dcf19 -->
 <genxml unit="hub_md_extra" prefix="HUB" title="Hub memory and directory register layouts and constants outside the census" from="public Linux SN0 Hub memory/directory header, pinned linux tree (field masks, shifts and default constants)">
   <enum name="md_bank_size">
     <value name="size_empty" value="0" grade="established"/>
@@ -216,41 +216,41 @@
     <field name="node" start="20" size="9" type="uint" grade="inferred" from="public Linux SN0 Hub memory/directory header: MD_MIG_CANDIDATE_NODEID_MASK (0x1ff at shift 20)"/>
     <field name="page" start="0" size="18" type="uint" grade="inferred" from="public Linux SN0 Hub memory/directory header: MD_MIG_CANDIDATE_ADDR_MASK (0x3ffff)"/>
   </struct>
-  <constant name="HUB_MD_BANK_MASK" value="0xe0000000" grade="established"/>
-  <constant name="HUB_MD_BANK_SHIFT" value="0x1d" grade="established"/>
-  <constant name="HUB_MD_BASE" value="0x200000" grade="established"/>
-  <constant name="HUB_MD_BASE_JUNK" value="0x220000" grade="established"/>
-  <constant name="HUB_MD_BASE_PERF" value="0x210000" grade="established"/>
-  <constant name="HUB_MD_DIRTYPE_PREMIUM" value="0x1" grade="established"/>
-  <constant name="HUB_MD_DIRTYPE_STANDARD" value="0x0" grade="established"/>
-  <constant name="HUB_MD_DIR_BUSY_EXCL" value="0x4" grade="established"/>
-  <constant name="HUB_MD_DIR_BUSY_SHARED" value="0x3" grade="established"/>
-  <constant name="HUB_MD_DIR_EXCLUSIVE" value="0x2" grade="established"/>
-  <constant name="HUB_MD_DIR_POISONED" value="0x1" grade="established"/>
-  <constant name="HUB_MD_DIR_SHARED" value="0x0" grade="established"/>
-  <constant name="HUB_MD_DIR_UNOWNED" value="0x7" grade="established"/>
-  <constant name="HUB_MD_DIR_WAIT" value="0x5" grade="established"/>
-  <constant name="HUB_MD_MEMORY_CONFIG_RESET_DEFAULTS" value="0x1e7fbc3fffffff" grade="established"/>
-  <constant name="HUB_MD_MEM_BANKS_M_MODE" value="0x8" grade="established"/>
-  <constant name="HUB_MD_MEM_BANKS_N_MODE" value="0x4" grade="established"/>
-  <constant name="HUB_MD_MLAN_CTL_ACCESS_BYTES" value="0x8" grade="established"/>
-  <constant name="HUB_MD_MLAN_CTL_RESET_DEFAULTS" value="0x18b100000" grade="established"/>
-  <constant name="HUB_MD_MOQ_SIZE_RESET_DEFAULTS" value="0x3212" grade="established"/>
-  <constant name="HUB_MD_PAGE_NUM_SHIFT" value="0xc" grade="established"/>
-  <constant name="HUB_MD_PAGE_SIZE" value="0x1000" grade="established"/>
-  <constant name="HUB_MD_REFCNT_COUNT_MASK_PREMIUM" value="0x7ffff" grade="established" from="public Linux SN0 Hub memory/directory header: MD_PPROT_REFCNT_SHFT, MD_PPROT_REFCNT_WIDTH"/>
-  <constant name="HUB_MD_REFCNT_COUNT_MASK_STANDARD" value="0x7ff" grade="established" from="public Linux SN0 Hub memory/directory header: MD_SPROT_REFCNT_SHFT, MD_SPROT_REFCNT_WIDTH"/>
-  <constant name="HUB_MD_REFCNT_COUNT_SHIFT" value="0x5" grade="established" from="public Linux SN0 Hub memory/directory header: MD_PPROT_REFCNT_SHFT and MD_SPROT_REFCNT_SHFT"/>
-  <constant name="HUB_MD_REFRESH_CONTROL_RESET_DEFAULTS" value="0x400" grade="established"/>
-  <constant name="HUB_MD_SIZE_128MB" value="0x5" grade="established"/>
-  <constant name="HUB_MD_SIZE_16MB" value="0x2" grade="established"/>
-  <constant name="HUB_MD_SIZE_1GB" value="0x8" grade="established"/>
-  <constant name="HUB_MD_SIZE_256MB" value="0x6" grade="established"/>
-  <constant name="HUB_MD_SIZE_2GB" value="0x9" grade="established"/>
-  <constant name="HUB_MD_SIZE_32MB" value="0x3" grade="established"/>
-  <constant name="HUB_MD_SIZE_4GB" value="0xa" grade="established"/>
-  <constant name="HUB_MD_SIZE_512MB" value="0x7" grade="established"/>
-  <constant name="HUB_MD_SIZE_64MB" value="0x4" grade="established"/>
-  <constant name="HUB_MD_SIZE_8MB" value="0x1" grade="established"/>
-  <constant name="HUB_MD_SIZE_EMPTY" value="0x0" grade="established"/>
+  <constant name="MD_BANK_MASK" value="0xe0000000" grade="established"/>
+  <constant name="MD_BANK_SHIFT" value="0x1d" grade="established"/>
+  <constant name="MD_BASE" value="0x200000" grade="established"/>
+  <constant name="MD_BASE_JUNK" value="0x220000" grade="established"/>
+  <constant name="MD_BASE_PERF" value="0x210000" grade="established"/>
+  <constant name="MD_DIRTYPE_PREMIUM" value="0x1" grade="established"/>
+  <constant name="MD_DIRTYPE_STANDARD" value="0x0" grade="established"/>
+  <constant name="MD_DIR_BUSY_EXCL" value="0x4" grade="established"/>
+  <constant name="MD_DIR_BUSY_SHARED" value="0x3" grade="established"/>
+  <constant name="MD_DIR_EXCLUSIVE" value="0x2" grade="established"/>
+  <constant name="MD_DIR_POISONED" value="0x1" grade="established"/>
+  <constant name="MD_DIR_SHARED" value="0x0" grade="established"/>
+  <constant name="MD_DIR_UNOWNED" value="0x7" grade="established"/>
+  <constant name="MD_DIR_WAIT" value="0x5" grade="established"/>
+  <constant name="MD_MEMORY_CONFIG_RESET_DEFAULTS" value="0x1e7fbc3fffffff" grade="established"/>
+  <constant name="MD_MEM_BANKS_M_MODE" value="0x8" grade="established"/>
+  <constant name="MD_MEM_BANKS_N_MODE" value="0x4" grade="established"/>
+  <constant name="MD_MLAN_CTL_ACCESS_BYTES" value="0x8" grade="established"/>
+  <constant name="MD_MLAN_CTL_RESET_DEFAULTS" value="0x18b100000" grade="established"/>
+  <constant name="MD_MOQ_SIZE_RESET_DEFAULTS" value="0x3212" grade="established"/>
+  <constant name="MD_PAGE_NUM_SHIFT" value="0xc" grade="established"/>
+  <constant name="MD_PAGE_SIZE" value="0x1000" grade="established"/>
+  <constant name="MD_REFCNT_COUNT_MASK_PREMIUM" value="0x7ffff" grade="established" from="public Linux SN0 Hub memory/directory header: MD_PPROT_REFCNT_SHFT, MD_PPROT_REFCNT_WIDTH"/>
+  <constant name="MD_REFCNT_COUNT_MASK_STANDARD" value="0x7ff" grade="established" from="public Linux SN0 Hub memory/directory header: MD_SPROT_REFCNT_SHFT, MD_SPROT_REFCNT_WIDTH"/>
+  <constant name="MD_REFCNT_COUNT_SHIFT" value="0x5" grade="established" from="public Linux SN0 Hub memory/directory header: MD_PPROT_REFCNT_SHFT and MD_SPROT_REFCNT_SHFT"/>
+  <constant name="MD_REFRESH_CONTROL_RESET_DEFAULTS" value="0x400" grade="established"/>
+  <constant name="MD_SIZE_128MB" value="0x5" grade="established"/>
+  <constant name="MD_SIZE_16MB" value="0x2" grade="established"/>
+  <constant name="MD_SIZE_1GB" value="0x8" grade="established"/>
+  <constant name="MD_SIZE_256MB" value="0x6" grade="established"/>
+  <constant name="MD_SIZE_2GB" value="0x9" grade="established"/>
+  <constant name="MD_SIZE_32MB" value="0x3" grade="established"/>
+  <constant name="MD_SIZE_4GB" value="0xa" grade="established"/>
+  <constant name="MD_SIZE_512MB" value="0x7" grade="established"/>
+  <constant name="MD_SIZE_64MB" value="0x4" grade="established"/>
+  <constant name="MD_SIZE_8MB" value="0x1" grade="established"/>
+  <constant name="MD_SIZE_EMPTY" value="0x0" grade="established"/>
 </genxml>

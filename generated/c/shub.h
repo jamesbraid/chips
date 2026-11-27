@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 c27c4ba4b09b56b6270264238125032654f58c5a4b6632a33d80294f299d9aed */
+/* input sha256 5dfa5d6136b4c08fae308128945a80b9894d121bfe2998c1cf84611b70a906e3 */
 /* SHub 1 registers outside the I/O interface: interrupts, local block,
  * real-time clock, PIO write status, TLB purge, junk bus LEDs */
 #ifndef SHUB_GEN_H
@@ -3233,6 +3233,7 @@
 #define SHUB_JUNK_BUS_LED_COUNT                      4
 #define SHUB_JUNK_BUS_LED_STRIDE                     65536
 
+#define SHUB_1_1_MAX_REVISION                        0x2u /* established */
 #define SHUB_IPI_BASE_VALUE                          0xfeeu /* established */
 #define SHUB_PIO_WRITE_STATUS_ALIAS_CLEAR            0x7u /* established */
 /* established */
@@ -3244,6 +3245,5 @@
 #define SHUB_RTC_ENABLE_MASK                         0x1u /* established */
 /* established */
 #define SHUB_RTC_MASK                                0x7fffffffffffffull
-#define SHUB_SHUB_1_1_MAX_REVISION                   0x2u /* established */
 
 #endif /* SHUB_GEN_H */

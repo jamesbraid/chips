@@ -2,7 +2,7 @@
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 55ac5491117b069a69e15f33963de778ef6bba1a5aaf62359708e36362cef5f5 -->
+<!-- input sha256 5c0bc9e512e684b9476875aa9cb6b9f454da05d47b5535ab60a9f085dc7d5e94 -->
 <genxml unit="shub2" prefix="SHUB2" title="SHub 2 registers outside the I/O interface, differences from SHub 1">
   <doc>SHub 2 offsets the SGI Linux ia64 platform header defines (SH2_ names) cite it; the rest are read from the SHub 2 PROM and cite no published source. Registers the header defines only for SHub 1 are removed; for those, SHub 2's address is not in the sources read (unknown). Field layouts not patched here are the SHub 1 ones: the header gives one set of field macros for both chips. Registers added from the SHub 2 firmware (grade and site named on each) give the 32-bit offset in the local window; add 0x2_0000_0000 for the address the firmware uses.</doc>
   <struct name="MMRBIST_ERR" size="8" grade="established" register="yes" offset="0x80" access="rw" reset="unknown">
@@ -651,6 +651,7 @@
     <doc>Real-time clock: a 55-bit counter, read by the kernel as its clock source (clock source rating 450, mask 55 bits) and for microsecond delays, because the CPU cycle counters are not synchronised across processors. The frequency is not in a register; the kernel asks firmware for it. The driver comment says the clock registers sit alone on a 64 KiB page, which is what lets user space map it read-only. The SHub 1 PROM (SAL 5.04) writes 0 to it at the SAL_B reset entry (0xffa94d20) and again to a node's counter in the interconnect phase, then reads it on every delay and timeout, so it must advance. Its tick period comes from rtc_ctl (SHub 1: 10 ns times the field plus one, 50 ns after the PROM's own write). See prom-reset.md.</doc>
     <field name="counter" start="0" size="55" type="uint" grade="established"/>
   </struct>
+  <constant name="1_1_MAX_REVISION" value="0x2" grade="established" from="Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use"/>
   <constant name="EVENT_OCCURRED_EXTIO_INT2" value="0x200000000" grade="established" from="Linux v5.3 SGI SN2 platform MMR header (GPL): field mask"/>
   <constant name="EVENT_OCCURRED_EXTIO_INT3" value="0x400000000" grade="established" from="Linux v5.3 SGI SN2 platform MMR header (GPL): field mask"/>
   <constant name="IPI_BASE_VALUE" value="0xfee" grade="established" from="Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use"/>
@@ -660,5 +661,4 @@
   <constant name="RTC_CONFIG_MASK" value="0xff3ffffffefffff" grade="established" from="Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use"/>
   <constant name="RTC_ENABLE_MASK" value="0x1" grade="established" from="Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use"/>
   <constant name="RTC_MASK" value="0x7fffffffffffff" grade="established" from="Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use"/>
-  <constant name="SHUB_1_1_MAX_REVISION" value="0x2" grade="established" from="Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use"/>
 </genxml>
