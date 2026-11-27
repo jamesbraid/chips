@@ -146,6 +146,10 @@ BAD_SYSRD_ERE, 8 SYSSTATE_ERE, 7 SYSCMD_ERE, 6 NCOR_SYS_ERE, 5 COR_SYS_ERE, 4 DA
 DIS3 to DIS0. These are the names and positions the monitor prints; what each bit does to the chip is inferred from
 the names, except bit 22 (below).
 
+Linux's public header for this chip (`arch/mips/include/asm/sgi/heart.h` at db2ddb87143519e20a95aa36c60b36107b736a58)
+names the same bits BAD_SYSRD_ERR (40), BAD_SYSWR_ERR (41), PIUR_ACC_ERR (42), WIDGET_ERR (16), PIORWRB_OFLOW (43) and
+PIOWDB_OFLOW (44). The positions agree with the table above. Names and positions: established.
+
 ## Widget error type bits (established names)
 
 The monitor's decode table for WID_ERR_TYPE (at `0x48100`) names: bit 0 PIO_WCR_ACC_ERR, 1 PIO_XTLK_ACC_ERR, 2
@@ -161,6 +165,11 @@ Vector names by ISR bit: 63 HEART_EXC, 62 to 59 BERR3 to BERR0, 58 XBOW, 57 BASE
 1 FC0, 0 IRQ; the other bits print as `vecN`. The kernel agrees on the processor-specific groups: `heart_mlreset`
 arms IMR[n] with bits 42+n (DBG), 46+n (IPI), 59+n (BERR) and 63 (HEART_EXC). Priority levels (bit 63 to 51 level
 4, 50 level 3, 49 to 32 level 2, 31 to 16 level 1, 15 to 0 level 0) are the public driver's; not read in the kernel.
+
+Linux's header at the same commit names the level-4 vectors `HEART_L4_INT_XWID_ERR_9` to `XWID_ERR_F` for 51 to 57 (so
+57 is `XWID_ERR_F`, where the monitor says BASEIO), `XWID_ERR_XBOW` for 58, `CPU_BUS_ERR_0` to `_3` for 59 to 62 and
+`HEART_EXCP` for 63. `HEART_L4_INT_MASK` is 0xfff8000000000000 (bits 63 to 51) on processor pin IP6. Names: established
+from the Linux header; the vector-57 name conflict is open in questions/heart-vector-57-name.md.
 
 ## Access sequences (established unless marked)
 
