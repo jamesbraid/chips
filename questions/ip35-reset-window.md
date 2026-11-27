@@ -41,8 +41,12 @@ segment and reset-vector sections.
    routine hops to the KSEG1 alias of its own address before it executes `tlbwi`. The three routines that
    install the RAM mappings, and the shared writer, therefore fetch instructions from KSEG1 at physical
    0x1fc05b58, 0x1fc05d0c, 0x1fc05d88 and 0x1fc05e04, after the memory configuration writes and after the copy.
-   The copy destination 0x01a00000 must be RAM, and the image carries a message rejecting 256 MB banks
-   (referenced at 0x1fc51924), so the bank that holds 0x01a00000 is at least 512 MB and also covers 0x1fc05xxx. For the PROM to work, a KSEG1 (uncached, attribute 3 by the processor
+   The copy destination 0x01a00000 must be RAM. (An earlier version of this page argued from a message rejecting
+   256 MB banks "referenced at 0x1fc51924" that the bank holding 0x01a00000 is at least 512 MB and so also covers
+   0x1fc05xxx. Corrected 2026-11-27: the string referenced at 0x1fc51924 is "Error: neither hub nor router on router
+   port" (0x1fc7eaa8); the 256 MB text is only a diagnostic-table record that nothing in the image selects, see
+   [ip35-prom-memory-bank-config.md](ip35-prom-memory-bank-config.md) item 6. The 512 MB inference is withdrawn: a
+   smaller bank can hold 0x01a00000, and whether a bank overlaps the flash window depends on its size.) For the PROM to work, a KSEG1 (uncached, attribute 3 by the processor
    manuals) instruction fetch of physical 0x1fc05xxx must return PROM bytes, not RAM, with bank 0 enabled.
 5. **Inferred.** The routing rule real hardware uses for point 4 is not visible in the PROM. Candidates:
    uncached memory-space (attribute 3) reads of a boot window are served by the boot flash regardless of
@@ -151,8 +155,10 @@ doublewords from the table at 0x1fc04fd0 to 0x1fc05000 through the mapped window
   setting 0x07 in bits 63:56; called at 0x1fc65aa4, 0x1fc65b38, 0x1fc65b4c).
 - **Unknown:** the complete sequence of writes that enables bank 0 was not reconstructed statically; other
   writers go through further helpers (0x1fc55b34, 0x1fc5573c, 0x1fc55180, 0x1fc578ec) that were not read to the end.
-- **Established:** the PROM refuses a 256 MB bank ("256 MB dimm bank not supported on IP27 node boards.", test at
-  0x1fc51924), so bank 0 is at least 512 MB and covers physical 0x01a00000 and 0x1fc00000.
+- **Withdrawn 2026-11-27:** an earlier line here said the PROM refuses a 256 MB bank (test at 0x1fc51924), so bank 0
+  is at least 512 MB. The string at that site is a router-port error text; the 256 MB record is an unused leftover
+  ([ip35-prom-memory-bank-config.md](ip35-prom-memory-bank-config.md) item 6). Whether bank 0 covers physical
+  0x1fc00000 is **unknown** and depends on the bank size.
 
 ## Registers written in the reset path that were checked for a window control
 

@@ -39,10 +39,26 @@ were not consulted for any fact here.
    instruction. It also reads one other word of the node (node alias +0x1e08008, bits 58:43) and passes it to the
    console printer; that word is not named here. Three call sites in the memory
    initialisation routine (0x1fc65aa4 selector 3, 0x1fc65b38 selector 1, 0x1fc65b4c selector 2) are the bank-0
-   swap path; the text printed on that path names a swap of bank 0 with another bank and says the other banks of
-   the node are remapped too. Whether bank 0 is swapped depends on tests in the memory initialisation routine
-   (0x1fc6587c) that this pass did not follow: **unknown**, route: trace the branch ahead of 0x1fc65aa4 against the
-   per-bank sizes.
+   swap path; the text printed on that path ("*** Swapping bank 0 with bank %d on module %M (nasid %d)" and "All other
+   banks on the node are remapped as well") is at 0x1fc7b3c8 and is printed by the routine itself (0x1fc56dd8).
+   **The guard. Established (whole routine 0x1fc6587c read; guard at 0x1fc65a28 to 0x1fc65ab8).** The routine takes
+   the node, a character buffer of disabled banks (one `'0' + bank` character each), a mode word and a test flag. The
+   caller fills the buffer through the PROM-variable reader 0x1fc697ec (the variable's name was not traced); the
+   bank loop (0x1fc65978 to 0x1fc65a1c) skips a bank whose character is in it unless bit 56 of the PROM's flag
+   register (floating-point register f0, read by 0x1fc03a20) is set, tests each other bank with 0x1fc56e98 and, for a
+   bank that fails, prints "Disabling the failed bank", sets the bank's bit in the node's disable word and appends its
+   character (0x1fc659fc). After the loop it decodes the eight bank bytes with 0x1fc56e2c (item 2). It keeps bank 0
+   where it is only when bank byte 0 is nonzero (the lane's enable bit was set) and the character `'0'` is not in the
+   buffer. Otherwise it looks at banks 1, 2 and 3 in that order and takes the first whose byte is positive (signed)
+   and whose character is not in the buffer: selector 1 at 0x1fc65b38, 2 at 0x1fc65b4c, 3 at 0x1fc65aa4, each
+   followed by a return of 0. If none qualifies it prints "ERROR: no usable memory present for low address" and
+   "Freezing node" (0x1fc7b700, 0x1fc7b738) and returns -1. The helper 0x1fc57264 is a first-occurrence search
+   (character in string, or 0).
+   Only banks 0 to 3 are candidates, and the selector is the bank's number, so selector s makes the XOR of item 4
+   swap bank s with bank 0. The guard is pure software (the decoded bank bytes and the buffer; no register), so
+   bits 33:32 of the word change only when bank 0 is empty, disabled or failed. What the chip does with the field is
+   item 4. Grade: established for the guard, its order and the three selector stores; the 6.211 routine matches
+   (table at the end).
    Bits 58:56 of the word are set to 7 by this store and by the other two writers listed in
    [ip35-prom-mp-presence-poll.md](ip35-prom-mp-presence-poll.md#answer) item 3; nothing here clears them.
 
@@ -101,23 +117,37 @@ were not consulted for any fact here.
      "directory types taken from MemCfgPremium promlog variable" and "memory sizes taken from MemCfgBankSize promlog variable".
    - Nothing in this routine singles out 256 MB: a 256 MB bank gives count 3 like any other size.
 
-6. **The 256 MB message. Established that the text and its code exist; unknown where the code is raised.**
-   The PROM carries a table of 16-byte records (segment offset 0x160dd0 onward; first doubleword a pointer to a
-   description, second doubleword a code in the top byte) that pairs each fatal progress code with a one-line
-   description: unexpected processor exceptions, coprocessor 1 unusable, mode-bit mismatch, bad PROM checksum,
-   failed copy of the PROM to memory, DIMM memory-test and directory-test failures, memory disabled from the monitor,
-   bank 0 unusable (code 0x2f), then code 0x65 (record at 0x160e80, text at 0x1fc86aa8), which says in words that a
-   256 MB DIMM bank is not supported on the Origin 2000/Onyx2 node-board family, then Ethernet test failures (0x66
-   upward). The same codes are what the PROM writes to its per-slice progress registers (routine 0x1fc6b54c). No instruction that loads 0x65 as an
-   immediate was found other than three character compares (0x1fc34170, 0x1fc34264, 0x1fc681f8, all of which test
-   the letter `e`), so no site that raises code 0x65 was found: **unknown**. The record may be reached by a computed
-   code (for example a base plus a size code); that was not tried. Because the same PROM family boots the
-   256 MB-bank Fuel node board (see [ip35-board-word-and-config-block.md](ip35-board-word-and-config-block.md)),
-   the message is not an unconditional rejection of 256 MB banks on IP35 hardware. Route: find every store of a
-   progress code whose value is computed (not an immediate) in the memory initialisation and node-class code, and
-   evaluate it for a 256 MB size code.
-   The reset-window page's statement that the image rejects 256 MB banks refers to this same record; this page
-   narrows it: the record exists, its raising site is not found.
+6. **The 256 MB message. Established that the text and its record exist and that nothing in the image selects it; the code is dead on IP35.**
+   The PROM carries a table of 16-byte records (image address 0x1fd60be0 onward, 0x1fd60be0 to 0x1fd60f80: first
+   doubleword a pointer to a description, second doubleword a code in the top byte) that pairs each diagnostic code
+   with a one-line description: cache-test failures from code 1, unexpected processor exceptions (0x22), PROM checksum
+   and copy failures, DIMM memory-test and directory-test failures (0x2c, 0x2d), memory disabled from the monitor
+   (0x2e), bank 0 unusable (0x2f), then code 0x65 (record at 0x1fd60e80, text at 0x1fc86aa8: "256 MB dimm bank not
+   supported on IP27 node boards."), then the Ethernet test failures (0x66 upward, one shared text). The public
+   6.5.7m IP27 PROM source carries the same family of descriptions as a code-to-text table
+   (`irix/kern/sys/SN/SN0/diagval_strs.i`, codes in `irix/kern/sys/SN/kldiag.h`), where the 256 MB text is code 47 and
+   the Ethernet failures start at 101; the IP35 table renumbers the later codes (0x65 is the slot just below the
+   Ethernet block), so the code values are not the public ones. Which codes the PROM writes to its per-slice progress
+   registers (routine 0x1fc6b54c) is item 9 of [ip35-prom-reset-barrier.md](ip35-prom-reset-barrier.md).
+   **What the public PROM did.** The 6.5.7m IP27 PROM refuses a 256 MB bank when the node board's processor clock is
+   180 or 195 MHz (the IP27 node boards): `stand/arcs/IP27prom/memory.c` (the bank sizing, with the console warning
+   "256 MB dimm banks not allowed on IP27 node boards" and the bank disabled) and `stand/arcs/IP27prom/main.c` (a second
+   check that sets the memory-disable bit for the bank). Established from that source.
+   **What the IP35 image does.** The outer segment (the CPU PROM, which holds the memory code; the compressed base
+   I/O image nested in it was not searched) has neither warning text (every string of the 0x1686a8-byte segment was
+   searched for "not allowed", "IP27 node" and "256"; the only hit is the table text above) nor a compare of a
+   clock value with 180 or 195 (every `li`, `addiu` and `xori` of those immediates was listed: the one 180 is a
+   board-record type compare at 0x1fc543e4, not a clock), and no instruction
+   forms the address of the table or of record 0x65 (every `lui` with 0x1fd6 and every gp-pool word searched). The
+   size probe (item 5) gives a 256 MB bank the count 3 like any other size, and the same PROM boots the 256 MB-bank
+   Fuel node board (see [ip35-board-word-and-config-block.md](ip35-board-word-and-config-block.md)). So on an IP35 board
+   nothing selects the refusal: the record is a leftover of the shared table, and its code is never raised or looked up
+   by code in this image. Grade: established for the table, the text and the public source's rule; inferred for "dead"
+   (an absence found by pattern search over the outer segment, not by reading every routine). In the 6.211 payload
+   the record text is at 0x1fc86a90 (the 16-byte string shift of the table at the end) and the warning texts are
+   likewise absent (strings searched; the clock compare was checked in 6.210 only).
+   The reset-window page's statement that the image rejects 256 MB banks refers to this record; this page settles
+   it.
 
 7. **The default word before probing. Established for the code shape.**
    The producer routine at 0x1fc660b8 builds the word in a loop over the four lanes, ORing into each lane a size
@@ -147,8 +177,8 @@ Established for those routines. Not compared: the rest of the image.
 |---|---|---|
 | configuration word at node alias +0x1f80008 | 0x1fc56e2c, 0x1fc56d94 | established |
 | bank-select clear mask and 7 << 56 | 0x1fc56de0 to 0x1fc56e28 | established |
-| swap-path selectors 3, 1, 2 | 0x1fc65aa4, 0x1fc65b38, 0x1fc65b4c | established (guard unknown) |
+| swap-path selectors 3, 1, 2 and their guard | 0x1fc65aa4, 0x1fc65b38, 0x1fc65b4c; guard 0x1fc65a28 to 0x1fc65a98 | established |
 | probe loops and patterns | 0x1fc2d2fc to 0x1fc2d364, 0x1fc2d42c to 0x1fc2d4cc | established |
 | override lookups | 0x1fc2d1d8, 0x1fc2d24c | established |
-| 256 MB progress-code record | segment offset 0x160e80 | established (raising site unknown) |
+| 256 MB diagnostic-table record | segment offset 0x160e80 (image address 0x1fd60e80) | established (record); inferred (never used on IP35) |
 | kernel error-address decode | 0xc00000000006b9ec, 0xc00000000006ba90, 0xc00000000006bb10 | established |
