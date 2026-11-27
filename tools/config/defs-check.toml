@@ -161,6 +161,14 @@ prose_offsets = false
 group = "rad1.h"
 prose_offsets = false
 
+[units.hal2]
+group = "hal2.h"
+prose_offsets = false
+
+[units.hal2_hpc3]
+group = "hal2_hpc3.h"
+prose_offsets = false
+
 [units.dm2]
 group = "dm2.h"
 prose_offsets = false
