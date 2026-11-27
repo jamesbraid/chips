@@ -228,6 +228,8 @@ bit reversal is the L1's own packing and is not visible in the PROM's words; the
 clears `0x30` bit 0 and sets `0x40` bit 0) was not read. **Unknown:** the meaning of the other bits of `0x30` and `0x40`,
 whether the hardware queues a second word before the first is taken, and the real latency between a request and its reply.
 
+**Each router's answers must differ.** The three answers (module id, slot, slab) are the router's whole identity in the object count: two routers whose answers agree on rack, bay, slot and slab are merged into one object ([object-count page](numalink-object-count.md#where-a-routers-identity-comes-from-established)).
+
 **For a stand-in (approximation, not a reading).** Keep `0x30` reading 0, answer a frame with header `0x20 | 5 + slice`, status
 0 and the values the request needs (rack and bay, type, slab, slot), cut into 8-byte words with `0x7e` fill; present one word
 at a time (`0x40` = 1 and the word in `0x48` until the PROM writes 0 to `0x40`, then the next word or `0x40` = 0).
@@ -337,7 +339,7 @@ Established.
 | 4 | **S1, partition** | A stand-in with a different partition byte (`SCRATCH2` bits 15:8) is not in A's partition arrays (so not in the partition tree barrier); with the same byte a claimed stand-in is still excluded. A local partition byte of 0 turns the byte filter off in the global-barrier loops (see that section). | established |
 | 5 | NASID order | `0xffa4d390` numbers type-1 entries in **list order** with 0, 2, 4, and so on (not in insertion order): A is NASID 0 only if its geoid compares lower than the stand-in's. With A's `SCRATCH2` `0x0410006c` (rack 1, bay 1) and the stand-in's `0x0420006c` (bay 2) it does. With no router in the table the fat-tree depth is 0 (debug-level prints "ftdepth = 0" and "nasid_nlocal_bits = 1", no `nasid_loop` message). | established (order, depth); the writer of A's own `SCRATCH2` low bits was not traced here |
 
-The geoid compare treats the stand-in as the same chip as A when rack, bay, the two 4-bit fields and the kind all match.
+The geoid compare treats the stand-in as the same chip as A when rack, bay, the two 4-bit fields and the kind all match. The compare, the counting and what a router's identity is are on [the object-count page](numalink-object-count.md); two stand-in routers whose controller answers agree on rack, bay, slot and slab are one object there.
 
 ### `main_three` and the stages that touch a claimed stand-in
 
