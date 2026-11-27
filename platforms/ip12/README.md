@@ -131,6 +131,62 @@ Differences and things read but not interpreted:
 
 Limits: the scan tracks one register's constant within a function and drops it on any other write to that register. It does not follow branches. Nothing was measured on a board. `gr1.a` and the `IP12boot` copies of other probes were not read.
 
+## Caches and Status.IsC, SwC
+
+Two external write-through caches, instruction and data. Published `hinv` captures of R3000 Indigos report 32 Kbytes for each (Usenet message-ids `376577A2.4A9CD53D@vt.edu`, `378CDC41.5617F9DD@kistler.com`) [public], and the sizing code below returns `0x8000` for a 32 KiB array, so the
+PROM's own result agrees. The Status bits come from the shipped IRIX 5.3 `sbd.h` (revision 3.74): `SR_ISC` `0x10000` isolate data cache, `SR_SWC` `0x20000` swap caches, `SR_CM` `0x80000` cache miss, and the exception stack and `BEV` (`0x400000`), which the PROM sets alone at
+`0xbfc00200` (`mtc0 0x400000`) [binary, established for names and values; what the bits do to the cache is the R3000 architecture, not read from a manual here, so the behaviour below is **software expectation** from the PROM and kernel code]. Offsets below are Rev C; the sizing words are identical in
+Rev D (`0xbfc0fd2c`) and 070-8086-002 (`0xbfc0f59c`), and the kernel's `size_cache` has the same instructions (it adds one `nop` after reading Status).
+
+**Sizing routine [binary, established]** (PROM `0xbfc0f48c`, kernel `size_cache` at `.text+0x3c4`). It reads Status, ORs in IsC, writes it back and returns the size in bytes in `$v0`; it runs from kseg1, so isolation never hides its own instruction fetches.
+
+1. Store `0xa5a5a5a5` to `0x80000000`, load it back, read Status. If `SR_CM` is set or the word differs, the size is 0 (the cache is broken).
+2. Store zero at `0x80000000 + n` for n = `0x1000`, `0x2000`, `0x4000`, `0x8000`, `0x10000` (five word stores).
+3. Store `0xffffffff` at `0x80000000`.
+4. Load `0x80000000 + n` for the same five n in order; the first non-zero word ends the loop and n is the size. If all five are zero the size is 0.
+5. Restore Status.
+
+Why it works: isolated accesses index the array by the low address bits and wrap at its size. Only the store at n equal to the size lands on word 0, so only that load sees the `0xffffffff` written in step 3. For 32 KiB the stores at 4, 8 and 16 KiB hit three other words (zero), and the load at `0x8000` is the first non-zero: result `0x8000`.
+
+**Who calls it [binary, established].** PROM `0xbfc0f3f0` (kernel `config_cache`, `.text+0x318`), called from the two start-up paths (`0xbfc003e4`, `0xbfc004f4`): Status to 0, jump to the kseg1 alias, size once (result is the data cache size, stored at the PROM work-area word `0xa0382d04`; the kernel stores
+`dcache_size` and `pdcache_size`), then Status set to SwC (`0x20000`), size again (the sizer ORs IsC in, so Status is `0x30000`) and store the result as the instruction cache size (`0xa0382d00`; kernel `icache_size` and `picache_size`). Status is restored from the saved value. So SwC with IsC
+makes the same data loads and stores reach the instruction cache array. The PROM prints the two words shifted right by 10 (`0xbfc15a64`, `0xbfc15ad0`) as `Instruction cache size: 32 Kbytes` and `Data cache size: 32 Kbytes`.
+
+**What a model must do for the probe to return 32 KiB [software expectation, from the code above]:**
+
+- With Status.IsC set, loads and stores to kseg0 addresses touch only a cache array: nothing reaches RAM or a device. If the zero stores reached RAM they would clear physical `0x1000` to `0x10000`, which is PROM and kernel low memory.
+- Keep two word arrays of 8192 words (32 KiB) each, indexed by address bits 14:2. IsC alone selects the data array; IsC with SwC makes data accesses use the instruction array. Instruction fetch is unaffected in practice (the PROM and the kernel clean routines jump to kseg1 before isolating).
+- Status.CM must read 0 after a load that follows a store to the same address. The sizer reads it once, right after the `0xa5a5a5a5` store and load; a model that never sets CM passes. Initial array contents do not matter (every probe load follows a store to the same word except the first, which follows its own store).
+- A different size for a test is one power of two from 4 KiB to 64 KiB: the loop tests those five sizes only.
+- A qtest can discriminate: with IsC set, store `0xa5a5a5a5` at `0x80000000`, zero at `0x80008000`, and read `0x80000000` back as zero; with IsC clear the same word is RAM and unchanged. With IsC|SwC the data array is untouched.
+
+**Cleaning [binary, established for the code, inferred for the effect].** PROM `0xbfc0f190` (data), `0xbfc0f2a4` (instruction, Status `0x30000`) and the both-caches wrapper `0xbfc0f3b8`; kernel `clean_dcache` (`.text+0x10`) and `clean_icache` (`.text+0x178`). Each isolates, then stores zero words in 32-byte steps (eight `sw` per pass) at `0x9f000000` or-ed with the address, so each line's tag becomes an address
+outside RAM and the line can never match: it is invalidated by tag poisoning, not by clearing a valid bit. A model with no tag array may treat this as a no-op. The kernel's loop re-enters isolation every `cachepass` passes.
+
+**What the PROM's own cache test needs [binary, established].** The power-on self-test (`0xbfc03150`, called from `0xbfc00f28` on every start) calls the cache test at `0xbfc03f70`. It needs real cache state, which the sizing probe does not: it takes a stack word through its kseg1 address and its kseg0 alias, with `0xbfc0f3b8` flushing first.
+(1) Uncached store 0, cached store `-1`, an uncached load must read `-1` (write-through). (2) Uncached store 0, a cached load must still read `-1` (a stale hit). (3) Clean that line (`0xbfc0f190`), a cached load must now read 0 (refilled from RAM). (4) Uncached store `-1`, a cached load must read 0 again (stale). A model whose kseg0 is plain RAM fails step 2.
+The failure is not fatal: it sets self-test bit `0x10`, prints `Cache diagnostic *FAILED*` and `Check or replace:  CPU board` (`0xbfc03358`), and the start-up code later prints `Diagnostics failed.` and `[Press any key to continue.]` (`0xbfc00fd8`) instead of booting straight away; what happens after the key is not read. The test also runs two address-uniqueness checks
+(`0xbfc07d30`: with IsC, then IsC|SwC, store each word's own address at every word of the 32 KiB array from `0x80000000`, then read all back); they pass on any array of exactly the sized length with no aliasing inside it. Tests can discriminate each step above.
+
+## Load delay slots
+
+The R3000 has a one-instruction load delay: the instruction after a load sees the register's old value. QEMU's MIPS translation has no such delay. The question was whether the PROM or the IRIX 5.3 kernel depends on it. **It does not, apart from one instruction in a dead-end path.** Method: every `lb lh lw lbu lhu lwl lwr`, and
+every `mfc0`, `mfc1`, `mfc2`, `cfc1`, `cfc2` (the coprocessor moves share the delay in MIPS I, from the architecture, not read from a manual here), was checked for a next executed instruction that reads the destination. A load in a branch or jump delay slot was checked against both the taken and the
+fall-through instruction, and the target of `j` and `jal`. A scanner written for this decoded the raw words, and every hit was read by hand. [binary, established for the counts; inferred for what the hardware would do]
+
+| Image | Loads and coprocessor moves scanned | Next instruction reads the destination |
+|---|---|---|
+| IRIX 5.3 `IP12boot` set: `kernel.o` and the 262 other objects and archive members that carry code, 1.58 MB of text | 87,829 loads, 259 `mfc0`/`mfc1`/`cfc1` | 0 (`kernel.o` alone: 25,348 loads, 0; the 152 `lwl`/`lwr` pairs to one register are the intended merge). No load sits in the delay slot of any `j`, `jal`, `jr` or `jalr` (22,185 jumps). 32 `lwc1` in `kernel.o`: none followed by a read of that FP register. |
+| PROM 4.0.1 Rev C | about 8,300 words of the image decode as loads (data included), 4,406 of them in code reachable from the reset vector; 59 coprocessor moves | 1 real site |
+| PROM Rev D, 070-8086-002 | same code | the same 1 site (Rev D `0xbfc00a48`, 070-8086-002 `0xbfc00990`) |
+
+The one site, Rev C `0xbfc009d0`: `lbu $t6,0($t5)` (HPC1 `+0x1bf`, the LED and EEPROM byte) followed by `ori $t6,$t6,1` and a store. On hardware the `ori` would read the old `$t6`, a model reads the byte just loaded. It is the first line of the routine at `0xbfc009c8`, reached only from the two memory-diagnostic failure paths
+(`0xbfc00840`, `0xbfc0086c`, after `Memory diagnostic (memory probe) *FAILED*` and `(address test)`); it blinks the LED forever and never returns, so boot is unaffected by either behaviour. Everywhere else the PROM leaves an independent instruction or a `nop` after each load, including the bring-up code that reads
+`cpuctrl` (for example `0xbfc00284`, where the instruction using the loaded word is two after the load, in a branch slot). Other apparent hits in a linear sweep are data words (a font table at `0xbfc3ba04`).
+
+Also relied on, and matched by QEMU's order of evaluation: when the delay-slot instruction writes the same register as the load, the later write wins. The PROM's dummy `cpuctrl` read is `lw $at,0($at)` followed by `lui $at,...` and a store through `$at` (`0xbfc0026c`), which only works if the `lui` result survives the pending load. Seven reachable PROM sites and 65 kernel sites place `lw $ra` in a conditional branch's
+delay slot with a `jal` on the fall-through path, which only works if `jal`'s link write is not overwritten by the pending load. This is inferred from the code working on hardware. Conclusion for a model: load delay slots need not be modelled to boot the PROM or IRIX 5.3 on this board.
+
 ## PROM
 
 Images held: 070-8088-xxx (4.0.1 Rev C, Jul 9 1992, 256 KiB, the usable file is the `.bin`; its `.u56` twin is the same data with every byte pair swapped), 070-8088-002 (4.0.1 Rev D, Mar 24 1992, only a swapped `.u56` is held; swap
@@ -142,7 +198,7 @@ Search for the Feb 14 1992 build, 2026-11-27: the only image with that date is 0
 ## Open
 
 See [questions/ip12-pic1.md](../../questions/ip12-pic1.md). Not read for this page: the IRIX 5.3 Ethernet, serial, keyboard and audio drivers against their IP20 counterparts; the PROM's boot menu, environment and console selection; the
-cache and CPU-clock details (the PROM prints the sizes; NetBSD lists 30, 33 or 36 MHz as the CPU frequency [public]).
+CPU clock (NetBSD lists 30, 33 or 36 MHz [public]); the cache line size and tag format (the sizing and cleaning code above does not depend on them), and the R3010 interrupt path.
 
 ## Review (2026-11-23)
 
