@@ -3,9 +3,11 @@
 The Maxim DS2502 is a 1-Wire add-only memory: a factory-lasered 64-bit ROM (family code, unique serial number and CRC),
 1024 bits of EPROM in four 32-byte pages, and 64 bits of status memory. Public O2 software reads the O2's Ethernet
 address from a firmware variable, and two sources tie a one-wire identity part to the O2's I/O ASIC. Which part a
-physical O2 carries, and what it holds, is not settled. The part's constants are in `devices/ds2502/registers.toml`, and the
-generated reference is `devices/ds2502/registers.md`. The MACE register bits that drive and sample its line are in
-`devices/mace/registers-extra.toml` and on [the MACE chip page](../mace/README.md). This page holds what those units do not.
+physical O2 carries, and what it holds, is not settled. The part's full memory map, command opcodes, CRC rules and timing are in `devices/ds2502/registers.toml`, and the
+generated reference is `devices/ds2502/registers.md` and `generated/qemu/ds2502.h`. The MACE register bits that drive and sample
+its line are in `devices/mace/registers-extra.toml` and on [the MACE chip page](../mace/README.md). The firmware's use of the part is
+in [the PROM environment page](../../platforms/ip32/prom-firmware-env.md#ds2502-id-chip-and-the-ethernet-address-established). This
+page holds what those units do not.
 
 Each fact carries one label. **Established** means the manufacturer datasheet or the MACE specification states it, as
 the source records it. **Inferred** means arithmetic on an established fact, or a public driver's reading of how
@@ -41,6 +43,48 @@ software uses the part. **Unknown** means the sources do not settle it.
   seven bytes program from 1 to 0. Byte 7 is factory-programmed to `0x00`. The datasheet passages this import read do
   not describe bytes 5 and 6 further.
 
+## Memory map (established)
+
+The registers file models the part as four byte spaces, addressed the way the memory commands address them: the ROM (family
+code, six serial bytes, CRC-8), the 128-byte data field (four 32-byte pages at `0x00`, `0x20`, `0x40` and `0x60`), the
+eight-byte status field and the one-byte scratchpad. The three-byte command frame carries a 16-bit address, low byte first. The
+part keeps only the low seven bits and forces the upper nine to zero before it computes the echoed CRC-8 (datasheet page 11), so an
+address above `0x007f` folds into the memory and the master's CRC no longer matches.
+
+- **Status byte 0.** Bits 3:0 are the write-protect bits of pages 3:0, bits 7:4 a bitmap of used pages that Figure 5 labels reserved
+  for TMEX (the datasheet gives them no behaviour).
+- **Status bytes 1 to 4.** The page address redirection bytes of pages 0 to 3. `0xff` means valid; any other value points to the
+  page whose number is its ones' complement. The hardware makes no decision from them.
+- **Status bytes 5 and 6.** Reserved for future expansion (Figure 5). Their blank value is inferred from the datasheet's statement
+  that the first seven status bytes read as ones before programming.
+- **Status byte 7.** Factory-programmed to `0x00`; Write Status cannot change it.
+- **Blank values.** An unprogrammed data byte reads `0xff`. Write Memory leaves the AND of the old byte and the new one, and the
+  part returns that byte in the verify read.
+
+## CRC rules
+
+- **CRC-8.** Polynomial x^8 + x^5 + x^4 + 1, accumulator zero at start, bits fed least significant first (datasheet pages 3 and 18).
+  It covers ROM bytes 0 to 6 (the result is the ROM's eighth byte), the three header bytes of a read command, the data of each 32-byte page in
+  Read Data/Generate 8-bit CRC, the whole read span of a Read Memory that runs to the end of memory, and the eight status
+  bytes of a Read Status that starts at address 0. After a successful Write Memory or Write Status byte the part preloads the CRC
+  generator with the low byte of the incremented address rather than clearing it, and the next echoed CRC covers that byte and the
+  new data byte (datasheet pages 11 to 13). The shift-right form `0x8c` is not printed in the datasheet: it is arithmetic on the polynomial
+  (**inferred**), and the O2 PROM's CRC routine uses it (platforms page above).
+- **CRC-16.** The datasheet says only that a 16-bit CRC is typically stored with each page and points to an application note that
+  is not held (page 10). The public Linux `w1_ds250x` driver checks a CRC-16 with polynomial x^16 + x^15 + x^2 + 1, initial value
+  zero and residue `0xb001`, but only in its DS2505 read path (Read Extended Memory, `0xa5`); its DS2502 path uses Read Data/Generate
+  8-bit CRC and the CRC-8 alone. A DS2502 page CRC-16 rule is therefore **inferred** from the sibling part at best, and **unknown** for
+  this part until the application note is read.
+- The part never stops a sequence on a CRC mismatch; every comparison is the master's decision.
+
+## Linux cross-check
+
+The public Linux driver `drivers/w1/slaves/w1_ds250x.c` (Library checkout `db2ddb87143519e20a95aa36c60b36107b736a58`) agrees with
+the datasheet on family code `0x09`, 128 bytes, 32-byte pages, the Read Data/Generate 8-bit CRC opcode `0xc3`, the CRC-8 over the
+three-byte header and the CRC-8 after each page. It adds a second DS2502 family code `0x89` that the datasheet does not mention
+(**inferred**, driver only) and a DS2505 and DS2501 that this page does not cover. The driver never programs; Write Memory and
+Write Status are datasheet-only.
+
 ## Protocol (established)
 
 - **Reset.** The master holds the line low for 480 to 960 us, then releases it. The part answers after 15 to 60 us
@@ -65,6 +109,11 @@ software uses the part. **Unknown** means the sources do not settle it.
     for 480 us on the bus, and it is outside the read-only contract here.
 - **CRC checks are the master's job.** The part does not stop a sequence when the master's CRC disagrees. A master
   that ignores a bad CRC carries on with bad data.
+
+## Open items
+
+The questions the datasheet and the public drivers leave open, such as the page CRC-16 rule, the use of status bytes 5 and 6 and the
+bits 7:4 of status byte 0, are in [the DS2502 question page](../../questions/ds2502.md).
 
 ## O2 fit and Ethernet address (open)
 

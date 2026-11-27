@@ -2,8 +2,8 @@ unit = "ds2502"
 prefix = "DS2502"
 title = "Maxim DS2502 1 Kbit add-only 1-Wire memory: ROM, commands, memory layout and timing"
 name_source = "ours"
-name_cite = "constants only, and a constant takes the unit's source. The command names join DS2502_CMD_ to the data sheet's command names (Read ROM, Match ROM, Skip ROM, Search ROM, Read Memory, Read Status, Read Data/Generate 8-bit CRC, Write Memory, Write Status), which Linux w1.h and w1_ds250x.c also print for the ROM and CRC-read opcodes; the timing names join DS2502_T_ to the data sheet's tRSTL, tRSTH, tPDH, tPDL, tSLOT, tLOW1, tLOW0, tRDV and tREC with _MIN, _MAX and _US added by us; the size, CRC and programming-pulse names are our coinage"
-doc = "The add-only 1-Wire part with a factory-lasered 64-bit ROM, 128 bytes of EPROM in four 32-byte pages and eight status bytes. This unit holds the constants only: the family code, sizes, the CRC polynomial, the command opcodes and the published timing windows. Grades: established means the manufacturer datasheet states the value; inferred means arithmetic on a stated value. The part fitted to any SGI board, and its contents, are not stated by the datasheet and are not listed here."
+name_cite = "each register and word names its own source, and a constant takes the unit's source. The command names join DS2502_CMD_ to the data sheet's command names (Read ROM, Match ROM, Skip ROM, Search ROM, Read Memory, Read Status, Read Data/Generate 8-bit CRC, Write Memory, Write Status), which the public Linux w1 core and its w1_ds250x driver also print for the ROM and CRC-read opcodes; the timing names join DS2502_T_ to the data sheet's tRSTL, tRSTH, tPDH, tPDL, tSLOT, tLOW1, tLOW0, tRDV and tREC with _MIN, _MAX and _US added by us; the size, CRC and programming-pulse names are our coinage"
+doc = "The add-only 1-Wire part with a factory-lasered 64-bit ROM, 128 bytes of EPROM in four 32-byte pages and eight status bytes. The map covers the ROM, the data memory, the status memory, the scratchpad and the address word of the three-byte memory command frame, plus the constants: family code, sizes, CRC polynomials, the ROM and memory command opcodes and the published timing and programming windows. The part is a serial 1-Wire device, so each register space is addressed by the byte address the memory commands carry, not by a bus offset. Grades: established means the manufacturer datasheet states the value; inferred means arithmetic on a stated value or a reading of the public Linux w1 driver the datasheet does not state. The part fitted to any SGI board, and its contents, are not stated by the datasheet and are not listed here."
 from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11"
 public_from = ["Maxim DS2502 1Kb Add-Only Memory datasheet"]
 
@@ -43,3 +43,207 @@ DS2502_T_LOW1_MAX_US = { value = 15, grade = "established", doc = "Master low ti
 DS2502_T_LOW0_MIN_US = { value = 60, grade = "established", doc = "Master low time for a write-zero: at least 60 us, held until the slot ends." }
 DS2502_T_RDV_US = { value = 15, grade = "established", doc = "Read data valid: the slave's read bit is valid 15 us after the slot starts." }
 DS2502_T_REC_MIN_US = { value = 1, grade = "established", doc = "Recovery time between slots: at least 1 us." }
+
+DS2502_ADDRESS_MAX = { value = 0x7f, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 11", doc = "Highest starting address in the data field; a larger one folds to the low seven bits." }
+DS2502_PAGE_COUNT = { value = 4, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 3 and 5 (Figure 5)", doc = "Pages in the data field." }
+DS2502_PAGE0_BASE = { value = 0x00, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 6 (Figure 5)", doc = "Starting address of page 0." }
+DS2502_PAGE1_BASE = { value = 0x20, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 6 (Figure 5)", doc = "Starting address of page 1." }
+DS2502_PAGE2_BASE = { value = 0x40, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 6 (Figure 5)", doc = "Starting address of page 2." }
+DS2502_PAGE3_BASE = { value = 0x60, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 6 (Figure 5)", doc = "Starting address of page 3." }
+DS2502_BLANK_BYTE = { value = 0xff, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 11", doc = "Value of every unprogrammed data byte and of each programmable status byte." }
+DS2502_REDIRECT_NONE = { value = 0xff, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 5", doc = "A redirection byte of 0xff means the page is valid." }
+DS2502_STATUS_WP_MASK = { value = 0x0f, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 6 (Figure 5)", doc = "Bits of status byte 0 that are write-protect bits, one per page." }
+DS2502_CRC8_POLY_REFLECTED = { value = 0x8c, grade = "inferred", from = "arithmetic on the datasheet polynomial x^8 + x^5 + x^4 + 1 (datasheet page 3); the shift-right form that bit-serial software uses for an LSB-first CRC, as the public Linux w1 core does", doc = "DS2502_CRC_POLY with its bits reversed, the polynomial for a CRC register that shifts right and takes each byte least significant bit first. The 0x8c form is not printed in the datasheet." }
+DS2502_CRC8_ROM_BYTES = { value = 7, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 3 and 18", doc = "Bytes of the ROM (family code and serial number) the ROM CRC covers." }
+DS2502_CRC8_HEADER_BYTES = { value = 3, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 10 and 18; Linux drivers/w1/slaves (w1_ds250x driver) w1_ds2502_read_page", doc = "Bytes of the read-command header (command, TA1, TA2) the part's echoed CRC-8 covers." }
+DS2502_CRC8_STATUS_BYTES = { value = 8, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 10 and 18", doc = "Status bytes, through the factory 00h byte, that the CRC-8 closing a Read Status covers when the read starts at address 0." }
+DS2502_CRC16_POLY = { value = 0x8005, grade = "inferred", from = "Linux include/linux/crc16.h (polynomial x^16 + x^15 + x^2 + 1) as used by drivers/w1/slaves (w1_ds250x driver) for the DS2505 read path; the DS2502 datasheet says only that a 16-bit CRC is typically stored with each page (page 10) and does not define it", doc = "The CRC-16 polynomial a master would check a stored page CRC with. The DS2502 datasheet does not state it: Linux uses it for the DS2505's Read Extended Memory, and the DS2502 reads in the same driver use CRC-8 only. Which CRC-16 a stored page uses is application-note territory (AN114 is cited by the datasheet and is not held)." }
+DS2502_CRC16_VALID = { value = 0xb001, grade = "inferred", from = "Linux drivers/w1/slaves (w1_ds250x driver) CRC16_VALID (DS2505 read path)", doc = "Residue the Linux driver expects after running the CRC-16 over a page and its two CRC bytes (CRC16_INIT is zero). It applies to the DS2505 path in that driver and is not stated for the DS2502." }
+DS2502_FAMILY_CODE_UNW = { value = 0x89, grade = "inferred", from = "Linux drivers/w1/slaves (w1_ds250x driver) W1_DS2502_UNW_FAMILY", doc = "A second family code the Linux driver treats as a DS2502 with 128 bytes. The datasheet does not mention it." }
+DS2502_BUS_LOW_RESET_US = { value = 120, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 14", doc = "A bus left low for longer than this during a suspended transaction may reset one or more devices on it." }
+DS2502_BUS_RATE_MAX_BPS = { value = 16300, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 14", doc = "Maximum data rate at regular speed, 16.3 kbit/s." }
+DS2502_T_LOWR_MIN_US = { value = 1, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 19 (Figure 11)", doc = "Read slot: master low time, at least 1 us." }
+DS2502_T_LOWR_MAX_US = { value = 15, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 19 (Figure 11)", doc = "Read slot: master low time, less than 15 us." }
+DS2502_T_RELEASE_MIN_US = { value = 0, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 19 and 21", doc = "Release time after a read slot: minimum 0 us." }
+DS2502_T_RELEASE_TYP_US = { value = 15, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21", doc = "Release time, typical 15 us." }
+DS2502_T_RELEASE_MAX_US = { value = 45, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 19 and 21", doc = "Release time, less than 45 us." }
+DS2502_T_SU_MAX_US = { value = 1, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 19, 21 and 22 (note 5)", doc = "Read data setup: the bit is valid within 1 us of the falling edge and stays valid for 14 us at least, 15 us in all." }
+DS2502_T_DP_MIN_US = { value = 5, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21", doc = "Delay to program: at least 5 us from the end of the CRC read to the program pulse. Programming temperature range -40 C to +50 C (note 10)." }
+DS2502_T_DV_MIN_US = { value = 5, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21", doc = "Delay to verify: at least 5 us from the end of the program pulse to the verify read slots." }
+DS2502_T_PP_MIN_US = { value = 480, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21", doc = "Program pulse width, at least 480 us." }
+DS2502_T_PP_MAX_US = { value = 5000, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 21 and 22 (note 12)", doc = "Program pulse width maximum, 5 ms. Note 12: the accumulated pulse time for one address must not exceed 5 ms." }
+DS2502_T_RP_MIN_NS = { value = 500, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21", doc = "Program voltage rise time, at least 0.5 us." }
+DS2502_T_RP_MAX_NS = { value = 5000, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21", doc = "Program voltage rise time, at most 5 us." }
+DS2502_T_FP_MIN_NS = { value = 500, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21", doc = "Program voltage fall time, at least 0.5 us." }
+DS2502_T_FP_MAX_NS = { value = 5000, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21", doc = "Program voltage fall time, at most 5 us." }
+DS2502_VPP_MIN_MV = { value = 11500, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21", doc = "Programming voltage at 10 mA, minimum 11.5 V." }
+DS2502_VPP_MAX_MV = { value = 12000, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21", doc = "Programming voltage, maximum 12.0 V." }
+DS2502_PROGRAM_CURRENT_MIN_MA = { value = 10, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 14 and 17", doc = "Supply current the bus master must be able to provide during the program pulse." }
+DS2502_VPUP_MIN_MV = { value = 2800, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 21 and 22 (note 13)", doc = "Pullup voltage minimum for a valid EPROM read. Communication is valid from 2.5 V (note 13)." }
+DS2502_VPUP_MAX_MV = { value = 6000, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21", doc = "Pullup voltage maximum." }
+
+# Memory map. Offsets are the byte addresses of the memory commands (data field 0x00 to 0x7f, status field 0 to 7)
+# or the byte position in the 64-bit ROM, least significant byte (family code) first.
+[spaces.rom]
+unit = "byte"
+doc = "The 64-bit lasered ROM, byte 0 first on the wire: family code, six serial bytes, CRC-8. Each byte goes out least significant bit first (datasheet page 3)."
+
+[spaces.data]
+unit = "byte"
+doc = "The 1024-bit EPROM data field, addresses 0x00 to 0x7f, read by Read Memory and Read Data/Generate 8-bit CRC and programmed by Write Memory (datasheet pages 5 and 6, Figure 5)."
+
+[spaces.status]
+unit = "byte"
+doc = "The eight EPROM status bytes, addresses 0 to 7, read by Read Status and programmed by Write Status (datasheet pages 5 and 6, Figure 5)."
+
+[spaces.scratch]
+unit = "byte"
+doc = "The one-byte scratchpad that buffers a byte between the bus and the EPROM during a write (datasheet pages 5 and 6, Figure 5). Not addressable from the bus."
+
+[registers.rom_family_code]
+name_source = "public"
+name_cite = "Maxim DS2502 datasheet 19-5075 rev 12/11 (Family Code, Figure 3); Linux drivers/w1/slaves (w1_ds250x driver) W1_DS2502_FAMILY"
+offset = 0x0
+space = "rom"
+access = "r"
+width = 8
+reset = 0x09
+reset_from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 2 (Family Code (09h)) and page 4 (Figure 3)"
+ro = 0xff
+grade = "established"
+from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 2 to 4 (Figure 3)"
+doc = "ROM byte 0, the 1-Wire family code, factory-lasered to 09h and first on the wire in a Read ROM reply. Linux's w1_ds250x driver binds family 0x09 to the DS2502 with a 128-byte memory, which agrees."
+
+[registers.rom_serial]
+name_source = "public"
+name_cite = "Maxim DS2502 datasheet 19-5075 rev 12/11 (48-bit serial number, Figure 3)"
+offset = 0x1
+space = "rom"
+access = "r"
+width = 8
+count = 6
+ro = 0xff
+reset = "unknown"
+grade = "established"
+from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 2 to 4 (Figure 3)"
+doc = "ROM bytes 1 to 6, the unique 48-bit serial number, least significant byte first. Unique per part, so no reset value exists; which serial a given board's part carries is not in any source read."
+
+[registers.rom_crc]
+name_source = "public"
+name_cite = "Maxim DS2502 datasheet 19-5075 rev 12/11 (8-bit CRC, Figure 3)"
+offset = 0x7
+space = "rom"
+access = "r"
+width = 8
+ro = 0xff
+reset = "unknown"
+grade = "established"
+from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 3, 4 and 18"
+doc = "ROM byte 7, the CRC-8 of ROM bytes 0 to 6, polynomial x^8 + x^5 + x^4 + 1, accumulator started at zero. Shifting the CRC byte into the generator after the other seven returns it to zero. The value follows from the part's serial number."
+
+[registers.data_byte]
+name_source = "ours"
+offset = 0x0
+space = "data"
+access = "rw"
+width = 8
+count = 128
+reset = 0xff
+reset_grade = "established"
+reset_from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 11 (Write Memory: the unprogrammed data field reads as ones)"
+grade = "established"
+from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 5, 6, 10 and 11 (Figure 5)"
+doc = "One byte of the 128-byte EPROM data field, four pages of 32 bytes (page 0 at 0x00, page 1 at 0x20, page 2 at 0x40, page 3 at 0x60). Programming can only change a bit from 1 to 0, and Write Memory stores the logical AND of the byte already there and the byte written. Reset here means the factory-blank part; a fitted part's contents are not stated by the datasheet. A write-protect bit in status byte 0 stops further programming of its page, which stays readable. Addresses above 0x7f are folded to the low seven bits by the part."
+
+[registers.data_byte.fields]
+value = { bits = [7, 0], grade = "established", from = "Maxim DS2502 datasheet 19-5075 rev 12/11, page 11", doc = "Data byte, transferred least significant bit first." }
+
+[registers.status_write_protect]
+name_source = "public"
+name_cite = "Maxim DS2502 datasheet 19-5075 rev 12/11 (Write Protect Page bits, Figure 5)"
+offset = 0x0
+space = "status"
+access = "rw"
+width = 8
+reset = 0xff
+reset_grade = "established"
+reset_from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 12 (Write Status: the first seven status bytes read as ones before programming)"
+grade = "established"
+from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 5, 6 and 12 (Figure 5)"
+doc = "Status byte 0. Bits 3:0 are the write-protect bits of pages 3:0: once a page's bit is programmed to 0, the whole 32-byte page can no longer be altered but can still be read. Bits 7:4 are a bitmap of used pages that the datasheet labels as reserved for TMEX, and gives no behaviour for. Like all programmable status bits it only goes from 1 to 0."
+
+[registers.status_write_protect.fields]
+protect_page0 = { bits = [0, 0], grade = "established", from = "Maxim DS2502 datasheet 19-5075 rev 12/11, pages 5 and 6 (Figure 5)", doc = "Write-protect page 0 (data 0x00 to 0x1f): 0 once programmed, which inhibits programming of the page." }
+protect_page1 = { bits = [1, 1], grade = "established", from = "Maxim DS2502 datasheet 19-5075 rev 12/11, pages 5 and 6 (Figure 5)", doc = "Write-protect page 1 (data 0x20 to 0x3f)." }
+protect_page2 = { bits = [2, 2], grade = "established", from = "Maxim DS2502 datasheet 19-5075 rev 12/11, pages 5 and 6 (Figure 5)", doc = "Write-protect page 2 (data 0x40 to 0x5f)." }
+protect_page3 = { bits = [3, 3], grade = "established", from = "Maxim DS2502 datasheet 19-5075 rev 12/11, pages 5 and 6 (Figure 5)", doc = "Write-protect page 3 (data 0x60 to 0x7f)." }
+used_pages = { bits = [7, 4], grade = "established", from = "Maxim DS2502 datasheet 19-5075 rev 12/11, page 6 (Figure 5)", doc = "Bitmap of used pages, which Figure 5 labels reserved for TMEX. The datasheet defines no bit assignment and the hardware acts on none." }
+
+[registers.status_redirect]
+name_source = "public"
+name_cite = "Maxim DS2502 datasheet 19-5075 rev 12/11 (Page Address Redirection Bytes, Figure 5)"
+offset = 0x1
+space = "status"
+access = "rw"
+width = 8
+count = 4
+reset = 0xff
+reset_grade = "established"
+reset_from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 5 and 12 (an FFh redirection byte means the page is valid; the first seven status bytes read as ones before programming)"
+grade = "established"
+from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 5 and 6 (Figure 5)"
+doc = "Status bytes 1 to 4: the page address redirection bytes of pages 0 to 3, in that order. 0xff means the page's data is valid. Any other value means the page is invalid and its replacement is the page whose number is the ones' complement of the byte, so 0xfd in the byte for page 1 points to page 2. The part's hardware makes no decision from these bytes; software follows the redirection."
+
+[registers.status_redirect.fields]
+new_page_complement = { bits = [7, 0], grade = "established", from = "Maxim DS2502 datasheet 19-5075 rev 12/11, page 5", doc = "Ones' complement of the page that now holds the data; 0xff means no redirection." }
+
+[registers.status_reserved]
+name_source = "ours"
+offset = 0x5
+space = "status"
+access = "rw"
+width = 8
+count = 2
+reset = 0xff
+reset_grade = "inferred"
+reset_from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 12 (the first seven status bytes read as ones before programming); that byte 5 and byte 6 are among them follows from the count of seven"
+rsvd = 0xff
+grade = "established"
+from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 6 and 12 (Figure 5: byte 5 and byte 6 reserved for future expansion)"
+doc = "Status bytes 5 and 6, which Figure 5 labels reserved for future expansion. The datasheet says nothing else about them, so their blank value is inferred from the seven programmable status bytes reading as ones."
+
+[registers.status_factory]
+name_source = "ours"
+offset = 0x7
+space = "status"
+access = "r"
+width = 8
+reset = 0x00
+reset_from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 6, 10 and 12 (the eighth status byte is factory-programmed to 00h)"
+ro = 0xff
+grade = "established"
+from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 6, 10 and 12 (Figure 5)"
+doc = "Status byte 7: factory-programmed to 0x00 and the last byte of the status field, ahead of the CRC that Read Status returns. Write Status programs only the first seven bytes."
+
+[registers.scratchpad]
+name_source = "public"
+name_cite = "Maxim DS2502 datasheet 19-5075 rev 12/11 (8-bit scratchpad, Figures 1 and 5)"
+offset = 0x0
+space = "scratch"
+access = "rw"
+width = 8
+reset = "unknown"
+grade = "established"
+from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 3, 5 and 6 (Figures 1 and 5)"
+doc = "The 8-bit scratchpad. Write Memory and Write Status load the byte here, the part returns a CRC over what it received, and the 12 V program pulse then copies the byte to the selected address. It has no bus address and no stated reset value."
+
+[words.ADDRESS]
+name_source = "ours"
+width = 16
+grade = "established"
+from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 5, 10 and 11 (TA1 and TA2)"
+doc = "The two address bytes after a memory command byte, low byte TA1 (T7:T0) first, then TA2 (T15:T8). The part keeps the low seven bits and forces the nine upper bits to zero, so an address above 0x007f folds into the memory and the CRC the part returns no longer matches the master's (page 11)."
+
+[words.ADDRESS.fields]
+byte_address = { bits = [6, 0], grade = "established", from = "Maxim DS2502 datasheet 19-5075 rev 12/11, page 11", doc = "Starting byte in the data field (0x00 to 0x7f) or the status field (0 to 7)." }
+forced_zero = { bits = [15, 7], grade = "established", from = "Maxim DS2502 datasheet 19-5075 rev 12/11, page 11", doc = "The nine most significant address bits, set to zero inside the chip before the CRC is computed." }
