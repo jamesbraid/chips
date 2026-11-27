@@ -218,15 +218,15 @@ Each answer carries its grade and what would settle the open part. Binary reads 
 
 **1. Does the position advance with the status ring off?** Yes for the hardware in the two ways a driver can see it. **Software expectation, two sources, not measured.**
 - IRIX: on the first channel start `rad_start_dma` writes the descriptor, sets the channel's enable bit, then waits up to 50 times 10 microseconds for a position register
-  (BAR0 + index * 4 - 0x40, the position bank) to change, retrying the enable up to six times. Only afterwards does it call `rad_start_status_dma`, which is a no-op wait
+  (BAR0 + index * 4 - 0x40, the position bank) to change, retrying the enable until it has made six attempts (it then carries on regardless). Only afterwards does it call `rad_start_status_dma`, which is a no-op wait
   (300 microseconds) if the ring already runs. The ring flag starts clear, so on a first start the ring is off while the driver depends on the register advancing. **Established**
-  as the driver's dependency; the same code path decides which register it reads, so a channel started with the ring on is the other case.
+  as the driver's dependency; the same code path decides which register it reads, so a channel started with the ring on is the other case. `rad_start_subcode_tx` and the status-error path in `rad_update_subsys` also start the ring, so "the ring is off at the first channel start" holds only when a data channel starts first (not checked).
 - Linux: never starts the ring and tracks progress from the running descriptor's control word (`0x4c0 + 8 * n + 4`, upper bits count toward zero), which
   chips already lists as the working descriptors.
 - A driver that needs no timestamps can use the running descriptor with no ring, as Linux does. The position bank adds the frame count and a counter splice. Settling the part
   that no source covers (whether the bank advances after the ring was on and then stopped): a register read on an Octane2 (a physical test, needs a proposal first).
 
-**2. Maximum ring size.** The descriptor control word holds the length as a negative multiple of 128 bytes in bits 31:7 (25 bits, **established** from the driver's arithmetic and Linux's mask `0xffffff80`).
+**2. Maximum ring size.** The descriptor control word holds the length as a negative multiple of 128 bytes in bits 31:7 (25 bits as both drivers write it, **established** from the driver's arithmetic and Linux's mask `0xffffff80`; that silicon implements all 25 is a **software expectation**).
 - IRIX uses 4 KiB (analog, AES3) and 16 KiB (ADAT) rings and a 16 KiB status ring (**established**).
 - Linux programs one descriptor for up to 1 MiB (4096-byte periods, 256 periods) and warns when the size is not a multiple of 128 (**software expectation**: a driver that ran on Octane hardware).
 - The silicon limit above 1 MiB is **unknown**; the field width allows far more. What would settle it: a larger ring on hardware. For a 10 ms tick at 44.1 kHz stereo (8 bytes a frame), 16 KiB (46 ms) is the IRIX ADAT size and is enough.

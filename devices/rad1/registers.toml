@@ -500,7 +500,7 @@ offset = 0xa0
 access = "w"
 width = 32
 grade = "established"
-from = "IRIX 6.5.30 IP30 rad_dd.o rad_set_clockgen .text 0x7234, 0x7300; rad_start_subsys .text 0xa38 (0x02000001); public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg"
+from = "IRIX 6.5.30 IP30 rad_dd.o rad_set_clockgen .text 0x4a74-0x4ac8; rad_update_ksync .text 0x7234, 0x7300; rad_start_subsys .text 0xa38 (0x02000001); public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg"
 doc = "Loads one clock generator: set select bit 28 + n and the integer divisor minus one in the low bits. Rate = master / (divisor + remainder / denominator), with the remainder in clockgen_frac. A 64-bit store to this offset appears in one setup path. Bring-up value 0x02000001 loads no generator (bit 25 is set in such words; meaning unknown). Linux writes flag bits 10:9 as 0x600 or 0x200 and the Octane PROM 0x400; their effect is unknown."
 
 [registers.clockgen_load.fields]
@@ -517,7 +517,7 @@ offset = 0xa4
 access = "w"
 width = 32
 grade = "established"
-from = "IRIX 6.5.30 IP30 rad_dd.o rad_set_clockgen .text 0x722c, 0x72e8; public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg"
+from = "IRIX 6.5.30 IP30 rad_dd.o rad_set_clockgen .text 0x4a28-0x4a58; rad_update_ksync .text 0x722c, 0x72e8; public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg"
 doc = "Fractional part of the clock divisor: the remainder in bits 31:16 and 0x10000 minus the denominator in bits 15:0."
 
 [registers.clockgen_frac.fields]
