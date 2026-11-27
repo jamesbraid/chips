@@ -1,0 +1,621 @@
+{
+ "generator": "defs-gen 4",
+ "input_sha256": "e40cf3b50d1c76fa8e608a0bc468288e3245476c288db8d0f0bc0a8e380f250f",
+ "schema": "defs-flat/1",
+ "source": "devices/mace_isa/registers.toml",
+ "profile": "public",
+ "rows": [
+  {
+   "unit": "mace_isa",
+   "kind": "register",
+   "name": "ringbase",
+   "offset": 0,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": 1,
+   "grade": "established",
+   "from": "census: 9 sites, 6 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "ringbase.dma_ring_base",
+   "hi": 31,
+   "lo": 15,
+   "grade": "established",
+   "from": "census: 9 sites, 6 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "ringbase.ext_reset",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "census: 9 sites, 6 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "register",
+   "name": "misc",
+   "offset": 8,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": 32,
+   "grade": "established",
+   "from": "census: 30 sites, 14 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "misc.sa20_enable",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established",
+   "from": "census: 30 sites, 14 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "misc.test_ust_timer",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "census: 30 sites, 14 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "misc.dp_ram_enable",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "census: 30 sites, 14 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "misc.led_green",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "census: 30 sites, 14 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "misc.led_red",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "census: 30 sites, 14 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "misc.nic_data",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "census: 30 sites, 14 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "misc.nic_deassert",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "census: 30 sites, 14 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "misc.pwd_clear",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "census: 30 sites, 14 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "misc.flash_we",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "census: 30 sites, 14 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "register",
+   "name": "int_status",
+   "offset": 16,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.serial_b_rx_overrun",
+   "hi": 31,
+   "lo": 31,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.serial_b_rx_threshold",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.serial_b_tx_error",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.serial_b_tx_pair",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.serial_b_tx_threshold",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.serial_b",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.serial_a_rx_overrun",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.serial_a_rx_threshold",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.serial_a_tx_error",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.serial_a_tx_pair",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.serial_a_tx_threshold",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.serial_a",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.timer_compare2",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.timer_compare1",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.timer_compare0",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.ps2_mouse_poll",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.ps2_mouse_irq",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.ps2_kbd_poll",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.ps2_kbd_irq",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.rtc",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.audio_playback2_error",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.audio_playback2_threshold",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.audio_playback1_error",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.audio_playback1_threshold",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.audio_capture_overflow",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.audio_capture_threshold",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.audio_volume",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "int_status.audio_codec_mask",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "census: 9 sites, 7 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "register",
+   "name": "int_mask",
+   "offset": 24,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "census: 24 sites, 12 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "register",
+   "name": "dp_ram",
+   "offset": 8192,
+   "access": "rw",
+   "width": 64,
+   "count": 1024,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "register",
+   "name": "par_context_a",
+   "offset": 16384,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "par_context_a.last",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "par_context_a.length",
+   "hi": 43,
+   "lo": 32,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "par_context_a.base_address",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "register",
+   "name": "par_context_b",
+   "offset": 16392,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "par_context_b.last",
+   "hi": 63,
+   "lo": 63,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "par_context_b.length",
+   "hi": 43,
+   "lo": 32,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "par_context_b.base_address",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "register",
+   "name": "par_cntl_stat",
+   "offset": 16400,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": 4,
+   "grade": "established",
+   "from": "census: 23 sites, 6 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "par_cntl_stat.context_a_valid",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "census: 23 sites, 6 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "par_cntl_stat.context_b_valid",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "census: 23 sites, 6 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "par_cntl_stat.reset",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "census: 23 sites, 6 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "par_cntl_stat.dma_enable",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "census: 23 sites, 6 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "par_cntl_stat.direction",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "census: 23 sites, 6 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "register",
+   "name": "par_diagnostic",
+   "offset": 16408,
+   "access": "r",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": 0,
+   "grade": "established",
+   "from": "census: 5 sites, 2 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "par_diagnostic.counter",
+   "hi": 13,
+   "lo": 2,
+   "grade": "established",
+   "from": "census: 5 sites, 2 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "par_diagnostic.context_active",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "census: 5 sites, 2 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "field",
+   "name": "par_diagnostic.context_in_use",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "census: 5 sites, 2 routines"
+  },
+  {
+   "unit": "mace_isa",
+   "kind": "constant",
+   "name": "BASE",
+   "value": 523304960,
+   "count": 1,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers"
+  }
+ ]
+}

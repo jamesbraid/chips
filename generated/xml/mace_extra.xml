@@ -1,9 +1,0 @@
-<?xml version="1.0" ?>
-<!-- generated from devices/mace/registers-extra.toml by defs-gen - do not edit, change the source -->
-<!-- defs-gen 4 -->
-<!-- input sha256 ca9538a7d0a437d0ca04353c69579530bab5589604aadf9d8082eeef110c3fb6 -->
-<genxml unit="mace_extra" prefix="MACE" title="MACE register bits the census does not name">
-  <constant name="ISA_MISC_FLASH_WE" value="0x1" grade="established"/>
-  <constant name="ISA_MISC_NIC_DATA" value="0x8" grade="established"/>
-  <constant name="ISA_MISC_NIC_DEASSERT" value="0x4" grade="established"/>
-</genxml>

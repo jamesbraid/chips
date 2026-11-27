@@ -1,0 +1,57 @@
+<?xml version="1.0" ?>
+<!-- generated from devices/mace_pci/registers.toml by defs-gen - do not edit, change the source -->
+<!-- defs-gen 4 -->
+<!-- input sha256 e83368d32ce32e927ade412dd0b38c5b75186299ac8aea1a63ba66d27610a2a3 -->
+<genxml unit="mace_pci" prefix="MACE_PCI" title="O2 MACE PCI host bridge control registers" from="published MACE 2.0 I/O ASIC specification (printed pages 161 to 165), public Linux MACE PCI accessor, and OpenBSD and NetBSD O2 MACE drivers">
+  <doc>MACE PCI control block: error capture, interrupt and error enables, read-buffer revision, and the configuration address and data ports. Offsets are from the block base (constant BASE). Only these six registers exist in the block, and they are not repeated across it (established, printed pages 161 and 181). A read of any other offset in the block returns 0xff in each byte position it covers, and a write to one is discarded (established, printed pages 161 and 162).</doc>
+  <struct name="ERROR_ADDR" size="4" grade="established" from="census: 5 sites, 4 routines" register="yes" offset="0x0" access="r" reset="0x0">
+    <doc>Captured address of a PCI error. Valid only while one of the four Error Address Type flags, bits 16 to 19 of the error flags register, is set (established, printed page 162).</doc>
+  </struct>
+  <struct name="ERROR_FLAGS" size="4" grade="established" from="census: 32 sites, 17 routines" register="yes" offset="0x4" access="rw" reset="0x6">
+    <doc>Error flags. Bits 23 to 31 and bit 4 clear when written as zero; writing one preserves them (established, printed page 162). Each of bits 28 to 31 has an address-valid partner at bits 16 to 19 (bit 28 with 16, through bit 31 with 19). Clearing an error bit also clears its partner. The error address then keeps its value but is invalid until another qualifying error (established, printed pages 162 and 163).</doc>
+    <field name="master_abort" start="31" size="1" type="uint" grade="established"/>
+    <field name="target_abort" start="30" size="1" type="uint" grade="established"/>
+    <field name="data_parity" start="29" size="1" type="uint" grade="established"/>
+    <field name="retry" start="28" size="1" type="uint" grade="established"/>
+    <field name="illegal_host_transaction" start="27" size="1" type="uint" grade="established"/>
+    <field name="system_error" start="26" size="1" type="uint" grade="established"/>
+    <field name="interrupt_test" start="25" size="1" type="uint" grade="established"/>
+    <field name="parity" start="24" size="1" type="uint" grade="established"/>
+    <field name="read_buffer_overrun" start="23" size="1" type="uint" grade="established"/>
+    <field name="signaled_system_error" start="22" size="1" type="uint" grade="established"/>
+    <field name="memory_space_addr" start="21" size="1" type="uint" grade="established"/>
+    <field name="config_space_addr" start="20" size="1" type="uint" grade="established"/>
+    <field name="master_abort_addr" start="19" size="1" type="uint" grade="established"/>
+    <field name="error_addr_target_abort" start="18" size="1" type="uint" grade="established"/>
+    <field name="error_addr_data_parity" start="17" size="1" type="uint" grade="established"/>
+    <field name="error_addr_retry" start="16" size="1" type="uint" grade="established"/>
+    <field name="signaled_target_abort" start="4" size="1" type="uint" grade="established"/>
+    <field name="devsel_timing" start="2" size="2" type="uint" grade="established"/>
+    <field name="fast_back_to_back" start="1" size="1" type="uint" grade="established"/>
+    <field name="capable_66mhz" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="CONTROL" size="4" grade="established" from="census: 9 sites, 5 routines" register="yes" offset="0x8" access="rw" reset="0x0">
+    <doc>Enables for the PCI inputs (bits 0 to 7), SERR_N signalling (bit 8), parity-error response (bit 10) and the error interrupts (bits 24 to 31). Every bit resets to zero (established, printed pages 164 and 165, Table 85). Bit 9 is reserved on revision 0 and an arbiter control on revision 1. Input n of bits 0 to 7 reaches CRIME bit 8 plus n, and PCI error conditions reach CRIME bit 7 (established, printed page 179).</doc>
+    <field name="error_enable" start="24" size="8" type="uint" grade="established"/>
+    <field name="read_buffer_inval" start="16" size="8" type="uint" grade="established"/>
+    <field name="park_last_in_use" start="15" size="1" type="uint" grade="established"/>
+    <field name="arb_n5" start="14" size="1" type="uint" grade="established"/>
+    <field name="arb_n4" start="13" size="1" type="uint" grade="established"/>
+    <field name="arb_n3" start="12" size="1" type="uint" grade="established"/>
+    <field name="read_multiple" start="11" size="1" type="uint" grade="established"/>
+    <field name="parity_response" start="10" size="1" type="uint" grade="established"/>
+    <field name="arb_n6" start="9" size="1" type="uint" grade="established"/>
+    <field name="serr_enable" start="8" size="1" type="uint" grade="established"/>
+    <field name="irq_enable" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="REV" size="4" grade="established" from="census: 4 sites, 4 routines" register="yes" offset="0xc" access="rw" reset="unknown">
+    <doc>Read-buffer flush and revision. Reads return 1 for MACE 2.0 and 0 for the first MACE, revision 1.0 (established, printed page 165). Any write requests buffer invalidation, whatever value it carries (established, printed page 165). The reset value of the read is not stated.</doc>
+  </struct>
+  <struct name="CONFIG_ADDR" size="4" grade="established" from="census: 15 sites, 6 routines" register="yes" offset="0xcf8" access="w" reset="unknown">
+    <doc>Configuration address port, PCI mechanism 1, bus zero on the directly attached bus. Write-only, word accesses only (established, printed page 162, Table 82).</doc>
+  </struct>
+  <struct name="CONFIG_DATA" size="4" grade="established" from="census: 25 sites, 6 routines" register="yes" offset="0xcfc" access="rw" reset="unknown">
+    <doc>Configuration data port. Accepts 8-, 16-, 24- or 32-bit data access. A missing device gives a master abort, and the specification gives no value to return for it (established, printed pages 161 to 163).</doc>
+  </struct>
+  <constant name="BASE" value="0x1f080000" grade="established"/>
+</genxml>

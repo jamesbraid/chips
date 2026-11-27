@@ -21,7 +21,6 @@
   ],
   "headers": [
    "generated/c/*.h",
-   "devices/crime/crime.h",
    "devices/gbe/gbe.h",
    "devices/router/router_ip27.h",
    "devices/router/router_ip35.h"

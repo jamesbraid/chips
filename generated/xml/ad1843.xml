@@ -1,0 +1,276 @@
+<?xml version="1.0" ?>
+<!-- generated from devices/ad1843/registers.toml by defs-gen - do not edit, change the source -->
+<!-- defs-gen 4 -->
+<!-- input sha256 793ef35ea85ff56712263566a5b84f60700686034734790eb2096a4e6bb8c0ed -->
+<genxml unit="ad1843" prefix="AD1843" title="Analog Devices AD1843 stereo codec: the 29 internal registers" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages.">
+  <doc>The AD1843 serial-port codec used by the O2 MACE audio interface. Register numbers are the codec's own, not MACE byte offsets, and are reached through the MACE codec command register (devices/mace_audio/registers.toml, codec_control). Each register is 16 bits. Field masks follow the published register table; bits the table does not define are not listed.</doc>
+  <space name="codec_reg" unit="reg"/>
+  <enum name="analog_source">
+    <value name="line" value="0" grade="established"/>
+    <value name="mic" value="1" grade="established"/>
+    <value name="aux1" value="2" grade="established"/>
+    <value name="aux2" value="3" grade="established"/>
+    <value name="aux3" value="4" grade="established"/>
+    <value name="mono_in" value="5" grade="established"/>
+    <value name="dac1_out" value="6" grade="established"/>
+    <value name="dac2_out" value="7" grade="established"/>
+  </enum>
+  <enum name="clock_select">
+    <value name="fixed48k" value="0" grade="established"/>
+    <value name="gen1" value="1" grade="established"/>
+    <value name="gen2" value="2" grade="established"/>
+    <value name="gen3" value="3" grade="established"/>
+  </enum>
+  <enum name="digital_source">
+    <value name="analog" value="0" grade="established"/>
+    <value name="reserved" value="1" grade="established"/>
+    <value name="dac1" value="2" grade="established"/>
+    <value name="dac2" value="3" grade="established"/>
+  </enum>
+  <enum name="gain_timing">
+    <value name="zero_cross" value="0" grade="established"/>
+    <value name="immediate" value="1" grade="established"/>
+  </enum>
+  <enum name="line_mode">
+    <value name="single_ended" value="0" grade="established"/>
+    <value name="differential" value="1" grade="established"/>
+  </enum>
+  <enum name="pcm_format">
+    <value name="unsigned8" value="0" grade="established"/>
+    <value name="signed16" value="1" grade="established"/>
+    <value name="mulaw" value="2" grade="established"/>
+    <value name="alaw" value="3" grade="established"/>
+  </enum>
+  <struct name="STATUS_ID" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x0" access="r" space="codec_reg" reset="0xc001">
+    <doc>INIT, the converter power-down state and the silicon revision. Read-only ([AD1843 REV.0 page 28]). Reset sets INIT and power-down, so the codec starts in initialisation. The revision field is read-only and resets to 1, the first-silicon value in the table; the revision of a fitted part is not measured here (established, register pages 28-50 and summary page 52).</doc>
+    <field name="init" start="15" size="1" type="uint" grade="established"/>
+    <field name="pdno" start="14" size="1" type="uint" grade="established"/>
+    <field name="id" start="0" size="4" type="uint" grade="established"/>
+  </struct>
+  <struct name="UNDERRUN_PEAK" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x1" access="rw" space="codec_reg" reset="0x0">
+    <doc>DAC underrun flags and the peak level of each ADC channel. A read returns the status and clears all of it. Any write clears all of it too, so this register is not write-one-to-clear (established, register pages 28-50).</doc>
+    <field name="su2" start="9" size="1" type="uint" grade="established"/>
+    <field name="su1" start="8" size="1" type="uint" grade="established"/>
+    <field name="ovr" start="2" size="2" type="uint" grade="established"/>
+    <field name="ovl" start="0" size="2" type="uint" grade="established"/>
+  </struct>
+  <struct name="ADC_INPUT" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x2" access="rw" space="codec_reg" reset="0x0">
+    <doc>Analog source, microphone boost and gain for each ADC channel. The gain steps are 1.5 dB per code and the microphone boost adds 20 dB (established, register pages 28-50 and the routing text).</doc>
+    <field name="lss" start="13" size="3" type="analog_source" grade="established"/>
+    <field name="lmge" start="12" size="1" type="uint" grade="established"/>
+    <field name="lig" start="8" size="4" type="uint" grade="established"/>
+    <field name="rss" start="5" size="3" type="analog_source" grade="established"/>
+    <field name="rmge" start="4" size="1" type="uint" grade="established"/>
+    <field name="rig" start="0" size="4" type="uint" grade="established"/>
+  </struct>
+  <struct name="DAC2_TO_DAC1_MIX" size="2" grade="inferred" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x3" access="rw" space="codec_reg" reset="0x8888">
+    <doc>Analog mix of DAC2 into the DAC1 output. Page 53 identifies the register as DAC2-to-DAC1 mixing; the summary's own names for it differ (inferred). Gain is 12 minus 1.5 times the code, in dB. The mute bits are separate from the gain.</doc>
+    <field name="ld2mm" start="15" size="1" type="uint" grade="established"/>
+    <field name="ld2m" start="8" size="5" type="uint" grade="established"/>
+    <field name="rd2mm" start="7" size="1" type="uint" grade="established"/>
+    <field name="rd2m" start="0" size="5" type="uint" grade="established"/>
+  </struct>
+  <struct name="AUX1_MIX" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x4" access="rw" space="codec_reg" reset="0x8888">
+    <doc>Analog mix of the AUX1 input. Same layout and gain law as dac2_to_dac1_mix (established, register pages 28-50).</doc>
+    <field name="lx1mm" start="15" size="1" type="uint" grade="established"/>
+    <field name="lx1m" start="8" size="5" type="uint" grade="established"/>
+    <field name="rx1mm" start="7" size="1" type="uint" grade="established"/>
+    <field name="rx1m" start="0" size="5" type="uint" grade="established"/>
+  </struct>
+  <struct name="AUX2_MIX" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x5" access="rw" space="codec_reg" reset="0x8888">
+    <doc>Analog mix of the AUX2 input. Same layout and gain law as dac2_to_dac1_mix (established, register pages 28-50).</doc>
+    <field name="lx2mm" start="15" size="1" type="uint" grade="established"/>
+    <field name="lx2m" start="8" size="5" type="uint" grade="established"/>
+    <field name="rx2mm" start="7" size="1" type="uint" grade="established"/>
+    <field name="rx2m" start="0" size="5" type="uint" grade="established"/>
+  </struct>
+  <struct name="AUX3_MIX" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x6" access="rw" space="codec_reg" reset="0x8888">
+    <doc>Analog mix of the AUX3 input. Same layout and gain law as dac2_to_dac1_mix (established, register pages 28-50).</doc>
+    <field name="lx3mm" start="15" size="1" type="uint" grade="established"/>
+    <field name="lx3m" start="8" size="5" type="uint" grade="established"/>
+    <field name="rx3mm" start="7" size="1" type="uint" grade="established"/>
+    <field name="rx3m" start="0" size="5" type="uint" grade="established"/>
+  </struct>
+  <struct name="MIC_MIX" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x7" access="rw" space="codec_reg" reset="0x8888">
+    <doc>Analog mix of the microphone input. Same layout and gain law as dac2_to_dac1_mix (established, register pages 28-50).</doc>
+    <field name="lmcmm" start="15" size="1" type="uint" grade="established"/>
+    <field name="lmcm" start="8" size="5" type="uint" grade="established"/>
+    <field name="rmcmm" start="7" size="1" type="uint" grade="established"/>
+    <field name="rmcm" start="0" size="5" type="uint" grade="established"/>
+  </struct>
+  <struct name="MONO_CONTROL" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x8" access="rw" space="codec_reg" reset="0x8868">
+    <doc>Mono mix gain and mute in the upper byte. The lower byte holds the all-mix mute, the mono and headphone mutes, the output swing, the sum mute and the gain-change timing of each DAC (established, register page 33). The all-mix mute is read from the detailed diagram as covering the DAC2, AUX1 to AUX3 and microphone analog contributions only (inferred). The prose describes it more broadly, and the two readings conflict (see devices/mace_audio/mace-audio.md).</doc>
+    <field name="mnmm" start="15" size="1" type="uint" grade="established"/>
+    <field name="mnm" start="8" size="5" type="uint" grade="established"/>
+    <field name="allmm" start="7" size="1" type="uint" grade="inferred"/>
+    <field name="mnom" start="6" size="1" type="uint" grade="established"/>
+    <field name="hpom" start="5" size="1" type="uint" grade="established"/>
+    <field name="hpos" start="4" size="1" type="uint" grade="established"/>
+    <field name="summ" start="3" size="1" type="uint" grade="established"/>
+    <field name="dac2t" start="1" size="1" type="gain_timing" grade="established"/>
+    <field name="dac1t" start="0" size="1" type="gain_timing" grade="established"/>
+  </struct>
+  <struct name="DAC1_OUTPUT" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x9" access="rw" space="codec_reg" reset="0x8888">
+    <doc>DAC1 output gain and mute, left and right. Gain is six bits, mute is separate. Resets muted (established, register pages 28-50).</doc>
+    <field name="lda1gm" start="15" size="1" type="uint" grade="established"/>
+    <field name="lda1g" start="8" size="6" type="uint" grade="established"/>
+    <field name="rda1gm" start="7" size="1" type="uint" grade="established"/>
+    <field name="rda1g" start="0" size="6" type="uint" grade="established"/>
+  </struct>
+  <struct name="DAC2_OUTPUT" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0xa" access="rw" space="codec_reg" reset="0x8888">
+    <doc>DAC2 output gain and mute, left and right. Same layout as dac1_output. Gain and mute here control the separate DAC2 output branch. The DAC2 contribution into the DAC1 mix is taken before this gain (inferred from the routing diagram, page 53).</doc>
+    <field name="lda2gm" start="15" size="1" type="uint" grade="established"/>
+    <field name="lda2g" start="8" size="6" type="uint" grade="established"/>
+    <field name="rda2gm" start="7" size="1" type="uint" grade="established"/>
+    <field name="rda2g" start="0" size="6" type="uint" grade="established"/>
+  </struct>
+  <struct name="DAC1_DIGITAL_ATTENUATION" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0xb" access="rw" space="codec_reg" reset="0x0">
+    <doc>DAC1 digital attenuation and mute, left and right. Attenuation is 1.5 dB per code and code 63 is finite attenuation, not mute (established, register pages 28-50 and the routing text).</doc>
+    <field name="lda1am" start="15" size="1" type="uint" grade="established"/>
+    <field name="lda1a" start="8" size="6" type="uint" grade="established"/>
+    <field name="rda1am" start="7" size="1" type="uint" grade="established"/>
+    <field name="rda1a" start="0" size="6" type="uint" grade="established"/>
+  </struct>
+  <struct name="DAC2_DIGITAL_ATTENUATION" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0xc" access="rw" space="codec_reg" reset="0x0">
+    <doc>DAC2 digital attenuation and mute, left and right. Same layout and law as dac1_digital_attenuation (established, register pages 28-50).</doc>
+    <field name="lda2am" start="15" size="1" type="uint" grade="established"/>
+    <field name="lda2a" start="8" size="6" type="uint" grade="established"/>
+    <field name="rda2am" start="7" size="1" type="uint" grade="established"/>
+    <field name="rda2a" start="0" size="6" type="uint" grade="established"/>
+  </struct>
+  <struct name="ADC_TO_DAC1_MIX" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0xd" access="rw" space="codec_reg" reset="0x8080">
+    <doc>Digital mix of the ADC data into DAC1, attenuation and mute per channel. Code 63 is full mute here, unlike the ordinary DAC attenuator (established, register pages 28-50 and the routing text).</doc>
+    <field name="lad1mm" start="15" size="1" type="uint" grade="established"/>
+    <field name="lad1m" start="8" size="6" type="uint" grade="established"/>
+    <field name="rad1mm" start="7" size="1" type="uint" grade="established"/>
+    <field name="rad1m" start="0" size="6" type="uint" grade="established"/>
+  </struct>
+  <struct name="ADC_TO_DAC2_MIX" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0xe" access="rw" space="codec_reg" reset="0x8080">
+    <doc>Digital mix of the ADC data into DAC2. Same layout and code-63 rule as adc_to_dac1_mix (established, register pages 28-50).</doc>
+    <field name="lad2mm" start="15" size="1" type="uint" grade="established"/>
+    <field name="lad2m" start="8" size="6" type="uint" grade="established"/>
+    <field name="rad2mm" start="7" size="1" type="uint" grade="established"/>
+    <field name="rad2m" start="0" size="6" type="uint" grade="established"/>
+  </struct>
+  <struct name="CLOCK_SELECT" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0xf" access="rw" space="codec_reg" reset="0x0">
+    <doc>Sample-rate source of each DAC and ADC: 0 is the fixed 48 kHz clock and 1 to 3 are generators 1 to 3. The published table lists code 1 twice for the ADC selectors. Page 53 reads the right ADC code 2 as clock 2, as for the other three selectors (inferred).</doc>
+    <field name="da2c" start="10" size="2" type="clock_select" grade="established"/>
+    <field name="da1c" start="8" size="2" type="clock_select" grade="established"/>
+    <field name="adrc" start="2" size="2" type="clock_select" grade="inferred"/>
+    <field name="adlc" start="0" size="2" type="clock_select" grade="established"/>
+  </struct>
+  <struct name="CLOCK1_MODE" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x10" access="rw" space="codec_reg" reset="0xff">
+    <doc>Mode of generator 1. Clock 2 and clock 3 use the same layout at registers 19 and 22. Bits 9 and 8 are not defined (established, register pages 38 to 43).</doc>
+    <field name="c1ref" start="15" size="1" type="uint" grade="established"/>
+    <field name="c1vid" start="14" size="1" type="uint" grade="established"/>
+    <field name="c1pllg" start="13" size="1" type="uint" grade="established"/>
+    <field name="c1p200" start="12" size="1" type="uint" grade="established"/>
+    <field name="c1x8_7" start="11" size="1" type="uint" grade="established"/>
+    <field name="c1c128" start="10" size="1" type="uint" grade="established"/>
+    <field name="c1m_7_4" start="4" size="4" type="uint" grade="established"/>
+    <field name="c1m_3_0" start="0" size="4" type="uint" grade="established"/>
+  </struct>
+  <struct name="CLOCK1_HZ" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x11" access="rw" space="codec_reg" reset="0xbb80">
+    <doc>Nominal rate of generator 1 in Hz. Reset is 48000 (established, register pages 28-50). Clock 2 and clock 3 use registers 20 and 23.</doc>
+    <field name="c1c" start="0" size="16" type="uint" grade="established"/>
+  </struct>
+  <struct name="CLOCK1_PHASE" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x12" access="rw" space="codec_reg" reset="0x0">
+    <doc>Phase work for generator 1. A write replaces the remaining work. Units are 1/3000 of a conversion cycle (0.12 degrees). Direction 0 advances the phase and 1 retards it. Clock 2 and clock 3 use registers 21 and 24 (established, register pages 39, 42 and 45, and the phase section).</doc>
+    <field name="c1pd" start="8" size="1" type="uint" grade="established"/>
+    <field name="c1p" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="CLOCK2_MODE" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x13" access="rw" space="codec_reg" reset="0xff">
+    <doc>Mode of generator 2, same layout and reset as clock1_mode (established, register pages 38 to 43). The source notes that a description citing registers 17 and 18 for clock 2 means 20 and 21 (inferred).</doc>
+    <field name="c2ref" start="15" size="1" type="uint" grade="established"/>
+    <field name="c2vid" start="14" size="1" type="uint" grade="established"/>
+    <field name="c2pllg" start="13" size="1" type="uint" grade="established"/>
+    <field name="c2p200" start="12" size="1" type="uint" grade="established"/>
+    <field name="c2x8_7" start="11" size="1" type="uint" grade="established"/>
+    <field name="c2c128" start="10" size="1" type="uint" grade="established"/>
+    <field name="c2m_7_4" start="4" size="4" type="uint" grade="established"/>
+    <field name="c2m_3_0" start="0" size="4" type="uint" grade="established"/>
+  </struct>
+  <struct name="CLOCK2_HZ" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x14" access="rw" space="codec_reg" reset="0xbb80">
+    <doc>Nominal rate of generator 2 in Hz. Reset is 48000 (established, register pages 28-50).</doc>
+    <field name="c2c" start="0" size="16" type="uint" grade="established"/>
+  </struct>
+  <struct name="CLOCK2_PHASE" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x15" access="rw" space="codec_reg" reset="0x0">
+    <doc>Phase work for generator 2, same units and direction rule as clock1_phase (established, register pages 39, 42 and 45).</doc>
+    <field name="c2pd" start="8" size="1" type="uint" grade="established"/>
+    <field name="c2p" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="CLOCK3_MODE" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x16" access="rw" space="codec_reg" reset="0xff">
+    <doc>Mode of generator 3, same layout and reset as clock1_mode (established, register pages 38 to 43).</doc>
+    <field name="c3ref" start="15" size="1" type="uint" grade="established"/>
+    <field name="c3vid" start="14" size="1" type="uint" grade="established"/>
+    <field name="c3pllg" start="13" size="1" type="uint" grade="established"/>
+    <field name="c3p200" start="12" size="1" type="uint" grade="established"/>
+    <field name="c3x8_7" start="11" size="1" type="uint" grade="established"/>
+    <field name="c3c128" start="10" size="1" type="uint" grade="established"/>
+    <field name="c3m_7_4" start="4" size="4" type="uint" grade="established"/>
+    <field name="c3m_3_0" start="0" size="4" type="uint" grade="established"/>
+  </struct>
+  <struct name="CLOCK3_HZ" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x17" access="rw" space="codec_reg" reset="0xbb80">
+    <doc>Nominal rate of generator 3 in Hz. Reset is 48000 (established, register pages 28-50).</doc>
+    <field name="c3c" start="0" size="16" type="uint" grade="established"/>
+  </struct>
+  <struct name="CLOCK3_PHASE" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x18" access="rw" space="codec_reg" reset="0x0">
+    <doc>Phase work for generator 3, same units and direction rule as clock1_phase (established, register pages 39, 42 and 45).</doc>
+    <field name="c3pd" start="8" size="1" type="uint" grade="established"/>
+    <field name="c3p" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="DIGITAL_FILTER" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x19" access="rw" space="codec_reg" reset="0x0">
+    <doc>Digital ADC source, resample filter and DAC mix mode. The resample filter and DAC mix mode change only while the converters they affect are off (established, register pages 28-50 and the constraints text).</doc>
+    <field name="drsflt" start="15" size="1" type="uint" grade="established"/>
+    <field name="damix" start="14" size="1" type="uint" grade="established"/>
+    <field name="da2flt" start="9" size="1" type="uint" grade="established"/>
+    <field name="da1flt" start="8" size="1" type="uint" grade="established"/>
+    <field name="daadr" start="6" size="2" type="digital_source" grade="established"/>
+    <field name="daadl" start="4" size="2" type="digital_source" grade="established"/>
+    <field name="adrflt" start="1" size="1" type="uint" grade="established"/>
+    <field name="adlflt" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="FORMAT_LOCK" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x1a" access="rw" space="codec_reg" reset="0x0">
+    <doc>Sample format, mono mode, the frame-rate and SDFS options and the ADC lock. Bits 7 to 5 are the SCF, FRS and FRST controls (established, register pages 28-50 and the serial-frame section).</doc>
+    <field name="da2sm" start="15" size="1" type="uint" grade="established"/>
+    <field name="da1sm" start="14" size="1" type="uint" grade="established"/>
+    <field name="da2f" start="10" size="2" type="pcm_format" grade="established"/>
+    <field name="da1f" start="8" size="2" type="pcm_format" grade="established"/>
+    <field name="scf" start="7" size="1" type="uint" grade="established"/>
+    <field name="frs" start="6" size="1" type="uint" grade="established"/>
+    <field name="frst" start="5" size="1" type="uint" grade="established"/>
+    <field name="adtlk" start="4" size="1" type="uint" grade="established"/>
+    <field name="adrf" start="2" size="2" type="pcm_format" grade="established"/>
+    <field name="adlf" start="0" size="2" type="pcm_format" grade="established"/>
+  </struct>
+  <struct name="ENABLES" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x1b" access="rw" space="codec_reg" reset="0xc0">
+    <doc>Power and enable bits for the converters, ADCs, analog paths and headphone output. Registers 1 to 15, 25 and 27 are held at reset while converter power-down is set (established, register pages 28-50).</doc>
+    <field name="dfree" start="15" size="1" type="uint" grade="established"/>
+    <field name="ddmen" start="12" size="1" type="uint" grade="established"/>
+    <field name="da2en" start="9" size="1" type="uint" grade="established"/>
+    <field name="da1en" start="8" size="1" type="uint" grade="established"/>
+    <field name="anaen" start="7" size="1" type="uint" grade="established"/>
+    <field name="hpen" start="6" size="1" type="uint" grade="established"/>
+    <field name="aamen" start="4" size="1" type="uint" grade="established"/>
+    <field name="adren" start="1" size="1" type="uint" grade="established"/>
+    <field name="adlen" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="POWER_CLOCK" size="2" grade="established" from="Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages." register="yes" offset="0x1c" access="rw" space="codec_reg" reset="0xc400">
+    <doc>Converter power, auto-calibration, generator enables, clock output and the line input modes. Bit 15 is PDNI, which resets to 1. Clearing it starts converter startup. Auto-calibration cannot be cleared before the first completed startup (established, register pages 28-50 and the initialisation text).</doc>
+    <field name="pdni" start="15" size="1" type="uint" grade="established"/>
+    <field name="acen" start="14" size="1" type="uint" grade="established"/>
+    <field name="c3en" start="13" size="1" type="uint" grade="established"/>
+    <field name="c2en" start="12" size="1" type="uint" grade="established"/>
+    <field name="c1en" start="11" size="1" type="uint" grade="established"/>
+    <field name="enclko" start="10" size="1" type="uint" grade="established"/>
+    <field name="xctl" start="8" size="2" type="uint" grade="established"/>
+    <field name="encv3" start="7" size="1" type="uint" grade="established"/>
+    <field name="enbt3" start="6" size="1" type="uint" grade="established"/>
+    <field name="encv2" start="5" size="1" type="uint" grade="established"/>
+    <field name="enbt2" start="4" size="1" type="uint" grade="established"/>
+    <field name="encv1" start="3" size="1" type="uint" grade="established"/>
+    <field name="enbt1" start="2" size="1" type="uint" grade="established"/>
+    <field name="linrsd" start="1" size="1" type="line_mode" grade="established"/>
+    <field name="linlsd" start="0" size="1" type="line_mode" grade="established"/>
+  </struct>
+</genxml>

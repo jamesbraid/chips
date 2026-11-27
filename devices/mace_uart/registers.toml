@@ -1,0 +1,34 @@
+# Hand-maintained from the specification and the census; the census is devices/mace/census/. Not generated.
+unit = "mace_uart"
+prefix = "MACE_UART"
+name_source = "ours"
+name_cite = "A register carries name_source public when its own name is the spelling a public document prints: the NetBSD sgimips MACE headers, the Linux ip32 mace.h, the Linux rtc-ds1685 header or a specification register name. Field, enum and constant names are our descriptive spellings, from the specification text unless an item says otherwise."
+title = "O2 MACE external 16550-compatible serial port: modem control and scratch registers"
+doc = "One external serial port of the MACE chip, a 16550-compatible UART. Offsets are from each port's base (the SERIAL_A_BASE and SERIAL_B_BASE constants here). Only the modem control and scratch registers are defined here; the rest of the register set is in platforms/ip32/mace-base.md."
+from = "TI TL16PIR552PH data sheet, SLLS222A (December 1995, revised August 1996)"
+public_from = ["published MACE 2.0 I/O ASIC specification", "MACE 2.0 I/O ASIC specification", "census:", "TI TL16PIR552PH data sheet"]
+
+[constants]
+SERIAL_A_BASE = { value = 0x1f390000, grade = "established", doc = "external 16550-compatible serial port COM 1, at the ISA base plus 0x10000 (printed page 133)" }
+SERIAL_B_BASE = { value = 0x1f398000, grade = "established", doc = "external 16550-compatible serial port COM 2, at the ISA base plus 0x18000 (printed page 133)" }
+REG_STRIDE = { value = 0x100, grade = "established", doc = "each external 8-bit register occupies a 256-byte slice (printed page 133)" }
+
+[registers.mcr]
+offset = 0x400
+access = "rw"
+width = 8
+reset = 0x0
+grade = "inferred"
+doc = """
+Modem control register of one port. Master reset clears every bit, and bits 6 and 7 are permanently zero (inferred, printed page 25). Bit 3 enables the port's external serial interrupt output (inferred, printed page 30)."""
+
+[registers.mcr.fields]
+ext_int_enable = { bits = [3, 3], grade = "inferred", doc = "1 enables the external serial interrupt output. 0 disables it (printed page 30)." }
+
+[registers.scratch]
+offset = 0x700
+access = "rw"
+width = 8
+grade = "inferred"
+doc = """
+Scratch byte for programmer use, with DLAB clear. Master reset has no effect on it (inferred, printed page 25). With DLAB set, the same position holds the clock prescaler and the infrared select. That use has no field here: the MACE specification gives the infrared select as bit 7 and the TI data sheet only calls it the seventh bit, which platforms/ip32/mace-base.md records."""

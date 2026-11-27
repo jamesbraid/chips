@@ -1,0 +1,2232 @@
+{
+ "generator": "defs-gen 4",
+ "input_sha256": "793ef35ea85ff56712263566a5b84f60700686034734790eb2096a4e6bb8c0ed",
+ "schema": "defs-flat/1",
+ "source": "devices/ad1843/registers.toml",
+ "profile": "public",
+ "rows": [
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "status_id",
+   "offset": 0,
+   "access": "r",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 49153,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "status_id.init",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "status_id.pdno",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "status_id.id",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "underrun_peak",
+   "offset": 1,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "underrun_peak.su2",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "underrun_peak.su1",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "underrun_peak.ovr",
+   "hi": 3,
+   "lo": 2,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "underrun_peak.ovl",
+   "hi": 1,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "adc_input",
+   "offset": 2,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "adc_input.lss",
+   "hi": 15,
+   "lo": 13,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "adc_input.lss.line",
+   "value": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "adc_input.lss.mic",
+   "value": 1,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "adc_input.lss.aux1",
+   "value": 2,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "adc_input.lss.aux2",
+   "value": 3,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "adc_input.lss.aux3",
+   "value": 4,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "adc_input.lss.mono_in",
+   "value": 5,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "adc_input.lss.dac1_out",
+   "value": 6,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "adc_input.lss.dac2_out",
+   "value": 7,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "adc_input.lmge",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "adc_input.lig",
+   "hi": 11,
+   "lo": 8,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "adc_input.rss",
+   "hi": 7,
+   "lo": 5,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "adc_input.rss.line",
+   "value": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "adc_input.rss.mic",
+   "value": 1,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "adc_input.rss.aux1",
+   "value": 2,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "adc_input.rss.aux2",
+   "value": 3,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "adc_input.rss.aux3",
+   "value": 4,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "adc_input.rss.mono_in",
+   "value": 5,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "adc_input.rss.dac1_out",
+   "value": 6,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "adc_input.rss.dac2_out",
+   "value": 7,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "adc_input.rmge",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "adc_input.rig",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "dac2_to_dac1_mix",
+   "offset": 3,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 34952,
+   "grade": "inferred",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "dac2_to_dac1_mix.ld2mm",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "dac2_to_dac1_mix.ld2m",
+   "hi": 12,
+   "lo": 8,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "dac2_to_dac1_mix.rd2mm",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "dac2_to_dac1_mix.rd2m",
+   "hi": 4,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "aux1_mix",
+   "offset": 4,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 34952,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "aux1_mix.lx1mm",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "aux1_mix.lx1m",
+   "hi": 12,
+   "lo": 8,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "aux1_mix.rx1mm",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "aux1_mix.rx1m",
+   "hi": 4,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "aux2_mix",
+   "offset": 5,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 34952,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "aux2_mix.lx2mm",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "aux2_mix.lx2m",
+   "hi": 12,
+   "lo": 8,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "aux2_mix.rx2mm",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "aux2_mix.rx2m",
+   "hi": 4,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "aux3_mix",
+   "offset": 6,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 34952,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "aux3_mix.lx3mm",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "aux3_mix.lx3m",
+   "hi": 12,
+   "lo": 8,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "aux3_mix.rx3mm",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "aux3_mix.rx3m",
+   "hi": 4,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "mic_mix",
+   "offset": 7,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 34952,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "mic_mix.lmcmm",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "mic_mix.lmcm",
+   "hi": 12,
+   "lo": 8,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "mic_mix.rmcmm",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "mic_mix.rmcm",
+   "hi": 4,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "mono_control",
+   "offset": 8,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 34920,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "mono_control.mnmm",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "mono_control.mnm",
+   "hi": 12,
+   "lo": 8,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "mono_control.allmm",
+   "hi": 7,
+   "lo": 7,
+   "grade": "inferred",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "mono_control.mnom",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "mono_control.hpom",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "mono_control.hpos",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "mono_control.summ",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "mono_control.dac2t",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "mono_control.dac2t.zero_cross",
+   "value": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "mono_control.dac2t.immediate",
+   "value": 1,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "mono_control.dac1t",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "mono_control.dac1t.zero_cross",
+   "value": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "mono_control.dac1t.immediate",
+   "value": 1,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "dac1_output",
+   "offset": 9,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 34952,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "dac1_output.lda1gm",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "dac1_output.lda1g",
+   "hi": 13,
+   "lo": 8,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "dac1_output.rda1gm",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "dac1_output.rda1g",
+   "hi": 5,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "dac2_output",
+   "offset": 10,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 34952,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "dac2_output.lda2gm",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "dac2_output.lda2g",
+   "hi": 13,
+   "lo": 8,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "dac2_output.rda2gm",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "dac2_output.rda2g",
+   "hi": 5,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "dac1_digital_attenuation",
+   "offset": 11,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "dac1_digital_attenuation.lda1am",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "dac1_digital_attenuation.lda1a",
+   "hi": 13,
+   "lo": 8,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "dac1_digital_attenuation.rda1am",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "dac1_digital_attenuation.rda1a",
+   "hi": 5,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "dac2_digital_attenuation",
+   "offset": 12,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "dac2_digital_attenuation.lda2am",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "dac2_digital_attenuation.lda2a",
+   "hi": 13,
+   "lo": 8,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "dac2_digital_attenuation.rda2am",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "dac2_digital_attenuation.rda2a",
+   "hi": 5,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "adc_to_dac1_mix",
+   "offset": 13,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 32896,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "adc_to_dac1_mix.lad1mm",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "adc_to_dac1_mix.lad1m",
+   "hi": 13,
+   "lo": 8,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "adc_to_dac1_mix.rad1mm",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "adc_to_dac1_mix.rad1m",
+   "hi": 5,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "adc_to_dac2_mix",
+   "offset": 14,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 32896,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "adc_to_dac2_mix.lad2mm",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "adc_to_dac2_mix.lad2m",
+   "hi": 13,
+   "lo": 8,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "adc_to_dac2_mix.rad2mm",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "adc_to_dac2_mix.rad2m",
+   "hi": 5,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "clock_select",
+   "offset": 15,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock_select.da2c",
+   "hi": 11,
+   "lo": 10,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "clock_select.da2c.fixed48k",
+   "value": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "clock_select.da2c.gen1",
+   "value": 1,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "clock_select.da2c.gen2",
+   "value": 2,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "clock_select.da2c.gen3",
+   "value": 3,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock_select.da1c",
+   "hi": 9,
+   "lo": 8,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "clock_select.da1c.fixed48k",
+   "value": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "clock_select.da1c.gen1",
+   "value": 1,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "clock_select.da1c.gen2",
+   "value": 2,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "clock_select.da1c.gen3",
+   "value": 3,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock_select.adrc",
+   "hi": 3,
+   "lo": 2,
+   "grade": "inferred",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "clock_select.adrc.fixed48k",
+   "value": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "clock_select.adrc.gen1",
+   "value": 1,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "clock_select.adrc.gen2",
+   "value": 2,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "clock_select.adrc.gen3",
+   "value": 3,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock_select.adlc",
+   "hi": 1,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "clock_select.adlc.fixed48k",
+   "value": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "clock_select.adlc.gen1",
+   "value": 1,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "clock_select.adlc.gen2",
+   "value": 2,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "clock_select.adlc.gen3",
+   "value": 3,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "clock1_mode",
+   "offset": 16,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 255,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock1_mode.c1ref",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock1_mode.c1vid",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock1_mode.c1pllg",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock1_mode.c1p200",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock1_mode.c1x8_7",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock1_mode.c1c128",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock1_mode.c1m_7_4",
+   "hi": 7,
+   "lo": 4,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock1_mode.c1m_3_0",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "clock1_hz",
+   "offset": 17,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 48000,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock1_hz.c1c",
+   "hi": 15,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "clock1_phase",
+   "offset": 18,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock1_phase.c1pd",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock1_phase.c1p",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "clock2_mode",
+   "offset": 19,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 255,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock2_mode.c2ref",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock2_mode.c2vid",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock2_mode.c2pllg",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock2_mode.c2p200",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock2_mode.c2x8_7",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock2_mode.c2c128",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock2_mode.c2m_7_4",
+   "hi": 7,
+   "lo": 4,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock2_mode.c2m_3_0",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "clock2_hz",
+   "offset": 20,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 48000,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock2_hz.c2c",
+   "hi": 15,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "clock2_phase",
+   "offset": 21,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock2_phase.c2pd",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock2_phase.c2p",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "clock3_mode",
+   "offset": 22,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 255,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock3_mode.c3ref",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock3_mode.c3vid",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock3_mode.c3pllg",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock3_mode.c3p200",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock3_mode.c3x8_7",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock3_mode.c3c128",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock3_mode.c3m_7_4",
+   "hi": 7,
+   "lo": 4,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock3_mode.c3m_3_0",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "clock3_hz",
+   "offset": 23,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 48000,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock3_hz.c3c",
+   "hi": 15,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "clock3_phase",
+   "offset": 24,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock3_phase.c3pd",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "clock3_phase.c3p",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "digital_filter",
+   "offset": 25,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "digital_filter.drsflt",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "digital_filter.damix",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "digital_filter.da2flt",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "digital_filter.da1flt",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "digital_filter.daadr",
+   "hi": 7,
+   "lo": 6,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "digital_filter.daadr.analog",
+   "value": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "digital_filter.daadr.reserved",
+   "value": 1,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "digital_filter.daadr.dac1",
+   "value": 2,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "digital_filter.daadr.dac2",
+   "value": 3,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "digital_filter.daadl",
+   "hi": 5,
+   "lo": 4,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "digital_filter.daadl.analog",
+   "value": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "digital_filter.daadl.reserved",
+   "value": 1,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "digital_filter.daadl.dac1",
+   "value": 2,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "digital_filter.daadl.dac2",
+   "value": 3,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "digital_filter.adrflt",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "digital_filter.adlflt",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "format_lock",
+   "offset": 26,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "format_lock.da2sm",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "format_lock.da1sm",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "format_lock.da2f",
+   "hi": 11,
+   "lo": 10,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "format_lock.da2f.unsigned8",
+   "value": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "format_lock.da2f.signed16",
+   "value": 1,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "format_lock.da2f.mulaw",
+   "value": 2,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "format_lock.da2f.alaw",
+   "value": 3,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "format_lock.da1f",
+   "hi": 9,
+   "lo": 8,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "format_lock.da1f.unsigned8",
+   "value": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "format_lock.da1f.signed16",
+   "value": 1,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "format_lock.da1f.mulaw",
+   "value": 2,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "format_lock.da1f.alaw",
+   "value": 3,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "format_lock.scf",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "format_lock.frs",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "format_lock.frst",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "format_lock.adtlk",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "format_lock.adrf",
+   "hi": 3,
+   "lo": 2,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "format_lock.adrf.unsigned8",
+   "value": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "format_lock.adrf.signed16",
+   "value": 1,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "format_lock.adrf.mulaw",
+   "value": 2,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "format_lock.adrf.alaw",
+   "value": 3,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "format_lock.adlf",
+   "hi": 1,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "format_lock.adlf.unsigned8",
+   "value": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "format_lock.adlf.signed16",
+   "value": 1,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "format_lock.adlf.mulaw",
+   "value": 2,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "format_lock.adlf.alaw",
+   "value": 3,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "enables",
+   "offset": 27,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 192,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "enables.dfree",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "enables.ddmen",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "enables.da2en",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "enables.da1en",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "enables.anaen",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "enables.hpen",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "enables.aamen",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "enables.adren",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "enables.adlen",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "register",
+   "name": "power_clock",
+   "offset": 28,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "codec_reg",
+   "reset": 50176,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "power_clock.pdni",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "power_clock.acen",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "power_clock.c3en",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "power_clock.c2en",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "power_clock.c1en",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "power_clock.enclko",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "power_clock.xctl",
+   "hi": 9,
+   "lo": 8,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "power_clock.encv3",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "power_clock.enbt3",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "power_clock.encv2",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "power_clock.enbt2",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "power_clock.encv1",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "power_clock.enbt1",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "power_clock.linrsd",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "power_clock.linrsd.single_ended",
+   "value": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "power_clock.linrsd.differential",
+   "value": 1,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "field",
+   "name": "power_clock.linlsd",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "power_clock.linlsd.single_ended",
+   "value": 0,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  },
+  {
+   "unit": "ad1843",
+   "kind": "enum_value",
+   "name": "power_clock.linlsd.differential",
+   "value": 1,
+   "grade": "established",
+   "from": "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+  }
+ ]
+}

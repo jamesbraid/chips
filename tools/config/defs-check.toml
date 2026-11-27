@@ -49,12 +49,20 @@ prose_offsets = false
 group = "l1.h"
 prose_offsets = false
 
-[units.mace]
-group = "mace.h"
+[units.mace_isa_ext]
+group = "mace_isa_ext"
 prose_offsets = false
 
-[units.crime]
-group = "crime.h"
+[units.mace_uart]
+group = "mace_uart"
+prose_offsets = false
+
+[units.mace_video_in]
+group = "mace_video_in"
+prose_offsets = false
+
+[units.mace_video_out]
+group = "mace_video_out"
 prose_offsets = false
 
 [units.mbcs]
@@ -380,6 +388,59 @@ profiles = ["c-regfields"]
 [gen.export.units.lithium]
 base = 0x0
 profiles = ["c-regfields"]
+
+# MACE blocks: offsets are block-relative; the unit constant BASE is the block's physical base.
+[gen.export.units.mace_pci]
+base = 0x0
+profiles = ["c-regfields", "rust-regs"]
+
+[gen.export.units.mace_video_in]
+base = 0x0
+profiles = ["c-regfields", "rust-regs"]
+
+[gen.export.units.mace_video_out]
+base = 0x0
+profiles = ["c-regfields", "rust-regs"]
+
+[gen.export.units.mace_ethernet]
+base = 0x0
+profiles = ["c-regfields", "rust-regs"]
+
+[gen.export.units.mace_audio]
+base = 0x0
+profiles = ["c-regfields", "rust-regs"]
+
+[gen.export.units.mace_isa]
+base = 0x0
+profiles = ["c-regfields", "rust-regs"]
+
+[gen.export.units.mace_serial_dma]
+base = 0x0
+profiles = ["c-regfields", "rust-regs"]
+
+[gen.export.units.mace_ps2]
+base = 0x0
+profiles = ["c-regfields", "rust-regs"]
+
+[gen.export.units.mace_i2c]
+base = 0x0
+profiles = ["c-regfields", "rust-regs"]
+
+[gen.export.units.mace_timer]
+base = 0x0
+profiles = ["c-regfields", "rust-regs"]
+
+[gen.export.units.mace_uart]
+base = 0x0
+profiles = ["c-regfields", "rust-regs"]
+
+[gen.export.units.mace_isa_ext]
+base = 0x0
+profiles = ["c-regfields", "rust-regs"]
+
+[gen.export.units.ad1843]
+base = 0x0
+profiles = ["c-regfields", "rust-regs"]
 
 [allowlists]
 leak = "tools/config/defs-leak-allow.txt"

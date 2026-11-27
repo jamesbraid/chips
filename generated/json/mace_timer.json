@@ -1,0 +1,380 @@
+{
+ "generator": "defs-gen 4",
+ "input_sha256": "460ea79bfb12b0de031a08dfb42c56d4d1da2b7fc24136cd80f93f1d6df0046c",
+ "schema": "defs-flat/1",
+ "source": "devices/mace_timer/registers.toml",
+ "profile": "public",
+ "rows": [
+  {
+   "unit": "mace_timer",
+   "kind": "register",
+   "name": "ust",
+   "offset": 0,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": 0,
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "field",
+   "name": "ust.count",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "register",
+   "name": "compare1",
+   "offset": 8,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "field",
+   "name": "compare1.value",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "register",
+   "name": "compare2",
+   "offset": 16,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "field",
+   "name": "compare2.value",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "register",
+   "name": "compare3",
+   "offset": 24,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "census: 2 sites, 1 routines"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "field",
+   "name": "compare3.value",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established",
+   "from": "census: 2 sites, 1 routines"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "register",
+   "name": "audio_in",
+   "offset": 32,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "field",
+   "name": "audio_in.ust",
+   "hi": 63,
+   "lo": 32,
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "field",
+   "name": "audio_in.msc",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "register",
+   "name": "audio_out1",
+   "offset": 40,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "field",
+   "name": "audio_out1.ust",
+   "hi": 63,
+   "lo": 32,
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "field",
+   "name": "audio_out1.msc",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "register",
+   "name": "audio_out2",
+   "offset": 48,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "field",
+   "name": "audio_out2.ust",
+   "hi": 63,
+   "lo": 32,
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "field",
+   "name": "audio_out2.msc",
+   "hi": 31,
+   "lo": 0,
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "register",
+   "name": "video_in1",
+   "offset": 56,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "field",
+   "name": "video_in1.ust",
+   "hi": 63,
+   "lo": 32,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "field",
+   "name": "video_in1.frame_count",
+   "hi": 31,
+   "lo": 1,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "field",
+   "name": "video_in1.field_id",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "register",
+   "name": "video_in2",
+   "offset": 64,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "field",
+   "name": "video_in2.ust",
+   "hi": 63,
+   "lo": 32,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "field",
+   "name": "video_in2.frame_count",
+   "hi": 31,
+   "lo": 1,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "field",
+   "name": "video_in2.field_id",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "register",
+   "name": "video_out",
+   "offset": 72,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "field",
+   "name": "video_out.ust",
+   "hi": 63,
+   "lo": 32,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "field",
+   "name": "video_out.frame_count",
+   "hi": 31,
+   "lo": 1,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "field",
+   "name": "video_out.field_id",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "constant",
+   "name": "BASE",
+   "value": 523501568,
+   "count": 1,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "constant",
+   "name": "COMPARE1_ALIAS",
+   "value": 523567104,
+   "count": 1,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "constant",
+   "name": "COMPARE2_ALIAS",
+   "value": 523632640,
+   "count": 1,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "constant",
+   "name": "COMPARE3_ALIAS",
+   "value": 523698176,
+   "count": 1,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "constant",
+   "name": "VIN1_MSC_UST_OFF",
+   "value": 56,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "constant",
+   "name": "VIN2_MSC_UST_OFF",
+   "value": 64,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_timer",
+   "kind": "constant",
+   "name": "VOUT_MSC_UST_OFF",
+   "value": 72,
+   "count": 1,
+   "grade": "established"
+  }
+ ]
+}

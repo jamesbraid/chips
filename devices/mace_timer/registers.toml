@@ -1,0 +1,166 @@
+# Hand-maintained from the specification and the census; the census is devices/mace/census/. Not generated.
+unit = "mace_timer"
+prefix = "MACE_TIMER"
+name_source = "ours"
+name_cite = "A register carries name_source public when its own name is the spelling a public document prints: the NetBSD sgimips MACE headers, the Linux ip32 mace.h, the Linux rtc-ds1685 header or a specification register name. Field, enum and constant names are our descriptive spellings, from the specification text unless an item says otherwise."
+title = "O2 MACE free-running counter, three compare registers and audio and video time stamps"
+doc = "MACE timer block: the 32-bit counter, the three 32-bit compare registers that set level interrupts, and the audio and video UST/MSC pairs. Offsets are from the block base (constant BASE). The compare registers are numbered 1 to 3, as the register table, Linux and NetBSD number them, while the status bits and latches count from 0: compare1 sets latch 0 (status bit 13), compare2 latch 1 and compare3 latch 2 (questions/mace-register-conflicts.md)."
+from = "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
+public_from = ["published MACE 2.0 I/O ASIC specification", "MACE 2.0 I/O ASIC specification", "census:"]
+
+[registers.ust]
+offset = 0x0
+access = "rw"
+width = 64
+grade = "established"
+reset = 0x0
+reset_from = "MACE 2.0 I/O ASIC specification, timer chapter, power-up reset text (time base reset to zero)"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_timers ust; NetBSD sys/arch/sgimips/mace/macereg.h MACE_UST"
+from = "census: 1 sites, 1 routines"
+doc = """
+One 32-bit counter, clocked every 960 ns (the 33.333 MHz PCI clock divided by 32). It starts at zero on power-on reset and wraps in 32 bits (established, printed page 147). The prose calls it read-only while the register table labels it read/write (printed page 148); the access is open (see questions/README.md)."""
+
+[registers.ust.fields]
+count = { bits = [31, 0], grade = "established" }
+
+[registers.compare1]
+offset = 0x8
+access = "rw"
+width = 64
+grade = "established"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_timers compare1; NetBSD sys/arch/sgimips/mace/macereg.h MACE_COMPARE1"
+from = "census: 1 sites, 1 routines"
+doc = """
+32-bit compare. Equality sets level interrupt latch 0, which drives peripheral status bit 13. Writing the register clears the latch, and the latch resets low. The reset value of the compare is not stated (established, printed page 147)."""
+
+[registers.compare1.fields]
+value = { bits = [31, 0], grade = "established" }
+
+[registers.compare2]
+offset = 0x10
+access = "rw"
+width = 64
+grade = "established"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_timers compare2; NetBSD sys/arch/sgimips/mace/macereg.h MACE_COMPARE2"
+from = "census: 1 sites, 1 routines"
+doc = """
+32-bit compare. Equality sets level interrupt latch 1, which drives peripheral status bit 14. Writing clears the latch. Reset value not stated (established, printed page 147)."""
+
+[registers.compare2.fields]
+value = { bits = [31, 0], grade = "established" }
+
+[registers.compare3]
+offset = 0x18
+access = "rw"
+width = 64
+grade = "established"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_timers compare3; NetBSD sys/arch/sgimips/mace/macereg.h MACE_COMPARE3"
+from = "census: 2 sites, 1 routines"
+doc = """
+32-bit compare. Equality sets level interrupt latch 2, which drives peripheral status bit 15. Writing clears the latch. Reset value not stated (established, printed page 147)."""
+
+[registers.compare3.fields]
+value = { bits = [31, 0], grade = "established" }
+
+[registers.audio_in]
+offset = 0x20
+access = "rw"
+width = 64
+grade = "established"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_timers audio_in; NetBSD sys/arch/sgimips/mace/macereg.h MACE_AIN_MSC_UST"
+from = "census: 1 sites, 1 routines"
+doc = """
+Audio time stamp pair of the capture channel. A 64-bit read of a pair returns UST in bits 63:32 and MSC in bits 31:0. UST is the 960 ns counter at the last counted sample, and MSC is the sample pair count. MSC is writable so software can clear it (established, printed page 63 and the table on printed page 147). Section 7.2.1 of the same chapter swaps the two offsets in its prose; the table and the figure on page 63 agree with this layout."""
+
+[registers.audio_in.fields]
+ust = { bits = [63, 32], grade = "established" }
+msc = { bits = [31, 0], grade = "established" }
+
+[registers.audio_out1]
+offset = 0x28
+access = "rw"
+width = 64
+grade = "established"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_timers audio_out1; NetBSD sys/arch/sgimips/mace/macereg.h MACE_AOUT1_MSC_UST"
+from = "census: 1 sites, 1 routines"
+doc = """
+Audio time stamp pair of the playback 1 channel. A 64-bit read of a pair returns UST in bits 63:32 and MSC in bits 31:0. UST is the 960 ns counter at the last counted sample, and MSC is the sample pair count. MSC is writable so software can clear it (established, printed page 63 and the table on printed page 147). Section 7.2.1 of the same chapter swaps the two offsets in its prose; the table and the figure on page 63 agree with this layout."""
+
+[registers.audio_out1.fields]
+ust = { bits = [63, 32], grade = "established" }
+msc = { bits = [31, 0], grade = "established" }
+
+[registers.audio_out2]
+offset = 0x30
+access = "rw"
+width = 64
+grade = "established"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_timers audio_out2; NetBSD sys/arch/sgimips/mace/macereg.h MACE_AOUT2_MSC_UST"
+from = "census: 1 sites, 1 routines"
+doc = """
+Audio time stamp pair of the playback 2 channel. A 64-bit read of a pair returns UST in bits 63:32 and MSC in bits 31:0. UST is the 960 ns counter at the last counted sample, and MSC is the sample pair count. MSC is writable so software can clear it (established, printed page 63 and the table on printed page 147). Section 7.2.1 of the same chapter swaps the two offsets in its prose; the table and the figure on page 63 agree with this layout."""
+
+[registers.audio_out2.fields]
+ust = { bits = [63, 32], grade = "established" }
+msc = { bits = [31, 0], grade = "established" }
+
+[registers.video_in1]
+offset = 0x38
+access = "rw"
+width = 64
+grade = "established"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_timers video_in1; NetBSD sys/arch/sgimips/mace/macereg.h MACE_VIN1_MSC_UST"
+doc = """
+Video time stamp pair of input channel 1. A 64-bit aligned read returns UST in bits 63:32 and the field count in bits 31:0, which holds the frame count in bits 31:1 and the field ID in bit 0, zero for odd and one for even (established, printed page 56, table 25). UST is the 960 ns counter captured at field start. The count advances at field end while a video signal is active, and software can write it to reset it (established, printed page 56). The timer chapter's table on printed page 148 names UST at the pair base and MSC at base plus four, the reverse of this bit layout; the chapter's atomic-read rule on the same page agrees with the layout here. Whether 32-bit accesses to each half reach UST or MSC, and how a partial access behaves, is not published. The shipped IRIX video driver reads a timestamp snapshot doubleword per channel from the timer block: input channel 1 at offset 0x38, input channel 2 at 0x40 and the output channel at 0x48 (constants VIN1_MSC_UST_OFF, VIN2_MSC_UST_OFF and VOUT_MSC_UST_OFF: the shipped IRIX MACE header names MACE_VIN1_MSC_UST, MACE_VIN2_MSC_UST and MACE_VOUT_MSC_UST for the three addresses, without the prefix and with an offset suffix)."""
+
+[registers.video_in1.fields]
+ust = { bits = [63, 32], grade = "established" }
+frame_count = { bits = [31, 1], grade = "established" }
+field_id = { bits = [0, 0], grade = "established", doc = "Zero for odd, one for even (printed page 56, table 25)." }
+
+[registers.video_in2]
+offset = 0x40
+access = "rw"
+width = 64
+grade = "established"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_timers video_in2; NetBSD sys/arch/sgimips/mace/macereg.h MACE_VIN2_MSC_UST"
+doc = """
+Video time stamp pair of input channel 2. A 64-bit aligned read returns UST in bits 63:32 and the field count in bits 31:0, which holds the frame count in bits 31:1 and the field ID in bit 0, zero for odd and one for even (established, printed page 56, table 25). UST is the 960 ns counter captured at field start. The count advances at field end while a video signal is active, and software can write it to reset it (established, printed page 56). The timer chapter's table on printed page 148 names UST at the pair base and MSC at base plus four, the reverse of this bit layout; the chapter's atomic-read rule on the same page agrees with the layout here. Whether 32-bit accesses to each half reach UST or MSC, and how a partial access behaves, is not published. The shipped IRIX video driver reads a timestamp snapshot doubleword per channel from the timer block: input channel 1 at offset 0x38, input channel 2 at 0x40 and the output channel at 0x48 (constants VIN1_MSC_UST_OFF, VIN2_MSC_UST_OFF and VOUT_MSC_UST_OFF: the shipped IRIX MACE header names MACE_VIN1_MSC_UST, MACE_VIN2_MSC_UST and MACE_VOUT_MSC_UST for the three addresses, without the prefix and with an offset suffix)."""
+
+[registers.video_in2.fields]
+ust = { bits = [63, 32], grade = "established" }
+frame_count = { bits = [31, 1], grade = "established" }
+field_id = { bits = [0, 0], grade = "established", doc = "Zero for odd, one for even (printed page 56, table 25)." }
+
+[registers.video_out]
+offset = 0x48
+access = "rw"
+width = 64
+grade = "established"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_timers video_out; NetBSD sys/arch/sgimips/mace/macereg.h MACE_VOUT_MSC_UST"
+doc = """
+Video time stamp pair of the output channel. A 64-bit aligned read returns UST in bits 63:32 and the field count in bits 31:0, which holds the frame count in bits 31:1 and the field ID in bit 0, zero for odd and one for even (established, printed page 56, table 25). UST is the 960 ns counter captured at field start. The count advances at field end while a video signal is active, and software can write it to reset it (established, printed page 56). The timer chapter's table on printed page 148 names UST at the pair base and MSC at base plus four, the reverse of this bit layout; the chapter's atomic-read rule on the same page agrees with the layout here. Whether 32-bit accesses to each half reach UST or MSC, and how a partial access behaves, is not published. The shipped IRIX video driver reads a timestamp snapshot doubleword per channel from the timer block: input channel 1 at offset 0x38, input channel 2 at 0x40 and the output channel at 0x48 (constants VIN1_MSC_UST_OFF, VIN2_MSC_UST_OFF and VOUT_MSC_UST_OFF: the shipped IRIX MACE header names MACE_VIN1_MSC_UST, MACE_VIN2_MSC_UST and MACE_VOUT_MSC_UST for the three addresses, without the prefix and with an offset suffix)."""
+
+[registers.video_out.fields]
+ust = { bits = [63, 32], grade = "established" }
+frame_count = { bits = [31, 1], grade = "established" }
+field_id = { bits = [0, 0], grade = "established", doc = "Zero for odd, one for even (printed page 56, table 25)." }
+
+[constants]
+BASE = { value = 0x1f340000, grade = "established", doc = "physical base of the timer block (printed page 147)" }
+COMPARE1_ALIAS = { value = 0x1f350000, grade = "established", doc = "alias of the compare register at offset 0x8, which the address map numbers #1 (printed page 181)" }
+COMPARE2_ALIAS = { value = 0x1f360000, grade = "established", doc = "alias of the compare register at offset 0x10, numbered #2 (printed page 181)" }
+COMPARE3_ALIAS = { value = 0x1f370000, grade = "established", doc = "alias of the compare register at offset 0x18, numbered #3 (printed page 181)" }
+VIN1_MSC_UST_OFF = { value = 0x38, grade = "established", from = "NetBSD sys/arch/sgimips/mace/macereg.h MACE_VIN1_MSC_UST; the shipped IRIX video driver object reads the same doubleword", doc = "Timer snapshot doubleword for input channel 1, from the timer block base." }
+VIN2_MSC_UST_OFF = { value = 0x40, grade = "established", from = "NetBSD sys/arch/sgimips/mace/macereg.h MACE_VIN2_MSC_UST; the shipped IRIX video driver object reads the same doubleword", doc = "Timer snapshot doubleword for input channel 2, from the timer block base." }
+VOUT_MSC_UST_OFF = { value = 0x48, grade = "established", from = "NetBSD sys/arch/sgimips/mace/macereg.h MACE_VOUT_MSC_UST; the shipped IRIX video driver object reads the same doubleword", doc = "Timer snapshot doubleword for the output channel, from the timer block base." }

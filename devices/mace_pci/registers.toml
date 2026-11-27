@@ -1,0 +1,119 @@
+# Hand-maintained from the specification and the census; the census is devices/mace/census/. Not generated.
+unit = "mace_pci"
+prefix = "MACE_PCI"
+name_source = "ours"
+name_cite = "A register carries name_source public when its own name is the spelling a public document prints: the NetBSD sgimips MACE headers, the Linux ip32 mace.h, the Linux rtc-ds1685 header or a specification register name. Field, enum and constant names are our descriptive spellings, from the specification text unless an item says otherwise."
+title = "O2 MACE PCI host bridge control registers"
+doc = "MACE PCI control block: error capture, interrupt and error enables, read-buffer revision, and the configuration address and data ports. Offsets are from the block base (constant BASE). Only these six registers exist in the block, and they are not repeated across it (established, printed pages 161 and 181). A read of any other offset in the block returns 0xff in each byte position it covers, and a write to one is discarded (established, printed pages 161 and 162)."
+from = "published MACE 2.0 I/O ASIC specification (printed pages 161 to 165), public Linux MACE PCI accessor, and OpenBSD and NetBSD O2 MACE drivers"
+public_from = ["published MACE 2.0 I/O ASIC specification", "MACE 2.0 I/O ASIC specification", "census:"]
+
+[registers.error_addr]
+offset = 0x0
+access = "r"
+width = 32
+grade = "established"
+reset = 0x0
+reset_from = "MACE 2.0 I/O ASIC specification, Table 83"
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/mace/macereg.h MACE_PCI_ERROR_ADDR; Linux asm/ip32/mace.h struct mace_pci error_addr"
+from = "census: 5 sites, 4 routines"
+doc = """
+Captured address of a PCI error. Valid only while one of the four Error Address Type flags, bits 16 to 19 of the error flags register, is set (established, printed page 162)."""
+
+[registers.error_flags]
+offset = 0x4
+access = "rw"
+width = 32
+grade = "established"
+reset = 0x6
+reset_from = "MACE 2.0 I/O ASIC specification, Table 84"
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/mace/macereg.h MACE_PCI_ERROR_FLAGS; Linux asm/ip32/mace.h struct mace_pci error"
+from = "census: 32 sites, 17 routines"
+doc = """
+Error flags. Bits 23 to 31 and bit 4 clear when written as zero; writing one preserves them (established, printed page 162). Each of bits 28 to 31 has an address-valid partner at bits 16 to 19 (bit 28 with 16, through bit 31 with 19). Clearing an error bit also clears its partner. The error address then keeps its value but is invalid until another qualifying error (established, printed pages 162 and 163)."""
+
+[registers.error_flags.fields]
+capable_66mhz = { bits = [0, 0], grade = "established", doc = "Read-only, resets to 0 (printed page 163, table 84)." }
+fast_back_to_back = { bits = [1, 1], grade = "established", doc = "Read-only, resets to 1 (printed page 163, table 84)." }
+devsel_timing = { bits = [3, 2], grade = "established", doc = "Read-only, resets to 1. 0 is fast, 1 medium, 2 slow (printed page 163, table 84). The public Linux ip32 header puts its DEVSEL mask at bits 7:6, not 3:2: questions/mace-register-conflicts.md." }
+signaled_target_abort = { bits = [4, 4], grade = "established", doc = "Read/write, resets to 0; clears when written as zero (printed page 163, table 84)." }
+error_addr_retry = { bits = [16, 16], grade = "established", doc = "Read-only. The captured error address belongs to a retry error (printed page 163, table 84)." }
+error_addr_data_parity = { bits = [17, 17], grade = "established", doc = "Read-only. The captured error address belongs to a data parity error (printed page 163, table 84)." }
+error_addr_target_abort = { bits = [18, 18], grade = "established", doc = "Read-only. The captured error address belongs to a target abort (printed page 163, table 84)." }
+master_abort_addr = { bits = [19, 19], grade = "established", doc = "Error Address for Master Abort, read-only: set together with bit 31 and says the captured address belongs to a master abort (printed page 163)." }
+config_space_addr = { bits = [20, 20], grade = "established", doc = "Read-only. The failing access was to configuration space (printed page 163, table 84)." }
+memory_space_addr = { bits = [21, 21], grade = "established", doc = "Read-only. The failing access was to memory space (printed page 163, table 84)." }
+signaled_system_error = { bits = [22, 22], grade = "established", doc = "Read-only, resets to 0 (printed page 163, table 84). The public Linux ip32 header calls bit 22 reserved." }
+read_buffer_overrun = { bits = [23, 23], grade = "established" }
+parity = { bits = [24, 24], grade = "established" }
+interrupt_test = { bits = [25, 25], grade = "established", doc = "Read/write interrupt test flag (printed page 163, table 84)." }
+system_error = { bits = [26, 26], grade = "established" }
+illegal_host_transaction = { bits = [27, 27], grade = "established", doc = "Read/write, Illegal Host Transaction (printed page 163, table 84). A bad transaction size may set it; the specification calls that result unexpected." }
+retry = { bits = [28, 28], grade = "established" }
+data_parity = { bits = [29, 29], grade = "established" }
+target_abort = { bits = [30, 30], grade = "established" }
+master_abort = { bits = [31, 31], grade = "established" }
+
+[registers.control]
+offset = 0x8
+access = "rw"
+width = 32
+grade = "established"
+reset = 0x0
+reset_from = "MACE 2.0 I/O ASIC specification, Table 85"
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/mace/macereg.h MACE_PCI_CONTROL; Linux asm/ip32/mace.h struct mace_pci control"
+from = "census: 9 sites, 5 routines"
+doc = """
+Enables for the PCI inputs (bits 0 to 7), SERR_N signalling (bit 8), parity-error response (bit 10) and the error interrupts (bits 24 to 31). Every bit resets to zero (established, printed pages 164 and 165, Table 85). Bit 9 is reserved on revision 0 and an arbiter control on revision 1. Input n of bits 0 to 7 reaches CRIME bit 8 plus n, and PCI error conditions reach CRIME bit 7 (established, printed page 179)."""
+
+[registers.control.fields]
+irq_enable = { bits = [7, 0], grade = "established" }
+arb_n6 = { bits = [9, 9], grade = "established", doc = "Revision 1 only: arbitration level for REQ_N[6], 0 round robin, 1 first priority of the fixed level. Reserved read-only zero on revision 0 (printed page 164, table 85)." }
+serr_enable = { bits = [8, 8], grade = "established", doc = "SERR_N signalling enable (printed page 164)." }
+parity_response = { bits = [10, 10], grade = "established", doc = "Parity-error response enable (printed page 164)." }
+arb_n3 = { bits = [12, 12], grade = "established", doc = "Arbitration level for REQ_N[3], 0 round robin, 1 fourth priority of the fixed level (printed page 164, table 85)." }
+arb_n4 = { bits = [13, 13], grade = "established", doc = "Arbitration level for REQ_N[4], 0 round robin, 1 third priority of the fixed level (printed page 164, table 85)." }
+arb_n5 = { bits = [14, 14], grade = "established", doc = "Arbitration level for REQ_N[5], 0 round robin, 1 second priority of the fixed level (printed page 164, table 85)." }
+read_multiple = { bits = [11, 11], grade = "established", doc = "Memory Read Multiple read-ahead. Set, a Memory Read Multiple may fetch the next 128-byte region when the master reads across a 128-byte boundary. Clear, Memory Read Multiple behaves like Memory Read and Memory Read Line (printed pages 158 and 164)." }
+park_last_in_use = { bits = [15, 15], grade = "established", doc = "PCI arbiter parking. Zero parks the bus grant on the host; one parks it on the last master in use (printed page 164, the PCI Control table). Reset zero. The published text gives no grant timing for either value." }
+read_buffer_inval = { bits = [23, 16], grade = "established", doc = "Bit 16 plus n selects read-buffer invalidation when PCI input n asserts. The bit-16 row names prefetch buffers for input 0, and the rows for bits 17 to 23 name all read buffers. The printed text keeps that split, and it is kept here pending review (printed pages 164 and 165)." }
+error_enable = { bits = [31, 24], grade = "established" }
+
+[registers.rev]
+offset = 0xc
+access = "rw"
+width = 32
+grade = "established"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_pci rev; NetBSD sys/arch/sgimips/mace/macereg.h MACE_PCI_REV_INFO_R (read) and MACE_PCI_FLUSH_W (write)"
+from = "census: 4 sites, 4 routines"
+doc = """
+Read-buffer flush and revision. Reads return 1 for MACE 2.0 and 0 for the first MACE, revision 1.0 (established, printed page 165). Any write requests buffer invalidation, whatever value it carries (established, printed page 165). The reset value of the read is not stated."""
+
+[registers.config_addr]
+offset = 0xcf8
+access = "w"
+width = 32
+grade = "established"
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/mace/macereg.h MACE_PCI_CONFIG_ADDR; Linux asm/ip32/mace.h struct mace_pci config_addr"
+from = "census: 15 sites, 6 routines"
+doc = """
+Configuration address port, PCI mechanism 1, bus zero on the directly attached bus. Write-only, word accesses only (established, printed page 162, Table 82)."""
+
+[registers.config_data]
+offset = 0xcfc
+access = "rw"
+width = 32
+grade = "established"
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/mace/macereg.h MACE_PCI_CONFIG_DATA; Linux asm/ip32/mace.h struct mace_pci config_data"
+from = "census: 25 sites, 6 routines"
+doc = """
+Configuration data port. Accepts 8-, 16-, 24- or 32-bit data access. A missing device gives a master abort, and the specification gives no value to return for it (established, printed pages 161 to 163)."""
+
+[constants]
+BASE = { value = 0x1f080000, grade = "established", doc = "physical base of the PCI control block (printed page 161)" }

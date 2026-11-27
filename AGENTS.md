@@ -47,7 +47,7 @@ Full text and the checks that enforce it: `retools/tools/README-analysis.md#evid
   census tables; never edit by hand, fix the tool or config and rerun.
 - `devices/<unit>/registers.toml` and `formats/<name>/format.toml`: the source of hardware facts (format and tools:
   `retools/tools/defs/README.md`). Census units are written by `retools/tools/chips/gen_headers.py`: never edit them.
-  Hand-written units (`registers-extra.toml`, `l1_requests`, `xio_fc`, `ice1724`) name their source in `from`. Give every
+  Hand-written units (`registers-extra.toml`, `l1_requests`, `xio_fc`, `ice1724`, the `mace_*` block units and `ad1843`) name their source in `from`. Give every
   item a grade. `tools/config/defs-check.toml` holds the check settings.
 - `generated/` and `devices/<unit>/registers.md`: written by `retools/tools/defs/defs-gen`, never edited (CI fails on a
   stale tree). `registers.md` is the published reference page for each unit; consumers include `generated/c/<unit>.h`. After any register map change run `defs-gen`, then `defs-check --build`.

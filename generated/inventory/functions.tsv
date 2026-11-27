@@ -251,7 +251,7 @@ IP27/unix	kernel	n64	.text	0xc0000000000234b4	84	fprom_write	dwarf+symtab	282bed
 IP27/unix	kernel	n64	.text	0xc000000000023508	108	fprom_errmsg	dwarf+symtab	69dd0bbe564c		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc000000000023574	56	update_ust_i	dwarf+symtab	7dbd106ac34e		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc0000000000235ac	48	get_ust_nano	dwarf+symtab	b632ca15ddb2		out:5	named-only	devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`
-IP27/unix	kernel	n64	.text	0xc0000000000235dc	44	ust_to_nano	dwarf+symtab	569f48e16953		out:5	named-only	devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo	Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`
+IP27/unix	kernel	n64	.text	0xc0000000000235dc	44	ust_to_nano	dwarf+symtab	569f48e16953		out:5	named-only	devices/mace_video_out/mace-video.md#timer-block	Timer block
 IP27/unix	kernel	n64	.text	0xc000000000023608	12	get_ust	dwarf+symtab	961688271894		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc000000000023614	60	get_updated_ust_i	dwarf+symtab	516f39948a3b		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc000000000023650	40	nano_to_ust	dwarf+symtab	4e47e9e64203		out:5	undocumented		
@@ -3528,7 +3528,7 @@ IP27/unix	kernel	n64	.text	0xc0000000000f12a0	196	RRM_MGR_SwapBuf	dwarf	84ba4d13
 IP27/unix	kernel	n64	.text	0xc0000000000f1364	76	rrmValidateMGRSwapBufSTREAM	dwarf	a455c72a5489		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc0000000000f13b0	72	rrmValidateMGRSwapBuf	dwarf+symtab	0c1723fc09c7		out:5	named-only	devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`
 IP27/unix	kernel	n64	.text	0xc0000000000f13f8	72	rrmGenlockNotifySTREAM	dwarf	67f10194361e		out:5	undocumented		
-IP27/unix	kernel	n64	.text	0xc0000000000f1440	72	rrmGenlockNotify	dwarf+symtab	99e528f7037e		out:5	undocumented		
+IP27/unix	kernel	n64	.text	0xc0000000000f1440	72	rrmGenlockNotify	dwarf+symtab	99e528f7037e		out:5	named-only	devices/mace_video_out/mace-video.md#gbe-framelock-and-capture-from-the-gbe-side	GBE framelock and capture, from the GBE side
 IP27/unix	kernel	n64	.text	0xc0000000000f1488	108	RRM_WaitForRetrace	dwarf	01acccad172d		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc0000000000f14f4	40	RRM_SetSwapInterval	dwarf	213b02ad063f		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc0000000000f151c	268	RRM_Message	dwarf	e7a2ab133d42		out:5	undocumented		
@@ -7099,7 +7099,7 @@ IP27/unix	kernel	n64	.text	0xc0000000001f1708	220	gfxdd_recycle	dwarf+symtab	c80
 IP27/unix	kernel	n64	.text	0xc0000000001f17e4	448	kvsgset	dwarf+symtab	0cc5a6887137		out:5	named-only	references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3	Process, memory, scheduler, lock and debugger objects (scope rule 3)
 IP27/unix	kernel	n64	.text	0xc0000000001f19a4	108	is_kmem_space	dwarf+symtab	cab8aba0cc00		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc0000000001f1a10	264	kvtophyspnum	dwarf+symtab	803bc90b0b5b		out:5	undocumented		
-IP27/unix	kernel	n64	.text	0xc0000000001f1b18	480	kvtophys	dwarf+symtab	58199ca8c08d		out:5	named-only	devices/octane-digital-video/README.md#25-dma	2.5 DMA
+IP27/unix	kernel	n64	.text	0xc0000000001f1b18	480	kvtophys	dwarf+symtab	58199ca8c08d		out:5	named-only	devices/mace_video_out/mace-video.md#control-status-and-next-descriptor-registers	Control, status and next-descriptor registers
 IP27/unix	kernel	n64	.text	0xc0000000001f1cf8	256	kvtophyspg	dwarf+symtab	8d6b6e2cc0a8		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc0000000001f1df8	44	pptophys	dwarf+symtab	9ff06298bb0b		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc0000000001f1e24	160	icrash_init	dwarf+symtab	897635eba8f9		out:5	undocumented		
@@ -7682,7 +7682,7 @@ IP27/unix	kernel	n64	.text	0xc00000000021f204	324	get_target_value	dwarf	91d6f14
 IP27/unix	kernel	n64	.text	0xc00000000021f348	64	rela_get_addend	dwarf	a322d1bcb00b		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc00000000021f388	304	rel_get_addend	dwarf	911bf82023dd		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc00000000021f4b8	64	jmp_out_of_range	dwarf	2510bca2286d		out:5	undocumented		
-IP27/unix	kernel	n64	.text	0xc00000000021f4f8	640	fixup	dwarf	6669c90dd6c7		out:5	undocumented		
+IP27/unix	kernel	n64	.text	0xc00000000021f4f8	640	fixup	dwarf	6669c90dd6c7		out:5	named-only	platforms/ip32/mace-base.md#o2-mace-base-pci-bridge-interrupt-routing-serial-and-rtc-frontends	O2 MACE base: PCI bridge, interrupt routing, serial and RTC frontends
 IP27/unix	kernel	n64	.text	0xc00000000021f778	48	symcmp	dwarf+symtab	3f3b8c000753		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc00000000021f7a8	56	pn_alloc	dwarf+symtab	f3a257918e21		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc00000000021f7e0	48	pn_free	dwarf+symtab	6fe4f91ac9bf		out:5	undocumented		
@@ -18686,7 +18686,7 @@ IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0xa334	84	fprom_wr
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0xa388	108	fprom_errmsg	dwarf+symtab	6d2c9cb8db8b		out:7	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0xa3f4	56	update_ust_i	dwarf+symtab	68393f3de45e		out:7	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0xa42c	48	get_ust_nano	dwarf+symtab	782444f6c2e8		out:7	named-only	devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`
-IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0xa45c	44	ust_to_nano	dwarf+symtab	569f48e16953		out:7	named-only	devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo	Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`
+IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0xa45c	44	ust_to_nano	dwarf+symtab	569f48e16953		out:7	named-only	devices/mace_video_out/mace-video.md#timer-block	Timer block
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0xa488	12	get_ust	dwarf+symtab	459adfaf5b87		out:7	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0xa494	60	get_updated_ust_i	dwarf+symtab	691cac34e12e		out:7	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0xa4d0	40	nano_to_ust	dwarf+symtab	4e47e9e64203		out:7	undocumented		
@@ -22722,7 +22722,7 @@ IP27/usr/cpu/sysgen/IP27boot/os.a(ddmap.o)	kernel-object	n64	.text	0x1c38	220	gf
 IP27/usr/cpu/sysgen/IP27boot/os.a(ddmap.o)	kernel-object	n64	.text	0x1d14	448	kvsgset	dwarf+symtab	4c40875dca65		out:3	named-only	references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3	Process, memory, scheduler, lock and debugger objects (scope rule 3)
 IP27/usr/cpu/sysgen/IP27boot/os.a(ddmap.o)	kernel-object	n64	.text	0x1ed4	108	is_kmem_space	dwarf+symtab	31c517613f71		out:3	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/os.a(ddmap.o)	kernel-object	n64	.text	0x1f40	264	kvtophyspnum	dwarf+symtab	99fcf7a4184a		out:3	undocumented		
-IP27/usr/cpu/sysgen/IP27boot/os.a(ddmap.o)	kernel-object	n64	.text	0x2048	480	kvtophys	dwarf+symtab	40d9ab0a1d7a		out:3	named-only	devices/octane-digital-video/README.md#25-dma	2.5 DMA
+IP27/usr/cpu/sysgen/IP27boot/os.a(ddmap.o)	kernel-object	n64	.text	0x2048	480	kvtophys	dwarf+symtab	40d9ab0a1d7a		out:3	named-only	devices/mace_video_out/mace-video.md#control-status-and-next-descriptor-registers	Control, status and next-descriptor registers
 IP27/usr/cpu/sysgen/IP27boot/os.a(ddmap.o)	kernel-object	n64	.text	0x2228	256	kvtophyspg	dwarf+symtab	866983f3fb5e		out:3	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/os.a(ddmap.o)	kernel-object	n64	.text	0x2328	44	pptophys	dwarf+symtab	9ff06298bb0b		out:3	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/os.a(fault.o)	kernel-object	n64	.text	0x0	8	cell_never	dwarf+symtab	78aa5094d5ec		out:3	undocumented		
@@ -24090,7 +24090,7 @@ IP27/usr/cpu/sysgen/IP27boot/os.a(melf.o)	kernel-object	n64	.text	0x1de0	324	get
 IP27/usr/cpu/sysgen/IP27boot/os.a(melf.o)	kernel-object	n64	.text	0x1f24	64	rela_get_addend	dwarf+symtab	11cb92291e08		out:3	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/os.a(melf.o)	kernel-object	n64	.text	0x1f64	304	rel_get_addend	dwarf+symtab	e967b4537954		out:3	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/os.a(melf.o)	kernel-object	n64	.text	0x2094	64	jmp_out_of_range	dwarf+symtab	2510bca2286d		out:3	undocumented		
-IP27/usr/cpu/sysgen/IP27boot/os.a(melf.o)	kernel-object	n64	.text	0x20d4	640	fixup	dwarf+symtab	47a349484049		out:3	undocumented		
+IP27/usr/cpu/sysgen/IP27boot/os.a(melf.o)	kernel-object	n64	.text	0x20d4	640	fixup	dwarf+symtab	47a349484049		out:3	named-only	platforms/ip32/mace-base.md#o2-mace-base-pci-bridge-interrupt-routing-serial-and-rtc-frontends	O2 MACE base: PCI bridge, interrupt routing, serial and RTC frontends
 IP27/usr/cpu/sysgen/IP27boot/os.a(melf.o)	kernel-object	n64	.text	0x2354	48	symcmp	dwarf+symtab	3f3b8c000753		out:3	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/os.a(mload.o)	kernel-object	n64	.text	0x0	340	sgi_mconfig	dwarf+symtab	561cd2eb5f01		out:3	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/os.a(mload.o)	kernel-object	n64	.text	0x154	356	sgi_symtab	dwarf+symtab	a0098a3294a4		out:3	undocumented		
@@ -32615,7 +32615,7 @@ IP30/unix	kernel	n64	.text	0xa80000002001a0d4	300	kmissnxt	symtab	65c2d5adf362		
 IP30/unix	kernel	n64	.text	0xa80000002001a200	156	kvmiss_hit	symtab	fb424f9daa57		out:8	named-only		
 IP30/unix	kernel	n64	.text	0xa80000002001a29c	56	update_ust_i	dwarf+symtab	dc83f609d550		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa80000002001a2d4	48	get_ust_nano	dwarf+symtab	c1686e907df6		out:8	named-only	devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`
-IP30/unix	kernel	n64	.text	0xa80000002001a304	44	ust_to_nano	dwarf+symtab	4a956ac0ea42		out:8	named-only	devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo	Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`
+IP30/unix	kernel	n64	.text	0xa80000002001a304	44	ust_to_nano	dwarf+symtab	4a956ac0ea42		out:8	named-only	devices/mace_video_out/mace-video.md#timer-block	Timer block
 IP30/unix	kernel	n64	.text	0xa80000002001a330	12	get_ust	dwarf+symtab	d3fdb59836dd		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa80000002001a33c	60	get_updated_ust_i	dwarf+symtab	30ed9c26ca38		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa80000002001a378	40	nano_to_ust	dwarf+symtab	d138d3146d3e		out:8	undocumented		
@@ -35228,7 +35228,7 @@ IP30/unix	kernel	n64	.text	0xa8000000200c9514	196	RRM_MGR_SwapBuf	dwarf	60545f6f
 IP30/unix	kernel	n64	.text	0xa8000000200c95d8	76	rrmValidateMGRSwapBufSTREAM	dwarf	480006585a29		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa8000000200c9624	72	rrmValidateMGRSwapBuf	dwarf+symtab	8fbf26d982f2		out:8	named-only	devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`
 IP30/unix	kernel	n64	.text	0xa8000000200c966c	72	rrmGenlockNotifySTREAM	dwarf	cc0ac3164cb2		out:8	undocumented		
-IP30/unix	kernel	n64	.text	0xa8000000200c96b4	72	rrmGenlockNotify	dwarf+symtab	89d79eb2c09f		out:8	undocumented		
+IP30/unix	kernel	n64	.text	0xa8000000200c96b4	72	rrmGenlockNotify	dwarf+symtab	89d79eb2c09f		out:8	named-only	devices/mace_video_out/mace-video.md#gbe-framelock-and-capture-from-the-gbe-side	GBE framelock and capture, from the GBE side
 IP30/unix	kernel	n64	.text	0xa8000000200c96fc	108	RRM_WaitForRetrace	dwarf	b0308831b42f		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa8000000200c9768	40	RRM_SetSwapInterval	dwarf	213b02ad063f		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa8000000200c9790	268	RRM_Message	dwarf	7e2a5ba2ec3e		out:8	undocumented		
@@ -38558,7 +38558,7 @@ IP30/unix	kernel	n64	.text	0xa8000000201a9fa0	220	gfxdd_recycle	dwarf+symtab	b90
 IP30/unix	kernel	n64	.text	0xa8000000201aa07c	432	kvsgset	dwarf+symtab	5e4dcf614c4f		out:8	named-only	references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3	Process, memory, scheduler, lock and debugger objects (scope rule 3)
 IP30/unix	kernel	n64	.text	0xa8000000201aa22c	108	is_kmem_space	dwarf+symtab	7abbfd8a9bac		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa8000000201aa298	232	kvtophyspnum	dwarf+symtab	615daa0f6cc0		out:8	undocumented		
-IP30/unix	kernel	n64	.text	0xa8000000201aa380	292	kvtophys	dwarf+symtab	3bed12cc9b93		out:8	named-only	devices/octane-digital-video/README.md#25-dma	2.5 DMA
+IP30/unix	kernel	n64	.text	0xa8000000201aa380	292	kvtophys	dwarf+symtab	3bed12cc9b93		out:8	named-only	devices/mace_video_out/mace-video.md#control-status-and-next-descriptor-registers	Control, status and next-descriptor registers
 IP30/unix	kernel	n64	.text	0xa8000000201aa4a4	232	kvtophyspg	dwarf+symtab	c6ba9421e87f		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa8000000201aa58c	16	pptophys	dwarf+symtab	4a4a71b126d0		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa8000000201aa59c	8	preg_avl_start	dwarf	a3fbec8c3140		out:8	undocumented		
@@ -39186,7 +39186,7 @@ IP30/unix	kernel	n64	.text	0xa8000000201dd7e4	324	get_target_value	dwarf	9017205
 IP30/unix	kernel	n64	.text	0xa8000000201dd928	64	rela_get_addend	dwarf	0daeb99974f1		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa8000000201dd968	304	rel_get_addend	dwarf	832c9e3bd584		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa8000000201dda98	64	jmp_out_of_range	dwarf	2510bca2286d		out:8	undocumented		
-IP30/unix	kernel	n64	.text	0xa8000000201ddad8	640	fixup	dwarf	5105b5c55fa3		out:8	undocumented		
+IP30/unix	kernel	n64	.text	0xa8000000201ddad8	640	fixup	dwarf	5105b5c55fa3		out:8	named-only	platforms/ip32/mace-base.md#o2-mace-base-pci-bridge-interrupt-routing-serial-and-rtc-frontends	O2 MACE base: PCI bridge, interrupt routing, serial and RTC frontends
 IP30/unix	kernel	n64	.text	0xa8000000201ddd58	48	symcmp	dwarf+symtab	3f3b8c000753		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa8000000201ddd88	56	pn_alloc	dwarf+symtab	c68cdb612ebe		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa8000000201dddc0	48	pn_free	dwarf+symtab	db77d1c699ad		out:8	undocumented		
@@ -50286,7 +50286,7 @@ IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x9f54	300	kmissnx
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0xa080	156	kvmiss_hit	symtab	f8836b24e511		out:9	named-only		
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0xa11c	56	update_ust_i	dwarf+symtab	68393f3de45e		out:9	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0xa154	48	get_ust_nano	dwarf+symtab	20d2305dfb8f		out:9	named-only	devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`
-IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0xa184	44	ust_to_nano	dwarf+symtab	4a956ac0ea42		out:9	named-only	devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo	Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`
+IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0xa184	44	ust_to_nano	dwarf+symtab	4a956ac0ea42		out:9	named-only	devices/mace_video_out/mace-video.md#timer-block	Timer block
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0xa1b0	12	get_ust	dwarf+symtab	459adfaf5b87		out:9	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0xa1bc	60	get_updated_ust_i	dwarf+symtab	691cac34e12e		out:9	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0xa1f8	40	nano_to_ust	dwarf+symtab	d138d3146d3e		out:9	undocumented		
@@ -53053,7 +53053,7 @@ IP30/usr/cpu/sysgen/IP30boot/os.a(ddmap.o)	kernel-object	n64	.text	0x1c68	220	gf
 IP30/usr/cpu/sysgen/IP30boot/os.a(ddmap.o)	kernel-object	n64	.text	0x1d44	432	kvsgset	dwarf+symtab	9ad9b7c0b36d		out:3	named-only	references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3	Process, memory, scheduler, lock and debugger objects (scope rule 3)
 IP30/usr/cpu/sysgen/IP30boot/os.a(ddmap.o)	kernel-object	n64	.text	0x1ef4	108	is_kmem_space	dwarf+symtab	31c517613f71		out:3	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/os.a(ddmap.o)	kernel-object	n64	.text	0x1f60	232	kvtophyspnum	dwarf+symtab	58decdd68807		out:3	undocumented		
-IP30/usr/cpu/sysgen/IP30boot/os.a(ddmap.o)	kernel-object	n64	.text	0x2048	292	kvtophys	dwarf+symtab	e3e0e9cdc3b2		out:3	named-only	devices/octane-digital-video/README.md#25-dma	2.5 DMA
+IP30/usr/cpu/sysgen/IP30boot/os.a(ddmap.o)	kernel-object	n64	.text	0x2048	292	kvtophys	dwarf+symtab	e3e0e9cdc3b2		out:3	named-only	devices/mace_video_out/mace-video.md#control-status-and-next-descriptor-registers	Control, status and next-descriptor registers
 IP30/usr/cpu/sysgen/IP30boot/os.a(ddmap.o)	kernel-object	n64	.text	0x216c	232	kvtophyspg	dwarf+symtab	90ad0bb5a3ab		out:3	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/os.a(ddmap.o)	kernel-object	n64	.text	0x2254	16	pptophys	dwarf+symtab	16c045cd1caf		out:3	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/os.a(fault.o)	kernel-object	n64	.text	0x0	8	cell_never	dwarf+symtab	78aa5094d5ec		out:3	undocumented		
@@ -66200,12 +66200,12 @@ IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x4008	48	rtlock_o
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x4038	80	dumpcopy	dwarf+symtab	d007b61a8eba		out:10	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x4088	56	update_ust_i	dwarf+symtab	78593e664901		out:10	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x40c0	48	get_ust_nano	dwarf+symtab	5dc09cb76498		out:10	named-only	devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`
-IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x40f0	44	ust_to_nano	dwarf+symtab	d365f6b4a716		out:10	named-only	devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo	Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`
+IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x40f0	44	ust_to_nano	dwarf+symtab	d365f6b4a716		out:10	named-only	devices/mace_video_out/mace-video.md#timer-block	Timer block
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x411c	12	get_ust	dwarf+symtab	459adfaf5b87		out:10	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x4128	60	get_updated_ust_i	dwarf+symtab	a206aa8a228b		out:10	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x4164	40	nano_to_ust	dwarf+symtab	06e441d5c219		out:10	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x418c	36	ust_init	dwarf+symtab	106424f27f33		out:10	named-only		
-IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x41b0	160	fill_ust_highbits	dwarf+symtab	2e8d2cce3af5		out:10	named-only	devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo	Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`
+IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x41b0	160	fill_ust_highbits	dwarf+symtab	2e8d2cce3af5		out:10	named-only	devices/mace_video_out/mace-video.md#timer-block	Timer block
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x4250	64	update_ust	dwarf+symtab	a75a44a943e3		in	located	software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo	Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x4290	476	ecc_exception	dwarf+symtab	9a76902eb8ad		out:10	named-only	software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo	Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x4468	4	eccword	symtab	df3f619804a9		out:10	undocumented		
@@ -68375,7 +68375,7 @@ IP32/usr/cpu/sysgen/IP32boot/mvp.o	kernel-object	n32	.text	0xac0c	1040	mvppath_f
 IP32/usr/cpu/sysgen/IP32boot/mvp.o	kernel-object	n32	.text	0xb01c	588	mvppath_check_conflicts	dwarf+funcnames	b290c9e38dbb		in	located	devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo	Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`
 IP32/usr/cpu/sysgen/IP32boot/mvp.o	kernel-object	n32	.text	0xb268	660	mvppath_setup	dwarf+funcnames	f3d3e712407b		in	located	devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo	Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`
 IP32/usr/cpu/sysgen/IP32boot/mvp.o	kernel-object	n32	.text	0xb4fc	428	mvppath_ioctl	dwarf+symtab	2ab9ea54d3f0		in	located	devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo	Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`
-IP32/usr/cpu/sysgen/IP32boot/mvp.o	kernel-object	n32	.text	0xb6a8	536	mvpreg_initmace	dwarf+funcnames	808b4b4afc6a		in	located	devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo	Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`
+IP32/usr/cpu/sysgen/IP32boot/mvp.o	kernel-object	n32	.text	0xb6a8	536	mvpreg_initmace	dwarf+funcnames	808b4b4afc6a		in	understood	devices/mace_video_out/mace-video.md#defaults-written-by-mvpreg_initmace	Defaults written by `mvpreg_initmace`
 IP32/usr/cpu/sysgen/IP32boot/mvp.o	kernel-object	n32	.text	0xb8c0	36	mvpreg_setup_timing	dwarf+symtab	e722b5dacacb		in	understood	devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo	Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`
 IP32/usr/cpu/sysgen/IP32boot/mvp.o	kernel-object	n32	.text	0xb8e4	44	mvpreg_cdto_wait	dwarf+funcnames	5423dfdb56f8		in	located	devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo	Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`
 IP32/usr/cpu/sysgen/IP32boot/mvp.o	kernel-object	n32	.text	0xb910	1184	mvpreg_setpassthru	dwarf+symtab	4ea98e31c63c		in	located	devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo	Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`
@@ -69527,7 +69527,7 @@ IP32/usr/cpu/sysgen/IP32boot/os.a(ddmap.o)	kernel-object	n32	.text	0x1bfc	256	gf
 IP32/usr/cpu/sysgen/IP32boot/os.a(ddmap.o)	kernel-object	n32	.text	0x1cfc	372	kvsgset	dwarf+symtab	8ee7d66e9fb2		out:3	named-only	references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3	Process, memory, scheduler, lock and debugger objects (scope rule 3)
 IP32/usr/cpu/sysgen/IP32boot/os.a(ddmap.o)	kernel-object	n32	.text	0x1e70	116	is_kmem_space	dwarf+symtab	9b5459e65d8c		out:3	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/os.a(ddmap.o)	kernel-object	n32	.text	0x1ee4	144	kvtophyspnum	dwarf+symtab	66047eca0662		out:3	undocumented		
-IP32/usr/cpu/sysgen/IP32boot/os.a(ddmap.o)	kernel-object	n32	.text	0x1f74	184	kvtophys	dwarf+symtab	ba981f336674		out:3	named-only	devices/octane-digital-video/README.md#25-dma	2.5 DMA
+IP32/usr/cpu/sysgen/IP32boot/os.a(ddmap.o)	kernel-object	n32	.text	0x1f74	184	kvtophys	dwarf+symtab	ba981f336674		out:3	named-only	devices/mace_video_out/mace-video.md#control-status-and-next-descriptor-registers	Control, status and next-descriptor registers
 IP32/usr/cpu/sysgen/IP32boot/os.a(ddmap.o)	kernel-object	n32	.text	0x202c	140	kvtophyspg	dwarf+symtab	408dece666b2		out:3	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/os.a(ddmap.o)	kernel-object	n32	.text	0x20b8	68	pptophys	dwarf+symtab	1e594501fb23		out:3	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/os.a(fault.o)	kernel-object	n32	.text	0x0	108	atomicFieldAssignUint	dwarf+funcnames+symtab	b92e97ba12ad		out:3	undocumented		
@@ -70881,7 +70881,7 @@ IP32/usr/cpu/sysgen/IP32boot/os.a(melf.o)	kernel-object	n32	.text	0x1ddc	324	get
 IP32/usr/cpu/sysgen/IP32boot/os.a(melf.o)	kernel-object	n32	.text	0x1f20	64	rela_get_addend	dwarf+funcnames+symtab	030e41d7c1c2		out:3	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/os.a(melf.o)	kernel-object	n32	.text	0x1f60	304	rel_get_addend	dwarf+funcnames+symtab	f3dd12876d0d		out:3	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/os.a(melf.o)	kernel-object	n32	.text	0x2090	64	jmp_out_of_range	dwarf+funcnames+symtab	575f87866d1d		out:3	undocumented		
-IP32/usr/cpu/sysgen/IP32boot/os.a(melf.o)	kernel-object	n32	.text	0x20d0	520	fixup	dwarf+funcnames+symtab	a0e2a87d0949		out:3	undocumented		
+IP32/usr/cpu/sysgen/IP32boot/os.a(melf.o)	kernel-object	n32	.text	0x20d0	520	fixup	dwarf+funcnames+symtab	a0e2a87d0949		out:3	named-only	platforms/ip32/mace-base.md#o2-mace-base-pci-bridge-interrupt-routing-serial-and-rtc-frontends	O2 MACE base: PCI bridge, interrupt routing, serial and RTC frontends
 IP32/usr/cpu/sysgen/IP32boot/os.a(melf.o)	kernel-object	n32	.text	0x22d8	48	symcmp	dwarf+symtab	5bfe0b371ecf		out:3	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/os.a(mload.o)	kernel-object	n32	.text	0x0	340	sgi_mconfig	dwarf+symtab	b22c216cd31b		out:3	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/os.a(mload.o)	kernel-object	n32	.text	0x154	312	sgi_symtab	dwarf+symtab	9a283c86c32a		out:3	undocumented		
@@ -83591,7 +83591,7 @@ IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0xa464	28	cfi_vali
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0xa480	108	cfi_errmsg	dwarf+symtab	8cc1312d7ab5		out:12	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0xa4ec	56	update_ust_i	dwarf+symtab	68393f3de45e		out:12	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0xa524	48	get_ust_nano	dwarf+symtab	a445e1999f50		out:12	named-only	devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`
-IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0xa554	44	ust_to_nano	dwarf+symtab	81d21bd058bb		out:12	named-only	devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo	Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`
+IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0xa554	44	ust_to_nano	dwarf+symtab	81d21bd058bb		out:12	named-only	devices/mace_video_out/mace-video.md#timer-block	Timer block
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0xa580	12	get_ust	dwarf+symtab	459adfaf5b87		out:12	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0xa58c	60	get_updated_ust_i	dwarf+symtab	691cac34e12e		out:12	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0xa5c8	40	nano_to_ust	dwarf+symtab	0b2fd793f2b4		out:12	undocumented		
@@ -87595,7 +87595,7 @@ IP35/usr/cpu/sysgen/IP35boot/os.a(ddmap.o)	kernel-object	n64	.text	0x1e60	220	gf
 IP35/usr/cpu/sysgen/IP35boot/os.a(ddmap.o)	kernel-object	n64	.text	0x1f3c	448	kvsgset	dwarf+symtab	c260eadb0bdf		out:3	named-only	references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3	Process, memory, scheduler, lock and debugger objects (scope rule 3)
 IP35/usr/cpu/sysgen/IP35boot/os.a(ddmap.o)	kernel-object	n64	.text	0x20fc	108	is_kmem_space	dwarf+symtab	31c517613f71		out:3	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/os.a(ddmap.o)	kernel-object	n64	.text	0x2168	260	kvtophyspnum	dwarf+symtab	31c26975ba99		out:3	undocumented		
-IP35/usr/cpu/sysgen/IP35boot/os.a(ddmap.o)	kernel-object	n64	.text	0x226c	496	kvtophys	dwarf+symtab	58e981acc6d3		out:3	named-only	devices/octane-digital-video/README.md#25-dma	2.5 DMA
+IP35/usr/cpu/sysgen/IP35boot/os.a(ddmap.o)	kernel-object	n64	.text	0x226c	496	kvtophys	dwarf+symtab	58e981acc6d3		out:3	named-only	devices/mace_video_out/mace-video.md#control-status-and-next-descriptor-registers	Control, status and next-descriptor registers
 IP35/usr/cpu/sysgen/IP35boot/os.a(ddmap.o)	kernel-object	n64	.text	0x245c	256	kvtophyspg	dwarf+symtab	6cd482c8d4e9		out:3	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/os.a(ddmap.o)	kernel-object	n64	.text	0x255c	44	pptophys	dwarf+symtab	6d7162653d87		out:3	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/os.a(fault.o)	kernel-object	n64	.text	0x0	8	cell_never	dwarf+symtab	78aa5094d5ec		out:3	undocumented		

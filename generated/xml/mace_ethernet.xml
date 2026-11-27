@@ -1,0 +1,196 @@
+<?xml version="1.0" ?>
+<!-- generated from devices/mace_ethernet/registers.toml by defs-gen - do not edit, change the source -->
+<!-- defs-gen 4 -->
+<!-- input sha256 4c32ebf49f544a1460d7488acc6dd7aeb4ac4cad584596b6c3e21597415c6907 -->
+<genxml unit="mace_ethernet" prefix="MACE_ETHERNET" title="O2 MACE Fast-Ethernet block: registers, DMA message formats and diagnostic port" from="published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)">
+  <doc>The MACE Fast-Ethernet block: MAC control, interrupt status, transmit and receive DMA control, the transmit ring, the receive cluster FIFO, the PHY bus and the station-address filter. Offsets are from the block base (constant BASE). Diagnostic transmit queue registers, the backoff seed and the incoming message queue have no entry yet.</doc>
+  <enum name="dest_filter_mode">
+    <value name="physical_only" value="0" grade="established"/>
+    <value name="physical_broadcast_multicast" value="1" grade="established"/>
+    <value name="physical_broadcast_all_multicast" value="2" grade="established"/>
+    <value name="any_packet" value="3" grade="established"/>
+  </enum>
+  <enum name="tx_ring_size">
+    <value name="kib8" value="0" grade="established"/>
+    <value name="kib16" value="1" grade="established"/>
+    <value name="kib32" value="2" grade="established"/>
+    <value name="kib64" value="3" grade="established"/>
+  </enum>
+  <struct name="MAC_CONTROL" size="8" grade="established" from="census: 5 sites, 3 routines" register="yes" offset="0x0" access="rw" reset="0x20000001">
+    <doc>MAC configuration and the MAC core reset. Bits not listed read zero (printed page 70). Reset sets core reset (bit 0) and the read-only revision field to 1, so the reset value is 0x20000001 (printed page 71).</doc>
+    <field name="revision" start="29" size="3" type="uint" grade="established"/>
+    <field name="ipg_r2" start="22" size="7" type="uint" grade="established"/>
+    <field name="ipg_r1" start="15" size="7" type="uint" grade="established"/>
+    <field name="ipg_t" start="8" size="7" type="uint" grade="established"/>
+    <field name="link_failure_enable" start="7" size="1" type="uint" grade="established"/>
+    <field name="dest_filter_mode" start="5" size="2" type="dest_filter_mode" grade="established"/>
+    <field name="m10t_sia_select" start="4" size="1" type="uint" grade="established"/>
+    <field name="speed_100" start="3" size="1" type="uint" grade="established"/>
+    <field name="loopback_internal" start="2" size="1" type="uint" grade="established"/>
+    <field name="full_duplex" start="1" size="1" type="uint" grade="established"/>
+    <field name="core_reset" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="INT_STATUS" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)" register="yes" offset="0x8" access="rw" reset="0x0">
+    <doc>Interrupt event flags for the Fast-Ethernet interface, with read-only pointer and sequence aliases. Writing one to a flag bit clears it. Writing zero leaves it unchanged (printed page 72). The interface drives CRIME interrupt slot 3 (printed page 179). Bits not listed read zero.</doc>
+    <field name="multicast_hash_output" start="30" size="1" type="uint" grade="established"/>
+    <field name="rx_sequence" start="25" size="5" type="uint" grade="established"/>
+    <field name="tx_read_pointer" start="16" size="9" type="uint" grade="established"/>
+    <field name="rx_cluster_read_pointer" start="8" size="5" type="uint" grade="established"/>
+    <field name="rx_dma_fifo_overflow" start="7" size="1" type="uint" grade="established"/>
+    <field name="rx_cluster_fifo_underflow" start="6" size="1" type="uint" grade="established"/>
+    <field name="rx_threshold" start="5" size="1" type="uint" grade="established"/>
+    <field name="tx_abort" start="4" size="1" type="uint" grade="established"/>
+    <field name="tx_memory_error" start="3" size="1" type="uint" grade="established"/>
+    <field name="tx_link_failure" start="2" size="1" type="uint" grade="established"/>
+    <field name="tx_user_request" start="1" size="1" type="uint" grade="established"/>
+    <field name="tx_ring_empty" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="DMA_CONTROL" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)" register="yes" offset="0x10" access="rw" reset="0x0">
+    <doc>Transmit and receive DMA control. Bits not listed read zero (printed pages 73 and 74). The table lists no DMA reset bit, although the transmit pointer section refers to one (unknown, printed page 74).</doc>
+    <field name="rx_dma_enable" start="15" size="1" type="uint" grade="established"/>
+    <field name="rx_start_offset" start="12" size="3" type="uint" grade="established"/>
+    <field name="rx_gather_enable" start="11" size="1" type="uint" grade="established"/>
+    <field name="rx_runt_enable" start="10" size="1" type="uint" grade="established"/>
+    <field name="rx_interrupt_enable" start="9" size="1" type="uint" grade="inferred"/>
+    <field name="rx_interrupt_threshold" start="4" size="5" type="uint" grade="established"/>
+    <field name="tx_ring_size" start="2" size="2" type="tx_ring_size" grade="established"/>
+    <field name="tx_dma_enable" start="1" size="1" type="uint" grade="established"/>
+    <field name="tx_interrupt_enable" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="TIMER" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)" register="yes" offset="0x18" access="rw" reset="0x0">
+    <doc>Receive interrupt delay. The count is in 30.69 microsecond ticks, so the 63 maximum is about 2 ms (printed page 73). A new packet starts the count-down. Expiry delivers the pending receive threshold condition to interrupt status. The count ends early when the receive FIFO drops below four entries (printed pages 73 and 80). Restart-on-each-packet behaviour is not stated (unknown).</doc>
+    <field name="count" start="0" size="6" type="uint" grade="established"/>
+  </struct>
+  <struct name="TX_INT_ALIAS" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)" register="yes" offset="0x20" access="w" reset="0x0">
+    <doc>Write-only alias of the transmit interrupt enable in DMA control (printed page 74). Reads are not described.</doc>
+    <field name="tx_interrupt_enable" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="RX_INT_ALIAS" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)" register="yes" offset="0x28" access="w" reset="0x0">
+    <doc>Write-only alias of the receive interrupt enable and threshold in DMA control (printed page 74). Reads are not described.</doc>
+    <field name="rx_interrupt_enable" start="9" size="1" type="uint" grade="inferred"/>
+    <field name="rx_interrupt_threshold" start="4" size="5" type="uint" grade="established"/>
+  </struct>
+  <struct name="TX_RING_PTR" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)" register="yes" offset="0x30" access="rw" count="2" stride="8" reset="0x0">
+    <doc>Transmit ring read and write pointers. The ring is empty when the two are equal and full when the write pointer is one entry behind the read pointer, so one entry is never used (printed pages 74 and 78). Software writes only the write pointer. The read pointer can be reset to zero only through a DMA reset control whose bit the table does not give (unknown). The page does not say whether the pointer values wrap at the selected ring size, or whether the empty comparison masks higher bits (unknown, printed pages 74 and 78). The second element is an alias (printed page 70).</doc>
+    <field name="read_pointer" start="16" size="9" type="uint" grade="established"/>
+    <field name="write_pointer" start="0" size="9" type="uint" grade="established"/>
+  </struct>
+  <struct name="RX_FIFO" size="8" grade="established" from="census: 7 sites, 1 routines" register="yes" offset="0x40" access="r" count="3" stride="8" reset="0x0">
+    <doc>Receive cluster FIFO count and read and write indexes. Hardware updates them atomically. The FIFO holds 16 cluster addresses (printed pages 75 and 80). The text says reset clears the indexes and count (printed page 75). Table 45 also prints a reset of zero for both generation bits, which the text does not mention (printed page 75). Software should not read the FIFO while receive DMA is enabled (printed page 75). The second and third elements are aliases (printed page 70).</doc>
+    <field name="write_generation" start="20" size="1" type="uint" grade="inferred"/>
+    <field name="write_index" start="16" size="4" type="uint" grade="established"/>
+    <field name="read_generation" start="12" size="1" type="uint" grade="inferred"/>
+    <field name="read_index" start="8" size="4" type="uint" grade="established"/>
+    <field name="count" start="0" size="5" type="uint" grade="established"/>
+  </struct>
+  <struct name="INT_REQUEST" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)" register="yes" offset="0x58" access="w" reset="unknown">
+    <doc>Write-only diagnostic port. Each write generates one interrupt update packet for the Ethernet tag, carrying bits 31:0 of the write (established, printed page 70). Reads at this offset return the last transmit status vector instead, see TX_STATUS_VECTOR (established, printed page 70). No reset value is given (printed page 70). All registers in the block are accessed as 64-bit programmed I/O (established, printed page 70). Whether the upper 32 bits of a 64-bit write are used, and whether narrower accesses work, is not stated.</doc>
+    <field name="write_enable" start="16" size="16" type="uint" grade="inferred"/>
+    <field name="value" start="0" size="16" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="PHY_DATA" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)" register="yes" offset="0x60" access="rw" reset="0x0">
+    <doc>PHY serial bus data. A write sets the outgoing value. After a read, the field holds the value read from the PHY (printed page 76).</doc>
+    <field name="busy" start="16" size="1" type="uint" grade="established"/>
+    <field name="data" start="0" size="16" type="uint" grade="established"/>
+  </struct>
+  <struct name="PHY_ADDRESS" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)" register="yes" offset="0x68" access="rw" reset="0x0">
+    <doc>PHY device and register address for the next access (printed page 76).</doc>
+    <field name="device_address" start="5" size="5" type="uint" grade="established"/>
+    <field name="register_address" start="0" size="5" type="uint" grade="established"/>
+  </struct>
+  <struct name="PHY_READ_INITIATE" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)" register="yes" offset="0x70" access="w" reset="unknown">
+    <doc>Writing any value starts an external PHY read at the addresses in the PHY address register (printed page 76). Reset value is not given (printed page 76).</doc>
+    <field name="start" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="BACKOFF_SEED" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)" register="yes" offset="0x78" access="w" reset="unknown">
+    <doc>Random-number seed for the linear-feedback shift register that drives the transmit backoff counter. Write-only. Only bits 10 to 0 are defined (printed page 70). Reset value is not given (printed page 70).</doc>
+    <field name="seed" start="0" size="11" type="uint" grade="established"/>
+  </struct>
+  <struct name="STATION" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)" register="yes" offset="0xa0" access="rw" reset="unknown">
+    <doc>Physical station address, 48 bits. The receive filter compares the address one byte at a time. Address byte n sits in bits 8n+7 to 8n, and the first byte is the first byte received from the wire. Bit 0 of the first byte is the first bit on the wire (printed page 77). Reset value is not given (printed page 70). The Linux and OpenBSD drivers write the first octet to bits 47 to 40 and the last octet to bits 7 to 0, the reverse of this map (software expectation, inferred; the Linux and OpenBSD station-address load routines). Which mapping the chip applies is unresolved.</doc>
+    <field name="address_byte_5" start="40" size="8" type="uint" grade="established"/>
+    <field name="address_byte_4" start="32" size="8" type="uint" grade="established"/>
+    <field name="address_byte_3" start="24" size="8" type="uint" grade="established"/>
+    <field name="address_byte_2" start="16" size="8" type="uint" grade="established"/>
+    <field name="address_byte_1" start="8" size="8" type="uint" grade="established"/>
+    <field name="address_byte_0" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="STATION_ALT" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)" register="yes" offset="0xa8" access="rw" reset="unknown">
+    <doc>48-bit secondary station address. The table calls it a secondary physical or multicast address (printed page 70). The filter section describes two physical station addresses (printed page 77). Reset value is not given (printed page 70).</doc>
+    <field name="address" start="0" size="48" type="uint" grade="established"/>
+  </struct>
+  <struct name="MCAST_FILTER" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)" register="yes" offset="0xb0" access="rw" reset="unknown">
+    <doc>64-bit multicast hash mask. A multicast destination address reduces to a six-bit index, the six most significant bits of a 32-bit CRC over the 48-bit address. The packet passes if the mask bit at that index is set. The mask is not an exact address filter, so software must still check the address (printed page 77). Reset value is not given (printed page 70).</doc>
+    <field name="mask" start="0" size="64" type="uint" grade="established"/>
+  </struct>
+  <struct name="TX_RING_BASE" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)" register="yes" offset="0xb8" access="rw" reset="unknown">
+    <doc>Physical base address of the transmit ring in main memory. Bits 12 to 0 are not defined, so they read zero (printed page 70). Reset value is not given (printed page 70).</doc>
+    <field name="base" start="13" size="19" type="uint" grade="established"/>
+  </struct>
+  <struct name="MCL_RX_FIFO" size="8" grade="established" from="census: 5 sites, 1 routines" register="yes" offset="0x100" access="rw" count="32" stride="8" reset="unknown">
+    <doc>Receive cluster FIFO data port. A write pushes a cluster base address, and the low 12 bits are not kept, so they read back as zero (printed page 75). The 32 locations are aliases of one port with no index (printed page 75). Contents are not initialized at reset (printed page 75). Table 46 prints a reset of zero for the address bits, which conflicts with that text. Which one applies is unknown (printed page 75).</doc>
+    <field name="cluster_base" start="12" size="20" type="uint" grade="established"/>
+    <field name="zero_low" start="0" size="12" type="uint" grade="established"/>
+  </struct>
+  <struct name="RX_STATUS_VECTOR" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)">
+    <doc>Receive status vector. It occupies the first doubleword of the first 256-byte bucket of each packet (printed pages 80 and 81).</doc>
+    <field name="always_one" start="63" size="1" type="uint" grade="established"/>
+    <field name="zero_filled" start="48" size="15" type="uint" grade="established"/>
+    <field name="partial_checksum" start="32" size="16" type="uint" grade="established"/>
+    <field name="sequence" start="27" size="5" type="uint" grade="established"/>
+    <field name="physical_address_match" start="26" size="1" type="uint" grade="established"/>
+    <field name="multicast_filter_match" start="25" size="1" type="uint" grade="established"/>
+    <field name="carrier_event_seen" start="24" size="1" type="uint" grade="established"/>
+    <field name="bad_packet" start="23" size="1" type="uint" grade="established"/>
+    <field name="long_event_seen" start="22" size="1" type="uint" grade="established"/>
+    <field name="invalid_preamble" start="21" size="1" type="uint" grade="established"/>
+    <field name="broadcast_packet" start="20" size="1" type="uint" grade="established"/>
+    <field name="multicast_packet" start="19" size="1" type="uint" grade="established"/>
+    <field name="crc_error" start="18" size="1" type="uint" grade="established"/>
+    <field name="dribble_nibble" start="17" size="1" type="uint" grade="established"/>
+    <field name="code_violation" start="16" size="1" type="uint" grade="established"/>
+    <field name="length" start="0" size="16" type="uint" grade="established"/>
+  </struct>
+  <struct name="TX_COMMAND" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)">
+    <doc>Transmit command header, the first doubleword of a transmit ring message. Each message starts on a 128-byte boundary (printed page 78). The MAC overwrites this word with the status vector after transmit (printed pages 78 and 79).</doc>
+    <field name="must_be_zero" start="28" size="36" type="uint" grade="established"/>
+    <field name="pointer3_valid" start="27" size="1" type="uint" grade="established"/>
+    <field name="pointer2_valid" start="26" size="1" type="uint" grade="established"/>
+    <field name="pointer1_valid" start="25" size="1" type="uint" grade="established"/>
+    <field name="completion_interrupt" start="24" size="1" type="uint" grade="established"/>
+    <field name="stop_on_abort" start="23" size="1" type="uint" grade="established"/>
+    <field name="inline_start" start="16" size="7" type="uint" grade="established"/>
+    <field name="length_minus_one" start="0" size="16" type="uint" grade="established"/>
+  </struct>
+  <struct name="TX_CONCAT_POINTER" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)">
+    <doc>Transmit concatenation pointer: the physical address and length of a buffer that holds the rest of the packet (printed page 79). The buffer lies inside a 4 KiB aligned area (printed page 78).</doc>
+    <field name="zero_high" start="48" size="16" type="uint" grade="established"/>
+    <field name="length_minus_one" start="32" size="16" type="uint" grade="established"/>
+    <field name="address" start="3" size="29" type="uint" grade="established"/>
+    <field name="zero_low" start="0" size="3" type="uint" grade="established"/>
+  </struct>
+  <struct name="TX_STATUS_VECTOR" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)">
+    <doc>Transmit status vector. The MAC unit supplies it after each transmit, and it is written over the first doubleword of the transmit message in the ring (established, printed pages 78 and 79). A read of Interrupt Request at offset 0x58 returns it (established, printed page 70). The published layout is below. No reset value is given, and which failures update the vector is not stated (printed pages 70 and 79).</doc>
+    <field name="one_filled" start="63" size="1" type="uint" grade="established"/>
+    <field name="zero_filled" start="29" size="34" type="uint" grade="established"/>
+    <field name="late_collision_drop" start="28" size="1" type="uint" grade="established"/>
+    <field name="excessive_deferral" start="27" size="1" type="uint" grade="established"/>
+    <field name="excess_collisions" start="26" size="1" type="uint" grade="established"/>
+    <field name="underrun" start="25" size="1" type="uint" grade="established"/>
+    <field name="excessive_length" start="24" size="1" type="uint" grade="established"/>
+    <field name="completed" start="23" size="1" type="uint" grade="established"/>
+    <field name="deferred" start="22" size="1" type="uint" grade="established"/>
+    <field name="crc_error" start="21" size="1" type="uint" grade="established"/>
+    <field name="late_collision" start="20" size="1" type="uint" grade="established"/>
+    <field name="collision_retries" start="16" size="4" type="uint" grade="established"/>
+    <field name="length" start="0" size="16" type="uint" grade="established"/>
+  </struct>
+  <constant name="BASE" value="0x1f280000" grade="established"/>
+  <constant name="INTERRUPT_DELAY_TICK_NS" value="0x77e2" grade="established"/>
+  <constant name="INTERRUPT_SLOT" value="0x3" grade="established"/>
+  <constant name="INTERRUPT_UPDATE_TAG" value="0xc" grade="established"/>
+  <constant name="RX_BUCKET_BYTES" value="0x100" grade="established"/>
+  <constant name="RX_CLUSTER_BYTES" value="0x1000" grade="established"/>
+  <constant name="RX_CLUSTER_FIFO_DEPTH" value="0x10" grade="established"/>
+  <constant name="TX_ENTRY_BYTES" value="0x80" grade="established"/>
+</genxml>

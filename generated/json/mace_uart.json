@@ -1,0 +1,73 @@
+{
+ "generator": "defs-gen 4",
+ "input_sha256": "44bd198b84a94775480bb82080661f75c0f85e570a972e202e1c92da4e1cf335",
+ "schema": "defs-flat/1",
+ "source": "devices/mace_uart/registers.toml",
+ "profile": "public",
+ "rows": [
+  {
+   "unit": "mace_uart",
+   "kind": "register",
+   "name": "mcr",
+   "offset": 1024,
+   "access": "rw",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": null,
+   "reset": 0,
+   "grade": "inferred",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A (December 1995, revised August 1996)"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "field",
+   "name": "mcr.ext_int_enable",
+   "hi": 3,
+   "lo": 3,
+   "grade": "inferred",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A (December 1995, revised August 1996)"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "register",
+   "name": "scratch",
+   "offset": 1792,
+   "access": "rw",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A (December 1995, revised August 1996)"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "constant",
+   "name": "REG_STRIDE",
+   "value": 256,
+   "count": 1,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A (December 1995, revised August 1996)"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "constant",
+   "name": "SERIAL_A_BASE",
+   "value": 523829248,
+   "count": 1,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A (December 1995, revised August 1996)"
+  },
+  {
+   "unit": "mace_uart",
+   "kind": "constant",
+   "name": "SERIAL_B_BASE",
+   "value": 523862016,
+   "count": 1,
+   "grade": "established",
+   "from": "TI TL16PIR552PH data sheet, SLLS222A (December 1995, revised August 1996)"
+  }
+ ]
+}

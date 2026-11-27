@@ -1,8 +1,9 @@
 // @generated from devices/ and formats/ by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 08625bdd55bd29b179d0a14d29ee09280364c451d9eeafd37fd9e284200694c8
+// input sha256 b6df4ed91bb9c0104ad1af1cec672a952914ca4b41cd949742b5becd35261716
 #![no_std]
 #![cfg_attr(rustfmt, rustfmt_skip)]
+pub mod ad1843;
 pub mod aic7880;
 pub mod bcm5701;
 pub mod bedrock;
@@ -18,7 +19,6 @@ pub mod bridge;
 pub mod bridge_extra;
 pub mod cobalt;
 pub mod cobalt_mc;
-pub mod crime;
 pub mod dm2;
 pub mod dp83843;
 pub mod dp8573a;
@@ -54,8 +54,18 @@ pub mod l1_requests;
 pub mod lh28f800su;
 pub mod lithium;
 pub mod lucent_ohci;
-pub mod mace;
-pub mod mace_extra;
+pub mod mace_audio;
+pub mod mace_ethernet;
+pub mod mace_i2c;
+pub mod mace_isa;
+pub mod mace_isa_ext;
+pub mod mace_pci;
+pub mod mace_ps2;
+pub mod mace_serial_dma;
+pub mod mace_timer;
+pub mod mace_uart;
+pub mod mace_video_in;
+pub mod mace_video_out;
 pub mod mbcs;
 pub mod mc;
 pub mod ns_pc87307;
