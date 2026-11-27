@@ -3,7 +3,7 @@ prefix = "ICS1890"
 title = "ICS1890 10Base-T/100Base-TX PHYceiver, MII management registers (Octane base I/O)"
 name_source = "public"
 name_cite = "ICS1890 revision G datasheet, register and bit names (Control, Status, PHY Identifier, Auto-Negotiation Advertisement, Link Partner Ability and Expansion, Extended Control, QuickPoll Detailed Status, 10Base-T Operations, Extended Control 2); Linux uapi MII header names MII_BMCR, MII_BMSR, MII_PHYSID1, MII_PHYSID2, MII_ADVERTISE, MII_LPA, MII_EXPANSION; NetBSD sys/dev/mii ICS PHY register header names MII_ICSPHY_ECR, MII_ICSPHY_QPR, MII_ICSPHY_TTR, MII_ICSPHY_ECR2; the register names for registers 7 to 15 and 20 to 31 and the enum value labels are ours"
-doc = "The MII management registers 0 to 31 of the ICS1890 Integrated PHYceiver, the Ethernet transceiver on the Octane and Octane2 base I/O board (the public Linux meth driver also lists its identifier for the O2's MACE Ethernet). The IOC3 Ethernet controller reaches the part through its MII port. The map is the ICS1890 revision G datasheet's register tables in full: the basic IEEE registers 0 to 6, the reserved ranges 7 to 15 and 20 to 31, and the ICS registers 16 to 19. Offsets are MII register numbers, one per 16-bit register. Access letters in the docs are the datasheet's: RO read only, CW command override writable (a write takes effect only after bit 15 of register 16 is set), RW/0 reserved, write zero only, RW/1 reserved, write one only, RW read/write, SC self clearing, LH latching high and LL latching low. The ro mask carries the RO bits, the rsvd mask the reserved bits, and the cor mask the latching-high bits the datasheet says a read clears. Latching-low bits are not clear-on-read and carry no mask. Grades say how each item was derived from the datasheet; none of it was measured on a board. Reset values are the datasheet's default column; a bit whose default is a pin or is blank leaves the register's reset unknown."
+doc = "The MII management registers 0 to 31 of the ICS1890 Integrated PHYceiver, the Ethernet transceiver on the Octane and Octane2 base I/O board (the public Linux meth driver also lists its identifier for the O2's MACE Ethernet). The IOC3 Ethernet controller reaches the part through its MII port. The map is the ICS1890 revision G datasheet's register tables in full: the basic IEEE registers 0 to 6, the reserved ranges 7 to 15 and 20 to 31, and the ICS registers 16 to 19. Offsets are MII register numbers, one per 16-bit register. Access letters in the docs are the datasheet's: RO read only, CW command override writable (a write takes effect only after bit 15 of register 16 is set), RW/0 reserved, write zero only, RW/1 reserved, write one only, RW read/write, SC self clearing, LH latching high and LL latching low. The ro mask carries the RO bits, the rsvd mask the reserved bits, and the cor mask the latching-high (LH) bits. Page 18 says an LH bit shows the current state only on a second read, and the text for the Status register and QuickPoll bits 10:6 says a read clears them. Latching-low bits are not clear-on-read and carry no mask. Grades say how each item was derived from the datasheet; none of it was measured on a board. Reset values are the datasheet's default column; a bit whose default is a pin or is blank leaves the register's reset unknown."
 from = "ICS1890 revision G datasheet"
 public_from = ["ICS1890 revision G datasheet"]
 
@@ -143,6 +143,7 @@ width = 16
 reset = 0x0000
 reset_from = "ICS1890 revision G datasheet, PDF p. 27 (printed p. 27) (default column: every bit 0)"
 ro = 0xffff
+rsvd = 0x5c00
 grade = "established"
 from = "ICS1890 revision G datasheet, auto-negotiation link partner ability register (register 5), PDF p. 27 (printed p. 27)"
 doc = "Auto-negotiation link partner ability, register 5: what the partner advertised. Read only; valid only once the Status register's auto-negotiation complete bit (or its QuickPoll copy) is set. Linux names it MII_LPA and the bits LPA_*."
@@ -201,7 +202,7 @@ access = "rw"
 width = 16
 reset = "unknown"
 ro = 0x07c0
-rsvd = 0x781a
+rsvd = 0x7812
 grade = "established"
 from = "ICS1890 revision G datasheet, extended control register (register 16), PDF p. 29 (printed p. 29)"
 doc = "Extended control, register 16. Pre-programs the part; at power-up and reset the register loads the table's defaults, but the reserved bits have none and the PHY address bits follow the LED pins, so the register's reset is left unknown. Bit 15 (command override) is RW/SC: the next write to any register consumes it. Bits 14:11, 4 and 1 are RW/0 reserved bits: write zero, read unspecified. NetBSD's ICS PHY register header names the register MII_ICSPHY_ECR; its ECR_OVR 0x8000 is labelled 'disable command reg overwrites', the opposite of the datasheet's meaning for bit 15."
@@ -227,7 +228,7 @@ ro = 0xffff
 cor = 0x07e6
 grade = "established"
 from = "ICS1890 revision G datasheet, QuickPoll detailed status register (register 17), PDF p. 30 (printed p. 30)"
-doc = "QuickPoll detailed status, register 17: a read-only register that copies several status bits from elsewhere so a poller needs only this one. Bits 15 and 14 default from the pins and bit 3 has no default, so the reset is left unknown. Latching: bits 10:5, 2 and 1 are latch-high and a read clears them; bit 0 is latch-low; bits 13:11 are both and track the highest progress reached until read. The cor mask covers only the bits the datasheet text says a read clears: the progress monitor returns to the state machine's current value instead of zero. NetBSD's ICS PHY register header names it MII_ICSPHY_QPR and the bits QPR_*."
+doc = "QuickPoll detailed status, register 17: a read-only register that copies several status bits from elsewhere so a poller needs only this one. Bits 15 and 14 default from the pins and bit 3 has no default, so the reset is left unknown. Latching: bits 10:5, 2 and 1 are latch-high and a read clears them; bit 0 is latch-low; bits 13:11 are both and track the highest progress reached until read. The cor mask covers the latch-high bits, which page 18 says show the current state only on a second read; the text says outright that a read clears bits 10:6. The progress monitor returns to the state machine's current value instead of zero, so it is not in the mask. NetBSD's ICS PHY register header names it MII_ICSPHY_QPR and the bits QPR_*."
 
 [registers.quickpoll.fields]
 data_rate = { bits = [15, 15], grade = "established", from = "ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)", doc = "Data rate (RO): 1 means 100 Mb/s was negotiated, 0 means 10 Mb/s. Depends on HW/SW, 10/100SEL, ANSEL and register 0 bits 13 and 12, and Status bit 5. Shows the setting of an active link." }
@@ -279,7 +280,7 @@ ro = 0xe000
 rsvd = 0x1bee
 grade = "established"
 from = "ICS1890 revision G datasheet, extended control register 2 (register 19), PDF p. 34 (printed p. 34)"
-doc = "Extended control 2, register 19. Bits 15 and 14 mirror pins (NOD/REP and HW/SW) and bits 12:11, 9:5, 3:1 are RW/0 reserved bits, so the reset is left unknown. The datasheet's table calls bit 10 RW/0 though its text describes it as a status bit reflecting the transmitted remote fault bit; the model reads it as a status bit. NetBSD's ICS PHY register header names the register MII_ICSPHY_ECR2; its ECR2_10AUTOPWRDN (bit 1) and ECR2_FORCERF (bit 10) disagree with the datasheet."
+doc = "Extended control 2, register 19. Bits 15 and 14 mirror pins (NOD/REP and HW/SW) and bits 12:11, 9:5, 3:1 are RW/0 reserved bits, so the reset is left unknown. The datasheet's table calls bit 10 RW/0 though its text describes it as a status bit reflecting the transmitted remote fault bit; the model reads it as a status bit. NetBSD's ICS PHY register header names the register MII_ICSPHY_ECR2; its ECR2_10AUTOPWRDN (bit 1) and ECR2_FORCERF (bit 10) disagree with the datasheet, but the header's own chip matrix marks bit 1 for the ICS1892 only and labels the 0x0400 row, for the ICS1890, 'Xmitted Remote Fault status'."
 
 [registers.extended_control2.fields]
 node_repeater_mode = { bits = [15, 15], grade = "established", from = "ICS1890 revision G datasheet, PDF p. 34 (printed p. 34)", doc = "Node/repeater mode (RO): mirrors the NOD/REP pin. 0 node mode: SQE test on, carrier sense on transmit or receive. 1 repeater: SQE test off, carrier sense on receive only." }

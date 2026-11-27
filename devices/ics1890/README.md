@@ -68,7 +68,7 @@ expansion), the ICS registers 16 to 19 (extended control, QuickPoll detailed sta
 and the two reserved ranges, 7 to 15 and 20 to 31. Each field has its bits, default and access class from the datasheet's tables:
 
 - The `ro` mask holds the bits the tables mark RO, the `rsvd` mask the reserved bits (RW/0, RW/1 or always-zero), and the `cor` mask
-  the latch-high bits whose text says a read clears them. Latch-low bits (Status bit 2, QuickPoll bit 0) are not clear-on-read and
+  the latch-high bits (page 18: an LH bit shows the current state only on a second read). Latch-low bits (Status bit 2, QuickPoll bit 0) are not clear-on-read and
   carry no mask; their rule is in each field's doc. The progress monitor in QuickPoll bits 13:11 latches both ways and returns to the
   arbitration state machine's current value on a read, so it is not in `cor`.
 - CW bits (command override writable) are not in `ro`: a write takes effect only after register 16 bit 15 is set, and any

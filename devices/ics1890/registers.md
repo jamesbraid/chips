@@ -1,11 +1,11 @@
 <!-- generated from devices/ics1890/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 e1210b3beafefebff026ef93de3630b11f1f9cc5fd898754be2d8e8939076b79 -->
+<!-- input sha256 49e1cffaca7af17f4b9512ae6a54f6612b24178fc5e00c797904b21d7cde7466 -->
 
 # ICS1890 10Base-T/100Base-TX PHYceiver, MII management registers (Octane base I/O)
 
-The MII management registers 0 to 31 of the ICS1890 Integrated PHYceiver, the Ethernet transceiver on the Octane and Octane2 base I/O board (the public Linux meth driver also lists its identifier for the O2's MACE Ethernet). The IOC3 Ethernet controller reaches the part through its MII port. The map is the ICS1890 revision G datasheet's register tables in full: the basic IEEE registers 0 to 6, the reserved ranges 7 to 15 and 20 to 31, and the ICS registers 16 to 19. Offsets are MII register numbers, one per 16-bit register. Access letters in the docs are the datasheet's: RO read only, CW command override writable (a write takes effect only after bit 15 of register 16 is set), RW/0 reserved, write zero only, RW/1 reserved, write one only, RW read/write, SC self clearing, LH latching high and LL latching low. The ro mask carries the RO bits, the rsvd mask the reserved bits, and the cor mask the latching-high bits the datasheet says a read clears. Latching-low bits are not clear-on-read and carry no mask. Grades say how each item was derived from the datasheet; none of it was measured on a board. Reset values are the datasheet's default column; a bit whose default is a pin or is blank leaves the register's reset unknown.
+The MII management registers 0 to 31 of the ICS1890 Integrated PHYceiver, the Ethernet transceiver on the Octane and Octane2 base I/O board (the public Linux meth driver also lists its identifier for the O2's MACE Ethernet). The IOC3 Ethernet controller reaches the part through its MII port. The map is the ICS1890 revision G datasheet's register tables in full: the basic IEEE registers 0 to 6, the reserved ranges 7 to 15 and 20 to 31, and the ICS registers 16 to 19. Offsets are MII register numbers, one per 16-bit register. Access letters in the docs are the datasheet's: RO read only, CW command override writable (a write takes effect only after bit 15 of register 16 is set), RW/0 reserved, write zero only, RW/1 reserved, write one only, RW read/write, SC self clearing, LH latching high and LL latching low. The ro mask carries the RO bits, the rsvd mask the reserved bits, and the cor mask the latching-high (LH) bits. Page 18 says an LH bit shows the current state only on a second read, and the text for the Status register and QuickPoll bits 10:6 says a read clears them. Latching-low bits are not clear-on-read and carry no mask. Grades say how each item was derived from the datasheet; none of it was measured on a board. Reset values are the datasheet's default column; a bit whose default is a pin or is blank leaves the register's reset unknown.
 
 Unit `ics1890`, macro prefix `ICS1890`.
 Default source: ICS1890 revision G datasheet.
@@ -162,7 +162,7 @@ Extended control, register 16. Pre-programs the part; at power-up and reset the 
 
 ### Register `quickpoll`
 
-QuickPoll detailed status, register 17: a read-only register that copies several status bits from elsewhere so a poller needs only this one. Bits 15 and 14 default from the pins and bit 3 has no default, so the reset is left unknown. Latching: bits 10:5, 2 and 1 are latch-high and a read clears them; bit 0 is latch-low; bits 13:11 are both and track the highest progress reached until read. The cor mask covers only the bits the datasheet text says a read clears: the progress monitor returns to the state machine's current value instead of zero. NetBSD's ICS PHY register header names it MII_ICSPHY_QPR and the bits QPR_*.
+QuickPoll detailed status, register 17: a read-only register that copies several status bits from elsewhere so a poller needs only this one. Bits 15 and 14 default from the pins and bit 3 has no default, so the reset is left unknown. Latching: bits 10:5, 2 and 1 are latch-high and a read clears them; bit 0 is latch-low; bits 13:11 are both and track the highest progress reached until read. The cor mask covers the latch-high bits, which page 18 says show the current state only on a second read; the text says outright that a read clears bits 10:6. The progress monitor returns to the state machine's current value instead of zero, so it is not in the mask. NetBSD's ICS PHY register header names it MII_ICSPHY_QPR and the bits QPR_*.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -199,7 +199,7 @@ QuickPoll detailed status, register 17: a read-only register that copies several
 
 ### Register `extended_control2`
 
-Extended control 2, register 19. Bits 15 and 14 mirror pins (NOD/REP and HW/SW) and bits 12:11, 9:5, 3:1 are RW/0 reserved bits, so the reset is left unknown. The datasheet's table calls bit 10 RW/0 though its text describes it as a status bit reflecting the transmitted remote fault bit; the model reads it as a status bit. NetBSD's ICS PHY register header names the register MII_ICSPHY_ECR2; its ECR2_10AUTOPWRDN (bit 1) and ECR2_FORCERF (bit 10) disagree with the datasheet.
+Extended control 2, register 19. Bits 15 and 14 mirror pins (NOD/REP and HW/SW) and bits 12:11, 9:5, 3:1 are RW/0 reserved bits, so the reset is left unknown. The datasheet's table calls bit 10 RW/0 though its text describes it as a status bit reflecting the transmitted remote fault bit; the model reads it as a status bit. NetBSD's ICS PHY register header names the register MII_ICSPHY_ECR2; its ECR2_10AUTOPWRDN (bit 1) and ECR2_FORCERF (bit 10) disagree with the datasheet, but the header's own chip matrix marks bit 1 for the ICS1892 only and labels the 0x0400 row, for the ICS1890, 'Xmitted Remote Fault status'.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
