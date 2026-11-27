@@ -1,6 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/hal2/registers-extra.toml by defs-gen - do not edit, change the source -->
-<!-- defs-gen 4 -->
+<!-- SPDX-License-Identifier: BSD-3-Clause -->
+<!-- defs-gen 5 -->
 <!-- input sha256 743c1d66a1428d931669fcf7893cfa18102c402276845c82f86070d3b4d6a9e0 -->
 <genxml unit="hal2_hpc3" prefix="HAL2_HPC3" title="HPC3 registers used by the HAL2 audio path (peripheral-bus DMA, PIO timing, interrupt status)">
   <doc>The registers of the Indy and Indigo2 HPC3 that the audio path programs: the eight peripheral-bus DMA channels (audio uses channels 0 to 3), their DMA and PIO timing registers, the DMA interrupt status and the descriptor-endian bit. Offsets are bytes from the first HPC3's I/O space (physical 0x1fb80000). This is not a full HPC3 map: SCSI, Ethernet and the general registers are out of scope, and a general HPC3 unit may absorb these entries later.</doc>

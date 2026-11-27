@@ -1,6 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/mace_isa_ext/registers.toml by defs-gen - do not edit, change the source -->
-<!-- defs-gen 4 -->
+<!-- SPDX-License-Identifier: BSD-3-Clause -->
+<!-- defs-gen 5 -->
 <!-- input sha256 0492c01116b988804a150b9ced6f69004851d15107c3c262332d48d6e5bc874d -->
 <genxml unit="mace_isa_ext" prefix="MACE_ISA_EXT" title="O2 MACE external ISA space: parallel port, ECP registers and calendar clock" from="census: loads and stores in the shipped binaries (devices/mace/census/); MACE I/O ASIC Specification, chip revision 2.0, table 68">
   <doc>The external ISA space of MACE: the Centronics/EPP parallel port first, the ECP1284 registers 32 KiB above it, the two 16550-compatible serial ports 64 KiB and 96 KiB above it (mace_uart) and the Dallas calendar clock 128 KiB above it (specification table 68, printed page 133). Offsets are from the block base (constant BASE). Each 8-bit register occupies a 256-byte slice, one register per slice, in byte lane 7 of its 64-bit slot. This unit lists the registers the shipped code reaches by constant address, with the access direction the code uses: the specification calls each range read/write and prints no per-register table. The calendar clock register names are the register numbers of the DS1685 header that Linux uses for the same device, inferred from the shipped routines calling the part a Dallas clock; the register number is the offset divided by 0x100.</doc>

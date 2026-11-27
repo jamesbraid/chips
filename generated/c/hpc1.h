@@ -1,6 +1,7 @@
 /* generated from devices/hpc1/registers.toml by defs-gen - do not edit, change
  * the source */
-/* defs-gen 4 */
+/* SPDX-License-Identifier: BSD-3-Clause */
+/* defs-gen 5 */
 /* input sha256 47c4820a28f76fdc1c727857b4c79ef3b6d00f93de6eba4439d9452045a0781b */
 /* SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards) */
 #ifndef HPC1_GEN_H

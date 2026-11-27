@@ -1,5 +1,6 @@
 {
- "generator": "defs-gen 4",
+ "license": "BSD-3-Clause",
+ "generator": "defs-gen 5",
  "input_sha256": "b5e566b6764828de2a6a84d011da9ac203600b9408a51e1e3144d9e9bdc71c19",
  "schema": "defs-flat/1",
  "source": "devices/bcm5701/registers.toml",

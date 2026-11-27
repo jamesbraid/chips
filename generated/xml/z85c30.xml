@@ -1,6 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/z85c30/registers.toml by defs-gen - do not edit, change the source -->
-<!-- defs-gen 4 -->
+<!-- SPDX-License-Identifier: BSD-3-Clause -->
+<!-- defs-gen 5 -->
 <!-- input sha256 e00496e3c118b6ac977b873365852d977ef1ba8d6cc602ed4f3367966c3f96a4 -->
 <genxml unit="z85c30" prefix="Z85C30" title="Zilog Z85C30 serial communications controller (one dual-channel chip), as wired on the Indigo">
   <doc>One Z85C30: two serial channels, A and B, behind four byte-wide bus ports. The CPU addresses a channel's control port and data port directly. Every other register is reached by writing its number into the low three bits of write register 0 through the control port, then reading or writing the control port once more; the pointer clears after that second access. The window space is bytes from the start of one chip's 16-byte block on the Indigo's peripheral controller (big-endian CPU view); the register spaces are the register numbers. Names and bit layouts are the Zilog product specification's. Grades: established means stated by the Zilog product specification or read in full from the Indigo PROM or IRIX serial driver; inferred means a reasoned reading; unknown means nothing held settles it. The specification gives no register reset-value table, so reset values stay unknown unless shipped code depends on one. Nothing was measured on a board. The prose is in devices/z85c30/README.md.</doc>

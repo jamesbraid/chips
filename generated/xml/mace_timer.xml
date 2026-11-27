@@ -1,6 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/mace_timer/registers.toml by defs-gen - do not edit, change the source -->
-<!-- defs-gen 4 -->
+<!-- SPDX-License-Identifier: BSD-3-Clause -->
+<!-- defs-gen 5 -->
 <!-- input sha256 9c0687285391db171ffede22f9e009b7a8e71312fe1baafe678948a36f02caf5 -->
 <genxml unit="mace_timer" prefix="MACE_TIMER" title="O2 MACE free-running counter, three compare registers and audio and video time stamps" from="published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout">
   <doc>MACE timer block: the 32-bit counter, the three 32-bit compare registers that set level interrupts, and the audio and video UST/MSC pairs. Offsets are from the block base (constant BASE). The compare registers are numbered 1 to 3, as the register table, Linux and NetBSD number them, while the status bits and latches count from 0: compare1 pairs with latch 0 (status bit 13), compare2 with latch 1 and compare3 with latch 2, by order and inferred (questions/mace-register-conflicts.md).</doc>

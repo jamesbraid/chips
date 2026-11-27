@@ -1,5 +1,6 @@
 """generated from devices/mace_serial_dma/registers.toml by defs-gen - do not edit, change the source
-defs-gen 4
+SPDX-License-Identifier: BSD-3-Clause
+defs-gen 5
 input sha256 19300f7ae4fa68e9d96bd9e29c17f5c211eaf7e783a9e5c89cb693d82aa408b4
 O2 MACE serial port DMA channels: channel control, ring pointers and depth"""
 

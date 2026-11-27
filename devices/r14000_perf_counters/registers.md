@@ -1,5 +1,6 @@
 <!-- generated from devices/r14000_perf_counters/registers.toml by defs-gen - do not edit, change the source -->
-<!-- defs-gen 4 -->
+<!-- SPDX-License-Identifier: BSD-3-Clause -->
+<!-- defs-gen 5 -->
 <!-- input sha256 7eecccb8ac094c1de6c36069e754426c42e0d4e6a5dc0a503425e631c68b20df -->
 
 # R14000 CP0 performance counters: selectors, control fields and event numbers

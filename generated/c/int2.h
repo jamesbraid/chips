@@ -1,6 +1,7 @@
 /* generated from devices/int2/registers.toml by defs-gen - do not edit, change
  * the source */
-/* defs-gen 4 */
+/* SPDX-License-Identifier: BSD-3-Clause */
+/* defs-gen 5 */
 /* input sha256 99065b9f8608587252309fddf900787d132106f24c22a030e04cbdea380b531a */
 /* INT2 local interrupt controller and 8254 timer block (Indigo, R3000 and R4000
  * boards) */

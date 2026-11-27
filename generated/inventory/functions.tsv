@@ -15838,7 +15838,7 @@ IP27/usr/cpu/sysgen/IP27boot/elsc.o	kernel-object	n64	.text	0x14f4	108	elsc_powe
 IP27/usr/cpu/sysgen/IP27boot/elsc.o	kernel-object	n64	.text	0x1560	104	elsc_system_reset	dwarf+symtab	508ff24a2297		out:6	named-only	devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted	Access sequences (from the call-site context of each store, inferred unless noted)
 IP27/usr/cpu/sysgen/IP27boot/elsc.o	kernel-object	n64	.text	0x15c8	104	elsc_power_cycle	dwarf+symtab	79a2c3172157		out:6	named-only	references/binaries-scope-chip-drivers.md#ip27-build	IP27 build
 IP27/usr/cpu/sysgen/IP27boot/elsc.o	kernel-object	n64	.text	0x1630	132	elsc_dip_switches	dwarf+symtab	32548874592c		out:6	undocumented		
-IP27/usr/cpu/sysgen/IP27boot/elsc.o	kernel-object	n64	.text	0x16b4	148	nic_access	dwarf+symtab	f6785106ca2d		out:6	named-only	generated/c/router_origin2000.h:27	
+IP27/usr/cpu/sysgen/IP27boot/elsc.o	kernel-object	n64	.text	0x16b4	148	nic_access	dwarf+symtab	f6785106ca2d		out:6	named-only	generated/c/router_origin2000.h:28	
 IP27/usr/cpu/sysgen/IP27boot/elsc.o	kernel-object	n64	.text	0x1748	128	elsc_nic_get	dwarf+symtab	c5a290205e0a		out:6	named-only		
 IP27/usr/cpu/sysgen/IP27boot/elsc.o	kernel-object	n64	.text	0x17c8	176	_elsc_hbt	dwarf+symtab	246a52810838		out:6	named-only	devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix	Further routines of the IP27 kernel (`IP27/unix`)
 IP27/usr/cpu/sysgen/IP27boot/elsc.o	kernel-object	n64	.text	0x1878	36	_elscuart_probe	dwarf+symtab	1280546ef94f		out:6	named-only	devices/l1/readings/IP35-l1_command.o.md#readings-ip35usrcpusysgenip35bootl1_commando	Readings: `IP35/usr/cpu/sysgen/IP35boot/l1_command.o`
@@ -97822,7 +97822,7 @@ sbin/stand/symmon.IP32	diagnostic	n32	.text	0xa0021134	48	sign_extend	dwarf+func
 sbin/stand/symmon.IP32	diagnostic	n32	.text	0xa0021164	360	bc	dwarf+funcnames	bd24101270e2		out:16	named-only	platforms/everest/prom-software.md#arc-question-4	ARC (question 4)
 sbin/stand/symmon.IP32	diagnostic	n32	.text	0xa00212cc	720	dprint	dwarf+funcnames	51f6112aa3ac		out:16	undocumented		
 sbin/stand/symmon.IP32	diagnostic	n32	.text	0xa002159c	40	fms	dwarf+funcnames	b6328348d876		out:16	undocumented		
-sbin/stand/symmon.IP32	diagnostic	n32	.text	0xa00215c4	36	mem_error	dwarf+symtab	53fa47908292		out:16	named-only	generated/c/bedrock_md.h:754	
+sbin/stand/symmon.IP32	diagnostic	n32	.text	0xa00215c4	36	mem_error	dwarf+symtab	53fa47908292		out:16	named-only	generated/c/bedrock_md.h:755	
 sbin/stand/symmon.IP32	diagnostic	n32	.text	0xa0021600	156	_r4600sc_disable_scache	dwarf+symtab	ef2a9777bba1		out:16	named-only	software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo	Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`
 sbin/stand/symmon.IP32	diagnostic	n32	.text	0xa002169c	420	_r4600sc_enable_scache	dwarf+symtab	2aafc1b5d3a5		out:16	named-only	software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo	Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`
 sbin/stand/symmon.IP32	diagnostic	n32	.text	0xa0021840	164	_r4600sc_vtop	dwarf+symtab	8e88846e755a		out:16	undocumented		
@@ -97980,7 +97980,7 @@ sbin/stand/symmon.IP32	diagnostic	n32	.text	0xa0027350	36	htoa	dwarf+symtab	a67d
 sbin/stand/symmon.IP32	diagnostic	n32	.text	0xa0027374	156	cpu_get_eaddr_str	dwarf+symtab	7329efd5ab24		out:16	undocumented		
 sbin/stand/symmon.IP32	diagnostic	n32	.text	0xa0027410	40	cpu_hardreset	dwarf+symtab	cebec8caa553		out:16	named-only	platforms/ip30/reset-byte-order.md#2-what-heart-and-the-prom-expose-about-byte-order	2. What HEART and the PROM expose about byte order
 sbin/stand/symmon.IP32	diagnostic	n32	.text	0xa0027438	40	cpu_softreset	dwarf+symtab	3c6e0f585374		out:16	undocumented		
-sbin/stand/symmon.IP32	diagnostic	n32	.text	0xa0027460	8	cpu_reset	dwarf+symtab	78aa5094d5ec		out:16	named-only	generated/c/cobalt.h:146	
+sbin/stand/symmon.IP32	diagnostic	n32	.text	0xa0027460	8	cpu_reset	dwarf+symtab	78aa5094d5ec		out:16	named-only	generated/c/cobalt.h:147	
 sbin/stand/symmon.IP32	diagnostic	n32	.text	0xa0027468	128	cpu_rtcinit	dwarf+symtab	e3dd9f771d4f		in	located	software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32	Readings: `sbin/stand/symmon.IP32`
 sbin/stand/symmon.IP32	diagnostic	n32	.text	0xa00274e8	260	cpu_powerdown	dwarf+symtab	2cb8b4a7d500		in	located	software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32	Readings: `sbin/stand/symmon.IP32`
 sbin/stand/symmon.IP32	diagnostic	n32	.text	0xa00275ec	164	cpu_scandevs	dwarf+symtab	791dfc1041ad		in	located	software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32	Readings: `sbin/stand/symmon.IP32`

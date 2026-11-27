@@ -1,5 +1,6 @@
 """generated from devices/tpu/registers.toml by defs-gen - do not edit, change the source
-defs-gen 4
+SPDX-License-Identifier: BSD-3-Clause
+defs-gen 5
 input sha256 162d70e78801a8cf2afed4e789ef8d8108ea662a9434ed7a6806ea9c09b81408
 SGI Tensor Processing Unit (TPU) XIO board: widget, address translation, DMA and sequencer registers"""
 

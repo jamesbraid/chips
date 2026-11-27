@@ -1,5 +1,6 @@
 <!-- generated from devices/mace_video_in/registers.toml by defs-gen - do not edit, change the source -->
-<!-- defs-gen 4 -->
+<!-- SPDX-License-Identifier: BSD-3-Clause -->
+<!-- defs-gen 5 -->
 <!-- input sha256 415227d027ac7e54ea2afb62c3821628b2d0fee3eb3aca903bcc16c303198da6 -->
 
 # O2 MACE video input channel registers

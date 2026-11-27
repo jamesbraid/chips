@@ -1,5 +1,6 @@
 <!-- generated from devices/mace_uart/registers.toml by defs-gen - do not edit, change the source -->
-<!-- defs-gen 4 -->
+<!-- SPDX-License-Identifier: BSD-3-Clause -->
+<!-- defs-gen 5 -->
 <!-- input sha256 44bd198b84a94775480bb82080661f75c0f85e570a972e202e1c92da4e1cf335 -->
 
 # O2 MACE external 16550-compatible serial port: modem control and scratch registers

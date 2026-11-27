@@ -1,5 +1,6 @@
 <!-- generated from devices/rad1/registers.toml by defs-gen - do not edit, change the source -->
-<!-- defs-gen 4 -->
+<!-- SPDX-License-Identifier: BSD-3-Clause -->
+<!-- defs-gen 5 -->
 <!-- input sha256 9e9a5b059e3a5ab050d52f3fcff71d7243ae3bcfd9ddcd90ebc7a923152abd5f -->
 
 # SGI RAD digital audio ASIC (PCI 10a9:0005) register contract

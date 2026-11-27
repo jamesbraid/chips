@@ -1,6 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/mace_ethernet/registers.toml by defs-gen - do not edit, change the source -->
-<!-- defs-gen 4 -->
+<!-- SPDX-License-Identifier: BSD-3-Clause -->
+<!-- defs-gen 5 -->
 <!-- input sha256 8dfb1f841e4724d2c458055146b136ac3524132411071be855097efaf3f0660f -->
 <genxml unit="mace_ethernet" prefix="MACE_ETHERNET" title="O2 MACE Fast-Ethernet block: registers, DMA message formats and diagnostic port" from="published MACE 2.0 I/O ASIC specification (printed pages 70 to 81, 173, 175, 179 and 181)">
   <doc>The MACE Fast-Ethernet block: MAC control, interrupt status, transmit and receive DMA control, the transmit ring, the receive cluster FIFO, the PHY bus and the station-address filter. Offsets are from the block base (constant BASE). Diagnostic transmit queue registers, the backoff seed and the incoming message queue have no entry yet.</doc>

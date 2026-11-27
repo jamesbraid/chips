@@ -1,6 +1,7 @@
 /* generated from devices/mace_video_out/registers.toml by defs-gen - do not
  * edit, change the source */
-/* defs-gen 4 */
+/* SPDX-License-Identifier: BSD-3-Clause */
+/* defs-gen 5 */
 /* input sha256 a7f46cf5adda47f70fa717cabb6f6bd307985222fd278c9b05cc69d86016d07e */
 /* O2 MACE video output channel and chip-level configuration */
 #ifndef MACE_VIDEO_OUT_GEN_H

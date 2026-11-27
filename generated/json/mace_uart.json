@@ -1,5 +1,6 @@
 {
- "generator": "defs-gen 4",
+ "license": "BSD-3-Clause",
+ "generator": "defs-gen 5",
  "input_sha256": "44bd198b84a94775480bb82080661f75c0f85e570a972e202e1c92da4e1cf335",
  "schema": "defs-flat/1",
  "source": "devices/mace_uart/registers.toml",

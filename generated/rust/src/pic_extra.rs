@@ -1,5 +1,6 @@
 // @generated from devices/pic/registers-extra.toml by defs-gen - do not edit, change the source
-// defs-gen 4
+// SPDX-License-Identifier: BSD-3-Clause
+// defs-gen 5
 // input sha256 2ddf4d1ad50ae83ddbcc9481a071a08d3c54435ebd56bb0a08fb83f045d718da
 // PIC bits outside the census
 #![allow(dead_code)]

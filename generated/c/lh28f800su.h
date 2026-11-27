@@ -1,6 +1,7 @@
 /* generated from devices/lh28f800su/registers.toml by defs-gen - do not edit,
  * change the source */
-/* defs-gen 4 */
+/* SPDX-License-Identifier: BSD-3-Clause */
+/* defs-gen 5 */
 /* input sha256 71c039ffd5729e496aee717c8dfa100cd9f37ba507e648af391cd31eae7a983a */
 /* Sharp LH28F800SU 8 Mbit x16 flash: array geometry, command set, identifier
  * and status registers */

@@ -1,6 +1,7 @@
 /* generated from devices/hal2/registers.toml by defs-gen - do not edit, change
  * the source */
-/* defs-gen 4 */
+/* SPDX-License-Identifier: BSD-3-Clause */
+/* defs-gen 5 */
 /* input sha256 529444a52e18d39aadb1d5bc31fc0b80773222f43aacb5f85b44de79f84a08b7 */
 /* HAL2 audio chip (Indy and Indigo2): direct window and indirect registers */
 #ifndef HAL2_GEN_H
