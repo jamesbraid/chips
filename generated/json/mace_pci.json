@@ -1,0 +1,381 @@
+{
+ "generator": "defs-gen 4",
+ "input_sha256": "e83368d32ce32e927ade412dd0b38c5b75186299ac8aea1a63ba66d27610a2a3",
+ "schema": "defs-flat/1",
+ "source": "devices/mace_pci/registers.toml",
+ "profile": "public",
+ "rows": [
+  {
+   "unit": "mace_pci",
+   "kind": "register",
+   "name": "error_addr",
+   "offset": 0,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": 0,
+   "grade": "established",
+   "from": "census: 5 sites, 4 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "register",
+   "name": "error_flags",
+   "offset": 4,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": 6,
+   "grade": "established",
+   "from": "census: 32 sites, 17 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "error_flags.master_abort",
+   "hi": 31,
+   "lo": 31,
+   "grade": "established",
+   "from": "census: 32 sites, 17 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "error_flags.target_abort",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established",
+   "from": "census: 32 sites, 17 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "error_flags.data_parity",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established",
+   "from": "census: 32 sites, 17 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "error_flags.retry",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established",
+   "from": "census: 32 sites, 17 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "error_flags.illegal_host_transaction",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established",
+   "from": "census: 32 sites, 17 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "error_flags.system_error",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established",
+   "from": "census: 32 sites, 17 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "error_flags.interrupt_test",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established",
+   "from": "census: 32 sites, 17 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "error_flags.parity",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established",
+   "from": "census: 32 sites, 17 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "error_flags.read_buffer_overrun",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established",
+   "from": "census: 32 sites, 17 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "error_flags.signaled_system_error",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established",
+   "from": "census: 32 sites, 17 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "error_flags.memory_space_addr",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established",
+   "from": "census: 32 sites, 17 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "error_flags.config_space_addr",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established",
+   "from": "census: 32 sites, 17 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "error_flags.master_abort_addr",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established",
+   "from": "census: 32 sites, 17 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "error_flags.error_addr_target_abort",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established",
+   "from": "census: 32 sites, 17 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "error_flags.error_addr_data_parity",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established",
+   "from": "census: 32 sites, 17 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "error_flags.error_addr_retry",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established",
+   "from": "census: 32 sites, 17 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "error_flags.signaled_target_abort",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "census: 32 sites, 17 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "error_flags.devsel_timing",
+   "hi": 3,
+   "lo": 2,
+   "grade": "established",
+   "from": "census: 32 sites, 17 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "error_flags.fast_back_to_back",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "census: 32 sites, 17 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "error_flags.capable_66mhz",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "census: 32 sites, 17 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "register",
+   "name": "control",
+   "offset": 8,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": 0,
+   "grade": "established",
+   "from": "census: 9 sites, 5 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "control.error_enable",
+   "hi": 31,
+   "lo": 24,
+   "grade": "established",
+   "from": "census: 9 sites, 5 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "control.read_buffer_inval",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established",
+   "from": "census: 9 sites, 5 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "control.park_last_in_use",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "census: 9 sites, 5 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "control.arb_n5",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established",
+   "from": "census: 9 sites, 5 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "control.arb_n4",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established",
+   "from": "census: 9 sites, 5 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "control.arb_n3",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established",
+   "from": "census: 9 sites, 5 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "control.read_multiple",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established",
+   "from": "census: 9 sites, 5 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "control.parity_response",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established",
+   "from": "census: 9 sites, 5 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "control.arb_n6",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established",
+   "from": "census: 9 sites, 5 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "control.serr_enable",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established",
+   "from": "census: 9 sites, 5 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "field",
+   "name": "control.irq_enable",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "census: 9 sites, 5 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "register",
+   "name": "rev",
+   "offset": 12,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "census: 4 sites, 4 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "register",
+   "name": "config_addr",
+   "offset": 3320,
+   "access": "w",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "census: 15 sites, 6 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "register",
+   "name": "config_data",
+   "offset": 3324,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established",
+   "from": "census: 25 sites, 6 routines"
+  },
+  {
+   "unit": "mace_pci",
+   "kind": "constant",
+   "name": "BASE",
+   "value": 520617984,
+   "count": 1,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification (printed pages 161 to 165), public Linux MACE PCI accessor, and OpenBSD and NetBSD O2 MACE drivers"
+  }
+ ]
+}

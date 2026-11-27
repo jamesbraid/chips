@@ -4,6 +4,7 @@
 
 | Page | Title | Summary |
 |---|---|---|
+| [ad1843/](ad1843/README.md) | ad1843 | The AD1843 serial-port codec used by the O2 MACE audio interface. |
 | [aic7880/](aic7880/README.md) | Adaptec AIC-7880 on the O2: host DMA, COMMAND-phase transfer and SCB storage | The O2's onboard SCSI controller is an Adaptec AIC-7880. |
 | [ak4355/](ak4355/README.md) | AKM AK4355 six-channel DAC (DMediaPro DM8, inferred) | Mode: no-spec. |
 | [ak4381/](ak4381/README.md) | AKM AK4381 stereo DAC (DMediaPro DM8, inferred) | Mode: no-spec. |
@@ -25,7 +26,7 @@
 | [cobalt/](cobalt/README.md) | Cobalt: the Visual Workstation system ASIC (CPU block, interrupt controller, timer) | Mode: no-spec. |
 | [cobalt-graphics/](cobalt-graphics/README.md) | Cobalt graphics: the Visual Workstation 320 and 540 graphics subsystem | Overview of the 320 and 540 Visual Workstation graphics (the Cobalt rendering engine and the Arsenic display back... |
 | [cobalt_mc/](cobalt_mc/README.md) | Cobalt memory controller | Mode: no-spec. |
-| [crime/](crime/README.md) | CRIME | Mode: spec-backed (see references/documents/specs.md: CRIME 1.5 Specification, revision 0.3; its CPU interface and... |
+| [crime/](crime/README.md) | CRIME | The CRIME register map (registers, fields, resets) is kept in the crime repository, `devices/crime` there. |
 | [crosstalk/](crosstalk/README.md) | Crosstalk (XIO): the link, its widgets and its host ends | Overview datasheet of the SGI I/O link called XIO (SGI's trademark) or Crosstalk (the protocol and fabric name; the... |
 | [crosstown-ktown/](crosstown-ktown/README.md) | Crosstown, KTOWN, Ktown2 and Xtown2: the XIO-over-cable conversion boards | What these four names are, which is a protocol, which a board, which a cable, how an XIO link changes when it leaves... |
 | [divo/](divo/README.md) | Scoping datasheet: DIVO and DIVO-DVC digital video options (Onyx2 and Origin XIO boards; IRIX driver `divo`, VL module `DIVO.so`) | Status: scoping draft, not independently reviewed. |
@@ -68,6 +69,18 @@
 | [lsisas1064/](lsisas1064/README.md) | LSI Logic LSISAS1064 PCI-X SAS controller (Altix 330 system disks), under mptbase, mptsas and mptscsih | The LSISAS1064 is LSI Logic's four-phy PCI-X SAS/SATA controller, the Altix 330's disk controller. |
 | [lucent_ohci/](lucent_ohci/README.md) | AT&T/Lucent 11C1:5802 two-port OHCI USB host controller | The part is a two-port USB host controller with an OpenHCI register interface, PCI vendor `0x11c1`, device `0x5802`. |
 | [mace/](mace/README.md) | MACE | Mode: spec-backed (see references/documents/specs.md: MACE I/O ASIC Specification, chip revision 2.0, 31 May 1996... |
+| [mace_audio/](mace_audio/README.md) | mace_audio | MACE audio block: the codec reset, presence and command registers, and the three stereo DMA channels (one input, two... |
+| [mace_ethernet/](mace_ethernet/README.md) | mace_ethernet | The MACE Fast-Ethernet block: MAC control, interrupt status, transmit and receive DMA control, the transmit ring... |
+| [mace_i2c/](mace_i2c/README.md) | mace_i2c | MACE two-wire bus interface: the configuration and reset register, its alias, the control and status register and... |
+| [mace_isa/](mace_isa/README.md) | mace_isa | MACE ISA control block (peripheral controller sub-block 001): the ring base with the external reset, the... |
+| [mace_isa_ext/](mace_isa_ext/README.md) | mace_isa_ext | The external ISA space of MACE: the Centronics/EPP parallel port at block offset 0x0, the ECP1284 registers at... |
+| [mace_pci/](mace_pci/README.md) | mace_pci | MACE PCI control block: error capture, interrupt and error enables, read-buffer revision, and the configuration... |
+| [mace_ps2/](mace_ps2/README.md) | mace_ps2 | MACE PS/2 keyboard and mouse ports: one serial port per device, each with a transmit buffer, a receive buffer, a... |
+| [mace_serial_dma/](mace_serial_dma/README.md) | mace_serial_dma | MACE serial DMA block for one serial port: the transmit and receive channel control, read and write pointers and depth. |
+| [mace_timer/](mace_timer/README.md) | mace_timer | MACE timer block: the 32-bit counter, the three 32-bit compare registers that set level interrupts, and the audio... |
+| [mace_uart/](mace_uart/README.md) | mace_uart | One external serial port of the MACE chip, a 16550-compatible UART. |
+| [mace_video_in/](mace_video_in/README.md) | mace_video_in | MACE video input channel registers. |
+| [mace_video_out/](mace_video_out/README.md) | mace_video_out | MACE video output channel registers and the chip-level hardware configuration word. |
 | [mbcs/](mbcs/README.md) | MBCS (RASC Core Services) | Mode: no-spec. |
 | [mc/](mc/README.md) | MC memory controller (Indigo R4000, Indy, Indigo2) | Mode: spec-backed. |
 | [menet/](menet/README.md) | MENET: the four-port Fast Ethernet and asynchronous serial XIO board | The MENET (part 030-0873) is an XIO board for the Origin 2000 and Onyx2. |

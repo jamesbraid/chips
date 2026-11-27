@@ -1,0 +1,1049 @@
+{
+ "generator": "defs-gen 4",
+ "input_sha256": "a7f46cf5adda47f70fa717cabb6f6bd307985222fd278c9b05cc69d86016d07e",
+ "schema": "defs-flat/1",
+ "source": "devices/mace_video_out/registers.toml",
+ "profile": "public",
+ "rows": [
+  {
+   "unit": "mace_video_out",
+   "kind": "register",
+   "name": "control",
+   "offset": 0,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "mace_video_out",
+   "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "control.int_crime_error",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "control.int_fifo_underflow",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "control.int_buffer",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "control.int_genlock_lost",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "control.int_dma_done",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "control.int_vsync",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "control.dma_enable",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "register",
+   "name": "status",
+   "offset": 8,
+   "access": "r",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "mace_video_out",
+   "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "status.crime_error",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "status.fifo_underflow",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "status.buffer",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "status.lost_sync",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "status.dma_done",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "status.vsync",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "status.dma_active",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "register",
+   "name": "config",
+   "offset": 16,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "mace_video_out",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "config.sof_count_even",
+   "hi": 25,
+   "lo": 22,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "config.mem_mode",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "config.mem_mode.linear",
+   "value": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "config.mem_mode.tiled",
+   "value": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "config.interleaved",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "config.clamping",
+   "hi": 19,
+   "lo": 18,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "config.clamping.none",
+   "value": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "config.clamping.extended",
+   "value": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "config.clamping.legal",
+   "value": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "config.clamping.special_expansion",
+   "value": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "config.notch_filter",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "config.pixel_format",
+   "hi": 16,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "config.pixel_format.rgba32",
+   "value": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "config.pixel_format.rgba5551",
+   "value": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "config.pixel_format.yuv422_8",
+   "value": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "config.pixel_format.yuv422_10",
+   "value": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "config.pixel_format.abgr32",
+   "value": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "config.pixel_format.yuva4224",
+   "value": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "config.sof_count_odd",
+   "hi": 13,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "config.genlock_ecc",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "config.genlock_precision",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "config.genlock_source",
+   "hi": 7,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "config.genlock_source.none",
+   "value": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "config.genlock_source.external",
+   "value": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "config.genlock_source.port_ab",
+   "value": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "config.genlock_source.port_cd",
+   "value": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "config.genlock_reset",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "config.port_f_source",
+   "hi": 4,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "config.port_f_source.disabled",
+   "value": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "config.port_f_source.genlock_passthrough",
+   "value": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "config.port_f_source.yuv",
+   "value": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "config.port_f_source.alpha",
+   "value": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "config.port_e_source",
+   "hi": 2,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "config.port_e_source.disabled",
+   "value": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "config.port_e_source.genlock_passthrough",
+   "value": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "config.port_e_source.yuv",
+   "value": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "config.port_e_source.alpha",
+   "value": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "config.channel_enable",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "register",
+   "name": "next_desc",
+   "offset": 24,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "mace_video_out",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "next_desc.table_address",
+   "hi": 31,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "next_desc.valid",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "next_desc.bit1",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "next_desc.field_to_send",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "next_desc.field_to_send.odd",
+   "value": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "next_desc.field_to_send.even",
+   "value": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "register",
+   "name": "fld_offset",
+   "offset": 32,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "mace_video_out",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "fld_offset.byte_offset",
+   "hi": 15,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "register",
+   "name": "field_size",
+   "offset": 40,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "mace_video_out",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "field_size.lines",
+   "hi": 21,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "field_size.bytes",
+   "hi": 11,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "register",
+   "name": "hpad_odd",
+   "offset": 48,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "mace_video_out",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "hpad_odd.filter_mode",
+   "hi": 41,
+   "lo": 40,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "hpad_odd.filter_mode.none",
+   "value": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "hpad_odd.filter_mode.pal_11_12",
+   "value": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "hpad_odd.filter_mode.ntsc_11_10",
+   "value": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "hpad_odd.filter_mode.double_width",
+   "value": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "hpad_odd.filter_count",
+   "hi": 39,
+   "lo": 30,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "hpad_odd.eav_image",
+   "hi": 29,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "hpad_odd.eav_eav",
+   "hi": 19,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "hpad_odd.eav_sav",
+   "hi": 9,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "register",
+   "name": "vpad_odd",
+   "offset": 56,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "mace_video_out",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "vpad_odd.image_start",
+   "hi": 39,
+   "lo": 30,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "vpad_odd.field_end",
+   "hi": 29,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "vpad_odd.trailing_blank_start",
+   "hi": 19,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "vpad_odd.leading_blank_end",
+   "hi": 9,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "register",
+   "name": "hpad_even",
+   "offset": 64,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "mace_video_out",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "hpad_even.filter_mode",
+   "hi": 41,
+   "lo": 40,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "hpad_even.filter_mode.none",
+   "value": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "hpad_even.filter_mode.pal_11_12",
+   "value": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "hpad_even.filter_mode.ntsc_11_10",
+   "value": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "hpad_even.filter_mode.double_width",
+   "value": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "hpad_even.filter_count",
+   "hi": 39,
+   "lo": 30,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "hpad_even.eav_image",
+   "hi": 29,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "hpad_even.eav_eav",
+   "hi": 19,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "hpad_even.eav_sav",
+   "hi": 9,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "register",
+   "name": "vpad_even",
+   "offset": 72,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "mace_video_out",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "vpad_even.image_start",
+   "hi": 39,
+   "lo": 30,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "vpad_even.field_end",
+   "hi": 29,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "vpad_even.trailing_blank_start",
+   "hi": 19,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "vpad_even.leading_blank_end",
+   "hi": 9,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "register",
+   "name": "gen_dly",
+   "offset": 80,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "mace_video_out",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "register",
+   "name": "vhw_cfg",
+   "offset": 88,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "mace_video_out",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "vhw_cfg.revision",
+   "hi": 35,
+   "lo": 32,
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "vhw_cfg.sof_count_even",
+   "hi": 22,
+   "lo": 19,
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "vhw_cfg.gpibo",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "vhw_cfg.sof_count_odd",
+   "hi": 17,
+   "lo": 14,
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "vhw_cfg.gbe_framelock_d1_ecc",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "vhw_cfg.gbe_framelock_d1_precision",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "vhw_cfg.gbe_framelock_d1_source",
+   "hi": 11,
+   "lo": 10,
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "vhw_cfg.gbe_framelock_d1_source.output_ef",
+   "value": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "vhw_cfg.gbe_framelock_d1_source.external",
+   "value": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "vhw_cfg.gbe_framelock_d1_source.port_ab",
+   "value": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "vhw_cfg.gbe_framelock_d1_source.port_cd",
+   "value": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "vhw_cfg.gbe_framelock_reset",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "vhw_cfg.audio_sync_d1_ecc",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "vhw_cfg.audio_sync_d1_precision",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "vhw_cfg.audio_sync_d1_source",
+   "hi": 6,
+   "lo": 5,
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "vhw_cfg.audio_sync_d1_source.none",
+   "value": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "vhw_cfg.audio_sync_d1_source.external",
+   "value": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "vhw_cfg.audio_sync_d1_source.port_ab",
+   "value": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "enum_value",
+   "name": "vhw_cfg.audio_sync_d1_source.port_cd",
+   "value": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "vhw_cfg.audio_sync_reset",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "vhw_cfg.port_cd_select",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "vhw_cfg.port_cd_reset",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "vhw_cfg.port_ab_select",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "field",
+   "name": "vhw_cfg.port_ab_reset",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "census: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "register",
+   "name": "dma_desc",
+   "offset": 128,
+   "access": "rw",
+   "width": 64,
+   "count": 8,
+   "stride": 8,
+   "space": "mace_video_out",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "mace_video_out",
+   "kind": "constant",
+   "name": "BASE",
+   "value": 522190848,
+   "count": 1,
+   "grade": "established"
+  }
+ ]
+}

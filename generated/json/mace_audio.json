@@ -1,0 +1,372 @@
+{
+ "generator": "defs-gen 4",
+ "input_sha256": "8ed630f47f7a381ce51df278452fcfcb5e7683233cc47f54530fb374b8f1850a",
+ "schema": "defs-flat/1",
+ "source": "devices/mace_audio/registers.toml",
+ "profile": "public",
+ "rows": [
+  {
+   "unit": "mace_audio",
+   "kind": "register",
+   "name": "control",
+   "offset": 0,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": 1,
+   "grade": "established",
+   "from": "census: 12 sites, 7 routines"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "field",
+   "name": "control.volume_edge_24",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established",
+   "from": "census: 12 sites, 7 routines"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "field",
+   "name": "control.volume_edge_23",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established",
+   "from": "census: 12 sites, 7 routines"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "field",
+   "name": "control.playback2_read_alias",
+   "hi": 22,
+   "lo": 16,
+   "grade": "established",
+   "from": "census: 12 sites, 7 routines"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "field",
+   "name": "control.playback1_read_alias",
+   "hi": 15,
+   "lo": 9,
+   "grade": "established",
+   "from": "census: 12 sites, 7 routines"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "field",
+   "name": "control.capture_write_alias",
+   "hi": 8,
+   "lo": 2,
+   "grade": "established",
+   "from": "census: 12 sites, 7 routines"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "field",
+   "name": "control.codec_present",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "census: 12 sites, 7 routines"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "field",
+   "name": "control.codec_reset",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "census: 12 sites, 7 routines"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "register",
+   "name": "codec_control",
+   "offset": 8,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": 65536,
+   "grade": "established",
+   "from": "census: 4 sites, 4 routines"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "field",
+   "name": "codec_control.codec_address",
+   "hi": 23,
+   "lo": 17,
+   "grade": "established",
+   "from": "census: 4 sites, 4 routines"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "field",
+   "name": "codec_control.codec_direction",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established",
+   "from": "census: 4 sites, 4 routines"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "enum_value",
+   "name": "codec_control.codec_direction.write",
+   "value": 0,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification: audio chapter (printed pages 61-66), register tables 26-35, the sub-address map (printed page 179)"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "enum_value",
+   "name": "codec_control.codec_direction.read",
+   "value": 1,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification: audio chapter (printed pages 61-66), register tables 26-35, the sub-address map (printed page 179)"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "field",
+   "name": "codec_control.codec_word",
+   "hi": 15,
+   "lo": 0,
+   "grade": "established",
+   "from": "census: 4 sites, 4 routines"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "register",
+   "name": "codec_mask",
+   "offset": 16,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": 0,
+   "grade": "established",
+   "from": "census: 3 sites, 2 routines"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "field",
+   "name": "codec_mask.mask",
+   "hi": 15,
+   "lo": 0,
+   "grade": "established",
+   "from": "census: 3 sites, 2 routines"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "register",
+   "name": "codec_read",
+   "offset": 24,
+   "access": "r",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": 0,
+   "grade": "established",
+   "from": "census: at the register: 3 sites, 3 routines; at its repeat 16 KiB above: 3 sites, 1 routines"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "field",
+   "name": "codec_read.word",
+   "hi": 15,
+   "lo": 0,
+   "grade": "established",
+   "from": "census: at the register: 3 sites, 3 routines; at its repeat 16 KiB above: 3 sites, 1 routines"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "register",
+   "name": "channel_control",
+   "offset": 32,
+   "access": "rw",
+   "width": 64,
+   "count": 3,
+   "stride": 32,
+   "space": null,
+   "reset": 1024,
+   "grade": "established",
+   "from": "census: channel 1: 1 sites, 1 routines; channel 2: 1 sites, 1 routines; channel 3: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "field",
+   "name": "channel_control.channel_reset",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established",
+   "from": "census: channel 1: 1 sites, 1 routines; channel 2: 1 sites, 1 routines; channel 3: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "field",
+   "name": "channel_control.dma_enable",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established",
+   "from": "census: channel 1: 1 sites, 1 routines; channel 2: 1 sites, 1 routines; channel 3: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "field",
+   "name": "channel_control.threshold",
+   "hi": 7,
+   "lo": 5,
+   "grade": "established",
+   "from": "census: channel 1: 1 sites, 1 routines; channel 2: 1 sites, 1 routines; channel 3: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "enum_value",
+   "name": "channel_control.threshold.off",
+   "value": 0,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification: audio chapter (printed pages 61-66), register tables 26-35, the sub-address map (printed page 179)"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "enum_value",
+   "name": "channel_control.threshold.depth_quarter",
+   "value": 1,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification: audio chapter (printed pages 61-66), register tables 26-35, the sub-address map (printed page 179)"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "enum_value",
+   "name": "channel_control.threshold.depth_half",
+   "value": 2,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification: audio chapter (printed pages 61-66), register tables 26-35, the sub-address map (printed page 179)"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "enum_value",
+   "name": "channel_control.threshold.depth_three_quarter",
+   "value": 3,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification: audio chapter (printed pages 61-66), register tables 26-35, the sub-address map (printed page 179)"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "enum_value",
+   "name": "channel_control.threshold.empty",
+   "value": 4,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification: audio chapter (printed pages 61-66), register tables 26-35, the sub-address map (printed page 179)"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "enum_value",
+   "name": "channel_control.threshold.not_empty",
+   "value": 5,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification: audio chapter (printed pages 61-66), register tables 26-35, the sub-address map (printed page 179)"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "enum_value",
+   "name": "channel_control.threshold.full",
+   "value": 6,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification: audio chapter (printed pages 61-66), register tables 26-35, the sub-address map (printed page 179)"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "enum_value",
+   "name": "channel_control.threshold.not_full",
+   "value": 7,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification: audio chapter (printed pages 61-66), register tables 26-35, the sub-address map (printed page 179)"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "register",
+   "name": "channel_read_ptr",
+   "offset": 40,
+   "access": "rw",
+   "width": 64,
+   "count": 3,
+   "stride": 32,
+   "space": null,
+   "reset": 0,
+   "grade": "established",
+   "from": "census: channel 1: 1 sites, 1 routines; channel 2: 1 sites, 1 routines; channel 3: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "field",
+   "name": "channel_read_ptr.block_index",
+   "hi": 11,
+   "lo": 5,
+   "grade": "established",
+   "from": "census: channel 1: 1 sites, 1 routines; channel 2: 1 sites, 1 routines; channel 3: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "register",
+   "name": "channel_write_ptr",
+   "offset": 48,
+   "access": "rw",
+   "width": 64,
+   "count": 3,
+   "stride": 32,
+   "space": null,
+   "reset": 0,
+   "grade": "established",
+   "from": "census: channel 1: 1 sites, 1 routines; channel 2: 1 sites, 1 routines; channel 3: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "field",
+   "name": "channel_write_ptr.block_index",
+   "hi": 11,
+   "lo": 5,
+   "grade": "established",
+   "from": "census: channel 1: 1 sites, 1 routines; channel 2: 1 sites, 1 routines; channel 3: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "register",
+   "name": "channel_depth",
+   "offset": 56,
+   "access": "r",
+   "width": 64,
+   "count": 3,
+   "stride": 32,
+   "space": null,
+   "reset": 0,
+   "grade": "established",
+   "from": "census: channel 1: 1 sites, 1 routines; channel 2: 1 sites, 1 routines; channel 3: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "field",
+   "name": "channel_depth.blocks",
+   "hi": 11,
+   "lo": 5,
+   "grade": "established",
+   "from": "census: channel 1: 1 sites, 1 routines; channel 2: 1 sites, 1 routines; channel 3: 1 sites, 1 routines"
+  },
+  {
+   "unit": "mace_audio",
+   "kind": "constant",
+   "name": "BASE",
+   "value": 523239424,
+   "count": 1,
+   "grade": "established",
+   "from": "published MACE 2.0 I/O ASIC specification: audio chapter (printed pages 61-66), register tables 26-35, the sub-address map (printed page 179)"
+  }
+ ]
+}

@@ -9,7 +9,8 @@ objects `kernel.o`, `mace.o`, `pcimh.o`, `ecplp.o`, `a3_dd.o`, `mvp.o`, `rad_dd.
 `sgimips` MACE driver are compared afterwards (sections "Against the published specification" and "Against the
 public drivers") and never supply a fact.
 Census: [census/](census/census.md) (`census.tsv`, `fields.tsv`, `context.tsv`, `census-sites.tsv`),
-config [`tools/configs/mace.json`](../../tools/configs/mace.json), header [`generated/c/mace.h`](../../generated/c/mace.h).
+config [`tools/configs/mace.json`](../../tools/configs/mace.json). The register maps are the per-block units listed in
+"Register units" below; there is no flat `mace` unit.
 
 MACE is the O2 I/O ASIC. It sits behind CRIME and holds a 4 MB register window at physical `0x1f000000`, split in
 eight 512 KB blocks (specification table 91): a reserved block, the PCI host bridge (`0x80000`), three video
@@ -17,6 +18,36 @@ channels (`0x100000`, `0x180000`, `0x200000`), Ethernet (`0x280000`), the periph
 ISA DMA and control, PS/2, I2C, timers) and the external ISA space (`0x380000`: parallel, two serial ports, the
 calendar clock). **Offsets on this page are from `0x1f000000`.** IRIX reaches the window through the uncached 32-bit
 segment (`lui 0xbf08` is the PCI block, `0xbf31` the ISA control page, `0xbf3a` the calendar clock).
+
+## Register units
+
+Each MACE block has its own unit, hand-maintained from the specification (field layouts, resets, access) and the
+census (which offsets the shipped code reaches, in each register's `from`). Offsets in a unit are from its block;
+the constant `BASE` is the block's physical base, and `generated/c-regfields/<unit>.h` and `generated/rust-regs/<unit>.rs`
+are the QEMU and Rust forms. `tools/configs/mace.json` still drives the census, but no unit is written from it. The shared tool
+`retools/tools/chips/gen_headers.py` still has a `mace` entry that would write the old flat `devices/mace/registers.toml`
+back beside these units: rerun the census with it skipped for MACE until that entry is removed in retools. All 70
+census rows land in a unit; row `0x304018` is an alias of the audio codec status input, recorded on that register.
+Where the specification and the code or a public driver disagree, the units follow the specification and
+[questions/mace-register-conflicts.md](../../questions/mace-register-conflicts.md) lists both readings.
+
+| Unit | Block | Registers (array elements) | Notes |
+|---|---|---:|---|
+| [mace_pci](../mace_pci/README.md) | PCI host bridge, `0x80000` | 6 | |
+| [mace_video_in](../mace_video_in/README.md) | video input 1 and 2, `0x100000` and `0x180000` | 13 (20) | one layout, two bases |
+| [mace_video_out](../mace_video_out/README.md) | video output, `0x200000` | 13 (20) | [video notes](../mace_video_out/mace-video.md) |
+| [mace_ethernet](../mace_ethernet/README.md) | Ethernet, `0x280000` | 18 (52) | [Ethernet notes](../mace_ethernet/mace-ethernet.md) |
+| [mace_audio](../mace_audio/README.md) | audio, `0x300000` | 8 (16) | [audio notes](../mace_audio/mace-audio.md); the codec is [ad1843](../ad1843/README.md) |
+| [mace_isa](../mace_isa/README.md) | ISA control, DP-RAM and parallel DMA, `0x310000` | 9 (1032) | |
+| [mace_serial_dma](../mace_serial_dma/README.md) | serial DMA pages, `0x318000` and `0x31c000` | 4 (8) | [serial DMA notes](../mace_serial_dma/mace-serial-dma.md) |
+| [mace_ps2](../mace_ps2/README.md) | keyboard and mouse, `0x320000` | 4 | [PS/2 notes](../mace_ps2/mace-ps2.md) |
+| [mace_i2c](../mace_i2c/README.md) | two-wire bus, `0x330000` | 4 | |
+| [mace_timer](../mace_timer/README.md) | timers, `0x340000` | 10 | |
+| [mace_uart](../mace_uart/README.md) | the two 16550-compatible serial ports, `0x390000` and `0x398000` | 2 | inferred from the part's data sheet |
+| [mace_isa_ext](../mace_isa_ext/README.md) | external ISA: parallel port, ECP, calendar clock, `0x380000` | 24 | census rows only; no per-register table in the specification |
+
+The board-level description (PCI device placement, interrupt routing, serial and calendar clock front ends) is
+[platforms/ip32/mace-base.md](../../platforms/ip32/mace-base.md).
 
 ## What this census covers, and what it does not
 
@@ -57,10 +88,10 @@ calendar-clock and parallel-port blocks, folded to 256-byte slots, the spacing t
 755 access sites, every one a direct constant. Of the 70, **69 are in the specification's register map** and one
 (`0x304018`) is not. Grade is of the role and fields: **E** established (the routine that uses it read in full, or
 an arithmetic the code performs), **I** inferred, **U** unknown. Names are the specification's, except where the
-audio driver's own strings are quoted. The identifiers in `registers.toml` are a separate matter: each carries its
-name source (a public NetBSD or Linux driver name, or the specification), and the rest, with every constant, are ours
-(`name_audit` in `tools/configs/mace.json`). Access and width are what the instructions do (established wherever a site
-exists).
+audio driver's own strings are quoted. The identifiers in the units are a separate matter: a register carries a
+name source (a public NetBSD, Linux or specification spelling), and the rest, with every constant, are ours. Access and
+width in the census are what the instructions do (established wherever a site exists); the units give the
+specification's access and width where it prints them and keep the census direction in each register's `from`.
 
 Totals over the 70 rows: **24 established, 44 inferred, 2 unknown.**
 
@@ -268,7 +299,8 @@ specification.
   the kernel never uses them. Whether the bug list's note that byte and halfword accesses to PCI I/O space "may not
   work" (p. 167) is related is unknown.
 - **`0x80000` writes.** NetBSD writes 0 to the error address register at attach; the specification says it is
-  read-only. No IRIX routine writes it.
+  read-only. The IRIX kernel never writes it; the `ide` diagnostic stores to it at two sites (see
+  [questions/mace-register-conflicts.md](../../questions/mace-register-conflicts.md)).
 
 **Disagreements and gaps (all in questions/README.md):**
 

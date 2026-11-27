@@ -1,0 +1,63 @@
+<?xml version="1.0" ?>
+<!-- generated from devices/mace_timer/registers.toml by defs-gen - do not edit, change the source -->
+<!-- defs-gen 4 -->
+<!-- input sha256 460ea79bfb12b0de031a08dfb42c56d4d1da2b7fc24136cd80f93f1d6df0046c -->
+<genxml unit="mace_timer" prefix="MACE_TIMER" title="O2 MACE free-running counter, three compare registers and audio and video time stamps" from="published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout">
+  <doc>MACE timer block: the 32-bit counter, the three 32-bit compare registers that set level interrupts, and the audio and video UST/MSC pairs. Offsets are from the block base (constant BASE). The compare registers are numbered 1 to 3, as the register table, Linux and NetBSD number them, while the status bits and latches count from 0: compare1 sets latch 0 (status bit 13), compare2 latch 1 and compare3 latch 2 (questions/mace-register-conflicts.md).</doc>
+  <struct name="UST" size="8" grade="established" from="census: 1 sites, 1 routines" register="yes" offset="0x0" access="rw" reset="0x0">
+    <doc>One 32-bit counter, clocked every 960 ns (the 33.333 MHz PCI clock divided by 32). It starts at zero on power-on reset and wraps in 32 bits (established, printed page 147). The prose calls it read-only while the register table labels it read/write (printed page 148); the access is open (see questions/README.md).</doc>
+    <field name="count" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="COMPARE1" size="8" grade="established" from="census: 1 sites, 1 routines" register="yes" offset="0x8" access="rw" reset="unknown">
+    <doc>32-bit compare. Equality sets level interrupt latch 0, which drives peripheral status bit 13. Writing the register clears the latch, and the latch resets low. The reset value of the compare is not stated (established, printed page 147).</doc>
+    <field name="value" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="COMPARE2" size="8" grade="established" from="census: 1 sites, 1 routines" register="yes" offset="0x10" access="rw" reset="unknown">
+    <doc>32-bit compare. Equality sets level interrupt latch 1, which drives peripheral status bit 14. Writing clears the latch. Reset value not stated (established, printed page 147).</doc>
+    <field name="value" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="COMPARE3" size="8" grade="established" from="census: 2 sites, 1 routines" register="yes" offset="0x18" access="rw" reset="unknown">
+    <doc>32-bit compare. Equality sets level interrupt latch 2, which drives peripheral status bit 15. Writing clears the latch. Reset value not stated (established, printed page 147).</doc>
+    <field name="value" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="AUDIO_IN" size="8" grade="established" from="census: 1 sites, 1 routines" register="yes" offset="0x20" access="rw" reset="unknown">
+    <doc>Audio time stamp pair of the capture channel. A 64-bit read of a pair returns UST in bits 63:32 and MSC in bits 31:0. UST is the 960 ns counter at the last counted sample, and MSC is the sample pair count. MSC is writable so software can clear it (established, printed page 63 and the table on printed page 147). Section 7.2.1 of the same chapter swaps the two offsets in its prose; the table and the figure on page 63 agree with this layout.</doc>
+    <field name="ust" start="32" size="32" type="uint" grade="established"/>
+    <field name="msc" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="AUDIO_OUT1" size="8" grade="established" from="census: 1 sites, 1 routines" register="yes" offset="0x28" access="rw" reset="unknown">
+    <doc>Audio time stamp pair of the playback 1 channel. A 64-bit read of a pair returns UST in bits 63:32 and MSC in bits 31:0. UST is the 960 ns counter at the last counted sample, and MSC is the sample pair count. MSC is writable so software can clear it (established, printed page 63 and the table on printed page 147). Section 7.2.1 of the same chapter swaps the two offsets in its prose; the table and the figure on page 63 agree with this layout.</doc>
+    <field name="ust" start="32" size="32" type="uint" grade="established"/>
+    <field name="msc" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="AUDIO_OUT2" size="8" grade="established" from="census: 1 sites, 1 routines" register="yes" offset="0x30" access="rw" reset="unknown">
+    <doc>Audio time stamp pair of the playback 2 channel. A 64-bit read of a pair returns UST in bits 63:32 and MSC in bits 31:0. UST is the 960 ns counter at the last counted sample, and MSC is the sample pair count. MSC is writable so software can clear it (established, printed page 63 and the table on printed page 147). Section 7.2.1 of the same chapter swaps the two offsets in its prose; the table and the figure on page 63 agree with this layout.</doc>
+    <field name="ust" start="32" size="32" type="uint" grade="established"/>
+    <field name="msc" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="VIDEO_IN1" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout" register="yes" offset="0x38" access="rw" reset="unknown">
+    <doc>Video time stamp pair of input channel 1. A 64-bit aligned read returns UST in bits 63:32 and the field count in bits 31:0, which holds the frame count in bits 31:1 and the field ID in bit 0, zero for odd and one for even (established, printed page 56, table 25). UST is the 960 ns counter captured at field start. The count advances at field end while a video signal is active, and software can write it to reset it (established, printed page 56). The timer chapter's table on printed page 148 names UST at the pair base and MSC at base plus four, the reverse of this bit layout; the chapter's atomic-read rule on the same page agrees with the layout here. Whether 32-bit accesses to each half reach UST or MSC, and how a partial access behaves, is not published. The shipped IRIX video driver reads a timestamp snapshot doubleword per channel from the timer block: input channel 1 at offset 0x38, input channel 2 at 0x40 and the output channel at 0x48 (constants VIN1_MSC_UST_OFF, VIN2_MSC_UST_OFF and VOUT_MSC_UST_OFF: the shipped IRIX MACE header names MACE_VIN1_MSC_UST, MACE_VIN2_MSC_UST and MACE_VOUT_MSC_UST for the three addresses, without the prefix and with an offset suffix).</doc>
+    <field name="ust" start="32" size="32" type="uint" grade="established"/>
+    <field name="frame_count" start="1" size="31" type="uint" grade="established"/>
+    <field name="field_id" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="VIDEO_IN2" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout" register="yes" offset="0x40" access="rw" reset="unknown">
+    <doc>Video time stamp pair of input channel 2. A 64-bit aligned read returns UST in bits 63:32 and the field count in bits 31:0, which holds the frame count in bits 31:1 and the field ID in bit 0, zero for odd and one for even (established, printed page 56, table 25). UST is the 960 ns counter captured at field start. The count advances at field end while a video signal is active, and software can write it to reset it (established, printed page 56). The timer chapter's table on printed page 148 names UST at the pair base and MSC at base plus four, the reverse of this bit layout; the chapter's atomic-read rule on the same page agrees with the layout here. Whether 32-bit accesses to each half reach UST or MSC, and how a partial access behaves, is not published. The shipped IRIX video driver reads a timestamp snapshot doubleword per channel from the timer block: input channel 1 at offset 0x38, input channel 2 at 0x40 and the output channel at 0x48 (constants VIN1_MSC_UST_OFF, VIN2_MSC_UST_OFF and VOUT_MSC_UST_OFF: the shipped IRIX MACE header names MACE_VIN1_MSC_UST, MACE_VIN2_MSC_UST and MACE_VOUT_MSC_UST for the three addresses, without the prefix and with an offset suffix).</doc>
+    <field name="ust" start="32" size="32" type="uint" grade="established"/>
+    <field name="frame_count" start="1" size="31" type="uint" grade="established"/>
+    <field name="field_id" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="VIDEO_OUT" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout" register="yes" offset="0x48" access="rw" reset="unknown">
+    <doc>Video time stamp pair of the output channel. A 64-bit aligned read returns UST in bits 63:32 and the field count in bits 31:0, which holds the frame count in bits 31:1 and the field ID in bit 0, zero for odd and one for even (established, printed page 56, table 25). UST is the 960 ns counter captured at field start. The count advances at field end while a video signal is active, and software can write it to reset it (established, printed page 56). The timer chapter's table on printed page 148 names UST at the pair base and MSC at base plus four, the reverse of this bit layout; the chapter's atomic-read rule on the same page agrees with the layout here. Whether 32-bit accesses to each half reach UST or MSC, and how a partial access behaves, is not published. The shipped IRIX video driver reads a timestamp snapshot doubleword per channel from the timer block: input channel 1 at offset 0x38, input channel 2 at 0x40 and the output channel at 0x48 (constants VIN1_MSC_UST_OFF, VIN2_MSC_UST_OFF and VOUT_MSC_UST_OFF: the shipped IRIX MACE header names MACE_VIN1_MSC_UST, MACE_VIN2_MSC_UST and MACE_VOUT_MSC_UST for the three addresses, without the prefix and with an offset suffix).</doc>
+    <field name="ust" start="32" size="32" type="uint" grade="established"/>
+    <field name="frame_count" start="1" size="31" type="uint" grade="established"/>
+    <field name="field_id" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <constant name="BASE" value="0x1f340000" grade="established"/>
+  <constant name="COMPARE1_ALIAS" value="0x1f350000" grade="established"/>
+  <constant name="COMPARE2_ALIAS" value="0x1f360000" grade="established"/>
+  <constant name="COMPARE3_ALIAS" value="0x1f370000" grade="established"/>
+  <constant name="VIN1_MSC_UST_OFF" value="0x38" grade="established"/>
+  <constant name="VIN2_MSC_UST_OFF" value="0x40" grade="established"/>
+  <constant name="VOUT_MSC_UST_OFF" value="0x48" grade="established"/>
+</genxml>

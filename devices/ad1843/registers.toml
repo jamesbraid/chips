@@ -1,0 +1,567 @@
+# Hardware definitions. Edit this file; generated/ is generated from it.
+unit = "ad1843"
+prefix = "AD1843"
+name_source = "ours"
+title = "Analog Devices AD1843 stereo codec: the 29 internal registers"
+doc = "The AD1843 serial-port codec used by the O2 MACE audio interface. Register numbers are the codec's own, not MACE byte offsets, and are reached through the MACE codec command register (devices/mace_audio/registers.toml, codec_control). Each register is 16 bits. Field masks follow the published register table; bits the table does not define are not listed."
+from = "Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996): register pages 28-50 and the register summary on page 52. Every register layout and reset value was checked against those pages."
+public_from = ["Analog Devices AD1843 Serial-Port 16-Bit SoundComm Codec, REV.0 (1996)"]
+
+[spaces.codec_reg]
+unit = "reg"
+doc = "Codec register numbers. Offsets in this unit are register numbers, not bytes."
+
+[enums.analog_source]
+doc = "ADC analog input selection, one per channel."
+
+[enums.analog_source.values]
+line = { value = 0, grade = "established" }
+mic = { value = 1, grade = "established" }
+aux1 = { value = 2, grade = "established" }
+aux2 = { value = 3, grade = "established" }
+aux3 = { value = 4, grade = "established" }
+mono_in = { value = 5, grade = "established" }
+dac1_out = { value = 6, grade = "established", doc = "DAC1 analog output after its gain and mute (published post-mixed description; the exact physical tap is not established)." }
+dac2_out = { value = 7, grade = "established", doc = "DAC2 analog output after its gain and mute." }
+
+[enums.pcm_format]
+doc = "Serial sample format of a converter or ADC."
+
+[enums.pcm_format.values]
+unsigned8 = { value = 0, grade = "established", doc = "8-bit unsigned linear, carried in serial bits 15:8." }
+signed16 = { value = 1, grade = "established", doc = "16-bit two's complement." }
+mulaw = { value = 2, grade = "established", doc = "8-bit mu-law (ITU-T G.711 characters), carried in serial bits 15:8." }
+alaw = { value = 3, grade = "established", doc = "8-bit A-law (ITU-T G.711 characters), carried in serial bits 15:8." }
+
+[enums.digital_source]
+doc = "ADC digital source. Code 1 is reserved."
+
+[enums.digital_source.values]
+analog = { value = 0, grade = "established" }
+reserved = { value = 1, grade = "established" }
+dac1 = { value = 2, grade = "established" }
+dac2 = { value = 3, grade = "established" }
+
+[enums.clock_select]
+doc = "Sample-rate source for a converter or ADC."
+
+[enums.clock_select.values]
+fixed48k = { value = 0, grade = "established", doc = "Fixed 48 kHz clock." }
+gen1 = { value = 1, grade = "established" }
+gen2 = { value = 2, grade = "established" }
+gen3 = { value = 3, grade = "established" }
+
+[enums.line_mode]
+doc = "Line input wiring for one channel."
+
+[enums.line_mode.values]
+single_ended = { value = 0, grade = "established" }
+differential = { value = 1, grade = "established" }
+
+[enums.gain_timing]
+doc = "When a DAC gain change takes effect."
+
+[enums.gain_timing.values]
+zero_cross = { value = 0, grade = "established", doc = "Waits for a zero crossing of the signal, or a timeout." }
+immediate = { value = 1, grade = "established", doc = "Applies at the register write." }
+
+[registers.status_id]
+offset = 0
+access = "r"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0xc001
+reset_from = "AD1843 REV.0 (1996) page 28"
+doc = """
+INIT, the converter power-down state and the silicon revision. Read-only ([AD1843 REV.0 page 28]). Reset sets INIT and power-down, so the codec starts in initialisation. The revision field is read-only and resets to 1, the first-silicon value in the table; the revision of a fitted part is not measured here (established, register pages 28-50 and summary page 52)."""
+
+[registers.status_id.fields]
+init = { bits = [15, 15], grade = "established", doc = "INIT. Blocks control writes while it is set." }
+pdno = { bits = [14, 14], grade = "established", doc = "Holds the registers 1 to 15, 25 and 27 at their reset values and blocks their writes." }
+id = { bits = [3, 0], grade = "established", doc = "Read-only silicon revision." }
+
+[registers.underrun_peak]
+offset = 1
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0x0
+reset_from = "AD1843 REV.0 (1996) page 29"
+doc = """
+DAC underrun flags and the peak level of each ADC channel. A read returns the status and clears all of it. Any write clears all of it too, so this register is not write-one-to-clear (established, register pages 28-50)."""
+
+[registers.underrun_peak.fields]
+su2 = { bits = [9, 9], grade = "established" }
+su1 = { bits = [8, 8], grade = "established" }
+ovr = { bits = [3, 2], grade = "established", doc = "Largest right ADC level since the last clear: more than 1 dB below full scale, within 1 dB below, 0 to 1 dB above, more than 1 dB above, in increasing order." }
+ovl = { bits = [1, 0], grade = "established", doc = "Largest left ADC level since the last clear, same four levels as ovr." }
+
+[registers.adc_input]
+offset = 2
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0x0
+reset_from = "AD1843 REV.0 (1996) page 29"
+doc = """
+Analog source, microphone boost and gain for each ADC channel. The gain steps are 1.5 dB per code and the microphone boost adds 20 dB (established, register pages 28-50 and the routing text)."""
+
+[registers.adc_input.fields]
+lss = { bits = [15, 13], grade = "established", enum = "analog_source" }
+lmge = { bits = [12, 12], grade = "established" }
+lig = { bits = [11, 8], grade = "established" }
+rss = { bits = [7, 5], grade = "established", enum = "analog_source" }
+rmge = { bits = [4, 4], grade = "established" }
+rig = { bits = [3, 0], grade = "established" }
+
+[registers.dac2_to_dac1_mix]
+offset = 3
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "inferred"
+reset = 0x8888
+doc = """
+Analog mix of DAC2 into the DAC1 output. Page 53 identifies the register as DAC2-to-DAC1 mixing; the summary's own names for it differ (inferred). Gain is 12 minus 1.5 times the code, in dB. The mute bits are separate from the gain."""
+
+[registers.dac2_to_dac1_mix.fields]
+ld2mm = { bits = [15, 15], grade = "established" }
+ld2m = { bits = [12, 8], grade = "established" }
+rd2mm = { bits = [7, 7], grade = "established" }
+rd2m = { bits = [4, 0], grade = "established" }
+
+[registers.aux1_mix]
+offset = 4
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0x8888
+reset_from = "AD1843 REV.0 (1996) page 31"
+doc = "Analog mix of the AUX1 input. Same layout and gain law as dac2_to_dac1_mix (established, register pages 28-50)."
+
+[registers.aux1_mix.fields]
+lx1mm = { bits = [15, 15], grade = "established" }
+lx1m = { bits = [12, 8], grade = "established" }
+rx1mm = { bits = [7, 7], grade = "established" }
+rx1m = { bits = [4, 0], grade = "established" }
+
+[registers.aux2_mix]
+offset = 5
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0x8888
+reset_from = "AD1843 REV.0 (1996) page 31"
+doc = "Analog mix of the AUX2 input. Same layout and gain law as dac2_to_dac1_mix (established, register pages 28-50)."
+
+[registers.aux2_mix.fields]
+lx2mm = { bits = [15, 15], grade = "established" }
+lx2m = { bits = [12, 8], grade = "established" }
+rx2mm = { bits = [7, 7], grade = "established" }
+rx2m = { bits = [4, 0], grade = "established" }
+
+[registers.aux3_mix]
+offset = 6
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0x8888
+reset_from = "AD1843 REV.0 (1996) page 32"
+doc = "Analog mix of the AUX3 input. Same layout and gain law as dac2_to_dac1_mix (established, register pages 28-50)."
+
+[registers.aux3_mix.fields]
+lx3mm = { bits = [15, 15], grade = "established" }
+lx3m = { bits = [12, 8], grade = "established" }
+rx3mm = { bits = [7, 7], grade = "established" }
+rx3m = { bits = [4, 0], grade = "established" }
+
+[registers.mic_mix]
+offset = 7
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0x8888
+reset_from = "AD1843 REV.0 (1996) page 32"
+doc = "Analog mix of the microphone input. Same layout and gain law as dac2_to_dac1_mix (established, register pages 28-50)."
+
+[registers.mic_mix.fields]
+lmcmm = { bits = [15, 15], grade = "established" }
+lmcm = { bits = [12, 8], grade = "established" }
+rmcmm = { bits = [7, 7], grade = "established" }
+rmcm = { bits = [4, 0], grade = "established" }
+
+[registers.mono_control]
+offset = 8
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0x8868
+reset_from = "AD1843 REV.0 (1996) page 33"
+doc = """
+Mono mix gain and mute in the upper byte. The lower byte holds the all-mix mute, the mono and headphone mutes, the output swing, the sum mute and the gain-change timing of each DAC (established, register page 33). The all-mix mute is read from the detailed diagram as covering the DAC2, AUX1 to AUX3 and microphone analog contributions only (inferred). The prose describes it more broadly, and the two readings conflict (see devices/mace_audio/mace-audio.md)."""
+
+[registers.mono_control.fields]
+mnmm = { bits = [15, 15], grade = "established" }
+mnm = { bits = [12, 8], grade = "established" }
+allmm = { bits = [7, 7], grade = "inferred", doc = "Scope from the diagram, see the register doc." }
+mnom = { bits = [6, 6], grade = "established" }
+hpom = { bits = [5, 5], grade = "established" }
+hpos = { bits = [4, 4], grade = "established", doc = "Headphone output voltage swing, both channels: 0 is 2 V peak-to-peak, 1 is 4 V peak-to-peak." }
+summ = { bits = [3, 3], grade = "established", doc = "Mute of the external SUML and SUMR inputs, which enter through the SUMM node." }
+dac2t = { bits = [1, 1], grade = "established", enum = "gain_timing" }
+dac1t = { bits = [0, 0], grade = "established", enum = "gain_timing" }
+
+[registers.dac1_output]
+offset = 9
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0x8888
+reset_from = "AD1843 REV.0 (1996) page 34"
+doc = "DAC1 output gain and mute, left and right. Gain is six bits, mute is separate. Resets muted (established, register pages 28-50)."
+
+[registers.dac1_output.fields]
+lda1gm = { bits = [15, 15], grade = "established" }
+lda1g = { bits = [13, 8], grade = "established" }
+rda1gm = { bits = [7, 7], grade = "established" }
+rda1g = { bits = [5, 0], grade = "established" }
+
+[registers.dac2_output]
+offset = 10
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0x8888
+reset_from = "AD1843 REV.0 (1996) page 34"
+doc = "DAC2 output gain and mute, left and right. Same layout as dac1_output. Gain and mute here control the separate DAC2 output branch. The DAC2 contribution into the DAC1 mix is taken before this gain (inferred from the routing diagram, page 53)."
+
+[registers.dac2_output.fields]
+lda2gm = { bits = [15, 15], grade = "established" }
+lda2g = { bits = [13, 8], grade = "established" }
+rda2gm = { bits = [7, 7], grade = "established" }
+rda2g = { bits = [5, 0], grade = "established" }
+
+[registers.dac1_digital_attenuation]
+offset = 11
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0x0
+reset_from = "AD1843 REV.0 (1996) page 35"
+doc = "DAC1 digital attenuation and mute, left and right. Attenuation is 1.5 dB per code and code 63 is finite attenuation, not mute (established, register pages 28-50 and the routing text)."
+
+[registers.dac1_digital_attenuation.fields]
+lda1am = { bits = [15, 15], grade = "established" }
+lda1a = { bits = [13, 8], grade = "established" }
+rda1am = { bits = [7, 7], grade = "established" }
+rda1a = { bits = [5, 0], grade = "established" }
+
+[registers.dac2_digital_attenuation]
+offset = 12
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0x0
+reset_from = "AD1843 REV.0 (1996) page 35"
+doc = "DAC2 digital attenuation and mute, left and right. Same layout and law as dac1_digital_attenuation (established, register pages 28-50)."
+
+[registers.dac2_digital_attenuation.fields]
+lda2am = { bits = [15, 15], grade = "established" }
+lda2a = { bits = [13, 8], grade = "established" }
+rda2am = { bits = [7, 7], grade = "established" }
+rda2a = { bits = [5, 0], grade = "established" }
+
+[registers.adc_to_dac1_mix]
+offset = 13
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0x8080
+reset_from = "AD1843 REV.0 (1996) page 36"
+doc = "Digital mix of the ADC data into DAC1, attenuation and mute per channel. Code 63 is full mute here, unlike the ordinary DAC attenuator (established, register pages 28-50 and the routing text)."
+
+[registers.adc_to_dac1_mix.fields]
+lad1mm = { bits = [15, 15], grade = "established" }
+lad1m = { bits = [13, 8], grade = "established" }
+rad1mm = { bits = [7, 7], grade = "established" }
+rad1m = { bits = [5, 0], grade = "established" }
+
+[registers.adc_to_dac2_mix]
+offset = 14
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0x8080
+reset_from = "AD1843 REV.0 (1996) page 36"
+doc = "Digital mix of the ADC data into DAC2. Same layout and code-63 rule as adc_to_dac1_mix (established, register pages 28-50)."
+
+[registers.adc_to_dac2_mix.fields]
+lad2mm = { bits = [15, 15], grade = "established" }
+lad2m = { bits = [13, 8], grade = "established" }
+rad2mm = { bits = [7, 7], grade = "established" }
+rad2m = { bits = [5, 0], grade = "established" }
+
+[registers.clock_select]
+offset = 15
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0x0
+reset_from = "AD1843 REV.0 (1996) page 37"
+doc = "Sample-rate source of each DAC and ADC: 0 is the fixed 48 kHz clock and 1 to 3 are generators 1 to 3. The published table lists code 1 twice for the ADC selectors. Page 53 reads the right ADC code 2 as clock 2, as for the other three selectors (inferred)."
+
+[registers.clock_select.fields]
+da2c = { bits = [11, 10], grade = "established", enum = "clock_select" }
+da1c = { bits = [9, 8], grade = "established", enum = "clock_select" }
+adrc = { bits = [3, 2], grade = "inferred", enum = "clock_select" }
+adlc = { bits = [1, 0], grade = "established", enum = "clock_select" }
+
+[registers.clock1_mode]
+offset = 16
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0x00ff
+reset_from = "AD1843 REV.0 (1996) page 39"
+doc = """
+Mode of generator 1. Clock 2 and clock 3 use the same layout at registers 19 and 22. Bits 9 and 8 are not defined (established, register pages 38 to 43)."""
+
+[registers.clock1_mode.fields]
+c1ref = { bits = [15, 15], grade = "established", doc = "Reference select. 0 references the generator to the XTALI crystal or master clock input, with the sample rate from the hz register and the phase shiftable. 1 references it to the SYNC pin, with the sample phase locked and the hz and phase registers ignored (AD1843 REV.0 page 37)." }
+c1vid = { bits = [14, 14], grade = "established", doc = "Video lock mode, used only when the reference is the SYNC pin and written zero otherwise. 0 is normal lock with a bit clock. 1 is video lock, where the conversion rate comes from the clock modifier bits and no bit clock is produced (AD1843 REV.0 page 38)." }
+c1pllg = { bits = [13, 13], grade = "established", doc = "PLL loop gain. 0 selects finite loop gain, the nominal setting. 1 selects infinite gain, which may help locking to some SYNC inputs and may add conversion noise (AD1843 REV.0 page 38)." }
+c1p200 = { bits = [12, 12], grade = "established", doc = "Adds 200 Hz to the BIT rate. The scaling order is an interpretation (see devices/mace_audio/mace-audio.md)." }
+c1x8_7 = { bits = [11, 11], grade = "established", doc = "Scales the conversion rate by 8/7." }
+c1c128 = { bits = [10, 10], grade = "established", doc = "Scales the CONV output by 128." }
+c1m_7_4 = { bits = [7, 4], grade = "established", doc = "Conversion code, see the BIT and CONV table in devices/mace_audio/mace-audio.md." }
+c1m_3_0 = { bits = [3, 0], grade = "established", doc = "BIT code, see the BIT and CONV table in devices/mace_audio/mace-audio.md." }
+
+[registers.clock1_hz]
+offset = 17
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0xbb80
+reset_from = "AD1843 REV.0 (1996) page 39"
+doc = "Nominal rate of generator 1 in Hz. Reset is 48000 (established, register pages 28-50). Clock 2 and clock 3 use registers 20 and 23."
+
+[registers.clock1_hz.fields]
+c1c = { bits = [15, 0], grade = "established" }
+
+[registers.clock1_phase]
+offset = 18
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0x0
+reset_from = "AD1843 REV.0 (1996) page 40"
+doc = """
+Phase work for generator 1. A write replaces the remaining work. Units are 1/3000 of a conversion cycle (0.12 degrees). Direction 0 advances the phase and 1 retards it. Clock 2 and clock 3 use registers 21 and 24 (established, register pages 39, 42 and 45, and the phase section)."""
+
+[registers.clock1_phase.fields]
+c1pd = { bits = [8, 8], grade = "established" }
+c1p = { bits = [7, 0], grade = "established" }
+
+[registers.clock2_mode]
+offset = 19
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0x00ff
+reset_from = "AD1843 REV.0 (1996) page 41"
+doc = "Mode of generator 2, same layout and reset as clock1_mode (established, register pages 38 to 43). The source notes that a description citing registers 17 and 18 for clock 2 means 20 and 21 (inferred)."
+
+[registers.clock2_mode.fields]
+c2ref = { bits = [15, 15], grade = "established" }
+c2vid = { bits = [14, 14], grade = "established" }
+c2pllg = { bits = [13, 13], grade = "established" }
+c2p200 = { bits = [12, 12], grade = "established" }
+c2x8_7 = { bits = [11, 11], grade = "established" }
+c2c128 = { bits = [10, 10], grade = "established" }
+c2m_7_4 = { bits = [7, 4], grade = "established" }
+c2m_3_0 = { bits = [3, 0], grade = "established" }
+
+[registers.clock2_hz]
+offset = 20
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0xbb80
+reset_from = "AD1843 REV.0 (1996) page 42"
+doc = "Nominal rate of generator 2 in Hz. Reset is 48000 (established, register pages 28-50)."
+
+[registers.clock2_hz.fields]
+c2c = { bits = [15, 0], grade = "established" }
+
+[registers.clock2_phase]
+offset = 21
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0x0
+reset_from = "AD1843 REV.0 (1996) page 42"
+doc = "Phase work for generator 2, same units and direction rule as clock1_phase (established, register pages 39, 42 and 45)."
+
+[registers.clock2_phase.fields]
+c2pd = { bits = [8, 8], grade = "established" }
+c2p = { bits = [7, 0], grade = "established" }
+
+[registers.clock3_mode]
+offset = 22
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0x00ff
+reset_from = "AD1843 REV.0 (1996) page 44"
+doc = "Mode of generator 3, same layout and reset as clock1_mode (established, register pages 38 to 43)."
+
+[registers.clock3_mode.fields]
+c3ref = { bits = [15, 15], grade = "established" }
+c3vid = { bits = [14, 14], grade = "established" }
+c3pllg = { bits = [13, 13], grade = "established" }
+c3p200 = { bits = [12, 12], grade = "established" }
+c3x8_7 = { bits = [11, 11], grade = "established" }
+c3c128 = { bits = [10, 10], grade = "established" }
+c3m_7_4 = { bits = [7, 4], grade = "established" }
+c3m_3_0 = { bits = [3, 0], grade = "established" }
+
+[registers.clock3_hz]
+offset = 23
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0xbb80
+reset_from = "AD1843 REV.0 (1996) page 44"
+doc = "Nominal rate of generator 3 in Hz. Reset is 48000 (established, register pages 28-50)."
+
+[registers.clock3_hz.fields]
+c3c = { bits = [15, 0], grade = "established" }
+
+[registers.clock3_phase]
+offset = 24
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0x0
+reset_from = "AD1843 REV.0 (1996) page 45"
+doc = "Phase work for generator 3, same units and direction rule as clock1_phase (established, register pages 39, 42 and 45)."
+
+[registers.clock3_phase.fields]
+c3pd = { bits = [8, 8], grade = "established" }
+c3p = { bits = [7, 0], grade = "established" }
+
+[registers.digital_filter]
+offset = 25
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0x0
+reset_from = "AD1843 REV.0 (1996) page 46"
+doc = "Digital ADC source, resample filter and DAC mix mode. The resample filter and DAC mix mode change only while the converters they affect are off (established, register pages 28-50 and the constraints text)."
+
+[registers.digital_filter.fields]
+drsflt = { bits = [15, 15], grade = "established" }
+damix = { bits = [14, 14], grade = "established", doc = "Mixes the two DAC contributions into one stream before conversion. Requires both DACs off to change." }
+da2flt = { bits = [9, 9], grade = "established" }
+da1flt = { bits = [8, 8], grade = "established" }
+daadr = { bits = [7, 6], grade = "established", enum = "digital_source" }
+daadl = { bits = [5, 4], grade = "established", enum = "digital_source" }
+adrflt = { bits = [1, 1], grade = "established" }
+adlflt = { bits = [0, 0], grade = "established" }
+
+[registers.format_lock]
+offset = 26
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0x0
+reset_from = "AD1843 REV.0 (1996) page 47"
+doc = "Sample format, mono mode, the frame-rate and SDFS options and the ADC lock. Bits 7 to 5 are the SCF, FRS and FRST controls (established, register pages 28-50 and the serial-frame section)."
+
+[registers.format_lock.fields]
+da2sm = { bits = [15, 15], grade = "established", doc = "Mono DAC2 mode: duplicates the left input and ignores the right." }
+da1sm = { bits = [14, 14], grade = "established", doc = "Mono DAC1 mode: duplicates the left input and ignores the right." }
+da2f = { bits = [11, 10], grade = "established", enum = "pcm_format" }
+
+da1f = { bits = [9, 8], grade = "established", enum = "pcm_format" }
+scf = { bits = [7, 7], grade = "established", doc = "Selects the 16.384 MHz serial clock instead of the 12.288 MHz reset clock." }
+frs = { bits = [6, 6], grade = "established", doc = "0 gives 32 serial slots per SDFS frame, 1 gives 16." }
+frst = { bits = [5, 5], grade = "established", doc = "1 requests an immediate change of the frame size, 0 applies it after the current frame." }
+adtlk = { bits = [4, 4], grade = "established", doc = "ADC transmit lock mode. 1 sends a left and right ADC sample in a frame only when both are ready, so the pair stays together; 0 sends each as it becomes ready. Set it only while both ADCs are off and program both to the same rate once they are enabled. While it is set, enable and disable both ADCs together." }
+adrf = { bits = [3, 2], grade = "established", enum = "pcm_format" }
+adlf = { bits = [1, 0], grade = "established", enum = "pcm_format" }
+
+[registers.enables]
+offset = 27
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0x00c0
+reset_from = "AD1843 REV.0 (1996) page 49"
+doc = "Power and enable bits for the converters, ADCs, analog paths and headphone output. Registers 1 to 15, 25 and 27 are held at reset while converter power-down is set (established, register pages 28-50)."
+
+[registers.enables.fields]
+dfree = { bits = [15, 15], grade = "established", doc = "Digital resource free. 1 leaves the digital resources of powered-down channels available to the enabled ones, which allows conversion rates above the 49 kHz limit with all four converters running. 0 powers them down completely." }
+ddmen = { bits = [12, 12], grade = "established", doc = "DAC2-to-DAC1 mix enable and power down. 0 powers the mix down and clears register 3 (dac2_to_dac1_mix), which then cannot be written; 1 enables it." }
+da2en = { bits = [9, 9], grade = "established" }
+da1en = { bits = [8, 8], grade = "established" }
+anaen = { bits = [7, 7], grade = "established" }
+hpen = { bits = [6, 6], grade = "established", doc = "Powers only the stereo headphone driver. The mono output is separate." }
+aamen = { bits = [4, 4], grade = "established" }
+adren = { bits = [1, 1], grade = "established" }
+adlen = { bits = [0, 0], grade = "established" }
+
+[registers.power_clock]
+offset = 28
+access = "rw"
+width = 16
+space = "codec_reg"
+grade = "established"
+reset = 0xc400
+reset_from = "AD1843 REV.0 (1996) page 50"
+doc = """
+Converter power, auto-calibration, generator enables, clock output and the line input modes. Bit 15 is PDNI, which resets to 1. Clearing it starts converter startup. Auto-calibration cannot be cleared before the first completed startup (established, register pages 28-50 and the initialisation text)."""
+
+[registers.power_clock.fields]
+pdni = { bits = [15, 15], grade = "established" }
+acen = { bits = [14, 14], grade = "established" }
+c3en = { bits = [13, 13], grade = "established" }
+c2en = { bits = [12, 12], grade = "established" }
+c1en = { bits = [11, 11], grade = "established" }
+enclko = { bits = [10, 10], grade = "established", doc = "Drives the external CLKOUT pin. It does not gate the MACE serial clock." }
+xctl = { bits = [9, 8], grade = "established", doc = "Drive the independent TTL outputs XCTL1 and XCTL0. They do not control the crystal oscillator." }
+encv3 = { bits = [7, 7], grade = "established", doc = "CONV3 pin enable. Zero three-states the pin." }
+enbt3 = { bits = [6, 6], grade = "established", doc = "BIT3 pin enable. Zero three-states the pin." }
+encv2 = { bits = [5, 5], grade = "established", doc = "CONV2 pin enable. Zero three-states the pin." }
+enbt2 = { bits = [4, 4], grade = "established", doc = "BIT2 pin enable. Zero three-states the pin." }
+encv1 = { bits = [3, 3], grade = "established", doc = "CONV1 pin enable. Zero three-states the pin." }
+enbt1 = { bits = [2, 2], grade = "established", doc = "BIT1 pin enable. Zero three-states the pin." }
+linrsd = { bits = [1, 1], grade = "established", enum = "line_mode" }
+linlsd = { bits = [0, 0], grade = "established", enum = "line_mode" }

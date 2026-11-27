@@ -1,5 +1,7 @@
 # CRIME
 
+The CRIME register map (registers, fields, resets) is kept in the crime repository, `devices/crime` there. This directory holds the census of the IRIX 6.5.30 IP32 binaries and the notes read from them, as evidence only; this repository no longer has a CRIME unit or header.
+
 Mode: **spec-backed** (see [references/documents/specs.md](../../references/documents/specs.md): CRIME 1.5 Specification, revision 0.3; its CPU
 interface and memory controller register map is transcribed in
 `references/documents/specs/crime-1.5-specification-rev0.3.registers.md`). O2 (IP32) memory controller, CPU interface,

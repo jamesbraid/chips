@@ -1,0 +1,178 @@
+<?xml version="1.0" ?>
+<!-- generated from devices/mace_video_out/registers.toml by defs-gen - do not edit, change the source -->
+<!-- defs-gen 4 -->
+<!-- input sha256 a7f46cf5adda47f70fa717cabb6f6bd307985222fd278c9b05cc69d86016d07e -->
+<genxml unit="mace_video_out" prefix="MACE_VIDEO_OUT" title="O2 MACE video output channel and chip-level configuration">
+  <doc>MACE video output channel registers and the chip-level hardware configuration word.</doc>
+  <space name="mace_video_out" unit="byte"/>
+  <enum name="config_mem_mode">
+    <value name="linear" value="0" grade="established"/>
+    <value name="tiled" value="1" grade="established"/>
+  </enum>
+  <enum name="config_clamping">
+    <value name="none" value="0" grade="established"/>
+    <value name="extended" value="1" grade="established"/>
+    <value name="legal" value="2" grade="established"/>
+    <value name="special_expansion" value="3" grade="established"/>
+  </enum>
+  <enum name="config_pixel_format">
+    <value name="rgba32" value="0" grade="established"/>
+    <value name="rgba5551" value="1" grade="established"/>
+    <value name="yuv422_8" value="2" grade="established"/>
+    <value name="yuv422_10" value="3" grade="established"/>
+    <value name="abgr32" value="4" grade="established"/>
+    <value name="yuva4224" value="5" grade="established"/>
+  </enum>
+  <enum name="config_genlock_source">
+    <value name="none" value="0" grade="established"/>
+    <value name="external" value="1" grade="established"/>
+    <value name="port_ab" value="2" grade="established"/>
+    <value name="port_cd" value="3" grade="established"/>
+  </enum>
+  <enum name="config_port_f_source">
+    <value name="disabled" value="0" grade="established"/>
+    <value name="genlock_passthrough" value="1" grade="established"/>
+    <value name="yuv" value="2" grade="established"/>
+    <value name="alpha" value="3" grade="established"/>
+  </enum>
+  <enum name="config_port_e_source">
+    <value name="disabled" value="0" grade="established"/>
+    <value name="genlock_passthrough" value="1" grade="established"/>
+    <value name="yuv" value="2" grade="established"/>
+    <value name="alpha" value="3" grade="established"/>
+  </enum>
+  <enum name="next_desc_field_to_send">
+    <value name="odd" value="0" grade="established"/>
+    <value name="even" value="1" grade="established"/>
+  </enum>
+  <enum name="hpad_odd_filter_mode">
+    <value name="none" value="0" grade="established"/>
+    <value name="pal_11_12" value="1" grade="established"/>
+    <value name="ntsc_11_10" value="2" grade="established"/>
+    <value name="double_width" value="3" grade="established"/>
+  </enum>
+  <enum name="hpad_even_filter_mode">
+    <value name="none" value="0" grade="established"/>
+    <value name="pal_11_12" value="1" grade="established"/>
+    <value name="ntsc_11_10" value="2" grade="established"/>
+    <value name="double_width" value="3" grade="established"/>
+  </enum>
+  <enum name="vhw_cfg_gbe_framelock_d1_source">
+    <value name="output_ef" value="0" grade="established"/>
+    <value name="external" value="1" grade="established"/>
+    <value name="port_ab" value="2" grade="established"/>
+    <value name="port_cd" value="3" grade="established"/>
+  </enum>
+  <enum name="vhw_cfg_audio_sync_d1_source">
+    <value name="none" value="0" grade="established"/>
+    <value name="external" value="1" grade="established"/>
+    <value name="port_ab" value="2" grade="established"/>
+    <value name="port_cd" value="3" grade="established"/>
+  </enum>
+  <struct name="CONTROL" size="8" grade="established" register="yes" offset="0x0" access="rw" space="mace_video_out" reset="0x0">
+    <doc>---- output channel registers ----
+One channel set, offsets from the start of the output channel window. All
+are 64-bit doubleword accesses. The status register clears the pending
+causes on read; the DMA-active bit is live. The shipped IRIX video driver writes the whole word, changing only its low nine bits; its output recovery routines pulse bit 0.</doc>
+    <field name="int_crime_error" start="8" size="1" type="uint" grade="established"/>
+    <field name="int_fifo_underflow" start="7" size="1" type="uint" grade="established"/>
+    <field name="int_buffer" start="4" size="1" type="uint" grade="established"/>
+    <field name="int_genlock_lost" start="3" size="1" type="uint" grade="established"/>
+    <field name="int_dma_done" start="2" size="1" type="uint" grade="established"/>
+    <field name="int_vsync" start="1" size="1" type="uint" grade="established"/>
+    <field name="dma_enable" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="STATUS" size="8" grade="established" register="yes" offset="0x8" access="r" space="mace_video_out" reset="0x0">
+    <doc>The shipped IRIX output recovery routines read it after their last write and discard the value.</doc>
+    <field name="crime_error" start="8" size="1" type="uint" grade="established"/>
+    <field name="fifo_underflow" start="7" size="1" type="uint" grade="established"/>
+    <field name="buffer" start="4" size="1" type="uint" grade="established"/>
+    <field name="lost_sync" start="3" size="1" type="uint" grade="established"/>
+    <field name="dma_done" start="2" size="1" type="uint" grade="established"/>
+    <field name="vsync" start="1" size="1" type="uint" grade="established"/>
+    <field name="dma_active" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="CONFIG" size="8" grade="established" register="yes" offset="0x10" access="rw" space="mace_video_out" reset="unknown">
+    <doc>The shipped IRIX video driver writes it at start-up.</doc>
+    <field name="sof_count_even" start="22" size="4" type="uint" grade="established"/>
+    <field name="mem_mode" start="21" size="1" type="config_mem_mode" grade="established"/>
+    <field name="interleaved" start="20" size="1" type="uint" grade="established"/>
+    <field name="clamping" start="18" size="2" type="config_clamping" grade="established"/>
+    <field name="notch_filter" start="17" size="1" type="uint" grade="established"/>
+    <field name="pixel_format" start="14" size="3" type="config_pixel_format" grade="established"/>
+    <field name="sof_count_odd" start="10" size="4" type="uint" grade="established"/>
+    <field name="genlock_ecc" start="9" size="1" type="uint" grade="established"/>
+    <field name="genlock_precision" start="8" size="1" type="uint" grade="established"/>
+    <field name="genlock_source" start="6" size="2" type="config_genlock_source" grade="established"/>
+    <field name="genlock_reset" start="5" size="1" type="uint" grade="established"/>
+    <field name="port_f_source" start="3" size="2" type="config_port_f_source" grade="established"/>
+    <field name="port_e_source" start="1" size="2" type="config_port_e_source" grade="established"/>
+    <field name="channel_enable" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="NEXT_DESC" size="8" grade="established" register="yes" offset="0x18" access="rw" space="mace_video_out" reset="unknown">
+    <doc>The shipped IRIX video driver holds the physical address as a zero-extended 32-bit word and ORs a flag byte into it; the output recovery routines write it as well.</doc>
+    <field name="table_address" start="6" size="26" type="uint" grade="established"/>
+    <field name="valid" start="2" size="1" type="uint" grade="established"/>
+    <field name="bit1" start="1" size="1" type="uint" grade="established"/>
+    <field name="field_to_send" start="0" size="1" type="next_desc_field_to_send" grade="established"/>
+  </struct>
+  <struct name="FLD_OFFSET" size="8" grade="established" register="yes" offset="0x20" access="rw" space="mace_video_out" reset="unknown">
+    <doc>The shipped IRIX video driver writes the low halfword of a transfer-record word here.</doc>
+    <field name="byte_offset" start="3" size="13" type="uint" grade="established"/>
+  </struct>
+  <struct name="FIELD_SIZE" size="8" grade="established" register="yes" offset="0x28" access="rw" space="mace_video_out" reset="unknown">
+    <doc>Double-buffered: a new value takes effect at the next field (revision history item 46, printed page 59). The shipped IRIX video driver takes the line count and the bytes per line from one stored value: 243 lines of 2880 bytes in one set and 288 lines in the other.</doc>
+    <field name="lines" start="12" size="10" type="uint" grade="established"/>
+    <field name="bytes" start="3" size="9" type="uint" grade="established"/>
+  </struct>
+  <struct name="HPAD_ODD" size="8" grade="established" register="yes" offset="0x30" access="rw" space="mace_video_out" reset="unknown">
+    <field name="filter_mode" start="40" size="2" type="hpad_odd_filter_mode" grade="established"/>
+    <field name="filter_count" start="30" size="10" type="uint" grade="established"/>
+    <field name="eav_image" start="20" size="10" type="uint" grade="established"/>
+    <field name="eav_eav" start="10" size="10" type="uint" grade="established"/>
+    <field name="eav_sav" start="0" size="10" type="uint" grade="established"/>
+  </struct>
+  <struct name="VPAD_ODD" size="8" grade="established" register="yes" offset="0x38" access="rw" space="mace_video_out" reset="unknown">
+    <field name="image_start" start="30" size="10" type="uint" grade="established"/>
+    <field name="field_end" start="20" size="10" type="uint" grade="established"/>
+    <field name="trailing_blank_start" start="10" size="10" type="uint" grade="established"/>
+    <field name="leading_blank_end" start="0" size="10" type="uint" grade="established"/>
+  </struct>
+  <struct name="HPAD_EVEN" size="8" grade="established" register="yes" offset="0x40" access="rw" space="mace_video_out" reset="unknown">
+    <field name="filter_mode" start="40" size="2" type="hpad_even_filter_mode" grade="established"/>
+    <field name="filter_count" start="30" size="10" type="uint" grade="established"/>
+    <field name="eav_image" start="20" size="10" type="uint" grade="established"/>
+    <field name="eav_eav" start="10" size="10" type="uint" grade="established"/>
+    <field name="eav_sav" start="0" size="10" type="uint" grade="established"/>
+  </struct>
+  <struct name="VPAD_EVEN" size="8" grade="established" register="yes" offset="0x48" access="rw" space="mace_video_out" reset="unknown">
+    <field name="image_start" start="30" size="10" type="uint" grade="established"/>
+    <field name="field_end" start="20" size="10" type="uint" grade="established"/>
+    <field name="trailing_blank_start" start="10" size="10" type="uint" grade="established"/>
+    <field name="leading_blank_end" start="0" size="10" type="uint" grade="established"/>
+  </struct>
+  <struct name="GEN_DLY" size="8" grade="established" register="yes" offset="0x50" access="rw" space="mace_video_out" reset="unknown">
+  </struct>
+  <struct name="VHW_CFG" size="8" grade="established" from="census: 1 sites, 1 routines" register="yes" offset="0x58" access="rw" space="mace_video_out" reset="unknown">
+    <doc>The shipped IRIX video driver releases the port A/B reset (bit 0) and the port C/D reset (bit 2) whenever an input or output is set up, and its video probe reads bits 35:32; the value that identifies the part is not recorded.</doc>
+    <field name="revision" start="32" size="4" type="uint" grade="established"/>
+    <field name="sof_count_even" start="19" size="4" type="uint" grade="established"/>
+    <field name="gpibo" start="18" size="1" type="uint" grade="established"/>
+    <field name="sof_count_odd" start="14" size="4" type="uint" grade="established"/>
+    <field name="gbe_framelock_d1_ecc" start="13" size="1" type="uint" grade="established"/>
+    <field name="gbe_framelock_d1_precision" start="12" size="1" type="uint" grade="established"/>
+    <field name="gbe_framelock_d1_source" start="10" size="2" type="vhw_cfg_gbe_framelock_d1_source" grade="established"/>
+    <field name="gbe_framelock_reset" start="9" size="1" type="uint" grade="established"/>
+    <field name="audio_sync_d1_ecc" start="8" size="1" type="uint" grade="established"/>
+    <field name="audio_sync_d1_precision" start="7" size="1" type="uint" grade="established"/>
+    <field name="audio_sync_d1_source" start="5" size="2" type="vhw_cfg_audio_sync_d1_source" grade="established"/>
+    <field name="audio_sync_reset" start="4" size="1" type="uint" grade="established"/>
+    <field name="port_cd_select" start="3" size="1" type="uint" grade="established"/>
+    <field name="port_cd_reset" start="2" size="1" type="uint" grade="established"/>
+    <field name="port_ab_select" start="1" size="1" type="uint" grade="established"/>
+    <field name="port_ab_reset" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="DMA_DESC" size="8" grade="established" register="yes" offset="0x80" access="rw" count="8" stride="8" space="mace_video_out" reset="unknown">
+  </struct>
+  <constant name="BASE" value="0x1f200000" grade="established"/>
+</genxml>

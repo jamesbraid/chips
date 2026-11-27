@@ -1,0 +1,88 @@
+<?xml version="1.0" ?>
+<!-- generated from devices/mace_isa/registers.toml by defs-gen - do not edit, change the source -->
+<!-- defs-gen 4 -->
+<!-- input sha256 e40cf3b50d1c76fa8e608a0bc468288e3245476c288db8d0f0bc0a8e380f250f -->
+<genxml unit="mace_isa" prefix="MACE_ISA" title="O2 MACE ISA control block: ring base, miscellaneous control, interrupt status and mask, DP-RAM and parallel DMA" from="published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers">
+  <doc>MACE ISA control block (peripheral controller sub-block 001): the ring base with the external reset, the miscellaneous control, the interrupt status and mask, the DP-RAM and the parallel port DMA channel. Offsets are from the block base (constant BASE). The serial port DMA pages of the same block are in mace_serial_dma.</doc>
+  <struct name="RINGBASE" size="8" grade="established" from="census: 9 sites, 6 routines" register="yes" offset="0x0" access="rw" reset="0x1">
+    <doc>Bit 0 asserts the external serial and parallel controller reset; it resets to one and writing zero releases it (established, printed page 123). That reset drives the RstISA pin in the ISA pin group, not a PCI pin (established, printed page 185). Bits 31:15 hold the 32 KiB-aligned base of the peripheral DMA rings (established, printed page 123). Bits 14:1 are reserved, read-only and read as zeros, and the base field resets to zero (established, printed page 123, table 53). The shipped IRIX PS/2 attach routine nonetheless tests bit 4 as a revision flag: questions/mace-register-conflicts.md.</doc>
+    <field name="dma_ring_base" start="15" size="17" type="uint" grade="established"/>
+    <field name="ext_reset" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="MISC" size="8" grade="established" from="census: 30 sites, 14 routines" register="yes" offset="0x8" access="rw" reset="0x20">
+    <doc>Flash-ROM, Number-In-a-Can line, LED, DP-RAM and test control. Bits 8:0 are defined and the rest read zero (established, printed page 122). Reset is 0x20: only the green LED disable bit is set (established, printed page 124). Like the other registers in the block it is 64-bit aligned and read or written by 64-bit programmed I/O. The specification does not say what a narrower access does (unknown, printed page 122).</doc>
+    <field name="sa20_enable" start="8" size="1" type="uint" grade="established"/>
+    <field name="test_ust_timer" start="7" size="1" type="uint" grade="established"/>
+    <field name="dp_ram_enable" start="6" size="1" type="uint" grade="established"/>
+    <field name="led_green" start="5" size="1" type="uint" grade="established"/>
+    <field name="led_red" start="4" size="1" type="uint" grade="established"/>
+    <field name="nic_data" start="3" size="1" type="uint" grade="established"/>
+    <field name="nic_deassert" start="2" size="1" type="uint" grade="established"/>
+    <field name="pwd_clear" start="1" size="1" type="uint" grade="established"/>
+    <field name="flash_we" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="INT_STATUS" size="8" grade="established" from="census: 9 sites, 7 routines" register="yes" offset="0x10" access="rw" reset="unknown">
+    <doc>Level sources summed into CRIME interrupt groups. Bits 16, 22 and 28 are read/write for external parallel and serial-DMA edge requests; the other listed sources are read-only (established, printed page 125). Timer compares 0, 1 and 2 are bits 13, 14 and 15, the RTC is bit 8, serial device A is bit 20 and serial device B is bit 26 (established, printed page 125). Status bits 0 to 7 OR into CRIME bit 6, bits 8 to 15 into CRIME bit 5 and bits 16 to 31 into CRIME bit 4. A group signals CRIME whenever its level changes (established, printed page 179).</doc>
+    <field name="serial_b_rx_overrun" start="31" size="1" type="uint" grade="established"/>
+    <field name="serial_b_rx_threshold" start="30" size="1" type="uint" grade="established"/>
+    <field name="serial_b_tx_error" start="29" size="1" type="uint" grade="established"/>
+    <field name="serial_b_tx_pair" start="28" size="1" type="uint" grade="established"/>
+    <field name="serial_b_tx_threshold" start="27" size="1" type="uint" grade="established"/>
+    <field name="serial_b" start="26" size="1" type="uint" grade="established"/>
+    <field name="serial_a_rx_overrun" start="25" size="1" type="uint" grade="established"/>
+    <field name="serial_a_rx_threshold" start="24" size="1" type="uint" grade="established"/>
+    <field name="serial_a_tx_error" start="23" size="1" type="uint" grade="established"/>
+    <field name="serial_a_tx_pair" start="22" size="1" type="uint" grade="established"/>
+    <field name="serial_a_tx_threshold" start="21" size="1" type="uint" grade="established"/>
+    <field name="serial_a" start="20" size="1" type="uint" grade="established"/>
+    <field name="timer_compare2" start="15" size="1" type="uint" grade="established"/>
+    <field name="timer_compare1" start="14" size="1" type="uint" grade="established"/>
+    <field name="timer_compare0" start="13" size="1" type="uint" grade="established"/>
+    <field name="ps2_mouse_poll" start="12" size="1" type="uint" grade="established"/>
+    <field name="ps2_mouse_irq" start="11" size="1" type="uint" grade="established"/>
+    <field name="ps2_kbd_poll" start="10" size="1" type="uint" grade="established"/>
+    <field name="ps2_kbd_irq" start="9" size="1" type="uint" grade="established"/>
+    <field name="rtc" start="8" size="1" type="uint" grade="established"/>
+    <field name="audio_playback2_error" start="7" size="1" type="uint" grade="established"/>
+    <field name="audio_playback2_threshold" start="6" size="1" type="uint" grade="established"/>
+    <field name="audio_playback1_error" start="5" size="1" type="uint" grade="established"/>
+    <field name="audio_playback1_threshold" start="4" size="1" type="uint" grade="established"/>
+    <field name="audio_capture_overflow" start="3" size="1" type="uint" grade="established"/>
+    <field name="audio_capture_threshold" start="2" size="1" type="uint" grade="established"/>
+    <field name="audio_volume" start="1" size="1" type="uint" grade="established"/>
+    <field name="audio_codec_mask" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="INT_MASK" size="8" grade="established" from="census: 24 sites, 12 routines" register="yes" offset="0x18" access="rw" reset="unknown">
+    <doc>Gates delivery of the status bits. Page 147 has the timer condition cleared by writing its compare register and the mask handled separately, so a mask bit is read as not clearing the condition behind a status bit (inferred; the specification does not state it). Reset value not stated.</doc>
+  </struct>
+  <struct name="DP_RAM" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers" register="yes" offset="0x2000" access="rw" count="1024" stride="8" reset="unknown">
+    <doc>DP-RAM, programmed I/O access. The specification's register map gives the range 0x312000 to 0x313ff8 (printed page 122, table 52), 1024 doublewords. Writes need the DP-RAM enable bit of misc (established for the range and the enable, printed page 124). What the memory holds and who else reads it is not stated (unknown).</doc>
+  </struct>
+  <struct name="PAR_CONTEXT_A" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers" register="yes" offset="0x4000" access="rw" reset="unknown">
+    <doc>Parallel DMA buffer context A. The hardware consumes it and sets the matching valid bit in par_cntl_stat (established, printed page 132, table 65). The reset value is printed as unknown (X). The length field holds the byte count minus one and a buffer must not cross a 4 KiB page boundary. Output buffers may start on any byte, input buffers must be 64-byte aligned (printed page 132).</doc>
+    <field name="last" start="63" size="1" type="uint" grade="established"/>
+    <field name="length" start="32" size="12" type="uint" grade="established"/>
+    <field name="base_address" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="PAR_CONTEXT_B" size="8" grade="established" from="published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers" register="yes" offset="0x4008" access="rw" reset="unknown">
+    <doc>Parallel DMA buffer context B, same layout as context A (established, printed page 132, table 65). The reset value is printed as unknown (X).</doc>
+    <field name="last" start="63" size="1" type="uint" grade="established"/>
+    <field name="length" start="32" size="12" type="uint" grade="established"/>
+    <field name="base_address" start="0" size="32" type="uint" grade="established"/>
+  </struct>
+  <struct name="PAR_CNTL_STAT" size="8" grade="established" from="census: 23 sites, 6 routines" register="yes" offset="0x4010" access="rw" reset="0x4">
+    <doc>Parallel DMA control and status, bits 4:0. Only the reset bit is set after reset, so the channel starts held in reset (established, printed page 132, table 66). Bits 4 and 3 are read-only.</doc>
+    <field name="context_a_valid" start="4" size="1" type="uint" grade="established"/>
+    <field name="context_b_valid" start="3" size="1" type="uint" grade="established"/>
+    <field name="reset" start="2" size="1" type="uint" grade="established"/>
+    <field name="dma_enable" start="1" size="1" type="uint" grade="established"/>
+    <field name="direction" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="PAR_DIAGNOSTIC" size="8" grade="established" from="census: 5 sites, 2 routines" register="yes" offset="0x4018" access="r" reset="0x0">
+    <doc>Parallel DMA diagnostic, bits 13:0, read-only (established, printed page 132, table 67).</doc>
+    <field name="counter" start="2" size="12" type="uint" grade="established"/>
+    <field name="context_active" start="1" size="1" type="uint" grade="established"/>
+    <field name="context_in_use" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <constant name="BASE" value="0x1f310000" grade="established"/>
+</genxml>

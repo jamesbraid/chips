@@ -1,0 +1,17 @@
+<?xml version="1.0" ?>
+<!-- generated from devices/mace_uart/registers.toml by defs-gen - do not edit, change the source -->
+<!-- defs-gen 4 -->
+<!-- input sha256 44bd198b84a94775480bb82080661f75c0f85e570a972e202e1c92da4e1cf335 -->
+<genxml unit="mace_uart" prefix="MACE_UART" title="O2 MACE external 16550-compatible serial port: modem control and scratch registers" from="TI TL16PIR552PH data sheet, SLLS222A (December 1995, revised August 1996)">
+  <doc>One external serial port of the MACE chip, a 16550-compatible UART. Offsets are from each port's base (the SERIAL_A_BASE and SERIAL_B_BASE constants here). Only the modem control and scratch registers are defined here; the rest of the register set is in platforms/ip32/mace-base.md.</doc>
+  <struct name="MCR" size="1" grade="inferred" from="TI TL16PIR552PH data sheet, SLLS222A (December 1995, revised August 1996)" register="yes" offset="0x400" access="rw" reset="0x0">
+    <doc>Modem control register of one port. Master reset clears every bit, and bits 6 and 7 are permanently zero (inferred, printed page 25). Bit 3 enables the port's external serial interrupt output (inferred, printed page 30).</doc>
+    <field name="ext_int_enable" start="3" size="1" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="SCRATCH" size="1" grade="inferred" from="TI TL16PIR552PH data sheet, SLLS222A (December 1995, revised August 1996)" register="yes" offset="0x700" access="rw" reset="unknown">
+    <doc>Scratch byte for programmer use, with DLAB clear. Master reset has no effect on it (inferred, printed page 25). With DLAB set, the same position holds the clock prescaler and the infrared select. That use has no field here: the MACE specification gives the infrared select as bit 7 and the TI data sheet only calls it the seventh bit, which platforms/ip32/mace-base.md records.</doc>
+  </struct>
+  <constant name="REG_STRIDE" value="0x100" grade="established"/>
+  <constant name="SERIAL_A_BASE" value="0x1f390000" grade="established"/>
+  <constant name="SERIAL_B_BASE" value="0x1f398000" grade="established"/>
+</genxml>

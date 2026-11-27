@@ -1,0 +1,219 @@
+# Hand-maintained from the census (devices/mace/census/); the specification gives these blocks no register tables. Not generated.
+unit = "mace_isa_ext"
+prefix = "MACE_ISA_EXT"
+name_source = "ours"
+name_cite = "A register carries name_source public when its own name is the spelling a public document prints: the NetBSD sgimips MACE headers, the Linux ip32 mace.h, the Linux rtc-ds1685 header or a specification register name. Field, enum and constant names are our descriptive spellings, from the specification text unless an item says otherwise."
+title = "O2 MACE external ISA space: parallel port, ECP registers and calendar clock"
+doc = "The external ISA space of MACE: the Centronics/EPP parallel port first, the ECP1284 registers 32 KiB above it, the two 16550-compatible serial ports 64 KiB and 96 KiB above it (mace_uart) and the Dallas calendar clock 128 KiB above it (specification table 68, printed page 133). Offsets are from the block base (constant BASE). Each 8-bit register occupies a 256-byte slice, one register per slice, in byte lane 7 of its 64-bit slot. This unit lists the registers the shipped code reaches by constant address, with the access direction the code uses: the specification calls each range read/write and prints no per-register table. The calendar clock register names are the register numbers of the DS1685 header that Linux uses for the same device, inferred from the shipped routines calling the part a Dallas clock; the register number is the offset divided by 0x100."
+from = "census: loads and stores in the shipped binaries (devices/mace/census/); MACE I/O ASIC Specification, chip revision 2.0, table 68"
+public_from = ["MACE I/O ASIC Specification", "census:"]
+
+[registers.parallel]
+offset = 0x0
+access = "w"
+width = 8
+grade = "established"
+from = "census: 18 sites, 6 routines"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_isa parallel; NetBSD sys/arch/sgimips/mace/macereg.h MACE_ISA_EPP_BASE"
+
+[registers.parallel_100]
+offset = 0x100
+access = "r"
+width = 8
+grade = "established"
+from = "census: 27 sites, 9 routines"
+
+[registers.parallel_200]
+offset = 0x200
+access = "rw"
+width = 8
+grade = "established"
+from = "census: 59 sites, 10 routines"
+
+[registers.parallel_300]
+offset = 0x300
+access = "rw"
+width = 8
+grade = "established"
+from = "census: 46 sites, 7 routines"
+
+[registers.parallel_400]
+offset = 0x400
+access = "rw"
+width = 8
+grade = "established"
+from = "census: 41 sites, 6 routines"
+
+[registers.ecp1284_8200]
+offset = 0x8200
+access = "rw"
+width = 8
+grade = "established"
+from = "census: 46 sites, 10 routines"
+
+[registers.rtc_secs]
+offset = 0x20000
+access = "rw"
+width = 8
+grade = "established"
+from = "census: 6 sites, 3 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_SECS"
+
+[registers.rtc_secs_alarm]
+offset = 0x20100
+access = "w"
+width = 8
+grade = "established"
+from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_SECS_ALARM"
+
+[registers.rtc_mins]
+offset = 0x20200
+access = "rw"
+width = 8
+grade = "established"
+from = "census: 7 sites, 4 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_MINS"
+
+[registers.rtc_mins_alarm]
+offset = 0x20300
+access = "w"
+width = 8
+grade = "established"
+from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_MINS_ALARM"
+
+[registers.rtc_hrs]
+offset = 0x20400
+access = "rw"
+width = 8
+grade = "established"
+from = "census: 7 sites, 4 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_HRS"
+
+[registers.rtc_hrs_alarm]
+offset = 0x20500
+access = "w"
+width = 8
+grade = "established"
+from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_HRS_ALARM"
+
+[registers.rtc_wday]
+offset = 0x20600
+access = "rw"
+width = 8
+grade = "established"
+from = "census: 6 sites, 3 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_WDAY"
+
+[registers.rtc_mday]
+offset = 0x20700
+access = "rw"
+width = 8
+grade = "established"
+from = "census: 7 sites, 4 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_MDAY"
+
+[registers.rtc_month]
+offset = 0x20800
+access = "rw"
+width = 8
+grade = "established"
+from = "census: 7 sites, 4 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_MONTH"
+
+[registers.rtc_year]
+offset = 0x20900
+access = "rw"
+width = 8
+grade = "established"
+from = "census: 6 sites, 3 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_YEAR"
+
+[registers.rtc_ctrl_a]
+offset = 0x20a00
+access = "rw"
+width = 8
+grade = "established"
+from = "census: 86 sites, 24 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_CTRL_A"
+
+[registers.rtc_ctrl_b]
+offset = 0x20b00
+access = "rw"
+width = 8
+grade = "established"
+from = "census: 22 sites, 5 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_CTRL_B"
+
+[registers.rtc_ctrl_c]
+offset = 0x20c00
+access = "r"
+width = 8
+grade = "established"
+from = "census: 4 sites, 4 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_CTRL_C"
+
+[registers.rtc]
+offset = 0x20e00
+access = "rw"
+width = 8
+grade = "established"
+from = "census: 5 sites, 3 routines"
+
+[registers.rtc_century]
+offset = 0x24800
+access = "rw"
+width = 8
+grade = "established"
+from = "census: 6 sites, 3 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_CENTURY"
+
+[registers.rtc_mday_alarm]
+offset = 0x24900
+access = "w"
+width = 8
+grade = "established"
+from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_MDAY_ALARM"
+
+[registers.rtc_ext_ctrl_4a]
+offset = 0x24a00
+access = "rw"
+width = 8
+grade = "established"
+from = "census: 34 sites, 10 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_EXT_CTRL_4A"
+
+[registers.rtc_ext_ctrl_4b]
+offset = 0x24b00
+access = "rw"
+width = 8
+grade = "established"
+from = "census: 28 sites, 6 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_EXT_CTRL_4B"
+
+[constants]
+BASE = { value = 0x1f380000, grade = "established", doc = "physical base of the external ISA I/O space (specification address map, printed page 181)" }
+REG_STRIDE = { value = 0x100, grade = "established", doc = "each external 8-bit register occupies a 256-byte slice (printed page 133)" }
+ECP_BASE = { value = 0x1f388000, grade = "established", doc = "ECP1284 parallel port registers, at the ISA base plus 0x8000 (printed page 133)" }
+RTC_BASE = { value = 0x1f3a0000, grade = "established", doc = "external Dallas calendar clock, at the ISA base plus 0x20000 (printed page 133); its register contents are in the clock's own contract" }

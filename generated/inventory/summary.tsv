@@ -1,7 +1,7 @@
 table	rows	out_of_scope	understood	understood_with_open	understood_distinct	templated	located	named_only	undocumented	no_software_dependency	pct_understood	pct_located_or_better	pct_mentioned	pct_done	unresolved_sites	truncated	audited_real_pct	audited_sample	audited_date	computes	reused	multi_unit	shared_address	address_unknown	input
 binaries	3092	0	625	0	625	4	5	177	2285	0	20.2	20.4	26.1	20.2							0				
-functions	6836	91457	1204	188	924	3684	3884	1649	99	0	17.6	74.4	98.6	17.6			85.0	20	2026-11-02		0	0	18	0	
-functions (distinct names)	2570	21681	651	153	647	1826	1859	27	33	0	25.3	97.7	98.7	25.3							0				
+functions	6836	91457	1205	188	925	3683	3883	1649	99	0	17.6	74.4	98.6	17.6			85.0	20	2026-11-02		0	0	18	0	
+functions (distinct names)	2570	21681	652	153	648	1825	1858	27	33	0	25.4	97.7	98.7	25.4							0				
 mmio	87	0	61	2	59	0	0	26	0	0	70.1	70.1	100.0	70.1	23						0				
 tokens	0	0	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
 ioctls	6	0	6	0	1	0	0	0	0	0	100.0	100.0	100.0	100.0							0				
@@ -1821,7 +1821,7 @@ functions in IP32/usr/cpu/sysgen/IP32boot/mhpckm.o	24	0	1	0	1	21	21	2	0	0	4.2	91
 functions in IP32/usr/cpu/sysgen/IP32boot/mloadidbg.o	0	10	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
 functions in IP32/usr/cpu/sysgen/IP32boot/mouse.a(pcmouse.o)	0	5	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
 functions in IP32/usr/cpu/sysgen/IP32boot/msg.o	0	11	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
-functions in IP32/usr/cpu/sysgen/IP32boot/mvp.o	169	0	2	0	2	167	167	0	0	0	1.2	100.0	100.0	1.2							0	0	2	0	
+functions in IP32/usr/cpu/sysgen/IP32boot/mvp.o	169	0	3	0	3	166	166	0	0	0	1.8	100.0	100.0	1.8							0	0	2	0	
 functions in IP32/usr/cpu/sysgen/IP32boot/namefs.a(namevfs.o)	0	12	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
 functions in IP32/usr/cpu/sysgen/IP32boot/namefs.a(namevno.o)	0	21	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
 functions in IP32/usr/cpu/sysgen/IP32boot/nfs.a(bootparam_xdr.o)	0	9	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
