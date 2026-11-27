@@ -5,8 +5,8 @@
 /* input sha256 9aba5c9828877637d1ac2506f37913f981c38b7612f553b391e6130568822e3b */
 /* Adaptec AIC-7880 SCSI controller on the O2: identity and storage sizes */
 /* Names are SGI_AIC7880_LIMITS_*; name source: ours. */
-#ifndef HW_SGI_GPU_SGI_AIC7880_LIMITS_REGS_H
-#define HW_SGI_GPU_SGI_AIC7880_LIMITS_REGS_H
+#ifndef HW_SGI_AIC7880_LIMITS_REGS_H
+#define HW_SGI_AIC7880_LIMITS_REGS_H
 
 #include "hw/core/registerfields.h"
 
@@ -25,4 +25,4 @@
 #define SGI_AIC7880_LIMITS_SEQUENCER_WORD_BITS 0x1du /* inferred */
 #define SGI_AIC7880_LIMITS_SEQUENCER_WORD_BYTES 0x4u /* inferred */
 
-#endif /* HW_SGI_GPU_SGI_AIC7880_LIMITS_REGS_H */
+#endif /* HW_SGI_AIC7880_LIMITS_REGS_H */

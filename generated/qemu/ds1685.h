@@ -7,8 +7,8 @@
  * Octane2 system boards) */
 /* Names are SGI_DS1685_*; name source: ours (the constants, which are our own
  * sizes and timing figures; each register names its own source). */
-#ifndef HW_SGI_GPU_SGI_DS1685_REGS_H
-#define HW_SGI_GPU_SGI_DS1685_REGS_H
+#ifndef HW_SGI_DS1685_REGS_H
+#define HW_SGI_DS1685_REGS_H
 
 #include "hw/core/registerfields.h"
 
@@ -268,4 +268,4 @@ REG8(SGI_DS1685_EXTENDED_RAM, 0x0)
 #define SGI_DS1685_RAM_TOTAL_BYTES 0xf2u /* established */
 #define SGI_DS1685_UPDATE_LEAD_US 0xf4u /* established */
 
-#endif /* HW_SGI_GPU_SGI_DS1685_REGS_H */
+#endif /* HW_SGI_DS1685_REGS_H */
