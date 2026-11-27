@@ -1,6 +1,6 @@
 {
  "generator": "defs-gen 4",
- "input_sha256": "7a27d2922890b63bdc7b63e5987d6635761be56c0bfa930e19e752505dca5231",
+ "input_sha256": "887fc6a2d178ea0bcfc37cce69ce512c63a17aefc094166a7ebd530645ee85bf",
  "schema": "defs-flat/1",
  "source": "devices/rad1/registers.toml",
  "profile": "public",
@@ -356,6 +356,40 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "rad1",
+   "kind": "register",
+   "name": "chip_status1",
+   "offset": 56,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "rad1",
+   "kind": "register",
+   "name": "chip_status0",
+   "offset": 60,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "rad1",
+   "kind": "field",
+   "name": "chip_status0.aes_rate_code",
+   "hi": 26,
+   "lo": 24,
    "grade": "inferred"
   },
   {
@@ -860,9 +894,9 @@
    "unit": "rad1",
    "kind": "field",
    "name": "clockgen_load.divisor_minus_1",
-   "hi": 8,
+   "hi": 7,
    "lo": 0,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "rad1",
@@ -904,17 +938,43 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg"
+   "grade": "established"
   },
   {
    "unit": "rad1",
    "kind": "field",
-   "name": "clockgen_master_3.master_192k",
-   "hi": 0,
+   "name": "clockgen_master_3.source",
+   "hi": 2,
    "lo": 0,
-   "grade": "inferred",
-   "from": "public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg"
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "enum_value",
+   "name": "clockgen_master_3.source.xtal_44k1",
+   "value": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "enum_value",
+   "name": "clockgen_master_3.source.xtal_48k",
+   "value": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "enum_value",
+   "name": "clockgen_master_3.source.adat_recovered",
+   "value": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "enum_value",
+   "name": "clockgen_master_3.source.aes_recovered",
+   "value": 3,
+   "grade": "established"
   },
   {
    "unit": "rad1",
@@ -927,17 +987,43 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg"
+   "grade": "established"
   },
   {
    "unit": "rad1",
    "kind": "field",
-   "name": "clockgen_master_2.master_192k",
-   "hi": 0,
+   "name": "clockgen_master_2.source",
+   "hi": 2,
    "lo": 0,
-   "grade": "inferred",
-   "from": "public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg"
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "enum_value",
+   "name": "clockgen_master_2.source.xtal_44k1",
+   "value": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "enum_value",
+   "name": "clockgen_master_2.source.xtal_48k",
+   "value": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "enum_value",
+   "name": "clockgen_master_2.source.adat_recovered",
+   "value": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "enum_value",
+   "name": "clockgen_master_2.source.aes_recovered",
+   "value": 3,
+   "grade": "established"
   },
   {
    "unit": "rad1",
@@ -950,17 +1036,43 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg"
+   "grade": "established"
   },
   {
    "unit": "rad1",
    "kind": "field",
-   "name": "clockgen_master_1.master_192k",
-   "hi": 0,
+   "name": "clockgen_master_1.source",
+   "hi": 2,
    "lo": 0,
-   "grade": "inferred",
-   "from": "public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg"
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "enum_value",
+   "name": "clockgen_master_1.source.xtal_44k1",
+   "value": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "enum_value",
+   "name": "clockgen_master_1.source.xtal_48k",
+   "value": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "enum_value",
+   "name": "clockgen_master_1.source.adat_recovered",
+   "value": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "enum_value",
+   "name": "clockgen_master_1.source.aes_recovered",
+   "value": 3,
+   "grade": "established"
   },
   {
    "unit": "rad1",
@@ -973,17 +1085,43 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg"
+   "grade": "established"
   },
   {
    "unit": "rad1",
    "kind": "field",
-   "name": "clockgen_master_0.master_192k",
-   "hi": 0,
+   "name": "clockgen_master_0.source",
+   "hi": 2,
    "lo": 0,
-   "grade": "inferred",
-   "from": "public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg"
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "enum_value",
+   "name": "clockgen_master_0.source.xtal_44k1",
+   "value": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "enum_value",
+   "name": "clockgen_master_0.source.xtal_48k",
+   "value": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "enum_value",
+   "name": "clockgen_master_0.source.adat_recovered",
+   "value": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "rad1",
+   "kind": "enum_value",
+   "name": "clockgen_master_0.source.aes_recovered",
+   "value": 3,
+   "grade": "established"
   },
   {
    "unit": "rad1",

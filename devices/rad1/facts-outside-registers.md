@@ -195,6 +195,62 @@ behind the bridge is **inferred** from listing order alone. The raw captures wer
 not re-read for this update, so the ICE1724 placement stays **inferred** until a
 capture settles it.
 
+## Public Linux driver (2008 posting)
+
+- **Identity.** Linux/MIPS mailing list, message-id `48914C74.6090309@gentoo.org`, 31 July 2008, from Kumba, subject "[PATCH/RFC]: SGI Octane (IP30)
+  Patches, Part two, Octane core". Read in full from the list archive held in the Library's mail roots (the whole 212 KB message, one patch attachment).
+  The usual public address for a list post is `https://lore.kernel.org/linux-mips/48914C74.6090309@gentoo.org/`; it answered 403 to a script, so that
+  URL is **not verified**. The patch carries `sound/pci/rad1.c` and `include/sound/rad1.h` (copyright Stanislaw Skowronek, 2004 to 2007), a Bridge fixup for
+  RAD1, and the rest of the Octane port. The match with chips' earlier citation is now **confirmed**.
+- **Provenance caveat.** The driver's start-up comment says its hex values were taken by running parts of the IRIX kernel in user space and reading the run-time
+  state. Agreement between its start-up writes and the IRIX driver (for example `0x08000010` and `0x00fac688` at `0x74` and `0x78`, the reset sequence, the clock
+  generator word layout) is therefore **not independent evidence**. What is independent is what it does that IRIX does not: poll the running descriptor with no
+  status ring, take 1 MiB rings, and clear the Bridge swap bits.
+- **What it adds.** Register names for `0x38` and `0x3c`; the AES3 rate-code table (see `chip_status0`); the sample format it exposes (24-bit samples in 32-bit
+  words, big-endian host order, two channels, 32000 to 48000 Hz, 4096-byte periods, 4 to 256 periods, at most 1 MiB); the use of the running descriptor's control word as
+  the progress counter; and the Bridge setting below. It never starts the status ring, never uses the position bank (`0x04` to `0x2c`), and takes no interrupt
+  (it polls from a timer every tick).
+
+## Answers for an NT audio driver design
+
+Each answer carries its grade and what would settle the open part. Binary reads are of the 6.5.30 IP30 `rad_dd.o` (`rad_start_dma`, `rad_start_status_dma`, `rad_set_clockgen`,
+`rad_create_mclks`); IP27 and IP35 have the same call structure by relocation but their start routines were not re-read.
+
+**1. Does the position advance with the status ring off?** Yes for the hardware in the two ways a driver can see it. **Software expectation, two sources, not measured.**
+- IRIX: on the first channel start `rad_start_dma` writes the descriptor, sets the channel's enable bit, then waits up to 50 times 10 microseconds for a position register
+  (BAR0 + index * 4 - 0x40, the position bank) to change, retrying the enable up to six times. Only afterwards does it call `rad_start_status_dma`, which is a no-op wait
+  (300 microseconds) if the ring already runs. The ring flag starts clear, so on a first start the ring is off while the driver depends on the register advancing. **Established**
+  as the driver's dependency; the same code path decides which register it reads, so a channel started with the ring on is the other case.
+- Linux: never starts the ring and tracks progress from the running descriptor's control word (`0x4c0 + 8 * n + 4`, upper bits count toward zero), which
+  chips already lists as the working descriptors.
+- A driver that needs no timestamps can use the running descriptor with no ring, as Linux does. The position bank adds the frame count and a counter splice. Settling the part
+  that no source covers (whether the bank advances after the ring was on and then stopped): a register read on an Octane2 (a physical test, needs a proposal first).
+
+**2. Maximum ring size.** The descriptor control word holds the length as a negative multiple of 128 bytes in bits 31:7 (25 bits, **established** from the driver's arithmetic and Linux's mask `0xffffff80`).
+- IRIX uses 4 KiB (analog, AES3) and 16 KiB (ADAT) rings and a 16 KiB status ring (**established**).
+- Linux programs one descriptor for up to 1 MiB (4096-byte periods, 256 periods) and warns when the size is not a multiple of 128 (**software expectation**: a driver that ran on Octane hardware).
+- The silicon limit above 1 MiB is **unknown**; the field width allows far more. What would settle it: a larger ring on hardware. For a 10 ms tick at 44.1 kHz stereo (8 bytes a frame), 16 KiB (46 ms) is the IRIX ADAT size and is enough.
+
+**3. Bridge DMA swap for a little-endian host.** **Inferred: leave both swap bits clear.**
+- Linux on the big-endian Octane clears both DMA swap bits (translated and direct, bits 20 and 19 of the Bridge device register) for RAD1 after setting them for every slot at probe, and exposes the
+  samples as big-endian 32-bit words (**software expectation**).
+- The IRIX driver passes neither the byte-stream nor the word-values flag when it maps DMA (flags `0x50`, 64-bit addresses and the command-stream hint), so it inherits whatever the slot held;
+  what the Octane PROM leaves is **unknown**.
+- The Bridge specification's appendix on swapping (rev 4.0, tables 75 and 91) shows that with the swap bit clear a 32-bit word keeps its bit positions between the system bus and PCI in both a big-endian
+  and a little-endian system. A little-endian host writing native 32-bit sample words therefore presents the same word values as the Octane does, so the setting is the same: swap clear. The tables cover
+  processor-to-PCI transfers; that DMA through the same swapper behaves alike is the specification's text, not a table, and 64-bit data phases (tables 80 and 96) are not settled
+  (see [the Bridge page](../bridge/family.md)). The IP35 boards use the PIC's per-address swap controls instead of this bit; what the IRIX driver leaves there was not read.
+- What would settle it: a played ramp on a little-endian host with swap clear, or the RAD1 card's own document.
+
+**4. Sample rates beyond 44.1 kHz.** Every rate is a master divided by an integer plus a fraction, per generator (`clockgen_load`, `clockgen_frac`, `clockgen_master_n`).
+- Linux divides 176.4 kHz when the rate divides it exactly and 192 kHz otherwise, so it gets 32000, 44100 and 48000 exactly (192000/6, 176400/4, 192000/4) and arbitrary rates between 32 and 48 kHz
+  approximately, with the fraction reduced to 16 bits. 22050 and 11025 divide 176400 exactly (divisors 8 and 16) and 8000 and 16000 divide 192000 (24 and 12), though Linux's ALSA limits stop at 32 kHz. **Software expectation.**
+- IRIX computes the same split (integer divisor less one in eight bits, remainder and `0x10000 - denominator` in the second word, bit 10 when the fraction is under half) and attaches each generator to one of its master objects:
+  44.1 kHz crystal (select 0), 48 kHz crystal (1), ADAT recovered clock (2), AES3 recovered clock (3), plus two video-derived masters (selects 0 and 1 too). The rate is capped at the master. **Established** for the layout and the select values.
+- The generator input being four times the object's rate is **inferred** (the factor 4 stored in each object next to the select, and Linux's 176.4 and 192 kHz masters).
+- The AES3 input rate codes (`chip_status0`): 32000, 44056, 44100, 48000, in the Linux table. The upper limit with an eight-bit divisor is the master rate; the lowest rate is the master divided by 256 (**inferred**).
+- Unknown: the effect of the two flag bits, whether any generator can run from a rate above 48 kHz (no software tries), and the jitter behaviour. Settle with a capture on hardware.
+
 ## Not settled
 
 - **The `0x40` writes on board 13.** Settled for the IP30 object in the verification pass:

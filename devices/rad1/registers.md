@@ -1,6 +1,6 @@
 <!-- generated from devices/rad1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 7a27d2922890b63bdc7b63e5987d6635761be56c0bfa930e19e752505dca5231 -->
+<!-- input sha256 887fc6a2d178ea0bcfc37cce69ce512c63a17aefc094166a7ebd530645ee85bf -->
 
 # SGI RAD digital audio ASIC (PCI 10a9:0005) register contract
 
@@ -27,6 +27,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `pos_analog_out_a` | 0x2c | r | 32 |  |  | unknown | established |  |
 | `ust_counter` | 0x30 | r | 32 |  |  | unknown | established |  |
 | `sync_status` | 0x34 | r | 32 |  |  | unknown | inferred |  |
+| `chip_status1` | 0x38 | r | 32 |  |  | unknown | inferred |  |
+| `chip_status0` | 0x3c | r | 32 |  |  | unknown | inferred |  |
 | `ust_control` | 0x40 | w | 32 |  |  | unknown | inferred |  |
 | `adat_in_ctrl` | 0x44 | rw | 32 |  |  | unknown | established |  |
 | `aes_in_ctrl` | 0x48 | rw | 32 |  |  | unknown | established |  |
@@ -46,10 +48,10 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `analog_out_mode` | 0x90 | w | 32 |  |  | unknown | established |  |
 | `clockgen_load` | 0xa0 | w | 32 |  |  | unknown | established |  |
 | `clockgen_frac` | 0xa4 | w | 32 |  |  | unknown | established |  |
-| `clockgen_master_3` | 0xa8 | w | 32 |  |  | unknown | inferred | public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg |
-| `clockgen_master_2` | 0xac | w | 32 |  |  | unknown | inferred | public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg |
-| `clockgen_master_1` | 0xb0 | w | 32 |  |  | unknown | inferred | public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg |
-| `clockgen_master_0` | 0xb4 | w | 32 |  |  | unknown | inferred | public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg |
+| `clockgen_master_3` | 0xa8 | w | 32 |  |  | unknown | established |  |
+| `clockgen_master_2` | 0xac | w | 32 |  |  | unknown | established |  |
+| `clockgen_master_1` | 0xb0 | w | 32 |  |  | unknown | established |  |
+| `clockgen_master_0` | 0xb4 | w | 32 |  |  | unknown | established |  |
 | `config_b8` | 0xb8 | w | 32 |  |  | unknown | unknown |  |
 | `config_bc` | 0xbc | w | 32 |  |  | unknown | unknown |  |
 | `desc_lo` | 0x400 | rw | 32 | 16 |  | unknown | established |  |
@@ -200,6 +202,18 @@ Free-running counter that the driver reads for timestamps and a liveness check: 
 
 Receiver and video-reference status. The driver reads it only through the status slot copy. The bits are undecoded; use is established, meaning inferred.
 
+### Register `chip_status1`
+
+Receiver and video-event status. The shipped driver reads it only through its status-slot copy (STATUS_FLAGS); Linux names the register but never reads it. That the slot word is the mirror of this register follows the driver's slot rule (inferred; the rule is established for registers 0x04 to 0x34).
+
+### Register `chip_status0`
+
+AES3 input status. Bits 26:24 are the received sample-rate code, the same field the shipped driver takes from the status slot (STATUS_DONE). Linux reads the register directly and decodes the code with an eight-entry table: 0 no lock (it keeps the last rate), 1 48000, 2 44100, 3 32000, 4 48000, 5 44100, 6 44056, 7 32000 Hz. That table is the one public reading of the code; the IRIX table was not decoded here.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 26:24 | `aes_rate_code` | inferred |  |  | Received AES3 sample-rate code, see the register text for Linux's table. |
+
 ### Register `ust_control`
 
 Controls the counter on the Octane board. The bit meanings, whether the writes are pulses, and whether the counter resets are unknown. On the PCI audio board (mode 13) the reset routine writes 6 then 2 when the Bedrock flag is set or the brick type is 55, 56, 57, 69 or 81, and 4 then 0 otherwise (see devices/rad1/facts-outside-registers.md).
@@ -281,11 +295,11 @@ Output control shadow. Bring-up value 0x1500; halt ORs bit 8. A vendor PROM writ
 
 ### Register `config_74`
 
-Written 0x08000010 once at start on every board mode. Purpose unknown.
+Written 0x08000010 once at start on every board mode. Linux writes the same value and names the register the PCI hold-off; the name is the only hint to its purpose, so the purpose stays unknown. The Linux value was taken from a run of the IRIX driver, so the agreement is not independent.
 
 ### Register `config_78`
 
-Written 0x00fac688 once at start on every board mode. Purpose unknown.
+Written 0x00fac688 once at start on every board mode. Linux writes the same value and names the register the PCI arbitration control (same caveat as config_74); the purpose stays unknown.
 
 ### Register `gain`
 
@@ -342,8 +356,8 @@ Loads one clock generator: set select bit 28 + n and the integer divisor minus o
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 31:28 | `select` | established |  |  | Bit 28 + n loads generator n; several bits load several generators with the same divisor (inferred) |
-| 10:9 | `flags` | unknown |  |  | Observed as 0x600 or 0x200 from Linux and IRIX; effect unknown |
-| 8:0 | `divisor_minus_1` | inferred |  |  | Integer divisor less one; field width inferred from the Linux layout |
+| 10:9 | `flags` | unknown |  |  | Bit 9 is set in every word either driver writes. Bit 10 is set when twice the fractional remainder is below the denominator (IRIX and Linux agree), which reads as a round-to-nearest hint. The effect of either bit is unknown |
+| 7:0 | `divisor_minus_1` | established |  |  | Integer divisor less one, eight bits. The IRIX driver masks it to eight bits; Linux does not mask, so a divisor above 256 is not a case either driver exercises |
 
 ### Register `clockgen_frac`
 
@@ -356,35 +370,35 @@ Fractional part of the clock divisor: the remainder in bits 31:16 and 0x10000 mi
 
 ### Register `clockgen_master_3`
 
-Master clock select of clock generator 3, at 0xb4 - 4 * n. Bit 0 selects the 192 kHz master when set and 176.4 kHz when clear. Higher bits are unknown. The shipped drivers' writes to this offset were not read directly; the layout is from the public driver.
+Master clock select of clock generator 3 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the generator is attached to. Linux uses only 0 and 1, which it calls the 176.4 kHz and 192 kHz masters; the IRIX driver's master objects carry the select numbers in the enum clockgen_source. The IRIX driver also stores a factor of 4 in every master object next to the select, read (inferred) as the generator input running at four times the object's rate.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 0 | `master_192k` | inferred |  | public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg | 1 selects the 192 kHz master, 0 the 176.4 kHz master |
+| 2:0 | `source` | established | clockgen_source (xtal_44k1=0, xtal_48k=1, adat_recovered=2, aes_recovered=3) |  | Master clock select. |
 
 ### Register `clockgen_master_2`
 
-Master clock select of clock generator 2, at 0xb4 - 4 * n. Bit 0 selects the 192 kHz master when set and 176.4 kHz when clear. Higher bits are unknown. The shipped drivers' writes to this offset were not read directly; the layout is from the public driver.
+Master clock select of clock generator 2 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the generator is attached to. Linux uses only 0 and 1, which it calls the 176.4 kHz and 192 kHz masters; the IRIX driver's master objects carry the select numbers in the enum clockgen_source. The IRIX driver also stores a factor of 4 in every master object next to the select, read (inferred) as the generator input running at four times the object's rate.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 0 | `master_192k` | inferred |  | public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg | 1 selects the 192 kHz master, 0 the 176.4 kHz master |
+| 2:0 | `source` | established | clockgen_source (xtal_44k1=0, xtal_48k=1, adat_recovered=2, aes_recovered=3) |  | Master clock select. |
 
 ### Register `clockgen_master_1`
 
-Master clock select of clock generator 1, at 0xb4 - 4 * n. Bit 0 selects the 192 kHz master when set and 176.4 kHz when clear. Higher bits are unknown. The shipped drivers' writes to this offset were not read directly; the layout is from the public driver.
+Master clock select of clock generator 1 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the generator is attached to. Linux uses only 0 and 1, which it calls the 176.4 kHz and 192 kHz masters; the IRIX driver's master objects carry the select numbers in the enum clockgen_source. The IRIX driver also stores a factor of 4 in every master object next to the select, read (inferred) as the generator input running at four times the object's rate.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 0 | `master_192k` | inferred |  | public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg | 1 selects the 192 kHz master, 0 the 176.4 kHz master |
+| 2:0 | `source` | established | clockgen_source (xtal_44k1=0, xtal_48k=1, adat_recovered=2, aes_recovered=3) |  | Master clock select. |
 
 ### Register `clockgen_master_0`
 
-Master clock select of clock generator 0, at 0xb4 - 4 * n. Bit 0 selects the 192 kHz master when set and 176.4 kHz when clear. Higher bits are unknown. The shipped drivers' writes to this offset were not read directly; the layout is from the public driver.
+Master clock select of clock generator 0 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the generator is attached to. Linux uses only 0 and 1, which it calls the 176.4 kHz and 192 kHz masters; the IRIX driver's master objects carry the select numbers in the enum clockgen_source. The IRIX driver also stores a factor of 4 in every master object next to the select, read (inferred) as the generator input running at four times the object's rate.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 0 | `master_192k` | inferred |  | public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg | 1 selects the 192 kHz master, 0 the 176.4 kHz master |
+| 2:0 | `source` | established | clockgen_source (xtal_44k1=0, xtal_48k=1, adat_recovered=2, aes_recovered=3) |  | Master clock select. |
 
 ### Register `config_b8`
 
@@ -618,6 +632,15 @@ Slot word at byte offset 0x78 of each status slot. Bits not listed are never rea
 | `adat_out` | 5 | established |  |
 | `aes_in_subcode` | 6 | inferred |  |
 | `adat_in_subcode` | 7 | inferred |  |
+
+### Enum `clockgen_source`
+
+| Label | Value | Grade | Source |
+|---|---|---|---|
+| `xtal_44k1` | 0 | established |  |
+| `xtal_48k` | 1 | established |  |
+| `adat_recovered` | 2 | established |  |
+| `aes_recovered` | 3 | established |  |
 
 ### Enum `status_pointer_slot`
 

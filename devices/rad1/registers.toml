@@ -52,6 +52,9 @@ RBUF_REQUEST_BOARD12 = { value = 3, grade = "established", from = "IRIX 6.5.30 I
 [enums.status_pointer_slot]
 values = { adat_in = { value = 0x00, grade = "established" }, aes_in = { value = 0x08, grade = "established" }, analog_in = { value = 0x10, grade = "established" }, adat_in_subcode = { value = 0x18, grade = "established" }, aes_in_subcode = { value = 0x20, grade = "established" }, adat_out = { value = 0x28, grade = "established" }, aes_out = { value = 0x30, grade = "established" }, analog_out = { value = 0x38, grade = "established" } }
 
+[enums.clockgen_source]
+values = { xtal_44k1 = { value = 0, grade = "established" }, xtal_48k = { value = 1, grade = "established" }, adat_recovered = { value = 2, grade = "established" }, aes_recovered = { value = 3, grade = "established" } }
+
 [enums.channel_type]
 values = { analog_in = { value = 0, grade = "established" }, analog_out = { value = 1, grade = "established" }, aes_in = { value = 2, grade = "established" }, aes_out = { value = 3, grade = "established" }, adat_in = { value = 4, grade = "established" }, adat_out = { value = 5, grade = "established" }, aes_in_subcode = { value = 6, grade = "inferred" }, adat_in_subcode = { value = 7, grade = "inferred" } }
 
@@ -250,6 +253,25 @@ grade = "inferred"
 from = "IRIX 6.5.30 IP30 rad_dd.o rad_update_subsys (reads slot +0x74, the mirror of this register)"
 doc = "Receiver and video-reference status. The driver reads it only through the status slot copy. The bits are undecoded; use is established, meaning inferred."
 
+[registers.chip_status1]
+offset = 0x38
+access = "r"
+width = 32
+grade = "inferred"
+from = "IRIX 6.5.30 IP30 rad_dd.o status slot word at offset 0x78 (mirror rule: slot offset = register offset + 0x40); public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) struct rad1regs (chip_status1)"
+doc = "Receiver and video-event status. The shipped driver reads it only through its status-slot copy (STATUS_FLAGS); Linux names the register but never reads it. That the slot word is the mirror of this register follows the driver's slot rule (inferred; the rule is established for registers 0x04 to 0x34)."
+
+[registers.chip_status0]
+offset = 0x3c
+access = "r"
+width = 32
+grade = "inferred"
+from = "IRIX 6.5.30 IP30 rad_dd.o status slot word at offset 0x7c (mirror rule: slot offset = register offset + 0x40); public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_detect_aesrx_rate (reads it directly)"
+doc = "AES3 input status. Bits 26:24 are the received sample-rate code, the same field the shipped driver takes from the status slot (STATUS_DONE). Linux reads the register directly and decodes the code with an eight-entry table: 0 no lock (it keeps the last rate), 1 48000, 2 44100, 3 32000, 4 48000, 5 44100, 6 44056, 7 32000 Hz. That table is the one public reading of the code; the IRIX table was not decoded here."
+
+[registers.chip_status0.fields]
+aes_rate_code = { bits = [26, 24], grade = "inferred", doc = "Received AES3 sample-rate code, see the register text for Linux's table." }
+
 [registers.ust_control]
 offset = 0x40
 access = "w"
@@ -371,7 +393,7 @@ access = "w"
 width = 32
 grade = "unknown"
 from = "IRIX 6.5.30 IP30 rad_dd.o rad_start_subsys .text 0x918"
-doc = "Written 0x08000010 once at start on every board mode. Purpose unknown."
+doc = "Written 0x08000010 once at start on every board mode. Linux writes the same value and names the register the PCI hold-off; the name is the only hint to its purpose, so the purpose stays unknown. The Linux value was taken from a run of the IRIX driver, so the agreement is not independent."
 
 [registers.config_78]
 offset = 0x78
@@ -379,7 +401,7 @@ access = "w"
 width = 32
 grade = "unknown"
 from = "IRIX 6.5.30 IP30 rad_dd.o rad_start_subsys .text 0x928"
-doc = "Written 0x00fac688 once at start on every board mode. Purpose unknown."
+doc = "Written 0x00fac688 once at start on every board mode. Linux writes the same value and names the register the PCI arbitration control (same caveat as config_74); the purpose stays unknown."
 
 [registers.gain]
 offset = 0x7c
@@ -482,8 +504,8 @@ from = "IRIX 6.5.30 IP30 rad_dd.o rad_set_clockgen .text 0x7234, 0x7300; rad_sta
 doc = "Loads one clock generator: set select bit 28 + n and the integer divisor minus one in the low bits. Rate = master / (divisor + remainder / denominator), with the remainder in clockgen_frac. A 64-bit store to this offset appears in one setup path. Bring-up value 0x02000001 loads no generator (bit 25 is set in such words; meaning unknown). Linux writes flag bits 10:9 as 0x600 or 0x200 and the Octane PROM 0x400; their effect is unknown."
 
 [registers.clockgen_load.fields]
-divisor_minus_1 = { bits = [8, 0], grade = "inferred", doc = "Integer divisor less one; field width inferred from the Linux layout" }
-flags = { bits = [10, 9], grade = "unknown", doc = "Observed as 0x600 or 0x200 from Linux and IRIX; effect unknown" }
+divisor_minus_1 = { bits = [7, 0], grade = "established", from = "IRIX 6.5.30 IP30 rad_dd.o rad_set_clockgen .text 0x4a94-0x4a9c (divisor minus one masked with 0xff before it is added to the word)", doc = "Integer divisor less one, eight bits. The IRIX driver masks it to eight bits; Linux does not mask, so a divisor above 256 is not a case either driver exercises" }
+flags = { bits = [10, 9], grade = "unknown", from = "IRIX 6.5.30 IP30 rad_dd.o rad_set_clockgen .text 0x4a1c-0x4aa8; public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg", doc = "Bit 9 is set in every word either driver writes. Bit 10 is set when twice the fractional remainder is below the denominator (IRIX and Linux agree), which reads as a round-to-nearest hint. The effect of either bit is unknown" }
 select = { bits = [31, 28], grade = "established", doc = "Bit 28 + n loads generator n; several bits load several generators with the same divisor (inferred)" }
 
 [[registers.clockgen_load.tests]]
@@ -510,45 +532,45 @@ expect = { remainder = 52, denominator_complement = 65389 }
 offset = 0xa8
 access = "w"
 width = 32
-grade = "inferred"
-from = "public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg"
-doc = "Master clock select of clock generator 3, at 0xb4 - 4 * n. Bit 0 selects the 192 kHz master when set and 176.4 kHz when clear. Higher bits are unknown. The shipped drivers' writes to this offset were not read directly; the layout is from the public driver."
+grade = "established"
+from = "IRIX 6.5.30 IP30 rad_dd.o rad_set_clockgen .text 0x49d0-0x49f8 (the master object's select value, masked with 7, stored at the offset taken from the .rodata table 0xb4, 0xb0, 0xac, 0xa8 indexed by generator number); public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg"
+doc = "Master clock select of clock generator 3 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the generator is attached to. Linux uses only 0 and 1, which it calls the 176.4 kHz and 192 kHz masters; the IRIX driver's master objects carry the select numbers in the enum clockgen_source. The IRIX driver also stores a factor of 4 in every master object next to the select, read (inferred) as the generator input running at four times the object's rate."
 
 [registers.clockgen_master_3.fields]
-master_192k = { bits = [0, 0], grade = "inferred", doc = "1 selects the 192 kHz master, 0 the 176.4 kHz master" }
+source = { bits = [2, 0], grade = "established", enum = "clockgen_source", doc = "Master clock select." }
 
 [registers.clockgen_master_2]
 offset = 0xac
 access = "w"
 width = 32
-grade = "inferred"
-from = "public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg"
-doc = "Master clock select of clock generator 2, at 0xb4 - 4 * n. Bit 0 selects the 192 kHz master when set and 176.4 kHz when clear. Higher bits are unknown. The shipped drivers' writes to this offset were not read directly; the layout is from the public driver."
+grade = "established"
+from = "IRIX 6.5.30 IP30 rad_dd.o rad_set_clockgen .text 0x49d0-0x49f8 (the master object's select value, masked with 7, stored at the offset taken from the .rodata table 0xb4, 0xb0, 0xac, 0xa8 indexed by generator number); public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg"
+doc = "Master clock select of clock generator 2 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the generator is attached to. Linux uses only 0 and 1, which it calls the 176.4 kHz and 192 kHz masters; the IRIX driver's master objects carry the select numbers in the enum clockgen_source. The IRIX driver also stores a factor of 4 in every master object next to the select, read (inferred) as the generator input running at four times the object's rate."
 
 [registers.clockgen_master_2.fields]
-master_192k = { bits = [0, 0], grade = "inferred", doc = "1 selects the 192 kHz master, 0 the 176.4 kHz master" }
+source = { bits = [2, 0], grade = "established", enum = "clockgen_source", doc = "Master clock select." }
 
 [registers.clockgen_master_1]
 offset = 0xb0
 access = "w"
 width = 32
-grade = "inferred"
-from = "public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg"
-doc = "Master clock select of clock generator 1, at 0xb4 - 4 * n. Bit 0 selects the 192 kHz master when set and 176.4 kHz when clear. Higher bits are unknown. The shipped drivers' writes to this offset were not read directly; the layout is from the public driver."
+grade = "established"
+from = "IRIX 6.5.30 IP30 rad_dd.o rad_set_clockgen .text 0x49d0-0x49f8 (the master object's select value, masked with 7, stored at the offset taken from the .rodata table 0xb4, 0xb0, 0xac, 0xa8 indexed by generator number); public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg"
+doc = "Master clock select of clock generator 1 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the generator is attached to. Linux uses only 0 and 1, which it calls the 176.4 kHz and 192 kHz masters; the IRIX driver's master objects carry the select numbers in the enum clockgen_source. The IRIX driver also stores a factor of 4 in every master object next to the select, read (inferred) as the generator input running at four times the object's rate."
 
 [registers.clockgen_master_1.fields]
-master_192k = { bits = [0, 0], grade = "inferred", doc = "1 selects the 192 kHz master, 0 the 176.4 kHz master" }
+source = { bits = [2, 0], grade = "established", enum = "clockgen_source", doc = "Master clock select." }
 
 [registers.clockgen_master_0]
 offset = 0xb4
 access = "w"
 width = 32
-grade = "inferred"
-from = "public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg"
-doc = "Master clock select of clock generator 0, at 0xb4 - 4 * n. Bit 0 selects the 192 kHz master when set and 176.4 kHz when clear. Higher bits are unknown. The shipped drivers' writes to this offset were not read directly; the layout is from the public driver."
+grade = "established"
+from = "IRIX 6.5.30 IP30 rad_dd.o rad_set_clockgen .text 0x49d0-0x49f8 (the master object's select value, masked with 7, stored at the offset taken from the .rodata table 0xb4, 0xb0, 0xac, 0xa8 indexed by generator number); public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg"
+doc = "Master clock select of clock generator 0 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the generator is attached to. Linux uses only 0 and 1, which it calls the 176.4 kHz and 192 kHz masters; the IRIX driver's master objects carry the select numbers in the enum clockgen_source. The IRIX driver also stores a factor of 4 in every master object next to the select, read (inferred) as the generator input running at four times the object's rate."
 
 [registers.clockgen_master_0.fields]
-master_192k = { bits = [0, 0], grade = "inferred", doc = "1 selects the 192 kHz master, 0 the 176.4 kHz master" }
+source = { bits = [2, 0], grade = "established", enum = "clockgen_source", doc = "Master clock select." }
 
 [registers.config_b8]
 offset = 0xb8

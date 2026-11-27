@@ -1,7 +1,7 @@
 /* generated from devices/rad1/registers.toml by defs-gen - do not edit, change
  * the source */
 /* defs-gen 4 */
-/* input sha256 7a27d2922890b63bdc7b63e5987d6635761be56c0bfa930e19e752505dca5231 */
+/* input sha256 887fc6a2d178ea0bcfc37cce69ce512c63a17aefc094166a7ebd530645ee85bf */
 /* SGI RAD digital audio ASIC (PCI 10a9:0005) register contract */
 #ifndef RAD1_GEN_H
 #define RAD1_GEN_H
@@ -18,6 +18,12 @@
 #define RAD1_CHANNEL_TYPE_ADAT_OUT                   5 /* established */
 #define RAD1_CHANNEL_TYPE_AES_IN_SUBCODE             6 /* inferred */
 #define RAD1_CHANNEL_TYPE_ADAT_IN_SUBCODE            7 /* inferred */
+
+/* enum clockgen_source */
+#define RAD1_CLOCKGEN_SOURCE_XTAL_44K1               0 /* established */
+#define RAD1_CLOCKGEN_SOURCE_XTAL_48K                1 /* established */
+#define RAD1_CLOCKGEN_SOURCE_ADAT_RECOVERED          2 /* established */
+#define RAD1_CLOCKGEN_SOURCE_AES_RECOVERED           3 /* established */
 
 /* enum status_pointer_slot */
 #define RAD1_STATUS_POINTER_SLOT_ADAT_IN             0 /* established */
@@ -232,6 +238,29 @@
 #define RAD1_SYNC_STATUS_OFFSET                      0x34u /* inferred */
 
 /*
+ * Receiver and video-event status. The shipped driver reads it only through its
+ * status-slot copy (STATUS_FLAGS); Linux names the register but never reads it.
+ * That the slot word is the mirror of this register follows the driver's slot
+ * rule (inferred; the rule is established for registers 0x04 to 0x34).
+ */
+/* chip_status1: r32, reset unknown */
+#define RAD1_CHIP_STATUS1_OFFSET                     0x38u /* inferred */
+
+/*
+ * AES3 input status. Bits 26:24 are the received sample-rate code, the same
+ * field the shipped driver takes from the status slot (STATUS_DONE). Linux
+ * reads the register directly and decodes the code with an eight-entry table: 0
+ * no lock (it keeps the last rate), 1 48000, 2 44100, 3 32000, 4 48000, 5
+ * 44100, 6 44056, 7 32000 Hz. That table is the one public reading of the code;
+ * the IRIX table was not decoded here.
+ */
+/* chip_status0: r32, reset unknown */
+#define RAD1_CHIP_STATUS0_OFFSET                     0x3cu /* inferred */
+#define RAD1_CHIP_STATUS0_AES_RATE_CODE_SHIFT        24 /* inferred */
+#define RAD1_CHIP_STATUS0_AES_RATE_CODE_MASK         0x7u
+#define RAD1_CHIP_STATUS0_AES_RATE_CODE_INPLACE (RAD1_CHIP_STATUS0_AES_RATE_CODE_MASK << RAD1_CHIP_STATUS0_AES_RATE_CODE_SHIFT)
+
+/*
  * Controls the counter on the Octane board. The bit meanings, whether the
  * writes are pulses, and whether the counter resets are unknown. On the PCI
  * audio board (mode 13) the reset routine writes 6 then 2 when the Bedrock flag
@@ -367,13 +396,18 @@
 #define RAD1_OUTPUT_MISC_SUBCODE_ENABLE_INPLACE (RAD1_OUTPUT_MISC_SUBCODE_ENABLE_MASK << RAD1_OUTPUT_MISC_SUBCODE_ENABLE_SHIFT)
 
 /*
- * Written 0x08000010 once at start on every board mode. Purpose unknown.
+ * Written 0x08000010 once at start on every board mode. Linux writes the same
+ * value and names the register the PCI hold-off; the name is the only hint to
+ * its purpose, so the purpose stays unknown. The Linux value was taken from a
+ * run of the IRIX driver, so the agreement is not independent.
  */
 /* config_74: w32, reset unknown */
 #define RAD1_CONFIG_74_OFFSET                        0x74u /* unknown */
 
 /*
- * Written 0x00fac688 once at start on every board mode. Purpose unknown.
+ * Written 0x00fac688 once at start on every board mode. Linux writes the same
+ * value and names the register the PCI arbitration control (same caveat as
+ * config_74); the purpose stays unknown.
  */
 /* config_78: w32, reset unknown */
 #define RAD1_CONFIG_78_OFFSET                        0x78u /* unknown */
@@ -498,8 +532,8 @@
 #define RAD1_CLOCKGEN_LOAD_FLAGS_SHIFT               9 /* unknown */
 #define RAD1_CLOCKGEN_LOAD_FLAGS_MASK                0x3u
 #define RAD1_CLOCKGEN_LOAD_FLAGS_INPLACE (RAD1_CLOCKGEN_LOAD_FLAGS_MASK << RAD1_CLOCKGEN_LOAD_FLAGS_SHIFT)
-#define RAD1_CLOCKGEN_LOAD_DIVISOR_MINUS_1_SHIFT     0 /* inferred */
-#define RAD1_CLOCKGEN_LOAD_DIVISOR_MINUS_1_MASK      0x1ffu
+#define RAD1_CLOCKGEN_LOAD_DIVISOR_MINUS_1_SHIFT     0 /* established */
+#define RAD1_CLOCKGEN_LOAD_DIVISOR_MINUS_1_MASK      0xffu
 #define RAD1_CLOCKGEN_LOAD_DIVISOR_MINUS_1_INPLACE (RAD1_CLOCKGEN_LOAD_DIVISOR_MINUS_1_MASK << RAD1_CLOCKGEN_LOAD_DIVISOR_MINUS_1_SHIFT)
 
 /*
@@ -516,56 +550,64 @@
 #define RAD1_CLOCKGEN_FRAC_DENOMINATOR_COMPLEMENT_INPLACE (RAD1_CLOCKGEN_FRAC_DENOMINATOR_COMPLEMENT_MASK << RAD1_CLOCKGEN_FRAC_DENOMINATOR_COMPLEMENT_SHIFT)
 
 /*
- * Master clock select of clock generator 3, at 0xb4 - 4 * n. Bit 0 selects the
- * 192 kHz master when set and 176.4 kHz when clear. Higher bits are unknown.
- * The shipped drivers' writes to this offset were not read directly; the layout
- * is from the public driver.
+ * Master clock select of clock generator 3 (the offset is 0xb4 - 4 * n for
+ * generator n). Three bits: the select number of the master clock object the
+ * generator is attached to. Linux uses only 0 and 1, which it calls the 176.4
+ * kHz and 192 kHz masters; the IRIX driver's master objects carry the select
+ * numbers in the enum clockgen_source. The IRIX driver also stores a factor of
+ * 4 in every master object next to the select, read (inferred) as the generator
+ * input running at four times the object's rate.
  */
-/* clockgen_master_3: w32, reset unknown; public Linux RAD1 driver (Linux/MIPS
- * mailing list posting, 2008-07-31) snd_rad1_set_cg */
-#define RAD1_CLOCKGEN_MASTER_3_OFFSET                0xa8u /* inferred */
-#define RAD1_CLOCKGEN_MASTER_3_MASTER_192K_SHIFT     0 /* inferred */
-#define RAD1_CLOCKGEN_MASTER_3_MASTER_192K_MASK      0x1u
-#define RAD1_CLOCKGEN_MASTER_3_MASTER_192K_INPLACE (RAD1_CLOCKGEN_MASTER_3_MASTER_192K_MASK << RAD1_CLOCKGEN_MASTER_3_MASTER_192K_SHIFT)
+/* clockgen_master_3: w32, reset unknown */
+#define RAD1_CLOCKGEN_MASTER_3_OFFSET                0xa8u /* established */
+#define RAD1_CLOCKGEN_MASTER_3_SOURCE_SHIFT          0 /* established */
+#define RAD1_CLOCKGEN_MASTER_3_SOURCE_MASK           0x7u
+#define RAD1_CLOCKGEN_MASTER_3_SOURCE_INPLACE (RAD1_CLOCKGEN_MASTER_3_SOURCE_MASK << RAD1_CLOCKGEN_MASTER_3_SOURCE_SHIFT)
 
 /*
- * Master clock select of clock generator 2, at 0xb4 - 4 * n. Bit 0 selects the
- * 192 kHz master when set and 176.4 kHz when clear. Higher bits are unknown.
- * The shipped drivers' writes to this offset were not read directly; the layout
- * is from the public driver.
+ * Master clock select of clock generator 2 (the offset is 0xb4 - 4 * n for
+ * generator n). Three bits: the select number of the master clock object the
+ * generator is attached to. Linux uses only 0 and 1, which it calls the 176.4
+ * kHz and 192 kHz masters; the IRIX driver's master objects carry the select
+ * numbers in the enum clockgen_source. The IRIX driver also stores a factor of
+ * 4 in every master object next to the select, read (inferred) as the generator
+ * input running at four times the object's rate.
  */
-/* clockgen_master_2: w32, reset unknown; public Linux RAD1 driver (Linux/MIPS
- * mailing list posting, 2008-07-31) snd_rad1_set_cg */
-#define RAD1_CLOCKGEN_MASTER_2_OFFSET                0xacu /* inferred */
-#define RAD1_CLOCKGEN_MASTER_2_MASTER_192K_SHIFT     0 /* inferred */
-#define RAD1_CLOCKGEN_MASTER_2_MASTER_192K_MASK      0x1u
-#define RAD1_CLOCKGEN_MASTER_2_MASTER_192K_INPLACE (RAD1_CLOCKGEN_MASTER_2_MASTER_192K_MASK << RAD1_CLOCKGEN_MASTER_2_MASTER_192K_SHIFT)
+/* clockgen_master_2: w32, reset unknown */
+#define RAD1_CLOCKGEN_MASTER_2_OFFSET                0xacu /* established */
+#define RAD1_CLOCKGEN_MASTER_2_SOURCE_SHIFT          0 /* established */
+#define RAD1_CLOCKGEN_MASTER_2_SOURCE_MASK           0x7u
+#define RAD1_CLOCKGEN_MASTER_2_SOURCE_INPLACE (RAD1_CLOCKGEN_MASTER_2_SOURCE_MASK << RAD1_CLOCKGEN_MASTER_2_SOURCE_SHIFT)
 
 /*
- * Master clock select of clock generator 1, at 0xb4 - 4 * n. Bit 0 selects the
- * 192 kHz master when set and 176.4 kHz when clear. Higher bits are unknown.
- * The shipped drivers' writes to this offset were not read directly; the layout
- * is from the public driver.
+ * Master clock select of clock generator 1 (the offset is 0xb4 - 4 * n for
+ * generator n). Three bits: the select number of the master clock object the
+ * generator is attached to. Linux uses only 0 and 1, which it calls the 176.4
+ * kHz and 192 kHz masters; the IRIX driver's master objects carry the select
+ * numbers in the enum clockgen_source. The IRIX driver also stores a factor of
+ * 4 in every master object next to the select, read (inferred) as the generator
+ * input running at four times the object's rate.
  */
-/* clockgen_master_1: w32, reset unknown; public Linux RAD1 driver (Linux/MIPS
- * mailing list posting, 2008-07-31) snd_rad1_set_cg */
-#define RAD1_CLOCKGEN_MASTER_1_OFFSET                0xb0u /* inferred */
-#define RAD1_CLOCKGEN_MASTER_1_MASTER_192K_SHIFT     0 /* inferred */
-#define RAD1_CLOCKGEN_MASTER_1_MASTER_192K_MASK      0x1u
-#define RAD1_CLOCKGEN_MASTER_1_MASTER_192K_INPLACE (RAD1_CLOCKGEN_MASTER_1_MASTER_192K_MASK << RAD1_CLOCKGEN_MASTER_1_MASTER_192K_SHIFT)
+/* clockgen_master_1: w32, reset unknown */
+#define RAD1_CLOCKGEN_MASTER_1_OFFSET                0xb0u /* established */
+#define RAD1_CLOCKGEN_MASTER_1_SOURCE_SHIFT          0 /* established */
+#define RAD1_CLOCKGEN_MASTER_1_SOURCE_MASK           0x7u
+#define RAD1_CLOCKGEN_MASTER_1_SOURCE_INPLACE (RAD1_CLOCKGEN_MASTER_1_SOURCE_MASK << RAD1_CLOCKGEN_MASTER_1_SOURCE_SHIFT)
 
 /*
- * Master clock select of clock generator 0, at 0xb4 - 4 * n. Bit 0 selects the
- * 192 kHz master when set and 176.4 kHz when clear. Higher bits are unknown.
- * The shipped drivers' writes to this offset were not read directly; the layout
- * is from the public driver.
+ * Master clock select of clock generator 0 (the offset is 0xb4 - 4 * n for
+ * generator n). Three bits: the select number of the master clock object the
+ * generator is attached to. Linux uses only 0 and 1, which it calls the 176.4
+ * kHz and 192 kHz masters; the IRIX driver's master objects carry the select
+ * numbers in the enum clockgen_source. The IRIX driver also stores a factor of
+ * 4 in every master object next to the select, read (inferred) as the generator
+ * input running at four times the object's rate.
  */
-/* clockgen_master_0: w32, reset unknown; public Linux RAD1 driver (Linux/MIPS
- * mailing list posting, 2008-07-31) snd_rad1_set_cg */
-#define RAD1_CLOCKGEN_MASTER_0_OFFSET                0xb4u /* inferred */
-#define RAD1_CLOCKGEN_MASTER_0_MASTER_192K_SHIFT     0 /* inferred */
-#define RAD1_CLOCKGEN_MASTER_0_MASTER_192K_MASK      0x1u
-#define RAD1_CLOCKGEN_MASTER_0_MASTER_192K_INPLACE (RAD1_CLOCKGEN_MASTER_0_MASTER_192K_MASK << RAD1_CLOCKGEN_MASTER_0_MASTER_192K_SHIFT)
+/* clockgen_master_0: w32, reset unknown */
+#define RAD1_CLOCKGEN_MASTER_0_OFFSET                0xb4u /* established */
+#define RAD1_CLOCKGEN_MASTER_0_SOURCE_SHIFT          0 /* established */
+#define RAD1_CLOCKGEN_MASTER_0_SOURCE_MASK           0x7u
+#define RAD1_CLOCKGEN_MASTER_0_SOURCE_INPLACE (RAD1_CLOCKGEN_MASTER_0_SOURCE_MASK << RAD1_CLOCKGEN_MASTER_0_SOURCE_SHIFT)
 
 /*
  * Written once at start on every board mode with a 32-bit mask of all ones
