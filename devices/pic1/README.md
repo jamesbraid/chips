@@ -132,7 +132,25 @@ loop and in the diagnostic's four-bank pictures, but no socket answers its selec
   does not reliably report bad addresses: about 1.8 per cent of probes of an absent address returned good, never the other way, so it repeats each probe 100 times. [public, observed by NetBSD's author]
 - A kernel routine waits for INT5: it writes zero to `parity_clear` and to an HPC1 register byte (`0x1fb800c3`, the endian byte), then polls Cause bit 15 for up to 100 rounds (`0x2794`, used by `set_endianness`). It
   is how the kernel finds out whether the HPC1 has an endian register: an HPC1 without one answers with a bus error. [binary; the conclusion is inferred]
-- Whether a CPU write to a nonexistent GIO address is reported at once or only as INT5 is **unknown**.
+- What an access to an address nothing decodes returns: see [the next section](#what-an-access-to-nothing-returns).
+
+## What an access to nothing returns
+
+Three cases, graded separately. None was measured on a board; the first two come from how shipped code probes, the third from the PROM surviving its memory probe. Offsets are `kernel.o` `.text` offsets and Rev C PROM addresses.
+
+**A read of an absent GIO address (an empty option slot, an unused HPC1 offset) [binary, established that INT5 is raised; inferred that a synchronous bus error usually accompanies it].** The IRIX probe `badaddr` (`0x876c`) and its `_val` form (`0x8838`) set Status to 0 first, so INT5 is polled and never taken as an interrupt. Each of two
+rounds writes zero to `parity_clear`, does a dummy read of `cpuctrl`, sets the kernel's no-fault flag, performs the access, and does another dummy read. After the second round it tests Cause bit 15 (INT5): set means the address is bad, and the failure path writes zero to `parity_clear` again, reads `cpuctrl` and returns 1.
+The IRIX probe does not look at a bus error exception. The public NetBSD kernel's generic probe (`badaddr` in `sys/arch/mips/mips/copy.S`) relies on the exception alone, and a comment in its sgimips `machdep.c` says about 1.8 per cent of probes of an absent address on an IP12 raised nothing, with no false positives, which is why it repeats each probe 100 times [public]. So
+such reads raise INT5 every time and the synchronous bus error exception (the R3000's data bus error, Cause code 7) most of the time. A model that raises INT5 and the exception on every such read passes both kernels; INT5 alone passes IRIX only; the exception alone fails IRIX.
+
+**A write to an absent address [binary, established that INT5 is the report; unknown whether any exception comes].** `wbadaddr` (`0x890c`) and `wbadaddr_val` (`0x89e4`) do the same sequence with a store, and drain the CPU's write buffer with a read of kseg1 address `0xa0000000` (physical 0) before they test INT5, so the error is reported late and asynchronously.
+`set_endianness` (`0x282c`) uses the same signal to find out whether an HPC1 has the endian byte at `+0xc3`: it stores there, then polls Cause bit 15 up to 100 times. INT5 stays pending until a write to `parity_clear` (each probe clears it before and after).
+
+**A read or write to a memory bank window with no memory behind it [inferred].** During sizing the PROM maps all four banks as 64 MiB windows (see [Memory banks and sizing](#memory-banks-and-sizing)) and accesses unpopulated ones. It does so on the cold-start path with Status at BEV only and its early fault handler installed (`$fp` set at `0xbfc002fc`, handler
+`0xbfc025e0`), which prints `Exception at:` with EPC, Cause, Status, BadVAddr, `parity_error` and the INT2 status bytes and then spins forever. Every board has an absent window (bank 3 has no socket) and boards with empty sockets boot, so an absent bank raises **no synchronous exception**: it reads back something other than the pattern. The probe writes the pattern, then zero at `+4` and zero at `+8`, and only then reads the base (`0xbfc00a10`),
+the order that defeats a floating bus holding the last value written (the board has a latch between the GIO data bus and the CPU, schematic sheet 7). A model may return zero, or the last data written, for such a read; it must not return the pattern or raise a bus error.
+
+An access to an unlisted offset inside the register page (above `0x20010`, which NetBSD maps, up to `0xa0100`) is **unknown**.
 
 ## GIO arbitration and timing
 
@@ -166,6 +184,14 @@ kernel memory (`lg1mkudmada`, `lg1singlestride`, `lg1multistride`, `lg1stridemku
 The IRIX builder keeps a descriptor from straddling a page boundary (`dmaerror`). The diagnostic's tests use a stride of `0x20` with count field 7 and a negative-stride case (`0x80`, 1). Which fields the chip reads
 from memory and which it computes is **unknown**; no held code reads `gdma_bufadr` to `gdma_nextdesc`. The IRIX 6.5 MC has a different, older "virtual DMA" engine; this one is not that.
 
+**How the DMA reaches memory without an MC [binary and source, established that every address is physical; the engine's internals are unknown].** PIC1 is itself the memory controller (it drives the DRAM address and bank-select pins, schematic sheet 8), so its graphics channel is a second master on the memory side and needs no translation unit.
+Software gives it physical addresses only: `dabr` takes the descriptor array's physical address masked to 29 bits (PROM `0xbfc06e64`, the drivers, the diagnostic), word 0 of each descriptor is `(page frame << 12) | offset` built from a page-frame list, and word 4 is the next descriptor's physical address. The LG1 builder (`lg1mkudmada`, in `lg1.a`'s `light_dma.o`)
+also checks that each 20-byte descriptor fits inside one page (offset in the page plus `0x14` at most `0x1000`), which is what a controller reading descriptors by physical address needs; a transfer never crosses a page, so a buffer longer than a page is one descriptor per page. The graphics-side address in word 2 and the board's own registers are the only things on the GIO side.
+A model therefore needs a physical-memory reader for the descriptor chain, the `dabr`/`gdma_start` registers, `sysid` bit 3, and a hook that delivers each segment to the graphics board's GIO address; no page table is involved.
+
+The public IRIX 6.5.7 tree (`irix/kern/sys/mc.h`, a comment above the `gdmada` structure; `irix/kern/io/vdma.c`) carries the same five-word descriptor for the earliest R4000 Indigo MC (rev A) and says in its own comment that the PIC chip's placement of the last-entry and direction bits left only 12 bits for the length, which the MC variant moves up to get 4 KiB and 16 KiB pages.
+That agrees with the length field above (bits 11:0 with the mode bits above it). The `vdma.c` walker that replays the layout through the MC treats the lower half of word 3 as the line count minus one and the upper half as the stride, and takes the graphics address from the first descriptor only [source; a sibling chip's reading of the layout, so **inferred** for PIC1's own use of word 3].
+
 The header defines a local interrupt for "graphics DMA done" (INT2 local 0 bit 4, vector 4), but no shipped driver registers it: all poll `sysid`. The schematic wires PIC1's `CPU.INTG` output to INT2's `FLOPPYINT` input
 (sheet 21), and `cpuctrl.gdma_intr` is the header's "graphics DMA complete interrupt enable" bit, so that wire is the likely source of that line (**inferred**; the schematic does not say which local bit the pin is).
 
@@ -178,16 +204,18 @@ The header defines a local interrupt for "graphics DMA done" (INT2 local 0 bit 4
   physical address returns is **unknown**, but the PROM's probe relies on a read-back mismatch and no bus error, so a bank window with no memory must return something other than the written pattern.
 - `parity_error`, addresses and `parity_clear`: after a write with `cpuctrl.wpr` and a read with `mpr`, the fields set; a write of zero to `parity_clear` clears them.
 - `gio_slot0`/`gio_slot1` store only bits 1:0; `gio_burst` and `gio_delay` store a byte (`0xa5` reads back `0xa5`); the `tw_mask` and `tw_subs` words read back what was written.
+- Absent GIO address (for example `0x1f400000` with no board): a word read raises INT5 (Cause bit 15, with Status zero so it is only polled) and a write raises it after a following read of kseg1 RAM; a store of zero to `parity_clear` clears it; a read of an unpopulated bank window returns something other than a pattern just written, with no exception.
 - `dabr`/`gdma_start`: a one-descriptor chain with the last bit set completes with `sysid` bit 3; a chain with a bad physical address sets `parity_error.gdma` (what exactly is unknown).
 
 ## Open
 
-- **Reset values.** None established. The PROM writes the whole of `cpuctrl` before it reads anything, and does not read `memcfg0`/`memcfg1` until after it writes them.
+- **Reset values.** None established, and none inferable. The PROM and the IRIX kernel never read a PIC1 register before writing it, apart from dummy reads whose value is discarded: the first reads are the byte read of `dabr` at `0xbfc00218` (after storing `0xf`), the dummy `cpuctrl` reads after `parity_clear` and after the first `cpuctrl` store (`0xbfc00258`, `0xbfc0026c`, `0xbfc0027c`), then the read-modify-write of `cpuctrl` at `0xbfc00284` after the whole word `0x0c00` was stored.
+  `sysid` and `mode` report pins and straps, not state. The IRIX header, NetBSD (which reads `cpuctrl` and `gio_slot0/1` and ORs or masks bits, relying on the PROM's values) and the diagnostic (which saves and restores) are all post-firmware reads, which rule values out and are not reset values. A model may start every register at zero.
 - **The address registers** (`parity_addr_cpu`, `parity_addr_dma`): the kernel treats them as a 4 MiB-granular address and the PROM prints them raw.
 - **Burst and delay**: what the arbiter does with the two bytes, and why interrupt entry swaps them.
 - **`sysid` bit 0** (hardware): the kernel and diagnostic agree that set means no FPU, against the header's comment; whether the pin really is active low on a board is from the schematic's pin name only.
 - **The three-way transfer** registers and the descriptor's stride semantics beyond the IRIX builder's use.
-- **The first PROM probe** of `dabr` and the extent of the register window.
+- **The first PROM probe** of `dabr` and the extent of the register window. The probe stores `0xf` to `dabr`, reads its top byte back and loops on `cpuctrl` ← `0x200` forever unless the byte is zero. Inferred reading: a sanity check that the chip answers (a plain register passes; a dead bus would read non-zero or fault), since the address register is at most 29 bits and the top byte of the value written reads zero. Not settled.
 - **The watchdog**: the header names the enable bit and NetBSD toggles it to restart the timer; what it resets on expiry and the period are unknown.
 - **Revision differences**: the header's "pre PIC1.5 (rev <= B)" for the refresh bit and the PROM's rev 1 and rev 2 cases do not map cleanly onto the revision field; which field value is which letter is unknown.
 
