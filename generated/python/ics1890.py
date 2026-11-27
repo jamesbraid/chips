@@ -1,14 +1,14 @@
 """generated from devices/ics1890/registers.toml by defs-gen - do not edit, change the source
 defs-gen 4
-input sha256 2677952e5dcb35c5d7263390a75249ba01d1e1a2864c98a6cfa1dfe1b408648f
+input sha256 52545871a4e54a1aca0f24f7514741921bd377cec31fddd0bdc8372addafab54
 ICS1890 10Base-T/100Base-TX PHYceiver, MII management registers (Octane base I/O)"""
 
 UNIT = 'ics1890'
-REGISTERS = {'phy_id1': {'offset': 2, 'access': 'rw', 'width': 16, 'count': 1, 'stride': 1, 'space': 'mii', 'reset': 21, 'grade': 'established'}, 'phy_id2': {'offset': 3, 'access': 'rw', 'width': 16, 'count': 1, 'stride': 1, 'space': 'mii', 'reset': 62499, 'grade': 'established'}, 'ext_ctrl': {'offset': 16, 'access': 'rw', 'width': 16, 'count': 1, 'stride': 1, 'space': 'mii', 'reset': 'unknown', 'grade': 'established'}}
+REGISTERS = {'physid1': {'offset': 2, 'access': 'rw', 'width': 16, 'count': 1, 'stride': 1, 'space': 'mii', 'reset': 21, 'grade': 'established'}, 'physid2': {'offset': 3, 'access': 'rw', 'width': 16, 'count': 1, 'stride': 1, 'space': 'mii', 'reset': 62499, 'grade': 'established'}, 'extended_control': {'offset': 16, 'access': 'rw', 'width': 16, 'count': 1, 'stride': 1, 'space': 'mii', 'reset': 'unknown', 'grade': 'established'}}
 WORDS = {}
-FIELDS = {'phy_id1': {'oui_low': (15, 0)}, 'phy_id2': {'oui_high': (15, 10), 'model': (9, 4), 'revision': (3, 0)}, 'ext_ctrl': {'command_override': (15, 15), 'phy_address': (10, 6), 'reserved_ics_4': (4, 4)}}
-ENUMS = {'model': {1: 'ics1889', 2: 'ics1890'}, 'revision': {0: 'internal', 1: 'alpha', 2: 'general', 3: 'j_or_later'}}
-FIELD_ENUM = {'phy_id2.model': 'model', 'phy_id2.revision': 'revision'}
+FIELDS = {'physid1': {'oui_bits_3_18': (15, 0)}, 'physid2': {'oui_bits_19_24': (15, 10), 'model_number': (9, 4), 'revision_number': (3, 0)}, 'extended_control': {'command_override': (15, 15), 'phy_address': (10, 6), 'reserved_for_ics_4': (4, 4)}}
+ENUMS = {'model_number': {1: 'ics1889', 2: 'ics1890'}, 'revision_number': {0: 'ics_internal_release', 1: 'first_alpha_customer_samples', 2: 'first_general_release', 3: 'ics1890_j_release_and_above'}}
+FIELD_ENUM = {'physid2.model_number': 'model_number', 'physid2.revision_number': 'revision_number'}
 CONSTANTS = {}
 TESTS = []
 

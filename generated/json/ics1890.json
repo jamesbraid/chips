@@ -1,6 +1,6 @@
 {
  "generator": "defs-gen 4",
- "input_sha256": "2677952e5dcb35c5d7263390a75249ba01d1e1a2864c98a6cfa1dfe1b408648f",
+ "input_sha256": "52545871a4e54a1aca0f24f7514741921bd377cec31fddd0bdc8372addafab54",
  "schema": "defs-flat/1",
  "source": "devices/ics1890/registers.toml",
  "profile": "public",
@@ -8,7 +8,7 @@
   {
    "unit": "ics1890",
    "kind": "register",
-   "name": "phy_id1",
+   "name": "physid1",
    "offset": 2,
    "access": "rw",
    "width": 16,
@@ -22,7 +22,7 @@
   {
    "unit": "ics1890",
    "kind": "field",
-   "name": "phy_id1.oui_low",
+   "name": "physid1.oui_bits_3_18",
    "hi": 15,
    "lo": 0,
    "grade": "established",
@@ -31,7 +31,7 @@
   {
    "unit": "ics1890",
    "kind": "register",
-   "name": "phy_id2",
+   "name": "physid2",
    "offset": 3,
    "access": "rw",
    "width": 16,
@@ -45,7 +45,7 @@
   {
    "unit": "ics1890",
    "kind": "field",
-   "name": "phy_id2.oui_high",
+   "name": "physid2.oui_bits_19_24",
    "hi": 15,
    "lo": 10,
    "grade": "established",
@@ -54,7 +54,7 @@
   {
    "unit": "ics1890",
    "kind": "field",
-   "name": "phy_id2.model",
+   "name": "physid2.model_number",
    "hi": 9,
    "lo": 4,
    "grade": "established",
@@ -63,7 +63,7 @@
   {
    "unit": "ics1890",
    "kind": "enum_value",
-   "name": "phy_id2.model.ics1889",
+   "name": "physid2.model_number.ics1889",
    "value": 1,
    "grade": "established",
    "from": "ICS1890 revision G datasheet, PDF p. 24 (printed p. 24)"
@@ -71,7 +71,7 @@
   {
    "unit": "ics1890",
    "kind": "enum_value",
-   "name": "phy_id2.model.ics1890",
+   "name": "physid2.model_number.ics1890",
    "value": 2,
    "grade": "established",
    "from": "ICS1890 revision G datasheet, PDF p. 24 (printed p. 24)"
@@ -79,7 +79,7 @@
   {
    "unit": "ics1890",
    "kind": "field",
-   "name": "phy_id2.revision",
+   "name": "physid2.revision_number",
    "hi": 3,
    "lo": 0,
    "grade": "established",
@@ -88,7 +88,7 @@
   {
    "unit": "ics1890",
    "kind": "enum_value",
-   "name": "phy_id2.revision.internal",
+   "name": "physid2.revision_number.ics_internal_release",
    "value": 0,
    "grade": "established",
    "from": "ICS1890 revision G datasheet, PDF p. 24 (printed p. 24)"
@@ -96,7 +96,7 @@
   {
    "unit": "ics1890",
    "kind": "enum_value",
-   "name": "phy_id2.revision.alpha",
+   "name": "physid2.revision_number.first_alpha_customer_samples",
    "value": 1,
    "grade": "established",
    "from": "ICS1890 revision G datasheet, PDF p. 24 (printed p. 24)"
@@ -104,7 +104,7 @@
   {
    "unit": "ics1890",
    "kind": "enum_value",
-   "name": "phy_id2.revision.general",
+   "name": "physid2.revision_number.first_general_release",
    "value": 2,
    "grade": "established",
    "from": "ICS1890 revision G datasheet, PDF p. 24 (printed p. 24)"
@@ -112,7 +112,7 @@
   {
    "unit": "ics1890",
    "kind": "enum_value",
-   "name": "phy_id2.revision.j_or_later",
+   "name": "physid2.revision_number.ics1890_j_release_and_above",
    "value": 3,
    "grade": "established",
    "from": "ICS1890 revision G datasheet, PDF p. 24 (printed p. 24)"
@@ -120,7 +120,7 @@
   {
    "unit": "ics1890",
    "kind": "register",
-   "name": "ext_ctrl",
+   "name": "extended_control",
    "offset": 16,
    "access": "rw",
    "width": 16,
@@ -134,7 +134,7 @@
   {
    "unit": "ics1890",
    "kind": "field",
-   "name": "ext_ctrl.command_override",
+   "name": "extended_control.command_override",
    "hi": 15,
    "lo": 15,
    "grade": "established",
@@ -143,7 +143,7 @@
   {
    "unit": "ics1890",
    "kind": "field",
-   "name": "ext_ctrl.phy_address",
+   "name": "extended_control.phy_address",
    "hi": 10,
    "lo": 6,
    "grade": "established",
@@ -152,7 +152,7 @@
   {
    "unit": "ics1890",
    "kind": "field",
-   "name": "ext_ctrl.reserved_ics_4",
+   "name": "extended_control.reserved_for_ics_4",
    "hi": 4,
    "lo": 4,
    "grade": "established",
