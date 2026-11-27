@@ -24,7 +24,7 @@ IP27/unix	kernel	n64	.text	0xc000000000019e28	72	tlbgetent	dwarf+symtab	230caf48
 IP27/unix	kernel	n64	.text	0xc000000000019e70	12	getrand	symtab	2208fdd6285f	shared-address	out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc000000000019e70	12	tlbgetrand	dwarf+symtab	2208fdd6285f	shared-address	out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc000000000019e7c	120	tlb_probe	dwarf+symtab	ccc2adf0df6f		out:5	undocumented		
-IP27/unix	kernel	n64	.text	0xc000000000019f00	60	save	dwarf+symtab	6ba47a933824		out:5	named-only	platforms/ip32/prom-firmware-env.md#routines	Routines
+IP27/unix	kernel	n64	.text	0xc000000000019f00	60	save	dwarf+symtab	6ba47a933824		out:5	named-only	devices/dp8573a/README.md#dp8572a-against-dp8573a	DP8572A against DP8573A
 IP27/unix	kernel	n64	.text	0xc000000000019f3c	212	resume	dwarf+symtab	cd5939cd8ba3		out:5	named-only	devices/tpu/README.md#42-ioctls	4.2 ioctls
 IP27/unix	kernel	n64	.text	0xc00000000001a010	104	resumethread	dwarf+symtab	997dddad756a		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc00000000001a078	64	restartxthread	dwarf+symtab	252e4acb4705		out:5	undocumented		
@@ -587,7 +587,7 @@ IP27/unix	kernel	n64	.text	0xc000000000037d60	128	error_check_part_page	dwarf+sy
 IP27/unix	kernel	n64	.text	0xc000000000037de0	72	partition_handle_error	dwarf+symtab	7f46021ff674		out:5	named-only	devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects	Register inventory (accesses in the IP35 kernel and boot-directory objects)
 IP27/unix	kernel	n64	.text	0xc000000000037e28	108	errste_prfunc	dwarf+symtab	7b2030b67120		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc000000000037e94	40	errorste_reset	dwarf+symtab	f61e992f67b7		out:5	undocumented		
-IP27/unix	kernel	n64	.text	0xc000000000037ebc	116	ms1bit	dwarf+symtab	4f4561327064		out:5	named-only	devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico	Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`
+IP27/unix	kernel	n64	.text	0xc000000000037ebc	116	ms1bit	dwarf+symtab	4f4561327064		out:5	named-only	devices/pic/README.md#access-sequences	Access sequences
 IP27/unix	kernel	n64	.text	0xc000000000037f30	40	intr_stray	dwarf+symtab	eff82ebd4fb0		in	named-only	software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix	Readings: `IP27/unix`
 IP27/unix	kernel	n64	.text	0xc000000000037f58	436	intr_init_vecblk	dwarf+symtab	24a4aa2abaec		in	named-only	software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix	Readings: `IP27/unix`
 IP27/unix	kernel	n64	.text	0xc00000000003810c	564	do_intr_reserve_level	dwarf	a5b1fd1d4f5d		out:5	named-only	devices/xbow/README.md#error-reporting-for-a-refused-or-timed-out-register-write	Error reporting for a refused or timed-out register write
@@ -770,7 +770,7 @@ IP27/unix	kernel	n64	.text	0xc00000000003cf84	36	ip27log_xbox_nasid_clear	dwarf+
 IP27/unix	kernel	n64	.text	0xc00000000003cfa8	76	ip27log_xbox_nasid_set	dwarf+symtab	29218c83c0b5		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc00000000003cff4	96	ip27log_xbox_nasid_get	dwarf+symtab	60f1bacf16a5		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc00000000003d054	60	xbox_nasid_get	dwarf+symtab	c74c12936f0e		out:5	undocumented		
-IP27/unix	kernel	n64	.text	0xc00000000003d100	1104	exception	dwarf+symtab	3a5bb47755c3		out:5	named-only		
+IP27/unix	kernel	n64	.text	0xc00000000003d100	1104	exception	dwarf+symtab	3a5bb47755c3		out:5	named-only	platforms/ip12/README.md#interrupts	Interrupts
 IP27/unix	kernel	n64	.text	0xc00000000003d39c	76	exception_endfast	symtab	3b27a9b788a2	shared-address	out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc00000000003d39c	76	handle_intr_wgflush	symtab	3b27a9b788a2	shared-address	out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc00000000003d3e8	80	wgflush_start	symtab	9ce6fde70290		out:5	undocumented		
@@ -896,7 +896,7 @@ IP27/unix	kernel	n64	.text	0xc000000000043b6c	12	uli_setasids	dwarf+symtab	54ba6
 IP27/unix	kernel	n64	.text	0xc000000000043b78	44	uli_eret	dwarf+symtab	6ab98be69964		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc000000000043ba4	308	add_sidcache	dwarf+symtab	765403f5f757		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc000000000043cd8	68	get_cpu_freq	dwarf+symtab	c5030467a199		out:5	undocumented		
-IP27/unix	kernel	n64	.text	0xc000000000043d1c	708	add_cpuboard	dwarf+symtab	fe84c142548c		out:5	undocumented		
+IP27/unix	kernel	n64	.text	0xc000000000043d1c	708	add_cpuboard	dwarf+symtab	fe84c142548c		out:5	named-only	platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows	Parts that vary between boards (settled as far as software shows)
 IP27/unix	kernel	n64	.text	0xc000000000043fe0	108	VEC_fpe	dwarf+symtab	a12b17fbc3b7		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc00000000004404c	400	dobootduty	dwarf	b15b21929c3b		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc0000000000441dc	296	sn_mp_setup	dwarf	e0bc49389158		out:5	named-only	platforms/sn1-ia64/fake-prom.md#4-what-the-kernel-touches-at-boot	4. What the kernel touches at boot
@@ -1176,7 +1176,7 @@ IP27/unix	kernel	n64	.text	0xc00000000004fc2c	748	_sqrt_sd	dwarf+symtab	6356918d
 IP27/unix	kernel	n64	.text	0xc00000000004ff18	196	_msub_sd	dwarf+symtab	acfa9e1025c0		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc00000000004ffdc	444	_cvts_d	dwarf+symtab	8a9f056ff7b2		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc0000000000501a0	408	checkfp_rsa	dwarf+symtab	f06e2f9febcb		out:5	undocumented		
-IP27/unix	kernel	n64	.text	0xc000000000050338	472	checkfp	dwarf+symtab	776f540707fe		out:5	undocumented		
+IP27/unix	kernel	n64	.text	0xc000000000050338	472	checkfp	dwarf+symtab	776f540707fe		out:5	named-only	platforms/ip12/README.md#interrupts	Interrupts
 IP27/unix	kernel	n64	.text	0xc000000000050510	428	fpunit_fpstore_s	dwarf+symtab	b9a921a89506		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc0000000000506bc	252	get_freemem_start	dwarf+symtab	695524225c6b		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc0000000000507b8	188	setup_replication_mask	dwarf+symtab	c1a5eb5bd6a8		out:5	named-only	devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix	Further routines of the IP27 kernel (`IP27/unix`)
@@ -1834,7 +1834,7 @@ IP27/unix	kernel	n64	.text	0xc000000000075254	392	idbg_pss_func	dwarf+symtab	42e
 IP27/unix	kernel	n64	.text	0xc0000000000753dc	476	idbg_pss_info	dwarf+symtab	b3a6f6af4f68		out:5	named-only	devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro	Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`
 IP27/unix	kernel	n64	.text	0xc0000000000755b8	180	idbg_pss	dwarf+symtab	12ea1d1ca3a4		out:5	named-only		
 IP27/unix	kernel	n64	.text	0xc00000000007566c	352	pcibr_init_ext_ate_ram	dwarf+symtab	97fa71fa0767		in	named-only	devices/bridge/README.md#arrays	Arrays
-IP27/unix	kernel	n64	.text	0xc0000000000757cc	76	pcibr_ate_alloc	dwarf+symtab	6d699721d798		in	named-only	devices/pic/facts-outside-census.md#direct64-dma-what-the-irix-6530-ip35-kernel-builds-and-what-it-programs-for-dma	Direct64 DMA: what the IRIX 6.5.30 IP35 kernel builds, and what it programs for DMA
+IP27/unix	kernel	n64	.text	0xc0000000000757cc	76	pcibr_ate_alloc	dwarf+symtab	6d699721d798		in	named-only	devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer	What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)
 IP27/unix	kernel	n64	.text	0xc000000000075818	68	pcibr_ate_free	dwarf+symtab	48b135301587		in	named-only	software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family	Routines of the IP27 kernel that serve the Bridge family
 IP27/unix	kernel	n64	.text	0xc00000000007585c	180	pcibr_flags_to_ate	dwarf+symtab	8017d4fbffee		in	located	devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro	Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`
 IP27/unix	kernel	n64	.text	0xc000000000075910	64	pcibr_ate_addr	dwarf+symtab	395a499d0b8e		in	named-only	devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro	Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`
@@ -1842,9 +1842,9 @@ IP27/unix	kernel	n64	.text	0xc000000000075950	784	ate_write	dwarf+symtab	ab472cd
 IP27/unix	kernel	n64	.text	0xc000000000075c60	464	do_pcibr_rrb_count_valid	dwarf+symtab	82ee279bf4eb		out:5	named-only	devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro	Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`
 IP27/unix	kernel	n64	.text	0xc000000000075e30	276	do_pcibr_rrb_count_avail	dwarf+symtab	2824ee99514f		out:5	named-only	devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro	Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`
 IP27/unix	kernel	n64	.text	0xc000000000075f44	564	do_pcibr_rrb_alloc	dwarf+symtab	c59a35ec962a		out:5	named-only	devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298	Bridge block (offsets 0x80 to 0x298)
-IP27/unix	kernel	n64	.text	0xc000000000076178	680	do_pcibr_rrb_free	dwarf+symtab	573aae0be291		out:5	named-only	devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro	Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`
+IP27/unix	kernel	n64	.text	0xc000000000076178	680	do_pcibr_rrb_free	dwarf+symtab	573aae0be291		out:5	named-only	devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer	What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)
 IP27/unix	kernel	n64	.text	0xc000000000076420	244	do_pcibr_rrb_free_all	dwarf+symtab	94a55743c670		out:5	named-only	devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro	Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`
-IP27/unix	kernel	n64	.text	0xc000000000076514	172	do_pcibr_rrb_clear	dwarf+symtab	af990ff447f7		out:5	named-only	devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro	Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`
+IP27/unix	kernel	n64	.text	0xc000000000076514	172	do_pcibr_rrb_clear	dwarf+symtab	af990ff447f7		out:5	named-only	devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer	What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)
 IP27/unix	kernel	n64	.text	0xc0000000000765c0	160	do_pcibr_rrb_flush	dwarf+symtab	880c1c3199fb		out:5	named-only	devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro	Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`
 IP27/unix	kernel	n64	.text	0xc000000000076660	464	pcibr_rrb_alloc_init	dwarf+symtab	50224626125b		in	named-only	devices/pci-shoehorn/README.md#board-record-prom-and-irix-output	Board record, PROM and IRIX output
 IP27/unix	kernel	n64	.text	0xc000000000076830	340	pcibr_rrb_alloc_more	dwarf+symtab	2fb25ecca28b		in	named-only	devices/pic/facts-outside-census.md#direct64-dma-what-the-irix-6530-ip35-kernel-builds-and-what-it-programs-for-dma	Direct64 DMA: what the IRIX 6.5.30 IP35 kernel builds, and what it programs for DMA
@@ -1853,8 +1853,8 @@ IP27/unix	kernel	n64	.text	0xc000000000076b00	60	pcibr_wrb_flush	dwarf+symtab	ca
 IP27/unix	kernel	n64	.text	0xc000000000076b3c	1028	pcibr_rrb_alloc	dwarf+symtab	b9ed8a0af61d		in	named-only	devices/bridge/README.md#against-the-public-drivers	Against the public drivers
 IP27/unix	kernel	n64	.text	0xc000000000076f40	308	pcibr_rrb_check	dwarf+symtab	13f9a6373c71		in	named-only	software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix	Readings: `IP27/unix`
 IP27/unix	kernel	n64	.text	0xc000000000077074	980	pcibr_alloc_all_rrbs	dwarf+symtab	711554329f6a		in	understood	software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family	Routines of the IP27 kernel that serve the Bridge family
-IP27/unix	kernel	n64	.text	0xc000000000077448	948	pcibr_slot_initial_rrb_alloc	dwarf+symtab	62765e16a578		in	named-only	devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro	Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`
-IP27/unix	kernel	n64	.text	0xc0000000000777fc	856	pcibr_initial_rrb	dwarf+symtab	6825a373778e		in	named-only	devices/tiocp/prom-attach.md#tiocp_attach-0xff569f40-established	`tiocp_attach`, `0xff569f40` (established)
+IP27/unix	kernel	n64	.text	0xc000000000077448	948	pcibr_slot_initial_rrb_alloc	dwarf+symtab	62765e16a578		in	named-only	devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer	What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)
+IP27/unix	kernel	n64	.text	0xc0000000000777fc	856	pcibr_initial_rrb	dwarf+symtab	6825a373778e		in	named-only	devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer	What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)
 IP27/unix	kernel	n64	.text	0xc000000000077b54	468	pcibr_rrb_debug	dwarf+symtab	be4a1b253b44		in	named-only	devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro	Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`
 IP27/unix	kernel	n64	.text	0xc000000000077d28	264	pcibr_hints_get	dwarf+symtab	177fe48fb03a		in	named-only	devices/pic/README.md#what-identifies-a-pic-established-pic_attach2-in-pico-read-in-full	What identifies a PIC (established, `pic_attach2` in `pic.o`, read in full)
 IP27/unix	kernel	n64	.text	0xc000000000077e30	76	pcibr_hints_fix_some_rrbs	dwarf+symtab	b32b115b66c3		in	named-only	devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro	Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`
@@ -3693,17 +3693,17 @@ IP27/unix	kernel	n64	.text	0xc0000000000fd7d0	144	rad_start_device	dwarf	8fe2362
 IP27/unix	kernel	n64	.text	0xc0000000000fd860	1308	rad_create_ifs	dwarf	3367b4b5c33c		out:5	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
 IP27/unix	kernel	n64	.text	0xc0000000000fdd7c	336	rad_create_subcode_device	dwarf	bfb12efb8db9		out:5	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
 IP27/unix	kernel	n64	.text	0xc0000000000fdecc	1428	rad_create_subcodes	dwarf	30d2af63c25a		out:5	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
-IP27/unix	kernel	n64	.text	0xc0000000000fe460	760	rad_create_mclks	dwarf	2eb31d64b33c		out:5	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
+IP27/unix	kernel	n64	.text	0xc0000000000fe460	760	rad_create_mclks	dwarf	2eb31d64b33c		out:5	named-only	devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design	Answers for an NT audio driver design
 IP27/unix	kernel	n64	.text	0xc0000000000fe758	172	rad_video_sync_paraminfo_vals	dwarf	dd55ebbcb1a4		out:5	located	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
 IP27/unix	kernel	n64	.text	0xc0000000000fe804	672	rad_create_clockgen	dwarf	100714df8c4c		out:5	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
 IP27/unix	kernel	n64	.text	0xc0000000000feaa4	496	rad_destroy_devices	dwarf	903255609436		out:5	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
 IP27/unix	kernel	n64	.text	0xc0000000000fec94	112	rad_init_subsys	dwarf	8e06ef5b994d		out:5	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
-IP27/unix	kernel	n64	.text	0xc0000000000fed04	1216	rad_update_subsys	dwarf+symtab	90281f6041bf		out:5	named-only		
-IP27/unix	kernel	n64	.text	0xc0000000000ff1c4	396	rad_start_status_dma	dwarf	9cc8795799de		out:5	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
+IP27/unix	kernel	n64	.text	0xc0000000000fed04	1216	rad_update_subsys	dwarf+symtab	90281f6041bf		out:5	named-only	devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design	Answers for an NT audio driver design
+IP27/unix	kernel	n64	.text	0xc0000000000ff1c4	396	rad_start_status_dma	dwarf	9cc8795799de		out:5	named-only	devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design	Answers for an NT audio driver design
 IP27/unix	kernel	n64	.text	0xc0000000000ff350	44	rad_stop_status_dma	dwarf	e21bf177353c		out:5	located	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
 IP27/unix	kernel	n64	.text	0xc0000000000ff37c	312	rad_sync_device_ust	dwarf+symtab	361f2cd80ffb		out:5	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
-IP27/unix	kernel	n64	.text	0xc0000000000ff4b4	1212	rad_start_dma	dwarf+symtab	ef4533d55446		out:5	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
-IP27/unix	kernel	n64	.text	0xc0000000000ff970	452	rad_start_subcode_tx	dwarf+symtab	f04a4cc816c0		out:5	named-only		
+IP27/unix	kernel	n64	.text	0xc0000000000ff4b4	1212	rad_start_dma	dwarf+symtab	ef4533d55446		out:5	named-only	devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design	Answers for an NT audio driver design
+IP27/unix	kernel	n64	.text	0xc0000000000ff970	452	rad_start_subcode_tx	dwarf+symtab	f04a4cc816c0		out:5	named-only	devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design	Answers for an NT audio driver design
 IP27/unix	kernel	n64	.text	0xc0000000000ffb34	548	rad_stop_dma	dwarf+symtab	bf52d713b1eb		out:5	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
 IP27/unix	kernel	n64	.text	0xc0000000000ffd58	264	rad_mclk_update_cg	dwarf	22d68fcc236b		out:5	named-only		
 IP27/unix	kernel	n64	.text	0xc0000000000ffe60	388	rad_check_adat_rx	dwarf	2ce88e02dcc0		out:5	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
@@ -3711,7 +3711,7 @@ IP27/unix	kernel	n64	.text	0xc0000000000fffe4	1344	rad_update_dev	dwarf+symtab	5
 IP27/unix	kernel	n64	.text	0xc000000000100524	388	rad_update_subcode_tx_dev	dwarf+symtab	a1660addc084		out:5	located	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
 IP27/unix	kernel	n64	.text	0xc0000000001006a8	964	rad_pio_writeback_subcode_tx	dwarf+symtab	8df4b0565311		out:5	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
 IP27/unix	kernel	n64	.text	0xc000000000100a6c	8	rad_pre_connect	dwarf+symtab	87506497337c		out:5	located	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
-IP27/unix	kernel	n64	.text	0xc000000000100a74	692	rad_set_clockgen	dwarf	176f52b8c035		out:5	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
+IP27/unix	kernel	n64	.text	0xc000000000100a74	692	rad_set_clockgen	dwarf	176f52b8c035		out:5	named-only	devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design	Answers for an NT audio driver design
 IP27/unix	kernel	n64	.text	0xc000000000100d28	52	rad_get_hw_mscust	dwarf	7be6a5844e27		out:5	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
 IP27/unix	kernel	n64	.text	0xc000000000100d5c	52	rad_start_clockgen	dwarf	7a44f7eeb3e7		out:5	located	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
 IP27/unix	kernel	n64	.text	0xc000000000100d90	28	rad_shutdown	dwarf+symtab	8888459c2531		out:5	named-only		
@@ -3721,7 +3721,7 @@ IP27/unix	kernel	n64	.text	0xc000000000100eb4	180	rad_attach	dwarf+symtab	453ef6
 IP27/unix	kernel	n64	.text	0xc000000000100f68	8	rad_detach	dwarf+symtab	87506497337c		out:5	located	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
 IP27/unix	kernel	n64	.text	0xc000000000100f70	8	rad_error	dwarf+symtab	87506497337c		out:5	located	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
 IP27/unix	kernel	n64	.text	0xc000000000100f78	152	rad_error_handler	dwarf	271f11b40adc		out:5	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
-IP27/unix	kernel	n64	.text	0xc000000000101010	52	rad_init	dwarf+symtab	824a528c820e		out:5	named-only	devices/rad1/README.md#sgi-rad-audio-controller-pci-10a90005-stub	SGI RAD audio controller, PCI 10a9:0005 (stub)
+IP27/unix	kernel	n64	.text	0xc000000000101010	52	rad_init	dwarf+symtab	824a528c820e		out:5	named-only	devices/rad1/README.md#sgi-rad-audio-controller-pci-10a90005	SGI RAD audio controller, PCI 10a9:0005
 IP27/unix	kernel	n64	.text	0xc000000000101044	220	rad_halt	dwarf+symtab	14a6d1f17fd3		out:5	named-only	devices/rad1/readings/IP30-rad_dd.o.md#readings-ip30usrcpusysgenip30bootrad_ddo	Readings: `IP30/usr/cpu/sysgen/IP30boot/rad_dd.o`
 IP27/unix	kernel	n64	.text	0xc000000000101164	628	rad_initial_val	dwarf	4d00767f2c78		out:5	named-only		
 IP27/unix	kernel	n64	.text	0xc0000000001013d8	936	rad_set_device_params	dwarf+symtab	73ace56df7cb		out:5	named-only		
@@ -5875,7 +5875,7 @@ IP27/unix	kernel	n64	.text	0xc0000000001a74d0	8	nullsys	dwarf+symtab	87506497337
 IP27/unix	kernel	n64	.text	0xc0000000001a74d8	272	buserror_intr	dwarf+symtab	818590bcf7b1		out:5	named-only	devices/crime/README.md#interrupt-registers-0x10-to-0x28	Interrupt registers (`0x10` to `0x28`)
 IP27/unix	kernel	n64	.text	0xc0000000001a75e8	880	tlbmiss	dwarf+symtab	6bb1420242c8		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc0000000001a7958	428	tlbmod	dwarf+symtab	859d3466e532		out:5	undocumented		
-IP27/unix	kernel	n64	.text	0xc0000000001a7b04	456	emulate_branch	dwarf+symtab	cfa0c09b0307		out:5	undocumented		
+IP27/unix	kernel	n64	.text	0xc0000000001a7b04	456	emulate_branch	dwarf+symtab	cfa0c09b0307		out:5	named-only	platforms/ip12/README.md#interrupts	Interrupts
 IP27/unix	kernel	n64	.text	0xc0000000001a7ccc	260	emulate_ovflw	dwarf	4081197d25ed		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc0000000001a7dd0	2032	fixade	dwarf	ef54a601f8d6		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc0000000001a85c0	336	sizememaccess	dwarf+symtab	e6e0bb38bbe9		out:5	undocumented		
@@ -6086,7 +6086,7 @@ IP27/unix	kernel	n64	.text	0xc0000000001b547c	12	gfx_waitc_on	dwarf+symtab	a017c
 IP27/unix	kernel	n64	.text	0xc0000000001b5488	8	gfx_waitc_off	dwarf+symtab	93d8f5348a3b		out:5	named-only	devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`
 IP27/unix	kernel	n64	.text	0xc0000000001b5490	12	gfx_waitf_on	dwarf+symtab	44b7a80edf66		out:5	named-only	devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`
 IP27/unix	kernel	n64	.text	0xc0000000001b549c	8	gfx_waitf_off	dwarf+symtab	1eeae8895bac		out:5	named-only	devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`
-IP27/unix	kernel	n64	.text	0xc0000000001b54a4	44	psignal	dwarf+symtab	0ba97a978977		out:5	undocumented		
+IP27/unix	kernel	n64	.text	0xc0000000001b54a4	44	psignal	dwarf+symtab	0ba97a978977		out:5	named-only	platforms/ip12/README.md#interrupts	Interrupts
 IP27/unix	kernel	n64	.text	0xc0000000001b54d0	40	pid_signal	dwarf+symtab	f87bcfa8d207		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc0000000001b54f8	136	curuthread_set_rtpri	dwarf+symtab	627c366d2ee0		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc0000000001b5580	356	kabi_alloc_pages	dwarf+symtab	97b0d23b1c77		out:5	undocumented		
@@ -6332,7 +6332,7 @@ IP27/unix	kernel	n64	.text	0xc0000000001c7658	132	get_next_inventory	dwarf+symta
 IP27/unix	kernel	n64	.text	0xc0000000001c76dc	20	get_sizeof_inventory	dwarf+symtab	451436842210		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc0000000001c76f0	32	start_scan_inventory	dwarf+symtab	2b14de5fc2fa		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc0000000001c7710	76	end_scan_inventory	dwarf+symtab	12e937f0d9e2		out:5	undocumented		
-IP27/unix	kernel	n64	.text	0xc0000000001c775c	124	scaninvent	dwarf+symtab	828530be4728		out:5	undocumented		
+IP27/unix	kernel	n64	.text	0xc0000000001c775c	124	scaninvent	dwarf+symtab	828530be4728		out:5	named-only	platforms/ip12/README.md#differences-by-device	Differences by device
 IP27/unix	kernel	n64	.text	0xc0000000001c77d8	128	xscaninvent	dwarf+symtab	f48f4dbe19f5		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc0000000001c7858	260	find_inventory	dwarf+symtab	1e7ff93591b6		out:5	named-only	devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`
 IP27/unix	kernel	n64	.text	0xc0000000001c795c	44	device_inventory_get_next	dwarf+symtab	15b7b42e788e		out:5	undocumented		
@@ -18459,7 +18459,7 @@ IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0xca8	72	tlbgetent
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0xcf0	12	getrand	symtab	2208fdd6285f	shared-address	out:7	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0xcf0	12	tlbgetrand	dwarf+symtab	2208fdd6285f	shared-address	out:7	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0xcfc	120	tlb_probe	dwarf+symtab	ccc2adf0df6f		out:7	undocumented		
-IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0xd80	60	save	dwarf+symtab	6ba47a933824		out:7	named-only	platforms/ip32/prom-firmware-env.md#routines	Routines
+IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0xd80	60	save	dwarf+symtab	6ba47a933824		out:7	named-only	devices/dp8573a/README.md#dp8572a-against-dp8573a	DP8572A against DP8573A
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0xdbc	212	resume	dwarf+symtab	cd5939cd8ba3		out:7	named-only	devices/tpu/README.md#42-ioctls	4.2 ioctls
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0xe90	104	resumethread	dwarf+symtab	997dddad756a		out:7	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0xef8	64	restartxthread	dwarf+symtab	5c94e0721ee9		out:7	undocumented		
@@ -19022,7 +19022,7 @@ IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x1ebe0	128	error_
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x1ec60	72	partition_handle_error	dwarf+symtab	4533e34210eb		out:7	named-only	devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects	Register inventory (accesses in the IP35 kernel and boot-directory objects)
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x1eca8	108	errste_prfunc	dwarf+symtab	46466698bc44		out:7	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x1ed14	40	errorste_reset	dwarf+symtab	4b72c4301c4f		out:7	undocumented		
-IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x1ed3c	116	ms1bit	dwarf+symtab	4f4561327064		out:7	named-only	devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico	Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`
+IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x1ed3c	116	ms1bit	dwarf+symtab	4f4561327064		out:7	named-only	devices/pic/README.md#access-sequences	Access sequences
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x1edb0	40	intr_stray	dwarf+symtab	3b95ad1ff2c9		in	located	software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo	Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x1edd8	436	intr_init_vecblk	dwarf+symtab	4e9396b33185		in	located	software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo	Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x1ef8c	564	do_intr_reserve_level	dwarf	cbf413e27f5a		out:7	named-only	devices/xbow/README.md#error-reporting-for-a-refused-or-timed-out-register-write	Error reporting for a refused or timed-out register write
@@ -19205,7 +19205,7 @@ IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x23e04	36	ip27log
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x23e28	76	ip27log_xbox_nasid_set	dwarf+symtab	7c378a338b22		out:7	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x23e74	96	ip27log_xbox_nasid_get	dwarf+symtab	6af5fa471da9		out:7	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x23ed4	60	xbox_nasid_get	dwarf+symtab	60843906e6e3		out:7	undocumented		
-IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x23f80	1104	exception	dwarf+symtab	f8fba10a1dc2		out:7	named-only		
+IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x23f80	1104	exception	dwarf+symtab	f8fba10a1dc2		out:7	named-only	platforms/ip12/README.md#interrupts	Interrupts
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x2421c	76	exception_endfast	symtab	1ef56b84888e	shared-address	out:7	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x2421c	76	handle_intr_wgflush	symtab	1ef56b84888e	shared-address	out:7	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x24268	80	wgflush_start	symtab	860eba5d53e2		out:7	undocumented		
@@ -19331,7 +19331,7 @@ IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x2a9ec	12	uli_set
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x2a9f8	44	uli_eret	dwarf+symtab	6ab98be69964		out:7	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x2aa24	308	add_sidcache	dwarf+symtab	9e3a8407481b		out:7	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x2ab58	68	get_cpu_freq	dwarf+symtab	4ee85840f853		out:7	undocumented		
-IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x2ab9c	708	add_cpuboard	dwarf+symtab	15985edf9aa7		out:7	undocumented		
+IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x2ab9c	708	add_cpuboard	dwarf+symtab	15985edf9aa7		out:7	named-only	platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows	Parts that vary between boards (settled as far as software shows)
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x2ae60	108	VEC_fpe	dwarf+symtab	2dd662a804f2		out:7	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x2aecc	400	dobootduty	dwarf	bc352388b46c		out:7	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x2b05c	296	sn_mp_setup	dwarf	7f28640ae23a		out:7	named-only	platforms/sn1-ia64/fake-prom.md#4-what-the-kernel-touches-at-boot	4. What the kernel touches at boot
@@ -19611,7 +19611,7 @@ IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x36aac	748	_sqrt_
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x36d98	196	_msub_sd	dwarf+symtab	5f218d1146d8		out:7	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x36e5c	444	_cvts_d	dwarf+symtab	3e580676e49e		out:7	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x37020	408	checkfp_rsa	dwarf+symtab	f06e2f9febcb		out:7	undocumented		
-IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x371b8	472	checkfp	dwarf+symtab	83d95e4edf2d		out:7	undocumented		
+IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x371b8	472	checkfp	dwarf+symtab	83d95e4edf2d		out:7	named-only	platforms/ip12/README.md#interrupts	Interrupts
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x37390	428	fpunit_fpstore_s	dwarf+symtab	a281411f2a04		out:7	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x3753c	252	get_freemem_start	dwarf+symtab	030551b6eb35		out:7	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/kernel.o	kernel-object	n64	.text	0x37638	188	setup_replication_mask	dwarf+symtab	baa8c84b6fbd		out:7	named-only	devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix	Further routines of the IP27 kernel (`IP27/unix`)
@@ -23883,7 +23883,7 @@ IP27/usr/cpu/sysgen/IP27boot/os.a(invent.o)	kernel-object	n64	.text	0x60	132	get
 IP27/usr/cpu/sysgen/IP27boot/os.a(invent.o)	kernel-object	n64	.text	0xe4	20	get_sizeof_inventory	dwarf+symtab	451436842210		out:3	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/os.a(invent.o)	kernel-object	n64	.text	0xf8	32	start_scan_inventory	dwarf+symtab	0ab5e0823f6f		out:3	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/os.a(invent.o)	kernel-object	n64	.text	0x118	76	end_scan_inventory	dwarf+symtab	d2ee365cf96b		out:3	undocumented		
-IP27/usr/cpu/sysgen/IP27boot/os.a(invent.o)	kernel-object	n64	.text	0x164	124	scaninvent	dwarf+symtab	fd6eab9212b9		out:3	undocumented		
+IP27/usr/cpu/sysgen/IP27boot/os.a(invent.o)	kernel-object	n64	.text	0x164	124	scaninvent	dwarf+symtab	fd6eab9212b9		out:3	named-only	platforms/ip12/README.md#differences-by-device	Differences by device
 IP27/usr/cpu/sysgen/IP27boot/os.a(invent.o)	kernel-object	n64	.text	0x1e0	128	xscaninvent	dwarf+symtab	384d219e87e4		out:3	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/os.a(invent.o)	kernel-object	n64	.text	0x260	260	find_inventory	dwarf+symtab	89cc78ded374		out:3	named-only	devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`
 IP27/usr/cpu/sysgen/IP27boot/os.a(invent.o)	kernel-object	n64	.text	0x364	44	device_inventory_get_next	dwarf+symtab	e4e5b39e65e6		out:3	undocumented		
@@ -23924,7 +23924,7 @@ IP27/usr/cpu/sysgen/IP27boot/os.a(kabi.o)	kernel-object	n64	.text	0x560	12	gfx_w
 IP27/usr/cpu/sysgen/IP27boot/os.a(kabi.o)	kernel-object	n64	.text	0x56c	8	gfx_waitc_off	dwarf+symtab	93d8f5348a3b		out:3	named-only	devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`
 IP27/usr/cpu/sysgen/IP27boot/os.a(kabi.o)	kernel-object	n64	.text	0x574	12	gfx_waitf_on	dwarf+symtab	44b7a80edf66		out:3	named-only	devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`
 IP27/usr/cpu/sysgen/IP27boot/os.a(kabi.o)	kernel-object	n64	.text	0x580	8	gfx_waitf_off	dwarf+symtab	1eeae8895bac		out:3	named-only	devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`
-IP27/usr/cpu/sysgen/IP27boot/os.a(kabi.o)	kernel-object	n64	.text	0x588	44	psignal	dwarf+symtab	165c5edce872		out:3	undocumented		
+IP27/usr/cpu/sysgen/IP27boot/os.a(kabi.o)	kernel-object	n64	.text	0x588	44	psignal	dwarf+symtab	165c5edce872		out:3	named-only	platforms/ip12/README.md#interrupts	Interrupts
 IP27/usr/cpu/sysgen/IP27boot/os.a(kabi.o)	kernel-object	n64	.text	0x5b4	40	pid_signal	dwarf+symtab	12034cb35cda		out:3	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/os.a(kabi.o)	kernel-object	n64	.text	0x5dc	136	curuthread_set_rtpri	dwarf+symtab	ffd755302120		out:3	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/os.a(kabi.o)	kernel-object	n64	.text	0x664	356	kabi_alloc_pages	dwarf+symtab	86dfd7cfd662		out:3	undocumented		
@@ -24932,7 +24932,7 @@ IP27/usr/cpu/sysgen/IP27boot/os.a(trap.o)	kernel-object	n64	.text	0x3254	8	nulls
 IP27/usr/cpu/sysgen/IP27boot/os.a(trap.o)	kernel-object	n64	.text	0x325c	272	buserror_intr	dwarf+symtab	899c19eec4e3		out:3	named-only	devices/crime/README.md#interrupt-registers-0x10-to-0x28	Interrupt registers (`0x10` to `0x28`)
 IP27/usr/cpu/sysgen/IP27boot/os.a(trap.o)	kernel-object	n64	.text	0x336c	880	tlbmiss	dwarf+symtab	bbd04489d9d0		out:3	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/os.a(trap.o)	kernel-object	n64	.text	0x36dc	428	tlbmod	dwarf+symtab	32a6dddbce3f		out:3	undocumented		
-IP27/usr/cpu/sysgen/IP27boot/os.a(trap.o)	kernel-object	n64	.text	0x3888	456	emulate_branch	dwarf+symtab	9ded9d71da83		out:3	undocumented		
+IP27/usr/cpu/sysgen/IP27boot/os.a(trap.o)	kernel-object	n64	.text	0x3888	456	emulate_branch	dwarf+symtab	9ded9d71da83		out:3	named-only	platforms/ip12/README.md#interrupts	Interrupts
 IP27/usr/cpu/sysgen/IP27boot/os.a(trap.o)	kernel-object	n64	.text	0x3a50	260	emulate_ovflw	dwarf+symtab	4081197d25ed		out:3	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/os.a(trap.o)	kernel-object	n64	.text	0x3b54	2032	fixade	dwarf+symtab	bf0246fccc3b		out:3	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/os.a(trap.o)	kernel-object	n64	.text	0x4344	336	sizememaccess	dwarf+symtab	c04e3ff9839a		out:3	undocumented		
@@ -32289,7 +32289,7 @@ IP30/unix	kernel	n64	.text	0xa800000020010ed8	72	tlbgetent	dwarf+symtab	b0104b97
 IP30/unix	kernel	n64	.text	0xa800000020010f20	12	getrand	symtab	2208fdd6285f	shared-address	out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa800000020010f20	12	tlbgetrand	dwarf+symtab	2208fdd6285f	shared-address	out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa800000020010f2c	120	tlb_probe	dwarf+symtab	ccc2adf0df6f		out:8	undocumented		
-IP30/unix	kernel	n64	.text	0xa800000020010fb0	60	save	dwarf+symtab	6ba47a933824		out:8	named-only	platforms/ip32/prom-firmware-env.md#routines	Routines
+IP30/unix	kernel	n64	.text	0xa800000020010fb0	60	save	dwarf+symtab	6ba47a933824		out:8	named-only	devices/dp8573a/README.md#dp8572a-against-dp8573a	DP8572A against DP8573A
 IP30/unix	kernel	n64	.text	0xa800000020010fec	212	resume	dwarf+symtab	caa97c4ea5fc		out:8	named-only	devices/tpu/README.md#42-ioctls	4.2 ioctls
 IP30/unix	kernel	n64	.text	0xa8000000200110c0	104	resumethread	dwarf+symtab	997dddad756a		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa800000020011128	64	restartxthread	dwarf+symtab	8f2c4a712325		out:8	undocumented		
@@ -32377,7 +32377,7 @@ IP30/unix	kernel	n64	.text	0xa8000000200130c8	8	ip30_board_rev	dwarf+symtab	a739
 IP30/unix	kernel	n64	.text	0xa8000000200130d0	256	early_nic_access_mcr32	dwarf	f8d4e5c8bf79		in	located	software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo	Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`
 IP30/unix	kernel	n64	.text	0xa8000000200131d0	212	init_board_rev	dwarf	7d8db1bd0744		out:8	named-only	software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo	Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`
 IP30/unix	kernel	n64	.text	0xa8000000200132a4	8	add_ioboard	dwarf+symtab	78aa5094d5ec		out:8	named-only	devices/crime/README.md#graded-register-table	Graded register table
-IP30/unix	kernel	n64	.text	0xa8000000200132ac	184	add_cpuboard	dwarf+symtab	29ed8d5c8ecb		out:8	undocumented		
+IP30/unix	kernel	n64	.text	0xa8000000200132ac	184	add_cpuboard	dwarf+symtab	29ed8d5c8ecb		out:8	named-only	platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows	Parts that vary between boards (settled as far as software shows)
 IP30/unix	kernel	n64	.text	0xa800000020013364	8	cpuboard	dwarf+symtab	32295a3087c3		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa80000002001336c	444	dprintf	dwarf+symtab	b1a5a48d99c9		out:8	named-only	references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3	Process, memory, scheduler, lock and debugger objects (scope rule 3)
 IP30/unix	kernel	n64	.text	0xa800000020013528	56	cpu_isvalid	dwarf+symtab	6c546974cfe7		out:8	named-only	devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio	Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`
@@ -32585,7 +32585,7 @@ IP30/unix	kernel	n64	.text	0xa800000020018c70	412	set_autopoweron	dwarf+symtab	2
 IP30/unix	kernel	n64	.text	0xa800000020018e0c	484	secs_to_calendar_time	dwarf	3d9ae5a2b822		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa800000020018ff0	112	cpu_clearpower	dwarf+symtab	d3278a9d5ff9		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa800000020019060	200	cpu_soft_powerdown	dwarf+symtab	1077b56124fa		out:8	undocumented		
-IP30/unix	kernel	n64	.text	0xa800000020019128	32	slow_ioc3_sio	dwarf+symtab	a74d47c99b5c		out:8	undocumented		
+IP30/unix	kernel	n64	.text	0xa800000020019128	32	slow_ioc3_sio	dwarf+symtab	a74d47c99b5c		out:8	named-only	devices/ds1685/README.md#year-base-and-century-as-irix-reads-them-ip30-ip32	Year base and century as IRIX reads them (IP30, IP32)
 IP30/unix	kernel	n64	.text	0xa800000020019148	32	restore_ioc3_sio	dwarf+symtab	0e15c6682bc7		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa800000020019168	56	load_nvram_tab	dwarf+symtab	83ba6eb61b12		out:8	named-only	software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel	HEART error, timer and reset routines of the IP30 kernel
 IP30/unix	kernel	n64	.text	0xa8000000200191a0	164	nvchecksum	dwarf	d75a7362b7a9		out:8	named-only	platforms/ip22/prom-software.md#images-and-differences-from-51-rev-b	Images and differences from 5.1 Rev B
@@ -32604,7 +32604,7 @@ IP30/unix	kernel	n64	.text	0xa800000020019774	104	r1nkperf_data_register_get	dwa
 IP30/unix	kernel	n64	.text	0xa8000000200197dc	104	r1nkperf_control_register_get	dwarf+symtab	0c2e9cdbd4b0		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa800000020019844	100	r1nkperf_data_register_set	dwarf+symtab	0fc6a07a2616		out:8	named-only	devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix	Further routines of the IP27 kernel (`IP27/unix`)
 IP30/unix	kernel	n64	.text	0xa8000000200198a8	100	r1nkperf_control_register_set	dwarf+symtab	1ed754a7c450		out:8	named-only	devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix	Further routines of the IP27 kernel (`IP27/unix`)
-IP30/unix	kernel	n64	.text	0xa800000020019980	1076	exception	dwarf+symtab	fc010c52afad		out:8	named-only		
+IP30/unix	kernel	n64	.text	0xa800000020019980	1076	exception	dwarf+symtab	fc010c52afad		out:8	named-only	platforms/ip12/README.md#interrupts	Interrupts
 IP30/unix	kernel	n64	.text	0xa800000020019c1c	76	exception_endfast	symtab	26ce0ade0075	shared-address	out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa800000020019c1c	76	handle_intr_wgflush	symtab	26ce0ade0075	shared-address	out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa800000020019c68	80	wgflush_start	symtab	d8a183c5ae1f		out:8	undocumented		
@@ -32857,7 +32857,7 @@ IP30/unix	kernel	n64	.text	0xa800000020020b9c	192	_madd_sd	dwarf+symtab	c75722b9
 IP30/unix	kernel	n64	.text	0xa800000020020c5c	748	_sqrt_sd	dwarf+symtab	3f875cc9c556		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa800000020020f48	196	_msub_sd	dwarf+symtab	56078c88c025		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa80000002002100c	444	_cvts_d	dwarf+symtab	491a17595397		out:8	undocumented		
-IP30/unix	kernel	n64	.text	0xa8000000200211d0	472	checkfp	dwarf+symtab	6fe78a700878		out:8	undocumented		
+IP30/unix	kernel	n64	.text	0xa8000000200211d0	472	checkfp	dwarf+symtab	6fe78a700878		out:8	named-only	platforms/ip12/README.md#interrupts	Interrupts
 IP30/unix	kernel	n64	.text	0xa8000000200213b0	428	fpunit_fpstore_s	dwarf+symtab	e8c7e8968f81		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa800000020021560	796	fpunit_fpstore_d	dwarf+symtab	c2bbdf538a80		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa800000020021880	640	longway	dwarf+symtab	a251bd32e2ed		out:8	undocumented		
@@ -33520,7 +33520,7 @@ IP30/unix	kernel	n64	.text	0xa800000020046d28	392	idbg_pss_func	dwarf+symtab	14a
 IP30/unix	kernel	n64	.text	0xa800000020046eb0	476	idbg_pss_info	dwarf+symtab	7cb115719580		out:8	named-only	devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro	Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`
 IP30/unix	kernel	n64	.text	0xa80000002004708c	180	idbg_pss	dwarf+symtab	d7cdd6c680a8		out:8	named-only		
 IP30/unix	kernel	n64	.text	0xa800000020047140	352	pcibr_init_ext_ate_ram	dwarf+symtab	a5a3ee86e04b		in	named-only	devices/bridge/README.md#arrays	Arrays
-IP30/unix	kernel	n64	.text	0xa8000000200472a0	76	pcibr_ate_alloc	dwarf+symtab	d12f6bb9b2ed		in	named-only	devices/pic/facts-outside-census.md#direct64-dma-what-the-irix-6530-ip35-kernel-builds-and-what-it-programs-for-dma	Direct64 DMA: what the IRIX 6.5.30 IP35 kernel builds, and what it programs for DMA
+IP30/unix	kernel	n64	.text	0xa8000000200472a0	76	pcibr_ate_alloc	dwarf+symtab	d12f6bb9b2ed		in	named-only	devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer	What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)
 IP30/unix	kernel	n64	.text	0xa8000000200472ec	68	pcibr_ate_free	dwarf+symtab	828266002d14		in	named-only	software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family	Routines of the IP27 kernel that serve the Bridge family
 IP30/unix	kernel	n64	.text	0xa800000020047330	180	pcibr_flags_to_ate	dwarf+symtab	8017d4fbffee		in	located	devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro	Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`
 IP30/unix	kernel	n64	.text	0xa8000000200473e4	64	pcibr_ate_addr	dwarf+symtab	9881248fed6f		in	named-only	devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro	Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`
@@ -33528,9 +33528,9 @@ IP30/unix	kernel	n64	.text	0xa800000020047424	784	ate_write	dwarf+symtab	2e21115
 IP30/unix	kernel	n64	.text	0xa800000020047734	464	do_pcibr_rrb_count_valid	dwarf+symtab	f90a738aaaf9		out:8	named-only	devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro	Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`
 IP30/unix	kernel	n64	.text	0xa800000020047904	276	do_pcibr_rrb_count_avail	dwarf+symtab	47a9bb41efee		out:8	named-only	devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro	Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`
 IP30/unix	kernel	n64	.text	0xa800000020047a18	564	do_pcibr_rrb_alloc	dwarf+symtab	23de2ef326bd		out:8	named-only	devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298	Bridge block (offsets 0x80 to 0x298)
-IP30/unix	kernel	n64	.text	0xa800000020047c4c	680	do_pcibr_rrb_free	dwarf+symtab	d887d0dea703		out:8	named-only	devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro	Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`
+IP30/unix	kernel	n64	.text	0xa800000020047c4c	680	do_pcibr_rrb_free	dwarf+symtab	d887d0dea703		out:8	named-only	devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer	What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)
 IP30/unix	kernel	n64	.text	0xa800000020047ef4	244	do_pcibr_rrb_free_all	dwarf+symtab	b468c4d18872		out:8	named-only	devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro	Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`
-IP30/unix	kernel	n64	.text	0xa800000020047fe8	172	do_pcibr_rrb_clear	dwarf+symtab	8960755db149		out:8	named-only	devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro	Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`
+IP30/unix	kernel	n64	.text	0xa800000020047fe8	172	do_pcibr_rrb_clear	dwarf+symtab	8960755db149		out:8	named-only	devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer	What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)
 IP30/unix	kernel	n64	.text	0xa800000020048094	160	do_pcibr_rrb_flush	dwarf+symtab	91c6efd49b92		out:8	named-only	devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro	Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`
 IP30/unix	kernel	n64	.text	0xa800000020048134	464	pcibr_rrb_alloc_init	dwarf+symtab	cb39cde53579		in	named-only	devices/pci-shoehorn/README.md#board-record-prom-and-irix-output	Board record, PROM and IRIX output
 IP30/unix	kernel	n64	.text	0xa800000020048304	340	pcibr_rrb_alloc_more	dwarf+symtab	fd6689bc858b		in	named-only	devices/pic/facts-outside-census.md#direct64-dma-what-the-irix-6530-ip35-kernel-builds-and-what-it-programs-for-dma	Direct64 DMA: what the IRIX 6.5.30 IP35 kernel builds, and what it programs for DMA
@@ -33539,8 +33539,8 @@ IP30/unix	kernel	n64	.text	0xa8000000200485d4	60	pcibr_wrb_flush	dwarf+symtab	af
 IP30/unix	kernel	n64	.text	0xa800000020048610	1028	pcibr_rrb_alloc	dwarf+symtab	48779a3bdbef		in	named-only	devices/bridge/README.md#against-the-public-drivers	Against the public drivers
 IP30/unix	kernel	n64	.text	0xa800000020048a14	308	pcibr_rrb_check	dwarf+symtab	939190d800b6		in	named-only	software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix	Readings: `IP30/unix`
 IP30/unix	kernel	n64	.text	0xa800000020048b48	980	pcibr_alloc_all_rrbs	dwarf+symtab	6e667e206238		in	understood	software/kernel/ip30/bridge-routines.md#bridge-family-accessors-and-attach-routines-of-the-ip30-kernel	Bridge-family accessors and attach routines of the IP30 kernel
-IP30/unix	kernel	n64	.text	0xa800000020048f1c	948	pcibr_slot_initial_rrb_alloc	dwarf+symtab	e0b130cb041b		in	named-only	devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro	Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`
-IP30/unix	kernel	n64	.text	0xa8000000200492d0	856	pcibr_initial_rrb	dwarf+symtab	0f51feaafd22		in	named-only	devices/tiocp/prom-attach.md#tiocp_attach-0xff569f40-established	`tiocp_attach`, `0xff569f40` (established)
+IP30/unix	kernel	n64	.text	0xa800000020048f1c	948	pcibr_slot_initial_rrb_alloc	dwarf+symtab	e0b130cb041b		in	named-only	devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer	What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)
+IP30/unix	kernel	n64	.text	0xa8000000200492d0	856	pcibr_initial_rrb	dwarf+symtab	0f51feaafd22		in	named-only	devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer	What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)
 IP30/unix	kernel	n64	.text	0xa800000020049628	468	pcibr_rrb_debug	dwarf+symtab	8c0d2a639622		in	named-only	devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro	Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`
 IP30/unix	kernel	n64	.text	0xa8000000200497fc	264	pcibr_hints_get	dwarf+symtab	31154a4b2cc9		in	named-only	devices/pic/README.md#what-identifies-a-pic-established-pic_attach2-in-pico-read-in-full	What identifies a PIC (established, `pic_attach2` in `pic.o`, read in full)
 IP30/unix	kernel	n64	.text	0xa800000020049904	76	pcibr_hints_fix_some_rrbs	dwarf+symtab	187f73b1326b		in	named-only	devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro	Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`
@@ -35394,17 +35394,17 @@ IP30/unix	kernel	n64	.text	0xa8000000200d5874	144	rad_start_device	dwarf	8fe2362
 IP30/unix	kernel	n64	.text	0xa8000000200d5904	1308	rad_create_ifs	dwarf	78e3142de424		out:8	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
 IP30/unix	kernel	n64	.text	0xa8000000200d5e20	336	rad_create_subcode_device	dwarf	d674133dff5f		out:8	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
 IP30/unix	kernel	n64	.text	0xa8000000200d5f70	1424	rad_create_subcodes	dwarf	963a28713696		out:8	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
-IP30/unix	kernel	n64	.text	0xa8000000200d6500	760	rad_create_mclks	dwarf	2ad2f5f7f858		out:8	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
+IP30/unix	kernel	n64	.text	0xa8000000200d6500	760	rad_create_mclks	dwarf	2ad2f5f7f858		out:8	named-only	devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design	Answers for an NT audio driver design
 IP30/unix	kernel	n64	.text	0xa8000000200d67f8	172	rad_video_sync_paraminfo_vals	dwarf	dd55ebbcb1a4		out:8	located	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
 IP30/unix	kernel	n64	.text	0xa8000000200d68a4	672	rad_create_clockgen	dwarf	451d64b2ac5d		out:8	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
 IP30/unix	kernel	n64	.text	0xa8000000200d6b44	496	rad_destroy_devices	dwarf	7de77b3370ad		out:8	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
 IP30/unix	kernel	n64	.text	0xa8000000200d6d34	112	rad_init_subsys	dwarf	4a9b25a4cf79		out:8	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
-IP30/unix	kernel	n64	.text	0xa8000000200d6da4	1212	rad_update_subsys	dwarf+symtab	b429fa2b5b08		out:8	named-only		
-IP30/unix	kernel	n64	.text	0xa8000000200d7260	396	rad_start_status_dma	dwarf	4e75ad0a3c7c		out:8	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
+IP30/unix	kernel	n64	.text	0xa8000000200d6da4	1212	rad_update_subsys	dwarf+symtab	b429fa2b5b08		out:8	named-only	devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design	Answers for an NT audio driver design
+IP30/unix	kernel	n64	.text	0xa8000000200d7260	396	rad_start_status_dma	dwarf	4e75ad0a3c7c		out:8	named-only	devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design	Answers for an NT audio driver design
 IP30/unix	kernel	n64	.text	0xa8000000200d73ec	44	rad_stop_status_dma	dwarf	e21bf177353c		out:8	located	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
 IP30/unix	kernel	n64	.text	0xa8000000200d7418	308	rad_sync_device_ust	dwarf+symtab	e85a08d530b6		out:8	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
-IP30/unix	kernel	n64	.text	0xa8000000200d754c	1212	rad_start_dma	dwarf+symtab	37b8ae794e71		out:8	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
-IP30/unix	kernel	n64	.text	0xa8000000200d7a08	452	rad_start_subcode_tx	dwarf+symtab	89b1240c1d29		out:8	named-only		
+IP30/unix	kernel	n64	.text	0xa8000000200d754c	1212	rad_start_dma	dwarf+symtab	37b8ae794e71		out:8	named-only	devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design	Answers for an NT audio driver design
+IP30/unix	kernel	n64	.text	0xa8000000200d7a08	452	rad_start_subcode_tx	dwarf+symtab	89b1240c1d29		out:8	named-only	devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design	Answers for an NT audio driver design
 IP30/unix	kernel	n64	.text	0xa8000000200d7bcc	548	rad_stop_dma	dwarf+symtab	98af73cd8664		out:8	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
 IP30/unix	kernel	n64	.text	0xa8000000200d7df0	264	rad_mclk_update_cg	dwarf	d30e4cbfc922		out:8	named-only		
 IP30/unix	kernel	n64	.text	0xa8000000200d7ef8	388	rad_check_adat_rx	dwarf	671127f089f1		out:8	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
@@ -35412,7 +35412,7 @@ IP30/unix	kernel	n64	.text	0xa8000000200d807c	1344	rad_update_dev	dwarf+symtab	8
 IP30/unix	kernel	n64	.text	0xa8000000200d85bc	388	rad_update_subcode_tx_dev	dwarf+symtab	a1660addc084		out:8	located	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
 IP30/unix	kernel	n64	.text	0xa8000000200d8740	968	rad_pio_writeback_subcode_tx	dwarf+symtab	a1ab004986bc		out:8	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
 IP30/unix	kernel	n64	.text	0xa8000000200d8b08	8	rad_pre_connect	dwarf+symtab	87506497337c		out:8	located	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
-IP30/unix	kernel	n64	.text	0xa8000000200d8b10	696	rad_set_clockgen	dwarf	8823da0c4d9a		out:8	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
+IP30/unix	kernel	n64	.text	0xa8000000200d8b10	696	rad_set_clockgen	dwarf	8823da0c4d9a		out:8	named-only	devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design	Answers for an NT audio driver design
 IP30/unix	kernel	n64	.text	0xa8000000200d8dc8	52	rad_get_hw_mscust	dwarf	53ba8a544973		out:8	located	devices/rad1/readings/IP30-rad_dd.o.md#readings-ip30usrcpusysgenip30bootrad_ddo	Readings: `IP30/usr/cpu/sysgen/IP30boot/rad_dd.o`
 IP30/unix	kernel	n64	.text	0xa8000000200d8dfc	52	rad_start_clockgen	dwarf	7a44f7eeb3e7		out:8	located	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
 IP30/unix	kernel	n64	.text	0xa8000000200d8e30	28	rad_shutdown	dwarf+symtab	b29f020af724		out:8	named-only		
@@ -35422,7 +35422,7 @@ IP30/unix	kernel	n64	.text	0xa8000000200d8f58	180	rad_attach	dwarf+symtab	76d376
 IP30/unix	kernel	n64	.text	0xa8000000200d900c	8	rad_detach	dwarf+symtab	87506497337c		out:8	located	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
 IP30/unix	kernel	n64	.text	0xa8000000200d9014	8	rad_error	dwarf+symtab	87506497337c		out:8	located	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
 IP30/unix	kernel	n64	.text	0xa8000000200d901c	152	rad_error_handler	dwarf	704cfca5ae17		out:8	named-only	devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo	Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`
-IP30/unix	kernel	n64	.text	0xa8000000200d90b4	56	rad_init	dwarf+symtab	d11d0709a90e		out:8	named-only	devices/rad1/README.md#sgi-rad-audio-controller-pci-10a90005-stub	SGI RAD audio controller, PCI 10a9:0005 (stub)
+IP30/unix	kernel	n64	.text	0xa8000000200d90b4	56	rad_init	dwarf+symtab	d11d0709a90e		out:8	named-only	devices/rad1/README.md#sgi-rad-audio-controller-pci-10a90005	SGI RAD audio controller, PCI 10a9:0005
 IP30/unix	kernel	n64	.text	0xa8000000200d90ec	220	rad_halt	dwarf+symtab	48b389820512		out:8	named-only	devices/rad1/readings/IP30-rad_dd.o.md#readings-ip30usrcpusysgenip30bootrad_ddo	Readings: `IP30/usr/cpu/sysgen/IP30boot/rad_dd.o`
 IP30/unix	kernel	n64	.text	0xa8000000200d920c	628	rad_initial_val	dwarf	9ea470642c0c		out:8	named-only		
 IP30/unix	kernel	n64	.text	0xa8000000200d9480	924	rad_set_device_params	dwarf+symtab	107929888518		out:8	named-only		
@@ -37457,7 +37457,7 @@ IP30/unix	kernel	n64	.text	0xa80000002016ed00	8	nullsys	dwarf+symtab	87506497337
 IP30/unix	kernel	n64	.text	0xa80000002016ed08	264	buserror_intr	dwarf+symtab	38b557cc293a		out:8	named-only	devices/crime/README.md#interrupt-registers-0x10-to-0x28	Interrupt registers (`0x10` to `0x28`)
 IP30/unix	kernel	n64	.text	0xa80000002016ee10	868	tlbmiss	dwarf+symtab	3711df08659b		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa80000002016f174	316	tlbmod	dwarf+symtab	002f30ca81e6		out:8	undocumented		
-IP30/unix	kernel	n64	.text	0xa80000002016f2b0	456	emulate_branch	dwarf+symtab	bf622ec24a43		out:8	undocumented		
+IP30/unix	kernel	n64	.text	0xa80000002016f2b0	456	emulate_branch	dwarf+symtab	bf622ec24a43		out:8	named-only	platforms/ip12/README.md#interrupts	Interrupts
 IP30/unix	kernel	n64	.text	0xa80000002016f478	260	emulate_ovflw	dwarf	4081197d25ed		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa80000002016f57c	2032	fixade	dwarf	afc96aa12afa		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa80000002016fd6c	336	sizememaccess	dwarf+symtab	17dd329d346e		out:8	undocumented		
@@ -37636,7 +37636,7 @@ IP30/unix	kernel	n64	.text	0xa80000002017943c	12	gfx_waitc_on	dwarf+symtab	aad6a
 IP30/unix	kernel	n64	.text	0xa800000020179448	8	gfx_waitc_off	dwarf+symtab	b69eb4919ae2		out:8	named-only	devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`
 IP30/unix	kernel	n64	.text	0xa800000020179450	12	gfx_waitf_on	dwarf+symtab	92290de07ada		out:8	named-only	devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`
 IP30/unix	kernel	n64	.text	0xa80000002017945c	8	gfx_waitf_off	dwarf+symtab	604c5924b750		out:8	named-only	devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`
-IP30/unix	kernel	n64	.text	0xa800000020179464	44	psignal	dwarf+symtab	6d10da4c1669		out:8	undocumented		
+IP30/unix	kernel	n64	.text	0xa800000020179464	44	psignal	dwarf+symtab	6d10da4c1669		out:8	named-only	platforms/ip12/README.md#interrupts	Interrupts
 IP30/unix	kernel	n64	.text	0xa800000020179490	40	pid_signal	dwarf+symtab	fcd43f783973		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa8000000201794b8	136	curuthread_set_rtpri	dwarf+symtab	c7f5d1883dae		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa800000020179540	264	kabi_alloc_pages	dwarf+symtab	fda4acb62750		out:8	undocumented		
@@ -37926,7 +37926,7 @@ IP30/unix	kernel	n64	.text	0xa80000002018c6e0	132	get_next_inventory	dwarf+symta
 IP30/unix	kernel	n64	.text	0xa80000002018c764	20	get_sizeof_inventory	dwarf+symtab	451436842210		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa80000002018c778	32	start_scan_inventory	dwarf+symtab	8df039e5bd46		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa80000002018c798	76	end_scan_inventory	dwarf+symtab	dadc05e0c94e		out:8	undocumented		
-IP30/unix	kernel	n64	.text	0xa80000002018c7e4	124	scaninvent	dwarf+symtab	9bf2c345a842		out:8	undocumented		
+IP30/unix	kernel	n64	.text	0xa80000002018c7e4	124	scaninvent	dwarf+symtab	9bf2c345a842		out:8	named-only	platforms/ip12/README.md#differences-by-device	Differences by device
 IP30/unix	kernel	n64	.text	0xa80000002018c860	128	xscaninvent	dwarf+symtab	bbd65e64dfc0		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa80000002018c8e0	260	find_inventory	dwarf+symtab	12d76a64edaf		out:8	named-only	devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`
 IP30/unix	kernel	n64	.text	0xa80000002018c9e4	44	device_inventory_get_next	dwarf+symtab	ed069c454876		out:8	undocumented		
@@ -44217,7 +44217,7 @@ IP30/unix	kernel	n64	.text	0xa8000000203837e0	212	odsy_copyin_frame_line_tables	
 IP30/unix	kernel	n64	.text	0xa8000000203838b4	164	setDACreg	dwarf	d38db4156940		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa800000020383958	488	odsy_initDCD2DAC	dwarf	404b043423ab		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa800000020383b40	236	odsy_reconfigDCD2FPLD	dwarf	0b3a016b5aa8		out:8	undocumented		
-IP30/unix	kernel	n64	.text	0xa800000020383c2c	1060	odsy_LoadDCD2Regs	dwarf	131c36d69a59		out:8	undocumented		
+IP30/unix	kernel	n64	.text	0xa800000020383c2c	1060	odsy_LoadDCD2Regs	dwarf	131c36d69a59		out:8	named-only	references/sgi-codenames-sources.md#chip-or-asic	Chip or ASIC
 IP30/unix	kernel	n64	.text	0xa800000020384050	8392	odsyLoadTimingTable	dwarf+symtab	db56240d2282		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa800000020386118	296	gfP_OdsyBRDMGRloadTimingTable	dwarf+symtab	321203acedb1		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa800000020386240	1200	gfP_OdsyBRDMGRVTGcontrol	dwarf+symtab	f91c0d6ecdf5		out:8	undocumented		
@@ -49960,7 +49960,7 @@ IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0xd58	72	tlbgetent
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0xda0	12	getrand	symtab	2208fdd6285f	shared-address	out:9	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0xda0	12	tlbgetrand	dwarf+symtab	2208fdd6285f	shared-address	out:9	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0xdac	120	tlb_probe	dwarf+symtab	ccc2adf0df6f		out:9	undocumented		
-IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0xe30	60	save	dwarf+symtab	6ba47a933824		out:9	named-only	platforms/ip32/prom-firmware-env.md#routines	Routines
+IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0xe30	60	save	dwarf+symtab	6ba47a933824		out:9	named-only	devices/dp8573a/README.md#dp8572a-against-dp8573a	DP8572A against DP8573A
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0xe6c	212	resume	dwarf+symtab	caa97c4ea5fc		out:9	named-only	devices/tpu/README.md#42-ioctls	4.2 ioctls
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0xf40	104	resumethread	dwarf+symtab	997dddad756a		out:9	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0xfa8	64	restartxthread	dwarf+symtab	5c94e0721ee9		out:9	undocumented		
@@ -50048,7 +50048,7 @@ IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x2f48	8	ip30_boar
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x2f50	256	early_nic_access_mcr32	dwarf	f8d4e5c8bf79		in	located	software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo	Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x3050	212	init_board_rev	dwarf	e4ddb43c6bd4		out:9	named-only	software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo	Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x3124	8	add_ioboard	dwarf+symtab	78aa5094d5ec		out:9	named-only	devices/crime/README.md#graded-register-table	Graded register table
-IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x312c	184	add_cpuboard	dwarf+symtab	ccb11ca02f3d		out:9	undocumented		
+IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x312c	184	add_cpuboard	dwarf+symtab	ccb11ca02f3d		out:9	named-only	platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows	Parts that vary between boards (settled as far as software shows)
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x31e4	8	cpuboard	dwarf+symtab	32295a3087c3		out:9	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x31ec	444	dprintf	dwarf+symtab	d18b3fd89138		out:9	named-only	references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3	Process, memory, scheduler, lock and debugger objects (scope rule 3)
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x33a8	56	cpu_isvalid	dwarf+symtab	647b501f26e0		out:9	named-only	devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio	Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`
@@ -50256,7 +50256,7 @@ IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x8af0	412	set_aut
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x8c8c	484	secs_to_calendar_time	dwarf	1bf85e5fd0a0		out:9	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x8e70	112	cpu_clearpower	dwarf+symtab	36f76f72cd6a		out:9	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x8ee0	200	cpu_soft_powerdown	dwarf+symtab	4c405fbd9b5f		out:9	undocumented		
-IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x8fa8	32	slow_ioc3_sio	dwarf+symtab	20e8a3dbdbe2		out:9	undocumented		
+IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x8fa8	32	slow_ioc3_sio	dwarf+symtab	20e8a3dbdbe2		out:9	named-only	devices/ds1685/README.md#year-base-and-century-as-irix-reads-them-ip30-ip32	Year base and century as IRIX reads them (IP30, IP32)
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x8fc8	32	restore_ioc3_sio	dwarf+symtab	13579f3cdd7c		out:9	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x8fe8	56	load_nvram_tab	dwarf+symtab	8c0f17a229a5		out:9	named-only	software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel	HEART error, timer and reset routines of the IP30 kernel
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x9020	164	nvchecksum	dwarf	c950fb3251b8		out:9	named-only	platforms/ip22/prom-software.md#images-and-differences-from-51-rev-b	Images and differences from 5.1 Rev B
@@ -50275,7 +50275,7 @@ IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x95f4	104	r1nkper
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x965c	104	r1nkperf_control_register_get	dwarf+symtab	0c2e9cdbd4b0		out:9	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x96c4	100	r1nkperf_data_register_set	dwarf+symtab	0fc6a07a2616		out:9	named-only	devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix	Further routines of the IP27 kernel (`IP27/unix`)
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x9728	100	r1nkperf_control_register_set	dwarf+symtab	1ed754a7c450		out:9	named-only	devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix	Further routines of the IP27 kernel (`IP27/unix`)
-IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x9800	1076	exception	dwarf+symtab	1e442a7d4d9b		out:9	named-only		
+IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x9800	1076	exception	dwarf+symtab	1e442a7d4d9b		out:9	named-only	platforms/ip12/README.md#interrupts	Interrupts
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x9a9c	76	exception_endfast	symtab	1ef56b84888e	shared-address	out:9	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x9a9c	76	handle_intr_wgflush	symtab	1ef56b84888e	shared-address	out:9	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x9ae8	80	wgflush_start	symtab	860eba5d53e2		out:9	undocumented		
@@ -50528,7 +50528,7 @@ IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x10a1c	192	_madd_
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x10adc	748	_sqrt_sd	dwarf+symtab	47ef60724a9b		out:9	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x10dc8	196	_msub_sd	dwarf+symtab	61482a119d9f		out:9	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x10e8c	444	_cvts_d	dwarf+symtab	017b3365e185		out:9	undocumented		
-IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x11050	472	checkfp	dwarf+symtab	d43cb4aab795		out:9	undocumented		
+IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x11050	472	checkfp	dwarf+symtab	d43cb4aab795		out:9	named-only	platforms/ip12/README.md#interrupts	Interrupts
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x11230	428	fpunit_fpstore_s	dwarf+symtab	274d171644d4		out:9	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x113e0	796	fpunit_fpstore_d	dwarf+symtab	b6a86e558a2c		out:9	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/kernel.o	kernel-object	n64	.text	0x11700	640	longway	dwarf+symtab	65d830b795b2		out:9	undocumented		
@@ -54196,7 +54196,7 @@ IP30/usr/cpu/sysgen/IP30boot/os.a(kabi.o)	kernel-object	n64	.text	0x4a4	12	gfx_w
 IP30/usr/cpu/sysgen/IP30boot/os.a(kabi.o)	kernel-object	n64	.text	0x4b0	8	gfx_waitc_off	dwarf+symtab	b69eb4919ae2		out:3	named-only	devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`
 IP30/usr/cpu/sysgen/IP30boot/os.a(kabi.o)	kernel-object	n64	.text	0x4b8	12	gfx_waitf_on	dwarf+symtab	92290de07ada		out:3	named-only	devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`
 IP30/usr/cpu/sysgen/IP30boot/os.a(kabi.o)	kernel-object	n64	.text	0x4c4	8	gfx_waitf_off	dwarf+symtab	604c5924b750		out:3	named-only	devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`
-IP30/usr/cpu/sysgen/IP30boot/os.a(kabi.o)	kernel-object	n64	.text	0x4cc	44	psignal	dwarf+symtab	165c5edce872		out:3	undocumented		
+IP30/usr/cpu/sysgen/IP30boot/os.a(kabi.o)	kernel-object	n64	.text	0x4cc	44	psignal	dwarf+symtab	165c5edce872		out:3	named-only	platforms/ip12/README.md#interrupts	Interrupts
 IP30/usr/cpu/sysgen/IP30boot/os.a(kabi.o)	kernel-object	n64	.text	0x4f8	40	pid_signal	dwarf+symtab	12034cb35cda		out:3	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/os.a(kabi.o)	kernel-object	n64	.text	0x520	136	curuthread_set_rtpri	dwarf+symtab	ffd755302120		out:3	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/os.a(kabi.o)	kernel-object	n64	.text	0x5a8	264	kabi_alloc_pages	dwarf+symtab	6f05d04b4ed9		out:3	undocumented		
@@ -55137,7 +55137,7 @@ IP30/usr/cpu/sysgen/IP30boot/os.a(trap.o)	kernel-object	n64	.text	0x3228	8	nulls
 IP30/usr/cpu/sysgen/IP30boot/os.a(trap.o)	kernel-object	n64	.text	0x3230	264	buserror_intr	dwarf+symtab	0f032f5712cf		out:3	named-only	devices/crime/README.md#interrupt-registers-0x10-to-0x28	Interrupt registers (`0x10` to `0x28`)
 IP30/usr/cpu/sysgen/IP30boot/os.a(trap.o)	kernel-object	n64	.text	0x3338	868	tlbmiss	dwarf+symtab	b3007c0bc8f3		out:3	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/os.a(trap.o)	kernel-object	n64	.text	0x369c	316	tlbmod	dwarf+symtab	f9c14c0ddcc7		out:3	undocumented		
-IP30/usr/cpu/sysgen/IP30boot/os.a(trap.o)	kernel-object	n64	.text	0x37d8	456	emulate_branch	dwarf+symtab	d5cc70f4dcb9		out:3	undocumented		
+IP30/usr/cpu/sysgen/IP30boot/os.a(trap.o)	kernel-object	n64	.text	0x37d8	456	emulate_branch	dwarf+symtab	d5cc70f4dcb9		out:3	named-only	platforms/ip12/README.md#interrupts	Interrupts
 IP30/usr/cpu/sysgen/IP30boot/os.a(trap.o)	kernel-object	n64	.text	0x39a0	260	emulate_ovflw	dwarf+symtab	4081197d25ed		out:3	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/os.a(trap.o)	kernel-object	n64	.text	0x3aa4	2032	fixade	dwarf+symtab	1f6076312970		out:3	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/os.a(trap.o)	kernel-object	n64	.text	0x4294	336	sizememaccess	dwarf+symtab	5170e4e549fa		out:3	undocumented		
@@ -66053,7 +66053,7 @@ IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0xd44	160	tlbgeten
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0xde4	12	getrand	symtab	2208fdd6285f	shared-address	out:10	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0xde4	12	tlbgetrand	dwarf+symtab	2208fdd6285f	shared-address	out:10	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0xdf0	224	tlb_probe	dwarf+symtab	398b66d93a81		out:10	undocumented		
-IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0xed0	60	save	dwarf+symtab	240f2a2817bc		out:10	named-only	platforms/ip32/prom-firmware-env.md#routines	Routines
+IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0xed0	60	save	dwarf+symtab	240f2a2817bc		out:10	named-only	devices/dp8573a/README.md#dp8572a-against-dp8573a	DP8572A against DP8573A
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0xf0c	344	resume	dwarf+symtab	abe227b4bea3		out:10	named-only	devices/tpu/README.md#42-ioctls	4.2 ioctls
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x1064	140	resumethread	dwarf+symtab	2603f8b4b9b9		out:10	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x10f0	92	restartxthread	dwarf+symtab	85b8ef499a4f		out:10	undocumented		
@@ -66290,7 +66290,7 @@ IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x810c	84	VEC_trap
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x810c	84	soft_trap	symtab	ffdd7d585250	shared-address	out:10	named-only		
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x8160	8	add_ioboard	dwarf+symtab	78aa5094d5ec		out:10	named-only	devices/crime/README.md#graded-register-table	Graded register table
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x8168	124	add_vice	dwarf+funcnames	f5016f23145c		in	understood	software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo	Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`
-IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x81e4	216	add_cpuboard	dwarf+symtab	9b2b408e83de		out:10	undocumented		
+IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x81e4	216	add_cpuboard	dwarf+symtab	9b2b408e83de		out:10	named-only	platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows	Parts that vary between boards (settled as far as software shows)
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x82bc	268	init_sysid	dwarf+symtab	2a61486e82df		out:10	named-only	software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo	Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x83c8	316	setup_ip32_flags	dwarf+funcnames	1e233f1fa920		out:10	named-only	software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo	Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x8504	564	early_gbe_stop	dwarf+symtab	e911ead8ba71		in	understood	software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo	Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`
@@ -66572,7 +66572,7 @@ IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x11d08	8	ip26_ena
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x11d08	120	ip26_return_ucmem	symtab	d7276fd812c6	shared-address	out:10	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x11d08	120	ip28_enable_ucmem	symtab	d7276fd812c6	shared-address	out:10	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x11d08	120	ip28_return_ucmem	symtab	d7276fd812c6	shared-address	out:10	undocumented		
-IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x11d80	312	exception	dwarf+symtab	259042a94083		out:10	named-only		
+IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x11d80	312	exception	dwarf+symtab	259042a94083		out:10	named-only	platforms/ip12/README.md#interrupts	Interrupts
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x11e08	136	exception_endfast	symtab	ba55f6ae00fa	shared-address	out:10	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x11e08	136	handle_brkpt	symtab	ba55f6ae00fa	shared-address	out:10	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x11e90	40	handle_watch	symtab	b0b926f14f7a		out:10	undocumented		
@@ -66722,7 +66722,7 @@ IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x18610	192	_madd_
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x186d0	744	_sqrt_sd	dwarf+symtab	3d79d8d2d955		out:10	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x189b8	196	_msub_sd	dwarf+symtab	d1e1c71ccc8f		out:10	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x18a7c	444	_cvts_d	dwarf+symtab	51aeec4e9087		out:10	undocumented		
-IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x18c38	512	checkfp	dwarf+symtab	9346976cfe33		out:10	undocumented		
+IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x18c38	512	checkfp	dwarf+symtab	9346976cfe33		out:10	named-only	platforms/ip12/README.md#interrupts	Interrupts
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x18e38	408	fpunit_fpstore_s	dwarf+symtab	c686efe9fc16		out:10	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x18fd0	756	fpunit_fpstore_d	dwarf+symtab	4396182252a5		out:10	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x192c4	556	longway	dwarf+symtab	ee684409402f		out:10	undocumented		
@@ -70672,7 +70672,7 @@ IP32/usr/cpu/sysgen/IP32boot/os.a(invent.o)	kernel-object	n32	.text	0x60	132	get
 IP32/usr/cpu/sysgen/IP32boot/os.a(invent.o)	kernel-object	n32	.text	0xe4	8	get_sizeof_inventory	dwarf+symtab	1e53eed7e834		out:3	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/os.a(invent.o)	kernel-object	n32	.text	0xec	36	start_scan_inventory	dwarf+symtab	24735a620d7b		out:3	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/os.a(invent.o)	kernel-object	n32	.text	0x110	80	end_scan_inventory	dwarf+symtab	0a957d475f78		out:3	undocumented		
-IP32/usr/cpu/sysgen/IP32boot/os.a(invent.o)	kernel-object	n32	.text	0x160	124	scaninvent	dwarf+symtab	4a992221670e		out:3	undocumented		
+IP32/usr/cpu/sysgen/IP32boot/os.a(invent.o)	kernel-object	n32	.text	0x160	124	scaninvent	dwarf+symtab	4a992221670e		out:3	named-only	platforms/ip12/README.md#differences-by-device	Differences by device
 IP32/usr/cpu/sysgen/IP32boot/os.a(invent.o)	kernel-object	n32	.text	0x1dc	128	xscaninvent	dwarf+symtab	8c44ff394067		out:3	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/os.a(invent.o)	kernel-object	n32	.text	0x25c	260	find_inventory	dwarf+symtab	c0f3b2747a35		out:3	named-only	devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`
 IP32/usr/cpu/sysgen/IP32boot/os.a(invent.o)	kernel-object	n32	.text	0x360	44	device_inventory_get_next	dwarf+symtab	f91247780120		out:3	undocumented		
@@ -70710,7 +70710,7 @@ IP32/usr/cpu/sysgen/IP32boot/os.a(kabi.o)	kernel-object	n32	.text	0x4a8	12	gfx_w
 IP32/usr/cpu/sysgen/IP32boot/os.a(kabi.o)	kernel-object	n32	.text	0x4b4	8	gfx_waitc_off	dwarf+symtab	4303e7ee58f3		out:3	named-only	devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`
 IP32/usr/cpu/sysgen/IP32boot/os.a(kabi.o)	kernel-object	n32	.text	0x4bc	12	gfx_waitf_on	dwarf+symtab	5d021cc9c166		out:3	named-only	devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`
 IP32/usr/cpu/sysgen/IP32boot/os.a(kabi.o)	kernel-object	n32	.text	0x4c8	8	gfx_waitf_off	dwarf+symtab	b084a1bcd91b		out:3	named-only	devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`
-IP32/usr/cpu/sysgen/IP32boot/os.a(kabi.o)	kernel-object	n32	.text	0x4d0	44	psignal	dwarf+symtab	7b782c7c0f6d		out:3	undocumented		
+IP32/usr/cpu/sysgen/IP32boot/os.a(kabi.o)	kernel-object	n32	.text	0x4d0	44	psignal	dwarf+symtab	7b782c7c0f6d		out:3	named-only	platforms/ip12/README.md#interrupts	Interrupts
 IP32/usr/cpu/sysgen/IP32boot/os.a(kabi.o)	kernel-object	n32	.text	0x4fc	40	pid_signal	dwarf+symtab	ff15ffa8ae42		out:3	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/os.a(kabi.o)	kernel-object	n32	.text	0x524	136	curuthread_set_rtpri	dwarf+symtab	e5e70e8f40e3		out:3	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/os.a(kabi.o)	kernel-object	n32	.text	0x5ac	364	kabi_alloc_pages	dwarf+symtab	a6c7f147db9f		out:3	undocumented		
@@ -71713,7 +71713,7 @@ IP32/usr/cpu/sysgen/IP32boot/os.a(trap.o)	kernel-object	n32	.text	0x32d4	8	nulls
 IP32/usr/cpu/sysgen/IP32boot/os.a(trap.o)	kernel-object	n32	.text	0x32dc	268	buserror_intr	dwarf+symtab	26882243f715		out:3	named-only	devices/crime/README.md#interrupt-registers-0x10-to-0x28	Interrupt registers (`0x10` to `0x28`)
 IP32/usr/cpu/sysgen/IP32boot/os.a(trap.o)	kernel-object	n32	.text	0x33e8	776	tlbmiss	dwarf+symtab	6c763e88b26c		out:3	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/os.a(trap.o)	kernel-object	n32	.text	0x36f0	580	tlbmod	dwarf+symtab	86aa7d6be0cc		out:3	undocumented		
-IP32/usr/cpu/sysgen/IP32boot/os.a(trap.o)	kernel-object	n32	.text	0x3934	452	emulate_branch	dwarf+symtab	538b6f765e26		out:3	undocumented		
+IP32/usr/cpu/sysgen/IP32boot/os.a(trap.o)	kernel-object	n32	.text	0x3934	452	emulate_branch	dwarf+symtab	538b6f765e26		out:3	named-only	platforms/ip12/README.md#interrupts	Interrupts
 IP32/usr/cpu/sysgen/IP32boot/os.a(trap.o)	kernel-object	n32	.text	0x3af8	212	emulate_ovflw	dwarf+funcnames+symtab	e54cb43110ec		out:3	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/os.a(trap.o)	kernel-object	n32	.text	0x3bcc	1904	fixade	dwarf+funcnames+symtab	d2ba4ebd7750		out:3	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/os.a(trap.o)	kernel-object	n32	.text	0x433c	340	sizememaccess	dwarf+symtab	e2f99c135cf0		out:3	undocumented		
@@ -83348,7 +83348,7 @@ IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0xce8	72	tlbgetent
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0xd30	12	getrand	symtab	2208fdd6285f	shared-address	out:12	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0xd30	12	tlbgetrand	dwarf+symtab	2208fdd6285f	shared-address	out:12	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0xd3c	120	tlb_probe	dwarf+symtab	ccc2adf0df6f		out:12	undocumented		
-IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0xdc0	60	save	dwarf+symtab	6ba47a933824		out:12	named-only	platforms/ip32/prom-firmware-env.md#routines	Routines
+IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0xdc0	60	save	dwarf+symtab	6ba47a933824		out:12	named-only	devices/dp8573a/README.md#dp8572a-against-dp8573a	DP8572A against DP8573A
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0xdfc	212	resume	dwarf+symtab	b8e71c102e29		out:12	named-only	devices/tpu/README.md#42-ioctls	4.2 ioctls
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0xed0	104	resumethread	dwarf+symtab	997dddad756a		out:12	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0xf38	64	restartxthread	dwarf+symtab	5c94e0721ee9		out:12	undocumented		
@@ -83897,7 +83897,7 @@ IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x1eafc	128	error_
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x1eb7c	72	partition_handle_error	dwarf+symtab	3e823a27c2d3		out:12	named-only	devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects	Register inventory (accesses in the IP35 kernel and boot-directory objects)
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x1ebc4	108	errste_prfunc	dwarf+symtab	9c3621f39b8d		out:12	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x1ec30	40	errorste_reset	dwarf+symtab	5a1f9db070f6		out:12	undocumented		
-IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x1ec58	116	ms1bit	dwarf+symtab	4f4561327064		out:12	named-only	devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico	Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`
+IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x1ec58	116	ms1bit	dwarf+symtab	4f4561327064		out:12	named-only	devices/pic/README.md#access-sequences	Access sequences
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x1eccc	40	intr_stray	dwarf+symtab	2b08af592a00		in	located	software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo	Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x1ecf4	436	intr_init_vecblk	dwarf+symtab	dfd53670df8d		in	located	software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo	Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x1eea8	564	do_intr_reserve_level	dwarf	5ad0112f0ee6		out:12	named-only	devices/xbow/README.md#error-reporting-for-a-refused-or-timed-out-register-write	Error reporting for a refused or timed-out register write
@@ -84054,7 +84054,7 @@ IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x233fc	104	r1nkpe
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x23464	100	r1nkperf_data_register_set	dwarf+symtab	0fc6a07a2616		out:12	named-only	devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix	Further routines of the IP27 kernel (`IP27/unix`)
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x234c8	100	r1nkperf_control_register_set	dwarf+symtab	1ed754a7c450		out:12	named-only	devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix	Further routines of the IP27 kernel (`IP27/unix`)
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x2352c	12	get_r10k_config	dwarf+symtab	65d36b16835c		out:12	undocumented		
-IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x23580	1020	exception	dwarf+symtab	ffbd60b4c9ce		out:12	named-only		
+IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x23580	1020	exception	dwarf+symtab	ffbd60b4c9ce		out:12	named-only	platforms/ip12/README.md#interrupts	Interrupts
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x2381c	76	exception_endfast	symtab	1ef56b84888e	shared-address	out:12	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x2381c	76	handle_intr_wgflush	symtab	1ef56b84888e	shared-address	out:12	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x23868	80	wgflush_start	symtab	860eba5d53e2		out:12	undocumented		
@@ -84115,7 +84115,7 @@ IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x2571c	12	uli_set
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x25728	44	uli_eret	dwarf+symtab	6ab98be69964		out:12	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x25754	308	add_sidcache	dwarf+symtab	d6abb34a0326		out:12	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x25888	68	get_cpu_freq	dwarf+symtab	3dc4829c4231		out:12	undocumented		
-IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x258cc	708	add_cpuboard	dwarf+symtab	a8533ae53a23		out:12	undocumented		
+IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x258cc	708	add_cpuboard	dwarf+symtab	a8533ae53a23		out:12	named-only	platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows	Parts that vary between boards (settled as far as software shows)
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x25b90	108	VEC_fpe	dwarf+symtab	81dc986a5f65		out:12	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x25bfc	400	dobootduty	dwarf	965b159c90a1		out:12	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x25d8c	296	sn_mp_setup	dwarf	118081579cc0		out:12	named-only	platforms/sn1-ia64/fake-prom.md#4-what-the-kernel-touches-at-boot	4. What the kernel touches at boot
@@ -84407,7 +84407,7 @@ IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x31998	192	_madd_
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x31a58	748	_sqrt_sd	dwarf+symtab	05587f5f1cbb		out:12	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x31d44	196	_msub_sd	dwarf+symtab	90b3b21eecb2		out:12	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x31e08	444	_cvts_d	dwarf+symtab	818b48ec2a13		out:12	undocumented		
-IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x31fd0	472	checkfp	dwarf+symtab	5d6a2546ae0d		out:12	undocumented		
+IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x31fd0	472	checkfp	dwarf+symtab	5d6a2546ae0d		out:12	named-only	platforms/ip12/README.md#interrupts	Interrupts
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x321a8	128	klhwg_invent_alloc	dwarf+symtab	17f91bfe5d13		in	located	software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo	Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x32228	276	klhwg_cpu_invent_info	dwarf+symtab	b96c172b5a7a		in	located	software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo	Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`
 IP35/usr/cpu/sysgen/IP35boot/kernel.o	kernel-object	n64	.text	0x3233c	284	klhwg_disabled_cpu_invent_info	dwarf+symtab	67ce8772d3fc		in	located	software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo	Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`
@@ -88751,7 +88751,7 @@ IP35/usr/cpu/sysgen/IP35boot/os.a(kabi.o)	kernel-object	n64	.text	0x4a4	12	gfx_w
 IP35/usr/cpu/sysgen/IP35boot/os.a(kabi.o)	kernel-object	n64	.text	0x4b0	8	gfx_waitc_off	dwarf+symtab	57b89debfd74		out:3	named-only	devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`
 IP35/usr/cpu/sysgen/IP35boot/os.a(kabi.o)	kernel-object	n64	.text	0x4b8	12	gfx_waitf_on	dwarf+symtab	0ab822752fdc		out:3	named-only	devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`
 IP35/usr/cpu/sysgen/IP35boot/os.a(kabi.o)	kernel-object	n64	.text	0x4c4	8	gfx_waitf_off	dwarf+symtab	690b7088dfce		out:3	named-only	devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo	Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`
-IP35/usr/cpu/sysgen/IP35boot/os.a(kabi.o)	kernel-object	n64	.text	0x4cc	44	psignal	dwarf+symtab	165c5edce872		out:3	undocumented		
+IP35/usr/cpu/sysgen/IP35boot/os.a(kabi.o)	kernel-object	n64	.text	0x4cc	44	psignal	dwarf+symtab	165c5edce872		out:3	named-only	platforms/ip12/README.md#interrupts	Interrupts
 IP35/usr/cpu/sysgen/IP35boot/os.a(kabi.o)	kernel-object	n64	.text	0x4f8	40	pid_signal	dwarf+symtab	12034cb35cda		out:3	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/os.a(kabi.o)	kernel-object	n64	.text	0x520	136	curuthread_set_rtpri	dwarf+symtab	1ac44f2e3473		out:3	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/os.a(kabi.o)	kernel-object	n64	.text	0x5a8	356	kabi_alloc_pages	dwarf+symtab	d37a17f353e9		out:3	undocumented		
@@ -89716,7 +89716,7 @@ IP35/usr/cpu/sysgen/IP35boot/os.a(trap.o)	kernel-object	n64	.text	0x3164	8	nulls
 IP35/usr/cpu/sysgen/IP35boot/os.a(trap.o)	kernel-object	n64	.text	0x316c	272	buserror_intr	dwarf+symtab	719f74f0c531		out:3	named-only	devices/crime/README.md#interrupt-registers-0x10-to-0x28	Interrupt registers (`0x10` to `0x28`)
 IP35/usr/cpu/sysgen/IP35boot/os.a(trap.o)	kernel-object	n64	.text	0x327c	880	tlbmiss	dwarf+symtab	976b7d433183		out:3	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/os.a(trap.o)	kernel-object	n64	.text	0x35ec	424	tlbmod	dwarf+symtab	48cb7b0a0268		out:3	undocumented		
-IP35/usr/cpu/sysgen/IP35boot/os.a(trap.o)	kernel-object	n64	.text	0x3794	456	emulate_branch	dwarf+symtab	9ded9d71da83		out:3	undocumented		
+IP35/usr/cpu/sysgen/IP35boot/os.a(trap.o)	kernel-object	n64	.text	0x3794	456	emulate_branch	dwarf+symtab	9ded9d71da83		out:3	named-only	platforms/ip12/README.md#interrupts	Interrupts
 IP35/usr/cpu/sysgen/IP35boot/os.a(trap.o)	kernel-object	n64	.text	0x395c	252	emulate_ovflw	dwarf+symtab	4fecb9c86db8		out:3	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/os.a(trap.o)	kernel-object	n64	.text	0x3a58	2032	fixade	dwarf+symtab	f833681ca983		out:3	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/os.a(trap.o)	kernel-object	n64	.text	0x4248	336	sizememaccess	dwarf+symtab	c4d13183371e		out:3	undocumented		
@@ -97897,7 +97897,7 @@ sbin/stand/symmon.IP32	diagnostic	n32	.text	0xa0024924	56	_init_signals	dwarf+sy
 sbin/stand/symmon.IP32	diagnostic	n32	.text	0xa002495c	96	Signal	dwarf+symtab	0c1be52aec55		out:16	undocumented		
 sbin/stand/symmon.IP32	diagnostic	n32	.text	0xa00249bc	28	sigdefault	dwarf+funcnames	bfaa4d0fcfdd		out:16	undocumented		
 sbin/stand/symmon.IP32	diagnostic	n32	.text	0xa00249d8	8	sigignore	dwarf+funcnames	78aa5094d5ec		out:16	undocumented		
-sbin/stand/symmon.IP32	diagnostic	n32	.text	0xa00249e0	60	psignal	dwarf+symtab	040dabcc9a66		out:16	undocumented		
+sbin/stand/symmon.IP32	diagnostic	n32	.text	0xa00249e0	60	psignal	dwarf+symtab	040dabcc9a66		out:16	named-only	platforms/ip12/README.md#interrupts	Interrupts
 sbin/stand/symmon.IP32	diagnostic	n32	.text	0xa0024a1c	44	issig	dwarf+symtab	0a52cdeceee8		out:16	undocumented		
 sbin/stand/symmon.IP32	diagnostic	n32	.text	0xa0024a48	72	psig	dwarf+symtab	449c852796b6		out:16	undocumented		
 sbin/stand/symmon.IP32	diagnostic	n32	.text	0xa0024a90	76	ffs	dwarf+symtab	e1110d274743		out:16	undocumented		
