@@ -1,6 +1,6 @@
 """generated from devices/mace/registers-extra.toml by defs-gen - do not edit, change the source
 defs-gen 4
-input sha256 490c88a36f70908dd2b884bf6a6cb452f78c4406765832d4e82eb4098f24c841
+input sha256 ca9538a7d0a437d0ca04353c69579530bab5589604aadf9d8082eeef110c3fb6
 MACE register bits the census does not name"""
 
 UNIT = 'mace_extra'
@@ -9,7 +9,7 @@ WORDS = {}
 FIELDS = {}
 ENUMS = {}
 FIELD_ENUM = {}
-CONSTANTS = {'ISA_MISC_FLASH_WRITE_ENABLE': {'value': 1, 'count': 1, 'stride': 1}, 'ISA_MISC_NIC_DEASSERT': {'value': 4, 'count': 1, 'stride': 1}, 'ISA_MISC_NIC_SAMPLE': {'value': 8, 'count': 1, 'stride': 1}}
+CONSTANTS = {'ISA_MISC_FLASH_WE': {'value': 1, 'count': 1, 'stride': 1}, 'ISA_MISC_NIC_DATA': {'value': 8, 'count': 1, 'stride': 1}, 'ISA_MISC_NIC_DEASSERT': {'value': 4, 'count': 1, 'stride': 1}}
 TESTS = []
 
 

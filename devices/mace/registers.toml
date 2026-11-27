@@ -2,27 +2,33 @@
 unit = "mace"
 prefix = "MACE"
 title = "MACE (O2 I/O ASIC)"
+name_source = "ours"
+name_cite = "Names that follow a public driver or the specification carry their own source on the register. Every other register name, and every constant, is our coinage: a specification register title abbreviated, or a block label joined to an offset or to the bits a routine tests"
 doc = "Offsets and widths are established: a load or store in the cited routine reaches that offset with that width. Names are inferred from the accessor routine names the shipped objects carry. Constants are masks and values the code applies; their meaning is not read. Reset values are unknown throughout. Views: the offset is the 8-byte slot address. \"4 at slot+4\" is a 32-bit load or store at that address plus 4, the low word of the slot on a big-endian machine; a 64-bit access to the slot address reaches the same register."
-from = "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+from = "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
 public_from = ["census:"]
 
 [c]
 offset_macro = "bare"
 
 # ---- PCI host bridge
-[registers.pci_err_addr]
+[registers.pci_error_addr]
 offset = 0x80000
 access = "rw"
 width = 32
 grade = "established"
 from = "census: 5 sites, 4 routines"
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/mace/macereg.h MACE_PCI_ERROR_ADDR; Linux asm/ip32/mace.h struct mace_pci error_addr"
 
-[registers.pci_err_flags]
+[registers.pci_error_flags]
 offset = 0x80004
 access = "rw"
 width = 32
 grade = "established"
 from = "census: 32 sites, 17 routines"
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/mace/macereg.h MACE_PCI_ERROR_FLAGS"
 
 [registers.pci_control]
 offset = 0x80008
@@ -30,6 +36,8 @@ access = "rw"
 width = 32
 grade = "established"
 from = "census: 9 sites, 5 routines"
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/mace/macereg.h MACE_PCI_CONTROL; Linux asm/ip32/mace.h struct mace_pci control"
 
 [registers.pci_flush_rev]
 offset = 0x8000c
@@ -44,6 +52,8 @@ access = "w"
 width = 32
 grade = "established"
 from = "census: 15 sites, 6 routines"
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/mace/macereg.h MACE_PCI_CONFIG_ADDR; MACE I/O ASIC Specification, chip revision 2.0, table 82 (CONFIG_ADDRESS)"
 
 [registers.pci_config_data]
 offset = 0x80cfc
@@ -51,6 +61,8 @@ access = "rw"
 width = 32
 grade = "established"
 from = "census: 25 sites, 6 routines"
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/mace/macereg.h MACE_PCI_CONFIG_DATA; MACE I/O ASIC Specification, chip revision 2.0, table 82 (CONFIG_DATA)"
 
 [registers.vout_vhw_cfg]
 offset = 0x200058
@@ -58,6 +70,8 @@ access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "MACE I/O ASIC Specification, chip revision 2.0, table 23 (VHW_CFG)"
 
 # ---- Ethernet
 [registers.eth_mac_control]
@@ -66,6 +80,8 @@ access = "rw"
 width = 32
 grade = "established"
 from = "census: 5 sites, 3 routines"
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/mace/if_mecreg.h MEC_MAC_CONTROL; Linux asm/ip32/mace.h struct mace_ethernet mac_ctrl"
 
 [registers.eth_rx_fifo]
 offset = 0x280040
@@ -73,6 +89,8 @@ access = "r"
 width = 8
 grade = "established"
 from = "census: 7 sites, 1 routines"
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/mace/if_mecreg.h MEC_RX_FIFO; Linux asm/ip32/mace.h struct mace_ethernet rx_fifo"
 
 [registers.eth_internal_ram]
 offset = 0x280100
@@ -88,13 +106,17 @@ access = "rw"
 width = 64
 grade = "established"
 from = "census: 12 sites, 7 routines"
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/mace/mavbreg.h MAVB_CONTROL; Linux asm/ip32/mace.h struct mace_audio control"
 
-[registers.aud_codec_cntl]
+[registers.aud_codec_control]
 offset = 0x300008
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 4 sites, 4 routines"
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/mace/mavbreg.h MAVB_CODEC_CONTROL; Linux asm/ip32/mace.h struct mace_audio codec_control"
 
 [registers.aud_codec_mask]
 offset = 0x300010
@@ -102,6 +124,8 @@ access = "rw"
 width = 64
 grade = "established"
 from = "census: 3 sites, 2 routines"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_audio codec_mask"
 
 [registers.aud_codec_read]
 offset = 0x300018
@@ -109,93 +133,119 @@ access = "r"
 width = 64
 grade = "established"
 from = "census: 3 sites, 3 routines"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_audio codec_read"
 
-[registers.aud_ch1_cntl]
+[registers.aud_channel1_control]
 offset = 0x300020
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/mace/mavbreg.h MAVB_CHANNEL1_CONTROL; Linux asm/ip32/mace.h struct mace_audio chan[0].control"
 
-[registers.aud_ch1_read]
+[registers.aud_channel1_read_ptr]
 offset = 0x300028
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/mace/mavbreg.h MAVB_CHANNEL1_READ_PTR; Linux asm/ip32/mace.h struct mace_audio chan[0].read_ptr"
 
-[registers.aud_ch1_write]
+[registers.aud_channel1_write_ptr]
 offset = 0x300030
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/mace/mavbreg.h MAVB_CHANNEL1_WRITE_PTR; Linux asm/ip32/mace.h struct mace_audio chan[0].write_ptr"
 
-[registers.aud_ch1_depth]
+[registers.aud_channel1_depth]
 offset = 0x300038
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/mace/mavbreg.h MAVB_CHANNEL1_DEPTH; Linux asm/ip32/mace.h struct mace_audio chan[0].depth"
 
-[registers.aud_ch2_cntl]
+[registers.aud_channel2_control]
 offset = 0x300040
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/mace/mavbreg.h MAVB_CHANNEL2_CONTROL; Linux asm/ip32/mace.h struct mace_audio chan[1].control"
 
-[registers.aud_ch2_read]
+[registers.aud_channel2_read_ptr]
 offset = 0x300048
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/mace/mavbreg.h MAVB_CHANNEL2_READ_PTR; Linux asm/ip32/mace.h struct mace_audio chan[1].read_ptr"
 
-[registers.aud_ch2_write]
+[registers.aud_channel2_write_ptr]
 offset = 0x300050
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/mace/mavbreg.h MAVB_CHANNEL2_WRITE_PTR; Linux asm/ip32/mace.h struct mace_audio chan[1].write_ptr"
 
-[registers.aud_ch2_depth]
+[registers.aud_channel2_depth]
 offset = 0x300058
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/mace/mavbreg.h MAVB_CHANNEL2_DEPTH; Linux asm/ip32/mace.h struct mace_audio chan[1].depth"
 
-[registers.aud_ch3_cntl]
+[registers.aud_channel3_control]
 offset = 0x300060
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/mace/mavbreg.h MAVB_CHANNEL3_CONTROL; Linux asm/ip32/mace.h struct mace_audio chan[2].control"
 
-[registers.aud_ch3_read]
+[registers.aud_channel3_read_ptr]
 offset = 0x300068
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_audio chan[2].read_ptr"
 
-[registers.aud_ch3_write]
+[registers.aud_channel3_write_ptr]
 offset = 0x300070
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_audio chan[2].write_ptr"
 
-[registers.aud_ch3_depth]
+[registers.aud_channel3_depth]
 offset = 0x300078
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_audio chan[2].depth"
 
 # ---- peripheral controller gap (not a listed register)
-[registers.pioflush]
+[registers.off_304018]
 offset = 0x304018
 access = "rw"
 width = 32
@@ -203,12 +253,14 @@ grade = "established"
 from = "census: 3 sites, 1 routines"
 
 # ---- ISA control, parallel and serial DMA
-[registers.isa_ring_base]
+[registers.isa_ringbase]
 offset = 0x310000
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 9 sites, 6 routines"
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/mace/macereg.h MACE_ISA_RINGBASE; Linux asm/ip32/mace.h struct mace_isactrl ringbase"
 
 [registers.isa_misc]
 offset = 0x310008
@@ -216,13 +268,17 @@ access = "rw"
 width = 64
 grade = "established"
 from = "census: 30 sites, 14 routines"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_isactrl misc; NetBSD sys/arch/sgimips/mace/macereg.h MACE_ISA_FLASH_NIC_REG"
 
-[registers.isa_int_stat]
+[registers.isa_int_status]
 offset = 0x310010
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 9 sites, 7 routines"
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/mace/macereg.h MACE_ISA_INT_STATUS"
 
 [registers.isa_int_mask]
 offset = 0x310018
@@ -230,6 +286,8 @@ access = "rw"
 width = 64
 grade = "established"
 from = "census: 24 sites, 12 routines"
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/mace/macereg.h MACE_ISA_INT_MASK"
 
 [registers.par_cntl_stat]
 offset = 0x314010
@@ -237,41 +295,53 @@ access = "rw"
 width = 64
 grade = "established"
 from = "census: 23 sites, 6 routines"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_parport cntlstat"
 
-[registers.par_diag]
+[registers.par_diagnostic]
 offset = 0x314018
 access = "r"
 width = 64
 grade = "established"
 from = "census: 5 sites, 2 routines"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_parport diagnostic"
 
-[registers.s1_tx_cntl]
+[registers.s1_tx_control]
 offset = 0x318000
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 3 sites, 2 routines"
+name_source = "public"
+name_cite = "MACE I/O ASIC Specification, chip revision 2.0, table 52 (S1 TX Control)"
 
-[registers.s1_rx_cntl]
+[registers.s1_rx_control]
 offset = 0x318020
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 3 sites, 2 routines"
+name_source = "public"
+name_cite = "MACE I/O ASIC Specification, chip revision 2.0, table 52 (S1 RX Control)"
 
-[registers.s2_tx_cntl]
+[registers.s2_tx_control]
 offset = 0x31c000
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 3 sites, 2 routines"
+name_source = "public"
+name_cite = "MACE I/O ASIC Specification, chip revision 2.0, table 52 (S2 TX Control)"
 
-[registers.s2_rx_cntl]
+[registers.s2_rx_control]
 offset = 0x31c020
 access = "rw"
 width = 64
 grade = "established"
 from = "census: 3 sites, 2 routines"
+name_source = "public"
+name_cite = "MACE I/O ASIC Specification, chip revision 2.0, table 52 (S2 RX Control)"
 
 # ---- I2C
 [registers.i2c_control]
@@ -280,6 +350,8 @@ access = "rw"
 width = 64
 grade = "established"
 from = "census: 13 sites, 4 routines"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_i2c control; MACE I/O ASIC Specification, chip revision 2.0, table 76 (Control & Status)"
 
 [registers.i2c_data]
 offset = 0x330018
@@ -287,56 +359,72 @@ access = "rw"
 width = 64
 grade = "established"
 from = "census: 5 sites, 1 routines"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_i2c data; MACE I/O ASIC Specification, chip revision 2.0, table 76 (Data)"
 
 # ---- timers
-[registers.tmr_ust]
+[registers.timer_ust]
 offset = 0x340000
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_timers ust; NetBSD sys/arch/sgimips/mace/macereg.h MACE_UST"
 
-[registers.tmr_compare1]
+[registers.timer_compare1]
 offset = 0x340008
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_timers compare1; NetBSD sys/arch/sgimips/mace/macereg.h MACE_COMPARE1"
 
-[registers.tmr_compare2]
+[registers.timer_compare2]
 offset = 0x340010
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_timers compare2; NetBSD sys/arch/sgimips/mace/macereg.h MACE_COMPARE2"
 
-[registers.tmr_compare3]
+[registers.timer_compare3]
 offset = 0x340018
 access = "r"
 width = 64
 grade = "established"
 from = "census: 2 sites, 1 routines"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_timers compare3; NetBSD sys/arch/sgimips/mace/macereg.h MACE_COMPARE3"
 
-[registers.tmr_ain]
+[registers.timer_audio_in]
 offset = 0x340020
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_timers audio_in; NetBSD sys/arch/sgimips/mace/macereg.h MACE_AIN_MSC_UST"
 
-[registers.tmr_aout1]
+[registers.timer_audio_out1]
 offset = 0x340028
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_timers audio_out1; NetBSD sys/arch/sgimips/mace/macereg.h MACE_AOUT1_MSC_UST"
 
-[registers.tmr_aout2]
+[registers.timer_audio_out2]
 offset = 0x340030
 access = "r"
 width = 64
 grade = "established"
 from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_timers audio_out2; NetBSD sys/arch/sgimips/mace/macereg.h MACE_AOUT2_MSC_UST"
 
 # ---- external ISA (calendar clock block, base 0x3a0000)
 [registers.isa_parallel]
@@ -345,6 +433,8 @@ access = "w"
 width = 8
 grade = "established"
 from = "census: 18 sites, 6 routines"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_isa parallel; NetBSD sys/arch/sgimips/mace/macereg.h MACE_ISA_EPP_BASE"
 
 [registers.isa_parallel_380100]
 offset = 0x380100
@@ -380,136 +470,172 @@ access = "rw"
 width = 8
 grade = "established"
 from = "census: 46 sites, 10 routines"
+name_source = "public"
+name_cite = "Linux asm/ip32/mace.h struct mace_isa ecp1284; NetBSD sys/arch/sgimips/mace/macereg.h MACE_ISA_ECP_BASE"
 
-[registers.isa_rtc]
+[registers.isa_rtc_secs]
 offset = 0x3a0000
 access = "rw"
 width = 8
 grade = "established"
 from = "census: 6 sites, 3 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_SECS"
 
-[registers.isa_rtc_3a0100]
+[registers.isa_rtc_secs_alarm]
 offset = 0x3a0100
 access = "w"
 width = 8
 grade = "established"
 from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_SECS_ALARM"
 
-[registers.isa_rtc_3a0200]
+[registers.isa_rtc_mins]
 offset = 0x3a0200
 access = "rw"
 width = 8
 grade = "established"
 from = "census: 7 sites, 4 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_MINS"
 
-[registers.isa_rtc_3a0300]
+[registers.isa_rtc_mins_alarm]
 offset = 0x3a0300
 access = "w"
 width = 8
 grade = "established"
 from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_MINS_ALARM"
 
-[registers.isa_rtc_3a0400]
+[registers.isa_rtc_hrs]
 offset = 0x3a0400
 access = "rw"
 width = 8
 grade = "established"
 from = "census: 7 sites, 4 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_HRS"
 
-[registers.isa_rtc_3a0500]
+[registers.isa_rtc_hrs_alarm]
 offset = 0x3a0500
 access = "w"
 width = 8
 grade = "established"
 from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_HRS_ALARM"
 
-[registers.isa_rtc_3a0600]
+[registers.isa_rtc_wday]
 offset = 0x3a0600
 access = "rw"
 width = 8
 grade = "established"
 from = "census: 6 sites, 3 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_WDAY"
 
-[registers.isa_rtc_3a0700]
+[registers.isa_rtc_mday]
 offset = 0x3a0700
 access = "rw"
 width = 8
 grade = "established"
 from = "census: 7 sites, 4 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_MDAY"
 
-[registers.isa_rtc_3a0800]
+[registers.isa_rtc_month]
 offset = 0x3a0800
 access = "rw"
 width = 8
 grade = "established"
 from = "census: 7 sites, 4 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_MONTH"
 
-[registers.isa_rtc_3a0900]
+[registers.isa_rtc_year]
 offset = 0x3a0900
 access = "rw"
 width = 8
 grade = "established"
 from = "census: 6 sites, 3 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_YEAR"
 
-[registers.isa_rtc_3a0a00]
+[registers.isa_rtc_ctrl_a]
 offset = 0x3a0a00
 access = "rw"
 width = 8
 grade = "established"
 from = "census: 86 sites, 24 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_CTRL_A"
 
-[registers.isa_rtc_3a0b00]
+[registers.isa_rtc_ctrl_b]
 offset = 0x3a0b00
 access = "rw"
 width = 8
 grade = "established"
 from = "census: 22 sites, 5 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_CTRL_B"
 
-[registers.isa_rtc_3a0c00]
+[registers.isa_rtc_ctrl_c]
 offset = 0x3a0c00
 access = "r"
 width = 8
 grade = "established"
 from = "census: 4 sites, 4 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_CTRL_C"
 
-[registers.isa_rtc_3a0e00]
+[registers.isa_rtc]
 offset = 0x3a0e00
 access = "rw"
 width = 8
 grade = "established"
 from = "census: 5 sites, 3 routines"
 
-[registers.isa_rtc_3a4800]
+[registers.isa_rtc_century]
 offset = 0x3a4800
 access = "rw"
 width = 8
 grade = "established"
 from = "census: 6 sites, 3 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_CENTURY"
 
-[registers.isa_rtc_3a4900]
+[registers.isa_rtc_mday_alarm]
 offset = 0x3a4900
 access = "w"
 width = 8
 grade = "established"
 from = "census: 1 sites, 1 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_MDAY_ALARM"
 
-[registers.isa_rtc_3a4a00]
+[registers.isa_rtc_ext_ctrl_4a]
 offset = 0x3a4a00
 access = "rw"
 width = 8
 grade = "established"
 from = "census: 34 sites, 10 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_EXT_CTRL_4A"
 
-[registers.isa_rtc_3a4b00]
+[registers.isa_rtc_ext_ctrl_4b]
 offset = 0x3a4b00
 access = "rw"
 width = 8
 grade = "established"
 from = "census: 28 sites, 6 routines"
+name_source = "public"
+name_cite = "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_EXT_CTRL_4B"
 
 [constants]
-AUD_CODEC_CNTL_B_15_0 = { value = 0xffff, grade = "inferred" }
-AUD_CODEC_CNTL_V_10000 = { value = 0x10000, grade = "inferred" }
+AUD_CODEC_CONTROL_B_15_0 = { value = 0xffff, grade = "inferred" }
+AUD_CODEC_CONTROL_V_10000 = { value = 0x10000, grade = "inferred" }
 AUD_CODEC_READ_B_15_0 = { value = 0xffff, grade = "inferred" }
 AUD_CONTROL_B_1 = { value = 0x2, grade = "inferred" }
 AUD_CONTROL_B_11_5 = { value = 0xfe0, grade = "inferred" }
@@ -530,8 +656,8 @@ ISA_INT_MASK_B_7_0 = { value = 0xff, grade = "inferred" }
 ISA_INT_MASK_V_100 = { value = 0x100, grade = "inferred" }
 ISA_INT_MASK_V_18 = { value = 0x18, grade = "inferred" }
 ISA_INT_MASK_V_A00 = { value = 0xa00, grade = "inferred" }
-ISA_INT_STAT_B_1 = { value = 0x2, grade = "inferred" }
-ISA_INT_STAT_B_8 = { value = 0x100, grade = "inferred" }
+ISA_INT_STATUS_B_1 = { value = 0x2, grade = "inferred" }
+ISA_INT_STATUS_B_8 = { value = 0x100, grade = "inferred" }
 ISA_MISC_B_1 = { value = 0x2, grade = "inferred" }
 ISA_MISC_B_4 = { value = 0x10, grade = "inferred" }
 ISA_MISC_B_5_4 = { value = 0x30, grade = "inferred" }
@@ -588,61 +714,61 @@ ISA_PARALLEL_V_87 = { value = 0x87, grade = "inferred" }
 ISA_PARALLEL_V_AA = { value = 0xaa, grade = "inferred" }
 ISA_PARALLEL_V_FE = { value = 0xfe, grade = "inferred" }
 ISA_PARALLEL_V_FF = { value = 0xff, grade = "inferred" }
-ISA_RING_BASE_B_4 = { value = 0x10, grade = "inferred" }
-ISA_RING_BASE_V_0 = { value = 0x0, grade = "inferred" }
-ISA_RTC_3A0100_V_C0 = { value = 0xc0, grade = "inferred" }
-ISA_RTC_3A0200_B_4_0 = { value = 0x1f, grade = "inferred" }
-ISA_RTC_3A0200_B_5_0 = { value = 0x3f, grade = "inferred" }
-ISA_RTC_3A0300_B_7_0 = { value = 0xff, grade = "inferred" }
-ISA_RTC_3A0400_B_4_0 = { value = 0x1f, grade = "inferred" }
-ISA_RTC_3A0400_B_5_0 = { value = 0x3f, grade = "inferred" }
-ISA_RTC_3A0400_B_7_0 = { value = 0xff, grade = "inferred" }
-ISA_RTC_3A0500_B_7_0 = { value = 0xff, grade = "inferred" }
-ISA_RTC_3A0600_B_2_0 = { value = 0x7, grade = "inferred" }
-ISA_RTC_3A0700_B_2_0 = { value = 0x7, grade = "inferred" }
-ISA_RTC_3A0700_B_4_0 = { value = 0x1f, grade = "inferred" }
-ISA_RTC_3A0700_B_5_0 = { value = 0x3f, grade = "inferred" }
-ISA_RTC_3A0800_B_2_0 = { value = 0x7, grade = "inferred" }
-ISA_RTC_3A0800_B_4_0 = { value = 0x1f, grade = "inferred" }
-ISA_RTC_3A0900_B_2_0 = { value = 0x7, grade = "inferred" }
-ISA_RTC_3A0A00_B_15_5_3_0 = { value = 0xffef, grade = "inferred" }
-ISA_RTC_3A0A00_B_15_7_5_0 = { value = 0xffbf, grade = "inferred" }
-ISA_RTC_3A0A00_B_4 = { value = 0x10, grade = "inferred" }
-ISA_RTC_3A0A00_B_6_5 = { value = 0x60, grade = "inferred" }
-ISA_RTC_3A0A00_B_7 = { value = 0x80, grade = "inferred" }
-ISA_RTC_3A0A00_B_7_0 = { value = 0xff, grade = "inferred" }
-ISA_RTC_3A0A00_V_10 = { value = 0x10, grade = "inferred" }
-ISA_RTC_3A0A00_V_20 = { value = 0x20, grade = "inferred" }
-ISA_RTC_3A0A00_V_30 = { value = 0x30, grade = "inferred" }
-ISA_RTC_3A0B00_B_15_3_1_0 = { value = 0xfffb, grade = "inferred" }
-ISA_RTC_3A0B00_B_15_8_6_0 = { value = 0xff7f, grade = "inferred" }
-ISA_RTC_3A0B00_B_7_0 = { value = 0xff, grade = "inferred" }
-ISA_RTC_3A0B00_V_2 = { value = 0x2, grade = "inferred" }
-ISA_RTC_3A0B00_V_80 = { value = 0x80, grade = "inferred" }
-ISA_RTC_3A0B00_V_82 = { value = 0x82, grade = "inferred" }
-ISA_RTC_3A0C00_B_7 = { value = 0x80, grade = "inferred" }
-ISA_RTC_3A0E00_B_7_0 = { value = 0xff, grade = "inferred" }
-ISA_RTC_3A0E00_V_1 = { value = 0x1, grade = "inferred" }
-ISA_RTC_3A4900_B_7_0 = { value = 0xff, grade = "inferred" }
-ISA_RTC_3A4A00_B_0 = { value = 0x1, grade = "inferred" }
-ISA_RTC_3A4A00_B_15_2 = { value = 0xfffc, grade = "inferred" }
-ISA_RTC_3A4A00_B_1_0 = { value = 0x3, grade = "inferred" }
-ISA_RTC_3A4A00_B_7_0 = { value = 0xff, grade = "inferred" }
-ISA_RTC_3A4A00_V_8 = { value = 0x8, grade = "inferred" }
-ISA_RTC_3A4B00_B_15_2_0 = { value = 0xfffd, grade = "inferred" }
-ISA_RTC_3A4B00_B_7_0 = { value = 0xff, grade = "inferred" }
-ISA_RTC_3A4B00_V_2 = { value = 0x2, grade = "inferred" }
-ISA_RTC_3A4B00_V_81 = { value = 0x81, grade = "inferred" }
-ISA_RTC_3A4B00_V_83 = { value = 0x83, grade = "inferred" }
-ISA_RTC_3A4B00_V_9 = { value = 0x9, grade = "inferred" }
-ISA_RTC_B_5_0 = { value = 0x3f, grade = "inferred" }
+ISA_RINGBASE_B_4 = { value = 0x10, grade = "inferred" }
+ISA_RINGBASE_V_0 = { value = 0x0, grade = "inferred" }
+ISA_RTC_B_7_0 = { value = 0xff, grade = "inferred" }
+ISA_RTC_CTRL_A_B_15_5_3_0 = { value = 0xffef, grade = "inferred" }
+ISA_RTC_CTRL_A_B_15_7_5_0 = { value = 0xffbf, grade = "inferred" }
+ISA_RTC_CTRL_A_B_4 = { value = 0x10, grade = "inferred" }
+ISA_RTC_CTRL_A_B_6_5 = { value = 0x60, grade = "inferred" }
+ISA_RTC_CTRL_A_B_7 = { value = 0x80, grade = "inferred" }
+ISA_RTC_CTRL_A_B_7_0 = { value = 0xff, grade = "inferred" }
+ISA_RTC_CTRL_A_V_10 = { value = 0x10, grade = "inferred" }
+ISA_RTC_CTRL_A_V_20 = { value = 0x20, grade = "inferred" }
+ISA_RTC_CTRL_A_V_30 = { value = 0x30, grade = "inferred" }
+ISA_RTC_CTRL_B_B_15_3_1_0 = { value = 0xfffb, grade = "inferred" }
+ISA_RTC_CTRL_B_B_15_8_6_0 = { value = 0xff7f, grade = "inferred" }
+ISA_RTC_CTRL_B_B_7_0 = { value = 0xff, grade = "inferred" }
+ISA_RTC_CTRL_B_V_2 = { value = 0x2, grade = "inferred" }
+ISA_RTC_CTRL_B_V_80 = { value = 0x80, grade = "inferred" }
+ISA_RTC_CTRL_B_V_82 = { value = 0x82, grade = "inferred" }
+ISA_RTC_CTRL_C_B_7 = { value = 0x80, grade = "inferred" }
+ISA_RTC_EXT_CTRL_4A_B_0 = { value = 0x1, grade = "inferred" }
+ISA_RTC_EXT_CTRL_4A_B_15_2 = { value = 0xfffc, grade = "inferred" }
+ISA_RTC_EXT_CTRL_4A_B_1_0 = { value = 0x3, grade = "inferred" }
+ISA_RTC_EXT_CTRL_4A_B_7_0 = { value = 0xff, grade = "inferred" }
+ISA_RTC_EXT_CTRL_4A_V_8 = { value = 0x8, grade = "inferred" }
+ISA_RTC_EXT_CTRL_4B_B_15_2_0 = { value = 0xfffd, grade = "inferred" }
+ISA_RTC_EXT_CTRL_4B_B_7_0 = { value = 0xff, grade = "inferred" }
+ISA_RTC_EXT_CTRL_4B_V_2 = { value = 0x2, grade = "inferred" }
+ISA_RTC_EXT_CTRL_4B_V_81 = { value = 0x81, grade = "inferred" }
+ISA_RTC_EXT_CTRL_4B_V_83 = { value = 0x83, grade = "inferred" }
+ISA_RTC_EXT_CTRL_4B_V_9 = { value = 0x9, grade = "inferred" }
+ISA_RTC_HRS_ALARM_B_7_0 = { value = 0xff, grade = "inferred" }
+ISA_RTC_HRS_B_4_0 = { value = 0x1f, grade = "inferred" }
+ISA_RTC_HRS_B_5_0 = { value = 0x3f, grade = "inferred" }
+ISA_RTC_HRS_B_7_0 = { value = 0xff, grade = "inferred" }
+ISA_RTC_MDAY_ALARM_B_7_0 = { value = 0xff, grade = "inferred" }
+ISA_RTC_MDAY_B_2_0 = { value = 0x7, grade = "inferred" }
+ISA_RTC_MDAY_B_4_0 = { value = 0x1f, grade = "inferred" }
+ISA_RTC_MDAY_B_5_0 = { value = 0x3f, grade = "inferred" }
+ISA_RTC_MINS_ALARM_B_7_0 = { value = 0xff, grade = "inferred" }
+ISA_RTC_MINS_B_4_0 = { value = 0x1f, grade = "inferred" }
+ISA_RTC_MINS_B_5_0 = { value = 0x3f, grade = "inferred" }
+ISA_RTC_MONTH_B_2_0 = { value = 0x7, grade = "inferred" }
+ISA_RTC_MONTH_B_4_0 = { value = 0x1f, grade = "inferred" }
+ISA_RTC_SECS_ALARM_V_C0 = { value = 0xc0, grade = "inferred" }
+ISA_RTC_SECS_B_5_0 = { value = 0x3f, grade = "inferred" }
+ISA_RTC_V_1 = { value = 0x1, grade = "inferred" }
+ISA_RTC_WDAY_B_2_0 = { value = 0x7, grade = "inferred" }
+ISA_RTC_YEAR_B_2_0 = { value = 0x7, grade = "inferred" }
 PAR_CNTL_STAT_B_0 = { value = 0x1, grade = "inferred" }
 PAR_CNTL_STAT_V_1 = { value = 0x1, grade = "inferred" }
 PAR_CNTL_STAT_V_2 = { value = 0x2, grade = "inferred" }
 PAR_CNTL_STAT_V_4 = { value = 0x4, grade = "inferred" }
-PAR_DIAG_B_0 = { value = 0x1, grade = "inferred" }
-PAR_DIAG_B_1 = { value = 0x2, grade = "inferred" }
-PAR_DIAG_B_11_0 = { value = 0xfff, grade = "inferred" }
+PAR_DIAGNOSTIC_B_0 = { value = 0x1, grade = "inferred" }
+PAR_DIAGNOSTIC_B_1 = { value = 0x2, grade = "inferred" }
+PAR_DIAGNOSTIC_B_11_0 = { value = 0xfff, grade = "inferred" }
 PCI_CONFIG_ADDR_B_7_2 = { value = 0xfc, grade = "inferred" }
 PCI_CONFIG_ADDR_V_4 = { value = 0x4, grade = "inferred" }
 PCI_CONFIG_ADDR_V_8 = { value = 0x8, grade = "inferred" }

@@ -552,7 +552,7 @@
  ],
  "collapse_above": 268435456,
  "accessor_calls": "^pciio_pio_(read|write)(8|16|32|64)$",
- "name_source": "the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)",
+ "name_source": "the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)",
  "no_pointer_args": [
   "pciio_pio_read8",
   "pciio_pio_read16",
@@ -562,5 +562,310 @@
   "pciio_pio_write16",
   "pciio_pio_write32",
   "pciio_pio_write64"
- ]
+ ],
+ "name_audit": {
+  "unit": {
+   "source": "ours",
+   "cite": "Names that follow a public driver or the specification carry their own source on the register. Every other register name, and every constant, is our coinage: a specification register title abbreviated, or a block label joined to an offset or to the bits a routine tests"
+  },
+  "registers": {
+   "0x80000": {
+    "source": "public",
+    "cite": "NetBSD sys/arch/sgimips/mace/macereg.h MACE_PCI_ERROR_ADDR; Linux asm/ip32/mace.h struct mace_pci error_addr",
+    "name": "pci_error_addr"
+   },
+   "0x80004": {
+    "source": "public",
+    "cite": "NetBSD sys/arch/sgimips/mace/macereg.h MACE_PCI_ERROR_FLAGS",
+    "name": "pci_error_flags"
+   },
+   "0x80008": {
+    "source": "public",
+    "cite": "NetBSD sys/arch/sgimips/mace/macereg.h MACE_PCI_CONTROL; Linux asm/ip32/mace.h struct mace_pci control"
+   },
+   "0x80cf8": {
+    "source": "public",
+    "cite": "NetBSD sys/arch/sgimips/mace/macereg.h MACE_PCI_CONFIG_ADDR; MACE I/O ASIC Specification, chip revision 2.0, table 82 (CONFIG_ADDRESS)"
+   },
+   "0x80cfc": {
+    "source": "public",
+    "cite": "NetBSD sys/arch/sgimips/mace/macereg.h MACE_PCI_CONFIG_DATA; MACE I/O ASIC Specification, chip revision 2.0, table 82 (CONFIG_DATA)"
+   },
+   "0x200058": {
+    "source": "public",
+    "cite": "MACE I/O ASIC Specification, chip revision 2.0, table 23 (VHW_CFG)"
+   },
+   "0x280000": {
+    "source": "public",
+    "cite": "NetBSD sys/arch/sgimips/mace/if_mecreg.h MEC_MAC_CONTROL; Linux asm/ip32/mace.h struct mace_ethernet mac_ctrl"
+   },
+   "0x280040": {
+    "source": "public",
+    "cite": "NetBSD sys/arch/sgimips/mace/if_mecreg.h MEC_RX_FIFO; Linux asm/ip32/mace.h struct mace_ethernet rx_fifo"
+   },
+   "0x300000": {
+    "source": "public",
+    "cite": "NetBSD sys/arch/sgimips/mace/mavbreg.h MAVB_CONTROL; Linux asm/ip32/mace.h struct mace_audio control"
+   },
+   "0x300008": {
+    "source": "public",
+    "cite": "NetBSD sys/arch/sgimips/mace/mavbreg.h MAVB_CODEC_CONTROL; Linux asm/ip32/mace.h struct mace_audio codec_control",
+    "name": "aud_codec_control"
+   },
+   "0x300010": {
+    "source": "public",
+    "cite": "Linux asm/ip32/mace.h struct mace_audio codec_mask"
+   },
+   "0x300018": {
+    "source": "public",
+    "cite": "Linux asm/ip32/mace.h struct mace_audio codec_read"
+   },
+   "0x300020": {
+    "source": "public",
+    "cite": "NetBSD sys/arch/sgimips/mace/mavbreg.h MAVB_CHANNEL1_CONTROL; Linux asm/ip32/mace.h struct mace_audio chan[0].control",
+    "name": "aud_channel1_control"
+   },
+   "0x300028": {
+    "source": "public",
+    "cite": "NetBSD sys/arch/sgimips/mace/mavbreg.h MAVB_CHANNEL1_READ_PTR; Linux asm/ip32/mace.h struct mace_audio chan[0].read_ptr",
+    "name": "aud_channel1_read_ptr"
+   },
+   "0x300030": {
+    "source": "public",
+    "cite": "NetBSD sys/arch/sgimips/mace/mavbreg.h MAVB_CHANNEL1_WRITE_PTR; Linux asm/ip32/mace.h struct mace_audio chan[0].write_ptr",
+    "name": "aud_channel1_write_ptr"
+   },
+   "0x300038": {
+    "source": "public",
+    "cite": "NetBSD sys/arch/sgimips/mace/mavbreg.h MAVB_CHANNEL1_DEPTH; Linux asm/ip32/mace.h struct mace_audio chan[0].depth",
+    "name": "aud_channel1_depth"
+   },
+   "0x300040": {
+    "source": "public",
+    "cite": "NetBSD sys/arch/sgimips/mace/mavbreg.h MAVB_CHANNEL2_CONTROL; Linux asm/ip32/mace.h struct mace_audio chan[1].control",
+    "name": "aud_channel2_control"
+   },
+   "0x300048": {
+    "source": "public",
+    "cite": "NetBSD sys/arch/sgimips/mace/mavbreg.h MAVB_CHANNEL2_READ_PTR; Linux asm/ip32/mace.h struct mace_audio chan[1].read_ptr",
+    "name": "aud_channel2_read_ptr"
+   },
+   "0x300050": {
+    "source": "public",
+    "cite": "NetBSD sys/arch/sgimips/mace/mavbreg.h MAVB_CHANNEL2_WRITE_PTR; Linux asm/ip32/mace.h struct mace_audio chan[1].write_ptr",
+    "name": "aud_channel2_write_ptr"
+   },
+   "0x300058": {
+    "source": "public",
+    "cite": "NetBSD sys/arch/sgimips/mace/mavbreg.h MAVB_CHANNEL2_DEPTH; Linux asm/ip32/mace.h struct mace_audio chan[1].depth",
+    "name": "aud_channel2_depth"
+   },
+   "0x300060": {
+    "source": "public",
+    "cite": "NetBSD sys/arch/sgimips/mace/mavbreg.h MAVB_CHANNEL3_CONTROL; Linux asm/ip32/mace.h struct mace_audio chan[2].control",
+    "name": "aud_channel3_control"
+   },
+   "0x300068": {
+    "source": "public",
+    "cite": "Linux asm/ip32/mace.h struct mace_audio chan[2].read_ptr",
+    "name": "aud_channel3_read_ptr"
+   },
+   "0x300070": {
+    "source": "public",
+    "cite": "Linux asm/ip32/mace.h struct mace_audio chan[2].write_ptr",
+    "name": "aud_channel3_write_ptr"
+   },
+   "0x300078": {
+    "source": "public",
+    "cite": "Linux asm/ip32/mace.h struct mace_audio chan[2].depth",
+    "name": "aud_channel3_depth"
+   },
+   "0x310000": {
+    "source": "public",
+    "cite": "NetBSD sys/arch/sgimips/mace/macereg.h MACE_ISA_RINGBASE; Linux asm/ip32/mace.h struct mace_isactrl ringbase",
+    "name": "isa_ringbase"
+   },
+   "0x310008": {
+    "source": "public",
+    "cite": "Linux asm/ip32/mace.h struct mace_isactrl misc; NetBSD sys/arch/sgimips/mace/macereg.h MACE_ISA_FLASH_NIC_REG"
+   },
+   "0x310010": {
+    "source": "public",
+    "cite": "NetBSD sys/arch/sgimips/mace/macereg.h MACE_ISA_INT_STATUS",
+    "name": "isa_int_status"
+   },
+   "0x310018": {
+    "source": "public",
+    "cite": "NetBSD sys/arch/sgimips/mace/macereg.h MACE_ISA_INT_MASK"
+   },
+   "0x314010": {
+    "source": "public",
+    "cite": "Linux asm/ip32/mace.h struct mace_parport cntlstat"
+   },
+   "0x314018": {
+    "source": "public",
+    "cite": "Linux asm/ip32/mace.h struct mace_parport diagnostic",
+    "name": "par_diagnostic"
+   },
+   "0x318000": {
+    "source": "public",
+    "cite": "MACE I/O ASIC Specification, chip revision 2.0, table 52 (S1 TX Control)",
+    "name": "s1_tx_control"
+   },
+   "0x318020": {
+    "source": "public",
+    "cite": "MACE I/O ASIC Specification, chip revision 2.0, table 52 (S1 RX Control)",
+    "name": "s1_rx_control"
+   },
+   "0x31c000": {
+    "source": "public",
+    "cite": "MACE I/O ASIC Specification, chip revision 2.0, table 52 (S2 TX Control)",
+    "name": "s2_tx_control"
+   },
+   "0x31c020": {
+    "source": "public",
+    "cite": "MACE I/O ASIC Specification, chip revision 2.0, table 52 (S2 RX Control)",
+    "name": "s2_rx_control"
+   },
+   "0x330010": {
+    "source": "public",
+    "cite": "Linux asm/ip32/mace.h struct mace_i2c control; MACE I/O ASIC Specification, chip revision 2.0, table 76 (Control & Status)"
+   },
+   "0x330018": {
+    "source": "public",
+    "cite": "Linux asm/ip32/mace.h struct mace_i2c data; MACE I/O ASIC Specification, chip revision 2.0, table 76 (Data)"
+   },
+   "0x340000": {
+    "source": "public",
+    "cite": "Linux asm/ip32/mace.h struct mace_timers ust; NetBSD sys/arch/sgimips/mace/macereg.h MACE_UST",
+    "name": "timer_ust"
+   },
+   "0x340008": {
+    "source": "public",
+    "cite": "Linux asm/ip32/mace.h struct mace_timers compare1; NetBSD sys/arch/sgimips/mace/macereg.h MACE_COMPARE1",
+    "name": "timer_compare1"
+   },
+   "0x340010": {
+    "source": "public",
+    "cite": "Linux asm/ip32/mace.h struct mace_timers compare2; NetBSD sys/arch/sgimips/mace/macereg.h MACE_COMPARE2",
+    "name": "timer_compare2"
+   },
+   "0x340018": {
+    "source": "public",
+    "cite": "Linux asm/ip32/mace.h struct mace_timers compare3; NetBSD sys/arch/sgimips/mace/macereg.h MACE_COMPARE3",
+    "name": "timer_compare3"
+   },
+   "0x340020": {
+    "source": "public",
+    "cite": "Linux asm/ip32/mace.h struct mace_timers audio_in; NetBSD sys/arch/sgimips/mace/macereg.h MACE_AIN_MSC_UST",
+    "name": "timer_audio_in"
+   },
+   "0x340028": {
+    "source": "public",
+    "cite": "Linux asm/ip32/mace.h struct mace_timers audio_out1; NetBSD sys/arch/sgimips/mace/macereg.h MACE_AOUT1_MSC_UST",
+    "name": "timer_audio_out1"
+   },
+   "0x340030": {
+    "source": "public",
+    "cite": "Linux asm/ip32/mace.h struct mace_timers audio_out2; NetBSD sys/arch/sgimips/mace/macereg.h MACE_AOUT2_MSC_UST",
+    "name": "timer_audio_out2"
+   },
+   "0x380000": {
+    "source": "public",
+    "cite": "Linux asm/ip32/mace.h struct mace_isa parallel; NetBSD sys/arch/sgimips/mace/macereg.h MACE_ISA_EPP_BASE"
+   },
+   "0x388200": {
+    "source": "public",
+    "cite": "Linux asm/ip32/mace.h struct mace_isa ecp1284; NetBSD sys/arch/sgimips/mace/macereg.h MACE_ISA_ECP_BASE"
+   },
+   "0x3a0000": {
+    "source": "public",
+    "cite": "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_SECS",
+    "name": "isa_rtc_secs"
+   },
+   "0x3a0100": {
+    "source": "public",
+    "cite": "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_SECS_ALARM",
+    "name": "isa_rtc_secs_alarm"
+   },
+   "0x3a0200": {
+    "source": "public",
+    "cite": "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_MINS",
+    "name": "isa_rtc_mins"
+   },
+   "0x3a0300": {
+    "source": "public",
+    "cite": "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_MINS_ALARM",
+    "name": "isa_rtc_mins_alarm"
+   },
+   "0x3a0400": {
+    "source": "public",
+    "cite": "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_HRS",
+    "name": "isa_rtc_hrs"
+   },
+   "0x3a0500": {
+    "source": "public",
+    "cite": "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_HRS_ALARM",
+    "name": "isa_rtc_hrs_alarm"
+   },
+   "0x3a0600": {
+    "source": "public",
+    "cite": "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_WDAY",
+    "name": "isa_rtc_wday"
+   },
+   "0x3a0700": {
+    "source": "public",
+    "cite": "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_MDAY",
+    "name": "isa_rtc_mday"
+   },
+   "0x3a0800": {
+    "source": "public",
+    "cite": "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_MONTH",
+    "name": "isa_rtc_month"
+   },
+   "0x3a0900": {
+    "source": "public",
+    "cite": "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_YEAR",
+    "name": "isa_rtc_year"
+   },
+   "0x3a0a00": {
+    "source": "public",
+    "cite": "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_CTRL_A",
+    "name": "isa_rtc_ctrl_a"
+   },
+   "0x3a0b00": {
+    "source": "public",
+    "cite": "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_CTRL_B",
+    "name": "isa_rtc_ctrl_b"
+   },
+   "0x3a0c00": {
+    "source": "public",
+    "cite": "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_CTRL_C",
+    "name": "isa_rtc_ctrl_c"
+   },
+   "0x3a4800": {
+    "source": "public",
+    "cite": "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_CENTURY",
+    "name": "isa_rtc_century"
+   },
+   "0x3a4900": {
+    "source": "public",
+    "cite": "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_MDAY_ALARM",
+    "name": "isa_rtc_mday_alarm"
+   },
+   "0x3a4a00": {
+    "source": "public",
+    "cite": "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_EXT_CTRL_4A",
+    "name": "isa_rtc_ext_ctrl_4a"
+   },
+   "0x3a4b00": {
+    "source": "public",
+    "cite": "Linux include/linux/rtc/ds1685.h (the DS1685 register index is the offset divided by 0x100, the register step Linux arch/mips/sgi-ip32/ip32-platform.c gives the MACE calendar clock) RTC_EXT_CTRL_4B",
+    "name": "isa_rtc_ext_ctrl_4b"
+   },
+   "0x304018": {
+    "name": "off_304018"
+   }
+  }
+ }
 }
