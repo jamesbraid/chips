@@ -60,11 +60,37 @@ stop the part from operating correctly (datasheet p. 29). The defs unit records
 this as established and leaves the read value unknown. A driver or a model should
 not expect either value on read.
 
-## What this page does not cover
+## Register map
 
-The datasheet also describes the auto-negotiation registers 4, 5 and 6 (pp. 25 to
-28), and the rest of register 16 (the stream cipher, scrambler and 4B5B test bits,
-and the NRZ/NRZ1 encoding bit, p. 29). None of those are transcribed into
-`devices/ics1890/registers.toml` yet, so their reset values and bit meanings are unknown in
-this repository. Reading the datasheet pages cited above is the route to settle
-them.
+`devices/ics1890/registers.toml` now carries every MII register 0 to 31 from the revision G datasheet (pages 17 to 35): the
+IEEE registers 0 to 6 (control, status, the two identifier words, the auto-negotiation advertisement, link partner ability and
+expansion), the ICS registers 16 to 19 (extended control, QuickPoll detailed status, 10Base-T operations and extended control 2)
+and the two reserved ranges, 7 to 15 and 20 to 31. Each field has its bits, default and access class from the datasheet's tables:
+
+- The `ro` mask holds the bits the tables mark RO, the `rsvd` mask the reserved bits (RW/0, RW/1 or always-zero), and the `cor` mask
+  the latch-high bits whose text says a read clears them. Latch-low bits (Status bit 2, QuickPoll bit 0) are not clear-on-read and
+  carry no mask; their rule is in each field's doc. The progress monitor in QuickPoll bits 13:11 latches both ways and returns to the
+  arbitration state machine's current value on a read, so it is not in `cor`.
+- CW bits (command override writable) are not in `ro`: a write takes effect only after register 16 bit 15 is set, and any
+  write consumes it. SC bits (reset, restart auto-negotiation, command override) clear themselves.
+- Reset values are stated only where the default column gives one for every bit: Status `0x7809`, the identifier words,
+  the advertisement `0x01e1` and the link partner and expansion registers `0x0000`. Control, extended control, QuickPoll, 10Base-T
+  operations and extended control 2 depend on pins (the PHY address at control bit 10, the LED address pins, NOD/REP and HW/SW) or have
+  bits with no default, so their reset is left unknown and the per-bit defaults are in the field docs.
+
+## Cross-checks
+
+- Linux `include/uapi/linux/mii.h` (Library checkout `db2ddb87143519e20a95aa36c60b36107b736a58`) agrees with registers 0 to 6 bit for
+  bit, including the identifier layout; its names (`MII_BMCR`, `BMSR_*`, `ADVERTISE_*`, `LPA_*`, `EXPANSION_*`) are cited as the
+  public names. Its 1000BASE-T and later bits that fall on this part's reserved bits are not ICS1890 bits. The public `meth.c`
+  driver's ICS1890 identifier `0x0015F42` agrees with registers 2 and 3.
+- NetBSD `sys/dev/mii` ICS PHY register header (pin `07004b2a9dac`) names registers 16 to 19 and mostly agrees (PHY address mask
+  `0x07c0`, scrambler test, invalid error code test, stream cipher disable, the QuickPoll bits, jabber and polarity, the auto-power-down
+  bit). It disagrees with the datasheet in five places, listed with their routes in
+  [the ICS1890 question page](../../questions/ics1890.md); the map follows the datasheet.
+
+## What stays open
+
+The QEMU model's behaviour for registers 7 to 15 and 20 to 31 (reads `0xffff`), the part's response to a non-existent register, the
+address the Octane and O2 boards use and the five public-header conflicts are in
+[the question page](../../questions/ics1890.md). No physical part was read.

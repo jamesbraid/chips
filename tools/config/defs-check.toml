@@ -503,6 +503,10 @@ prose_offsets = false
 group = "ds2502"
 prose_offsets = false
 
+[units.ics1890]
+group = "ics1890"
+prose_offsets = false
+
 [gen.qemu]
 board = "SGI"
 
@@ -551,3 +555,5 @@ board = "IP32"
 [gen.qemu.units.ad1843]
 
 [gen.qemu.units.ds2502]
+
+[gen.qemu.units.ics1890]

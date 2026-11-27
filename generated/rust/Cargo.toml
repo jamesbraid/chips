@@ -1,7 +1,7 @@
 # generated from devices/ and formats/ by defs-gen - do not edit, change the source
 # SPDX-License-Identifier: BSD-3-Clause
 # defs-gen 5
-# input sha256 39302a310610deff8b31b7700726475308ca6d75f0c4e10be0a2b90701be085b
+# input sha256 539997932b2e9b7f4c427504e388c27613474286ee84bdee89d84acde7877fba
 [package]
 name = "hwdefs"
 version = "0.1.0"
