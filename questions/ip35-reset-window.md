@@ -44,7 +44,7 @@ segment and reset-vector sections.
    The copy destination 0x01a00000 must be RAM. (An earlier version of this page argued from a message rejecting
    256 MB banks "referenced at 0x1fc51924" that the bank holding 0x01a00000 is at least 512 MB and so also covers
    0x1fc05xxx. Corrected 2026-11-27: the string referenced at 0x1fc51924 is "Error: neither hub nor router on router
-   port" (0x1fc7eaa8); the 256 MB text is only a diagnostic-table record that nothing in the image selects, see
+   port" (0x1fc7eaa8); the 256 MB text is only a diagnostic-table record (code 0x2f) that no site found raises, see
    [ip35-prom-memory-bank-config.md](ip35-prom-memory-bank-config.md) item 6. The 512 MB inference is withdrawn: a
    smaller bank can hold 0x01a00000, and whether a bank overlaps the flash window depends on its size.) For the PROM to work, a KSEG1 (uncached, attribute 3 by the processor
    manuals) instruction fetch of physical 0x1fc05xxx must return PROM bytes, not RAM, with bank 0 enabled.
@@ -156,7 +156,7 @@ doublewords from the table at 0x1fc04fd0 to 0x1fc05000 through the mapped window
 - **Unknown:** the complete sequence of writes that enables bank 0 was not reconstructed statically; other
   writers go through further helpers (0x1fc55b34, 0x1fc5573c, 0x1fc55180, 0x1fc578ec) that were not read to the end.
 - **Withdrawn 2026-11-27:** an earlier line here said the PROM refuses a 256 MB bank (test at 0x1fc51924), so bank 0
-  is at least 512 MB. The string at that site is a router-port error text; the 256 MB record is an unused leftover
+  is at least 512 MB. The string at that site is a router-port error text; the 256 MB record is a table entry no site found raises
   ([ip35-prom-memory-bank-config.md](ip35-prom-memory-bank-config.md) item 6). Whether bank 0 covers physical
   0x1fc00000 is **unknown** and depends on the bank size.
 
