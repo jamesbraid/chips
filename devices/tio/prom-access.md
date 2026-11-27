@@ -274,7 +274,7 @@ register-level reading exists.
   provider table.
 - **Meaning of the `0x901d0180` and `0x901d0188` pair, `0x90060700`, `0x90060f00`, the 4-word vectors at `0x90060000`, `0x90060280`,
   `0x90060800`, `0x90060a00` and of the route-table registers.** Route: the PROM's `SH2_`/`TIO_` register-name tables (the SHub 2 record
-  table at `0xff61bd40` has no TIO entries; the TIO names sit in the error decoder, `0xff4179c0` and neighbours, which pair a name string with a
+  table at `0xff61bd38` has no TIO entries; the TIO names sit in the error decoder, `0xff4179c0` and neighbours, which pair a name string with a
   record offset the decoder prints) or the register specification.
 - **The four extra 10.11 immediates and the SHub 1 TIO class.** Route: read `0xff585046` in 10.11; compare slot `0x28` of the SHub 1 TIO table.
 - **Whether a model that satisfies this list reaches `Shell>` and a Linux login.** Not established: the rest of the node set-up (L1,
