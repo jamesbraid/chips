@@ -6,30 +6,36 @@ battery-backed user RAM. The sources call the die DS1685 and the same die in its
 bus. This page uses DS1685 for the die.
 
 The register contract that the sources state is in `devices/ds1685/registers.toml`, and its generated
-reference is `devices/ds1685/registers.md`. This page holds what that unit does not carry: bank and update
-behaviour, the driver sequences, the interrupt and power paths, the RAM-clear rules and what is
-still unknown. The bit positions of Register A to Register D, of Register B, and of the bank-1
-control bytes other than the three named in the unit are not transcribed here.
+reference is `devices/ds1685/registers.md`. The unit carries every register of both banks with its
+bit fields, the periodic-interrupt table, read-only and clear-on-read masks and the sizes and timing
+figures the datasheet states. This page holds what the unit does not: bank and update behaviour, the
+driver sequences, the interrupt and power paths, the RAM-clear rules and what is still unknown.
 
 Each fact carries one of the labels used across this repository. **Established** means the
-vendor datasheet states it, as the sources quote it. **Inferred** means a public driver or a
+vendor datasheet states it. **Inferred** means a public driver or a
 reasoned reading of one does it, or the fact rests on a driver's use of a byte. **Unknown** means
 not settled, with the route that would settle it. No fact here was measured on a board.
 
 ## Sources
 
-- **Maxim DS1685/DS1687 datasheet**, document 19-5215, revision 10/12. Page numbers below are the
-  datasheet's own "N of 34" page footers. The calendar and alarm layout, the 242, 114 and 128 byte RAM
-  counts, the serial number block at 0x40 to 0x47 (model byte 0x71, CRC at 0x47), the 0x4A flag bits,
-  the extended RAM address and data ports at 0x50 and 0x53, the SET-clears-UIE rule (page 12), the PAB
-  and wake-up text (pages 20 and 21), and the 150 ms tREC (electrical table) were rechecked against the PDF.
-- **Linux `drivers/rtc/rtc-ds1685.c`** and `include/linux/rtc/ds1685.h`, the pinned `linux-5.3` submodule for the RTC driver and header. The
+- **Maxim DS1685/DS1687 datasheet**, document 19-5215, revision 10/12 (one document covers both the
+  DS1685 die and the DS1687 package). Page numbers below are the datasheet's own "N of 34" page footers.
+  Pages 1 to 32 were read in full from the text of the PDF for this page and the register unit: the
+  time and alarm tables (pages 9 and 10), Control A to D (pages 11 to 13), Table 3 (page 16), Figure 5 and
+  the bank rule (pages 17 and 18), the serial number, century, wake-up and RAM-clear text (pages 19 and 20),
+  Extended Control 4A and 4B and the SMI stack (pages 21 to 23) and the timing tables (pages 25 to 32).
+  Pages 33 and 34 are package drawings and revision history.
+- **Linux `drivers/rtc/rtc-ds1685.c`** and `include/linux/rtc/ds1685.h`, read from the Library's mainline copy
+  (the pinned `linux-5.3` submodule was not initialised for this pass; the header's register names are the
+  ones the unit cites). The
   IP30 platform data is in `drivers/mfd/ioc3.c`, which the pinned trees do not contain, so that placement fact was not rechecked. The IP32 platform data is in
   `arch/mips/sgi-ip32/ip32-platform.c`.
 - **OpenBSD `sys/arch/sgi/dev/dsrtc.c`**, `dsrtcvar.h` and `power.c`, branch 7.9; the bit names
   come from `sys/dev/ic/ds1687reg.h`.
 - **NetBSD `sys/dev/ic/ds1687reg.h`**, a third transcription of the register map, used as a cross-check
-  on names and region sizes.
+  on names and region sizes. It labels bit 7 of Extended Control 4A "VRT" and bit 2 "read clear flag"; the
+  datasheet calls them VRT2 and the RAM-clear flag, and the unit follows the datasheet. It also lists bit 5
+  as burst-mode enable, which exists only on the DS17x85 family.
 - **chips pages**: [bridge-family.md](../bridge/family.md) (Octane Bridge interrupt pin 6) and
   [coverage-mace.md](../mace/coverage.md) and [mace/README.md](../mace/README.md) (the calendar clock on
   the O2's MACE, a directly mapped part of the same family).
@@ -50,11 +56,20 @@ NetBSD driver facts were not individually reopened.
 
 ## Banks and the update cycle
 
-- **Inferred**: Register A selects the bank. Linux's `ds1685_rtc_switch_to_bank1` and
+- **Established** (page 18, Figure 5): the bank rule. Bit 4 of Register A (DV0) selects the bank: write 0
+  for bank 0 and 1 for bank 1. Register addresses 00h to 3Fh are the same storage in both banks: the ten
+  time and alarm bytes, Registers A to D and 50 bytes of user RAM, so Register A is reachable to switch
+  back. Only 40h to 7Fh changes: bank 0 holds 64 more bytes of user RAM there (114 in all); bank 1 holds the
+  serial number, century, date alarm, Extended Control 4A and 4B, the SMI stack and the extended-RAM ports,
+  with the reserved locations reading 0 and ignoring writes. The century and date alarm at 48h and 49h
+  exist only in bank 1. The datasheet does not give DV0 a power-up value.
+- **Inferred**: Linux's `ds1685_rtc_switch_to_bank1` and
   `ds1685_rtc_switch_to_bank0` both read the register, change the bank bit and write it back, so
   every other bit survives. The probe sets the oscillator and selects bank 1 in one write.
-- **Inferred**: the update-in-progress bit of Register A is read-only, so a write that changes the
-  other bits must not change it. Writing back a value just read must not set it.
+- **Established** (page 11): the update-in-progress bit of Register A is read-only; setting SET in
+  Register B inhibits the update transfer and clears UIP. UIP reads 1 shortly before an update and 0 for at
+  least 244 us after a read of 0, so a read that sees 0 has that long. Writing back a value just read leaves
+  UIP alone.
 - **Inferred**: OpenBSD selects bank 1 in its clock routines and never selects bank 0 again. Its power
   driver then reads and writes the extended control byte through helpers that do no bank management.
   The bank therefore stays where software left it between accesses, and the sources do not say the part
@@ -126,13 +141,13 @@ century byte at bank-1 `48h` plus the year byte at `09h`. Neither applies an off
 - **Software expectation.** The Linux header `include/linux/rtc/ds1685.h` defines `RTC_CENTURY` as
   `48h`, and `rtc-ds1685` computes `tm_year = years + century * 100 - 1900`. The IRIX read has the
   same form.
-- **Software expectation, chip behaviour unknown.** The Linux header names bit 4 of Register A
-  (`0Ah`) as the bank select, and `rtc-ds1685` selects bank 1 for the read that includes `48h`. Read
-  that way, IP30 writes Register A = `30h` (bank 1 and oscillator enable) in both routines and never
-  writes it again, so it leaves bank 1 selected. IP32 `rtodc` sets bit 4 (`0x12a7c`) and does not
-  clear it. IP32 `wtodc` clears bit 4 through the helper at `0x12e48`, which also clears bit 1 of
-  `0Eh`. Whether the part behaves as the header says is not probed. Route: the datasheet bit map for
-  Register A, then a read of the bank bit after each routine.
+- **Established by the datasheet, software behaviour as read.** The Linux header names bit 4 of Register A
+  (`0Ah`) as the bank select, and the datasheet confirms it (DV0, pages 11 and 18). Read that way, IP30
+  writes Register A = `30h` (bank 1 and oscillator enable) in both routines and never writes it again, so it
+  leaves bank 1 selected. IP32 `rtodc` sets bit 4 (`0x12a7c`) and does not clear it. IP32 `wtodc` clears bit
+  4 through the helper at `0x12e48`, which also clears bit 1 of `0Eh`. On the DS1685, `0Eh` is
+  the first of the 50 user RAM bytes that both banks share (datasheet page 18), so that second write is a
+  RAM-byte update there; what it stores on the O2 is not traced.
 - **Inferred.** IP32 is a DS1685-family part. The register set (`0Ah`, `0Bh`, century at `48h`, BCD
   mode) and the Linux IP32 platform data together support it. The part's own identity was not probed.
 - **Unknown.** The IP32 register-access routine (`0x129e8`) was read for its address map and its
@@ -174,21 +189,24 @@ century byte at bank-1 `48h` plus the year byte at `09h`. Neither applies an off
 - **Established**: the wake-up alarm matches the date alarm at 0x49 together with the hours, minutes and
   seconds alarm bytes. It drives PWR low and sets WF, whatever AIE says (Maxim, page 19).
 - **Established**: a low-going transition on RCLR, with RCE set and RF clear, sets all 242 bytes of user
-  RAM to ones and sets RF. An uncleared RF blocks the next clear. All accesses are locked out for a
-  minimum recovery time tREC of 150 ms (Maxim, pages 5 and 20 and the electrical table).
+  RAM to ones and sets RF. An uncleared RF blocks the next clear. All accesses are locked out for the
+  recovery time tREC. Page 20 calls it a minimum; the timing table on page 29 lists 150 ms in its typical
+  column (Maxim, pages 5, 20 and 29).
 - **Inferred**: Linux sleeps 150 ms after servicing a RAM clear. It disables the three extended enables at
   probe and at remove, clears the flags by writing zeros, and then re-enables KSE alone.
-- **Reading**: the vendor text that the sources quote for the RAM clear also says the clock, calendar and
-  extended RAM are untouched. That conflicts with 242 bytes of user RAM being cleared, since the extended
-  RAM is part of those 242. Settle it from the vendor page 20 wording before relying on either sentence.
+- **Unknown**: whether a RAM clear reaches the extended RAM. The RCLR pin text (page 5) and the RAM-clear
+  section (page 20) say the 242 bytes of user RAM go to FFh, and 242 is the 114 bank-0 bytes plus the 128
+  extended bytes. The same page 20 paragraph says the clear has no effect on the clock and calendar or on the
+  contents of the extended RAM. The datasheet contradicts itself; the extended-RAM unit entry records both.
 
 ## Non-volatile RAM
 
-- **Inferred**: bank-0 user RAM is 114 bytes, from 0x0E to 0x7F. The driver's write loop covers a 50-byte run
-  from 0x0E and a 64-byte run at 0x40, and their sum is 114.
+- **Established** (page 18, Figure 5): bank-0 user RAM is 114 bytes: 50 from 0x0E to 0x3F, present in both
+  banks, and 64 from 0x40 to 0x7F, present only in bank 0. Linux's `NVRAM_SZ_TIME` and `NVRAM_SZ_BANK0` agree.
 - **Established**: the extended RAM is addressed by a seven-bit address written to 0x50 and read or written at
   0x53. The address does not advance by itself on this part (Maxim, page 21).
-- **Inferred**: that makes 128 extended bytes, and 114 plus 128 is the 242 bytes of user RAM.
+- **Established** (pages 14 and 21): 128 extended bytes behind the ports, and 114 plus 128 is the 242 bytes of
+  user RAM. The extended RAM is distinct from the 114 bank-0 bytes.
 - **Inferred**: Linux's read path rewrites the address before every byte, which the part requires. Its
   DS17x85 path sets burst mode and writes the address once instead, and that is a different part.
 - **Inferred, a driver defect**: Linux's write path cannot reach the extended RAM. Its loop over the
@@ -200,8 +218,8 @@ century byte at bank-1 `48h` plus the year byte at `09h`. Neither applies an off
 
 ## Identification
 
-- **Inferred**: the model byte is at 0x40, and six serial bytes follow it at 0x41 to 0x46. The sysfs and
-  proc views show both.
+- **Established** (page 19): the model byte is at 0x40 and reads 71h, and six unique serial bytes follow it at
+  0x41 to 0x46. All eight bytes are read-only. The sysfs and proc views of Linux show them.
 - **Established**: 0x47 holds a CRC byte used to validate the bytes at 0x40 to 0x46 (Maxim, as quoted).
   The sources give no polynomial, so the check cannot be reproduced from this page, and no driver
   consulted validates it.
@@ -216,10 +234,13 @@ century byte at bank-1 `48h` plus the year byte at `09h`. Neither applies an off
 - **Established**: the crystal-select bit is inert on the DS1687 (the vendor says so). On the DS1685 it selects
   an analogue setting. It is stored and read back.
 - **Inferred**: VRT and VRT2 reading zero means an exhausted cell. Linux prints warnings at probe and carries on.
-- **Inferred**: PRS selects what the PWR pin does when power fails. The sources give no table of its states, so
-  this page says nothing more about it.
-- **Established**: the SMI recovery stack at 0x4E and 0x4F is a PC BIOS recovery aid (Maxim, as quoted). No driver consulted reads it.
-  Its use on an Octane is unknown.
+- **Established** (page 22): PRS 0 releases PWR to high impedance when the part enters power-fail and PRS 1
+  keeps PWR active.
+- **Established** (pages 22 and 23): the SMI recovery stack at 0x4E and 0x4F is a PC BIOS recovery aid. The
+  chip pushes every latched register address into a four-deep stack, and only the third and fourth entries
+  (RTC ADDRESS-2 and -3) are readable, one byte each: bit 7 is DV0 and bits 6:0 are the address. No driver
+  consulted reads it. Its use on an Octane is unknown, and the datasheet does not say whether the two bytes
+  can be written.
 
 ## Parts this page does not cover
 
@@ -235,14 +256,21 @@ power-cycle counters, and the Linux driver selects between them at compile time.
 2. **The Bridge interrupt route.** Linux puts the clock on Bridge pin 6, and OpenBSD takes the power event from
    HEART. Whether the clock's own line reaches pin 6, or pin 6 is the power switch alone, is unsettled. Settled
    by a board schematic or by firmware seen programming the Bridge.
-3. **The CRC polynomial.** Settled by the Dallas application note the datasheet cites, or by firmware that checks
-   the bytes.
+3. **The CRC polynomial.** The datasheet gives none. Settled by a Dallas or Maxim note on the 64-bit serial
+   number, or by firmware that checks the bytes.
 4. **Firmware use of the 242 bytes.** Settled by reading the bytes from an Octane firmware image, or by a
    capture of the PROM's use of them. It matters once a PROM reads them.
-5. **Bit positions not transcribed.** Register A to Register D, Register B and the bank-1 bytes 0x4A and 0x4B
-   other than the three bits in the unit have their positions in the Maxim datasheet. Settled by transcribing
-   those pages.
-6. **The RAM-clear sentence.** See the reading under RAM clear. Settled by the vendor page 20 wording.
+5. **Power-up and reset contents.** The datasheet says the register state is undefined at power-up except that
+   DV1 and E32K are set when VCC is applied and PAB clears on a successful wake-up or kickstart power-on. DV0
+   (the bank bit) and the other register bits have no stated value, so the unit lists no reset values apart from
+   the model byte and the reserved locations. Settled by a measured power-up read, or a firmware path that relies
+   on a state before its first write.
+6. **The RAM-clear sentence.** The datasheet says both that RCLR clears 242 bytes (114 plus 128) and that the
+   extended RAM is unaffected. Settled by the DS17x85 sheet's wording for the same function or a part measurement.
+7. **Status bits in Extended Control 4A.** The datasheet calls VRT2 and INCR status bits but never says a write to
+   them is ignored, so the unit carries no read-only mask for the register. Whether the extended-RAM address
+   reads back, and whether the SMI stack bytes are writable, are not stated either. Settled by a part read or
+   a later datasheet revision.
 
 ## Not carried here
 

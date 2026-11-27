@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "5fdb4692c1bb8b9d82383d6bececc022a5d58ccce14bcbb9e01ae63f94334c58",
+ "input_sha256": "df432fab692da216d6c46b00168a3fec8c199093e0a3e24201e31b28dc192b1d",
  "schema": "defs-flat/1",
  "source": "devices/ds1685/registers.toml",
  "profile": "public",
@@ -9,16 +9,16 @@
   {
    "unit": "ds1685",
    "kind": "register",
-   "name": "user_ram",
-   "offset": 14,
+   "name": "user_ram_bank0",
+   "offset": 64,
    "access": "rw",
    "width": 8,
-   "count": 114,
+   "count": 64,
    "stride": 1,
    "space": "bank0",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "Linux rtc-ds1685 driver, ds1685_nvram_write, which treats the bank-0 bytes as one 114-byte run"
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 14, 17 and 18"
   },
   {
    "unit": "ds1685",
@@ -30,9 +30,9 @@
    "count": 1,
    "stride": 1,
    "space": "bank1",
-   "reset": "unknown",
+   "reset": 113,
    "grade": "established",
-   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, silicon serial number section (page 18): register 40h holds the model number 71h, read-only"
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 19"
   },
   {
    "unit": "ds1685",
@@ -46,7 +46,7 @@
    "space": "bank1",
    "reset": "unknown",
    "grade": "established",
-   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, silicon serial number section (page 18): registers 41h to 46h, unique and read-only"
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 19"
   },
   {
    "unit": "ds1685",
@@ -60,7 +60,7 @@
    "space": "bank1",
    "reset": "unknown",
    "grade": "established",
-   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, silicon serial number section (page 18): register 47h, CRC over 40h to 46h"
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 19"
   },
   {
    "unit": "ds1685",
@@ -74,7 +74,16 @@
    "space": "bank1",
    "reset": "unknown",
    "grade": "established",
-   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, century register section (bank 1, 48h, binary or BCD); Linux rtc-ds1685 driver, ds1685_rtc_read_time"
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 9, 10 and 19"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "century.value",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 19"
   },
   {
    "unit": "ds1685",
@@ -88,7 +97,16 @@
    "space": "bank1",
    "reset": "unknown",
    "grade": "established",
-   "from": "Maxim DS1685 datasheet, wake-up section, as quoted by the sources consulted"
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 9, 10 and 19"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "date_alarm.value",
+   "hi": 5,
+   "lo": 0,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10"
   },
   {
    "unit": "ds1685",
@@ -101,8 +119,17 @@
    "stride": 1,
    "space": "bank1",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "Linux rtc-ds1685 driver, probe and poweroff paths; OpenBSD power driver, power_intr"
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 21 (Extended Control Register 4A)"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "ext_ctrl_4a.vrt2",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 21"
   },
   {
    "unit": "ds1685",
@@ -110,8 +137,17 @@
    "name": "ext_ctrl_4a.incr",
    "hi": 6,
    "lo": 6,
-   "grade": "inferred",
-   "from": "Linux rtc-ds1685 driver, which polls this bit without a bound before every access"
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 21"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "ext_ctrl_4a.reserved",
+   "hi": 5,
+   "lo": 4,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 21"
   },
   {
    "unit": "ds1685",
@@ -120,7 +156,25 @@
    "hi": 3,
    "lo": 3,
    "grade": "established",
-   "from": "Maxim DS1685 datasheet, power-control section, as quoted by the sources consulted"
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 21"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "ext_ctrl_4a.rf",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 20 and 21"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "ext_ctrl_4a.wf",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 19 and 21"
   },
   {
    "unit": "ds1685",
@@ -128,8 +182,8 @@
    "name": "ext_ctrl_4a.kf",
    "hi": 0,
    "lo": 0,
-   "grade": "inferred",
-   "from": "OpenBSD power driver and NetBSD ds1687 header, which name bit 0 of this byte as the kickstart flag"
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 19 and 21"
   },
   {
    "unit": "ds1685",
@@ -142,8 +196,126 @@
    "stride": 1,
    "space": "bank1",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "Linux rtc-ds1685 driver, probe and remove paths"
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 22 (Extended Control Register 4B)"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "ext_ctrl_4b.abe",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 22"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "ext_ctrl_4b.e32k",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 5 and 22"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "ext_ctrl_4b.cs",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 22"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "ext_ctrl_4b.rce",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 20 and 22"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "ext_ctrl_4b.prs",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 20 and 22"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "ext_ctrl_4b.rie",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 22"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "ext_ctrl_4b.wie",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 22"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "ext_ctrl_4b.kse",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 22"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "register",
+   "name": "reserved_4c",
+   "offset": 76,
+   "access": "r",
+   "width": 8,
+   "count": 2,
+   "stride": 1,
+   "space": "bank1",
+   "reset": 0,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 18 (Figure 5 and the text below it)"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "register",
+   "name": "smi_stack",
+   "offset": 78,
+   "access": "r",
+   "width": 8,
+   "count": 2,
+   "stride": 1,
+   "space": "bank1",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 22 and 23"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "smi_stack.dv0",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 22"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "smi_stack.address",
+   "hi": 6,
+   "lo": 0,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 22"
   },
   {
    "unit": "ds1685",
@@ -156,8 +328,31 @@
    "stride": 1,
    "space": "bank1",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "Linux rtc-ds1685 driver, extended-RAM read and write paths; the vendor text as quoted by the sources"
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 21 (128 x 8 extended RAM)"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "extended_ram_address.address",
+   "hi": 6,
+   "lo": 0,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 21"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "register",
+   "name": "reserved_51",
+   "offset": 81,
+   "access": "r",
+   "width": 8,
+   "count": 2,
+   "stride": 1,
+   "space": "bank1",
+   "reset": 0,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 18"
   },
   {
    "unit": "ds1685",
@@ -170,8 +365,22 @@
    "stride": 1,
    "space": "bank1",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "Linux rtc-ds1685 driver, extended-RAM read and write paths"
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 21"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "register",
+   "name": "reserved_54",
+   "offset": 84,
+   "access": "r",
+   "width": 8,
+   "count": 44,
+   "stride": 1,
+   "space": "bank1",
+   "reset": 0,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 18"
   },
   {
    "unit": "ds1685",
@@ -184,8 +393,17 @@
    "stride": 1,
    "space": "common",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "Linux rtc-ds1685 driver, ds1685_rtc_read_time, which reads this byte first among the time fields"
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10 (Tables 2 and 2A); 9 (bit 7 read-only)"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "seconds.value",
+   "hi": 6,
+   "lo": 0,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10"
   },
   {
    "unit": "ds1685",
@@ -198,8 +416,26 @@
    "stride": 1,
    "space": "common",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "Linux rtc-ds1685 driver, alarm read and write paths"
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 8 and 9 (Table 2A)"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "seconds_alarm.dont_care",
+   "hi": 7,
+   "lo": 6,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 8"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "seconds_alarm.value",
+   "hi": 5,
+   "lo": 0,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 8 and 9"
   },
   {
    "unit": "ds1685",
@@ -212,8 +448,17 @@
    "stride": 1,
    "space": "common",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "Linux rtc-ds1685 driver, ds1685_rtc_read_time"
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10 (Tables 2 and 2A)"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "minutes.value",
+   "hi": 6,
+   "lo": 0,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10"
   },
   {
    "unit": "ds1685",
@@ -226,8 +471,26 @@
    "stride": 1,
    "space": "common",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "Linux rtc-ds1685 driver, alarm read and write paths"
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 8 and 9"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "minutes_alarm.dont_care",
+   "hi": 7,
+   "lo": 6,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 8"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "minutes_alarm.value",
+   "hi": 5,
+   "lo": 0,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10"
   },
   {
    "unit": "ds1685",
@@ -240,8 +503,26 @@
    "stride": 1,
    "space": "common",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "Linux rtc-ds1685 driver, ds1685_rtc_read_time and its probe, which forces 24-hour mode"
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 8 and 9 (Table 2A)"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "hours.pm",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 8 and 9"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "hours.value",
+   "hi": 6,
+   "lo": 0,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10"
   },
   {
    "unit": "ds1685",
@@ -254,8 +535,26 @@
    "stride": 1,
    "space": "common",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "Linux rtc-ds1685 driver, probe conversion of both hours registers"
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 8 and 9"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "hours_alarm.dont_care",
+   "hi": 7,
+   "lo": 6,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 8"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "hours_alarm.value",
+   "hi": 5,
+   "lo": 0,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10"
   },
   {
    "unit": "ds1685",
@@ -268,8 +567,17 @@
    "stride": 1,
    "space": "common",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "Linux rtc-ds1685 driver, ds1685_rtc_read_time; OpenBSD dsrtc driver, ds1687_settime"
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "day.value",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10"
   },
   {
    "unit": "ds1685",
@@ -282,8 +590,17 @@
    "stride": 1,
    "space": "common",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "Linux rtc-ds1685 driver, ds1685_rtc_read_time"
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "date.value",
+   "hi": 5,
+   "lo": 0,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10"
   },
   {
    "unit": "ds1685",
@@ -296,8 +613,17 @@
    "stride": 1,
    "space": "common",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "Linux rtc-ds1685 driver, ds1685_rtc_read_time"
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "month.value",
+   "hi": 4,
+   "lo": 0,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10"
   },
   {
    "unit": "ds1685",
@@ -310,8 +636,480 @@
    "stride": 1,
    "space": "common",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "Linux rtc-ds1685 driver, ds1685_rtc_read_time"
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "year.value",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "register",
+   "name": "control_a",
+   "offset": 10,
+   "access": "rw",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "common",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11 (Register A), 15 (oscillator control), 18 (bank select)"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "control_a.uip",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "control_a.dv2",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "enum_value",
+   "name": "control_a.dv2.enabled",
+   "value": 0,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "enum_value",
+   "name": "control_a.dv2.reset",
+   "value": 1,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "control_a.dv1",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "enum_value",
+   "name": "control_a.dv1.off",
+   "value": 0,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "enum_value",
+   "name": "control_a.dv1.on",
+   "value": 1,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "control_a.dv0",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11 and 18"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "enum_value",
+   "name": "control_a.dv0.bank0",
+   "value": 0,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11 and 18"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "enum_value",
+   "name": "control_a.dv0.bank1",
+   "value": 1,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11 and 18"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "control_a.rs",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11 and 16"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "enum_value",
+   "name": "control_a.rs.none",
+   "value": 0,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11 and 16"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "enum_value",
+   "name": "control_a.rs.hz_256_alias",
+   "value": 1,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11 and 16"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "enum_value",
+   "name": "control_a.rs.hz_128_alias",
+   "value": 2,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11 and 16"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "enum_value",
+   "name": "control_a.rs.hz_8192",
+   "value": 3,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11 and 16"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "enum_value",
+   "name": "control_a.rs.hz_4096",
+   "value": 4,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11 and 16"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "enum_value",
+   "name": "control_a.rs.hz_2048",
+   "value": 5,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11 and 16"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "enum_value",
+   "name": "control_a.rs.hz_1024",
+   "value": 6,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11 and 16"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "enum_value",
+   "name": "control_a.rs.hz_512",
+   "value": 7,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11 and 16"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "enum_value",
+   "name": "control_a.rs.hz_256",
+   "value": 8,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11 and 16"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "enum_value",
+   "name": "control_a.rs.hz_128",
+   "value": 9,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11 and 16"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "enum_value",
+   "name": "control_a.rs.hz_64",
+   "value": 10,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11 and 16"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "enum_value",
+   "name": "control_a.rs.hz_32",
+   "value": 11,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11 and 16"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "enum_value",
+   "name": "control_a.rs.hz_16",
+   "value": 12,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11 and 16"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "enum_value",
+   "name": "control_a.rs.hz_8",
+   "value": 13,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11 and 16"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "enum_value",
+   "name": "control_a.rs.hz_4",
+   "value": 14,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11 and 16"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "enum_value",
+   "name": "control_a.rs.hz_2",
+   "value": 15,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 11 and 16"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "register",
+   "name": "control_b",
+   "offset": 11,
+   "access": "rw",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "common",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 12 (Register B)"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "control_b.set",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 12"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "control_b.pie",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 12"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "control_b.aie",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 12"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "control_b.uie",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 12"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "control_b.sqwe",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 12"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "control_b.dm",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 12"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "enum_value",
+   "name": "control_b.dm.bcd",
+   "value": 0,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 12"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "enum_value",
+   "name": "control_b.dm.binary",
+   "value": 1,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 12"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "control_b.mode_24_12",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 12"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "enum_value",
+   "name": "control_b.mode_24_12.hours_12",
+   "value": 0,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 12"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "enum_value",
+   "name": "control_b.mode_24_12.hours_24",
+   "value": 1,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 12"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "control_b.dse",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 12"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "register",
+   "name": "control_c",
+   "offset": 12,
+   "access": "r",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "common",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 13 (Register C), 14 (flag clearing)"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "control_c.irqf",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 13"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "control_c.pf",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 13"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "control_c.af",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 13"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "control_c.uf",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 13"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "register",
+   "name": "control_d",
+   "offset": 13,
+   "access": "r",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "common",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 13 (Register D)"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "field",
+   "name": "control_d.vrt",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 13"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "register",
+   "name": "user_ram_common",
+   "offset": 14,
+   "access": "rw",
+   "width": 8,
+   "count": 50,
+   "stride": 1,
+   "space": "common",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 14 (NV RAM), 17 and 18 (Figure 5)"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "register",
+   "name": "extended_ram",
+   "offset": 0,
+   "access": "rw",
+   "width": 8,
+   "count": 128,
+   "stride": 1,
+   "space": "extram",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, page 14 and 21"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "constant",
+   "name": "ALARM_DONT_CARE_MIN",
+   "value": 192,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, time, calendar and alarm section (page 8)"
   },
   {
    "unit": "ds1685",
@@ -319,8 +1117,44 @@
    "name": "BANK0_RAM_BYTES",
    "value": 114,
    "count": 1,
-   "grade": "inferred",
-   "from": "Linux rtc-ds1685 driver, ds1685_nvram_write bank-0 arithmetic"
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, NV RAM section (page 14): 14 RTC registers and 114 bytes of user RAM in bank 0; 50 plus 64 bytes in Figure 5 (page 18)"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "constant",
+   "name": "BANK_WINDOW_BYTES",
+   "value": 64,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, Figure 5 (page 18): 40h to 7Fh depends on the bank"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "constant",
+   "name": "COMMON_BYTES",
+   "value": 64,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, Figure 5 (page 18): 00h to 3Fh identical in both banks"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "constant",
+   "name": "COUNTDOWN_START_DELAY_MS",
+   "value": 500,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, Register A (page 11)"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "constant",
+   "name": "EXT_4A_FLAG_MASK",
+   "value": 7,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, Extended Control Register 4A (page 21): RF, WF and KF are bits 2:0"
   },
   {
    "unit": "ds1685",
@@ -328,8 +1162,44 @@
    "name": "EXT_RAM_BYTES",
    "value": 128,
    "count": 1,
-   "grade": "inferred",
-   "from": "Linux rtc-ds1685 driver; the extended address is seven bits"
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, extended RAM section (page 21): 128 x 8"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "constant",
+   "name": "INCR_LEAD_US",
+   "value": 122,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, Extended Control Register 4A (page 21)"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "constant",
+   "name": "KICKSTART_MIN_PULSE_US",
+   "value": 2,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, wake-up and kickstart timing (page 29): tKSPW, minimum column"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "constant",
+   "name": "MODEL_NUMBER_DS1685",
+   "value": 113,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, silicon serial number section (page 19)"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "constant",
+   "name": "POWER_ON_TIMEOUT_MIN_S",
+   "value": 2,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, wake-up and kickstart timing (page 29): tPOTO, minimum column"
   },
   {
    "unit": "ds1685",
@@ -338,7 +1208,7 @@
    "value": 150,
    "count": 1,
    "grade": "established",
-   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, RAM clear section (page 20) and electrical characteristics (tREC 150 ms)"
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, RAM clear section (page 20) and power-up timing (page 29)"
   },
   {
    "unit": "ds1685",
@@ -347,7 +1217,16 @@
    "value": 242,
    "count": 1,
    "grade": "established",
-   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, features list and RAM clear section (page 20): 242 bytes"
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, features list (page 1) and RAM clear section (page 20): 242 bytes"
+  },
+  {
+   "unit": "ds1685",
+   "kind": "constant",
+   "name": "UPDATE_LEAD_US",
+   "value": 244,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS1685 datasheet 19-5215 rev 10/12, Register A (page 11) and update cycle (page 16): tBUC"
   }
  ]
 }
