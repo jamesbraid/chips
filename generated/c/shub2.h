@@ -1,7 +1,7 @@
 /* generated from devices/shub/registers.shub2.toml by defs-gen - do not edit,
  * change the source */
 /* defs-gen 4 */
-/* input sha256 9f5345e6fea3f284ba6528e0aea86be7f891f854b2263330318760df9a3c3645 */
+/* input sha256 8db8d839c0ae4affebc69178f7da2d032a70f6af0a01491bf9c86ee210a6e2a7 */
 /* SHub 2 registers outside the I/O interface, differences from SHub 1 */
 #ifndef SHUB2_GEN_H
 #define SHUB2_GEN_H
@@ -1653,6 +1653,24 @@
 #define SHUB2_NI_LLP_ERR                             0x50000048
 #define SHUB2_NI_LLP_ERR_COUNT                       2
 #define SHUB2_NI_LLP_ERR_STRIDE                      8192
+#define SHUB2_NI_LLP_ERR_WIRE_OVERFLOW_SHIFT         60 /* established */
+#define SHUB2_NI_LLP_ERR_WIRE_OVERFLOW_MASK          0x1ull
+#define SHUB2_NI_LLP_ERR_WIRE_OVERFLOW_INPLACE (SHUB2_NI_LLP_ERR_WIRE_OVERFLOW_MASK << SHUB2_NI_LLP_ERR_WIRE_OVERFLOW_SHIFT)
+#define SHUB2_NI_LLP_ERR_WIRE_CNT_SHIFT              36 /* established */
+#define SHUB2_NI_LLP_ERR_WIRE_CNT_MASK               0xffffffull
+#define SHUB2_NI_LLP_ERR_WIRE_CNT_INPLACE (SHUB2_NI_LLP_ERR_WIRE_CNT_MASK << SHUB2_NI_LLP_ERR_WIRE_CNT_SHIFT)
+#define SHUB2_NI_LLP_ERR_POWER_NOT_OK_SHIFT          35 /* established */
+#define SHUB2_NI_LLP_ERR_POWER_NOT_OK_MASK           0x1ull
+#define SHUB2_NI_LLP_ERR_POWER_NOT_OK_INPLACE (SHUB2_NI_LLP_ERR_POWER_NOT_OK_MASK << SHUB2_NI_LLP_ERR_POWER_NOT_OK_SHIFT)
+#define SHUB2_NI_LLP_ERR_SQUASH_SHIFT                34 /* established */
+#define SHUB2_NI_LLP_ERR_SQUASH_MASK                 0x1ull
+#define SHUB2_NI_LLP_ERR_SQUASH_INPLACE (SHUB2_NI_LLP_ERR_SQUASH_MASK << SHUB2_NI_LLP_ERR_SQUASH_SHIFT)
+#define SHUB2_NI_LLP_ERR_RCV_LINK_RESET_SHIFT        33 /* established */
+#define SHUB2_NI_LLP_ERR_RCV_LINK_RESET_MASK         0x1ull
+#define SHUB2_NI_LLP_ERR_RCV_LINK_RESET_INPLACE (SHUB2_NI_LLP_ERR_RCV_LINK_RESET_MASK << SHUB2_NI_LLP_ERR_RCV_LINK_RESET_SHIFT)
+#define SHUB2_NI_LLP_ERR_RETRY_TIMEOUT_SHIFT         32 /* established */
+#define SHUB2_NI_LLP_ERR_RETRY_TIMEOUT_MASK          0x1ull
+#define SHUB2_NI_LLP_ERR_RETRY_TIMEOUT_INPLACE (SHUB2_NI_LLP_ERR_RETRY_TIMEOUT_MASK << SHUB2_NI_LLP_ERR_RETRY_TIMEOUT_SHIFT)
 
 /*
  * Link error counter word 1, read by the link-quality check (0xff469760); a

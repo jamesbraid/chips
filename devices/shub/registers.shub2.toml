@@ -352,6 +352,14 @@ stride = 0x2000
 from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) port test 0xff4690b0, object set-up 0xff46a120, counter read 0xff469760; sequence on devices/shub/shub2-numalink-neighbour.md"
 doc = "Link error register. The PROM reads it; when bit 35 is set it stores the value back with bit 35 cleared and reads again, and a bit that stays set means the port is down. One register per network port, NI0 at this offset and NI1 0x2000 further on. Reached through the vector routines, never at the 0x2_ address; the name is the PROM's own register-name table, not Linux."
 
+[add.registers.ni_llp_err.fields]
+wire_overflow = { bits = [60, 60], grade = "established", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 845 (SH2_NI0_LLP_ERR), field table entries read from the image", doc = "Field WIRE_OVERFLOW. Name only: the table gives the name and the bit range, not the meaning." }
+wire_cnt = { bits = [59, 36], grade = "established", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 845 (SH2_NI0_LLP_ERR), field table entries read from the image", doc = "Field WIRE_CNT. Name only: the table gives the name and the bit range, not the meaning." }
+power_not_ok = { bits = [35, 35], grade = "established", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 845 (SH2_NI0_LLP_ERR), field table entries read from the image", doc = "Field POWER_NOT_OK. The bit the PROM tests, clears by writing back and re-reads (a bit that stays set means the port is down). Name only: the table gives the name and the bit range, not the meaning." }
+squash = { bits = [34, 34], grade = "established", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 845 (SH2_NI0_LLP_ERR), field table entries read from the image", doc = "Field SQUASH. Name only: the table gives the name and the bit range, not the meaning." }
+rcv_link_reset = { bits = [33, 33], grade = "established", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 845 (SH2_NI0_LLP_ERR), field table entries read from the image", doc = "Field RCV_LINK_RESET. Name only: the table gives the name and the bit range, not the meaning." }
+retry_timeout = { bits = [32, 32], grade = "established", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table record 845 (SH2_NI0_LLP_ERR), field table entries read from the image", doc = "Field RETRY_TIMEOUT. Name only: the table gives the name and the bit range, not the meaning." }
+
 [add.registers.ni_llp_err1]
 offset = 0x50000050
 access = "rw"

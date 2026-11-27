@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 9f5345e6fea3f284ba6528e0aea86be7f891f854b2263330318760df9a3c3645 -->
+<!-- input sha256 8db8d839c0ae4affebc69178f7da2d032a70f6af0a01491bf9c86ee210a6e2a7 -->
 <genxml unit="shub2" prefix="SHUB2" title="SHub 2 registers outside the I/O interface, differences from SHub 1">
   <doc>SHub 2 offsets the SGI Linux ia64 platform header defines (SH2_ names) cite it; the rest are read from the SHub 2 PROM and cite no published source. Registers the header defines only for SHub 1 are removed; for those, SHub 2's address is not in the sources read (unknown). Field layouts not patched here are the SHub 1 ones: the header gives one set of field macros for both chips. Registers added from the SHub 2 firmware (grade and site named on each) give the 32-bit offset in the local window; add 0x2_0000_0000 for the address the firmware uses.</doc>
   <struct name="X_DIMM_CFG" size="8" grade="established" register="yes" offset="0x10000" access="rw" reset="unknown">
@@ -490,6 +490,12 @@
   </struct>
   <struct name="NI_LLP_ERR" size="8" grade="established" register="yes" offset="0x50000048" access="rw" count="2" stride="8192" reset="unknown">
     <doc>Link error register. The PROM reads it; when bit 35 is set it stores the value back with bit 35 cleared and reads again, and a bit that stays set means the port is down. One register per network port, NI0 at this offset and NI1 0x2000 further on. Reached through the vector routines, never at the 0x2_ address; the name is the PROM's own register-name table, not Linux.</doc>
+    <field name="wire_overflow" start="60" size="1" type="uint" grade="established"/>
+    <field name="wire_cnt" start="36" size="24" type="uint" grade="established"/>
+    <field name="power_not_ok" start="35" size="1" type="uint" grade="established"/>
+    <field name="squash" start="34" size="1" type="uint" grade="established"/>
+    <field name="rcv_link_reset" start="33" size="1" type="uint" grade="established"/>
+    <field name="retry_timeout" start="32" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="NI_LLP_ERR1" size="8" grade="established" register="yes" offset="0x50000050" access="rw" count="2" stride="8192" reset="unknown">
     <doc>Link error counter word 1, read by the link-quality check (0xff469760); a rise of more than 50 between two reads fails the link. Low 32 bits kept. One register per network port, NI0 at this offset and NI1 0x2000 further on. Reached through the vector routines, never at the 0x2_ address; the name is the PROM's own register-name table, not Linux.</doc>
