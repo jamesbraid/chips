@@ -49,6 +49,28 @@ Where the specification and the code or a public driver disagree, the units foll
 The board-level description (PCI device placement, interrupt routing, serial and calendar clock front ends) is
 [platforms/ip32/mace-base.md](../../platforms/ip32/mace-base.md).
 
+## Where the register names come from
+
+A register carries `name_source = "public"` only when its own name is printed as spelled by the NetBSD sgimips MACE
+headers, the Linux `ip32/mace.h` or `rtc/ds1685.h`, or a specification register title, apart from case, punctuation and the
+channel number of an array element (`channel_control` for `MAVB_CHANNEL1_CONTROL` to `MAVB_CHANNEL3_CONTROL`).
+A specification title abbreviated or prefixed by us is `ours`, with the title in its `name_cite`. Field, enum and
+constant names are always our descriptive spellings. Every `public` register was checked against those headers on
+2026-11-27, and `defs-names unchecked` lists none of these units.
+
+Names that came from the specification and public drivers replaced these earlier spellings: the PS/2 clock bits
+`clock_permit` and `clock_permitted` became `clock_enable` and `clock_enabled` (the specification says Clock Inhibit with
+the bit set meaning the clock runs, and Linux calls the same bit an enable); the audio `codec_addr` and `codec_data`
+became `codec_address` and `codec_word`; `dac1_digital_att` and `dac2_digital_att` of the AD1843 became
+`dac1_digital_attenuation` and `dac2_digital_attenuation`, its six pin-enable bits became six fields, and its 145 field
+names are the data sheet's bit mnemonics in lower case; the timer compare registers and their aliases are numbered 1 to
+3 and the three snapshot offsets carry the NetBSD `MSC_UST` names.
+
+A whole-word, case-insensitive search of the public IRIX source tree for the names this merge added or respelled
+(everything not already in an earlier audited unit) found none that only that tree spells. The names it did match
+(`codec_read`, `led_red`, `led_green`, `nic_data`, `mcast_filter`, `rx_fifo`, `interrupt_test`, `devsel_timing` and the
+`rtc_*` calendar-clock registers) are also printed by Linux, NetBSD or the PCI specification, which is why they stay.
+
 ## What this census covers, and what it does not
 
 The scan resolves a register when the code builds the address as a constant, either in a load or store or as the

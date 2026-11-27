@@ -1,10 +1,10 @@
 <!-- generated from devices/mace_timer/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 460ea79bfb12b0de031a08dfb42c56d4d1da2b7fc24136cd80f93f1d6df0046c -->
+<!-- input sha256 9c0687285391db171ffede22f9e009b7a8e71312fe1baafe678948a36f02caf5 -->
 
 # O2 MACE free-running counter, three compare registers and audio and video time stamps
 
-MACE timer block: the 32-bit counter, the three 32-bit compare registers that set level interrupts, and the audio and video UST/MSC pairs. Offsets are from the block base (constant BASE). The compare registers are numbered 1 to 3, as the register table, Linux and NetBSD number them, while the status bits and latches count from 0: compare1 sets latch 0 (status bit 13), compare2 latch 1 and compare3 latch 2 (questions/mace-register-conflicts.md).
+MACE timer block: the 32-bit counter, the three 32-bit compare registers that set level interrupts, and the audio and video UST/MSC pairs. Offsets are from the block base (constant BASE). The compare registers are numbered 1 to 3, as the register table, Linux and NetBSD number them, while the status bits and latches count from 0: compare1 pairs with latch 0 (status bit 13), compare2 with latch 1 and compare3 with latch 2, by order and inferred (questions/mace-register-conflicts.md).
 
 Unit `mace_timer`, macro prefix `MACE_TIMER`.
 Default source: published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout.
@@ -28,7 +28,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `ust`
 
-One 32-bit counter, clocked every 960 ns (the 33.333 MHz PCI clock divided by 32). It starts at zero on power-on reset and wraps in 32 bits (established, printed page 147). The prose calls it read-only while the register table labels it read/write (printed page 148); the access is open (see questions/README.md).
+One 32-bit counter, clocked every 960 ns (the 33.333 MHz PCI clock divided by 32). It starts at zero on power-on reset and wraps in 32 bits (established, printed page 147). The prose calls it read-only while the register table labels it read/write (printed page 148); the access is open (questions/mace-register-conflicts.md).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -36,7 +36,7 @@ One 32-bit counter, clocked every 960 ns (the 33.333 MHz PCI clock divided by 32
 
 ### Register `compare1`
 
-32-bit compare. Equality sets level interrupt latch 0, which drives peripheral status bit 13. Writing the register clears the latch, and the latch resets low. The reset value of the compare is not stated (established, printed page 147).
+32-bit compare. Equality sets a level interrupt latch, and writing the register clears it; the latch resets low. The reset value of the compare is not stated (established, printed page 147). Pairing this register with latch 0 and peripheral status bit 13 is by order (inferred): the specification numbers the registers from 1 and the status bits from 0 and does not match them.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -44,7 +44,7 @@ One 32-bit counter, clocked every 960 ns (the 33.333 MHz PCI clock divided by 32
 
 ### Register `compare2`
 
-32-bit compare. Equality sets level interrupt latch 1, which drives peripheral status bit 14. Writing clears the latch. Reset value not stated (established, printed page 147).
+32-bit compare. Equality sets a level interrupt latch and writing clears it. Reset value not stated (established, printed page 147). Paired with latch 1 and status bit 14 by order (inferred, as for compare1).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -52,7 +52,7 @@ One 32-bit counter, clocked every 960 ns (the 33.333 MHz PCI clock divided by 32
 
 ### Register `compare3`
 
-32-bit compare. Equality sets level interrupt latch 2, which drives peripheral status bit 15. Writing clears the latch. Reset value not stated (established, printed page 147).
+32-bit compare. Equality sets a level interrupt latch and writing clears it. Reset value not stated (established, printed page 147). Paired with latch 2 and status bit 15 by order (inferred, as for compare1).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

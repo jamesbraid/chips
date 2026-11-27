@@ -1,6 +1,6 @@
 // @generated from devices/mace_timer/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 460ea79bfb12b0de031a08dfb42c56d4d1da2b7fc24136cd80f93f1d6df0046c
+// input sha256 9c0687285391db171ffede22f9e009b7a8e71312fe1baafe678948a36f02caf5
 // O2 MACE free-running counter, three compare registers and audio and video time stamps
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -21,7 +21,7 @@ pub mod ust {
         }
     }
 }
-/// 32-bit compare. Equality sets level interrupt latch 0, which drives peripheral status bit 13. Writing the register clears the latch, and the latch res (established)
+/// 32-bit compare. Equality sets a level interrupt latch, and writing the register clears it; the latch resets low. The reset value of the compare is not (established)
 pub mod compare1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x8;
@@ -36,7 +36,7 @@ pub mod compare1 {
         }
     }
 }
-/// 32-bit compare. Equality sets level interrupt latch 1, which drives peripheral status bit 14. Writing clears the latch. Reset value not stated (establ (established)
+/// 32-bit compare. Equality sets a level interrupt latch and writing clears it. Reset value not stated (established, printed page 147). Paired with latch (established)
 pub mod compare2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x10;
@@ -51,7 +51,7 @@ pub mod compare2 {
         }
     }
 }
-/// 32-bit compare. Equality sets level interrupt latch 2, which drives peripheral status bit 15. Writing clears the latch. Reset value not stated (establ (established)
+/// 32-bit compare. Equality sets a level interrupt latch and writing clears it. Reset value not stated (established, printed page 147). Paired with latch (established)
 pub mod compare3 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x18;

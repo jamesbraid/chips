@@ -17,7 +17,7 @@ passage, **inferred** is a reasoned reading, **unknown** means the sources do no
 - **[mace]** SGI, *MACE I/O ASIC Specification*, chip revision 2.0, 1996. The
   audio chapter is printed pages 61 to 66, the peripheral registers 122 to 125,
   the timer 147 and 148, and the sub-address map 179. A stored copy is
-  [references/documents/specs/mace-2.0-specification.pdf](../../references/documents/specs/mace-specification.pdf).
+  [references/documents/specs/mace-specification.pdf](../../references/documents/specs/mace-specification.pdf).
   The pages cited here were checked against that copy.
 - **[ad1843]** Analog Devices, *AD1843 Serial-Port 16-Bit SoundComm Codec*,
   REV.0, 1996. Register pages 28 to 50, the register summary on page 52, and the

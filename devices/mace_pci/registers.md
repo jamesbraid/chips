@@ -1,6 +1,6 @@
 <!-- generated from devices/mace_pci/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 d554bdb1c6815919d67c6f7c9a6e03f29ae6fc76bcc42a266f29b031d4ae4cae -->
+<!-- input sha256 a4ec575415d24ad2f4ef4a6ac2c95ab8b543400c4d5d5516e81c0abdeaacd74d -->
 
 # O2 MACE PCI host bridge control registers
 
@@ -38,7 +38,7 @@ Error flags. Bits 23 to 31 and bit 4 clear when written as zero; writing one pre
 | 28 | `retry` | established |  | census: 32 sites, 17 routines |  |
 | 27 | `illegal_host_transaction` | established |  | census: 32 sites, 17 routines | Read/write, Illegal Host Transaction (printed page 163, table 84). A bad transaction size may set it; the specification calls that result unexpected. |
 | 26 | `system_error` | established |  | census: 32 sites, 17 routines |  |
-| 25 | `interrupt_test` | established |  | census: 32 sites, 17 routines | Read/write interrupt test flag (printed page 163, table 84). |
+| 25 | `interrupt_test` | established |  | census: 32 sites, 17 routines | Read/write interrupt test flag (printed page 163, table 84). Setting it sends one interrupt packet to CRIME. Revision 0 of the bridge clears it a clock later, so it always reads zero; revision 1, the MACE 2.0 bridge, leaves it set until software writes zero (printed page 162). |
 | 24 | `parity` | established |  | census: 32 sites, 17 routines |  |
 | 23 | `read_buffer_overrun` | established |  | census: 32 sites, 17 routines |  |
 | 22 | `signaled_system_error` | established |  | census: 32 sites, 17 routines | Read-only, resets to 0 (printed page 163, table 84). The public Linux ip32 header calls bit 22 reserved. |

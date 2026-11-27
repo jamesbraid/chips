@@ -4,7 +4,7 @@ prefix = "MACE_TIMER"
 name_source = "ours"
 name_cite = "A register carries name_source public when its own name is the spelling a public document prints: the NetBSD sgimips MACE headers, the Linux ip32 mace.h, the Linux rtc-ds1685 header or a specification register name. Field, enum and constant names are our descriptive spellings, from the specification text unless an item says otherwise."
 title = "O2 MACE free-running counter, three compare registers and audio and video time stamps"
-doc = "MACE timer block: the 32-bit counter, the three 32-bit compare registers that set level interrupts, and the audio and video UST/MSC pairs. Offsets are from the block base (constant BASE). The compare registers are numbered 1 to 3, as the register table, Linux and NetBSD number them, while the status bits and latches count from 0: compare1 sets latch 0 (status bit 13), compare2 latch 1 and compare3 latch 2 (questions/mace-register-conflicts.md)."
+doc = "MACE timer block: the 32-bit counter, the three 32-bit compare registers that set level interrupts, and the audio and video UST/MSC pairs. Offsets are from the block base (constant BASE). The compare registers are numbered 1 to 3, as the register table, Linux and NetBSD number them, while the status bits and latches count from 0: compare1 pairs with latch 0 (status bit 13), compare2 with latch 1 and compare3 with latch 2, by order and inferred (questions/mace-register-conflicts.md)."
 from = "published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout"
 public_from = ["published MACE 2.0 I/O ASIC specification", "MACE 2.0 I/O ASIC specification", "census:"]
 
@@ -19,7 +19,7 @@ name_source = "public"
 name_cite = "Linux asm/ip32/mace.h struct mace_timers ust; NetBSD sys/arch/sgimips/mace/macereg.h MACE_UST"
 from = "census: 1 sites, 1 routines"
 doc = """
-One 32-bit counter, clocked every 960 ns (the 33.333 MHz PCI clock divided by 32). It starts at zero on power-on reset and wraps in 32 bits (established, printed page 147). The prose calls it read-only while the register table labels it read/write (printed page 148); the access is open (see questions/README.md)."""
+One 32-bit counter, clocked every 960 ns (the 33.333 MHz PCI clock divided by 32). It starts at zero on power-on reset and wraps in 32 bits (established, printed page 147). The prose calls it read-only while the register table labels it read/write (printed page 148); the access is open (questions/mace-register-conflicts.md)."""
 
 [registers.ust.fields]
 count = { bits = [31, 0], grade = "established" }
@@ -33,7 +33,7 @@ name_source = "public"
 name_cite = "Linux asm/ip32/mace.h struct mace_timers compare1; NetBSD sys/arch/sgimips/mace/macereg.h MACE_COMPARE1"
 from = "census: 1 sites, 1 routines"
 doc = """
-32-bit compare. Equality sets level interrupt latch 0, which drives peripheral status bit 13. Writing the register clears the latch, and the latch resets low. The reset value of the compare is not stated (established, printed page 147)."""
+32-bit compare. Equality sets a level interrupt latch, and writing the register clears it; the latch resets low. The reset value of the compare is not stated (established, printed page 147). Pairing this register with latch 0 and peripheral status bit 13 is by order (inferred): the specification numbers the registers from 1 and the status bits from 0 and does not match them."""
 
 [registers.compare1.fields]
 value = { bits = [31, 0], grade = "established" }
@@ -47,7 +47,7 @@ name_source = "public"
 name_cite = "Linux asm/ip32/mace.h struct mace_timers compare2; NetBSD sys/arch/sgimips/mace/macereg.h MACE_COMPARE2"
 from = "census: 1 sites, 1 routines"
 doc = """
-32-bit compare. Equality sets level interrupt latch 1, which drives peripheral status bit 14. Writing clears the latch. Reset value not stated (established, printed page 147)."""
+32-bit compare. Equality sets a level interrupt latch and writing clears it. Reset value not stated (established, printed page 147). Paired with latch 1 and status bit 14 by order (inferred, as for compare1)."""
 
 [registers.compare2.fields]
 value = { bits = [31, 0], grade = "established" }
@@ -61,7 +61,7 @@ name_source = "public"
 name_cite = "Linux asm/ip32/mace.h struct mace_timers compare3; NetBSD sys/arch/sgimips/mace/macereg.h MACE_COMPARE3"
 from = "census: 2 sites, 1 routines"
 doc = """
-32-bit compare. Equality sets level interrupt latch 2, which drives peripheral status bit 15. Writing clears the latch. Reset value not stated (established, printed page 147)."""
+32-bit compare. Equality sets a level interrupt latch and writing clears it. Reset value not stated (established, printed page 147). Paired with latch 2 and status bit 15 by order (inferred, as for compare1)."""
 
 [registers.compare3.fields]
 value = { bits = [31, 0], grade = "established" }

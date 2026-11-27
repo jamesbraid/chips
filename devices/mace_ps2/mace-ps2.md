@@ -13,7 +13,7 @@ reasoning) or **unknown**.
 Sources:
 
 - **[mace]** SGI, *MACE I/O ASIC Specification*, chip revision 2.0, July 16,
-  1996. Stored as `references/documents/specs/mace-2.0-specification.pdf`. Page
+  1996. Stored as `references/documents/specs/mace-specification.pdf`. Page
   numbers are the printed ones.
 - Public Linux driver `drivers/input/serio/maceps2.c` at
   `c339f4010dea`, the pinned `references/code/linux` revision, which was re-read

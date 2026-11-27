@@ -16,7 +16,7 @@ Source:
 
 - **[mace]** SGI, *MACE I/O ASIC Specification*, chip revision 2.0. The cover is
   dated May 31, 1996 and the page footers July 16, 1996. Stored as
-  `references/documents/specs/mace-2.0-specification.pdf`. Page numbers are the printed ones.
+  `references/documents/specs/mace-specification.pdf`. Page numbers are the printed ones.
 - **[linux]** Linux `drivers/net/ethernet/sgi/meth.c` and `meth.h` at
   `c339f4010dea`, the pinned `references/code/linux` revision. **[openbsd]** OpenBSD
   `sys/arch/sgi/dev/if_mec.c` at `7011342f6a72`, the pinned `references/code/openbsd` revision.
