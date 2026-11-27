@@ -933,11 +933,11 @@ access = "rw"
 width = 64
 grade = "established"
 reset = "unknown"
-from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name, one record with field NODES), routine 0xff4886c0 (store call 0xff488dcc; the 128-entry count is the loop bound ar.lc=127 and the 1024-byte buffer, inferred), reader loop in routine 0xff48a480 (site 0xff48a69c)"
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name, one record with field NODES), routine 0xff4886c0 (store call 0xff488dcc; the 128-entry count is the outer loop bound at 0xff488df0 (four registers per step) and the 1024-byte buffer, inferred), reader loop in routine 0xff48a480 (site 0xff48a69c)"
 doc = "Present-node table: 128 consecutive 8-byte registers, each holding the presence word for a group of nodes in the node's sharing mode. The memory-controller set-up writes all of them once, in four-register groups, never reads them back, and does not poll; a one-node system has word 0 equal to 1 and the rest 0 (inferred). A later routine reads them. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; no source defines the reset value."
 
 [add.registers.node_present_table.fields]
-nodes = { bits = [63, 0], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field name NODES only; no position given)", doc = "Presence bits for the group of nodes; the bit layout depends on the sharing mode and is not decoded." }
+nodes = { bits = [63, 0], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table, field-table entry for NODES (high bit 63, low bit 0); the meaning is the name, not read from code", doc = "Presence bits for the group of nodes: the whole 64-bit word. The bit layout depends on the sharing mode and is not decoded." }
 
 [add.registers.dir_privec_dqlp]
 offset = 0x30300

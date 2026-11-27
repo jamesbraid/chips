@@ -1,6 +1,6 @@
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 c7b1863917271b4454a771e1719973ff71916474eb0fa2545a9f570db288e2fa -->
+<!-- input sha256 9f5345e6fea3f284ba6528e0aea86be7f891f854b2263330318760df9a3c3645 -->
 
 # SHub 2 registers outside the I/O interface, differences from SHub 1
 
@@ -675,7 +675,7 @@ Array of 128 registers, stride 8.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63:0 | `nodes` | inferred |  |  | Presence bits for the group of nodes; the bit layout depends on the sharing mode and is not decoded. |
+| 63:0 | `nodes` | inferred |  |  | Presence bits for the group of nodes: the whole 64-bit word. The bit layout depends on the sharing mode and is not decoded. |
 
 ### Register `vec_data`
 
