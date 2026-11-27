@@ -61367,7 +61367,7 @@ IP32/usr/cpu/sysgen/IP32boot/acl_hwg.o	kernel-object	n32	.text	0x134	92	acl_hwg_
 IP32/usr/cpu/sysgen/IP32boot/acl_nfs3.o	kernel-object	n32	.text	0x0	256	acl_nfs_iaccess	dwarf+symtab	85731d5faf8e		out:1	named-only	references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds	File-system objects in the kernel builds
 IP32/usr/cpu/sysgen/IP32boot/acl_nfs3.o	kernel-object	n32	.text	0x100	316	acl_nfs_get	dwarf+symtab	fbd946db960c		out:1	named-only	references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds	File-system objects in the kernel builds
 IP32/usr/cpu/sysgen/IP32boot/acl_xfs.o	kernel-object	n32	.text	0x0	140	acl_xfs_iaccess	dwarf+symtab	0ac5dae04f0a		out:1	named-only	references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds	File-system objects in the kernel builds
-IP32/usr/cpu/sysgen/IP32boot/adp78.o	kernel-object	n32	.text	0x0	68	adp78init	dwarf+symtab	ed0b3db19451		out:4	undocumented		
+IP32/usr/cpu/sysgen/IP32boot/adp78.o	kernel-object	n32	.text	0x0	68	adp78init	dwarf+symtab	ed0b3db19451		out:4	named-only	devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis	AIC-7880 against AIC-7870: identity basis
 IP32/usr/cpu/sysgen/IP32boot/adp78.o	kernel-object	n32	.text	0x44	8	get_adapter_number	dwarf+symtab	cc31949d6657		out:4	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/adp78.o	kernel-object	n32	.text	0x4c	964	adp78attach	dwarf+symtab	0f3999208448		out:4	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/adp78.o	kernel-object	n32	.text	0x410	8	adp78detach	dwarf+symtab	6319e0118090		out:4	undocumented		
@@ -61411,7 +61411,7 @@ IP32/usr/cpu/sysgen/IP32boot/adp78.o	kernel-object	n32	.text	0x395c	220	sr_deq_r
 IP32/usr/cpu/sysgen/IP32boot/adp78.o	kernel-object	n32	.text	0x3a38	36	sr_set_attn	dwarf+funcnames+symtab	360d303011ec		out:4	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/adp78.o	kernel-object	n32	.text	0x3a5c	208	sr_return_attn	dwarf+funcnames+symtab	99df5c6f7576		out:4	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/adp78.o	kernel-object	n32	.text	0x3b2c	152	adp78intr	dwarf+funcnames+symtab	c5232d504f26		out:4	undocumented		
-IP32/usr/cpu/sysgen/IP32boot/adp78.o	kernel-object	n32	.text	0x3bc4	1016	PH_ScbCompleted	dwarf+symtab	14060cc0cfc2		out:4	undocumented		
+IP32/usr/cpu/sysgen/IP32boot/adp78.o	kernel-object	n32	.text	0x3bc4	1016	PH_ScbCompleted	dwarf+symtab	14060cc0cfc2		out:4	named-only	devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis	AIC-7880 against AIC-7870: identity basis
 IP32/usr/cpu/sysgen/IP32boot/adp78.o	kernel-object	n32	.text	0x3fbc	64	adp_check_intstat	dwarf+symtab	a8daf3bf0b57		out:4	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/adp78.o	kernel-object	n32	.text	0x3ffc	268	adp_reset	dwarf+symtab	21ca9e0b46ad		out:4	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/adp78.o	kernel-object	n32	.text	0x4108	300	adp_reset_timer	dwarf+symtab	dc2b6348645c		out:4	undocumented		
@@ -61424,7 +61424,7 @@ IP32/usr/cpu/sysgen/IP32boot/adp78.o	kernel-object	n32	.text	0x4758	76	adp_retur
 IP32/usr/cpu/sysgen/IP32boot/adp78.o	kernel-object	n32	.text	0x47a4	256	adp_cmdlog	dwarf+symtab	02c75b2e0bfc		out:4	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/adp78.o	kernel-object	n32	.text	0x48a4	128	dump_cdb	dwarf+funcnames+symtab	1b953e78daa3		out:4	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/adphim.a(him.o)	kernel-object	n32	.text	0x0	456	PH_init_him	dwarf+symtab	8f88b2ed0c8c		out:4	undocumented		
-IP32/usr/cpu/sysgen/IP32boot/adphim.a(him.o)	kernel-object	n32	.text	0x1c8	284	Ph_LoadSequencer	dwarf+symtab	23246b405c19		out:4	undocumented		
+IP32/usr/cpu/sysgen/IP32boot/adphim.a(him.o)	kernel-object	n32	.text	0x1c8	284	Ph_LoadSequencer	dwarf+symtab	23246b405c19		out:4	named-only	devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis	AIC-7880 against AIC-7870: identity basis
 IP32/usr/cpu/sysgen/IP32boot/adphim.a(him.o)	kernel-object	n32	.text	0x2e4	216	Ph_ext_scsi_bus_reset	dwarf+symtab	015cb933501f		out:4	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/adphim.a(him.o)	kernel-object	n32	.text	0x3bc	360	Ph_ResetChannel	dwarf+symtab	ccf77834eaaa		out:4	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/adphim.a(him.o)	kernel-object	n32	.text	0x524	312	Ph_CheckLength	dwarf+symtab	b9bf1f758533		out:4	undocumented		
@@ -61460,10 +61460,10 @@ IP32/usr/cpu/sysgen/IP32boot/adphim.a(him.o)	kernel-object	n32	.text	0x29dc	164	
 IP32/usr/cpu/sysgen/IP32boot/adphim.a(him.o)	kernel-object	n32	.text	0x2a80	80	PH_UnPause	dwarf+symtab	36d7bb171f13		out:4	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/adphim.a(him.o)	kernel-object	n32	.text	0x2ad0	180	PH_WriteHcntrl	dwarf+symtab	a323fdced352		out:4	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/adphim.a(him.o)	kernel-object	n32	.text	0x2b84	212	PH_ReadIntstat	dwarf+symtab	11aeef5f06d2		out:4	undocumented		
-IP32/usr/cpu/sysgen/IP32boot/adphim.a(him.o)	kernel-object	n32	.text	0x2c58	136	Ph_EnableNextScbArray	dwarf+symtab	05e42a040b97		out:4	undocumented		
+IP32/usr/cpu/sysgen/IP32boot/adphim.a(him.o)	kernel-object	n32	.text	0x2c58	136	Ph_EnableNextScbArray	dwarf+symtab	05e42a040b97		out:4	named-only	devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis	AIC-7880 against AIC-7870: identity basis
 IP32/usr/cpu/sysgen/IP32boot/adphim.a(him.o)	kernel-object	n32	.text	0x2ce0	224	Ph_ClearFast20Reg	dwarf+symtab	dd6517c59355		out:4	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/adphim.a(him.o)	kernel-object	n32	.text	0x2dc0	372	Ph_LogFast20Map	dwarf+symtab	67440c1d3c45		out:4	undocumented		
-IP32/usr/cpu/sysgen/IP32boot/adphim.a(himd.o)	kernel-object	n32	.text	0x0	104	PH_ScbSend	dwarf+symtab	89a6e7ef2241		out:4	undocumented		
+IP32/usr/cpu/sysgen/IP32boot/adphim.a(himd.o)	kernel-object	n32	.text	0x0	104	PH_ScbSend	dwarf+symtab	89a6e7ef2241		out:4	named-only	devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis	AIC-7880 against AIC-7870: identity basis
 IP32/usr/cpu/sysgen/IP32boot/adphim.a(himd.o)	kernel-object	n32	.text	0x68	148	Ph_checkqout	dwarf+funcnames+symtab	3522b15f9964		out:4	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/adphim.a(himd.o)	kernel-object	n32	.text	0xfc	128	PH_IntHandler	dwarf+symtab	828e929c7d8d		out:4	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/adphim.a(himd.o)	kernel-object	n32	.text	0x17c	1228	PH_IntHandler_abn	dwarf+symtab	66a35d37b155		out:4	undocumented		
