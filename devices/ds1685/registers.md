@@ -1,7 +1,7 @@
 <!-- generated from devices/ds1685/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 df432fab692da216d6c46b00168a3fec8c199093e0a3e24201e31b28dc192b1d -->
+<!-- input sha256 cc1ddedde321ed68fc26b0e73713eef7065870d4021c96e7821b0c3c2024f0e1 -->
 
 # Dallas DS1685/DS1687 real-time clock and battery-backed RAM (Octane and Octane2 system boards)
 
@@ -99,7 +99,7 @@ Extended Control 4A: battery and update status, the power-pin control and the th
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 7 | `vrt2` | established |  | Maxim DS1685 datasheet 19-5215 rev 10/12, page 21 | Auxiliary-battery status: 1 while a good cell is on VBAUX; 0 means replace it. NetBSD's header calls bit 7 VRT. |
-| 6 | `incr` | established |  | Maxim DS1685 datasheet 19-5215 rev 10/12, page 21 | Increment in progress: 1 from 122 us before an update cycle starts to the end of the cycle, while the time is advanced and the alarms checked. Linux polls it before every bank-1 access. |
+| 6 | `incr` | established |  | Maxim DS1685 datasheet 19-5215 rev 10/12, page 21 | Increment in progress: 1 from 122 us before an update cycle starts to the end of the cycle, while the time is advanced and the alarms checked. Linux polls it before every time or alarm access and once at probe. |
 | 5:4 | `reserved` | established |  | Maxim DS1685 datasheet 19-5215 rev 10/12, page 21 | Reserved: readable and writable, no effect. On the DS17x85 family bit 5 is the burst-mode enable, which the DS1685 does not have. |
 | 3 | `pab` | established |  | Maxim DS1685 datasheet 19-5215 rev 10/12, page 21 | Power-active bar: 0 drives the open-drain PWR pin low, 1 releases it to high impedance. Software may write either. The chip clears it when WF&WIE or KF&KSE (a successful power-on). |
 | 2 | `rf` | established |  | Maxim DS1685 datasheet 19-5215 rev 10/12, page 20 and 21 | RAM-clear flag: set after a high-to-low edge on RCLR while RCE is 1; also writable to 1 to force an interrupt. Cleared by writing 0. A set RF blocks the next RAM clear. |
