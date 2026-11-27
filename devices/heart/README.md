@@ -572,21 +572,28 @@ entry ends with the route that would settle it. Collected in [questions/README.m
   Established: bit 41 is `BadSysWrErr` in the kernel and `SYSAD_WR_ERR` in the monitor; enable bit is MODE bit 10
   (`BAD_SYSWR_ERE`). When set, the kernel reads BERR_ADDR (physical address, bits 39:0) and BERR_MISC (processor
   in bits 22:21) and flags the record as a write error. The kernel's own write probe (`wbadaddr`) never tests this
-  bit: it expects a refused store to show up as IP6 pending or CAUSE bit 16. Inferred: "SYSAD" names the
-  processor system bus, so the bit is raised by a store HEART refuses on that bus (a hole in the physical map,
-  `heart_paddr_to_port` returning 0xff); no held code shows a store reaching it. Unknown: the exact condition, whether
-  a store to an XIO widget that times out also sets it, whether BERR_ADDR is valid for every setting. Next: read the
-  diagnostic's PIU access test (stripped; the strings "Heart PIU Access" and "Heart PIO Access" locate its menu entry)
-  and the PROM error dump at `0xffffffffbfc16680` in full.
+  bit: it expects a refused store to show up as IP6 pending or CAUSE bit 16. **Trigger (established, IRIX 6.5.7m source,
+  `irix/kern/ml/RACER/heart_err.c`, the comment above the bus-error group in `heart_error_intr`):** the processor tried to
+  write the HEART PIU register space with a write that was neither a word nor a doubleword; the address and the
+  processor are logged in BERR_ADDR and BERR_MISC. The earlier inference that the bit means a store HEART refuses on
+  the bus, such as a hole in the physical map, is **wrong**: a refused store shows up as a widget error (CAUSE bit 16), not here.
+  Unknown: whether BERR_ADDR is valid for every setting. Next: the PROM error dump at `0xffffffffbfc16680` in full.
 - **BAD_SYSRD_ERR (bit 40).** Established: `BadSysRdErr` / `SYSAD_RD_ERR`; enable MODE bit 9; same latches and
   decode as bit 41, flagged read. Reads of unanswered addresses take the data bus error exception (`VEC_dbe`
-  masks the error vectors first). Unknown: as for bit 41. Same route.
+  masks the error vectors first). **Trigger (established, same source):** the processor made a read request of the wrong size
+  or type. The source comment lists the cases: badly sized reads of PIU registers, processor upgrade requests to PIU
+  registers, accesses to I/O space outside PROM space for a block read while the cached-PIO enable is clear (MODE bit 18, `CACHED_PIO_EN`, matched by name: inferred), accesses to PROM
+  space for a block read while the cached-PROM enable is clear, and any coherent read or upgrade transaction to I/O space.
+  Unknown: the MODE bit behind the cached-PROM enable (not named in the kernel table read here).
 - **PIUR_ACC_ERR (bit 42).** Established: named `PIUR_AccessErr` / `PIU_REG_ACC_ERR`; PIU_ERR holds the
   processor (bits 21:20) and the register offset (bits 19:3); the kernel treats it for its own processor as fatal
   and compares the offset with the decoded faulting address, so the trigger is an access whose address is in the
   PIU block. Established by a public source, not by the shipped files: the Linux header says a write to the
-  undefined register at offset 0x1000 triggers it. No held code touches offset 0x1000. Unknown: which other
-  accesses (reads, short widths, unaligned, other holes) raise it. Next: the diagnostic's PIU access test.
+  undefined register at offset 0x1000 triggers it. No held code touches offset 0x1000. **Trigger (established, IRIX 6.5.7m
+  source, `heart_err.c`, the `PIUR_AccessErr` comment):** an access to the PIU register space that names an undefined register or uses an
+  illegal access type; PIU_ERR (`h_piur_acc_err`) logs it, and the handler reports "Heart PIU Register Access Error" with
+  the access type (write when `HPE_ACC_TYPE_WR`, bit 22) and treats it as fatal for the processor that issued it.
+  Unknown: which accesses count as an illegal type beyond the undefined-register case. Next: the diagnostic's PIU access test.
 - **WIDGET_ERR (bit 16) and the widget error type.** Established: bit 16 is set when HEART's widget block holds an
   error; the type is in WID_ERR_TYPE: bit 2 `PIO_WR_TIMEOUT`, bit 3 `PIO_RD_TIMEOUT`, bit 1 `PIO_XTLK_ACC_ERR`, bit
   0 `PIO_WCR_ACC_ERR` (names and positions from the monitor table, decode paths from the kernel). A failed or
@@ -605,9 +612,13 @@ entry ends with the route that would settle it. Collected in [questions/README.m
   kernel arms 59+n and 63 for each processor at reset and masks both on a data bus error. Vectors at or above 59
   go to `buserror_intr`; vectors below 59 go to the handler connected for them. Inferred: widget errors from a
   crossbar widget reach HEART as an interrupt packet to the vector the widget was configured with; HEART's own
-  widget (8) has no vector of its own and shares 58. Unknown: which CAUSE bits assert 59 to 62 and which assert
-  63, and whether bit 16 asserts a widget vector or HEART_EXC. Next: the PROM error dump and the diagnostic's
-  interrupt-register tests ("Heart Interrupt Registers").
+  widget (8) has no vector of its own and shares 58. **Cause to vector (established, IRIX 6.5.7m `irix/kern/sys/RACER/heart.h`, the
+  `HC_PBUS_ERR` and `HC_HEART_EXC` macros and their comments):** vector 59 + n (processor bus error n) is asserted by the
+  processor's own bits: SysState 36 + n, SysCmd 32 + n, NCorSysErr 28 + n, CorSysErr 24 + n, DataElmntErr 20 + n and MemAddrErrProc 4 + n.
+  Vector 63 (HEART_EXC) is asserted by the all-processor bits: PE_SysCorErr 63:60, PIOWDB_OV 44, PIORWRB_OV 43, PIUR_AccessErr 42,
+  BadSysWrErr 41, BadSysRdErr 40, WidgetError 16, MemAddrErrIO 2, NCorMemErr 1 and CorMemErr 0. So bit 16 asserts HEART_EXC, not a widget
+  vector; the widget vectors 51 to 58 are the widgets' own interrupt packets. Whether the hardware ties each ISR bit to those CAUSE bits
+  exactly this way is the header's statement, not a measurement. Next: the diagnostic's interrupt-register tests ("Heart Interrupt Registers").
 - **A widget interrupt packet whose vector is 64 or more.** **Unknown: no shipped software or published source depends on it.**
   The packet's vector is eight bits wide (data bits 7:0 in the Crossbow and Bridge specifications; IRIX packs it at bits 31:24 of
   a widget's interrupt destination upper word, `INT_DEST_UPPER` in `irix/kern/sys/RACER/heart.h`), and HEART's interrupt status
