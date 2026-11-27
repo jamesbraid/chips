@@ -487,3 +487,13 @@ prose_offsets = false
 [units.tpu]
 group = "tpu.h"
 prose_offsets = false
+
+# prose_offsets = false: the register docs quote bank addresses and written values that collide with other offsets.
+[units.ds1685]
+group = "ds1685"
+prose_offsets = false
+
+[gen.qemu]
+board = "SGI"
+
+[gen.qemu.units.ds1685]

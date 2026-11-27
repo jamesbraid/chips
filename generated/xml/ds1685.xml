@@ -2,77 +2,222 @@
 <!-- generated from devices/ds1685/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 5fdb4692c1bb8b9d82383d6bececc022a5d58ccce14bcbb9e01ae63f94334c58 -->
+<!-- input sha256 df432fab692da216d6c46b00168a3fec8c199093e0a3e24201e31b28dc192b1d -->
 <genxml unit="ds1685" prefix="DS1685" title="Dallas DS1685/DS1687 real-time clock and battery-backed RAM (Octane and Octane2 system boards)" from="Maxim DS1685 datasheet, document 19-5215 revision 10/12">
-  <doc>The real-time clock and 242 bytes of battery-backed user RAM on the Octane and Octane2 system boards, reached through the IOC3's byte bus. The DS1687 is the same die in a package with its crystal and cell. The register contract here covers what the sources consulted state: the calendar and alarm bytes, the user RAM in its two banks, the bank-1 control and flag bytes that software polls, the extended-RAM ports and the identification bytes. Offsets are byte addresses within a bank. Register A to Register D are not listed: their bit meanings and offsets were not transcribed for this unit, and the bit positions of the bank-1 control bytes are not stated either. Grades say how each item was derived: established means the vendor datasheet text the sources quote, inferred means the public Linux or OpenBSD driver's use of the byte. None of it was measured on a board, and reset values are unknown unless a source states one.</doc>
+  <doc>The real-time clock and 242 bytes of battery-backed user RAM on the Octane and Octane2 system boards, reached through the IOC3's byte bus. The DS1687 is the same die in a package with its crystal and cell. The map covers both register banks in full: the ten time, calendar and alarm bytes, Control A to D, the user RAM areas, the silicon serial number, the century and date-alarm bytes, Extended Control 4A and 4B, the SMI recovery stack, the extended-RAM address and data ports and the extended RAM behind them. Offsets are byte addresses within the 7-bit register space; the bank-select bit in Control A decides what answers at 40h to 7Fh. Grades say how each item was derived: established means the Maxim datasheet states it, inferred means a public driver's use of the byte supports it. None of it was measured on a board. Reset values are given only where the datasheet states one; most registers have none because the datasheet says their state is undefined at power-up.</doc>
   <space name="common" unit="byte"/>
   <space name="bank0" unit="byte"/>
   <space name="bank1" unit="byte"/>
-  <struct name="USER_RAM" size="1" grade="inferred" from="Linux rtc-ds1685 driver, ds1685_nvram_write, which treats the bank-0 bytes as one 114-byte run" register="yes" offset="0xe" access="rw" count="114" stride="1" space="bank0" reset="unknown">
-    <doc>Bank-0 user RAM, 114 bytes. The driver's write loop covers a 50-byte run from 0Eh and a 64-byte run from 40h, whose sum is 114, so the block runs from 0Eh to 7Fh. The sources do not state a layout inside it; Linux exposes it as unstructured storage.</doc>
+  <space name="extram" unit="byte"/>
+  <enum name="rate_select">
+    <value name="none" value="0" grade="established"/>
+    <value name="hz_256_alias" value="1" grade="established"/>
+    <value name="hz_128_alias" value="2" grade="established"/>
+    <value name="hz_8192" value="3" grade="established"/>
+    <value name="hz_4096" value="4" grade="established"/>
+    <value name="hz_2048" value="5" grade="established"/>
+    <value name="hz_1024" value="6" grade="established"/>
+    <value name="hz_512" value="7" grade="established"/>
+    <value name="hz_256" value="8" grade="established"/>
+    <value name="hz_128" value="9" grade="established"/>
+    <value name="hz_64" value="10" grade="established"/>
+    <value name="hz_32" value="11" grade="established"/>
+    <value name="hz_16" value="12" grade="established"/>
+    <value name="hz_8" value="13" grade="established"/>
+    <value name="hz_4" value="14" grade="established"/>
+    <value name="hz_2" value="15" grade="established"/>
+  </enum>
+  <enum name="control_a_dv2">
+    <value name="enabled" value="0" grade="established"/>
+    <value name="reset" value="1" grade="established"/>
+  </enum>
+  <enum name="control_a_dv1">
+    <value name="off" value="0" grade="established"/>
+    <value name="on" value="1" grade="established"/>
+  </enum>
+  <enum name="control_a_dv0">
+    <value name="bank0" value="0" grade="established"/>
+    <value name="bank1" value="1" grade="established"/>
+  </enum>
+  <enum name="control_b_dm">
+    <value name="bcd" value="0" grade="established"/>
+    <value name="binary" value="1" grade="established"/>
+  </enum>
+  <enum name="control_b_mode_24_12">
+    <value name="hours_12" value="0" grade="established"/>
+    <value name="hours_24" value="1" grade="established"/>
+  </enum>
+  <struct name="USER_RAM_BANK0" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 14, 17 and 18" register="yes" offset="0x40" access="rw" count="64" stride="1" space="bank0" reset="unknown">
+    <doc>User RAM, 64 bytes from 40h to 7Fh, present only while bank 0 is selected. With the 50 bytes below it, bank 0 holds 114 bytes of user RAM. A RAM clear sets every user-RAM byte to FFh.</doc>
   </struct>
-  <struct name="MODEL_NUMBER" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, silicon serial number section (page 18): register 40h holds the model number 71h, read-only" register="yes" offset="0x40" access="r" space="bank1" reset="unknown">
-    <doc>Model byte, the first of the eight identification bytes; the datasheet gives the value 71h. Probe does not read it, so only the sysfs and proc views show a wrong value.</doc>
+  <struct name="MODEL_NUMBER" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 19" register="yes" offset="0x40" access="r" space="bank1" reset="0x71">
+    <doc>Model number byte, the first of the eight silicon-serial-number bytes. The DS1685 and DS1687 carry 71h. Read-only.</doc>
   </struct>
-  <struct name="SERIAL_NUMBER" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, silicon serial number section (page 18): registers 41h to 46h, unique and read-only" register="yes" offset="0x41" access="r" count="6" stride="1" space="bank1" reset="unknown">
-    <doc>Six serial-number bytes that follow the model byte. Linux exposes them through sysfs and nothing consulted checks them.</doc>
+  <struct name="SERIAL_NUMBER" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 19" register="yes" offset="0x41" access="r" count="6" stride="1" space="bank1" reset="unknown">
+    <doc>Six serial-number bytes, a unique laser-programmed binary number: no two devices share the value in 41h to 47h. Read-only.</doc>
   </struct>
-  <struct name="CRC_BYTE" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, silicon serial number section (page 18): register 47h, CRC over 40h to 46h" register="yes" offset="0x47" access="r" space="bank1" reset="unknown">
-    <doc>CRC byte over the seven identification bytes before it. The datasheet text gives no polynomial, so this import cannot reproduce the check. No driver consulted validates it.</doc>
+  <struct name="CRC_BYTE" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 19" register="yes" offset="0x47" access="r" space="bank1" reset="unknown">
+    <doc>CRC byte validating 40h to 46h. Read-only. The datasheet gives no polynomial, and no driver consulted checks it.</doc>
   </struct>
-  <struct name="CENTURY" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, century register section (bank 1, 48h, binary or BCD); Linux rtc-ds1685 driver, ds1685_rtc_read_time" register="yes" offset="0x48" access="rw" space="bank1" reset="unknown">
-    <doc>Century, in the same data-mode form as the other calendar bytes. Linux computes the year as the year byte plus the century times 100.</doc>
+  <struct name="CENTURY" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 9, 10 and 19" register="yes" offset="0x48" access="rw" space="bank1" reset="unknown">
+    <doc>Century counter, 00 to 99 (binary 00 to 63h), read in the format Control B DM selects. Bank 1 only. Linux computes the year as the year byte plus the century times 100.</doc>
+    <field name="value" start="0" size="8" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 19"/>
   </struct>
-  <struct name="DATE_ALARM" size="1" grade="established" from="Maxim DS1685 datasheet, wake-up section, as quoted by the sources consulted" register="yes" offset="0x49" access="rw" space="bank1" reset="unknown">
-    <doc>Date alarm. The wake-up alarm matches this byte together with the hours, minutes and seconds alarm bytes. Linux also writes it as the alarm date.</doc>
+  <struct name="DATE_ALARM" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 9, 10 and 19" register="yes" offset="0x49" access="rw" space="bank1" reset="unknown">
+    <doc>Date alarm, 01 to 31. Only the wake-up alarm uses it: the wake-up fires when this byte and the hours, minutes and seconds alarm bytes all match while WIE is set. The ordinary alarm (AIE, AF) ignores it. Bank 1 only.</doc>
+    <field name="value" start="0" size="6" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10"/>
   </struct>
-  <struct name="EXT_CTRL_4A" size="1" grade="inferred" from="Linux rtc-ds1685 driver, probe and poweroff paths; OpenBSD power driver, power_intr" register="yes" offset="0x4a" access="rw" space="bank1" reset="unknown">
-    <doc>Extended control and flag byte. Only the bits named below are positioned here. Its other bits (the wake-up, RAM-clear and valid-battery flags) are read and cleared by the drivers, but their positions are not transcribed in this unit.</doc>
-    <field name="incr" start="6" size="1" type="uint" grade="inferred" from="Linux rtc-ds1685 driver, which polls this bit without a bound before every access"/>
-    <field name="pab" start="3" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet, power-control section, as quoted by the sources consulted"/>
-    <field name="kf" start="0" size="1" type="uint" grade="inferred" from="OpenBSD power driver and NetBSD ds1687 header, which name bit 0 of this byte as the kickstart flag"/>
+  <struct name="EXT_CTRL_4A" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 21 (Extended Control Register 4A)" register="yes" offset="0x4a" access="rw" space="bank1" reset="unknown">
+    <doc>Extended Control 4A: battery and update status, the power-pin control and the three wake flags. The flags RF, WF and KF are not cleared by a read: each is cleared only by writing 0 to it, and writing 1 sets it, which forces the matching interrupt condition. Bank 1 only.</doc>
+    <field name="vrt2" start="7" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 21"/>
+    <field name="incr" start="6" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 21"/>
+    <field name="reserved" start="4" size="2" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 21"/>
+    <field name="pab" start="3" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 21"/>
+    <field name="rf" start="2" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 20 and 21"/>
+    <field name="wf" start="1" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 19 and 21"/>
+    <field name="kf" start="0" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 19 and 21"/>
   </struct>
-  <struct name="EXT_CTRL_4B" size="1" grade="inferred" from="Linux rtc-ds1685 driver, probe and remove paths" register="yes" offset="0x4b" access="rw" space="bank1" reset="unknown">
-    <doc>Extended enable byte, holding the enables for the wake-up, RAM-clear and kickstart interrupts. Linux writes it at probe and remove. Bit positions are not transcribed in this unit.</doc>
+  <struct name="EXT_CTRL_4B" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 22 (Extended Control Register 4B)" register="yes" offset="0x4b" access="rw" space="bank1" reset="unknown">
+    <doc>Extended Control 4B: the auxiliary-battery and pin enables and the three extended interrupt enables. Bank 1 only. E32K is set when VCC is applied; the datasheet states no other power-up value.</doc>
+    <field name="abe" start="7" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 22"/>
+    <field name="e32k" start="6" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 5 and 22"/>
+    <field name="cs" start="5" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 22"/>
+    <field name="rce" start="4" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 20 and 22"/>
+    <field name="prs" start="3" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 20 and 22"/>
+    <field name="rie" start="2" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 22"/>
+    <field name="wie" start="1" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 22"/>
+    <field name="kse" start="0" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 22"/>
   </struct>
-  <struct name="EXTENDED_RAM_ADDRESS" size="1" grade="inferred" from="Linux rtc-ds1685 driver, extended-RAM read and write paths; the vendor text as quoted by the sources" register="yes" offset="0x50" access="w" space="bank1" reset="unknown">
-    <doc>Address for the extended RAM, seven bits. The address does not advance on its own, so software writes it before each byte.</doc>
+  <struct name="RESERVED_4C" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 18 (Figure 5 and the text below it)" register="yes" offset="0x4c" access="r" count="2" stride="1" space="bank1" reset="0x0">
+    <doc>Two reserved bytes, 4Ch and 4Dh. The datasheet says bits in reserved bank-1 locations cannot be written and read 0.</doc>
   </struct>
-  <struct name="EXTENDED_RAM_DATA_PORT" size="1" grade="inferred" from="Linux rtc-ds1685 driver, extended-RAM read and write paths" register="yes" offset="0x53" access="rw" space="bank1" reset="unknown">
-    <doc>Extended RAM data at the address in the address register.</doc>
+  <struct name="SMI_STACK" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 22 and 23" register="yes" offset="0x4e" access="r" count="2" stride="1" space="bank1" reset="unknown">
+    <doc>SMI recovery stack: RTC ADDRESS-2 at 4Eh and RTC ADDRESS-3 at 4Fh. The chip pushes the address of every access it latches (the falling edge of ALE) into a four-deep stack, whose top two entries are not readable; BIOS code reads these two to recover the address an SMI interrupted. Bit 7 holds DV0 at the time and bits 6:0 the address. The datasheet does not say whether the bytes can be written.</doc>
+    <field name="dv0" start="7" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 22"/>
+    <field name="address" start="0" size="7" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 22"/>
   </struct>
-  <struct name="SECONDS" size="1" grade="inferred" from="Linux rtc-ds1685 driver, ds1685_rtc_read_time, which reads this byte first among the time fields" register="yes" offset="0x0" access="rw" space="common" reset="unknown">
-    <doc>Seconds. Binary or BCD according to the data-mode bit, which this unit does not carry.</doc>
+  <struct name="EXTENDED_RAM_ADDRESS" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 21 (128 x 8 extended RAM)" register="yes" offset="0x50" access="w" space="bank1" reset="unknown">
+    <doc>Extended-RAM address: 7 bits, 00h to 7Fh, selecting the byte the data port reaches. It does not advance by itself; the byte can be read or written repeatedly without reloading it. Linux writes it and never reads it back; the datasheet does not say whether it reads back.</doc>
+    <field name="address" start="0" size="7" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 21"/>
   </struct>
-  <struct name="SECONDS_ALARM" size="1" grade="inferred" from="Linux rtc-ds1685 driver, alarm read and write paths" register="yes" offset="0x1" access="rw" space="common" reset="unknown">
-    <doc>Seconds alarm byte. Linux's alarm paths read and write it with the other alarm bytes; the sources consulted do not describe how the match treats a wildcard value.</doc>
+  <struct name="RESERVED_51" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 18" register="yes" offset="0x51" access="r" count="2" stride="1" space="bank1" reset="0x0">
+    <doc>Two reserved bytes, 51h and 52h, between the extended-RAM address and data port.</doc>
   </struct>
-  <struct name="MINUTES" size="1" grade="inferred" from="Linux rtc-ds1685 driver, ds1685_rtc_read_time" register="yes" offset="0x2" access="rw" space="common" reset="unknown">
-    <doc>Minutes. Same data-mode rule as seconds.</doc>
+  <struct name="EXTENDED_RAM_DATA_PORT" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 21" register="yes" offset="0x53" access="rw" space="bank1" reset="unknown">
+    <doc>Data port for the extended RAM: a read or write here reads or writes the byte at the address in the extended-RAM address register.</doc>
   </struct>
-  <struct name="MINUTES_ALARM" size="1" grade="inferred" from="Linux rtc-ds1685 driver, alarm read and write paths" register="yes" offset="0x3" access="rw" space="common" reset="unknown">
-    <doc>Minutes alarm byte.</doc>
+  <struct name="RESERVED_54" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 18" register="yes" offset="0x54" access="r" count="44" stride="1" space="bank1" reset="0x0">
+    <doc>Reserved bytes 54h to 7Fh.</doc>
   </struct>
-  <struct name="HOURS" size="1" grade="inferred" from="Linux rtc-ds1685 driver, ds1685_rtc_read_time and its probe, which forces 24-hour mode" register="yes" offset="0x4" access="rw" space="common" reset="unknown">
-    <doc>Hours. Linux forces 24-hour mode at probe and converts the stored value first if the chip was in 12-hour mode.</doc>
+  <struct name="SECONDS" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10 (Tables 2 and 2A); 9 (bit 7 read-only)" register="yes" offset="0x0" access="rw" space="common" reset="unknown">
+    <doc>Seconds, 00 to 59. BCD: tens in bits 6:4, units in bits 3:0. Binary: bits 5:0. Bit 7 is read-only and reads 0. Both banks. Software sets SET in Control B before writing and the update cycle advances the byte once a second.</doc>
+    <field name="value" start="0" size="7" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10"/>
   </struct>
-  <struct name="HOURS_ALARM" size="1" grade="inferred" from="Linux rtc-ds1685 driver, probe conversion of both hours registers" register="yes" offset="0x5" access="rw" space="common" reset="unknown">
-    <doc>Hours alarm byte. Probe converts it together with the time hours when it finds 12-hour mode.</doc>
+  <struct name="SECONDS_ALARM" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 8 and 9 (Table 2A)" register="yes" offset="0x1" access="rw" space="common" reset="unknown">
+    <doc>Seconds alarm. Same layout as seconds. A value from C0h to FFh (both top bits set) is a don't-care that matches every second.</doc>
+    <field name="dont_care" start="6" size="2" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 8"/>
+    <field name="value" start="0" size="6" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 8 and 9"/>
   </struct>
-  <struct name="DAY" size="1" grade="inferred" from="Linux rtc-ds1685 driver, ds1685_rtc_read_time; OpenBSD dsrtc driver, ds1687_settime" register="yes" offset="0x6" access="rw" space="common" reset="unknown">
-    <doc>Day of the week. Linux reads it on the time path and OpenBSD writes it on the set path; OpenBSD's read path does not read it.</doc>
+  <struct name="MINUTES" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10 (Tables 2 and 2A)" register="yes" offset="0x2" access="rw" space="common" reset="unknown">
+    <doc>Minutes, 00 to 59, in the DM format. Both banks.</doc>
+    <field name="value" start="0" size="7" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10"/>
   </struct>
-  <struct name="DATE" size="1" grade="inferred" from="Linux rtc-ds1685 driver, ds1685_rtc_read_time" register="yes" offset="0x7" access="rw" space="common" reset="unknown">
-    <doc>Date of the month.</doc>
+  <struct name="MINUTES_ALARM" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 8 and 9" register="yes" offset="0x3" access="rw" space="common" reset="unknown">
+    <doc>Minutes alarm, same layout as minutes; C0h to FFh is a don't-care.</doc>
+    <field name="dont_care" start="6" size="2" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 8"/>
+    <field name="value" start="0" size="6" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10"/>
   </struct>
-  <struct name="MONTH" size="1" grade="inferred" from="Linux rtc-ds1685 driver, ds1685_rtc_read_time" register="yes" offset="0x8" access="rw" space="common" reset="unknown">
-    <doc>Month.</doc>
+  <struct name="HOURS" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 8 and 9 (Table 2A)" register="yes" offset="0x4" access="rw" space="common" reset="unknown">
+    <doc>Hours. 12-hour mode (Control B 24/12 clear): 1 to 12 with the PM flag in bit 7; BCD keeps the tens in bit 4. 24-hour mode: 00 to 23, BCD tens in bits 5:4. The format cannot change without rewriting the hours bytes.</doc>
+    <field name="pm" start="7" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 8 and 9"/>
+    <field name="value" start="0" size="7" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10"/>
   </struct>
-  <struct name="YEAR" size="1" grade="inferred" from="Linux rtc-ds1685 driver, ds1685_rtc_read_time" register="yes" offset="0x9" access="rw" space="common" reset="unknown">
-    <doc>Year within the century. The century comes from the century byte in bank 1.</doc>
+  <struct name="HOURS_ALARM" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 8 and 9" register="yes" offset="0x5" access="rw" space="common" reset="unknown">
+    <doc>Hours alarm, same layout as hours. C0h to FFh is a don't-care; in 12-hour mode bit 7 is also the PM flag, so a value with both top bits set is read as a don't-care.</doc>
+    <field name="dont_care" start="6" size="2" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 8"/>
+    <field name="value" start="0" size="6" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10"/>
   </struct>
-  <constant name="BANK0_RAM_BYTES" value="0x72" grade="inferred" from="Linux rtc-ds1685 driver, ds1685_nvram_write bank-0 arithmetic"/>
-  <constant name="EXT_RAM_BYTES" value="0x80" grade="inferred" from="Linux rtc-ds1685 driver; the extended address is seven bits"/>
-  <constant name="RAM_CLEAR_RECOVERY_MS" value="0x96" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, RAM clear section (page 20) and electrical characteristics (tREC 150 ms)"/>
-  <constant name="RAM_TOTAL_BYTES" value="0xf2" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, features list and RAM clear section (page 20): 242 bytes"/>
+  <struct name="DAY" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10" register="yes" offset="0x6" access="rw" space="common" reset="unknown">
+    <doc>Day of the week, 01 to 07. The datasheet does not say which value is Sunday.</doc>
+    <field name="value" start="0" size="3" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10"/>
+  </struct>
+  <struct name="DATE" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10" register="yes" offset="0x7" access="rw" space="common" reset="unknown">
+    <doc>Date of the month, 01 to 31. BCD tens in bits 5:4; binary bits 4:0.</doc>
+    <field name="value" start="0" size="6" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10"/>
+  </struct>
+  <struct name="MONTH" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10" register="yes" offset="0x8" access="rw" space="common" reset="unknown">
+    <doc>Month, 01 to 12.</doc>
+    <field name="value" start="0" size="5" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10"/>
+  </struct>
+  <struct name="YEAR" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10" register="yes" offset="0x9" access="rw" space="common" reset="unknown">
+    <doc>Year within the century, 00 to 99 (binary 00 to 63h). The century is a separate byte in bank 1.</doc>
+    <field name="value" start="0" size="8" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 9 and 10"/>
+  </struct>
+  <struct name="CONTROL_A" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 11 (Register A), 15 (oscillator control), 18 (bank select)" register="yes" offset="0xa" access="rw" space="common" reset="unknown">
+    <doc>Control A. Present in both banks and readable at all times, including during an update. Bit 7 is read-only. DV2:DV1:DV0 reset the countdown chain and gate the oscillator: pattern 01X runs the oscillator and the chain; 11X runs the oscillator with the chain held in reset (the next update comes 500 ms after 01X is written); every other pattern keeps the oscillator off. DV1 is set when VCC is applied and a DS1687 leaves the factory with the oscillator off. DV0 is the bank select (datasheet page 18): write 0 for bank 0, 1 for bank 1. The datasheet gives no value for the other bits at power-up.</doc>
+    <field name="uip" start="7" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 11"/>
+    <field name="dv2" start="6" size="1" type="control_a_dv2" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 11"/>
+    <field name="dv1" start="5" size="1" type="control_a_dv1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 11"/>
+    <field name="dv0" start="4" size="1" type="control_a_dv0" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 11 and 18"/>
+    <field name="rs" start="0" size="4" type="rate_select" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 11 and 16"/>
+    <test value="0x30" kind="vector">
+      <expect field="dv2" value="0"/>
+      <expect field="dv1" value="1"/>
+      <expect field="dv0" value="1"/>
+      <expect field="rs" value="0"/>
+    </test>
+  </struct>
+  <struct name="CONTROL_B" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 12 (Register B)" register="yes" offset="0xb" access="rw" space="common" reset="unknown">
+    <doc>Control B. Present in both banks. Every bit is read/write and no internal function changes it, except that SET going high clears UIE. The data mode and the 24/12 format apply to all ten time, calendar and alarm bytes; changing either needs the bytes rewritten.</doc>
+    <field name="set" start="7" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 12"/>
+    <field name="pie" start="6" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 12"/>
+    <field name="aie" start="5" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 12"/>
+    <field name="uie" start="4" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 12"/>
+    <field name="sqwe" start="3" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 12"/>
+    <field name="dm" start="2" size="1" type="control_b_dm" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 12"/>
+    <field name="mode_24_12" start="1" size="1" type="control_b_mode_24_12" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 12"/>
+    <field name="dse" start="0" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 12"/>
+    <test value="0x6" kind="vector">
+      <expect field="set" value="0"/>
+      <expect field="dm" value="1"/>
+      <expect field="mode_24_12" value="1"/>
+    </test>
+    <test value="0x86" kind="vector">
+      <expect field="set" value="1"/>
+      <expect field="dm" value="1"/>
+      <expect field="mode_24_12" value="1"/>
+      <expect field="dse" value="0"/>
+    </test>
+  </struct>
+  <struct name="CONTROL_C" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 13 (Register C), 14 (flag clearing)" register="yes" offset="0xc" access="r" space="common" reset="unknown">
+    <doc>Control C. Present in both banks, read-only. PF, AF and UF are cleared when the register is read; a flag that sets during the read is held until after the read cycle. Bits 3:0 always read 0 and cannot be written. IRQF is the OR of every enabled flag across Control C and Extended 4A, so it can stay 1 after a read when WF, KF or RF is still set and enabled.</doc>
+    <field name="irqf" start="7" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 13"/>
+    <field name="pf" start="6" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 13"/>
+    <field name="af" start="5" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 13"/>
+    <field name="uf" start="4" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 13"/>
+  </struct>
+  <struct name="CONTROL_D" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 13 (Register D)" register="yes" offset="0xd" access="r" space="common" reset="unknown">
+    <doc>Control D. Present in both banks, read-only. Bits 6:0 read 0 and cannot be written.</doc>
+    <field name="vrt" start="7" size="1" type="uint" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 13"/>
+  </struct>
+  <struct name="USER_RAM_COMMON" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 14 (NV RAM), 17 and 18 (Figure 5)" register="yes" offset="0xe" access="rw" count="50" stride="1" space="common" reset="unknown">
+    <doc>User RAM, 50 bytes from 0Eh to 3Fh, the same in both banks. General purpose; the chip gives it no function.</doc>
+  </struct>
+  <struct name="EXTENDED_RAM" size="1" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, page 14 and 21" register="yes" offset="0x0" access="rw" count="128" stride="1" space="extram" reset="unknown">
+    <doc>The 128 bytes of extended RAM, battery-backed and reached only through the address and data ports in bank 1. It is distinct from the 114 bytes in bank 0. Whether a RAM clear also sets these bytes to FFh is contradicted within the datasheet; see the open question.</doc>
+  </struct>
+  <constant name="ALARM_DONT_CARE_MIN" value="0xc0" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, time, calendar and alarm section (page 8)"/>
+  <constant name="BANK0_RAM_BYTES" value="0x72" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, NV RAM section (page 14): 14 RTC registers and 114 bytes of user RAM in bank 0; 50 plus 64 bytes in Figure 5 (page 18)"/>
+  <constant name="BANK_WINDOW_BYTES" value="0x40" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, Figure 5 (page 18): 40h to 7Fh depends on the bank"/>
+  <constant name="COMMON_BYTES" value="0x40" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, Figure 5 (page 18): 00h to 3Fh identical in both banks"/>
+  <constant name="COUNTDOWN_START_DELAY_MS" value="0x1f4" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, Register A (page 11)"/>
+  <constant name="EXT_4A_FLAG_MASK" value="0x7" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, Extended Control Register 4A (page 21): RF, WF and KF are bits 2:0"/>
+  <constant name="EXT_RAM_BYTES" value="0x80" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, extended RAM section (page 21): 128 x 8"/>
+  <constant name="INCR_LEAD_US" value="0x7a" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, Extended Control Register 4A (page 21)"/>
+  <constant name="KICKSTART_MIN_PULSE_US" value="0x2" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, wake-up and kickstart timing (page 29): tKSPW, minimum column"/>
+  <constant name="MODEL_NUMBER_DS1685" value="0x71" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, silicon serial number section (page 19)"/>
+  <constant name="POWER_ON_TIMEOUT_MIN_S" value="0x2" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, wake-up and kickstart timing (page 29): tPOTO, minimum column"/>
+  <constant name="RAM_CLEAR_RECOVERY_MS" value="0x96" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, RAM clear section (page 20) and power-up timing (page 29)"/>
+  <constant name="RAM_TOTAL_BYTES" value="0xf2" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, features list (page 1) and RAM clear section (page 20): 242 bytes"/>
+  <constant name="UPDATE_LEAD_US" value="0xf4" grade="established" from="Maxim DS1685 datasheet 19-5215 rev 10/12, Register A (page 11) and update cycle (page 16): tBUC"/>
 </genxml>
