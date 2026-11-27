@@ -1,0 +1,92 @@
+<?xml version="1.0" ?>
+<!-- generated from devices/at29c040a/registers.toml by defs-gen - do not edit, change the source -->
+<!-- SPDX-License-Identifier: BSD-3-Clause -->
+<!-- defs-gen 5 -->
+<!-- input sha256 b579a850c58bc05686fec1b9296982607d8c3a5d3888146f832100b4f86abb89 -->
+<genxml unit="at29c040a" prefix="AT29C040A" title="Atmel AT29C040A 4-megabit 5-volt flash (512K x 8, 256-byte sectors): command cycles, product identification, polling and timing (O2 system ROM)" from="Atmel AT29C040A 4-megabit (512K x 8) 5-volt Only 256-Byte Sector Flash Memory datasheet, revision 0333I-FLASH-05/02">
+  <doc>The AT29C040A is a byte-wide parallel flash with no register file: its control surface is a set of unlock cycles written to two array addresses, one byte-load program cycle that erases and programs a 256-byte sector, a software product identification mode that overlays the identity bytes on the array, and two read-only status bits that report a running program cycle. This unit holds those as four byte spaces. The array space is the 19-bit address of the part, the command space is the 15-bit address (A14 to A0) that the unlock cycles decode, the id space is the array address seen while product identification mode is on, and the poll space is any address read during a program cycle. Grades: established means the Atmel data sheet states the value on the cited page; inferred means arithmetic on a stated value or the shipped IRIX O2 kernel's use of the part; unknown means no source read states it. The O2 flash controller bit and the flash window in the CPU's ROM region are in the MACE ISA unit, not here. Chip erase is an optional six-byte command whose sequence the data sheet defers to an application note that is not held, so no chip erase command is recorded.</doc>
+  <space name="array" unit="byte"/>
+  <space name="command" unit="byte"/>
+  <space name="id" unit="byte"/>
+  <space name="poll" unit="byte"/>
+  <enum name="boot_lock_state">
+    <value name="programmable" value="254" grade="established"/>
+    <value name="locked" value="255" grade="established"/>
+  </enum>
+  <enum name="command_byte">
+    <value name="sdp_disable" value="32" grade="established"/>
+    <value name="boot_lockout" value="64" grade="established"/>
+    <value name="erase_prefix" value="128" grade="established"/>
+    <value name="id_enter" value="144" grade="established"/>
+    <value name="sdp_enable" value="160" grade="established"/>
+    <value name="unlock" value="170" grade="established"/>
+    <value name="id_exit" value="240" grade="established"/>
+  </enum>
+  <struct name="CMD_2AAA" size="1" grade="established" register="yes" offset="0x2aaa" access="w" space="command" reset="unknown">
+    <doc>The second and fifth cycle address of every software command, A14 to A0 = 2aaa, always written 0x55.</doc>
+    <field name="data" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="CMD_5555" size="1" grade="established" register="yes" offset="0x5555" access="w" space="command" reset="unknown">
+    <doc>The first, third, fourth and sixth cycle address of every software command, A14 to A0 = 5555. The cycle's data byte is the command. Each sequence starts with 0xaa here, then 0x55 to address 0x2aaa, then the third-cycle byte here. Enable software data protection is aa 55 a0 followed by a sector load; disable is aa 55 80 aa 55 20 followed by a sector load; product identification entry is aa 55 90 and exit is aa 55 f0; boot block lockout is aa 55 80 aa 55 40, then data 00 at address 0x00000 (lower block) or ff to address 0x7ffff (upper block), then 10 ms. All software program commands obey the sector program timing (datasheet page 3).</doc>
+    <field name="data" start="0" size="8" type="command_byte" grade="established"/>
+  </struct>
+  <struct name="MANUFACTURER_CODE" size="1" grade="established" register="yes" offset="0x0" access="r" space="id" reset="0x1f">
+    <doc>Manufacturer code read at address 0x00000 (A0 low, other address pins low) in product identification mode: 0x1f, Atmel. The same code is read in the hardware mode, which needs A9 at 12 V. Software entry is the 0x5555 and 0x2aaa unlock followed by 0x90 and a 10 ms wait, exit is 0xf0 and a 10 ms wait. The device does not stay in identification mode if powered down (page 12).</doc>
+  </struct>
+  <struct name="DEVICE_CODE" size="1" grade="established" register="yes" offset="0x1" access="r" space="id" reset="0xa4">
+    <doc>Device code read at address 0x00001 (A0 high) in product identification mode: 0xa4. Software can use it to select the sector size for program operations.</doc>
+  </struct>
+  <struct name="BOOT_LOCK_LOWER" size="1" grade="established" register="yes" offset="0x2" access="r" space="id" reset="unknown">
+    <doc>Lockout state of the lower boot block (the first 16 KiB), read from address 0x00002 in product identification mode: 0xfe means the block can be programmed, 0xff means lockout is active. The state a part ships in is not stated.</doc>
+    <field name="state" start="0" size="8" type="boot_lock_state" grade="established"/>
+  </struct>
+  <struct name="BOOT_LOCK_UPPER" size="1" grade="established" register="yes" offset="0x7fff2" access="r" space="id" reset="unknown">
+    <doc>Lockout state of the upper boot block (the last 16 KiB), read from address 0x7fff2 in product identification mode: 0xfe programmable, 0xff locked.</doc>
+    <field name="state" start="0" size="8" type="boot_lock_state" grade="established"/>
+  </struct>
+  <struct name="POLL" size="1" grade="established" register="yes" offset="0x0" access="r" space="poll" reset="unknown">
+    <doc>What a read returns while a program cycle runs. I/O7 reads back complemented at the last byte loaded (DATA polling), true data once the cycle ends; I/O6 toggles between one and zero on successive reads of a fixed address until the cycle completes (toggle bit). Polling may begin at any time during the cycle. A software-protected write without the unlock prefix starts the write timers without changing the array, so it also polls. During a cycle every read is a poll, and the level of the first and last toggle is not fixed. The address is an array address, not a register offset.</doc>
+    <field name="io7_data_poll" start="7" size="1" type="uint" grade="established"/>
+    <field name="io6_toggle" start="6" size="1" type="uint" grade="established"/>
+  </struct>
+  <constant name="AT29C040A_ADDRESS_BITS" value="0x13" grade="established"/>
+  <constant name="AT29C040A_ARRAY_BYTES" value="0x80000" grade="established"/>
+  <constant name="AT29C040A_BOOT_BLOCK_BYTES" value="0x4000" grade="established"/>
+  <constant name="AT29C040A_BOOT_BLOCK_LOWER_BASE" value="0x0" grade="established"/>
+  <constant name="AT29C040A_BOOT_BLOCK_UPPER_BASE" value="0x7c000" grade="inferred"/>
+  <constant name="AT29C040A_CMD_ADDR_FIRST" value="0x5555" grade="established"/>
+  <constant name="AT29C040A_CMD_ADDR_MASK" value="0x7fff" grade="established"/>
+  <constant name="AT29C040A_CMD_ADDR_SECOND" value="0x2aaa" grade="established"/>
+  <constant name="AT29C040A_CMD_UNLOCK_FIRST" value="0xaa" grade="established"/>
+  <constant name="AT29C040A_CMD_UNLOCK_SECOND" value="0x55" grade="established"/>
+  <constant name="AT29C040A_DEVICE_CODE" value="0xa4" grade="established"/>
+  <constant name="AT29C040A_ENDURANCE_TYP_CYCLES" value="0x2710" grade="established"/>
+  <constant name="AT29C040A_HW_ID_VH_MV" value="0x2ee0" grade="established"/>
+  <constant name="AT29C040A_LOCKOUT_LOWER_ADDR" value="0x0" grade="established"/>
+  <constant name="AT29C040A_LOCKOUT_LOWER_DATA" value="0x0" grade="established"/>
+  <constant name="AT29C040A_LOCKOUT_LOWER_ID_ADDR" value="0x2" grade="established"/>
+  <constant name="AT29C040A_LOCKOUT_UPPER_ADDR" value="0x7ffff" grade="established"/>
+  <constant name="AT29C040A_LOCKOUT_UPPER_DATA" value="0xff" grade="established"/>
+  <constant name="AT29C040A_LOCKOUT_UPPER_ID_ADDR" value="0x7fff2" grade="established"/>
+  <constant name="AT29C040A_MANUFACTURER_CODE" value="0x1f" grade="established"/>
+  <constant name="AT29C040A_NOISE_FILTER_TYP_NS" value="0xf" grade="established"/>
+  <constant name="AT29C040A_PROGRAM_SEQUENCE_CYCLES" value="0x3" grade="established"/>
+  <constant name="AT29C040A_SECTOR_BYTES" value="0x100" grade="established"/>
+  <constant name="AT29C040A_SECTOR_COUNT" value="0x800" grade="established"/>
+  <constant name="AT29C040A_T_ACC_120_MAX_NS" value="0x78" grade="established"/>
+  <constant name="AT29C040A_T_ACC_150_MAX_NS" value="0x96" grade="established"/>
+  <constant name="AT29C040A_T_ACC_200_MAX_NS" value="0xc8" grade="established"/>
+  <constant name="AT29C040A_T_ACC_90_MAX_NS" value="0x5a" grade="established"/>
+  <constant name="AT29C040A_T_AH_MIN_NS" value="0x32" grade="established"/>
+  <constant name="AT29C040A_T_AS_MIN_NS" value="0xa" grade="established"/>
+  <constant name="AT29C040A_T_BLC_MAX_US" value="0x96" grade="established"/>
+  <constant name="AT29C040A_T_DH_MIN_NS" value="0xa" grade="established"/>
+  <constant name="AT29C040A_T_DS_MIN_NS" value="0x32" grade="established"/>
+  <constant name="AT29C040A_T_ID_PAUSE_US" value="0x2710" grade="established"/>
+  <constant name="AT29C040A_T_OEHP_MIN_NS" value="0x96" grade="established"/>
+  <constant name="AT29C040A_T_WC_MAX_US" value="0x2710" grade="established"/>
+  <constant name="AT29C040A_T_WPH_MIN_NS" value="0x64" grade="established"/>
+  <constant name="AT29C040A_T_WP_MIN_NS" value="0x5a" grade="established"/>
+  <constant name="AT29C040A_VCC_POWER_ON_DELAY_TYP_US" value="0x1388" grade="established"/>
+  <constant name="AT29C040A_VCC_SENSE_TYP_MV" value="0xed8" grade="established"/>
+</genxml>

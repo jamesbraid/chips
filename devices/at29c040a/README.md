@@ -1,7 +1,7 @@
 # AT29C040A: byte-load program cycle, polling and block locks
 
-Status: transcribed from the published Atmel datasheet and checked against the PDF (SHA-256 `7ab4ab1a1f0ab72b9b868464a53df8dea64dbeadda2d56a676d6beef7e7c92a7`, the digikey-hosted copy). Every page citation below was checked. Chips holds no
-register contract for this part. Two published O2 board photographs show it at U203 (inferred; see
+Status: transcribed from the published Atmel datasheet and checked against the PDF (SHA-256 `7ab4ab1a1f0ab72b9b868464a53df8dea64dbeadda2d56a676d6beef7e7c92a7`, the digikey-hosted copy, now held in the Library under the same hash). Every page citation below was checked. The part has no register file, but its command cycles, identity bytes, polling bits and
+timing are mapped in `devices/at29c040a/registers.toml` (reference `devices/at29c040a/registers.md`, QEMU header `generated/qemu/at29c040a.h`). Two published O2 board photographs show it at U203 (inferred; see
 [o2-prom-rom.md](../../platforms/ip32/prom-rom.md)). The base board note in [baseio.md](../baseio/README.md) records an AMD AM29LV800B
 on a different board instead.
 
@@ -60,6 +60,44 @@ would settle it.
 - Reads at `0x00000` and `0x00001` return manufacturer `0x1f` and device `0xa4`.
 - Exit: write `0xf0` to `0x5555`, then wait 10 milliseconds (pp. 5 and 12).
 - The board photographs do not show this mode or its use on an O2.
+
+## Register map
+
+The unit models four byte spaces: the 19-bit array, the 15-bit command address (A14 to A0) that the unlock cycles decode, the array
+address seen in product identification mode, and the poll read. The command registers are `cmd_5555` (cycles 1, 3, 4 and 6) and
+`cmd_2aaa` (cycles 2 and 5), the identity registers are the manufacturer code (`0x1f`), the device code (`0xa4`) and the two boot-block lock states, and the poll register carries
+I/O7 (data polling) and I/O6 (toggle). Command bytes: `0xaa` and `0x55` unlock, then `0xa0` enable software data protection, `0x80` start
+the disable or lockout sequences, `0x90` enter and `0xf0` exit product identification, `0x20` finish disable and `0x40` finish the boot
+block lockout, whose last write is `0x00` to address 0 (lower block) or `0xff` to address `0x7ffff` (upper block), each followed by a 10 ms pause.
+Boot block lock detection reads `0xfe` (programmable) or `0xff` (locked) from `0x00002` and `0x7fff2` in identification mode (page 4).
+Timing constants are the byte-load cycle (150 microseconds), the write cycle (10 milliseconds), the identification pause and the AC
+byte-load, polling and read figures (pages 6, 8, 9 and 11). All of them are established from the datasheet's pages; the upper boot
+block base is arithmetic on a 512 KiB array (inferred).
+
+## How the shipped IRIX O2 kernel programs it (software expectation)
+
+The O2 kernel object (`root/IP32/usr/cpu/sysgen/IP32boot/kernel.o`, listed in the inventory) carries `flash_write_sector` at `.text`
+offset `0x2574` (288 bytes), read in full. The IRIX 6.5 base media's copy of the same object carries a routine with the same
+steps at `0x23c8`, also read in full. For one sector:
+
+- It refuses a destination whose low eight bits are not zero (a sector is 256 bytes, matching the part), printing a message and
+  returning 1.
+- It raises the interrupt level, sets bit 0 of the 64-bit MACE ISA control word at physical `0x1f310008` (the flash write
+  enable, `misc` in [devices/mace_isa](../mace_isa/registers.toml)) with a read-modify-write that keeps the low byte, and stores the 256
+  bytes one at a time in ascending order with single-byte writes.
+- It clears bit 0 again, restores the level, waits 7000 microseconds, then reads the last byte of the sector (offset 255) and compares
+  it with the last source byte. If they differ it waits 1000 microseconds and reads again, up to 1000 times, and prints an error and
+  returns 1 on timeout. This is DATA polling on the last loaded byte: the part returns the complement of bit 7 until the cycle ends.
+- It never writes the `0xaa`, `0x55`, `0xa0` prefix. That agrees with the part's software data protection being off, which the datasheet
+  says is the state it ships in (page 3); it is **inferred** that the O2 fitted part is in that state, and a part with protection on would
+  ignore these writes.
+- The shipped IP32 flash header gives a 256-byte flash page, a 512 KiB flash and a 16 KiB protected segment at its start. How the
+  16 KiB segment relates to the part's boot block lockout is **unknown**; the kernel routine does not touch the lockout.
+
+The IRIX `flash` and `flashinst` tools on the same media are the Everest and Origin PROM updaters and were not read for the O2. The
+O2 PROM's own flash writer (its environment-variable rewrite path) was not read either: a scan of the PROM image for the two unlock
+addresses found none in the uncompressed image, which settles nothing if some segments are compressed. Route: decode the PROM routine
+named `rewriteFlashSegment`.
 
 ## Chip erase (unknown)
 
