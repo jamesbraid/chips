@@ -55,12 +55,13 @@ century.
 ### IP28
 
 - **Established.** `rtodc` adds 1940 to the decoded year (`addiu a6,a7,1940` at `0x6f64`; the leap
-  test and the loop count both start from it). `wtodc` writes `year - 1940` as BCD (`addiu v1,a5,-1940`
-  at `0x7240`). The round trip is consistent.
+  test starts from it, and the loop counts down from `year - 1`, `addiu ...,1939` at `0x7008`).
+  `wtodc` writes `year - 1940` as BCD (`addiu v1,a5,-1940` at `0x7240`). The round trip is consistent.
 - **Established.** There is no pivot and no stored correction. Neither routine reads a century or a
   gp-relative word for the year.
-- **Inferred.** The window is 1940 to 2039. Calendar year 2040 wraps to `yy = 0`, which reads back as
-  1940.
+- **Established.** For calendar year 2040, `wtodc` computes `year - 1940 = 100` and emits BCD `0xa0`
+  with no wrap. `rtodc` decodes `0xa0` as 100, so the code round-trips 2040. Linux wraps to `yy = 0`
+  instead and reads 1940. What the chip does with `0xa0` is **unknown**.
 
 ### IP22
 
@@ -68,15 +69,19 @@ century.
   decoded year to `yy + 30` and counts years from 1970, so the result is `1970 + yy`. At 45 and above
   it counts from 1940, so the result is `1940 + yy`. Linux's read path (`tm_year < 45` gets `+30`,
   then `+40` for all) gives the same two results. The two kernels agree on every read.
-- **Established.** The pivot is 45. Years 1985 to 2044 are the readable window, with calendar years
-  2000 to 2039 reachable from two byte values.
+- **Established.** The pivot is 45. Calendar years 1970 to 2039 are readable. Years 1985 to 2014 come
+  from two byte values (`yy` 15 to 44 through the 1970 base, `yy` 45 to 74 through the 1940 base);
+  1970 to 1984 and 2015 to 2039 come from one each.
 - **Established.** On the path where the miniroot flag byte is zero, a `yy < 45` read rewrites the year
   byte as `yy + 30` in BCD (`addiu a5,a4,30`, then the write-back at `0x80b8`). That is `year - 1940`
   for those years, the same convention IP28 and Linux write.
 - **Established.** On the path where the miniroot flag is set, `rtodc` stores the constant 1970 into a
   gp-relative word (`sw at,-32652(gp)` at `0x7f70`). The word has no name in `kernel.o`.
-- **Established.** `wtodc` writes `year - g`, reading the same gp-relative word (`lw v1,-32652(gp)` at
-  `0x8334`, then `subu v1,a5,v1`). Nothing in `kernel.o` writes it except the miniroot store above.
+- **Established.** `wtodc` writes `year - g`, loading the gp-relative word (`lw v1,-32652(gp)` at
+  `0x8334`, then `subu v1,a5,v1`). Both it and the miniroot store at `0x7f70` carry a `.sdata`
+  relocation. The same immediate also appears at `0xaba8`, `0xabd8` and `0xad48` with a `.sbss`
+  relocation, where it holds a clock-interrupt pointer. Whether those are the same word depends on
+  the link, which this object does not show.
 - **Inferred.** In normal operation the chip holds `year - 1940`, because a read rewrites years before
   2015 into that form and Linux writes `year - 1940` too. The value of `g` that `wtodc` uses in normal
   operation is **unknown**. The kernel object does not set it, so it must come from its initial data or
@@ -98,7 +103,7 @@ century.
 ## Cross-checks
 
 - **Linux.** The read path matches IRIX on both platforms (table above). The write path matches IRIX
-  IP28 and the IRIX IP22 normal-mode rewrite. Linux writes `year - 1940` without the gp word, so Linux
+  IP28 and the IRIX IP22 normal-mode rewrite for 1940 to 2039. Linux wraps 2040 to 1940 and IRIX IP28 does not. Linux writes `year - 1940` without the gp word, so Linux
   never depends on `g`.
 - **OpenBSD and NetBSD.** Not checked in this pass. Route: their DS1286 or Timekeeper drivers for the
   base they use on IP22 and IP28.
