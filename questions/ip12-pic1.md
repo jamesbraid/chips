@@ -13,6 +13,7 @@ The register map, the memory-bank encoding and sizing, the error registers, the 
 - **Descriptor control flags and the stride semantics**, and which `gdma_*` registers the chip loads from memory. Route: the GR1 driver objects (held, not read beyond their DMA entry points) and the diagnostic's
   "Pic1 Stride DMA" cases, read in full.
 - **The first PROM probe** (`0x1faa0000` word write, byte read) and the extent of the PIC1 register window.
+- **Cache line size and tag format** of the R3000 Indigo's external caches. The sizing and cleaning code does not depend on them ([board page](../platforms/ip12/README.md#caches-and-statusisc-swc)); the schematic's three 8K x 20 SRAMs are not reconciled with 32 KiB arrays. Route: the R3000 manual (not held) or the PROM's cache diagnostic read for its tag patterns.
 - **The watchdog**: the header names `cpuctrl.wdog` and NetBSD clears and re-sets it to restart the timer; what it resets on expiry and the period are unknown.
 - **Revision letters.** The header's "pre PIC1.5 (rev <= B)" versus the PROM's treatment of `sysid.rev` 1 and 2.
 - **Board differences**: what a Hollywood Light (HPLC) board lacks; the IRIX 5.3 Ethernet, serial, keyboard and audio drivers compared with their R4000 counterparts.
