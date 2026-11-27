@@ -50,6 +50,8 @@ offset = 0x8200
 access = "rw"
 width = 8
 grade = "established"
+name_source = "ours"
+name_cite = "The block offset joined to the name Linux asm/ip32/mace.h struct mace_isa gives the ECP region (ecp1284) and NetBSD MACE_ISA_ECP_BASE; neither prints a name for this register"
 from = "census: 46 sites, 10 routines"
 
 [registers.rtc_secs]

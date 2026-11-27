@@ -1,6 +1,6 @@
 <!-- generated from devices/mace_pci/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 e83368d32ce32e927ade412dd0b38c5b75186299ac8aea1a63ba66d27610a2a3 -->
+<!-- input sha256 d554bdb1c6815919d67c6f7c9a6e03f29ae6fc76bcc42a266f29b031d4ae4cae -->
 
 # O2 MACE PCI host bridge control registers
 

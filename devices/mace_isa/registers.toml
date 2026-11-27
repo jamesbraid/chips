@@ -117,8 +117,8 @@ offset = 0x4000
 access = "rw"
 width = 64
 grade = "established"
-name_source = "public"
-name_cite = "Linux asm/ip32/mace.h struct mace_parport context_a"
+name_source = "ours"
+name_cite = "Descriptive spelling of the specification title Parallel Context A (table 52); Linux prints context_a in struct mace_parport"
 doc = """
 Parallel DMA buffer context A. The hardware consumes it and sets the matching valid bit in par_cntl_stat (established, printed page 132, table 65). The reset value is printed as unknown (X). The length field holds the byte count minus one and a buffer must not cross a 4 KiB page boundary. Output buffers may start on any byte, input buffers must be 64-byte aligned (printed page 132)."""
 
@@ -132,8 +132,8 @@ offset = 0x4008
 access = "rw"
 width = 64
 grade = "established"
-name_source = "public"
-name_cite = "Linux asm/ip32/mace.h struct mace_parport context_b"
+name_source = "ours"
+name_cite = "Descriptive spelling of the specification title Parallel Context B (table 52); Linux prints context_b in struct mace_parport"
 doc = """
 Parallel DMA buffer context B, same layout as context A (established, printed page 132, table 65). The reset value is printed as unknown (X)."""
 
@@ -149,8 +149,8 @@ width = 64
 grade = "established"
 reset = 0x4
 reset_from = "MACE 2.0 I/O ASIC specification, Table 66"
-name_source = "public"
-name_cite = "Linux asm/ip32/mace.h struct mace_parport cntlstat; MACE I/O ASIC Specification, chip revision 2.0, table 52 (Parallel Cntl/Status)"
+name_source = "ours"
+name_cite = "Descriptive spelling of the specification title Parallel Cntl/Status (table 52); Linux prints cntlstat in struct mace_parport"
 from = "census: 23 sites, 6 routines"
 doc = """
 Parallel DMA control and status, bits 4:0. Only the reset bit is set after reset, so the channel starts held in reset (established, printed page 132, table 66). Bits 4 and 3 are read-only."""
@@ -169,8 +169,8 @@ width = 64
 grade = "established"
 reset = 0x0
 reset_from = "MACE 2.0 I/O ASIC specification, Table 67"
-name_source = "public"
-name_cite = "Linux asm/ip32/mace.h struct mace_parport diagnostic"
+name_source = "ours"
+name_cite = "Descriptive spelling of the specification title Parallel Diagnostic (table 52); Linux prints diagnostic in struct mace_parport"
 from = "census: 5 sites, 2 routines"
 doc = """
 Parallel DMA diagnostic, bits 13:0, read-only (established, printed page 132, table 67)."""

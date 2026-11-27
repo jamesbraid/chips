@@ -1,6 +1,6 @@
 // @generated from devices/ and formats/ by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 b6df4ed91bb9c0104ad1af1cec672a952914ca4b41cd949742b5becd35261716
+// input sha256 f36aadc1ada4e414ca3ce972ddccc8fde270888779cf88054dcdf52531410337
 #![no_std]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 pub mod ad1843;

@@ -1,6 +1,6 @@
 // @generated from devices/mace_ethernet/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 4c32ebf49f544a1460d7488acc6dd7aeb4ac4cad584596b6c3e21597415c6907
+// input sha256 8dfb1f841e4724d2c458055146b136ac3524132411071be855097efaf3f0660f
 // O2 MACE Fast-Ethernet block: registers, DMA message formats and diagnostic port
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
