@@ -27,6 +27,7 @@ What comes out the other end is headers you can build against, in C, Rust, Pytho
 Every chip has a page under [devices/](devices/README.md). Machines and bricks are under
 [platforms/](platforms/README.md); the Altix and Prism machines are in [platforms/sn2/](platforms/sn2/README.md).
 Wire formats are under [formats/](formats/README.md), and the firmware and kernel code is under [software/](software/README.md).
+Every SGI codename we have found, with its sources and how public each source is: [references/sgi-codenames.md](references/sgi-codenames.md).
 
 ## How they fit together
 
