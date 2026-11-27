@@ -37,14 +37,14 @@ A name marked (unsure) rests on one source or on sources that disagree. Where ea
 | IP32 | Moosehead | O2 |
 | IP33 | Beast | SN1 multiprocessor product |
 | IP34 | Asterix | Fuel |
-| IP35 |  | Origin 3000 and Onyx 3000 |
+| IP35 |  | Origin 3000 and Onyx 3000 C-brick node board (SN1 platform); no codename of its own found, the node FRU is named after its R12000 processors (TREX) |
 | IP37 |  | board named on an L1 brick type; product not stated (unsure) |
-| IP39 |  | board named in IO7 PROM strings; product not stated (unsure) |
-| IP41 |  | Altix 3000 compute brick |
+| IP39 |  | board named in IO7 PROM strings; the IRIX topology script treats it as an Origin 300 board (unsure) |
+| IP41 |  | Altix 3000 compute brick (SN2 platform) |
 | IP45 | Speedo2 | Origin 300 and Onyx 300 |
-| IP53 | Chimera | Origin 3900, Origin 350, Onyx 350, Onyx4 and Tezro node board |
+| IP53 | Twister, Chimera | node board of the Origin 3900 (Twister) and of the Origin 350, Onyx 350, Onyx4 and Tezro (Chimera) |
 | IP57 |  | Altix 350, Altix 3700 Bx2 and Prism |
-| IP59 | Chimera | Origin 350, Onyx 350, Onyx4 and Tezro (R16000, 1 GHz) |
+| IP59 | Chimera | Origin 350, Onyx 350, Onyx4 and Tezro (R16000, 1 GHz); Origin 3900 use is inferred from the L1's Twister names (unsure) |
 | IP63 |  | board on an L1 brick type; product not stated (unsure) |
 | IP67 |  | board on an L1 brick type; product not stated (unsure) |
 | IP69 |  | board on an L1 brick type; product not stated (unsure) |
@@ -81,7 +81,7 @@ A name marked (unsure) rests on one source or on sources that disagree. Where ea
 | Carlsbad | Altix ICE 8200 |
 | Carlsbad 2 | Altix ICE 8400 |
 | Carlsbad 3 | Altix ICE X |
-| Chimera | Origin 350, Onyx 350, Onyx4 and Tezro family (IP53 or IP59 node board) |
+| Chimera | Origin 350, Onyx 350, Onyx4 and Tezro family (IP53 or IP59 node board); L1 brick types Chimera Server (Origin 350 server brick), Chimera WS (Tezro tower), Rackmount WS (rack Tezro, unsure) and Chimera Blade (graphics blade, unsure) |
 | CloudBurst | SGI 1400 |
 | Colgate | Altix ICE 8400 node board, a pre-Prism XL prototype (IP112) (unsure) |
 | Crosstown | XIO-over-cable link boards between Origin 2000 and Onyx2 hosts and their graphics |
@@ -94,7 +94,7 @@ A name marked (unsure) rests on one source or on sources that disagree. Where ea
 | Eveready | Challenge L and Onyx deskside chassis (Everest) |
 | Everest | Challenge, Onyx, Power Challenge and Power Onyx platform (IP19, IP21, IP25) |
 | Fullhouse | Indigo2 and Challenge M (IP22) |
-| Gemini | Altix ICE X twin blade (IP115) |
+| Gemini | Altix ICE X twin blade (IP115); also the Altix-family L1 brick type B, inferred to be the Silicon Graphics Prism node (unsure) |
 | GODZILLA | IP30 (Octane) architecture, named in its diagnostics tree |
 | Guinness | Indy and Challenge S (IP24) |
 | Harold | Origin 2000 PCI shoebox I/O board (the KLCONFIG name) |
@@ -103,6 +103,7 @@ A name marked (unsure) rests on one source or on sources that disagree. Where ea
 | Hugh | Visual Workstation 320 |
 | Jedi | never-built successor to the 1600SW flat panel (unsure) |
 | Juniper | IRIS 3000 series |
+| Kcar | midplane of the Onyx2 rack module, and the board an Origin 3000 or Onyx 3000 L1 identifies a G-brick by |
 | Kego | Onyx2 deskside workstation |
 | Ktown | Onyx2 rack board that ends a graphics pipe's Crosstown cable |
 | Ktown2 | G-brick InfiniteReality host interface board |
@@ -112,7 +113,7 @@ A name marked (unsure) rests on one source or on sources that disagree. Where ea
 | MedinaQ | Altix ICE X twin blade (IP119) |
 | Mojo | Prism XL |
 | Moosehead | O2 (IP32) workstation |
-| Opus | Altix brick type; product not stated (unsure) |
+| Opus | Altix brick type; inferred to be the Altix 350 compute module (unsure) |
 | Pacecar | Indigo2 R10000 (IP28) |
 | Predator | POWER Series rackmount chassis |
 | SHIVA | Challenge and Onyx R10000 (IP25) kernel product |
@@ -126,7 +127,7 @@ A name marked (unsure) rests on one source or on sources that disagree. Where ea
 | Teton | Power Indigo2 and POWER CHALLENGE M R8000 CPU module (IP26) |
 | Twibble | name in the Visual Workstation 320 and 540 firmware; role not stated (unsure) |
 | Twin Tower | Professional IRIS and Power Series twin tower |
-| Twister | Origin 3900 compute brick (four IP53 nodes) (unsure) |
+| Twister | Origin 3900 multi-node brick (L1 brick type 6, four IP53 nodes and a router); that it is the Cx-brick is (unsure) |
 | Vortix | Altix 3700 Bx2 compute brick (four IP57 nodes) (unsure) |
 | Vulcan | Visual Workstation 230 |
 | Xtown2 | cable end for each pipe's Ktown2 interface |
@@ -171,7 +172,10 @@ A name marked (unsure) rests on one source or on sources that disagree. Where ea
 | DANG | Everest chip named by the Ethernet and FDDI drivers; board not stated (unsure) |
 | Lithium | Visual Workstation 320 and 540 I/O ASIC |
 | PB&J | Odyssey display back end (unsure) |
+| Rainier | PCI graphics-to-video-out option card (DMediaPro DM7 GVO) and the Odyssey driver's Rainier register window (unsure) |
+| Snowball | board on the Origin 350 server and Tezro L1 tables and on CG and CGN graphics bricks; role not stated (unsure) |
 | Synergy | SN1 Itanium processor-side ASIC (Altix 3000) |
+| TREX | MIPS R12000 processor; named on the Origin 3000 node board FRU (IP35 4CPU TREX) |
 
 ### Software and releases
 
