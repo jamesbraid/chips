@@ -48,6 +48,15 @@ comment shows what its author believed; neither is a reset or a bit meaning.
   [`mace_ethernet`](../devices/mace_ethernet/registers.toml) `mcl_rx_fifo` follows table 46 and the drivers; the census
   has one word written at `+4` by `ide`. Route: a read of the range after two different pushes, which needs hardware;
   no shipped software reads it back.
+- **Timer counter access.** The specification's prose (printed page 147) calls the universal system time counter
+  read-only; its register table (printed page 148) labels it read/write.
+  [`mace_timer`](../devices/mace_timer/registers.toml) `ust` follows the table. The shipped kernel only reads it
+  (`update_ust`), so the code cannot tell. Route: the specification's errata, or a driver that writes the counter on a
+  fitted part.
+- **Peripheral status access.** The specification (printed page 125) marks status bits 16, 22 and 28 read/write and the
+  other listed bits read-only. Linux writes the status register to zero during interrupt setup (`ip32-irq.c`). The unit
+  [`mace_isa`](../devices/mace_isa/registers.toml) `int_status` records the table and leaves the write-side
+  effects open, as the source does.
 - **Calendar-clock user RAM stride.** The census row for the clock's base register `0x0e` and the unused
   `read_dallas_nvram` disagree about whether the RAM is one byte apart or 256 bytes apart. It is carried unchanged on
   [`mace_isa_ext`](../devices/mace_isa_ext/registers.toml) `rtc`, which is at the specification's 256-byte spacing;
