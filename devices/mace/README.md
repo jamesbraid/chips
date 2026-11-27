@@ -57,7 +57,9 @@ calendar-clock and parallel-port blocks, folded to 256-byte slots, the spacing t
 755 access sites, every one a direct constant. Of the 70, **69 are in the specification's register map** and one
 (`0x304018`) is not. Grade is of the role and fields: **E** established (the routine that uses it read in full, or
 an arithmetic the code performs), **I** inferred, **U** unknown. Names are the specification's, except where the
-audio driver's own strings are quoted. Access and width are what the instructions do (established wherever a site
+audio driver's own strings are quoted. The identifiers in `registers.toml` are a separate matter: each carries its
+name source (a public NetBSD or Linux driver name, or the specification), and the rest, with every constant, are ours
+(`name_audit` in `tools/configs/mace.json`). Access and width are what the instructions do (established wherever a site
 exists).
 
 Totals over the 70 rows: **24 established, 44 inferred, 2 unknown.**

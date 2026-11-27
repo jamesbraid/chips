@@ -1,6 +1,6 @@
 {
  "generator": "defs-gen 4",
- "input_sha256": "46f8c30b055f7f92fd720b4f96d8d6328458907ed9687b8809658c5be263490e",
+ "input_sha256": "2c7bceac359019483e2792e8e7297c9ce4c0e22b358d3b5897f521ae65eacdbd",
  "schema": "defs-flat/1",
  "source": "devices/mace/registers.toml",
  "profile": "public",
@@ -8,7 +8,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "pci_err_addr",
+   "name": "pci_error_addr",
    "offset": 524288,
    "access": "rw",
    "width": 32,
@@ -22,7 +22,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "pci_err_flags",
+   "name": "pci_error_flags",
    "offset": 524292,
    "access": "rw",
    "width": 32,
@@ -162,7 +162,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "aud_codec_cntl",
+   "name": "aud_codec_control",
    "offset": 3145736,
    "access": "rw",
    "width": 64,
@@ -204,7 +204,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "aud_ch1_cntl",
+   "name": "aud_channel1_control",
    "offset": 3145760,
    "access": "r",
    "width": 64,
@@ -218,7 +218,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "aud_ch1_read",
+   "name": "aud_channel1_read_ptr",
    "offset": 3145768,
    "access": "r",
    "width": 64,
@@ -232,7 +232,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "aud_ch1_write",
+   "name": "aud_channel1_write_ptr",
    "offset": 3145776,
    "access": "r",
    "width": 64,
@@ -246,7 +246,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "aud_ch1_depth",
+   "name": "aud_channel1_depth",
    "offset": 3145784,
    "access": "r",
    "width": 64,
@@ -260,7 +260,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "aud_ch2_cntl",
+   "name": "aud_channel2_control",
    "offset": 3145792,
    "access": "r",
    "width": 64,
@@ -274,7 +274,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "aud_ch2_read",
+   "name": "aud_channel2_read_ptr",
    "offset": 3145800,
    "access": "r",
    "width": 64,
@@ -288,7 +288,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "aud_ch2_write",
+   "name": "aud_channel2_write_ptr",
    "offset": 3145808,
    "access": "r",
    "width": 64,
@@ -302,7 +302,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "aud_ch2_depth",
+   "name": "aud_channel2_depth",
    "offset": 3145816,
    "access": "r",
    "width": 64,
@@ -316,7 +316,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "aud_ch3_cntl",
+   "name": "aud_channel3_control",
    "offset": 3145824,
    "access": "r",
    "width": 64,
@@ -330,7 +330,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "aud_ch3_read",
+   "name": "aud_channel3_read_ptr",
    "offset": 3145832,
    "access": "r",
    "width": 64,
@@ -344,7 +344,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "aud_ch3_write",
+   "name": "aud_channel3_write_ptr",
    "offset": 3145840,
    "access": "r",
    "width": 64,
@@ -358,7 +358,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "aud_ch3_depth",
+   "name": "aud_channel3_depth",
    "offset": 3145848,
    "access": "r",
    "width": 64,
@@ -372,7 +372,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "pioflush",
+   "name": "off_304018",
    "offset": 3162136,
    "access": "rw",
    "width": 32,
@@ -386,7 +386,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "isa_ring_base",
+   "name": "isa_ringbase",
    "offset": 3211264,
    "access": "rw",
    "width": 64,
@@ -414,7 +414,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "isa_int_stat",
+   "name": "isa_int_status",
    "offset": 3211280,
    "access": "rw",
    "width": 64,
@@ -456,7 +456,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "par_diag",
+   "name": "par_diagnostic",
    "offset": 3227672,
    "access": "r",
    "width": 64,
@@ -470,7 +470,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "s1_tx_cntl",
+   "name": "s1_tx_control",
    "offset": 3244032,
    "access": "rw",
    "width": 64,
@@ -484,7 +484,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "s1_rx_cntl",
+   "name": "s1_rx_control",
    "offset": 3244064,
    "access": "rw",
    "width": 64,
@@ -498,7 +498,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "s2_tx_cntl",
+   "name": "s2_tx_control",
    "offset": 3260416,
    "access": "rw",
    "width": 64,
@@ -512,7 +512,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "s2_rx_cntl",
+   "name": "s2_rx_control",
    "offset": 3260448,
    "access": "rw",
    "width": 64,
@@ -554,7 +554,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "tmr_ust",
+   "name": "timer_ust",
    "offset": 3407872,
    "access": "r",
    "width": 64,
@@ -568,7 +568,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "tmr_compare1",
+   "name": "timer_compare1",
    "offset": 3407880,
    "access": "r",
    "width": 64,
@@ -582,7 +582,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "tmr_compare2",
+   "name": "timer_compare2",
    "offset": 3407888,
    "access": "r",
    "width": 64,
@@ -596,7 +596,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "tmr_compare3",
+   "name": "timer_compare3",
    "offset": 3407896,
    "access": "r",
    "width": 64,
@@ -610,7 +610,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "tmr_ain",
+   "name": "timer_audio_in",
    "offset": 3407904,
    "access": "r",
    "width": 64,
@@ -624,7 +624,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "tmr_aout1",
+   "name": "timer_audio_out1",
    "offset": 3407912,
    "access": "r",
    "width": 64,
@@ -638,7 +638,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "tmr_aout2",
+   "name": "timer_audio_out2",
    "offset": 3407920,
    "access": "r",
    "width": 64,
@@ -736,7 +736,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "isa_rtc",
+   "name": "isa_rtc_secs",
    "offset": 3801088,
    "access": "rw",
    "width": 8,
@@ -750,7 +750,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "isa_rtc_3a0100",
+   "name": "isa_rtc_secs_alarm",
    "offset": 3801344,
    "access": "w",
    "width": 8,
@@ -764,7 +764,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "isa_rtc_3a0200",
+   "name": "isa_rtc_mins",
    "offset": 3801600,
    "access": "rw",
    "width": 8,
@@ -778,7 +778,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "isa_rtc_3a0300",
+   "name": "isa_rtc_mins_alarm",
    "offset": 3801856,
    "access": "w",
    "width": 8,
@@ -792,7 +792,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "isa_rtc_3a0400",
+   "name": "isa_rtc_hrs",
    "offset": 3802112,
    "access": "rw",
    "width": 8,
@@ -806,7 +806,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "isa_rtc_3a0500",
+   "name": "isa_rtc_hrs_alarm",
    "offset": 3802368,
    "access": "w",
    "width": 8,
@@ -820,7 +820,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "isa_rtc_3a0600",
+   "name": "isa_rtc_wday",
    "offset": 3802624,
    "access": "rw",
    "width": 8,
@@ -834,7 +834,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "isa_rtc_3a0700",
+   "name": "isa_rtc_mday",
    "offset": 3802880,
    "access": "rw",
    "width": 8,
@@ -848,7 +848,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "isa_rtc_3a0800",
+   "name": "isa_rtc_month",
    "offset": 3803136,
    "access": "rw",
    "width": 8,
@@ -862,7 +862,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "isa_rtc_3a0900",
+   "name": "isa_rtc_year",
    "offset": 3803392,
    "access": "rw",
    "width": 8,
@@ -876,7 +876,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "isa_rtc_3a0a00",
+   "name": "isa_rtc_ctrl_a",
    "offset": 3803648,
    "access": "rw",
    "width": 8,
@@ -890,7 +890,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "isa_rtc_3a0b00",
+   "name": "isa_rtc_ctrl_b",
    "offset": 3803904,
    "access": "rw",
    "width": 8,
@@ -904,7 +904,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "isa_rtc_3a0c00",
+   "name": "isa_rtc_ctrl_c",
    "offset": 3804160,
    "access": "r",
    "width": 8,
@@ -918,7 +918,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "isa_rtc_3a0e00",
+   "name": "isa_rtc",
    "offset": 3804672,
    "access": "rw",
    "width": 8,
@@ -932,7 +932,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "isa_rtc_3a4800",
+   "name": "isa_rtc_century",
    "offset": 3819520,
    "access": "rw",
    "width": 8,
@@ -946,7 +946,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "isa_rtc_3a4900",
+   "name": "isa_rtc_mday_alarm",
    "offset": 3819776,
    "access": "w",
    "width": 8,
@@ -960,7 +960,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "isa_rtc_3a4a00",
+   "name": "isa_rtc_ext_ctrl_4a",
    "offset": 3820032,
    "access": "rw",
    "width": 8,
@@ -974,7 +974,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "isa_rtc_3a4b00",
+   "name": "isa_rtc_ext_ctrl_4b",
    "offset": 3820288,
    "access": "rw",
    "width": 8,
@@ -988,20 +988,20 @@
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "AUD_CODEC_CNTL_B_15_0",
+   "name": "AUD_CODEC_CONTROL_B_15_0",
    "value": 65535,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "AUD_CODEC_CNTL_V_10000",
+   "name": "AUD_CODEC_CONTROL_V_10000",
    "value": 65536,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1010,7 +1010,7 @@
    "value": 65535,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1019,7 +1019,7 @@
    "value": 2,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1028,7 +1028,7 @@
    "value": 4064,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1037,7 +1037,7 @@
    "value": 1,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1046,7 +1046,7 @@
    "value": 255,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1055,7 +1055,7 @@
    "value": 1,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1064,7 +1064,7 @@
    "value": 1,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1073,7 +1073,7 @@
    "value": 1,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1082,7 +1082,7 @@
    "value": 3,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1091,7 +1091,7 @@
    "value": 255,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1100,7 +1100,7 @@
    "value": 16,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1109,7 +1109,7 @@
    "value": 64,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1118,7 +1118,7 @@
    "value": 96,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1127,7 +1127,7 @@
    "value": 8,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1136,7 +1136,7 @@
    "value": 128,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1145,7 +1145,7 @@
    "value": 192,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1154,7 +1154,7 @@
    "value": 255,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1163,7 +1163,7 @@
    "value": 256,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1172,7 +1172,7 @@
    "value": 24,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1181,25 +1181,25 @@
    "value": 2560,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_INT_STAT_B_1",
+   "name": "ISA_INT_STATUS_B_1",
    "value": 2,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_INT_STAT_B_8",
+   "name": "ISA_INT_STATUS_B_8",
    "value": 256,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1208,7 +1208,7 @@
    "value": 2,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1217,7 +1217,7 @@
    "value": 16,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1226,7 +1226,7 @@
    "value": 48,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1235,7 +1235,7 @@
    "value": 255,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1244,7 +1244,7 @@
    "value": 1,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1253,7 +1253,7 @@
    "value": 8,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1262,7 +1262,7 @@
    "value": 16,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1271,7 +1271,7 @@
    "value": 32,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1280,7 +1280,7 @@
    "value": 64,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1289,7 +1289,7 @@
    "value": 72,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1298,7 +1298,7 @@
    "value": 128,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1307,7 +1307,7 @@
    "value": 255,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1316,7 +1316,7 @@
    "value": 248,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1325,7 +1325,7 @@
    "value": 240,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1334,7 +1334,7 @@
    "value": 176,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1343,7 +1343,7 @@
    "value": 200,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1352,7 +1352,7 @@
    "value": 64,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1361,7 +1361,7 @@
    "value": 120,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1370,7 +1370,7 @@
    "value": 255,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1379,7 +1379,7 @@
    "value": 176,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1388,7 +1388,7 @@
    "value": 200,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1397,7 +1397,7 @@
    "value": 1,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1406,7 +1406,7 @@
    "value": 2,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1415,7 +1415,7 @@
    "value": 32,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1424,7 +1424,7 @@
    "value": 4,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1433,7 +1433,7 @@
    "value": 5,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1442,7 +1442,7 @@
    "value": 7,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1451,7 +1451,7 @@
    "value": 8,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1460,7 +1460,7 @@
    "value": 13,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1469,7 +1469,7 @@
    "value": 14,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1478,7 +1478,7 @@
    "value": 255,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1487,7 +1487,7 @@
    "value": 1,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1496,7 +1496,7 @@
    "value": 2,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1505,7 +1505,7 @@
    "value": 3,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1514,7 +1514,7 @@
    "value": 6,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1523,7 +1523,7 @@
    "value": 8,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1532,7 +1532,7 @@
    "value": 9,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1541,7 +1541,7 @@
    "value": 10,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1550,7 +1550,7 @@
    "value": 255,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1559,7 +1559,7 @@
    "value": 26,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1568,7 +1568,7 @@
    "value": 2,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1577,7 +1577,7 @@
    "value": 66,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1586,7 +1586,7 @@
    "value": 5,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1595,7 +1595,7 @@
    "value": 8,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1604,7 +1604,7 @@
    "value": 9,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1613,7 +1613,7 @@
    "value": 255,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1622,7 +1622,7 @@
    "value": 256,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1631,7 +1631,7 @@
    "value": 2,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1640,7 +1640,7 @@
    "value": 4,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1649,7 +1649,7 @@
    "value": 5,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1658,7 +1658,7 @@
    "value": 85,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1667,7 +1667,7 @@
    "value": 120,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1676,7 +1676,7 @@
    "value": 135,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1685,7 +1685,7 @@
    "value": 170,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1694,7 +1694,7 @@
    "value": 254,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -1703,439 +1703,439 @@
    "value": 255,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RING_BASE_B_4",
+   "name": "ISA_RINGBASE_B_4",
    "value": 16,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RING_BASE_V_0",
+   "name": "ISA_RINGBASE_V_0",
    "value": 0,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A0100_V_C0",
-   "value": 192,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
-  },
-  {
-   "unit": "mace",
-   "kind": "constant",
-   "name": "ISA_RTC_3A0200_B_4_0",
-   "value": 31,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
-  },
-  {
-   "unit": "mace",
-   "kind": "constant",
-   "name": "ISA_RTC_3A0200_B_5_0",
-   "value": 63,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
-  },
-  {
-   "unit": "mace",
-   "kind": "constant",
-   "name": "ISA_RTC_3A0300_B_7_0",
+   "name": "ISA_RTC_B_7_0",
    "value": 255,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A0400_B_4_0",
-   "value": 31,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
-  },
-  {
-   "unit": "mace",
-   "kind": "constant",
-   "name": "ISA_RTC_3A0400_B_5_0",
-   "value": 63,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
-  },
-  {
-   "unit": "mace",
-   "kind": "constant",
-   "name": "ISA_RTC_3A0400_B_7_0",
-   "value": 255,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
-  },
-  {
-   "unit": "mace",
-   "kind": "constant",
-   "name": "ISA_RTC_3A0500_B_7_0",
-   "value": 255,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
-  },
-  {
-   "unit": "mace",
-   "kind": "constant",
-   "name": "ISA_RTC_3A0600_B_2_0",
-   "value": 7,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
-  },
-  {
-   "unit": "mace",
-   "kind": "constant",
-   "name": "ISA_RTC_3A0700_B_2_0",
-   "value": 7,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
-  },
-  {
-   "unit": "mace",
-   "kind": "constant",
-   "name": "ISA_RTC_3A0700_B_4_0",
-   "value": 31,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
-  },
-  {
-   "unit": "mace",
-   "kind": "constant",
-   "name": "ISA_RTC_3A0700_B_5_0",
-   "value": 63,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
-  },
-  {
-   "unit": "mace",
-   "kind": "constant",
-   "name": "ISA_RTC_3A0800_B_2_0",
-   "value": 7,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
-  },
-  {
-   "unit": "mace",
-   "kind": "constant",
-   "name": "ISA_RTC_3A0800_B_4_0",
-   "value": 31,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
-  },
-  {
-   "unit": "mace",
-   "kind": "constant",
-   "name": "ISA_RTC_3A0900_B_2_0",
-   "value": 7,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
-  },
-  {
-   "unit": "mace",
-   "kind": "constant",
-   "name": "ISA_RTC_3A0A00_B_15_5_3_0",
+   "name": "ISA_RTC_CTRL_A_B_15_5_3_0",
    "value": 65519,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A0A00_B_15_7_5_0",
+   "name": "ISA_RTC_CTRL_A_B_15_7_5_0",
    "value": 65471,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A0A00_B_4",
+   "name": "ISA_RTC_CTRL_A_B_4",
    "value": 16,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A0A00_B_6_5",
+   "name": "ISA_RTC_CTRL_A_B_6_5",
    "value": 96,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A0A00_B_7",
+   "name": "ISA_RTC_CTRL_A_B_7",
    "value": 128,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A0A00_B_7_0",
+   "name": "ISA_RTC_CTRL_A_B_7_0",
    "value": 255,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A0A00_V_10",
+   "name": "ISA_RTC_CTRL_A_V_10",
    "value": 16,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A0A00_V_20",
+   "name": "ISA_RTC_CTRL_A_V_20",
    "value": 32,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A0A00_V_30",
+   "name": "ISA_RTC_CTRL_A_V_30",
    "value": 48,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A0B00_B_15_3_1_0",
+   "name": "ISA_RTC_CTRL_B_B_15_3_1_0",
    "value": 65531,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A0B00_B_15_8_6_0",
+   "name": "ISA_RTC_CTRL_B_B_15_8_6_0",
    "value": 65407,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A0B00_B_7_0",
+   "name": "ISA_RTC_CTRL_B_B_7_0",
    "value": 255,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A0B00_V_2",
+   "name": "ISA_RTC_CTRL_B_V_2",
    "value": 2,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A0B00_V_80",
+   "name": "ISA_RTC_CTRL_B_V_80",
    "value": 128,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A0B00_V_82",
+   "name": "ISA_RTC_CTRL_B_V_82",
    "value": 130,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A0C00_B_7",
+   "name": "ISA_RTC_CTRL_C_B_7",
    "value": 128,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A0E00_B_7_0",
-   "value": 255,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
-  },
-  {
-   "unit": "mace",
-   "kind": "constant",
-   "name": "ISA_RTC_3A0E00_V_1",
+   "name": "ISA_RTC_EXT_CTRL_4A_B_0",
    "value": 1,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A4900_B_7_0",
-   "value": 255,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
-  },
-  {
-   "unit": "mace",
-   "kind": "constant",
-   "name": "ISA_RTC_3A4A00_B_0",
-   "value": 1,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
-  },
-  {
-   "unit": "mace",
-   "kind": "constant",
-   "name": "ISA_RTC_3A4A00_B_15_2",
+   "name": "ISA_RTC_EXT_CTRL_4A_B_15_2",
    "value": 65532,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A4A00_B_1_0",
+   "name": "ISA_RTC_EXT_CTRL_4A_B_1_0",
    "value": 3,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A4A00_B_7_0",
+   "name": "ISA_RTC_EXT_CTRL_4A_B_7_0",
    "value": 255,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A4A00_V_8",
+   "name": "ISA_RTC_EXT_CTRL_4A_V_8",
    "value": 8,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A4B00_B_15_2_0",
+   "name": "ISA_RTC_EXT_CTRL_4B_B_15_2_0",
    "value": 65533,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A4B00_B_7_0",
+   "name": "ISA_RTC_EXT_CTRL_4B_B_7_0",
    "value": 255,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A4B00_V_2",
+   "name": "ISA_RTC_EXT_CTRL_4B_V_2",
    "value": 2,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A4B00_V_81",
+   "name": "ISA_RTC_EXT_CTRL_4B_V_81",
    "value": 129,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A4B00_V_83",
+   "name": "ISA_RTC_EXT_CTRL_4B_V_83",
    "value": 131,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_3A4B00_V_9",
+   "name": "ISA_RTC_EXT_CTRL_4B_V_9",
    "value": 9,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "ISA_RTC_B_5_0",
+   "name": "ISA_RTC_HRS_ALARM_B_7_0",
+   "value": 255,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
+  },
+  {
+   "unit": "mace",
+   "kind": "constant",
+   "name": "ISA_RTC_HRS_B_4_0",
+   "value": 31,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
+  },
+  {
+   "unit": "mace",
+   "kind": "constant",
+   "name": "ISA_RTC_HRS_B_5_0",
    "value": 63,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
+  },
+  {
+   "unit": "mace",
+   "kind": "constant",
+   "name": "ISA_RTC_HRS_B_7_0",
+   "value": 255,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
+  },
+  {
+   "unit": "mace",
+   "kind": "constant",
+   "name": "ISA_RTC_MDAY_ALARM_B_7_0",
+   "value": 255,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
+  },
+  {
+   "unit": "mace",
+   "kind": "constant",
+   "name": "ISA_RTC_MDAY_B_2_0",
+   "value": 7,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
+  },
+  {
+   "unit": "mace",
+   "kind": "constant",
+   "name": "ISA_RTC_MDAY_B_4_0",
+   "value": 31,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
+  },
+  {
+   "unit": "mace",
+   "kind": "constant",
+   "name": "ISA_RTC_MDAY_B_5_0",
+   "value": 63,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
+  },
+  {
+   "unit": "mace",
+   "kind": "constant",
+   "name": "ISA_RTC_MINS_ALARM_B_7_0",
+   "value": 255,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
+  },
+  {
+   "unit": "mace",
+   "kind": "constant",
+   "name": "ISA_RTC_MINS_B_4_0",
+   "value": 31,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
+  },
+  {
+   "unit": "mace",
+   "kind": "constant",
+   "name": "ISA_RTC_MINS_B_5_0",
+   "value": 63,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
+  },
+  {
+   "unit": "mace",
+   "kind": "constant",
+   "name": "ISA_RTC_MONTH_B_2_0",
+   "value": 7,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
+  },
+  {
+   "unit": "mace",
+   "kind": "constant",
+   "name": "ISA_RTC_MONTH_B_4_0",
+   "value": 31,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
+  },
+  {
+   "unit": "mace",
+   "kind": "constant",
+   "name": "ISA_RTC_SECS_ALARM_V_C0",
+   "value": 192,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
+  },
+  {
+   "unit": "mace",
+   "kind": "constant",
+   "name": "ISA_RTC_SECS_B_5_0",
+   "value": 63,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
+  },
+  {
+   "unit": "mace",
+   "kind": "constant",
+   "name": "ISA_RTC_V_1",
+   "value": 1,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
+  },
+  {
+   "unit": "mace",
+   "kind": "constant",
+   "name": "ISA_RTC_WDAY_B_2_0",
+   "value": 7,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
+  },
+  {
+   "unit": "mace",
+   "kind": "constant",
+   "name": "ISA_RTC_YEAR_B_2_0",
+   "value": 7,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -2144,7 +2144,7 @@
    "value": 1,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -2153,7 +2153,7 @@
    "value": 1,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -2162,7 +2162,7 @@
    "value": 2,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -2171,34 +2171,34 @@
    "value": 4,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "PAR_DIAG_B_0",
+   "name": "PAR_DIAGNOSTIC_B_0",
    "value": 1,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "PAR_DIAG_B_1",
+   "name": "PAR_DIAGNOSTIC_B_1",
    "value": 2,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
    "kind": "constant",
-   "name": "PAR_DIAG_B_11_0",
+   "name": "PAR_DIAGNOSTIC_B_11_0",
    "value": 4095,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -2207,7 +2207,7 @@
    "value": 252,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -2216,7 +2216,7 @@
    "value": 4,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -2225,7 +2225,7 @@
    "value": 8,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -2234,7 +2234,7 @@
    "value": 12,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -2243,7 +2243,7 @@
    "value": 255,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -2252,7 +2252,7 @@
    "value": 12320,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -2261,7 +2261,7 @@
    "value": 6,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -2270,7 +2270,7 @@
    "value": 2048,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -2279,7 +2279,7 @@
    "value": 1283,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -2288,7 +2288,7 @@
    "value": 34303,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -2297,7 +2297,7 @@
    "value": 36351,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -2306,7 +2306,7 @@
    "value": 4261412864,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -2315,7 +2315,7 @@
    "value": 4278190080,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -2324,7 +2324,7 @@
    "value": 1,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   },
   {
    "unit": "mace",
@@ -2333,7 +2333,7 @@
    "value": 15,
    "count": 1,
    "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code)"
+   "from": "census: loads and stores in the shipped binaries; names from the MACE I/O ASIC Specification, chip revision 2.0, register title (applied by the census join after the offsets were read from the code), renamed to the public NetBSD and Linux driver name where one exists (config name_audit)"
   }
  ]
 }
