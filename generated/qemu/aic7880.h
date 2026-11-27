@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 15116add7e0ce651b28233c22790287e6760ce4b6a66ce01c451d48bb2580e6f */
+/* input sha256 34d1cfef8c7bdfdef20a62dc33f43102e610ac0f7d949e0332efb7d84e29d41c */
 /* Adaptec AIC-7880 SCSI controller on the O2: PCI configuration and device
  * registers */
 /* Names are SGI_AIC7880_*; name source: public (Adaptec AIC-7870 Data Book,
@@ -29,7 +29,7 @@ REG8(SGI_AIC7880_SXFRCTL0, 0x1) /* inferred */
 #define SGI_AIC7880_SXFRCTL0_RSVD 0x1u /* inferred */
 FIELD(SGI_AIC7880_SXFRCTL0, DFON, 7, 1) /* inferred */
 FIELD(SGI_AIC7880_SXFRCTL0, DFPEXP, 6, 1) /* inferred */
-FIELD(SGI_AIC7880_SXFRCTL0, FAST20, 5, 1) /* inferred */
+FIELD(SGI_AIC7880_SXFRCTL0, FAST20, 5, 1) /* established */
 FIELD(SGI_AIC7880_SXFRCTL0, CLRSTCNT, 4, 1) /* inferred */
 FIELD(SGI_AIC7880_SXFRCTL0, SPIOEN, 3, 1) /* inferred */
 FIELD(SGI_AIC7880_SXFRCTL0, SCAMEN, 2, 1) /* inferred */
@@ -563,6 +563,7 @@ FIELD(SGI_AIC7880_BASEADR1, MSPACEIND, 0, 1) /* inferred */
 
 REG32(SGI_AIC7880_EXROMCTL, 0x30) /* inferred */
 #define SGI_AIC7880_EXROMCTL_RESET 0x0u /* inferred */
+#define SGI_AIC7880_EXROMCTL_RO 0xf800u /* inferred */
 #define SGI_AIC7880_EXROMCTL_RSVD 0x7feu /* inferred */
 FIELD(SGI_AIC7880_EXROMCTL, MBAXROM, 16, 16) /* inferred */
 FIELD(SGI_AIC7880_EXROMCTL, EXROMEN, 0, 1) /* inferred */

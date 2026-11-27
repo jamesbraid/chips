@@ -49,7 +49,7 @@ doc = "SCSI transfer control 0. The book's table gives six writable bits (size 6
 [registers.sxfrctl0.fields]
 dfon = { bits = [7, 7], grade = "inferred", doc = "digital filtering of the incoming REQ# and ACK#; the filter period follows the SCSIRATE rate and DFPEXP (12.5 to 25 ns above 5 MB/s, 50 to 75 ns at or below)" }
 dfpexp = { bits = [6, 6], grade = "inferred", doc = "raises the minimum filter period from 50 to 62.5 ns at or below 5 MB/s; no effect above it" }
-fast20 = { bits = [5, 5], grade = "inferred", from = "Linux drivers/scsi/aic7xxx/aic7xxx.reg@db2ddb87143519e20a95aa36c60b36107b736a58", doc = "Ultra transfer control in the public Linux register file (software expectation for the AIC-7880); the AIC-7870 book lists bit 5 as not used, always zero" }
+fast20 = { bits = [5, 5], grade = "established", from = "IRIX 6.5.30 IP32 adphim.a, him.o, Ph_ClearFast20Reg (whole function read): clears this bit with the per-target Ultra enable byte in scratch RAM (offset 0x30, Linux ULTRA_ENB), the byte-lane swapped accesses at +2 and +0x33; Linux drivers/scsi/aic7xxx/aic7xxx.reg@db2ddb87143519e20a95aa36c60b36107b736a58 (FAST20 0x20 in SXFRCTL0) and aic7xxx.h, where AHC_AIC7880_FE adds AHC_ULTRA to the AIC-7870 features", doc = "Ultra (20 MHz) transfer enable, set for targets that run Ultra rates. Established as the shipped O2 driver's and the public Linux driver's use of this chip; the AIC-7870 book calls bit 5 not used, and what the bit does inside the chip is not documented here. The IRIX function is guarded by a per-adapter flag whose meaning was not read." }
 clrstcnt = { bits = [4, 4], grade = "inferred", doc = "writing 1 zeroes STCNT and SHADDR; self-clearing and always reads back as zero" }
 spioen = { bits = [3, 3], grade = "inferred", doc = "automatic PIO: each SCSIDATL access triggers one transfer; must stay set for the whole PIO transfer; SCSIEN or SDMAEN override it" }
 scamen = { bits = [2, 2], grade = "inferred", doc = "SCAM level 1 protocol support: gives full control of the bus signals and enables the CLKOUT timer in SELTIMER; selection time-outs then do not assert RST#" }
@@ -103,7 +103,7 @@ doc = "SCSI rate: the synchronous data-phase rate and the maximum REQ/ACK offset
 
 [registers.scsirate.fields]
 widexfer = { bits = [7, 7], grade = "inferred", doc = "16-bit transfers happen on the bus only when this bit and SBLKCTL SELWIDE are both set" }
-sxfr = { bits = [6, 4], grade = "inferred", enums = { mhz10 = { value = 0, grade = "inferred" }, mhz8 = { value = 1, grade = "inferred" }, mhz6_7 = { value = 2, grade = "inferred" }, mhz5_7 = { value = 3, grade = "inferred" }, mhz5 = { value = 4, grade = "inferred" }, mhz4_4 = { value = 5, grade = "inferred" }, mhz4 = { value = 6, grade = "inferred" }, mhz3_6 = { value = 7, grade = "inferred" } }, doc = "synchronous rate select: REQ#/ACK# width and period for a 40 MHz clock (2T/4T to 2T/11T and 4T/8T to 4T/11T); below 3.6 MB/s use asynchronous mode" }
+sxfr = { bits = [6, 4], grade = "inferred", enums = { mhz10 = { value = 0, grade = "inferred" }, mhz8 = { value = 1, grade = "inferred" }, mhz6_7 = { value = 2, grade = "inferred" }, mhz5_7 = { value = 3, grade = "inferred" }, mhz5 = { value = 4, grade = "inferred" }, mhz4_4 = { value = 5, grade = "inferred" }, mhz4 = { value = 6, grade = "inferred" }, mhz3_6 = { value = 7, grade = "inferred" } }, doc = "synchronous rate select: REQ#/ACK# width and period for a 40 MHz clock (2T/4T to 2T/11T and 4T/8T to 4T/11T); below 3.6 MB/s use asynchronous mode. In the public Linux rate table the Ultra rates are values 0, 1 and 2 with SXFRCTL0 FAST20 set (20, 16 and 13.4 MB/s; software expectation)" }
 sofs = { bits = [3, 0], grade = "inferred", doc = "synchronous offset; 0 is asynchronous; 1 to 8 are valid for wide transfers and 1 to 15 for narrow; applies to data phases only" }
 
 [registers.scsiid]
@@ -1252,6 +1252,7 @@ access = "rw"
 width = 32
 space = "aic7880_pci_config"
 reset = 0x0
+ro = 0xf800
 rsvd = 0x7fe
 grade = "inferred"
 from = "Adaptec AIC-7870 Data Book, PDF pp. 121, 122, 62 (printed 4-52, 4-53, 3-8); sibling"
@@ -1305,7 +1306,7 @@ reset = 0x8
 ro = 0xff
 grade = "inferred"
 from = "Adaptec AIC-7870 Data Book, PDF pp. 126, 62 (printed 4-57, 3-8); sibling"
-doc = "Maximum latency, in 0.25 microsecond units: 8. The bit diagram prints bit 27 as zero, which would read 0; the table and the description say 8."
+doc = "Maximum latency, in 0.25 microsecond units: 8. The summary diagram (PDF 67) prints bit 27 as one, the description diagram (PDF 126) as zero, which would read 0; the table and the description text say 8."
 
 [registers.devconfig]
 offset = 0x40
@@ -1336,7 +1337,7 @@ ro = 0xff
 rsvd = 0xf8
 grade = "inferred"
 from = "Adaptec AIC-7870 Data Book, PDF pp. 129, 62 (printed 4-60, 3-8); sibling"
-doc = "Device status, the second byte of the doubleword at 0x40: the book numbers its bits 10 to 8. The values depend on the board (the RAMPS#, EXTARBACK# and PCI voltage pins at reset), so no reset value is recorded. Bits 7:3 read zero."
+doc = "Device status, the second byte of the doubleword at 0x40: the book numbers its bits 10 to 8. The values depend on the board (the RAMPS#, EXTARBACK# and PCI voltage pins at reset), so no reset value is recorded. The book says bits 7:3 read zero; the public Linux driver names bit 4 (configuration bit 12) REXTVALID, read on Ultra parts to check the external precision resistor, so the AIC-7880 may keep a bit there."
 
 [registers.devstatus.fields]
 mportmode = { bits = [2, 2], grade = "inferred", doc = "memory port mode: 1 single-user (EXTARBACK# asserted at reset), 0 multi-user (book bit 10)" }
@@ -1348,7 +1349,7 @@ name_source = "ours"
 width = 32
 grade = "inferred"
 from = "Linux drivers/scsi/aic7xxx (Library checkout db2ddb87143519e20a95aa36c60b36107b736a58), the sequencer download code; the opcode map from the same driver tree's assembler opcode table; instruction RAM 512 words of 29 bits, Adaptec AIC-7870 Data Book PDF p. 4 (printed 1-5); sibling"
-doc = "One sequencer instruction word in the layout the public driver downloads to the pre-Ultra2 parts: 29 bits used, written to SEQRAM as four bytes, least significant first. The ALU and shift forms (opcodes 0 to 7). Bits 31:29 are not used."
+doc = "One sequencer instruction word in the layout the public driver downloads to the pre-Ultra2 parts: 29 bits used, written to SEQRAM as four bytes, least significant first. The ALU and shift forms (opcodes 0 to 7). Bits 31:29 are not used. The public Linux download code rewrites BMOV (6) to AND with 0xff on chips without a command channel, which the AIC-7880 feature set lacks, and rejects MVI16 (7), so neither is downloaded for this chip."
 
 [words.SEQ_ALU_INSTRUCTION.fields]
 immediate = { bits = [7, 0], grade = "inferred", doc = "immediate operand; for the shift and rotate form the shift control; for BMOV the byte count" }

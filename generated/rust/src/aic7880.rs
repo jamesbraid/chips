@@ -1,7 +1,7 @@
 // @generated from devices/aic7880/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 15116add7e0ce651b28233c22790287e6760ce4b6a66ce01c451d48bb2580e6f
+// input sha256 34d1cfef8c7bdfdef20a62dc33f43102e610ac0f7d949e0332efb7d84e29d41c
 // Adaptec AIC-7880 SCSI controller on the O2: PCI configuration and device registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -116,7 +116,7 @@ pub mod sxfrctl0 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod fast20 { // bits 5:5, inferred
+    pub mod fast20 { // bits 5:5, established
         pub const SHIFT: u32 = 5;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -2758,7 +2758,7 @@ pub mod mingnt {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x3e;
 }
-/// Maximum latency, in 0.25 microsecond units: 8. The bit diagram prints bit 27 as zero, which would read 0; the table and the description say 8. (inferred)
+/// Maximum latency, in 0.25 microsecond units: 8. The summary diagram (PDF 67) prints bit 27 as one, the description diagram (PDF 126) as zero, which wou (inferred)
 pub mod maxlat {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x3f;

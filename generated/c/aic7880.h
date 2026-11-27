@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 15116add7e0ce651b28233c22790287e6760ce4b6a66ce01c451d48bb2580e6f */
+/* input sha256 34d1cfef8c7bdfdef20a62dc33f43102e610ac0f7d949e0332efb7d84e29d41c */
 /* Adaptec AIC-7880 SCSI controller on the O2: PCI configuration and device
  * registers */
 #ifndef AIC7880_GEN_H
@@ -60,7 +60,7 @@
 #define AIC7880_SXFRCTL0_DFPEXP_SHIFT                6 /* inferred */
 #define AIC7880_SXFRCTL0_DFPEXP_MASK                 0x1u
 #define AIC7880_SXFRCTL0_DFPEXP_INPLACE (AIC7880_SXFRCTL0_DFPEXP_MASK << AIC7880_SXFRCTL0_DFPEXP_SHIFT)
-#define AIC7880_SXFRCTL0_FAST20_SHIFT                5 /* inferred */
+#define AIC7880_SXFRCTL0_FAST20_SHIFT                5 /* established */
 #define AIC7880_SXFRCTL0_FAST20_MASK                 0x1u
 #define AIC7880_SXFRCTL0_FAST20_INPLACE (AIC7880_SXFRCTL0_FAST20_MASK << AIC7880_SXFRCTL0_FAST20_SHIFT)
 #define AIC7880_SXFRCTL0_CLRSTCNT_SHIFT              4 /* inferred */
@@ -1485,8 +1485,9 @@
 #define AIC7880_MINGNT_OFFSET                        0x3eu /* inferred */
 
 /*
- * Maximum latency, in 0.25 microsecond units: 8. The bit diagram prints bit 27
- * as zero, which would read 0; the table and the description say 8.
+ * Maximum latency, in 0.25 microsecond units: 8. The summary diagram (PDF 67)
+ * prints bit 27 as one, the description diagram (PDF 126) as zero, which would
+ * read 0; the table and the description text say 8.
  */
 /* maxlat: r8, space aic7880_pci_config, reset 0x8; Adaptec AIC-7870 Data Book,
  * PDF pp. 126, 62 (printed 4-57, 3-8); sibling */
@@ -1530,8 +1531,10 @@
 /*
  * Device status, the second byte of the doubleword at 0x40: the book numbers
  * its bits 10 to 8. The values depend on the board (the RAMPS#, EXTARBACK# and
- * PCI voltage pins at reset), so no reset value is recorded. Bits 7:3 read
- * zero.
+ * PCI voltage pins at reset), so no reset value is recorded. The book says bits
+ * 7:3 read zero; the public Linux driver names bit 4 (configuration bit 12)
+ * REXTVALID, read on Ultra parts to check the external precision resistor, so
+ * the AIC-7880 may keep a bit there.
  */
 /* devstatus: r8, space aic7880_pci_config, reset unknown; Adaptec AIC-7870 Data
  * Book, PDF pp. 129, 62 (printed 4-60, 3-8); sibling */
@@ -1676,7 +1679,9 @@
  * One sequencer instruction word in the layout the public driver downloads to
  * the pre-Ultra2 parts: 29 bits used, written to SEQRAM as four bytes, least
  * significant first. The ALU and shift forms (opcodes 0 to 7). Bits 31:29 are
- * not used.
+ * not used. The public Linux download code rewrites BMOV (6) to AND with 0xff
+ * on chips without a command channel, which the AIC-7880 feature set lacks, and
+ * rejects MVI16 (7), so neither is downloaded for this chip.
  */
 /* word SEQ_ALU_INSTRUCTION: 32 bits; Linux drivers/scsi/aic7xxx (Library
  * checkout db2ddb87143519e20a95aa36c60b36107b736a58), the sequencer download

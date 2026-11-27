@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "15116add7e0ce651b28233c22790287e6760ce4b6a66ce01c451d48bb2580e6f",
+ "input_sha256": "34d1cfef8c7bdfdef20a62dc33f43102e610ac0f7d949e0332efb7d84e29d41c",
  "schema": "defs-flat/1",
  "source": "devices/aic7880/registers.toml",
  "profile": "public",
@@ -130,8 +130,7 @@
    "name": "sxfrctl0.fast20",
    "hi": 5,
    "lo": 5,
-   "grade": "inferred",
-   "from": "Linux drivers/scsi/aic7xxx/aic7xxx.reg@db2ddb87143519e20a95aa36c60b36107b736a58"
+   "grade": "established"
   },
   {
    "unit": "aic7880",
