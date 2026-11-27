@@ -1214,7 +1214,7 @@ access = "r"
 width = 64
 grade = "established"
 reset = "unknown"
-from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name SH2_MEM_ERROR_SUMMARY, 45 fields), routine 0xff4809e0 (read at site 0xff480d6c, offset 0xb8)"
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name SH2_MEM_ERROR_SUMMARY, 39 named fields in 45 entries), routine 0xff4809e0 (read at site 0xff480d6c, offset 0xb8)"
 doc = "Memory controller error summary, one bit per source; the name and the fields are the PROM's own table, not Linux. The PROM clears it through the alias before every memory BIST command and reads it only in the failure report. Bit 39 (BIST_DONE) is the one the alias write after a completed command names. A model reads 0 on a pass. Offset in the local window (add 0x2_0000_0000); no source defines the reset value."
 
 [add.registers.mem_error_summary.fields]

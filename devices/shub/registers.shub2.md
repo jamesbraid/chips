@@ -1,6 +1,6 @@
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 eb05e2868d6dc62ff34cec3f9347cd36952431078571cdcabd7a01bc83780bec -->
+<!-- input sha256 55ac5491117b069a69e15f33963de778ef6bba1a5aaf62359708e36362cef5f5 -->
 
 # SHub 2 registers outside the I/O interface, differences from SHub 1
 
