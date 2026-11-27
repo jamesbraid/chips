@@ -14,6 +14,11 @@ Written 2026-11-26 from [README.md](README.md) and the question files in this di
 | Pass 2: new narrowed entry (NASID router weight table) | 1 |
 | Settled-unknown after pass 2 | 100 |
 | Remaining open after pass 2, of which 11 re-triaged and kept | 105 |
+| Pass 3 (2026-11-26): settled-unknown table entries audited | 89 |
+| Pass 3: reopened to open, with a route | 17 |
+| Pass 3: confirmed unknown (audit line added) | 64 |
+| Pass 3: unsure | 8 |
+| Settled-unknown after pass 3 (72 table rows, of which 8 unsure, plus 11 re-triaged) | 83 |
 
 Pass 2 reading: the six NASID entries (rows 46 to 50 and 63) and two settled-unknown entries (the discovery table's type codes, the Tigon PCI State offset) are settled; the R-brick L1 entries (five) and the AIC-7880 entry are reopened with a held binary or public driver as the route; the scratch 1 entry (row 39) is narrowed. Pass 1 text follows for the unchanged rows.
 
@@ -183,96 +188,78 @@ Each entry carries a "Settled-unknown 2026-11-26" (or 2026-11-27, from the re-tr
 
 | Entry | Where | Needs |
 |---|---|---|
-| Chip numbering inside the shared Bridge-family accessors: the type 3 part. | README.md:45 | document or source |
-| Xbow: what a widget does when its port is link-reset. | README.md:72 | document and hardware |
-| CRIME: what the identification register's upper word holds on a CRIME 1.5; where the CPU error status lives on a 1.5. | README.md:79 | hardware |
-| MACE: revision strap at `0x310000` bit 4. | README.md:100 | hardware |
-| MACE: calendar-clock user RAM stride. | README.md:102 | hardware |
-| IP35 PROM: the 1 GHz R16000 configuration word. | README.md:112 | hardware |
-| Origin 300 option slots on XBridge head E: INTB to INTD and the slot labels. | README.md:115 | document or source |
-| IP27 and IP35: where the processor's reset mode bits come from. | README.md:118 | hardware |
-| HEART large PIO window: what the silicon decodes. | README.md:126 | hardware |
-| PIC fields and revisions. | README.md:129 | document or source |
-| PIC interrupt loss and DMA write granularity. | README.md:131 | document and hardware |
-| PIC direct-window lane sense (Device bit 19). | README.md:139 | hardware |
-| PIC force register and enable gating. | README.md:148 | hardware |
-| Bedrock processor-interface performance registers: fields and reset values. | README.md:164 | hardware |
-| Bedrock error status clear: the second-error and read effects. | README.md:166 | hardware |
-| Bedrock pending bits 25 to 34: what sets bits 29 to 34. | README.md:168 | hardware |
-| IOC3: why interrupts are polled while the top interrupt bits are enabled. | README.md:174 | document or source |
-| IOC4: why the word at `0x24` is cleared only from revision 79. | README.md:176 | document or source |
-| CRIME rendering engine: field layouts the specification does not print. | README.md:180 | binary |
-| DM8 board contents: sub-device ID, EEPROM image, part numbers. | README.md:196 | document or source |
-| DM8 converter identities. | README.md:206 | document or source |
-| Tezro tower onboard audio chip. | README.md:209 | document or source |
-| The SGI "basic audio" PCI option and the release that added `emu_dd`. | README.md:212 | document or source |
-| IP22-family audio objects. | README.md:215 | document or source |
-| Fuel and Octane support for the DM8; Fuel support for the RAD board. | README.md:221 | document or source |
-| USB audio converter for the Fuel (007-4530-001). | README.md:224 | document or source |
-| BCM5701 on the IO9: the DMA share of the time from transmit doorbell to receive completion. | README.md:267 | hardware |
-| IP35 PROM: the wall-clock length of the L1 request timeout. | README.md:277 | hardware |
-| Onyx 3000 N-brick: the widget a G-brick pipe answers at behind an N-brick. | README.md:289 | hardware |
-| IP35 network port reset: reach of the local reset. | README.md:292 | hardware |
-| DM2: widget revision, XG reset values and the meaning of widget status bit 5. | README.md:300 | hardware |
-| DM2: VBOB message set and replies. | README.md:302 | hardware |
-| Onyx 3000 G-brick L1: the three conflicting rows of the management tables. | README.md:309 | document or source |
-| Onyx 3000 G-brick L1: its identity and its addressing. | README.md:312 | document or source |
-| Onyx 3000 G-brick pipes: whether two pipes split across two I/O bricks, and which pipe number the two RM-count statements use. | README.md:315 | hardware |
-| Onyx 3000 G-brick pipes: whether an IR3 and an IR4 pipe, or the older InfiniteReality and InfiniteReality2 sets, can share one G-brick or one pipe. | README.md:318 | document or source |
-| InfiniteReality4: the RM11 count per pipe, and the pipe's total texture memory. | README.md:321 | document or source |
-| N-brick: which G-brick pipe sits on which N-brick pipe connector pair. | README.md:324 | hardware |
-| HPC3 Ethernet: the width of the receive descriptor write-back. | README.md:328 | hardware |
-| HPC3 Ethernet: the update rule of the receive current descriptor pointer, and why IRIX writes it at initialisation. | README.md:331 | hardware |
-| HPC3 Ethernet: the update rules of the transmit pointers at offsets `0x1a000` and `0x1a004`. | README.md:334 | hardware |
-| HPC3 Ethernet: the status of a lost frame while the receive channel is stopped, and whether the FIFO drains. | README.md:337 | hardware |
-| HPC3 Ethernet: how receive buffer overflow is cleared. | README.md:340 | hardware |
-| HPC3 Ethernet: the IRIX 6.5.22 driver. | README.md:343 | binary |
-| O2 secondary cache block size. | README.md:350 | document or source |
-| R10000 alias results. | README.md:352 | document or source |
-| R10000 secondary index width. | README.md:354 | document or source |
-| R10000 CACHE exception registers. | README.md:356 | document or source |
-| R10000 primary I refill way choice. | README.md:358 | document or source |
-| R14000 Config write mask. | README.md:360 | document or source |
-| R14000 Config bit 24. | README.md:362 | document or source |
-| R14000 soft reset preservation. | README.md:364 | hardware |
-| R14000 partial LWR upper word. | README.md:366 | document or source |
-| R14000 narrow big-endian store lanes. | README.md:368 | hardware |
-| R10000 hit after a virtual-index mismatch. | README.md:370 | hardware |
-| R10000 secondary doubleword order. | README.md:372 | hardware |
-| R10000 primary I tag width. | README.md:374 | document or source |
-| R10000 never-written secondary quadword. | README.md:376 | hardware |
-| Primary instruction and data independence. | README.md:378 | document or source |
-| MACE PCI DMA visibility. | README.md:380 | document or source |
-| O2 system ROM: which flash part and wiring each O2 revision uses. | README.md:382 | document or source |
-| O2 system ROM: protection and boot-block lock state of a fitted flash. | README.md:384 | document or source |
-| O2 system ROM: offset of a programmed image. | README.md:386 | document or source |
-| AT29C040A chip erase. | README.md:388 | document or source |
-| O2 system ROM: first fetch after reset. | README.md:390 | hardware |
-| Origin 300 NUMAlink module: the router chip identity and revision. | README.md:392 | document or source |
-| Origin 300 PCI expansion module: the BIC's silicon, slot data width and EEPROM. | README.md:394 | document or source |
-| Origin 3000 MetaRouter graphs: node-number distribution and the global barrier at 128 hubs. | README.md:405 | hardware |
-| Origin 3000 router role: the pins behind register `0x50` bits 23:20. | README.md:407 | hardware |
-| Origin 3000 416-processor drawing: 204 cables. | README.md:409 | document or source |
-| Origin 3900 router cabling: R-brick ports and the half-full sizes. | README.md:412 | document or source |
-| Origin 3000 and 3900 I/O racks at the large sizes. | README.md:414 | document or source |
-| Origin 200 slots 5 and 7: the chassis position of each PCI device. | README.md:417 | document or source |
-| Origin 200 device 4. | README.md:419 | document or source |
-| R-brick: the router ASIC register layout on the fitted revision. | README.md:428 | document or source |
-| R-brick: height and the second router in the 8-to-16-processor bundles. | README.md:436 | document or source |
-| SEEQ 80C03: the 80C03 data sheet. | README.md:441 | document or source |
-| SEEQ 80C03: the encoding of the inter-packet gap register, and whether the transmit command needs `0xf0`. | README.md:444 | hardware |
-| Tigon: when bit 20 of the PCI State register shows the host-selected width after reset. | README.md:449 | document or source |
-| Visual Workstation open points. | README.md:505 | document or source |
-| Visual Workstation reset values and extents. | README.md:510 | document or source |
-| IP35 host crossbar port: what fixes `II_WCR[3:0]`. | README.md:516 | hardware |
-| Lithium audio and AD1843 open points. | README.md:521 | document or source |
-| HAL follow-on open points. | README.md:526 | document or source |
-| Ethernet interrupt control, NT 4.0 pointer and Server service open points. | README.md:533 | document or source |
-| Indigo audio: the DSP56001 block and HAL1. | README.md:570 | document or source |
-| TPU: instruction semantics, microcode, library and arithmetic. | README.md:575 | document and hardware |
-| O2 R5000-family modules: the mode-PROM pad wiring and the software cold reset. | README.md:580 | document or source |
-| O2 rear serial ports: line drivers and the 6.5.22 and 6.5.30 drivers. | README.md:582 | document or source |
-
+| Chip numbering inside the shared Bridge-family accessors: the type 3 part. | README.md:45 | document or source audited 2026-11-26: searched SN2 and mainline Linux trees for PCI IDs 0xe000 and 0xe010 (none for a PIC or Bridge part), IRIX 6.5.30 headers sys/PCI, sys/xtalk and sys/SN (only Hub constants), the held Bridge and Crossbow specifications, and the Library for a PIC or Bridge overview. |
+| Xbow: what a widget does when its port is link-reset. | README.md:72 | document and hardware audited 2026-11-26: searched the Library for the Crosstalk interface specification (only the Crossbow specification, already held), and the held Crossbow specification for link-reset text (Crossbow side only). |
+| CRIME: what the identification register's upper word holds on a CRIME 1.5; where the CPU error status lives on a 1.5. | README.md:79 | hardware audited 2026-11-26: searched the held CRIME 1.5 specification (CPU error status at 0x4048) and the IRIX 6.5.7m source for the 0x48 and 0x4048 offsets (no 1.5 readback). |
+| MACE: revision strap at `0x310000` bit 4. | README.md:100 | hardware audited 2026-11-26: searched the held MACE specification for 0x310000 (absent; its revision code sits in the video header). |
+| MACE: calendar-clock user RAM stride. | README.md:102 | hardware audited 2026-11-26: searched the held MACE specification calendar-clock section (no read of the user RAM on a part). |
+| IP35 PROM: the 1 GHz R16000 configuration word. | README.md:112 | hardware audited 2026-11-26: searched the Library for the R16000 1 GHz processor (no PROM word, manual or capture names a 1 GHz configuration word). |
+| Origin 300 option slots on XBridge head E: INTB to INTD and the slot labels. | README.md:115 | document or source audited 2026-11-26: searched the Library for Origin 300 NUMAlink and option-module documents (only the Origin 3000 future-work note and a PROM update thread). |
+| HEART large PIO window: what the silicon decodes. | README.md:126 | hardware audited 2026-11-26: searched the Library for HEART window documentation (the Bridge ASIC specification rev 4.0 gives the widget space map, not the HEART decode). |
+| PIC fields and revisions. | README.md:129 | document or source audited 2026-11-26: searched the Library for PIC and Altix bridge specifications (none held). |
+| PIC interrupt loss and DMA write granularity. | README.md:131 | document and hardware audited 2026-11-26: searched the Library for PIC interrupt-packet and DMA specifications (none held). |
+| PIC direct-window lane sense (Device bit 19). | README.md:139 | hardware audited 2026-11-26: searched the Library for PIC specifications (none held). |
+| PIC force register and enable gating. | README.md:148 | hardware audited 2026-11-26: searched the Library for PIC specifications (none held). |
+| Bedrock processor-interface performance registers: fields and reset values. | README.md:164 | hardware audited 2026-11-26: searched the Library for Bedrock and SHub register specifications (hits are our own datasheets and a source map, no vendor specification). |
+| Bedrock error status clear: the second-error and read effects. | README.md:166 | hardware audited 2026-11-26: searched the Library for Bedrock and SHub register specifications (hits are our own datasheets and a source map, no vendor specification). |
+| Bedrock pending bits 25 to 34: what sets bits 29 to 34. | README.md:168 | hardware audited 2026-11-26: searched the Library for Bedrock and SHub register specifications (hits are our own datasheets and a source map, no vendor specification). |
+| IOC4: why the word at `0x24` is cleared only from revision 79. | README.md:176 | document or source audited 2026-11-26: searched the SN2 Linux tree's IOC4 documentation (no 0x24 or revision-79 text), the Linux IOC4 serial driver (minimum firmware revision 62 only), the IRIX 6.5.7m source for IOC4 revision checks (none), and the Library for IOC4 revision (our IOC3 datasheet only). |
+| CRIME rendering engine: field layouts the specification does not print. | README.md:180 | binary UNSURE 2026-11-26: IRIX 6.5.30 library file names hold no CRIME renderer; the contents of the shipped binaries were not searched and the Library was not searched for this entry. |
+| DM8 board contents: sub-device ID, EEPROM image, part numbers. | README.md:196 | document or source audited 2026-11-26: searched the Library for DM8 and digital-media audio terms (the Digital Media Programming Guide and our Tezro datasheet; no board parts list). |
+| DM8 converter identities. | README.md:206 | document or source audited 2026-11-26: searched the Library for DM8 and digital-media audio terms (no board photograph or converter datasheet among the hits). |
+| Tezro tower onboard audio chip. | README.md:209 | document or source audited 2026-11-26: searched the Library for DM8 and digital-media audio terms (no tower hinv or daughtercard photograph among the hits). |
+| The SGI "basic audio" PCI option and the release that added `emu_dd`. | README.md:212 | document or source audited 2026-11-26: searched IRIX 6.5.7m for basic-audio and emu_dd (none); the held IRIX 6.5.30 media has emu_dd only in the IP35 boot set; the overlays between 6.5.23 and 6.5.29 are not held, so the release that added it cannot be pinned. |
+| IP22-family audio objects. | README.md:215 | document or source UNSURE 2026-11-26: the IRIX 6.5.30 IP22 boot set was searched for audio object names (none found by name); the dmedia package's IP22 object directory was not located. |
+| Fuel and Octane support for the DM8; Fuel support for the RAD board. | README.md:221 | document or source audited 2026-11-26: searched the Library for DM8 and Fuel support (digital-media guide and our datasheets only; no hinv or support list). |
+| USB audio converter for the Fuel (007-4530-001). | README.md:224 | document or source UNSURE 2026-11-26: the Fuel USB digital audio converter quick start guide (007-4530-001), which the entry names, is published; it was not read for descriptor data. |
+| BCM5701 on the IO9: the DMA share of the time from transmit doorbell to receive completion. | README.md:267 | hardware audited 2026-11-26: searched the Library for Broadcom and Tigon networking documents (our bcm570x datasheet only; no DMA timing). |
+| Onyx 3000 N-brick: the widget a G-brick pipe answers at behind an N-brick. | README.md:289 | hardware audited 2026-11-26: searched the Library for Onyx 3000 bricks and N-brick hinv listings (none held). |
+| IP35 network port reset: reach of the local reset. | README.md:292 | hardware audited 2026-11-26: searched the Library for Bedrock specifications (none held). |
+| DM2: widget revision, XG reset values and the meaning of widget status bit 5. | README.md:300 | hardware audited 2026-11-26: searched the Library for DM2 and VBOB board documents (only the graphics discovery note). |
+| DM2: VBOB message set and replies. | README.md:302 | hardware audited 2026-11-26: searched the Library for DM2 and VBOB board documents (only the graphics discovery note). |
+| Onyx 3000 G-brick L1: the three conflicting rows of the management tables. | README.md:309 | document or source audited 2026-11-26: searched the Library for 108-0241-001 (no hit); the held neighbours, 108-0240-002 (Origin 3000 system architecture) and a Linux networking guide, are not the System Controllers manual. |
+| Onyx 3000 G-brick L1: its identity and its addressing. | README.md:312 | document or source audited 2026-11-26: searched the Library for 108-0241-001 (no hit); the held neighbours are not the System Controllers manual. |
+| Onyx 3000 G-brick pipes: whether two pipes split across two I/O bricks, and which pipe number the two RM-count statements use. | README.md:315 | hardware audited 2026-11-26: searched the Library for InfiniteReality and G-brick pipe documents (only our graphics notes). |
+| Onyx 3000 G-brick pipes: whether an IR3 and an IR4 pipe, or the older InfiniteReality and InfiniteReality2 sets, can share one G-brick or one pipe. | README.md:318 | document or source audited 2026-11-26: searched the Library for InfiniteReality and G-brick pipe documents (only our graphics notes). |
+| InfiniteReality4: the RM11 count per pipe, and the pipe's total texture memory. | README.md:321 | document or source audited 2026-11-26: searched the Library for InfiniteReality and G-brick pipe documents (only our graphics notes). |
+| N-brick: which G-brick pipe sits on which N-brick pipe connector pair. | README.md:324 | hardware audited 2026-11-26: searched the Library for N-brick cabling (none held). |
+| HPC3 Ethernet: the width of the receive descriptor write-back. | README.md:328 | hardware audited 2026-11-26: searched the Library for HPC3 Ethernet (only our notes and an OpenBSD boot log; public drivers show software expectations, not the chip rule). |
+| HPC3 Ethernet: the update rule of the receive current descriptor pointer, and why IRIX writes it at initialisation. | README.md:331 | hardware audited 2026-11-26: searched the Library for HPC3 Ethernet (only our notes and an OpenBSD boot log; public drivers show software expectations, not the chip rule). |
+| HPC3 Ethernet: the update rules of the transmit pointers at offsets `0x1a000` and `0x1a004`. | README.md:334 | hardware audited 2026-11-26: searched the Library for HPC3 Ethernet (only our notes and an OpenBSD boot log; public drivers show software expectations, not the chip rule). |
+| HPC3 Ethernet: the status of a lost frame while the receive channel is stopped, and whether the FIFO drains. | README.md:337 | hardware audited 2026-11-26: searched the Library for HPC3 Ethernet (only our notes and an OpenBSD boot log; public drivers show software expectations, not the chip rule). |
+| HPC3 Ethernet: how receive buffer overflow is cleared. | README.md:340 | hardware audited 2026-11-26: searched the Library for HPC3 Ethernet (only our notes and an OpenBSD boot log; public drivers show software expectations, not the chip rule). |
+| HPC3 Ethernet: the IRIX 6.5.22 driver. | README.md:343 | binary UNSURE 2026-11-26: the IRIX 6.5-base and 6.5.30 IP22 and IP32 boot sets are held, but the 6.5.22 overlay is not; the IP32 boot set has an object named mhpckm.o that was not identified as the enet driver. |
+| O2 secondary cache block size. | README.md:350 | document or source audited 2026-11-26: searched the Library for R10000 secondary-cache documents (the R10000 user manual is cited by a machine file but not held). |
+| R10000 alias results. | README.md:352 | document or source audited 2026-11-26: searched the Library for the R10000 user manual (not held; cited only by a machine file). |
+| R10000 secondary index width. | README.md:354 | document or source audited 2026-11-26: searched the Library for the R10000 user manual (not held; cited only by a machine file). |
+| R10000 CACHE exception registers. | README.md:356 | document or source audited 2026-11-26: searched the Library for the R10000 user manual (not held; cited only by a machine file). |
+| R10000 primary I refill way choice. | README.md:358 | document or source audited 2026-11-26: searched the Library for the R10000 user manual (not held; cited only by a machine file). |
+| R14000 Config write mask. | README.md:360 | document or source UNSURE 2026-11-26: the IRIX 6.5.7m IP30 PROM source mentions R14000 and was not read for Config bits; the R14000 manual is not held. |
+| R14000 Config bit 24. | README.md:362 | document or source UNSURE 2026-11-26: the IRIX 6.5.7m IP30 PROM source mentions R14000 and was not read for Config bits; the R14000 manual is not held. |
+| R14000 soft reset preservation. | README.md:364 | hardware audited 2026-11-26: searched the Library for R14000 documents (none held; hardware only). |
+| R14000 partial LWR upper word. | README.md:366 | document or source UNSURE 2026-11-26: the IRIX 6.5.7m IP30 PROM source mentions R14000 and was not read for Config bits; the R14000 manual is not held. |
+| R14000 narrow big-endian store lanes. | README.md:368 | hardware audited 2026-11-26: searched the Library for R14000 documents (none held; hardware only). |
+| R10000 hit after a virtual-index mismatch. | README.md:370 | hardware audited 2026-11-26: searched the Library for the R10000 user manual (not held). |
+| R10000 secondary doubleword order. | README.md:372 | hardware audited 2026-11-26: searched the Library for the R10000 user manual (not held). |
+| R10000 primary I tag width. | README.md:374 | document or source audited 2026-11-26: searched the Library for the R10000 user manual (not held). |
+| R10000 never-written secondary quadword. | README.md:376 | hardware audited 2026-11-26: searched the Library for the R10000 user manual (not held). |
+| Primary instruction and data independence. | README.md:378 | document or source audited 2026-11-26: searched the Library for the R10000 user manual (not held). |
+| O2 system ROM: which flash part and wiring each O2 revision uses. | README.md:382 | document or source audited 2026-11-26: searched the Library for AT29C040A and O2 PROM documents (only our own O2 PROM datasheet and a stub). |
+| O2 system ROM: protection and boot-block lock state of a fitted flash. | README.md:384 | document or source audited 2026-11-26: searched the Library for AT29C040A and O2 PROM documents (only our own O2 PROM datasheet and a stub). |
+| O2 system ROM: offset of a programmed image. | README.md:386 | document or source audited 2026-11-26: searched the Library for AT29C040A and O2 PROM documents (only our own O2 PROM datasheet and a stub). |
+| AT29C040A chip erase. | README.md:388 | document or source audited 2026-11-26: searched the Library for AT29C040A (no Atmel datasheet held). |
+| O2 system ROM: first fetch after reset. | README.md:390 | hardware audited 2026-11-26: searched the Library for R10000 and O2 reset documents (none held; hardware only). |
+| Origin 300 NUMAlink module: the router chip identity and revision. | README.md:392 | document or source audited 2026-11-26: searched the Library for Origin 300 NUMAlink module documents (none held). |
+| Origin 300 PCI expansion module: the BIC's silicon, slot data width and EEPROM. | README.md:394 | document or source audited 2026-11-26: searched the Library for Origin 300 PCI expansion documents (none held). |
+| Origin 3000 MetaRouter graphs: node-number distribution and the global barrier at 128 hubs. | README.md:405 | hardware audited 2026-11-26: searched the Library for MetaRouter and Origin 3000 barrier documents (only our router notes and a large shared-memory slide set). |
+| Origin 3000 router role: the pins behind register `0x50` bits 23:20. | README.md:407 | hardware audited 2026-11-26: searched the Library for MetaRouter and router documents (none held). |
+| R-brick: the router ASIC register layout on the fitted revision. | README.md:428 | document or source audited 2026-11-26: searched the Library for Origin 3000 router documents (our router notes only; no register specification). |
+| R-brick: height and the second router in the 8-to-16-processor bundles. | README.md:436 | document or source audited 2026-11-26: searched the Library for Origin 3000 router documents (our router notes only; no register specification). |
+| SEEQ 80C03: the 80C03 data sheet. | README.md:441 | document or source audited 2026-11-26: searched the Library for 80C03 (no datasheet; an OpenBSD port write-up only). |
+| Tigon: when bit 20 of the PCI State register shows the host-selected width after reset. | README.md:449 | document or source audited 2026-11-26: searched the Library for Tigon documents (the only Tigon hit is the Broadcom Tigon3 driver, a different chip). |
+| Ethernet interrupt control, NT 4.0 pointer and Server service open points. | README.md:533 | document or source audited 2026-11-26: searched the Library for Intel 8255x documents (none held; boot log and PCI ID list only); public drivers show software expectations, not chip behaviour. |
+| Indigo audio: the DSP56001 block and HAL1. | README.md:570 | document or source UNSURE 2026-11-26: the Digital Media Programming Guide (007-1799-040) matches the DSP56001 search; it was not read. The HAL1 search returned nothing. |
+| O2 R5000-family modules: the mode-PROM pad wiring and the software cold reset. | README.md:580 | document or source audited 2026-11-26: searched the Library for CRIME 1.1 specification (none held); the module schematic is not held. |
 ## Reopened by the 2026-11-27 audit
 
 | Entry | Where | Route |
@@ -283,3 +270,27 @@ Each entry carries a "Settled-unknown 2026-11-26" (or 2026-11-27, from the re-tr
 | R-brick: which serial-number comparison the stock L1 runs | README.md | same (serial check, `L3999999` disable) |
 | R-brick: what the router-type setting changes | README.md | same (`router meta`, `repeater`, `ordinary`) |
 | AIC-7880: register offsets and bit positions | README.md | public `aic7xxx.reg` in the Library for the family; `HADDLDSEL` settled (inferred), `STCNT` and the rest open |
+
+## Reopened by the 2026-11-26 audit
+
+Each entry below was settled-unknown and now has a route the audit found in a source we hold. Its README entry still carries the settled-unknown tag; the route here is what the next session starts from.
+
+| Entry | Where | Route |
+|---|---|---|
+| IP27 and IP35: where the processor's reset mode bits come from. | README.md:118 | IP27 PROM technical reference, 108-0170-001. Read its mode-bit and flash-start sections for the IP27 half only; the IP35 half needs a Hub or Bedrock specification. |
+| IOC3: why interrupts are polled while the top interrupt bits are enabled. | README.md:174 | IRIX 6.5.7m source, irix/kern/io/ioc3.c (ioc3_poll and its poll-state flags). Read the comments and call site for the real-time interrupt defect. |
+| IP35 PROM: the wall-clock length of the L1 request timeout. | README.md:277 | held IP35 PROM image (the firmware set, ip35prom.img). Trace the stores to the clock-ratio register the entry names, as its own condition requires. |
+| MACE PCI DMA visibility. | README.md:380 | MACE specification held in the RE root: section 1.2 (DMA ring buffers) and section 2.3.6 (DMA descriptors), for the buffering and translation rules. |
+| Origin 3000 416-processor drawing: 204 cables. | README.md:409 | Origin 3000 internal technical configuration, document 108-0266-001. Check for cable counts and the 416-processor layout. |
+| Origin 3900 router cabling: R-brick ports and the half-full sizes. | README.md:412 | Origin 3000 internal technical configuration, document 108-0266-001. Check for 3900 router cabling and half-full sizes. |
+| Origin 3000 and 3900 I/O racks at the large sizes. | README.md:414 | Origin 3000 internal technical configuration, document 108-0266-001. Check for I/O rack rules at the large sizes. |
+| Origin 200 slots 5 and 7: the chassis position of each PCI device. | README.md:417 | Origin 200 Owner's Guide (maintenance and diagnostics chapters). Check for the slot and device layout. |
+| Origin 200 device 4. | README.md:419 | Origin 200 Owner's Guide (maintenance and diagnostics chapters). Check for the device 4 probe. |
+| SEEQ 80C03: the encoding of the inter-packet gap register, and whether the transmit command needs `0xf0`. | README.md:444 | OpenBSD sys/dev/ic/seeq8003reg.h: TXCMD_ENABLE_C (0xf0, 80C03 mode) and the inter-packet-gap field. Settles the 0xf0 enable and the register encoding; the wire capture stays hardware. |
+| Visual Workstation open points. | README.md:505 | Linux history tree: arch/x86/kernel/visws_quirks.c, arch/x86/include/asm/visws/cobalt.h, arch/x86/include/asm/visws/lithium.h, Documentation/sgi-visws.txt. Software expectations for the bus-0, timer, board-type and PCI-map items. |
+| Visual Workstation reset values and extents. | README.md:510 | Linux history tree: arch/x86/include/asm/visws/cobalt.h and lithium.h for register extents. Reset values stay hardware. |
+| IP35 host crossbar port: what fixes `II_WCR[3:0]`. | README.md:516 | SN2 SAL images held in the RE root (SAL 10.54 and 10.40, shub1snprom.bin), which name II_WCR. Find the writer and what sets bits 3:0. |
+| Lithium audio and AD1843 open points. | README.md:521 | Linux history tree: sound/oss/vwsnd.c and Documentation/sound/oss/vwsnd (Lithium audio); AD1843 datasheet (1996 revision). |
+| HAL follow-on open points. | README.md:526 | Linux history tree: arch/x86/kernel/visws_quirks.c and cobalt.h for the Cobalt in-service and entry-29 items. The Windows HAL points are not answered by this tree. |
+| TPU: instruction semantics, microcode, library and arithmetic. | README.md:575 | IRIX 6.5.30 headers sys/tpureg.h and sys/tpuerrno.h, and the IRIX 6.5.7m source (TPU references, 97 token hits). Read for instruction and library definitions. |
+| O2 rear serial ports: line drivers and the 6.5.22 and 6.5.30 drivers. | README.md:582 | IRIX 6.5.30 IP32 boot set, object tserialio.o (serial I/O). The 6.5.22 driver is not held; the line-driver half needs the schematic. |
