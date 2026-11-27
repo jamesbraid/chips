@@ -108,6 +108,17 @@ capture. Addresses are 6.210 image addresses. Nothing was run.
   user level (the kernel maps that counter for `SGI_QUERY_CYCLECNTR`; see kudzu `docs/ip35-rtc-and-cycle-counter.md`).
 - Uncached instruction-fetch time from the boot window: unknown; no read-only route found.
 
+## Binary routes re-checked
+
+The remaining unknowns (fetch time, register-load time, the counter's period) were looked for in the shipped binaries a
+second time: every string of the 6.210 outer segment naming a time, delay, calibration or timeout was listed. The
+only wall-clock readouts are "Found %d objects ... in %ld usec" and "TIME: %lld usec" (the counter's own scale,
+item 2) and the `delay MICROSEC` command text; none states how long an instruction fetch or a register load takes, and
+no routine measures a loop against the counter to calibrate it. The kernel's use of the counter is the arithmetic
+of item 2. So neither time appears in any shipped software, and no published source read gives it. Settled-unknown
+(2026-11-27): the answer needs a published Bedrock timing document or a timed read on hardware, which is not
+planned.
+
 ## 6.211
 
 The cold-path clears, election, release and poll (0x1fc007b8 to 0x1fc013a0: 762 words, only five jump targets differ), the
