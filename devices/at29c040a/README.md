@@ -76,7 +76,7 @@ block base is arithmetic on a 512 KiB array (inferred).
 
 ## How the shipped IRIX O2 kernel programs it (software expectation)
 
-The O2 kernel object (`root/IP32/usr/cpu/sysgen/IP32boot/kernel.o`, listed in the inventory) carries `flash_write_sector` at `.text`
+The 6.5.30 O2 kernel object (`root/IP32/usr/cpu/sysgen/IP32boot/kernel.o`, listed in the inventory) carries `flash_write_sector` at `.text`
 offset `0x2574` (288 bytes), read in full. The IRIX 6.5 base media's copy of the same object carries a routine with the same
 steps at `0x23c8`, also read in full. For one sector:
 
@@ -86,8 +86,9 @@ steps at `0x23c8`, also read in full. For one sector:
   enable, `misc` in [devices/mace_isa](../mace_isa/registers.toml)) with a read-modify-write that keeps the low byte, and stores the 256
   bytes one at a time in ascending order with single-byte writes.
 - It clears bit 0 again, restores the level, waits 7000 microseconds, then reads the last byte of the sector (offset 255) and compares
-  it with the last source byte. If they differ it waits 1000 microseconds and reads again, up to 1000 times, and prints an error and
-  returns 1 on timeout. This is DATA polling on the last loaded byte: the part returns the complement of bit 7 until the cycle ends.
+  it with the last source byte. If they differ it waits 1000 microseconds and reads again, up to 1000 re-reads (a final 1000
+  microsecond wait precedes the timeout), and prints an error and returns 1 on timeout. The test is whole-byte equality, so it reads
+  as DATA polling on the last loaded byte (**inferred**): the part returns the complement of bit 7 until the cycle ends.
 - It never writes the `0xaa`, `0x55`, `0xa0` prefix. That agrees with the part's software data protection being off, which the datasheet
   says is the state it ships in (page 3); it is **inferred** that the O2 fitted part is in that state, and a part with protection on would
   ignore these writes.
