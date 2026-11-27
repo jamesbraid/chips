@@ -392,7 +392,7 @@ Each position below is a deposit, mask or bit test the code performs at the name
 | `X_BIST_ERR_H`, `_L`, `Y_BIST_ERR_H`, `_L` (`0x3_8020`, `0x3_8030`, `0x3_8820`, `0x3_8830`, four ports) | pattern bits 39:0; `VAL` bit 40 | `0xff47d260` reads each and tests bit 40 (`extr.u 0x28`, for example site `0xff47d6bc`) before it compares the low 40 bits with the expected pattern |
 | `MMRBIST_BASE`, `MMRBIST_CTL` (`0x2_0080`, `0x2_0088`) | `BLOCK_LENGTH` 30:0, `CMD` 38:32, `IN_PROGRESS` bit 40, `FAIL` bit 41, `PIO_MODE_STOP_ON_ERR` bit 50 | `0xff41c990` writes `0x110_0000_0010` (site `0xff41cc66`) and polls bit 40 clear (site `0xff41ce96`); `0xff47b270` builds the main-path word (sites `0xff47b626` to `0xff47b680`), `0xff47b7a0` polls bits 41:40 (sites `0xff47b896`, `0xff47b8a6`) and the check tests bit 41 (sites `0xff47bd96`, `0xff4773b6`); the other fields of the name table are not read in code |
 
-**Not read.** The numeric values written to the timing registers, the way the firmware chooses `CMD` and `BLOCK_LENGTH` per DIMM, the order of the sixteen BIST writes against the `ARM` writes, the exact poll loop in `0xff47bb60` (which of two registers it reads second), and the DIMM discovery over the L1 (it is serial traffic to the L1 controller, not chip registers). These are **unknown** here; the questions page should list them.
+**Not read.** The numeric values written to the timing registers, the way the firmware chooses `CMD` and `BLOCK_LENGTH` per DIMM, the order of the sixteen BIST writes against the `ARM` writes, and the DIMM discovery over the L1 (it is serial traffic to the L1 controller, not chip registers). These are **unknown** here; the questions page should list them.
 
 ## Review (address map)
 
