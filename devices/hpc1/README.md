@@ -44,6 +44,8 @@ The revision values in the IRIX header (bits 7:6 = 1 for the 1.5) and NetBSD's (
 boards (the public driver comment lists "additional HPC1.5" parts in slots 0 and 1 of the Indigo and Indy). How the revisions differ beyond
 the endian register is **unknown**. A model that identifies as an HPC1 (no endian register effect) matches both public boot logs.
 
+**What the IRIX 5.3 R3000-board kernel does with `+0xc3` and `+0x194` (read in full, 2026-11-27; detail on the [IP12 platform page](../../platforms/ip12/README.md#differences-by-device)).** The kernel does not assume the endian register exists: `set_endianness` byte-stores zero to `+0xc3`, then watches Cause bit 15 (the PIC1 bus-error line) for up to 100 polls; a raised line means no register (the first-generation part), and a little-endian kernel then byte-swaps DMA in software (`needs_dma_swap`). Where the register answers, it ORs `0x1e` (little-endian kernel) or clears bits 4 to 1 (big-endian) and leaves bit 0 and the revision bits alone, unlike the R4000 kernel's `0x1f` and `0xe0`. This is the one IP12 difference found in the endian byte; a model of an HPC1 without the register must make the store raise the bus-error interrupt. The counter at `+0x194` is read by the R3000 kernel as its cycle counter (24 bits, counting up, rate the GIO clock: 33.3 MHz or 25 MHz by graphics board; inferred), which the R4000 kernel does not use. **Established** [binary] for the accesses; the rate and the register's presence on a given HPC1 revision are inferred and unknown.
+
 ## Address window
 
 One HPC1 window is 0x80000 bytes. Registers are 32-bit slots; a one-byte or two-byte register uses a lane of its slot. The IRIX header

@@ -1,7 +1,7 @@
 /* generated from devices/wd33c93/registers.toml by defs-gen - do not edit,
  * change the source */
 /* defs-gen 4 */
-/* input sha256 12ce77d712f503564b659b535574a9f3b1707a717efc6583059b5ab978161713 */
+/* input sha256 5e0333b47a9a3f5fe94d4d19631f15848ed14d2c29c40af9ab4a91c281e3659d */
 /* WD33C93/WD33C93A SCSI bus interface controller as wired on the Indigo (R3000
  * and R4000 boards) */
 #ifndef WD33C93_GEN_H
@@ -85,9 +85,12 @@
  * sectors, heads, cylinders, logical address and head and cylinder numbers for
  * Translate Address. The 12 bytes are written with one address-port write of 3
  * and as many data-port writes as the CDB has bytes, using the auto-increment
- * (IRIX stops at 12, rounding a 13+ byte count down). On a WD33C93B with RAF
- * set, index 3 reads back a revision code after Reset (below). A qtest can
- * discriminate: auto-increment and cdb1 reading zero after reset.
+ * (IRIX stops at 12, rounding a 13+ byte count down). After a Reset with own ID
+ * bit 5 set (the driver's 0xa8), index 3 reads back the chip revision instead
+ * of zero: 9 on the A and 12 or 13 on the B (observed through hinv captures;
+ * IRIX takes 11 or more as a B). See the README. A qtest can discriminate:
+ * auto-increment, and cdb1 reading the configured revision after a Reset with
+ * own ID 0xa8 (zero if bit 5 was clear).
  */
 /* cdb: rw8, space wd33c93_index, reset 0x0 */
 #define WD33C93_CDB_OFFSET                           0x3u /* established */

@@ -1,6 +1,6 @@
 """generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source
 defs-gen 4
-input sha256 c945098be39a31626319f729aee1adf6dbb1de95a499b4cd9e73efa192e5cdeb
+input sha256 47c4820a28f76fdc1c727857b4c79ef3b6d00f93de6eba4439d9452045a0781b
 SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)"""
 
 UNIT = 'hpc1'

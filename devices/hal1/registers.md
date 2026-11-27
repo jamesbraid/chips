@@ -1,6 +1,6 @@
 <!-- generated from devices/hal1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 31ebd403b92d989aae07db8c1764002818c9beed1567e855b0f827fac33c4f72 -->
+<!-- input sha256 07aae9f5104ca4802b815a119bfe33d4af5f74a47ad083960bb61bc5245242cf -->
 
 # HAL1 audio gate array behind the Indigo's DSP56001 (R3000 and R4000 boards)
 
@@ -64,7 +64,7 @@ Read-only. After a receive non-audio interrupt the DSP reads this register thirt
 
 ### Register `revision`
 
-Read-only revision key. Both programs read it with the read strobe low and register field 5. The PROM's host loader comments call it register 7 of the Actel part; the address field in the instruction is 5, so the index here follows the instruction and the disagreement is recorded as an open question. Bit 7 clear means the gate array is present; the byte's low 8 bits are the revision number the PROM returns and hinv prints as 'Iris Audio Processor: revision N'. The numeric revision of any shipped board is unknown (no hinv capture of an Indigo was found); a PROM-pass model returns a small value below 0x80. A 1994 Usenet post (message-id 310u3v$493@fido.asd.sgi.com) quotes hinv on a 4D/35 as 'Iris Audio Processor: revision 3' and says revision 2 would be a problem for the digital input: the same audio board family but not an R4000-board capture, so 3 is the best-supported value without being a reading from this board. Basis for the index: the PROM binary (both builds) stores the read word with register field 5 and the read strobe low before the read. The audio diagnostic refuses to continue unless the revision is above 1 (its message says the revision should be greater than one), so revision 1 or 0 is an old part; hinv captures of R4000 boards print revision 10. The IRIX microcode reads this register once at start-up (p:$ec93 to $ec98) and discards the value, so under IRIX only the PROM's probe depends on it.
+Read-only revision key. Both programs read it with the read strobe low and register field 5. The PROM's host loader comments call it register 7 of the Actel part; the address field in the instruction is 5, so the index here follows the instruction and the disagreement is recorded as an open question. Bit 7 clear means the gate array is present; the byte's low 8 bits are the revision number the PROM returns and hinv prints as 'Iris Audio Processor: revision N'. Published hinv captures (Usenet, 2026-11-27) give the value on real boards: R3000 Indigos print revision 3 (38 captures) or 10 (25), R4000 Indigos print 10 in all 70 that show it. The kernel does not read the part; it keeps the state field of the PROM's audio inventory entry (the audio inventory reader in the R3000 Indigo kernel), so the printed value is what the PROM's DSP program read from this register. No board id, PROM or chip revision appears beside any capture, so which board revision gives 3 or 10 is unknown; a model should offer both (R4000: 10). The audio diagnostic refuses to continue unless the revision is above 1 (its message says the revision should be greater than one), so revision 1 or 0 is an old part; The IRIX microcode reads this register once at start-up (p:$ec93 to $ec98) and discards the value, so under IRIX only the PROM's probe depends on it.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

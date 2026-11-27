@@ -34,7 +34,6 @@ tune player and its call sites, what calls `dsp_activate` in 6.5, and the boards
   or run the driver.
 - **What reaches each PROM tune call in a particular boot.** The call sites are named by the public source; which are reached depends on the environment (`volume`, the graphics diagnostic result).
   Route: boot captures of a model with each condition.
-- **The revision value of an IP20 board.** One published Usenet `hinv` line gives revision 3 on an R3000 board and R4000 boards print 10 (cited on the HAL1 page); the diagnostic requires more than 1.
-  Route: an owner's capture of an R4000 Indigo.
+- **Which board revision gives HAL1 revision 3 or 10.** Settled in part (2026-11-27): hinv captures show 10 on every R4000 Indigo that prints it (70) and 3 (38) or 10 (25) on R3000 Indigos; the diagnostic requires more than 1. Open: no capture names the board revision. Route: a capture with `hinv` and the board id word, or the Indigo Owner's Guide parts notes.
 - **How the DSP's address spaces fold onto the host SRAM window** over the whole 32K array outside the four 4K ranges the diagnostic tests and the addresses a loader record can name, and whether the DMA reaches on-chip DSP
   memory or the peripherals. Route: the HPC1 specification.

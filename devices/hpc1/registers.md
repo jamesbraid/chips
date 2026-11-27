@@ -1,6 +1,6 @@
 <!-- generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 c945098be39a31626319f729aee1adf6dbb1de95a499b4cd9e73efa192e5cdeb -->
+<!-- input sha256 47c4820a28f76fdc1c727857b4c79ef3b6d00f93de6eba4439d9452045a0781b -->
 
 # SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)
 
@@ -320,7 +320,7 @@ DSP DMA control.
 
 ### Register `dsp_counter`
 
-A free-running 24-bit counter, read only. The IRIX microcode timestamps sample times with it and times its own instruction rate against it; the public audio diagnostic's comment calls it the GIO bus clock. Its rate is not stated in any held source.
+A free-running 24-bit counter, read only. The IRIX microcode timestamps sample times with it and times its own instruction rate against it; the public audio diagnostic's comment calls it the GIO bus clock. The R3000 Indigo kernel reads it as its cycle counter, keeping successive differences modulo 2^24, and reports the period as 30030 ps (no graphics board or one LG1), 40000 ps (a GR2 or two or more LG1) or 33333 ps (a GR1); that the counter runs from the GIO clock is inferred from the match, not stated. The kernel adds current minus previous, so it counts up; reset value unknown.
 
 ### Register `dsp_hand_tx`
 
