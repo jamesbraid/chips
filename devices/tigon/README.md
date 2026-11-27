@@ -31,6 +31,8 @@ Neither source carries a confidentiality marking.
 
 ## PCI State bit 20
 
+- **Established.** The PCI State register is at offset `0x5c` of the device's register space: the public Linux Alteon driver lays the registers out as 16 words of PCI control registers, then Host Control at `0x40`, Local Control at `0x44`, Miscellaneous Configuration at `0x50` and PCI State after two reserved words (Linux history tree, `drivers/net/acenic.h`, `struct ace_regs`).
+
 For Tigon revision 5 and later:
 
 - **Established.** Bit 20 of the PCI State register is named "32-bit PCI bus". A one means a 32-bit

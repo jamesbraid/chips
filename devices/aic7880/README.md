@@ -11,7 +11,7 @@ The O2's onboard SCSI controller is an Adaptec AIC-7880. No AIC-7880 book is hel
 
 ## Register window
 
-- The host-DMA registers are selected by `HADDLDSEL` bits 1:0 = 0 (inferred; PDF 135). The offset of `HADDLDSEL` is not in the extract, so it is unknown here.
+- The host-DMA registers are selected by `HADDLDSEL` bits 1:0 = 0 (inferred; PDF 135). `HADDLDSEL` is bits 1:0 of `DSCOMMAND1`, at offset `0x85`, in the public OpenBSD `aic7xxx.reg` (a sibling-chip driver for the whole family: **inferred** for this chip, not read from an AIC-7880 document).
 - Byte registers 0x88 to 0x8b hold the 32-bit host PCI address. Writing it also loads `SHADDR`, the SCSI-side address, which sits at 0x14 to 0x17 with the least significant byte first (inferred; PDF 58–59, 93).
 - Bytes 0x8c to 0x8e hold the 24-bit host count (inferred; PDF 139–140). Byte 0x8f is reserved; see the block map below.
 - `DFCNTRL` (0x93) and `DFSTATUS` (0x94) are described in the defs unit. The bit positions of `DFSTATUS` are not in the extract, so they are unknown.
