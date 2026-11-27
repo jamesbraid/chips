@@ -51,11 +51,9 @@ Tezro with 1.0 GHz R16000 processors under PROM 6.210, posted to a public IRIX f
    15 (set when a small value read from the routine's frame is 1 or 2), bit 16, bit 18, byte fields at 26:19 and 34:27, bit 36, a boolean at 42,
    a 16-bit field at 58:43 and two bits at 60:59 (the tests that choose bits 12, 16, 18 and 36 were not traced). The 16-bit field is printed as the node number in "CPU %d on node n%d could not receive L2 interrupt." (`0x1fc65e0c`,
    `0x1fc65eac`); that reading of the field as a node number is inferred from the text. Remote-node accesses to the same offset through
-   the PROM's node-register helpers (`0x1fc5cf3c` read; the write at `0x1fc5ce4c` combines the old value with a mask from the global-pointer
-   table, which was not resolved) were not followed. **Inferred:** with those stores and the cold-path zero, bit 61 is clear when the
+   the PROM's node-register helpers (`0x1fc5cf3c` read; the write at `0x1fc5ce4c` is the node-number hand-over: it replaces the low 12 bits of the old value with the target's NASID, clears bits 60:59 with the mask `0xe7ffffffffffffff` from the global-pointer table and ORs in bit 59 when the PROM's region-size flag is set; read in full, see [the NASID page](../platforms/ip35/nasid-numbering.md)). That path leaves bits 62:61 as the target had them (**established**). **Inferred:** with those stores and the cold-path zero, bit 61 is clear when the
    classifier runs unless a remote write or an agent outside the PROM sets it, so the PROM asks the L1 for the classes that reach this
-   test. **Unknown:** what bits 62:61 mean and who sets them. Route: resolve the mask literal behind `0x1fc5ce4c` and the callers of `0x1fc5ce88`,
-   then a read of the register on a running system.
+   test. **Unknown:** what bits 62:61 mean and who sets them. The mask behind `0x1fc5ce4c` is resolved and does not touch them, so no store in the PROM that was read sets them. Route: a read of the register on a running system, or a store of the value from the L1 or another agent.
 3. **Established: the banners.** The PROM holds four start-up texts, in this order at 6.210 offsets 0x70318, 0x70330,
    0x70348 and 0x70360 (6.211: 0x70308, 0x70320, 0x70338, 0x70350): "SN12 2U Server.", "SN12 Graphics Blade.", "SN12
    Workstation." and "SN12 Rackmounted Workstation." There is no text for class 4 (type `0`). **Inferred:** they are the
