@@ -1,6 +1,6 @@
 {
  "generator": "defs-gen 4",
- "input_sha256": "51ea8643e7caaffa884630d0b0852c277b395d030c3ed6e853098b8f14f5bbc1",
+ "input_sha256": "70fcb7ec4b9afa53a6a328d420a08d335d96409f2b8d09759b5fa108f576e20e",
  "schema": "defs-flat/1",
  "source": "devices/shub/registers.shub2.toml",
  "profile": "public",
@@ -1886,6 +1886,19 @@
   {
    "unit": "shub2",
    "kind": "register",
+   "name": "lb_pi_gclk_sel",
+   "offset": 268830720,
+   "access": "w",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
    "name": "ipi_access",
    "offset": 268831744,
    "access": "rw",
@@ -2394,6 +2407,35 @@
   {
    "unit": "shub2",
    "kind": "register",
+   "name": "crb_message_control",
+   "offset": 536870912,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "crb_message_control.flush_duration",
+   "hi": 63,
+   "lo": 48,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "crb_message_control.flush_interval",
+   "hi": 47,
+   "lo": 32,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
    "name": "crb_timeout_skid",
    "offset": 536871296,
    "access": "rw",
@@ -2456,6 +2498,32 @@
    "hi": 0,
    "lo": 0,
    "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "pi_error_summary",
+   "offset": 537265792,
+   "access": "r",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "pi_uncorrected_detail_4",
+   "offset": 537267200,
+   "access": "r",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
   },
   {
    "unit": "shub2",

@@ -1,6 +1,6 @@
 // @generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 51ea8643e7caaffa884630d0b0852c277b395d030c3ed6e853098b8f14f5bbc1
+// input sha256 70fcb7ec4b9afa53a6a328d420a08d335d96409f2b8d09759b5fa108f576e20e
 // SHub 2 registers outside the I/O interface, differences from SHub 1
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1751,6 +1751,11 @@ pub mod gc_src_ctrl {
         }
     }
 }
+/// The firmware writes 0 to it once, in the routine that prepares the CRB message control word during the revision check of the third stage, before it wr (established)
+pub mod lb_pi_gclk_sel {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x10060800;
+}
 /// Which processors may send interprocessor interrupts to this one: four registers, one per processor slice (SH2_IPI_ACCESS0 to 3). Defined by the header (established)
 pub mod ipi_access {
     pub const WIDTH: u32 = 64;
@@ -2151,6 +2156,31 @@ pub mod scratch24 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x101d0c00;
 }
+/// The CRB message control word. The firmware reaches it several ways: the node set-up method clears bits 2:1, the node id change replaces bits 23:16 wit (established)
+pub mod crb_message_control {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x20000000;
+    pub mod flush_duration { // bits 63:48, inferred
+        pub const SHIFT: u32 = 48;
+        pub const MASK: u64 = 0xffff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod flush_interval { // bits 47:32, inferred
+        pub const SHIFT: u32 = 32;
+        pub const MASK: u64 = 0xffff;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
 /// Coherent request buffer timeout skid, the SHub 2 counterpart of SHub 1's register of the same name (0x1_2000_0180). The node set-up method reads it on (established)
 pub mod crb_timeout_skid {
     pub const WIDTH: u32 = 64;
@@ -2210,6 +2240,16 @@ pub mod fsb_symmetric_agent_status {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
+}
+/// Read once on the PAL error-record path of the third stage, which is reached only when PAL procedure 25 reports an error record; the firmware tests bit (established)
+pub mod pi_error_summary {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x20060680;
+}
+/// Read only when bit 21 of the PI error summary word is set, on the PAL error-record path of the third stage. Bits 55:48 are compared with 3; a match st (established)
+pub mod pi_uncorrected_detail_4 {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x20060c00;
 }
 /// PIO write status, four instances (SHub 2 nodes carry up to four processor slices). Note the kernel indexes them out of order: slices 0, 1, 2, 3 use in (established)
 pub mod pio_write_status {
