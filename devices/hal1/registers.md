@@ -1,6 +1,6 @@
 <!-- generated from devices/hal1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 6dfa36ffa0dfa204f90afc30e7863ae95d865682e84dfdf16e6292536f22233f -->
+<!-- input sha256 31ebd403b92d989aae07db8c1764002818c9beed1567e855b0f827fac33c4f72 -->
 
 # HAL1 audio gate array behind the Indigo's DSP56001 (R3000 and R4000 boards)
 
@@ -106,7 +106,7 @@ Transmit control: the digital-to-analogue and digital-output side. The PROM stor
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7 | `no_diag` | inferred |  |  | Set in every value stored; the programs name it the no-diagnostic-mode bit. The IRIX microcode never sets it; function and sense on the production path unknown. |
+| 7 | `no_diag` | unknown |  |  | Set in every value the PROM program and the diagnostics store; their comments call it the no-diagnostic-mode bit, a name only. The IRIX microcode never sets it on the paths read; function and sense unknown. |
 | 6:4 | `divide` | established |  |  | Scale the rate down (0 none, 1 by 2, 2 by 3, per the host-side test source comment). |
 | 3:2 | `clock_source` | established |  |  | 0 48 kHz, 1 44.1 kHz, 2 video, 3 AES receiver (host-side test source comment); 3 in the PROM's 0x8d, 0 in the diagnostic's 0x80. The shipped audio header gives 48 kHz as source 0, 44.1 kHz as 1 and the AES receiver as 3 (rates derived from the receiver's input rate, with a header value for a receiver PLL that is not yet locked); the clock the AES source delivers with no input is unknown; the IRIX 6.5 driver builds three master clocks (48 kHz crystal, 44.1 kHz crystal, AES receiver) and no video clock. |
 | 1 | `ratio` | established |  |  | Multiply the selected rate by 2/3 (host-side test source comment); never set in the PROM value. |
