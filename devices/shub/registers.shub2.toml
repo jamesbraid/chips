@@ -1167,8 +1167,11 @@ access = "w"
 width = 64
 grade = "established"
 reset = "unknown"
-from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) sites 0xff41cadc, 0xff47b36c"
-doc = "Start address of a memory test block. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; no source defines the reset value."
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name SH2_MMRBIST_BASE, field DWORD_ADDR 49:3), routine 0xff47b270 (write at site 0xff47b3dc, first of the four stores of a command), builder 0xff485620"
+doc = "Address word of a memory BIST command, written first. For the twelve DRAM set-up commands the PROM builds it with bit 12 the DIMM half, bits 9:8 bank bits, bits 11:10 and 23:13 the low 13 bits of a DRAM address value, bits 26, 28 and 29 address bits 13 to 15 and bits 37:36 a DIMM record word; bit 21 (0x20_0000) is address bit 10, set for the first no-operation and every precharge-all command. For the memory test proper it is a byte address. Every bit the PROM sets lies in 49:3. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; no source defines the reset value. A model keeps the 64-bit value."
+
+[add.registers.mmrbist_base.fields]
+dword_addr = { bits = [49, 3], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DWORD_ADDR, 49:3); every word the PROM writes has bits 2:0 clear and nothing above bit 37", doc = "Doubleword address of the command. Name and range are the PROM's table; its use as a raw DRAM command address for the set-up commands is inferred." }
 
 [add.registers.mmrbist_ctl]
 offset = 0x20088
@@ -1176,8 +1179,8 @@ access = "rw"
 width = 64
 grade = "established"
 reset = "unknown"
-from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name, field names and ranges), routine 0xff47b270 (command word 0xff47b626 to 0xff47b680, write 0xff47b77c), routine 0xff47b7a0 (poll mask 0xff47b896, value 0xff47b8a6, compare 0xff47b980, deadline 0xff47b81c and 0xff47b990, timeout status 0xff47b9bc), routine 0xff47bb70 (bit 41 test 0xff47bd96), caller 0xff47727c (bit 41 test 0xff4773b6), early path sites 0xff41cc66 (write of 0x11_0000_0010) and 0xff41ce96 (test of bit 40)"
-doc = "Memory BIST control word. The firmware writes the command word (block length in bits 30:0, command in bits 38:32, bit 40 set, bit 50 set), then polls: it keeps waiting while bit 40 is set and bit 41 is clear, and stops waiting when bit 40 reads clear or bit 41 reads set. The wait ends after the caller's deadline (20,000,000 microseconds at every call found, the routine's own default) with status -3. After the wait the caller reads the register again and treats bit 41 set as a failure. A plain 64-bit register keeps bit 40 set after the command write, so the poll runs to its deadline; a model needs bit 40 to clear soon after the write. The early path writes 0x11_0000_0010 and polls bit 40 clear for up to 2,000,000 microseconds. The PROM's field table also gives PIO_MODE_STRIDE_ORDER (49:46), PIO_MODE_ADDR_DEC (45), RESET_STATE (44) and MEM_IDLE (42), which no code read here uses. Offset in the local window (add 0x2_0000_0000) or the node's global window; the name is the PROM's own register-name table, not Linux; no source defines the reset value."
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name, field names and ranges), routine 0xff47b270 (command word 0xff47b626 to 0xff47b680, write 0xff47b77c), routine 0xff47b7a0 (poll mask 0xff47b896, value 0xff47b8a6, compare 0xff47b980, deadline 0xff47b81c and 0xff47b990, timeout status 0xff47b9bc), routine 0xff47bb70 (bit 41 test 0xff47bd96), caller 0xff47727c (bit 41 test 0xff4773b6), early path sites 0xff41cc66 (write of 0x110_0000_0010) and 0xff41ce96 (test of bit 40)"
+doc = "Memory BIST control word. The firmware writes the command word (block length in bits 30:0, command in bits 38:32, bits 40 and 50 set), then polls: it keeps waiting while bit 40 is set and bit 41 is clear, and stops waiting when bit 40 reads clear or bit 41 reads set. The wait ends after the caller's deadline (20,000,000 microseconds at every call found, the routine's own default) with status -3. After the wait the caller reads the register once more and tests bit 41. The twelve DRAM set-up commands (command 7, 2, 0, 0, 0, 0, 2, 1, 1, 0, 0, 0, block length 0, word 0x4_0100_0000_0000 plus command << 32) ignore the status and the bit; the memory test treats -3 and a set bit 41 as failures. A plain 64-bit register keeps bit 40 set after the command write, so the poll runs to its deadline once per command; a model needs bit 40 (and bit 41) to read clear right after the write. The early path writes 0x110_0000_0010 and polls bit 40 clear for up to 2,000,000 microseconds. Offset in the local window (add 0x2_0000_0000) or the node's global window; the name is the PROM's own register-name table, not Linux; no source defines the reset value."
 
 [add.registers.mmrbist_ctl.fields]
 block_length = { bits = [30, 0], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47b270 (and with 0x7fffffff, site 0xff47b626); name BLOCK_LENGTH from the PROM's field list", doc = "Length of the block the command covers; the position is read from the mask the firmware applies, the name is the PROM's." }
@@ -1185,6 +1188,87 @@ cmd = { bits = [38, 32], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.
 in_progress = { bits = [40, 40], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47b270 (set, site 0xff47b676), routine 0xff47b7a0 (mask 0x300_0000_0000 against 0x100_0000_0000), site 0xff41ce96 (extr.u 0x28, 1); name from the PROM's field list", doc = "Set by every command write; polled until clear. The position is read from the code, the meaning from the name." }
 fail = { bits = [41, 41], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47b7a0 (mask 0x300_0000_0000), routine 0xff47bb70 (mask 0x200_0000_0000, sites 0xff47bbf6 and 0xff47bd96), caller 0xff47727c (tbit.z 41, site 0xff4773b6); name from the PROM's field list", doc = "Ends the wait when set; the caller then runs the failure report. The position is read from the code, the name FAIL from the PROM's field list order (inferred)." }
 pio_mode_stop_on_err = { bits = [50, 50], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff47b270 (movl 0x4_0000_0000_0000, site 0xff47b646); name from the PROM's field list", doc = "Set by every command write found. The position is read from the code, the name by its place in the PROM's field list (inferred)." }
+mem_idle = { bits = [42, 42], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field MEM_IDLE, 42); no code reads it", doc = "Name and position are the PROM's table; no firmware code reads it and a model may return any value." }
+reset_state = { bits = [44, 44], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field RESET_STATE, 44); no code reads or writes it", doc = "Name and position are the PROM's table; the command word the PROM writes has it clear." }
+pio_mode_addr_dec = { bits = [45, 45], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field PIO_MODE_ADDR_DEC, 45); the PROM's command word has it clear", doc = "Name and position are the PROM's table. Clear in every word the PROM writes; a set bit presumably asks the engine to decode the address word (inferred from the name only)." }
+pio_mode_stride_order = { bits = [49, 46], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field PIO_MODE_STRIDE_ORDER, 49:46); the PROM's command word has it clear", doc = "Name and position are the PROM's table; clear in every word the PROM writes." }
+
+[add.registers.mmrbist_err]
+offset = 0x80
+access = "rw"
+width = 64
+grade = "established"
+reset = "unknown"
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name SH2_MMRBIST_ERR), routine 0xff47b270 (write 0 at site 0xff47b4fc), routine 0xff4809e0 (read at site 0xff480b1c, extract of bits 34:0; bit 36 test at site 0xff480c66)"
+doc = "Memory BIST error word; the name and the fields are the PROM's own table, not Linux. The PROM writes 0 before every command and reads it only in the failure report (the address in bits 34:0 and the detect flag, bit 36). A model keeps the value and returns 0 on a pass. Offset in the local window (add 0x2_0000_0000); no source defines the reset value."
+
+[add.registers.mmrbist_err.fields]
+cancelled = { bits = [38, 38], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field CANCELLED, 38:38)", doc = "Name and position from the PROM table; no code reads it." }
+multiple_detected = { bits = [37, 37], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field MULTIPLE_DETECTED, 37:37)", doc = "Name and position from the PROM table; no code reads it." }
+detected = { bits = [36, 36], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DETECTED, 36:36)", doc = "Bit 36 is tested by the failure report to tell a compare error from another failure." }
+addr = { bits = [34, 0], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field ADDR, 34:0)", doc = "Doubleword address of the error, read as 35 bits and printed as a byte address (times 8) in the failure report." }
+
+[add.registers.mem_error_summary]
+offset = 0xb8
+access = "r"
+width = 64
+grade = "established"
+reset = "unknown"
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name SH2_MEM_ERROR_SUMMARY, 45 fields), routine 0xff4809e0 (read at site 0xff480d6c, offset 0xb8)"
+doc = "Memory controller error summary, one bit per source; the name and the fields are the PROM's own table, not Linux. The PROM clears it through the alias before every memory BIST command and reads it only in the failure report. Bit 39 (BIST_DONE) is the one the alias write after a completed command names. A model reads 0 on a pass. Offset in the local window (add 0x2_0000_0000); no source defines the reset value."
+
+[add.registers.mem_error_summary.fields]
+incoming_xn_request_overflow = { bits = [43, 43], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field INCOMING_XN_REQUEST_OVERFLOW, 43:43)", doc = "Name and position from the PROM table; no code reads it separately." }
+incoming_pi_request_overflow = { bits = [42, 42], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field INCOMING_PI_REQUEST_OVERFLOW, 42:42)", doc = "Name and position from the PROM table; no code reads it separately." }
+incoming_xn_reply_overflow = { bits = [41, 41], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field INCOMING_XN_REPLY_OVERFLOW, 41:41)", doc = "Name and position from the PROM table; no code reads it separately." }
+incoming_pi_reply_overflow = { bits = [40, 40], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field INCOMING_PI_REPLY_OVERFLOW, 40:40)", doc = "Name and position from the PROM table; no code reads it separately." }
+bist_done = { bits = [39, 39], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field BIST_DONE, 39:39)", doc = "Name and position from the PROM table; the alias write after a completed command clears this bit (inferred); no code reads it." }
+acy_pty_err_r = { bits = [38, 38], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field ACY_PTY_ERR_R, 38:38)", doc = "Name and position from the PROM table; no code reads it separately." }
+acy_pty_err_l = { bits = [37, 37], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field ACY_PTY_ERR_L, 37:37)", doc = "Name and position from the PROM table; no code reads it separately." }
+acx_pty_err_r = { bits = [36, 36], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field ACX_PTY_ERR_R, 36:36)", doc = "Name and position from the PROM table; no code reads it separately." }
+acx_pty_err_l = { bits = [35, 35], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field ACX_PTY_ERR_L, 35:35)", doc = "Name and position from the PROM table; no code reads it separately." }
+xn_pkt_size = { bits = [34, 34], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field XN_PKT_SIZE, 34:34)", doc = "Name and position from the PROM table; no code reads it separately." }
+pi_pkt_size = { bits = [33, 33], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field PI_PKT_SIZE, 33:33)", doc = "Name and position from the PROM table; no code reads it separately." }
+red_black_err_timeout = { bits = [32, 32], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field RED_BLACK_ERR_TIMEOUT, 32:32)", doc = "Name and position from the PROM table; no code reads it separately." }
+xn_request_overflow = { bits = [31, 31], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field XN_REQUEST_OVERFLOW, 31:31)", doc = "Name and position from the PROM table; no code reads it separately." }
+pi_request_overflow = { bits = [30, 30], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field PI_REQUEST_OVERFLOW, 30:30)", doc = "Name and position from the PROM table; no code reads it separately." }
+xn_reply_overflow = { bits = [29, 29], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field XN_REPLY_OVERFLOW, 29:29)", doc = "Name and position from the PROM table; no code reads it separately." }
+pi_reply_overflow = { bits = [28, 28], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field PI_REPLY_OVERFLOW, 28:28)", doc = "Name and position from the PROM table; no code reads it separately." }
+dqrs_int_hw = { bits = [26, 26], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQRS_INT_HW, 26:26)", doc = "Name and position from the PROM table; no code reads it separately." }
+dqrs_int_cor = { bits = [25, 25], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQRS_INT_COR, 25:25)", doc = "Name and position from the PROM table; no code reads it separately." }
+dqrs_int_uc = { bits = [24, 24], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQRS_INT_UC, 24:24)", doc = "Name and position from the PROM table; no code reads it separately." }
+dqrp_int_hw = { bits = [22, 22], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQRP_INT_HW, 22:22)", doc = "Name and position from the PROM table; no code reads it separately." }
+dqrp_int_cor = { bits = [21, 21], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQRP_INT_COR, 21:21)", doc = "Name and position from the PROM table; no code reads it separately." }
+dqrp_int_uc = { bits = [20, 20], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQRP_INT_UC, 20:20)", doc = "Name and position from the PROM table; no code reads it separately." }
+dqls_int_hw = { bits = [18, 18], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQLS_INT_HW, 18:18)", doc = "Name and position from the PROM table; no code reads it separately." }
+dqls_int_cor = { bits = [17, 17], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQLS_INT_COR, 17:17)", doc = "Name and position from the PROM table; no code reads it separately." }
+dqls_int_uc = { bits = [16, 16], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQLS_INT_UC, 16:16)", doc = "Name and position from the PROM table; no code reads it separately." }
+dqlp_int_hw = { bits = [14, 14], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQLP_INT_HW, 14:14)", doc = "Name and position from the PROM table; no code reads it separately." }
+dqlp_int_cor = { bits = [13, 13], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQLP_INT_COR, 13:13)", doc = "Name and position from the PROM table; no code reads it separately." }
+dqlp_int_uc = { bits = [12, 12], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQLP_INT_UC, 12:12)", doc = "Name and position from the PROM table; no code reads it separately." }
+dir_acc = { bits = [10, 10], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DIR_ACC, 10:10)", doc = "Name and position from the PROM table; no code reads it separately." }
+acy_int_hw = { bits = [9, 9], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field ACY_INT_HW, 9:9)", doc = "Name and position from the PROM table; no code reads it separately." }
+acx_int_hw = { bits = [8, 8], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field ACX_INT_HW, 8:8)", doc = "Name and position from the PROM table; no code reads it separately." }
+dqrp_dir_cor = { bits = [7, 7], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQRP_DIR_COR, 7:7)", doc = "Name and position from the PROM table; no code reads it separately." }
+dqrp_dir_uc = { bits = [6, 6], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQRP_DIR_UC, 6:6)", doc = "Name and position from the PROM table; no code reads it separately." }
+dqlp_dir_cor = { bits = [5, 5], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQLP_DIR_COR, 5:5)", doc = "Name and position from the PROM table; no code reads it separately." }
+dqlp_dir_uc = { bits = [4, 4], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQLP_DIR_UC, 4:4)", doc = "Name and position from the PROM table; no code reads it separately." }
+dqrp_dir_perr = { bits = [3, 3], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQRP_DIR_PERR, 3:3)", doc = "Name and position from the PROM table; no code reads it separately." }
+dqlp_dir_perr = { bits = [2, 2], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field DQLP_DIR_PERR, 2:2)", doc = "Name and position from the PROM table; no code reads it separately." }
+nonexist_addr = { bits = [1, 1], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field NONEXIST_ADDR, 1:1)", doc = "Name and position from the PROM table; no code reads it separately." }
+illegal_cmd = { bits = [0, 0], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field ILLEGAL_CMD, 0:0)", doc = "Name and position from the PROM table; no code reads it separately." }
+
+[add.registers.mem_error_summary_alias]
+offset = 0xc0
+access = "w"
+width = 64
+grade = "established"
+reset = "unknown"
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name SH2_MEM_ERROR_SUMMARY_ALIAS), routine 0xff47b270 (write of all ones at site 0xff47b61c), routine 0xff47b7a0 (write of 0x80_0000_0000 at site 0xff47bb1c)"
+doc = "Clear alias of the memory error summary (inferred from the name, from the field access codes of the PROM table, and from the writes). The PROM writes all ones before every memory BIST command and 0x80_0000_0000 (bit 39, BIST_DONE) after a completed one, and never reads it. Accepting the write is enough; a model may clear the matching summary bits. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own table; no source defines the reset value."
+
+[add.registers.mem_error_summary_alias.fields]
+bist_done = { bits = [39, 39], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field BIST_DONE, 39:39)", doc = "Bit 39: the write that follows a completed command names this bit. Name from the PROM table." }
 
 [add.registers.xn_iilb_pi_cmp_exp_data0]
 offset = 0x50031240
