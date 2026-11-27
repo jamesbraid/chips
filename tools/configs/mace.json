@@ -601,7 +601,12 @@
    },
    "0x280040": {
     "source": "public",
-    "cite": "NetBSD sys/arch/sgimips/mace/if_mecreg.h MEC_RX_FIFO; Linux asm/ip32/mace.h struct mace_ethernet rx_fifo"
+    "cite": "NetBSD sys/arch/sgimips/mace/if_mecreg.h MEC_RX_FIFO; MACE I/O ASIC Specification, chip revision 2.0, table 37 (RX mcl FIFO w/r/d)"
+   },
+   "0x280100": {
+    "name": "eth_mcl_rx_fifo",
+    "source": "public",
+    "cite": "NetBSD sys/arch/sgimips/mace/if_mecreg.h MEC_MCL_RX_FIFO; Linux asm/ip32/mace.h struct mace_ethernet rx_fifo; MACE I/O ASIC Specification, chip revision 2.0, table 37 (MCL Receive FIFO) and table 46 (Receive Message Cluster FIFO Data Port)"
    },
    "0x300000": {
     "source": "public",
@@ -700,7 +705,7 @@
    },
    "0x314010": {
     "source": "public",
-    "cite": "Linux asm/ip32/mace.h struct mace_parport cntlstat"
+    "cite": "Linux asm/ip32/mace.h struct mace_parport cntlstat; MACE I/O ASIC Specification, chip revision 2.0, table 52 (Parallel Cntl/Status)"
    },
    "0x314018": {
     "source": "public",

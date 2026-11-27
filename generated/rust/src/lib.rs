@@ -1,6 +1,6 @@
 // @generated from devices/ and formats/ by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 a41802136a7f62e12d7771f46af2bcbd3e57364befd9fc15f3261025d334bc15
+// input sha256 b7d6e7308bde28be55721743047571a0b3b5280ed5d660bf7b71f7eae7c25275
 #![no_std]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 pub mod aic7880;

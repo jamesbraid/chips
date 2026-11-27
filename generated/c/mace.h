@@ -1,7 +1,7 @@
 /* generated from devices/mace/registers.toml by defs-gen - do not edit, change
  * the source */
 /* defs-gen 4 */
-/* input sha256 2c7bceac359019483e2792e8e7297c9ce4c0e22b358d3b5897f521ae65eacdbd */
+/* input sha256 9ea4e6725d4ff999893bf5122ae83e4942548a982ddc747ea1d02e77268758c2 */
 /* MACE (O2 I/O ASIC) */
 #ifndef MACE_GEN_H
 #define MACE_GEN_H
@@ -36,8 +36,8 @@
 /* eth_rx_fifo: r8, reset unknown; census: 7 sites, 1 routines */
 #define MACE_ETH_RX_FIFO                             0x280040 /* established */
 
-/* eth_internal_ram: rw32, reset unknown; census: 5 sites, 1 routines */
-#define MACE_ETH_INTERNAL_RAM                        0x280100 /* established */
+/* eth_mcl_rx_fifo: rw32, reset unknown; census: 5 sites, 1 routines */
+#define MACE_ETH_MCL_RX_FIFO                         0x280100 /* established */
 
 /* aud_control: rw64, reset unknown; census: 12 sites, 7 routines */
 #define MACE_AUD_CONTROL                             0x300000 /* established */

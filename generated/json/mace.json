@@ -1,6 +1,6 @@
 {
  "generator": "defs-gen 4",
- "input_sha256": "2c7bceac359019483e2792e8e7297c9ce4c0e22b358d3b5897f521ae65eacdbd",
+ "input_sha256": "9ea4e6725d4ff999893bf5122ae83e4942548a982ddc747ea1d02e77268758c2",
  "schema": "defs-flat/1",
  "source": "devices/mace/registers.toml",
  "profile": "public",
@@ -134,7 +134,7 @@
   {
    "unit": "mace",
    "kind": "register",
-   "name": "eth_internal_ram",
+   "name": "eth_mcl_rx_fifo",
    "offset": 2621696,
    "access": "rw",
    "width": 32,
