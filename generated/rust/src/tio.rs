@@ -1,6 +1,6 @@
 // @generated from devices/tio/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 82495df0d7eedc91b89a6e0c8ddf186e0033ae8fd9826652644e08db4e3fbe11
+// input sha256 c5877febf91453b08cc44bf64d490bacaf413a6047b51e091be5d116e08524f2
 // TIO (NUMAlink I/O node ASIC of the Altix generation), as SGI's Linux platform code names its registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -60,6 +60,11 @@ pub mod node_id {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
+}
+/// Real-time clock counter. The PROM stores the master node's counter value into it and, 5 microseconds of the master's clock later, reads it back and ex (inferred)
+pub mod rtc {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x901c0000;
 }
 /// ICE chiplet freeze configuration (`TIO_ICE_FRZ_CFG`). Bit 61 disables the conveyor of the FPGA port: the FPGA-port driver clears it to enable and sets (established)
 pub mod ice_frz_cfg {

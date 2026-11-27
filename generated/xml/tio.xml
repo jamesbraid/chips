@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/tio/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 82495df0d7eedc91b89a6e0c8ddf186e0033ae8fd9826652644e08db4e3fbe11 -->
+<!-- input sha256 c5877febf91453b08cc44bf64d490bacaf413a6047b51e091be5d116e08524f2 -->
 <genxml unit="tio" prefix="TIO" title="TIO (NUMAlink I/O node ASIC of the Altix generation), as SGI's Linux platform code names its registers">
   <doc>Offsets, field positions and constants are software definitions from SGI's Linux Altix platform code (header and driver, v5.3); the TIO's own register specification is not held. Only five registers are named by that code; `ni_llp_reset_en` is named by the SHub 1 PROM's own register-name table instead. Reset values are unknown throughout. Offsets are node offsets inside the TIO's address space, not CPU addresses.</doc>
   <struct name="NODE_ID" size="8" grade="established" register="yes" offset="0x90060e80" access="rw" reset="unknown">
@@ -11,6 +11,9 @@
     <field name="rev" start="28" size="4" type="uint" grade="established"/>
     <field name="part" start="12" size="16" type="uint" grade="established"/>
     <field name="mfg" start="1" size="11" type="uint" grade="established"/>
+  </struct>
+  <struct name="RTC" size="8" grade="inferred" register="yes" offset="0x901c0000" access="rw" reset="unknown">
+    <doc>Real-time clock counter. The PROM stores the master node's counter value into it and, 5 microseconds of the master's clock later, reads it back and expects a strictly greater value; a register that returns the stored value makes the PROM print `clock is bad` for the TIO. The access is established. That it is a free-running counter of the SHub's kind is inferred from the offset and from that check. Its rate and whether it needs an enable in the control register at `0x9006_0700` are unknown.</doc>
   </struct>
   <struct name="ICE_FRZ_CFG" size="8" grade="established" register="yes" offset="0xb0008100" access="rw" reset="unknown">
     <doc>ICE chiplet freeze configuration (`TIO_ICE_FRZ_CFG`). Bit 61 disables the conveyor of the FPGA port: the FPGA-port driver clears it to enable and sets it to disable, reading before writing and skipping the write when the bit is already right. Other bits are not read by any code.</doc>

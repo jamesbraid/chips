@@ -77,6 +77,15 @@ doc = "Link reset enable of network-interface port 0 here, port 1 in the block t
 [registers.ni_llp_reset_en.fields]
 ok = { bits = [0, 0], grade = "established", from = "SHub 1 PROM register field table (snprom 10.54, shub1snprom.bin): the one field of TIO_NI0_LLP_RESET_EN and TIO_NI1_LLP_RESET_EN, bit 0, bits 63:1 outside any field", doc = "The only field, OK. The position is from the PROM's own field table, whose layouts for the neighbouring NI registers match the SHub's Linux header. The sense, allow-warm-reset-to-reset, is the SHub register's and is inferred here." }
 
+[registers.rtc]
+offset = 0x901c0000
+access = "rw"
+width = 64
+grade = "inferred"
+reset = "unknown"
+from = "SHub 1 PROM image (snprom 10.54, shub1snprom.bin), the TIO class methods that store and read this register during the clock distribution; the offset equals the SHub's SH_RTC (SH1_RTC) in SGI's Linux platform code"
+doc = "Real-time clock counter. The PROM stores the master node's counter value into it and, 5 microseconds of the master's clock later, reads it back and expects a strictly greater value; a register that returns the stored value makes the PROM print `clock is bad` for the TIO. The access is established. That it is a free-running counter of the SHub's kind is inferred from the offset and from that check. Its rate and whether it needs an enable in the control register at `0x9006_0700` are unknown."
+
 [constants]
 WIDGET_ID_OFFSET = { value = 0x0, grade = "established", doc = "Every widget behind the TIO, including the FPGA port, has its identification word (revision 31:28, part 27:12, manufacturer 11:1) at offset 0 of its small window." }
 BIG_WINDOW_SIZE_BITS = { value = 30, grade = "established", from = "SGI Linux platform code, arch/ia64/include/asm/sn/addrs.h (TIO_BWIN_SIZE_BITS)", doc = "Big windows are 1 GiB; the window number is three bits above that." }

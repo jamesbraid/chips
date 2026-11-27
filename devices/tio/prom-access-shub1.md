@@ -261,7 +261,7 @@ Revision and closest NASID sit where Linux's `struct tioca_common` expects `ca_r
 | 2 | `0x9006_0e80` | read/write 64 bits; PROM sets bits 45:32 and 53:48 (two RMWs); bits 31:28 = the revision in row 1 | established |
 | 3 | route and tables of section 2: `0xd002_4000/4800/5000/0000/0800/1000`, `0xd000_0020`, `0xd003_0490/0500/04b0/04c0/0520` | plain 8-byte storage | established (access) |
 | 3a | `0xd000_0010` and `0xd000_2010` (`TIO_NI0_LLP_RESET_EN`, `TIO_NI1_LLP_RESET_EN`) | 8-byte read/write storage; the reset value is unknown (a model reading 1 before the first store is a hypothesis, nothing in the PROM needs it); the partition-fence step stores 0 or 1 to each, once, never read back ([section 14](#14-erecting-partition-fences-with-a-tio-on-the-ring-read-2026-11-27)). Without them the PROM stops at "Erecting partition fences" | established (access), unknown (reset) |
-| 4 | `0x9006_0700`, `0x901c_0000`, `0x901d_0080` (bits 58, 57, 40 set by the PROM; read back), `0x9006_0000/0280/0800/0a00 + 0x80 i`, `0xb000_8880/88a0 + 8 i` | plain storage | established |
+| 4 | `0x9006_0700`, `0x901c_0000` (a clock counter: it must advance after a store, [section 15.1](#151-the-clock-check-and-clock-is-bad-established-harmless)), `0x901d_0080` (bits 58, 57, 40 set by the PROM; read back), `0x9006_0000/0280/0800/0a00 + 0x80 i`, `0xb000_8880/88a0 + 8 i` | plain storage, except `0x901c_0000` | established |
 | 5 | tables A and B (91 stores) | accepted; no read-back seen | established (access) |
 | 6 | `0x9000_0300/0480/0500/0980/0a00`, `0x9001_0000/0008/0080/0088` | writes accepted; the two status reads return 0 | established (access), inferred (0) |
 | 7 | `0x9006_0f00`, `0x901d_0100`, `0x9003_8180` | `0x9006_0f00` readable; `0x901d_0100` read/write (bits 62:58 cleared then 60:58 set by the PROM, bits 15:8 returned by the chip-info method); `0x9003_8180` accepts a store of 0 | established (access), unknown (values) |
@@ -631,6 +631,71 @@ Stores 3 and 4 are on the other node's SHub, reached through the global window o
 
 **Not checked.** `0xffa50f00` and the router entries `0xffa4f9b0`, `0xffa4fb40`; which SHub port faces which neighbour; whether a TIO-side hardware warm reset clears these registers (no source); the SAL runtime, which may write the registers later.
 
+## 15. Boot-path steps after the TIO set-up on the way to `Shell>`: the clock check, the serial number, and what the TIOCA sees (read 2026-11-27)
+
+Same image and method as above (flat `shub1snprom.bin`, SAL 5.04, `ia64-linux-gnu-objdump`; the FIT components were also cut out and searched for strings). A model run
+of this image reached the EFI shell with the TIO, a TIOCA on corelet 2 and an OPbrick PIC present, and printed the two lines below. A model run shows model behaviour, not
+hardware; the reads here are of the image.
+
+### 15.1 The clock check and "clock is bad" (established; harmless)
+
+- **Code.** The print is at `0xffaf119c` (the format string "%I: clock is bad" is built at `0xffaf0ffc`), inside the clock check `0xffaf0f10`, called from `0xffaa715c`.
+  That check is the last step of the board-walk clock distribution described in [the boot sequence page](../../software/firmware/snprom/boot-sequence.md#the-clock-distribution-at-the-board-walk).
+  `%I` prints the node's name, here the TIO's `module/001l02/slab/1/xtalk`.
+- **Test.** `0xffaf1910` (call at `0xffaf0fcc`) reads the master node's clock counter, writes that value `T` into every other node's counter through class slot `0x150`
+  (the TIO's is `0xffa98de0`, a store to register `0x901c_0000` of the node) and returns `T`. `0xffa0db90(5)` (call at `0xffaf0fec`) waits 5 microseconds of the master's
+  clock. The loop then reads each node's counter through class slot `0x160` (call at `0xffaf114c`; the TIO's is `0xffa98f30`, one 8-byte read of the same register) and
+  compares `cmp.ltu T < value` (`0xffaf1150`). A value that is not strictly greater than `T` falls through. For an odd NASID (`and r14=1,r35` at `0xffaf1160`) the
+  fall-through prints and goes on to the next node (`0xffaf11b0`); for an even NASID it takes the branch at `0xffaf117c` to `0xffaf11d0` and marks the node's hub
+  components bad (status 211).
+- **What the model must return.** A TIO register `0x901c_0000` that behaves as a counter: after the PROM stores `T` it must read greater than `T` five microseconds
+  of the master's clock later. As plain storage it reads back `T`, and the check prints. A counter that advances at the SHub's 20 MHz (50 ns) passes; the TIO's rate
+  and whether it counts without a separate enable are unknown (the TIO's own control register `0x9006_0700` is written by slot `0x140`, as for the SHub).
+- **Harmless?** Yes for boot: the odd branch only prints and stores nothing (the status 211 branch is the SHub's). Evidence: the model run printed the line and went on to `Shell>`. Whether Linux reads the TIO counter is not established (the SHub counter is the clock source).
+
+### 15.2 The system serial number request (established)
+
+- **Code.** `0xffaa9d70` asks the L1 for the system serial through `0xffa7dda0` (call at `0xffaa9e3c`) and prints the warning at `0xffaa9ebc` when the wrapper returns
+  non-zero. The simulator CPU-id signature skips the print. The default text it then uses is `00000000`, which the "Altix IO Topology Information" table shows as `Serial Number:00000000`.
+- **Request.** L1 request code `0x0008`, no arguments, to destination word `0x0ffff006` (the open target `0x0ffff000` ORed with 6) on the master node's own L1 link
+  (the C-brick's L1, rack 1 bay 1 on the model run). The wrapper opens the link (`0xffa819c0`), builds the frame with code 8 and zero argument slots (`0xffa81f40`, call at
+  `0xffa7de3c`), sends it with the 3 s timeout wrapper (`0xffa82c10`) and interprets the reply with `0xffa82270` (call at `0xffa7decc`). It is sent once, with the `0x0012` and `0x0010` group of
+  [the L1 request page](../../software/firmware/snprom/l1-requests.md) (item 16).
+- **Reply needed.** Status 0, argument count 1, one argument of tag 1 (a NUL-terminated string), in a frame with header byte `0x20 | open handle` as for every other reply. The
+  string is copied into a 16-byte scratch buffer of the caller, so at most 15 characters, and the routine that consumes it (`0xffaa9b50`) steps over 9 bytes, so at
+  least 8 characters (both inferred from the frame layout and the loop count; a real serial is 8 characters in the PROM's own defaults). Any other status (the `-104` a blank L1 returns, `-101` for an unknown request) or a different argument count or tag selects the default text and the warning; it is
+  not fatal (a model run printed it and reached `Shell>`). What the real L1 returns (its format) is not read here: route, the sysco L1 firmware reading for request `0x0008`.
+
+### 15.3 What the PROM and the EFI do to a TIOCA after the identification read
+
+The identification read is the 4-byte `ld4.acq` of the corelet window's offset 0 ([section 3](#3-corelet-probing-and-the-0xe020-test-established)); part `0xe020` with the L1 slot letter
+`l`, `^` or `b` leads to the steps below. Registers are the TIOCA block ([TIOCA registers](../tioca/registers.md)); all are 8-byte accesses through the corelet window.
+
+1. **Probe, `ca_discover` (`0xffaf23f0`) through `tioca_probe` (`0xffaf20e0`), once per function it reads (function 0 for the vendor and device words).** W `0xb0` `pcierr_type` := 0;
+   W `0x58` `int_status_alias` := 1; then the 2-byte configuration read at window `+ 0x101_0000 + func << 8 + reg` through the protected read `0xffaeb170` (registers 0 and 2);
+   R `0x50` `int_status` bit 0. If it is set: R `0xb0`, bits 49:40 must be `0x8000_0000_0000` (bit 47, master abort) or the PROM prints "tioca_probe of addr ... resulted in
+   unexpected ca_pcierr_type"; then W `0x58` := 1, W `0xb0` := 0, W `0xb8` `pcierr_addr` := 0 and the value is forced to all ones. Unlike the later configuration reads, this probe does
+   not touch `int_mask`. Needs a KLSTRUCT_TIOCA record of revision 2 or more.
+2. **Attach, `tioca_attach` (`0xffb60ea0`), reached through the match registry (the trigger is the first I/O information call, inferred):** the rows of [section 4](#4-tioca-set-up-by-the-prom-register-by-register-established-roles-from-the-kernel-header)
+   in order: W `0x58`, `0x68` all ones; W `0x70`, `0x90`, `0x98` 0; `0x88` all ones, `0xa0`, `0xa8`, `0xb0`, `0xb8`, `0x90`, `0x98` 0; TIO `0x9007_1a00` := 0; the array writes at window `+0x2_0000`
+   to `+0x3_1fff` (so those offsets must accept 8-byte stores); R/W `0x08` `control1` (clear bits 6:0); R/W `0x10` `control2` (clear 25:16, set 52:40 to `0x1ff`, and 35:34 cleared for revision 1 or 2).
+3. **Error interrupt, `tioca_error_intr_init` (`0xffb7d510`):** W `0x48` `err_int_dest_addr` (vector 53 and the Crosstalk address); W `0x78` `int_mask` := `0xffff_ffff_ffdf_c01e`.
+4. **Function probing and BAR set-up, `tioca_pci_init` (`0xffb7a680`):** for each configuration access through `tioca_pio_safe` (`0xffb7e9b0`, the only caller is the one at `0xffb7a7ec`): R/W `0x78` (bit 0 set for the
+   access, restored after); W `0xb0` := 0; W `0x58` := 1; the access itself (4-byte for the vendor/device word, with the TIO `0xb000_8100` bracket for revision 1 or 2 on the I/O window); R `0x50` bit 0;
+   on error R `0xb0` and the bit 47 test as above, then W `0xb0` := 0, W `0x58` := 1, W `0xb8` := 0. Then the BAR size and assign writes, the command register, and for an AGP-capable card
+   R/W `0x08` (the calibration field and the AGP command). Interrupt allocation writes `0x38` or `0x40` and edits `0x78`.
+5. **The EFI core carries no TIOCA register code.** Its strings name `AltixPciRootBridge`, the IOC4 and Qlogic pass-through drivers and its own copies of the PIC accessors only. It reaches
+   a TIOCA bus through SAL: `SN_SAL_IOIF_GET_PCIBUS_INFO` (`0x0200_0056`, immediates at `0x20986` and `0x36076` of the EFI core) and standard `SAL_PCI_CONFIG_READ`/`WRITE`
+   (`0x0100_0010`/`11`, `Ia64PCIRead` and its writer in the core; `SalProc` call at `0x1f53c`), which the SAL runtime hands to the PROM's physical-mode handler. The route from
+   there to the TIOCA's configuration methods (`tioca_config_get`/`set`, `0xffb7b620`, `0xffb7b850`) is found but not decoded: they read the window with plain loads and, gated on two bytes of the bus record
+   (`+616`, `+618`), read and write back a stacked temporary twice around the access. So what the EFI makes the TIOCA see is configuration cycles at the window addresses of item 4, with no register writes of its own until
+   those methods are read.
+
+**Linux's TIOCA provider after that, in order of first access** (linux-sn2 `arch/ia64/sn/pci/tioca_provider.c`, `tioca.h`, `tioca_provider.h`, pin `69571599c577`; established as code). `tioca_bus_fixup`
+touches no register; `tioca_gart_init` then does: RMW `0x08` `control1` (set bit 42); RMW `0x10` `control2` (clear 33:32, set 2 there, clear 35:34); W `0x58` and W `0x68` (bit 4, the GART fetch error);
+RMW `0x78` (clear bit 4); W `0x28` `gart_aperature`; W `0x200` `gart_ptr_table` (`address | 1`). Later: `tioca_tlbflush` RMW `0x10` (revision A only, bit 36 plus a read back), `tioca_fastwrite_enable` RMW
+`0x08` (bit 6), `tioca_dma_d48` R `0xe8` `agp_dma_addr_extn`. Nothing else is read or written; the error handler makes one firmware call. All of these need only plain read/write storage.
+
 ## Differences between our two pages, and what really differs in the firmware
 
 Several items first appeared as differences only because the SHub 2 page had not listed them. The SHub 2 10.54 image has all of these as well: the ITTE map writer
@@ -649,7 +714,7 @@ The tables at `0xffbdd0c8` and `0xffbdd5f0` match the SHub 2 tables as sets, wit
 - **SAL 4.65 and 4.90.** Not read. Route: read `snprom-10.15` and `10.40` `snprom.bin` with the same slot addresses (4.65 `tio_init` is `0xffaadfd0`).
 - **Which segment/bus mode a Prism ends in, and the slab of its TIOCA.** Mechanism read (section 7.6): segment mode unless the kernel passes `max_segment_number` 0 and never sends feature 3. Still open: which of the two the 2019 Prism kernels sent, the first caller of `0xffb2d450` with a zero third argument, and the SAL `0x0200_0065` read side (`0xffb60170`). Route: the kernel in the 2019 logs, then read `0xffb60170` and the boot-time I/O initialiser.
 - **The TIOCA register base value in `record+0x20`** (whether bit 63 is present) and the legacy I/O and memory bases. Route: decompile the corelet map method behind `(corelet+0x18)->+0x18` and the PIO allocator `0xffb3cca0`.
-- **How standard SAL PCI configuration calls reach `tioca_config_get`** (`0xffbd43a0` strings). Route: the dispatcher that serves SAL function `0x01000010`; the immediate `0x1000010` found in SAL_B is a firmware-global address, not the function number.
+- **How standard SAL PCI configuration calls reach `tioca_config_get`** (`0xffbd43a0` strings; the methods are at `0xffb7b620` and `0xffb7b850`, found in [section 15.3](#153-what-the-prom-and-the-efi-do-to-a-tioca-after-the-identification-read) and not decoded). Route: the dispatcher that serves SAL function `0x01000010`; the immediate `0x1000010` found in SAL_B is a firmware-global address, not the function number.
 - **Hardware behaviour for an absent corelet (the ID word, and whether the SAL machine-check path recovers a refused 4-byte load at `0xffaaef86`), an absent PCI function, and the reset values of every row.** Route: a TIO and TIOCA register specification, the machine-check handler in the SAL runtime, or a hardware capture. Model runs show model behaviour only.
 - **What the TIO does on a write to `0x9000_1000 + 0x100 i`, and the three extra offset lists** `0xffbdeed8`, `0xffbdf2a8`, `0xffbdf628`. Route: a TIO register specification, the error-handler consumers.
 - **Who writes `agp_dma_addr_extn` (`0xe8`) and whether a model must pre-set it.** Searched the PROM and linux-sn2: no writer (section 7.5). Route: a TIO or TIOCA register specification, a hardware read of the reset value (needs approval), or the SGI graphics kernel module if it can be found.

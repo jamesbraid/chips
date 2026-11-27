@@ -1,6 +1,6 @@
 // @generated from devices/tioca/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 2b0f87fc2049e975dc7d32a6177c47d984f40da6459eabf218c44e458d55da3a
+// input sha256 43ef57e9313158fe2c92a04e847e6ffebe8d5de4c790737f0a219cedbb75c7ec
 // TIOCA (TIO AGP bridge), as SGI's Linux Altix platform code defines it
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

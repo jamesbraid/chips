@@ -1,7 +1,7 @@
 /* generated from devices/tio/registers.toml by defs-gen - do not edit, change
  * the source */
 /* defs-gen 4 */
-/* input sha256 82495df0d7eedc91b89a6e0c8ddf186e0033ae8fd9826652644e08db4e3fbe11 */
+/* input sha256 c5877febf91453b08cc44bf64d490bacaf413a6047b51e091be5d116e08524f2 */
 /* TIO (NUMAlink I/O node ASIC of the Altix generation), as SGI's Linux platform
  * code names its registers */
 #ifndef TIO_GEN_H
@@ -37,6 +37,18 @@
 #define TIO_NODE_ID_MFG_SHIFT                        1 /* established */
 #define TIO_NODE_ID_MFG_MASK                         0x7ffull
 #define TIO_NODE_ID_MFG_INPLACE (TIO_NODE_ID_MFG_MASK << TIO_NODE_ID_MFG_SHIFT)
+
+/*
+ * Real-time clock counter. The PROM stores the master node's counter value into
+ * it and, 5 microseconds of the master's clock later, reads it back and expects
+ * a strictly greater value; a register that returns the stored value makes the
+ * PROM print `clock is bad` for the TIO. The access is established. That it is
+ * a free-running counter of the SHub's kind is inferred from the offset and
+ * from that check. Its rate and whether it needs an enable in the control
+ * register at `0x9006_0700` are unknown.
+ */
+/* rtc: rw64, reset unknown */
+#define TIO_RTC                                      0x901c0000 /* inferred */
 
 /*
  * ICE chiplet freeze configuration (`TIO_ICE_FRZ_CFG`). Bit 61 disables the

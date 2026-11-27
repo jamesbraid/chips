@@ -783,7 +783,7 @@ has no object bound; which UART device on the L1 is which node (hardware).
 | 13 | `0x0006` then `0x0010` | 1, 2, offset 0/64/..., 64; then none | board area in 64-byte chunks until bytes-left is 0; then as 8 | established |
 | 14 | `0x1005` | string "Init I/O..." | status 0, 0 args | established |
 | 15 | `0x0006`, once per `bridge_discover` (each PIC widget; see review) | 98 (type `o`) or 1, 2, 0, 64, then 64, 128, ... | as 13; any negative status is tolerated, silence parks | established |
-| 16 | `0x0012`, `0x0010`, `0x0008` | none | 1 int; as 8; 1 string (error tolerated) | established, gating inferred |
+| 16 | `0x0012`, `0x0010`, `0x0008` | none | 1 int; as 8; 1 string (error tolerated) | established, gating inferred; the `0x0008` reply is read in [the TIO page, section 15.2](../../../devices/tio/prom-access-shub1.md#152-the-system-serial-number-request-established) |
 | 16b | `0x1005` | string "Running" | status 0, 0 args | established |
 | 17 | console | class-2 frames, no request | none | established |
 
