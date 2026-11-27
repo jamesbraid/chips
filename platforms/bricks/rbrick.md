@@ -94,9 +94,18 @@ ports, so that sentence describes a cluster of routers. **Inferred** from the po
   eight-port router to six ports, can leave the ports off until they are re-enabled (`108-0301-001`, p. 3-2).
 - **Inferred.** The non-volatile memory is the L1's, since the same manual says it holds the serial numbers
   (`108-0301-001`, p. 2-1).
+- **Established** (L1 1.44.0 shipped with IRIX 6.5.30, package 0, read 2026-11-27; the firmware facts and
+  addresses are in the sysco repository's `platforms/bricks/router-role-setting.md`, section 7b). The L1 stores a
+  two-bit series (`NEW`, `UNDECIDED`, `3400 Series`, `3800 Series`). `router 6 port confirm` stores `3400 Series`;
+  at the next `power up` the L1 then brings up only the first six of its eight port records and never touches the
+  last two. Leaving service mode with `router service off`, or `router spare`, also stores `3400 Series` and calls the
+  port-disable routine on records 6 and 7. The L1 reaches the ports only through one enable output per port on the
+  `PORT * CONTROL` expanders; it writes no router ASIC register on these paths.
 - **Unknown.** Whether that memory sits on the board the manual calls the power board or on the router board
-  that carries the L1. How the L1 makes the ASIC refuse the two ports: an ASIC enable, a routing-table mask
-  or a link-training block. What a cable plugged into a disabled port sees.
+  that carries the L1. What the ASIC does with a port's enable output (an ASIC enable, a routing-table mask or a
+  link-training block), the polarity of each port's bit, and what a cable plugged into a disabled port sees: the
+  L1 does not say, and no ASIC document is held. Settled-unknown on those points (needs the router ASIC
+  description or hardware).
 
 Which two ports are disabled:
 
@@ -104,7 +113,12 @@ Which two ports are disabled:
   Origin 3400 cabling (`108-xxxx-PR2`, p. 2-30). The same paragraph holds an editor placeholder, so the
   statement is graded inferred. The draft's own Origin 3400 tables join routers on ports 1 and 6 only, and
   its 3600 tables add ports 7 and 8.
-- **Unknown.** Whether a shipped six-port brick always disables ports 7 and 8, or the L1 chooses them.
+- **Established** (L1, package 0): the L1 does not choose. The six-port arm is a fixed loop over port records 0 to
+  5, so the pair left down is always records 6 and 7 (package 2 has the same loop). **Inferred** that records 6 and 7
+  are the rear-panel ports 7 and 8 the cabling draft names (the record order follows the port letters A to H; no
+  document ties letters to rear numbers here). A serial number that starts with `M` (the Origin 300 family
+  letter) makes the L1 bring up all ports whatever the series. A series of `NEW` behaves as `3400 Series`: the
+  start-up code replaces it.
 
 Labels in the manuals disagree. The service procedures print the six-port state as `3600 Series 6 port` in
 one step and `3400 Series` in the next, and print an enabled eight-port brick as `3800 Series`. The cabling
@@ -222,9 +236,15 @@ revision, or a register capture from a matching system, would settle them.
   and a wrong type may affect system function. A change takes effect at power-up or reset (`108-0301-001`,
   pp. 3-3, 3-8 and 3-11). The report line is `<module>: <N> Series: router type is <type>`. A non-router brick
   answers that the command is not supported on its brick type.
-- **Inferred.** Because the type takes effect at reset, something that runs at reset reads it, such as the L1,
-  the ASIC setup or the PROM. **Unknown:** what the setting changes in the ASIC or the PROM path. A capture of the
-  setting's effect on router status, on a matching brick, would settle it.
+- **Established** (L1 1.44.0, package 0 and 2; sysco `platforms/bricks/router-role-setting.md`, sections 1 to 5).
+  The L1 stores the type in a four-bit field (`ordinary` 0xf, `meta` 0xe, `repeater` 0xc). Only the reset release
+  uses it: it writes the nibble to bits 7:4 of the `ROUTER CONTROL` expander, and the configuration reply to the L2
+  carries it unchanged. The `router` command drives nothing itself.
+- **Unknown.** Which router chip inputs those four pins reach, and so what the type changes in the ASIC or the
+  PROM path. The IP35 PROM reads bits 23:20 of router register `0x50` as MetaRouter and repeat flags
+  ([MetaRouter routes and roles](../ip35/metarouter-route-and-roles.md)); that the nibble reaches those bits is
+  **inferred** from the common four-bit width only. Settled-unknown (needs the router board's pin description or
+  a register read on a real MetaRouter).
 - **Established.** The rear panel has a PWR connector to the power bay, a power switch that turns on the L1 (the
   12 Vdc LED), a front On/Off switch that turns on the rest of the brick (the 48 Vdc LED), a circuit breaker
   labelled CB1, and the L1 PORT to the L2 (`007-4240-002`, pp. 194 and 195).
@@ -239,8 +259,9 @@ These come from reading the L1 firmware shipped with a 6.5.30 IRIX release, for 
 - Before every `power up` the L1 runs the serial-number check described below, for R-bricks and I-bricks alike.
   A nonzero value in a particular persistent setting skips the check.
 - Two supplies have enable bits on one active-low expander: 48 V and a second supply. `power up` clears them in
-  turn, with a wait between them. It then waits, runs a helper for router ports 0 to 5 when two settings allow it,
-  and then issues `reset`. The meaning of those two settings was not read. `power down` holds reset and sets the
+  turn, with a wait between them. It then waits, runs a helper for router ports 0 to 5 when the series is `NEW` or
+  `3400 Series` and the system serial number does not start with `M` (otherwise for all ports), and then
+  issues `reset`. Read in package 0, with the loop matched in package 2. `power down` holds reset and sets the
   enable bits in reverse.
 - `reset hold` drives a router-control expander bit and clears a bit of the power expander. Release writes the
   router type first, then, if a supply is on, steps through a few more expander writes. The pins those bits reach
@@ -269,10 +290,17 @@ These come from reading the L1 firmware shipped with a 6.5.30 IRIX release, for 
   service text lists five error cases: brick serial mismatch (EEPROM against NVRAM), invalid format, brick disabled
   (`L9999999`), no serial assigned (brick and L2 both `L0000000`), and system serial mismatch (brick NVRAM against
   the L2's).
-- **Conflict.** The architecture manual compares with neighbouring bricks, and a blank brick copies a neighbour's
-  number. The service procedures compare with the hardware L2, and a blank R-brick takes the number of an L2 that
-  holds one. Neither page says which L1 firmware it describes. **Unknown:** which comparison the stock L1 on an
-  R-brick runs, and what a single isolated R-brick does.
+- **Conflict, resolved for the stock L1 (2026-11-27).** The architecture manual compares with neighbouring bricks,
+  and a blank brick copies a neighbour's number. The service procedures compare with the hardware L2. In the
+  shipped 1.44.0 L1 (sysco `software/firmware/l1/serial-number-requests.md`) the R-brick is one of the types that
+  enforce serial security (`R D 6 5 @ O F H B L`): the pre-power check compares the stored system serial number with a
+  reference string, and `serial set` is refused unless a skip setting is on. At start the reference is the brick's own
+  stored number, so a lone, assigned R-brick passes; a blank number (`L0000000` or any `x0000000`) fails with
+  "No system serial number assigned" (error -2104), and a stored number that differs from a reference learned from
+  another unit fails with -2101. The reference is replaced by the number in a module record received from an
+  attached unit. **Established** for the check and the order of its tests. **Inferred** that for an R-brick the only
+  source of such a record is the L2 over USB, because its L1 opens no peer serial link (the record-receiving path
+  was not traced); that matches the service procedures and means an R-brick does not copy a neighbour's number.
 
 **The L2 requirement.**
 
