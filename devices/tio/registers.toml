@@ -1,7 +1,7 @@
 unit = "tio"
 prefix = "TIO"
 title = "TIO (NUMAlink I/O node ASIC of the Altix generation), as SGI's Linux platform code names its registers"
-doc = "Offsets, field positions and constants are software definitions from SGI's Linux Altix platform code (header and driver, v5.3); the TIO's own register specification is not held. Only five registers are named by that code. Reset values are unknown throughout. Offsets are node offsets inside the TIO's address space, not CPU addresses."
+doc = "Offsets, field positions and constants are software definitions from SGI's Linux Altix platform code (header and driver, v5.3); the TIO's own register specification is not held. Only five registers are named by that code; `ni_llp_reset_en` is named by the SHub 1 PROM's own register-name table instead. Reset values are unknown throughout. Offsets are node offsets inside the TIO's address space, not CPU addresses."
 from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e: arch/ia64/sn/include/tio.h, arch/ia64/include/asm/sn/tiocx.h, arch/ia64/sn/kernel/tiocx.c, arch/ia64/sn/pci/pcibr/pcibr_dma.c"
 public_from = ["census:"]
 
@@ -62,6 +62,20 @@ doc = "Dynamic transmit credit status of channel buffer 3 (`TIO_ICE_PMI_TX_DYN_C
 
 [registers.ice_pmi_tx_dyn_credit_stat_cb3.fields]
 credit_count = { bits = [3, 0], grade = "established" }
+
+[registers.ni_llp_reset_en]
+offset = 0xd0000010
+count = 2
+stride = 0x2000
+access = "rw"
+width = 64
+grade = "established"
+reset = "unknown"
+from = "SHub 1 PROM register-name table (snprom 10.54, shub1snprom.bin): TIO_NI0_LLP_RESET_EN and TIO_NI1_LLP_RESET_EN, the same names and field count as the SHub's SH_NI0_LLP_RESET_EN and SH_NI1_LLP_RESET_EN in the Linux/MIPS 2.4 SN2 header (commit 8ef7d46c94d5); accesses in devices/tio/prom-access-shub1.md section 14"
+doc = "Link reset enable of network-interface port 0 here, port 1 in the block that follows (stride 0x2000; the TIO's two NUMAlink ports). The SHub register of the same name controls whether a warm reset received on the link resets the chip; the TIO's meaning is inferred from it. The PROM reads bit 0 once per port while it brings the port up (through the port's route word, no node number yet), then writes the register in the partition-fence step: 0 for a port whose far end is absent or in another partition, 1 for the others, as 8-byte stores through the node's global window, never read back. The reset value is unknown: the SHub register's header initial value is 1, which is a hypothesis for the TIO and not a source. A model keeps what is stored and reads 1 before the first store."
+
+[registers.ni_llp_reset_en.fields]
+ok = { bits = [0, 0], grade = "inferred", doc = "The PROM's name table lists one field, OK, after the register, as it does for the SHub register, whose header puts it at bit 0 and calls it allow-warm-reset-to-reset. The position and sense in the TIO are inferred from that sibling." }
 
 [constants]
 WIDGET_ID_OFFSET = { value = 0x0, grade = "established", doc = "Every widget behind the TIO, including the FPGA port, has its identification word (revision 31:28, part 27:12, manufacturer 11:1) at offset 0 of its small window." }
