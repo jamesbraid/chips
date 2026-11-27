@@ -47,7 +47,7 @@ All physical, 32 bits. kseg0 is `0x80000000` plus the address and kseg1 `0xa0000
 |---|---|---|
 | `0x00000000` upward | **Main memory**, contiguous from 0, banks placed largest first (see [PIC1](../../devices/pic1/README.md#memory-banks-and-sizing)). Not aliased at `0x08000000`: that alias is the MC's. The PROM's work area is `0x380000`-`0x3fffff`; the IRIX kernel loads at `0x80002000`, the restart block is at `0x80000400` and the diagnostics at `0x80080000` (the shipped `IP12addrs.h`; NetBSD agrees on `0x80002000`). | established [binary] |
 | `0x10000000`-`0x1bffffff`, `0x1c000000`-`0x1cffffff`, `0x1d000000`-`0x1d10ffff`, `0x1e000000`-`0x1effffff`, `0x1df00000` | **VME windows, Personal IRIS only**, mapped by PIC1: A32 non-privileged (`0x10000000`, 192 MiB), A24 supervisor (`0x1c000000`, 16 MiB) and non-privileged (`0x1e000000`, 16 MiB), A16 supervisor (`0x1d000000`) and non-privileged (`0x1d100000`), 64 KiB each, interrupt acknowledge (`0x1df00000`) | established [binary]: shipped header; no Indigo code uses them |
-| `0x1f000000`-`0x1f3fffff` | Graphics slot (4 MiB). Probes for the three families: the Entry (LG1) board's registers at `0x1f3f0000` (and `0x1f3f8000` for a second head), the Express (GR2) board at the slot base. | inferred [public]: NetBSD `gio.c` probes the same addresses for IP12 and IP20; the IRIX 5.3 LG1 and GR2 drivers find their boards by the same slot |
+| `0x1f000000`-`0x1f3fffff` | Graphics slot (4 MiB). Probes for the three families: the Entry (LG1) board's registers at `0x1f3f0000` (and `0x1f3f8000` for a second head), the Express (GR2) board at the slot base. | established [binary] for the LG1 and GR2 probe words, which are the same on IP12 and IP20 (see [Graphics probes against IP20](#graphics-probes-against-ip20)); the GR2 offset `+0x6a07c` is **unknown** here |
 | `0x1f400000`-`0x1f5fffff` | GIO option slot 0 (2 MiB) | established [public]: GIO specification 2.11.1, a section about the Indigo's PIC |
 | `0x1f600000`-`0x1f7fffff` | GIO option slot 1 (2 MiB); `0x1f800000`-`0x1f9fffff` "reserved for future definition" | established [public], same section |
 | `0x1f900000`, `0x1f980000`, `0x1fb00000` | further HPC1 units, on GIO option boards: the header names an id address for each of four HPC1s (`0x1fb80000`, `0x1fb00000`, `0x1f980000`, `0x1f900000`) and the kernel's SCSI initialiser walks the first three, probing each with a guarded read at `+0x1c0` (`wd93_init 0x3fa8`) | established [binary] that these are probed; presence on a board unknown |
@@ -110,7 +110,25 @@ Differences from [the IP20 routing table](../ip20/interrupts.md) [binary]:
 
 ## Graphics probes against IP20
 
-The IP12 slot probes match the IP20 addresses: LG1 at `0x1f3f0000` (second head `0x1f3f8000`), GR2 at the slot base `0x1f000000`, with the IP20 GR2 probe reading `+0x6a07c` ([gio](../ip20/gio.md), [address map](../ip20/address-map.md)). The IP12 addresses rest on NetBSD's `gio.c` alone, so they stay **inferred** [public]. Not compared, so **unknown** here: the base and probe constants in the IRIX 5.3 `lg1.a` and `gr2.a` for IP12 (the 5.3 `eoe1.sw` archive is not on the host searched, and the Library has no copy), and the IP20 `lg1.a` and `gr2.a` in the 6.5 media. No IP20 newport or gr2 reverse-engineering page was found in this checkout or the Library, so the IP20 side is the chips pages only.
+The slot constants are stored as kseg1 words (`0xa0000000` plus the physical address), so `0xbf3f0000` is physical `0x1f3f0000`. Objects read: the `usr/cpu/sysgen/IP12boot/` and `IP20boot/` `lg1.a` and `gr2.a` members of IRIX 5.3 `dist/eoe1.sw` (sha256 `070ab3b3...`), and the IRIX 6.5 IP20 `lg1.a` (sha256 `4b5728a5...`) and `gr2.a` (sha256 `c768b3a4...`). IP12 `lg1.a` is `49cdfc81...`, IP20 5.3 `lg1.a` is `d015824b...`, IP12 `gr2.a` is `bbe461d4...`, IP20 5.3 `gr2.a` is `04d78b92...`. Read with a linear disassembly of every `.text`, and the data words by offset.
+
+| Constant | IP12, 5.3 | IP20, 5.3 | IP20, 6.5 | Grade |
+|---|---|---|---|---|
+| LG1 probe, `light.o` `.data+0x0` | `0xbf3f0000` | same | same | established [binary] |
+| LG1 second head, `light.o` `.data+0xc` | `0xbf3f8000` | same | same | established [binary] |
+| GR2 slot base, `gr2.o` `.data+0x0` | `0xbf000000` | same | same | established [binary] |
+| GR2 probe `+0x6a07c` (`0x1f06a07c`) | not found | not found | not found | unknown |
+
+Differences and things read but not interpreted:
+
+- `gr2.o` `.data+0x8` is `0x10004e40` in IP12 5.3 and `0x10004c40` in IP20 5.3 (zero in the 6.5 object). Meaning unknown.
+- `light.o` `lui 0x1f00` then `lw 0x47f8(...)` (physical `0x1f0047f8`) is in both the IP12 and IP20 5.3 objects.
+- IP12 `light.o` builds `0x1fa70e40` (`lui 0x1fa7`, `ori 0xe40`). Its use was not followed. No IP20 object has a `0x1fa7` high half.
+- IP12 `light_init.o` reaches the PIC1 block through kseg1 `0xbfa0` with direct loads. IP20 `light_init.o` builds physical `0x1fa00004`..`0x1fa0202c`; that set is the same in IP20 5.3 and 6.5. Their uses were not read.
+- `gr2_init.o` builds `0x1f1f1f1f` in IP12, IP20 5.3 and IP20 6.5. It looks like a fill or test value, not a probe; not checked.
+- The 6.5 objects keep their `lui` halves as zero with relocations. Their code constants are therefore not read here; their `.data` words are not relocated.
+
+Limits: the scan tracks one register's constant within a function and drops it on any other write to that register. It does not follow branches. Nothing was measured on a board.
 
 ## PROM
 
