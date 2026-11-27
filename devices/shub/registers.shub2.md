@@ -1,6 +1,6 @@
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 58499e4add6d81a9404f5761ce0408bd17851fabe0ce971c12121d075a3b7972 -->
+<!-- input sha256 d042c9646d425ed3ccaff500ae6c00742bad23b832f00ee595a0da2c01aeb28e -->
 
 # SHub 2 registers outside the I/O interface, differences from SHub 1
 
@@ -330,14 +330,14 @@ Start address of a memory test block. Offset in the local window (add 0x2_0000_0
 
 ### Register `mmrbist_ctl`
 
-Memory BIST control word. The firmware writes the command word (block length in bits 30:0, command in bits 38:32, bit 40 set, bit 50 set), then polls: it keeps waiting while bit 40 is set and bit 41 is clear, and stops waiting when bit 40 reads clear or bit 41 reads set. The wait ends after the caller's deadline (20,000,000 microseconds at every call found, the routine's own default) with status -3. After the wait the caller reads the register again and treats bit 41 set as a failure. A plain 64-bit register keeps bit 40 set after the command write, so the poll runs to its deadline; a model needs bit 40 to clear soon after the write. The early path writes 0x11_0000_0010 and polls bit 40 clear for up to 2,000,000 microseconds. The PROM's field list names eight fields (PIO_MODE_STOP_ON_ERR, PIO_MODE_STRIDE_ORDER, PIO_MODE_ADDR_DEC, RESET_STATE, MEM_IDLE, FAIL, IN_PROGRESS, BLOCK_LENGTH) and has no command field. Offset in the local window (add 0x2_0000_0000) or the node's global window; the name is the PROM's own register-name table, not Linux; no source defines the reset value.
+Memory BIST control word. The firmware writes the command word (block length in bits 30:0, command in bits 38:32, bit 40 set, bit 50 set), then polls: it keeps waiting while bit 40 is set and bit 41 is clear, and stops waiting when bit 40 reads clear or bit 41 reads set. The wait ends after the caller's deadline (20,000,000 microseconds at every call found, the routine's own default) with status -3. After the wait the caller reads the register again and treats bit 41 set as a failure. A plain 64-bit register keeps bit 40 set after the command write, so the poll runs to its deadline; a model needs bit 40 to clear soon after the write. The early path writes 0x11_0000_0010 and polls bit 40 clear for up to 2,000,000 microseconds. The PROM's field table also gives PIO_MODE_STRIDE_ORDER (49:46), PIO_MODE_ADDR_DEC (45), RESET_STATE (44) and MEM_IDLE (42), which no code read here uses. Offset in the local window (add 0x2_0000_0000) or the node's global window; the name is the PROM's own register-name table, not Linux; no source defines the reset value.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 50 | `pio_mode_stop_on_err` | inferred |  |  | Set by every command write found. The position is read from the code, the name by its place in the PROM's field list (inferred). |
 | 41 | `fail` | inferred |  |  | Ends the wait when set; the caller then runs the failure report. The position is read from the code, the name FAIL from the PROM's field list order (inferred). |
 | 40 | `in_progress` | inferred |  |  | Set by every command write; polled until clear. The position is read from the code, the meaning from the name. |
-| 38:32 | `cmd` | inferred |  |  | Seven-bit command the firmware deposits; the PROM's field list has no name for it, so this one is ours. |
+| 38:32 | `cmd` | inferred |  |  | Seven-bit command the firmware deposits. The position and the name CMD are the PROM table's and agree with the code; what a command does is inferred. |
 | 30:0 | `block_length` | inferred |  |  | Length of the block the command covers; the position is read from the mask the firmware applies, the name is the PROM's. |
 
 ### Register `dir_config_dqlp`
@@ -770,12 +770,12 @@ Holds the address of the firmware's node-addressing table row (the low 32 bits o
 
 ### Register `crb_message_control`
 
-The CRB message control word. The firmware reaches it several ways: the node set-up method clears bits 2:1, the node id change replaces bits 23:16 with 0x3b and ORs in 0x17, the fatal reset path writes 0x1_0001_0000_0000, and the revision check of the third stage reads it and, unless bits 47:32 are non-zero and equal to bits 63:48, deposits a 16-bit value into each of those two fields (40000 and 400 when its arguments are -1) and writes it back. Plain 64-bit storage satisfies every access found. Offset in the local window (add 0x2_0000_0000) or the node's global window; the name is the PROM's own register-name table, not Linux.
+The CRB message control word. The firmware reaches it several ways: the node set-up method clears bits 2:1, the node id change replaces bits 23:16 with 0x3b and ORs in 0x17, the fatal reset path writes 0x1_0001_0000_0000, and the revision check of the third stage reads it and, unless bits 47:32 are non-zero and equal to bits 63:48, deposits a 16-bit value into each of those two fields (an argument, 40000 and 400 when it is -1, divided by a clock period) and writes it back. Plain 64-bit storage satisfies every access found. Offset in the local window (add 0x2_0000_0000) or the node's global window; the name is the PROM's own register-name table, not Linux.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 63:48 | `flush_duration` | inferred |  |  | A 16-bit field the third-stage revision check sets to 400 by default. The name is the PROM's, matched by its position in the table's field list (inferred). |
-| 47:32 | `flush_interval` | inferred |  |  | A 16-bit field the third-stage revision check sets to 40000 by default. The name is the PROM's, matched by its position in the table's field list (inferred). |
+| 63:48 | `flush_duration` | inferred |  |  | A 16-bit field the third-stage revision check sets like the interval field; the argument is 400 when none is given. Position and name are the PROM table's and agree with the code; the meaning is inferred from the name. |
+| 47:32 | `flush_interval` | inferred |  |  | A 16-bit field the third-stage revision check sets from an argument divided by a clock period, rounded and limited to 1 to 65535; the argument is 40000 when none is given. Position and name are the PROM table's and agree with the code; the meaning is inferred from the name. |
 
 ### Register `crb_timeout_skid`
 

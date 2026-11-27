@@ -1,7 +1,7 @@
 /* generated from devices/shub/registers.shub2.toml by defs-gen - do not edit,
  * change the source */
 /* defs-gen 4 */
-/* input sha256 58499e4add6d81a9404f5761ce0408bd17851fabe0ce971c12121d075a3b7972 */
+/* input sha256 d042c9646d425ed3ccaff500ae6c00742bad23b832f00ee595a0da2c01aeb28e */
 /* SHub 2 registers outside the I/O interface, differences from SHub 1 */
 #ifndef SHUB2_GEN_H
 #define SHUB2_GEN_H
@@ -430,12 +430,11 @@
  * and treats bit 41 set as a failure. A plain 64-bit register keeps bit 40 set
  * after the command write, so the poll runs to its deadline; a model needs bit
  * 40 to clear soon after the write. The early path writes 0x11_0000_0010 and
- * polls bit 40 clear for up to 2,000,000 microseconds. The PROM's field list
- * names eight fields (PIO_MODE_STOP_ON_ERR, PIO_MODE_STRIDE_ORDER,
- * PIO_MODE_ADDR_DEC, RESET_STATE, MEM_IDLE, FAIL, IN_PROGRESS, BLOCK_LENGTH)
- * and has no command field. Offset in the local window (add 0x2_0000_0000) or
- * the node's global window; the name is the PROM's own register-name table, not
- * Linux; no source defines the reset value.
+ * polls bit 40 clear for up to 2,000,000 microseconds. The PROM's field table
+ * also gives PIO_MODE_STRIDE_ORDER (49:46), PIO_MODE_ADDR_DEC (45), RESET_STATE
+ * (44) and MEM_IDLE (42), which no code read here uses. Offset in the local
+ * window (add 0x2_0000_0000) or the node's global window; the name is the
+ * PROM's own register-name table, not Linux; no source defines the reset value.
  */
 /* mmrbist_ctl: rw64, reset unknown */
 #define SHUB2_MMRBIST_CTL                            0x020088 /* established */
@@ -1337,10 +1336,10 @@
  * 0x3b and ORs in 0x17, the fatal reset path writes 0x1_0001_0000_0000, and the
  * revision check of the third stage reads it and, unless bits 47:32 are
  * non-zero and equal to bits 63:48, deposits a 16-bit value into each of those
- * two fields (40000 and 400 when its arguments are -1) and writes it back.
- * Plain 64-bit storage satisfies every access found. Offset in the local window
- * (add 0x2_0000_0000) or the node's global window; the name is the PROM's own
- * register-name table, not Linux.
+ * two fields (an argument, 40000 and 400 when it is -1, divided by a clock
+ * period) and writes it back. Plain 64-bit storage satisfies every access
+ * found. Offset in the local window (add 0x2_0000_0000) or the node's global
+ * window; the name is the PROM's own register-name table, not Linux.
  */
 /* crb_message_control: rw64, reset unknown */
 /* established */
