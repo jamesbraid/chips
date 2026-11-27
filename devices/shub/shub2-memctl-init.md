@@ -89,12 +89,79 @@ The full sequence of `0xff482c60`, from its start (the reads and writes before t
 | 20 | the delay `0xff420130(125000)` (call `0xff485b9c`): reads `SH2_RTC` (`0x101c_0000`, local window, no `ADDRESS_MODE` reads) in a loop until it passes the start value plus the argument scaled by the clock rate (`0xff41ffa0`); with the simulator marker in `cpuid[2]` the count is divided by 128 first (`0xff4201ec`) | the RTC must advance; the unit of the argument is inferred to be microseconds ([the shell page](shub2-to-shell.md)) | established (access); inferred (unit) |
 | 21 | R `SH2_Y_REFRESH_CONTROL` (`0x1_0060`, `0xff485cac`), then the PROM variable `MemoryRefresh` through `0xff4e7020` (call `0xff485d1c`; the flash accesses of [the flash open](shub2.md#the-flash-open-and-the-lbi-byte-registers)) | interval (bits 16:8) 176, or the variable's number when it exists; bit 23 cleared; hold (22:17) from the DIMM record word at +20; bits 27:24 cleared | established |
 | 22 | pass one, for `i` = 0 to 7 (DIMM record `i >> 1`, half `i & 1`; skipped when that record's density word at +24 is 7, or when `i` is odd and its word at +28 is 0): build a command word with `0xff485620`, store it with the bit `0x20_0000` set, then call `0xff47bb60` with command 7 and deadline `0x1312d00` (calls at `0xff485eac`) | each `0xff47bb60` call is one memory-test command: W `0x2_0080` (the word), W `0x80` = 0, W `0xc0` = all ones, W `0x2_0088` (`CMD` 7, length 0, bits 50 and 40), then reads of `SH2_ADDRESS_MODE` and `0x2_0088` until bit 40 clears or bit 41 sets, deadline 20,000,000 units of the RTC helper (`0xff420010`), status `-3` on timeout (the registers and the poll are in [shub2.md, the memory test engine](shub2.md#the-memory-test-engine); `0xff47bb60` then reads `0x2_0088` once more and tests bit 41) | established (call sites and arguments; the accesses inside are read from `0xff47b270`, `0xff47b7a0`, `0xff47bb60`) |
-| 23 | pass two, same `i` and same skip rule: eleven `0xff47bb60` calls, each with deadline `0x1312d00`. The word is `0xff485620(a, w, i & 1, d)`, `w` the record word at +32, with this `(a, d)` and command, in order: `(0, 0)` with `0x20_0000` set, command 2 (call `0xff48601c`); `(0, 2)`, 0 (`0xff48606c`); `(0, 3)`, 0 (`0xff4860bc`); `(4096, 1)`, 0 (`0xff48610c`); `(1338, 0)`, 0 (`0xff48615c`); the first word again, commands 2, 1, 1 (`0xff48618c`, `0xff4861bc`, `0xff4861ec`); `(1082, 0)`, 0 (`0xff48623c`); `(1924, 1)`, 0 (`0xff48628c`); `(1028, 1)`, 0 (`0xff4862dc`). Then bit `i` of the enable byte is set | the same accesses as step 22 per call | established (call sites and arguments); unknown (what each command does) |
-| 24 | W `SH2_X_REFRESH_CONTROL` (`0x1_0030`), W `SH2_Y_REFRESH_CONTROL` (`0x1_0060`) | the step 21 value with the enable bits (7:0) set for the DIMM halves that passed step 23; `0xff48643c`, `0xff48654c` | established (access) |
+| 23 | pass two, same `i` and same skip rule: eleven `0xff47bb60` calls, each with deadline `0x1312d00`. The word is `0xff485620(a, w, i & 1, d)`, `w` the record word at +32, with this `(a, d)` and command, in order: `(0, 0)` with `0x20_0000` set, command 2 (call `0xff48601c`); `(0, 2)`, 0 (`0xff48606c`); `(0, 3)`, 0 (`0xff4860bc`); `(4096, 1)`, 0 (`0xff48610c`); `(1338, 0)`, 0 (`0xff48615c`); the first word again, commands 2, 1, 1 (`0xff48618c`, `0xff4861bc`, `0xff4861ec`); `(1082, 0)`, 0 (`0xff48623c`); `(1924, 1)`, 0 (`0xff48628c`); `(1028, 1)`, 0 (`0xff4862dc`). Then bit `i` of the enable byte is set, unconditionally | the same accesses as step 22 per call | established (call sites and arguments); inferred (what each command does, section 6) |
+| 24 | W `SH2_X_REFRESH_CONTROL` (`0x1_0030`), W `SH2_Y_REFRESH_CONTROL` (`0x1_0060`) | the step 21 value with enable bit `i` set for every half that was not skipped, whatever the 24 command results were (nothing in `0xff4856b0` reads a result, section 6); `0xff48643c`, `0xff48654c` | established |
 
 After step 24 `0xff4856b0` returns 0. The caller prints its closing text (`0xff486c2c`), then `0xff486ad0` reads `SH2_NODE_ID` through `0xff420290` (local window), compares it with the node argument, and calls `0xff4b2c90` for the local node (not read). With no populated DIMM, steps 22 and 23 issue nothing and the enable byte is 0. The next chip accesses are the memory test registers (`SH2_MMRBIST_*`), already on [the shell page](shub2-to-shell.md) and [the model rows](shub2-model-rows.md).
 
 **What a model needs (software expectation).** Plain read-write 64-bit storage for every row above, except that `SH2_ADDRESS_MODE` must keep reading 0 to 4, `SH2_NODE_ID` must read back what was written, `SH2_SCRATCH6` bit 10 may be anything, `SH2_RTC` must advance (step 20), and `SH2_MMRBIST_CTL` bit 40 must clear soon after each command write (steps 22 and 23; plain storage runs every command to its 20 s deadline, once per populated DIMM half and eleven more times in pass two). The table of 128 `NODE_PRESENT_TABLE` registers is the new range: `0x1006_1400` to `0x1006_17f8`. Rows for the four registers this page adds (the presence-vector pair and the table) are in [registers.shub2.toml](registers.shub2.toml).
+
+## 6. The memory-test command in full (steps 22 and 23)
+
+All of this is read in the listing (established) unless marked. The routines: `0xff4856b0` (the caller, called from `0xff486a80`, which `main` calls at `0xff42bfbc`) calls `0xff47bb60` once per command; that calls the issue routine `0xff47b270`, then the poll `0xff47b7a0`, then reads the control register once more. `0xff485620` builds the address word. The caller passes `0xff47bb60` a pointer to a stack record (a 16-bit node, the 64-bit word at +8, the 64-bit length at +16), the command and the deadline.
+
+**Registers, in the order a command touches them** (names and ranges from the PROM's name table; local-window offsets, node 0 even is `0x3_0000_0000 | offset`):
+
+| Offset | Name | Fields (table) | Use |
+|---|---|---|---|
+| `0x2_0080` | `SH2_MMRBIST_BASE` (record 532) | `DWORD_ADDR` 49:3 | the address word below, 8-byte write |
+| `0x80` | `SH2_MMRBIST_ERR` (record 467) | `ADDR` 34:0, `DETECTED` 36, `MULTIPLE_DETECTED` 37, `CANCELLED` 38 | written 0 before every command; read only by the failure report |
+| `0xc0` | `SH2_MEM_ERROR_SUMMARY_ALIAS` (record 475) | the 43 fields of `SH2_MEM_ERROR_SUMMARY` (`0xb8`, record 474), `BIST_DONE` is bit 39 | written all ones before, `0x80_0000_0000` after (clears `BIST_DONE`) |
+| `0x2_0088` | `SH2_MMRBIST_CTL` (record 533) | `BLOCK_LENGTH` 30:0, `CMD` 38:32, `IN_PROGRESS` 40, `FAIL` 41, `MEM_IDLE` 42, `RESET_STATE` 44, `PIO_MODE_ADDR_DEC` 45, `PIO_MODE_STRIDE_ORDER` 49:46, `PIO_MODE_STOP_ON_ERR` 50 | the command word, then the poll |
+
+**The address word (`0xff485620(a, w, half, d)`).** `w << 36 | half << 12 | (a & 3) << 10 | ((a >> 2) & 0x7ff) << 13 | a[13] << 26 | a[14] << 28 | a[15] << 29`, and, only when `d` is not 0, `(d & 3) << 8`. `w` is the DIMM record word at +32, `half` is `i & 1`. The first word of a run (`a` = 0, `d` = 0) has `0x20_0000` or-ed in by the caller, which is the value the run stopped on (`w` = 0, half 0): bit 21 is `a` bit 10. All bits set are inside `DWORD_ADDR` 49:3. Grade: established (the arithmetic); inferred (that `a` and `d` are DRAM address pins and bank bits).
+
+**The command word (`0xff47b270`).** `(length & 0x7fff_ffff) | cmd << 32 | 1 << 50 | 1 << 40` with the length 0 in all 12 calls (the stack word at +16 is stored 0 at `0xff485e76` and `0xff485fd6`), so the word is `0x0004_0100_0000_0000 | cmd << 32`: command 7 gives `0x0004_0107_0000_0000`, 2 gives `0x0004_0102_0000_0000`, 1 gives `0x0004_0101_0000_0000`, 0 gives `0x0004_0100_0000_0000`. The length is 0, so the block loop in `0xff47bb60` runs once.
+
+**The twelve commands per populated half** (word shown with `w` = 0 and half 0; add `w << 36 | half << 12`). Skip rule as in step 22.
+
+| # | cmd | `a`, `d` | word | call site |
+|---|---|---|---|---|
+| 1 | 7 | 0, 0 | `0x20_0000` | `0xff485eac` |
+| 2 | 2 | 0, 0 | `0x20_0000` | `0xff48601c` |
+| 3 | 0 | 0, 2 | `0x200` | `0xff48606c` |
+| 4 | 0 | 0, 3 | `0x300` | `0xff4860bc` |
+| 5 | 0 | 4096, 1 | `0x80_0100` | `0xff48610c` |
+| 6 | 0 | 1338, 0 | `0x29_c800` | `0xff48615c` |
+| 7 | 2 | as 2 | `0x20_0000` | `0xff48618c` |
+| 8 | 1 | as 2 | `0x20_0000` | `0xff4861bc` |
+| 9 | 1 | as 2 | `0x20_0000` | `0xff4861ec` |
+| 10 | 0 | 1082, 0 | `0x21_c800` | `0xff48623c` |
+| 11 | 0 | 1924, 1 | `0x3c_2100` | `0xff48628c` |
+| 12 | 0 | 1028, 1 | `0x20_2100` | `0xff4862dc` |
+
+Grade: established (every column). **What they are (inferred).** The order and the values match the public JEDEC DDR2 power-up sequence (JESD79-2): NOP, precharge all (`a` bit 10), extended mode register 2 (bank 2), extended mode register 3 (bank 3), extended mode register 1 to enable the DLL (bank 1), mode register set with DLL reset (`1338` = `0x53a`, bit 8 set), precharge all, two auto refreshes, mode register set without the DLL reset (`1082` = `0x43a`, the same word with bit 8 clear), extended mode register 1 with the OCD default (`1924` = `0x784`, bits 9:7 all ones) and with OCD exit (`1028` = `0x404`, bits 9:7 clear). `CMD` bits 2:0 then follow the SDRAM command code of the same standard: 7 NOP, 2 precharge, 1 refresh, 0 mode-register set. The SHub 1 PROM runs eight such commands (7, 2, 0, 0, 2, 1, 1, 0; [the SHub 1 page](memory-init.md)), the DDR subset of this sequence, which is a sibling and fills nothing here. The SHub 2 `PIO_MODE_*` field names (PIO mode of the engine) fit a DRAM command issued directly, with `PIO_MODE_ADDR_DEC` = 0 meaning an undecoded address; that is inferred from the names, no manual is held.
+
+**One command, accesses in order** (every register access is 8 bytes except the progress write; "2 x V" is two reads of `SH2_ADDRESS_MODE`, `0x2_2011_0000`):
+
+1. `0xff47b270`: 2 x V, W `0x2_0080` (`0xff47b3dc`); 2 x V, W `0x80` = 0 (`0xff47b4fc`); 2 x V, W `0xc0` = `0xffff_ffff_ffff_ffff` (`0xff47b61c`); 2 x V, W `0x2_0088` = the command word (`0xff47b77c`).
+2. `0xff47b7a0`: R `SH2_JUNK_BUS_LED0..3` (`0x1003_0000 + 0x80 * slice`, `0xff47b7dc`, the value is saved); R `SH2_RTC` (`0x101c_0000`) and R `SH2_GC_SRC_CTRL` (`0x1006_0700`) to compute the deadline (`0xff47bb4c`, through `0xff420010`); W16 progress port `0x2_f000_0000 + 0x1_0000 * slice` = `0x58` (`0xff47b83c`). Then the loop: 2 x V, R `0x2_0088` (`0xff47b96c`). It keeps looping while `(value & 0x300_0000_0000) == 0x100_0000_0000` (bit 40 set, bit 41 clear), reading RTC and `GC_SRC_CTRL` between reads and comparing with the deadline (20,000,000 units, `0x1312d00`).
+3. Exit by bit 40 reading 0 or bit 41 reading 1 (completion): 2 x V, W `0xc0` = `0x80_0000_0000` (`0xff47bb1c`); W16 progress port = the saved LED value (`0xff47bb2c`); return 0. Exit by the deadline: no `0xc0` write; W16 progress port = the saved value; return -3 (`0xff47b9bc`).
+4. `0xff47bb60`: 2 x V, R `0x2_0088` (`0xff47bd8c`), test bit 41; then (length 0) return the poll status. Set bit 41 returns the same status as clear.
+
+That is 26 accesses for a completed command, 4 of them writes to chip registers. `CMD` 16 (not used here) adds 2 x V and R `0x80` with a test of bit 36.
+
+**Result handling in this routine.** None. No instruction in `0xff4856b0` reads the value `0xff47bb60` returns, so a timeout (-3) and a set bit 41 are both ignored: it neither stops, nor prints, nor clears the enable bit (established, every use of `r8` in the routine is read). Plain storage for `0x2_0088` therefore does not stall the boot but costs 20,000,000 units of the RTC helper per command (12 per populated half, up to 8 halves; the unit is inferred to be microseconds, [the shell page](shub2-to-shell.md)).
+
+**The other callers (not in this routine).** The memory test proper (`0xff475240`, `0xff477226`, `0xff4775c0`) arms the BIST ports (`0xff47bf60`), calls `0xff47bb60`, and treats -3 as failure mode 1 and a set bit 41 as mode 2, both through the report `0xff4809e0`. Mode 1 prints "MBIST TIMEOUT Byte Address" with the address from `0x80` bits 34:0 times 8. Mode 2 reads `0x80` and tests bit 36 (`DETECTED`); clear prints "MBIST failed other than bist compare error." and the `0xb8` summary, set compares the port `XBIST_ERR` registers (`0xff47d260`) and prints the suspect DIMMs. Not traced further here.
+
+**What the commands do to memory (inferred, no manual).** As DDR2 power-up commands they set up the DIMMs and touch no data. The PROM never reads memory, a pattern, ECC or an error register in this path (no load from DRAM in `0xff4856b0`; of the BIST registers only `0x2_0088` is read), so it is fire-and-poll. The later zero fill (`0xff486c40`, [the shell page](shub2-to-shell.md)) and the memory test are different uses of the engine and are not changed by these 12 commands.
+
+**The smallest model that passes all 12 (software expectation).**
+
+- `0x2_0080`, `0x80`, `0xc0` (and `0xb8`): accept the 8-byte writes, keep the value.
+- `0x2_0088`: on a write with bit 40 set, store the word with bits 40 and 41 clear (`MEM_IDLE` bit 42 may be anything), so the first poll read leaves the loop and the post-poll read sees bit 41 clear. Bit 50 and the `CMD` field are kept as written. Setting `BIST_DONE` in `0xb8` is optional: nothing reads it here.
+- Memory contents are untouched; nothing later depends on them in this stretch.
+- `SH2_JUNK_BUS_LED0..3` (`0x1003_0000 + 0x80 * n`) and `SH2_GC_SRC_CTRL` need to be readable (the LED value is written back to the progress port as 16 bits); `SH2_RTC` must advance.
+
+**The next accesses after the last command** (node 0; established unless marked; "2 x V" as above). Command 12 of the last populated half ends with its `0x2_0088` read (access 26). Then `0xff4856b0` finishes:
+
+1. 2 x V, W `SH2_X_REFRESH_CONTROL` (`0x1_0030`) = the step 21 value with enable bits set (`0xff48643c`).
+2. 2 x V, W `SH2_Y_REFRESH_CONTROL` (`0x1_0060`) = the same value (`0xff48654c`).
+3. Return 0 to `0xff486a80` (`0xff486c10`): console text (no chip register of this section).
+4. R `SH2_NODE_ID` (`0x1006_0f00`, local window `0x2_1006_0f00`, no V reads; `0xff4202c6`), upper half compared with the node argument (`0xff486af6`).
+5. Equal (the one-node case): the barrier `0xff4b2c90` (inferred for the exact order past its first read): R `SH2_JUNK_BUS_LED0..3` (`0xff4b2cdc`); R `SH2_SCRATCH6` (`0x101d_0300`, bit 34, `0xff421c6c`), looping through `0xff423680` while the bit is set; then the lock cycle of [the shell page](shub2-to-shell.md): R `SH2_RTC`, R `SH2_GC_SRC_CTRL`, R `SH2_SCRATCH5` (`0x101d_0280`) with a test of bit 0, and the SCRATCH3 / SCRATCH5 reads and writes of `0xff4222c0` (not read in full).
+6. Back in `main` (`0xff42bfc0`): progress 0x15 and later `0x16` after node-wide routines at `0xff431370`, `0xff5b3020` and `0xff4e0a00` (not read); the next BIST traffic is the memory test (`0xff47a970`, "Testing memory").
 
 ## Not read
 
@@ -102,3 +169,5 @@ After step 24 `0xff4856b0` returns 0. The caller prints its closing text (`0xff4
 - The SPD decode routines' use of SPD bytes other than 29 and 42, and so the density code for a given SPD.
 - Whether the type word read by the eight later sites changes the memory test.
 - The caller region at `0xff53e74c` and `0xff53e79c`, and when the table is read back.
+- The access-type word of each field-table entry (values `0`, `1`, `7`, `9`, `0xb` seen on the BIST registers), so which `MMRBIST_CTL` bits are read-only or write-1-to-clear. The `0xc0` alias fields carry `9` where the `0xb8` fields carry `1`, which fits a write-to-clear alias (inferred).
+- Where `0xff4809e0` goes past the lines above, and which callers issue `CMD` 0x30, 0x10 and 0x40.

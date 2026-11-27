@@ -1,6 +1,6 @@
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 8db8d839c0ae4affebc69178f7da2d032a70f6af0a01491bf9c86ee210a6e2a7 -->
+<!-- input sha256 eb05e2868d6dc62ff34cec3f9347cd36952431078571cdcabd7a01bc83780bec -->
 
 # SHub 2 registers outside the I/O interface, differences from SHub 1
 
@@ -14,6 +14,9 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
+| `mmrbist_err` | 0x80 | rw | 64 |  |  | unknown | established |  |
+| `mem_error_summary` | 0xb8 | r | 64 |  |  | unknown | established |  |
+| `mem_error_summary_alias` | 0xc0 | w | 64 |  |  | unknown | established |  |
 | `x_dimm_cfg` | 0x10000 | rw | 64 |  |  | unknown | established |  |
 | `y_dimm_cfg` | 0x10008 | rw | 64 |  |  | unknown | established |  |
 | `jnr_dimm_cfg` | 0x10010 | rw | 64 |  |  | unknown | established |  |
@@ -138,6 +141,71 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `lbi_status` | 0xf0040008 | r | 8 |  |  | unknown | established |  |
 | `ptc` | 0x170000000 | w | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `rtc` | 0x2101c0000 | r | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
+
+### Register `mmrbist_err`
+
+Memory BIST error word; the name and the fields are the PROM's own table, not Linux. The PROM writes 0 before every command and reads it only in the failure report (the address in bits 34:0 and the detect flag, bit 36). A model keeps the value and returns 0 on a pass. Offset in the local window (add 0x2_0000_0000); no source defines the reset value.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 38 | `cancelled` | inferred |  |  | Name and position from the PROM table; no code reads it. |
+| 37 | `multiple_detected` | inferred |  |  | Name and position from the PROM table; no code reads it. |
+| 36 | `detected` | inferred |  |  | Bit 36 is tested by the failure report to tell a compare error from another failure. |
+| 34:0 | `addr` | inferred |  |  | Doubleword address of the error, read as 35 bits and printed as a byte address (times 8) in the failure report. |
+
+### Register `mem_error_summary`
+
+Memory controller error summary, one bit per source; the name and the fields are the PROM's own table, not Linux. The PROM clears it through the alias before every memory BIST command and reads it only in the failure report. Bit 39 (BIST_DONE) is the one the alias write after a completed command names. A model reads 0 on a pass. Offset in the local window (add 0x2_0000_0000); no source defines the reset value.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 43 | `incoming_xn_request_overflow` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 42 | `incoming_pi_request_overflow` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 41 | `incoming_xn_reply_overflow` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 40 | `incoming_pi_reply_overflow` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 39 | `bist_done` | inferred |  |  | Name and position from the PROM table; the alias write after a completed command clears this bit (inferred); no code reads it. |
+| 38 | `acy_pty_err_r` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 37 | `acy_pty_err_l` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 36 | `acx_pty_err_r` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 35 | `acx_pty_err_l` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 34 | `xn_pkt_size` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 33 | `pi_pkt_size` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 32 | `red_black_err_timeout` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 31 | `xn_request_overflow` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 30 | `pi_request_overflow` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 29 | `xn_reply_overflow` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 28 | `pi_reply_overflow` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 26 | `dqrs_int_hw` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 25 | `dqrs_int_cor` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 24 | `dqrs_int_uc` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 22 | `dqrp_int_hw` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 21 | `dqrp_int_cor` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 20 | `dqrp_int_uc` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 18 | `dqls_int_hw` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 17 | `dqls_int_cor` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 16 | `dqls_int_uc` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 14 | `dqlp_int_hw` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 13 | `dqlp_int_cor` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 12 | `dqlp_int_uc` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 10 | `dir_acc` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 9 | `acy_int_hw` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 8 | `acx_int_hw` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 7 | `dqrp_dir_cor` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 6 | `dqrp_dir_uc` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 5 | `dqlp_dir_cor` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 4 | `dqlp_dir_uc` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 3 | `dqrp_dir_perr` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 2 | `dqlp_dir_perr` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 1 | `nonexist_addr` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+| 0 | `illegal_cmd` | inferred |  |  | Name and position from the PROM table; no code reads it separately. |
+
+### Register `mem_error_summary_alias`
+
+Clear alias of the memory error summary (inferred from the name, from the field access codes of the PROM table, and from the writes). The PROM writes all ones before every memory BIST command and 0x80_0000_0000 (bit 39, BIST_DONE) after a completed one, and never reads it. Accepting the write is enough; a model may clear the matching summary bits. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own table; no source defines the reset value.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 39 | `bist_done` | inferred |  |  | Bit 39: the write that follows a completed command names this bit. Name from the PROM table. |
 
 ### Register `x_dimm_cfg`
 
@@ -329,15 +397,23 @@ Credit depth register; the firmware writes 0x3. The PROM name gives a 6-bit dept
 
 ### Register `mmrbist_base`
 
-Start address of a memory test block. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; no source defines the reset value.
+Address word of a memory BIST command, written first. For the twelve DRAM set-up commands the PROM builds it with bit 12 the DIMM half, bits 9:8 bank bits, bits 11:10 and 23:13 the low 13 bits of a DRAM address value, bits 26, 28 and 29 address bits 13 to 15 and bits 37:36 a DIMM record word; bit 21 (0x20_0000) is address bit 10, set for the first no-operation and every precharge-all command. For the memory test proper it is a byte address. Every bit the PROM sets lies in 49:3. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; no source defines the reset value. A model keeps the 64-bit value.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 49:3 | `dword_addr` | inferred |  |  | Doubleword address of the command. Name and range are the PROM's table; its use as a raw DRAM command address for the set-up commands is inferred. |
 
 ### Register `mmrbist_ctl`
 
-Memory BIST control word. The firmware writes the command word (block length in bits 30:0, command in bits 38:32, bit 40 set, bit 50 set), then polls: it keeps waiting while bit 40 is set and bit 41 is clear, and stops waiting when bit 40 reads clear or bit 41 reads set. The wait ends after the caller's deadline (20,000,000 microseconds at every call found, the routine's own default) with status -3. After the wait the caller reads the register again and treats bit 41 set as a failure. A plain 64-bit register keeps bit 40 set after the command write, so the poll runs to its deadline; a model needs bit 40 to clear soon after the write. The early path writes 0x11_0000_0010 and polls bit 40 clear for up to 2,000,000 microseconds. The PROM's field table also gives PIO_MODE_STRIDE_ORDER (49:46), PIO_MODE_ADDR_DEC (45), RESET_STATE (44) and MEM_IDLE (42), which no code read here uses. Offset in the local window (add 0x2_0000_0000) or the node's global window; the name is the PROM's own register-name table, not Linux; no source defines the reset value.
+Memory BIST control word. The firmware writes the command word (block length in bits 30:0, command in bits 38:32, bits 40 and 50 set), then polls: it keeps waiting while bit 40 is set and bit 41 is clear, and stops waiting when bit 40 reads clear or bit 41 reads set. The wait ends after the caller's deadline (20,000,000 microseconds at every call found, the routine's own default) with status -3. After the wait the caller reads the register once more and tests bit 41. The twelve DRAM set-up commands (command 7, 2, 0, 0, 0, 0, 2, 1, 1, 0, 0, 0, block length 0, word 0x4_0100_0000_0000 plus command << 32) ignore the status and the bit; the memory test treats -3 and a set bit 41 as failures. A plain 64-bit register keeps bit 40 set after the command write, so the poll runs to its deadline once per command; a model needs bit 40 (and bit 41) to read clear right after the write. The early path writes 0x110_0000_0010 and polls bit 40 clear for up to 2,000,000 microseconds. Offset in the local window (add 0x2_0000_0000) or the node's global window; the name is the PROM's own register-name table, not Linux; no source defines the reset value.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 50 | `pio_mode_stop_on_err` | inferred |  |  | Set by every command write found. The position is read from the code, the name by its place in the PROM's field list (inferred). |
+| 49:46 | `pio_mode_stride_order` | inferred |  |  | Name and position are the PROM's table; clear in every word the PROM writes. |
+| 45 | `pio_mode_addr_dec` | inferred |  |  | Name and position are the PROM's table. Clear in every word the PROM writes; a set bit presumably asks the engine to decode the address word (inferred from the name only). |
+| 44 | `reset_state` | inferred |  |  | Name and position are the PROM's table; the command word the PROM writes has it clear. |
+| 42 | `mem_idle` | inferred |  |  | Name and position are the PROM's table; no firmware code reads it and a model may return any value. |
 | 41 | `fail` | inferred |  |  | Ends the wait when set; the caller then runs the failure report. The position is read from the code, the name FAIL from the PROM's field list order (inferred). |
 | 40 | `in_progress` | inferred |  |  | Set by every command write; polled until clear. The position is read from the code, the meaning from the name. |
 | 38:32 | `cmd` | inferred |  |  | Seven-bit command the firmware deposits. The position and the name CMD are the PROM table's and agree with the code; what a command does is inferred. |

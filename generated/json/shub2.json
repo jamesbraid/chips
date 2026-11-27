@@ -1,10 +1,401 @@
 {
  "generator": "defs-gen 4",
- "input_sha256": "8db8d839c0ae4affebc69178f7da2d032a70f6af0a01491bf9c86ee210a6e2a7",
+ "input_sha256": "eb05e2868d6dc62ff34cec3f9347cd36952431078571cdcabd7a01bc83780bec",
  "schema": "defs-flat/1",
  "source": "devices/shub/registers.shub2.toml",
  "profile": "public",
  "rows": [
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "mmrbist_err",
+   "offset": 128,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mmrbist_err.cancelled",
+   "hi": 38,
+   "lo": 38,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mmrbist_err.multiple_detected",
+   "hi": 37,
+   "lo": 37,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mmrbist_err.detected",
+   "hi": 36,
+   "lo": 36,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mmrbist_err.addr",
+   "hi": 34,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "mem_error_summary",
+   "offset": 184,
+   "access": "r",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.incoming_xn_request_overflow",
+   "hi": 43,
+   "lo": 43,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.incoming_pi_request_overflow",
+   "hi": 42,
+   "lo": 42,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.incoming_xn_reply_overflow",
+   "hi": 41,
+   "lo": 41,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.incoming_pi_reply_overflow",
+   "hi": 40,
+   "lo": 40,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.bist_done",
+   "hi": 39,
+   "lo": 39,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.acy_pty_err_r",
+   "hi": 38,
+   "lo": 38,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.acy_pty_err_l",
+   "hi": 37,
+   "lo": 37,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.acx_pty_err_r",
+   "hi": 36,
+   "lo": 36,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.acx_pty_err_l",
+   "hi": 35,
+   "lo": 35,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.xn_pkt_size",
+   "hi": 34,
+   "lo": 34,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.pi_pkt_size",
+   "hi": 33,
+   "lo": 33,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.red_black_err_timeout",
+   "hi": 32,
+   "lo": 32,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.xn_request_overflow",
+   "hi": 31,
+   "lo": 31,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.pi_request_overflow",
+   "hi": 30,
+   "lo": 30,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.xn_reply_overflow",
+   "hi": 29,
+   "lo": 29,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.pi_reply_overflow",
+   "hi": 28,
+   "lo": 28,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.dqrs_int_hw",
+   "hi": 26,
+   "lo": 26,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.dqrs_int_cor",
+   "hi": 25,
+   "lo": 25,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.dqrs_int_uc",
+   "hi": 24,
+   "lo": 24,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.dqrp_int_hw",
+   "hi": 22,
+   "lo": 22,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.dqrp_int_cor",
+   "hi": 21,
+   "lo": 21,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.dqrp_int_uc",
+   "hi": 20,
+   "lo": 20,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.dqls_int_hw",
+   "hi": 18,
+   "lo": 18,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.dqls_int_cor",
+   "hi": 17,
+   "lo": 17,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.dqls_int_uc",
+   "hi": 16,
+   "lo": 16,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.dqlp_int_hw",
+   "hi": 14,
+   "lo": 14,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.dqlp_int_cor",
+   "hi": 13,
+   "lo": 13,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.dqlp_int_uc",
+   "hi": 12,
+   "lo": 12,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.dir_acc",
+   "hi": 10,
+   "lo": 10,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.acy_int_hw",
+   "hi": 9,
+   "lo": 9,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.acx_int_hw",
+   "hi": 8,
+   "lo": 8,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.dqrp_dir_cor",
+   "hi": 7,
+   "lo": 7,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.dqrp_dir_uc",
+   "hi": 6,
+   "lo": 6,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.dqlp_dir_cor",
+   "hi": 5,
+   "lo": 5,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.dqlp_dir_uc",
+   "hi": 4,
+   "lo": 4,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.dqrp_dir_perr",
+   "hi": 3,
+   "lo": 3,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.dqlp_dir_perr",
+   "hi": 2,
+   "lo": 2,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.nonexist_addr",
+   "hi": 1,
+   "lo": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary.illegal_cmd",
+   "hi": 0,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "register",
+   "name": "mem_error_summary_alias",
+   "offset": 192,
+   "access": "w",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mem_error_summary_alias.bist_done",
+   "hi": 39,
+   "lo": 39,
+   "grade": "inferred"
+  },
   {
    "unit": "shub2",
    "kind": "register",
@@ -894,6 +1285,14 @@
   },
   {
    "unit": "shub2",
+   "kind": "field",
+   "name": "mmrbist_base.dword_addr",
+   "hi": 49,
+   "lo": 3,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
    "kind": "register",
    "name": "mmrbist_ctl",
    "offset": 131208,
@@ -911,6 +1310,38 @@
    "name": "mmrbist_ctl.pio_mode_stop_on_err",
    "hi": 50,
    "lo": 50,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mmrbist_ctl.pio_mode_stride_order",
+   "hi": 49,
+   "lo": 46,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mmrbist_ctl.pio_mode_addr_dec",
+   "hi": 45,
+   "lo": 45,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mmrbist_ctl.reset_state",
+   "hi": 44,
+   "lo": 44,
+   "grade": "inferred"
+  },
+  {
+   "unit": "shub2",
+   "kind": "field",
+   "name": "mmrbist_ctl.mem_idle",
+   "hi": 42,
+   "lo": 42,
    "grade": "inferred"
   },
   {

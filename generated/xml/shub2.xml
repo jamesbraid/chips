@@ -1,9 +1,62 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 8db8d839c0ae4affebc69178f7da2d032a70f6af0a01491bf9c86ee210a6e2a7 -->
+<!-- input sha256 eb05e2868d6dc62ff34cec3f9347cd36952431078571cdcabd7a01bc83780bec -->
 <genxml unit="shub2" prefix="SHUB2" title="SHub 2 registers outside the I/O interface, differences from SHub 1">
   <doc>SHub 2 offsets the SGI Linux ia64 platform header defines (SH2_ names) cite it; the rest are read from the SHub 2 PROM and cite no published source. Registers the header defines only for SHub 1 are removed; for those, SHub 2's address is not in the sources read (unknown). Field layouts not patched here are the SHub 1 ones: the header gives one set of field macros for both chips. Registers added from the SHub 2 firmware (grade and site named on each) give the 32-bit offset in the local window; add 0x2_0000_0000 for the address the firmware uses.</doc>
+  <struct name="MMRBIST_ERR" size="8" grade="established" register="yes" offset="0x80" access="rw" reset="unknown">
+    <doc>Memory BIST error word; the name and the fields are the PROM's own table, not Linux. The PROM writes 0 before every command and reads it only in the failure report (the address in bits 34:0 and the detect flag, bit 36). A model keeps the value and returns 0 on a pass. Offset in the local window (add 0x2_0000_0000); no source defines the reset value.</doc>
+    <field name="cancelled" start="38" size="1" type="uint" grade="inferred"/>
+    <field name="multiple_detected" start="37" size="1" type="uint" grade="inferred"/>
+    <field name="detected" start="36" size="1" type="uint" grade="inferred"/>
+    <field name="addr" start="0" size="35" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="MEM_ERROR_SUMMARY" size="8" grade="established" register="yes" offset="0xb8" access="r" reset="unknown">
+    <doc>Memory controller error summary, one bit per source; the name and the fields are the PROM's own table, not Linux. The PROM clears it through the alias before every memory BIST command and reads it only in the failure report. Bit 39 (BIST_DONE) is the one the alias write after a completed command names. A model reads 0 on a pass. Offset in the local window (add 0x2_0000_0000); no source defines the reset value.</doc>
+    <field name="incoming_xn_request_overflow" start="43" size="1" type="uint" grade="inferred"/>
+    <field name="incoming_pi_request_overflow" start="42" size="1" type="uint" grade="inferred"/>
+    <field name="incoming_xn_reply_overflow" start="41" size="1" type="uint" grade="inferred"/>
+    <field name="incoming_pi_reply_overflow" start="40" size="1" type="uint" grade="inferred"/>
+    <field name="bist_done" start="39" size="1" type="uint" grade="inferred"/>
+    <field name="acy_pty_err_r" start="38" size="1" type="uint" grade="inferred"/>
+    <field name="acy_pty_err_l" start="37" size="1" type="uint" grade="inferred"/>
+    <field name="acx_pty_err_r" start="36" size="1" type="uint" grade="inferred"/>
+    <field name="acx_pty_err_l" start="35" size="1" type="uint" grade="inferred"/>
+    <field name="xn_pkt_size" start="34" size="1" type="uint" grade="inferred"/>
+    <field name="pi_pkt_size" start="33" size="1" type="uint" grade="inferred"/>
+    <field name="red_black_err_timeout" start="32" size="1" type="uint" grade="inferred"/>
+    <field name="xn_request_overflow" start="31" size="1" type="uint" grade="inferred"/>
+    <field name="pi_request_overflow" start="30" size="1" type="uint" grade="inferred"/>
+    <field name="xn_reply_overflow" start="29" size="1" type="uint" grade="inferred"/>
+    <field name="pi_reply_overflow" start="28" size="1" type="uint" grade="inferred"/>
+    <field name="dqrs_int_hw" start="26" size="1" type="uint" grade="inferred"/>
+    <field name="dqrs_int_cor" start="25" size="1" type="uint" grade="inferred"/>
+    <field name="dqrs_int_uc" start="24" size="1" type="uint" grade="inferred"/>
+    <field name="dqrp_int_hw" start="22" size="1" type="uint" grade="inferred"/>
+    <field name="dqrp_int_cor" start="21" size="1" type="uint" grade="inferred"/>
+    <field name="dqrp_int_uc" start="20" size="1" type="uint" grade="inferred"/>
+    <field name="dqls_int_hw" start="18" size="1" type="uint" grade="inferred"/>
+    <field name="dqls_int_cor" start="17" size="1" type="uint" grade="inferred"/>
+    <field name="dqls_int_uc" start="16" size="1" type="uint" grade="inferred"/>
+    <field name="dqlp_int_hw" start="14" size="1" type="uint" grade="inferred"/>
+    <field name="dqlp_int_cor" start="13" size="1" type="uint" grade="inferred"/>
+    <field name="dqlp_int_uc" start="12" size="1" type="uint" grade="inferred"/>
+    <field name="dir_acc" start="10" size="1" type="uint" grade="inferred"/>
+    <field name="acy_int_hw" start="9" size="1" type="uint" grade="inferred"/>
+    <field name="acx_int_hw" start="8" size="1" type="uint" grade="inferred"/>
+    <field name="dqrp_dir_cor" start="7" size="1" type="uint" grade="inferred"/>
+    <field name="dqrp_dir_uc" start="6" size="1" type="uint" grade="inferred"/>
+    <field name="dqlp_dir_cor" start="5" size="1" type="uint" grade="inferred"/>
+    <field name="dqlp_dir_uc" start="4" size="1" type="uint" grade="inferred"/>
+    <field name="dqrp_dir_perr" start="3" size="1" type="uint" grade="inferred"/>
+    <field name="dqlp_dir_perr" start="2" size="1" type="uint" grade="inferred"/>
+    <field name="nonexist_addr" start="1" size="1" type="uint" grade="inferred"/>
+    <field name="illegal_cmd" start="0" size="1" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="MEM_ERROR_SUMMARY_ALIAS" size="8" grade="established" register="yes" offset="0xc0" access="w" reset="unknown">
+    <doc>Clear alias of the memory error summary (inferred from the name, from the field access codes of the PROM table, and from the writes). The PROM writes all ones before every memory BIST command and 0x80_0000_0000 (bit 39, BIST_DONE) after a completed one, and never reads it. Accepting the write is enough; a model may clear the matching summary bits. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own table; no source defines the reset value.</doc>
+    <field name="bist_done" start="39" size="1" type="uint" grade="inferred"/>
+  </struct>
   <struct name="X_DIMM_CFG" size="8" grade="established" register="yes" offset="0x10000" access="rw" reset="unknown">
     <doc>DIMM population word. One routine (0xff482c60) merges the discovered DIMM layout into the old value: the preserved bits are 38 and above and bits 7, 15, 23 and 31, so bits 37:32 are rewritten, and the same value is written to all three registers (X, Y and JNR); bits 37:36 are then set by 0xff4856b0, which reads the Y register first. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; no source defines the reset value.</doc>
     <field name="clk_en" start="36" size="2" type="uint" grade="inferred"/>
@@ -139,11 +192,16 @@
     <doc>Credit depth register; the firmware writes 0x3. The PROM name gives a 6-bit depth field. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; no source defines the reset value.</doc>
   </struct>
   <struct name="MMRBIST_BASE" size="8" grade="established" register="yes" offset="0x20080" access="w" reset="unknown">
-    <doc>Start address of a memory test block. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; no source defines the reset value.</doc>
+    <doc>Address word of a memory BIST command, written first. For the twelve DRAM set-up commands the PROM builds it with bit 12 the DIMM half, bits 9:8 bank bits, bits 11:10 and 23:13 the low 13 bits of a DRAM address value, bits 26, 28 and 29 address bits 13 to 15 and bits 37:36 a DIMM record word; bit 21 (0x20_0000) is address bit 10, set for the first no-operation and every precharge-all command. For the memory test proper it is a byte address. Every bit the PROM sets lies in 49:3. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; no source defines the reset value. A model keeps the 64-bit value.</doc>
+    <field name="dword_addr" start="3" size="47" type="uint" grade="inferred"/>
   </struct>
   <struct name="MMRBIST_CTL" size="8" grade="established" register="yes" offset="0x20088" access="rw" reset="unknown">
-    <doc>Memory BIST control word. The firmware writes the command word (block length in bits 30:0, command in bits 38:32, bit 40 set, bit 50 set), then polls: it keeps waiting while bit 40 is set and bit 41 is clear, and stops waiting when bit 40 reads clear or bit 41 reads set. The wait ends after the caller's deadline (20,000,000 microseconds at every call found, the routine's own default) with status -3. After the wait the caller reads the register again and treats bit 41 set as a failure. A plain 64-bit register keeps bit 40 set after the command write, so the poll runs to its deadline; a model needs bit 40 to clear soon after the write. The early path writes 0x11_0000_0010 and polls bit 40 clear for up to 2,000,000 microseconds. The PROM's field table also gives PIO_MODE_STRIDE_ORDER (49:46), PIO_MODE_ADDR_DEC (45), RESET_STATE (44) and MEM_IDLE (42), which no code read here uses. Offset in the local window (add 0x2_0000_0000) or the node's global window; the name is the PROM's own register-name table, not Linux; no source defines the reset value.</doc>
+    <doc>Memory BIST control word. The firmware writes the command word (block length in bits 30:0, command in bits 38:32, bits 40 and 50 set), then polls: it keeps waiting while bit 40 is set and bit 41 is clear, and stops waiting when bit 40 reads clear or bit 41 reads set. The wait ends after the caller's deadline (20,000,000 microseconds at every call found, the routine's own default) with status -3. After the wait the caller reads the register once more and tests bit 41. The twelve DRAM set-up commands (command 7, 2, 0, 0, 0, 0, 2, 1, 1, 0, 0, 0, block length 0, word 0x4_0100_0000_0000 plus command &lt;&lt; 32) ignore the status and the bit; the memory test treats -3 and a set bit 41 as failures. A plain 64-bit register keeps bit 40 set after the command write, so the poll runs to its deadline once per command; a model needs bit 40 (and bit 41) to read clear right after the write. The early path writes 0x110_0000_0010 and polls bit 40 clear for up to 2,000,000 microseconds. Offset in the local window (add 0x2_0000_0000) or the node's global window; the name is the PROM's own register-name table, not Linux; no source defines the reset value.</doc>
     <field name="pio_mode_stop_on_err" start="50" size="1" type="uint" grade="inferred"/>
+    <field name="pio_mode_stride_order" start="46" size="4" type="uint" grade="inferred"/>
+    <field name="pio_mode_addr_dec" start="45" size="1" type="uint" grade="inferred"/>
+    <field name="reset_state" start="44" size="1" type="uint" grade="inferred"/>
+    <field name="mem_idle" start="42" size="1" type="uint" grade="inferred"/>
     <field name="fail" start="41" size="1" type="uint" grade="inferred"/>
     <field name="in_progress" start="40" size="1" type="uint" grade="inferred"/>
     <field name="cmd" start="32" size="7" type="uint" grade="inferred"/>
