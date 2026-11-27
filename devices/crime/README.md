@@ -324,8 +324,16 @@ numbers are printed pages of the CRIME 1.5 Specification, revision 0.3.
   read-only. Effect unknown.
 - **Access width.** The specification says doubleword access only; the diagnostic and PROM routines read the
   identification word and the bank controls with 32-bit loads. Unknown whether the chip honours that.
-- **Not confirmed by the code:** the refresh counter (`0x248`), memory control bit 1 (replacement select), the JUICE field
-  (control bits 7:5), watchdog operation, the ECC replacement register's contents, and second-error behaviour.
+- **Not confirmed by the shipped code, read in the public IRIX 6.5.7m source** (`irix/kern/sys/crime.h`, `irix/kern/ml/MOOSEHEAD/IP32err.c`
+  and `IP32init.c`; established for that release, inferred for the shipped builds): memory control bit 1 is `USE_ECC_REPL`. The debug-only
+  `set_ecc` writes the check bits to `0x270`, sets the bit in `0x200`, performs one doubleword store with interrupts off and clears the bit again, so the
+  next store to memory carries those check bits instead of computed ones: the register holds a check-bit value to inject (32-bit mask). The
+  watchdog enable (control bit 9, `DOG_ENA`) is cleared by `mlreset` in the normal build and set only in a build option named for another board
+  (`USE_McGriff`); `mlreset` stores 0 to `0x30` to clear the timer. The header names bits 14:0 the timer value (`0x7fff`), bit 16 a power-on-reset flag and bit
+  19 a warm-reset flag, with a 21-bit mask. `0x58` is the VICE error address (30-bit mask), read when the error state is saved. The refresh
+  counter (`0x248`) has an 11-bit mask in the header and no user anywhere in that source: no shipped or published software depends on it. The JUICE
+  field stays open: the header and Linux give control bits 3:0 and 7:4 as queue marks, the specification gives 7:5 as JUICE. Still not confirmed by any code:
+  second-error behaviour.
 
 ## Against the public drivers (reported after the reading above)
 
