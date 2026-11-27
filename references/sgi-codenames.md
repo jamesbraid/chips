@@ -100,6 +100,7 @@ The number after "IP" is the SGI CPU-board number. SN names are the platform gen
 | BAU | chip or ASIC | UV hub sub-block, the broadcast assist unit (unsure) |
 | BEAST | codename | SN1 (IP33) product |
 | Bedrock | codename | node controller of Origin 3000, Origin 300 and Fuel (SN1) |
+| BIC | board or designator | PE-brick port card for the link to a Speedo2 (Origin 300) brick; expansion not given (unsure) |
 | Blackjack | codename | Indigo R4000 (IP20) |
 | BONSAI | codename | IRIX release line; its machine table covers IP4 to IP32 |
 | Borg | codename | Visual Workstation 540 (unsure) |
@@ -141,11 +142,13 @@ The number after "IP" is the SGI CPU-board number. SN names are the platform gen
 | Cosmo3D | software or release | SGI scene-graph toolkit (Cosmo3D/Optimizer) |
 | CR-brick | brick type | Altix 3700 Bx2 compute brick (Vortix); no L1 letter of its own |
 | CrayLink | bus or interconnect | Origin 2000 router interconnect, later NUMAlink |
+| CrayLink2 | bus or interconnect | Origin 3000 interconnection network; the Bedrock patent also calls it CrayLink2 |
 | CRIME | chip or ASIC | O2 graphics and memory ASIC |
 | CRM | board or designator | CRIME subgroup tag and ucode directory name for the O2 |
 | Crossbow | chip or ASIC | XBOW crossbar ASIC for Octane XIO, Origin 2000 and Onyx2 |
 | Crosstalk | bus or interconnect | XIO link protocol, widgets and fabric, also written XTalk |
 | Crosstown | codename | XIO-over-cable link boards between Origin 2000 and Onyx2 hosts and their graphics |
+| Crosstown2 | bus or interconnect | Origin 3000 cabled XIO link; the Xbridge port that takes it is a Crosstown2 port |
 | Cx-brick | brick type | Origin 3900 compute brick, one to four IP53 nodes behind a router (L1 type 6, "C (Twister)") |
 | Cypress | codename | IRIX 4.0 |
 | D-brick | brick type | Fibre Channel disk enclosure |
@@ -156,6 +159,7 @@ The number after "IP" is the SGI CPU-board number. SN names are the platform gen
 | DCD | board or designator | O2 dual channel option board |
 | DCD2 | chip or ASIC | register block the Odyssey graphics driver loads with its timing tables; not the O2 DCD (unsure) |
 | DG | chip or ASIC | InfiniteReality geometry distributor |
+| DG5 | board or designator | InfiniteReality display generator board; turns framebuffer pixels into analog RGB or composite video |
 | Diehard | codename | Power Series single tower |
 | Diehard 2 | codename | IRIS Crimson single tower (IP17) |
 | DIVO | product | DIVO video option |
@@ -164,7 +168,7 @@ The number after "IP" is the SGI CPU-board number. SN names are the platform gen
 | DM7 | product | DMediaPro DM7 GVO graphics-to-video-out option |
 | DM8 | product | PCI audio option for Octane and IP35 systems |
 | DM10 | product | DMediaPro DM10 FW option |
-| Dorado | codename | Altix brick type; product not stated (unsure) |
+| Dorado | codename | L1 brick type L, printed as Dorado; a forum post also calls the Prism deskside workstation Dorado (unsure, the two uses conflict) |
 | EBUS | bus or interconnect | Everest interrupt bus; directory name only (unsure) |
 | Eclipse | codename | Personal IRIS 4D/2x (IP6, IP10); also the graphics option on the 4D/20 to 4D/35 |
 | ELSC | board or designator | Origin 2000 module controller, host-visible side; later the L1 |
@@ -297,6 +301,7 @@ The number after "IP" is the SGI CPU-board number. SN names are the platform gen
 | IX-brick | brick type | Origin 3000 PIC-based I/O brick (L1 letter =) |
 | Jedi | codename | never-built successor to the 1600SW flat panel (unsure) |
 | Juniper | codename | IRIS 3000 series |
+| junkbus | chip or ASIC | hub ASIC in the C-brick; also the L1 command and protocol that replaced the "bedrock" command in L1 1.12.3 (unsure: the link to Bedrock is implied, not stated) |
 | Kcar | codename | midplane of the Onyx2 rack module, and the board an Origin 3000 or Onyx 3000 L1 identifies a G-brick by |
 | Kego | codename | Onyx2 deskside workstation |
 | KONA | codename | InfiniteReality graphics |
@@ -404,7 +409,7 @@ The number after "IP" is the SGI CPU-board number. SN names are the platform gen
 | Power Onyx | product | SGI Power Onyx (R8000, IP21) |
 | Power Series | product | SGI Power Series 4D multiprocessor machines (Diehard single tower, Twin Tower, Predator rack) |
 | PP1 | chip or ASIC | IMPACT pixel processor |
-| Predator | codename | POWER Series rackmount chassis |
+| Predator | codename | POWER Series rackmount chassis; one wiki table also files it with the POWERpath-2 Everest boards (unsure) |
 | Presenter | product | Indy Presenter adapter and flat panel |
 | Prism XL | product | large Silicon Graphics Prism, codename Mojo |
 | Professional IRIS | product | Professional IRIS twin-tower 4D workstations |
@@ -440,6 +445,7 @@ The number after "IP" is the SGI CPU-board number. SN names are the platform gen
 | RISER | board or designator | EEPROM device the L1 registers for the Origin 350 server and Tezro tower |
 | RM | chip or ASIC | InfiniteReality raster manager |
 | RM1 | chip or ASIC | Clover2 raster manager (unsure) |
+| RM10 | board or designator | InfiniteReality raster manager board: graphics main memory and texture memory, one to four per pipe |
 | RM4 | chip or ASIC | RealityEngine raster manager (unsure) |
 | RM5 | chip or ASIC | RealityEngine2 raster manager (unsure) |
 | RMWS | other nomenclature | L1 short name for the Rackmount WS type (Q) |
@@ -447,9 +453,11 @@ The number after "IP" is the SGI CPU-board number. SN names are the platform gen
 | RV2 | chip or ASIC | Clover2 raster unit (unsure) |
 | S1 | chip or ASIC | Challenge SCSI controller; also a MACE audio and serial DMA channel name (unsure) |
 | SA | brick type | L1 brick type ^, the TIO test card (unsure) |
+| SC-brick | brick type | Altix compute brick, 3U, two processor nodes of two processors each |
 | SCIP | chip or ASIC | SCSI controller printed by hinv as SCIP/WD33C95A |
 | SD-ANAVID | product | SD-ANAVID Standard Definition Analog Video option |
 | SD-DIGVID | product | SD-DIGVID Standard Definition Digital Video option |
+| SDTB | board or designator | test board used in the Origin 300 scan tests with SPTBs and loopbacks; expansion not given (unsure) |
 | SERVER | board or designator | graphics arch directory for server-side GL with no graphics hardware (unsure) |
 | SG2 | board or designator | hinv "Graphics board: SG2", the Onyx4 PCI graphics type |
 | SGC | board or designator | hinv "DVI Capture: SGC"; also an SVF image name |
@@ -467,12 +475,15 @@ The number after "IP" is the SGI CPU-board number. SN names are the platform gen
 | Sirius | product | Sirius video board for Onyx (RE and RE2) |
 | SKYWR | board or designator | graphics subgroup and ucode directory for the SkyWriter row |
 | SkyWriter | product | SGI market name used with VGXT graphics (unsure) |
-| SN0 | platform or architecture | platform generation of the Hub machines: Origin 2000, Onyx2, Origin 200 (IP27, IP29) |
+| SN-IA | platform or architecture | internal name of the Altix 3000 (Itanium 2) variant of SN; one secondary source (unsure) |
+| SN-MIPS | platform or architecture | later name for SN1, the Origin 3000 generation; one secondary source (unsure) |
+| SN0 | platform or architecture | Scalable Node 0; platform generation of the Hub machines: Origin 2000, Onyx2, Origin 200 (IP27, IP29) |
 | SN00 | platform or architecture | platform macro and node name for the Origin 200 (Speedo) |
 | SN0XXL | platform or architecture | IRIX product defs for large IP27 systems (more than 128 processors) |
-| SN1 | platform or architecture | platform generation of the Bedrock machines: Origin 3000, Onyx 3000, Origin 300, Fuel, Origin 350, Onyx 350, Onyx4, Tezro |
+| SN1 | platform or architecture | scalable node one; platform generation of the Bedrock machines: Origin 3000, Onyx 3000, Origin 300, Fuel, Origin 350, Onyx 350, Onyx4, Tezro |
 | SN1 on IA-64 | platform or architecture | Itanium variant of the Origin 3000 node (Bedrock plus Synergy), written SN1, SNIA or SNI64 in Linux 2.5 |
 | SN1 ROUTER | board or designator | FRU name of the Origin 3000 R-brick router |
+| SN1Net | bus or interconnect | SN1 router network, and the Bedrock port that attaches to it |
 | SN2 | platform or architecture | platform generation of the Altix machines (SHub node controller) |
 | SN10 | platform or architecture | IRIX runtime name for the Origin 300 (Speedo2) inside SN1 |
 | SN11 | platform or architecture | IRIX runtime name for Fuel (Asterix) inside SN1 |
@@ -486,9 +497,11 @@ The number after "IP" is the SGI CPU-board number. SN names are the platform gen
 | Speedo | codename | Origin 200 (IP29) |
 | Speedo2 | codename | Origin 300 (IP45) |
 | Speedracer | codename | Octane (IP30) |
+| SPTB | board or designator | test board used in the Origin 300 scan tests with SDTBs and loopbacks; expansion not given (unsure) |
 | Stapuft | codename | VGX and VGXT graphics (4D/1x0 to 4D/4x0, Crimson) |
 | Starter | product | market name written "Starter/Light" for the Indigo Entry graphics option (unsure) |
 | STINGRAY | codename | graphics board family in the shipped graphics tree; product not stated (unsure) |
+| Super-Bedrock | chip or ASIC | Altix 3000 node ASIC; the Altix manual calls it the heart of the C-brick |
 | Synergy | codename | SN1 Itanium processor-side ASIC (Altix 3000) |
 | SYSCO | board or designator | system controller name in the L1 and L2 firmware (unsure) |
 | TCC | chip or ASIC | TFP cache controller of the R8000 (IP26) |
@@ -505,14 +518,16 @@ The number after "IP" is the SGI CPU-board number. SN names are the platform gen
 | TIOCE | chip or ASIC | TIO PCI Express bridge |
 | TIOCP | chip or ASIC | TIO PCI-X bridge (unsure) |
 | TIOCX | bus or interconnect | TIO FPGA-port bus glue for the SA, Athena and Daytona boards (unsure) |
+| Tollhouse | codename | Altix 4000 series (Altix 450 and 4700) |
 | TPU | board or designator | XIO Tensor Processing Unit board (KLCONFIG class, widget 0xc202) |
 | TRAM | board or designator | IMPACT Rambus texture RAM option |
-| TREX | codename | MIPS R12000 processor; named on the Origin 3000 node board FRU (IP35 4CPU TREX) |
+| TREX | codename | MIPS R12000 processor; named on the Origin 3000 node board FRU (IP35 4CPU TREX); the Bedrock patent calls the processor type T-Rex+, whether that is the same part is unsure |
 | Twibble | codename | name in the Visual Workstation 320 and 540 firmware; role not stated (unsure) |
 | Twin Tower | codename | Professional IRIS and Power Series twin tower |
 | Twister | codename | Origin 3900 multi-node brick (L1 brick type 6, four IP53 nodes and a router); that it is the Cx-brick is (unsure) |
 | UltimateVision | product | Onyx4 graphics system name (codename Voyager) |
 | Ultra | codename | Extreme graphics (GU1-Extreme) on Crimson and Indigo2 (unsure) |
+| Ultraviolet | codename | development name of the Altix UV architecture |
 | UV hub | chip or ASIC | Altix UV node controller (UV1 to UV5 families) |
 | V-brick | brick type | Onyx 3000 InfinitePerformance brick holding one or two VPro V12 pipes |
 | VC1 | chip or ASIC | Express video controller |
@@ -552,5 +567,5 @@ The number after "IP" is the SGI CPU-board number. SN names are the platform gen
 | XT-DIGVID | product | XT-DIGVID Multi-standard Digital Video option |
 | XTALK | bus or interconnect | Crosstalk bus name used in IP27 and IP30 source |
 | XTHD | product | XT-HDTV video option |
-| Xtown2 | codename | cable end for each pipe's Ktown2 interface |
+| Xtown2 | codename | cable end for each pipe's Ktown2 interface; the Bedrock I/O attachment port is also called XTOWN2 (patent US6751698B1) |
 | XXBow | chip or ASIC | crossbow variant, widget 0xd000 (XXBOW) |
