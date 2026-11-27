@@ -23,11 +23,12 @@ comment shows what its author believed; neither is a reset or a bit meaning.
   photograph or description of an O2 front panel LED state in a known boot phase, or the LED routine's callers.
 - **Compare timers are numbered 1 to 3 in the register table and 0 to 2 in the interrupt status.** The register table,
   Linux (`compare1` to `compare3`) and NetBSD (`MACE_COMPARE1` to `MACE_COMPARE3`) number the compare registers from 1.
-  The interrupt status bits and the specification's timer text count the same three latches from 0
-  (`MACEISA_TIMER0_INT` to `TIMER2_INT` in Linux). [`mace_timer`](../devices/mace_timer/registers.toml) uses
+  The interrupt status table (printed page 125, "Count/Compare Timer #0" to "#2") and Linux
+  (`MACEISA_TIMER0_INT` to `TIMER2_INT`) count the same three latches from 0; the timer chapter itself numbers its
+  interrupts 1 to 3. [`mace_timer`](../devices/mace_timer/registers.toml) uses
   `compare1` to `compare3`, and `mace_isa` uses `timer_compare0` to `timer_compare2` for the status fields, so
-  `compare1` sets status bit 13. This is a naming split, not a disagreement about behaviour; recorded so nobody pairs
-  `compare1` with `timer_compare1`.
+  `compare1` sets status bit 13 by order. That pairing is inferred: no source matches a register to a status bit. This
+  is a naming split, not a disagreement about behaviour; recorded so nobody pairs `compare1` with `timer_compare1`.
 - **Ring base bits 14:1 and the revision flag at bit 4.** The specification (table 53) gives bits 14:1 as reserved,
   read-only, read as zero. `pckm_attach` reads the register and treats bit 4 as a flag (`mace_rev`) that changes how the PS/2
   code treats status bit 6. [`mace_isa`](../devices/mace_isa/registers.toml) `ringbase` keeps the specification's layout
@@ -42,8 +43,10 @@ comment shows what its author believed; neither is a reset or a bit meaning.
   specification, and the shipped video driver, put them at 0x10 and 0x18, with an alias of `config` at 8.
   [`mace_i2c`](../devices/mace_i2c/registers.toml) uses the specification. No Linux driver reads the structure
   (`devices/mace/coverage.md`).
-- **The Ethernet range at `0x100`.** The specification's address map labels `0x280100` to `0x2801f8` Internal RAM, and
-  its receive table 46 describes the same range as 32 aliases of the receive message-cluster FIFO data port, with no
+- **The Ethernet range at `0x100`.** The census join and our transcription of the register map
+  (`references/documents/specs/mace-specification.registers.md`) label `0x280100` to `0x2801f8` Internal RAM. The
+  specification itself does not: its register table 37 calls the range MCL Receive FIFO, and its receive table 46
+  and the note above it describe the range as 32 aliases of the receive message-cluster FIFO data port, with no
   index. NetBSD (`MEC_MCL_RX_FIFO`) and Linux (`rx_fifo`) both name one register there.
   [`mace_ethernet`](../devices/mace_ethernet/registers.toml) `mcl_rx_fifo` follows table 46 and the drivers; the census
   has one word written at `+4` by `ide`. Route: a read of the range after two different pushes, which needs hardware;

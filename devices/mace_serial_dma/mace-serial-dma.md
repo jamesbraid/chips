@@ -16,7 +16,7 @@ reasoning) or **unknown**.
 Sources:
 
 - **[mace]** SGI, *MACE I/O ASIC Specification*, chip revision 2.0, July 16,
-  1996. Stored as `references/documents/specs/mace-2.0-specification.pdf`. Page
+  1996. Stored as `references/documents/specs/mace-specification.pdf`. Page
   numbers are the printed ones. This page reads printed pages 122 to 130 and
   the interrupt table on page 125. Page 133 and the ordering rule on page 179
   are not reread here.

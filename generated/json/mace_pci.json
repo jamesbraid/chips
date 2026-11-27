@@ -1,6 +1,6 @@
 {
  "generator": "defs-gen 4",
- "input_sha256": "d554bdb1c6815919d67c6f7c9a6e03f29ae6fc76bcc42a266f29b031d4ae4cae",
+ "input_sha256": "a4ec575415d24ad2f4ef4a6ac2c95ab8b543400c4d5d5516e81c0abdeaacd74d",
  "schema": "defs-flat/1",
  "source": "devices/mace_pci/registers.toml",
  "profile": "public",

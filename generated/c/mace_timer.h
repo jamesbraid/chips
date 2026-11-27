@@ -1,7 +1,7 @@
 /* generated from devices/mace_timer/registers.toml by defs-gen - do not edit,
  * change the source */
 /* defs-gen 4 */
-/* input sha256 460ea79bfb12b0de031a08dfb42c56d4d1da2b7fc24136cd80f93f1d6df0046c */
+/* input sha256 9c0687285391db171ffede22f9e009b7a8e71312fe1baafe678948a36f02caf5 */
 /* O2 MACE free-running counter, three compare registers and audio and video
  * time stamps */
 #ifndef MACE_TIMER_GEN_H
@@ -14,8 +14,8 @@
  * One 32-bit counter, clocked every 960 ns (the 33.333 MHz PCI clock divided by
  * 32). It starts at zero on power-on reset and wraps in 32 bits (established,
  * printed page 147). The prose calls it read-only while the register table
- * labels it read/write (printed page 148); the access is open (see
- * questions/README.md).
+ * labels it read/write (printed page 148); the access is open
+ * (questions/mace-register-conflicts.md).
  */
 /* ust: rw64, reset 0x0; census: 1 sites, 1 routines */
 #define MACE_TIMER_UST_OFFSET                        0x0u /* established */
@@ -24,10 +24,12 @@
 #define MACE_TIMER_UST_COUNT_INPLACE (MACE_TIMER_UST_COUNT_MASK << MACE_TIMER_UST_COUNT_SHIFT)
 
 /*
- * 32-bit compare. Equality sets level interrupt latch 0, which drives
- * peripheral status bit 13. Writing the register clears the latch, and the
- * latch resets low. The reset value of the compare is not stated (established,
- * printed page 147).
+ * 32-bit compare. Equality sets a level interrupt latch, and writing the
+ * register clears it; the latch resets low. The reset value of the compare is
+ * not stated (established, printed page 147). Pairing this register with latch
+ * 0 and peripheral status bit 13 is by order (inferred): the specification
+ * numbers the registers from 1 and the status bits from 0 and does not match
+ * them.
  */
 /* compare1: rw64, reset unknown; census: 1 sites, 1 routines */
 #define MACE_TIMER_COMPARE1_OFFSET                   0x8u /* established */
@@ -36,9 +38,9 @@
 #define MACE_TIMER_COMPARE1_VALUE_INPLACE (MACE_TIMER_COMPARE1_VALUE_MASK << MACE_TIMER_COMPARE1_VALUE_SHIFT)
 
 /*
- * 32-bit compare. Equality sets level interrupt latch 1, which drives
- * peripheral status bit 14. Writing clears the latch. Reset value not stated
- * (established, printed page 147).
+ * 32-bit compare. Equality sets a level interrupt latch and writing clears it.
+ * Reset value not stated (established, printed page 147). Paired with latch 1
+ * and status bit 14 by order (inferred, as for compare1).
  */
 /* compare2: rw64, reset unknown; census: 1 sites, 1 routines */
 #define MACE_TIMER_COMPARE2_OFFSET                   0x10u /* established */
@@ -47,9 +49,9 @@
 #define MACE_TIMER_COMPARE2_VALUE_INPLACE (MACE_TIMER_COMPARE2_VALUE_MASK << MACE_TIMER_COMPARE2_VALUE_SHIFT)
 
 /*
- * 32-bit compare. Equality sets level interrupt latch 2, which drives
- * peripheral status bit 15. Writing clears the latch. Reset value not stated
- * (established, printed page 147).
+ * 32-bit compare. Equality sets a level interrupt latch and writing clears it.
+ * Reset value not stated (established, printed page 147). Paired with latch 2
+ * and status bit 15 by order (inferred, as for compare1).
  */
 /* compare3: rw64, reset unknown; census: 2 sites, 1 routines */
 #define MACE_TIMER_COMPARE3_OFFSET                   0x18u /* established */

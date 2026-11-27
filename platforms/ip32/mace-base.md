@@ -16,7 +16,7 @@ reasoning) or **unknown**.
 Sources:
 
 - **[mace]** SGI, *MACE I/O ASIC Specification*, chip revision 2.0, July 16,
-  1996. Stored as `references/documents/specs/mace-2.0-specification.pdf`. Page
+  1996. Stored as `references/documents/specs/mace-specification.pdf`. Page
   numbers are the printed ones.
 - **[o2ref]** SGI, *O2 Workstation Hardware Reference Guide*, 007-3275-003,
   stored as `references/documents/manuals/007-3275-003.pdf`. Printed pages 34 and 43

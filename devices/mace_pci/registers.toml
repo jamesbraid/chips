@@ -48,7 +48,7 @@ memory_space_addr = { bits = [21, 21], grade = "established", doc = "Read-only. 
 signaled_system_error = { bits = [22, 22], grade = "established", doc = "Read-only, resets to 0 (printed page 163, table 84). The public Linux ip32 header calls bit 22 reserved." }
 read_buffer_overrun = { bits = [23, 23], grade = "established" }
 parity = { bits = [24, 24], grade = "established" }
-interrupt_test = { bits = [25, 25], grade = "established", doc = "Read/write interrupt test flag (printed page 163, table 84)." }
+interrupt_test = { bits = [25, 25], grade = "established", doc = "Read/write interrupt test flag (printed page 163, table 84). Setting it sends one interrupt packet to CRIME. Revision 0 of the bridge clears it a clock later, so it always reads zero; revision 1, the MACE 2.0 bridge, leaves it set until software writes zero (printed page 162)." }
 system_error = { bits = [26, 26], grade = "established" }
 illegal_host_transaction = { bits = [27, 27], grade = "established", doc = "Read/write, Illegal Host Transaction (printed page 163, table 84). A bad transaction size may set it; the specification calls that result unexpected." }
 retry = { bits = [28, 28], grade = "established" }
