@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 4d6c29d6f783ee6bc019be83c3ad8e044086b98dbe891bb676c16709321aa97f -->
+<!-- input sha256 94e6bf5ea2f01565933b261b1a6a31078da3c07caafe10382dafbdd80bce360f -->
 <genxml unit="shub2" prefix="SHUB2" title="SHub 2 registers outside the I/O interface, differences from SHub 1">
   <doc>SHub 2 offsets the SGI Linux ia64 platform header defines (SH2_ names) cite it; the rest are read from the SHub 2 PROM and cite no published source. Registers the header defines only for SHub 1 are removed; for those, SHub 2's address is not in the sources read (unknown). Field layouts not patched here are the SHub 1 ones: the header gives one set of field macros for both chips. Registers added from the SHub 2 firmware (grade and site named on each) give the 32-bit offset in the local window; add 0x2_0000_0000 for the address the firmware uses.</doc>
   <struct name="X_DIMM_CFG" size="8" grade="established" register="yes" offset="0x10000" access="rw" reset="unknown">
@@ -470,7 +470,7 @@
     <doc>Four 64-bit words the port test reads, each up to 128 times until bits 22:16 are non-zero (skipped when CPU ID register 2 holds the simulator marker). Their meaning is unknown; the name is ours. Offset in the local window (add 0x2_0000_0000).</doc>
   </struct>
   <struct name="XN_IILB_PI_CMP_EXP_DATA0" size="8" grade="established" register="yes" offset="0x50031240" access="rw" reset="unknown">
-    <doc>Board type word. The PROM stores the board type here and then checks it (accepted values 0x7b, 0x200, 0xa00, 0xe00; any other prints "unknown board type" and returns, after the store) and eight later sites call the 64-bit read helper on it (one ninth site was not classified); one of them is a predicate that returns whether it equals 0xe00. Nothing zeroes it before the store. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux. A node crossbar debug-compare register by name; the PROM uses it as 64-bit storage (inferred).</doc>
+    <doc>Board type word. The PROM stores the board type here once and then checks its stack copy, not the register (accepted values 0x7b, 0x200, 0xa00, 0xe00; any other prints "unknown board type" and returns, after the store) and eight later sites call the 64-bit read helper on it (one ninth site was not classified); one of them is a predicate that returns whether it equals 0xe00. Nothing zeroes it before the store. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux. A node crossbar debug-compare register by name; the PROM uses it as 64-bit storage (inferred).</doc>
   </struct>
   <struct name="XN_IILB_NI0_CMP_EXP_DATA0" size="8" grade="established" register="yes" offset="0x50031280" access="rw" reset="unknown">
     <doc>Firmware scratch word, slot 3 of the group-a list the node set-up zeroes (three lists of four, indexed by slice). Its use after the zeroing was not traced. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux. A node crossbar debug-compare register by name; the PROM uses it as 64-bit storage (inferred).</doc>
