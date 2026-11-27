@@ -47,9 +47,9 @@ Layout (specification section 5.4, page 29; IRIX `sys/mc.h`): bits 3:0 chip revi
 | Indigo R4000 (IP20) | 1 on the one log held | 0 per the specification's pin; unread | OpenBSD `imc0: revision 1` on an R4000 Indigo (Miod's port story, part 6). Revisions A to C exist on the board (above). |
 | Indy (IP24) | 3 | set, `inferred` (see below) | Linux `MC: SGI memory controller Revision 3` in three Indy logs (two print `system type : SGI Indy`), OpenBSD `imc0: revision 3` on an R5000 Indy. |
 | Indigo2 R4x00 (IP22) | 3 | set, `inferred` | Linux log of an R4400 Indigo2 (message `200605091516.24427.djd20@kent.ac.uk`): revision 3, then `EISA: Probing bus`. Linux calls `ip22_eisa_init` only on the Indigo2 board and that function returns early when bit 4 is clear (`arch/mips/sgi-ip22/ip22-eisa.c`, `ip22-int.c`, v5.3). |
-| Indigo2 R8000 and R10000 (IP26, IP28) | 5 | not read | OpenBSD `imc0: revision 5` on both; Linux 2.4.22 IP28 log `Revision 5`. |
+| Indigo2 R8000 and R10000 (IP26, IP28) | 5 | R8000: set, `inferred`; R10000: not seen | OpenBSD `imc0: revision 5` on both; Linux 2.4.22 IP28 log `Revision 5`. OpenBSD's `imc.c` attaches `eisa0` on an Indigo2-type board only when the bit is set, and the R8000 log prints `eisa0 at imc0 irq 27` (the R10000 log is cut off before that point). |
 
-So on the evidence held, `SYSID` reads `0x13` on both the Indy and the Indigo2 R4x00, and the low nibble is the same chip revision. Revision 0 is not a
+So on the evidence held, `SYSID` reads `0x13` on both the Indy and the Indigo2 R4x00 (`0x15` on the R8000 Indigo2), and the low nibble is the same chip revision. Revision 0 is not a
 possible Indigo2 value: the IP22 5.3 Rev E PROM stops with "Rev A MC detected. Need rev B or greater" when the nibble is 0 (`0xbfc02378` to
 `0xbfc02388`, message at ROM offset `0x52c84`; the IP24 5.3 Rev B10 image has neither the test nor the message), and the IRIX source says a rev A MC is
 unsupported on IP22 (`irix/kern/ml/IP22.c`). `established`. A `0x10` value (revision 0 with the EISA bit) therefore has no source; the Indigo2 notes that
