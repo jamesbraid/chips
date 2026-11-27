@@ -1,6 +1,6 @@
 // @generated from devices/tio/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 b463b599a6e231ec27eb619f305e4db2b5869fa84254ccd3fe4d207973c9b22e
+// input sha256 c8645d72394292dd6b8fe98ad0d1014cf120e9b8815b0367b6018cac136c60de
 // TIO (NUMAlink I/O node ASIC of the Altix generation), as SGI's Linux platform code names its registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -125,6 +125,23 @@ pub mod ice_pmi_tx_dyn_credit_stat_cb3 {
     pub mod credit_count { // bits 3:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u64 = 0xf;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// Link reset enable of network-interface port 0 here, port 1 in the block that follows (stride 0x2000; the TIO's two NUMAlink ports). The SHub register  (established)
+pub mod ni_llp_reset_en {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0xd0000010;
+    pub const COUNT: u32 = 2;
+    pub const STRIDE: u64 = 8192;
+    pub mod ok { // bits 0:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0x1;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }

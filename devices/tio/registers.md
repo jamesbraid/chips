@@ -1,10 +1,10 @@
 <!-- generated from devices/tio/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 b463b599a6e231ec27eb619f305e4db2b5869fa84254ccd3fe4d207973c9b22e -->
+<!-- input sha256 c8645d72394292dd6b8fe98ad0d1014cf120e9b8815b0367b6018cac136c60de -->
 
 # TIO (NUMAlink I/O node ASIC of the Altix generation), as SGI's Linux platform code names its registers
 
-Offsets, field positions and constants are software definitions from SGI's Linux Altix platform code (header and driver, v5.3); the TIO's own register specification is not held. Only five registers are named by that code. Reset values are unknown throughout. Offsets are node offsets inside the TIO's address space, not CPU addresses.
+Offsets, field positions and constants are software definitions from SGI's Linux Altix platform code (header and driver, v5.3); the TIO's own register specification is not held. Only five registers are named by that code; `ni_llp_reset_en` is named by the SHub 1 PROM's own register-name table instead. Reset values are unknown throughout. Offsets are node offsets inside the TIO's address space, not CPU addresses.
 
 Unit `tio`, macro prefix `TIO`.
 
@@ -19,6 +19,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `itte` | 0xb0008800 | rw | 64 | 8 |  | unknown | established |  |
 | `ice_pmi_tx_cfg` | 0xb000b100 | rw | 64 |  |  | unknown | established |  |
 | `ice_pmi_tx_dyn_credit_stat_cb3` | 0xb000be18 | r | 64 |  |  | unknown | established |  |
+| `ni_llp_reset_en` | 0xd0000010 | rw | 64 | 2 |  | unknown | established |  |
 
 ### Register `node_id`
 
@@ -63,6 +64,16 @@ Dynamic transmit credit status of channel buffer 3 (`TIO_ICE_PMI_TX_DYN_CREDIT_S
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 3:0 | `credit_count` | established |  |  |  |
+
+### Register `ni_llp_reset_en`
+
+Link reset enable of network-interface port 0 here, port 1 in the block that follows (stride 0x2000; the TIO's two NUMAlink ports). The SHub register of the same name controls whether a warm reset received on the link resets the chip; the TIO's meaning is inferred from it. The PROM reads bit 0 once per port while it brings the port up (through the port's route word, no node number yet), then writes the register in the partition-fence step: 0 for a port whose far end is absent or in another partition, 1 for the others, as 8-byte stores through the node's global window, never read back. The reset value is unknown: the SHub register's header initial value is 1, which is a hypothesis for the TIO and not a source. A model keeps what is stored and reads 1 before the first store.
+
+Array of 2 registers, stride 8192.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 0 | `ok` | inferred |  |  | The PROM's name table lists one field, OK, after the register, as it does for the SHub register, whose header puts it at bit 0 and calls it allow-warm-reset-to-reset. The position and sense in the TIO are inferred from that sibling. |
 
 ## Constants
 

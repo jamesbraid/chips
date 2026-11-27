@@ -1259,6 +1259,7 @@ Header text: `SH_NI0_LLP_RESET_EN`, "Controls LLP warm reset propagation"; field
 - `cpu_bits` bit 1 reads 1 here (set by the PROM), bit 0 is unrelated, and `0x1_5003_1560` bit 2 should read 0 (a set bit only prints a RAM page).
 - The progress write, `SH_SHUB_ID` read and the L1 request `0x0012` reply as before. No other register is needed in this stretch.
 - Not checked: the klconfig walk `0xffaa20f0`, the console call `0xffa1f170`, whether other code writes the two registers later, and the `0xffa4f9b0` router path (no router on a lone node).
+- With a second SHub and a TIO on the ring the same routine runs once per node-table record, two stores each (0 to a port with nothing or another partition behind it, 1 to the others), in table order; the stores of a Prism ring of two nodes and a TIO are listed in [the TIO page, section 14](../tio/prom-access-shub1.md#14-erecting-partition-fences-with-a-tio-on-the-ring-read-2026-11-27).
 
 ### Review
 
