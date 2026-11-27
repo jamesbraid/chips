@@ -1,6 +1,6 @@
 <!-- generated from devices/mc/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 a694e140900bebb6e44cb2be68fbaa2a2015c784ba406acf544416ec551c7d4b -->
+<!-- input sha256 f9861944b10bdbbe73f0473e38faf1312b662e3c61200fac63db4fdcea37ffb6 -->
 
 # SGI MC memory controller of the R4000 Indigo, Indy and Indigo2: CPU control, GIO arbitration, memory configuration, error reporting and the graphics DMA engine
 
@@ -76,7 +76,7 @@ CPU control 0: refresh, parity reporting, watchdog enable, system and graphics r
 | 24:20 | `mux_hwm` | established |  | MC Chip Specification, section 5.1; IRIX sys/mc.h | High-water mark of the MUX chip CPU write FIFO; the lowest bit is ignored. Software stores 32 minus the mark: the value is the cache line size in bytes divided by 8, plus 4 (6, 8, 12 or 20 for 4-, 8-, 16- or 32-word lines). |
 | 19 | `wrst` | established |  | MC Chip Specification, section 5.1; IRIX sys/mc.h | Warm reset of the R4000 that does not re-read the serial EEPROM. |
 | 18 | `little` | established |  | MC Chip Specification, section 5.1; IRIX sys/mc.h | Configure the MC for a little-endian CPU. The boot-time EEPROM sets it; if it disagrees with the CPU the machine does not work. The Linux header calls bit 17 the little-endian bit and bit 18 a memory-destroying warm reset; the specification (section 5.1), NetBSD and the IRIX header (which the shipped IRIX code uses) say bit 17 is reserved and bit 18 is little-endian. |
-| 16 | `wr_st` | established |  | MC Chip Specification, section 5.1; IRIX sys/mc.h | Warm restart: starts an R4000 reset sequence without resetting other chips or most of the MC. Refresh continues. The Indigo PROM stores this bit alone to apply a new endian setting after rewriting the serial EEPROM. |
+| 16 | `wr_st` | established |  | MC Chip Specification, section 5.1; IRIX sys/mc.h | Warm restart: starts an R4000 reset sequence without resetting other chips or most of the MC. Refresh continues. The Indigo PROM stores this bit alone to apply a new endian setting after rewriting the serial EEPROM. Whether the restart reloads the little bit from the EEPROM is unknown (devices/mc/README.md, CPUCTRL0 byte-order bits). |
 | 15 | `prom_wr_en` | established |  | MC Chip Specification, section 5.1; IRIX sys/mc.h | Clear: a CPU write to the boot PROM raises a bus-error interrupt. Set: writes are silently ignored. It does not block the write. |
 | 14 | `snoop_en` | established |  | MC Chip Specification, section 5.1; IRIX sys/mc.h | Enable snoop logic for graphics DMA. |
 | 13 | `int_en` | established |  | MC Chip Specification, section 5.1; IRIX sys/mc.h | Enable the interrupt writes the MC makes to the CPU. Without it the CPU never sees an interrupt. |
@@ -120,8 +120,8 @@ MC revision and EISA-present bit. The specification gives revision A as 0 and re
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 4 | `eisa` | established |  | MC Chip Specification, section 5.4; IRIX sys/mc.h | EISA bus present, from the board's eisa_present pin. Always 0 on the Indigo. |
-| 3:0 | `chip_rev` | established |  | MC Chip Specification, section 5.4; IRIX sys/mc.h | Revision of the MC chip: 0 is A, 1 is B. |
+| 4 | `eisa` | established |  | MC Chip Specification, section 5.4; IRIX sys/mc.h | EISA bus present, from the board's eisa_present pin. Always 0 on the Indigo. Read as set on the Indigo2 (inferred from Linux) and required set on the Indy by the IRIX 6.5 VINO driver (inferred); see devices/mc/README.md. |
+| 3:0 | `chip_rev` | established |  | MC Chip Specification, section 5.4; IRIX sys/mc.h | Revision of the MC chip: 0 is A, 1 is B. Logs show 3 (C, inferred) on the Indy and the R4x00 Indigo2, 5 (D, inferred) on the R8000 and R10000 Indigo2, 1 on an Indigo; 2 and 4 are unknown. The Indigo2 PROM stops on 0. |
 
 ### Register `rpss_divider`
 

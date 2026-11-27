@@ -38,6 +38,54 @@ Sources, in the repository's evidence order:
 
 For an emulator: model revision C (`SYSID` low nibble 3, EISA bit 0) and keep revision A's write-flush behaviour out. `inferred`.
 
+## SYSID on the Indy and Indigo2
+
+Layout (specification section 5.4, page 29; IRIX `sys/mc.h`): bits 3:0 chip revision, bit 4 EISA bus present (the board's `eisa_present_n` pin), the rest reserved. `established`.
+
+| Machine | Revision nibble | Bit 4 | Where it comes from |
+|---|---|---|---|
+| Indigo R4000 (IP20) | 1 on the one log held | 0 per the specification's pin; unread | OpenBSD `imc0: revision 1` on an R4000 Indigo (Miod's port story, part 6). Revisions A to C exist on the board (above). |
+| Indy (IP24) | 3 | set, `inferred` (see below) | Linux `MC: SGI memory controller Revision 3` in three Indy logs (two print `system type : SGI Indy`), OpenBSD `imc0: revision 3` on an R5000 Indy. |
+| Indigo2 R4x00 (IP22) | 3 | set, `inferred` | Linux log of an R4400 Indigo2 (message `200605091516.24427.djd20@kent.ac.uk`): revision 3, then `EISA: Probing bus`. Linux calls `ip22_eisa_init` only on the Indigo2 board and that function returns early when bit 4 is clear (`arch/mips/sgi-ip22/ip22-eisa.c`, `ip22-int.c`, v5.3). |
+| Indigo2 R8000 and R10000 (IP26, IP28) | 5 | not read | OpenBSD `imc0: revision 5` on both; Linux 2.4.22 IP28 log `Revision 5`. |
+
+So on the evidence held, `SYSID` reads `0x13` on both the Indy and the Indigo2 R4x00, and the low nibble is the same chip revision. Revision 0 is not a
+possible Indigo2 value: the IP22 5.3 Rev E PROM stops with "Rev A MC detected. Need rev B or greater" when the nibble is 0 (`0xbfc02378` to
+`0xbfc02388`, message at ROM offset `0x52c84`; the IP24 5.3 Rev B10 image has neither the test nor the message), and the IRIX source says a rev A MC is
+unsupported on IP22 (`irix/kern/ml/IP22.c`). `established`. A `0x10` value (revision 0 with the EISA bit) therefore has no source; the Indigo2 notes that
+give it name none.
+
+The two boards are told apart by the HPC3 system-ID register (`setup_ip22_flags`, `irix/kern/ml/IP22.c`), not by `SYSID`.
+
+Revision meanings: 0 is A and 1 is B (specification, `established`). C reads 3: the kernel's "may require the revision C" warning fires below 3 and the logs show
+3 on 1990s Indy and Indigo2 boards, `inferred`. D reads 5: `sys/mc.h` calls the chip on IP26 and IP28 "rev D" (`MEMACC_BIGALIAS`, the 512 MB alias; the
+segment-1 comment), the PROM and kernel switch to 16 MiB memory units at 5 and above, and both R8000 and R10000 logs show 5, `inferred` for the name, `established`
+for the code. Revisions 2 and 4: `unknown`, no source names them and no log shows them.
+
+What reads the register (static scan for loads of `0xbfa0001c`, so a read through another base register would be missed; IRIX 6.5 base set `IP22boot`
+`kernel.o` sha256 `633902b9…`, `vino.o` `f7b71675…`; PROMs listed in [prom-images.md](../../references/prom-images.md)):
+
+- IP22 5.3 Rev E: `0xbfc01a08` to `0xbfc01a20` keeps `SYSID & 0xf` and selects the 4 MiB or 16 MiB memory unit at 5; `0xbfc0b1f0` to `0xbfc0b200` stores `& 0xf` in the library's revision variable; `0xbfc02378` is the rev A stop above. IP24 5.3 Rev B10: `0xbfc01b08` to `0xbfc01b20` and `0xbfc0ab60`. No PROM code tests bit 4. `established`.
+- Kernel `mlreset` (`kernel.o` `.text+0x40ac` to `+0x40c0`): `& 0xf` into `mc_rev_level`. Later code warns for 16 Mbit SIMMs below 3 and uses 16 MiB memory units at 5 and above (`irix/kern/ml/IP22.c`). `established`.
+- `vino_init` (`vino.o` `.text+0x330` to `+0x360`): returns if `is_fullhouse()`, then reads `SYSID`, ANDs with `0x10` and returns without probing when the result is zero. `established` as code. Since VINO attaches on Indys, bit 4 must read 1 there (`inferred`, from the driver working, not from a register read). NetBSD's `imc.c` reads the bit only on the Indigo2 board and forces it to 0 elsewhere, which fits a bit that is set but meaningless on the Indy.
+
+Open: a direct `SYSID` read on an Indy and an Indigo2 would settle bit 4 (a read-only register; physical test needs the usual proposal), see [questions/ip20-mc.md](../../questions/ip20-mc.md).
+
+## CPUCTRL0 byte-order and reset bits
+
+Bit 16 `wr_st` (warm restart, starts an R4000 reset sequence), bit 17 reserved, bit 18 `little` (MC little-endian mode), bit 19 `wrst` (R4000 warm reset that does not re-read the EEROM). `established`; the Linux header is wrong. Cross-checks:
+
+- Specification section 5.1, page 27, states all four. IRIX `sys/mc.h` has `CPUCTRL0_WR_ST` `0x10000`, `CPUCTRL0_LITTLE` `0x40000`, `CPUCTRL0_WRST` `0x80000`; NetBSD `imcreg.h` agrees. Linux v5.3 `mc.h` puts `LENDIAN` at `0x20000` (bit 17) and a memory-destroying warm reset at `0x40000` (bit 18).
+- The PROM source's start-up value for CPUCTRL0 is `0x3c002010` in a big-endian build and `0x3c042010` in a little-endian one (`stand/arcs/IP22prom/csu.s`), which differ by `0x40000`. The flip routine's final store is `0x00010000` (bit 16), at `0xbfc01f18` to `0xbfc01f20` in IP22 5.3 Rev E and `0xbfc0a828` to `0xbfc0a830` in IP24 5.3 Rev B10.
+- The kernel never sets or tests `little`: its CPUCTRL0 stores are read-modify-writes of the parity and refresh bits (`mlreset`), and an IRIX diagnostic clears `CPUCTRL0_LITTLE` to select big-endian (`stand/arcs/ide/fforward/graphics/dmautil.c`).
+
+Does `wr_st` reload `little` from the EEROM? **Unknown, not established.** The specification says only that `little` "is automatically set by the boot time initialization EEROM" and that `wr_st` starts "a R4000 reset sequence without resetting any of the other chips and most of MC". Two readings, both `inferred`:
+
+- Reload. The MC's three leading EEROM bits sit in the same serial stream the R4000 reads, so a restart that re-reads the EEROM for the CPU also clocks those three bits past the MC. The stock flip toggles the MC's bit and the CPU's bit together (word 0, mask `0x8400`) so that the two agree after the restart, and after a flip toward little-endian the little-endian PROM build runs on a little-endian CPU and writes CPUCTRL0 at the little-endian address, which lands as intended only if the MC already decodes little-endian (or a wrong-view write lands anyway, which is unknown).
+- Keep. The text ties the reload of the MC's bits to the MC's own reset sequence (step 2 of section 2.9), which `wr_st` is said not to run, and nothing held shows a restart changing the register.
+
+Neither the stock PROM nor the kernel depends on the answer: the PROM's store clears `little` either way and a whole-register write follows every restart. Discriminating observation: read CPUCTRL0 bit 18 (or try a little-endian-view access) after a `wr_st` that follows a flip toward little-endian, on a board with a little-endian EEROM. No such capture is held.
+
 ## Access model
 
 - Every register answers at two word addresses four bytes apart. A big-endian CPU uses the higher; a little-endian CPU the lower
@@ -386,11 +434,11 @@ specification notes.
 | `gio64_arb` | The PROM leaves the reset value (`0x400`); the kernel's initial software copy is `one_gio` alone and drivers add slot bits through `setgioconfig` | The PROM and kernel write a board-revision-dependent value with the HPC 64-bit bits |
 | `gio_memacc` | `0x34332` | `0x34322` (read column 2, as the specification recommends) |
 | `cpuctrl1` | `0x1016` (`hpc_fx`) | `0x16` |
-| EISA | None: `sysid.eisa` 0, `eisa_lock` unused, `eisa_mst` 0 | Indigo2 has it on some boards |
+| EISA | None: `sysid.eisa` 0, `eisa_lock` unused, `eisa_mst` 0 | Indigo2 board only; `sysid.eisa` reads set on the Indigo2 (inferred) and, by the VINO driver's test, on the Indy (inferred). See [SYSID](#sysid-on-the-indy-and-indigo2) |
 | Parity enables | Set only when board revision ≥ 2 (older boards write bad parity during virtual DMA through a faulty MUX); the PROM and the kernel do the same | All reporting enabled, with `r4k_chk_par_n` set (kernel) |
 | `rpss_divider` | Reset `0x0104` kept by the PROM 4.0.5D; kernel writes `0x0101` | The PROM writes `0x0104`; kernel `0x0101` |
 | Memory | Two windows, 384 MiB maximum, three groups of SIMM sockets wired of the chip's four banks (the 128 MiB bank maximum applies; [board page](../../platforms/ip20/README.md#memory)) | Same layout; the Indigo2 kernel also handles a revision 5 or later chip whose base and size units are four times larger (not an Indigo part) |
-| Revisions | A, B, C | Indigo2: revision A not supported (kernel comment) |
+| Revisions | A, B, C | Indy and Indigo2 R4x00: 3 (C) in every log held; Indigo2 R8000 and R10000: 5 (D). Revision A is refused by the IP22 PROM and kernel. See [SYSID](#sysid-on-the-indy-and-indigo2) |
 
 ## IP12 (R3000 Indigo)
 
