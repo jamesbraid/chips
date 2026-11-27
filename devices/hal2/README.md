@@ -12,7 +12,7 @@ Indigo2 captures). It sits on the HPC3's peripheral bus (PBUS): four PIO windows
 (`irix/kern/sys/hal2.h`, `irix/kern/sys/hpc3.h`, `irix/kern/sys/pbus.h`, `stand/arcs/IP22audio/`, `stand/arcs/ide/fforward/hal2/`), the HPC3 Chip
 Specification rev 1.4 (the one part of the system documentation that talks about audio: section 2.6.4), and the public Linux `sound/mips/hal2.c` and
 `hal2.h` (commit `db2ddb871435`) and NetBSD `sys/arch/sgimips/hpc/haltwo.c` and `haltworeg.h` (commit `07004b2a9dac`). The `a2_dd.o` objects of the
-IP26 and IP28 builds (SHA-256 `1d231649…` and `a698.….`, 64-bit) were not read; the IP22 object is 32-bit. The earlier statement in
+IP26 and IP28 builds (SHA-256 `1d231649…` and `a698e53f…`, 64-bit) were not read; the IP22 object is 32-bit. The earlier statement in
 [audio-drivers.md](../../software/kernel/audio-drivers.md) that no A2 object is held was wrong: it sits in the 6.5 base set's IP22 directory, not the 6.5.22 or 6.5.30 trees.
 The converter parts behind the codec ports are **unknown**: no source names them.
 
@@ -22,7 +22,7 @@ The converter parts behind the codec ports are **unknown**: no source names them
   registers, window 1 the AES transmitter and receiver, window 2 the headphone volume, window 3 the synth. All are accessed as 32-bit words; the
   device registers are 16-bit in windows 0 and 3 and 8-bit in windows 1 and 2, set by each window's PIO configuration word (below).
   **Established** ([registers.md](registers.md)).
-- **Interrupt.** One line from the HPC3, shared by every DMA channel except Ethernet, reaches INT2 or INT3 local-1 status bit 4. **Established.**
+- **Interrupt.** One line from the HPC3, shared by every DMA channel except Ethernet, reaches INT2 or INT3 local-1 status bit 4. **Established** from the public Linux `SGI_HPCDMA_IRQ` (local 1 plus 4); the HPC3 specification does not name the line.
   See [Interrupts](#interrupts).
 - **Presence and revision.** Bit 15 of `rev` clear means audio present. The shipped driver stores `rev & 0x7fff` as the inventory state and `hinv` prints
   bits 14:12, 7:4 and 3:0, so `4.1.0` is `0x4010` and `1.1.0` is `0x1010` (**inferred**: no capture shows the raw read). A server board reads `0xffff`
@@ -76,10 +76,10 @@ value that works; NetBSD copies it). Decoded with the field layout of [registers
 DMA channels") all use `0x08248844`, which differs in one bit: `ds_16` is **1**, a 16-bit device. **Established** for both words as to who writes
 them. What the chip needs is **unknown**: Linux and NetBSD run on real Indys with the 8-bit setting, while the specification says 8-bit transfers to a 16-bit device
 are unsupported. Settling it needs the HAL2 specification, or a play test on an Indy or Indigo2 with each word (a model run does not count). The two
-words are listed as test vectors in the register file. The specification and the kernel driver both treat HAL2 as a 16-bit device with even bytes on bits 7:0,
-so a model should accept either and not fault on `ds_16`.
+words are listed as test vectors in the register file. The specification and the kernel driver both treat HAL2 as a 16-bit device. Both words put even-address bytes on bits 7:0 (`even_high` 0), but Linux's own comment says
+they sit on bits 15:8, and its unused `HAL2_PBUS_DMACFG` macro sets `ds_16` and `even_high`, so the byte position is also unsettled. A model should accept any of these and not fault on `ds_16` or `even_high`.
 
-The PIO words the kernel driver and the PROM write, all **established** (they match the specification's table, the public `pbus.h` and the shipped binaries):
+The PIO words the kernel driver and the PROM write, all **established** as to what the shipped binaries write (kernel driver table at `.data` `0x26a8` and PROM `0xbfc00a28` to `0xbfc00a74`; the public `pbus.h` carries the same values; the HPC3 specification gives no audio PIO words):
 window 0 (HAL2 control) `0x00048a45`, 1 (AES) `0x00088e47`, 2 (volume) `0x00011289`, 3 (synth) `0x000c4a25`. The window 0 word is 16-bit, even bytes low (`ds_16` 1, `even_high` 0);
 the AES window is 8-bit on bits 15:8; the volume window is 8-bit on bits 7:0; the synth is 16-bit, even high.
 
@@ -110,8 +110,8 @@ and NetBSD use a four-sample FIFO per direction; no source says the sizes matter
   | 44100 | 4 | 16 | `0xfff3` | 11025 |
   | 44100 or 48000 | 1 | 1 | `0xffff` | the master rate (PROM) |
 
-  Linux picks the 44.1 kHz master when `44100 % rate < 48000 % rate` and the 48 kHz master otherwise, so it gets 11025, 22050 and 44100 exactly and 8000, 16000, 24000, 32000 and 48000 exactly;
-  other rates are approximated by the integer modulus. NetBSD hard-codes increment 4 and modulus 4 and so plays only 44100 and 48000. The smallest rate the two 16-bit fields allow is the master
+  Linux picks the 44.1 kHz master when `44100 % rate < 48000 % rate` and the 48 kHz master otherwise, so it gets 11025, 22050 and 44100 exactly and 8000, 16000, 24000 and 48000 exactly;
+  other rates are approximated by the integer modulus (32000 picks the 44.1 kHz master, modulus 5, and plays at 35280; a 48 kHz master with modulus 6 would be exact). NetBSD hard-codes increment 4 and modulus 4 and so plays only 44100 and 48000. The smallest rate the two 16-bit fields allow is the master
   divided by 65535 (**inferred**; no source tries it). The generator numbered 1 to 3 is the software's choice of which codec uses it: the kernel driver gives the DAC generator 2, the ADC generator 1 and the AES
   transmitter generator 3, Linux the DAC generator 1 and the ADC generator 2.
 - **Changing a rate.** The kernel driver first writes increment 0 and modulus control `0xffff` (stopping the generator), then the master select, then the new pair. **Established.**
@@ -137,7 +137,7 @@ What the sources establish:
 1. HPC3 chooses a byte order per DMA channel (`pbus_ctrl` bit 1: 1 little, 0 big) for the data, and one global bit for descriptors (`misc` bit 1). A descriptor has no endian bit. These are
    the contract of [HPC3 byte order](../hpc3/byte-order.md), rows 5 to 7. **Established.**
 2. Every shipped program, the kernel driver, the PROM, the diagnostics, Linux and NetBSD, runs on a big-endian CPU and writes the channel bit **0** and the descriptor bit **0** (the PROM clears `misc`
-   bit 1 at `0xbfc00974`). None sets either bit. **Established.**
+   bit 1 with the `0xbfc00970` to `0xbfc00980` read-modify-write). None sets either bit. **Established.**
 3. HAL2 has its own endian select for each port (`dma_end`, indirect `0x9108`, bit 3 for the codec output and bit 4 for the codec input). The IRIX loopback diagnostic asks for "little" by writing `0x18` to it
    and leaves the HPC3 channel big; NetBSD sets bit 3 when the sample format is little-endian (its only format is native endian, so that branch has never run on a big-endian CPU). The kernel driver writes 0
    and 16-bit stereo samples are big-endian. **Established** as to who writes what; what the bit does to the bytes is **inferred** (a halfword swap within each 16-bit PBUS transfer).
