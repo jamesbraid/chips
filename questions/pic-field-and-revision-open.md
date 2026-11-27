@@ -33,3 +33,27 @@ bus. The PROM page's label should be rechecked against the header (not edited he
 
 [missing source] Only the interrupt enable register has a stated reset (zero, header comment). Everything else, including the
 control register, is unknown. A PIC datasheet would settle them.
+
+## Control bit 21: the I/O page size or unknown
+
+[software now] The IRIX attach sets control bit 21 unconditionally (devices/pic/README.md, attach step 7). The page reads it
+as the I/O page size, 16 KiB when set, inferred from the SN2 Linux provider's use of the same bit. The Origin and Altix
+comparison table grades the page-size row established, which is stronger than the inferred reading in the body.
+
+- Reading A: bit 21 selects the 16 KiB I/O page. The Linux name is established in devices/pic/registers-extra.md
+  (`CONTROL_PAGE_SIZE_16K`); that the IRIX attach's bit has the same meaning is inferred from it.
+- Reading B: the meaning of bit 21 is unknown. Only the attach sets it.
+
+Routes tried: the SN2 provider files, the IRIX attach routine. Next: the IRIX `pcibr.o` code that reads or writes bit 21
+for a page-size choice, if any; otherwise a read of the bit's effect in an I/O mapping test.
+
+## Width of the flush mask at record +2744
+
+[software now] devices/pic/README.md calls the mask at record +2744 a "byte-wide word". The attach stores it with a 4-byte
+store (`sw` at 0x854 of `pic.o`, the readings file) and the flush routine ANDs it with byte constants (0xd0, 0xcc, 0x88).
+
+- Reading A: a 4-byte field, since the attach stores it with a word store. The byte-wide tests are then a choice of the code.
+- Reading B: a byte-wide field, with the word store writing bits above the byte that nothing here reads.
+
+Routes tried: the attach readings and the flush readings. Next: trace the source register of the store at 0x854 and the
+load width at the flush's mask test (`0x13b4`).

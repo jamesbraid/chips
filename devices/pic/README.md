@@ -210,6 +210,8 @@ caller's flush record. `issue_force_interrupt` then zeroes that counter and forc
 1 to `+0x180 + 8*pin` (`pcireg_force_always_set`, pins 0 to 7; the chip-type 0 path of that accessor panics), and
 `pio_spin_wait` spins until the counter equals 493. Nothing in these routines writes 493: the interrupt service
 routine is not read. Purpose: ordering PIO writes by making an interrupt arrive: inferred from the structure.
+With a zero mask the branch at `0x13f8` goes to the unlock at `0x13c0` and no pin is chosen (established for the
+branch; the value returned on that path is not read). The pin index comes from the helper `ms1bit`, whose body is not read.
 
 **Error interrupt service (established: `pcibr_error_intr_handler` at 0x9bb4, the counting routine at 0x9a4c and `pcibr_error_dump` at 0x891c of IP35 `pcibr.o`, all read in full).**
 The handler takes the bridge record in `a0`, finds it in the global list of bridge records (no match: `panic`, "is not a pcibr_soft!"), then:
