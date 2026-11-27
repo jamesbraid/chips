@@ -1,7 +1,7 @@
 /* generated from devices/shub/registers.shub2.toml by defs-gen - do not edit,
  * change the source */
 /* defs-gen 4 */
-/* input sha256 70fcb7ec4b9afa53a6a328d420a08d335d96409f2b8d09759b5fa108f576e20e */
+/* input sha256 58499e4add6d81a9404f5761ce0408bd17851fabe0ce971c12121d075a3b7972 */
 /* SHub 2 registers outside the I/O interface, differences from SHub 1 */
 #ifndef SHUB2_GEN_H
 #define SHUB2_GEN_H
@@ -421,17 +421,39 @@
 #define SHUB2_MMRBIST_BASE                           0x020080 /* established */
 
 /*
- * Memory test control: the early path writes 0x11_0000_0010 and polls bit 40
- * clear (for up to 2,000,000 microseconds). The other fields of the PROM name
- * are not read in code here. Offset in the local window (add 0x2_0000_0000);
- * the name is the PROM's own register-name table, not Linux; no source defines
- * the reset value.
+ * Memory BIST control word. The firmware writes the command word (block length
+ * in bits 30:0, command in bits 38:32, bit 40 set, bit 50 set), then polls: it
+ * keeps waiting while bit 40 is set and bit 41 is clear, and stops waiting when
+ * bit 40 reads clear or bit 41 reads set. The wait ends after the caller's
+ * deadline (20,000,000 microseconds at every call found, the routine's own
+ * default) with status -3. After the wait the caller reads the register again
+ * and treats bit 41 set as a failure. A plain 64-bit register keeps bit 40 set
+ * after the command write, so the poll runs to its deadline; a model needs bit
+ * 40 to clear soon after the write. The early path writes 0x11_0000_0010 and
+ * polls bit 40 clear for up to 2,000,000 microseconds. The PROM's field list
+ * names eight fields (PIO_MODE_STOP_ON_ERR, PIO_MODE_STRIDE_ORDER,
+ * PIO_MODE_ADDR_DEC, RESET_STATE, MEM_IDLE, FAIL, IN_PROGRESS, BLOCK_LENGTH)
+ * and has no command field. Offset in the local window (add 0x2_0000_0000) or
+ * the node's global window; the name is the PROM's own register-name table, not
+ * Linux; no source defines the reset value.
  */
 /* mmrbist_ctl: rw64, reset unknown */
 #define SHUB2_MMRBIST_CTL                            0x020088 /* established */
+#define SHUB2_MMRBIST_CTL_PIO_MODE_STOP_ON_ERR_SHIFT 50 /* inferred */
+#define SHUB2_MMRBIST_CTL_PIO_MODE_STOP_ON_ERR_MASK  0x1ull
+#define SHUB2_MMRBIST_CTL_PIO_MODE_STOP_ON_ERR_INPLACE (SHUB2_MMRBIST_CTL_PIO_MODE_STOP_ON_ERR_MASK << SHUB2_MMRBIST_CTL_PIO_MODE_STOP_ON_ERR_SHIFT)
+#define SHUB2_MMRBIST_CTL_FAIL_SHIFT                 41 /* inferred */
+#define SHUB2_MMRBIST_CTL_FAIL_MASK                  0x1ull
+#define SHUB2_MMRBIST_CTL_FAIL_INPLACE (SHUB2_MMRBIST_CTL_FAIL_MASK << SHUB2_MMRBIST_CTL_FAIL_SHIFT)
 #define SHUB2_MMRBIST_CTL_IN_PROGRESS_SHIFT          40 /* inferred */
 #define SHUB2_MMRBIST_CTL_IN_PROGRESS_MASK           0x1ull
 #define SHUB2_MMRBIST_CTL_IN_PROGRESS_INPLACE (SHUB2_MMRBIST_CTL_IN_PROGRESS_MASK << SHUB2_MMRBIST_CTL_IN_PROGRESS_SHIFT)
+#define SHUB2_MMRBIST_CTL_CMD_SHIFT                  32 /* inferred */
+#define SHUB2_MMRBIST_CTL_CMD_MASK                   0x7full
+#define SHUB2_MMRBIST_CTL_CMD_INPLACE (SHUB2_MMRBIST_CTL_CMD_MASK << SHUB2_MMRBIST_CTL_CMD_SHIFT)
+#define SHUB2_MMRBIST_CTL_BLOCK_LENGTH_SHIFT         0 /* inferred */
+#define SHUB2_MMRBIST_CTL_BLOCK_LENGTH_MASK          0x7fffffffull
+#define SHUB2_MMRBIST_CTL_BLOCK_LENGTH_INPLACE (SHUB2_MMRBIST_CTL_BLOCK_LENGTH_MASK << SHUB2_MMRBIST_CTL_BLOCK_LENGTH_SHIFT)
 
 /*
  * Directory configuration. The firmware reads it and merges: bits 2:0 from the

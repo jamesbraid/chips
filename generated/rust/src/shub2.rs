@@ -1,6 +1,6 @@
 // @generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 70fcb7ec4b9afa53a6a328d420a08d335d96409f2b8d09759b5fa108f576e20e
+// input sha256 58499e4add6d81a9404f5761ce0408bd17851fabe0ce971c12121d075a3b7972
 // SHub 2 registers outside the I/O interface, differences from SHub 1
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -901,13 +901,53 @@ pub mod mmrbist_base {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x20080;
 }
-/// Memory test control: the early path writes 0x11_0000_0010 and polls bit 40 clear (for up to 2,000,000 microseconds). The other fields of the PROM name (established)
+/// Memory BIST control word. The firmware writes the command word (block length in bits 30:0, command in bits 38:32, bit 40 set, bit 50 set), then polls: (established)
 pub mod mmrbist_ctl {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x20088;
+    pub mod pio_mode_stop_on_err { // bits 50:50, inferred
+        pub const SHIFT: u32 = 50;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod fail { // bits 41:41, inferred
+        pub const SHIFT: u32 = 41;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
     pub mod in_progress { // bits 40:40, inferred
         pub const SHIFT: u32 = 40;
         pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod cmd { // bits 38:32, inferred
+        pub const SHIFT: u32 = 32;
+        pub const MASK: u64 = 0x7f;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod block_length { // bits 30:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0x7fffffff;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }
