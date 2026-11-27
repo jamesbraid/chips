@@ -86,7 +86,7 @@ Two different parts, two different answers, neither read by an O2 guest.
 
 ## Part numbers and factory options seen
 
-From a reseller's stock list posted to comp.sys.sgi.marketplace on 2004-01-26 (message `a47377f9.0401261309.38ca70ab@posting.google.com`, description strings cut at 30 characters). `030-1493-001` is also in a 2002-07-23 reseller post and an owner's post of 2004-05-16, so its strings are **observed** as printed text, not a statement by SGI. The R12000 and R12000A numbers (`030-0994-001`, `030-0993-001`, `030-1529-004`) rest on that one list alone and are **unknown**; a misprint in it would go unnoticed. The R5000 rows also rest on that list alone.
+From a reseller's stock list posted to comp.sys.sgi.marketplace on 2004-01-26 (message `a47377f9.0401261309.38ca70ab@posting.google.com`, description strings cut at 30 characters). `030-1493-001` is also in a 2002-07-23 reseller post and an owner's post of 2004-05-16, so its strings are **observed** as printed text, not a statement by SGI. The R12000 and R12000A numbers (`030-0994-001`, `030-0993-001`, `030-1529-004`), the R5000 numbers (`030-1039-002`, `030-1102-001`, `030-1276-001`) and `030-1605-002` rest on that one list alone and are **unknown**; a misprint in it would go unnoticed.
 
 | Part | Description as listed | Module |
 |---|---|---|
