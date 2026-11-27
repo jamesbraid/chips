@@ -1,6 +1,6 @@
 {
  "generator": "defs-gen 4",
- "input_sha256": "ac8f8281afc714636b4ace8e210fce455439bfb20a364794f5b732f8998e4655",
+ "input_sha256": "4f529a3fa1127aad069f7397973eb46cfd2d3e76d824d299bbcd03a9d462a930",
  "schema": "defs-flat/1",
  "source": "devices/aic7880/registers.toml",
  "profile": "public",
@@ -321,7 +321,7 @@
   {
    "unit": "aic7880",
    "kind": "field",
-   "name": "scsirate.wide",
+   "name": "scsirate.widexfer",
    "hi": 7,
    "lo": 7,
    "grade": "inferred",
@@ -600,8 +600,17 @@
   {
    "unit": "aic7880",
    "kind": "field",
-   "name": "sblkctl.diagled",
+   "name": "sblkctl.diagleden",
    "hi": 7,
+   "lo": 7,
+   "grade": "inferred",
+   "from": "Adaptec AIC-7870 Data Book, PDF pp. 80 and 96-97; sibling"
+  },
+  {
+   "unit": "aic7880",
+   "kind": "field",
+   "name": "sblkctl.diagledon",
+   "hi": 6,
    "lo": 6,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 80 and 96-97; sibling"
@@ -723,7 +732,7 @@
   {
    "unit": "aic7880",
    "kind": "field",
-   "name": "seqaddr1.addr8",
+   "name": "seqaddr1.seqaddr8",
    "hi": 0,
    "lo": 0,
    "grade": "inferred",
@@ -922,7 +931,7 @@
   {
    "unit": "aic7880",
    "kind": "field",
-   "name": "function1.select",
+   "name": "function1.fun1dat",
    "hi": 6,
    "lo": 4,
    "grade": "inferred",
@@ -968,8 +977,53 @@
   {
    "unit": "aic7880",
    "kind": "field",
-   "name": "dspcistatus.pcistatus",
+   "name": "dspcistatus.dsdpr",
    "hi": 5,
+   "lo": 5,
+   "grade": "inferred",
+   "from": "Adaptec AIC-7870 Data Book, PDF pp. 61 and 136 (printed 4-67); sibling"
+  },
+  {
+   "unit": "aic7880",
+   "kind": "field",
+   "name": "dspcistatus.dsdpe",
+   "hi": 4,
+   "lo": 4,
+   "grade": "inferred",
+   "from": "Adaptec AIC-7870 Data Book, PDF pp. 61 and 136 (printed 4-67); sibling"
+  },
+  {
+   "unit": "aic7880",
+   "kind": "field",
+   "name": "dspcistatus.dssse",
+   "hi": 3,
+   "lo": 3,
+   "grade": "inferred",
+   "from": "Adaptec AIC-7870 Data Book, PDF pp. 61 and 136 (printed 4-67); sibling"
+  },
+  {
+   "unit": "aic7880",
+   "kind": "field",
+   "name": "dspcistatus.dsrma",
+   "hi": 2,
+   "lo": 2,
+   "grade": "inferred",
+   "from": "Adaptec AIC-7870 Data Book, PDF pp. 61 and 136 (printed 4-67); sibling"
+  },
+  {
+   "unit": "aic7880",
+   "kind": "field",
+   "name": "dspcistatus.dsrta",
+   "hi": 1,
+   "lo": 1,
+   "grade": "inferred",
+   "from": "Adaptec AIC-7870 Data Book, PDF pp. 61 and 136 (printed 4-67); sibling"
+  },
+  {
+   "unit": "aic7880",
+   "kind": "field",
+   "name": "dspcistatus.dssta",
+   "hi": 0,
    "lo": 0,
    "grade": "inferred",
    "from": "Adaptec AIC-7870 Data Book, PDF pp. 61 and 136 (printed 4-67); sibling"
@@ -1342,7 +1396,7 @@
   {
    "unit": "aic7880",
    "kind": "field",
-   "name": "scbcnt.scbofs",
+   "name": "scbcnt.scbcnt",
    "hi": 4,
    "lo": 0,
    "grade": "inferred",
@@ -1393,7 +1447,7 @@
   {
    "unit": "aic7880",
    "kind": "register",
-   "name": "scbwin",
+   "name": "scb",
    "offset": 160,
    "access": "rw",
    "width": 8,

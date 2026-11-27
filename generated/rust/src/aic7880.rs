@@ -1,6 +1,6 @@
 // @generated from devices/aic7880/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 ac8f8281afc714636b4ace8e210fce455439bfb20a364794f5b732f8998e4655
+// input sha256 4f529a3fa1127aad069f7397973eb46cfd2d3e76d824d299bbcd03a9d462a930
 // Adaptec AIC-7880 SCSI controller on the O2: host DMA and SCB register contract
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -300,7 +300,7 @@ pub mod scsisig {
 pub mod scsirate {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x4;
-    pub mod wide { // bits 7:7, inferred
+    pub mod widexfer { // bits 7:7, inferred
         pub const SHIFT: u32 = 7;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -518,9 +518,19 @@ pub mod selid {
 pub mod sblkctl {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x1f;
-    pub mod diagled { // bits 7:6, inferred
+    pub mod diagleden { // bits 7:7, inferred
+        pub const SHIFT: u32 = 7;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod diagledon { // bits 6:6, inferred
         pub const SHIFT: u32 = 6;
-        pub const MASK: u32 = 0x3;
+        pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
         }
@@ -623,7 +633,7 @@ pub mod seqaddr0 {
 pub mod seqaddr1 {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x63;
-    pub mod addr8 { // bits 0:0, inferred
+    pub mod seqaddr8 { // bits 0:0, inferred
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -728,7 +738,7 @@ pub mod dindir {
 pub mod function1 {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x6e;
-    pub mod select { // bits 6:4, inferred
+    pub mod fun1dat { // bits 6:4, inferred
         pub const SHIFT: u32 = 4;
         pub const MASK: u32 = 0x7;
         pub const fn get(v: u32) -> u32 {
@@ -758,9 +768,59 @@ pub mod dspcistatus {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod pcistatus { // bits 5:0, inferred
+    pub mod dsdpr { // bits 5:5, inferred
+        pub const SHIFT: u32 = 5;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod dsdpe { // bits 4:4, inferred
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod dssse { // bits 3:3, inferred
+        pub const SHIFT: u32 = 3;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod dsrma { // bits 2:2, inferred
+        pub const SHIFT: u32 = 2;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod dsrta { // bits 1:1, inferred
+        pub const SHIFT: u32 = 1;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod dssta { // bits 0:0, inferred
         pub const SHIFT: u32 = 0;
-        pub const MASK: u32 = 0x3f;
+        pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
         }
@@ -1057,6 +1117,7 @@ pub mod dfdat {
     pub const OFFSET: u64 = 0x99;
 }
 /// SCB byte counter. Bits 6:5 read zero. With SCBAUTO clear the window offset selects the byte and the counter is not used. With SCBAUTO set the counter  (inferred)
+#[allow(clippy::module_inception)]
 pub mod scbcnt {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x9a;
@@ -1070,7 +1131,7 @@ pub mod scbcnt {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod scbofs { // bits 4:0, inferred
+    pub mod scbcnt { // bits 4:0, inferred
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x1f;
         pub const fn get(v: u32) -> u32 {
@@ -1097,7 +1158,7 @@ pub mod qoutcnt {
     pub const OFFSET: u64 = 0x9e;
 }
 /// SCB window: 32 byte positions of the page that SCBPTR selects. Sequencer accesses are byte wide. Host reads are byte wide. Host writes are byte wide i (inferred)
-pub mod scbwin {
+pub mod scb {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0xa0;
     pub const COUNT: u32 = 32;
