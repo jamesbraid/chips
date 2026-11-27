@@ -1,7 +1,7 @@
 /* generated from devices/hal1/registers.toml by defs-gen - do not edit, change
  * the source */
 /* defs-gen 4 */
-/* input sha256 03f507a0cfd9f693f12924f381924e3e3dd8871703061b8de684e3539405c280 */
+/* input sha256 6dfa36ffa0dfa204f90afc30e7863ae95d865682e84dfdf16e6292536f22233f */
 /* HAL1 audio gate array behind the Indigo's DSP56001 (R3000 and R4000 boards)
  */
 #ifndef HAL1_GEN_H
@@ -209,16 +209,22 @@
  * multiply by 2/3, bits 2:1 clock source (00 is 48 kHz, 01 44.1 kHz, 10 video,
  * 11 AES receiver), bits 5:3 divide; shifted left one that gives the fields
  * below. The PROM's 0x8d is then source 3 (AES receiver), no multiply, no
- * divide, go. Source-only for the layout; the PROM binary shows only the value.
- * The IRIX microcode writes 0x01 at start-up (internal 48 kHz clock, transmit
- * on) and (rate & 0x7e) | 1 for the client's output rate, or 0x0d when the
- * output follows an active digital input; it never sets bit 7 and the PROM
- * program and diagnostics always do, so the sense of bit 7 on the production
- * path is unknown (the name 'no diagnostic mode' sits oddly with a bit that is
- * clear in normal use). The shipped audio header defines the rate fields
- * exactly as below; the rate is the clock source's rate times 2/3 if bit 1,
- * divided by the field in bits 6:4 plus one (the 2/3 applied first), so 0x05 is
- * 44,100 Hz and 0x01 is 48,000 Hz.
+ * divide, go; the 44.1 kHz crystal value would be 0x85, so 0x8d cannot select
+ * it (the shipped header's rate macros, the diagnostic's table and its shift,
+ * and the PROM source's comment agree). The tune data the PROM plays is written
+ * for a 48 kHz frame rate (decoded from both PROMs); what clock source 3
+ * delivers with no digital input is unknown. Source-only for the layout; the
+ * PROM binary shows only the value. The IRIX microcode writes 0x01 at start-up
+ * (internal 48 kHz clock, transmit on) and (rate & 0x7e) | 1 for the client's
+ * output rate, or 0x0d when the output follows an active digital input; it
+ * never sets bit 7 and the PROM program and diagnostics always do, so the sense
+ * of bit 7 on the production path is unknown (the name 'no diagnostic mode'
+ * sits oddly with a bit that is clear in normal use). The PROM's 0x8d and the
+ * microcode's 0x0d (output follows a live digital input) differ only in bit 7.
+ * The shipped audio header defines the rate fields exactly as below; the rate
+ * is the clock source's rate times 2/3 if bit 1, divided by the field in bits
+ * 6:4 plus one (the 2/3 applied first), so 0x05 is 44,100 Hz and 0x01 is 48,000
+ * Hz.
  */
 /* tx_ctl: w8, space hal1, reset unknown */
 #define HAL1_TX_CTL_OFFSET                           0xau /* inferred */

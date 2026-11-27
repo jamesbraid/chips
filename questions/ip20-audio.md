@@ -17,10 +17,11 @@ tune player and its call sites, what calls `dsp_activate` in 6.5, and the boards
   disagrees with itself. Route: the HPC1 specification, or a measurement on an Indigo (none is owned).
 - **Whether the status bits at `+0x1a0` are write-zero-to-clear.** Inferred from the 5.3 driver's store; not measured.
 - **HAL1's identity and register fields beyond the programs.** No data sheet or schematic is held. Unknown: the AES clock behaviour when no digital input is present, the sense of
-  `tx_ctl` bit 7, what register 6 (called a simulation register) does, and which register index is the revision key (the DSP reads index 5; the PROM's host loader calls it 7).
+  `tx_ctl` bit 7 (set in the PROM's `0x8d` and every diagnostic store, clear in the production microcode's, which differs from the PROM's value only there), what register 6 (called a simulation register) does, and which register index is the revision key (the DSP reads index 5; the PROM's host loader calls it 7).
   Route: the Indigo hardware guide or schematic, or the part's data sheet.
-- **What clock the SSI gets when the PROM writes `tx_ctl` = `0x8d`.** The source selects the AES receiver and assumes 48 kHz, and the PROM plays the chime without checking for a digital input. Route: a
-  hardware measurement or the gate array's documentation.
+- **What clock the SSI gets when the PROM writes `tx_ctl` = `0x8d`.** The value selects the AES receiver (the 44.1 kHz crystal would be `0x85`); the tune data is written for a 48 kHz frame rate (decoded 2026-11-26: equal-tempered
+  C4, E4, G4 and C5 at 48 kHz, 46.7 cents flat at 44.1 kHz); the PROM plays the chime without checking for a digital input. No software states what the receiver source delivers with no input.
+  Route: a recording of a real Indigo's chime (pitch, or length 1.745 s against 1.900 s), the gate array's documentation, or the receiver part's data sheet.
 - **Which edge latches a HAL1 write.** Not decidable from software: only bit 14 changes between the three stores. Route: the gate array's timing.
 - **The SSI word clock and frame format.** The programs fix the DSP side (24-bit words, one per frame, slave to external clock and sync, left word first); the rate follows `tx_ctl` and the
   bit clock multiple is not stated. Route: the gate array's documentation.
