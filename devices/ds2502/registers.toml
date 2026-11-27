@@ -1,6 +1,8 @@
 unit = "ds2502"
 prefix = "DS2502"
 title = "Maxim DS2502 1 Kbit add-only 1-Wire memory: ROM, commands, memory layout and timing"
+name_source = "ours"
+name_cite = "constants only, and a constant takes the unit's source. The command names join DS2502_CMD_ to the data sheet's command names (Read ROM, Match ROM, Skip ROM, Search ROM, Read Memory, Read Status, Read Data/Generate 8-bit CRC, Write Memory, Write Status), which Linux w1.h and w1_ds250x.c also print for the ROM and CRC-read opcodes; the timing names join DS2502_T_ to the data sheet's tRSTL, tRSTH, tPDH, tPDL, tSLOT, tLOW1, tLOW0, tRDV and tREC with _MIN, _MAX and _US added by us; the size, CRC and programming-pulse names are our coinage"
 doc = "The add-only 1-Wire part with a factory-lasered 64-bit ROM, 128 bytes of EPROM in four 32-byte pages and eight status bytes. This unit holds the constants only: the family code, sizes, the CRC polynomial, the command opcodes and the published timing windows. Grades: established means the manufacturer datasheet states the value; inferred means arithmetic on a stated value. The part fitted to any SGI board, and its contents, are not stated by the datasheet and are not listed here."
 from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11"
 public_from = ["Maxim DS2502 1Kb Add-Only Memory datasheet"]
