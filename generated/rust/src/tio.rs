@@ -1,6 +1,6 @@
 // @generated from devices/tio/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 c8645d72394292dd6b8fe98ad0d1014cf120e9b8815b0367b6018cac136c60de
+// input sha256 82495df0d7eedc91b89a6e0c8ddf186e0033ae8fd9826652644e08db4e3fbe11
 // TIO (NUMAlink I/O node ASIC of the Altix generation), as SGI's Linux platform code names its registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -139,7 +139,7 @@ pub mod ni_llp_reset_en {
     pub const OFFSET: u64 = 0xd0000010;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 8192;
-    pub mod ok { // bits 0:0, inferred
+    pub mod ok { // bits 0:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u64 = 0x1;
         pub const fn get(v: u64) -> u64 {
