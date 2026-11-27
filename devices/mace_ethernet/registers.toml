@@ -123,8 +123,8 @@ width = 64
 reset = 0x0
 reset_from = "MACE 2.0 I/O ASIC specification, Table 42"
 grade = "established"
-name_source = "public"
-name_cite = "MACE I/O ASIC Specification, chip revision 2.0, table 37 (Transmit Interrupt Alias); NetBSD sys/arch/sgimips/mace/if_mecreg.h MEC_TX_ALIAS"
+name_source = "ours"
+name_cite = "Descriptive spelling of the specification title Transmit Interrupt Alias (table 37); NetBSD prints MEC_TX_ALIAS and Linux tx_int_al"
 doc = """
 Write-only alias of the transmit interrupt enable in DMA control (printed page 74). Reads are not described."""
 
@@ -138,8 +138,8 @@ width = 64
 reset = 0x0
 reset_from = "MACE 2.0 I/O ASIC specification, Table 43"
 grade = "established"
-name_source = "public"
-name_cite = "MACE I/O ASIC Specification, chip revision 2.0, table 37 (Receive Interrupt Alias); NetBSD sys/arch/sgimips/mace/if_mecreg.h MEC_RX_ALIAS"
+name_source = "ours"
+name_cite = "Descriptive spelling of the specification title Receive Interrupt Alias (table 37); NetBSD prints MEC_RX_ALIAS and Linux rx_int_al"
 doc = """
 Write-only alias of the receive interrupt enable and threshold in DMA control (printed page 74). Reads are not described."""
 
@@ -173,7 +173,7 @@ reset = 0x0
 reset_from = "MACE 2.0 I/O ASIC specification, Table 45"
 grade = "established"
 name_source = "public"
-name_cite = "NetBSD sys/arch/sgimips/mace/if_mecreg.h MEC_RX_FIFO, MEC_RX_FIFO_ALIAS1 and MEC_RX_FIFO_ALIAS2; Linux asm/ip32/mace.h struct mace_ethernet rx_buff"
+name_cite = "NetBSD sys/arch/sgimips/mace/if_mecreg.h MEC_RX_FIFO, MEC_RX_FIFO_ALIAS1 and MEC_RX_FIFO_ALIAS2; Linux asm/ip32/mace.h struct mace_ethernet rx_buff; MACE I/O ASIC Specification, chip revision 2.0, table 37 (RX mcl FIFO w/r/d)"
 from = "census: 7 sites, 1 routines"
 doc = """
 Receive cluster FIFO count and read and write indexes. Hardware updates them atomically. The FIFO holds 16 cluster addresses (printed pages 75 and 80). The text says reset clears the indexes and count (printed page 75). Table 45 also prints a reset of zero for both generation bits, which the text does not mention (printed page 75). Software should not read the FIFO while receive DMA is enabled (printed page 75). The second and third elements are aliases (printed page 70)."""
@@ -321,8 +321,8 @@ offset = 0x58
 access = "w"
 width = 64
 grade = "established"
-name_source = "public"
-name_cite = "MACE I/O ASIC Specification, chip revision 2.0, table 37 (Interrupt Request); NetBSD sys/arch/sgimips/mace/if_mecreg.h MEC_IRQ_VECTOR"
+name_source = "ours"
+name_cite = "Descriptive spelling of the specification title Interrupt Request (table 37); NetBSD prints MEC_IRQ_VECTOR"
 doc = """
 Write-only diagnostic port. Each write generates one interrupt update packet for the Ethernet tag, carrying bits 31:0 of the write (established, printed page 70). Reads at this offset return the last transmit status vector instead, see TX_STATUS_VECTOR (established, printed page 70). No reset value is given (printed page 70). All registers in the block are accessed as 64-bit programmed I/O (established, printed page 70). Whether the upper 32 bits of a 64-bit write are used, and whether narrower accesses work, is not stated."""
 

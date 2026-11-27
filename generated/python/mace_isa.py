@@ -1,6 +1,6 @@
 """generated from devices/mace_isa/registers.toml by defs-gen - do not edit, change the source
 defs-gen 4
-input sha256 e40cf3b50d1c76fa8e608a0bc468288e3245476c288db8d0f0bc0a8e380f250f
+input sha256 26801b78488e46c8086b5b00826b22dd1f6d43ee54e419bc7813a08fb73f84e5
 O2 MACE ISA control block: ring base, miscellaneous control, interrupt status and mask, DP-RAM and parallel DMA"""
 
 UNIT = 'mace_isa'

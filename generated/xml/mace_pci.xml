@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/mace_pci/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 e83368d32ce32e927ade412dd0b38c5b75186299ac8aea1a63ba66d27610a2a3 -->
+<!-- input sha256 d554bdb1c6815919d67c6f7c9a6e03f29ae6fc76bcc42a266f29b031d4ae4cae -->
 <genxml unit="mace_pci" prefix="MACE_PCI" title="O2 MACE PCI host bridge control registers" from="published MACE 2.0 I/O ASIC specification (printed pages 161 to 165), public Linux MACE PCI accessor, and OpenBSD and NetBSD O2 MACE drivers">
   <doc>MACE PCI control block: error capture, interrupt and error enables, read-buffer revision, and the configuration address and data ports. Offsets are from the block base (constant BASE). Only these six registers exist in the block, and they are not repeated across it (established, printed pages 161 and 181). A read of any other offset in the block returns 0xff in each byte position it covers, and a write to one is discarded (established, printed pages 161 and 162).</doc>
   <struct name="ERROR_ADDR" size="4" grade="established" from="census: 5 sites, 4 routines" register="yes" offset="0x0" access="r" reset="0x0">

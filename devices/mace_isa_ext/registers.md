@@ -1,6 +1,6 @@
 <!-- generated from devices/mace_isa_ext/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 c18b7c23f3b99c2679015ff23d28d085e406ee3f3b434f6ccfb83268485aba35 -->
+<!-- input sha256 0492c01116b988804a150b9ced6f69004851d15107c3c262332d48d6e5bc874d -->
 
 # O2 MACE external ISA space: parallel port, ECP registers and calendar clock
 
