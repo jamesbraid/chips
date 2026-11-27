@@ -47,7 +47,7 @@ All physical, 32 bits. kseg0 is `0x80000000` plus the address and kseg1 `0xa0000
 |---|---|---|
 | `0x00000000` upward | **Main memory**, contiguous from 0, banks placed largest first (see [PIC1](../../devices/pic1/README.md#memory-banks-and-sizing)). Not aliased at `0x08000000`: that alias is the MC's. The PROM's work area is `0x380000`-`0x3fffff`; the IRIX kernel loads at `0x80002000`, the restart block is at `0x80000400` and the diagnostics at `0x80080000` (the shipped `IP12addrs.h`; NetBSD agrees on `0x80002000`). | established [binary] |
 | `0x10000000`-`0x1bffffff`, `0x1c000000`-`0x1cffffff`, `0x1d000000`-`0x1d10ffff`, `0x1e000000`-`0x1effffff`, `0x1df00000` | **VME windows, Personal IRIS only**, mapped by PIC1: A32 non-privileged (`0x10000000`, 192 MiB), A24 supervisor (`0x1c000000`, 16 MiB) and non-privileged (`0x1e000000`, 16 MiB), A16 supervisor (`0x1d000000`) and non-privileged (`0x1d100000`), 64 KiB each, interrupt acknowledge (`0x1df00000`) | established [binary]: shipped header; no Indigo code uses them |
-| `0x1f000000`-`0x1f3fffff` | Graphics slot (4 MiB). Probes for the three families: the Entry (LG1) board's registers at `0x1f3f0000` (and `0x1f3f8000` for a second head), the Express (GR2) board at the slot base. | established [binary] for the LG1 and GR2 probe words, which are the same on IP12 and IP20 (see [Graphics probes against IP20](#graphics-probes-against-ip20)); the GR2 offset `+0x6a07c` is **unknown** here |
+| `0x1f000000`-`0x1f3fffff` | Graphics slot (4 MiB). Probes for the three families: the Entry (LG1) board's registers at `0x1f3f0000` (and `0x1f3f8000` for a second head), the Express (GR2) board at the slot base. | established [binary] for the LG1 and GR2 probe words and the GR2 `+0x6a07c` read, which are the same on IP12 and IP20; the IP12 LG1 table also lists `0x1f3e0000` and `0x1f3e8000` (see [Graphics probes against IP20](#graphics-probes-against-ip20)) |
 | `0x1f400000`-`0x1f5fffff` | GIO option slot 0 (2 MiB) | established [public]: GIO specification 2.11.1, a section about the Indigo's PIC |
 | `0x1f600000`-`0x1f7fffff` | GIO option slot 1 (2 MiB); `0x1f800000`-`0x1f9fffff` "reserved for future definition" | established [public], same section |
 | `0x1f900000`, `0x1f980000`, `0x1fb00000` | further HPC1 units, on GIO option boards: the header names an id address for each of four HPC1s (`0x1fb80000`, `0x1fb00000`, `0x1f980000`, `0x1f900000`) and the kernel's SCSI initialiser walks the first three, probing each with a guarded read at `+0x1c0` (`wd93_init 0x3fa8`) | established [binary] that these are probed; presence on a board unknown |
@@ -117,18 +117,19 @@ The slot constants are stored as kseg1 words (`0xa0000000` plus the physical add
 | LG1 probe, `light.o` `.data+0x0` | `0xbf3f0000` | same | same | established [binary] |
 | LG1 second head, `light.o` `.data+0xc` | `0xbf3f8000` | same | same | established [binary] |
 | GR2 slot base, `gr2.o` `.data+0x0` | `0xbf000000` | same | same | established [binary] |
-| GR2 probe `+0x6a07c` (`0x1f06a07c`) | not found | not found | not found | unknown |
+| LG1 third and fourth entries, `light.o` `.data+0x18` and `+0x24` | `0xbf3e0000`, `0xbf3e8000` | zero | zero | established [binary] that the IP12 table lists them; the loop bound was not read |
+| GR2 probe read at base `+0x6a07c` (`0x1f06a07c`), `gr2_init.o` | built (`lui 6`, `ori 0xa07c`), then the same address read and compared with `0xdeadbeef` | same | same (compare value from `.lit8`) | established [binary] |
 
 Differences and things read but not interpreted:
 
-- `gr2.o` `.data+0x8` is `0x10004e40` in IP12 5.3 and `0x10004c40` in IP20 5.3 (zero in the 6.5 object). Meaning unknown.
-- `light.o` `lui 0x1f00` then `lw 0x47f8(...)` (physical `0x1f0047f8`) is in both the IP12 and IP20 5.3 objects.
-- IP12 `light.o` builds `0x1fa70e40` (`lui 0x1fa7`, `ori 0xe40`). Its use was not followed. No IP20 object has a `0x1fa7` high half.
-- IP12 `light_init.o` reaches the PIC1 block through kseg1 `0xbfa0` with direct loads. IP20 `light_init.o` builds physical `0x1fa00004`..`0x1fa0202c`; that set is the same in IP20 5.3 and 6.5. Their uses were not read.
-- `gr2_init.o` builds `0x1f1f1f1f` in IP12, IP20 5.3 and IP20 6.5. It looks like a fill or test value, not a probe; not checked.
-- The 6.5 objects keep their `lui` halves as zero with relocations. Their code constants are therefore not read here; their `.data` words are not relocated.
+- `gr2.o` `.data+0x8` is `0x10004e40` in IP12 5.3 and `0x10004c40` in IP20 5.3 (zero in the 6.5 object). Each equals the start of that object's own `.bss` section, which sits `0x200` higher in IP12 because its `.text` is `0x200` bytes longer (`0x4680` against `0x4480`). It is a link-time address, not a board difference; whether a relocation covers it was not read.
+- `light.o` loads a word at `0x47f8` from a base register and ANDs it with `lui 0x1f00` (a mask of bits 28:24), in a loop until the result is zero; both IP12 and IP20 5.3 and 6.5 do this. It is a register offset and a mask, not the physical address `0x1f0047f8`.
+- IP12 `light.o` builds `0x1fa70e40` (`lui 0x1fa7`, `ori 0xe40`). It is the sixth word stored in a list: five values of the form page number shifted left twelve, ORed with `0xe40`, from consecutive pages, then this constant, so it is a fixed last entry not derived from the buffer; what it names was not followed. No IP20 object has a `0x1fa7` high half.
+- IP12 `light_init.o` reaches the PIC1 block through kseg1 `0xbfa0` with direct loads. IP20 `light_init.o` builds physical `0x1fa00004`, `0x1fa00164`, `0x1fa0016c`, `0x1fa02004`, `0x1fa02014`, `0x1fa0201c`, `0x1fa0202c` and `0x1fa02034`; that set is the same in IP20 5.3 and 6.5. Their uses were not read.
+- `gr2_init.o` builds `0x1f1f1f1f` in IP12, IP20 5.3 and IP20 6.5. In `_Gr2ProbeGEs` it is the first of five patterns (`0x1f1f1f1f`, `0x2e2e2e2e`, `0x3d3d3d3d`, `0x4c4c4c4c`, `0x5b5b5b5b`) written to the GR2 base plus `0x68400`, `+0x7c`, `+0xfc`, `+0x17c` and `+0x1fc` and read back, a test of the board past the probe read. The same function is in all three objects.
+- The 6.5 objects are ELF relocatables: their `.data` words are not relocated, and `lui` halves that name a symbol are zero with a relocation. Literal constants in their code (the `0x1fa0` set, `0x1f1f1f1f`, `0x6a07c`) read normally.
 
-Limits: the scan tracks one register's constant within a function and drops it on any other write to that register. It does not follow branches. Nothing was measured on a board.
+Limits: the scan tracks one register's constant within a function and drops it on any other write to that register. It does not follow branches. Nothing was measured on a board. `gr1.a` and the `IP12boot` copies of other probes were not read.
 
 ## PROM
 
