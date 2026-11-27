@@ -1,6 +1,6 @@
 {
  "generator": "defs-gen 4",
- "input_sha256": "f9861944b10bdbbe73f0473e38faf1312b662e3c61200fac63db4fdcea37ffb6",
+ "input_sha256": "acc9019a02b1a26548ec745d8bae767899f6c94998d099c4b276d91704b14606",
  "schema": "defs-flat/1",
  "source": "devices/mc/registers.toml",
  "profile": "public",

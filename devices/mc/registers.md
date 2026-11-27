@@ -1,6 +1,6 @@
 <!-- generated from devices/mc/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 f9861944b10bdbbe73f0473e38faf1312b662e3c61200fac63db4fdcea37ffb6 -->
+<!-- input sha256 acc9019a02b1a26548ec745d8bae767899f6c94998d099c4b276d91704b14606 -->
 
 # SGI MC memory controller of the R4000 Indigo, Indy and Indigo2: CPU control, GIO arbitration, memory configuration, error reporting and the graphics DMA engine
 
@@ -120,7 +120,7 @@ MC revision and EISA-present bit. The specification gives revision A as 0 and re
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 4 | `eisa` | established |  | MC Chip Specification, section 5.4; IRIX sys/mc.h | EISA bus present, from the board's eisa_present pin. Always 0 on the Indigo. Read as set on the Indigo2 (inferred from Linux) and required set on the Indy by the IRIX 6.5 VINO driver (inferred); see devices/mc/README.md. |
+| 4 | `eisa` | established |  | MC Chip Specification, section 5.4; IRIX sys/mc.h | EISA bus present, from the board's eisa_present pin. Always 0 on the Indigo. Read as set on the Indigo2 (inferred from Linux's and OpenBSD's EISA attach) and required set on the Indy by the IRIX 6.5 VINO driver (inferred); see devices/mc/README.md. |
 | 3:0 | `chip_rev` | established |  | MC Chip Specification, section 5.4; IRIX sys/mc.h | Revision of the MC chip: 0 is A, 1 is B. Logs show 3 (C, inferred) on the Indy and the R4x00 Indigo2, 5 (D, inferred) on the R8000 and R10000 Indigo2, 1 on an Indigo; 2 and 4 are unknown. The Indigo2 PROM stops on 0. |
 
 ### Register `rpss_divider`
