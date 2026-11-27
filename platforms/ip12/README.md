@@ -108,11 +108,17 @@ Differences from [the IP20 routing table](../ip20/interrupts.md) [binary]:
 | Memory | PIC1's bank words in place of the MC's (see PIC1): 4 MiB to 32 MiB banks, three sockets of four, contiguous from 0, a 16-bit bank word holding base and size. Parity is one bit per byte lane, checked only after `cpuctrl.mpr`. The SIMM name in messages is bank letter A-D plus lane digit 1-4. | established [binary] |
 | Memory and bus errors | `parity_error` with three registers; INT5; the R3000 bus-error exception from a GIO timeout. | established [binary] |
 
+## Graphics probes against IP20
+
+The IP12 slot probes match the IP20 addresses: LG1 at `0x1f3f0000` (second head `0x1f3f8000`), GR2 at the slot base `0x1f000000`, with the IP20 GR2 probe reading `+0x6a07c` ([gio](../ip20/gio.md), [address map](../ip20/address-map.md)). The IP12 addresses rest on NetBSD's `gio.c` alone, so they stay **inferred** [public]. Not compared, so **unknown** here: the base and probe constants in the IRIX 5.3 `lg1.a` and `gr2.a` for IP12 (the 5.3 `eoe1.sw` archive is not on the host searched, and the Library has no copy), and the IP20 `lg1.a` and `gr2.a` in the 6.5 media. No IP20 newport or gr2 reverse-engineering page was found in this checkout or the Library, so the IP20 side is the chips pages only.
+
 ## PROM
 
 Images held: 070-8088-xxx (4.0.1 Rev C, Jul 9 1992, 256 KiB, the usable file is the `.bin`; its `.u56` twin is the same data with every byte pair swapped), 070-8088-002 (4.0.1 Rev D, Mar 24 1992, only a swapped `.u56` is held; swap
 it to read it), 070-8086-002 (4.0.1 Rev C, Feb 14 1992, a 512 KiB file of which the first 256 KiB is code). The reset vector is `0xbfc00000: j 0xbfc00200`. Their PIC1 behaviour is the sequence on the
 [PIC1 page](../../devices/pic1/README.md#bring-up-as-the-prom-does-it-binary). Hashes are in [references/prom-images.md](../../references/prom-images.md). The PROM has an EEPROM environment, a boot menu and serial and graphics consoles; none was read here.
+
+Search for the Feb 14 1992 build, 2026-11-27: the only image with that date is 070-8086-002 (sha256 `5fdc6b65...`), whose banner reads `GR1/GR2/LG1, Feb 14, 1992`. The string `LG1/GR2, Feb 14, 1992` appears in a 2004 Usenet post quoting a Rev C Indigo's `version` output (message-id `408cb5bd$0$270$4d4ebb8e@read.news.de.uu.net`), not in any held file. No IP12 image is in the firmware assets, and the Library search found no IP12 image. The `.u56` twins were checked with a byte swap: `070-8088-xxx.u56` swaps to the `.bin` exactly, and `070-8088-002.u56` swaps to a Rev D banner (sha256 `3d1abc6a...`), which the mirror's version note files as 070-0800-002.
 
 ## Open
 
