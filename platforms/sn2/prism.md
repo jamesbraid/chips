@@ -676,9 +676,10 @@ runtime prints it for chip revision 3 ([boot-sequence](../../software/firmware/s
   fault-tolerant access (`10.15@0xffb6e860`) and skips a function that returns `0xffff`.
 - *What presence needs.* The TIO's slot type from the L1 request `0x0013` (`10.15@0xffac0230`, `10.54@0xffac0420`) selects what is probed. The TIOCA
   corelet (chiplet part `0xe020`) is initialised only when that type is `l` (0x6c), `^` (0x5e) or `b` (0x62), in both builds (`tio_init` tests it, then `ca_discover` tests it again);
-  for any other type `tioca_attach` prints "ignoring board type" and attaches nothing. So the L1 reply for the TIO's NASID must carry one of those three letters. Corelets 0 to 2 are found by reading the chiplet ID word at each base (`nasid << 38`, stride `0x10000000` bytes) and sorted by part (`0xe000` or `0xe010`, `0xe020`); corelet 3 (the CX port) is
+  for any other type `tioca_attach` prints "ignoring board type" and attaches nothing. So the L1 reply for the TIO's NASID must carry one of those three letters. Corelets 0 to 2 are found by reading the chiplet ID word at each base (`nasid << 38`, stride `0x10000000` bytes; a 4-byte `ld4.acq` at offset 0, `10.54@0xffaaef86`, not an 8-byte read) and sorted by part (`0xe000` or `0xe010`, `0xe020`); corelet 3 (the CX port) is
   tested through `0x8000_0008_b000_be18` reading `0xf`. A failed CX port set-up prints "CX PORT init failed" and the loop carries on with the next corelet (not fatal). These loads are unguarded. What a missing chiplet returns is unknown, so whether the PROM
-  tolerates an absent corelet on real hardware is unknown; the model must return a part word that matches nothing, or the CX test value.
+  tolerates an absent corelet on real hardware is unknown; the model must return 0 (a part word that matches nothing) for an absent corelet, and 0 for the CX test word unless a bitstream is modelled
+  ([the corelet table](../../devices/tio/prom-access-shub1.md#3-corelet-probing-and-the-0xe020-test-established)).
 - *Rev 1 TIOCA.* In both, a TIOCA klconfig record with revision below 2 is skipped with a printed message; a missing `KLSTRUCT_TIOCA` (type
   `0x33`) prints a message and the VGA probe continues.
 - *How the TIO is found.* `tio_init` is entered through a function table (`10.54@0xffc4c210` holds its caller; inferred to be the TIO class methods) after the TIO lboard exists. For 5.04 the lboard is created by the TIO class's slot `0x318` (`10.54@0xffaad610`) from its early-init method, and the TIO is found by the NUMAlink discovery walk, not a widget scan

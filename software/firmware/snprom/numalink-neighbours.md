@@ -461,7 +461,7 @@ bits are 0, 1, 3, 4, 10 to 15, 21 + n, 25, 26 + n, 30 + n, 34, 35 + n, 47, 50, 5
 | 5 | slot 92 `0xffaadb1c` | test | `obj`'s | clear: slot 91 (`+0x2d8`) for `obj`; set: skipped |
 | 6 | slot 92 `0xffaadbfc` | set to 1 | `obj`'s | after slot 91 returned 0 or less (`0xffaadbc6`); a positive return calls `0xffb91720` and leaves it clear |
 | 7 | `0xffab394c` in `0xffab38b0` (slot 93) | test, `obj` from `0xffa0fa00(nasid)` | the NASID argument's | clear (and the slice gate `0xffa0ff30` non-zero): "Discovering local I/O" and `0xffab15c0`; set: returns 1 |
-| 8 | `0xffb49fdc` in `0xffb49e40` | test, per node of a walk | each node's | a node of the type byte it looks for, with the bit clear, gets `0xffb49a60` and bit 30 set; what that does was not read |
+| 8 | `0xffb49fdc` in `0xffb49e40` | test, per node of a walk | each node's | a node of the type byte it looks for, with the bit clear, gets `0xffb49a60` and bit 30 set; `0xffb49a60` is the widget-id scan (4-byte `ld4.acq` of each corelet's id word, [TIO page](../../../devices/tio/prom-access-shub1.md#3-corelet-probing-and-the-0xe020-test-established)) |
 
 Nothing else writes bit 2. The other writers clear bits 29:26 (`0xffa9fcd6`, `0xffaf5ea6`, `0xffc4e216`, the die chain) or
 touch one other bit. The history registers `0x1_5003_1500 + 16 * lid[26:23]` (SAL_A and `0xffa1e3xx`) are rewritten whole

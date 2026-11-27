@@ -20,7 +20,7 @@ established is the instruction-level fact, a software expectation is a value cod
 
 ## Addressing (established)
 
-- Every register access is one 8-byte uncached load (`0xffa0e5a0`: `ld8` then `mf.a`) or store (`0xffa0e640`: `st8` then `mf.a`) with
+- Every TIO register access through the wrappers is one 8-byte uncached load (`0xffa0e5a0`: `ld8` then `mf.a`) or store (`0xffa0e640`: `st8` then `mf.a`) with
   `psr.i` and `psr.dt` cleared (`rsm 0x24000`, so physical-mode access). Read and write wrappers `0xffa0bd20` and `0xffa0c560` take a route word first. Zero means the direct
   access; non-zero takes the vector path (`0xffa0cec0`), not read here.
 - Register offsets in the PROM's immediates and tables carry bit 38 (`0x40_0000_0000`) as a marker for the TIO local block. The accessor
@@ -30,7 +30,7 @@ established is the instruction-level fact, a software expectation is a value cod
   `0x8000_0008_0000_0000 | NASID << 38 | offset`; offsets with neither get `+ 0x180_0000` added. The second form is the SHub's. The
   `+ 0x180_0000` twins in immediates such as `0x40_9186_0000` and `0x40_b180_8880` sit on the dead branch of the same inlined macro and are
   never reached with bit 38 set (listing `0xffa985e0` to `0xffa986a0`).
-- Corelet n of a TIO is at `0x8000_0000_0000_0000 | NASID << 38 | n << 28` (tio_init advances by `0x1000_0000`; `0xffaaeb96`).
+- Corelet n of a TIO is at `0x8000_0000_0000_0000 | NASID << 38 | n << 28` (tio_init advances by `0x1000_0000`; `0xffaaeb96`). Its identification word at offset 0 is read with a **4-byte** `ld4.acq` (section 3), not through the 8-byte accessor.
 - The chip identification word is read through the SHub-style form `0x8000_0009_0000_0000 | NASID << 38` (offset `0x1_0000_0000`;
   `0xffa0f8c0`, `movl 0x100000000`): part in bits 27:12 (stored as a 16-bit value), revision in 31:28.
 
@@ -138,15 +138,47 @@ Late init (`0xffad05b0`) calls slot `0x2e8` (`0xffaadef0`) unless flag 2 is set;
 
 1. Looks up the TIO lboard of the NASID; with none it prints "tio_init: No TIO lboard for NASID" and returns.
 2. `0xffaae050`: read-modify-write `0xb000_6100` (bit 12 clear) and, when the slot letter is not `b`, `0xb000_8100` (bit 61 clear) as on the SHub 2 page.
-3. The slot letter is `0xffac0420`'s result (L1 request `0x13`, [section 7.4](#74-l1-request-0x0013-for-a-tio-nasid-established-path-unknown-transport-and-address)). For corelet n = 0 to 2 the 8-byte ID word at `0x8000_0000_0000_0000 | NASID << 38
-   | n << 28` is read (`ld8.acq`, unguarded), `& 0x0fff_f000 >> 12` gives the part (`0xaaeeed..0xaaef90`). Part `0xe000` (57344) or `0xe010` (57360) is a TIOCP,
-   part `0xe020` (57376) a TIOCA. The TIOCA is attached only when the slot letter is `l` (108), `^` (94) or `b` (98) (`0xffaaf0fc` calls `ca_discover`). Corelet 3: the
-   word at `0x8000_0008_b000_be18 | NASID << 38` must read `0xf` (`cmp.eq 15`, `0xffaaee50`; reading it as "an FPGA port exists" is inferred); then the CX port set-up runs, "CX PORT init failed" on failure.
-   Unmatched parts are ignored, so a model needs a part word that matches none of `0xe000`, `0xe010`, `0xe020` for an absent corelet; what hardware returns is unknown.
+3. The slot letter is `0xffac0420`'s result (L1 request `0x13`, [section 7.4](#74-l1-request-0x0013-for-a-tio-nasid-established-path-unknown-transport-and-address)). Its value is r8, 16 bits.
+   **Corelet identification word (established, objdump listing).** For corelet n = 0 to 2 the PROM reads **4 bytes**, not 8: `ld4.acq r58=[r14]` at `0xffaaef86` (bundle
+   `0xffaaef80`, slot +6) with r14 = `0x8000_0000_0000_0000 | NASID << 38 | n * 0x1000_0000`, offset 0 of the window; the loop adds `0x1000_0000` per corelet (`movl r43=0x10000000`,
+   `0xffaaeb96`; the add at `0xffaaedac`). The `ld8.acq` in slot +0 of the same bundle (`0xffaaef80`, and the second at `0xffaaef90`) only reloads the window pointer from the stack frame
+   (`[sp+16]`, stored at `0xffaaed40`); it is not a device access. The load is unguarded: no safe-read wrapper, no handler, in the caller's processor state (a Prism run showed `psr.dt` 0 and `psr.i` 1 there; model behaviour, not hardware).
+   The word is masked with `0x0fff_f000` (`movl r45=0xffff000`, `0xffaaeb46`; `and` at `0xffaaef96`) and shifted down 12 (`extr.u 12,20`, `0xffaaefa6`), giving the part; revision 31:28
+   and bits 11:0 are discarded. It is printed ("corelet_discover: lbrd = 0x%x, type = 0x%x, base = 0x%lx", `0xffbb67e8`) before any compare. The compares test **the part only**:
+   `0xe000` (57344) or `0xe010` (57360) is a TIOCP (`0xffaaefcc`, `0xffaaefd0`), `0xe020` (57376) a TIOCA (`0xffaaf096`); there is no manufacturer, revision or `0xce00` test in this routine.
+   A TIOCP is attached when the slot value is one of `0x5e 0x6a 0x6c 0x2b 0x66 0x6b 0x7b 0x300 0x500 0x600 0x700 0x800 0xd00` (the predicates built at `0xffaaebd0` to `0xffaaed2c`, branches at
+   `0xffaaf000` to `0xffaaf02c`; the set the SHub 2 page gives); the TIOCA is attached only when it is `l` (108), `^` (94) or `b` (98) (`0xffaaf0a0`, `0xffaaf0ac`; `0xffaaf0fc` calls `ca_discover`).
+   A part that matches neither falls to the next corelet (`0xffaaeda0`).
+   **Corelet 3.** The word at `0x8000_0008_b000_be18 | NASID << 38` is read with the 8-byte accessor `0xffa0e5a0` (`ld8`, `mf.a`, `psr.i` and `psr.dt` cleared; call at `0xffaaee4c`)
+   and must equal `0xf` as a whole 64-bit value (`cmp.eq 15`, `0xffaaee50`); otherwise corelet 3 is skipped. Linux names the same register `TIO_ICE_PMI_TX_DYN_CREDIT_STAT_CB3` and calls
+   credit count (bits 3:0) equal to `0xf` `bitstream_loaded` (`arch/ia64/sn/kernel/tiocx.c`, `include/asm/sn/tiocx.h`, linux-sn2); that it means "FPGA port present" is inferred. Then the CX port set-up
+   `0xffa80580` runs; non-zero prints "CX PORT init failed. nasid 0x%x. rv= %d". On success the PROM reads **8 bytes** at corelet 3's window offset 0 (plain `ld8` at `0xffaaeed6`, the value is
+   only printed with the corelet index, "corelet_discover: corelet_idx=%d, corelet_type=0x%x") and builds the CX record (`0xffaae7f0`).
+   **Absent corelet.** Part `0xffff` (word `0xffffffff`) and part 0 (word 0) both match nothing, so either value makes the loop move on. A model returns 0 for an absent corelet: it is the PROM's own
+   "no widget" value (the widget scan below sets the id to 0 when the FPGA test fails) and, unlike all-ones, cannot satisfy the `& 0xf` test of the other reader. What hardware returns, and whether the
+   SAL machine-check path would recover a refused access, is unknown; a bus error on this load is not handled by the routine.
 4. `ca_discover` (`0xffaf23f0`): needs a `KLSTRUCT_TIOCA` (type `0x33`) record under the lboard; a record whose revision byte (+3) is below 2 prints "Ignoring probe of rev
    1 CA bus due to PV 908609" and the TIOCA is not probed. It then reads the PCI vendor and device IDs of function 0 straight through the corelet
    window (`0xffaf2310`: `window | 0x101_0000 | func << 8 | reg`, 2-byte reads, `0xffaf20e0` safe read), builds a VGA klconfig record (type 53) when the vendor is not
    `0xffff`, and stores the IDs in it.
+
+**Who reads a corelet's identification word, and how wide (established, objdump listing; the SHub 2 10.54 column was read in the same way, the dump row excepted).**
+
+| Reader | SHub 1 5.04 | SHub 2 10.54 | Width | What is tested |
+|---|---|---|---|---|
+| `tio_init`, corelets 0 to 2 | `0xffaaef86` | `0xff4cc146` | 4 bytes, `ld4.acq` | part 27:12 only (`0xe000`, `0xe010`, `0xe020`) |
+| widget-id scan, corelets 0 to 2, same addresses | `0xffb49be6`, `0xffb49c30`, `0xffb49c70` in `0xffb49a60` (node loop `0xffb49e40`, call at `0xffb4a00c`) | `0xff56cc50` | 4 bytes, `ld4.acq` | mfg 11:1, revision 31:28, part 27:12, then the match registry |
+| widget-id scan, corelet 3 | after the `0xb000_be18` test (`and 15`, `0xffb49cc6`; `0xffb49d90` runs the CX set-up), `ld8.acq` of `0x8000_0000_3000_0000 \| NASID << 38` at `0xffb49dd0`; a failed test stores id 0 (`0xffb49cd6`) | same, `0x3000_0000` | 8 bytes | as above |
+| klconfig component builder, any attached corelet incl. a TIOCA | `ld8 r35=[r32]` at `0xffaae580` in `0xffaae490` (via `0xffaae7f0`, called by `ca_discover` at `0xffaf242c`, and by `tio_init` for corelet 3 at `0xffaaef4c`) | `ld8 r32=[r32]` at `0xff4cb3f0` in `0xff4cb310` (via `0xff4cb810`) | 8 bytes, plain `ld8` | part only: `0xe020` gives record type `0x33`, anything else `0x34`; the record's revision byte comes from the TIO's `0x9006_0e80`, not from the corelet |
+| TIOCA register dump (error path of `tioca_pci_init`, `0xffb7b23c`; also `0xffb26bbc`) | `ld8` at `0xffb24426` in `0xffb243c0` (strings "CA registers (hex offset in []) at 0x%lx", "ca_id [000]") | not read | 8 bytes | part `0xe020` and mfg `(word >> 1) & 0x7ff` = `0x24`, else prints "ca_id doesn't look like a tio CA part" |
+
+The match registry (data at `0xffc2b258`, 16-byte entries of `source id << 32 | part` and a descriptor, found by `0xffb69c10`, which compares both words and never the revision; terminator `0xffffffff` at
+`0xffc2b2c8`): `0x24/0xe020` TIOCA (`tioca_attach` `0xffb60ea0`), `0x01/0xce00` TIOCE (`0xffb64160`), `0x24/0xe000` and `0x24/0xe010` TIOCP (`0xffb47420`), `0x00/0xd100` (`0xffb45e40`), `0x24/0xd102` and
+`0x24/0xd112` PIC (`0xffb6d740`). An id word of 0 or `0xffffffff` matches no entry. The TIOCA's offset-0 word is therefore read at both 4 and 8 bytes: the model must return the same low 32 bits
+(`revision << 28 | 0xe020 << 12 | 0x24 << 1`; bit 0 is not tested) for both. Linux never reads corelets 0 to 2: it takes the ids from `hdi_xwidget_info` in the hub device record (filled by SAL call `0x0200_0055`, `arch/ia64/sn/kernel/io_init.c`; inferred that these are the scan's words). The only Linux read of a window's id is `tiocx_reload`
+(`arch/ia64/sn/kernel/tiocx.c`, linux-sn2), an 8-byte `*(volatile u64 *)` load at `TIO_SWIN_BASE(nasid, 3) + 0` (`TIOCX_CORELET` 3, window `w << 28`, `include/asm/sn/addrs.h`), then `part = (id & 0x0ffff000) >> 12`;
+`TIOCA_PART_NUM`/`TIOCA_MFGR_NUM` (`include/asm/sn/tioca.h`) are defined and not used by any code in that tree, and every TIOCA register the kernel reads goes through `__sn_readq_relaxed`
+(`pci/tioca_provider.c`, `include/asm/sn/tioca_provider.h`). Not read: whether a TIOCA register other than offset 0 is ever read at 4 bytes (none was found; the config-window reads are 2-byte).
 
 ## 4. TIOCA set-up by the PROM, register by register (established; roles from the kernel header)
 
@@ -233,8 +265,8 @@ Revision and closest NASID sit where Linux's `struct tioca_common` expects `ca_r
 | 7 | `0x9006_0f00`, `0x901d_0100`, `0x9003_8180` | `0x9006_0f00` readable; `0x901d_0100` read/write (bits 62:58 cleared then 60:58 set by the PROM, bits 15:8 returned by the chip-info method); `0x9003_8180` accepts a store of 0 | established (access), unknown (values) |
 | 8 | ITTE `0xb000_8800..8838` | eight read/write words, the PROM writes `0x1_0000 \| widget << 12 \| addr[37:30]` and reads back | established (access), inferred (meaning) |
 | 9 | `0xb000_6100` bit 12, `0xb000_8100` bit 61 (and bits 17:12 for rev 1 and 2) | read/write storage | established |
-| 10 | corelet windows `NASID << 38 \| n << 28`, n = 0 to 2 | ID word with part `0xe020`, manufacturer as the kernel table, for the Prism's TIOCA; part matching none of `0xe000 0xe010 0xe020` for the rest | established (code), unknown (hardware) |
-| 11 | `0xb000_be18` | reads `0xf` to take the CX port path (established); that `0xf` means an FPGA port exists is inferred | established (access), inferred (meaning) |
+| 10 | corelet windows `NASID << 38 \| n << 28`, n = 0 to 2, offset 0 | read as **4 bytes** by `tio_init` and the widget scan, and as 8 bytes by the klconfig builder and the CX path (section 3 table): low 32 bits = `revision << 28 \| part << 12 \| mfg << 1`; a TIOCA answers part `0xe020`, mfg `0x24`; an absent corelet answers 0 (any value with part not `0xe000 0xe010 0xe020` is harmless to `tio_init`; the widget scan also needs mfg/part to match no registry entry) | established (code), unknown (hardware) |
+| 11 | `0xb000_be18` (8-byte read, address `0x8000_0008_b000_be18 \| NASID << 38`) | `tio_init` tests the whole word `== 0xf`; the widget scan tests `word & 0xf == 0xf`; any other value skips the CX path. Leave 0 unless a CX bitstream is modelled (all-ones would pass the scan's test). Linux calls this credit count `== 0xf` `bitstream_loaded`; that it means an FPGA port exists is inferred | established (access), inferred (meaning) |
 | 12 | TIOCA only when the L1 slot letter is `l`, `^` or `b` and the klconfig TIOCA record's revision byte is 2 or more | otherwise "ignoring board type" and no TIOCA | established |
 | 13 | TIOCA block, offsets `0x08 0x10 0x50 0x58 0x68 0x70 0x78 0x88 0x90 0x98 0xa0 0xa8 0xb0 0xb8`, window `+0x2_0000..+0x3_ffff` | read/write 8-byte storage (0x50 reads bit 0 for an error) | established |
 | 14 | TIOCA config window `base + 0x101_0000 + func << 8 + reg` | PCI function 0 (and further functions when multifunction): vendor ID read as 2 bytes; absent function: `0xffff` (with or without `int_status[0]` and `pcierr_type` bit 47) | established |
@@ -579,7 +611,7 @@ The tables at `0xffbdd0c8` and `0xffbdd5f0` match the SHub 2 tables as sets, wit
 - **Which segment/bus mode a Prism ends in, and the slab of its TIOCA.** Mechanism read (section 7.6): segment mode unless the kernel passes `max_segment_number` 0 and never sends feature 3. Still open: which of the two the 2019 Prism kernels sent, the first caller of `0xffb2d450` with a zero third argument, and the SAL `0x0200_0065` read side (`0xffb60170`). Route: the kernel in the 2019 logs, then read `0xffb60170` and the boot-time I/O initialiser.
 - **The TIOCA register base value in `record+0x20`** (whether bit 63 is present) and the legacy I/O and memory bases. Route: decompile the corelet map method behind `(corelet+0x18)->+0x18` and the PIO allocator `0xffb3cca0`.
 - **How standard SAL PCI configuration calls reach `tioca_config_get`** (`0xffbd43a0` strings). Route: the dispatcher that serves SAL function `0x01000010`; the immediate `0x1000010` found in SAL_B is a firmware-global address, not the function number.
-- **Hardware behaviour for an absent corelet, an absent PCI function, and the reset values of every row.** Route: a TIO and TIOCA register specification or a hardware capture. Model runs show model behaviour only.
+- **Hardware behaviour for an absent corelet (the ID word, and whether the SAL machine-check path recovers a refused 4-byte load at `0xffaaef86`), an absent PCI function, and the reset values of every row.** Route: a TIO and TIOCA register specification, the machine-check handler in the SAL runtime, or a hardware capture. Model runs show model behaviour only.
 - **What the TIO does on a write to `0x9000_1000 + 0x100 i`, and the three extra offset lists** `0xffbdeed8`, `0xffbdf2a8`, `0xffbdf628`. Route: a TIO register specification, the error-handler consumers.
 - **Who writes `agp_dma_addr_extn` (`0xe8`) and whether a model must pre-set it.** Searched the PROM and linux-sn2: no writer (section 7.5). Route: a TIO or TIOCA register specification, a hardware read of the reset value (needs approval), or the SGI graphics kernel module if it can be found.
 - **How the TIO number is chosen and which L1 a TIO request reaches.** Section 7.2 and 7.4: the base and granule in `intcon_assign_numbers`, the `+91` bit 0 clear between numbering and early init, the host search for a memless node (`0xffaa95a0`, `0xffaa98c0`: read in [section 10](#10-the-host-search-for-a-headless-node-no-tio-lboard-and-unable-to-find-host-read-2026-11-25)), and the system-controller transport (`0xffa8ca50`, `0xffa7d1f0`: read in [the word-link page](word-link-shub1.md)). Still open: the base and granule and the `+91` bit 0 clear. Route: a capture of a Prism boot console with the "Set up ..., nasid %d" lines.
