@@ -313,8 +313,14 @@ open.
      returns the slot index plus 64; it returns -1 when all 64 are in use. That is the same rule as on IP27, so the Crossbow's level is the
      first free level of 64 to 127 on the target processor. `hubii_eint_init` (call at 0x17f9c) makes the identical request (no descriptor,
      level -1, flag word 4) for the II error interrupt. **Inferred**: the Crossbow gets 65 when the II error interrupt took 64 on the same
-     processor and nothing else holds a level in 65 to 124 there. The processor choice for the two requests was not shown to agree, and the
-     levels the hardwired reservation loop (`intr_reserve_hardwired`, called from `per_hub_init`) takes were not resolved. Levels 125 and 126
+     processor and nothing else holds a level in 65 to 124 there. **Processor choice (established for IP27, IRIX 6.5.7m source
+     `irix/kern/ml/SN/intr.c`; inferred for the 6.5.30 IP35 kernel):** with no descriptor target, `intr_heuristic` takes the master node of
+     the device and `intr_cpu_choose` picks a processor of it: the only enabled one that accepts interrupts, else the one of the two with
+     the smaller count of connected interrupts, with a tie going to the second processor (slice B). The count is incremented by
+     `intr_connect_level`, not by a reservation. So the II error request and the Crossbow request take the same processor only when
+     the counts at the time of the second request still favour it; the "65" above holds only for that case, and on the other processor the
+     Crossbow would take 64. The hardwired reservation loop (`intr_reserve_hardwired`) reserves its levels (the table above, none of them 64
+     or 65) on the node's first processor only. Which count each request sees (the order of the other connects in `per_hub_init`) was not worked out. Levels 125 and 126
      are connected by constant (`install_eccintr` call at 0x2c544, `hubni_eint_init` call at 0x18108).
    Which processor interrupt level the vector reaches belongs to those chips' pages.
 4. **How a processor's 4-byte access reaches a double-word-only register file. (inferred.)** See the width note above.
