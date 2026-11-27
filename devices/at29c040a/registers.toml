@@ -1,0 +1,178 @@
+unit = "at29c040a"
+prefix = "AT29C040A"
+title = "Atmel AT29C040A 4-megabit 5-volt flash (512K x 8, 256-byte sectors): command cycles, product identification, polling and timing (O2 system ROM)"
+name_source = "ours"
+name_cite = "each register names its own source, and a constant takes the unit's source. The register, field and enum names join the data sheet's terms (Manufacturer Code, Device Code, DATA polling, toggle bit, boot block lockout, software data protection, product identification) to our prefixes; the command register names are our coinage from their addresses; the size, address and timing names join AT29C040A_ to the data sheet's tBLC, tWC, tWP, tAS, tAH, tDS, tDH, tWPH, tOEHP and tACC with _MIN, _MAX, _US and _NS added by us"
+doc = "The AT29C040A is a byte-wide parallel flash with no register file: its control surface is a set of unlock cycles written to two array addresses, one byte-load program cycle that erases and programs a 256-byte sector, a software product identification mode that overlays the identity bytes on the array, and two read-only status bits that report a running program cycle. This unit holds those as four byte spaces. The array space is the 19-bit address of the part, the command space is the 15-bit address (A14 to A0) that the unlock cycles decode, the id space is the array address seen while product identification mode is on, and the poll space is any address read during a program cycle. Grades: established means the Atmel data sheet states the value on the cited page; inferred means arithmetic on a stated value or the shipped IRIX O2 kernel's use of the part; unknown means no source read states it. The O2 flash controller bit and the flash window in the CPU's ROM region are in the MACE ISA unit, not here. Chip erase is an optional six-byte command whose sequence the data sheet defers to an application note that is not held, so no chip erase command is recorded."
+from = "Atmel AT29C040A 4-megabit (512K x 8) 5-volt Only 256-Byte Sector Flash Memory datasheet, revision 0333I-FLASH-05/02"
+public_from = ["Atmel AT29C040A 4-megabit (512K x 8) 5-volt Only 256-Byte Sector Flash Memory datasheet"]
+
+[spaces.array]
+unit = "byte"
+doc = "The 524,288-byte flash array, address pins A0 to A18 (datasheet pages 1 and 2)."
+
+[spaces.command]
+unit = "byte"
+doc = "The 15-bit address A14 to A0 that the unlock and command cycles decode (the algorithm flow charts give the address format as A14 to A0, datasheet pages 10 and 12). Address bits A15 to A18 of a command cycle are not stated by the data sheet to matter."
+
+[spaces.id]
+unit = "byte"
+doc = "The array address seen while software product identification mode is on: A0 selects the manufacturer or the device code, and two further locations report the boot block lockout state (datasheet pages 4, 5 and 12). Which of the other addresses repeat the identity is not stated."
+
+[spaces.poll]
+unit = "byte"
+doc = "A read during a program cycle. DATA polling reads the address of the last byte loaded; toggle bit polling reads any one fixed address (datasheet pages 3 and 11)."
+
+[enums.command_byte]
+doc = "Data bytes written to the command address 0x5555 in the software command sequences. The unlock sequences use cycle 1 = 0xaa to address 0x5555, cycle 2 = 0x55 to address 0x2aaa and then the third and later cycles below (datasheet pages 10 and 12)."
+values = { unlock = { value = 0xaa, grade = "established", doc = "First cycle of every software command, and the fourth cycle of the disable and lockout sequences." }, sdp_enable = { value = 0xa0, grade = "established", doc = "Third cycle of the software data protection enable sequence; a 256-byte sector load follows." }, erase_prefix = { value = 0x80, grade = "established", doc = "Third cycle of the software data protection disable and boot block lockout sequences." }, id_enter = { value = 0x90, grade = "established", doc = "Third cycle of the software product identification entry sequence; wait 10 ms." }, id_exit = { value = 0xf0, grade = "established", doc = "Third cycle of the software product identification exit sequence; wait 10 ms." }, sdp_disable = { value = 0x20, grade = "established", doc = "Sixth cycle of the software data protection disable sequence; a 256-byte sector load follows." }, boot_lockout = { value = 0x40, grade = "established", doc = "Sixth cycle of the boot block lockout enable sequence; the lockout data byte follows at the block's address." } }
+
+[enums.boot_lock_state]
+doc = "Boot block lockout detection read from a product identification location (datasheet page 4)."
+values = { programmable = { value = 0xfe, grade = "established", doc = "The block can be programmed." }, locked = { value = 0xff, grade = "established", doc = "Program lockout has been activated; the block can no longer be erased or programmed." } }
+
+[registers.cmd_5555]
+name_source = "ours"
+offset = 0x5555
+space = "command"
+access = "w"
+width = 8
+reset = "unknown"
+grade = "established"
+from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 10 and 12 (software data protection, product identification and boot block lockout algorithms)"
+doc = "The first, third, fourth and sixth cycle address of every software command, A14 to A0 = 5555. The cycle's data byte is the command. Each sequence starts with 0xaa here, then 0x55 to address 0x2aaa, then the third-cycle byte here. Enable software data protection is aa 55 a0 followed by a sector load; disable is aa 55 80 aa 55 20 followed by a sector load; product identification entry is aa 55 90 and exit is aa 55 f0; boot block lockout is aa 55 80 aa 55 40, then data 00 at address 0x00000 (lower block) or ff to address 0x7ffff (upper block), then 10 ms. All software program commands obey the sector program timing (datasheet page 3)."
+
+[registers.cmd_5555.fields]
+data = { bits = [7, 0], grade = "established", enum = "command_byte", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 10 and 12", doc = "The command byte written in a command cycle." }
+
+[registers.cmd_2aaa]
+name_source = "ours"
+offset = 0x2aaa
+space = "command"
+access = "w"
+width = 8
+reset = "unknown"
+grade = "established"
+from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 10 and 12"
+doc = "The second and fifth cycle address of every software command, A14 to A0 = 2aaa, always written 0x55."
+
+[registers.cmd_2aaa.fields]
+data = { bits = [7, 0], grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 10 and 12", doc = "Always 0x55 in the published sequences." }
+
+[registers.manufacturer_code]
+name_source = "public"
+name_cite = "Atmel AT29C040A datasheet 0333I-FLASH-05/02 (Manufacturer Code, Product Identification)"
+offset = 0x0
+space = "id"
+access = "r"
+width = 8
+reset = 0x1f
+reset_from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 5 (operating modes table, note 4: Manufacturer Code 1F) and page 12 (note 5)"
+ro = 0xff
+grade = "established"
+from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 3, 5 and 12"
+doc = "Manufacturer code read at address 0x00000 (A0 low, other address pins low) in product identification mode: 0x1f, Atmel. The same code is read in the hardware mode, which needs A9 at 12 V. Software entry is the 0x5555 and 0x2aaa unlock followed by 0x90 and a 10 ms wait, exit is 0xf0 and a 10 ms wait. The device does not stay in identification mode if powered down (page 12)."
+
+[registers.device_code]
+name_source = "public"
+name_cite = "Atmel AT29C040A datasheet 0333I-FLASH-05/02 (Device Code, Product Identification)"
+offset = 0x1
+space = "id"
+access = "r"
+width = 8
+reset = 0xa4
+reset_from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 5 (operating modes table, note 4: Device Code A4) and page 12 (note 5)"
+ro = 0xff
+grade = "established"
+from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 3, 5 and 12"
+doc = "Device code read at address 0x00001 (A0 high) in product identification mode: 0xa4. Software can use it to select the sector size for program operations."
+
+[registers.boot_lock_lower]
+name_source = "public"
+name_cite = "Atmel AT29C040A datasheet 0333I-FLASH-05/02 (Boot Block Lockout Detection)"
+offset = 0x2
+space = "id"
+access = "r"
+width = 8
+reset = "unknown"
+ro = 0xff
+grade = "established"
+from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 4"
+doc = "Lockout state of the lower boot block (the first 16 KiB), read from address 0x00002 in product identification mode: 0xfe means the block can be programmed, 0xff means lockout is active. The state a part ships in is not stated."
+
+[registers.boot_lock_lower.fields]
+state = { bits = [7, 0], grade = "established", enum = "boot_lock_state", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 4", doc = "Lower boot block lockout state." }
+
+[registers.boot_lock_upper]
+name_source = "public"
+name_cite = "Atmel AT29C040A datasheet 0333I-FLASH-05/02 (Boot Block Lockout Detection)"
+offset = 0x7fff2
+space = "id"
+access = "r"
+width = 8
+reset = "unknown"
+ro = 0xff
+grade = "established"
+from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 4"
+doc = "Lockout state of the upper boot block (the last 16 KiB), read from address 0x7fff2 in product identification mode: 0xfe programmable, 0xff locked."
+
+[registers.boot_lock_upper.fields]
+state = { bits = [7, 0], grade = "established", enum = "boot_lock_state", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 4", doc = "Upper boot block lockout state." }
+
+[registers.poll]
+name_source = "public"
+name_cite = "Atmel AT29C040A datasheet 0333I-FLASH-05/02 (DATA polling, toggle bit)"
+offset = 0x0
+space = "poll"
+access = "r"
+width = 8
+reset = "unknown"
+grade = "established"
+from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 3 and 11"
+doc = "What a read returns while a program cycle runs. I/O7 reads back complemented at the last byte loaded (DATA polling), true data once the cycle ends; I/O6 toggles between one and zero on successive reads of a fixed address until the cycle completes (toggle bit). Polling may begin at any time during the cycle. A software-protected write without the unlock prefix starts the write timers without changing the array, so it also polls. During a cycle every read is a poll, and the level of the first and last toggle is not fixed. The address is an array address, not a register offset."
+
+[registers.poll.fields]
+io7_data_poll = { bits = [7, 7], grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 3", doc = "DATA polling: the complement of bit 7 of the last loaded byte while the cycle runs, true data once it completes." }
+io6_toggle = { bits = [6, 6], grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 3 and 11", doc = "Toggle bit: successive reads of one address alternate between one and zero until the cycle completes. The first and last level vary." }
+
+[constants]
+AT29C040A_ARRAY_BYTES = { value = 0x80000, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 1 (524,288 words by 8 bits)", doc = "Flash array size, 512 KiB." }
+AT29C040A_ADDRESS_BITS = { value = 19, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 1 (A0 to A18)", doc = "Address pins." }
+AT29C040A_SECTOR_BYTES = { value = 256, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 1 and 2", doc = "Program sector: 256 bytes, the unit that is erased and reprogrammed together; A0 to A7 select the byte inside it, A8 to A18 the sector." }
+AT29C040A_SECTOR_COUNT = { value = 2048, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 1", doc = "Sectors in the array." }
+AT29C040A_BOOT_BLOCK_BYTES = { value = 0x4000, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 4", doc = "Size of each of the two boot blocks, 16 KiB, each with its own programming lockout." }
+AT29C040A_BOOT_BLOCK_LOWER_BASE = { value = 0x0, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 4 (first 16K bytes of memory)", doc = "Start of the lower boot block." }
+AT29C040A_BOOT_BLOCK_UPPER_BASE = { value = 0x7c000, grade = "inferred", from = "arithmetic on the data sheet's last 16K bytes of a 512 KiB array (page 4)", doc = "Start of the upper boot block." }
+AT29C040A_CMD_ADDR_MASK = { value = 0x7fff, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 10 and 12 (address format A14 to A0)", doc = "Address bits the command cycles are given in." }
+AT29C040A_CMD_ADDR_FIRST = { value = 0x5555, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 10 and 12", doc = "Address of the first, third, fourth and sixth command cycles." }
+AT29C040A_CMD_ADDR_SECOND = { value = 0x2aaa, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 10 and 12", doc = "Address of the second and fifth command cycles." }
+AT29C040A_CMD_UNLOCK_FIRST = { value = 0xaa, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 10 and 12", doc = "Data of the first command cycle (and the fourth in two-prefix sequences)." }
+AT29C040A_CMD_UNLOCK_SECOND = { value = 0x55, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 10 and 12", doc = "Data of the second command cycle (and the fifth in two-prefix sequences)." }
+AT29C040A_LOCKOUT_LOWER_ADDR = { value = 0x00000, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 12 (note 2)", doc = "Address written with data 0x00 after the lockout command to lock the lower boot block." }
+AT29C040A_LOCKOUT_LOWER_DATA = { value = 0x00, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 12", doc = "Data written to the lower boot block address to lock it." }
+AT29C040A_LOCKOUT_UPPER_ADDR = { value = 0x7ffff, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 12 (note 3)", doc = "Address written with data 0xff after the lockout command to lock the upper boot block." }
+AT29C040A_LOCKOUT_UPPER_DATA = { value = 0xff, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 12", doc = "Data written to the upper boot block address to lock it." }
+AT29C040A_LOCKOUT_LOWER_ID_ADDR = { value = 0x00002, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 4", doc = "Product-identification address that reports the lower boot block lockout state." }
+AT29C040A_LOCKOUT_UPPER_ID_ADDR = { value = 0x7fff2, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 4", doc = "Product-identification address that reports the upper boot block lockout state." }
+AT29C040A_MANUFACTURER_CODE = { value = 0x1f, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 5 (note 4)", doc = "Manufacturer code, Atmel." }
+AT29C040A_DEVICE_CODE = { value = 0xa4, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 5 (note 4)", doc = "Device code of the AT29C040A." }
+AT29C040A_PROGRAM_SEQUENCE_CYCLES = { value = 3, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 3 and 10", doc = "Program commands that begin every program cycle once software data protection is enabled: aa at 5555, 55 at 2aaa, a0 at 5555." }
+AT29C040A_T_BLC_MAX_US = { value = 150, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 2 and 9", doc = "Byte load cycle time: each byte must have its write-low edge within 150 us of the previous byte's write-high edge, or the load period ends and the internal programming period starts." }
+AT29C040A_T_WC_MAX_US = { value = 10000, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 1 and 9", doc = "Write cycle time: the sector erase and program completes within 10 ms of the end of the load period. Reads during the cycle are polls." }
+AT29C040A_T_ID_PAUSE_US = { value = 10000, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 12", doc = "Pause after the product identification entry or exit sequence, and after each lockout write: 10 ms." }
+AT29C040A_T_WP_MIN_NS = { value = 90, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 8 and 9", doc = "Write pulse width (WE or CE), at least 90 ns." }
+AT29C040A_T_WPH_MIN_NS = { value = 100, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 8 and 9", doc = "Write pulse width high, at least 100 ns." }
+AT29C040A_T_AS_MIN_NS = { value = 10, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 8 and 9", doc = "Address and OE setup, at least 10 ns." }
+AT29C040A_T_AH_MIN_NS = { value = 50, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 8 and 9", doc = "Address hold, at least 50 ns." }
+AT29C040A_T_DS_MIN_NS = { value = 50, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 8 and 9", doc = "Data setup, at least 50 ns." }
+AT29C040A_T_DH_MIN_NS = { value = 10, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 8, 9 and 11", doc = "Data and OE hold, at least 10 ns." }
+AT29C040A_T_OEHP_MIN_NS = { value = 150, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 11", doc = "OE high pulse for toggle bit polling, at least 150 ns, met by the toggling input." }
+AT29C040A_T_ACC_90_MAX_NS = { value = 90, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 6", doc = "Address to output delay, -90 grade." }
+AT29C040A_T_ACC_120_MAX_NS = { value = 120, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 6", doc = "Address to output delay, -12 grade." }
+AT29C040A_T_ACC_150_MAX_NS = { value = 150, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 6", doc = "Address to output delay, -15 grade." }
+AT29C040A_T_ACC_200_MAX_NS = { value = 200, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 6", doc = "Address to output delay, -20 grade." }
+AT29C040A_VCC_POWER_ON_DELAY_TYP_US = { value = 5000, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 3 (hardware data protection)", doc = "After VCC reaches the sense level the part times out about 5 ms (typical) before programming." }
+AT29C040A_VCC_SENSE_TYP_MV = { value = 3800, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 3", doc = "Below this VCC (typical) the program function is inhibited." }
+AT29C040A_NOISE_FILTER_TYP_NS = { value = 15, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 3", doc = "Pulses shorter than this (typical) on WE or CE do not start a program cycle." }
+AT29C040A_ENDURANCE_TYP_CYCLES = { value = 10000, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, pages 1 and 2", doc = "Typical endurance: a sector can be written in excess of this many times." }
+AT29C040A_HW_ID_VH_MV = { value = 12000, grade = "established", from = "Atmel AT29C040A datasheet, revision 0333I-FLASH-05/02, page 5 (note 3: VH 12.0 V +/- 0.5 V)", doc = "Voltage on A9 that selects the hardware product identification mode; an external programmer uses it." }

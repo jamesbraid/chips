@@ -66134,7 +66134,7 @@ IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x2510	28	load_nvr
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x252c	20	flash_version	dwarf+symtab	506ac9e2524c		out:10	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x2540	24	flash_write_enable	dwarf+funcnames	5b8115db5346		in	located	software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo	Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x2558	28	flash_write_disable	dwarf+funcnames	405e32e668ed		in	located	software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo	Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`
-IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x2574	288	flash_write_sector	dwarf+symtab	15cb92e001eb		out:10	undocumented		
+IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x2574	288	flash_write_sector	dwarf+symtab	15cb92e001eb		out:10	named-only	devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-software-expectation	How the shipped IRIX O2 kernel programs it (software expectation)
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x2694	108	flash_read_sector	dwarf+symtab	181c5c464d03		out:10	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x2700	744	set_env_var	dwarf+funcnames	6218b7529e0e		out:10	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/kernel.o	kernel-object	n32	.text	0x29e8	412	set_nvram	dwarf+symtab	77407ae193a9		out:10	named-only	devices/hpc1/README.md#evidence-and-its-limits	Evidence and its limits
