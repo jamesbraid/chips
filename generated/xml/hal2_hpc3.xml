@@ -1,0 +1,156 @@
+<?xml version="1.0" ?>
+<!-- generated from devices/hal2/registers-extra.toml by defs-gen - do not edit, change the source -->
+<!-- defs-gen 4 -->
+<!-- input sha256 743c1d66a1428d931669fcf7893cfa18102c402276845c82f86070d3b4d6a9e0 -->
+<genxml unit="hal2_hpc3" prefix="HAL2_HPC3" title="HPC3 registers used by the HAL2 audio path (peripheral-bus DMA, PIO timing, interrupt status)">
+  <doc>The registers of the Indy and Indigo2 HPC3 that the audio path programs: the eight peripheral-bus DMA channels (audio uses channels 0 to 3), their DMA and PIO timing registers, the DMA interrupt status and the descriptor-endian bit. Offsets are bytes from the first HPC3's I/O space (physical 0x1fb80000). This is not a full HPC3 map: SCSI, Ethernet and the general registers are out of scope, and a general HPC3 unit may absorb these entries later.</doc>
+  <struct name="PBUS_BP" size="4" grade="established" register="yes" offset="0x0" access="r" count="8" stride="8192" reset="unknown">
+    <doc>Current buffer pointer of peripheral-bus channel n (channels 0 to 7 are 0x2000 apart). The audio drivers of Linux read it to track the DMA position.</doc>
+  </struct>
+  <struct name="PBUS_DP" size="4" grade="established" register="yes" offset="0x4" access="rw" count="8" stride="8192" reset="unknown">
+    <doc>Descriptor pointer of channel n: the physical address of the first descriptor. Software writes it, then writes the control register to start the channel. The kernel driver reads it back twice before the write as a synchronisation step.</doc>
+  </struct>
+  <struct name="PBUS_CTRL" size="4" grade="established" register="yes" offset="0x1000" access="rw" count="8" stride="8192" reset="unknown">
+    <doc>Channel n control. The layout below is the write layout. A read returns a different layout (word PBUS_CTRL_READ): the interrupt flag in bit 0, which clears when read, and the channel-active flag in bit 1. Software starts a channel with ch_act and ch_act_ld set and stops it by writing only ch_act_ld. The kernel driver builds the word with real_time, ch_act_ld and ch_act set, the receive bit set for input, the flush bit clear, and the little-endian bit clear.</doc>
+    <field name="fifo_end" start="24" size="6" type="uint" grade="established"/>
+    <field name="fifo_beg" start="16" size="6" type="uint" grade="established"/>
+    <field name="highwater" start="8" size="8" type="uint" grade="established"/>
+    <field name="real_time" start="6" size="1" type="uint" grade="established"/>
+    <field name="ch_act_ld" start="5" size="1" type="uint" grade="established"/>
+    <field name="ch_act" start="4" size="1" type="uint" grade="established"/>
+    <field name="flush" start="3" size="1" type="uint" grade="established"/>
+    <field name="receive" start="2" size="1" type="uint" grade="established"/>
+    <field name="little" start="1" size="1" type="uint" grade="established"/>
+    <test value="0x8011070" kind="example">
+      <expect field="little" value="0"/>
+      <expect field="receive" value="0"/>
+      <expect field="flush" value="0"/>
+      <expect field="ch_act" value="1"/>
+      <expect field="ch_act_ld" value="1"/>
+      <expect field="real_time" value="1"/>
+      <expect field="highwater" value="16"/>
+      <expect field="fifo_beg" value="1"/>
+      <expect field="fifo_end" value="8"/>
+    </test>
+  </struct>
+  <struct name="INTSTAT" size="4" grade="established" register="yes" offset="0x30000" access="r" reset="unknown">
+    <doc>DMA interrupt status of every channel except Ethernet: bits 7:0 the peripheral-bus channels, bit 8 and 9 the two SCSI channels. Reading it changes nothing. The register cannot be read in one piece: bits 4:0 are correct at this offset and bits 9:5 at intstat_hi, and the other bits of each read are indeterminate. The kernel interrupt dispatcher reads both and merges them. The status bits are also visible in each channel's own control register.</doc>
+    <field name="pbus" start="0" size="5" type="uint" grade="established"/>
+  </struct>
+  <struct name="MISC" size="4" grade="established" register="yes" offset="0x30004" access="rw" reset="unknown">
+    <doc>Miscellaneous bits. The PROM sets en_real_time and clears des_endian at start. The reset value is not stated by the specification.</doc>
+    <field name="des_endian" start="1" size="1" type="uint" grade="established"/>
+    <field name="en_real_time" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="INTSTAT_HI" size="4" grade="established" register="yes" offset="0x3000c" access="r" reset="unknown">
+    <doc>Second read window of the DMA interrupt status: bits 9:5 are valid here (peripheral-bus channels 5 to 7 and the two SCSI channels), the rest indeterminate.</doc>
+    <field name="upper" start="5" size="5" type="uint" grade="established"/>
+  </struct>
+  <struct name="CFGDMA" size="4" grade="established" register="yes" offset="0x5c000" access="rw" count="8" stride="512" reset="unknown">
+    <doc>Timing and data format of the device behind each DMA channel, a whole word per channel at a 0x200 stride. A cycle count of zero in a four-bit field means 16 cycles; D3 is two cycles when 0 and three when 1. The kernel driver builds the word from a table, writes it with a K1 store and reads it back to compare. The PROM sets channels 1 to 4 and leaves 0 alone; the kernel sets channels 0 to 3.</doc>
+    <field name="drq_live" start="27" size="1" type="uint" grade="established"/>
+    <field name="burst_count" start="22" size="5" type="uint" grade="established"/>
+    <field name="real_time" start="21" size="1" type="uint" grade="established"/>
+    <field name="even_high" start="19" size="1" type="uint" grade="established"/>
+    <field name="ds_16" start="18" size="1" type="uint" grade="established"/>
+    <field name="wr_d5" start="14" size="4" type="uint" grade="established"/>
+    <field name="wr_d4" start="10" size="4" type="uint" grade="established"/>
+    <field name="wr_d3" start="9" size="1" type="uint" grade="established"/>
+    <field name="rd_d5" start="5" size="4" type="uint" grade="established"/>
+    <field name="rd_d4" start="1" size="4" type="uint" grade="established"/>
+    <field name="rd_d3" start="0" size="1" type="uint" grade="established"/>
+    <test value="0x8208844" kind="vector">
+      <expect field="rd_d3" value="0"/>
+      <expect field="rd_d4" value="2"/>
+      <expect field="rd_d5" value="2"/>
+      <expect field="wr_d3" value="0"/>
+      <expect field="wr_d4" value="2"/>
+      <expect field="wr_d5" value="2"/>
+      <expect field="ds_16" value="0"/>
+      <expect field="even_high" value="0"/>
+      <expect field="real_time" value="1"/>
+      <expect field="burst_count" value="0"/>
+      <expect field="drq_live" value="1"/>
+    </test>
+    <test value="0x8248844" kind="vector">
+      <expect field="rd_d3" value="0"/>
+      <expect field="rd_d4" value="2"/>
+      <expect field="rd_d5" value="2"/>
+      <expect field="wr_d3" value="0"/>
+      <expect field="wr_d4" value="2"/>
+      <expect field="wr_d5" value="2"/>
+      <expect field="ds_16" value="1"/>
+      <expect field="even_high" value="0"/>
+      <expect field="real_time" value="1"/>
+      <expect field="burst_count" value="0"/>
+      <expect field="drq_live" value="1"/>
+    </test>
+  </struct>
+  <struct name="CFGPIO" size="4" grade="established" register="yes" offset="0x5d000" access="rw" count="10" stride="256" reset="unknown">
+    <doc>PIO timing and data format of each of the ten peripheral-bus PIO windows, a word per window at a 0x100 stride. The audio windows are 0 (HAL2 control, 16-bit), 1 (AES chips, 8-bit on bits 15:8), 2 (volume, 8-bit) and 3 (synth, 16-bit with even bytes high). The kernel driver writes them from a table and reads them back to compare; the PROM writes the same four values.</doc>
+    <field name="even_high" start="19" size="1" type="uint" grade="established"/>
+    <field name="ds_16" start="18" size="1" type="uint" grade="established"/>
+    <field name="wr_p4" start="14" size="4" type="uint" grade="established"/>
+    <field name="wr_p3" start="10" size="4" type="uint" grade="established"/>
+    <field name="wr_p2" start="9" size="1" type="uint" grade="established"/>
+    <field name="rd_p4" start="5" size="4" type="uint" grade="established"/>
+    <field name="rd_p3" start="1" size="4" type="uint" grade="established"/>
+    <field name="rd_p2" start="0" size="1" type="uint" grade="established"/>
+    <test value="0x11289" kind="example">
+      <expect field="rd_p2" value="1"/>
+      <expect field="rd_p3" value="4"/>
+      <expect field="rd_p4" value="4"/>
+      <expect field="wr_p2" value="1"/>
+      <expect field="wr_p3" value="4"/>
+      <expect field="wr_p4" value="4"/>
+      <expect field="ds_16" value="0"/>
+      <expect field="even_high" value="0"/>
+    </test>
+    <test value="0x48a45" kind="example">
+      <expect field="rd_p2" value="1"/>
+      <expect field="rd_p3" value="2"/>
+      <expect field="rd_p4" value="2"/>
+      <expect field="wr_p2" value="1"/>
+      <expect field="wr_p3" value="2"/>
+      <expect field="wr_p4" value="2"/>
+      <expect field="ds_16" value="1"/>
+      <expect field="even_high" value="0"/>
+    </test>
+    <test value="0x88e47" kind="example">
+      <expect field="rd_p2" value="1"/>
+      <expect field="rd_p3" value="3"/>
+      <expect field="rd_p4" value="2"/>
+      <expect field="wr_p2" value="1"/>
+      <expect field="wr_p3" value="3"/>
+      <expect field="wr_p4" value="2"/>
+      <expect field="ds_16" value="0"/>
+      <expect field="even_high" value="1"/>
+    </test>
+    <test value="0xc4a25" kind="example">
+      <expect field="rd_p2" value="1"/>
+      <expect field="rd_p3" value="2"/>
+      <expect field="rd_p4" value="1"/>
+      <expect field="wr_p2" value="1"/>
+      <expect field="wr_p3" value="2"/>
+      <expect field="wr_p4" value="1"/>
+      <expect field="ds_16" value="1"/>
+      <expect field="even_high" value="1"/>
+    </test>
+  </struct>
+  <struct name="DMA_DESC_COUNT" size="4" grade="established">
+    <doc>Second word of a DMA descriptor (the first is the buffer address, the third the next-descriptor address, the fourth padding to 16 bytes). The kernel driver writes a 14-bit byte count and sets end-of-transfer only on a descriptor with no successor, and leaves interrupt-on-completion clear; Linux sets it on every block. A descriptor carries no endian bit: byte order comes from misc and the channel's control word.</doc>
+    <field name="eox" start="31" size="1" type="uint" grade="established"/>
+    <field name="xie" start="29" size="1" type="uint" grade="established"/>
+    <field name="byte_count" start="0" size="14" type="uint" grade="established"/>
+  </struct>
+  <struct name="PBUS_CTRL_READ" size="4" grade="established">
+    <doc>What a read of pbus_ctrl returns. The interrupt flag clears after the read, which is the only acknowledgement the audio path has: the Linux and NetBSD handlers read the channel's control register and test bit 0.</doc>
+    <field name="active" start="1" size="1" type="uint" grade="established"/>
+    <field name="interrupt" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <constant name="AUDIO_FIFO_ROWS" value="0x30" grade="established"/>
+  <constant name="CFGDMA_AUDIO_PUBLIC_DRIVERS" value="0x8208844" grade="established"/>
+  <constant name="CFGDMA_AUDIO_SPEC" value="0x8248844" grade="established"/>
+  <constant name="HPC3_IO_BASE" value="0x1fb80000" grade="established"/>
+  <constant name="INT3_LOCAL1_HPC3_BIT" value="0x10" grade="established"/>
+</genxml>

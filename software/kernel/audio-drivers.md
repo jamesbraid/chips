@@ -23,7 +23,7 @@ inventory type the driver registers with class 10 (audio) and the one `hinv` swi
 | `emu_dd.o` | Creative EMU10K2 (Sound Blaster Audigy family) with an AC'97 codec (SigmaTel STAC97 named in strings) | PCI `1102:0004`, no subsystem check (`emu_init` `0x0`) | IP35 only / **absent** | IP35 6.5.30: linked into `unix.IP35` (established); master and system files not held (inferred yes) | `version EMU revision %02X, number %d` | 8 | Creative Audigy cards on Fuel, Tezro, Origin 300, Origin 350, Onyx 350 (captures); no SGI document names it |
 | `usbaudio_dd.o` | any USB audio-class device (class 1, subclass 1 or 2); also a HID handler for the control buttons | USB interface class 1, subclass 1 or 2 (`usb_audio_event_handler` `0x0`) | IP35 only / IP35 only | IP35: yes (6.5.22 `audio.sm`) | `USB audio revision %d.%d, number %d` | 6 | Fuel USB Digital Audio Converter (007-4530-001); Griffin iMic per a Usenet post |
 | `a3_dd.o` | MACE audio block and its codec | no PCI: fixed MACE window `0xbf300000` (`a3_probe` `0x0`) | IP32 only / IP32 only | IP32: unknown (tree not held) | `version A3 revision %d` | 4 | O2 (13 of 13 O2 captures) |
-| A2 driver (HAL2) | HAL2 audio chip | no object held | IP22 family (not held) | unknown | `version A2 revision %d.%d.%d` | 3 | Indy, Indigo2 (captures) |
+| `a2_dd.o` (HAL2) | HAL2 audio chip | no PCI: fixed HPC3 window (`hal2_probe` `0x0`) | IRIX 6.5 base set `IP22boot`, `IP26boot`, `IP28boot` (not in the 6.5.22 or 6.5.30 trees held) | unknown | `version A2 revision %d.%d.%d` | 3 | Indy, Indigo2 (captures) |
 | `indigo_dd`, `hdsp` | older Indigo and Hollywood DSP audio (hardware: [hollywood-dsp.md](../../devices/hollywood-dsp/README.md)) | no object held; master files only | unknown | unknown | generic `revision %d` and others | 0, 1, 2 | Indigo, Personal IRIS (captures) |
 | `kdsp.a` | shared audio framework all of the above link against | n/a | every build | yes (`audio.sm` line `USE: kdsp`) | n/a | n/a | n/a |
 
@@ -49,8 +49,7 @@ Each driver calls `device_inventory_add` (or `add_to_inventory` in `a3_dd`) with
 MAD type 7, EMU type 8 (`emu_create_subsys`, call at `0x344`), USB type 6 with state `0x10` (`usbaudio_create_subsys`), A3 type 4
 (`a3_probe`, call at `0xe4`). The table index equals the type word: **established** from the index arithmetic at `0x10003500` (`sltiu` 9,
 `sll` 2, load). The HAL2 revision decode is the same as the public Linux driver's (`sound/mips/hal2.c`, board from bits 14:12, major
-chip from bits 7:4, minor from 3:0, Linux master read 2026-11-02), which ties the A2 string to HAL2 (**established** as agreement; the A2 driver itself
-is not held). The Linux file's header calls the part "A2 audio system", the same name as the IRIX string.
+chip from bits 7:4, minor from 3:0, Linux master read 2026-11-02), which ties the A2 string to HAL2 (**established**; the 6.5 base set's `a2_dd.o` writes the same inventory state, `rev & 0x7fff`, see [HAL2](../../devices/hal2/README.md)). The Linux file's header calls the part "A2 audio system", the same name as the IRIX string.
 
 ## Configuration (master files, system files)
 
@@ -117,10 +116,12 @@ delays 1 us, writes 0, writes `0x10000` to `+0x8`, delays 168 us, reads `+0x18`;
 (video) I2C probe and A/V timing tables. **Established** (code). That the codec is an Analog Devices AD1843 is **inferred** from the public Linux
 O2 audio driver (`sound/mips/sgio2audio.c`, includes `ad1843.h`, Linux master read 2026-11-02); the IRIX object names the codec only by register routine.
 
-**A2, indigo, hdsp.** No object is held for any (they belong in the IP22 and older object directories, which hold only `kdsp.a` members
-`kdsp_di.o`, `kdsp_events.o`, `audutil.o`). `kernel.o` of the 6.5.22 IP22 build refers to `hal2.h` in its debug information and carries no
-HAL2 symbols. Everything about the A2 driver beyond the inventory string and the master file is **unknown**; route: an IP22 object directory
-from the dmedia audio package, not yet held.
+**A2.** `a2_dd.o` is held for the IRIX 6.5 base set (June 1998): `usr/cpu/sysgen/IP22boot/a2_dd.o` (32-bit, SHA-256 `fec2b34d5e93b0565412c16f9ddb466c8628606e156382c853c6e73e97fea516`),
+and 64-bit `IP26boot` and `IP28boot` objects. The 6.5.22 and 6.5.30 trees hold only `kdsp.a` members for IP22 (`kdsp_di.o`, `kdsp_events.o`, `audutil.o`). The IP22 object is read for the chip contract in
+[HAL2](../../devices/hal2/README.md); the IP26 and IP28 objects were not read. **Established.**
+
+**indigo, hdsp.** No object is held for either; the Indigo's `kdsp.a` members above are the only audio files in those directories. Everything about them beyond the inventory string and the master file is **unknown**;
+route: an IP12 or IP20 object directory from the dmedia audio package, not yet held.
 
 **`kdsp.a` (all builds).** Members `kdsp_di.o`, `kdsp_events.o`, `audutil.o`; the framework every driver above links against (resource,
 clock-generator and device tables, `kdsp_add_subsys`). Not read beyond the call interfaces.
@@ -204,7 +205,7 @@ and `audio.sm` of any 6.5.23 to 6.5.30 IP35 install; a `hinv -vm` of a factory-b
 
 ## Gaps
 
-- IP22 family (A2, indigo, hdsp) objects and configuration trees; IP32 `audio.sm`; every 6.5.30 `var/sysgen` tree.
+- IP22 family configuration trees, and the indigo and hdsp objects (the A2 object is held, see above); IP32 `audio.sm`; every 6.5.30 `var/sysgen` tree.
 - IP35 object directories for 6.5.23 to 6.5.29 (when `emu_dd` appeared).
-- Register contract of `emu_dd`, `usbaudio_dd` (descriptor use), `a3_dd`, and `rad_dd` (stub).
+- Register contract of `emu_dd`, `usbaudio_dd` (descriptor use), `a3_dd`, and `rad_dd` (the register file is in devices/rad1/registers.md).
 - SGI product names and part numbers for the "basic" audio card and the Fuel and Tezro option boards other than those in survey.md.

@@ -1,0 +1,855 @@
+{
+ "generator": "defs-gen 4",
+ "input_sha256": "529444a52e18d39aadb1d5bc31fc0b80773222f43aacb5f85b44de79f84a08b7",
+ "schema": "defs-flat/1",
+ "source": "devices/hal2/registers.toml",
+ "profile": "public",
+ "rows": [
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "synth_c",
+   "offset": 4356,
+   "access": "w",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": "indirect",
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "aesrx_c",
+   "offset": 4612,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": "indirect",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "aestx_c",
+   "offset": 4868,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": "indirect",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "aestx_c.data_type",
+   "hi": 9,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "aestx_c.clock_id",
+   "hi": 4,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "aestx_c.dma_channel",
+   "hi": 2,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "dac_c1",
+   "offset": 5124,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": "indirect",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "dac_c1.data_type",
+   "hi": 9,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "dac_c1.clock_id",
+   "hi": 4,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "dac_c1.dma_channel",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "dac_c2",
+   "offset": 5128,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "indirect",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "dac_c2.att_left",
+   "hi": 27,
+   "lo": 23,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "dac_c2.att_right",
+   "hi": 22,
+   "lo": 18,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "dac_c2.digital_out",
+   "hi": 17,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "dac_c2.mute",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "adc_c1",
+   "offset": 5380,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": "indirect",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "adc_c1.data_type",
+   "hi": 9,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "adc_c1.clock_id",
+   "hi": 4,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "adc_c1.dma_channel",
+   "hi": 2,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "adc_c2",
+   "offset": 5384,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "indirect",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "adc_c2.mute",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "adc_c2.select_left",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "adc_c2.select_right",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "adc_c2.gain_left",
+   "hi": 7,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "adc_c2.gain_right",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "synth_map_c",
+   "offset": 5636,
+   "access": "w",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": "indirect",
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "bres_c1",
+   "offset": 8452,
+   "access": "rw",
+   "width": 16,
+   "count": 3,
+   "stride": 256,
+   "space": "indirect",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "bres_c1.master",
+   "hi": 1,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "enum_value",
+   "name": "bres_c1.master.master_48k",
+   "value": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "enum_value",
+   "name": "bres_c1.master.master_44k1",
+   "value": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "enum_value",
+   "name": "bres_c1.master.aes_rx",
+   "value": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "bres_c2",
+   "offset": 8456,
+   "access": "rw",
+   "width": 32,
+   "count": 3,
+   "stride": 256,
+   "space": "indirect",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "bres_c2.mod_control",
+   "hi": 31,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "bres_c2.increment",
+   "hi": 15,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "utime",
+   "offset": 12548,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": "indirect",
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "relay_c",
+   "offset": 37120,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": "indirect",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "dma_port_en",
+   "offset": 37124,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": "indirect",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "dma_port_en.codec_rx",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "dma_port_en.codec_tx",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "dma_port_en.aes_tx",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "dma_port_en.aes_rx",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "dma_port_en.synth_in",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "dma_end",
+   "offset": 37128,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": "indirect",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "dma_end.codec_rx",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "dma_end.codec_tx",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "dma_end.aes_tx",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "dma_end.aes_rx",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "dma_end.synth_in",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "dma_drv",
+   "offset": 37132,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 2,
+   "space": "indirect",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "isr",
+   "offset": 16,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "pio",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "isr.codec_reset_n",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "isr.global_reset_n",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "isr.quad_mode",
+   "hi": 2,
+   "lo": 2,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "isr.ustatus",
+   "hi": 1,
+   "lo": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "isr.tstatus",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "rev",
+   "offset": 32,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "pio",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "rev.audio_absent",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "rev.board",
+   "hi": 14,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "rev.chip_major",
+   "hi": 7,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "rev.chip_minor",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "iar",
+   "offset": 48,
+   "access": "w",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "pio",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "iar.block",
+   "hi": 15,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "iar.instance",
+   "hi": 11,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "iar.read",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "iar.param",
+   "hi": 3,
+   "lo": 2,
+   "grade": "inferred"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "iar.read_word",
+   "hi": 1,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "idr",
+   "offset": 64,
+   "access": "rw",
+   "width": 32,
+   "count": 4,
+   "stride": 16,
+   "space": "pio",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "field",
+   "name": "idr.data",
+   "hi": 15,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "aesrx_sr",
+   "offset": 1024,
+   "access": "r",
+   "width": 32,
+   "count": 2,
+   "stride": 4,
+   "space": "pio",
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "aesrx_cr",
+   "offset": 1032,
+   "access": "rw",
+   "width": 32,
+   "count": 2,
+   "stride": 4,
+   "space": "pio",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "aesrx_ud",
+   "offset": 1040,
+   "access": "r",
+   "width": 32,
+   "count": 4,
+   "stride": 4,
+   "space": "pio",
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "aesrx_cs",
+   "offset": 1056,
+   "access": "r",
+   "width": 32,
+   "count": 24,
+   "stride": 4,
+   "space": "pio",
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "aestx_sr",
+   "offset": 1152,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": "pio",
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "aestx_cr",
+   "offset": 1156,
+   "access": "rw",
+   "width": 32,
+   "count": 3,
+   "stride": 4,
+   "space": "pio",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "aestx_ud",
+   "offset": 1168,
+   "access": "w",
+   "width": 32,
+   "count": 4,
+   "stride": 4,
+   "space": "pio",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "aestx_cs",
+   "offset": 1184,
+   "access": "w",
+   "width": 32,
+   "count": 24,
+   "stride": 4,
+   "space": "pio",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "volume",
+   "offset": 2048,
+   "access": "w",
+   "width": 32,
+   "count": 2,
+   "stride": 4,
+   "space": "pio",
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "register",
+   "name": "synth",
+   "offset": 3080,
+   "access": "rw",
+   "width": 32,
+   "count": 6,
+   "stride": 4,
+   "space": "pio",
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "hal2",
+   "kind": "constant",
+   "name": "AESRX_BASE",
+   "value": 1024,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "constant",
+   "name": "AESTX_BASE",
+   "value": 1152,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "constant",
+   "name": "BRES_FIELD_MAX",
+   "value": 65535,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "constant",
+   "name": "MASTER_44K1",
+   "value": 44100,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "constant",
+   "name": "MASTER_48K",
+   "value": 48000,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "constant",
+   "name": "PBUS_CHANNELS",
+   "value": 4,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "constant",
+   "name": "PIO_BASE",
+   "value": 532512768,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "constant",
+   "name": "RESET_ASSERT_US",
+   "value": 990,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "constant",
+   "name": "RESET_RELEASE_US",
+   "value": 70,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2",
+   "kind": "constant",
+   "name": "REV_SERVER",
+   "value": 65535,
+   "count": 1,
+   "grade": "inferred"
+  }
+ ]
+}

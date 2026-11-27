@@ -1,0 +1,463 @@
+{
+ "generator": "defs-gen 4",
+ "input_sha256": "743c1d66a1428d931669fcf7893cfa18102c402276845c82f86070d3b4d6a9e0",
+ "schema": "defs-flat/1",
+ "source": "devices/hal2/registers-extra.toml",
+ "profile": "public",
+ "rows": [
+  {
+   "unit": "hal2_hpc3",
+   "kind": "register",
+   "name": "pbus_bp",
+   "offset": 0,
+   "access": "r",
+   "width": 32,
+   "count": 8,
+   "stride": 8192,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "register",
+   "name": "pbus_dp",
+   "offset": 4,
+   "access": "rw",
+   "width": 32,
+   "count": 8,
+   "stride": 8192,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "register",
+   "name": "pbus_ctrl",
+   "offset": 4096,
+   "access": "rw",
+   "width": 32,
+   "count": 8,
+   "stride": 8192,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "pbus_ctrl.fifo_end",
+   "hi": 29,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "pbus_ctrl.fifo_beg",
+   "hi": 21,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "pbus_ctrl.highwater",
+   "hi": 15,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "pbus_ctrl.real_time",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "pbus_ctrl.ch_act_ld",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "pbus_ctrl.ch_act",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "pbus_ctrl.flush",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "pbus_ctrl.receive",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "pbus_ctrl.little",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "register",
+   "name": "intstat",
+   "offset": 196608,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "intstat.pbus",
+   "hi": 4,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "register",
+   "name": "misc",
+   "offset": 196612,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "misc.des_endian",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "misc.en_real_time",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "register",
+   "name": "intstat_hi",
+   "offset": 196620,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "intstat_hi.upper",
+   "hi": 9,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "register",
+   "name": "cfgdma",
+   "offset": 376832,
+   "access": "rw",
+   "width": 32,
+   "count": 8,
+   "stride": 512,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "cfgdma.drq_live",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "cfgdma.burst_count",
+   "hi": 26,
+   "lo": 22,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "cfgdma.real_time",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "cfgdma.even_high",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "cfgdma.ds_16",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "cfgdma.wr_d5",
+   "hi": 17,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "cfgdma.wr_d4",
+   "hi": 13,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "cfgdma.wr_d3",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "cfgdma.rd_d5",
+   "hi": 8,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "cfgdma.rd_d4",
+   "hi": 4,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "cfgdma.rd_d3",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "register",
+   "name": "cfgpio",
+   "offset": 380928,
+   "access": "rw",
+   "width": 32,
+   "count": 10,
+   "stride": 256,
+   "space": null,
+   "reset": "unknown",
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "cfgpio.even_high",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "cfgpio.ds_16",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "cfgpio.wr_p4",
+   "hi": 17,
+   "lo": 14,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "cfgpio.wr_p3",
+   "hi": 13,
+   "lo": 10,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "cfgpio.wr_p2",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "cfgpio.rd_p4",
+   "hi": 8,
+   "lo": 5,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "cfgpio.rd_p3",
+   "hi": 4,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "cfgpio.rd_p2",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "word",
+   "name": "DMA_DESC_COUNT",
+   "width": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "DMA_DESC_COUNT.eox",
+   "hi": 31,
+   "lo": 31,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "DMA_DESC_COUNT.xie",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "DMA_DESC_COUNT.byte_count",
+   "hi": 13,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "word",
+   "name": "PBUS_CTRL_READ",
+   "width": 32,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "PBUS_CTRL_READ.active",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "field",
+   "name": "PBUS_CTRL_READ.interrupt",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "constant",
+   "name": "AUDIO_FIFO_ROWS",
+   "value": 48,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "constant",
+   "name": "CFGDMA_AUDIO_PUBLIC_DRIVERS",
+   "value": 136349764,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "constant",
+   "name": "CFGDMA_AUDIO_SPEC",
+   "value": 136611908,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "constant",
+   "name": "HPC3_IO_BASE",
+   "value": 532152320,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "hal2_hpc3",
+   "kind": "constant",
+   "name": "INT3_LOCAL1_HPC3_BIT",
+   "value": 16,
+   "count": 1,
+   "grade": "established"
+  }
+ ]
+}
