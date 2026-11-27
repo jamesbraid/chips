@@ -19,8 +19,15 @@ Written 2026-11-26 from [README.md](README.md) and the question files in this di
 | Pass 3: confirmed unknown (audit line added) | 64 |
 | Pass 3: unsure | 8 |
 | Settled-unknown after pass 3 (72 table rows, of which 8 unsure, plus 11 re-triaged) | 83 |
+| Pass 4 (2026-11-27, binary reads): settled and deleted | 3 |
+| Pass 4: moved to settled-unknown (the L1 half read in each case) | 5 |
+| Pass 4: narrowed and kept open | 4 |
+| Settled-unknown after pass 4 | 88 |
+| Remaining open after pass 4 (105 after pass 2, plus 17 reopened by the audit, less 3 settled and 5 moved) | 114 |
 
 Pass 2 reading: the six NASID entries (rows 46 to 50 and 63) and two settled-unknown entries (the discovery table's type codes, the Tigon PCI State offset) are settled; the R-brick L1 entries (five) and the AIC-7880 entry are reopened with a held binary or public driver as the route; the scratch 1 entry (row 39) is narrowed. Pass 1 text follows for the unchanged rows.
+
+Pass 4 reading (2026-11-27): the bank-0 swap guard, the 256 MB refusal and the R-brick serial comparison are settled; the board-identification word, the poll timing and three R-brick hardware halves (the ASIC's port enable, the warm-reset effect, the router-type pins) are settled-unknown after the binary reads; the pending bank bits, the L2 need of a routed system, the SHub 2 reset path (SAL_A vector walk and the callers of `0xff491b90` settled, the processors' export weight narrowed) and the NASID router weight table (a 9 x 9 word table that no PROM instruction writes) are narrowed. One earlier claim was withdrawn: the reset-window page's "bank 0 is at least 512 MB" rested on a misread string reference ([ip35-reset-window.md](ip35-reset-window.md)).
 
 Counts by entry, not by sub-question: a question file such as [shub2-reset-open.md](shub2-reset-open.md) holds a dozen sub-items under one README entry, and the open sub-items are listed in the file itself.
 
@@ -39,7 +46,7 @@ Rank is by what an emulator session is likely to need, then by whether the route
 
 | # | Entry | Where | State | Hint |
 |---:|---|---|---|---|
-| 1 | SHub 2: reset path past the memory test, and hardware reset values. | README.md:460 | re-triaged 2026-11-27 | still open; NI names settled, rest listed in the entry |
+| 1 | SHub 2: reset path past the memory test, and hardware reset values. | README.md:460 | narrowed 2026-11-27 (pass 4) | SAL_A vector walk and the callers of `0xff491b90` settled; `0xff4fc2a0` is a presence mask, the export weight word's writer is open |
 | 2 | SN2 PROM: init path and hardware answers. | README.md:461 | re-triaged 2026-11-27 | still open; stages read, SAL_B on the SHub 1 images remains |
 | 3 | NUMAlink 4 router: values, encodings and programming. | README.md:464 | re-triaged 2026-11-27 | still open (software now) |
 | 4 | Altix brick identity: type characters, EEPROM and KLCONFIG contents. | README.md:468 | re-triaged 2026-11-27 | still open (software now) |
@@ -81,7 +88,7 @@ Rank is by what an emulator session is likely to need, then by whether the route
 | 35 | IOC4: the ATA error line mask and the request-record words around the list. | README.md:178 | open, software route | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
 | 36 | IOC3 and IOC4: reset values and the per-record words. | README.md:179 | open, software route | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
 | 37 | Router scan-chain tunnel (IP35). | README.md:191 | open, software route | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
-| 38 | IP35 PROM size probe: the bank-0 swap guard. | README.md:249 | open, software route | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
+| 38 | ~~IP35 PROM size probe: the bank-0 swap guard.~~ | README.md:249 | settled 2026-11-27 | questions/ip35-prom-memory-bank-config.md item 3 (guard: bank byte 0 zero or bank 0 in the disabled list, then the first of banks 1 to 3 that is nonzero and not disabled) |
 | 39 | IP35 PROM: bits 62 and 61 of local-block scratch 1 (`0x9200000001608008`). | README.md:275 | narrowed 2026-11-27 | mask resolved; bits 62:61 have no PROM writer; next is a hardware read |
 | 40 | Onyx 3000 V-brick: which Crosstalk widget the V12 answers at, whether the Xbridge heads answer on an empty brick, and which type letter and board records its L1 reports. | README.md:288 | open, software route | try the IRIX 6.5.7m source first, then the shipped binary |
 | 41 | Onyx 3000 graphics console: which keyboard the I-brick PROM binds when both an IOC3 PS/2 path and a USB path could exist. | README.md:291 | open, software route | try the IRIX 6.5.7m source first, then the shipped binary |
@@ -100,13 +107,14 @@ Rank is by what an emulator session is likely to need, then by whether the route
 | 54 | Xbow: interrupt vector assignment. | README.md:74 | narrowed | try the IRIX 6.5.7m source first, then the shipped binary |
 | 55 | Hub PI write-buffer errors: which fault sets which. | README.md:121 | narrowed | try the IRIX 6.5.7m source first, then the shipped binary |
 | 56 | Bedrock block boundaries and indexed families. | README.md:155 | narrowed | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
-| 57 | IP35 board-identification word: class 0xc, bits 11:4, and what a real processor module drives in bits 3:0. | README.md:226 | open | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
+| 57 | IP35 board-identification word: class 0xc, bits 11:4, and what a real processor module drives in bits 3:0. | README.md:226 | settled-unknown 2026-11-27 (pass 4) | PROM re-surveyed (56 loads, all mask bits 15:12); needs a document or a raw read |
 | 58 | IP35 flash configuration block: where a real Fuel's reference record comes from and the checksum rule at +0x34. | README.md:233 | open | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
 | 59 | IP35 network-interface port status: bit 0 and bit 2, and the whole word on a node with no router. | README.md:238 | open | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
-| 60 | IP35 PROM refusal of 256 MB DIMM banks "on IP27 node boards": what selects it on an IP35 board. | README.md:241 | open | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
-| 61 | IP35 PROM: pending bank 0 bits 12 to 17 and the progress doublewords at 0x100000c0. | README.md:254 | open | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
-| 62 | IP35 PROM: what a poll pass costs in time (uncached instruction fetch from the boot window, uncached register load) and the real-time counter's period on hardware. | README.md:260 | open | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
+| 60 | ~~IP35 PROM refusal of 256 MB DIMM banks "on IP27 node boards": what selects it on an IP35 board.~~ | README.md:241 | settled 2026-11-27 | questions/ip35-prom-memory-bank-config.md item 6 (nothing selects it: a leftover table record; the public IP27 PROM used a 180 or 195 MHz clock test the IP35 image lacks) |
+| 61 | IP35 PROM: pending bank 0 bits 12 to 17 and the progress doublewords at 0x100000c0. | README.md:254 | narrowed 2026-11-27 (pass 4) | the wait loop, its helpers and the 0xc0/0xff progress codes are read; the setter and the bits' meaning are open |
+| 62 | IP35 PROM: what a poll pass costs in time (uncached instruction fetch from the boot window, uncached register load) and the real-time counter's period on hardware. | README.md:260 | settled-unknown 2026-11-27 (pass 4) | PROM strings and routines re-checked; no calibration in any binary; needs hardware |
 | 63 | ~~Origin 3000 NASIDs: which PROM routine assigns the processors' virtual ids.~~ | README.md:402 | settled 2026-11-27 | platforms/ip35/nasid-numbering.md (virtual ids from the base I/O PROM) |
+| 63a | Origin 3000 NASIDs: the router weight table. | README.md:397 | narrowed 2026-11-27 (pass 4) | a 9 x 9 word table at `0x1fd686b0`, weight in bits 15:8; no PROM instruction stores into it; what loads that memory is open |
 
 ## 3. Graphics and I/O boards of the O2, Octane and Tezro: CRIME, MACE, HEART, V12, DM2, ICE1724
 
@@ -264,11 +272,11 @@ Each entry carries a "Settled-unknown 2026-11-26" (or 2026-11-27, from the re-tr
 
 | Entry | Where | Route |
 |---|---|---|
-| R-brick: whether the stock PROM or IRIX needs an L2 for a routed system | README.md | read the R-brick L1 handlers in the held `l1.bin` |
-| R-brick: which two ports a six-port brick disables | README.md | same (`disable two router ports`, `change 6 port router into 8 port router`) |
-| R-brick: whether a warm reset clears the permit bits and masks | README.md | same |
-| R-brick: which serial-number comparison the stock L1 runs | README.md | same (serial check, `L3999999` disable) |
-| R-brick: what the router-type setting changes | README.md | same (`router meta`, `repeater`, `ordinary`) |
+| R-brick: whether the stock PROM or IRIX needs an L2 for a routed system | README.md | narrowed 2026-11-27: the L1 half is read (power only from the console or a USB host); the PROM and IRIX half is open |
+| R-brick: which two ports a six-port brick disables | README.md | answered for the L1 (records 6 and 7, a fixed loop); the ASIC half is settled-unknown 2026-11-27 |
+| R-brick: whether a warm reset clears the permit bits and masks | README.md | settled-unknown 2026-11-27: the L1 writes only expander outputs; the chip's reaction needs a document |
+| R-brick: which serial-number comparison the stock L1 runs | README.md | ~~settled 2026-11-27~~: the reference-string check; platforms/bricks/rbrick.md |
+| R-brick: what the router-type setting changes | README.md | settled-unknown 2026-11-27: the nibble reaches `ROUTER CONTROL` bits 7:4 at reset release; the chip inputs need a document |
 | AIC-7880: register offsets and bit positions | README.md | public `aic7xxx.reg` in the Library for the family; `HADDLDSEL` settled (inferred), `STCNT` and the rest open |
 
 ## Reopened by the 2026-11-26 audit
