@@ -1,0 +1,512 @@
+# Physical address windows per platform, as the chips pages state them. Each entry is cited in `from`.
+# No `length` means the page gives no extent. Under sn2-shub2, `base` is a node offset as the SHub 2 pages write it.
+# `unit` names a devices/ directory, or "none" when no register map covers the window.
+
+# ---- IP12 (R3000 Indigo, Personal IRIS) ----
+
+[[region]]
+platform = "ip12"
+name = "PROM work area"
+base = 0x380000
+length = 0x80000
+unit = "none"
+kind = "ram"
+grade = "established"
+from = "platforms/ip12/README.md#address-map"
+
+[[region]]
+platform = "ip12"
+name = "graphics slot"
+base = 0x1f000000
+length = 0x400000
+unit = "none"
+kind = "registers"
+grade = "established"
+from = "platforms/ip12/README.md#address-map"
+
+[[region]]
+platform = "ip12"
+name = "GR2 (Express) board slot base"
+base = 0x1f000000
+unit = "none"
+kind = "registers"
+grade = "established"
+from = "platforms/ip12/README.md#graphics-probes-against-ip20"
+
+[[region]]
+platform = "ip12"
+name = "LG1 (Entry) board probe, head 0"
+base = 0x1f3f0000
+unit = "none"
+kind = "registers"
+grade = "established"
+from = "platforms/ip12/README.md#graphics-probes-against-ip20"
+
+[[region]]
+platform = "ip12"
+name = "LG1 (Entry) board probe, head 1"
+base = 0x1f3f8000
+unit = "none"
+kind = "registers"
+grade = "established"
+from = "platforms/ip12/README.md#graphics-probes-against-ip20"
+
+[[region]]
+platform = "ip12"
+name = "GIO option slot 0"
+base = 0x1f400000
+length = 0x200000
+unit = "none"
+kind = "registers"
+grade = "established"
+from = "platforms/ip12/README.md#address-map"
+
+[[region]]
+platform = "ip12"
+name = "GIO option slot 1"
+base = 0x1f600000
+length = 0x200000
+unit = "none"
+kind = "registers"
+grade = "established"
+from = "platforms/ip12/README.md#address-map"
+
+[[region]]
+platform = "ip12"
+name = "HPC1 id address, presence unknown"
+base = 0x1f900000
+unit = "hpc1"
+kind = "registers"
+grade = "established"
+from = "platforms/ip12/README.md#address-map"
+
+[[region]]
+platform = "ip12"
+name = "HPC1 id address, presence unknown"
+base = 0x1f980000
+unit = "hpc1"
+kind = "registers"
+grade = "established"
+from = "platforms/ip12/README.md#address-map"
+
+[[region]]
+platform = "ip12"
+name = "HPC1 id address, presence unknown"
+base = 0x1fb00000
+unit = "hpc1"
+kind = "registers"
+grade = "established"
+from = "platforms/ip12/README.md#address-map"
+
+[[region]]
+platform = "ip12"
+name = "PIC1 registers"
+base = 0x1fa00000
+length = 0xb0000
+unit = "pic1"
+kind = "registers"
+grade = "established"
+from = "platforms/ip12/README.md#address-map"
+
+[[region]]
+platform = "ip12"
+name = "HPC1 and its peripheral bus"
+base = 0x1fb80000
+length = 0x50000
+unit = "hpc1"
+kind = "registers"
+grade = "established"
+from = "platforms/ip12/README.md#address-map"
+
+[[region]]
+platform = "ip12"
+name = "INT2 interrupt gate array"
+base = 0x1fb801c0
+length = 0x40
+unit = "int2"
+kind = "registers"
+grade = "established"
+from = "platforms/ip12/README.md#differences-by-device"
+
+[[region]]
+platform = "ip12"
+name = "Z85C30 serial register blocks"
+base = 0x1fb80d00
+length = 0x40
+unit = "z85c30"
+kind = "registers"
+grade = "established"
+from = "platforms/ip12/README.md#differences-by-device"
+
+[[region]]
+platform = "ip12"
+name = "real-time clock window"
+base = 0x1fb80e00
+length = 0x80
+unit = "dp8573a"
+kind = "registers"
+grade = "established"
+from = "platforms/ip12/README.md#differences-by-device"
+
+[[region]]
+platform = "ip12"
+name = "board id word"
+base = 0x1fbd0000
+length = 0x4
+unit = "none"
+kind = "registers"
+grade = "established"
+from = "platforms/ip12/README.md#which-board"
+
+[[region]]
+platform = "ip12"
+name = "VIP12 register"
+base = 0x1fbd0004
+length = 0x4
+unit = "none"
+kind = "registers"
+grade = "established"
+from = "platforms/ip12/README.md#which-board"
+
+[[region]]
+platform = "ip12"
+name = "DSP memory"
+base = 0x1fbe0000
+unit = "hal1"
+kind = "ram"
+grade = "established"
+from = "platforms/ip12/README.md#address-map"
+
+[[region]]
+platform = "ip12"
+name = "boot PROM"
+base = 0x1fc00000
+length = 0x40000
+unit = "none"
+kind = "rom"
+grade = "established"
+from = "platforms/ip12/README.md#address-map"
+
+# ---- IP20 (R4000 Indigo) ----
+
+[[region]]
+platform = "ip20"
+name = "low alias of main memory"
+base = 0x0
+length = 0x80000
+unit = "none"
+kind = "ram"
+grade = "established"
+from = "platforms/ip20/address-map.md#the-map"
+
+[[region]]
+platform = "ip20"
+name = "main memory, low window"
+base = 0x08000000
+length = 0x10000000
+unit = "none"
+kind = "ram"
+grade = "established"
+from = "platforms/ip20/address-map.md#the-map"
+
+[[region]]
+platform = "ip20"
+name = "main memory, high window"
+base = 0x20000000
+length = 0x10000000
+unit = "none"
+kind = "ram"
+grade = "established"
+from = "platforms/ip20/address-map.md#the-map"
+
+[[region]]
+platform = "ip20"
+name = "graphics slot"
+base = 0x1f000000
+length = 0x400000
+unit = "none"
+kind = "registers"
+grade = "established"
+from = "platforms/ip20/address-map.md#the-map"
+
+[[region]]
+platform = "ip20"
+name = "GIO option slot 0"
+base = 0x1f400000
+length = 0x200000
+unit = "none"
+kind = "registers"
+grade = "established"
+from = "platforms/ip20/address-map.md#the-map"
+
+[[region]]
+platform = "ip20"
+name = "GIO option slot 1"
+base = 0x1f600000
+length = 0x400000
+unit = "none"
+kind = "registers"
+grade = "established"
+from = "platforms/ip20/address-map.md#the-map"
+
+[[region]]
+platform = "ip20"
+name = "MC registers"
+base = 0x1fa00000
+length = 0x100000
+unit = "mc"
+kind = "registers"
+grade = "established"
+from = "platforms/ip20/address-map.md#the-map"
+
+[[region]]
+platform = "ip20"
+name = "second HPC, may not be present"
+base = 0x1fb00000
+length = 0x80000
+unit = "hpc1"
+kind = "registers"
+grade = "established"
+from = "platforms/ip20/address-map.md#the-map"
+
+[[region]]
+platform = "ip20"
+name = "primary HPC1 and its peripheral bus"
+base = 0x1fb80000
+length = 0x80000
+unit = "hpc1"
+kind = "registers"
+grade = "established"
+from = "platforms/ip20/address-map.md#the-map"
+
+[[region]]
+platform = "ip20"
+name = "INT2 interrupt gate array"
+base = 0x1fb801c0
+length = 0x40
+unit = "int2"
+kind = "registers"
+grade = "established"
+from = "platforms/ip20/address-map.md#the-map"
+
+[[region]]
+platform = "ip20"
+name = "Z85C30 serial register blocks"
+base = 0x1fb80d00
+length = 0x40
+unit = "z85c30"
+kind = "registers"
+grade = "established"
+from = "platforms/ip20/address-map.md#the-map"
+
+[[region]]
+platform = "ip20"
+name = "real-time clock window"
+base = 0x1fb80e00
+length = 0x80
+unit = "dp8573a"
+kind = "registers"
+grade = "established"
+from = "platforms/ip20/address-map.md#the-map"
+
+[[region]]
+platform = "ip20"
+name = "board revision word"
+base = 0x1fbd0000
+length = 0x4
+unit = "none"
+kind = "registers"
+grade = "established"
+from = "platforms/ip20/address-map.md#the-map"
+
+[[region]]
+platform = "ip20"
+name = "DSP memory"
+base = 0x1fbe0000
+unit = "hal1"
+kind = "ram"
+grade = "established"
+from = "platforms/ip20/address-map.md#the-map"
+
+[[region]]
+platform = "ip20"
+name = "boot PROM window"
+base = 0x1fc00000
+length = 0x400000
+unit = "none"
+kind = "rom"
+grade = "established"
+from = "platforms/ip20/address-map.md#the-map"
+
+# ---- IP22 (Indy, Indigo2) ----
+
+[[region]]
+platform = "ip22"
+name = "HPC3 chip I/O space"
+base = 0x1fb80000
+unit = "hpc3"
+kind = "registers"
+grade = "established"
+from = "devices/hal2/registers-extra.toml (HPC3_IO_BASE); platforms/ip22/prom-environment.md"
+
+[[region]]
+platform = "ip22"
+name = "IOC"
+base = 0x1fbd9800
+unit = "none"
+kind = "registers"
+grade = "established"
+from = "platforms/ip22/prom-environment.md, reads table"
+
+[[region]]
+platform = "ip22"
+name = "HAL2 PIO window"
+base = 0x1fbd8000
+unit = "hal2"
+kind = "registers"
+grade = "established"
+from = "devices/hal2/registers.toml (PIO_BASE)"
+
+# ---- IP32 (O2) ----
+
+[[region]]
+platform = "ip32"
+name = "system ROM"
+base = 0x1fc00000
+length = 0x400000
+unit = "none"
+kind = "rom"
+grade = "established"
+from = "platforms/ip32/prom-rom.md, Decode section"
+
+# ---- SHub 2 (Altix, SN2): node offsets as the pages write them ----
+
+[[region]]
+platform = "sn2-shub2"
+name = "SH2_MMRBIST_BASE, BIST address word"
+base = 0x20080
+length = 0x8
+unit = "shub"
+kind = "registers"
+grade = "established"
+from = "devices/shub/shub2-memctl-init.md, section 6 (register table)"
+
+[[region]]
+platform = "sn2-shub2"
+name = "SH2_MMRBIST_ERR"
+base = 0x80
+length = 0x8
+unit = "shub"
+kind = "registers"
+grade = "established"
+from = "devices/shub/shub2-memctl-init.md, section 6 (register table)"
+
+[[region]]
+platform = "sn2-shub2"
+name = "SH2_MMRBIST_CTL, BIST command word"
+base = 0x20088
+length = 0x8
+unit = "shub"
+kind = "registers"
+grade = "established"
+from = "devices/shub/shub2-memory-test.md, section 2 (port and command writes)"
+
+[[region]]
+platform = "sn2-shub2"
+name = "BIST port DQLP (XBIST/YBIST H and L, mask)"
+base = 0x38000
+length = 0x848
+unit = "shub"
+kind = "registers"
+grade = "established"
+from = "devices/shub/shub2-memory-test.md, section 2 (port and command writes)"
+
+[[region]]
+platform = "sn2-shub2"
+name = "BIST port DQLS (XBIST/YBIST H and L, mask)"
+base = 0x48000
+length = 0x848
+unit = "shub"
+kind = "registers"
+grade = "established"
+from = "devices/shub/shub2-memory-test.md, section 2 (port and command writes)"
+
+[[region]]
+platform = "sn2-shub2"
+name = "BIST port DQRP (XBIST/YBIST H and L, mask)"
+base = 0x58000
+length = 0x848
+unit = "shub"
+kind = "registers"
+grade = "established"
+from = "devices/shub/shub2-memory-test.md, section 2 (port and command writes)"
+
+[[region]]
+platform = "sn2-shub2"
+name = "BIST port DQRS (XBIST/YBIST H and L, mask)"
+base = 0x68000
+length = 0x848
+unit = "shub"
+kind = "registers"
+grade = "established"
+from = "devices/shub/shub2-memory-test.md, section 2 (port and command writes)"
+
+[[region]]
+platform = "sn2-shub2"
+name = "block transfer engines 0 to 3 (CSR, source, destination, notify)"
+base = 0x30040000
+length = 0x30188
+unit = "shub"
+kind = "registers"
+grade = "established"
+from = "devices/shub/README.md, Block transfer engines on SHub 2"
+
+[[region]]
+platform = "sn2-shub2"
+name = "directory access, port DQLP"
+base = 0x31000
+length = 0x8
+unit = "shub"
+kind = "registers"
+grade = "established"
+from = "devices/shub/shub2-to-shell.md, section 3"
+
+[[region]]
+platform = "sn2-shub2"
+name = "directory access, port DQRP"
+base = 0x51000
+length = 0x8
+unit = "shub"
+kind = "registers"
+grade = "established"
+from = "devices/shub/shub2-to-shell.md, section 3"
+
+[[region]]
+platform = "sn2-shub2"
+name = "memory and directory registers, 0x3_0100 to 0x3_0370"
+base = 0x30100
+length = 0x278
+unit = "shub"
+kind = "registers"
+grade = "established"
+from = "devices/shub/shub2-to-shell.md, section 9 (ready-to-model rows)"
+
+[[region]]
+platform = "sn2-shub2"
+name = "memory bank registers, 0x1_0000 to 0x1_00f8"
+base = 0x10000
+length = 0x100
+unit = "shub"
+kind = "registers"
+grade = "established"
+from = "devices/shub/shub2-to-shell.md, section 9 (ready-to-model rows)"
+
+[[region]]
+platform = "sn2-shub2"
+name = "NODE_PRESENT_TABLE, 128 registers"
+base = 0x10061400
+length = 0x400
+unit = "shub"
+kind = "registers"
+grade = "established"
+from = "devices/shub/shub2-memctl-init.md, section 5"
