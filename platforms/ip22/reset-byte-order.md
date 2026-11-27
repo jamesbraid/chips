@@ -157,12 +157,12 @@ both bank registers and re-probes every bank before any use (IP22 `0xbfc00f70` t
 That makes the choice invisible to the stock PROM: established for the PROM, *software expectation*.
 
 **CPUCTRL0 bit 18 (`LITTLE`) on `WR_ST`.** The specification says the bit is set automatically by the boot-time EEROM and that the
-BIG/LITTLE pin follows the register. It does not say a `WR_ST` reloads it, and the MC's three leading EEROM bits are read in the MC's own
-reset sequence (2.9 step 2), which `WR_ST` does not run. So `WR_ST` leaving bit 18 as software wrote it is the likelier reading, *inferred*.
-Two facts agree with it: the stock flip stores a whole-register value of `0x10000`, which clears bit 18 whatever it was (right for the
-repair direction, and no help for a byte-order change toward little-endian), and SGI's own little-endian PROM build writes CPUCTRL0 with bit 18
-set at the start of every run (section 4). A little-endian rebuild must therefore set the bit itself; if the bit does follow the EEROM,
-setting it again is harmless. *Inferred*.
+BIG/LITTLE pin follows the register. It does not say whether a `WR_ST` reloads it. Whether `WR_ST` runs the MC's own EEROM step (2.9 step 2) is
+not stated either: the spec says only that most of the MC is left alone. Both readings fit every fact here: the stock flip's whole-register store of
+`0x10000` clears bit 18 whichever way it goes, and the little-endian PROM build writes CPUCTRL0 with bit 18 set at the start of every run, which a
+whole-register store has to do in any case. So the question is **unknown**, with the two readings and the observation that would separate them on
+the [MC page](../../devices/mc/README.md#cpuctrl0-byte-order-and-reset-bits). Section 7.1 gives the argument for a reload (a little-endian
+PROM cannot finish a flip from a big-endian start otherwise, unless a wrong-view write lands anyway).
 
 ## 6. The byte mapping when the CPU runs little-endian
 
