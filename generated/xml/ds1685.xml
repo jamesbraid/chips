@@ -2,7 +2,7 @@
 <!-- generated from devices/ds1685/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 df432fab692da216d6c46b00168a3fec8c199093e0a3e24201e31b28dc192b1d -->
+<!-- input sha256 cc1ddedde321ed68fc26b0e73713eef7065870d4021c96e7821b0c3c2024f0e1 -->
 <genxml unit="ds1685" prefix="DS1685" title="Dallas DS1685/DS1687 real-time clock and battery-backed RAM (Octane and Octane2 system boards)" from="Maxim DS1685 datasheet, document 19-5215 revision 10/12">
   <doc>The real-time clock and 242 bytes of battery-backed user RAM on the Octane and Octane2 system boards, reached through the IOC3's byte bus. The DS1687 is the same die in a package with its crystal and cell. The map covers both register banks in full: the ten time, calendar and alarm bytes, Control A to D, the user RAM areas, the silicon serial number, the century and date-alarm bytes, Extended Control 4A and 4B, the SMI recovery stack, the extended-RAM address and data ports and the extended RAM behind them. Offsets are byte addresses within the 7-bit register space; the bank-select bit in Control A decides what answers at 40h to 7Fh. Grades say how each item was derived: established means the Maxim datasheet states it, inferred means a public driver's use of the byte supports it. None of it was measured on a board. Reset values are given only where the datasheet states one; most registers have none because the datasheet says their state is undefined at power-up.</doc>
   <space name="common" unit="byte"/>

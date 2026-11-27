@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 df432fab692da216d6c46b00168a3fec8c199093e0a3e24201e31b28dc192b1d */
+/* input sha256 cc1ddedde321ed68fc26b0e73713eef7065870d4021c96e7821b0c3c2024f0e1 */
 /* Dallas DS1685/DS1687 real-time clock and battery-backed RAM (Octane and
  * Octane2 system boards) */
 /* Names are SGI_DS1685_*; name source: ours (the constants, which are our own
