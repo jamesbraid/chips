@@ -2,7 +2,7 @@
 
 Question. SGI's SN2 MMR header names about two dozen SHub registers. Which other SHub registers does a kernel or firmware touch, what are their offsets, fields and reset values, and what do the ones named only by title (PI CAM control, the memory/directory privilege vectors, IPI access, the purge-translation-cache registers) do in hardware?
 
-Status: **unknown**, for all of the below.
+Status: **partly answered 2026-11-26**; the rest is **unknown**. The SHub 2 PROM (snprom 10.54) carries a register-name table of 1274 records with field bit ranges, decoded in [platforms/sn2/prom-scratch.md](../platforms/sn2/prom-scratch.md) and held in [devices/shub/registers.shub2.toml](../devices/shub/registers.shub2.toml) under the PROM's names (established for names and offsets). That answers "which other registers have names and offsets" for SHub 2; the bullets below on reset values, roles and the SHub 1 block still stand, and the sentence "we hold no PROM" in the routes paragraph is out of date.
 
 - The network interface, the memory controller and directory, and most of the processor interface and local block have no register in the sources read.
 - No SHub 2 identification register is named; the SHub 1 one is read only on SHub 1.
