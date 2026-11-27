@@ -16,6 +16,7 @@ DS2502_CRC_INIT = { value = 0x0, grade = "established", doc = "Initial value of 
 DS2502_EPROM_BYTES = { value = 128, grade = "established", doc = "Add-only data memory: 1024 bits, addresses 0x0000 to 0x007f. Programming can only change a bit from 1 to 0." }
 DS2502_PAGE_BYTES = { value = 32, grade = "established", doc = "Size of one EPROM page. Four pages make up the data memory. Read Data with CRC emits a CRC at the end of each page." }
 DS2502_STATUS_BYTES = { value = 8, grade = "established", doc = "Bytes of status memory, 64 bits. The first seven are programmable from 1 to 0; the eighth is factory-programmed to 0x00." }
+DS2502_STATUS_PROGRAMMABLE_BYTES = { value = 7, grade = "established", from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 6 and 12 (Figure 5; Write Status: the first seven status bytes read as ones before programming)", doc = "Status bytes a master can program from 1 to 0: bytes 0 to 6. DS2502_STATUS_BYTES minus the factory-programmed byte 7." }
 DS2502_STATUS_FACTORY_LAST = { value = 0x00, grade = "established", doc = "Factory value of status byte 7, the eighth status byte. It is the only status byte with a stated factory value." }
 DS2502_PROGRAM_PULSE_US = { value = 480, grade = "established", doc = "Length of the 12-volt programming pulse on the bus that copies scratchpad data into the EPROM or status memory. The pulse needs at least 10 mA of supply current. Programming is outside the read-only contract." }
 
@@ -242,8 +243,8 @@ name_source = "ours"
 width = 16
 grade = "established"
 from = "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 5, 10 and 11 (TA1 and TA2)"
-doc = "The two address bytes after a memory command byte, low byte TA1 (T7:T0) first, then TA2 (T15:T8). The part keeps the low seven bits and forces the nine upper bits to zero, so an address above 0x007f folds into the memory and the CRC the part returns no longer matches the master's (page 11)."
+doc = "The two address bytes after a memory command byte, low byte TA1 (T7:T0) first, then TA2 (T15:T8). For Write Memory the part keeps the low seven bits and forces the nine upper bits to zero, so an address above 0x007f folds into the memory and the CRC the part returns no longer matches the master's (page 11). The datasheet states this under Write Memory only: that the read commands fold the same way, and what an out-of-range status address does, are not stated."
 
 [words.ADDRESS.fields]
 byte_address = { bits = [6, 0], grade = "established", from = "Maxim DS2502 datasheet 19-5075 rev 12/11, page 11", doc = "Starting byte in the data field (0x00 to 0x7f) or the status field (0 to 7)." }
-forced_zero = { bits = [15, 7], grade = "established", from = "Maxim DS2502 datasheet 19-5075 rev 12/11, page 11", doc = "The nine most significant address bits, set to zero inside the chip before the CRC is computed." }
+forced_zero = { bits = [15, 7], grade = "established", from = "Maxim DS2502 datasheet 19-5075 rev 12/11, page 11", doc = "The nine most significant address bits, set to zero inside the chip before the CRC is computed (stated for Write Memory, page 11; not stated for the read commands or the status field)." }

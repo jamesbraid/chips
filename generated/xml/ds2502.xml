@@ -2,7 +2,7 @@
 <!-- generated from devices/ds2502/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 05eef337aca866fbf3f2833ea5ea262560cd3affe5ea280ecc823e56887b65fc -->
+<!-- input sha256 867fad32182b83e7fed4265948039a3a35d91743874aac594f0fc2a93160f188 -->
 <genxml unit="ds2502" prefix="DS2502" title="Maxim DS2502 1 Kbit add-only 1-Wire memory: ROM, commands, memory layout and timing" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11">
   <doc>The add-only 1-Wire part with a factory-lasered 64-bit ROM, 128 bytes of EPROM in four 32-byte pages and eight status bytes. The map covers the ROM, the data memory, the status memory, the scratchpad and the address word of the three-byte memory command frame, plus the constants: family code, sizes, CRC polynomials, the ROM and memory command opcodes and the published timing and programming windows. The part is a serial 1-Wire device, so each register space is addressed by the byte address the memory commands carry, not by a bus offset. Grades: established means the manufacturer datasheet states the value; inferred means arithmetic on a stated value or a reading of the public Linux w1 driver the datasheet does not state. The part fitted to any SGI board, and its contents, are not stated by the datasheet and are not listed here.</doc>
   <space name="rom" unit="byte"/>
@@ -44,7 +44,7 @@
     <doc>Status byte 7: factory-programmed to 0x00 and the last byte of the status field, ahead of the CRC that Read Status returns. Write Status programs only the first seven bytes.</doc>
   </struct>
   <struct name="ADDRESS" size="2" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 5, 10 and 11 (TA1 and TA2)">
-    <doc>The two address bytes after a memory command byte, low byte TA1 (T7:T0) first, then TA2 (T15:T8). The part keeps the low seven bits and forces the nine upper bits to zero, so an address above 0x007f folds into the memory and the CRC the part returns no longer matches the master's (page 11).</doc>
+    <doc>The two address bytes after a memory command byte, low byte TA1 (T7:T0) first, then TA2 (T15:T8). For Write Memory the part keeps the low seven bits and forces the nine upper bits to zero, so an address above 0x007f folds into the memory and the CRC the part returns no longer matches the master's (page 11). The datasheet states this under Write Memory only: that the read commands fold the same way, and what an out-of-range status address does, are not stated.</doc>
     <field name="forced_zero" start="7" size="9" type="uint" grade="established"/>
     <field name="byte_address" start="0" size="7" type="uint" grade="established"/>
   </struct>
@@ -85,6 +85,7 @@
   <constant name="DS2502_SERIAL_BITS" value="0x30" grade="established"/>
   <constant name="DS2502_STATUS_BYTES" value="0x8" grade="established"/>
   <constant name="DS2502_STATUS_FACTORY_LAST" value="0x0" grade="established"/>
+  <constant name="DS2502_STATUS_PROGRAMMABLE_BYTES" value="0x7" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 6 and 12 (Figure 5; Write Status: the first seven status bytes read as ones before programming)"/>
   <constant name="DS2502_STATUS_WP_MASK" value="0xf" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 6 (Figure 5)"/>
   <constant name="DS2502_T_DP_MIN_US" value="0x5" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21"/>
   <constant name="DS2502_T_DV_MIN_US" value="0x5" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21"/>

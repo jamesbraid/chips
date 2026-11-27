@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "05eef337aca866fbf3f2833ea5ea262560cd3affe5ea280ecc823e56887b65fc",
+ "input_sha256": "867fad32182b83e7fed4265948039a3a35d91743874aac594f0fc2a93160f188",
  "schema": "defs-flat/1",
  "source": "devices/ds2502/registers.toml",
  "profile": "public",
@@ -540,6 +540,15 @@
    "count": 1,
    "grade": "established",
    "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_STATUS_PROGRAMMABLE_BYTES",
+   "value": 7,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 6 and 12 (Figure 5; Write Status: the first seven status bytes read as ones before programming)"
   },
   {
    "unit": "ds2502",

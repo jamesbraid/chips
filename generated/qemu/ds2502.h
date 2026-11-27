@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 05eef337aca866fbf3f2833ea5ea262560cd3affe5ea280ecc823e56887b65fc */
+/* input sha256 867fad32182b83e7fed4265948039a3a35d91743874aac594f0fc2a93160f188 */
 /* Maxim DS2502 1 Kbit add-only 1-Wire memory: ROM, commands, memory layout and
  * timing */
 /* Names are DS2502_*; name source: ours (each register and word names its own
@@ -117,6 +117,7 @@ FIELD(DS2502_ADDRESS, BYTE_ADDRESS, 0, 7) /* established */
 #define DS2502_DS2502_SERIAL_BITS 0x30u /* established */
 #define DS2502_DS2502_STATUS_BYTES 0x8u /* established */
 #define DS2502_DS2502_STATUS_FACTORY_LAST 0x0u /* established */
+#define DS2502_DS2502_STATUS_PROGRAMMABLE_BYTES 0x7u /* established */
 #define DS2502_DS2502_STATUS_WP_MASK 0xfu /* established */
 #define DS2502_DS2502_T_DP_MIN_US 0x5u /* established */
 #define DS2502_DS2502_T_DV_MIN_US 0x5u /* established */

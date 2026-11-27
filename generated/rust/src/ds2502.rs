@@ -1,7 +1,7 @@
 // @generated from devices/ds2502/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 05eef337aca866fbf3f2833ea5ea262560cd3affe5ea280ecc823e56887b65fc
+// input sha256 867fad32182b83e7fed4265948039a3a35d91743874aac594f0fc2a93160f188
 // Maxim DS2502 1 Kbit add-only 1-Wire memory: ROM, commands, memory layout and timing
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -130,7 +130,7 @@ pub mod status_factory {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x7;
 }
-/// The two address bytes after a memory command byte, low byte TA1 (T7:T0) first, then TA2 (T15:T8). The part keeps the low seven bits and forces the nin (established)
+/// The two address bytes after a memory command byte, low byte TA1 (T7:T0) first, then TA2 (T15:T8). For Write Memory the part keeps the low seven bits a (established)
 pub mod address {
     pub const WIDTH: u32 = 16;
     pub mod forced_zero { // bits 15:7, established
@@ -191,6 +191,7 @@ pub const DS2502_ROM_BITS: u32 = 0x40; // established
 pub const DS2502_SERIAL_BITS: u32 = 0x30; // established
 pub const DS2502_STATUS_BYTES: u32 = 0x8; // established
 pub const DS2502_STATUS_FACTORY_LAST: u32 = 0x0; // established
+pub const DS2502_STATUS_PROGRAMMABLE_BYTES: u32 = 0x7; // established
 pub const DS2502_STATUS_WP_MASK: u32 = 0xf; // established
 pub const DS2502_T_DP_MIN_US: u32 = 0x5; // established
 pub const DS2502_T_DV_MIN_US: u32 = 0x5; // established
