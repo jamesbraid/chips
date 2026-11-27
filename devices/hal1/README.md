@@ -97,6 +97,10 @@ status reads. Unknown: everything the three programs do not
 exercise, the part's identity, the revision value any real board returns, and why the host loader names the revision register
 differently from the register index the DSP stores (the DSP instruction reads index 5; the diagnostic's index 7 is the interrupt enable). Listed in [questions/ip20-audio.md](../../questions/ip20-audio.md).
 
+## Revision values seen on boards (2026-11-27)
+
+The IRIX 5.3 R3000-board kernel does not touch the audio part to print its revision: `get_dsp_hinv_info` (`kernel.o 0x4ff4`) walks the PROM's inventory list for the audio entry and keeps its state field (`dsp_rev_level`), and `hinv` prints that as `Iris Audio Processor: revision N` [binary, established]. So the printed number is the revision the PROM's DSP program read from the gate array's revision key. Published `hinv` captures (Usenet, 2026-11-27, about 100 post snippets per board family, reposts possible): R3000 Indigos print 3 (38) or 10 (25); R4000 Indigos print 10 in every one that shows it (70). No capture records the board id word, PROM revision or chip revision beside the audio revision, so which board revision gives 3 or 10 is **unknown**; see the pairings with the SCSI chip on [the IP12 platform page](../../platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows).
+
 ## Review (2026-11-23)
 
 Examined revision `6dafb53c` against both PROM tables (decoded by hand against the DSP56001 manual), the public audio diagnostic and its

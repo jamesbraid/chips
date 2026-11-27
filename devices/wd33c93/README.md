@@ -148,23 +148,19 @@ guest prints the message, reads status `0x00` and demotes the chip to plain mode
 the error message; one that returned another status would silently demote the chip to plain mode. A qtest can discriminate:
 own ID `0xa8`, command 0, INT set, status 1; own ID `0x80`, command 0, status 0.
 
-Index `0x03` after the Reset reads back zero on an A part (data sheet 6.3.2: registers `0x01`-`0x16` are cleared), which is below 11,
-so IRIX records type 4. NetBSD's driver comment says the byte "is valid with RAF on wd33c93b", i.e. a 33C93B with bit 5 of own ID
-set returns a revision code there (the IRIX writes bit 5 in `0xa8`). That the revision code on a B is 11 or more is **inferred**
-from the IRIX compare and the NetBSD comment together; no B part is documented as fitted to an Indigo.
+Index `0x03` after the Reset: IRIX stores this byte as the chip's revision (`wd93reset`, IP12 5.3 `wd93.o 0x2a0c`, `sb` to the info structure at `+4`; the IP12 5.3 `wd93hinv`, `0xbc0`, passes it to the inventory as the unit field, which the shipped header documents as the microcode revision for A and B parts) and `hinv` prints it. Published `hinv` captures show what the parts return with the driver's own ID `0xa8` (RAF set): a WD33C93A prints `revision 9` and a WD33C93B `revision C` or `D` (see below), so the A part does **not** read zero here: the data sheet's "registers cleared by reset" does not cover index `0x03` when RAF is set (**observed**; **inferred** that the bytes are 9, 12 and 13). The type threshold agrees: below 11 is type 4 (A), 11 and above type 8 (B). NetBSD's `rev=0` on an R3000 Indigo is then a read without RAF (inferred from its own comment).
 
 ## Chip revision detection (established for the sequence; revision values inferred)
 
 | Probe | WD33C93 | WD33C93A | WD33C93B |
 |---|---|---|---|
 | Reset status | `0x00` | `0x00` with EAF clear, `0x01` with EAF set | same as the A |
-| Index `0x03` after Reset with own ID bit 5 set | zero | zero | a revision code, inferred 11 or more by the IRIX test |
+| Index `0x03` after Reset with own ID bit 5 set | zero | 9 (observed in `hinv`) | 12 (rev C) or 13 (rev D) (observed as `C`, `D`; IRIX test: 11 or more) |
 | Queue tag register (`0x1a`) write/read-back (NetBSD only) | n/a | does not stick | sticks |
 | Status `0x01` after Reset | not reachable | yes | yes |
 
 IRIX and the PROM test only the first two rows. They do not use the queue-tag test, the B's fast SCSI bit or its tag
-messages. A model should answer as a WD33C93A (status `0x01`, index `0x03` zero, no queue tag register); that is what a public
-NetBSD capture of an R3000 Indigo reports ("WD33C93A, rev=0"). Which part the R4000 board carries is **unknown**; the 4.0.5D PROM
+messages. A model should answer as the variant it is configured for (status `0x01`; index `0x03` after a Reset with own ID bit 5 set reads 9 for the A, 12 or 13 for the B; no queue tag register on an A). **Which part boards carry (observed, Usenet `hinv`, 2026-11-27):** R3000 Indigos report A revision 9 (39 of 97 snippets that print a variant) or B revision C or D (58); R4000 Indigos report B in 95 of 95: revision C 69, D 26, never A. The pairing with the audio revision and the board revision is on the [IP12 platform page](../../platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows). Whether an R4000 board could carry an A is open. The 4.0.5D PROM
 and IRIX run on both an A and a plain part, and the IRIX driver chooses its CDB-size mode from status `0x01` alone (`startwd93`
 writes the CDB length into own ID only when the chip type has bit 2 or 3 set).
 

@@ -181,7 +181,7 @@ reset_grade = "established"
 reset_from = "data sheet 6.3.2"
 grade = "established"
 from = "data sheet 6.2.6 to 6.2.12 (registers 03h to 0Eh); IRIX startwd93 (0x2e90, writes up to 12 bytes through the data port after selecting 03h); PROM 4.0.5D 0xbfc14f4c"
-doc = "CDB bytes 1 to 12 for Select-and-Transfer. The same offsets are total sectors, heads, cylinders, logical address and head and cylinder numbers for Translate Address. The 12 bytes are written with one address-port write of 3 and as many data-port writes as the CDB has bytes, using the auto-increment (IRIX stops at 12, rounding a 13+ byte count down). On a WD33C93B with RAF set, index 3 reads back a revision code after Reset (below). A qtest can discriminate: auto-increment and cdb1 reading zero after reset."
+doc = "CDB bytes 1 to 12 for Select-and-Transfer. The same offsets are total sectors, heads, cylinders, logical address and head and cylinder numbers for Translate Address. The 12 bytes are written with one address-port write of 3 and as many data-port writes as the CDB has bytes, using the auto-increment (IRIX stops at 12, rounding a 13+ byte count down). After a Reset with own ID bit 5 set (the driver's 0xa8), index 3 reads back the chip revision instead of zero: 9 on the A and 12 or 13 on the B (observed through hinv captures; IRIX takes 11 or more as a B). See the README. A qtest can discriminate: auto-increment, and cdb1 reading the configured revision after a Reset with own ID 0xa8 (zero if bit 5 was clear)."
 
 [registers.target_lun]
 offset = 0x0f

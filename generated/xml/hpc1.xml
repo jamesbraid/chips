@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 c945098be39a31626319f729aee1adf6dbb1de95a499b4cd9e73efa192e5cdeb -->
+<!-- input sha256 47c4820a28f76fdc1c727857b4c79ef3b6d00f93de6eba4439d9452045a0781b -->
 <genxml unit="hpc1" prefix="HPC1" title="SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)" from="IRIX developer header">
   <doc>The first-generation peripheral controller of the Indigo: Ethernet, SCSI and parallel-port DMA channels, the DSP audio interface, an endian and revision byte, the auxiliary byte that bit-bangs the serial EEPROM, and the decode of the peripheral windows behind it (Ethernet, SCSI, serial, clock, interrupt controller). Offsets are from the start of one HPC1 window; the primary HPC1 sits at physical 1fb80000. Every register sits in a 32-bit slot and a narrower register uses the byte lane its field bits name. Grades say how each item was derived: established means read in a shipped IRIX driver object, the shipped developer header, a PROM image or a public driver as the source records; inferred means a reasoned reading, with the reasoning in devices/hpc1/README.md. No specification for the HPC1 is held.</doc>
   <space name="hpc1" unit="byte"/>
@@ -175,7 +175,7 @@
     <field name="go" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="DSP_COUNTER" size="4" grade="inferred" from="IRIX developer header; public IRIX diagnostic audiotst.asm; the IRIX microcode" register="yes" offset="0x194" access="r" space="hpc1" reset="unknown">
-    <doc>A free-running 24-bit counter, read only. The IRIX microcode timestamps sample times with it and times its own instruction rate against it; the public audio diagnostic's comment calls it the GIO bus clock. Its rate is not stated in any held source.</doc>
+    <doc>A free-running 24-bit counter, read only. The IRIX microcode timestamps sample times with it and times its own instruction rate against it; the public audio diagnostic's comment calls it the GIO bus clock. The R3000 Indigo kernel reads it as its cycle counter, keeping successive differences modulo 2^24, and reports the period as 30030 ps (no graphics board or one LG1), 40000 ps (a GR2 or two or more LG1) or 33333 ps (a GR1); that the counter runs from the GIO clock is inferred from the match, not stated. The kernel adds current minus previous, so it counts up; reset value unknown.</doc>
   </struct>
   <struct name="DSP_HAND_TX" size="4" grade="established" from="IRIX developer header; public IRIX diagnostic; both IRIX drivers; the IRIX microcode" register="yes" offset="0x198" access="rw" space="hpc1" reset="unknown">
     <doc>Handshake transmit word, written by the DSP for the host. A DSP store sets host status bit 1; a host read of this word sets the DSP's own status bit 5 (the IRIX microcode queues further words behind that event).</doc>
