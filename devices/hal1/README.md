@@ -124,6 +124,6 @@ soft interrupt is never raised; the rate fields of registers 9 and 10 match the 
 
 ## Follow-up (2026-11-26, chime rate)
 
-Decoded the tune data in both PROMs: the notes are equal-tempered C4, E4, G4 and C5 at a 48 kHz frame rate and 46.7 cents flat at 44.1 kHz, so the tune was written for 48 kHz (**established**; see [the tune table](../../platforms/ip20/audio.md#the-prom-tune-player)).
+Decoded the tune data in both PROMs: the notes are equal-tempered C4, E4, G4 and C5 at a 48 kHz frame rate and 146.7 cents flat (about 1.47 semitones) at 44.1 kHz, so the tune was written for 48 kHz (**established**; see [the tune table](../../platforms/ip20/audio.md#the-prom-tune-player)).
 A chime pitch of 284.9 Hz reported from a model run was a WAV read at the wrong rate (the file is 44,100 Hz); read at its own rate it shows 261.8, 329.7, 392.3 and 523.5 Hz. The PROM's `tx_ctl` of `0x8d` is source 3 (AES receiver), re-checked against the shipped header's macros, the diagnostic's table and the PROM source's comment; the 44.1 kHz crystal is `0x85` (**established**). The clock source 3 delivers with no digital input and the sense of bit 7 stay **unknown**
 ([clocks section](../../platforms/ip20/audio-microcode.md#clocks-and-timing)).

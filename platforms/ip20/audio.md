@@ -157,7 +157,7 @@ rate exactly, and the tune's length in time follows it too. Decoding the 80 long
 | C5 | 2.790673 | 523.25 Hz (C5, 0.0 cents) | 480.74 Hz |
 
 The other increments (C6 at 5.581345 and F4 at 1.862551 in the first two notes, the F-sharp chord at 0.986652, 1.973304, 3.946607 and 7.893214) land on equal-tempered pitches the same way at 48 kHz.
-At 44.1 kHz every pitch is 44.1/48 = 0.91875 times its value, 46.7 cents flat, which lands between equal-tempered pitches (the C4 becomes 240.37 Hz, between A-sharp 3 and B3), and the power-on tune
+At 44.1 kHz every pitch is 44.1/48 = 0.91875 times its value, 146.7 cents flat (about 1.47 semitones), which lands between equal-tempered pitches (the C4 becomes 240.37 Hz, between A-sharp 3 and B3), and the power-on tune
 lasts 1.900 s instead of 1.745 s. So the tune was written for a 48 kHz frame rate: **established** (the constants in both binaries, the source's explicit 48000 and the arithmetic; the equal-temperament match is exact to the
 precision of the 24-bit fraction). The decode of the long-word layout (integer half, fraction half) rests on the player's own code: `add` of the long word into a phase whose fraction is the accumulator's low word, the integer part
 taken as the table index step; read in the public source and equal to the shipped program words.
@@ -174,7 +174,7 @@ C5 523.25 Hz, F#4 369.99 Hz) **when the frame rate is 48 kHz**. Which frame rate
 **A model measurement, and a trap in it (2026-11-26).** A run of the PROM chime in the QEMU model (model behaviour, not hardware evidence; the model clocks source 3 at 48 kHz) wrote a WAV whose header says 44,100 Hz, because the
 QEMU WAV backend defaults to that rate and resamples the model's 48 kHz voice to it. Read at the header's rate the file shows one stretch of 1.4312 s (68,700 samples at 48 kHz: the tune minus its silent first note, as expected) with
 spectral peaks at 261.8, 329.7, 392.3 and 523.5 Hz, which agrees with the table. Read as if it were a 48 kHz file the same samples show 284.9, 358.9, 427.0 and 569.8 Hz and a 1.315 s stretch: a factor of 48/44.1 on
-both, which is 1.5 semitones sharp of C and is not a property of the chime. The earlier note that the model found 260, 328, 392 and 524 Hz agrees with the corrected reading.
+both, which is 146.7 cents (about 1.47 semitones) sharp and is not a property of the chime. The earlier note that the model found 260, 328, 392 and 524 Hz agrees with the corrected reading.
 
 **Who calls it** (public source, `stand/arcs/IP20prom/IP20.c` and `stand/arcs/ide/IP20/pon/pon_more.c`, flag 0):
 
