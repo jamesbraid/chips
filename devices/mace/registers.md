@@ -1,6 +1,6 @@
 <!-- generated from devices/mace/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 2c7bceac359019483e2792e8e7297c9ce4c0e22b358d3b5897f521ae65eacdbd -->
+<!-- input sha256 9ea4e6725d4ff999893bf5122ae83e4942548a982ddc747ea1d02e77268758c2 -->
 
 # MACE (O2 I/O ASIC)
 
@@ -24,7 +24,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `vout_vhw_cfg` | 0x200058 | r | 64 |  |  | unknown | established | census: 1 sites, 1 routines |
 | `eth_mac_control` | 0x280000 | rw | 32 |  |  | unknown | established | census: 5 sites, 3 routines |
 | `eth_rx_fifo` | 0x280040 | r | 8 |  |  | unknown | established | census: 7 sites, 1 routines |
-| `eth_internal_ram` | 0x280100 | rw | 32 |  |  | unknown | established | census: 5 sites, 1 routines |
+| `eth_mcl_rx_fifo` | 0x280100 | rw | 32 |  |  | unknown | established | census: 5 sites, 1 routines |
 | `aud_control` | 0x300000 | rw | 64 |  |  | unknown | established | census: 12 sites, 7 routines |
 | `aud_codec_control` | 0x300008 | rw | 64 |  |  | unknown | established | census: 4 sites, 4 routines |
 | `aud_codec_mask` | 0x300010 | rw | 64 |  |  | unknown | established | census: 3 sites, 2 routines |
@@ -104,7 +104,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `eth_rx_fifo`
 
-### Register `eth_internal_ram`
+### Register `eth_mcl_rx_fifo`
 
 ### Register `aud_control`
 

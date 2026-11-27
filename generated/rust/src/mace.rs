@@ -1,6 +1,6 @@
 // @generated from devices/mace/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 2c7bceac359019483e2792e8e7297c9ce4c0e22b358d3b5897f521ae65eacdbd
+// input sha256 9ea4e6725d4ff999893bf5122ae83e4942548a982ddc747ea1d02e77268758c2
 // MACE (O2 I/O ASIC)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -52,7 +52,7 @@ pub mod eth_rx_fifo {
     pub const OFFSET: u64 = 0x280040;
 }
 /// (established)
-pub mod eth_internal_ram {
+pub mod eth_mcl_rx_fifo {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x280100;
 }

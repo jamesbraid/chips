@@ -90,14 +90,16 @@ width = 8
 grade = "established"
 from = "census: 7 sites, 1 routines"
 name_source = "public"
-name_cite = "NetBSD sys/arch/sgimips/mace/if_mecreg.h MEC_RX_FIFO; Linux asm/ip32/mace.h struct mace_ethernet rx_fifo"
+name_cite = "NetBSD sys/arch/sgimips/mace/if_mecreg.h MEC_RX_FIFO; MACE I/O ASIC Specification, chip revision 2.0, table 37 (RX mcl FIFO w/r/d)"
 
-[registers.eth_internal_ram]
+[registers.eth_mcl_rx_fifo]
 offset = 0x280100
 access = "rw"
 width = 32
 grade = "established"
 from = "census: 5 sites, 1 routines"
+name_source = "public"
+name_cite = "NetBSD sys/arch/sgimips/mace/if_mecreg.h MEC_MCL_RX_FIFO; Linux asm/ip32/mace.h struct mace_ethernet rx_fifo; MACE I/O ASIC Specification, chip revision 2.0, table 37 (MCL Receive FIFO) and table 46 (Receive Message Cluster FIFO Data Port)"
 
 # ---- audio
 [registers.aud_control]
@@ -296,7 +298,7 @@ width = 64
 grade = "established"
 from = "census: 23 sites, 6 routines"
 name_source = "public"
-name_cite = "Linux asm/ip32/mace.h struct mace_parport cntlstat"
+name_cite = "Linux asm/ip32/mace.h struct mace_parport cntlstat; MACE I/O ASIC Specification, chip revision 2.0, table 52 (Parallel Cntl/Status)"
 
 [registers.par_diagnostic]
 offset = 0x314018
