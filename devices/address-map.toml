@@ -1,8 +1,18 @@
-# Physical address windows per platform, as the chips pages state them. Each entry is cited in `from`.
-# No `length` means the page gives no extent. Under sn2-shub2, `base` is a node offset as the SHub 2 pages write it.
-# `unit` names a devices/ directory, or "none" when no register map covers the window.
+# Address windows per platform, as the chips pages state them. Each entry is cited in `from` (a page, with #anchor).
+# No `length` means the page gives no extent. `unit` is a register-map unit name, or "none" when no register map covers the window.
+# `kind` is registers, ram, flash, rom, or bus for a slot or bus window. `space` is "physical" (default) or "node-local":
+# a node-local `base` is an offset that `base_formula` turns into a physical address. retools tools/defs/address-map-check reads this file.
 
 # ---- IP12 (R3000 Indigo, Personal IRIS) ----
+
+[[region]]
+platform = "ip12"
+name = "main memory, contiguous from 0"
+base = 0x0
+unit = "none"
+kind = "ram"
+grade = "established"
+from = "platforms/ip12/README.md#address-map"
 
 [[region]]
 platform = "ip12"
@@ -16,11 +26,70 @@ from = "platforms/ip12/README.md#address-map"
 
 [[region]]
 platform = "ip12"
+name = "VME A32 non-privileged window, Personal IRIS only"
+base = 0x10000000
+length = 0xc000000
+unit = "none"
+kind = "bus"
+grade = "established"
+from = "platforms/ip12/README.md#address-map"
+
+[[region]]
+platform = "ip12"
+name = "VME A24 supervisor window, Personal IRIS only"
+base = 0x1c000000
+length = 0x1000000
+unit = "none"
+kind = "bus"
+grade = "established"
+from = "platforms/ip12/README.md#address-map"
+
+[[region]]
+platform = "ip12"
+name = "VME A16 supervisor window, Personal IRIS only"
+base = 0x1d000000
+length = 0x10000
+unit = "none"
+kind = "bus"
+grade = "established"
+from = "platforms/ip12/README.md#address-map"
+
+[[region]]
+platform = "ip12"
+name = "VME A16 non-privileged window, Personal IRIS only"
+base = 0x1d100000
+length = 0x10000
+unit = "none"
+kind = "bus"
+grade = "established"
+from = "platforms/ip12/README.md#address-map"
+
+[[region]]
+platform = "ip12"
+name = "VME interrupt acknowledge, Personal IRIS only"
+base = 0x1df00000
+unit = "none"
+kind = "bus"
+grade = "established"
+from = "platforms/ip12/README.md#address-map"
+
+[[region]]
+platform = "ip12"
+name = "VME A24 non-privileged window, Personal IRIS only"
+base = 0x1e000000
+length = 0x1000000
+unit = "none"
+kind = "bus"
+grade = "established"
+from = "platforms/ip12/README.md#address-map"
+
+[[region]]
+platform = "ip12"
 name = "graphics slot"
 base = 0x1f000000
 length = 0x400000
 unit = "none"
-kind = "registers"
+kind = "bus"
 grade = "established"
 from = "platforms/ip12/README.md#address-map"
 
@@ -57,7 +126,7 @@ name = "GIO option slot 0"
 base = 0x1f400000
 length = 0x200000
 unit = "none"
-kind = "registers"
+kind = "bus"
 grade = "established"
 from = "platforms/ip12/README.md#address-map"
 
@@ -67,13 +136,13 @@ name = "GIO option slot 1"
 base = 0x1f600000
 length = 0x200000
 unit = "none"
-kind = "registers"
+kind = "bus"
 grade = "established"
 from = "platforms/ip12/README.md#address-map"
 
 [[region]]
 platform = "ip12"
-name = "HPC1 id address, presence unknown"
+name = "further HPC1 at 0x1f900000, presence unknown"
 base = 0x1f900000
 unit = "hpc1"
 kind = "registers"
@@ -82,7 +151,7 @@ from = "platforms/ip12/README.md#address-map"
 
 [[region]]
 platform = "ip12"
-name = "HPC1 id address, presence unknown"
+name = "further HPC1 at 0x1f980000, presence unknown"
 base = 0x1f980000
 unit = "hpc1"
 kind = "registers"
@@ -91,7 +160,7 @@ from = "platforms/ip12/README.md#address-map"
 
 [[region]]
 platform = "ip12"
-name = "HPC1 id address, presence unknown"
+name = "further HPC1 at 0x1fb00000, presence unknown"
 base = 0x1fb00000
 unit = "hpc1"
 kind = "registers"
@@ -126,7 +195,7 @@ length = 0x40
 unit = "int2"
 kind = "registers"
 grade = "established"
-from = "platforms/ip12/README.md#differences-by-device"
+from = "devices/int2/README.md#register-window-established"
 
 [[region]]
 platform = "ip12"
@@ -136,7 +205,7 @@ length = 0x40
 unit = "z85c30"
 kind = "registers"
 grade = "established"
-from = "platforms/ip12/README.md#differences-by-device"
+from = ["platforms/ip12/README.md#differences-by-device", "platforms/ip20/address-map.md#the-map"]
 
 [[region]]
 platform = "ip12"
@@ -146,7 +215,7 @@ length = 0x80
 unit = "dp8573a"
 kind = "registers"
 grade = "established"
-from = "platforms/ip12/README.md#differences-by-device"
+from = "devices/dp8573a/README.md#window-and-byte-lane-established"
 
 [[region]]
 platform = "ip12"
@@ -201,6 +270,16 @@ from = "platforms/ip20/address-map.md#the-map"
 
 [[region]]
 platform = "ip20"
+name = "EISA I/O and memory window in the MC's map, no EISA bus on this board"
+base = 0x80000
+length = 0x7f80000
+unit = "none"
+kind = "bus"
+grade = "established"
+from = "platforms/ip20/address-map.md#the-map"
+
+[[region]]
+platform = "ip20"
 name = "main memory, low window"
 base = 0x08000000
 length = 0x10000000
@@ -225,7 +304,7 @@ name = "graphics slot"
 base = 0x1f000000
 length = 0x400000
 unit = "none"
-kind = "registers"
+kind = "bus"
 grade = "established"
 from = "platforms/ip20/address-map.md#the-map"
 
@@ -235,7 +314,7 @@ name = "GIO option slot 0"
 base = 0x1f400000
 length = 0x200000
 unit = "none"
-kind = "registers"
+kind = "bus"
 grade = "established"
 from = "platforms/ip20/address-map.md#the-map"
 
@@ -245,6 +324,24 @@ name = "GIO option slot 1"
 base = 0x1f600000
 length = 0x400000
 unit = "none"
+kind = "bus"
+grade = "established"
+from = "platforms/ip20/address-map.md#the-map"
+
+[[region]]
+platform = "ip20"
+name = "third HPC1 id address on a GIO card, presence unknown"
+base = 0x1f900000
+unit = "hpc1"
+kind = "registers"
+grade = "established"
+from = "platforms/ip20/address-map.md#the-map"
+
+[[region]]
+platform = "ip20"
+name = "second HPC1 id address on a GIO card, presence unknown"
+base = 0x1f980000
+unit = "hpc1"
 kind = "registers"
 grade = "established"
 from = "platforms/ip20/address-map.md#the-map"
@@ -287,7 +384,7 @@ length = 0x40
 unit = "int2"
 kind = "registers"
 grade = "established"
-from = "platforms/ip20/address-map.md#the-map"
+from = "devices/int2/README.md#register-window-established"
 
 [[region]]
 platform = "ip20"
@@ -307,7 +404,7 @@ length = 0x80
 unit = "dp8573a"
 kind = "registers"
 grade = "established"
-from = "platforms/ip20/address-map.md#the-map"
+from = "devices/dp8573a/README.md#window-and-byte-lane-established"
 
 [[region]]
 platform = "ip20"
@@ -338,16 +435,26 @@ kind = "rom"
 grade = "established"
 from = "platforms/ip20/address-map.md#the-map"
 
+[[region]]
+platform = "ip20"
+name = "EISA memory window in the MC's map, no EISA bus on this board"
+base = 0x80000000
+length = 0x80000000
+unit = "none"
+kind = "bus"
+grade = "established"
+from = "platforms/ip20/address-map.md#the-map"
+
 # ---- IP22 (Indy, Indigo2) ----
 
 [[region]]
 platform = "ip22"
 name = "HPC3 chip I/O space"
 base = 0x1fb80000
-unit = "hpc3"
+unit = "none"
 kind = "registers"
 grade = "established"
-from = "devices/hal2/registers-extra.toml (HPC3_IO_BASE); platforms/ip22/prom-environment.md"
+from = ["devices/hal2/registers-extra.toml", "platforms/ip22/prom-environment.md#review-ip22-prom-environment-f3d2d71"]
 
 [[region]]
 platform = "ip22"
@@ -356,7 +463,7 @@ base = 0x1fbd9800
 unit = "none"
 kind = "registers"
 grade = "established"
-from = "platforms/ip22/prom-environment.md, reads table"
+from = "platforms/ip22/prom-environment.md#review-ip22-prom-environment-f3d2d71"
 
 [[region]]
 platform = "ip22"
@@ -365,7 +472,7 @@ base = 0x1fbd8000
 unit = "hal2"
 kind = "registers"
 grade = "established"
-from = "devices/hal2/registers.toml (PIO_BASE)"
+from = "devices/hal2/registers.toml"
 
 # ---- IP32 (O2) ----
 
@@ -377,136 +484,175 @@ length = 0x400000
 unit = "none"
 kind = "rom"
 grade = "established"
-from = "platforms/ip32/prom-rom.md, Decode section"
+from = "platforms/ip32/prom-rom.md#decode-established-crime-p-3-4-mace-p-133"
 
-# ---- SHub 2 (Altix, SN2): node offsets as the pages write them ----
+# ---- SHub 2 (Altix, SN2): `base` is a register offset in the node-local space, as the SHub 2 pages write it ----
+# Offsets are the PROM name table's 32-bit values. A chip access adds the window base, local or the node's global one.
 
 [[region]]
 platform = "sn2-shub2"
 name = "SH2_MMRBIST_BASE, BIST address word"
+space = "node-local"
+base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
 base = 0x20080
 length = 0x8
-unit = "shub"
+unit = "shub2"
 kind = "registers"
 grade = "established"
-from = "devices/shub/shub2-memctl-init.md, section 6 (register table)"
+from = "devices/shub/shub2-memctl-init.md#6-the-memory-test-command-in-full-steps-22-to-24"
 
 [[region]]
 platform = "sn2-shub2"
 name = "SH2_MMRBIST_ERR"
+space = "node-local"
+base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
 base = 0x80
 length = 0x8
-unit = "shub"
+unit = "shub2"
 kind = "registers"
 grade = "established"
-from = "devices/shub/shub2-memctl-init.md, section 6 (register table)"
+from = "devices/shub/shub2-memctl-init.md#6-the-memory-test-command-in-full-steps-22-to-24"
 
 [[region]]
 platform = "sn2-shub2"
 name = "SH2_MMRBIST_CTL, BIST command word"
+space = "node-local"
+base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
 base = 0x20088
 length = 0x8
-unit = "shub"
+unit = "shub2"
 kind = "registers"
 grade = "established"
-from = "devices/shub/shub2-memory-test.md, section 2 (port and command writes)"
+from = "devices/shub/shub2-memory-test.md#2-every-access-from-the-stop-in-order-node-0-bank-0-of-2-gib-each-access-is-preceded-by-the-two-reads-of-v-0x2_2011_0000-that-form-the-node-address"
 
 [[region]]
 platform = "sn2-shub2"
-name = "BIST port DQLP (XBIST/YBIST H and L, mask)"
+name = "BIST port DQLP (XBIST/YBIST H and L, error words, mask)"
+space = "node-local"
+base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
 base = 0x38000
 length = 0x848
-unit = "shub"
+unit = "shub2"
 kind = "registers"
 grade = "established"
-from = "devices/shub/shub2-memory-test.md, section 2 (port and command writes)"
+from = "devices/shub/shub2-memory-test.md#2-every-access-from-the-stop-in-order-node-0-bank-0-of-2-gib-each-access-is-preceded-by-the-two-reads-of-v-0x2_2011_0000-that-form-the-node-address"
 
 [[region]]
 platform = "sn2-shub2"
-name = "BIST port DQLS (XBIST/YBIST H and L, mask)"
+name = "BIST port DQLS (XBIST/YBIST H and L, error words, mask)"
+space = "node-local"
+base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
 base = 0x48000
 length = 0x848
-unit = "shub"
+unit = "shub2"
 kind = "registers"
 grade = "established"
-from = "devices/shub/shub2-memory-test.md, section 2 (port and command writes)"
+from = "devices/shub/shub2-memory-test.md#2-every-access-from-the-stop-in-order-node-0-bank-0-of-2-gib-each-access-is-preceded-by-the-two-reads-of-v-0x2_2011_0000-that-form-the-node-address"
 
 [[region]]
 platform = "sn2-shub2"
-name = "BIST port DQRP (XBIST/YBIST H and L, mask)"
+name = "BIST port DQRP (XBIST/YBIST H and L, error words, mask)"
+space = "node-local"
+base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
 base = 0x58000
 length = 0x848
-unit = "shub"
+unit = "shub2"
 kind = "registers"
 grade = "established"
-from = "devices/shub/shub2-memory-test.md, section 2 (port and command writes)"
+from = "devices/shub/shub2-memory-test.md#2-every-access-from-the-stop-in-order-node-0-bank-0-of-2-gib-each-access-is-preceded-by-the-two-reads-of-v-0x2_2011_0000-that-form-the-node-address"
 
 [[region]]
 platform = "sn2-shub2"
-name = "BIST port DQRS (XBIST/YBIST H and L, mask)"
+name = "BIST port DQRS (XBIST/YBIST H and L, error words, mask)"
+space = "node-local"
+base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
 base = 0x68000
 length = 0x848
-unit = "shub"
+unit = "shub2"
 kind = "registers"
 grade = "established"
-from = "devices/shub/shub2-memory-test.md, section 2 (port and command writes)"
+from = "devices/shub/shub2-memory-test.md#2-every-access-from-the-stop-in-order-node-0-bank-0-of-2-gib-each-access-is-preceded-by-the-two-reads-of-v-0x2_2011_0000-that-form-the-node-address"
 
 [[region]]
 platform = "sn2-shub2"
-name = "block transfer engines 0 to 3 (CSR, source, destination, notify)"
+name = "block transfer engines 0 to 3 (CSR, source, destination, notify), span from engine 0 to the last word of engine 3"
+space = "node-local"
+base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
 base = 0x30040000
 length = 0x30188
-unit = "shub"
+unit = "shub2"
 kind = "registers"
 grade = "established"
-from = "devices/shub/README.md, Block transfer engines on SHub 2"
+from = "devices/shub/README.md#block-transfer-engines-on-shub-2"
 
 [[region]]
 platform = "sn2-shub2"
 name = "directory access, port DQLP"
+space = "node-local"
+base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
 base = 0x31000
 length = 0x8
-unit = "shub"
+unit = "shub2"
 kind = "registers"
 grade = "established"
-from = "devices/shub/shub2-to-shell.md, section 3"
+from = "devices/shub/shub2-to-shell.md#3-switch-to-ram-and-the-restore-0xff4d4420-0xff4d5060"
 
 [[region]]
 platform = "sn2-shub2"
 name = "directory access, port DQRP"
+space = "node-local"
+base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
 base = 0x51000
 length = 0x8
-unit = "shub"
+unit = "shub2"
 kind = "registers"
 grade = "established"
-from = "devices/shub/shub2-to-shell.md, section 3"
+from = "devices/shub/shub2-to-shell.md#3-switch-to-ram-and-the-restore-0xff4d4420-0xff4d5060"
 
 [[region]]
 platform = "sn2-shub2"
-name = "memory and directory registers, 0x3_0100 to 0x3_0370"
+name = "memory and directory registers, port DQLP, 0x3_0100 to 0x3_0370"
+space = "node-local"
+base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
 base = 0x30100
 length = 0x278
-unit = "shub"
+unit = "shub2"
 kind = "registers"
 grade = "established"
-from = "devices/shub/shub2-to-shell.md, section 9 (ready-to-model rows)"
+from = "devices/shub/shub2-to-shell.md#9-ready-to-model-rows-for-reaching-shell-on-one-node"
+
+[[region]]
+platform = "sn2-shub2"
+name = "memory and directory registers, port DQRP, 0x5_0100 to 0x5_0370"
+space = "node-local"
+base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
+base = 0x50100
+length = 0x278
+unit = "shub2"
+kind = "registers"
+grade = "established"
+from = "devices/shub/shub2-to-shell.md#9-ready-to-model-rows-for-reaching-shell-on-one-node"
 
 [[region]]
 platform = "sn2-shub2"
 name = "memory bank registers, 0x1_0000 to 0x1_00f8"
+space = "node-local"
+base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
 base = 0x10000
 length = 0x100
-unit = "shub"
+unit = "shub2"
 kind = "registers"
 grade = "established"
-from = "devices/shub/shub2-to-shell.md, section 9 (ready-to-model rows)"
+from = "devices/shub/shub2-to-shell.md#9-ready-to-model-rows-for-reaching-shell-on-one-node"
 
 [[region]]
 platform = "sn2-shub2"
 name = "NODE_PRESENT_TABLE, 128 registers"
+space = "node-local"
+base_formula = "local window 0x2_0000_0000 + base; node n global window 0x3_0000_0000 | n << (40 - V) | base, V read from node-local offset 0x20110000"
 base = 0x10061400
 length = 0x400
-unit = "shub"
+unit = "shub2"
 kind = "registers"
 grade = "established"
-from = "devices/shub/shub2-memctl-init.md, section 5"
+from = "devices/shub/shub2-memctl-init.md#5-the-accesses-after-the-stop-in-order-node-0-one-node"
