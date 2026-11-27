@@ -1,7 +1,7 @@
 /* generated from devices/shub/registers.shub2.toml by defs-gen - do not edit,
  * change the source */
 /* defs-gen 4 */
-/* input sha256 4d6c29d6f783ee6bc019be83c3ad8e044086b98dbe891bb676c16709321aa97f */
+/* input sha256 94e6bf5ea2f01565933b261b1a6a31078da3c07caafe10382dafbdd80bce360f */
 /* SHub 2 registers outside the I/O interface, differences from SHub 1 */
 #ifndef SHUB2_GEN_H
 #define SHUB2_GEN_H
@@ -1565,14 +1565,15 @@
 #define SHUB2_NI1_LINK_PROBE_STRIDE                  16
 
 /*
- * Board type word. The PROM stores the board type here and then checks it
- * (accepted values 0x7b, 0x200, 0xa00, 0xe00; any other prints "unknown board
- * type" and returns, after the store) and eight later sites call the 64-bit
- * read helper on it (one ninth site was not classified); one of them is a
- * predicate that returns whether it equals 0xe00. Nothing zeroes it before the
- * store. Offset in the local window (add 0x2_0000_0000); the name is the PROM's
- * own register-name table, not Linux. A node crossbar debug-compare register by
- * name; the PROM uses it as 64-bit storage (inferred).
+ * Board type word. The PROM stores the board type here once and then checks its
+ * stack copy, not the register (accepted values 0x7b, 0x200, 0xa00, 0xe00; any
+ * other prints "unknown board type" and returns, after the store) and eight
+ * later sites call the 64-bit read helper on it (one ninth site was not
+ * classified); one of them is a predicate that returns whether it equals 0xe00.
+ * Nothing zeroes it before the store. Offset in the local window (add
+ * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux. A
+ * node crossbar debug-compare register by name; the PROM uses it as 64-bit
+ * storage (inferred).
  */
 /* xn_iilb_pi_cmp_exp_data0: rw64, reset unknown */
 /* established */
