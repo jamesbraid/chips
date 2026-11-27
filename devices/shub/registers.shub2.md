@@ -1,6 +1,6 @@
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 51ea8643e7caaffa884630d0b0852c277b395d030c3ed6e853098b8f14f5bbc1 -->
+<!-- input sha256 70fcb7ec4b9afa53a6a328d420a08d335d96409f2b8d09759b5fa108f576e20e -->
 
 # SHub 2 registers outside the I/O interface, differences from SHub 1
 
@@ -67,6 +67,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `l1_to_asic_status` | 0x10038180 | rw | 64 |  |  | unknown | established |  |
 | `rack_slot_data` | 0x10038200 | r | 64 |  |  | unknown | established |  |
 | `gc_src_ctrl` | 0x10060700 | rw | 64 |  |  | unknown | established |  |
+| `lb_pi_gclk_sel` | 0x10060800 | w | 64 |  |  | unknown | established |  |
 | `ipi_access` | 0x10060c00 | rw | 64 | 4 |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `node_id` | 0x10060f00 | rw | 64 |  |  | unknown | established |  |
 | `vec_data` | 0x10067000 | rw | 64 |  |  | unknown | established |  |
@@ -88,8 +89,11 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `scratch8` | 0x101d0400 | rw | 64 |  |  | unknown | established |  |
 | `scratch9` | 0x101d0480 | rw | 64 |  |  | unknown | established |  |
 | `scratch24` | 0x101d0c00 | rw | 64 |  |  | unknown | established |  |
+| `crb_message_control` | 0x20000000 | rw | 64 |  |  | unknown | established |  |
 | `crb_timeout_skid` | 0x20000180 | rw | 64 |  |  | unknown | established |  |
 | `fsb_symmetric_agent_status` | 0x20020010 | r | 64 |  |  | unknown | established |  |
+| `pi_error_summary` | 0x20060680 | r | 64 |  |  | unknown | established |  |
+| `pi_uncorrected_detail_4` | 0x20060c00 | r | 64 |  |  | unknown | established |  |
 | `pio_write_status` | 0x20070200 | r | 64 | 4 |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `pio_write_status_alias` | 0x20070208 | w | 64 | 4 |  | unknown | inferred | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `address_mode` | 0x20110000 | r | 64 |  |  | unknown | established |  |
@@ -621,6 +625,10 @@ Clock source control for the real-time clock. The PROM converts counter ticks to
 | 13:4 | `max_count` | established |  |  | The firmware writes 4 and reads it back for every time conversion. |
 | 0 | `enable_counter` | established |  |  | Set to start the counter. |
 
+### Register `lb_pi_gclk_sel`
+
+The firmware writes 0 to it once, in the routine that prepares the CRB message control word during the revision check of the third stage, before it writes that word. Plain 64-bit storage satisfies it. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
+
 ### Register `ipi_access`
 
 Which processors may send interprocessor interrupts to this one: four registers, one per processor slice (SH2_IPI_ACCESS0 to 3). Defined by the header; the kernel files read never touch them, so the layout is unknown.
@@ -629,14 +637,14 @@ Array of 4 registers, stride 128.
 
 ### Register `node_id`
 
-The node's identification word. Read by the firmware to find its own node number (bits 45:32) and the sharing parameters; written during the interconnect phase. Linux v5.3 does not define it for SHub 2. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
+The node's identification word. Read by the firmware to find its own node number (bits 45:32) and the sharing parameters; written during the interconnect phase, and once by the memory controller set-up, which writes back the value it read with bits 47:46 cleared. Linux v5.3 does not define it for SHub 2. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 55 | `range_check` | established |  |  | Set by the firmware in the interconnect phase. |
 | 54 | `sharers_1k` | established |  |  | Clear selects a sharing domain of 512 nodes, set 2048. |
 | 53:48 | `nodes_per_bit` | established |  |  | Nodes per sharing-vector bit. |
-| 47:46 | `sharing_mode` | established |  |  | Sharing mode, set from the node count. |
+| 47:46 | `sharing_mode` | established |  |  | Sharing mode, set from the node count. The memory controller set-up also reads the word and writes it back with these two bits cleared (routine 0xff482c60, read 0xff48513c, deposit 0xff4851b6, write 0xff48526c). |
 | 45:32 | `node_id` | established |  |  | This node's number. |
 | 31:28 | `revision` | established |  |  | Chip revision, returned by a method of the node table and stored; no test of its value found. |
 
@@ -756,6 +764,15 @@ Arrival flag of the second child in the firmware's tree barrier; used exactly li
 
 Holds the address of the firmware's node-addressing table row (the low 32 bits of the row address with bit 63 set); every later node-number read loads the row through it. The firmware reads it back, so it must store all 64 bits. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
 
+### Register `crb_message_control`
+
+The CRB message control word. The firmware reaches it several ways: the node set-up method clears bits 2:1, the node id change replaces bits 23:16 with 0x3b and ORs in 0x17, the fatal reset path writes 0x1_0001_0000_0000, and the revision check of the third stage reads it and, unless bits 47:32 are non-zero and equal to bits 63:48, deposits a 16-bit value into each of those two fields (40000 and 400 when its arguments are -1) and writes it back. Plain 64-bit storage satisfies every access found. Offset in the local window (add 0x2_0000_0000) or the node's global window; the name is the PROM's own register-name table, not Linux.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:48 | `flush_duration` | inferred |  |  | A 16-bit field the third-stage revision check sets to 400 by default. The name is the PROM's, matched by its position in the table's field list (inferred). |
+| 47:32 | `flush_interval` | inferred |  |  | A 16-bit field the third-stage revision check sets to 40000 by default. The name is the PROM's, matched by its position in the table's field list (inferred). |
+
 ### Register `crb_timeout_skid`
 
 Coherent request buffer timeout skid, the SHub 2 counterpart of SHub 1's register of the same name (0x1_2000_0180). The node set-up method reads it once, ignores the value, and writes back (value with bits 63, 62 and 5:0 cleared) | 0xf00 | 6: bits 11:8 set, 6 in bits 5:0. Nothing reads it back. Any 64-bit value lets the PROM continue; plain storage satisfies it. The reset value is unknown (SHub 1's 7 comes from a different chip's header). The PROM reaches it through the node's global window (0x3_0000_0000 | nasid << (40 - V) for an even NASID: 0x3_2000_0180 for node 0). The PROM name table lists nine fields after the register name: RESET_SKID_COUNT, INCREMENT_ICC, DECREMENT_ICC, SKID_COUNT, the four timeout enables and SKID; the bit ranges of INCREMENT_ICC, DECREMENT_ICC and SKID_COUNT were not decoded (bit 62, which the PROM clears, may belong to one of them).
@@ -774,6 +791,14 @@ Which processor slices of the node are present. The firmware tests bit 0 and bit
 |---|---|---|---|---|---|
 | 1 | `cpu_1_active` | inferred |  |  | Slice 1 present (meaning from the PROM name). |
 | 0 | `cpu_0_active` | inferred |  |  | Slice 0 present (meaning from the PROM name). |
+
+### Register `pi_error_summary`
+
+Read once on the PAL error-record path of the third stage, which is reached only when PAL procedure 25 reports an error record; the firmware tests bit 21 and stops there when it is clear. Reading 0 satisfies it. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
+
+### Register `pi_uncorrected_detail_4`
+
+Read only when bit 21 of the PI error summary word is set, on the PAL error-record path of the third stage. Bits 55:48 are compared with 3; a match stores bits 47:0 shifted left by 3 through the routine's pointer argument. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
 
 ### Register `pio_write_status`
 

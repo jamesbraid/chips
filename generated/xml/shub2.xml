@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 51ea8643e7caaffa884630d0b0852c277b395d030c3ed6e853098b8f14f5bbc1 -->
+<!-- input sha256 70fcb7ec4b9afa53a6a328d420a08d335d96409f2b8d09759b5fa108f576e20e -->
 <genxml unit="shub2" prefix="SHUB2" title="SHub 2 registers outside the I/O interface, differences from SHub 1">
   <doc>SHub 2 offsets the SGI Linux ia64 platform header defines (SH2_ names) cite it; the rest are read from the SHub 2 PROM and cite no published source. Registers the header defines only for SHub 1 are removed; for those, SHub 2's address is not in the sources read (unknown). Field layouts not patched here are the SHub 1 ones: the header gives one set of field macros for both chips. Registers added from the SHub 2 firmware (grade and site named on each) give the 32-bit offset in the local window; add 0x2_0000_0000 for the address the firmware uses.</doc>
   <struct name="X_DIMM_CFG" size="8" grade="established" register="yes" offset="0x10000" access="rw" reset="unknown">
@@ -308,11 +308,14 @@
     <field name="max_count" start="4" size="10" type="uint" grade="established"/>
     <field name="enable_counter" start="0" size="1" type="uint" grade="established"/>
   </struct>
+  <struct name="LB_PI_GCLK_SEL" size="8" grade="established" register="yes" offset="0x10060800" access="w" reset="unknown">
+    <doc>The firmware writes 0 to it once, in the routine that prepares the CRB message control word during the revision check of the third stage, before it writes that word. Plain 64-bit storage satisfies it. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.</doc>
+  </struct>
   <struct name="IPI_ACCESS" size="8" grade="established" from="Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset" register="yes" offset="0x10060c00" access="rw" count="4" stride="128" reset="unknown">
     <doc>Which processors may send interprocessor interrupts to this one: four registers, one per processor slice (SH2_IPI_ACCESS0 to 3). Defined by the header; the kernel files read never touch them, so the layout is unknown.</doc>
   </struct>
   <struct name="NODE_ID" size="8" grade="established" register="yes" offset="0x10060f00" access="rw" reset="unknown">
-    <doc>The node's identification word. Read by the firmware to find its own node number (bits 45:32) and the sharing parameters; written during the interconnect phase. Linux v5.3 does not define it for SHub 2. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.</doc>
+    <doc>The node's identification word. Read by the firmware to find its own node number (bits 45:32) and the sharing parameters; written during the interconnect phase, and once by the memory controller set-up, which writes back the value it read with bits 47:46 cleared. Linux v5.3 does not define it for SHub 2. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.</doc>
     <field name="range_check" start="55" size="1" type="uint" grade="established"/>
     <field name="sharers_1k" start="54" size="1" type="uint" grade="established"/>
     <field name="nodes_per_bit" start="48" size="6" type="uint" grade="established"/>
@@ -400,6 +403,11 @@
   <struct name="SCRATCH24" size="8" grade="established" register="yes" offset="0x101d0c00" access="rw" reset="unknown">
     <doc>Holds the address of the firmware's node-addressing table row (the low 32 bits of the row address with bit 63 set); every later node-number read loads the row through it. The firmware reads it back, so it must store all 64 bits. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.</doc>
   </struct>
+  <struct name="CRB_MESSAGE_CONTROL" size="8" grade="established" register="yes" offset="0x20000000" access="rw" reset="unknown">
+    <doc>The CRB message control word. The firmware reaches it several ways: the node set-up method clears bits 2:1, the node id change replaces bits 23:16 with 0x3b and ORs in 0x17, the fatal reset path writes 0x1_0001_0000_0000, and the revision check of the third stage reads it and, unless bits 47:32 are non-zero and equal to bits 63:48, deposits a 16-bit value into each of those two fields (40000 and 400 when its arguments are -1) and writes it back. Plain 64-bit storage satisfies every access found. Offset in the local window (add 0x2_0000_0000) or the node's global window; the name is the PROM's own register-name table, not Linux.</doc>
+    <field name="flush_duration" start="48" size="16" type="uint" grade="inferred"/>
+    <field name="flush_interval" start="32" size="16" type="uint" grade="inferred"/>
+  </struct>
   <struct name="CRB_TIMEOUT_SKID" size="8" grade="established" register="yes" offset="0x20000180" access="rw" reset="unknown">
     <doc>Coherent request buffer timeout skid, the SHub 2 counterpart of SHub 1's register of the same name (0x1_2000_0180). The node set-up method reads it once, ignores the value, and writes back (value with bits 63, 62 and 5:0 cleared) | 0xf00 | 6: bits 11:8 set, 6 in bits 5:0. Nothing reads it back. Any 64-bit value lets the PROM continue; plain storage satisfies it. The reset value is unknown (SHub 1's 7 comes from a different chip's header). The PROM reaches it through the node's global window (0x3_0000_0000 | nasid &lt;&lt; (40 - V) for an even NASID: 0x3_2000_0180 for node 0). The PROM name table lists nine fields after the register name: RESET_SKID_COUNT, INCREMENT_ICC, DECREMENT_ICC, SKID_COUNT, the four timeout enables and SKID; the bit ranges of INCREMENT_ICC, DECREMENT_ICC and SKID_COUNT were not decoded (bit 62, which the PROM clears, may belong to one of them).</doc>
     <field name="reset_skid_count" start="63" size="1" type="uint" grade="inferred"/>
@@ -410,6 +418,12 @@
     <doc>Which processor slices of the node are present. The firmware tests bit 0 and bit 1 for slices 0 and 1 and wants two equal non-zero reads in a row. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.</doc>
     <field name="cpu_1_active" start="1" size="1" type="uint" grade="inferred"/>
     <field name="cpu_0_active" start="0" size="1" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="PI_ERROR_SUMMARY" size="8" grade="established" register="yes" offset="0x20060680" access="r" reset="unknown">
+    <doc>Read once on the PAL error-record path of the third stage, which is reached only when PAL procedure 25 reports an error record; the firmware tests bit 21 and stops there when it is clear. Reading 0 satisfies it. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.</doc>
+  </struct>
+  <struct name="PI_UNCORRECTED_DETAIL_4" size="8" grade="established" register="yes" offset="0x20060c00" access="r" reset="unknown">
+    <doc>Read only when bit 21 of the PI error summary word is set, on the PAL error-record path of the third stage. Bits 55:48 are compared with 3; a match stores bits 47:0 shifted left by 3 through the routine's pointer argument. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.</doc>
   </struct>
   <struct name="PIO_WRITE_STATUS" size="8" grade="established" from="Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset" register="yes" offset="0x20070200" access="r" count="4" stride="128" reset="unknown">
     <doc>PIO write status, four instances (SHub 2 nodes carry up to four processor slices). Note the kernel indexes them out of order: slices 0, 1, 2, 3 use instances 0, 2, 1, 3, in the setup code's table. The idle value is zero, not all ones. The write_error, multi_write_error, write_error_address and writes_ok fields are the SHub 1 header's; the SHub 2 layout was not read.</doc>

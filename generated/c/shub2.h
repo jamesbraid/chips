@@ -1,7 +1,7 @@
 /* generated from devices/shub/registers.shub2.toml by defs-gen - do not edit,
  * change the source */
 /* defs-gen 4 */
-/* input sha256 51ea8643e7caaffa884630d0b0852c277b395d030c3ed6e853098b8f14f5bbc1 */
+/* input sha256 70fcb7ec4b9afa53a6a328d420a08d335d96409f2b8d09759b5fa108f576e20e */
 /* SHub 2 registers outside the I/O interface, differences from SHub 1 */
 #ifndef SHUB2_GEN_H
 #define SHUB2_GEN_H
@@ -973,6 +973,17 @@
 #define SHUB2_GC_SRC_CTRL_ENABLE_COUNTER_INPLACE (SHUB2_GC_SRC_CTRL_ENABLE_COUNTER_MASK << SHUB2_GC_SRC_CTRL_ENABLE_COUNTER_SHIFT)
 
 /*
+ * The firmware writes 0 to it once, in the routine that prepares the CRB
+ * message control word during the revision check of the third stage, before it
+ * writes that word. Plain 64-bit storage satisfies it. Offset in the local
+ * window (add 0x2_0000_0000); the name is the PROM's own register-name table,
+ * not Linux.
+ */
+/* lb_pi_gclk_sel: w64, reset unknown */
+/* established */
+#define SHUB2_LB_PI_GCLK_SEL                         0x10060800
+
+/*
  * Which processors may send interprocessor interrupts to this one: four
  * registers, one per processor slice (SH2_IPI_ACCESS0 to 3). Defined by the
  * header; the kernel files read never touch them, so the layout is unknown.
@@ -987,9 +998,10 @@
 /*
  * The node's identification word. Read by the firmware to find its own node
  * number (bits 45:32) and the sharing parameters; written during the
- * interconnect phase. Linux v5.3 does not define it for SHub 2. Offset in the
- * local window (add 0x2_0000_0000); the name is the PROM's own register-name
- * table, not Linux.
+ * interconnect phase, and once by the memory controller set-up, which writes
+ * back the value it read with bits 47:46 cleared. Linux v5.3 does not define it
+ * for SHub 2. Offset in the local window (add 0x2_0000_0000); the name is the
+ * PROM's own register-name table, not Linux.
  */
 /* node_id: rw64, reset unknown */
 /* established */
@@ -1298,6 +1310,27 @@
 #define SHUB2_SCRATCH24                              0x101d0c00
 
 /*
+ * The CRB message control word. The firmware reaches it several ways: the node
+ * set-up method clears bits 2:1, the node id change replaces bits 23:16 with
+ * 0x3b and ORs in 0x17, the fatal reset path writes 0x1_0001_0000_0000, and the
+ * revision check of the third stage reads it and, unless bits 47:32 are
+ * non-zero and equal to bits 63:48, deposits a 16-bit value into each of those
+ * two fields (40000 and 400 when its arguments are -1) and writes it back.
+ * Plain 64-bit storage satisfies every access found. Offset in the local window
+ * (add 0x2_0000_0000) or the node's global window; the name is the PROM's own
+ * register-name table, not Linux.
+ */
+/* crb_message_control: rw64, reset unknown */
+/* established */
+#define SHUB2_CRB_MESSAGE_CONTROL                    0x20000000
+#define SHUB2_CRB_MESSAGE_CONTROL_FLUSH_DURATION_SHIFT 48 /* inferred */
+#define SHUB2_CRB_MESSAGE_CONTROL_FLUSH_DURATION_MASK 0xffffull
+#define SHUB2_CRB_MESSAGE_CONTROL_FLUSH_DURATION_INPLACE (SHUB2_CRB_MESSAGE_CONTROL_FLUSH_DURATION_MASK << SHUB2_CRB_MESSAGE_CONTROL_FLUSH_DURATION_SHIFT)
+#define SHUB2_CRB_MESSAGE_CONTROL_FLUSH_INTERVAL_SHIFT 32 /* inferred */
+#define SHUB2_CRB_MESSAGE_CONTROL_FLUSH_INTERVAL_MASK 0xffffull
+#define SHUB2_CRB_MESSAGE_CONTROL_FLUSH_INTERVAL_INPLACE (SHUB2_CRB_MESSAGE_CONTROL_FLUSH_INTERVAL_MASK << SHUB2_CRB_MESSAGE_CONTROL_FLUSH_INTERVAL_SHIFT)
+
+/*
  * Coherent request buffer timeout skid, the SHub 2 counterpart of SHub 1's
  * register of the same name (0x1_2000_0180). The node set-up method reads it
  * once, ignores the value, and writes back (value with bits 63, 62 and 5:0
@@ -1339,6 +1372,28 @@
 #define SHUB2_FSB_SYMMETRIC_AGENT_STATUS_CPU_0_ACTIVE_SHIFT 0 /* inferred */
 #define SHUB2_FSB_SYMMETRIC_AGENT_STATUS_CPU_0_ACTIVE_MASK 0x1ull
 #define SHUB2_FSB_SYMMETRIC_AGENT_STATUS_CPU_0_ACTIVE_INPLACE (SHUB2_FSB_SYMMETRIC_AGENT_STATUS_CPU_0_ACTIVE_MASK << SHUB2_FSB_SYMMETRIC_AGENT_STATUS_CPU_0_ACTIVE_SHIFT)
+
+/*
+ * Read once on the PAL error-record path of the third stage, which is reached
+ * only when PAL procedure 25 reports an error record; the firmware tests bit 21
+ * and stops there when it is clear. Reading 0 satisfies it. Offset in the local
+ * window (add 0x2_0000_0000); the name is the PROM's own register-name table,
+ * not Linux.
+ */
+/* pi_error_summary: r64, reset unknown */
+/* established */
+#define SHUB2_PI_ERROR_SUMMARY                       0x20060680
+
+/*
+ * Read only when bit 21 of the PI error summary word is set, on the PAL
+ * error-record path of the third stage. Bits 55:48 are compared with 3; a match
+ * stores bits 47:0 shifted left by 3 through the routine's pointer argument.
+ * Offset in the local window (add 0x2_0000_0000); the name is the PROM's own
+ * register-name table, not Linux.
+ */
+/* pi_uncorrected_detail_4: r64, reset unknown */
+/* established */
+#define SHUB2_PI_UNCORRECTED_DETAIL_4                0x20060c00
 
 /*
  * PIO write status, four instances (SHub 2 nodes carry up to four processor
