@@ -1,7 +1,7 @@
 <!-- generated from devices/aic7880/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 15116add7e0ce651b28233c22790287e6760ce4b6a66ce01c451d48bb2580e6f -->
+<!-- input sha256 34d1cfef8c7bdfdef20a62dc33f43102e610ac0f7d949e0332efb7d84e29d41c -->
 
 # Adaptec AIC-7880 SCSI controller on the O2: PCI configuration and device registers
 
@@ -144,7 +144,7 @@ SCSI transfer control 0. The book's table gives six writable bits (size 6/6): DF
 |---|---|---|---|---|---|
 | 7 | `dfon` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 74, 75, 58 (printed 4-5, 4-6, 3-4); sibling | digital filtering of the incoming REQ# and ACK#; the filter period follows the SCSIRATE rate and DFPEXP (12.5 to 25 ns above 5 MB/s, 50 to 75 ns at or below) |
 | 6 | `dfpexp` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 74, 75, 58 (printed 4-5, 4-6, 3-4); sibling | raises the minimum filter period from 50 to 62.5 ns at or below 5 MB/s; no effect above it |
-| 5 | `fast20` | inferred |  | Linux drivers/scsi/aic7xxx/aic7xxx.reg@db2ddb87143519e20a95aa36c60b36107b736a58 | Ultra transfer control in the public Linux register file (software expectation for the AIC-7880); the AIC-7870 book lists bit 5 as not used, always zero |
+| 5 | `fast20` | established |  |  | Ultra (20 MHz) transfer enable, set for targets that run Ultra rates. Established as the shipped O2 driver's and the public Linux driver's use of this chip; the AIC-7870 book calls bit 5 not used, and what the bit does inside the chip is not documented here. The IRIX function is guarded by a per-adapter flag whose meaning was not read. |
 | 4 | `clrstcnt` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 74, 75, 58 (printed 4-5, 4-6, 3-4); sibling | writing 1 zeroes STCNT and SHADDR; self-clearing and always reads back as zero |
 | 3 | `spioen` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 74, 75, 58 (printed 4-5, 4-6, 3-4); sibling | automatic PIO: each SCSIDATL access triggers one transfer; must stay set for the whole PIO transfer; SCSIEN or SDMAEN override it |
 | 2 | `scamen` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 74, 75, 58 (printed 4-5, 4-6, 3-4); sibling | SCAM level 1 protocol support: gives full control of the bus signals and enables the CLKOUT timer in SELTIMER; selection time-outs then do not assert RST# |
@@ -186,7 +186,7 @@ SCSI rate: the synchronous data-phase rate and the maximum REQ/ACK offset. An of
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 7 | `widexfer` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 79, 58 (printed 4-10, 3-4); sibling | 16-bit transfers happen on the bus only when this bit and SBLKCTL SELWIDE are both set |
-| 6:4 | `sxfr` | inferred | mhz10=0, mhz8=1, mhz6_7=2, mhz5_7=3, mhz5=4, mhz4_4=5, mhz4=6, mhz3_6=7 | Adaptec AIC-7870 Data Book, PDF pp. 79, 58 (printed 4-10, 3-4); sibling | synchronous rate select: REQ#/ACK# width and period for a 40 MHz clock (2T/4T to 2T/11T and 4T/8T to 4T/11T); below 3.6 MB/s use asynchronous mode |
+| 6:4 | `sxfr` | inferred | mhz10=0, mhz8=1, mhz6_7=2, mhz5_7=3, mhz5=4, mhz4_4=5, mhz4=6, mhz3_6=7 | Adaptec AIC-7870 Data Book, PDF pp. 79, 58 (printed 4-10, 3-4); sibling | synchronous rate select: REQ#/ACK# width and period for a 40 MHz clock (2T/4T to 2T/11T and 4T/8T to 4T/11T); below 3.6 MB/s use asynchronous mode. In the public Linux rate table the Ultra rates are values 0, 1 and 2 with SXFRCTL0 FAST20 set (20, 16 and 13.4 MB/s; software expectation) |
 | 3:0 | `sofs` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 79, 58 (printed 4-10, 3-4); sibling | synchronous offset; 0 is asynchronous; 1 to 8 are valid for wide transfers and 1 to 15 for narrow; applies to data phases only |
 
 ### Register `scsiid`
@@ -848,7 +848,7 @@ Minimum grant, in 0.25 microsecond units: 8.
 
 ### Register `maxlat`
 
-Maximum latency, in 0.25 microsecond units: 8. The bit diagram prints bit 27 as zero, which would read 0; the table and the description say 8.
+Maximum latency, in 0.25 microsecond units: 8. The summary diagram (PDF 67) prints bit 27 as one, the description diagram (PDF 126) as zero, which would read 0; the table and the description text say 8.
 
 ### Register `devconfig`
 
@@ -867,7 +867,7 @@ Device configuration: mode selection. Reset to zero by RST# only; CHIPRST leaves
 
 ### Register `devstatus`
 
-Device status, the second byte of the doubleword at 0x40: the book numbers its bits 10 to 8. The values depend on the board (the RAMPS#, EXTARBACK# and PCI voltage pins at reset), so no reset value is recorded. Bits 7:3 read zero.
+Device status, the second byte of the doubleword at 0x40: the book numbers its bits 10 to 8. The values depend on the board (the RAMPS#, EXTARBACK# and PCI voltage pins at reset), so no reset value is recorded. The book says bits 7:3 read zero; the public Linux driver names bit 4 (configuration bit 12) REXTVALID, read on Ultra parts to check the external precision resistor, so the AIC-7880 may keep a bit there.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -945,7 +945,7 @@ Clear interrupt, the write side of offset 0x92. A one written to a bit clears th
 
 ### Word `SEQ_ALU_INSTRUCTION`
 
-One sequencer instruction word in the layout the public driver downloads to the pre-Ultra2 parts: 29 bits used, written to SEQRAM as four bytes, least significant first. The ALU and shift forms (opcodes 0 to 7). Bits 31:29 are not used.
+One sequencer instruction word in the layout the public driver downloads to the pre-Ultra2 parts: 29 bits used, written to SEQRAM as four bytes, least significant first. The ALU and shift forms (opcodes 0 to 7). Bits 31:29 are not used. The public Linux download code rewrites BMOV (6) to AND with 0xff on chips without a command channel, which the AIC-7880 feature set lacks, and rejects MVI16 (7), so neither is downloaded for this chip.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

@@ -2,7 +2,7 @@
 <!-- generated from devices/aic7880/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 15116add7e0ce651b28233c22790287e6760ce4b6a66ce01c451d48bb2580e6f -->
+<!-- input sha256 34d1cfef8c7bdfdef20a62dc33f43102e610ac0f7d949e0332efb7d84e29d41c -->
 <genxml unit="aic7880" prefix="AIC7880" title="Adaptec AIC-7880 SCSI controller on the O2: PCI configuration and device registers" from="Adaptec AIC-7870 Data Book (sibling, applied to AIC-7880)">
   <doc>The O2 onboard SCSI controller's complete register map: the PCI configuration registers, the SCSI, scratch RAM, sequencer, host, SCB and data FIFO device registers, and the sequencer instruction layout. Offsets, widths, access, reset values and fields come from the cited Adaptec AIC-7870 data book, applied to the AIC-7880 as its sibling, with the public Linux register file for what the book does not print. Every item is inferred until an AIC-7880 book or a measurement settles it; the PCI IDs are established as the identity of this part.</doc>
   <space name="aic7880_wr" unit="byte"/>
@@ -74,7 +74,7 @@
     <doc>SCSI transfer control 0. The book's table gives six writable bits (size 6/6): DFON, DFPEXP, CLRSTCNT, SPIOEN, SCAMEN and CLRCHN. The public Linux register file adds FAST20 at bit 5 for the Ultra parts, which the AIC-7870 book calls not used.</doc>
     <field name="dfon" start="7" size="1" type="uint" grade="inferred"/>
     <field name="dfpexp" start="6" size="1" type="uint" grade="inferred"/>
-    <field name="fast20" start="5" size="1" type="uint" grade="inferred" from="Linux drivers/scsi/aic7xxx/aic7xxx.reg@db2ddb87143519e20a95aa36c60b36107b736a58"/>
+    <field name="fast20" start="5" size="1" type="uint" grade="established"/>
     <field name="clrstcnt" start="4" size="1" type="uint" grade="inferred"/>
     <field name="spioen" start="3" size="1" type="uint" grade="inferred"/>
     <field name="scamen" start="2" size="1" type="uint" grade="inferred"/>
@@ -534,7 +534,7 @@
     <doc>Minimum grant, in 0.25 microsecond units: 8.</doc>
   </struct>
   <struct name="MAXLAT" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 126, 62 (printed 4-57, 3-8); sibling" register="yes" offset="0x3f" access="r" space="aic7880_pci_config" reset="0x8">
-    <doc>Maximum latency, in 0.25 microsecond units: 8. The bit diagram prints bit 27 as zero, which would read 0; the table and the description say 8.</doc>
+    <doc>Maximum latency, in 0.25 microsecond units: 8. The summary diagram (PDF 67) prints bit 27 as one, the description diagram (PDF 126) as zero, which would read 0; the table and the description text say 8.</doc>
   </struct>
   <struct name="DEVCONFIG" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 127, 128, 62 (printed 4-58, 4-59, 3-8); sibling" register="yes" offset="0x40" access="rw" space="aic7880_pci_config" reset="0x0">
     <doc>Device configuration: mode selection. Reset to zero by RST# only; CHIPRST leaves it alone. Bit 7 is a read/write bit with no assigned function in the book; the public Linux driver names it SCBRAMSEL (it writes it on non-Ultra2 chips), and the public register layout reads this offset as a 32-bit word. The book numbers 0x41 DEVSTATUS in the same doubleword.</doc>
@@ -548,7 +548,7 @@
     <field name="difactnegen" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="DEVSTATUS" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 129, 62 (printed 4-60, 3-8); sibling" register="yes" offset="0x41" access="r" space="aic7880_pci_config" reset="unknown">
-    <doc>Device status, the second byte of the doubleword at 0x40: the book numbers its bits 10 to 8. The values depend on the board (the RAMPS#, EXTARBACK# and PCI voltage pins at reset), so no reset value is recorded. Bits 7:3 read zero.</doc>
+    <doc>Device status, the second byte of the doubleword at 0x40: the book numbers its bits 10 to 8. The values depend on the board (the RAMPS#, EXTARBACK# and PCI voltage pins at reset), so no reset value is recorded. The book says bits 7:3 read zero; the public Linux driver names bit 4 (configuration bit 12) REXTVALID, read on Ultra parts to check the external precision resistor, so the AIC-7880 may keep a bit there.</doc>
     <field name="mportmode" start="2" size="1" type="uint" grade="inferred"/>
     <field name="rampsm" start="1" size="1" type="uint" grade="inferred"/>
     <field name="volsense" start="0" size="1" type="uint" grade="inferred"/>
@@ -597,7 +597,7 @@
     <field name="clrseqint" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="SEQ_ALU_INSTRUCTION" size="4" grade="inferred" from="Linux drivers/scsi/aic7xxx (Library checkout db2ddb87143519e20a95aa36c60b36107b736a58), the sequencer download code; the opcode map from the same driver tree's assembler opcode table; instruction RAM 512 words of 29 bits, Adaptec AIC-7870 Data Book PDF p. 4 (printed 1-5); sibling">
-    <doc>One sequencer instruction word in the layout the public driver downloads to the pre-Ultra2 parts: 29 bits used, written to SEQRAM as four bytes, least significant first. The ALU and shift forms (opcodes 0 to 7). Bits 31:29 are not used.</doc>
+    <doc>One sequencer instruction word in the layout the public driver downloads to the pre-Ultra2 parts: 29 bits used, written to SEQRAM as four bytes, least significant first. The ALU and shift forms (opcodes 0 to 7). Bits 31:29 are not used. The public Linux download code rewrites BMOV (6) to AND with 0xff on chips without a command channel, which the AIC-7880 feature set lacks, and rejects MVI16 (7), so neither is downloaded for this chip.</doc>
     <field name="opcode" start="25" size="4" type="seq_alu_instruction_opcode" grade="inferred"/>
     <field name="ret" start="24" size="1" type="uint" grade="inferred"/>
     <field name="destination" start="16" size="8" type="uint" grade="inferred"/>
