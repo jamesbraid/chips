@@ -1,6 +1,6 @@
 // @generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 94e6bf5ea2f01565933b261b1a6a31078da3c07caafe10382dafbdd80bce360f
+// input sha256 51ea8643e7caaffa884630d0b0852c277b395d030c3ed6e853098b8f14f5bbc1
 // SHub 2 registers outside the I/O interface, differences from SHub 1
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -2136,6 +2136,16 @@ pub mod scratch7 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x101d0380;
 }
+/// Arrival flag of the first child in the firmware's tree barrier. The lowest present slice writes 0 before the first barrier. The barrier polls bit 0 un (established)
+pub mod scratch8 {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x101d0400;
+}
+/// Arrival flag of the second child in the firmware's tree barrier; used exactly like the first child's flag. Offset in the local window (add 0x2_0000_00 (established)
+pub mod scratch9 {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x101d0480;
+}
 /// Holds the address of the firmware's node-addressing table row (the low 32 bits of the row address with bit 63 set); every later node-number read loads (established)
 pub mod scratch24 {
     pub const WIDTH: u32 = 64;
@@ -2467,6 +2477,13 @@ pub mod ni1_link_probe {
     pub const COUNT: u32 = 4;
     pub const STRIDE: u64 = 16;
 }
+/// Crossbar network-interface virtual-channel switch flow word, one per port (the second is SH2_XNNI1_VCSWITCH_FLOW in the PROM's table). The firmware re (established)
+pub mod xnni0_vcswitch_flow {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x50030490;
+    pub const COUNT: u32 = 2;
+    pub const STRIDE: u64 = 512;
+}
 /// Board type word. The PROM stores the board type here once and then checks its stack copy, not the register (accepted values 0x7b, 0x200, 0xa00, 0xe00; (established)
 pub mod xn_iilb_pi_cmp_exp_data0 {
     pub const WIDTH: u32 = 64;
@@ -2491,6 +2508,16 @@ pub mod xn_iilb_ni1_cmp_exp_data0 {
 pub mod xn_iilb_ni1_cmp_exp_data1 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x500312d0;
+}
+/// Round flag of the firmware's tree barrier. The lowest present slice writes 0 at progress 0x14. The barrier reads it once and takes the inverse of bit  (established)
+pub mod xn_md_ni0_cmp_enable1 {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x50031570;
+}
+/// Progress dot counter. The firmware reads it, adds one and writes it back at each of ten call sites, and never tests the value. A node waiting for its  (established)
+pub mod xn_md_ni1_cmp_exp_data0 {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x50031580;
 }
 /// Per-slice word 2 of the four read by the processor lookup (the compact-id lookup picks it by bits 9:7 of the id; a second routine reads it by table).  (established)
 pub mod xn_md_ni1_cmp_exp_data1 {

@@ -1290,3 +1290,50 @@ grade = "established"
 reset = "unknown"
 from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), access sites in platforms/sn2/prom-scratch.md; SGI 2.4 SN2 header names the SHub 1 block of the same family"
 doc = "Firmware scratch word, slot 3 of the group-c list the node set-up zeroes (three lists of four, indexed by slice). Its use after the zeroing was not traced. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux. A node crossbar debug-compare register by name; the PROM uses it as 64-bit storage (inferred)."
+
+[add.registers.scratch8]
+offset = 0x101d0400
+access = "rw"
+width = 64
+grade = "established"
+reset = "unknown"
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), routine 0xff450eb0 (write of 0, call 0xff45100c), routine 0xff44b420 (poll 0xff44b86c, stored round value 0xff44bfbc), offset table 0xff601300"
+doc = "Arrival flag of the first child in the firmware's tree barrier. The lowest present slice writes 0 before the first barrier. The barrier polls bit 0 until it equals the round value, or stores the round value itself when the child does not exist. Plain 64-bit storage satisfies every access found. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux."
+
+[add.registers.scratch9]
+offset = 0x101d0480
+access = "rw"
+width = 64
+grade = "established"
+reset = "unknown"
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), routine 0xff450eb0 (write of 0, call 0xff45102c), routine 0xff44b420 (poll 0xff44b86c, stored round value 0xff44bfbc), offset table 0xff601300"
+doc = "Arrival flag of the second child in the firmware's tree barrier; used exactly like the first child's flag. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux."
+
+[add.registers.xn_md_ni0_cmp_enable1]
+offset = 0x50031570
+access = "rw"
+width = 64
+grade = "established"
+reset = "unknown"
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), routine 0xff450eb0 (write of 0, call 0xff450fec), routine 0xff44b420 (read 0xff44b6ec, writes 0xff44bf8c and, through the vector write 0xff41ad30, 0xff44beec; poll 0xff44bcac)"
+doc = "Round flag of the firmware's tree barrier. The lowest present slice writes 0 at progress 0x14. The barrier reads it once and takes the inverse of bit 0 as the round value. The root writes the round value to it, a parent writes it into each child's copy through the vector write, and any other node polls bit 0 until it equals the round value. Plain 64-bit storage satisfies every access found. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux. A node crossbar debug-compare register by name; the PROM uses it as 64-bit storage (inferred)."
+
+[add.registers.xn_md_ni1_cmp_exp_data0]
+offset = 0x50031580
+access = "rw"
+width = 64
+grade = "established"
+reset = "unknown"
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name), routine 0xff44f470 (read call 0xff44f49c, write call 0xff44f4bc), routine 0xff44f4e0 (remote read), routine 0xff450350 (peer compare 0xff450c90)"
+doc = "Progress dot counter. The firmware reads it, adds one and writes it back at each of ten call sites, and never tests the value. A node waiting for its peers reads the peers' copies through the vector read and compares successive reads to see that a peer is alive. Plain 64-bit storage satisfies every access found. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux. A node crossbar debug-compare register by name; the PROM uses it as 64-bit storage (inferred)."
+
+[add.registers.xnni0_vcswitch_flow]
+offset = 0x50030490
+count = 2
+stride = 0x200
+access = "rw"
+width = 64
+grade = "established"
+reset = "unknown"
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (names), routine 0xff468640 (read 0xff46879c, write 0xff4687bc, two passes 0x200 apart), caller 0xff44d500 (call 0xff44d6ec)"
+doc = "Crossbar network-interface virtual-channel switch flow word, one per port (the second is SH2_XNNI1_VCSWITCH_FLOW in the PROM's table). The firmware reads each and writes it back XORed with 0x100_0000 (bit 24) on the lowest present slice during the router clear before the barrier. The PROM names the fields CREDIT_MGR_ENABLE, IILB_VCFIFO_SWITCH, MD_VCFIFO_SWITCH, PI_VCFIFO_SWITCH and NI_VCFIFO_DATELINE_SWITCH; their positions are not decoded. Plain 64-bit storage satisfies every access found. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux."
