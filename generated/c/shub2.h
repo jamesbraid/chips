@@ -1,7 +1,7 @@
 /* generated from devices/shub/registers.shub2.toml by defs-gen - do not edit,
  * change the source */
 /* defs-gen 4 */
-/* input sha256 d042c9646d425ed3ccaff500ae6c00742bad23b832f00ee595a0da2c01aeb28e */
+/* input sha256 79c41adf881ddfca423a7b5a4e42d3a7921d93cf7fffae1505e2347d7c2bb14f */
 /* SHub 2 registers outside the I/O interface, differences from SHub 1 */
 #ifndef SHUB2_GEN_H
 #define SHUB2_GEN_H
@@ -480,6 +480,19 @@
 #define SHUB2_DIR_CONFIG_DQLP_SYS_SIZE_INPLACE (SHUB2_DIR_CONFIG_DQLP_SYS_SIZE_MASK << SHUB2_DIR_CONFIG_DQLP_SYS_SIZE_SHIFT)
 
 /*
+ * Four presence-vector registers 0x10 apart. The firmware writes entry i with
+ * the same word it writes to entry i of the node-present table; for a one-node
+ * system word 0 is 1 (inferred) and the others 0. Only the group of four that
+ * holds the node's own number is written here. Offset in the local window (add
+ * 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; no
+ * source defines the reset value.
+ */
+/* dir_presvec_dqlp: w64, reset unknown */
+#define SHUB2_DIR_PRESVEC_DQLP                       0x030100 /* established */
+#define SHUB2_DIR_PRESVEC_DQLP_COUNT                 4
+#define SHUB2_DIR_PRESVEC_DQLP_STRIDE                16
+
+/*
  * Eight local-vector registers 0x10 apart, all set to ones at initialisation.
  * Offset in the local window (add 0x2_0000_0000); the name is the PROM's own
  * register-name table, not Linux; no source defines the reset value.
@@ -692,6 +705,17 @@
  */
 /* dir_config_dqrp: rw64, reset unknown */
 #define SHUB2_DIR_CONFIG_DQRP                        0x050000 /* established */
+
+/*
+ * Twin of DIR_PRESVEC_DQLP in the right-hand block, same values, written right
+ * after each left-hand entry. Offset in the local window (add 0x2_0000_0000);
+ * the name is the PROM's own register-name table, not Linux; no source defines
+ * the reset value.
+ */
+/* dir_presvec_dqrp: w64, reset unknown */
+#define SHUB2_DIR_PRESVEC_DQRP                       0x050100 /* established */
+#define SHUB2_DIR_PRESVEC_DQRP_COUNT                 4
+#define SHUB2_DIR_PRESVEC_DQRP_STRIDE                16
 
 /*
  * Eight registers 0x10 apart, all set to ones. Offset in the local window (add
@@ -1045,6 +1069,24 @@
 #define SHUB2_NODE_ID_REVISION_SHIFT                 28 /* established */
 #define SHUB2_NODE_ID_REVISION_MASK                  0xfull
 #define SHUB2_NODE_ID_REVISION_INPLACE (SHUB2_NODE_ID_REVISION_MASK << SHUB2_NODE_ID_REVISION_SHIFT)
+
+/*
+ * Present-node table: 128 consecutive 8-byte registers, each holding the
+ * presence word for a group of nodes in the node's sharing mode. The
+ * memory-controller set-up writes all of them once, in four-register groups,
+ * never reads them back, and does not poll; a one-node system has word 0 equal
+ * to 1 and the rest 0 (inferred). A later routine reads them. Offset in the
+ * local window (add 0x2_0000_0000); the name is the PROM's own register-name
+ * table, not Linux; no source defines the reset value.
+ */
+/* node_present_table: rw64, reset unknown */
+/* established */
+#define SHUB2_NODE_PRESENT_TABLE                     0x10061400
+#define SHUB2_NODE_PRESENT_TABLE_COUNT               128
+#define SHUB2_NODE_PRESENT_TABLE_STRIDE              8
+#define SHUB2_NODE_PRESENT_TABLE_NODES_SHIFT         0 /* inferred */
+#define SHUB2_NODE_PRESENT_TABLE_NODES_MASK          0xffffffffffffffffull
+#define SHUB2_NODE_PRESENT_TABLE_NODES_INPLACE (SHUB2_NODE_PRESENT_TABLE_NODES_MASK << SHUB2_NODE_PRESENT_TABLE_NODES_SHIFT)
 
 /*
  * Vector request data: the PROM stores the value to write here before a vector
