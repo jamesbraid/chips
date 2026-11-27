@@ -7,8 +7,8 @@ things one object, which of an object's identities does the PROM read, and where
 [the SHub 2 page](../../../devices/shub/shub2-object-count.md).
 
 Image: `shub1snprom.bin` (snprom 10.54, SAL 5.04, sha256 `51ccf9ad830b85ee6c88d6d73d2512322a86454e63db51c57454679283a34617`), read in a flat
-`ia64-linux-gnu-objdump` listing at base `0xffa00000` (slots are bundle +0, +6, +c). Nothing was run for this page and no hardware was read; not yet
-independently reviewed. **Grades.** *established*: read in the listing. *inferred*: reasoned, reason given. *unknown*: not settled.
+`ia64-linux-gnu-objdump` listing at base `0xffa00000` (slots are bundle +0, +6, +c). Nothing was run for this page and no hardware was read. An independent reviewer re-derived
+the insert, the compare, the counters, the router path and the SHub 2 comparison from the listings; the corrections are in the commit history. **Grades.** *established*: read in the listing. *inferred*: reasoned, reason given. *unknown*: not settled.
 
 Observation that prompted it (an emulator run, so inferred only for what hardware does): a model of a four-node machine with two NL4 routers,
 whose two router controllers answered every identity request identically, printed "Found 5 objects (4 chipsets, 1 routers, 0 iochipsets)"; two
@@ -17,12 +17,12 @@ nodes with no router printed "Found 2 objects (2 chipsets, 0 routers, 0 iochipse
 ## What one object is (established)
 
 **Where objects are added.** `0xffa47290` (the crawl) adds the local node with `0xffa450e0` (call at `0xffa4753c`) and then walks the entry list
-(72-byte entries from configuration record offset 120; the loop re-reads the entry count each pass, `0xffa47706`, so entries added during the crawl
-are crawled too). For each linked port `0xffa45780` (the per-neighbour step) reads the far chip's identification word, calls the chip class's
+(72-byte entries, entry n at configuration record `+ 72 * n`, fields at `+48` to `+120`; the loop re-reads the entry count each pass,
+`0xffa47706`, so entries added during the crawl are crawled too). For each linked port `0xffa45780` (the per-neighbour step) reads the far chip's identification word, calls the chip class's
 identity method (slot `0x1c0`) to fill a temporary object whose 12-byte geoid sits at `+8`, and only then calls `0xffa450e0` to add it (call at
 `0xffa45acc`). Nothing else in the step decides sameness: there is no test on the route, the serial, the NIC, the port or the chip word.
 
-**The insert, `0xffa450e0`.** It walks the list (head index at record `+12`, next index at entry `+88`, geoid at entry `+56` and `+64`) and calls
+**The insert, `0xffa450e0`.** It walks the list (head index at record `+12`; next index, geoid and class at `+88`, `+56`/`+64` and `+90` from the entry's `record + 72 * n`) and calls
 the three-way compare `0xffa11ab0` against each entry (call at `0xffa4517c`). A result of 0 stores the existing entry's index and returns 0 without
 adding anything (`0xffa451a6` to `0xffa451bc`); a negative result inserts the new object in front of that entry; a positive one goes to the next
 entry. Only a new entry is counted: its class comes from method slot `0x190` (`0xffa5d5c0` SHub returns 1, `0xffa642b0` NL3 router and
@@ -30,7 +30,7 @@ entry. Only a new entry is counted: its class comes from method slot `0x190` (`0
 (`0xffa45420`). The print at `0xffa47780` (string `0xffbb0e40`) shows the total at record `+16` and the class counters at `+24`, `+28` and `+32`
 as chipsets, routers and iochipsets. So the figures count distinct geoids, not distinct chips.
 
-**The compare key, `0xffa11ab0`.** The geoid is 16 bytes passed in two registers: bytes 0 to 3 the module word, byte 4 the kind, byte 5 the slot
+**The compare key, `0xffa11ab0`.** The geoid is 12 bytes passed in two registers (8 and 4 bytes; the compare spills both to its frame): bytes 0 to 3 the module word, byte 4 the kind, byte 5 the slot
 (high nibble) and slab (low nibble), bytes 8 and 9 extra fields for CPU, memory and PCI-card kinds. The compare checks, in order, and returns on
 the first difference:
 
@@ -58,10 +58,11 @@ entry, so it receives no routing tables and no link record, and the ports behind
 Not from the router ASIC's registers and not from a serial. The NL4 router's identity method is slot `0x1c0` of the table at `0xffbd8318`,
 `0xffa67070`:
 
-1. It calls `0xffa668b0`, which vector-reads router register `0x1000` (`SCRATCH0`) through `0xffa94a10`. A non-zero word is taken as already advertised and
-   used as it is.
-2. A zero word makes the PROM advertise the router itself and ask the router's system controller three questions through the router's mailbox
-   registers (`0x30`, `0x38`, `0x40`, `0x48`, [described here](numalink-neighbours.md#the-routers-l1-mailbox-s2-row-6)):
+1. It calls `0xffa668b0`, which vector-reads router register `0x1000` (`SCRATCH0`) through `0xffa94a10` (the address `0x4000001000` is in the
+   `movl` at `0xffa94a36`). A non-zero first read is taken as already advertised and used as it is.
+2. A zero first read takes the router's lock (`0xffa9a6f0`) and reads `SCRATCH0` a second time ([S2 rows 3 and 4](numalink-neighbours.md#s2-a-stand-in-nl4-router-on-a-linked-port));
+   a non-zero second read releases the lock and is used as it is. Only if it is still zero does the PROM advertise the router itself and ask the router's
+   system controller three questions through the router's mailbox registers (`0x30`, `0x38`, `0x40`, `0x48`, [described here](numalink-neighbours.md#the-routers-l1-mailbox-s2-row-6)):
 
    | Helper | L1 request | Packed into `SCRATCH0` |
    |---|---|---|
@@ -84,9 +85,10 @@ PROM treat the router as advertised and skip its own set-up for it, so it is a d
 
 **What hardware presents.** Not read from any hardware or any held capture: **unknown**. What is held:
 
-- The Altix 3700 Bx2 CR-brick holds both NL4 routers behind one L1 (guide 007-4377-002, p.72 and Figure 5-2 name them router A and router B;
-  [altix-3700-bx2.md](../../../platforms/sn2/altix-3700-bx2.md)), so rack and bay are equal on hardware and only the slab or slot answers can
-  tell the two apart. That the L1 answers slab 0 for router A and 1 for router B follows the node convention (a C-brick's second node answers slab 1,
+- The Altix 3700 Bx2 CR-brick holds both NL4 routers and one L1 (guide 007-4377-002, p.72 and Figure 5-2 name them router A and router B;
+  [altix-3700-bx2.md](../../../platforms/sn2/altix-3700-bx2.md)). That both routers then answer the same rack and bay, so that only the slab or slot
+  answers can tell the two apart, is **inferred** (the module id is a brick property, [brick-identity.md](../../../platforms/sn2/brick-identity.md#the-module-id);
+  no capture shows what the L1 answers to a router's request). That the L1 answers slab 0 for router A and 1 for router B follows the node convention (a C-brick's second node answers slab 1,
   [numalink-neighbours.md](numalink-neighbours.md#a-second-node-that-runs-its-own-prom-the-two-node-brick)) but is **inferred**, not read.
 - An R-brick holds one router and has its own L1 ([bricks.md](../../../platforms/sn2/bricks.md)); two R-bricks differ by bay, which is the lowest
   rack unit the brick occupies ([brick-identity.md](../../../platforms/sn2/brick-identity.md#the-module-id)). Established for the module-id rule,
@@ -105,4 +107,4 @@ geoid, `0xffaa98c0`) was not read, so whether such a pair goes through board wal
 | 1 | How does discovery classify and count an object, and does it dedupe? | By geoid: module word (rack and bay), slot, slab, kind, with the compare and masks above. It dedupes: an equal key adds nothing and returns the existing index. The class (`0x190`) gives chipset, router or iochipset. | established |
 | 1 | Would two routers with equal module, slot and slab but different serials merge? | Yes. | established |
 | 2 | Which identity does the PROM read for a router, and from where? | The router's system controller, three requests through the router's mailbox registers: `0x0003`, `0x0013`, `0x000e`. Not the router's registers, not a serial. | established |
-| 2 | What real hardware presents for two routers in one brick | Not documented: equal rack and bay inside a CR-brick, so slab or slot; slab 0 and 1 inferred. | unknown, inferred |
+| 2 | What real hardware presents for two routers in one brick | Not documented. Equal rack and bay inside a CR-brick is inferred from the one L1; the slab and slot values are unknown, slab 0 and 1 inferred. | unknown, inferred |
