@@ -137,8 +137,9 @@ The kernel citation (item 12) is to the IRIX 6.5.30 IP35 kernel at link addresse
     clears level 14 + slot, each by a modify write (bit 8 clear) of the level number to PI +0x90. What those bits
     mean is **unknown**; route: the processor-interface pending-bit list in a Bedrock document.
     **The three helpers and the loop that uses them (read in full, 6.210; established).** They are not called by
-    `jal`: each sits in a function-pointer table that exists twice, at 0x1fc8aa20 to 0x1fc8aa50 and at 0x1fd68040 to
-    0x1fd680a8 (the second is the gp-pool copy the code loads at gp-30392 and gp-30384). 0x1fc3d0e4 reads one 32-bit
+    `jal`: each sits in a seven-entry function-pointer table at 0x1fc8aa20 to 0x1fc8aa50 (the wait routine 0x1fc3d1e4
+    is in it), and the code reaches the test and the acknowledge through gp-pool entries at gp-30392 and gp-30384 (0x1fd68088
+    and 0x1fd68090, inside a longer pool run at 0x1fd68040 to 0x1fd680a8 that does not hold the wait routine). 0x1fc3d0e4 reads one 32-bit
     word at node alias + 0x20df210 + 4 x slot (pool word 0x96000000020df210 at 0x1fd679b8; a read whose result is
     dropped) and then clears level 14 + slot. 0x1fc3d140 returns 1 when both bank 0 bit 16 + slot and bit 14 + slot
     are set. 0x1fc3d1e4 is a wait: it calls the test up to 2000 times, and each time the count runs out it writes
