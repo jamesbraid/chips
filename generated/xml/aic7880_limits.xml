@@ -1,0 +1,22 @@
+<?xml version="1.0" ?>
+<!-- generated from devices/aic7880/registers-extra.toml by defs-gen - do not edit, change the source -->
+<!-- SPDX-License-Identifier: BSD-3-Clause -->
+<!-- defs-gen 5 -->
+<!-- input sha256 9aba5c9828877637d1ac2506f37913f981c38b7612f553b391e6130568822e3b -->
+<genxml unit="aic7880_limits" prefix="AIC7880_LIMIT" title="Adaptec AIC-7880 SCSI controller on the O2: identity and storage sizes" from="Adaptec AIC-7870 Data Book (sibling, applied to AIC-7880)">
+  <doc>The PCI identity of the AIC-7880 and the sizes of its register block, SCB array, queues, sequencer RAM and FIFOs. The names are our own; the values come from the cited AIC-7870 data book, applied to the AIC-7880 as its sibling, and from the public Linux driver's PCI ID table.</doc>
+  <constant name="DATA_FIFO_BYTES" value="0x100" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF p. 174 (printed 5-12); sibling"/>
+  <constant name="PCI_DEVICE_ID" value="0x8078" grade="established" from="Linux drivers/scsi/aic7xxx (Library checkout db2ddb87143519e20a95aa36c60b36107b736a58), the PCI ID table (AIC7870 is 0x7078, AIC7880 is 0x8078); Adaptec AIC-7870 Data Book, PDF p. 108 (printed 4-39), which gives 0x7078 for the AIC-7870"/>
+  <constant name="PCI_VENDOR_ID" value="0x9004" grade="established" from="Linux drivers/scsi/aic7xxx (Library checkout db2ddb87143519e20a95aa36c60b36107b736a58), the PCI ID table (every entry carries vendor 0x9004); Adaptec AIC-7870 Data Book, PDF pp. 106-107 (printed 4-37 to 4-38)"/>
+  <constant name="QUEUE_ENTRIES_EXTERNAL" value="0xff" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 149 and 155 (printed 4-80 and 4-86); sibling"/>
+  <constant name="QUEUE_ENTRIES_INTERNAL" value="0x10" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 149 and 155 (printed 4-80 and 4-86); sibling"/>
+  <constant name="REGISTER_BLOCK_BYTES" value="0x100" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF p. 57 (printed 3-3); sibling"/>
+  <constant name="SCB_PAGES_EXTERNAL_MAX" value="0x100" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 63-64 (printed 3-9 to 3-10); sibling"/>
+  <constant name="SCB_PAGES_INTERNAL" value="0x10" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 63-64 (printed 3-9 to 3-10); sibling"/>
+  <constant name="SCB_PAGE_BYTES" value="0x20" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF p. 63 (printed 3-9); sibling"/>
+  <constant name="SCRATCH_RAM_BYTES" value="0x40" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF p. 59 (printed 3-5); sibling"/>
+  <constant name="SCSI_FIFO_BYTES" value="0x10" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF p. 88 (printed 4-19); sibling"/>
+  <constant name="SEQUENCER_WORDS" value="0x200" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF p. 4 (printed 1-5); sibling"/>
+  <constant name="SEQUENCER_WORD_BITS" value="0x1d" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF p. 4 (printed 1-5); sibling"/>
+  <constant name="SEQUENCER_WORD_BYTES" value="0x4" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF p. 99 (printed 4-30); sibling"/>
+</genxml>

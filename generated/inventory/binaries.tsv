@@ -1551,7 +1551,7 @@ IP32/usr/cpu/sysgen/IP32boot/acl.a(acl.o)	kernel-IP32	kernel-object	object	n32	1
 IP32/usr/cpu/sysgen/IP32boot/acl_hwg.o	kernel-IP32	kernel-object	object	n32	4112	ea960a5f7a3fc9c4		3	symtab	0	0	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/acl_nfs3.o	kernel-IP32	kernel-object	object	n32	4976	15bea98015b7cd27		2	symtab	0	0	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/acl_xfs.o	kernel-IP32	kernel-object	object	n32	4128	d5f363e0c59e7a70		1	symtab	0	0	undocumented		
-IP32/usr/cpu/sysgen/IP32boot/adp78.o	kernel-IP32	kernel-object	object	n32	54216	0cb0ce9d7ed43843		56	symtab	0	0	undocumented		
+IP32/usr/cpu/sysgen/IP32boot/adp78.o	kernel-IP32	kernel-object	object	n32	54216	0cb0ce9d7ed43843		56	symtab	0	0	named-only	devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis	AIC-7880 against AIC-7870: identity basis
 IP32/usr/cpu/sysgen/IP32boot/adphim.a(him.o)	kernel-IP32	kernel-object	object	n32	32980	48428708297a052e		40	symtab	0	0	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/adphim.a(himd.o)	kernel-IP32	kernel-object	object	n32	9028	a180bf5d11a5eb23		8	symtab	0	0	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/adphim.a(himdopt.o)	kernel-IP32	kernel-object	object	n32	10404	f6891258c41c3584		12	symtab	0	0	undocumented		

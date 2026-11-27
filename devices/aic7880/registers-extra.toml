@@ -1,0 +1,23 @@
+unit = "aic7880_limits"
+prefix = "AIC7880_LIMIT"
+title = "Adaptec AIC-7880 SCSI controller on the O2: identity and storage sizes"
+name_source = "ours"
+doc = "The PCI identity of the AIC-7880 and the sizes of its register block, SCB array, queues, sequencer RAM and FIFOs. The names are our own; the values come from the cited AIC-7870 data book, applied to the AIC-7880 as its sibling, and from the public Linux driver's PCI ID table."
+from = "Adaptec AIC-7870 Data Book (sibling, applied to AIC-7880)"
+public_from = ["Adaptec AIC-7870 Data Book", "Linux drivers/scsi/aic7xxx"]
+
+[constants]
+PCI_VENDOR_ID = { value = 0x9004, grade = "established", from = "Linux drivers/scsi/aic7xxx (Library checkout db2ddb87143519e20a95aa36c60b36107b736a58), the PCI ID table (every entry carries vendor 0x9004); Adaptec AIC-7870 Data Book, PDF pp. 106-107 (printed 4-37 to 4-38)", doc = "PCI vendor ID of the chip, 0x9004 (Adaptec); the VENDORID register reads it" }
+PCI_DEVICE_ID = { value = 0x8078, grade = "established", from = "Linux drivers/scsi/aic7xxx (Library checkout db2ddb87143519e20a95aa36c60b36107b736a58), the PCI ID table (AIC7870 is 0x7078, AIC7880 is 0x8078); Adaptec AIC-7870 Data Book, PDF p. 108 (printed 4-39), which gives 0x7078 for the AIC-7870", doc = "PCI device ID the public ID table and the shipped driver's registration give the AIC-7880: the AIC-7870 book's 0x7078 with the high byte 0x80; the same sources also list 0x8178 for a board with this chip family, and the O2 chips' own value is not captured" }
+REGISTER_BLOCK_BYTES = { value = 0x100, grade = "inferred", from = "Adaptec AIC-7870 Data Book, PDF p. 57 (printed 3-3); sibling", doc = "size of the device register block, offsets 0x00 to 0xff; 0xc0 to 0xff are reserved" }
+SCRATCH_RAM_BYTES = { value = 64, grade = "inferred", from = "Adaptec AIC-7870 Data Book, PDF p. 59 (printed 3-5); sibling", doc = "scratch RAM size, at device offsets 0x20 to 0x5f" }
+SCB_PAGE_BYTES = { value = 32, grade = "inferred", from = "Adaptec AIC-7870 Data Book, PDF p. 63 (printed 3-9); sibling", doc = "size of one SCB page, the window at 0xa0 to 0xbf" }
+SCB_PAGES_INTERNAL = { value = 16, grade = "inferred", from = "Adaptec AIC-7870 Data Book, PDF pp. 63-64 (printed 3-9 to 3-10); sibling", doc = "SCB pages in the internal array, with RAMPSM clear" }
+SCB_PAGES_EXTERNAL_MAX = { value = 0x100, grade = "inferred", from = "Adaptec AIC-7870 Data Book, PDF pp. 63-64 (printed 3-9 to 3-10); sibling", doc = "SCB pages addressable with external SRAM, the most an eight-bit SCBPTR reaches" }
+QUEUE_ENTRIES_INTERNAL = { value = 16, grade = "inferred", from = "Adaptec AIC-7870 Data Book, PDF pp. 149 and 155 (printed 4-80 and 4-86); sibling", doc = "queue-in and queue-out FIFO depth with RAMPSM clear" }
+QUEUE_ENTRIES_EXTERNAL = { value = 255, grade = "inferred", from = "Adaptec AIC-7870 Data Book, PDF pp. 149 and 155 (printed 4-80 and 4-86); sibling", doc = "queue-in and queue-out FIFO depth with RAMPSM set" }
+SEQUENCER_WORDS = { value = 0x200, grade = "inferred", from = "Adaptec AIC-7870 Data Book, PDF p. 4 (printed 1-5); sibling", doc = "instruction RAM size in words" }
+SEQUENCER_WORD_BITS = { value = 29, grade = "inferred", from = "Adaptec AIC-7870 Data Book, PDF p. 4 (printed 1-5); sibling", doc = "bits in one instruction word" }
+SEQUENCER_WORD_BYTES = { value = 4, grade = "inferred", from = "Adaptec AIC-7870 Data Book, PDF p. 99 (printed 4-30); sibling", doc = "bytes written to SEQRAM per instruction word; SEQADDR steps after every fourth" }
+DATA_FIFO_BYTES = { value = 0x100, grade = "inferred", from = "Adaptec AIC-7870 Data Book, PDF p. 174 (printed 5-12); sibling", doc = "data FIFO capacity, 32 quad words" }
+SCSI_FIFO_BYTES = { value = 16, grade = "inferred", from = "Adaptec AIC-7870 Data Book, PDF p. 88 (printed 4-19); sibling", doc = "SCSI FIFO capacity; SSTAT2 SFCNT reads 16 when full" }

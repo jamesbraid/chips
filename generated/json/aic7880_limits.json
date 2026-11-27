@@ -1,0 +1,136 @@
+{
+ "license": "BSD-3-Clause",
+ "generator": "defs-gen 5",
+ "input_sha256": "9aba5c9828877637d1ac2506f37913f981c38b7612f553b391e6130568822e3b",
+ "schema": "defs-flat/1",
+ "source": "devices/aic7880/registers-extra.toml",
+ "profile": "public",
+ "rows": [
+  {
+   "unit": "aic7880_limits",
+   "kind": "constant",
+   "name": "DATA_FIFO_BYTES",
+   "value": 256,
+   "count": 1,
+   "grade": "inferred",
+   "from": "Adaptec AIC-7870 Data Book, PDF p. 174 (printed 5-12); sibling"
+  },
+  {
+   "unit": "aic7880_limits",
+   "kind": "constant",
+   "name": "PCI_DEVICE_ID",
+   "value": 32888,
+   "count": 1,
+   "grade": "established",
+   "from": "Linux drivers/scsi/aic7xxx (Library checkout db2ddb87143519e20a95aa36c60b36107b736a58), the PCI ID table (AIC7870 is 0x7078, AIC7880 is 0x8078); Adaptec AIC-7870 Data Book, PDF p. 108 (printed 4-39), which gives 0x7078 for the AIC-7870"
+  },
+  {
+   "unit": "aic7880_limits",
+   "kind": "constant",
+   "name": "PCI_VENDOR_ID",
+   "value": 36868,
+   "count": 1,
+   "grade": "established",
+   "from": "Linux drivers/scsi/aic7xxx (Library checkout db2ddb87143519e20a95aa36c60b36107b736a58), the PCI ID table (every entry carries vendor 0x9004); Adaptec AIC-7870 Data Book, PDF pp. 106-107 (printed 4-37 to 4-38)"
+  },
+  {
+   "unit": "aic7880_limits",
+   "kind": "constant",
+   "name": "QUEUE_ENTRIES_EXTERNAL",
+   "value": 255,
+   "count": 1,
+   "grade": "inferred",
+   "from": "Adaptec AIC-7870 Data Book, PDF pp. 149 and 155 (printed 4-80 and 4-86); sibling"
+  },
+  {
+   "unit": "aic7880_limits",
+   "kind": "constant",
+   "name": "QUEUE_ENTRIES_INTERNAL",
+   "value": 16,
+   "count": 1,
+   "grade": "inferred",
+   "from": "Adaptec AIC-7870 Data Book, PDF pp. 149 and 155 (printed 4-80 and 4-86); sibling"
+  },
+  {
+   "unit": "aic7880_limits",
+   "kind": "constant",
+   "name": "REGISTER_BLOCK_BYTES",
+   "value": 256,
+   "count": 1,
+   "grade": "inferred",
+   "from": "Adaptec AIC-7870 Data Book, PDF p. 57 (printed 3-3); sibling"
+  },
+  {
+   "unit": "aic7880_limits",
+   "kind": "constant",
+   "name": "SCB_PAGES_EXTERNAL_MAX",
+   "value": 256,
+   "count": 1,
+   "grade": "inferred",
+   "from": "Adaptec AIC-7870 Data Book, PDF pp. 63-64 (printed 3-9 to 3-10); sibling"
+  },
+  {
+   "unit": "aic7880_limits",
+   "kind": "constant",
+   "name": "SCB_PAGES_INTERNAL",
+   "value": 16,
+   "count": 1,
+   "grade": "inferred",
+   "from": "Adaptec AIC-7870 Data Book, PDF pp. 63-64 (printed 3-9 to 3-10); sibling"
+  },
+  {
+   "unit": "aic7880_limits",
+   "kind": "constant",
+   "name": "SCB_PAGE_BYTES",
+   "value": 32,
+   "count": 1,
+   "grade": "inferred",
+   "from": "Adaptec AIC-7870 Data Book, PDF p. 63 (printed 3-9); sibling"
+  },
+  {
+   "unit": "aic7880_limits",
+   "kind": "constant",
+   "name": "SCRATCH_RAM_BYTES",
+   "value": 64,
+   "count": 1,
+   "grade": "inferred",
+   "from": "Adaptec AIC-7870 Data Book, PDF p. 59 (printed 3-5); sibling"
+  },
+  {
+   "unit": "aic7880_limits",
+   "kind": "constant",
+   "name": "SCSI_FIFO_BYTES",
+   "value": 16,
+   "count": 1,
+   "grade": "inferred",
+   "from": "Adaptec AIC-7870 Data Book, PDF p. 88 (printed 4-19); sibling"
+  },
+  {
+   "unit": "aic7880_limits",
+   "kind": "constant",
+   "name": "SEQUENCER_WORDS",
+   "value": 512,
+   "count": 1,
+   "grade": "inferred",
+   "from": "Adaptec AIC-7870 Data Book, PDF p. 4 (printed 1-5); sibling"
+  },
+  {
+   "unit": "aic7880_limits",
+   "kind": "constant",
+   "name": "SEQUENCER_WORD_BITS",
+   "value": 29,
+   "count": 1,
+   "grade": "inferred",
+   "from": "Adaptec AIC-7870 Data Book, PDF p. 4 (printed 1-5); sibling"
+  },
+  {
+   "unit": "aic7880_limits",
+   "kind": "constant",
+   "name": "SEQUENCER_WORD_BYTES",
+   "value": 4,
+   "count": 1,
+   "grade": "inferred",
+   "from": "Adaptec AIC-7870 Data Book, PDF p. 99 (printed 4-30); sibling"
+  }
+ ]
+}
