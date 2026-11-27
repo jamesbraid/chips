@@ -1,6 +1,6 @@
 {
  "generator": "defs-gen 4",
- "input_sha256": "2d03aff8397fa4913c718e61cdbc7f8b15ad4905a2ec4a42ae8709b19c99ca92",
+ "input_sha256": "5fdb4692c1bb8b9d82383d6bececc022a5d58ccce14bcbb9e01ae63f94334c58",
  "schema": "defs-flat/1",
  "source": "devices/ds1685/registers.toml",
  "profile": "public",
@@ -22,7 +22,7 @@
   {
    "unit": "ds1685",
    "kind": "register",
-   "name": "model",
+   "name": "model_number",
    "offset": 64,
    "access": "r",
    "width": 8,
@@ -36,7 +36,7 @@
   {
    "unit": "ds1685",
    "kind": "register",
-   "name": "serial",
+   "name": "serial_number",
    "offset": 65,
    "access": "r",
    "width": 8,
@@ -50,7 +50,7 @@
   {
    "unit": "ds1685",
    "kind": "register",
-   "name": "serial_crc",
+   "name": "crc_byte",
    "offset": 71,
    "access": "r",
    "width": 8,
@@ -92,7 +92,7 @@
   {
    "unit": "ds1685",
    "kind": "register",
-   "name": "ctrl4a",
+   "name": "ext_ctrl_4a",
    "offset": 74,
    "access": "rw",
    "width": 8,
@@ -106,7 +106,7 @@
   {
    "unit": "ds1685",
    "kind": "field",
-   "name": "ctrl4a.incr",
+   "name": "ext_ctrl_4a.incr",
    "hi": 6,
    "lo": 6,
    "grade": "inferred",
@@ -115,7 +115,7 @@
   {
    "unit": "ds1685",
    "kind": "field",
-   "name": "ctrl4a.pab",
+   "name": "ext_ctrl_4a.pab",
    "hi": 3,
    "lo": 3,
    "grade": "established",
@@ -124,7 +124,7 @@
   {
    "unit": "ds1685",
    "kind": "field",
-   "name": "ctrl4a.kickstart_flag",
+   "name": "ext_ctrl_4a.kf",
    "hi": 0,
    "lo": 0,
    "grade": "inferred",
@@ -133,7 +133,7 @@
   {
    "unit": "ds1685",
    "kind": "register",
-   "name": "ctrl4b",
+   "name": "ext_ctrl_4b",
    "offset": 75,
    "access": "rw",
    "width": 8,
@@ -147,7 +147,7 @@
   {
    "unit": "ds1685",
    "kind": "register",
-   "name": "ext_ram_address",
+   "name": "extended_ram_address",
    "offset": 80,
    "access": "w",
    "width": 8,
@@ -161,7 +161,7 @@
   {
    "unit": "ds1685",
    "kind": "register",
-   "name": "ext_ram_data",
+   "name": "extended_ram_data_port",
    "offset": 83,
    "access": "rw",
    "width": 8,
@@ -189,7 +189,7 @@
   {
    "unit": "ds1685",
    "kind": "register",
-   "name": "alarm_seconds",
+   "name": "seconds_alarm",
    "offset": 1,
    "access": "rw",
    "width": 8,
@@ -217,7 +217,7 @@
   {
    "unit": "ds1685",
    "kind": "register",
-   "name": "alarm_minutes",
+   "name": "minutes_alarm",
    "offset": 3,
    "access": "rw",
    "width": 8,
@@ -245,7 +245,7 @@
   {
    "unit": "ds1685",
    "kind": "register",
-   "name": "alarm_hours",
+   "name": "hours_alarm",
    "offset": 5,
    "access": "rw",
    "width": 8,
@@ -259,7 +259,7 @@
   {
    "unit": "ds1685",
    "kind": "register",
-   "name": "day_of_week",
+   "name": "day",
    "offset": 6,
    "access": "rw",
    "width": 8,
