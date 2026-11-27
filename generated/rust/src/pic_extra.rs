@@ -1,15 +1,25 @@
 // @generated from devices/pic/registers-extra.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 276d1502d057659bdc89482fc4c1f1dae858c18d1444edf38f48d044e171596e
+// input sha256 2ddf4d1ad50ae83ddbcc9481a071a08d3c54435ebd56bb0a08fb83f045d718da
 // PIC bits outside the census
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 
-/// Widget status, the second word of the standard widget configuration block (`p_wid_stat`). Offset, width and name are the header definition. Access dir (established)
+/// Widget status, the second word of the standard widget configuration block (`p_wid_stat`). Offset, width and name are the header definition. The SHub 1 (established)
 pub mod wid_stat {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x8;
+    pub mod pcix_mode { // bits 33:33, inferred
+        pub const SHIFT: u32 = 33;
+        pub const MASK: u64 = 0x1;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 /// Widget error address, upper word (`p_wid_err_upper`); the lower word is the census register `bus_err`. Offset, width and name are the header definitio (established)
 pub mod wid_err_upper {

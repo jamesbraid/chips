@@ -9,11 +9,14 @@ offset_macro = "bare"
 
 [registers.wid_stat]
 offset = 0x8
-access = "rw"
+access = "r"
 width = 64
 grade = "established"
 from = "SGI Linux platform code, linux-5.3 pin 4d856f72c10e, arch/ia64/include/asm/sn/pic.h (struct pic)"
-doc = "Widget status, the second word of the standard widget configuration block (`p_wid_stat`). Offset, width and name are the header definition. Access direction is not stated by the header or by any code read; nothing in the SN2 driver or the IRIX objects reaches this register, so its behaviour is unknown."
+doc = "Widget status, the second word of the standard widget configuration block (`p_wid_stat`). Offset, width and name are the header definition. The SHub 1 PROM reads it once per bus while attaching the PIC and keeps bit 33, the bus mode (1 = PCI-X, from the accessor name `mode_get`; inferred); no other bit is used. No code read writes it, so the access is read-only by use, not by a stated direction."
+
+[registers.wid_stat.fields]
+pcix_mode = { bits = [33, 33], grade = "inferred", from = "SHub 1 PROM image (snprom 10.54, shub1snprom.bin): the PIC mode accessor extracts this bit; the PCI-X sense comes from its name", doc = "Bus mode; 1 reads as PCI-X. The PROM keeps it as bit 0 of a speed-and-mode halfword in its bus record." }
 
 [registers.wid_err_upper]
 offset = 0x10

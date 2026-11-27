@@ -1,6 +1,6 @@
 <!-- generated from devices/pic/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 276d1502d057659bdc89482fc4c1f1dae858c18d1444edf38f48d044e171596e -->
+<!-- input sha256 2ddf4d1ad50ae83ddbcc9481a071a08d3c54435ebd56bb0a08fb83f045d718da -->
 
 # PIC bits outside the census
 
@@ -12,7 +12,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `wid_stat` | 0x8 | rw | 64 |  |  | unknown | established |  |
+| `wid_stat` | 0x8 | r | 64 |  |  | unknown | established |  |
 | `wid_err_upper` | 0x10 | rw | 64 |  |  | unknown | established |  |
 | `wid_int_upper` | 0x30 | rw | 64 |  |  | unknown | established |  |
 | `wid_tst_pin_ctrl` | 0x70 | rw | 64 |  |  | unknown | established |  |
@@ -36,7 +36,11 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `wid_stat`
 
-Widget status, the second word of the standard widget configuration block (`p_wid_stat`). Offset, width and name are the header definition. Access direction is not stated by the header or by any code read; nothing in the SN2 driver or the IRIX objects reaches this register, so its behaviour is unknown.
+Widget status, the second word of the standard widget configuration block (`p_wid_stat`). Offset, width and name are the header definition. The SHub 1 PROM reads it once per bus while attaching the PIC and keeps bit 33, the bus mode (1 = PCI-X, from the accessor name `mode_get`; inferred); no other bit is used. No code read writes it, so the access is read-only by use, not by a stated direction.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 33 | `pcix_mode` | inferred |  |  | Bus mode; 1 reads as PCI-X. The PROM keeps it as bit 0 of a speed-and-mode halfword in its bus record. |
 
 ### Register `wid_err_upper`
 

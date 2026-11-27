@@ -1,7 +1,7 @@
 /* generated from devices/pic/registers-extra.toml by defs-gen - do not edit,
  * change the source */
 /* defs-gen 4 */
-/* input sha256 276d1502d057659bdc89482fc4c1f1dae858c18d1444edf38f48d044e171596e */
+/* input sha256 2ddf4d1ad50ae83ddbcc9481a071a08d3c54435ebd56bb0a08fb83f045d718da */
 /* PIC bits outside the census */
 #ifndef PIC_GEN_H
 #define PIC_GEN_H
@@ -11,13 +11,17 @@
 
 /*
  * Widget status, the second word of the standard widget configuration block
- * (`p_wid_stat`). Offset, width and name are the header definition. Access
- * direction is not stated by the header or by any code read; nothing in the SN2
- * driver or the IRIX objects reaches this register, so its behaviour is
- * unknown.
+ * (`p_wid_stat`). Offset, width and name are the header definition. The SHub 1
+ * PROM reads it once per bus while attaching the PIC and keeps bit 33, the bus
+ * mode (1 = PCI-X, from the accessor name `mode_get`; inferred); no other bit
+ * is used. No code read writes it, so the access is read-only by use, not by a
+ * stated direction.
  */
-/* wid_stat: rw64, reset unknown */
+/* wid_stat: r64, reset unknown */
 #define PIC_WID_STAT                                 0x000008 /* established */
+#define PIC_WID_STAT_PCIX_MODE_SHIFT                 33 /* inferred */
+#define PIC_WID_STAT_PCIX_MODE_MASK                  0x1ull
+#define PIC_WID_STAT_PCIX_MODE_INPLACE (PIC_WID_STAT_PCIX_MODE_MASK << PIC_WID_STAT_PCIX_MODE_SHIFT)
 
 /*
  * Widget error address, upper word (`p_wid_err_upper`); the lower word is the

@@ -864,6 +864,30 @@ sequence earlier on this page clears and then sets 55:48 with a different second
 choice, a compiler artefact or a latent bug is unknown; the observable fact is that this PROM never leaves a bus number in bits 55:48 of `+0x20`. A model
 that keeps those bits writable will read them back as zero after attach (established for the write sequence; hardware effect of a non-zero value unknown).
 
+### What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)
+
+A model run of the SHub 1 5.04 image (Prism, PROM only, to the EFI shell) logged 43 accesses to the PIC's widget window as unsupported. The PIC is the one on the OPbrick (ioboard type `o`, widget 15; the
+"Altix IO Topology Information" table lists its two buses as bus 0 and bus 1); the model's head 0 and head 1 are those two buses, each attached once by `pic_attach2` (`0xffb6d9c0`, SAL_B).
+None comes from an EFI driver: the EFI core has no copy of the attach, only its own accessors for the identification, status, bus-error and control words. Model behaviour, not hardware; the code is read in the listing.
+
+| Offset | Register | Access | Count (per head) | Site and routine | What the code needs back |
+|---|---|---|---|---|---|
+| `+0x08` | `wid_stat` | R, 8 bytes | 2 (1, 1) | `pcireg_mode_get` (`0xffab4cd0`, load at `0xffab4ef6`, bit 33 taken at `0xffab4f06`), called at `0xffb6dd1c` | Any value. Bit 33 is the PCI-X mode flag; it becomes bit 0 of a speed-and-mode halfword in the bus record. A set bit adds one per-slot step (`0xffb37010`) before the common path, so 0 is the simpler answer. |
+| `+0x20` | `control` | W, 8 bytes | 2 (1, 1) value `0xaf00400f` | `pcireg_control_set` (`0xffab41f0`) called at `0xffb6e55c`, after the read at `0xffb6e3bc` | Plain storage. The value is bit 31 (`par_en_ate`), bit 29 (`par_en_req`), bits 27:24 = `0xf` (reset pins), bits 15:12 = 4, bits 3:0 = `0xf` (widget id). Not tested afterwards. |
+| `+0x120` | `intr_device` | W, 8 bytes | 4 (3, 1) value `0x6db6db` | the attach's reset of all eight lines to device 3 (`0xffb6e38c`, once per head); the two further writes of head 0 are inferred from the DMA-flush set-up below | Plain storage. The later per-slot writes are bit sets of a slot number into a field that already holds 3, so the value does not change. |
+| `+0x200`, `+0x208`, `+0x210`, `+0x218` | `device[0..3]` | W, 8 bytes | 9 (5, 4) | per-slot Device set-up (`0xffb37e70`): `0x12041002`, `0x12041004`, `0x12041006`, `0x12040000` | Plain storage. Decoded: bit 28 `en_error_lock` (already in the value the PROM reads first), bit 25 `en_virtual0` set, bit 18 `prefetch` set, bit 12 set except for slot 3, bits 11:0 the window offset. Head 0 also writes `+0x200` a second time with `0x120c1002`, the same plus bit 19 (`swap_direct`): inferred to be the IOC4's byte-order call on slot 0 (the IOC4 is at EFI device 1, the first configuration window). |
+| `+0x290` | `rrb_status` | R, 8 bytes | 26 (10, 16) | `pcireg_rrb_status_get` (`0xffabd4e0`, load at `0xffabd710`) from `do_pcibr_rrb_clear` (`0xffb32c00`) | **0** (see below). |
+
+**The `+0x290` chain (established).** `pic_attach2` calls `pcibr_initial_rrb` (`0xffb341b0`) at `0xffb6ec6c`, after the ioboard check, for the slot range of the bus; it reaches `pcibr_slot_initial_rrb_alloc` (`0xffb33e00`),
+`pcibr_rrb_alloc_init` (`0xffb33110`), `do_pcibr_rrb_free` (`0xffb32d90`) and, once per read-response buffer freed, `do_pcibr_rrb_clear` (`0xffb32c00`). Each call reads `+0x290` once and tests two bits of that one
+value: bit `rrb` of 15:0 (the "in use" half of `RESP_STATUS_REG`) and bit `16 + rrb` (the "valid" half). If the in-use bit is set it re-reads until it clears; if the valid bit is then set it writes `1 << rrb` to
+`+0x298` (`pcireg_rrb_clear_set` `0xffabd790`, store at `0xffabd9c0`) and re-reads until the valid bit clears. Neither loop has a timeout. A status of 0 ends the call with that single read and no write, so a model needs
+`+0x290` to read 0 when no read is outstanding; any in-use bit that never clears hangs the PROM. The count per head (10 and 16) was not derived.
+
+**The DMA-flush set-up (`0xffb6f4a0`, string "tio_dma_flush_init", entry 0xffc4adc0 of a bus-provider method table; the caller was not traced).** It checks the L1 brick-type letter (`m` or `o`),
+allocates a flush buffer and, per slot, sets that slot's own field of `+0x120` (`slot << 3 * slot`) before programming an interrupt address. That is the reading for the extra head 0 writes (inferred). Whether the
+EFI shell's IOC4 and Qlogic drivers add accesses of their own was not read.
+
 ### PCI configuration access (`0xffb6afc0`, `pcireg_type0_cfg_addr` `0xffabed10`)
 
 | Item | Value | Grade |
