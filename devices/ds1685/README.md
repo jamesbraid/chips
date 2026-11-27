@@ -104,6 +104,36 @@ proc views show it.
   the century times 100, and restricts the RTC core to 2000 through 2099. OpenBSD does the same arithmetic
   without the restriction.
 
+## Year base and century as IRIX reads them (IP30, IP32)
+
+IRIX 6.5.30 has one `rtodc`/`wtodc` pair per platform. Both pairs read and write the year as a
+century byte at bank-1 `48h` plus the year byte at `09h`. Neither applies an offset.
+
+| Platform | Routines (6.5.30 `kernel.o`) | Access path | Data mode | Year on read | Year on write | Rating |
+|---|---|---|---|---|---|---|
+| IP30 (Octane) | `rtodc` `0x86b0`, `wtodc` `0x8874` (ELF64) | index and data ports behind the IOC3 serial lock (`slow_ioc3_sio`) | binary | `century * 100 + yy` | century = `year / 100` to `48h`; `yy = year % 100` to `09h` | established |
+| IP32 (O2) | `rtodc` `0x124c8`, `wtodc` `0x126dc` (ELF32) | MACE ISA window at `0xbf3a0000`, byte at `base + (index << 8) + 7` | BCD | `BCD(48h) * 100 + BCD(09h)` | BCD of `year / 100` to `48h`; BCD of `year % 100` to `09h` | established |
+
+- **Established.** IP30 writes B = `0x86` before the fields: SET, the data-mode bit set (binary) and
+  24-hour mode. The field bytes are binary, and the read path converts nothing.
+- **Established.** IP32 converts both bytes from BCD (`sra`/`andi` by `0x0f` and a multiply by 10).
+  Its write path emits BCD for the century and the year.
+- **Established.** Both calendar loops start at 1970 (`li at,1970` at `0x8c8c` on IP30, `li a4,1970`
+  at `0x126f4` on IP32) and count the year up from there. Neither subtracts a base.
+- **Established.** IP30 uses the Gregorian leap rule (divide by 4, 100 and 400). IP32 tests only
+  `year & 3`.
+- **Inferred.** The century byte is the one the Linux driver reads. The Linux `rtc-ds1685` driver
+  computes `tm_year = years + century * 100 - 1900`, and the IRIX read matches that.
+- **Unknown.** What IRIX does with the bank select around `48h`. The IP30 path writes Register A as
+  `30h` before the calendar fields. The IP32 write ends by calling a helper that clears bit 4 of the
+  byte at `0Ah` and bit 1 of the byte at `0Eh`. Which of those is the bank bit, and whether IRIX
+  returns to bank 0 after the access, are unconfirmed. Route: the datasheet bit map for Register A and
+  the extended-control bytes, then a trace of the bank bit around an `rtodc`.
+- **Inferred.** IP32 is a DS1685-family part. The register set (`0Ah`, `0Bh`, century at `48h`, BCD
+  mode) and the Linux IP32 platform data together support it. The part's own identity was not probed.
+- **Unknown.** The IP32 register-access routine (`0x129e8`) was read for its address map only. Its
+  handling of errors and of the bank select was not traced.
+
 ## Interrupts
 
 - **Inferred**: Linux's handler reads Register B and Register C. If the interrupt flag is set but none of
