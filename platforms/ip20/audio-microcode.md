@@ -183,13 +183,14 @@ never clears it on the paths read), where `rate` is the `HDSP_RATE_*` value of t
 | 1 | scale | 1 multiplies the rate by 2/3 | `HDSP_C_RATE(x) = x << 1` in `hdsp.h` **[source]**; confirmed by the standalone audio diagnostic's `comp_swf` |
 | 3:2 | clock | 0 48 kHz, 1 44.1 kHz, 2 video, 3 AES receiver | `HDSP_M_RATE(x) = x << 2`; the diagnostic's comment (its own numbering is one bit lower) |
 | 6:4 | divide | divide by field + 1, applied after the 2/3 | `HDSP_S_RATE(x) = x << 4`; `comp_swf` computes the 2/3 first, then divides, in integer arithmetic |
-| 7 | | never set by the microcode; sense **unknown** | |
+| 7 | | set in the PROM's `$8d` and in every diagnostic store, never by the microcode; sense **unknown** | PROM, diagnostics |
 
 Frame rate = base x (2/3 if bit 1) / (field 6:4 + 1), with base 48,000, 44,100, a video-derived rate (**unknown**; the 6.5 driver creates no video master clock) or the receiver's input rate. Examples: `$01` 48,000 Hz;
 **`$05` 44,100 Hz** (source 1, so `HDSP_RATE_44100 = 4`; this is what the guest writes for a 44.1 kHz stream); `$03` 32,000; `$07` 29,400; `$11` 24,000; `$15` 22,050; `$21` 16,000; `$0d` the AES input rate;
 `$13` is 48,000 x 2/3 / 2 = 16,000 (the header's "alternate" entry for 16 kHz). The header's constants are all consistent with the formula, for example `HDSP_RATE_10666_7` = 48,000 x 2/3 / 3 and `HDSP_RATE_7350` = 44,100 / 6.
-The SSI delivers one 24-bit word per channel, left then right (above), so the word clock is twice the frame rate; the bit clock multiple is **unknown**, any value that fits 24 bits per word within the word period will do. The PROM's `$8d` (source
-3, the AES receiver) has no input to follow on a board without a digital input; 48 kHz is the only rate any program assumes for it (clocks section below). Check against the earlier pages: the field description on the HAL1 page and in the
+The SSI delivers one 24-bit word per channel, left then right (above), so the word clock is twice the frame rate; the bit clock multiple is **unknown**, any value that fits 24 bits per word within the word period will do. The PROM's `$8d` is source 3 (the AES receiver), no scale, no divide, go, plus bit 7; the 44.1 kHz crystal would be `$85` or `$05`, so `$8d` cannot select it
+(three sources agree: the header's `HDSP_M_RATE(1)` for 44.1 kHz and `HDSP_M_RATE(3)` for the AES rate, the diagnostic's table and its shift, and the PROM source's own comment). What clock source 3 delivers with no digital input is **unknown**
+(clocks section below). Check against the earlier pages: the field description on the HAL1 page and in the
 parameter table above was right; the one refinement is that the go bit is taken from the stored shadow, not forced.
 
 ## Converters and gain
@@ -207,10 +208,22 @@ parameter table above was right; the one refinement is that the go bit is taken 
 
 ## Clocks and timing
 
-- **The PROM's `tx_ctl = 0x8d`.** The write selects source 3, the AES receiver, with no scaling and transmit enabled, and the PROM source's comment says so. The tune data in the
-  same source assumes 48 kHz: every note frequency is scaled by `256/48000`, and the full chime lasts 83,782 samples, so it plays for 1.745 s at 48 kHz.
-  The PROM plays the chime on every boot with the default volume, with no check for a digital input, so on a board with none connected the AES source must still deliver a usable clock, or the chime plays at whatever
-  a free-running receiver yields. Which is true is **unknown**; **48 kHz is the only rate the software assumes**, **inferred**, and a model should use it for source 3 when no digital input exists.
+- **The PROM's `tx_ctl = 0x8d`.** The value is bit 0 go, bits 3:2 = 3 (the AES receiver), no 2/3 scale, no divide, and bit 7. **Established** [PROM] [source] for the decode: the header's macros
+  put 44.1 kHz at source 1 and the AES-derived rates at source 3, the diagnostic's rate table and its shift-left-one into register 10 agree, the PROM source's comment says "use aes clock", and `$8d` differs from the 44.1 kHz value `$85` in bit 3.
+  The tune data in the same source is written for a 48 kHz frame rate: each increment is `f * 256 / 48000`, which decodes in both PROMs to equal-tempered C4, E4, G4 and C5 at 48 kHz (0.0 cents) and 46.7 cents flat at 44.1 kHz
+  ([tune table](audio.md#the-prom-tune-player)). The full chime lasts 83,782 samples, 1.745 s at 48 kHz. So the "every note is scaled by 256/48000" reading was right and the data really is a 48 kHz table; a measured pitch near
+  285 Hz for the C4 is a 48-versus-44.1 kHz misreading of a WAV file, not a sign that the board runs at 44.1 kHz.
+  **What clock the SSI gets with source 3 and nothing on the AES input is unknown.** The PROM plays the chime on every boot at the default volume with no check for a digital input, and its player waits on the SSI
+  transmit-ready flag for each word, so the SSI frame clock must run; the tune's author tuned it to 48 kHz, which is the only rate any program assumes for the source (**inferred**, weak: a tuning constant is what the author expected, not a
+  measurement of what the board does). No shipped software states a fallback. Against a fixed fallback: the shipped header has a rate value for "AES receiver PLL not yet locked" and another for "locked but rate not read yet", so the receiver
+  is a PLL whose unlocked state software knows about; the microcode itself selects source 3 (`$0d`, bit 7 clear) only while following a live digital input, and branches on the source-3 case when it examines its stored transmit control word (p:$d514 to $d56e).
+  The only difference between the PROM's `$8d` and the microcode's `$0d` is bit 7; that bit might be what lets the source run without a lock, but nothing states it (a hypothesis, **unknown**). A model should use 48 kHz for source 3 when no
+  digital input exists, as an **approximation** that matches the tune. What would settle it: a recording of a real Indigo's power-on chime (the pitch of the C-major chord, or the length of the tune, 1.745 s against 1.900 s, tells 48 kHz from 44.1 kHz), the gate array's
+  documentation, or the data sheet of the digital receiver part (not named in any held software).
+- **Bit 7 of `tx_ctl`.** Set in every value the PROM program and the diagnostic store (`$8d`, `$80`, `$81` or'd with the shifted rate); never set by the production microcode, which builds the register word as `(rate & $7e) | 1`
+  (re-read at p:$eefa to $ef0b and p:$ef23 to $ef34, and the `$0d` follow case at p:$ed99). The two programs that set it comment it as "no diag mode" (PROM source; the diagnostic's `$80` is "don't use diag mode, 48 clock, nogo"), which sits oddly
+  with a bit that production leaves clear; the diagnostic's `$6a81` comment ("adc normal") is repeated on the receive-side word `$6901`, whose bit 7 is clear, so it says nothing about bit 7. Meaning and sense **unknown**; no shipped software
+  depends on it beyond these writes. Route: the gate array's documentation, or a hardware observation with it set and clear.
 - **Bus control** `x:$fffe` = `$0004` in the PROM program and the microcode: the register holds four 4-bit wait-state fields, X memory, Y memory, P memory and I/O from the top
   nibble down (DSP56001 manual, section 9.2.2 and figure 9-10). So the **external SRAM has zero wait states in all three spaces and external I/O has four**. Established for the
   register value and the manual's layout **[PROM] [lod]**. The I/O wait states apply to the HPC1 interface, the Z85C30s, the clock chip and the converters at `y:$ffc0` and above.

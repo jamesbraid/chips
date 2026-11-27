@@ -141,19 +141,40 @@ shipped PROMs word for word (4.0.5D at `0xbfc43360`, 4.0.5G at `0xbfc46480`), an
 the player uses for amplitude state). The host side is `hello_tune.c` in the same directory, which matches the PROM function read above. The tune player is therefore a **[source]** fact
 with a **[PROM]** identity check, not a separate decode.
 
-**What it plays.** Four oscillators, each stepping through the Y ROM's 256-entry sine with linear interpolation, advance by `f * 256 / 48000` table entries per sample; each has a piecewise-linear amplitude envelope; the four are summed and
+**What it plays.** Four oscillators, each stepping through the Y ROM's 256-entry sine with linear interpolation; each has a piecewise-linear amplitude envelope; the four are summed and
 sent through the SSI as left and right words (the same value twice) one sample at a time. A tune is a list of notes; a note is an attack of 100 samples, a sustain of 5000 and a decay of 100
 (the first note is silence) or a long decay of 48,000 for the last note of a tune.
 
-| Tune | Notes in order | Samples | At 48 kHz |
-|---|---|---|---|
-| 0, power-on | silence; C4 with a faint C6; C4 and E4; C4, E4 and G4; C4, E4, G4 and C5 (the last with the 48,000-sample decay) | 83,782 | 1.745 s |
-| 1, power-off | silence, then the same four notes in reverse order | 83,782 | 1.745 s |
-| 2, graphics failure | silence; one F-sharp chord of F#4, F#5, F#6 and F#3 | 68,182 | 1.42 s |
+**Where 48 kHz sits.** Each oscillator's increment is one 48-bit long word of tune data: the high half is the whole number of table entries per sample, the low half its fraction in units of 2^-24, added to a running phase once per
+frame. The source builds every increment as `f * 256 / 48000` for the nominal pitch `f`, so the rate is fixed in the data, not in the player. The pitch that comes out is `increment * frame rate / 256`: it follows the SSI frame
+rate exactly, and the tune's length in time follows it too. Decoding the 80 long words of tune data in both PROMs (4.0.5D at `0xbfc43360`, 4.0.5G at `0xbfc46480`; the 396 program words and the 160 data words are identical in the two) gives, for the four chord notes:
 
-The first silent note lasts 15,082 samples (0.314 s), the next three notes 5,200 samples each and the last 53,100. Frequencies are those of equal temperament at A220 (C4 261.63 Hz, E4 329.63 Hz, G4 391.99 Hz,
-C5 523.25 Hz, F#4 369.99 Hz). A run of the chime in the QEMU model found tones at 260, 328, 392 and 524 Hz, which agrees (a model result, not hardware evidence). The unit of every duration is a sample, so the
-chime's length and pitch follow the SSI word clock: **the PROM source assumes 48 kHz** (see [audio-microcode](audio-microcode.md#clocks-and-timing) for the clock source the PROM selects).
+| Note | Increment (entries per sample) | At 48 kHz | At 44.1 kHz |
+|---|---|---|---|
+| C4 | 1.395336 | 261.63 Hz (C4, 0.0 cents) | 240.37 Hz |
+| E4 | 1.758014 | 329.63 Hz (E4, 0.0 cents) | 302.85 Hz |
+| G4 | 2.090642 | 391.99 Hz (G4, 0.0 cents) | 360.15 Hz |
+| C5 | 2.790673 | 523.25 Hz (C5, 0.0 cents) | 480.74 Hz |
+
+The other increments (C6 at 5.581345 and F4 at 1.862551 in the first two notes, the F-sharp chord at 0.986652, 1.973304, 3.946607 and 7.893214) land on equal-tempered pitches the same way at 48 kHz.
+At 44.1 kHz every pitch is 44.1/48 = 0.91875 times its value, 46.7 cents flat, which lands between equal-tempered pitches (the C4 becomes 240.37 Hz, between A-sharp 3 and B3), and the power-on tune
+lasts 1.900 s instead of 1.745 s. So the tune was written for a 48 kHz frame rate: **established** (the constants in both binaries, the source's explicit 48000 and the arithmetic; the equal-temperament match is exact to the
+precision of the 24-bit fraction). The decode of the long-word layout (integer half, fraction half) rests on the player's own code: `add` of the long word into a phase whose fraction is the accumulator's low word, the integer part
+taken as the table index step; read in the public source and equal to the shipped program words.
+
+| Tune | Notes in order | Samples | At 48 kHz | At 44.1 kHz |
+|---|---|---|---|---|
+| 0, power-on | silence; C4 with a faint C6; C4 and E4; C4, E4 and G4; C4, E4, G4 and C5 (the last with the 48,000-sample decay) | 83,782 | 1.745 s | 1.900 s |
+| 1, power-off | silence, then the same four notes in reverse order | 83,782 | 1.745 s | 1.900 s |
+| 2, graphics failure | silence; one F-sharp chord of F#4, F#5, F#6 and F#3 | 68,182 | 1.42 s | 1.546 s |
+
+The first silent note lasts 15,082 samples (0.314 s at 48 kHz), the next three notes 5,200 samples each and the last 53,100. The notes are those of equal temperament at A220 (C4 261.63 Hz, E4 329.63 Hz, G4 391.99 Hz,
+C5 523.25 Hz, F#4 369.99 Hz) **when the frame rate is 48 kHz**. Which frame rate the board delivers with the PROM's `tx_ctl` of `0x8d` and no digital input is **unknown**; see [the clocks section](audio-microcode.md#clocks-and-timing).
+
+**A model measurement, and a trap in it (2026-11-26).** A run of the PROM chime in the QEMU model (model behaviour, not hardware evidence; the model clocks source 3 at 48 kHz) wrote a WAV whose header says 44,100 Hz, because the
+QEMU WAV backend defaults to that rate and resamples the model's 48 kHz voice to it. Read at the header's rate the file shows one stretch of 1.4312 s (68,700 samples at 48 kHz: the tune minus its silent first note, as expected) with
+spectral peaks at 261.8, 329.7, 392.3 and 523.5 Hz, which agrees with the table. Read as if it were a 48 kHz file the same samples show 284.9, 358.9, 427.0 and 569.8 Hz and a 1.315 s stretch: a factor of 48/44.1 on
+both, which is 1.5 semitones sharp of C and is not a property of the chime. The earlier note that the model found 260, 328, 392 and 524 Hz agrees with the corrected reading.
 
 **Who calls it** (public source, `stand/arcs/IP20prom/IP20.c` and `stand/arcs/ide/IP20/pon/pon_more.c`, flag 0):
 
