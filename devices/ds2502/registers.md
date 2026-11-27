@@ -1,7 +1,7 @@
 <!-- generated from devices/ds2502/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 05eef337aca866fbf3f2833ea5ea262560cd3affe5ea280ecc823e56887b65fc -->
+<!-- input sha256 867fad32182b83e7fed4265948039a3a35d91743874aac594f0fc2a93160f188 -->
 
 # Maxim DS2502 1 Kbit add-only 1-Wire memory: ROM, commands, memory layout and timing
 
@@ -103,11 +103,11 @@ Status byte 7: factory-programmed to 0x00 and the last byte of the status field,
 
 ### Word `ADDRESS`
 
-The two address bytes after a memory command byte, low byte TA1 (T7:T0) first, then TA2 (T15:T8). The part keeps the low seven bits and forces the nine upper bits to zero, so an address above 0x007f folds into the memory and the CRC the part returns no longer matches the master's (page 11).
+The two address bytes after a memory command byte, low byte TA1 (T7:T0) first, then TA2 (T15:T8). For Write Memory the part keeps the low seven bits and forces the nine upper bits to zero, so an address above 0x007f folds into the memory and the CRC the part returns no longer matches the master's (page 11). The datasheet states this under Write Memory only: that the read commands fold the same way, and what an out-of-range status address does, are not stated.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 15:7 | `forced_zero` | established |  |  | The nine most significant address bits, set to zero inside the chip before the CRC is computed. |
+| 15:7 | `forced_zero` | established |  |  | The nine most significant address bits, set to zero inside the chip before the CRC is computed (stated for Write Memory, page 11; not stated for the read commands or the status field). |
 | 6:0 | `byte_address` | established |  |  | Starting byte in the data field (0x00 to 0x7f) or the status field (0 to 7). |
 
 ## Constants
@@ -151,6 +151,7 @@ The two address bytes after a memory command byte, low byte TA1 (T7:T0) first, t
 | `DS2502_SERIAL_BITS` | 0x30 | established | Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11 | Width of the unique serial number between the family code and the ROM CRC. |
 | `DS2502_STATUS_BYTES` | 0x8 | established | Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11 | Bytes of status memory, 64 bits. The first seven are programmable from 1 to 0; the eighth is factory-programmed to 0x00. |
 | `DS2502_STATUS_FACTORY_LAST` | 0x0 | established | Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11 | Factory value of status byte 7, the eighth status byte. It is the only status byte with a stated factory value. |
+| `DS2502_STATUS_PROGRAMMABLE_BYTES` | 0x7 | established | Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 6 and 12 (Figure 5; Write Status: the first seven status bytes read as ones before programming) | Status bytes a master can program from 1 to 0: bytes 0 to 6. DS2502_STATUS_BYTES minus the factory-programmed byte 7. |
 | `DS2502_STATUS_WP_MASK` | 0xf | established | Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 6 (Figure 5) | Bits of status byte 0 that are write-protect bits, one per page. |
 | `DS2502_T_DP_MIN_US` | 0x5 | established | Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21 | Delay to program: at least 5 us from the end of the CRC read to the program pulse. Programming temperature range -40 C to +50 C (note 10). |
 | `DS2502_T_DV_MIN_US` | 0x5 | established | Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21 | Delay to verify: at least 5 us from the end of the program pulse to the verify read slots. |

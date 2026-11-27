@@ -47,9 +47,10 @@ software uses the part. **Unknown** means the sources do not settle it.
 
 The registers file models the part as four byte spaces, addressed the way the memory commands address them: the ROM (family
 code, six serial bytes, CRC-8), the 128-byte data field (four 32-byte pages at `0x00`, `0x20`, `0x40` and `0x60`), the
-eight-byte status field and the one-byte scratchpad. The three-byte command frame carries a 16-bit address, low byte first. The
-part keeps only the low seven bits and forces the upper nine to zero before it computes the echoed CRC-8 (datasheet page 11), so an
-address above `0x007f` folds into the memory and the master's CRC no longer matches.
+eight-byte status field and the one-byte scratchpad. The three-byte command frame carries a 16-bit address, low byte first. For
+Write Memory the part keeps only the low seven bits and forces the upper nine to zero before it computes the echoed CRC-8 (datasheet
+page 11), so an address above `0x007f` folds into the memory and the master's CRC no longer matches. The datasheet says this under
+Write Memory only; it does not say the read commands or the status field fold the same way.
 
 - **Status byte 0.** Bits 3:0 are the write-protect bits of pages 3:0, bits 7:4 a bitmap of used pages that Figure 5 labels reserved
   for TMEX (the datasheet gives them no behaviour).

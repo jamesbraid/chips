@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 05eef337aca866fbf3f2833ea5ea262560cd3affe5ea280ecc823e56887b65fc */
+/* input sha256 867fad32182b83e7fed4265948039a3a35d91743874aac594f0fc2a93160f188 */
 /* Maxim DS2502 1 Kbit add-only 1-Wire memory: ROM, commands, memory layout and
  * timing */
 #ifndef DS2502_GEN_H
@@ -139,9 +139,12 @@
 
 /*
  * The two address bytes after a memory command byte, low byte TA1 (T7:T0)
- * first, then TA2 (T15:T8). The part keeps the low seven bits and forces the
- * nine upper bits to zero, so an address above 0x007f folds into the memory and
- * the CRC the part returns no longer matches the master's (page 11).
+ * first, then TA2 (T15:T8). For Write Memory the part keeps the low seven bits
+ * and forces the nine upper bits to zero, so an address above 0x007f folds into
+ * the memory and the CRC the part returns no longer matches the master's (page
+ * 11). The datasheet states this under Write Memory only: that the read
+ * commands fold the same way, and what an out-of-range status address does, are
+ * not stated.
  */
 /* word ADDRESS: 16 bits; Maxim DS2502 1Kb Add-Only Memory datasheet, document
  * 19-5075, revision 12/11, pages 5, 10 and 11 (TA1 and TA2) */
@@ -190,6 +193,7 @@
 #define DS2502_DS2502_SERIAL_BITS                    0x30u /* established */
 #define DS2502_DS2502_STATUS_BYTES                   0x8u /* established */
 #define DS2502_DS2502_STATUS_FACTORY_LAST            0x0u /* established */
+#define DS2502_DS2502_STATUS_PROGRAMMABLE_BYTES      0x7u /* established */
 #define DS2502_DS2502_STATUS_WP_MASK                 0xfu /* established */
 #define DS2502_DS2502_T_DP_MIN_US                    0x5u /* established */
 #define DS2502_DS2502_T_DV_MIN_US                    0x5u /* established */
