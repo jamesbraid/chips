@@ -6,11 +6,16 @@ Written 2026-11-26 from [README.md](README.md) and the question files in this di
 
 | | Entries |
 |---|---:|
-| Open entries at the start of the pass (README bullets 204, less one closed record, plus 13 question files) | 216 |
-| Settled and deleted in the pass | 4 |
-| Settled-unknown in the pass (needs hardware or a document we do not hold; not worked) | 97 |
-| Narrowed (part settled, part still open; counted among the remaining) | 6 |
-| Remaining open, of which 22 to re-triage first | 115 |
+| Open entries at the start of pass 1 | 216 |
+| Pass 1 result: settled and deleted / settled-unknown / remaining open | 4 / 97 / 115 |
+| Pass 2 (2026-11-27): settled | 8 |
+| Pass 2: reopened from settled-unknown | 6 |
+| Pass 2: moved to settled-unknown by the re-triage | 11 |
+| Pass 2: new narrowed entry (NASID router weight table) | 1 |
+| Settled-unknown after pass 2 | 100 |
+| Remaining open after pass 2, of which 11 re-triaged and kept | 105 |
+
+Pass 2 reading: the six NASID entries (rows 46 to 50 and 63) and two settled-unknown entries (the discovery table's type codes, the Tigon PCI State offset) are settled; the R-brick L1 entries (five) and the AIC-7880 entry are reopened with a held binary or public driver as the route; the scratch 1 entry (row 39) is narrowed. Pass 1 text follows for the unchanged rows.
 
 Counts by entry, not by sub-question: a question file such as [shub2-reset-open.md](shub2-reset-open.md) holds a dozen sub-items under one README entry, and the open sub-items are listed in the file itself.
 
@@ -29,28 +34,28 @@ Rank is by what an emulator session is likely to need, then by whether the route
 
 | # | Entry | Where | State | Hint |
 |---:|---|---|---|---|
-| 1 | SHub 2: reset path past the memory test, and hardware reset values. | README.md:460 | open, software route | stale-looking: re-read the device pages and PROM readings first (other agents added many today), then settle or close |
-| 2 | SN2 PROM: init path and hardware answers. | README.md:461 | open, software route | stale-looking: re-read the device pages and PROM readings first (other agents added many today), then settle or close |
-| 3 | NUMAlink 4 router: values, encodings and programming. | README.md:464 | open, software route | stale-looking: re-read the device pages and PROM readings first (other agents added many today), then settle or close |
-| 4 | Altix brick identity: type characters, EEPROM and KLCONFIG contents. | README.md:468 | open, software route | stale-looking: re-read the device pages and PROM readings first (other agents added many today), then settle or close |
-| 5 | SN1 IA-64: what the simulator answered for the Bridge during I/O init. | README.md:474 | open, software route | stale-looking: re-read the device pages and PROM readings first (other agents added many today), then settle or close |
-| 6 | Controller host protocol: SHub 2 UART location, FIFO depth, no-argument requests, event frame, L2 routing, L2 baud, the 4700's controller link, address type 2, SAL subchannel mapping. | README.md:479 | open, mixed routes | stale-looking: re-read the device pages and PROM readings first (other agents added many today), then settle or close |
-| 7 | Altix 350 base I/O cards. | README.md:484 | open, mixed routes | stale-looking: re-read the device pages and PROM readings first (other agents added many today), then settle or close |
-| 8 | TIOCP: which product carries one. | README.md:60 | tagged missing source; re-triage | stale-looking: re-read the device pages and PROM readings first (other agents added many today), then settle or close |
-| 9 | SHub: registers the public header does not name. | README.md:456 | tagged missing source; re-triage | stale-looking: re-read the device pages and PROM readings first (other agents added many today), then settle or close |
-| 10 | SHub 1 I/O interface: reset values and the unused registers. | README.md:457 | tagged missing source; re-triage | stale-looking: re-read the device pages and PROM readings first (other agents added many today), then settle or close |
-| 11 | SN2 address map: SHub 2 field values, memory layout and the GET space. | README.md:458 | tagged missing source; re-triage | stale-looking: re-read the device pages and PROM readings first (other agents added many today), then settle or close |
-| 12 | SN2 SAL: PROM behaviour behind each call. | README.md:459 | tagged missing source; re-triage | stale-looking: re-read the device pages and PROM readings first (other agents added many today), then settle or close |
-| 13 | Madison L3 cache-as-RAM: what PAL 520's commands do in silicon. | README.md:462 | tagged missing source; re-triage | stale-looking: re-read the device pages and PROM readings first (other agents added many today), then settle or close |
-| 14 | PAL image authentication: the processor service. | README.md:463 | tagged missing source; re-triage | stale-looking: re-read the device pages and PROM readings first (other agents added many today), then settle or close |
-| 15 | Silicon Graphics Prism: SHub generation, TIOCA wiring, GPU part, PROM. | README.md:466 | tagged missing source; re-triage | stale-looking: re-read the device pages and PROM readings first (other agents added many today), then settle or close |
-| 16 | Altix 4700 and 450: router wiring, expansion-blade bridges, base I/O chips, board codes. | README.md:467 | tagged missing source; re-triage | stale-looking: re-read the device pages and PROM readings first (other agents added many today), then settle or close |
-| 17 | Synergy beyond the interrupt-mask and performance registers. | README.md:472 | tagged missing source; re-triage | stale-looking: re-read the device pages and PROM readings first (other agents added many today), then settle or close |
-| 18 | SN1 IA-64: where the Bedrock UART sits. | README.md:473 | tagged missing source; re-triage | stale-looking: re-read the device pages and PROM readings first (other agents added many today), then settle or close |
-| 19 | SN1 IA-64: did the node ship. | README.md:475 | tagged missing source; re-triage | stale-looking: re-read the device pages and PROM readings first (other agents added many today), then settle or close |
-| 20 | TIOCX and RASC: bitstream-dependent registers. | README.md:480 | tagged missing source; re-triage | stale-looking: re-read the device pages and PROM readings first (other agents added many today), then settle or close |
-| 21 | SHub 1 inbound DMA (II side). | README.md:485 | tagged missing source; re-triage | stale-looking: re-read the device pages and PROM readings first (other agents added many today), then settle or close |
-| 22 | Altix 330 onboard devices. | README.md:493 | tagged missing source; re-triage | stale-looking: re-read the device pages and PROM readings first (other agents added many today), then settle or close |
+| 1 | SHub 2: reset path past the memory test, and hardware reset values. | README.md:460 | re-triaged 2026-11-27 | still open; NI names settled, rest listed in the entry |
+| 2 | SN2 PROM: init path and hardware answers. | README.md:461 | re-triaged 2026-11-27 | still open; stages read, SAL_B on the SHub 1 images remains |
+| 3 | NUMAlink 4 router: values, encodings and programming. | README.md:464 | re-triaged 2026-11-27 | still open (software now) |
+| 4 | Altix brick identity: type characters, EEPROM and KLCONFIG contents. | README.md:468 | re-triaged 2026-11-27 | still open (software now) |
+| 5 | SN1 IA-64: what the simulator answered for the Bridge during I/O init. | README.md:474 | re-triaged 2026-11-27 | still open (software now) |
+| 6 | Controller host protocol: SHub 2 UART location, FIFO depth, no-argument requests, event frame, L2 routing, L2 baud, the 4700's controller link, address type 2, SAL subchannel mapping. | README.md:479 | re-triaged 2026-11-27 | still open (mixed) |
+| 7 | Altix 350 base I/O cards. | README.md:484 | re-triaged 2026-11-27 | still open (mixed) |
+| 8 | TIOCP: which product carries one. | README.md:60 | settled-unknown 2026-11-27 (re-triage) | needs a document or hardware; not worked |
+| 9 | SHub: registers the public header does not name. | README.md:456 | re-triaged 2026-11-27 | narrowed: names settled; reset values and roles are settled-unknown |
+| 10 | SHub 1 I/O interface: reset values and the unused registers. | README.md:457 | re-triaged 2026-11-27 | narrowed: reset values and roles need a specification; PROM sub-items stay |
+| 11 | SN2 address map: SHub 2 field values, memory layout and the GET space. | README.md:458 | re-triaged 2026-11-27 | narrowed: formula read; V is hardware; GET space has no software |
+| 12 | SN2 SAL: PROM behaviour behind each call. | README.md:459 | re-triaged 2026-11-27 | still open (software now, not missing source) |
+| 13 | Madison L3 cache-as-RAM: what PAL 520's commands do in silicon. | README.md:462 | settled-unknown 2026-11-27 (re-triage) | needs a document or hardware; not worked |
+| 14 | PAL image authentication: the processor service. | README.md:463 | settled-unknown 2026-11-27 (re-triage) | needs a document or hardware; not worked |
+| 15 | Silicon Graphics Prism: SHub generation, TIOCA wiring, GPU part, PROM. | README.md:466 | settled-unknown 2026-11-27 (re-triage) | needs a document or hardware; not worked |
+| 16 | Altix 4700 and 450: router wiring, expansion-blade bridges, base I/O chips, board codes. | README.md:467 | settled-unknown 2026-11-27 (re-triage) | needs a document or hardware; not worked |
+| 17 | Synergy beyond the interrupt-mask and performance registers. | README.md:472 | settled-unknown 2026-11-27 (re-triage) | needs a document or hardware; not worked |
+| 18 | SN1 IA-64: where the Bedrock UART sits. | README.md:473 | settled-unknown 2026-11-27 (re-triage) | needs a document or hardware; not worked |
+| 19 | SN1 IA-64: did the node ship. | README.md:475 | settled-unknown 2026-11-27 (re-triage) | needs a document or hardware; not worked |
+| 20 | TIOCX and RASC: bitstream-dependent registers. | README.md:480 | settled-unknown 2026-11-27 (re-triage) | needs a document or hardware; not worked |
+| 21 | SHub 1 inbound DMA (II side). | README.md:485 | settled-unknown 2026-11-27 (re-triage) | needs a document or hardware; not worked |
+| 22 | Altix 330 onboard devices. | README.md:493 | settled-unknown 2026-11-27 (re-triage) | needs a document or hardware; not worked |
 
 ## 2. Emulator-blocking platforms: Hub, Bedrock, IP35 PROM, Xbow, Bridge, PIC, IOC3, IOC4, Origin 200, 300 and 3000, Altix
 
@@ -72,18 +77,18 @@ Rank is by what an emulator session is likely to need, then by whether the route
 | 36 | IOC3 and IOC4: reset values and the per-record words. | README.md:179 | open, software route | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
 | 37 | Router scan-chain tunnel (IP35). | README.md:191 | open, software route | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
 | 38 | IP35 PROM size probe: the bank-0 swap guard. | README.md:249 | open, software route | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
-| 39 | IP35 PROM: bits 62 and 61 of local-block scratch 1 (`0x9200000001608008`). | README.md:275 | open, software route | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
+| 39 | IP35 PROM: bits 62 and 61 of local-block scratch 1 (`0x9200000001608008`). | README.md:275 | narrowed 2026-11-27 | mask resolved; bits 62:61 have no PROM writer; next is a hardware read |
 | 40 | Onyx 3000 V-brick: which Crosstalk widget the V12 answers at, whether the Xbridge heads answer on an empty brick, and which type letter and board records its L1 reports. | README.md:288 | open, software route | try the IRIX 6.5.7m source first, then the shipped binary |
 | 41 | Onyx 3000 graphics console: which keyboard the I-brick PROM binds when both an IOC3 PS/2 path and a USB path could exist. | README.md:291 | open, software route | try the IRIX 6.5.7m source first, then the shipped binary |
 | 42 | IP35 boot probes: silicon effect of the PI `+0x20` write, the PIC `0x48` link register, and the writer of MD `0x7c0050`. | README.md:294 | open, software route | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
 | 43 | PCI cage Bridge: revision, and the PIC branches of the PIO window helper. | README.md:296 | open, software route | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
 | 44 | DIVO and DIVO-DVC: the on-board MIPS firmware, the LINC and VIP behaviour behind the mailbox, frame-time packets and the Bridge widget identity. | README.md:306 | open, software route | try the IRIX 6.5.7m source first, then the shipped binary |
 | 45 | Bridge DMA: pages at or above 2 GiB handed out as 32-bit direct-map addresses. | README.md:307 | open, software route | try the IRIX 6.5.7m source first, then the shipped binary |
-| 46 | Origin 3000 NASIDs: how the calculation numbers several hubs on one router. | README.md:396 | open, software route | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
-| 47 | Origin 3000 NASIDs: inputs to the calculation. | README.md:397 | open, software route | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
-| 48 | Origin 3000 NASIDs: the PROM flag word. | README.md:398 | open, software route | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
-| 49 | Origin 3000 NASIDs: what fills the IP35 node table, and in what order. | README.md:401 | open, software route | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
-| 50 | Origin 3000 NASIDs: scratch 1 in the PROM. | README.md:403 | open, software route | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
+| 46 | ~~Origin 3000 NASIDs: how the calculation numbers several hubs on one router.~~ | README.md:396 | settled 2026-11-27 | platforms/ip35/nasid-numbering.md (hub index, router numbering) |
+| 47 | ~~Origin 3000 NASIDs: inputs to the calculation.~~ | README.md:397 | settled 2026-11-27 | platforms/ip35/nasid-numbering.md (inputs) |
+| 48 | ~~Origin 3000 NASIDs: the PROM flag word.~~ | README.md:398 | settled 2026-11-27 | platforms/ip35/nasid-numbering.md (flag word is FP register f0, bit 53 = DIP switch 0x20) |
+| 49 | ~~Origin 3000 NASIDs: what fills the IP35 node table, and in what order.~~ | README.md:401 | settled 2026-11-27 | platforms/ip35/nasid-numbering.md (filled by the base I/O PROM, master first) |
+| 50 | ~~Origin 3000 NASIDs: scratch 1 in the PROM.~~ | README.md:403 | settled 2026-11-27 | platforms/ip35/nasid-numbering.md (low 12 bits of scratch 1, by vector write) |
 | 51 | Origin 3000 MetaRouter graphs: why the PROM's routes for the draft 128-processor 3800 table contain a cycle. | README.md:404 | open, software route | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
 | 52 | IP35 PROM: where a node that prints nothing is stopped, and how it frames L1 requests. | README.md:411 | open, software route | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
 | 53 | IP35 USB OHCI controllers. | README.md:489 | open, software route | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
@@ -96,7 +101,7 @@ Rank is by what an emulator session is likely to need, then by whether the route
 | 60 | IP35 PROM refusal of 256 MB DIMM banks "on IP27 node boards": what selects it on an IP35 board. | README.md:241 | open | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
 | 61 | IP35 PROM: pending bank 0 bits 12 to 17 and the progress doublewords at 0x100000c0. | README.md:254 | open | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
 | 62 | IP35 PROM: what a poll pass costs in time (uncached instruction fetch from the boot window, uncached register load) and the real-time counter's period on hardware. | README.md:260 | open | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
-| 63 | Origin 3000 NASIDs: which PROM routine assigns the processors' virtual ids. | README.md:402 | narrowed | binary reading (PROM or kernel, Ghidra or objdump); the 6.5.7m tree is IP27/SN1 only |
+| 63 | ~~Origin 3000 NASIDs: which PROM routine assigns the processors' virtual ids.~~ | README.md:402 | settled 2026-11-27 | platforms/ip35/nasid-numbering.md (virtual ids from the base I/O PROM) |
 
 ## 3. Graphics and I/O boards of the O2, Octane and Tezro: CRIME, MACE, HEART, V12, DM2, ICE1724
 
@@ -174,7 +179,7 @@ Same ranking rules; each file states its own open items.
 
 ## Settled-unknown: needs hardware or a document we do not hold
 
-Each entry carries a "Settled-unknown 2026-11-26" line naming what would settle it. They are not worked.
+Each entry carries a "Settled-unknown 2026-11-26" (or 2026-11-27, from the re-triage) line naming what would settle it. They are not worked.
 
 | Entry | Where | Needs |
 |---|---|---|
@@ -222,7 +227,6 @@ Each entry carries a "Settled-unknown 2026-11-26" line naming what would settle 
 | HPC3 Ethernet: the status of a lost frame while the receive channel is stopped, and whether the FIFO drains. | README.md:337 | hardware |
 | HPC3 Ethernet: how receive buffer overflow is cleared. | README.md:340 | hardware |
 | HPC3 Ethernet: the IRIX 6.5.22 driver. | README.md:343 | binary |
-| AIC-7880 (O2 onboard SCSI): the register offsets and bit positions the AIC-7870 book does not give for this chip, and the timing and reset rules that stay open. | README.md:347 | document or source |
 | O2 secondary cache block size. | README.md:350 | document or source |
 | R10000 alias results. | README.md:352 | document or source |
 | R10000 secondary index width. | README.md:354 | document or source |
@@ -246,7 +250,6 @@ Each entry carries a "Settled-unknown 2026-11-26" line naming what would settle 
 | O2 system ROM: first fetch after reset. | README.md:390 | hardware |
 | Origin 300 NUMAlink module: the router chip identity and revision. | README.md:392 | document or source |
 | Origin 300 PCI expansion module: the BIC's silicon, slot data width and EEPROM. | README.md:394 | document or source |
-| Origin 3000 NASIDs: the discovery table's type codes. | README.md:399 | document or source |
 | Origin 3000 MetaRouter graphs: node-number distribution and the global barrier at 128 hubs. | README.md:405 | hardware |
 | Origin 3000 router role: the pins behind register `0x50` bits 23:20. | README.md:407 | hardware |
 | Origin 3000 416-processor drawing: 204 cables. | README.md:409 | document or source |
@@ -254,17 +257,11 @@ Each entry carries a "Settled-unknown 2026-11-26" line naming what would settle 
 | Origin 3000 and 3900 I/O racks at the large sizes. | README.md:414 | document or source |
 | Origin 200 slots 5 and 7: the chassis position of each PCI device. | README.md:417 | document or source |
 | Origin 200 device 4. | README.md:419 | document or source |
-| R-brick: whether the stock PROM or IRIX needs an L2 for a routed system. | README.md:424 | binary |
-| R-brick: which two ports a six-port brick disables. | README.md:426 | document or source |
 | R-brick: the router ASIC register layout on the fitted revision. | README.md:428 | document or source |
-| R-brick: whether a warm reset clears the permit bits and masks. | README.md:430 | binary |
-| R-brick: which serial-number comparison the stock L1 runs. | README.md:432 | binary |
-| R-brick: what the router-type setting changes. | README.md:434 | document or source |
 | R-brick: height and the second router in the 8-to-16-processor bundles. | README.md:436 | document or source |
 | SEEQ 80C03: the 80C03 data sheet. | README.md:441 | document or source |
 | SEEQ 80C03: the encoding of the inter-packet gap register, and whether the transmit command needs `0xf0`. | README.md:444 | hardware |
 | Tigon: when bit 20 of the PCI State register shows the host-selected width after reset. | README.md:449 | document or source |
-| Tigon: the PCI State register offset. | README.md:451 | document or source |
 | Visual Workstation open points. | README.md:505 | document or source |
 | Visual Workstation reset values and extents. | README.md:510 | document or source |
 | IP35 host crossbar port: what fixes `II_WCR[3:0]`. | README.md:516 | hardware |
@@ -275,3 +272,14 @@ Each entry carries a "Settled-unknown 2026-11-26" line naming what would settle 
 | TPU: instruction semantics, microcode, library and arithmetic. | README.md:575 | document and hardware |
 | O2 R5000-family modules: the mode-PROM pad wiring and the software cold reset. | README.md:580 | document or source |
 | O2 rear serial ports: line drivers and the 6.5.22 and 6.5.30 drivers. | README.md:582 | document or source |
+
+## Reopened by the 2026-11-27 audit
+
+| Entry | Where | Route |
+|---|---|---|
+| R-brick: whether the stock PROM or IRIX needs an L2 for a routed system | README.md | read the R-brick L1 handlers in the held `l1.bin` |
+| R-brick: which two ports a six-port brick disables | README.md | same (`disable two router ports`, `change 6 port router into 8 port router`) |
+| R-brick: whether a warm reset clears the permit bits and masks | README.md | same |
+| R-brick: which serial-number comparison the stock L1 runs | README.md | same (serial check, `L3999999` disable) |
+| R-brick: what the router-type setting changes | README.md | same (`router meta`, `repeater`, `ordinary`) |
+| AIC-7880: register offsets and bit positions | README.md | public `aic7xxx.reg` in the Library for the family; `HADDLDSEL` settled (inferred), `STCNT` and the rest open |
