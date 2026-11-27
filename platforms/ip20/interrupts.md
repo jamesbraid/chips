@@ -66,6 +66,6 @@ Within one register the order is therefore bit 7 down to bit 0 (inferred from th
 
 ## IP12 (R3000) differences
 
-- The case interlock input replaces the GR1 mode input on local 1 bit 1 (shipped header comment). The IP12 PROM sets `cpuctrl` bit 8 only when the bit reads 0, so 0 is the GR2-mode level; the HP-1 schematic shows a configuration strap there, not a switch (polarity and evidence on [the IP12 page](../ip12/README.md#interrupts)).
+- The case interlock input replaces the GR1 mode input on local 1 bit 1 (shipped header comment). The IP12 PROM sets `cpuctrl` bit 8 only when the bit reads 0, so 0 is the GR2-mode level; the HP-1 schematic shows no case switch on any INT2 input (polarity and evidence on [the IP12 page](../ip12/README.md#interrupts)).
 - The CPU lines are numbered one higher than on IP20: local 0 on INT1, local 1 on INT2, timer 0 and 1 on INT3 and INT4, the FPU on INT0 and the PIC1 error line on INT5 (established from the IRIX 5.3 IP12 kernel's dispatch table; NetBSD `int.c` agrees).
   The clock is the 8254 on IP12 (the R3000 has no count and compare). The full IP12 routing, with the other differences, is on [the IP12 platform page](../ip12/README.md#interrupts).
