@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "df97b661d44b747c810d4490e53a5804b7bb12cb4a2de043edf26b3990c7f0d1",
+ "input_sha256": "1e46b403f57fc9be3986ca4660a1aae6f0681f01c3f28cb3d66e9730722dcf19",
  "schema": "defs-flat/1",
  "source": "devices/hub_md/registers-extra.toml",
  "profile": "public",
@@ -1839,7 +1839,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_BANK_MASK",
+   "name": "MD_BANK_MASK",
    "value": 3758096384,
    "count": 1,
    "grade": "established",
@@ -1848,7 +1848,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_BANK_SHIFT",
+   "name": "MD_BANK_SHIFT",
    "value": 29,
    "count": 1,
    "grade": "established",
@@ -1857,7 +1857,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_BASE",
+   "name": "MD_BASE",
    "value": 2097152,
    "count": 1,
    "grade": "established",
@@ -1866,7 +1866,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_BASE_JUNK",
+   "name": "MD_BASE_JUNK",
    "value": 2228224,
    "count": 1,
    "grade": "established",
@@ -1875,7 +1875,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_BASE_PERF",
+   "name": "MD_BASE_PERF",
    "value": 2162688,
    "count": 1,
    "grade": "established",
@@ -1884,7 +1884,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_DIRTYPE_PREMIUM",
+   "name": "MD_DIRTYPE_PREMIUM",
    "value": 1,
    "count": 1,
    "grade": "established",
@@ -1893,7 +1893,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_DIRTYPE_STANDARD",
+   "name": "MD_DIRTYPE_STANDARD",
    "value": 0,
    "count": 1,
    "grade": "established",
@@ -1902,7 +1902,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_DIR_BUSY_EXCL",
+   "name": "MD_DIR_BUSY_EXCL",
    "value": 4,
    "count": 1,
    "grade": "established",
@@ -1911,7 +1911,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_DIR_BUSY_SHARED",
+   "name": "MD_DIR_BUSY_SHARED",
    "value": 3,
    "count": 1,
    "grade": "established",
@@ -1920,7 +1920,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_DIR_EXCLUSIVE",
+   "name": "MD_DIR_EXCLUSIVE",
    "value": 2,
    "count": 1,
    "grade": "established",
@@ -1929,7 +1929,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_DIR_POISONED",
+   "name": "MD_DIR_POISONED",
    "value": 1,
    "count": 1,
    "grade": "established",
@@ -1938,7 +1938,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_DIR_SHARED",
+   "name": "MD_DIR_SHARED",
    "value": 0,
    "count": 1,
    "grade": "established",
@@ -1947,7 +1947,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_DIR_UNOWNED",
+   "name": "MD_DIR_UNOWNED",
    "value": 7,
    "count": 1,
    "grade": "established",
@@ -1956,7 +1956,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_DIR_WAIT",
+   "name": "MD_DIR_WAIT",
    "value": 5,
    "count": 1,
    "grade": "established",
@@ -1965,7 +1965,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_MEMORY_CONFIG_RESET_DEFAULTS",
+   "name": "MD_MEMORY_CONFIG_RESET_DEFAULTS",
    "value": 8584695805640703,
    "count": 1,
    "grade": "established"
@@ -1973,7 +1973,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_MEM_BANKS_M_MODE",
+   "name": "MD_MEM_BANKS_M_MODE",
    "value": 8,
    "count": 1,
    "grade": "established",
@@ -1982,7 +1982,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_MEM_BANKS_N_MODE",
+   "name": "MD_MEM_BANKS_N_MODE",
    "value": 4,
    "count": 1,
    "grade": "established",
@@ -1991,7 +1991,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_MLAN_CTL_ACCESS_BYTES",
+   "name": "MD_MLAN_CTL_ACCESS_BYTES",
    "value": 8,
    "count": 1,
    "grade": "established",
@@ -2000,7 +2000,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_MLAN_CTL_RESET_DEFAULTS",
+   "name": "MD_MLAN_CTL_RESET_DEFAULTS",
    "value": 6628048896,
    "count": 1,
    "grade": "established"
@@ -2008,7 +2008,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_MOQ_SIZE_RESET_DEFAULTS",
+   "name": "MD_MOQ_SIZE_RESET_DEFAULTS",
    "value": 12818,
    "count": 1,
    "grade": "established"
@@ -2016,7 +2016,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_PAGE_NUM_SHIFT",
+   "name": "MD_PAGE_NUM_SHIFT",
    "value": 12,
    "count": 1,
    "grade": "established",
@@ -2025,7 +2025,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_PAGE_SIZE",
+   "name": "MD_PAGE_SIZE",
    "value": 4096,
    "count": 1,
    "grade": "established",
@@ -2034,7 +2034,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_REFCNT_COUNT_MASK_PREMIUM",
+   "name": "MD_REFCNT_COUNT_MASK_PREMIUM",
    "value": 524287,
    "count": 1,
    "grade": "established",
@@ -2043,7 +2043,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_REFCNT_COUNT_MASK_STANDARD",
+   "name": "MD_REFCNT_COUNT_MASK_STANDARD",
    "value": 2047,
    "count": 1,
    "grade": "established",
@@ -2052,7 +2052,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_REFCNT_COUNT_SHIFT",
+   "name": "MD_REFCNT_COUNT_SHIFT",
    "value": 5,
    "count": 1,
    "grade": "established",
@@ -2061,7 +2061,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_REFRESH_CONTROL_RESET_DEFAULTS",
+   "name": "MD_REFRESH_CONTROL_RESET_DEFAULTS",
    "value": 1024,
    "count": 1,
    "grade": "established"
@@ -2069,7 +2069,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_SIZE_128MB",
+   "name": "MD_SIZE_128MB",
    "value": 5,
    "count": 1,
    "grade": "established",
@@ -2078,7 +2078,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_SIZE_16MB",
+   "name": "MD_SIZE_16MB",
    "value": 2,
    "count": 1,
    "grade": "established",
@@ -2087,7 +2087,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_SIZE_1GB",
+   "name": "MD_SIZE_1GB",
    "value": 8,
    "count": 1,
    "grade": "established",
@@ -2096,7 +2096,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_SIZE_256MB",
+   "name": "MD_SIZE_256MB",
    "value": 6,
    "count": 1,
    "grade": "established",
@@ -2105,7 +2105,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_SIZE_2GB",
+   "name": "MD_SIZE_2GB",
    "value": 9,
    "count": 1,
    "grade": "established",
@@ -2114,7 +2114,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_SIZE_32MB",
+   "name": "MD_SIZE_32MB",
    "value": 3,
    "count": 1,
    "grade": "established",
@@ -2123,7 +2123,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_SIZE_4GB",
+   "name": "MD_SIZE_4GB",
    "value": 10,
    "count": 1,
    "grade": "established",
@@ -2132,7 +2132,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_SIZE_512MB",
+   "name": "MD_SIZE_512MB",
    "value": 7,
    "count": 1,
    "grade": "established",
@@ -2141,7 +2141,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_SIZE_64MB",
+   "name": "MD_SIZE_64MB",
    "value": 4,
    "count": 1,
    "grade": "established",
@@ -2150,7 +2150,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_SIZE_8MB",
+   "name": "MD_SIZE_8MB",
    "value": 1,
    "count": 1,
    "grade": "established",
@@ -2159,7 +2159,7 @@
   {
    "unit": "hub_md_extra",
    "kind": "constant",
-   "name": "HUB_MD_SIZE_EMPTY",
+   "name": "MD_SIZE_EMPTY",
    "value": 0,
    "count": 1,
    "grade": "established",

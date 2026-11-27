@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "4df134dc1016e8cf057c55413f2b161f333b9b165e5097b4b0016efb318a1b37",
+ "input_sha256": "019c253194952249dda2835ac68a2da35d33264a94d145f92e77c60fe0e8a304",
  "schema": "defs-flat/1",
  "source": "devices/r12000a_variant/registers.toml",
  "profile": "public",
@@ -9,7 +9,7 @@
   {
    "unit": "r12000a_variant",
    "kind": "constant",
-   "name": "R12KA_MODE_HSTL_MASK",
+   "name": "MODE_HSTL_MASK",
    "value": 1610612736,
    "count": 1,
    "grade": "established"
@@ -17,7 +17,7 @@
   {
    "unit": "r12000a_variant",
    "kind": "constant",
-   "name": "R12KA_MODE_HSTL_SHIFT",
+   "name": "MODE_HSTL_SHIFT",
    "value": 29,
    "count": 1,
    "grade": "established"
@@ -25,7 +25,7 @@
   {
    "unit": "r12000a_variant",
    "kind": "constant",
-   "name": "R12KA_MODE_SCCLKDIV_MASK",
+   "name": "MODE_SCCLKDIV_MASK",
    "value": 3670016,
    "count": 1,
    "grade": "established"
@@ -33,7 +33,7 @@
   {
    "unit": "r12000a_variant",
    "kind": "constant",
-   "name": "R12KA_MODE_SCCLKDIV_SHIFT",
+   "name": "MODE_SCCLKDIV_SHIFT",
    "value": 19,
    "count": 1,
    "grade": "established"
@@ -41,7 +41,7 @@
   {
    "unit": "r12000a_variant",
    "kind": "constant",
-   "name": "R12KA_MODE_SCCLKDIV_TEST_CODE",
+   "name": "MODE_SCCLKDIV_TEST_CODE",
    "value": 7,
    "count": 1,
    "grade": "established"
@@ -49,7 +49,7 @@
   {
    "unit": "r12000a_variant",
    "kind": "constant",
-   "name": "R12KA_MODE_SYSCLKDIV_CODE_A_ONLY",
+   "name": "MODE_SYSCLKDIV_CODE_A_ONLY",
    "value": 12,
    "count": 1,
    "grade": "established"
@@ -57,7 +57,7 @@
   {
    "unit": "r12000a_variant",
    "kind": "constant",
-   "name": "R12KA_MODE_SYSCLKDIV_MASK",
+   "name": "MODE_SYSCLKDIV_MASK",
    "value": 7680,
    "count": 1,
    "grade": "established"
@@ -65,7 +65,7 @@
   {
    "unit": "r12000a_variant",
    "kind": "constant",
-   "name": "R12KA_MODE_SYSCLKDIV_SHIFT",
+   "name": "MODE_SYSCLKDIV_SHIFT",
    "value": 9,
    "count": 1,
    "grade": "established"
@@ -73,7 +73,7 @@
   {
    "unit": "r12000a_variant",
    "kind": "constant",
-   "name": "R12KA_PERF_CTL0_SYNDROME_MASK",
+   "name": "PERF_CTL0_SYNDROME_MASK",
    "value": 4286578688,
    "count": 1,
    "grade": "established"
@@ -81,7 +81,7 @@
   {
    "unit": "r12000a_variant",
    "kind": "constant",
-   "name": "R12KA_PERF_CTL0_SYNDROME_SHIFT",
+   "name": "PERF_CTL0_SYNDROME_SHIFT",
    "value": 23,
    "count": 1,
    "grade": "established"

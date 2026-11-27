@@ -1,7 +1,7 @@
 """generated from devices/r10000_diagnostic/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 651edc565a4b7f3c622ffdd35f85c717e6bef176606d4da7a24c00089762d871
+input sha256 0b0f25a2b675896813c0894063e8613acf1dde6c79dccf70c809b9261b304235
 R10000 family CP0 Diagnostic register (branch diagnostic): field positions"""
 
 UNIT = 'r10000_diagnostic'
@@ -10,7 +10,7 @@ WORDS = {}
 FIELDS = {}
 ENUMS = {}
 FIELD_ENUM = {}
-CONSTANTS = {'R10KDIAG_BPIDX_R10K_MASK': {'value': 4088, 'count': 1, 'stride': 1}, 'R10KDIAG_BPIDX_R12K_MASK': {'value': 16376, 'count': 1, 'stride': 1}, 'R10KDIAG_BPMODE_MASK': {'value': 196608, 'count': 1, 'stride': 1}, 'R10KDIAG_BPOP_MASK': {'value': 3, 'count': 1, 'stride': 1}, 'R10KDIAG_BPSTATE_MASK': {'value': 49152, 'count': 1, 'stride': 1}, 'R10KDIAG_DBRC_BIT': {'value': 22, 'count': 1, 'stride': 1}, 'R10KDIAG_DBRC_MASK': {'value': 4194304, 'count': 1, 'stride': 1}, 'R10KDIAG_R12K_BTAC_DIS_BIT': {'value': 27, 'count': 1, 'stride': 1}, 'R10KDIAG_R12K_BTAC_DIS_MASK': {'value': 134217728, 'count': 1, 'stride': 1}, 'R10KDIAG_R12K_GHIST_ALL_BIT': {'value': 26, 'count': 1, 'stride': 1}, 'R10KDIAG_R12K_GHIST_COUNT_MASK': {'value': 58720256, 'count': 1, 'stride': 1}}
+CONSTANTS = {'BPIDX_R10K_MASK': {'value': 4088, 'count': 1, 'stride': 1}, 'BPIDX_R12K_MASK': {'value': 16376, 'count': 1, 'stride': 1}, 'BPMODE_MASK': {'value': 196608, 'count': 1, 'stride': 1}, 'BPOP_MASK': {'value': 3, 'count': 1, 'stride': 1}, 'BPSTATE_MASK': {'value': 49152, 'count': 1, 'stride': 1}, 'DBRC_BIT': {'value': 22, 'count': 1, 'stride': 1}, 'DBRC_MASK': {'value': 4194304, 'count': 1, 'stride': 1}, 'R12K_BTAC_DIS_BIT': {'value': 27, 'count': 1, 'stride': 1}, 'R12K_BTAC_DIS_MASK': {'value': 134217728, 'count': 1, 'stride': 1}, 'R12K_GHIST_ALL_BIT': {'value': 26, 'count': 1, 'stride': 1}, 'R12K_GHIST_COUNT_MASK': {'value': 58720256, 'count': 1, 'stride': 1}}
 TESTS = []
 
 

@@ -1,7 +1,7 @@
 // @generated from devices/shub/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 c27c4ba4b09b56b6270264238125032654f58c5a4b6632a33d80294f299d9aed
+// input sha256 5dfa5d6136b4c08fae308128945a80b9894d121bfe2998c1cf84611b70a906e3
 // SHub 1 registers outside the I/O interface: interrupts, local block, real-time clock, PIO write status, TLB purge, junk bus LEDs
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -3102,6 +3102,7 @@ pub mod junk_bus_led {
     pub const COUNT: u32 = 4;
     pub const STRIDE: u64 = 65536;
 }
+pub const N1_1_MAX_REVISION: u32 = 0x2; // established
 pub const IPI_BASE_VALUE: u32 = 0xfee; // established
 pub const PIO_WRITE_STATUS_ALIAS_CLEAR: u32 = 0x7; // established
 pub const PIO_WRITE_STATUS_IDLE: u64 = 0x3f00000000000000; // established
@@ -3109,4 +3110,3 @@ pub const PI_CAM_WAR_VALUE: u64 = 0x8000000000000010; // established
 pub const RTC_CONFIG_MASK: u64 = 0xff3ffffffefffff; // established
 pub const RTC_ENABLE_MASK: u32 = 0x1; // established
 pub const RTC_MASK: u64 = 0x7fffffffffffff; // established
-pub const SHUB_1_1_MAX_REVISION: u32 = 0x2; // established

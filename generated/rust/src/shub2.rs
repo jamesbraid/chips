@@ -1,7 +1,7 @@
 // @generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 55ac5491117b069a69e15f33963de778ef6bba1a5aaf62359708e36362cef5f5
+// input sha256 5c0bc9e512e684b9476875aa9cb6b9f454da05d47b5535ab60a9f085dc7d5e94
 // SHub 2 registers outside the I/O interface, differences from SHub 1
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -3363,6 +3363,7 @@ pub mod rtc {
         }
     }
 }
+pub const N1_1_MAX_REVISION: u32 = 0x2; // established
 pub const EVENT_OCCURRED_EXTIO_INT2: u64 = 0x200000000; // established
 pub const EVENT_OCCURRED_EXTIO_INT3: u64 = 0x400000000; // established
 pub const IPI_BASE_VALUE: u32 = 0xfee; // established
@@ -3372,4 +3373,3 @@ pub const PI_CAM_WAR_VALUE: u64 = 0x8000000000000010; // established
 pub const RTC_CONFIG_MASK: u64 = 0xff3ffffffefffff; // established
 pub const RTC_ENABLE_MASK: u32 = 0x1; // established
 pub const RTC_MASK: u64 = 0x7fffffffffffff; // established
-pub const SHUB_1_1_MAX_REVISION: u32 = 0x2; // established

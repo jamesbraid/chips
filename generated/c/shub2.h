@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 55ac5491117b069a69e15f33963de778ef6bba1a5aaf62359708e36362cef5f5 */
+/* input sha256 5c0bc9e512e684b9476875aa9cb6b9f454da05d47b5535ab60a9f085dc7d5e94 */
 /* SHub 2 registers outside the I/O interface, differences from SHub 1 */
 #ifndef SHUB2_GEN_H
 #define SHUB2_GEN_H
@@ -2269,6 +2269,7 @@
 #define SHUB2_RTC_COUNTER_MASK                       0x7fffffffffffffull
 #define SHUB2_RTC_COUNTER_INPLACE (SHUB2_RTC_COUNTER_MASK << SHUB2_RTC_COUNTER_SHIFT)
 
+#define SHUB2_1_1_MAX_REVISION                       0x2u /* established */
 /* established */
 #define SHUB2_EVENT_OCCURRED_EXTIO_INT2              0x200000000ull
 /* established */
@@ -2283,6 +2284,5 @@
 #define SHUB2_RTC_ENABLE_MASK                        0x1u /* established */
 /* established */
 #define SHUB2_RTC_MASK                               0x7fffffffffffffull
-#define SHUB2_SHUB_1_1_MAX_REVISION                  0x2u /* established */
 
 #endif /* SHUB2_GEN_H */

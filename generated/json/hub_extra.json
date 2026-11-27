@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "7704657248a0fc8036bec883c4fcec87a565d969ba87cc19c1e9bc8d2ae9aa05",
+ "input_sha256": "17f8dfe9dc73545b31d6ddca8a1a51feccc11f22bbad6c914e57f384d28f5dc9",
  "schema": "defs-flat/1",
  "source": "devices/hub/registers-extra.toml",
  "profile": "public",
@@ -1305,30 +1305,6 @@
   {
    "unit": "hub_extra",
    "kind": "constant",
-   "name": "HUB_NUM_WIDGET",
-   "value": 9,
-   "count": 1,
-   "grade": "established"
-  },
-  {
-   "unit": "hub_extra",
-   "kind": "constant",
-   "name": "HUB_WIDGET_ID_MAX",
-   "value": 15,
-   "count": 1,
-   "grade": "established"
-  },
-  {
-   "unit": "hub_extra",
-   "kind": "constant",
-   "name": "HUB_WIDGET_ID_MIN",
-   "value": 8,
-   "count": 1,
-   "grade": "established"
-  },
-  {
-   "unit": "hub_extra",
-   "kind": "constant",
    "name": "IIO_BASE",
    "value": 4194304,
    "count": 1,
@@ -1603,6 +1579,30 @@
    "kind": "constant",
    "name": "LNK_STAT_WORKING",
    "value": 2,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "hub_extra",
+   "kind": "constant",
+   "name": "NUM_WIDGET",
+   "value": 9,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "hub_extra",
+   "kind": "constant",
+   "name": "WIDGET_ID_MAX",
+   "value": 15,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "hub_extra",
+   "kind": "constant",
+   "name": "WIDGET_ID_MIN",
+   "value": 8,
    "count": 1,
    "grade": "established"
   }

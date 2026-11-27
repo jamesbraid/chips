@@ -1,7 +1,7 @@
 // @generated from devices/at29c040a/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 b579a850c58bc05686fec1b9296982607d8c3a5d3888146f832100b4f86abb89
+// input sha256 1dd6f62e6fb7ce9e9adc46e478b0bb16a29539e4559d4119d2bf01a88583747c
 // Atmel AT29C040A 4-megabit 5-volt flash (512K x 8, 256-byte sectors): command cycles, product identification, polling and timing (O2 system ROM)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -183,43 +183,43 @@ pub mod poll {
         }
     }
 }
-pub const AT29C040A_ADDRESS_BITS: u32 = 0x13; // established
-pub const AT29C040A_ARRAY_BYTES: u32 = 0x80000; // established
-pub const AT29C040A_BOOT_BLOCK_BYTES: u32 = 0x4000; // established
-pub const AT29C040A_BOOT_BLOCK_LOWER_BASE: u32 = 0x0; // established
-pub const AT29C040A_BOOT_BLOCK_UPPER_BASE: u32 = 0x7c000; // inferred
-pub const AT29C040A_CMD_ADDR_FIRST: u32 = 0x5555; // established
-pub const AT29C040A_CMD_ADDR_MASK: u32 = 0x7fff; // established
-pub const AT29C040A_CMD_ADDR_SECOND: u32 = 0x2aaa; // established
-pub const AT29C040A_CMD_UNLOCK_FIRST: u32 = 0xaa; // established
-pub const AT29C040A_CMD_UNLOCK_SECOND: u32 = 0x55; // established
-pub const AT29C040A_DEVICE_CODE: u32 = 0xa4; // established
-pub const AT29C040A_ENDURANCE_TYP_CYCLES: u32 = 0x2710; // established
-pub const AT29C040A_HW_ID_VH_MV: u32 = 0x2ee0; // established
-pub const AT29C040A_LOCKOUT_LOWER_ADDR: u32 = 0x0; // established
-pub const AT29C040A_LOCKOUT_LOWER_DATA: u32 = 0x0; // established
-pub const AT29C040A_LOCKOUT_LOWER_ID_ADDR: u32 = 0x2; // established
-pub const AT29C040A_LOCKOUT_UPPER_ADDR: u32 = 0x7ffff; // established
-pub const AT29C040A_LOCKOUT_UPPER_DATA: u32 = 0xff; // established
-pub const AT29C040A_LOCKOUT_UPPER_ID_ADDR: u32 = 0x7fff2; // established
-pub const AT29C040A_MANUFACTURER_CODE: u32 = 0x1f; // established
-pub const AT29C040A_NOISE_FILTER_TYP_NS: u32 = 0xf; // established
-pub const AT29C040A_PROGRAM_SEQUENCE_CYCLES: u32 = 0x3; // established
-pub const AT29C040A_SECTOR_BYTES: u32 = 0x100; // established
-pub const AT29C040A_SECTOR_COUNT: u32 = 0x800; // established
-pub const AT29C040A_T_ACC_120_MAX_NS: u32 = 0x78; // established
-pub const AT29C040A_T_ACC_150_MAX_NS: u32 = 0x96; // established
-pub const AT29C040A_T_ACC_200_MAX_NS: u32 = 0xc8; // established
-pub const AT29C040A_T_ACC_90_MAX_NS: u32 = 0x5a; // established
-pub const AT29C040A_T_AH_MIN_NS: u32 = 0x32; // established
-pub const AT29C040A_T_AS_MIN_NS: u32 = 0xa; // established
-pub const AT29C040A_T_BLC_MAX_US: u32 = 0x96; // established
-pub const AT29C040A_T_DH_MIN_NS: u32 = 0xa; // established
-pub const AT29C040A_T_DS_MIN_NS: u32 = 0x32; // established
-pub const AT29C040A_T_ID_PAUSE_US: u32 = 0x2710; // established
-pub const AT29C040A_T_OEHP_MIN_NS: u32 = 0x96; // established
-pub const AT29C040A_T_WC_MAX_US: u32 = 0x2710; // established
-pub const AT29C040A_T_WPH_MIN_NS: u32 = 0x64; // established
-pub const AT29C040A_T_WP_MIN_NS: u32 = 0x5a; // established
-pub const AT29C040A_VCC_POWER_ON_DELAY_TYP_US: u32 = 0x1388; // established
-pub const AT29C040A_VCC_SENSE_TYP_MV: u32 = 0xed8; // established
+pub const ADDRESS_BITS: u32 = 0x13; // established
+pub const ARRAY_BYTES: u32 = 0x80000; // established
+pub const BOOT_BLOCK_BYTES: u32 = 0x4000; // established
+pub const BOOT_BLOCK_LOWER_BASE: u32 = 0x0; // established
+pub const BOOT_BLOCK_UPPER_BASE: u32 = 0x7c000; // inferred
+pub const CMD_ADDR_FIRST: u32 = 0x5555; // established
+pub const CMD_ADDR_MASK: u32 = 0x7fff; // established
+pub const CMD_ADDR_SECOND: u32 = 0x2aaa; // established
+pub const CMD_UNLOCK_FIRST: u32 = 0xaa; // established
+pub const CMD_UNLOCK_SECOND: u32 = 0x55; // established
+pub const DEVICE_CODE: u32 = 0xa4; // established
+pub const ENDURANCE_TYP_CYCLES: u32 = 0x2710; // established
+pub const HW_ID_VH_MV: u32 = 0x2ee0; // established
+pub const LOCKOUT_LOWER_ADDR: u32 = 0x0; // established
+pub const LOCKOUT_LOWER_DATA: u32 = 0x0; // established
+pub const LOCKOUT_LOWER_ID_ADDR: u32 = 0x2; // established
+pub const LOCKOUT_UPPER_ADDR: u32 = 0x7ffff; // established
+pub const LOCKOUT_UPPER_DATA: u32 = 0xff; // established
+pub const LOCKOUT_UPPER_ID_ADDR: u32 = 0x7fff2; // established
+pub const MANUFACTURER_CODE: u32 = 0x1f; // established
+pub const NOISE_FILTER_TYP_NS: u32 = 0xf; // established
+pub const PROGRAM_SEQUENCE_CYCLES: u32 = 0x3; // established
+pub const SECTOR_BYTES: u32 = 0x100; // established
+pub const SECTOR_COUNT: u32 = 0x800; // established
+pub const T_ACC_120_MAX_NS: u32 = 0x78; // established
+pub const T_ACC_150_MAX_NS: u32 = 0x96; // established
+pub const T_ACC_200_MAX_NS: u32 = 0xc8; // established
+pub const T_ACC_90_MAX_NS: u32 = 0x5a; // established
+pub const T_AH_MIN_NS: u32 = 0x32; // established
+pub const T_AS_MIN_NS: u32 = 0xa; // established
+pub const T_BLC_MAX_US: u32 = 0x96; // established
+pub const T_DH_MIN_NS: u32 = 0xa; // established
+pub const T_DS_MIN_NS: u32 = 0x32; // established
+pub const T_ID_PAUSE_US: u32 = 0x2710; // established
+pub const T_OEHP_MIN_NS: u32 = 0x96; // established
+pub const T_WC_MAX_US: u32 = 0x2710; // established
+pub const T_WPH_MIN_NS: u32 = 0x64; // established
+pub const T_WP_MIN_NS: u32 = 0x5a; // established
+pub const VCC_POWER_ON_DELAY_TYP_US: u32 = 0x1388; // established
+pub const VCC_SENSE_TYP_MV: u32 = 0xed8; // established

@@ -1,7 +1,7 @@
 """generated from devices/r12000a_variant/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 4df134dc1016e8cf057c55413f2b161f333b9b165e5097b4b0016efb318a1b37
+input sha256 019c253194952249dda2835ac68a2da35d33264a94d145f92e77c60fe0e8a304
 R12000A mode-bit fields and performance control 0 syndrome field"""
 
 UNIT = 'r12000a_variant'
@@ -10,7 +10,7 @@ WORDS = {}
 FIELDS = {}
 ENUMS = {}
 FIELD_ENUM = {}
-CONSTANTS = {'R12KA_MODE_HSTL_MASK': {'value': 1610612736, 'count': 1, 'stride': 1}, 'R12KA_MODE_HSTL_SHIFT': {'value': 29, 'count': 1, 'stride': 1}, 'R12KA_MODE_SCCLKDIV_MASK': {'value': 3670016, 'count': 1, 'stride': 1}, 'R12KA_MODE_SCCLKDIV_SHIFT': {'value': 19, 'count': 1, 'stride': 1}, 'R12KA_MODE_SCCLKDIV_TEST_CODE': {'value': 7, 'count': 1, 'stride': 1}, 'R12KA_MODE_SYSCLKDIV_CODE_A_ONLY': {'value': 12, 'count': 1, 'stride': 1}, 'R12KA_MODE_SYSCLKDIV_MASK': {'value': 7680, 'count': 1, 'stride': 1}, 'R12KA_MODE_SYSCLKDIV_SHIFT': {'value': 9, 'count': 1, 'stride': 1}, 'R12KA_PERF_CTL0_SYNDROME_MASK': {'value': 4286578688, 'count': 1, 'stride': 1}, 'R12KA_PERF_CTL0_SYNDROME_SHIFT': {'value': 23, 'count': 1, 'stride': 1}}
+CONSTANTS = {'MODE_HSTL_MASK': {'value': 1610612736, 'count': 1, 'stride': 1}, 'MODE_HSTL_SHIFT': {'value': 29, 'count': 1, 'stride': 1}, 'MODE_SCCLKDIV_MASK': {'value': 3670016, 'count': 1, 'stride': 1}, 'MODE_SCCLKDIV_SHIFT': {'value': 19, 'count': 1, 'stride': 1}, 'MODE_SCCLKDIV_TEST_CODE': {'value': 7, 'count': 1, 'stride': 1}, 'MODE_SYSCLKDIV_CODE_A_ONLY': {'value': 12, 'count': 1, 'stride': 1}, 'MODE_SYSCLKDIV_MASK': {'value': 7680, 'count': 1, 'stride': 1}, 'MODE_SYSCLKDIV_SHIFT': {'value': 9, 'count': 1, 'stride': 1}, 'PERF_CTL0_SYNDROME_MASK': {'value': 4286578688, 'count': 1, 'stride': 1}, 'PERF_CTL0_SYNDROME_SHIFT': {'value': 23, 'count': 1, 'stride': 1}}
 TESTS = []
 
 

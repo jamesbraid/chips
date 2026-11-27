@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 71c039ffd5729e496aee717c8dfa100cd9f37ba507e648af391cd31eae7a983a */
+/* input sha256 bb0b59550e6544d158ce847b22f47828c5d0c9e18d6fba077ac7de6017c65b27 */
 /* Sharp LH28F800SU 8 Mbit x16 flash: array geometry, command set, identifier
  * and status registers */
 #ifndef LH28F800SU_GEN_H
@@ -95,26 +95,26 @@
 #define LH28F800SU_GSR_BUFFER_SELECT_MASK            0x1u
 #define LH28F800SU_GSR_BUFFER_SELECT_INPLACE (LH28F800SU_GSR_BUFFER_SELECT_MASK << LH28F800SU_GSR_BUFFER_SELECT_SHIFT)
 
-#define LH28F800SU_LH28F800SU_ARRAY_BYTES            0x100000u /* established */
-#define LH28F800SU_LH28F800SU_BLOCK_BYTES            0x10000u /* inferred */
-#define LH28F800SU_LH28F800SU_BLOCK_COUNT            0x10u /* established */
-#define LH28F800SU_LH28F800SU_BLOCK_ERASE_TYP_MS     0x2bcu /* established */
-#define LH28F800SU_LH28F800SU_BLOCK_WORDS            0x8000u /* established */
-#define LH28F800SU_LH28F800SU_CMD_BLOCK_LOCK         0x77u /* established */
-#define LH28F800SU_LH28F800SU_CMD_CLEAR_STATUS       0x50u /* established */
-#define LH28F800SU_LH28F800SU_CMD_CONFIRM            0xd0u /* established */
-#define LH28F800SU_LH28F800SU_CMD_ERASE_SETUP        0x20u /* established */
-#define LH28F800SU_LH28F800SU_CMD_EXT_STATUS         0x71u /* established */
-#define LH28F800SU_LH28F800SU_CMD_IDENTIFY           0x90u /* established */
-#define LH28F800SU_LH28F800SU_CMD_PROGRAM            0x40u /* established */
-#define LH28F800SU_LH28F800SU_CMD_PROGRAM_ALT        0x10u /* established */
-#define LH28F800SU_LH28F800SU_CMD_READ_ARRAY         0xffu /* established */
-#define LH28F800SU_LH28F800SU_CMD_READ_STATUS        0x70u /* established */
-#define LH28F800SU_LH28F800SU_CMD_SUSPEND            0xb0u /* established */
-#define LH28F800SU_LH28F800SU_CMD_UPLOAD_STATUS      0x97u /* established */
-#define LH28F800SU_LH28F800SU_ID_WORD0               0xb0u /* established */
-#define LH28F800SU_LH28F800SU_ID_WORD1               0x66a8u /* established */
-#define LH28F800SU_LH28F800SU_RP_RECOVERY_NS         0x190u /* established */
-#define LH28F800SU_LH28F800SU_WORD_PROGRAM_TYP_US    0x8u /* established */
+#define LH28F800SU_ARRAY_BYTES                       0x100000u /* established */
+#define LH28F800SU_BLOCK_BYTES                       0x10000u /* inferred */
+#define LH28F800SU_BLOCK_COUNT                       0x10u /* established */
+#define LH28F800SU_BLOCK_ERASE_TYP_MS                0x2bcu /* established */
+#define LH28F800SU_BLOCK_WORDS                       0x8000u /* established */
+#define LH28F800SU_CMD_BLOCK_LOCK                    0x77u /* established */
+#define LH28F800SU_CMD_CLEAR_STATUS                  0x50u /* established */
+#define LH28F800SU_CMD_CONFIRM                       0xd0u /* established */
+#define LH28F800SU_CMD_ERASE_SETUP                   0x20u /* established */
+#define LH28F800SU_CMD_EXT_STATUS                    0x71u /* established */
+#define LH28F800SU_CMD_IDENTIFY                      0x90u /* established */
+#define LH28F800SU_CMD_PROGRAM                       0x40u /* established */
+#define LH28F800SU_CMD_PROGRAM_ALT                   0x10u /* established */
+#define LH28F800SU_CMD_READ_ARRAY                    0xffu /* established */
+#define LH28F800SU_CMD_READ_STATUS                   0x70u /* established */
+#define LH28F800SU_CMD_SUSPEND                       0xb0u /* established */
+#define LH28F800SU_CMD_UPLOAD_STATUS                 0x97u /* established */
+#define LH28F800SU_ID_WORD0                          0xb0u /* established */
+#define LH28F800SU_ID_WORD1                          0x66a8u /* established */
+#define LH28F800SU_RP_RECOVERY_NS                    0x190u /* established */
+#define LH28F800SU_WORD_PROGRAM_TYP_US               0x8u /* established */
 
 #endif /* LH28F800SU_GEN_H */

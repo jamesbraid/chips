@@ -545,6 +545,6 @@ IIO_NUM_NORMAL_CRBS = { value = 0xc, grade = "established", doc = "Regular CRB e
 IIO_NUM_PC_CRBS = { value = 0x4, grade = "established", doc = "Partial-cache CRB entries. The header's counts, 12 and 4, add to 16, one more than IIO_NUM_CRBS." }
 IIO_SCRATCH_MASK = { value = 0xf00f11fff, grade = "established", doc = "Bits of each scratch register that exist, from the header." }
 IIO_PROTECT_OVRRD_KEY = { value = 0x53474972756c6573, grade = "established", doc = "Key the protection override register accepts, from the header (an eight-byte ASCII string)." }
-HUB_NUM_WIDGET = { value = 0x9, grade = "established", doc = "Widgets the Hub supports, from the header." }
-HUB_WIDGET_ID_MIN = { value = 0x8, grade = "established", doc = "Lowest widget number, from the header." }
-HUB_WIDGET_ID_MAX = { value = 0xf, grade = "established", doc = "Highest widget number, from the header." }
+NUM_WIDGET = { value = 0x9, grade = "established", doc = "Widgets the Hub supports, from the header." }
+WIDGET_ID_MIN = { value = 0x8, grade = "established", doc = "Lowest widget number, from the header." }
+WIDGET_ID_MAX = { value = 0xf, grade = "established", doc = "Highest widget number, from the header." }

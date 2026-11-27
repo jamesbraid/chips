@@ -15,7 +15,7 @@ PIO_WRITE_STATUS_IDLE = { value = 0x3f00000000000000, grade = "established", fro
 PIO_WRITE_STATUS_ALIAS_CLEAR = { value = 7, grade = "established", from = "Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use", doc = "Value the kernel's TLB-purge deadlock recovery writes to the alias on SHub 1 to clear the deadlock, write error and multiple write error bits (assembly comment)." }
 IPI_BASE_VALUE = { value = 0xfee, grade = "established", from = "Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use", doc = "Constant the kernel puts in the base field of every IPI message: 0xfee in units of the field (2 MiB, from bit 21), which is 0x1_fdc0_0000 as an address (0xfee << 21; inferred arithmetic). It is not the 0xfee00000 of the kernel's generic interrupt base constant: that equivalence does not follow from the field position. Used with the vector in the idx field." }
 PI_CAM_WAR_VALUE = { value = 0x8000000000000010, grade = "established", from = "Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use", doc = "Value the kernel writes to the PI CAM control register from every timer tick on a SHub 1 of revision 2 or lower. Meaning not stated by the sources." }
-SHUB_1_1_MAX_REVISION = { value = 2, grade = "established", from = "Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use", doc = "Revision field value at or below which the kernel enables its SHub 1.1 workarounds." }
+1_1_MAX_REVISION = { value = 2, grade = "established", from = "Linux v5.3 SGI SN2 platform MMR header (GPL): kernel use", doc = "Revision field value at or below which the kernel enables its SHub 1.1 workarounds." }
 
 [registers.ipi_int]
 from = "Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset"

@@ -1,7 +1,7 @@
 // @generated from devices/hub/registers-extra.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 7704657248a0fc8036bec883c4fcec87a565d969ba87cc19c1e9bc8d2ae9aa05
+// input sha256 17f8dfe9dc73545b31d6ddca8a1a51feccc11f22bbad6c914e57f384d28f5dc9
 // Hub block transfer engine registers and control bits outside the census
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1156,9 +1156,6 @@ pub mod iio_ippr {
         }
     }
 }
-pub const HUB_NUM_WIDGET: u32 = 0x9; // established
-pub const HUB_WIDGET_ID_MAX: u32 = 0xf; // established
-pub const HUB_WIDGET_ID_MIN: u32 = 0x8; // established
 pub const IIO_BASE: u32 = 0x400000; // established
 pub const IIO_BASE_BTE0: u32 = 0x410000; // established
 pub const IIO_BASE_BTE1: u32 = 0x420000; // established
@@ -1194,3 +1191,6 @@ pub const IIO_WSTAT_ECRAZY: u64 = 0x100000000; // established
 pub const IIO_WSTAT_TXRETRY: u32 = 0x200; // established
 pub const IIO_WSTAT_TXRETRY_MASK: u32 = 0x7f0000; // established
 pub const LNK_STAT_WORKING: u32 = 0x2; // established
+pub const NUM_WIDGET: u32 = 0x9; // established
+pub const WIDGET_ID_MAX: u32 = 0xf; // established
+pub const WIDGET_ID_MIN: u32 = 0x8; // established

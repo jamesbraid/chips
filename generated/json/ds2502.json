@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "867fad32182b83e7fed4265948039a3a35d91743874aac594f0fc2a93160f188",
+ "input_sha256": "c5f6ecccad970edfbb4964eb800e1cba273df65270d6ff060486fdd786c154e6",
  "schema": "defs-flat/1",
  "source": "devices/ds2502/registers.toml",
  "profile": "public",
@@ -215,7 +215,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_ADDRESS_MAX",
+   "name": "ADDRESS_MAX",
    "value": 127,
    "count": 1,
    "grade": "established",
@@ -224,7 +224,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_BLANK_BYTE",
+   "name": "BLANK_BYTE",
    "value": 255,
    "count": 1,
    "grade": "established",
@@ -233,7 +233,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_BUS_LOW_RESET_US",
+   "name": "BUS_LOW_RESET_US",
    "value": 120,
    "count": 1,
    "grade": "established",
@@ -242,7 +242,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_BUS_RATE_MAX_BPS",
+   "name": "BUS_RATE_MAX_BPS",
    "value": 16300,
    "count": 1,
    "grade": "established",
@@ -251,7 +251,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_CMD_MATCH_ROM",
+   "name": "CMD_MATCH_ROM",
    "value": 85,
    "count": 1,
    "grade": "established",
@@ -260,7 +260,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_CMD_READ_DATA_CRC",
+   "name": "CMD_READ_DATA_CRC",
    "value": 195,
    "count": 1,
    "grade": "established",
@@ -269,7 +269,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_CMD_READ_MEMORY",
+   "name": "CMD_READ_MEMORY",
    "value": 240,
    "count": 1,
    "grade": "established",
@@ -278,7 +278,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_CMD_READ_ROM",
+   "name": "CMD_READ_ROM",
    "value": 51,
    "count": 1,
    "grade": "established",
@@ -287,7 +287,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_CMD_READ_STATUS",
+   "name": "CMD_READ_STATUS",
    "value": 170,
    "count": 1,
    "grade": "established",
@@ -296,7 +296,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_CMD_SEARCH_ROM",
+   "name": "CMD_SEARCH_ROM",
    "value": 240,
    "count": 1,
    "grade": "established",
@@ -305,7 +305,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_CMD_SKIP_ROM",
+   "name": "CMD_SKIP_ROM",
    "value": 204,
    "count": 1,
    "grade": "established",
@@ -314,7 +314,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_CMD_WRITE_MEMORY",
+   "name": "CMD_WRITE_MEMORY",
    "value": 15,
    "count": 1,
    "grade": "established",
@@ -323,7 +323,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_CMD_WRITE_STATUS",
+   "name": "CMD_WRITE_STATUS",
    "value": 85,
    "count": 1,
    "grade": "established",
@@ -332,7 +332,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_CRC16_POLY",
+   "name": "CRC16_POLY",
    "value": 32773,
    "count": 1,
    "grade": "inferred"
@@ -340,7 +340,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_CRC16_VALID",
+   "name": "CRC16_VALID",
    "value": 45057,
    "count": 1,
    "grade": "inferred"
@@ -348,7 +348,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_CRC8_HEADER_BYTES",
+   "name": "CRC8_HEADER_BYTES",
    "value": 3,
    "count": 1,
    "grade": "established",
@@ -357,7 +357,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_CRC8_POLY_REFLECTED",
+   "name": "CRC8_POLY_REFLECTED",
    "value": 140,
    "count": 1,
    "grade": "inferred"
@@ -365,7 +365,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_CRC8_ROM_BYTES",
+   "name": "CRC8_ROM_BYTES",
    "value": 7,
    "count": 1,
    "grade": "established",
@@ -374,7 +374,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_CRC8_STATUS_BYTES",
+   "name": "CRC8_STATUS_BYTES",
    "value": 8,
    "count": 1,
    "grade": "established",
@@ -383,7 +383,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_CRC_INIT",
+   "name": "CRC_INIT",
    "value": 0,
    "count": 1,
    "grade": "established",
@@ -392,7 +392,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_CRC_POLY",
+   "name": "CRC_POLY",
    "value": 49,
    "count": 1,
    "grade": "inferred",
@@ -401,7 +401,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_EPROM_BYTES",
+   "name": "EPROM_BYTES",
    "value": 128,
    "count": 1,
    "grade": "established",
@@ -410,7 +410,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_FAMILY_CODE",
+   "name": "FAMILY_CODE",
    "value": 9,
    "count": 1,
    "grade": "established",
@@ -419,7 +419,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_FAMILY_CODE_UNW",
+   "name": "FAMILY_CODE_UNW",
    "value": 137,
    "count": 1,
    "grade": "inferred"
@@ -427,7 +427,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_PAGE0_BASE",
+   "name": "PAGE0_BASE",
    "value": 0,
    "count": 1,
    "grade": "established",
@@ -436,7 +436,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_PAGE1_BASE",
+   "name": "PAGE1_BASE",
    "value": 32,
    "count": 1,
    "grade": "established",
@@ -445,7 +445,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_PAGE2_BASE",
+   "name": "PAGE2_BASE",
    "value": 64,
    "count": 1,
    "grade": "established",
@@ -454,7 +454,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_PAGE3_BASE",
+   "name": "PAGE3_BASE",
    "value": 96,
    "count": 1,
    "grade": "established",
@@ -463,7 +463,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_PAGE_BYTES",
+   "name": "PAGE_BYTES",
    "value": 32,
    "count": 1,
    "grade": "established",
@@ -472,7 +472,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_PAGE_COUNT",
+   "name": "PAGE_COUNT",
    "value": 4,
    "count": 1,
    "grade": "established",
@@ -481,7 +481,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_PROGRAM_CURRENT_MIN_MA",
+   "name": "PROGRAM_CURRENT_MIN_MA",
    "value": 10,
    "count": 1,
    "grade": "established",
@@ -490,7 +490,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_PROGRAM_PULSE_US",
+   "name": "PROGRAM_PULSE_US",
    "value": 480,
    "count": 1,
    "grade": "established",
@@ -499,7 +499,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_REDIRECT_NONE",
+   "name": "REDIRECT_NONE",
    "value": 255,
    "count": 1,
    "grade": "established",
@@ -508,7 +508,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_ROM_BITS",
+   "name": "ROM_BITS",
    "value": 64,
    "count": 1,
    "grade": "established",
@@ -517,7 +517,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_SERIAL_BITS",
+   "name": "SERIAL_BITS",
    "value": 48,
    "count": 1,
    "grade": "established",
@@ -526,7 +526,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_STATUS_BYTES",
+   "name": "STATUS_BYTES",
    "value": 8,
    "count": 1,
    "grade": "established",
@@ -535,7 +535,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_STATUS_FACTORY_LAST",
+   "name": "STATUS_FACTORY_LAST",
    "value": 0,
    "count": 1,
    "grade": "established",
@@ -544,7 +544,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_STATUS_PROGRAMMABLE_BYTES",
+   "name": "STATUS_PROGRAMMABLE_BYTES",
    "value": 7,
    "count": 1,
    "grade": "established",
@@ -553,7 +553,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_STATUS_WP_MASK",
+   "name": "STATUS_WP_MASK",
    "value": 15,
    "count": 1,
    "grade": "established",
@@ -562,7 +562,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_DP_MIN_US",
+   "name": "T_DP_MIN_US",
    "value": 5,
    "count": 1,
    "grade": "established",
@@ -571,7 +571,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_DV_MIN_US",
+   "name": "T_DV_MIN_US",
    "value": 5,
    "count": 1,
    "grade": "established",
@@ -580,7 +580,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_FP_MAX_NS",
+   "name": "T_FP_MAX_NS",
    "value": 5000,
    "count": 1,
    "grade": "established",
@@ -589,7 +589,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_FP_MIN_NS",
+   "name": "T_FP_MIN_NS",
    "value": 500,
    "count": 1,
    "grade": "established",
@@ -598,7 +598,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_LOW0_MIN_US",
+   "name": "T_LOW0_MIN_US",
    "value": 60,
    "count": 1,
    "grade": "established",
@@ -607,7 +607,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_LOW1_MAX_US",
+   "name": "T_LOW1_MAX_US",
    "value": 15,
    "count": 1,
    "grade": "established",
@@ -616,7 +616,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_LOW1_MIN_US",
+   "name": "T_LOW1_MIN_US",
    "value": 1,
    "count": 1,
    "grade": "established",
@@ -625,7 +625,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_LOWR_MAX_US",
+   "name": "T_LOWR_MAX_US",
    "value": 15,
    "count": 1,
    "grade": "established",
@@ -634,7 +634,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_LOWR_MIN_US",
+   "name": "T_LOWR_MIN_US",
    "value": 1,
    "count": 1,
    "grade": "established",
@@ -643,7 +643,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_PDH_MAX_US",
+   "name": "T_PDH_MAX_US",
    "value": 60,
    "count": 1,
    "grade": "established",
@@ -652,7 +652,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_PDH_MIN_US",
+   "name": "T_PDH_MIN_US",
    "value": 15,
    "count": 1,
    "grade": "established",
@@ -661,7 +661,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_PDL_MAX_US",
+   "name": "T_PDL_MAX_US",
    "value": 240,
    "count": 1,
    "grade": "established",
@@ -670,7 +670,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_PDL_MIN_US",
+   "name": "T_PDL_MIN_US",
    "value": 60,
    "count": 1,
    "grade": "established",
@@ -679,7 +679,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_PP_MAX_US",
+   "name": "T_PP_MAX_US",
    "value": 5000,
    "count": 1,
    "grade": "established",
@@ -688,7 +688,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_PP_MIN_US",
+   "name": "T_PP_MIN_US",
    "value": 480,
    "count": 1,
    "grade": "established",
@@ -697,7 +697,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_RDV_US",
+   "name": "T_RDV_US",
    "value": 15,
    "count": 1,
    "grade": "established",
@@ -706,7 +706,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_REC_MIN_US",
+   "name": "T_REC_MIN_US",
    "value": 1,
    "count": 1,
    "grade": "established",
@@ -715,7 +715,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_RELEASE_MAX_US",
+   "name": "T_RELEASE_MAX_US",
    "value": 45,
    "count": 1,
    "grade": "established",
@@ -724,7 +724,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_RELEASE_MIN_US",
+   "name": "T_RELEASE_MIN_US",
    "value": 0,
    "count": 1,
    "grade": "established",
@@ -733,7 +733,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_RELEASE_TYP_US",
+   "name": "T_RELEASE_TYP_US",
    "value": 15,
    "count": 1,
    "grade": "established",
@@ -742,7 +742,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_RP_MAX_NS",
+   "name": "T_RP_MAX_NS",
    "value": 5000,
    "count": 1,
    "grade": "established",
@@ -751,7 +751,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_RP_MIN_NS",
+   "name": "T_RP_MIN_NS",
    "value": 500,
    "count": 1,
    "grade": "established",
@@ -760,7 +760,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_RSTH_MIN_US",
+   "name": "T_RSTH_MIN_US",
    "value": 480,
    "count": 1,
    "grade": "established",
@@ -769,7 +769,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_RSTL_MAX_US",
+   "name": "T_RSTL_MAX_US",
    "value": 960,
    "count": 1,
    "grade": "established",
@@ -778,7 +778,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_RSTL_MIN_US",
+   "name": "T_RSTL_MIN_US",
    "value": 480,
    "count": 1,
    "grade": "established",
@@ -787,7 +787,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_SLOT_MAX_US",
+   "name": "T_SLOT_MAX_US",
    "value": 120,
    "count": 1,
    "grade": "established",
@@ -796,7 +796,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_SLOT_MIN_US",
+   "name": "T_SLOT_MIN_US",
    "value": 60,
    "count": 1,
    "grade": "established",
@@ -805,7 +805,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_T_SU_MAX_US",
+   "name": "T_SU_MAX_US",
    "value": 1,
    "count": 1,
    "grade": "established",
@@ -814,7 +814,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_VPP_MAX_MV",
+   "name": "VPP_MAX_MV",
    "value": 12000,
    "count": 1,
    "grade": "established",
@@ -823,7 +823,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_VPP_MIN_MV",
+   "name": "VPP_MIN_MV",
    "value": 11500,
    "count": 1,
    "grade": "established",
@@ -832,7 +832,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_VPUP_MAX_MV",
+   "name": "VPUP_MAX_MV",
    "value": 6000,
    "count": 1,
    "grade": "established",
@@ -841,7 +841,7 @@
   {
    "unit": "ds2502",
    "kind": "constant",
-   "name": "DS2502_VPUP_MIN_MV",
+   "name": "VPUP_MIN_MV",
    "value": 2800,
    "count": 1,
    "grade": "established",

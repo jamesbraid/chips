@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "71c039ffd5729e496aee717c8dfa100cd9f37ba507e648af391cd31eae7a983a",
+ "input_sha256": "bb0b59550e6544d158ce847b22f47828c5d0c9e18d6fba077ac7de6017c65b27",
  "schema": "defs-flat/1",
  "source": "devices/lh28f800su/registers.toml",
  "profile": "public",
@@ -222,7 +222,7 @@
   {
    "unit": "lh28f800su",
    "kind": "constant",
-   "name": "LH28F800SU_ARRAY_BYTES",
+   "name": "ARRAY_BYTES",
    "value": 1048576,
    "count": 1,
    "grade": "established",
@@ -231,7 +231,7 @@
   {
    "unit": "lh28f800su",
    "kind": "constant",
-   "name": "LH28F800SU_BLOCK_BYTES",
+   "name": "BLOCK_BYTES",
    "value": 65536,
    "count": 1,
    "grade": "inferred",
@@ -240,7 +240,7 @@
   {
    "unit": "lh28f800su",
    "kind": "constant",
-   "name": "LH28F800SU_BLOCK_COUNT",
+   "name": "BLOCK_COUNT",
    "value": 16,
    "count": 1,
    "grade": "established",
@@ -249,7 +249,7 @@
   {
    "unit": "lh28f800su",
    "kind": "constant",
-   "name": "LH28F800SU_BLOCK_ERASE_TYP_MS",
+   "name": "BLOCK_ERASE_TYP_MS",
    "value": 700,
    "count": 1,
    "grade": "established",
@@ -258,7 +258,7 @@
   {
    "unit": "lh28f800su",
    "kind": "constant",
-   "name": "LH28F800SU_BLOCK_WORDS",
+   "name": "BLOCK_WORDS",
    "value": 32768,
    "count": 1,
    "grade": "established",
@@ -267,7 +267,7 @@
   {
    "unit": "lh28f800su",
    "kind": "constant",
-   "name": "LH28F800SU_CMD_BLOCK_LOCK",
+   "name": "CMD_BLOCK_LOCK",
    "value": 119,
    "count": 1,
    "grade": "established",
@@ -276,7 +276,7 @@
   {
    "unit": "lh28f800su",
    "kind": "constant",
-   "name": "LH28F800SU_CMD_CLEAR_STATUS",
+   "name": "CMD_CLEAR_STATUS",
    "value": 80,
    "count": 1,
    "grade": "established",
@@ -285,7 +285,7 @@
   {
    "unit": "lh28f800su",
    "kind": "constant",
-   "name": "LH28F800SU_CMD_CONFIRM",
+   "name": "CMD_CONFIRM",
    "value": 208,
    "count": 1,
    "grade": "established",
@@ -294,7 +294,7 @@
   {
    "unit": "lh28f800su",
    "kind": "constant",
-   "name": "LH28F800SU_CMD_ERASE_SETUP",
+   "name": "CMD_ERASE_SETUP",
    "value": 32,
    "count": 1,
    "grade": "established",
@@ -303,7 +303,7 @@
   {
    "unit": "lh28f800su",
    "kind": "constant",
-   "name": "LH28F800SU_CMD_EXT_STATUS",
+   "name": "CMD_EXT_STATUS",
    "value": 113,
    "count": 1,
    "grade": "established",
@@ -312,7 +312,7 @@
   {
    "unit": "lh28f800su",
    "kind": "constant",
-   "name": "LH28F800SU_CMD_IDENTIFY",
+   "name": "CMD_IDENTIFY",
    "value": 144,
    "count": 1,
    "grade": "established",
@@ -321,7 +321,7 @@
   {
    "unit": "lh28f800su",
    "kind": "constant",
-   "name": "LH28F800SU_CMD_PROGRAM",
+   "name": "CMD_PROGRAM",
    "value": 64,
    "count": 1,
    "grade": "established",
@@ -330,7 +330,7 @@
   {
    "unit": "lh28f800su",
    "kind": "constant",
-   "name": "LH28F800SU_CMD_PROGRAM_ALT",
+   "name": "CMD_PROGRAM_ALT",
    "value": 16,
    "count": 1,
    "grade": "established",
@@ -339,7 +339,7 @@
   {
    "unit": "lh28f800su",
    "kind": "constant",
-   "name": "LH28F800SU_CMD_READ_ARRAY",
+   "name": "CMD_READ_ARRAY",
    "value": 255,
    "count": 1,
    "grade": "established",
@@ -348,7 +348,7 @@
   {
    "unit": "lh28f800su",
    "kind": "constant",
-   "name": "LH28F800SU_CMD_READ_STATUS",
+   "name": "CMD_READ_STATUS",
    "value": 112,
    "count": 1,
    "grade": "established",
@@ -357,7 +357,7 @@
   {
    "unit": "lh28f800su",
    "kind": "constant",
-   "name": "LH28F800SU_CMD_SUSPEND",
+   "name": "CMD_SUSPEND",
    "value": 176,
    "count": 1,
    "grade": "established",
@@ -366,7 +366,7 @@
   {
    "unit": "lh28f800su",
    "kind": "constant",
-   "name": "LH28F800SU_CMD_UPLOAD_STATUS",
+   "name": "CMD_UPLOAD_STATUS",
    "value": 151,
    "count": 1,
    "grade": "established",
@@ -375,7 +375,7 @@
   {
    "unit": "lh28f800su",
    "kind": "constant",
-   "name": "LH28F800SU_ID_WORD0",
+   "name": "ID_WORD0",
    "value": 176,
    "count": 1,
    "grade": "established",
@@ -384,7 +384,7 @@
   {
    "unit": "lh28f800su",
    "kind": "constant",
-   "name": "LH28F800SU_ID_WORD1",
+   "name": "ID_WORD1",
    "value": 26280,
    "count": 1,
    "grade": "established",
@@ -393,7 +393,7 @@
   {
    "unit": "lh28f800su",
    "kind": "constant",
-   "name": "LH28F800SU_RP_RECOVERY_NS",
+   "name": "RP_RECOVERY_NS",
    "value": 400,
    "count": 1,
    "grade": "established",
@@ -402,7 +402,7 @@
   {
    "unit": "lh28f800su",
    "kind": "constant",
-   "name": "LH28F800SU_WORD_PROGRAM_TYP_US",
+   "name": "WORD_PROGRAM_TYP_US",
    "value": 8,
    "count": 1,
    "grade": "established",

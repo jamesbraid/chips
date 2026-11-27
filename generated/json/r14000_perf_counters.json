@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "7eecccb8ac094c1de6c36069e754426c42e0d4e6a5dc0a503425e631c68b20df",
+ "input_sha256": "9a06c26730a39179d26059362721b7e0a2c7b0eb4ae2ff566f44e9b817e82ffc",
  "schema": "defs-flat/1",
  "source": "devices/r14000_perf_counters/registers.toml",
  "profile": "public",
@@ -9,7 +9,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_CNT_BITS",
+   "name": "CNT_BITS",
    "value": 32,
    "count": 1,
    "grade": "inferred"
@@ -17,7 +17,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_CNT_OVERFLOW_BIT",
+   "name": "CNT_OVERFLOW_BIT",
    "value": 31,
    "count": 1,
    "grade": "inferred"
@@ -25,7 +25,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_CP0_REG",
+   "name": "CP0_REG",
    "value": 25,
    "count": 1,
    "grade": "inferred"
@@ -33,7 +33,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_CTL_EVENT_MASK",
+   "name": "CTL_EVENT_MASK",
    "value": 992,
    "count": 1,
    "grade": "inferred"
@@ -41,7 +41,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_CTL_EVENT_SHIFT",
+   "name": "CTL_EVENT_SHIFT",
    "value": 5,
    "count": 1,
    "grade": "inferred"
@@ -49,7 +49,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_CTL_EXL",
+   "name": "CTL_EXL",
    "value": 1,
    "count": 1,
    "grade": "inferred"
@@ -57,7 +57,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_CTL_IE",
+   "name": "CTL_IE",
    "value": 16,
    "count": 1,
    "grade": "inferred"
@@ -65,7 +65,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_CTL_K",
+   "name": "CTL_K",
    "value": 2,
    "count": 1,
    "grade": "inferred"
@@ -73,7 +73,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_CTL_S",
+   "name": "CTL_S",
    "value": 4,
    "count": 1,
    "grade": "unknown"
@@ -81,7 +81,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_CTL_U",
+   "name": "CTL_U",
    "value": 8,
    "count": 1,
    "grade": "inferred"
@@ -89,7 +89,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_EV_CYCLES",
+   "name": "EV_CYCLES",
    "value": 0,
    "count": 1,
    "grade": "established"
@@ -97,7 +97,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_EV_DECODED_INSTR",
+   "name": "EV_DECODED_INSTR",
    "value": 1,
    "count": 1,
    "grade": "established"
@@ -105,7 +105,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_EV_FAILED_SC",
+   "name": "EV_FAILED_SC",
    "value": 5,
    "count": 1,
    "grade": "established"
@@ -113,7 +113,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_EV_MISPREDICT",
+   "name": "EV_MISPREDICT",
    "value": 24,
    "count": 1,
    "grade": "established"
@@ -121,7 +121,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_EV_PREFETCH_EXEC",
+   "name": "EV_PREFETCH_EXEC",
    "value": 16,
    "count": 1,
    "grade": "established"
@@ -129,7 +129,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_EV_RETIRED_FP",
+   "name": "EV_RETIRED_FP",
    "value": 21,
    "count": 1,
    "grade": "established"
@@ -137,7 +137,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_EV_RETIRED_INSTR",
+   "name": "EV_RETIRED_INSTR",
    "value": 15,
    "count": 1,
    "grade": "established"
@@ -145,7 +145,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_EV_SCACHE_ECC_CORRECTABLE",
+   "name": "EV_SCACHE_ECC_CORRECTABLE",
    "value": 8,
    "count": 1,
    "grade": "established"
@@ -153,7 +153,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_EV_TLB_MISS",
+   "name": "EV_TLB_MISS",
    "value": 23,
    "count": 1,
    "grade": "established"
@@ -161,7 +161,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_EV_UNIMPLEMENTED",
+   "name": "EV_UNIMPLEMENTED",
    "value": 14,
    "count": 1,
    "grade": "established"
@@ -169,7 +169,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_PAIR0_CNT_SEL",
+   "name": "PAIR0_CNT_SEL",
    "value": 1,
    "count": 1,
    "grade": "inferred"
@@ -177,7 +177,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_PAIR0_CTL_SEL",
+   "name": "PAIR0_CTL_SEL",
    "value": 0,
    "count": 1,
    "grade": "inferred"
@@ -185,7 +185,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_PAIR1_CNT_SEL",
+   "name": "PAIR1_CNT_SEL",
    "value": 3,
    "count": 1,
    "grade": "inferred"
@@ -193,7 +193,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_PAIR1_CTL_SEL",
+   "name": "PAIR1_CTL_SEL",
    "value": 2,
    "count": 1,
    "grade": "inferred"
@@ -201,7 +201,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_PAIR2_CNT_SEL",
+   "name": "PAIR2_CNT_SEL",
    "value": 5,
    "count": 1,
    "grade": "inferred"
@@ -209,7 +209,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_PAIR2_CTL_SEL",
+   "name": "PAIR2_CTL_SEL",
    "value": 4,
    "count": 1,
    "grade": "inferred"
@@ -217,7 +217,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_PAIR3_CNT_SEL",
+   "name": "PAIR3_CNT_SEL",
    "value": 7,
    "count": 1,
    "grade": "inferred"
@@ -225,7 +225,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_PAIR3_CTL_SEL",
+   "name": "PAIR3_CTL_SEL",
    "value": 6,
    "count": 1,
    "grade": "inferred"
@@ -233,7 +233,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_PAIRS",
+   "name": "PAIRS",
    "value": 4,
    "count": 1,
    "grade": "inferred"
@@ -241,7 +241,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_R12K_CTL0_TRIGGER_MASK",
+   "name": "R12K_CTL0_TRIGGER_MASK",
    "value": 98304,
    "count": 1,
    "grade": "unknown"
@@ -249,7 +249,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_R12K_CTL3_LEVEL_BIT",
+   "name": "R12K_CTL3_LEVEL_BIT",
    "value": 32768,
    "count": 1,
    "grade": "unknown"
@@ -257,7 +257,7 @@
   {
    "unit": "r14000_perf_counters",
    "kind": "constant",
-   "name": "R14KPC_R12K_CTL_COND_MASK",
+   "name": "R12K_CTL_COND_MASK",
    "value": 31744,
    "count": 1,
    "grade": "unknown"

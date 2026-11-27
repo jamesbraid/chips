@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 df97b661d44b747c810d4490e53a5804b7bb12cb4a2de043edf26b3990c7f0d1 */
+/* input sha256 1e46b403f57fc9be3986ca4660a1aae6f0681f01c3f28cb3d66e9730722dcf19 */
 /* Hub memory and directory register layouts and constants outside the census */
 #ifndef HUB_GEN_H
 #define HUB_GEN_H
@@ -580,44 +580,44 @@
 #define HUB_MD_MIG_CANDIDATE_FORMAT_PAGE_INPLACE (HUB_MD_MIG_CANDIDATE_FORMAT_PAGE_MASK << HUB_MD_MIG_CANDIDATE_FORMAT_PAGE_SHIFT)
 
 /* established */
-#define HUB_HUB_MD_BANK_MASK                         0xe0000000u
-#define HUB_HUB_MD_BANK_SHIFT                        0x1du /* established */
-#define HUB_HUB_MD_BASE                              0x200000u /* established */
-#define HUB_HUB_MD_BASE_JUNK                         0x220000u /* established */
-#define HUB_HUB_MD_BASE_PERF                         0x210000u /* established */
-#define HUB_HUB_MD_DIRTYPE_PREMIUM                   0x1u /* established */
-#define HUB_HUB_MD_DIRTYPE_STANDARD                  0x0u /* established */
-#define HUB_HUB_MD_DIR_BUSY_EXCL                     0x4u /* established */
-#define HUB_HUB_MD_DIR_BUSY_SHARED                   0x3u /* established */
-#define HUB_HUB_MD_DIR_EXCLUSIVE                     0x2u /* established */
-#define HUB_HUB_MD_DIR_POISONED                      0x1u /* established */
-#define HUB_HUB_MD_DIR_SHARED                        0x0u /* established */
-#define HUB_HUB_MD_DIR_UNOWNED                       0x7u /* established */
-#define HUB_HUB_MD_DIR_WAIT                          0x5u /* established */
+#define HUB_MD_BANK_MASK                             0xe0000000u
+#define HUB_MD_BANK_SHIFT                            0x1du /* established */
+#define HUB_MD_BASE                                  0x200000u /* established */
+#define HUB_MD_BASE_JUNK                             0x220000u /* established */
+#define HUB_MD_BASE_PERF                             0x210000u /* established */
+#define HUB_MD_DIRTYPE_PREMIUM                       0x1u /* established */
+#define HUB_MD_DIRTYPE_STANDARD                      0x0u /* established */
+#define HUB_MD_DIR_BUSY_EXCL                         0x4u /* established */
+#define HUB_MD_DIR_BUSY_SHARED                       0x3u /* established */
+#define HUB_MD_DIR_EXCLUSIVE                         0x2u /* established */
+#define HUB_MD_DIR_POISONED                          0x1u /* established */
+#define HUB_MD_DIR_SHARED                            0x0u /* established */
+#define HUB_MD_DIR_UNOWNED                           0x7u /* established */
+#define HUB_MD_DIR_WAIT                              0x5u /* established */
 /* established */
-#define HUB_HUB_MD_MEMORY_CONFIG_RESET_DEFAULTS      0x1e7fbc3fffffffull
-#define HUB_HUB_MD_MEM_BANKS_M_MODE                  0x8u /* established */
-#define HUB_HUB_MD_MEM_BANKS_N_MODE                  0x4u /* established */
-#define HUB_HUB_MD_MLAN_CTL_ACCESS_BYTES             0x8u /* established */
+#define HUB_MD_MEMORY_CONFIG_RESET_DEFAULTS          0x1e7fbc3fffffffull
+#define HUB_MD_MEM_BANKS_M_MODE                      0x8u /* established */
+#define HUB_MD_MEM_BANKS_N_MODE                      0x4u /* established */
+#define HUB_MD_MLAN_CTL_ACCESS_BYTES                 0x8u /* established */
 /* established */
-#define HUB_HUB_MD_MLAN_CTL_RESET_DEFAULTS           0x18b100000ull
-#define HUB_HUB_MD_MOQ_SIZE_RESET_DEFAULTS           0x3212u /* established */
-#define HUB_HUB_MD_PAGE_NUM_SHIFT                    0xcu /* established */
-#define HUB_HUB_MD_PAGE_SIZE                         0x1000u /* established */
-#define HUB_HUB_MD_REFCNT_COUNT_MASK_PREMIUM         0x7ffffu /* established */
-#define HUB_HUB_MD_REFCNT_COUNT_MASK_STANDARD        0x7ffu /* established */
-#define HUB_HUB_MD_REFCNT_COUNT_SHIFT                0x5u /* established */
-#define HUB_HUB_MD_REFRESH_CONTROL_RESET_DEFAULTS    0x400u /* established */
-#define HUB_HUB_MD_SIZE_128MB                        0x5u /* established */
-#define HUB_HUB_MD_SIZE_16MB                         0x2u /* established */
-#define HUB_HUB_MD_SIZE_1GB                          0x8u /* established */
-#define HUB_HUB_MD_SIZE_256MB                        0x6u /* established */
-#define HUB_HUB_MD_SIZE_2GB                          0x9u /* established */
-#define HUB_HUB_MD_SIZE_32MB                         0x3u /* established */
-#define HUB_HUB_MD_SIZE_4GB                          0xau /* established */
-#define HUB_HUB_MD_SIZE_512MB                        0x7u /* established */
-#define HUB_HUB_MD_SIZE_64MB                         0x4u /* established */
-#define HUB_HUB_MD_SIZE_8MB                          0x1u /* established */
-#define HUB_HUB_MD_SIZE_EMPTY                        0x0u /* established */
+#define HUB_MD_MLAN_CTL_RESET_DEFAULTS               0x18b100000ull
+#define HUB_MD_MOQ_SIZE_RESET_DEFAULTS               0x3212u /* established */
+#define HUB_MD_PAGE_NUM_SHIFT                        0xcu /* established */
+#define HUB_MD_PAGE_SIZE                             0x1000u /* established */
+#define HUB_MD_REFCNT_COUNT_MASK_PREMIUM             0x7ffffu /* established */
+#define HUB_MD_REFCNT_COUNT_MASK_STANDARD            0x7ffu /* established */
+#define HUB_MD_REFCNT_COUNT_SHIFT                    0x5u /* established */
+#define HUB_MD_REFRESH_CONTROL_RESET_DEFAULTS        0x400u /* established */
+#define HUB_MD_SIZE_128MB                            0x5u /* established */
+#define HUB_MD_SIZE_16MB                             0x2u /* established */
+#define HUB_MD_SIZE_1GB                              0x8u /* established */
+#define HUB_MD_SIZE_256MB                            0x6u /* established */
+#define HUB_MD_SIZE_2GB                              0x9u /* established */
+#define HUB_MD_SIZE_32MB                             0x3u /* established */
+#define HUB_MD_SIZE_4GB                              0xau /* established */
+#define HUB_MD_SIZE_512MB                            0x7u /* established */
+#define HUB_MD_SIZE_64MB                             0x4u /* established */
+#define HUB_MD_SIZE_8MB                              0x1u /* established */
+#define HUB_MD_SIZE_EMPTY                            0x0u /* established */
 
 #endif /* HUB_GEN_H */

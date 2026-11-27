@@ -1,7 +1,7 @@
 // @generated from devices/lh28f800su/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 71c039ffd5729e496aee717c8dfa100cd9f37ba507e648af391cd31eae7a983a
+// input sha256 bb0b59550e6544d158ce847b22f47828c5d0c9e18d6fba077ac7de6017c65b27
 // Sharp LH28F800SU 8 Mbit x16 flash: array geometry, command set, identifier and status registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -260,24 +260,24 @@ pub mod gsr {
         }
     }
 }
-pub const LH28F800SU_ARRAY_BYTES: u32 = 0x100000; // established
-pub const LH28F800SU_BLOCK_BYTES: u32 = 0x10000; // inferred
-pub const LH28F800SU_BLOCK_COUNT: u32 = 0x10; // established
-pub const LH28F800SU_BLOCK_ERASE_TYP_MS: u32 = 0x2bc; // established
-pub const LH28F800SU_BLOCK_WORDS: u32 = 0x8000; // established
-pub const LH28F800SU_CMD_BLOCK_LOCK: u32 = 0x77; // established
-pub const LH28F800SU_CMD_CLEAR_STATUS: u32 = 0x50; // established
-pub const LH28F800SU_CMD_CONFIRM: u32 = 0xd0; // established
-pub const LH28F800SU_CMD_ERASE_SETUP: u32 = 0x20; // established
-pub const LH28F800SU_CMD_EXT_STATUS: u32 = 0x71; // established
-pub const LH28F800SU_CMD_IDENTIFY: u32 = 0x90; // established
-pub const LH28F800SU_CMD_PROGRAM: u32 = 0x40; // established
-pub const LH28F800SU_CMD_PROGRAM_ALT: u32 = 0x10; // established
-pub const LH28F800SU_CMD_READ_ARRAY: u32 = 0xff; // established
-pub const LH28F800SU_CMD_READ_STATUS: u32 = 0x70; // established
-pub const LH28F800SU_CMD_SUSPEND: u32 = 0xb0; // established
-pub const LH28F800SU_CMD_UPLOAD_STATUS: u32 = 0x97; // established
-pub const LH28F800SU_ID_WORD0: u32 = 0xb0; // established
-pub const LH28F800SU_ID_WORD1: u32 = 0x66a8; // established
-pub const LH28F800SU_RP_RECOVERY_NS: u32 = 0x190; // established
-pub const LH28F800SU_WORD_PROGRAM_TYP_US: u32 = 0x8; // established
+pub const ARRAY_BYTES: u32 = 0x100000; // established
+pub const BLOCK_BYTES: u32 = 0x10000; // inferred
+pub const BLOCK_COUNT: u32 = 0x10; // established
+pub const BLOCK_ERASE_TYP_MS: u32 = 0x2bc; // established
+pub const BLOCK_WORDS: u32 = 0x8000; // established
+pub const CMD_BLOCK_LOCK: u32 = 0x77; // established
+pub const CMD_CLEAR_STATUS: u32 = 0x50; // established
+pub const CMD_CONFIRM: u32 = 0xd0; // established
+pub const CMD_ERASE_SETUP: u32 = 0x20; // established
+pub const CMD_EXT_STATUS: u32 = 0x71; // established
+pub const CMD_IDENTIFY: u32 = 0x90; // established
+pub const CMD_PROGRAM: u32 = 0x40; // established
+pub const CMD_PROGRAM_ALT: u32 = 0x10; // established
+pub const CMD_READ_ARRAY: u32 = 0xff; // established
+pub const CMD_READ_STATUS: u32 = 0x70; // established
+pub const CMD_SUSPEND: u32 = 0xb0; // established
+pub const CMD_UPLOAD_STATUS: u32 = 0x97; // established
+pub const ID_WORD0: u32 = 0xb0; // established
+pub const ID_WORD1: u32 = 0x66a8; // established
+pub const RP_RECOVERY_NS: u32 = 0x190; // established
+pub const WORD_PROGRAM_TYP_US: u32 = 0x8; // established
