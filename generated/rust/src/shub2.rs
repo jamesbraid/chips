@@ -1,6 +1,6 @@
 // @generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 79c41adf881ddfca423a7b5a4e42d3a7921d93cf7fffae1505e2347d7c2bb14f
+// input sha256 c7b1863917271b4454a771e1719973ff71916474eb0fa2545a9f570db288e2fa
 // SHub 2 registers outside the I/O interface, differences from SHub 1
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
