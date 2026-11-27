@@ -1,6 +1,6 @@
 <!-- generated from devices/aic7880/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 ac8f8281afc714636b4ace8e210fce455439bfb20a364794f5b732f8998e4655 -->
+<!-- input sha256 4f529a3fa1127aad069f7397973eb46cfd2d3e76d824d299bbcd03a9d462a930 -->
 
 # Adaptec AIC-7880 SCSI controller on the O2: host DMA and SCB register contract
 
@@ -58,7 +58,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `qinfifo` | 0x9b | rw | 8 |  |  | 0x0 | inferred | Adaptec AIC-7870 Data Book, PDF p. 69 (layout), p. 63 (lists it at M98, which the layout does not match); sibling |
 | `qincnt` | 0x9c | r | 8 |  |  | 0x0 | inferred | Adaptec AIC-7870 Data Book, PDF pp. 63 and 69; sibling |
 | `qoutcnt` | 0x9e | r | 8 |  |  | 0x0 | inferred | Adaptec AIC-7870 Data Book, PDF p. 61; sibling |
-| `scbwin` | 0xa0 | rw | 8 | 32 |  | unknown | inferred | Adaptec AIC-7870 Data Book, PDF pp. 63-64, 153-154 and 176-177; sibling |
+| `scb` | 0xa0 | rw | 8 | 32 |  | unknown | inferred | Adaptec AIC-7870 Data Book, PDF pp. 63-64, 153-154 and 176-177; sibling |
 
 ### Register `scsiseq`
 
@@ -121,7 +121,7 @@ SCSI rate control for DATA. Wide DATA needs this register's WIDEXFER bit and the
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7 | `wide` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 79 and 97; sibling | WIDEXFER: sixteen-bit DATA transfer, which also needs SELWIDE set in SBLKCTL |
+| 7 | `widexfer` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 79 and 97; sibling | WIDEXFER: sixteen-bit DATA transfer, which also needs SELWIDE set in SBLKCTL |
 | 6:4 | `sxfr` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 79 and 97; sibling | SXFR: synchronous transfer rate select for DATA. The sibling's table gives, for a 40 MHz clock with period T, request and acknowledge widths of 2T for values 0 to 3 and 4T for values 4 to 7, and periods from 4T at value 0 to 11T at value 7. The AIC-7880's clock and table are not stated. |
 | 3:0 | `sofs` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 79 and 97; sibling | SOFS: synchronous offset that sets DATA timing. Zero selects asynchronous transfers. The sibling allows 1 to 8 for wide transfers and 1 to 15 for narrow ones. |
 
@@ -194,7 +194,8 @@ Block control. The SELWIDE bit selects the physical SCSI connection width. Its r
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:6 | `diagled` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 80 and 96-97; sibling | diagnostic LED control; resets to one |
+| 7 | `diagleden` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 80 and 96-97; sibling | diagnostic LED enable; resets to one |
+| 6 | `diagledon` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 80 and 96-97; sibling | diagnostic LED on; resets to one |
 | 5 | `autoflushdis` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 80 and 96-97; sibling | resets to zero. Set, it stops the SCSI hardware from flushing the data FIFO to host memory by itself when the SCSI phase changes unexpectedly or the transfer completes (the sibling's PHASEMIS and SDONE conditions). DFCNTRL FIFOFLUSH then flushes on request. |
 | 3 | `selbusb` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 80 and 96-97; sibling | always reads zero, and a write has no effect |
 | 1 | `selwide` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 80 and 96-97; sibling | 1 configures the wide physical connection with the upper data lines in use; 0 leaves them unused |
@@ -221,7 +222,7 @@ Bit 0 is bit 8 of the sequencer RAM address, which covers the 512 instruction wo
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 0 | `addr8` | inferred |  | Adaptec AIC-7870 Data Book, PDF p. 99 (printed 4-30); sibling | bit 8 of the sequencer RAM address |
+| 0 | `seqaddr8` | inferred |  | Adaptec AIC-7870 Data Book, PDF p. 99 (printed 4-30); sibling | bit 8 of the sequencer RAM address |
 
 ### Register `accum`
 
@@ -279,7 +280,7 @@ A write stores the byte. Bits 6:4 form an octal value, and a read returns the on
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 6:4 | `select` | inferred |  | Adaptec AIC-7870 Data Book, PDF p. 104 (printed 4-35); sibling | octal value; a read returns 1 << select |
+| 6:4 | `fun1dat` | inferred |  | Adaptec AIC-7870 Data Book, PDF p. 104 (printed 4-35); sibling | octal value; a read returns 1 << fun1dat |
 
 ### Register `stack`
 
@@ -292,7 +293,12 @@ Data FIFO threshold select, with a read-only view of six PCI status bits. Power-
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 7:6 | `dfthrsh` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 61 and 136 (printed 4-67); sibling | threshold select for the FIFO start and stop levels that DFSTATUS DFTHRSH reports |
-| 5:0 | `pcistatus` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 61 and 136 (printed 4-67); sibling | live, read-only mirror of PCI status bits, named DSDPR (5, data parity reported), DSDPE (4, detected parity error), DSSSE (3, signaled system error), DSRMA (2, received master abort), DSRTA (1, received target abort) and DSSTA (0, signaled target abort); writes have no effect |
+| 5 | `dsdpr` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 61 and 136 (printed 4-67); sibling | live, read-only mirror of the PCI status bit data parity reported; writes have no effect |
+| 4 | `dsdpe` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 61 and 136 (printed 4-67); sibling | live, read-only mirror of the PCI status bit detected parity error; writes have no effect |
+| 3 | `dssse` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 61 and 136 (printed 4-67); sibling | live, read-only mirror of the PCI status bit signaled system error; writes have no effect |
+| 2 | `dsrma` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 61 and 136 (printed 4-67); sibling | live, read-only mirror of the PCI status bit received master abort; writes have no effect |
+| 1 | `dsrta` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 61 and 136 (printed 4-67); sibling | live, read-only mirror of the PCI status bit received target abort; writes have no effect |
+| 0 | `dssta` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 61 and 136 (printed 4-67); sibling | live, read-only mirror of the PCI status bit signaled target abort; writes have no effect |
 
 ### Register `hcntrl`
 
@@ -378,7 +384,7 @@ SCB byte counter. Bits 6:5 read zero. With SCBAUTO clear the window offset selec
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 7 | `scbauto` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 63-64, 153-154, 176-177 and 180; sibling | 1 makes the counter address the SCB window and advance on each completed byte access; 0 leaves the window offset in control |
-| 4:0 | `scbofs` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 63-64, 153-154, 176-177 and 180; sibling | byte offset within the 32-byte page, used when SCBAUTO is clear and advanced by the counter when it is set |
+| 4:0 | `scbcnt` | inferred |  | Adaptec AIC-7870 Data Book, PDF pp. 63-64, 153-154, 176-177 and 180; sibling | byte offset within the 32-byte page, used when SCBAUTO is clear and advanced by the counter when it is set |
 
 ### Register `qinfifo`
 
@@ -392,7 +398,7 @@ Queue-in count: entries waiting in the queue-in FIFO. Zero when empty.
 
 Queue-out count, read by the host only. Zero when empty.
 
-### Register `scbwin`
+### Register `scb`
 
 SCB window: 32 byte positions of the page that SCBPTR selects. Sequencer accesses are byte wide. Host reads are byte wide. Host writes are byte wide in either SCBAUTO mode, and a full four-byte write is accepted only with SCBAUTO set, filling four successive positions. Host access needs a paused sequencer or the automatic access pause. Byte order of the four data bytes against the CPU is not in the cited extract and stays unknown.
 

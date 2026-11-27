@@ -1,7 +1,7 @@
 /* generated from devices/aic7880/registers.toml by defs-gen - do not edit,
  * change the source */
 /* defs-gen 4 */
-/* input sha256 ac8f8281afc714636b4ace8e210fce455439bfb20a364794f5b732f8998e4655 */
+/* input sha256 4f529a3fa1127aad069f7397973eb46cfd2d3e76d824d299bbcd03a9d462a930 */
 /* Adaptec AIC-7880 SCSI controller on the O2: host DMA and SCB register
  * contract */
 #ifndef AIC7880_GEN_H
@@ -142,9 +142,9 @@
 /* scsirate: rw8, reset 0x0; Adaptec AIC-7870 Data Book, PDF pp. 79 and 97;
  * sibling */
 #define AIC7880_SCSIRATE_OFFSET                      0x4u /* inferred */
-#define AIC7880_SCSIRATE_WIDE_SHIFT                  7 /* inferred */
-#define AIC7880_SCSIRATE_WIDE_MASK                   0x1u
-#define AIC7880_SCSIRATE_WIDE_INPLACE (AIC7880_SCSIRATE_WIDE_MASK << AIC7880_SCSIRATE_WIDE_SHIFT)
+#define AIC7880_SCSIRATE_WIDEXFER_SHIFT              7 /* inferred */
+#define AIC7880_SCSIRATE_WIDEXFER_MASK               0x1u
+#define AIC7880_SCSIRATE_WIDEXFER_INPLACE (AIC7880_SCSIRATE_WIDEXFER_MASK << AIC7880_SCSIRATE_WIDEXFER_SHIFT)
 #define AIC7880_SCSIRATE_SXFR_SHIFT                  4 /* inferred */
 #define AIC7880_SCSIRATE_SXFR_MASK                   0x7u
 #define AIC7880_SCSIRATE_SXFR_INPLACE (AIC7880_SCSIRATE_SXFR_MASK << AIC7880_SCSIRATE_SXFR_SHIFT)
@@ -282,9 +282,12 @@
 /* sblkctl: rw8, reset unknown; Adaptec AIC-7870 Data Book, PDF pp. 80 and
  * 96-97; sibling */
 #define AIC7880_SBLKCTL_OFFSET                       0x1fu /* inferred */
-#define AIC7880_SBLKCTL_DIAGLED_SHIFT                6 /* inferred */
-#define AIC7880_SBLKCTL_DIAGLED_MASK                 0x3u
-#define AIC7880_SBLKCTL_DIAGLED_INPLACE (AIC7880_SBLKCTL_DIAGLED_MASK << AIC7880_SBLKCTL_DIAGLED_SHIFT)
+#define AIC7880_SBLKCTL_DIAGLEDEN_SHIFT              7 /* inferred */
+#define AIC7880_SBLKCTL_DIAGLEDEN_MASK               0x1u
+#define AIC7880_SBLKCTL_DIAGLEDEN_INPLACE (AIC7880_SBLKCTL_DIAGLEDEN_MASK << AIC7880_SBLKCTL_DIAGLEDEN_SHIFT)
+#define AIC7880_SBLKCTL_DIAGLEDON_SHIFT              6 /* inferred */
+#define AIC7880_SBLKCTL_DIAGLEDON_MASK               0x1u
+#define AIC7880_SBLKCTL_DIAGLEDON_INPLACE (AIC7880_SBLKCTL_DIAGLEDON_MASK << AIC7880_SBLKCTL_DIAGLEDON_SHIFT)
 #define AIC7880_SBLKCTL_AUTOFLUSHDIS_SHIFT           5 /* inferred */
 #define AIC7880_SBLKCTL_AUTOFLUSHDIS_MASK            0x1u
 #define AIC7880_SBLKCTL_AUTOFLUSHDIS_INPLACE (AIC7880_SBLKCTL_AUTOFLUSHDIS_MASK << AIC7880_SBLKCTL_AUTOFLUSHDIS_SHIFT)
@@ -342,9 +345,9 @@
 /* seqaddr1: rw8, reset 0x0; Adaptec AIC-7870 Data Book, PDF p. 99 (printed
  * 4-30); sibling */
 #define AIC7880_SEQADDR1_OFFSET                      0x63u /* inferred */
-#define AIC7880_SEQADDR1_ADDR8_SHIFT                 0 /* inferred */
-#define AIC7880_SEQADDR1_ADDR8_MASK                  0x1u
-#define AIC7880_SEQADDR1_ADDR8_INPLACE (AIC7880_SEQADDR1_ADDR8_MASK << AIC7880_SEQADDR1_ADDR8_SHIFT)
+#define AIC7880_SEQADDR1_SEQADDR8_SHIFT              0 /* inferred */
+#define AIC7880_SEQADDR1_SEQADDR8_MASK               0x1u
+#define AIC7880_SEQADDR1_SEQADDR8_INPLACE (AIC7880_SEQADDR1_SEQADDR8_MASK << AIC7880_SEQADDR1_SEQADDR8_SHIFT)
 
 /*
  * Accumulator: temporary holding place for sequencer ALU operations.
@@ -451,9 +454,9 @@
 /* function1: rw8, reset unknown; Adaptec AIC-7870 Data Book, PDF p. 104
  * (printed 4-35); sibling */
 #define AIC7880_FUNCTION1_OFFSET                     0x6eu /* inferred */
-#define AIC7880_FUNCTION1_SELECT_SHIFT               4 /* inferred */
-#define AIC7880_FUNCTION1_SELECT_MASK                0x7u
-#define AIC7880_FUNCTION1_SELECT_INPLACE (AIC7880_FUNCTION1_SELECT_MASK << AIC7880_FUNCTION1_SELECT_SHIFT)
+#define AIC7880_FUNCTION1_FUN1DAT_SHIFT              4 /* inferred */
+#define AIC7880_FUNCTION1_FUN1DAT_MASK               0x7u
+#define AIC7880_FUNCTION1_FUN1DAT_INPLACE (AIC7880_FUNCTION1_FUN1DAT_MASK << AIC7880_FUNCTION1_FUN1DAT_SHIFT)
 
 /*
  * Read-only return-stack port. Four return entries, newest first, are read one
@@ -480,9 +483,24 @@
 #define AIC7880_DSPCISTATUS_DFTHRSH_SHIFT            6 /* inferred */
 #define AIC7880_DSPCISTATUS_DFTHRSH_MASK             0x3u
 #define AIC7880_DSPCISTATUS_DFTHRSH_INPLACE (AIC7880_DSPCISTATUS_DFTHRSH_MASK << AIC7880_DSPCISTATUS_DFTHRSH_SHIFT)
-#define AIC7880_DSPCISTATUS_PCISTATUS_SHIFT          0 /* inferred */
-#define AIC7880_DSPCISTATUS_PCISTATUS_MASK           0x3fu
-#define AIC7880_DSPCISTATUS_PCISTATUS_INPLACE (AIC7880_DSPCISTATUS_PCISTATUS_MASK << AIC7880_DSPCISTATUS_PCISTATUS_SHIFT)
+#define AIC7880_DSPCISTATUS_DSDPR_SHIFT              5 /* inferred */
+#define AIC7880_DSPCISTATUS_DSDPR_MASK               0x1u
+#define AIC7880_DSPCISTATUS_DSDPR_INPLACE (AIC7880_DSPCISTATUS_DSDPR_MASK << AIC7880_DSPCISTATUS_DSDPR_SHIFT)
+#define AIC7880_DSPCISTATUS_DSDPE_SHIFT              4 /* inferred */
+#define AIC7880_DSPCISTATUS_DSDPE_MASK               0x1u
+#define AIC7880_DSPCISTATUS_DSDPE_INPLACE (AIC7880_DSPCISTATUS_DSDPE_MASK << AIC7880_DSPCISTATUS_DSDPE_SHIFT)
+#define AIC7880_DSPCISTATUS_DSSSE_SHIFT              3 /* inferred */
+#define AIC7880_DSPCISTATUS_DSSSE_MASK               0x1u
+#define AIC7880_DSPCISTATUS_DSSSE_INPLACE (AIC7880_DSPCISTATUS_DSSSE_MASK << AIC7880_DSPCISTATUS_DSSSE_SHIFT)
+#define AIC7880_DSPCISTATUS_DSRMA_SHIFT              2 /* inferred */
+#define AIC7880_DSPCISTATUS_DSRMA_MASK               0x1u
+#define AIC7880_DSPCISTATUS_DSRMA_INPLACE (AIC7880_DSPCISTATUS_DSRMA_MASK << AIC7880_DSPCISTATUS_DSRMA_SHIFT)
+#define AIC7880_DSPCISTATUS_DSRTA_SHIFT              1 /* inferred */
+#define AIC7880_DSPCISTATUS_DSRTA_MASK               0x1u
+#define AIC7880_DSPCISTATUS_DSRTA_INPLACE (AIC7880_DSPCISTATUS_DSRTA_MASK << AIC7880_DSPCISTATUS_DSRTA_SHIFT)
+#define AIC7880_DSPCISTATUS_DSSTA_SHIFT              0 /* inferred */
+#define AIC7880_DSPCISTATUS_DSSTA_MASK               0x1u
+#define AIC7880_DSPCISTATUS_DSSTA_INPLACE (AIC7880_DSPCISTATUS_DSSTA_MASK << AIC7880_DSPCISTATUS_DSSTA_SHIFT)
 
 /*
  * Host control. RST# or a CHIPRST write sets it to 0x05: the sequencer is
@@ -659,9 +677,9 @@
 #define AIC7880_SCBCNT_SCBAUTO_SHIFT                 7 /* inferred */
 #define AIC7880_SCBCNT_SCBAUTO_MASK                  0x1u
 #define AIC7880_SCBCNT_SCBAUTO_INPLACE (AIC7880_SCBCNT_SCBAUTO_MASK << AIC7880_SCBCNT_SCBAUTO_SHIFT)
-#define AIC7880_SCBCNT_SCBOFS_SHIFT                  0 /* inferred */
-#define AIC7880_SCBCNT_SCBOFS_MASK                   0x1fu
-#define AIC7880_SCBCNT_SCBOFS_INPLACE (AIC7880_SCBCNT_SCBOFS_MASK << AIC7880_SCBCNT_SCBOFS_SHIFT)
+#define AIC7880_SCBCNT_SCBCNT_SHIFT                  0 /* inferred */
+#define AIC7880_SCBCNT_SCBCNT_MASK                   0x1fu
+#define AIC7880_SCBCNT_SCBCNT_INPLACE (AIC7880_SCBCNT_SCBCNT_MASK << AIC7880_SCBCNT_SCBCNT_SHIFT)
 
 /*
  * Queue-in FIFO. The host writes SCB IDs and the sequencer removes them. The
@@ -693,10 +711,10 @@
  * sequencer or the automatic access pause. Byte order of the four data bytes
  * against the CPU is not in the cited extract and stays unknown.
  */
-/* scbwin: rw8, reset unknown; Adaptec AIC-7870 Data Book, PDF pp. 63-64,
- * 153-154 and 176-177; sibling */
-#define AIC7880_SCBWIN_OFFSET                        0xa0u /* inferred */
-#define AIC7880_SCBWIN_COUNT                         32
-#define AIC7880_SCBWIN_STRIDE                        1
+/* scb: rw8, reset unknown; Adaptec AIC-7870 Data Book, PDF pp. 63-64, 153-154
+ * and 176-177; sibling */
+#define AIC7880_SCB_OFFSET                           0xa0u /* inferred */
+#define AIC7880_SCB_COUNT                            32
+#define AIC7880_SCB_STRIDE                           1
 
 #endif /* AIC7880_GEN_H */

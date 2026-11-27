@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/aic7880/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 ac8f8281afc714636b4ace8e210fce455439bfb20a364794f5b732f8998e4655 -->
+<!-- input sha256 4f529a3fa1127aad069f7397973eb46cfd2d3e76d824d299bbcd03a9d462a930 -->
 <genxml unit="aic7880" prefix="AIC7880" title="Adaptec AIC-7880 SCSI controller on the O2: host DMA and SCB register contract" from="Adaptec AIC-7870 Data Book (sibling, applied to AIC-7880)">
   <doc>The O2 onboard SCSI controller's host-DMA window, its DMA control and FIFO status registers, the SCB page pointer, byte counter and window, and the SCSI bus signal, transfer-control and PIO registers. Offsets and widths come from the cited Adaptec AIC-7870 data book, applied to the AIC-7880 as its sibling. Every item is inferred until an AIC-7880 book or a measurement settles it.</doc>
   <struct name="SCSISEQ" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 72-73 (printed 4-3 and 4-4); sibling" register="yes" offset="0x0" access="rw" reset="0x0">
@@ -45,7 +45,7 @@
   </struct>
   <struct name="SCSIRATE" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 79 and 97; sibling" register="yes" offset="0x4" access="rw" reset="0x0">
     <doc>SCSI rate control for DATA. Wide DATA needs this register's WIDEXFER bit and the SBLKCTL SELWIDE bit both set. The sibling's page shows every bit of the register resetting to zero. Bits 6 to 4 select the synchronous transfer rate. Read-back is not stated.</doc>
-    <field name="wide" start="7" size="1" type="uint" grade="inferred"/>
+    <field name="widexfer" start="7" size="1" type="uint" grade="inferred"/>
     <field name="sxfr" start="4" size="3" type="uint" grade="inferred"/>
     <field name="sofs" start="0" size="4" type="uint" grade="inferred"/>
   </struct>
@@ -89,7 +89,8 @@
   </struct>
   <struct name="SBLKCTL" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 80 and 96-97; sibling" register="yes" offset="0x1f" access="rw" reset="unknown">
     <doc>Block control. The SELWIDE bit selects the physical SCSI connection width. Its reset value follows the wide-select pin WIDEPS# sampled at reset, and the O2's strap state is unknown, so the register has no reset value here. Bits 7 and 6 reset to one, bit 5 resets to zero, and bits 4, 3, 2 and 0 read zero.</doc>
-    <field name="diagled" start="6" size="2" type="uint" grade="inferred"/>
+    <field name="diagleden" start="7" size="1" type="uint" grade="inferred"/>
+    <field name="diagledon" start="6" size="1" type="uint" grade="inferred"/>
     <field name="autoflushdis" start="5" size="1" type="uint" grade="inferred"/>
     <field name="selbusb" start="3" size="1" type="uint" grade="inferred"/>
     <field name="selwide" start="1" size="1" type="uint" grade="inferred"/>
@@ -107,7 +108,7 @@
   </struct>
   <struct name="SEQADDR1" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF p. 99 (printed 4-30); sibling" register="yes" offset="0x63" access="rw" reset="0x0">
     <doc>Bit 0 is bit 8 of the sequencer RAM address, which covers the 512 instruction words. Bits 7 to 1 are reserved in the book, and their read-back is not stated. RST# and CHIPRST clear the register.</doc>
-    <field name="addr8" start="0" size="1" type="uint" grade="inferred"/>
+    <field name="seqaddr8" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="ACCUM" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 60 and 100 (printed 4-31); sibling" register="yes" offset="0x64" access="rw" reset="0x0">
     <doc>Accumulator: temporary holding place for sequencer ALU operations.</doc>
@@ -145,7 +146,7 @@
   </struct>
   <struct name="FUNCTION1" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF p. 104 (printed 4-35); sibling" register="yes" offset="0x6e" access="rw" reset="unknown">
     <doc>A write stores the byte. Bits 6:4 form an octal value, and a read returns the one-hot byte with bit N set, where N is that value. The book does not define the meaning of bits 7 and 3:0, whether a write keeps them, or the reset value. Those stay unknown.</doc>
-    <field name="select" start="4" size="3" type="uint" grade="inferred"/>
+    <field name="fun1dat" start="4" size="3" type="uint" grade="inferred"/>
   </struct>
   <struct name="STACK" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 60 (printed 3-6) and 105 (printed 4-36); sibling" register="yes" offset="0x6f" access="r" reset="0x0">
     <doc>Read-only return-stack port. Four return entries, newest first, are read one byte at a time: the low byte of an entry, then its high byte, which carries the high address bit. Each high-byte read advances the read pointer to the next entry, so eight byte reads bring the pointer back to its start. The read value after initialisation is zero. The reset values of the individual backing words are not specified in the cited pages. The book gives no write function, so a write is outside the published interface and its effect stays unknown.</doc>
@@ -153,7 +154,12 @@
   <struct name="DSPCISTATUS" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 61 and 136 (printed 4-67); sibling" register="yes" offset="0x86" access="rw" reset="0x0">
     <doc>Data FIFO threshold select, with a read-only view of six PCI status bits. Power-on reset forces the threshold select to zero. Writes change only bits 7 and 6.</doc>
     <field name="dfthrsh" start="6" size="2" type="uint" grade="inferred"/>
-    <field name="pcistatus" start="0" size="6" type="uint" grade="inferred"/>
+    <field name="dsdpr" start="5" size="1" type="uint" grade="inferred"/>
+    <field name="dsdpe" start="4" size="1" type="uint" grade="inferred"/>
+    <field name="dssse" start="3" size="1" type="uint" grade="inferred"/>
+    <field name="dsrma" start="2" size="1" type="uint" grade="inferred"/>
+    <field name="dsrta" start="1" size="1" type="uint" grade="inferred"/>
+    <field name="dssta" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="HCNTRL" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 61 and 137-138 (printed 4-68 and 4-69); sibling" register="yes" offset="0x87" access="rw" reset="0x5">
     <doc>Host control. RST# or a CHIPRST write sets it to 0x05: the sequencer is requested paused and chip reset is acknowledged. A write that changes PAUSE is not complete until a read returns the written value.</doc>
@@ -209,7 +215,7 @@
   <struct name="SCBCNT" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 63-64, 153-154, 176-177 and 180; sibling" register="yes" offset="0x9a" access="rw" reset="0x0">
     <doc>SCB byte counter. Bits 6:5 read zero. With SCBAUTO clear the window offset selects the byte and the counter is not used. With SCBAUTO set the counter replaces the window offset, advances once per completed logical SCB byte access and wraps within the 32-byte page. Reset is zero as the cited book's reset description gives it.</doc>
     <field name="scbauto" start="7" size="1" type="uint" grade="inferred"/>
-    <field name="scbofs" start="0" size="5" type="uint" grade="inferred"/>
+    <field name="scbcnt" start="0" size="5" type="uint" grade="inferred"/>
   </struct>
   <struct name="QINFIFO" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF p. 69 (layout), p. 63 (lists it at M98, which the layout does not match); sibling" register="yes" offset="0x9b" access="rw" reset="0x0">
     <doc>Queue-in FIFO. The host writes SCB IDs and the sequencer removes them. The address follows the SCB device-register layout on PDF p. 69; the register table on PDF p. 63 prints it as 0x98.</doc>
@@ -220,7 +226,7 @@
   <struct name="QOUTCNT" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF p. 61; sibling" register="yes" offset="0x9e" access="r" reset="0x0">
     <doc>Queue-out count, read by the host only. Zero when empty.</doc>
   </struct>
-  <struct name="SCBWIN" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 63-64, 153-154 and 176-177; sibling" register="yes" offset="0xa0" access="rw" count="32" stride="1" reset="unknown">
+  <struct name="SCB" size="1" grade="inferred" from="Adaptec AIC-7870 Data Book, PDF pp. 63-64, 153-154 and 176-177; sibling" register="yes" offset="0xa0" access="rw" count="32" stride="1" reset="unknown">
     <doc>SCB window: 32 byte positions of the page that SCBPTR selects. Sequencer accesses are byte wide. Host reads are byte wide. Host writes are byte wide in either SCBAUTO mode, and a full four-byte write is accepted only with SCBAUTO set, filling four successive positions. Host access needs a paused sequencer or the automatic access pause. Byte order of the four data bytes against the CPU is not in the cited extract and stays unknown.</doc>
   </struct>
 </genxml>
