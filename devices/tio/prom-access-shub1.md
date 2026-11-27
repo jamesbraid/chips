@@ -201,7 +201,7 @@ loads and stores, 8 bytes wide.
 | 7 | `0x10` `control2` | RMW | `& 0xffe000fffc00ffff \| 0x1ff << 40` (clear bits 25:16 `pci_max_retry`; clear the 13-bit `crm_tnumto_period` field, bits 52:40, then OR in `0x1ff << 40`); when the revision is 1 or 2 (`(6 >> rev) & 1`, rev from `0x9006_0e80`) also clear bits 35:34 (GART prefetch enables) | established |
 
 Step 4 and 5 are the TIOCA's internal arrays; the kernel never touches `0x2_0000` or `0x3_0000`; a model needs them writable (8 bytes) or
-accepts and discards them. The order inside the function is `1, 2, 3` first (`0xffb60f90` to `0xffb60fdc`), then `4, 5`, then `6, 7` (`0xffb61426` to `0xffb614f0`).
+accepts and discards them. The order inside the function is `1, 2, 3` first (`0xffb60f90` to `0xffb60fdc`), then `2b` (`0xffb61160` to `0xffb611d0`), then `4, 5`, then `6, 7` (`0xffb61426` to `0xffb614f0`).
 
 **Error interrupt init (`tioca_error_intr_init`, `0xffb7d510`)**: allocates vector 53 (`0x35`) through the bridge provider table's allocator (slot `+0x28`),
 then `0x48` `err_int_dest_addr` := `vector << 56 | xtalk address`, and `0x78` `int_mask` := `0xffff_ffff_ffdf_c01e` (a bit set masks; bits 0, 5 to 13 and 21
@@ -662,8 +662,8 @@ hardware; the reads here are of the image.
   `0xffa7de3c`), sends it with the 3 s timeout wrapper (`0xffa82c10`) and interprets the reply with `0xffa82270` (call at `0xffa7decc`). It is sent once, with the `0x0012` and `0x0010` group of
   [the L1 request page](../../software/firmware/snprom/l1-requests.md) (item 16).
 - **Reply needed.** Status 0, argument count 1, one argument of tag 1 (a NUL-terminated string), in a frame with header byte `0x20 | open handle` as for every other reply. The
-  string is copied into a 16-byte scratch buffer of the caller, so at most 15 characters, and the routine that consumes it (`0xffaa9b50`) steps over 9 bytes, so at
-  least 8 characters (both inferred from the frame layout and the loop count; a real serial is 8 characters in the PROM's own defaults). Any other status (the `-104` a blank L1 returns, `-101` for an unknown request) or a different argument count or tag selects the default text and the warning; it is
+  string is copied into a 16-byte scratch buffer of the caller, so at most 15 characters, and the routine that consumes it (`0xffaa9b50`) steps over 9 bytes, so a serial of
+  8 characters fills it exactly; a shorter string is not refused, the routine then reads bytes past the terminator (the 15 and the 8 are inferred from the frame layout and the loop count; a real serial is 8 characters in the PROM's own defaults). Any other status (the `-104` a blank L1 returns, `-101` for an unknown request) or a different argument count or tag selects the default text and the warning; it is
   not fatal (a model run printed it and reached `Shell>`). What the real L1 returns (its format) is not read here: route, the sysco L1 firmware reading for request `0x0008`.
 
 ### 15.3 What the PROM and the EFI do to a TIOCA after the identification read
@@ -677,11 +677,10 @@ The identification read is the 4-byte `ld4.acq` of the corelet window's offset 0
    unexpected ca_pcierr_type"; then W `0x58` := 1, W `0xb0` := 0, W `0xb8` `pcierr_addr` := 0 and the value is forced to all ones. Unlike the later configuration reads, this probe does
    not touch `int_mask`. Needs a KLSTRUCT_TIOCA record of revision 2 or more.
 2. **Attach, `tioca_attach` (`0xffb60ea0`), reached through the match registry (the trigger is the first I/O information call, inferred):** the rows of [section 4](#4-tioca-set-up-by-the-prom-register-by-register-established-roles-from-the-kernel-header)
-   in order: W `0x58`, `0x68` all ones; W `0x70`, `0x90`, `0x98` 0; `0x88` all ones, `0xa0`, `0xa8`, `0xb0`, `0xb8`, `0x90`, `0x98` 0; TIO `0x9007_1a00` := 0; the array writes at window `+0x2_0000`
+   in order: W `0x58`, `0x68` all ones; W `0x70`, `0x90`, `0x98` 0; TIO `0x9007_1a00` := 0; then `0xb0` 0, `0x88` all ones, `0xb8`, `0xa8`, `0xa0` 0, and `0x90`, `0x98` 0 again; the array writes at window `+0x2_0000`
    to `+0x3_1fff` (so those offsets must accept 8-byte stores); R/W `0x08` `control1` (clear bits 6:0); R/W `0x10` `control2` (clear 25:16, set 52:40 to `0x1ff`, and 35:34 cleared for revision 1 or 2).
 3. **Error interrupt, `tioca_error_intr_init` (`0xffb7d510`):** W `0x48` `err_int_dest_addr` (vector 53 and the Crosstalk address); W `0x78` `int_mask` := `0xffff_ffff_ffdf_c01e`.
-4. **Function probing and BAR set-up, `tioca_pci_init` (`0xffb7a680`):** for each configuration access through `tioca_pio_safe` (`0xffb7e9b0`, the only caller is the one at `0xffb7a7ec`): R/W `0x78` (bit 0 set for the
-   access, restored after); W `0xb0` := 0; W `0x58` := 1; the access itself (4-byte for the vendor/device word, with the TIO `0xb000_8100` bracket for revision 1 or 2 on the I/O window); R `0x50` bit 0;
+4. **Function probing and BAR set-up, `tioca_pci_init` (`0xffb7a680`):** for each configuration access through `tioca_pio_safe` (`0xffb7e9b0`, the only caller is the one at `0xffb7a7ec`): R `0x78`; W `0xb0` := 0; W `0x78` with bit 0 set (only when it was clear, put back after the access); W `0x58` := 1; the access itself (4-byte for the vendor/device word, with the TIO `0xb000_8100` bracket for revision 1 or 2 on the I/O window); R `0x50` bit 0;
    on error R `0xb0` and the bit 47 test as above, then W `0xb0` := 0, W `0x58` := 1, W `0xb8` := 0. Then the BAR size and assign writes, the command register, and for an AGP-capable card
    R/W `0x08` (the calibration field and the AGP command). Interrupt allocation writes `0x38` or `0x40` and edits `0x78`.
 5. **The EFI core carries no TIOCA register code.** Its strings name `AltixPciRootBridge`, the IOC4 and Qlogic pass-through drivers and its own copies of the PIC accessors only. It reaches

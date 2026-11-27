@@ -83,7 +83,7 @@ access = "rw"
 width = 64
 grade = "inferred"
 reset = "unknown"
-from = "SHub 1 PROM image (snprom 10.54, shub1snprom.bin), the TIO class methods that store and read this register during the clock distribution; the offset equals the SHub's SH_RTC (SH1_RTC) in SGI's Linux platform code"
+from = "SHub 1 PROM image (snprom 10.54, shub1snprom.bin), the TIO class methods that store and read this register during the clock distribution; the low 24 bits of the offset (0x1c_0000) match the SHub's SH_RTC (SH1_RTC 0x1_101c_0000, SH2_RTC 0x2_101c_0000) in SGI's Linux platform code"
 doc = "Real-time clock counter. The PROM stores the master node's counter value into it and, 5 microseconds of the master's clock later, reads it back and expects a strictly greater value; a register that returns the stored value makes the PROM print `clock is bad` for the TIO. The access is established. That it is a free-running counter of the SHub's kind is inferred from the offset and from that check. Its rate and whether it needs an enable in the control register at `0x9006_0700` are unknown."
 
 [constants]
