@@ -1,6 +1,6 @@
-# SGI RAD audio controller, PCI 10a9:0005 (stub)
+# SGI RAD audio controller, PCI 10a9:0005
 
-Mode: **no-spec**. A stub: only the probe, window sizes and board dispatch of the driver `rad_dd.o` are recorded here. The
+Mode: **no-spec**. This page records the probe, window sizes and board dispatch of the driver `rad_dd.o`; the registers and the rest are on the pages named below. The
 driver is present in the IP27, IP30, IP32 and IP35 builds. It drives the SGI PCI Digital Audio Board (hinv
 `Iris Audio Processor: version RAD revision 12.0, number 1`, board installation guide 007-3502-003, p. 11, **established** as the
 board's report). Which other machines carry the same part on a board of their own (the Octane and Octane2 system module
@@ -15,11 +15,12 @@ carrying this driver; the only other PCI audio driver in that build, `mad_dd.o`,
   (`0x5008`..`0x5040`). The PCI revision byte is `board << 4 | chip revision`; the hinv "revision 12.0" is board 12, chip
   revision 0.
 - **Established.** No interrupt call is imported (only PIO windows, DMA address translation and error registration).
-- **Not read here.** Register offsets, DMA engines, subcode and UST behaviour. The driver is 138 KB and carries ADAT, AES, A/D and
-  D/A engines, a Genlock/"ksync" video clock path and a status-DMA path (strings such as `RAD UST not incrementing`,
-  `one-shot status dma failed. Try power cycling the machine.`). Bringing it to the label standard needs the full-routine
-  reading `questions/README.md` now lists.
+- **Register contract.** The registers read from the drivers, with grades, are in [registers.md](registers.md) (source [registers.toml](registers.toml)); the facts that
+  are not registers (placement, byte order, board 13 differences, the public Linux driver and the answers for a new driver) are in
+  [facts-outside-registers.md](facts-outside-registers.md). The driver is 138 KB and carries ADAT, AES, A/D and D/A engines, a Genlock/"ksync" video clock path and a
+  status-DMA path (strings such as `RAD UST not incrementing`, `one-shot status dma failed. Try power cycling the machine.`); the per-routine readings are in [readings/](readings/).
 
 ## Used by
 
+- [HAL2, the Indy and Indigo2 audio chip](../hal2/README.md)
 - [Audio drivers in IRIX 6.5.30 and 6.5.22](../../software/kernel/audio-drivers.md)

@@ -1,6 +1,6 @@
 // @generated from devices/rad1/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 7a27d2922890b63bdc7b63e5987d6635761be56c0bfa930e19e752505dca5231
+// input sha256 887fc6a2d178ea0bcfc37cce69ce512c63a17aefc094166a7ebd530645ee85bf
 // SGI RAD digital audio ASIC (PCI 10a9:0005) register contract
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -52,6 +52,40 @@ pub mod enums {
                     Self::AdatOut => 5,
                     Self::AesInSubcode => 6,
                     Self::AdatInSubcode => 7,
+                    Self::Other(v) => v,
+                }
+            }
+        }
+    }
+    pub mod clockgen_source {
+        pub const XTAL_44K1: u32 = 0; // established
+        pub const XTAL_48K: u32 = 1; // established
+        pub const ADAT_RECOVERED: u32 = 2; // established
+        pub const AES_RECOVERED: u32 = 3; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            Xtal44k1,
+            Xtal48k,
+            AdatRecovered,
+            AesRecovered,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::Xtal44k1,
+                    1 => Self::Xtal48k,
+                    2 => Self::AdatRecovered,
+                    3 => Self::AesRecovered,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::Xtal44k1 => 0,
+                    Self::Xtal48k => 1,
+                    Self::AdatRecovered => 2,
+                    Self::AesRecovered => 3,
                     Self::Other(v) => v,
                 }
             }
@@ -404,6 +438,26 @@ pub mod sync_status {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x34;
 }
+/// Receiver and video-event status. The shipped driver reads it only through its status-slot copy (STATUS_FLAGS); Linux names the register but never read (inferred)
+pub mod chip_status1 {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x38;
+}
+/// AES3 input status. Bits 26:24 are the received sample-rate code, the same field the shipped driver takes from the status slot (STATUS_DONE). Linux rea (inferred)
+pub mod chip_status0 {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x3c;
+    pub mod aes_rate_code { // bits 26:24, inferred
+        pub const SHIFT: u32 = 24;
+        pub const MASK: u32 = 0x7;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
 /// Controls the counter on the Octane board. The bit meanings, whether the writes are pulses, and whether the counter resets are unknown. On the PCI audi (inferred)
 pub mod ust_control {
     pub const WIDTH: u32 = 32;
@@ -639,12 +693,12 @@ pub mod output_misc {
         }
     }
 }
-/// Written 0x08000010 once at start on every board mode. Purpose unknown. (unknown)
+/// Written 0x08000010 once at start on every board mode. Linux writes the same value and names the register the PCI hold-off; the name is the only hint t (unknown)
 pub mod config_74 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x74;
 }
-/// Written 0x00fac688 once at start on every board mode. Purpose unknown. (unknown)
+/// Written 0x00fac688 once at start on every board mode. Linux writes the same value and names the register the PCI arbitration control (same caveat as c (unknown)
 pub mod config_78 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x78;
@@ -823,9 +877,9 @@ pub mod clockgen_load {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod divisor_minus_1 { // bits 8:0, inferred
+    pub mod divisor_minus_1 { // bits 7:0, established
         pub const SHIFT: u32 = 0;
-        pub const MASK: u32 = 0x1ff;
+        pub const MASK: u32 = 0xff;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
         }
@@ -859,64 +913,72 @@ pub mod clockgen_frac {
         }
     }
 }
-/// Master clock select of clock generator 3, at 0xb4 - 4 * n. Bit 0 selects the 192 kHz master when set and 176.4 kHz when clear. Higher bits are unknown (inferred)
+/// Master clock select of clock generator 3 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the ge (established)
 pub mod clockgen_master_3 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xa8;
-    pub mod master_192k { // bits 0:0, inferred
+    pub mod source { // bits 2:0, established
         pub const SHIFT: u32 = 0;
-        pub const MASK: u32 = 0x1;
+        pub const MASK: u32 = 0x7;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
         }
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
+        #[allow(unused_imports)]
+        pub use super::super::enums::clockgen_source::Value;
     }
 }
-/// Master clock select of clock generator 2, at 0xb4 - 4 * n. Bit 0 selects the 192 kHz master when set and 176.4 kHz when clear. Higher bits are unknown (inferred)
+/// Master clock select of clock generator 2 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the ge (established)
 pub mod clockgen_master_2 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xac;
-    pub mod master_192k { // bits 0:0, inferred
+    pub mod source { // bits 2:0, established
         pub const SHIFT: u32 = 0;
-        pub const MASK: u32 = 0x1;
+        pub const MASK: u32 = 0x7;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
         }
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
+        #[allow(unused_imports)]
+        pub use super::super::enums::clockgen_source::Value;
     }
 }
-/// Master clock select of clock generator 1, at 0xb4 - 4 * n. Bit 0 selects the 192 kHz master when set and 176.4 kHz when clear. Higher bits are unknown (inferred)
+/// Master clock select of clock generator 1 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the ge (established)
 pub mod clockgen_master_1 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xb0;
-    pub mod master_192k { // bits 0:0, inferred
+    pub mod source { // bits 2:0, established
         pub const SHIFT: u32 = 0;
-        pub const MASK: u32 = 0x1;
+        pub const MASK: u32 = 0x7;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
         }
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
+        #[allow(unused_imports)]
+        pub use super::super::enums::clockgen_source::Value;
     }
 }
-/// Master clock select of clock generator 0, at 0xb4 - 4 * n. Bit 0 selects the 192 kHz master when set and 176.4 kHz when clear. Higher bits are unknown (inferred)
+/// Master clock select of clock generator 0 (the offset is 0xb4 - 4 * n for generator n). Three bits: the select number of the master clock object the ge (established)
 pub mod clockgen_master_0 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xb4;
-    pub mod master_192k { // bits 0:0, inferred
+    pub mod source { // bits 2:0, established
         pub const SHIFT: u32 = 0;
-        pub const MASK: u32 = 0x1;
+        pub const MASK: u32 = 0x7;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
         }
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
+        #[allow(unused_imports)]
+        pub use super::super::enums::clockgen_source::Value;
     }
 }
 /// Written once at start on every board mode with a 32-bit mask of all ones except bits 30 and 29. Purpose unknown. (unknown)
