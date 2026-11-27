@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 e1210b3beafefebff026ef93de3630b11f1f9cc5fd898754be2d8e8939076b79 */
+/* input sha256 49e1cffaca7af17f4b9512ae6a54f6612b24178fc5e00c797904b21d7cde7466 */
 /* ICS1890 10Base-T/100Base-TX PHYceiver, MII management registers (Octane base
  * I/O) */
 #ifndef ICS1890_GEN_H
@@ -351,10 +351,11 @@
  * and 14 default from the pins and bit 3 has no default, so the reset is left
  * unknown. Latching: bits 10:5, 2 and 1 are latch-high and a read clears them;
  * bit 0 is latch-low; bits 13:11 are both and track the highest progress
- * reached until read. The cor mask covers only the bits the datasheet text says
- * a read clears: the progress monitor returns to the state machine's current
- * value instead of zero. NetBSD's ICS PHY register header names it
- * MII_ICSPHY_QPR and the bits QPR_*.
+ * reached until read. The cor mask covers the latch-high bits, which page 18
+ * says show the current state only on a second read; the text says outright
+ * that a read clears bits 10:6. The progress monitor returns to the state
+ * machine's current value instead of zero, so it is not in the mask. NetBSD's
+ * ICS PHY register header names it MII_ICSPHY_QPR and the bits QPR_*.
  */
 /* quickpoll: r16, space ics1890_mii, reset unknown; ICS1890 revision G
  * datasheet, QuickPoll detailed status register (register 17), PDF p. 30
@@ -453,7 +454,9 @@
  * as a status bit reflecting the transmitted remote fault bit; the model reads
  * it as a status bit. NetBSD's ICS PHY register header names the register
  * MII_ICSPHY_ECR2; its ECR2_10AUTOPWRDN (bit 1) and ECR2_FORCERF (bit 10)
- * disagree with the datasheet.
+ * disagree with the datasheet, but the header's own chip matrix marks bit 1 for
+ * the ICS1892 only and labels the 0x0400 row, for the ICS1890, 'Xmitted Remote
+ * Fault status'.
  */
 /* extended_control2: rw16, space ics1890_mii, reset unknown; ICS1890 revision G
  * datasheet, extended control register 2 (register 19), PDF p. 34 (printed p.

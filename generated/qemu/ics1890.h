@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 e1210b3beafefebff026ef93de3630b11f1f9cc5fd898754be2d8e8939076b79 */
+/* input sha256 49e1cffaca7af17f4b9512ae6a54f6612b24178fc5e00c797904b21d7cde7466 */
 /* ICS1890 10Base-T/100Base-TX PHYceiver, MII management registers (Octane base
  * I/O) */
 /* Names are ICS1890_*; name source: public (ICS1890 revision G datasheet,
@@ -91,6 +91,7 @@ FIELD(ICS1890_AUTONEG_ADVERTISEMENT, SELECTOR, 0, 5) /* established */
 #define ICS1890_AUTONEG_LINK_PARTNER_INDEX 5 /* established */
 #define ICS1890_AUTONEG_LINK_PARTNER_RESET 0x0u /* established */
 #define ICS1890_AUTONEG_LINK_PARTNER_RO 0xffffu /* established */
+#define ICS1890_AUTONEG_LINK_PARTNER_RSVD 0x5c00u /* established */
 FIELD(ICS1890_AUTONEG_LINK_PARTNER, NEXT_PAGE, 15, 1) /* established */
 FIELD(ICS1890_AUTONEG_LINK_PARTNER, RESERVED_IEEE_14, 14, 1) /* established */
 FIELD(ICS1890_AUTONEG_LINK_PARTNER, REMOTE_FAULT, 13, 1) /* established */
@@ -126,7 +127,7 @@ FIELD(ICS1890_AUTONEG_EXPANSION, LINK_PARTNER_AUTONEG_ABLE, 0, 1)
 
 #define ICS1890_EXTENDED_CONTROL_INDEX 16 /* established */
 #define ICS1890_EXTENDED_CONTROL_RO 0x7c0u /* established */
-#define ICS1890_EXTENDED_CONTROL_RSVD 0x781au /* established */
+#define ICS1890_EXTENDED_CONTROL_RSVD 0x7812u /* established */
 FIELD(ICS1890_EXTENDED_CONTROL, COMMAND_OVERRIDE, 15, 1) /* established */
 FIELD(ICS1890_EXTENDED_CONTROL, RESERVED_FOR_ICS_14_11, 11, 4) /* established */
 FIELD(ICS1890_EXTENDED_CONTROL, PHY_ADDRESS, 6, 5) /* established */
