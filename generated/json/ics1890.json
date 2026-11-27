@@ -1,11 +1,246 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "52545871a4e54a1aca0f24f7514741921bd377cec31fddd0bdc8372addafab54",
+ "input_sha256": "e1210b3beafefebff026ef93de3630b11f1f9cc5fd898754be2d8e8939076b79",
  "schema": "defs-flat/1",
  "source": "devices/ics1890/registers.toml",
  "profile": "public",
  "rows": [
+  {
+   "unit": "ics1890",
+   "kind": "register",
+   "name": "control",
+   "offset": 0,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "ics1890_mii",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, control register (register 0), PDF p. 19 (printed p. 19)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "control.reset",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 19 (printed p. 19)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "control.loopback",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 19 (printed p. 19)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "control.data_rate",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 19 (printed p. 19)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "control.autoneg_enable",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 19 (printed p. 19)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "control.power_down",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 19 (printed p. 19)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "control.isolate",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 19 (printed p. 19)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "control.restart_autoneg",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 19 (printed p. 19)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "control.duplex_mode",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 19 (printed p. 19)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "control.collision_test",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 19 (printed p. 19)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "control.reserved",
+   "hi": 6,
+   "lo": 0,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 19 (printed p. 19)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "register",
+   "name": "status",
+   "offset": 1,
+   "access": "r",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "ics1890_mii",
+   "reset": 30729,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, status register (register 1), PDF p. 21 (printed p. 21)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "status.t4_capable",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 21 (printed p. 21)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "status.tx_full_duplex",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 21 (printed p. 21)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "status.tx_half_duplex",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 21 (printed p. 21)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "status.t_full_duplex",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 21 (printed p. 21)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "status.t_half_duplex",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 21 (printed p. 21)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "status.reserved_ieee",
+   "hi": 10,
+   "lo": 7,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 21 (printed p. 21)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "status.mf_preamble_suppression",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 21 (printed p. 21)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "status.autoneg_complete",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 21 (printed p. 21)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "status.remote_fault",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 21 (printed p. 21)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "status.autoneg_ability",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 21 (printed p. 21)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "status.link_status",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 21 (printed p. 21)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "status.jabber_detect",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 21 (printed p. 21)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "status.extended_capability",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 21 (printed p. 21)"
+  },
   {
    "unit": "ics1890",
    "kind": "register",
@@ -15,7 +250,7 @@
    "width": 16,
    "count": 1,
    "stride": 1,
-   "space": "mii",
+   "space": "ics1890_mii",
    "reset": 21,
    "grade": "established",
    "from": "ICS1890 revision G datasheet, PHY identifier register (register 2), PDF p. 23 (printed p. 23)"
@@ -38,7 +273,7 @@
    "width": 16,
    "count": 1,
    "stride": 1,
-   "space": "mii",
+   "space": "ics1890_mii",
    "reset": 62499,
    "grade": "established",
    "from": "ICS1890 revision G datasheet, PHY identifier register (register 3), PDF p. 24 (printed p. 24)"
@@ -121,13 +356,335 @@
   {
    "unit": "ics1890",
    "kind": "register",
+   "name": "autoneg_advertisement",
+   "offset": 4,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "ics1890_mii",
+   "reset": 481,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, auto-negotiation advertisement register (register 4), PDF p. 25 (printed p. 25)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "autoneg_advertisement.next_page",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 25 (printed p. 25)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "autoneg_advertisement.reserved_ieee_14",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 25 (printed p. 25)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "autoneg_advertisement.remote_fault",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 25 (printed p. 25)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "autoneg_advertisement.taf_reserved",
+   "hi": 12,
+   "lo": 10,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 25 (printed p. 25)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "autoneg_advertisement.taf_100base_t4",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 25 (printed p. 25)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "autoneg_advertisement.taf_100base_tx_fd",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 25 (printed p. 25)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "autoneg_advertisement.taf_100base_tx_hd",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 25 (printed p. 25)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "autoneg_advertisement.taf_10base_t_fd",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 25 (printed p. 25)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "autoneg_advertisement.taf_10base_t_hd",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 25 (printed p. 25)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "autoneg_advertisement.selector",
+   "hi": 4,
+   "lo": 0,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 25 (printed p. 25)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "enum_value",
+   "name": "autoneg_advertisement.selector.ieee_802_3",
+   "value": 1,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 25 (printed p. 25)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "enum_value",
+   "name": "autoneg_advertisement.selector.ieee_802_9",
+   "value": 2,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 25 (printed p. 25)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "register",
+   "name": "autoneg_link_partner",
+   "offset": 5,
+   "access": "r",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "ics1890_mii",
+   "reset": 0,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, auto-negotiation link partner ability register (register 5), PDF p. 27 (printed p. 27)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "autoneg_link_partner.next_page",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 27 (printed p. 27)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "autoneg_link_partner.reserved_ieee_14",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 27 (printed p. 27)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "autoneg_link_partner.remote_fault",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 27 (printed p. 27)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "autoneg_link_partner.taf_reserved",
+   "hi": 12,
+   "lo": 10,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 27 (printed p. 27)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "autoneg_link_partner.taf_100base_t4",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 27 (printed p. 27)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "autoneg_link_partner.taf_100base_tx_fd",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 27 (printed p. 27)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "autoneg_link_partner.taf_100base_tx_hd",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 27 (printed p. 27)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "autoneg_link_partner.taf_10base_t_fd",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 27 (printed p. 27)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "autoneg_link_partner.taf_10base_t_hd",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 27 (printed p. 27)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "autoneg_link_partner.selector",
+   "hi": 4,
+   "lo": 0,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 27 (printed p. 27)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "enum_value",
+   "name": "autoneg_link_partner.selector.ieee_802_3",
+   "value": 1,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 27 (printed p. 27)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "enum_value",
+   "name": "autoneg_link_partner.selector.ieee_802_9",
+   "value": 2,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 27 (printed p. 27)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "register",
+   "name": "autoneg_expansion",
+   "offset": 6,
+   "access": "r",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "ics1890_mii",
+   "reset": 0,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, auto-negotiation expansion register (register 6), PDF p. 28 (printed p. 28)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "autoneg_expansion.reserved",
+   "hi": 15,
+   "lo": 5,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 28 (printed p. 28)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "autoneg_expansion.parallel_detection_fault",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 28 (printed p. 28)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "autoneg_expansion.link_partner_next_page_able",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 28 (printed p. 28)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "autoneg_expansion.next_page_able",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 28 (printed p. 28)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "autoneg_expansion.page_received",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 28 (printed p. 28)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "autoneg_expansion.link_partner_autoneg_able",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 28 (printed p. 28)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "register",
+   "name": "reserved_ieee",
+   "offset": 7,
+   "access": "rw",
+   "width": 16,
+   "count": 9,
+   "stride": 1,
+   "space": "ics1890_mii",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, management register set list (registers 7-15, reserved by IEEE), PDF p. 17 (printed p. 17)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "register",
    "name": "extended_control",
    "offset": 16,
    "access": "rw",
    "width": 16,
    "count": 1,
    "stride": 1,
-   "space": "mii",
+   "space": "ics1890_mii",
    "reset": "unknown",
    "grade": "established",
    "from": "ICS1890 revision G datasheet, extended control register (register 16), PDF p. 29 (printed p. 29)"
@@ -144,9 +701,27 @@
   {
    "unit": "ics1890",
    "kind": "field",
+   "name": "extended_control.reserved_for_ics_14_11",
+   "hi": 14,
+   "lo": 11,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 29 (printed p. 29)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
    "name": "extended_control.phy_address",
    "hi": 10,
    "lo": 6,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 29 (printed p. 29)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "extended_control.scrambler_test_mode",
+   "hi": 5,
+   "lo": 5,
    "grade": "established",
    "from": "ICS1890 revision G datasheet, PDF p. 29 (printed p. 29)"
   },
@@ -157,7 +732,451 @@
    "hi": 4,
    "lo": 4,
    "grade": "established",
-   "from": "ICS1890 revision G datasheet, PDF p. 29 (printed p. 29), reserved bits note"
+   "from": "ICS1890 revision G datasheet, PDF p. 29 (printed p. 29)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "extended_control.nrz1_encoding",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 29 (printed p. 29)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "extended_control.invalid_error_code_test",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 29 (printed p. 29)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "extended_control.reserved_for_ics_1",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 29 (printed p. 29)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "extended_control.stream_cipher_disable",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 29 (printed p. 29)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "register",
+   "name": "quickpoll",
+   "offset": 17,
+   "access": "r",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "ics1890_mii",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, QuickPoll detailed status register (register 17), PDF p. 30 (printed p. 30)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "quickpoll.data_rate",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "quickpoll.duplex",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "quickpoll.an_progress",
+   "hi": 13,
+   "lo": 11,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "enum_value",
+   "name": "quickpoll.an_progress.idle",
+   "value": 0,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "enum_value",
+   "name": "quickpoll.an_progress.parallel_detected",
+   "value": 1,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "enum_value",
+   "name": "quickpoll.an_progress.parallel_detection_failure",
+   "value": 2,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "enum_value",
+   "name": "quickpoll.an_progress.ability_matched",
+   "value": 3,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "enum_value",
+   "name": "quickpoll.an_progress.acknowledge_match_failure",
+   "value": 4,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "enum_value",
+   "name": "quickpoll.an_progress.acknowledge_matched",
+   "value": 5,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "enum_value",
+   "name": "quickpoll.an_progress.consistency_match_failure",
+   "value": 6,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "enum_value",
+   "name": "quickpoll.an_progress.consistency_matched_or_complete",
+   "value": 7,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "quickpoll.receive_signal_error",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "quickpoll.pll_lock_error",
+   "hi": 9,
+   "lo": 9,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "quickpoll.false_carrier_detect",
+   "hi": 8,
+   "lo": 8,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "quickpoll.invalid_symbol",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "quickpoll.halt_symbol",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "quickpoll.premature_end",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "quickpoll.autoneg_complete",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "quickpoll.signal_detect",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "quickpoll.jabber_detect",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "quickpoll.remote_fault",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "quickpoll.link_status",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "register",
+   "name": "tenbaset_operations",
+   "offset": 18,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "ics1890_mii",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, 10Base-T operations register (register 18), PDF p. 32 (printed p. 32)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "tenbaset_operations.reserved_for_ics_15",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 32 (printed p. 32)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "tenbaset_operations.polarity_reversed",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 32 (printed p. 32)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "tenbaset_operations.reserved_for_ics_13_6",
+   "hi": 13,
+   "lo": 6,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 32 (printed p. 32)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "tenbaset_operations.jabber_inhibit",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 32 (printed p. 32)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "tenbaset_operations.reserved_for_ics_4",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 32 (printed p. 32)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "tenbaset_operations.auto_polarity_inhibit",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 32 (printed p. 32)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "tenbaset_operations.sqe_test_inhibit",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 32 (printed p. 32)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "tenbaset_operations.link_loss_inhibit",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 32 (printed p. 32)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "tenbaset_operations.squelch_inhibit",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 32 (printed p. 32)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "register",
+   "name": "extended_control2",
+   "offset": 19,
+   "access": "rw",
+   "width": 16,
+   "count": 1,
+   "stride": 1,
+   "space": "ics1890_mii",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, extended control register 2 (register 19), PDF p. 34 (printed p. 34)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "extended_control2.node_repeater_mode",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 34 (printed p. 34)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "extended_control2.hw_sw_priority",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 34 (printed p. 34)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "extended_control2.link_partner_remote_fault_capable",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 34 (printed p. 34)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "extended_control2.reserved_for_ics_12_11",
+   "hi": 12,
+   "lo": 11,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 35 (printed p. 35)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "extended_control2.transmitted_remote_fault",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 35 (printed p. 35)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "extended_control2.reserved_for_ics_9_5",
+   "hi": 9,
+   "lo": 5,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 35 (printed p. 35)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "extended_control2.autoneg_powerup_remote_fault",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 35 (printed p. 35)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "extended_control2.reserved_for_ics_3_1",
+   "hi": 3,
+   "lo": 1,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 35 (printed p. 35)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "field",
+   "name": "extended_control2.auto_100base_tx_powerdown",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, PDF p. 35 (printed p. 35)"
+  },
+  {
+   "unit": "ics1890",
+   "kind": "register",
+   "name": "reserved_ics",
+   "offset": 20,
+   "access": "rw",
+   "width": 16,
+   "count": 12,
+   "stride": 1,
+   "space": "ics1890_mii",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "ICS1890 revision G datasheet, management register set list (registers 20-31, reserved by ICS), PDF p. 17 (printed p. 17)"
   }
  ]
 }

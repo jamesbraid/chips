@@ -2,10 +2,20 @@
 <!-- generated from devices/ics1890/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 52545871a4e54a1aca0f24f7514741921bd377cec31fddd0bdc8372addafab54 -->
+<!-- input sha256 e1210b3beafefebff026ef93de3630b11f1f9cc5fd898754be2d8e8939076b79 -->
 <genxml unit="ics1890" prefix="ICS1890" title="ICS1890 10Base-T/100Base-TX PHYceiver, MII management registers (Octane base I/O)" from="ICS1890 revision G datasheet">
-  <doc>The MII management registers of the ICS1890 Integrated PHYceiver, the Ethernet transceiver on the Octane and Octane2 base I/O board. The IOC3 Ethernet controller reaches the part through its MII port. Only the registers and bits the ICS1890 revision G datasheet describes here are transcribed: the identifier registers 2 and 3, and bits of the extended control register 16. Offsets are MII register numbers, one per 16-bit register. Grades say how each item was derived from the datasheet; none of it was measured on a board. Reset values are the datasheet's default column.</doc>
-  <space name="mii" unit="reg"/>
+  <doc>The MII management registers 0 to 31 of the ICS1890 Integrated PHYceiver, the Ethernet transceiver on the Octane and Octane2 base I/O board (the public Linux meth driver also lists its identifier for the O2's MACE Ethernet). The IOC3 Ethernet controller reaches the part through its MII port. The map is the ICS1890 revision G datasheet's register tables in full: the basic IEEE registers 0 to 6, the reserved ranges 7 to 15 and 20 to 31, and the ICS registers 16 to 19. Offsets are MII register numbers, one per 16-bit register. Access letters in the docs are the datasheet's: RO read only, CW command override writable (a write takes effect only after bit 15 of register 16 is set), RW/0 reserved, write zero only, RW/1 reserved, write one only, RW read/write, SC self clearing, LH latching high and LL latching low. The ro mask carries the RO bits, the rsvd mask the reserved bits, and the cor mask the latching-high bits the datasheet says a read clears. Latching-low bits are not clear-on-read and carry no mask. Grades say how each item was derived from the datasheet; none of it was measured on a board. Reset values are the datasheet's default column; a bit whose default is a pin or is blank leaves the register's reset unknown.</doc>
+  <space name="ics1890_mii" unit="reg"/>
+  <enum name="an_progress">
+    <value name="idle" value="0" grade="established"/>
+    <value name="parallel_detected" value="1" grade="established"/>
+    <value name="parallel_detection_failure" value="2" grade="established"/>
+    <value name="ability_matched" value="3" grade="established"/>
+    <value name="acknowledge_match_failure" value="4" grade="established"/>
+    <value name="acknowledge_matched" value="5" grade="established"/>
+    <value name="consistency_match_failure" value="6" grade="established"/>
+    <value name="consistency_matched_or_complete" value="7" grade="established"/>
+  </enum>
   <enum name="model_number">
     <value name="ics1889" value="1" grade="established"/>
     <value name="ics1890" value="2" grade="established"/>
@@ -16,20 +26,141 @@
     <value name="first_general_release" value="2" grade="established"/>
     <value name="ics1890_j_release_and_above" value="3" grade="established"/>
   </enum>
-  <struct name="PHYSID1" size="2" grade="established" from="ICS1890 revision G datasheet, PHY identifier register (register 2), PDF p. 23 (printed p. 23)" register="yes" offset="0x2" access="rw" space="mii" reset="0x15">
-    <doc>PHY identifier, first word: the low 16 bits of the 24-bit OUI. The part resets to the Integrated Circuit Systems OUI. Writes take effect only after the command override bit of register 16 is set, so each write needs that bit set first.</doc>
+  <enum name="selector">
+    <value name="ieee_802_3" value="1" grade="established"/>
+    <value name="ieee_802_9" value="2" grade="established"/>
+  </enum>
+  <struct name="CONTROL" size="2" grade="established" from="ICS1890 revision G datasheet, control register (register 0), PDF p. 19 (printed p. 19)" register="yes" offset="0x0" access="rw" space="ics1890_mii" reset="unknown">
+    <doc>Basic control, register 0. Reset values are 0x3000 with the PHY address non-zero and 0x3400 with the PHY address zero: bit 10 (isolate) defaults to 1 only at address 0, so the register's reset is left unknown here. Bits 6:0 are reserved, always read zero. Linux names it MII_BMCR and the bits BMCR_*. In the QEMU model the reset bit is handled as a command, and bit 9 self-clears.</doc>
+    <field name="reset" start="15" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 19 (printed p. 19)"/>
+    <field name="loopback" start="14" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 19 (printed p. 19)"/>
+    <field name="data_rate" start="13" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 19 (printed p. 19)"/>
+    <field name="autoneg_enable" start="12" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 19 (printed p. 19)"/>
+    <field name="power_down" start="11" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 19 (printed p. 19)"/>
+    <field name="isolate" start="10" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 19 (printed p. 19)"/>
+    <field name="restart_autoneg" start="9" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 19 (printed p. 19)"/>
+    <field name="duplex_mode" start="8" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 19 (printed p. 19)"/>
+    <field name="collision_test" start="7" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 19 (printed p. 19)"/>
+    <field name="reserved" start="0" size="7" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 19 (printed p. 19)"/>
+  </struct>
+  <struct name="STATUS" size="2" grade="established" from="ICS1890 revision G datasheet, status register (register 1), PDF p. 21 (printed p. 21)" register="yes" offset="0x1" access="r" space="ics1890_mii" reset="0x7809">
+    <doc>Basic status, register 1, a 16-bit read-only register. Bits 14:7 are CW: they read back as the datasheet's defaults but a write after the command override bit can change them (the datasheet says bits 10:7 should be set only as IEEE 802.3 allows). Latching: bit 4 and bit 1 are latch-high and a read clears them; bit 2 is latch-low and stays 0 through the next read after a link failure. Linux names it MII_BMSR and the bits BMSR_*; its BMSR_ESTATEN, BMSR_100HALF2 and BMSR_100FULL2 names fall on the reserved bits 8, 9 and 10 here.</doc>
+    <field name="t4_capable" start="15" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 21 (printed p. 21)"/>
+    <field name="tx_full_duplex" start="14" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 21 (printed p. 21)"/>
+    <field name="tx_half_duplex" start="13" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 21 (printed p. 21)"/>
+    <field name="t_full_duplex" start="12" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 21 (printed p. 21)"/>
+    <field name="t_half_duplex" start="11" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 21 (printed p. 21)"/>
+    <field name="reserved_ieee" start="7" size="4" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 21 (printed p. 21)"/>
+    <field name="mf_preamble_suppression" start="6" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 21 (printed p. 21)"/>
+    <field name="autoneg_complete" start="5" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 21 (printed p. 21)"/>
+    <field name="remote_fault" start="4" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 21 (printed p. 21)"/>
+    <field name="autoneg_ability" start="3" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 21 (printed p. 21)"/>
+    <field name="link_status" start="2" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 21 (printed p. 21)"/>
+    <field name="jabber_detect" start="1" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 21 (printed p. 21)"/>
+    <field name="extended_capability" start="0" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 21 (printed p. 21)"/>
+  </struct>
+  <struct name="PHYSID1" size="2" grade="established" from="ICS1890 revision G datasheet, PHY identifier register (register 2), PDF p. 23 (printed p. 23)" register="yes" offset="0x2" access="rw" space="ics1890_mii" reset="0x15">
+    <doc>PHY identifier, first word: the low 16 bits of the 24-bit OUI. All bits are CW: they read as the Integrated Circuit Systems OUI at reset and a write takes effect only after the command override bit of register 16 is set, so each write needs that bit set first. Linux names it MII_PHYSID1.</doc>
     <field name="oui_bits_3_18" start="0" size="16" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 23 (printed p. 23)"/>
   </struct>
-  <struct name="PHYSID2" size="2" grade="established" from="ICS1890 revision G datasheet, PHY identifier register (register 3), PDF p. 24 (printed p. 24)" register="yes" offset="0x3" access="rw" space="mii" reset="0xf423">
-    <doc>PHY identifier, second word: OUI bits 19 to 24, the model number and the revision number. Reset value is the ICS1890 identity. Writes need the command override bit of register 16, as for register 2.</doc>
+  <struct name="PHYSID2" size="2" grade="established" from="ICS1890 revision G datasheet, PHY identifier register (register 3), PDF p. 24 (printed p. 24)" register="yes" offset="0x3" access="rw" space="ics1890_mii" reset="0xf423">
+    <doc>PHY identifier, second word: OUI bits 19 to 24, the model number and the revision number. Reset value is the ICS1890 identity. All bits are CW, as for register 2. Linux names it MII_PHYSID2; its meth driver names the whole 22-bit identifier 0x0015F42 for the ICS1890 and 0x0015F41 for the ICS1889.</doc>
     <field name="oui_bits_19_24" start="10" size="6" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 24 (printed p. 24)"/>
     <field name="model_number" start="4" size="6" type="model_number" grade="established" from="ICS1890 revision G datasheet, PDF p. 24 (printed p. 24)"/>
     <field name="revision_number" start="0" size="4" type="revision_number" grade="established" from="ICS1890 revision G datasheet, PDF p. 24 (printed p. 24)"/>
   </struct>
-  <struct name="EXTENDED_CONTROL" size="2" grade="established" from="ICS1890 revision G datasheet, extended control register (register 16), PDF p. 29 (printed p. 29)" register="yes" offset="0x10" access="rw" space="mii" reset="unknown">
-    <doc>Extended control. Pre-programs the part; reset loads the defaults from the datasheet's table. Only the bits below are transcribed here. Other bits (for example the stream cipher and scrambler controls) are in the datasheet's full table and are not part of this unit yet, so the reset value of the whole register is unknown here.</doc>
+  <struct name="AUTONEG_ADVERTISEMENT" size="2" grade="established" from="ICS1890 revision G datasheet, auto-negotiation advertisement register (register 4), PDF p. 25 (printed p. 25)" register="yes" offset="0x4" access="rw" space="ics1890_mii" reset="0x1e1">
+    <doc>Auto-negotiation advertisement, register 4: the abilities this end offers its link partner. Bit 15, bit 14 and bit 9 are RO and read 0 (next page not supported, 100Base-T4 not supported); bits 12:10 are reserved CW; bits 4:0 are CW. Linux names it MII_ADVERTISE and bits ADVERTISE_*; the reset 0x01e1 is the four 10/100 abilities plus the 802.3 selector (the model advertises the same).</doc>
+    <field name="next_page" start="15" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 25 (printed p. 25)"/>
+    <field name="reserved_ieee_14" start="14" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 25 (printed p. 25)"/>
+    <field name="remote_fault" start="13" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 25 (printed p. 25)"/>
+    <field name="taf_reserved" start="10" size="3" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 25 (printed p. 25)"/>
+    <field name="taf_100base_t4" start="9" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 25 (printed p. 25)"/>
+    <field name="taf_100base_tx_fd" start="8" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 25 (printed p. 25)"/>
+    <field name="taf_100base_tx_hd" start="7" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 25 (printed p. 25)"/>
+    <field name="taf_10base_t_fd" start="6" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 25 (printed p. 25)"/>
+    <field name="taf_10base_t_hd" start="5" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 25 (printed p. 25)"/>
+    <field name="selector" start="0" size="5" type="selector" grade="established" from="ICS1890 revision G datasheet, PDF p. 25 (printed p. 25)"/>
+  </struct>
+  <struct name="AUTONEG_LINK_PARTNER" size="2" grade="established" from="ICS1890 revision G datasheet, auto-negotiation link partner ability register (register 5), PDF p. 27 (printed p. 27)" register="yes" offset="0x5" access="r" space="ics1890_mii" reset="0x0">
+    <doc>Auto-negotiation link partner ability, register 5: what the partner advertised. Read only; valid only once the Status register's auto-negotiation complete bit (or its QuickPoll copy) is set. Linux names it MII_LPA and the bits LPA_*.</doc>
+    <field name="next_page" start="15" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 27 (printed p. 27)"/>
+    <field name="reserved_ieee_14" start="14" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 27 (printed p. 27)"/>
+    <field name="remote_fault" start="13" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 27 (printed p. 27)"/>
+    <field name="taf_reserved" start="10" size="3" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 27 (printed p. 27)"/>
+    <field name="taf_100base_t4" start="9" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 27 (printed p. 27)"/>
+    <field name="taf_100base_tx_fd" start="8" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 27 (printed p. 27)"/>
+    <field name="taf_100base_tx_hd" start="7" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 27 (printed p. 27)"/>
+    <field name="taf_10base_t_fd" start="6" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 27 (printed p. 27)"/>
+    <field name="taf_10base_t_hd" start="5" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 27 (printed p. 27)"/>
+    <field name="selector" start="0" size="5" type="selector" grade="established" from="ICS1890 revision G datasheet, PDF p. 27 (printed p. 27)"/>
+  </struct>
+  <struct name="AUTONEG_EXPANSION" size="2" grade="established" from="ICS1890 revision G datasheet, auto-negotiation expansion register (register 6), PDF p. 28 (printed p. 28)" register="yes" offset="0x6" access="r" space="ics1890_mii" reset="0x0">
+    <doc>Auto-negotiation expansion, register 6, a read-only register. Bits 15:5 are reserved and CW (always 0). Bits 4 and 1 are latch-high. Linux names it MII_EXPANSION and the bits EXPANSION_*: its EXPANSION_MFAULTS is bit 4 and EXPANSION_NPCAPABLE is bit 3 here.</doc>
+    <field name="reserved" start="5" size="11" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 28 (printed p. 28)"/>
+    <field name="parallel_detection_fault" start="4" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 28 (printed p. 28)"/>
+    <field name="link_partner_next_page_able" start="3" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 28 (printed p. 28)"/>
+    <field name="next_page_able" start="2" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 28 (printed p. 28)"/>
+    <field name="page_received" start="1" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 28 (printed p. 28)"/>
+    <field name="link_partner_autoneg_able" start="0" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 28 (printed p. 28)"/>
+  </struct>
+  <struct name="RESERVED_IEEE" size="2" grade="established" from="ICS1890 revision G datasheet, management register set list (registers 7-15, reserved by IEEE), PDF p. 17 (printed p. 17)" register="yes" offset="0x7" access="rw" count="9" stride="1" space="ics1890_mii" reset="unknown">
+    <doc>Registers 7 to 15, listed 'Reserved by IEEE' in the datasheet's register set. The datasheet defines no bits and does not say how a read or a write to them behaves beyond 'if a non-existent register is specified, the ICS1890 ignores the command'. Whether they count as existing is unknown; the QEMU model reads them as 0xffff.</doc>
+  </struct>
+  <struct name="EXTENDED_CONTROL" size="2" grade="established" from="ICS1890 revision G datasheet, extended control register (register 16), PDF p. 29 (printed p. 29)" register="yes" offset="0x10" access="rw" space="ics1890_mii" reset="unknown">
+    <doc>Extended control, register 16. Pre-programs the part; at power-up and reset the register loads the table's defaults, but the reserved bits have none and the PHY address bits follow the LED pins, so the register's reset is left unknown. Bit 15 (command override) is RW/SC: the next write to any register consumes it. Bits 14:11, 4 and 1 are RW/0 reserved bits: write zero, read unspecified. NetBSD's ICS PHY register header names the register MII_ICSPHY_ECR; its ECR_OVR 0x8000 is labelled 'disable command reg overwrites', the opposite of the datasheet's meaning for bit 15.</doc>
     <field name="command_override" start="15" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 29 (printed p. 29)"/>
+    <field name="reserved_for_ics_14_11" start="11" size="4" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 29 (printed p. 29)"/>
     <field name="phy_address" start="6" size="5" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 29 (printed p. 29)"/>
-    <field name="reserved_for_ics_4" start="4" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 29 (printed p. 29), reserved bits note"/>
+    <field name="scrambler_test_mode" start="5" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 29 (printed p. 29)"/>
+    <field name="reserved_for_ics_4" start="4" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 29 (printed p. 29)"/>
+    <field name="nrz1_encoding" start="3" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 29 (printed p. 29)"/>
+    <field name="invalid_error_code_test" start="2" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 29 (printed p. 29)"/>
+    <field name="reserved_for_ics_1" start="1" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 29 (printed p. 29)"/>
+    <field name="stream_cipher_disable" start="0" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 29 (printed p. 29)"/>
+  </struct>
+  <struct name="QUICKPOLL" size="2" grade="established" from="ICS1890 revision G datasheet, QuickPoll detailed status register (register 17), PDF p. 30 (printed p. 30)" register="yes" offset="0x11" access="r" space="ics1890_mii" reset="unknown">
+    <doc>QuickPoll detailed status, register 17: a read-only register that copies several status bits from elsewhere so a poller needs only this one. Bits 15 and 14 default from the pins and bit 3 has no default, so the reset is left unknown. Latching: bits 10:5, 2 and 1 are latch-high and a read clears them; bit 0 is latch-low; bits 13:11 are both and track the highest progress reached until read. The cor mask covers only the bits the datasheet text says a read clears: the progress monitor returns to the state machine's current value instead of zero. NetBSD's ICS PHY register header names it MII_ICSPHY_QPR and the bits QPR_*.</doc>
+    <field name="data_rate" start="15" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"/>
+    <field name="duplex" start="14" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"/>
+    <field name="an_progress" start="11" size="3" type="an_progress" grade="established" from="ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"/>
+    <field name="receive_signal_error" start="10" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"/>
+    <field name="pll_lock_error" start="9" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"/>
+    <field name="false_carrier_detect" start="8" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"/>
+    <field name="invalid_symbol" start="7" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"/>
+    <field name="halt_symbol" start="6" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"/>
+    <field name="premature_end" start="5" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"/>
+    <field name="autoneg_complete" start="4" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"/>
+    <field name="signal_detect" start="3" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"/>
+    <field name="jabber_detect" start="2" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"/>
+    <field name="remote_fault" start="1" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"/>
+    <field name="link_status" start="0" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 30 (printed p. 30)"/>
+  </struct>
+  <struct name="TENBASET_OPERATIONS" size="2" grade="established" from="ICS1890 revision G datasheet, 10Base-T operations register (register 18), PDF p. 32 (printed p. 32)" register="yes" offset="0x12" access="rw" space="ics1890_mii" reset="unknown">
+    <doc>10Base-T operations, register 18: the extra status and control bits for 10Base-T. Reserved bits 15, 13:6 are RW/0 (write zero, read unspecified) and bit 4 is RW/1: it must be written as one and its read value is undefined. Bits 13:6 and 4 have no default, so the reset is left unknown. NetBSD's ICS PHY register header names it MII_ICSPHY_TTR; its TTR_RJABBER (bit 15) and TTR_LOOP (bit 4) names disagree with the datasheet's reserved bits.</doc>
+    <field name="reserved_for_ics_15" start="15" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 32 (printed p. 32)"/>
+    <field name="polarity_reversed" start="14" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 32 (printed p. 32)"/>
+    <field name="reserved_for_ics_13_6" start="6" size="8" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 32 (printed p. 32)"/>
+    <field name="jabber_inhibit" start="5" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 32 (printed p. 32)"/>
+    <field name="reserved_for_ics_4" start="4" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 32 (printed p. 32)"/>
+    <field name="auto_polarity_inhibit" start="3" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 32 (printed p. 32)"/>
+    <field name="sqe_test_inhibit" start="2" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 32 (printed p. 32)"/>
+    <field name="link_loss_inhibit" start="1" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 32 (printed p. 32)"/>
+    <field name="squelch_inhibit" start="0" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 32 (printed p. 32)"/>
+  </struct>
+  <struct name="EXTENDED_CONTROL2" size="2" grade="established" from="ICS1890 revision G datasheet, extended control register 2 (register 19), PDF p. 34 (printed p. 34)" register="yes" offset="0x13" access="rw" space="ics1890_mii" reset="unknown">
+    <doc>Extended control 2, register 19. Bits 15 and 14 mirror pins (NOD/REP and HW/SW) and bits 12:11, 9:5, 3:1 are RW/0 reserved bits, so the reset is left unknown. The datasheet's table calls bit 10 RW/0 though its text describes it as a status bit reflecting the transmitted remote fault bit; the model reads it as a status bit. NetBSD's ICS PHY register header names the register MII_ICSPHY_ECR2; its ECR2_10AUTOPWRDN (bit 1) and ECR2_FORCERF (bit 10) disagree with the datasheet.</doc>
+    <field name="node_repeater_mode" start="15" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 34 (printed p. 34)"/>
+    <field name="hw_sw_priority" start="14" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 34 (printed p. 34)"/>
+    <field name="link_partner_remote_fault_capable" start="13" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 34 (printed p. 34)"/>
+    <field name="reserved_for_ics_12_11" start="11" size="2" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 35 (printed p. 35)"/>
+    <field name="transmitted_remote_fault" start="10" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 35 (printed p. 35)"/>
+    <field name="reserved_for_ics_9_5" start="5" size="5" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 35 (printed p. 35)"/>
+    <field name="autoneg_powerup_remote_fault" start="4" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 35 (printed p. 35)"/>
+    <field name="reserved_for_ics_3_1" start="1" size="3" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 35 (printed p. 35)"/>
+    <field name="auto_100base_tx_powerdown" start="0" size="1" type="uint" grade="established" from="ICS1890 revision G datasheet, PDF p. 35 (printed p. 35)"/>
+  </struct>
+  <struct name="RESERVED_ICS" size="2" grade="established" from="ICS1890 revision G datasheet, management register set list (registers 20-31, reserved by ICS), PDF p. 17 (printed p. 17)" register="yes" offset="0x14" access="rw" count="12" stride="1" space="ics1890_mii" reset="unknown">
+    <doc>Registers 20 to 31, listed 'Reserved by ICS' in the datasheet's register set. No bits are defined and the datasheet does not say how a read or a write behaves. Whether they count as existing is unknown; the QEMU model reads them as 0xffff.</doc>
   </struct>
 </genxml>
