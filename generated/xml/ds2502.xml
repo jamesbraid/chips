@@ -2,9 +2,56 @@
 <!-- generated from devices/ds2502/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 a77869419feb1e859092fec3ab6d2c09ff24d5127377e4aee38474f01629f26b -->
+<!-- input sha256 05eef337aca866fbf3f2833ea5ea262560cd3affe5ea280ecc823e56887b65fc -->
 <genxml unit="ds2502" prefix="DS2502" title="Maxim DS2502 1 Kbit add-only 1-Wire memory: ROM, commands, memory layout and timing" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11">
-  <doc>The add-only 1-Wire part with a factory-lasered 64-bit ROM, 128 bytes of EPROM in four 32-byte pages and eight status bytes. This unit holds the constants only: the family code, sizes, the CRC polynomial, the command opcodes and the published timing windows. Grades: established means the manufacturer datasheet states the value; inferred means arithmetic on a stated value. The part fitted to any SGI board, and its contents, are not stated by the datasheet and are not listed here.</doc>
+  <doc>The add-only 1-Wire part with a factory-lasered 64-bit ROM, 128 bytes of EPROM in four 32-byte pages and eight status bytes. The map covers the ROM, the data memory, the status memory, the scratchpad and the address word of the three-byte memory command frame, plus the constants: family code, sizes, CRC polynomials, the ROM and memory command opcodes and the published timing and programming windows. The part is a serial 1-Wire device, so each register space is addressed by the byte address the memory commands carry, not by a bus offset. Grades: established means the manufacturer datasheet states the value; inferred means arithmetic on a stated value or a reading of the public Linux w1 driver the datasheet does not state. The part fitted to any SGI board, and its contents, are not stated by the datasheet and are not listed here.</doc>
+  <space name="rom" unit="byte"/>
+  <space name="data" unit="byte"/>
+  <space name="status" unit="byte"/>
+  <space name="scratch" unit="byte"/>
+  <struct name="DATA_BYTE" size="1" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 5, 6, 10 and 11 (Figure 5)" register="yes" offset="0x0" access="rw" count="128" stride="1" space="data" reset="0xff">
+    <doc>One byte of the 128-byte EPROM data field, four pages of 32 bytes (page 0 at 0x00, page 1 at 0x20, page 2 at 0x40, page 3 at 0x60). Programming can only change a bit from 1 to 0, and Write Memory stores the logical AND of the byte already there and the byte written. Reset here means the factory-blank part; a fitted part's contents are not stated by the datasheet. A write-protect bit in status byte 0 stops further programming of its page, which stays readable. Addresses above 0x7f are folded to the low seven bits by the part.</doc>
+    <field name="value" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="ROM_FAMILY_CODE" size="1" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 2 to 4 (Figure 3)" register="yes" offset="0x0" access="r" space="rom" reset="0x9">
+    <doc>ROM byte 0, the 1-Wire family code, factory-lasered to 09h and first on the wire in a Read ROM reply. Linux's w1_ds250x driver binds family 0x09 to the DS2502 with a 128-byte memory, which agrees.</doc>
+  </struct>
+  <struct name="ROM_SERIAL" size="1" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 2 to 4 (Figure 3)" register="yes" offset="0x1" access="r" count="6" stride="1" space="rom" reset="unknown">
+    <doc>ROM bytes 1 to 6, the unique 48-bit serial number, least significant byte first. Unique per part, so no reset value exists; which serial a given board's part carries is not in any source read.</doc>
+  </struct>
+  <struct name="ROM_CRC" size="1" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 3, 4 and 18" register="yes" offset="0x7" access="r" space="rom" reset="unknown">
+    <doc>ROM byte 7, the CRC-8 of ROM bytes 0 to 6, polynomial x^8 + x^5 + x^4 + 1, accumulator started at zero. Shifting the CRC byte into the generator after the other seven returns it to zero. The value follows from the part's serial number.</doc>
+  </struct>
+  <struct name="SCRATCHPAD" size="1" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 3, 5 and 6 (Figures 1 and 5)" register="yes" offset="0x0" access="rw" space="scratch" reset="unknown">
+    <doc>The 8-bit scratchpad. Write Memory and Write Status load the byte here, the part returns a CRC over what it received, and the 12 V program pulse then copies the byte to the selected address. It has no bus address and no stated reset value.</doc>
+  </struct>
+  <struct name="STATUS_WRITE_PROTECT" size="1" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 5, 6 and 12 (Figure 5)" register="yes" offset="0x0" access="rw" space="status" reset="0xff">
+    <doc>Status byte 0. Bits 3:0 are the write-protect bits of pages 3:0: once a page's bit is programmed to 0, the whole 32-byte page can no longer be altered but can still be read. Bits 7:4 are a bitmap of used pages that the datasheet labels as reserved for TMEX, and gives no behaviour for. Like all programmable status bits it only goes from 1 to 0.</doc>
+    <field name="used_pages" start="4" size="4" type="uint" grade="established"/>
+    <field name="protect_page3" start="3" size="1" type="uint" grade="established"/>
+    <field name="protect_page2" start="2" size="1" type="uint" grade="established"/>
+    <field name="protect_page1" start="1" size="1" type="uint" grade="established"/>
+    <field name="protect_page0" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="STATUS_REDIRECT" size="1" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 5 and 6 (Figure 5)" register="yes" offset="0x1" access="rw" count="4" stride="1" space="status" reset="0xff">
+    <doc>Status bytes 1 to 4: the page address redirection bytes of pages 0 to 3, in that order. 0xff means the page's data is valid. Any other value means the page is invalid and its replacement is the page whose number is the ones' complement of the byte, so 0xfd in the byte for page 1 points to page 2. The part's hardware makes no decision from these bytes; software follows the redirection.</doc>
+    <field name="new_page_complement" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="STATUS_RESERVED" size="1" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 6 and 12 (Figure 5: byte 5 and byte 6 reserved for future expansion)" register="yes" offset="0x5" access="rw" count="2" stride="1" space="status" reset="0xff">
+    <doc>Status bytes 5 and 6, which Figure 5 labels reserved for future expansion. The datasheet says nothing else about them, so their blank value is inferred from the seven programmable status bytes reading as ones.</doc>
+  </struct>
+  <struct name="STATUS_FACTORY" size="1" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 6, 10 and 12 (Figure 5)" register="yes" offset="0x7" access="r" space="status" reset="0x0">
+    <doc>Status byte 7: factory-programmed to 0x00 and the last byte of the status field, ahead of the CRC that Read Status returns. Write Status programs only the first seven bytes.</doc>
+  </struct>
+  <struct name="ADDRESS" size="2" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 5, 10 and 11 (TA1 and TA2)">
+    <doc>The two address bytes after a memory command byte, low byte TA1 (T7:T0) first, then TA2 (T15:T8). The part keeps the low seven bits and forces the nine upper bits to zero, so an address above 0x007f folds into the memory and the CRC the part returns no longer matches the master's (page 11).</doc>
+    <field name="forced_zero" start="7" size="9" type="uint" grade="established"/>
+    <field name="byte_address" start="0" size="7" type="uint" grade="established"/>
+  </struct>
+  <constant name="DS2502_ADDRESS_MAX" value="0x7f" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 11"/>
+  <constant name="DS2502_BLANK_BYTE" value="0xff" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 11"/>
+  <constant name="DS2502_BUS_LOW_RESET_US" value="0x78" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 14"/>
+  <constant name="DS2502_BUS_RATE_MAX_BPS" value="0x3fac" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 14"/>
   <constant name="DS2502_CMD_MATCH_ROM" value="0x55" grade="established"/>
   <constant name="DS2502_CMD_READ_DATA_CRC" value="0xc3" grade="established"/>
   <constant name="DS2502_CMD_READ_MEMORY" value="0xf0" grade="established"/>
@@ -14,28 +61,61 @@
   <constant name="DS2502_CMD_SKIP_ROM" value="0xcc" grade="established"/>
   <constant name="DS2502_CMD_WRITE_MEMORY" value="0xf" grade="established"/>
   <constant name="DS2502_CMD_WRITE_STATUS" value="0x55" grade="established"/>
+  <constant name="DS2502_CRC16_POLY" value="0x8005" grade="inferred"/>
+  <constant name="DS2502_CRC16_VALID" value="0xb001" grade="inferred"/>
+  <constant name="DS2502_CRC8_HEADER_BYTES" value="0x3" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 10 and 18; Linux drivers/w1/slaves (w1_ds250x driver) w1_ds2502_read_page"/>
+  <constant name="DS2502_CRC8_POLY_REFLECTED" value="0x8c" grade="inferred"/>
+  <constant name="DS2502_CRC8_ROM_BYTES" value="0x7" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 3 and 18"/>
+  <constant name="DS2502_CRC8_STATUS_BYTES" value="0x8" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 10 and 18"/>
   <constant name="DS2502_CRC_INIT" value="0x0" grade="established"/>
   <constant name="DS2502_CRC_POLY" value="0x31" grade="inferred"/>
   <constant name="DS2502_EPROM_BYTES" value="0x80" grade="established"/>
   <constant name="DS2502_FAMILY_CODE" value="0x9" grade="established"/>
+  <constant name="DS2502_FAMILY_CODE_UNW" value="0x89" grade="inferred"/>
+  <constant name="DS2502_PAGE0_BASE" value="0x0" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 6 (Figure 5)"/>
+  <constant name="DS2502_PAGE1_BASE" value="0x20" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 6 (Figure 5)"/>
+  <constant name="DS2502_PAGE2_BASE" value="0x40" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 6 (Figure 5)"/>
+  <constant name="DS2502_PAGE3_BASE" value="0x60" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 6 (Figure 5)"/>
   <constant name="DS2502_PAGE_BYTES" value="0x20" grade="established"/>
+  <constant name="DS2502_PAGE_COUNT" value="0x4" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 3 and 5 (Figure 5)"/>
+  <constant name="DS2502_PROGRAM_CURRENT_MIN_MA" value="0xa" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 14 and 17"/>
   <constant name="DS2502_PROGRAM_PULSE_US" value="0x1e0" grade="established"/>
+  <constant name="DS2502_REDIRECT_NONE" value="0xff" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 5"/>
   <constant name="DS2502_ROM_BITS" value="0x40" grade="established"/>
   <constant name="DS2502_SERIAL_BITS" value="0x30" grade="established"/>
   <constant name="DS2502_STATUS_BYTES" value="0x8" grade="established"/>
   <constant name="DS2502_STATUS_FACTORY_LAST" value="0x0" grade="established"/>
+  <constant name="DS2502_STATUS_WP_MASK" value="0xf" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 6 (Figure 5)"/>
+  <constant name="DS2502_T_DP_MIN_US" value="0x5" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21"/>
+  <constant name="DS2502_T_DV_MIN_US" value="0x5" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21"/>
+  <constant name="DS2502_T_FP_MAX_NS" value="0x1388" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21"/>
+  <constant name="DS2502_T_FP_MIN_NS" value="0x1f4" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21"/>
   <constant name="DS2502_T_LOW0_MIN_US" value="0x3c" grade="established"/>
   <constant name="DS2502_T_LOW1_MAX_US" value="0xf" grade="established"/>
   <constant name="DS2502_T_LOW1_MIN_US" value="0x1" grade="established"/>
+  <constant name="DS2502_T_LOWR_MAX_US" value="0xf" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 19 (Figure 11)"/>
+  <constant name="DS2502_T_LOWR_MIN_US" value="0x1" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 19 (Figure 11)"/>
   <constant name="DS2502_T_PDH_MAX_US" value="0x3c" grade="established"/>
   <constant name="DS2502_T_PDH_MIN_US" value="0xf" grade="established"/>
   <constant name="DS2502_T_PDL_MAX_US" value="0xf0" grade="established"/>
   <constant name="DS2502_T_PDL_MIN_US" value="0x3c" grade="established"/>
+  <constant name="DS2502_T_PP_MAX_US" value="0x1388" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 21 and 22 (note 12)"/>
+  <constant name="DS2502_T_PP_MIN_US" value="0x1e0" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21"/>
   <constant name="DS2502_T_RDV_US" value="0xf" grade="established"/>
   <constant name="DS2502_T_REC_MIN_US" value="0x1" grade="established"/>
+  <constant name="DS2502_T_RELEASE_MAX_US" value="0x2d" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 19 and 21"/>
+  <constant name="DS2502_T_RELEASE_MIN_US" value="0x0" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 19 and 21"/>
+  <constant name="DS2502_T_RELEASE_TYP_US" value="0xf" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21"/>
+  <constant name="DS2502_T_RP_MAX_NS" value="0x1388" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21"/>
+  <constant name="DS2502_T_RP_MIN_NS" value="0x1f4" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21"/>
   <constant name="DS2502_T_RSTH_MIN_US" value="0x1e0" grade="established"/>
   <constant name="DS2502_T_RSTL_MAX_US" value="0x3c0" grade="established"/>
   <constant name="DS2502_T_RSTL_MIN_US" value="0x1e0" grade="established"/>
   <constant name="DS2502_T_SLOT_MAX_US" value="0x78" grade="established"/>
   <constant name="DS2502_T_SLOT_MIN_US" value="0x3c" grade="established"/>
+  <constant name="DS2502_T_SU_MAX_US" value="0x1" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 19, 21 and 22 (note 5)"/>
+  <constant name="DS2502_VPP_MAX_MV" value="0x2ee0" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21"/>
+  <constant name="DS2502_VPP_MIN_MV" value="0x2cec" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21"/>
+  <constant name="DS2502_VPUP_MAX_MV" value="0x1770" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21"/>
+  <constant name="DS2502_VPUP_MIN_MV" value="0xaf0" grade="established" from="Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 21 and 22 (note 13)"/>
 </genxml>

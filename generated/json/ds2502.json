@@ -1,11 +1,253 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "a77869419feb1e859092fec3ab6d2c09ff24d5127377e4aee38474f01629f26b",
+ "input_sha256": "05eef337aca866fbf3f2833ea5ea262560cd3affe5ea280ecc823e56887b65fc",
  "schema": "defs-flat/1",
  "source": "devices/ds2502/registers.toml",
  "profile": "public",
  "rows": [
+  {
+   "unit": "ds2502",
+   "kind": "register",
+   "name": "data_byte",
+   "offset": 0,
+   "access": "rw",
+   "width": 8,
+   "count": 128,
+   "stride": 1,
+   "space": "data",
+   "reset": 255,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 5, 6, 10 and 11 (Figure 5)"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "field",
+   "name": "data_byte.value",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "register",
+   "name": "rom_family_code",
+   "offset": 0,
+   "access": "r",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "rom",
+   "reset": 9,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 2 to 4 (Figure 3)"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "register",
+   "name": "rom_serial",
+   "offset": 1,
+   "access": "r",
+   "width": 8,
+   "count": 6,
+   "stride": 1,
+   "space": "rom",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 2 to 4 (Figure 3)"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "register",
+   "name": "rom_crc",
+   "offset": 7,
+   "access": "r",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "rom",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 3, 4 and 18"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "register",
+   "name": "scratchpad",
+   "offset": 0,
+   "access": "rw",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "scratch",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 3, 5 and 6 (Figures 1 and 5)"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "register",
+   "name": "status_write_protect",
+   "offset": 0,
+   "access": "rw",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "status",
+   "reset": 255,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 5, 6 and 12 (Figure 5)"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "field",
+   "name": "status_write_protect.used_pages",
+   "hi": 7,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "field",
+   "name": "status_write_protect.protect_page3",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "field",
+   "name": "status_write_protect.protect_page2",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "field",
+   "name": "status_write_protect.protect_page1",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "field",
+   "name": "status_write_protect.protect_page0",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "register",
+   "name": "status_redirect",
+   "offset": 1,
+   "access": "rw",
+   "width": 8,
+   "count": 4,
+   "stride": 1,
+   "space": "status",
+   "reset": 255,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 5 and 6 (Figure 5)"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "field",
+   "name": "status_redirect.new_page_complement",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "register",
+   "name": "status_reserved",
+   "offset": 5,
+   "access": "rw",
+   "width": 8,
+   "count": 2,
+   "stride": 1,
+   "space": "status",
+   "reset": 255,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 6 and 12 (Figure 5: byte 5 and byte 6 reserved for future expansion)"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "register",
+   "name": "status_factory",
+   "offset": 7,
+   "access": "r",
+   "width": 8,
+   "count": 1,
+   "stride": 1,
+   "space": "status",
+   "reset": 0,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 6, 10 and 12 (Figure 5)"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "word",
+   "name": "ADDRESS",
+   "width": 16,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 5, 10 and 11 (TA1 and TA2)"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "field",
+   "name": "ADDRESS.forced_zero",
+   "hi": 15,
+   "lo": 7,
+   "grade": "established"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "field",
+   "name": "ADDRESS.byte_address",
+   "hi": 6,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_ADDRESS_MAX",
+   "value": 127,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 11"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_BLANK_BYTE",
+   "value": 255,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 11"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_BUS_LOW_RESET_US",
+   "value": 120,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 14"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_BUS_RATE_MAX_BPS",
+   "value": 16300,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 14"
+  },
   {
    "unit": "ds2502",
    "kind": "constant",
@@ -90,6 +332,57 @@
   {
    "unit": "ds2502",
    "kind": "constant",
+   "name": "DS2502_CRC16_POLY",
+   "value": 32773,
+   "count": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_CRC16_VALID",
+   "value": 45057,
+   "count": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_CRC8_HEADER_BYTES",
+   "value": 3,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 10 and 18; Linux drivers/w1/slaves (w1_ds250x driver) w1_ds2502_read_page"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_CRC8_POLY_REFLECTED",
+   "value": 140,
+   "count": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_CRC8_ROM_BYTES",
+   "value": 7,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 3 and 18"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_CRC8_STATUS_BYTES",
+   "value": 8,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 10 and 18"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
    "name": "DS2502_CRC_INIT",
    "value": 0,
    "count": 1,
@@ -126,6 +419,50 @@
   {
    "unit": "ds2502",
    "kind": "constant",
+   "name": "DS2502_FAMILY_CODE_UNW",
+   "value": 137,
+   "count": 1,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_PAGE0_BASE",
+   "value": 0,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 6 (Figure 5)"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_PAGE1_BASE",
+   "value": 32,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 6 (Figure 5)"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_PAGE2_BASE",
+   "value": 64,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 6 (Figure 5)"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_PAGE3_BASE",
+   "value": 96,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 6 (Figure 5)"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
    "name": "DS2502_PAGE_BYTES",
    "value": 32,
    "count": 1,
@@ -135,11 +472,38 @@
   {
    "unit": "ds2502",
    "kind": "constant",
+   "name": "DS2502_PAGE_COUNT",
+   "value": 4,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 3 and 5 (Figure 5)"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_PROGRAM_CURRENT_MIN_MA",
+   "value": 10,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 14 and 17"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
    "name": "DS2502_PROGRAM_PULSE_US",
    "value": 480,
    "count": 1,
    "grade": "established",
    "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_REDIRECT_NONE",
+   "value": 255,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 5"
   },
   {
    "unit": "ds2502",
@@ -180,6 +544,51 @@
   {
    "unit": "ds2502",
    "kind": "constant",
+   "name": "DS2502_STATUS_WP_MASK",
+   "value": 15,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 6 (Figure 5)"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_T_DP_MIN_US",
+   "value": 5,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_T_DV_MIN_US",
+   "value": 5,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_T_FP_MAX_NS",
+   "value": 5000,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_T_FP_MIN_NS",
+   "value": 500,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
    "name": "DS2502_T_LOW0_MIN_US",
    "value": 60,
    "count": 1,
@@ -203,6 +612,24 @@
    "count": 1,
    "grade": "established",
    "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_T_LOWR_MAX_US",
+   "value": 15,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 19 (Figure 11)"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_T_LOWR_MIN_US",
+   "value": 1,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 19 (Figure 11)"
   },
   {
    "unit": "ds2502",
@@ -243,6 +670,24 @@
   {
    "unit": "ds2502",
    "kind": "constant",
+   "name": "DS2502_T_PP_MAX_US",
+   "value": 5000,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 21 and 22 (note 12)"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_T_PP_MIN_US",
+   "value": 480,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
    "name": "DS2502_T_RDV_US",
    "value": 15,
    "count": 1,
@@ -257,6 +702,51 @@
    "count": 1,
    "grade": "established",
    "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_T_RELEASE_MAX_US",
+   "value": 45,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 19 and 21"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_T_RELEASE_MIN_US",
+   "value": 0,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 19 and 21"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_T_RELEASE_TYP_US",
+   "value": 15,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_T_RP_MAX_NS",
+   "value": 5000,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_T_RP_MIN_NS",
+   "value": 500,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21"
   },
   {
    "unit": "ds2502",
@@ -302,6 +792,51 @@
    "count": 1,
    "grade": "established",
    "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_T_SU_MAX_US",
+   "value": 1,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 19, 21 and 22 (note 5)"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_VPP_MAX_MV",
+   "value": 12000,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_VPP_MIN_MV",
+   "value": 11500,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_VPUP_MAX_MV",
+   "value": 6000,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, page 21"
+  },
+  {
+   "unit": "ds2502",
+   "kind": "constant",
+   "name": "DS2502_VPUP_MIN_MV",
+   "value": 2800,
+   "count": 1,
+   "grade": "established",
+   "from": "Maxim DS2502 1Kb Add-Only Memory datasheet, document 19-5075, revision 12/11, pages 21 and 22 (note 13)"
   }
  ]
 }

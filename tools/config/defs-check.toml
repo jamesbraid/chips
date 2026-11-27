@@ -498,6 +498,11 @@ prose_offsets = false
 group = "ds1685"
 prose_offsets = false
 
+# prose_offsets = false: the docs quote command bytes, reset values and flash addresses that collide with other offsets.
+[units.ds2502]
+group = "ds2502"
+prose_offsets = false
+
 [gen.qemu]
 board = "SGI"
 
@@ -544,3 +549,5 @@ board = "IP32"
 board = "IP32"
 
 [gen.qemu.units.ad1843]
+
+[gen.qemu.units.ds2502]
