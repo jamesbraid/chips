@@ -26,7 +26,7 @@ facts but no source states it. **Unknown** means it is not settled, with the rou
   the public Linux IP27 header as the reading states it. Neither public tree is checked out in this clone, so
   neither was re-read for this page.
 
-No vendor source text was used. The facts below come from the binary reading and the published guide.
+The facts below come from the binary reading, the published guide and, where marked, the public IRIX 6.5.7m tree (read for facts, nothing copied).
 
 ## Already covered elsewhere
 
@@ -65,9 +65,10 @@ This page does not restate them.
 | Fact | Grade | Evidence and limit |
 |---|---|---|
 | The kernel gives compact node id *i* to the NASID in entry *i* of the node table in the global data area. The table has 128 halfword entries and the kernel skips empty ones. A second, short table marked by a four-letter tag can add up to four more nodes. | established for the node ids | The node-probe loop walks 128 halfword entries. Each non-empty entry is stored into both lookup arrays and passed, with its index, to the per-node processor routine. OpenBSD's walk agrees. |
-| Processors are numbered in the order the node loop adds them, so processor order follows table order, not ascending NASID. | inferred | The processor-numbering code inside the per-node routine was not traced. |
+| The kernel does not number processors itself. In the IRIX 6.5.7m public source (IP27, `irix/kern/ml/SN/promif.c`, `cpu_node_probe` and `do_cpumask`) each processor's number is the virtual id stored in its CPU record of the configuration data the PROM builds; the per-node routine only records which compact node holds it and sets the enabled bit. The kernel then asserts that processor numbers rise with compact node id (numbers of a disabled processor may break the order). So processor order follows table order, not ascending NASID, provided the PROM assigns virtual ids that way. | established (IP27, 6.5.7m source); inferred (IP35, 6.5.30 kernel not re-read) | Which routine of the IP35 PROM assigns the virtual ids, and how it orders them across nodes, is not read. Route: the PROM's store to the CPU record's virtual-id field. |
 | The first physical memory click is computed from the lowest NASID in the table, not from node 0 or the console node. | established | The first-click routine calls a lowest-NASID helper and turns the result into a 16 KiB click. |
 | A running kernel reads its own NASID from the local block identity word at each use, and builds its NASID tables once, at boot. It never reads local-block scratch 1, where the PROM is said to post a peer's number (the PROM's use of scratch 1 is not sourced here). It has no handler for a renumbering. A rewrite of the identity word under a running kernel is undefined and, by the code, fails at the next use. | inferred | Code read, not run. |
+| The IRIX 6.5.7m kernel (IP27) does not require the boot node, or the console node, to be compact node 0 or to have the lowest NASID. It takes `master_nasid` from the node of the processor it boots on and asserts that the compact id it finds for that processor maps back to the same NASID (`irix/kern/ml/SN/init.c`, `mlreset`); the console node is read separately from the console record of the PROM's configuration data (`irix/kern/ml/SN/promif.c`, `get_console_nasid`) and is used to find the console IOC3. Only the source's simulator path, which fakes the PROM, forces the master to compact node 0 (`init_gda`); it is not used with a real PROM. | established (IP27, 6.5.7m source); inferred (IP35, 6.5.30 kernel not re-read) | Whether the IP35 PROM places the master node first in the table is the node-table row below. |
 | Who fills the node table, and in what order, is not settled. No store to the table was found among the PROM stores read. If the PROM fills it in discovery order, compact node 0 is the master and the table is not sorted. If it sorts, node ids ascend with NASID. | unknown | Route: a trace of every store to the table during a PROM run. |
 
 ## Consequence for the Cx-brick
@@ -86,7 +87,6 @@ This page does not restate them.
 | The flag-word bit that skips the offset and coarse settings, and what sets it | A trace of the PROM's flag-word stores |
 | The type numbers of the discovery table, and which one is a hub | A source for the table's type codes |
 | What fills the node table, and in what order | A trace of every store to the table during a PROM run |
-| Whether IRIX needs the console node to be node 0 or the lowest NASID | The kernel's boot-node selection |
-| The processor numbering inside the node loop | A read of the per-node routine |
+| Which PROM routine assigns processor virtual ids, and in what order across nodes | The PROM's store to the CPU record's virtual-id field |
 | The NASID base *n* and the order with fewer than four boards | A real `hinv -v` with NASIDs, from a brick with fewer boards |
 | The real board-to-port wiring of the Cx-brick router board | A router-board schematic or photograph, or a real `hinv -v` with NASIDs |

@@ -1,9 +1,10 @@
 # PCI discovery and the Origin 200 device-number map
 
 Status: imported from published sources, not independently reviewed. Labels follow [AGENTS.md](../../AGENTS.md).
-The device-number map rests on the owner's guide and public `hinv` listings. The guest-slot behaviour is a
-reading of IRIX software (source not cited) that no chips binary has been checked against yet; it stays **inferred**
-until the route in [open questions](../../questions/README.md) settles it.
+The device-number map rests on the owner's guide and public `hinv` listings. The guest-slot behaviour is
+**established** for the IRIX 6.5.7m public source (`irix-657m-src`: `irix/kern/io/pcibr.c`, `irix/kern/ml/SN/iograph.c`).
+That the 6.5.22 and 6.5.30 IP27 kernels, which carry the routine under the name `pcibr_slot_guest_info_init`, do the
+same is **inferred**: those objects were not read against the source.
 
 This page holds no register contract. The Bridge registers are in [bridge-family.md](../../devices/bridge/family.md) and
 the configuration-space addressing the kernel uses is in [bridge-pci-driver-windows.md](../../software/kernel/bridge-pci-driver-windows.md)
@@ -21,7 +22,7 @@ for any card or on-board part.
 | 0 | On-board QLogic SCSI adapter (`1077:1020`) | Listings of the on-board QLogic at PCI slots 0 and 1 [5][6][7] | observed |
 | 1 | On-board QLogic SCSI adapter (`1077:1020`) | Same listings [5][6][7] | observed |
 | 2 | Integrated IOC3 (Ethernet, serial, parallel, keyboard and mouse, real-time clock, one-wire identity) | IRIX `hinv` path `xtalk/8/pci/2` [6]; the sub-device list is from the kernel reading in [8] | observed (IOC3 at 2); inferred (sub-device list) |
-| 3 | Guest half of the dual-slot pairing with device 2. Skipped before any configuration read, given a bare placeholder record and no driver | IRIX software (source not cited), reading [8] | inferred |
+| 3 | Guest half of the dual-slot pairing with device 2. Skipped before any configuration read, given a bare placeholder record and no driver | IRIX 6.5.7m source (`sn00_vmc` in `irix/kern/ml/SN/iograph.c` and `pcibr_attach` in `irix/kern/io/pcibr.c`); reading [8] | established (6.5.7m source); inferred (later builds) |
 | 4 | Not a chassis slot. Whether anything answers here is not known | The owner's guide lists slots 5, 6 and 7 only [1]; no listing shows a device at 4 | unknown |
 | 5 | Option slot, chassis label 5 | Guide: "provide PCI IDs 5, 6, and 7" [1]; a card at `pci id 5` in a PROM listing [2] | established (the label); inferred (that the chassis label is the PCI ID) |
 | 6 | Option slot, middle chassis slot | Guide [1]; a card in the middle slot reported at PCI slot 6 [3][4]; a card at device 6 [5] | established (the label); observed (the chassis position) |
@@ -69,30 +70,43 @@ from a Bridge specification.
 
 After the probe walk the kernel creates a bare device record for each device number that produced no information.
 A guest slot gets one too. That record has no vendor ID and no device ID. It is linked to its host device number
-by host and guest graph edges. Its configuration space is never read, and no driver binds to it. **Inferred**
-(kernel reading [8]).
+by host and guest graph edges. Its configuration space is never read, and no driver binds to it. **Established** for
+the 6.5.7m source (`pcibr_attach`: the probe, the address-space assignment and the device-attach loops each `continue`
+past a slot whose `has_host` flag is set, before any configuration read; a later loop builds the bare record for every
+slot that has none, with no-function, no-vendor and no-device values, and adds the host and guest edges only for slots that have a host).
+**Inferred** for the shipped 6.5.22 and 6.5.30 builds.
 
 ### Origin 200 platform marking
 
 When the platform setup recognises the base I/O as an Origin 200 I/O board, it marks device 3 as the guest of
 device 2. It also declares the IOC3's sub-functions on device 2. This is the only dual-slot marking the Origin
-200 platform code makes. Every other device number is left to the walk. **Inferred** from IRIX software (source not cited)
-reading [8]. The IP27 and IP30 kernels both call the guest-information routine that marks a slot's guest
-(`pcibr_slot_guest_info_init` is named in [ip27-kernel-bridge-routines.md](../../software/kernel/ip27/bridge-routines.md) and
-[ip30-kernel-bridge-routines.md](../../software/kernel/ip30/bridge-routines.md)). Its body has not been read against an
-Origin 200 build. The pairing is also described as a reading of IRIX software (source not cited) only, so a second IRIX 6.5.x release is
-needed before it is treated as stable across that line.
+200 platform code makes. **Established** for the 6.5.7m source: the Origin 200 base-I/O set-up routine (`sn00_vmc`,
+which also registers the inventory entry for the Origin 200 I/O board) calls the Bridge hint routine for
+dual slots with host 2 and guest 3, then the sub-device hint for device 2 (Ethernet, serial, keyboard and mouse,
+real-time, parallel, one-wire and generic functions), fixes the response-buffer allocation and installs a response-buffer
+callback. The Bridge driver turns the hint into the per-slot host record at attach.
+**Inferred** for the shipped 6.5.22 and 6.5.30 kernels (the guest-information routine named in
+[ip27-kernel-bridge-routines.md](../../software/kernel/ip27/bridge-routines.md) and
+[ip30-kernel-bridge-routines.md](../../software/kernel/ip30/bridge-routines.md) is the same mechanism under another name).
 
-The reason given for the pairing is that the IOC3 and device 3 share one Bridge slot's request, grant and
-interrupt lines. No source in this repository states that wiring, so it is **unknown**.
+The same 6.5.7m source marks the other base-I/O boards the same way: the IP30 (Octane) base I/O pairs host 2 with
+guest 4 (`irix/kern/ml/RACER/IP30.c`), the Origin 2000 base I/O board pairs host 2 with guest 4
+(`irix/kern/io/io6.c`), and the four-Ethernet board pairs hosts 0 to 3 with guests 4 to 7 (`irix/kern/io/menet.c`).
+The Origin 200 pairing is therefore 2 with 3, not 2 with 4; an emulated Origin 200 must not borrow the other boards' guest slot.
+
+The reason for the pairing is stated in the Bridge driver's private header (`irix/kern/sys/PCI/pcibr_private.h`): an IOC3 can make use of more than one
+request, grant and interrupt line set, the slot whose IDSEL the device answers is the host, and the slot numbers whose bits
+it takes are the guests. The IP30 hint comment says the same for slot 4 (request, grant and the INTA line). **Established**
+(source text). Which physical Origin 200 board traces carry the stolen lines is not given: **unknown**.
+For a second 6.5.x release the 6.5.7m source is itself a second release beside the 6.5.22 and 6.5.30 binaries: it marks the same pairing, which closes
+the earlier open item.
 
 ## Open questions
 
 These are listed in [open questions](../../questions/README.md) with routes:
 
-- Whether the guest marking and placeholder record match the IP27 kernel's Origin 200 path, by reading the
-  guest-information routine and its caller in the IP27 build.
-- Whether a second IRIX 6.5.x release marks the same pairing.
+- Whether the 6.5.22 and 6.5.30 IP27 kernels' guest-information routine and its caller match the 6.5.7m source's
+  mechanism (the source settles the mechanism and the 2-with-3 pairing; the binaries are not checked).
 - The chassis position of the card at PCI device 5 and 7, which the PROM listing may number differently.
 - Whether anything answers at device 4, and what is wired there.
 

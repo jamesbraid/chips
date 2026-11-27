@@ -35,21 +35,29 @@ The file is a scan with no text layer; the pages cited were read as images.
 | Twenty-one address lines reach 16-bit words, so a full 2M x 16 array is 2^21 words, or 4 MiB, not 2 MiB. | inferred | arithmetic on `SSRAM_A(20:0)` and the 2M x 16 limit |
 | Which array size the board wires, and whether address bits above the fitted part alias back into it, is unknown. | unknown | board wiring |
 
-## Conflict: bit 31 on the IP30 Bridge
+## Bit 31 on the IP30 Bridge: settled
 
 The IRIX kernel's `pcibr_map` sets control bit 31 and `pcibr_unmap` clears it (the widget control row in
-`devices/bridge/README.md`). The specification names bit 31 as the flash write enable. Either the kernel
-toggles flash writes around device mapping, or the bit means something else in the chip revision the
-IP30 board carries. The sources read here do not decide which. Settling it needs the kernel's
-`pcibr_map` call sites read in full, or a published revision of the Bridge specification that
-redefines the bit.
+`devices/bridge/README.md`). That is not a conflict with the specification's `FLASH_WR_EN`. In the IRIX 6.5.7m
+public source (`irix/kern/io/pcibr.c`, `pcibr_map` and `pcibr_unmap`) the set is guarded: `pcibr_map` sets the bit
+only after a successful mapping whose offset is the flash base (`0xc00000`) or whose length reaches past it, and
+reads the register back at once. `pcibr_unmap` clears the bit if it is set. The source comment calls this a
+stopgap in favour of a real flash driver. That driver exists in the same tree (`irix/kern/io/sflash.c`,
+`irix/kern/io/lio/sflash.c`): it sets the bit with a read-back before probing or programming, and clears it
+afterwards. So control bit 31 is the flash write enable on every path the source shows, and no path
+uses it for anything else. Established for the 6.5.7m source; the 6.5.22 and 6.5.30 kernel objects were not
+re-read, so that they match is inferred.
+
+The same probe also settles an alternate flash position: `sflash.c` looks for the flash identification at
+`0xc00000`, and if the manufacturer and device codes do not match, tries `0xc00000 + 0x200000` (`0xe00000`), the
+comment saying a damaged flash may have to be recovered from the second address. That is the second window the
+"Not imported" list below names; its use is established, the board wiring that makes a part answer there is not.
 
 ## Unknown
 
 - The fitted flash part and its size.
 - The board wiring of `FLASH_SELECT`, the upper address lines and the chip-select routing.
 - The Crosstalk response to a refused flash write.
-- The meaning of control bit 31 on the IP30 Bridge (see the conflict above).
 
 ## Not imported
 
@@ -57,7 +65,7 @@ redefines the bit.
   manufacturer's command table would describe the wrong chip if the board carries another.
 - The flash identification and programming sequences the IP30 PROM issues. The IP30 PROM image is not
   held in this clone, and repository facts come from the binaries and published sources.
-- An alternate flash window at `0xe00000`. The public header that names it is not in this clone.
+- Board wiring of the alternate flash window at `0xe00000` (the probe is described above; the wiring is not in any source held).
 - Crosstalk read and write size rules for the flash window. The passages read (printed pages 6, 12,
   13, 20, 21, 55, 88) do not state them. Chapter 6 (error cases, printed pages 77 to 84) and section
   8.3 (PCI operations, printed pages 98 to 100) are the next place to look.
