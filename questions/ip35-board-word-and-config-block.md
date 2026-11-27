@@ -44,7 +44,7 @@ and `hubni.h` / `hubni_next.h` (SN1 headers); OpenBSD `sys/arch/sgi/sgi/ip27_mac
    the kudzu repository, `docs/klconfig.md`, "The IP35 node class nibble").
    Re-surveyed 2026-11-27 (6.210 outer segment, disassembly listing): 56 loads of either pool word. In 55 an
    `andi ...,0xf000` follows within 45 instructions; the 56th (0x1fc57994) keeps the address in a register and
-   masks 0xf000 at each of its later loads (0x1fc57b6c, 0x1fc57bd4, 0x1fc57ce0). The survey found no other mask in those windows beyond
+   masks 0xf000 at each of its later loads (0x1fc57b68, 0x1fc57bd4, 0x1fc57ce0). The survey found no other mask in those windows beyond
    the low-bit fallback of item 4, so the PROM does not constrain what bits 11:4, 63:16 or (outside that fallback)
    bits 3:0 read on hardware.
    The count and masks are established for this segment; the nested image was not re-surveyed.
