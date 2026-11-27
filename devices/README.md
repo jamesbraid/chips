@@ -95,6 +95,8 @@
 | [r5000_cp0/](r5000_cp0/registers.md) | MIPS R5000 CP0 Config, Status, PageMask and LLAddr field positions, and FCR31 flags | Constants for the R5000 processor's CP0 registers and FCR31 as the NEC VR5000 user's manual lays them out: the... |
 | [r5000_identity/](r5000_identity/registers.md) | MIPS R5000 family processor identity, reset entries, cache geometry and TLB size | Constants for the R5000 processor line as the NEC VR5000 user's manual and the MIPS R5000 overview describe it: the... |
 | [rad1/](rad1/README.md) | SGI RAD audio controller, PCI 10a9:0005 | Mode: no-spec. |
+| [rm5271/](rm5271/README.md) | RM5271: the QED processor on the O2's 300 MHz module | This page records what is known of the QED RM5271 as fitted to the O2's 300 MHz module (SGI marketing name "RM5200"... |
+| [rm7000a/](rm7000a/README.md) | RM7000A: the PMC-Sierra processor on the O2+'s 350 MHz module | This page records what is known of the PMC-Sierra RM7000A as fitted to the O2+'s 350 MHz module: the identity words... |
 | [router/](router/README.md) | Router (SN0 and SN1 network router) | Mode: no-spec (see references/documents/specs.md: no specification is held). |
 | [router_nl4/](router_nl4/README.md) | NUMAlink 4 router (R-brick, CR-brick, Dense router module, IRU routers) | The NUMAlink 4 router is the eight-port crossbar that joins SHub 2 and TIO nodes in the later Altix machines. |
 | [router_origin2000/](router_origin2000/README.md) | Origin 2000 network router (CrayLink) | The router is the six-port CrayLink switch that joins the Hubs of an Origin 2000 or Onyx2 module and, through... |
