@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 d042c9646d425ed3ccaff500ae6c00742bad23b832f00ee595a0da2c01aeb28e -->
+<!-- input sha256 79c41adf881ddfca423a7b5a4e42d3a7921d93cf7fffae1505e2347d7c2bb14f -->
 <genxml unit="shub2" prefix="SHUB2" title="SHub 2 registers outside the I/O interface, differences from SHub 1">
   <doc>SHub 2 offsets the SGI Linux ia64 platform header defines (SH2_ names) cite it; the rest are read from the SHub 2 PROM and cite no published source. Registers the header defines only for SHub 1 are removed; for those, SHub 2's address is not in the sources read (unknown). Field layouts not patched here are the SHub 1 ones: the header gives one set of field macros for both chips. Registers added from the SHub 2 firmware (grade and site named on each) give the 32-bit offset in the local window; add 0x2_0000_0000 for the address the firmware uses.</doc>
   <struct name="X_DIMM_CFG" size="8" grade="established" register="yes" offset="0x10000" access="rw" reset="unknown">
@@ -157,6 +157,9 @@
     <field name="bit_3" start="3" size="1" type="uint" grade="inferred"/>
     <field name="sys_size" start="0" size="3" type="uint" grade="inferred"/>
   </struct>
+  <struct name="DIR_PRESVEC_DQLP" size="8" grade="established" register="yes" offset="0x30100" access="w" count="4" stride="16" reset="unknown">
+    <doc>Four presence-vector registers 0x10 apart. The firmware writes entry i with the same word it writes to entry i of the node-present table; for a one-node system word 0 is 1 (inferred) and the others 0. Only the group of four that holds the node's own number is written here. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; no source defines the reset value.</doc>
+  </struct>
   <struct name="DIR_LOCVEC_DQLP" size="8" grade="established" register="yes" offset="0x30200" access="w" count="8" stride="16" reset="unknown">
     <doc>Eight local-vector registers 0x10 apart, all set to ones at initialisation. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; no source defines the reset value.</doc>
   </struct>
@@ -222,6 +225,9 @@
   </struct>
   <struct name="DIR_CONFIG_DQRP" size="8" grade="established" register="yes" offset="0x50000" access="rw" reset="unknown">
     <doc>Twin of DIR_CONFIG_DQLP; the firmware writes the same value. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; no source defines the reset value.</doc>
+  </struct>
+  <struct name="DIR_PRESVEC_DQRP" size="8" grade="established" register="yes" offset="0x50100" access="w" count="4" stride="16" reset="unknown">
+    <doc>Twin of DIR_PRESVEC_DQLP in the right-hand block, same values, written right after each left-hand entry. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; no source defines the reset value.</doc>
   </struct>
   <struct name="DIR_LOCVEC_DQRP" size="8" grade="established" register="yes" offset="0x50200" access="w" count="8" stride="16" reset="unknown">
     <doc>Eight registers 0x10 apart, all set to ones. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; no source defines the reset value.</doc>
@@ -326,6 +332,10 @@
     <field name="sharing_mode" start="46" size="2" type="uint" grade="established"/>
     <field name="node_id" start="32" size="14" type="uint" grade="established"/>
     <field name="revision" start="28" size="4" type="uint" grade="established"/>
+  </struct>
+  <struct name="NODE_PRESENT_TABLE" size="8" grade="established" register="yes" offset="0x10061400" access="rw" count="128" stride="8" reset="unknown">
+    <doc>Present-node table: 128 consecutive 8-byte registers, each holding the presence word for a group of nodes in the node's sharing mode. The memory-controller set-up writes all of them once, in four-register groups, never reads them back, and does not poll; a one-node system has word 0 equal to 1 and the rest 0 (inferred). A later routine reads them. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; no source defines the reset value.</doc>
+    <field name="nodes" start="0" size="64" type="uint" grade="inferred"/>
   </struct>
   <struct name="VEC_DATA" size="8" grade="established" register="yes" offset="0x10067000" access="rw" reset="unknown">
     <doc>Vector request data: the PROM stores the value to write here before a vector write. Plain storage satisfies it. The PROM reaches it only through the node's global window (even node id 0x3_0000_0000 | id &lt;&lt; (40 - V), odd id the TIO form) and never forms the 0x2_ address; the offset is relative to that window. The name is the PROM's own register-name table, not Linux.</doc>

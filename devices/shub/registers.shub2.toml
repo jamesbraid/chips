@@ -903,6 +903,42 @@ reset = "unknown"
 from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) same loop as DIR_LOCVEC_DQLP"
 doc = "Eight registers 0x10 apart, all set to ones. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; no source defines the reset value."
 
+[add.registers.dir_presvec_dqlp]
+offset = 0x30100
+count = 4
+stride = 0x10
+access = "w"
+width = 64
+grade = "established"
+reset = "unknown"
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4886c0 (group loop at 0xff488f00, store call 0xff488fec), store of the word that also goes to NODE_PRESENT_TABLE"
+doc = "Four presence-vector registers 0x10 apart. The firmware writes entry i with the same word it writes to entry i of the node-present table; for a one-node system word 0 is 1 (inferred) and the others 0. Only the group of four that holds the node's own number is written here. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; no source defines the reset value."
+
+[add.registers.dir_presvec_dqrp]
+offset = 0x50100
+count = 4
+stride = 0x10
+access = "w"
+width = 64
+grade = "established"
+reset = "unknown"
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) routine 0xff4886c0 (store call 0xff4890dc)"
+doc = "Twin of DIR_PRESVEC_DQLP in the right-hand block, same values, written right after each left-hand entry. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; no source defines the reset value."
+
+[add.registers.node_present_table]
+offset = 0x10061400
+count = 128
+stride = 8
+access = "rw"
+width = 64
+grade = "established"
+reset = "unknown"
+from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (name, one record with field NODES), routine 0xff4886c0 (store call 0xff488dcc; the 128-entry count is the loop bound ar.lc=127 and the 1024-byte buffer, inferred), reader loop in routine 0xff48a480 (site 0xff48a69c)"
+doc = "Present-node table: 128 consecutive 8-byte registers, each holding the presence word for a group of nodes in the node's sharing mode. The memory-controller set-up writes all of them once, in four-register groups, never reads them back, and does not poll; a one-node system has word 0 equal to 1 and the rest 0 (inferred). A later routine reads them. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; no source defines the reset value."
+
+[add.registers.node_present_table.fields]
+nodes = { bits = [63, 0], grade = "inferred", from = "SAL 1.54 PROM (shub2snprom.bin, snprom 10.54) register-name table (field name NODES only; no position given)", doc = "Presence bits for the group of nodes; the bit layout depends on the sharing mode and is not decoded." }
+
 [add.registers.dir_privec_dqlp]
 offset = 0x30300
 count = 8

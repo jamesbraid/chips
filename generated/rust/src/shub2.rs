@@ -1,6 +1,6 @@
 // @generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 d042c9646d425ed3ccaff500ae6c00742bad23b832f00ee595a0da2c01aeb28e
+// input sha256 79c41adf881ddfca423a7b5a4e42d3a7921d93cf7fffae1505e2347d7c2bb14f
 // SHub 2 registers outside the I/O interface, differences from SHub 1
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1011,6 +1011,13 @@ pub mod dir_config_dqlp {
         }
     }
 }
+/// Four presence-vector registers 0x10 apart. The firmware writes entry i with the same word it writes to entry i of the node-present table; for a one-no (established)
+pub mod dir_presvec_dqlp {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x30100;
+    pub const COUNT: u32 = 4;
+    pub const STRIDE: u64 = 16;
+}
 /// Eight local-vector registers 0x10 apart, all set to ones at initialisation. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own (established)
 pub mod dir_locvec_dqlp {
     pub const WIDTH: u32 = 64;
@@ -1340,6 +1347,13 @@ pub mod amo_cfg_1 {
 pub mod dir_config_dqrp {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x50000;
+}
+/// Twin of DIR_PRESVEC_DQLP in the right-hand block, same values, written right after each left-hand entry. Offset in the local window (add 0x2_0000_0000 (established)
+pub mod dir_presvec_dqrp {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x50100;
+    pub const COUNT: u32 = 4;
+    pub const STRIDE: u64 = 16;
 }
 /// Eight registers 0x10 apart, all set to ones. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux (established)
 pub mod dir_locvec_dqrp {
@@ -1861,6 +1875,23 @@ pub mod node_id {
     pub mod revision { // bits 31:28, established
         pub const SHIFT: u32 = 28;
         pub const MASK: u64 = 0xf;
+        pub const fn get(v: u64) -> u64 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u64, x: u64) -> u64 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// Present-node table: 128 consecutive 8-byte registers, each holding the presence word for a group of nodes in the node's sharing mode. The memory-contr (established)
+pub mod node_present_table {
+    pub const WIDTH: u32 = 64;
+    pub const OFFSET: u64 = 0x10061400;
+    pub const COUNT: u32 = 128;
+    pub const STRIDE: u64 = 8;
+    pub mod nodes { // bits 63:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u64 = 0xffffffffffffffff;
         pub const fn get(v: u64) -> u64 {
             (v >> SHIFT) & MASK
         }

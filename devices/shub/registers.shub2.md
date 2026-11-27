@@ -1,6 +1,6 @@
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 d042c9646d425ed3ccaff500ae6c00742bad23b832f00ee595a0da2c01aeb28e -->
+<!-- input sha256 79c41adf881ddfca423a7b5a4e42d3a7921d93cf7fffae1505e2347d7c2bb14f -->
 
 # SHub 2 registers outside the I/O interface, differences from SHub 1
 
@@ -35,6 +35,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `mmrbist_base` | 0x20080 | w | 64 |  |  | unknown | established |  |
 | `mmrbist_ctl` | 0x20088 | rw | 64 |  |  | unknown | established |  |
 | `dir_config_dqlp` | 0x30000 | rw | 64 |  |  | unknown | established |  |
+| `dir_presvec_dqlp` | 0x30100 | w | 64 | 4 |  | unknown | established |  |
 | `dir_locvec_dqlp` | 0x30200 | w | 64 | 8 |  | unknown | established |  |
 | `dir_privec_dqlp` | 0x30300 | w | 64 | 8 |  | unknown | established |  |
 | `dir_timer_dqlp` | 0x30400 | w | 64 |  |  | unknown | established |  |
@@ -49,6 +50,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `y_bist_err_l` | 0x38830 | r | 64 | 4 |  | unknown | established |  |
 | `amo_cfg_1` | 0x4b000 | rw | 64 |  |  | unknown | established |  |
 | `dir_config_dqrp` | 0x50000 | rw | 64 |  |  | unknown | established |  |
+| `dir_presvec_dqrp` | 0x50100 | w | 64 | 4 |  | unknown | established |  |
 | `dir_locvec_dqrp` | 0x50200 | w | 64 | 8 |  | unknown | established |  |
 | `dir_privec_dqrp` | 0x50300 | w | 64 | 8 |  | unknown | established |  |
 | `dir_timer_dqrp` | 0x50400 | w | 64 |  |  | unknown | established |  |
@@ -70,6 +72,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `lb_pi_gclk_sel` | 0x10060800 | w | 64 |  |  | unknown | established |  |
 | `ipi_access` | 0x10060c00 | rw | 64 | 4 |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `node_id` | 0x10060f00 | rw | 64 |  |  | unknown | established |  |
+| `node_present_table` | 0x10061400 | rw | 64 | 128 |  | unknown | established |  |
 | `vec_data` | 0x10067000 | rw | 64 |  |  | unknown | established |  |
 | `vec_parms` | 0x10067080 | rw | 64 |  |  | unknown | established |  |
 | `vec_route` | 0x10067100 | rw | 64 |  |  | unknown | established |  |
@@ -352,6 +355,12 @@ Directory configuration. The firmware reads it and merges: bits 2:0 from the nod
 | 3 | `bit_3` | inferred |  |  | Set by the firmware. |
 | 2:0 | `sys_size` | inferred |  |  | System size class derived from a 16-bit count the routine extracts from bits 16:1 of its argument. |
 
+### Register `dir_presvec_dqlp`
+
+Four presence-vector registers 0x10 apart. The firmware writes entry i with the same word it writes to entry i of the node-present table; for a one-node system word 0 is 1 (inferred) and the others 0. Only the group of four that holds the node's own number is written here. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; no source defines the reset value.
+
+Array of 4 registers, stride 16.
+
 ### Register `dir_locvec_dqlp`
 
 Eight local-vector registers 0x10 apart, all set to ones at initialisation. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; no source defines the reset value.
@@ -481,6 +490,12 @@ AMO cache configuration: the firmware reads it and sets bits 3:2. Offset in the 
 ### Register `dir_config_dqrp`
 
 Twin of DIR_CONFIG_DQLP; the firmware writes the same value. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; no source defines the reset value.
+
+### Register `dir_presvec_dqrp`
+
+Twin of DIR_PRESVEC_DQLP in the right-hand block, same values, written right after each left-hand entry. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; no source defines the reset value.
+
+Array of 4 registers, stride 16.
 
 ### Register `dir_locvec_dqrp`
 
@@ -651,6 +666,16 @@ The node's identification word. Read by the firmware to find its own node number
 | 47:46 | `sharing_mode` | established |  |  | Sharing mode, set from the node count. The memory controller set-up also reads the word and writes it back with these two bits cleared (routine 0xff482c60, read 0xff48513c, deposit 0xff4851b6, write 0xff48526c). |
 | 45:32 | `node_id` | established |  |  | This node's number. |
 | 31:28 | `revision` | established |  |  | Chip revision, returned by a method of the node table and stored; no test of its value found. |
+
+### Register `node_present_table`
+
+Present-node table: 128 consecutive 8-byte registers, each holding the presence word for a group of nodes in the node's sharing mode. The memory-controller set-up writes all of them once, in four-register groups, never reads them back, and does not poll; a one-node system has word 0 equal to 1 and the rest 0 (inferred). A later routine reads them. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux; no source defines the reset value.
+
+Array of 128 registers, stride 8.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 63:0 | `nodes` | inferred |  |  | Presence bits for the group of nodes; the bit layout depends on the sharing mode and is not decoded. |
 
 ### Register `vec_data`
 
