@@ -1,6 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/tpu/registers.toml by defs-gen - do not edit, change the source -->
-<!-- defs-gen 4 -->
+<!-- SPDX-License-Identifier: BSD-3-Clause -->
+<!-- defs-gen 5 -->
 <!-- input sha256 162d70e78801a8cf2afed4e789ef8d8108ea662a9434ed7a6806ea9c09b81408 -->
 <genxml unit="tpu" prefix="TPU" title="SGI Tensor Processing Unit (TPU) XIO board: widget, address translation, DMA and sequencer registers" from="shipped register header and shipped driver objects, read in full">
   <doc>Offsets, widths and field positions are the shipped register header; the driver objects read in full confirm every register the driver touches. The header gives names and masks, not behaviour: where a bit's effect is not shown by driver code it is unknown. Reset values are unknown throughout (the driver writes values after its own reset pulse; it reads no register before writing). Access letters record what the driver does, not what the hardware allows. The board is a Crosstalk widget with 32-bit widget registers, each at the odd word of an 8-byte slot (big-endian low word), and 64-bit sequencer registers.</doc>

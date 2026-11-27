@@ -1,5 +1,6 @@
 """generated from devices/mace_ps2/registers.toml by defs-gen - do not edit, change the source
-defs-gen 4
+SPDX-License-Identifier: BSD-3-Clause
+defs-gen 5
 input sha256 b243c79c86ba30bb30dbc062fb19e73de4b1f29d4f89d8d5f06a0348851208b4
 O2 MACE PS/2 keyboard and mouse ports"""
 

@@ -1,6 +1,7 @@
 /* generated from formats/l1_requests/format.toml by defs-gen - do not edit,
  * change the source */
-/* defs-gen 4 */
+/* SPDX-License-Identifier: BSD-3-Clause */
+/* defs-gen 5 */
 /* input sha256 9b3aa784db21ee484f4206cd4dc8b9729cd11cf3f9d9d9a81598e181b6c4e09d */
 /* request codes the Origin 3000 kernel sends to the brick controller */
 #ifndef L1_GEN_H

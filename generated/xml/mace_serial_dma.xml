@@ -1,6 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/mace_serial_dma/registers.toml by defs-gen - do not edit, change the source -->
-<!-- defs-gen 4 -->
+<!-- SPDX-License-Identifier: BSD-3-Clause -->
+<!-- defs-gen 5 -->
 <!-- input sha256 19300f7ae4fa68e9d96bd9e29c17f5c211eaf7e783a9e5c89cb693d82aa408b4 -->
 <genxml unit="mace_serial_dma" prefix="MACE_SERIAL_DMA" title="O2 MACE serial port DMA channels: channel control, ring pointers and depth" from="published MACE 2.0 I/O ASIC specification: register tables (printed pages 122 and 127), serial ring buffer registers and ring placement (printed pages 127 and 128), packet formats (printed pages 129 and 130)">
   <doc>MACE serial DMA block for one serial port: the transmit and receive channel control, read and write pointers and depth. Offsets are from the port block base (constant BASE for port 1, PORT2_BASE for port 2; the two blocks use the same offsets). Index 0 of each register is the transmit channel and index 1 is the receive channel. The ring interrupt causes are in mace_isa, and the packet formats and ring placement are in devices/mace_serial_dma/mace-serial-dma.md.</doc>

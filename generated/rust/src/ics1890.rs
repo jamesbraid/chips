@@ -1,5 +1,6 @@
 // @generated from devices/ics1890/registers.toml by defs-gen - do not edit, change the source
-// defs-gen 4
+// SPDX-License-Identifier: BSD-3-Clause
+// defs-gen 5
 // input sha256 52545871a4e54a1aca0f24f7514741921bd377cec31fddd0bdc8372addafab54
 // ICS1890 10Base-T/100Base-TX PHYceiver, MII management registers (Octane base I/O)
 #![allow(dead_code)]

@@ -1,6 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/mace_i2c/registers.toml by defs-gen - do not edit, change the source -->
-<!-- defs-gen 4 -->
+<!-- SPDX-License-Identifier: BSD-3-Clause -->
+<!-- defs-gen 5 -->
 <!-- input sha256 f0218df77e6cc4e6833b3077b971708dfceab1f4e4adedef8240d601ed0fbbe1 -->
 <genxml unit="mace_i2c" prefix="MACE_I2C" title="O2 MACE two-wire (I2C) bus interface" from="published MACE 2.0 I/O ASIC specification (printed pages 149 to 151 and 181)">
   <doc>MACE two-wire bus interface: the configuration and reset register, its alias, the control and status register and the data register. Offsets are from the block base (constant BASE).</doc>

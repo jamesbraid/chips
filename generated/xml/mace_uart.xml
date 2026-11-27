@@ -1,6 +1,7 @@
 <?xml version="1.0" ?>
 <!-- generated from devices/mace_uart/registers.toml by defs-gen - do not edit, change the source -->
-<!-- defs-gen 4 -->
+<!-- SPDX-License-Identifier: BSD-3-Clause -->
+<!-- defs-gen 5 -->
 <!-- input sha256 44bd198b84a94775480bb82080661f75c0f85e570a972e202e1c92da4e1cf335 -->
 <genxml unit="mace_uart" prefix="MACE_UART" title="O2 MACE external 16550-compatible serial port: modem control and scratch registers" from="TI TL16PIR552PH data sheet, SLLS222A (December 1995, revised August 1996)">
   <doc>One external serial port of the MACE chip, a 16550-compatible UART. Offsets are from each port's base (the SERIAL_A_BASE and SERIAL_B_BASE constants here). Only the modem control and scratch registers are defined here; the rest of the register set is in platforms/ip32/mace-base.md.</doc>

@@ -1,5 +1,6 @@
 """generated from devices/heart/registers.toml by defs-gen - do not edit, change the source
-defs-gen 4
+SPDX-License-Identifier: BSD-3-Clause
+defs-gen 5
 input sha256 ae368d15e21d51d42b2115a87fdc90eb6aebf0433a74724323058784d2a713ad
 HEART (Octane system controller)"""
 

@@ -1,5 +1,6 @@
 // @generated from devices/ad1843/registers.toml by defs-gen - do not edit, change the source
-// defs-gen 4
+// SPDX-License-Identifier: BSD-3-Clause
+// defs-gen 5
 // input sha256 793ef35ea85ff56712263566a5b84f60700686034734790eb2096a4e6bb8c0ed
 // Analog Devices AD1843 stereo codec: the 29 internal registers
 #![allow(dead_code)]

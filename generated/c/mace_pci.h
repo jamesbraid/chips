@@ -1,6 +1,7 @@
 /* generated from devices/mace_pci/registers.toml by defs-gen - do not edit,
  * change the source */
-/* defs-gen 4 */
+/* SPDX-License-Identifier: BSD-3-Clause */
+/* defs-gen 5 */
 /* input sha256 a4ec575415d24ad2f4ef4a6ac2c95ab8b543400c4d5d5516e81c0abdeaacd74d */
 /* O2 MACE PCI host bridge control registers */
 #ifndef MACE_PCI_GEN_H

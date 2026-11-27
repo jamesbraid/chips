@@ -1,5 +1,6 @@
 """generated from devices/ds2502/registers.toml by defs-gen - do not edit, change the source
-defs-gen 4
+SPDX-License-Identifier: BSD-3-Clause
+defs-gen 5
 input sha256 a77869419feb1e859092fec3ab6d2c09ff24d5127377e4aee38474f01629f26b
 Maxim DS2502 1 Kbit add-only 1-Wire memory: ROM, commands, memory layout and timing"""
 

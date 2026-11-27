@@ -1,6 +1,7 @@
 /* generated from devices/mace_audio/registers.toml by defs-gen - do not edit,
  * change the source */
-/* defs-gen 4 */
+/* SPDX-License-Identifier: BSD-3-Clause */
+/* defs-gen 5 */
 /* input sha256 8ed630f47f7a381ce51df278452fcfcb5e7683233cc47f54530fb374b8f1850a */
 /* O2 MACE audio interface: codec command, stereo DMA ring control and pointers
  */

@@ -1,5 +1,6 @@
 // @generated from devices/aic7880/registers.toml by defs-gen - do not edit, change the source
-// defs-gen 4
+// SPDX-License-Identifier: BSD-3-Clause
+// defs-gen 5
 // input sha256 4f529a3fa1127aad069f7397973eb46cfd2d3e76d824d299bbcd03a9d462a930
 // Adaptec AIC-7880 SCSI controller on the O2: host DMA and SCB register contract
 #![allow(dead_code)]

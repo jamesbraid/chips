@@ -1,6 +1,7 @@
 /* generated from devices/bcm5701/registers.toml by defs-gen - do not edit,
  * change the source */
-/* defs-gen 4 */
+/* SPDX-License-Identifier: BSD-3-Clause */
+/* defs-gen 5 */
 /* input sha256 b5e566b6764828de2a6a84d011da9ac203600b9408a51e1e3144d9e9bdc71c19 */
 /* Broadcom BCM5701 gigabit Ethernet controller (PCI 14e4:1645), identity and
  * the values IRIX's driver programs */

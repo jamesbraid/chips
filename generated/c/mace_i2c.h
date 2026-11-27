@@ -1,6 +1,7 @@
 /* generated from devices/mace_i2c/registers.toml by defs-gen - do not edit,
  * change the source */
-/* defs-gen 4 */
+/* SPDX-License-Identifier: BSD-3-Clause */
+/* defs-gen 5 */
 /* input sha256 f0218df77e6cc4e6833b3077b971708dfceab1f4e4adedef8240d601ed0fbbe1 */
 /* O2 MACE two-wire (I2C) bus interface */
 #ifndef MACE_I2C_GEN_H
