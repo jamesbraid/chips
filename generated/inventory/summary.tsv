@@ -1,14 +1,14 @@
 table	rows	out_of_scope	understood	understood_with_open	understood_distinct	templated	located	named_only	undocumented	no_software_dependency	pct_understood	pct_located_or_better	pct_mentioned	pct_done	unresolved_sites	truncated	audited_real_pct	audited_sample	audited_date	computes	reused	multi_unit	shared_address	address_unknown	input
-binaries	3092	0	626	0	626	3	4	170	2292	0	20.2	20.4	25.9	20.2							0				
-functions	6836	91457	1199	188	921	3688	3887	1651	99	0	17.5	74.4	98.6	17.5			85.0	20	2026-11-02		0	0	18	0	
-functions (distinct names)	2570	21681	648	153	644	1828	1862	27	33	0	25.2	97.7	98.7	25.2							0				
+binaries	3092	0	625	0	625	4	5	177	2285	0	20.2	20.4	26.1	20.2							0				
+functions	6836	91457	1204	188	924	3684	3884	1649	99	0	17.6	74.4	98.6	17.6			85.0	20	2026-11-02		0	0	18	0	
+functions (distinct names)	2570	21681	651	153	647	1826	1859	27	33	0	25.3	97.7	98.7	25.3							0				
 mmio	87	0	61	2	59	0	0	26	0	0	70.1	70.1	100.0	70.1	23						0				
 tokens	0	0	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
 ioctls	6	0	6	0	1	0	0	0	0	0	100.0	100.0	100.0	100.0							0				
 ucode	0	0	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0						0	0				
 spec-registers	174	0	174	16	173	0	0	0	0	0	100.0	100.0	100.0	100.0							0				
 input root manifest	928																								500055fe4acccbc9256d61eb7716475b355bdd721167f32bf1c18b9c15f2372d
-functions in IP27/unix	1022	12462	308	88	308	75	94	620	0	0	30.1	39.3	100.0	30.1							0	0	0	0	
+functions in IP27/unix	1022	12462	308	88	308	75	95	619	0	0	30.1	39.4	100.0	30.1							0	0	0	0	
 functions in IP27/usr/cpu/sysgen/IP27boot/acl.a(acl.o)	0	16	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
 functions in IP27/usr/cpu/sysgen/IP27boot/acl_hwg.o	0	3	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
 functions in IP27/usr/cpu/sysgen/IP27boot/acl_nfs3.o	0	2	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
@@ -829,7 +829,7 @@ functions in IP27/usr/cpu/sysgen/IP27boot/xlv_plex.a(plex_cpy.o)	0	7	0	0	0	0	0	0
 functions in IP27/usr/cpu/sysgen/IP27boot/xlvidbg.o	0	19	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
 functions in IP27/usr/cpu/sysgen/IP27boot/xpc.o	0	44	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
 functions in IP27/usr/cpu/sysgen/IP27boot/xswitch.o	13	0	13	0	13	0	0	0	0	0	100.0	100.0	100.0	100.0							0	0	0	0	
-functions in IP27/usr/cpu/sysgen/IP27boot/xtalk.o	71	0	0	0	0	52	53	18	0	0	0.0	74.6	100.0	0.0							0	0	0	0	
+functions in IP27/usr/cpu/sysgen/IP27boot/xtalk.o	71	0	1	0	1	51	52	18	0	0	1.4	74.6	100.0	1.4							0	0	0	0	
 functions in IP27/usr/cpu/sysgen/IP27boot/xtimer.a(xtimer.o)	0	8	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
 functions in IP27/usr/cpu/sysgen/IP27boot/xvm.a(xvm.o)	0	24	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
 functions in IP27/usr/cpu/sysgen/IP27boot/xvm.a(xvm_bag_util.o)	0	3	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
@@ -1491,7 +1491,7 @@ functions in IP30/usr/cpu/sysgen/IP30boot/xlv.a(xlv_mem.o)	0	8	0	0	0	0	0	0	0	0	0
 functions in IP30/usr/cpu/sysgen/IP30boot/xlv_plex.a(plex_xlvd.o)	0	18	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
 functions in IP30/usr/cpu/sysgen/IP30boot/xlvidbg.o	0	19	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
 functions in IP30/usr/cpu/sysgen/IP30boot/xswitch.o	13	0	13	0	13	0	0	0	0	0	100.0	100.0	100.0	100.0							0	0	0	0	
-functions in IP30/usr/cpu/sysgen/IP30boot/xtalk.o	71	0	0	0	0	52	53	18	0	0	0.0	74.6	100.0	0.0							0	0	0	0	
+functions in IP30/usr/cpu/sysgen/IP30boot/xtalk.o	71	0	1	0	1	51	52	18	0	0	1.4	74.6	100.0	1.4							0	0	0	0	
 functions in IP30/usr/cpu/sysgen/IP30boot/xtimer.a(xtimer.o)	0	8	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
 functions in IP30/usr/cpu/sysgen/IP30boot/xvm.a(xvm.o)	0	24	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
 functions in IP30/usr/cpu/sysgen/IP30boot/xvm.a(xvm_bag_util.o)	0	3	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
@@ -2491,7 +2491,7 @@ functions in IP35/usr/cpu/sysgen/IP35boot/kbd.o	0	42	0	0	0	0	0	0	0	0	0.0	0.0	0.0
 functions in IP35/usr/cpu/sysgen/IP35boot/kdsp.a(kdsp_di.o)	0	134	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
 functions in IP35/usr/cpu/sysgen/IP35boot/kdsp.a(kdsp_events.o)	0	25	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
 functions in IP35/usr/cpu/sysgen/IP35boot/kdsp.a(audutil.o)	0	94	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
-functions in IP35/usr/cpu/sysgen/IP35boot/kernel.o	367	951	30	2	30	238	254	83	0	0	8.2	77.4	100.0	8.2							0	0	0	0	
+functions in IP35/usr/cpu/sysgen/IP35boot/kernel.o	367	951	30	2	30	238	255	82	0	0	8.2	77.7	100.0	8.2							0	0	0	0	
 functions in IP35/usr/cpu/sysgen/IP35boot/keyboard.a(pckbd.o)	0	14	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
 functions in IP35/usr/cpu/sysgen/IP35boot/kitchen_sync.o	0	10	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
 functions in IP35/usr/cpu/sysgen/IP35boot/klidbg.o	0	19	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
@@ -2805,7 +2805,7 @@ functions in IP35/usr/cpu/sysgen/IP35boot/sbp2idbg.o	0	10	0	0	0	0	0	0	0	0	0.0	0.
 functions in IP35/usr/cpu/sysgen/IP35boot/sduart.a(serialio.o)	1	59	0	0	0	0	0	1	0	0	0.0	0.0	100.0	0.0							0	0	0	0	
 functions in IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_l1.o)	19	0	0	0	0	19	19	0	0	0	0.0	100.0	100.0	0.0							0	0	0	0	
 functions in IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc3.o)	35	0	0	0	0	33	35	0	0	0	0.0	100.0	100.0	0.0							0	0	0	0	
-functions in IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc4.o)	36	0	1	0	1	34	35	0	0	0	2.8	100.0	100.0	2.8							0	0	0	0	
+functions in IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc4.o)	36	0	3	0	3	33	33	0	0	0	8.3	100.0	100.0	8.3							0	0	0	0	
 functions in IP35/usr/cpu/sysgen/IP35boot/sem.o	0	50	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
 functions in IP35/usr/cpu/sysgen/IP35boot/sessionidbg.a(sessionidbg.o)	0	7	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
 functions in IP35/usr/cpu/sysgen/IP35boot/sgi.a(chunkio.o)	0	72	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
@@ -2988,7 +2988,7 @@ functions in IP35/usr/cpu/sysgen/IP35boot/xlvidbg.o	0	19	0	0	0	0	0	0	0	0	0.0	0.0
 functions in IP35/usr/cpu/sysgen/IP35boot/xpc.o	0	44	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
 functions in IP35/usr/cpu/sysgen/IP35boot/xpmem.o	0	75	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
 functions in IP35/usr/cpu/sysgen/IP35boot/xswitch.o	13	0	13	0	13	0	0	0	0	0	100.0	100.0	100.0	100.0							0	0	0	0	
-functions in IP35/usr/cpu/sysgen/IP35boot/xtalk.o	71	0	0	0	0	52	53	18	0	0	0.0	74.6	100.0	0.0							0	0	0	0	
+functions in IP35/usr/cpu/sysgen/IP35boot/xtalk.o	71	0	1	0	1	51	52	18	0	0	1.4	74.6	100.0	1.4							0	0	0	0	
 functions in IP35/usr/cpu/sysgen/IP35boot/xtimer.a(xtimer.o)	0	8	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
 functions in IP35/usr/cpu/sysgen/IP35boot/xvm.a(xvm.o)	0	24	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				
 functions in IP35/usr/cpu/sysgen/IP35boot/xvm.a(xvm_bag_util.o)	0	3	0	0	0	0	0	0	0	0	0.0	0.0	0.0	0.0							0				

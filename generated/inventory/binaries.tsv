@@ -1,5 +1,5 @@
 binary	group	role	kind	abi	bytes	sha256	copies	functions	address_source	access_sites	unresolved_sites	status	doc	section
-IP27/unix	kernel-IP27	kernel	executable	n64	11101184	567474674eaa83d3		13484	symtab+dwarf	5	0	named-only	devices/hub/README.md#pi-processor-interface	PI: processor interface
+IP27/unix	kernel-IP27	kernel	executable	n64	11101184	567474674eaa83d3		13484	symtab+dwarf	5	0	named-only	devices/bridge/README.md#how-irix-6523-picks-a-dma-translation	How IRIX 6.5.23 picks a DMA translation
 IP27/usr/cpu/sysgen/IP27boot/acl.a(acl.o)	kernel-IP27	kernel-object	object	n64	20676	93e38b80d7e58c70		16	symtab	0	0	named-only	references/irix-files.md#how-the-tree-is-filled	How the tree is filled
 IP27/usr/cpu/sysgen/IP27boot/acl_hwg.o	kernel-IP27	kernel-object	object	n64	5520	b071d343630f4190	IP30/usr/cpu/sysgen/IP30boot/acl_hwg.o;IP35/usr/cpu/sysgen/IP35boot/acl_hwg.o	3	symtab	0	0	understood	references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds	File-system objects in the kernel builds
 IP27/usr/cpu/sysgen/IP27boot/acl_nfs3.o	kernel-IP27	kernel-object	object	n64	6288	474f67cd98710f42	IP30/usr/cpu/sysgen/IP30boot/acl_nfs3.o;IP35/usr/cpu/sysgen/IP35boot/acl_nfs3.o	2	symtab	0	0	understood	references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds	File-system objects in the kernel builds
@@ -745,7 +745,7 @@ IP27/usr/cpu/sysgen/IP27boot/uds.a(uds.o)	kernel-IP27	kernel-object	object	n64	8
 IP27/usr/cpu/sysgen/IP27boot/uds.a(uipc_proto.o)	kernel-IP27	kernel-object	object	n64	3012	736fd70c894b54e6	IP30/usr/cpu/sysgen/IP30boot/uds.a(uipc_proto.o);IP35/usr/cpu/sysgen/IP35boot/uds.a(uipc_proto.o)	0	none	0	0	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/uds.a(uipc_usrreq.o)	kernel-IP27	kernel-object	object	n64	28148	39d70270b1f20f75		20	symtab	0	0	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/umfs.a(umfs_entry.o)	kernel-IP27	kernel-object	object	n64	3876	9eba1b746202d32a	IP30/usr/cpu/sysgen/IP30boot/umfs.a(umfs_entry.o);IP35/usr/cpu/sysgen/IP35boot/umfs.a(umfs_entry.o)	1	symtab	0	0	understood	references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds	File-system objects in the kernel builds
-IP27/usr/cpu/sysgen/IP27boot/umfs.a(umfs_vfsops.o)	kernel-IP27	kernel-object	object	n64	8132	325015660d5fcb79		12	symtab	0	0	understood	references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds	File-system objects in the kernel builds
+IP27/usr/cpu/sysgen/IP27boot/umfs.a(umfs_vfsops.o)	kernel-IP27	kernel-object	object	n64	8132	325015660d5fcb79		12	symtab	0	0	located	references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds	File-system objects in the kernel builds
 IP27/usr/cpu/sysgen/IP27boot/umfs.a(umfs_vnodeops.o)	kernel-IP27	kernel-object	object	n64	18596	bf0543c739d02c28		47	symtab	0	0	understood	references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds	File-system objects in the kernel builds
 IP27/usr/cpu/sysgen/IP27boot/uncintf.o	kernel-IP27	kernel-object	object	n64	13520	b8199200a7043cd7		13	symtab	0	0	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/universe.o	kernel-IP27	kernel-object	object	n64	60512	b8744a2fd406b768		67	symtab	0	0	understood	references/binaries-scope-chip-drivers.md#ip27-build	IP27 build
@@ -885,7 +885,7 @@ IP27/usr/cpu/sysgen/IP27boot/xvm.a(xvm_snapshot.o)	kernel-IP27	kernel-object	obj
 IP27/usr/cpu/sysgen/IP27boot/xvm.a(xvm_irix_snapshot.o)	kernel-IP27	kernel-object	object	n64	22788	16d14a20f8a04fda		25	symtab	0	0	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/xvmidbg.o	kernel-IP27	kernel-object	object	n64	107480	cb5d043e8d3a9b51		40	symtab	0	0	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/zero.o	kernel-IP27	kernel-object	object	n64	7120	b059ec0a6b6e9562	IP30/usr/cpu/sysgen/IP30boot/zero.o;IP35/usr/cpu/sysgen/IP35boot/zero.o	8	symtab	0	0	undocumented		
-IP30/unix	kernel-IP30	kernel	executable	n64	10716216	607a432f441d15f7		13087	symtab+dwarf	201	10	named-only	devices/heart/README.md#routines-in-the-ip30-hearto-build	Routines in the IP30 `heart.o` build
+IP30/unix	kernel-IP30	kernel	executable	n64	10716216	607a432f441d15f7		13087	symtab+dwarf	201	10	named-only	devices/bridge/README.md#how-irix-6523-picks-a-dma-translation	How IRIX 6.5.23 picks a DMA translation
 IP30/usr/cpu/sysgen/IP30boot/acl.a(acl.o)	kernel-IP30	kernel-object	object	n64	20644	3dba25c036f232eb		16	symtab	0	0	named-only	references/irix-files.md#how-the-tree-is-filled	How the tree is filled
 IP30/usr/cpu/sysgen/IP30boot/asidbg.a(asidbg.o)	kernel-IP30	kernel-object	object	n64	64148	79de05aaf66be2d5		38	symtab	0	0	named-only	references/irix-files.md#how-the-tree-is-filled	How the tree is filled
 IP30/usr/cpu/sysgen/IP30boot/autofs.a(auto_subr.o)	kernel-IP30	kernel-object	object	n64	26532	42fe1bed5a0efedb		20	symtab	0	0	understood	references/binaries-scope-filesystem.md#ip30-boot-set	IP30 boot set
@@ -1030,7 +1030,7 @@ IP30/usr/cpu/sysgen/IP30boot/hardlocks.a(chardlocks.o)	kernel-IP30	kernel-object
 IP30/usr/cpu/sysgen/IP30boot/hardlocks.a(llsclocks.o)	kernel-IP30	kernel-object	object	n64	10404	5e997695259bd62e		22	symtab	0	0	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/hardlocks_statistics.a(chardlocks.o)	kernel-IP30	kernel-object	object	n64	10036	39843280e9cc8380		19	symtab	0	0	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/hardlocks_statistics.a(llsclocks.o)	kernel-IP30	kernel-object	object	n64	11828	5169c015298ef8c5		22	symtab	0	0	undocumented		
-IP30/usr/cpu/sysgen/IP30boot/heart.o	kernel-IP30	kernel-object	object	n64	47064	50c0bf96e614be14		67	symtab	17	2	named-only	devices/heart/README.md#routines-in-the-ip30-hearto-build	Routines in the IP30 `heart.o` build
+IP30/usr/cpu/sysgen/IP30boot/heart.o	kernel-IP30	kernel-object	object	n64	47064	50c0bf96e614be14		67	symtab	17	2	named-only	devices/bridge/README.md#how-irix-6523-picks-a-dma-translation	How IRIX 6.5.23 picks a DMA translation
 IP30/usr/cpu/sysgen/IP30boot/hitachi.o	kernel-IP30	kernel-object	object	n64	26272	52a62e6d07e3fe7f		9	symtab	0	0	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/hwgfs.a(hwgvnops.o)	kernel-IP30	kernel-object	object	n64	25812	b028bacb55fe271f		21	symtab	0	0	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/idbg.o	kernel-IP30	kernel-object	object	n64	961880	daccfdbb78270fc5		298	symtab+dwarf	1	0	undocumented		
@@ -2929,7 +2929,7 @@ IP35/usr/cpu/sysgen/IP35boot/tpitcp6.o	kernel-IP35	kernel-object	object	n64	1417
 IP35/usr/cpu/sysgen/IP35boot/tpiudp.o	kernel-IP35	kernel-object	object	n64	10184	4e5b23f16ea2a650		3	symtab	0	0	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/tpiudp6.o	kernel-IP35	kernel-object	object	n64	10232	1f0644b353895c63		3	symtab	0	0	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/tpsc.o	kernel-IP35	kernel-object	object	n64	216944	2e00ed6f99c334db		86	symtab	0	0	undocumented		
-IP35/usr/cpu/sysgen/IP35boot/tpu.o	kernel-IP35	kernel-object	object	n64	78240	3ad55d1014f09bba		86	symtab	0	0	undocumented		
+IP35/usr/cpu/sysgen/IP35boot/tpu.o	kernel-IP35	kernel-object	object	n64	78240	3ad55d1014f09bba		86	symtab	0	0	named-only	devices/tpu/README.md#2-what-the-tpu-computed	2. What the TPU computed
 IP35/usr/cpu/sysgen/IP35boot/tpuidbg.o	kernel-IP35	kernel-object	object	n64	35992	19c35ea4f1f5f634		21	symtab	0	0	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/tpusim.o	kernel-IP35	kernel-object	object	n64	14904	d3a852a90b2fa198		17	symtab	0	0	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/ts.o	kernel-IP35	kernel-object	object	n64	276528	5302832b374d574f		126	symtab	0	0	undocumented		
@@ -2954,12 +2954,12 @@ IP35/usr/cpu/sysgen/IP35boot/umfs.a(umfs_vnodeops.o)	kernel-IP35	kernel-object	o
 IP35/usr/cpu/sysgen/IP35boot/umfsidbg.o	kernel-IP35	kernel-object	object	n64	1392	185e86789ca1a0af		0	none	0	0	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/uncintf.o	kernel-IP35	kernel-object	object	n64	13432	9a0361198347ccad		13	symtab	0	0	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/universe.o	kernel-IP35	kernel-object	object	n64	60424	cdd41318d0eaf883		67	symtab	0	0	understood	references/binaries-scope-chip-drivers.md#ip35-build	IP35 build
-IP35/usr/cpu/sysgen/IP35boot/usb.a(usb_irix.o)	kernel-IP35	kernel-object	object	n64	19956	e5d00c52e1b51102		20	symtab	0	0	undocumented		
-IP35/usr/cpu/sysgen/IP35boot/usb.a(usb.o)	kernel-IP35	kernel-object	object	n64	56228	9b6783642c84a9b0		77	symtab	0	0	undocumented		
-IP35/usr/cpu/sysgen/IP35boot/usb.a(usb_hid.o)	kernel-IP35	kernel-object	object	n64	22420	bf4149ed61dae64f		18	symtab	0	0	undocumented		
-IP35/usr/cpu/sysgen/IP35boot/usb.a(usb_hub.o)	kernel-IP35	kernel-object	object	n64	39780	781d224129f033b4		32	symtab	0	0	undocumented		
-IP35/usr/cpu/sysgen/IP35boot/usb.a(usb_ohci.o)	kernel-IP35	kernel-object	object	n64	49316	66fde359080f2f4f		39	symtab	0	0	undocumented		
-IP35/usr/cpu/sysgen/IP35boot/usb.a(usb_debug.o)	kernel-IP35	kernel-object	object	n64	4660	3f2b4beba0bbb7e0		2	symtab	0	0	undocumented		
+IP35/usr/cpu/sysgen/IP35boot/usb.a(usb_irix.o)	kernel-IP35	kernel-object	object	n64	19956	e5d00c52e1b51102		20	symtab	0	0	named-only	devices/opti_82c861/README.md#what-irix-and-the-prom-do-for-this-part	What IRIX and the PROM do for this part
+IP35/usr/cpu/sysgen/IP35boot/usb.a(usb.o)	kernel-IP35	kernel-object	object	n64	56228	9b6783642c84a9b0		77	symtab	0	0	named-only	platforms/ip35/usb-ohci.md#ip35-the-usb-ohci-controller-on-the-origin-300-onyx-300-fuel-origin-350-and-tezro	IP35: the USB OHCI controller on the Origin 300, Onyx 300, Fuel, Origin 350 and Tezro
+IP35/usr/cpu/sysgen/IP35boot/usb.a(usb_hid.o)	kernel-IP35	kernel-object	object	n64	22420	bf4149ed61dae64f		18	symtab	0	0	named-only	software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped	DMA: which memory is swapped
+IP35/usr/cpu/sysgen/IP35boot/usb.a(usb_hub.o)	kernel-IP35	kernel-object	object	n64	39780	781d224129f033b4		32	symtab	0	0	named-only	platforms/ip35/usb-ohci.md#ip35-the-usb-ohci-controller-on-the-origin-300-onyx-300-fuel-origin-350-and-tezro	IP35: the USB OHCI controller on the Origin 300, Onyx 300, Fuel, Origin 350 and Tezro
+IP35/usr/cpu/sysgen/IP35boot/usb.a(usb_ohci.o)	kernel-IP35	kernel-object	object	n64	49316	66fde359080f2f4f		39	symtab	0	0	named-only	platforms/ip35/usb-ohci.md#ip35-the-usb-ohci-controller-on-the-origin-300-onyx-300-fuel-origin-350-and-tezro	IP35: the USB OHCI controller on the Origin 300, Onyx 300, Fuel, Origin 350 and Tezro
+IP35/usr/cpu/sysgen/IP35boot/usb.a(usb_debug.o)	kernel-IP35	kernel-object	object	n64	4660	3f2b4beba0bbb7e0		2	symtab	0	0	named-only	software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped	DMA: which memory is swapped
 IP35/usr/cpu/sysgen/IP35boot/usb_comp.o	kernel-IP35	kernel-object	object	n64	25840	217bf6340ab090ec		18	symtab	0	0	named-only	platforms/bricks/graphics-topology.md#question-3-the-graphics-console-keyboard	Question 3: the graphics console keyboard
 IP35/usr/cpu/sysgen/IP35boot/usb_pckm.o	kernel-IP35	kernel-object	object	n64	47896	bb69f038485f2f01		39	symtab	0	0	named-only	platforms/bricks/graphics-topology.md#question-3-the-graphics-console-keyboard	Question 3: the graphics console keyboard
 IP35/usr/cpu/sysgen/IP35boot/usb_tablet.o	kernel-IP35	kernel-object	object	n64	26448	8ede102a21617f20		17	symtab	0	0	undocumented		

@@ -126,7 +126,7 @@ GBE rev 1.1	3.2	36	GBE	0x4	DOTCLK	1	0	32	R/W	1	understood	devices/gbe/README.md#
 GBE rev 1.1	3.2	37	GBE	0x8	I2C	1	0	32	R/W	0	understood	devices/gbe/README.md#display-register-map-published-specification	Display register map (published specification)
 GBE rev 1.1	3.2	37	GBE	0xc	SYSCLK	1	0	32	R/W	0	understood	devices/gbe/README.md#display-register-map-published-specification	Display register map (published specification)
 GBE rev 1.1	3.2	37	GBE	0x10	I2CFP	1	0	32	R/W	0	understood	devices/gbe/README.md#display-register-map-published-specification	Display register map (published specification)
-GBE rev 1.1	3.2	37	GBE	0x14	DEVICE_ID	1	0	32	R/W	0	understood	devices/gbe/README.md#display-register-map-published-specification	Display register map (published specification)
+GBE rev 1.1	3.2	37	GBE	0x14	DEVICE_ID	1	0	32	R/W	0	understood	platforms/ip32/prom-firmware-gbe.md#identity-values-the-prom-checks-and-the-board-strap-software-expectations	Identity values the PROM checks, and the board strap (software expectations)
 GBE rev 1.1	3.2	38	GBE	0x10000	VT_0	1	0	32	R/W	1	understood	devices/gbe/README.md#early-stop-routine-early_gbe_stop-ip32-kernelo	Early stop routine (`early_gbe_stop`, IP32 `kernel.o`)
 GBE rev 1.1	3.2	38	GBE	0x10004	VT_1	1	0	32	R/W	0	understood	devices/gbe/README.md#display-register-map-published-specification	Display register map (published specification)
 GBE rev 1.1	3.2	38	GBE	0x10008	VT_2	1	0	32	R/W	0	understood	devices/gbe/README.md#display-register-map-published-specification	Display register map (published specification)
