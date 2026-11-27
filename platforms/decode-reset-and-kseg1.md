@@ -120,11 +120,11 @@ bytes.
 - Memory configuration (IP35). The memory initialisation call is 0x1fc6a8a0, the copy is 0x1fc6a990 and the jump to the
   uncached RAM copy is 0x1fc6a9e4; each helper that writes a TLB entry runs its privileged instructions from the KSEG1
   alias of its own flash address (hops at 0x1fc05d0c, 0x1fc05d88, 0x1fc05e04), so flash is fetched through ckseg1 after
-  bank 0 is enabled. **E** for the code. The PROM rejects a 256 MB bank ("256 MB dimm bank not supported on IP27 node
-  boards.", test at 0x1fc51924, [IP35 reset window](../questions/ip35-reset-window.md)), so any bank 0 it accepts is 512
-  MB or more and, starting at physical 0, covers 0x1fc00000 (**I**: the bank-size codes were read, but a bank that
-  does not start at 0 was not excluded). Taken together, memory over the flash range does not stop flash answering a
-  ckseg1 fetch (**I**). The [IP35 memory-config page](ip35/prom-md-config.md) has the write sequence; the word is
+  bank 0 is enabled. **E** for the code. The PROM's code table carries a "256 MB dimm bank not supported on IP27 node
+  boards." record (code 0x2f), but no site found raises it, and the string the old reading took for its test (0x1fc51924) is a router-port
+  error text ([IP35 reset window](../questions/ip35-reset-window.md)); so nothing here bounds bank 0 at 512 MB, and whether
+  it covers 0x1fc00000 is **U** (it depends on the bank size). The earlier conclusion that memory over the flash range does not stop flash answering a
+  ckseg1 fetch rested on that bound and is withdrawn (**U**). The [IP35 memory-config page](ip35/prom-md-config.md) has the write sequence; the word is
   written with the node's other processors parked in a rendezvous (**E** there).
 - IP27 has the same shape: the slave loop re-creates the ASID 1 flash mapping after memory is configured and runs from it
   uncached (**E**, 0x1fc01c0c to 0x1fc04884 per [node numbering](ip27/prom-node-numbering.md)).
