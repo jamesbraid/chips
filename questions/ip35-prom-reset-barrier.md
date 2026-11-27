@@ -136,6 +136,25 @@ The kernel citation (item 12) is to the IRIX 6.5.30 IP35 kernel at link addresse
     PI +0x98 bits 16 + slot and 14 + slot are both set; 0x1fc3d254 clears levels 12 + slot and 14 + slot and 0x1fc3d0e4
     clears level 14 + slot, each by a modify write (bit 8 clear) of the level number to PI +0x90. What those bits
     mean is **unknown**; route: the processor-interface pending-bit list in a Bedrock document.
+    **The three helpers and the loop that uses them (read in full, 6.210; established).** They are not called by
+    `jal`: each sits in a function-pointer table that exists twice, at 0x1fc8aa20 to 0x1fc8aa50 and at 0x1fd68040 to
+    0x1fd680a8 (the second is the gp-pool copy the code loads at gp-30392 and gp-30384). 0x1fc3d0e4 reads one 32-bit
+    word at node alias + 0x20df210 + 4 x slot (pool word 0x96000000020df210 at 0x1fd679b8; a read whose result is
+    dropped) and then clears level 14 + slot. 0x1fc3d140 returns 1 when both bank 0 bit 16 + slot and bit 14 + slot
+    are set. 0x1fc3d1e4 is a wait: it calls the test up to 2000 times, and each time the count runs out it writes
+    progress code 0xc0, then 0xff, then 0xc0 again (the helper 0x1fc6b54c of item 9, with the argument XOR 0x3f
+    each round) and starts counting again, so a processor that is never signalled shows an alternating 0xc0 and
+    0xff progress code and never gives up; when the test succeeds it calls 0x1fc3d0e4 and returns. So bits
+    16 + slot and 14 + slot are set by someone else (another processor or the hardware) to release this processor,
+    and the processor acknowledges by clearing 14 + slot. **What sets them is not found:** no instruction loads the
+    level numbers 12 to 17 (0xc to 0x11) or the modify-write values 0x10c to 0x111 as immediates, so the setter
+    computes the level. **No other reader is named anywhere:** the IRIX 6.5.7m header lists the IP27 levels
+    (`irix/kern/sys/SN/intr.h`: 1 to 9 for devices and software, bank 1 levels 45 to 52 "reserved for the PROM"),
+    with nothing at 12 to 17; the IP35 6.5.30 kernel's hardwired table (kudzu `software/kernel/interrupts.md`) has
+    levels 0 to 9, 102 to 106 and 118 to 127 and nothing there either. Grade: established for the helpers, the table
+    copies, the wait loop and its progress codes; unknown for the setter and for the hardware meaning of the
+    bits. What would settle it: the Bedrock processor-interface interrupt-source list, or the routine that sends the
+    release (look for a computed level written to a remote node's +0x90).
 
 12. **What the kernel does with the same registers. Established for the set it names.**
     The 6.5.30 IP35 kernel's literal pool holds addresses for PI +0x18, +0x20, +0x28, +0x90, +0x98, +0xa0 and
