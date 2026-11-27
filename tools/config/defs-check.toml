@@ -512,7 +512,6 @@ group = "at29c040a"
 prose_offsets = false
 
 [gen.qemu]
-board = "SGI"
 
 [gen.qemu.units.ds1685]
 
@@ -521,40 +520,28 @@ board = "SGI"
 [gen.qemu.units.aic7880_limits]
 
 [gen.qemu.units.mace_audio]
-board = "IP32"
 
 [gen.qemu.units.mace_ethernet]
-board = "IP32"
 
 [gen.qemu.units.mace_i2c]
-board = "IP32"
 
 [gen.qemu.units.mace_isa]
-board = "IP32"
 
 [gen.qemu.units.mace_isa_ext]
-board = "IP32"
 
 [gen.qemu.units.mace_pci]
-board = "IP32"
 
 [gen.qemu.units.mace_ps2]
-board = "IP32"
 
 [gen.qemu.units.mace_serial_dma]
-board = "IP32"
 
 [gen.qemu.units.mace_timer]
-board = "IP32"
 
 [gen.qemu.units.mace_uart]
-board = "IP32"
 
 [gen.qemu.units.mace_video_in]
-board = "IP32"
 
 [gen.qemu.units.mace_video_out]
-board = "IP32"
 
 [gen.qemu.units.ad1843]
 
