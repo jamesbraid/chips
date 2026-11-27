@@ -1,6 +1,6 @@
 // @generated from devices/ds1685/registers.toml by defs-gen - do not edit, change the source
 // defs-gen 4
-// input sha256 2d03aff8397fa4913c718e61cdbc7f8b15ad4905a2ec4a42ae8709b19c99ca92
+// input sha256 5fdb4692c1bb8b9d82383d6bececc022a5d58ccce14bcbb9e01ae63f94334c58
 // Dallas DS1685/DS1687 real-time clock and battery-backed RAM (Octane and Octane2 system boards)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -14,19 +14,19 @@ pub mod user_ram {
     pub const STRIDE: u64 = 1;
 }
 /// Model byte, the first of the eight identification bytes; the datasheet gives the value 71h. Probe does not read it, so only the sysfs and proc views s (established)
-pub mod model {
+pub mod model_number {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x40;
 }
 /// Six serial-number bytes that follow the model byte. Linux exposes them through sysfs and nothing consulted checks them. (established)
-pub mod serial {
+pub mod serial_number {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x41;
     pub const COUNT: u32 = 6;
     pub const STRIDE: u64 = 1;
 }
 /// CRC byte over the seven identification bytes before it. The datasheet text gives no polynomial, so this import cannot reproduce the check. No driver c (established)
-pub mod serial_crc {
+pub mod crc_byte {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x47;
 }
@@ -41,7 +41,7 @@ pub mod date_alarm {
     pub const OFFSET: u64 = 0x49;
 }
 /// Extended control and flag byte. Only the bits named below are positioned here. Its other bits (the wake-up, RAM-clear and valid-battery flags) are rea (inferred)
-pub mod ctrl4a {
+pub mod ext_ctrl_4a {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x4a;
     pub mod incr { // bits 6:6, inferred
@@ -64,7 +64,7 @@ pub mod ctrl4a {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod kickstart_flag { // bits 0:0, inferred
+    pub mod kf { // bits 0:0, inferred
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -76,17 +76,17 @@ pub mod ctrl4a {
     }
 }
 /// Extended enable byte, holding the enables for the wake-up, RAM-clear and kickstart interrupts. Linux writes it at probe and remove. Bit positions are  (inferred)
-pub mod ctrl4b {
+pub mod ext_ctrl_4b {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x4b;
 }
 /// Address for the extended RAM, seven bits. The address does not advance on its own, so software writes it before each byte. (inferred)
-pub mod ext_ram_address {
+pub mod extended_ram_address {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x50;
 }
 /// Extended RAM data at the address in the address register. (inferred)
-pub mod ext_ram_data {
+pub mod extended_ram_data_port {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x53;
 }
@@ -96,7 +96,7 @@ pub mod seconds {
     pub const OFFSET: u64 = 0x0;
 }
 /// Seconds alarm byte. Linux's alarm paths read and write it with the other alarm bytes; the sources consulted do not describe how the match treats a wil (inferred)
-pub mod alarm_seconds {
+pub mod seconds_alarm {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x1;
 }
@@ -106,7 +106,7 @@ pub mod minutes {
     pub const OFFSET: u64 = 0x2;
 }
 /// Minutes alarm byte. (inferred)
-pub mod alarm_minutes {
+pub mod minutes_alarm {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x3;
 }
@@ -116,12 +116,12 @@ pub mod hours {
     pub const OFFSET: u64 = 0x4;
 }
 /// Hours alarm byte. Probe converts it together with the time hours when it finds 12-hour mode. (inferred)
-pub mod alarm_hours {
+pub mod hours_alarm {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x5;
 }
 /// Day of the week. Linux reads it on the time path and OpenBSD writes it on the set path; OpenBSD's read path does not read it. (inferred)
-pub mod day_of_week {
+pub mod day {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0x6;
 }
