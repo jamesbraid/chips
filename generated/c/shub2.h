@@ -1,7 +1,7 @@
 /* generated from devices/shub/registers.shub2.toml by defs-gen - do not edit,
  * change the source */
 /* defs-gen 4 */
-/* input sha256 94e6bf5ea2f01565933b261b1a6a31078da3c07caafe10382dafbdd80bce360f */
+/* input sha256 51ea8643e7caaffa884630d0b0852c277b395d030c3ed6e853098b8f14f5bbc1 */
 /* SHub 2 registers outside the I/O interface, differences from SHub 1 */
 #ifndef SHUB2_GEN_H
 #define SHUB2_GEN_H
@@ -1266,6 +1266,27 @@
 #define SHUB2_SCRATCH7                               0x101d0380
 
 /*
+ * Arrival flag of the first child in the firmware's tree barrier. The lowest
+ * present slice writes 0 before the first barrier. The barrier polls bit 0
+ * until it equals the round value, or stores the round value itself when the
+ * child does not exist. Plain 64-bit storage satisfies every access found.
+ * Offset in the local window (add 0x2_0000_0000); the name is the PROM's own
+ * register-name table, not Linux.
+ */
+/* scratch8: rw64, reset unknown */
+/* established */
+#define SHUB2_SCRATCH8                               0x101d0400
+
+/*
+ * Arrival flag of the second child in the firmware's tree barrier; used exactly
+ * like the first child's flag. Offset in the local window (add 0x2_0000_0000);
+ * the name is the PROM's own register-name table, not Linux.
+ */
+/* scratch9: rw64, reset unknown */
+/* established */
+#define SHUB2_SCRATCH9                               0x101d0480
+
+/*
  * Holds the address of the firmware's node-addressing table row (the low 32
  * bits of the row address with bit 63 set); every later node-number read loads
  * the row through it. The firmware reads it back, so it must store all 64 bits.
@@ -1565,6 +1586,23 @@
 #define SHUB2_NI1_LINK_PROBE_STRIDE                  16
 
 /*
+ * Crossbar network-interface virtual-channel switch flow word, one per port
+ * (the second is SH2_XNNI1_VCSWITCH_FLOW in the PROM's table). The firmware
+ * reads each and writes it back XORed with 0x100_0000 (bit 24) on the lowest
+ * present slice during the router clear before the barrier. The PROM names the
+ * fields CREDIT_MGR_ENABLE, IILB_VCFIFO_SWITCH, MD_VCFIFO_SWITCH,
+ * PI_VCFIFO_SWITCH and NI_VCFIFO_DATELINE_SWITCH; their positions are not
+ * decoded. Plain 64-bit storage satisfies every access found. Offset in the
+ * local window (add 0x2_0000_0000); the name is the PROM's own register-name
+ * table, not Linux.
+ */
+/* xnni0_vcswitch_flow: rw64, reset unknown */
+/* established */
+#define SHUB2_XNNI0_VCSWITCH_FLOW                    0x50030490
+#define SHUB2_XNNI0_VCSWITCH_FLOW_COUNT              2
+#define SHUB2_XNNI0_VCSWITCH_FLOW_STRIDE             512
+
+/*
  * Board type word. The PROM stores the board type here once and then checks its
  * stack copy, not the register (accepted values 0x7b, 0x200, 0xa00, 0xe00; any
  * other prints "unknown board type" and returns, after the store) and eight
@@ -1622,6 +1660,33 @@
 /* xn_iilb_ni1_cmp_exp_data1: rw64, reset unknown */
 /* established */
 #define SHUB2_XN_IILB_NI1_CMP_EXP_DATA1              0x500312d0
+
+/*
+ * Round flag of the firmware's tree barrier. The lowest present slice writes 0
+ * at progress 0x14. The barrier reads it once and takes the inverse of bit 0 as
+ * the round value. The root writes the round value to it, a parent writes it
+ * into each child's copy through the vector write, and any other node polls bit
+ * 0 until it equals the round value. Plain 64-bit storage satisfies every
+ * access found. Offset in the local window (add 0x2_0000_0000); the name is the
+ * PROM's own register-name table, not Linux. A node crossbar debug-compare
+ * register by name; the PROM uses it as 64-bit storage (inferred).
+ */
+/* xn_md_ni0_cmp_enable1: rw64, reset unknown */
+/* established */
+#define SHUB2_XN_MD_NI0_CMP_ENABLE1                  0x50031570
+
+/*
+ * Progress dot counter. The firmware reads it, adds one and writes it back at
+ * each of ten call sites, and never tests the value. A node waiting for its
+ * peers reads the peers' copies through the vector read and compares successive
+ * reads to see that a peer is alive. Plain 64-bit storage satisfies every
+ * access found. Offset in the local window (add 0x2_0000_0000); the name is the
+ * PROM's own register-name table, not Linux. A node crossbar debug-compare
+ * register by name; the PROM uses it as 64-bit storage (inferred).
+ */
+/* xn_md_ni1_cmp_exp_data0: rw64, reset unknown */
+/* established */
+#define SHUB2_XN_MD_NI1_CMP_EXP_DATA0                0x50031580
 
 /*
  * Per-slice word 2 of the four read by the processor lookup (the compact-id

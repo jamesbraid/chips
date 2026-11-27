@@ -1,6 +1,6 @@
 <!-- generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 94e6bf5ea2f01565933b261b1a6a31078da3c07caafe10382dafbdd80bce360f -->
+<!-- input sha256 51ea8643e7caaffa884630d0b0852c277b395d030c3ed6e853098b8f14f5bbc1 -->
 
 # SHub 2 registers outside the I/O interface, differences from SHub 1
 
@@ -85,6 +85,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `scratch5` | 0x101d0280 | rw | 64 |  |  | unknown | established |  |
 | `scratch6` | 0x101d0300 | rw | 64 |  |  | unknown | established |  |
 | `scratch7` | 0x101d0380 | rw | 64 |  |  | unknown | established |  |
+| `scratch8` | 0x101d0400 | rw | 64 |  |  | unknown | established |  |
+| `scratch9` | 0x101d0480 | rw | 64 |  |  | unknown | established |  |
 | `scratch24` | 0x101d0c00 | rw | 64 |  |  | unknown | established |  |
 | `crb_timeout_skid` | 0x20000180 | rw | 64 |  |  | unknown | established |  |
 | `fsb_symmetric_agent_status` | 0x20020010 | r | 64 |  |  | unknown | established |  |
@@ -104,11 +106,14 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `ni_llp_err2` | 0x50000058 | rw | 64 | 2 |  | unknown | established |  |
 | `ni0_link_probe` | 0x50001040 | r | 64 | 4 |  | unknown | established |  |
 | `ni1_link_probe` | 0x50003040 | r | 64 | 4 |  | unknown | established |  |
+| `xnni0_vcswitch_flow` | 0x50030490 | rw | 64 | 2 |  | unknown | established |  |
 | `xn_iilb_pi_cmp_exp_data0` | 0x50031240 | rw | 64 |  |  | unknown | established |  |
 | `xn_iilb_ni0_cmp_exp_data0` | 0x50031280 | rw | 64 |  |  | unknown | established |  |
 | `xn_iilb_ni0_cmp_exp_data1` | 0x50031290 | rw | 64 |  |  | unknown | established |  |
 | `xn_iilb_ni1_cmp_exp_data0` | 0x500312c0 | rw | 64 |  |  | unknown | established |  |
 | `xn_iilb_ni1_cmp_exp_data1` | 0x500312d0 | rw | 64 |  |  | unknown | established |  |
+| `xn_md_ni0_cmp_enable1` | 0x50031570 | rw | 64 |  |  | unknown | established |  |
+| `xn_md_ni1_cmp_exp_data0` | 0x50031580 | rw | 64 |  |  | unknown | established |  |
 | `xn_md_ni1_cmp_exp_data1` | 0x50031590 | rw | 64 |  |  | unknown | established |  |
 | `xn_md_ni1_cmp_enable1` | 0x500315b0 | rw | 64 |  |  | unknown | established |  |
 | `xn_md_sic_cmp_exp_hdr0` | 0x500315c0 | rw | 64 |  |  | unknown | established |  |
@@ -739,6 +744,14 @@ Shared firmware word guarded by the node lock: slice present and arrival bits, t
 
 Second shared firmware word with the same lock cycle as SCRATCH6. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
 
+### Register `scratch8`
+
+Arrival flag of the first child in the firmware's tree barrier. The lowest present slice writes 0 before the first barrier. The barrier polls bit 0 until it equals the round value, or stores the round value itself when the child does not exist. Plain 64-bit storage satisfies every access found. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
+
+### Register `scratch9`
+
+Arrival flag of the second child in the firmware's tree barrier; used exactly like the first child's flag. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
+
 ### Register `scratch24`
 
 Holds the address of the firmware's node-addressing table row (the low 32 bits of the row address with bit 63 set); every later node-number read loads the row through it. The firmware reads it back, so it must store all 64 bits. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
@@ -883,6 +896,12 @@ Four 64-bit words the port test reads, each up to 128 times until bits 22:16 are
 
 Array of 4 registers, stride 16.
 
+### Register `xnni0_vcswitch_flow`
+
+Crossbar network-interface virtual-channel switch flow word, one per port (the second is SH2_XNNI1_VCSWITCH_FLOW in the PROM's table). The firmware reads each and writes it back XORed with 0x100_0000 (bit 24) on the lowest present slice during the router clear before the barrier. The PROM names the fields CREDIT_MGR_ENABLE, IILB_VCFIFO_SWITCH, MD_VCFIFO_SWITCH, PI_VCFIFO_SWITCH and NI_VCFIFO_DATELINE_SWITCH; their positions are not decoded. Plain 64-bit storage satisfies every access found. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux.
+
+Array of 2 registers, stride 512.
+
 ### Register `xn_iilb_pi_cmp_exp_data0`
 
 Board type word. The PROM stores the board type here once and then checks its stack copy, not the register (accepted values 0x7b, 0x200, 0xa00, 0xe00; any other prints "unknown board type" and returns, after the store) and eight later sites call the 64-bit read helper on it (one ninth site was not classified); one of them is a predicate that returns whether it equals 0xe00. Nothing zeroes it before the store. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux. A node crossbar debug-compare register by name; the PROM uses it as 64-bit storage (inferred).
@@ -902,6 +921,14 @@ Firmware scratch word, slot 2 of the group-a list the node set-up zeroes (three 
 ### Register `xn_iilb_ni1_cmp_exp_data1`
 
 Firmware scratch word, slot 2 of the group-b list the node set-up zeroes (three lists of four, indexed by slice). Its use after the zeroing was not traced. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux. A node crossbar debug-compare register by name; the PROM uses it as 64-bit storage (inferred).
+
+### Register `xn_md_ni0_cmp_enable1`
+
+Round flag of the firmware's tree barrier. The lowest present slice writes 0 at progress 0x14. The barrier reads it once and takes the inverse of bit 0 as the round value. The root writes the round value to it, a parent writes it into each child's copy through the vector write, and any other node polls bit 0 until it equals the round value. Plain 64-bit storage satisfies every access found. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux. A node crossbar debug-compare register by name; the PROM uses it as 64-bit storage (inferred).
+
+### Register `xn_md_ni1_cmp_exp_data0`
+
+Progress dot counter. The firmware reads it, adds one and writes it back at each of ten call sites, and never tests the value. A node waiting for its peers reads the peers' copies through the vector read and compares successive reads to see that a peer is alive. Plain 64-bit storage satisfies every access found. Offset in the local window (add 0x2_0000_0000); the name is the PROM's own register-name table, not Linux. A node crossbar debug-compare register by name; the PROM uses it as 64-bit storage (inferred).
 
 ### Register `xn_md_ni1_cmp_exp_data1`
 
