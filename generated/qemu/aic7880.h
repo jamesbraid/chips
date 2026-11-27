@@ -8,8 +8,8 @@
 /* Names are SGI_AIC7880_*; name source: public (Adaptec AIC-7870 Data Book,
  * register and bit mnemonics (register summary and register descriptions);
  * Linux drivers/scsi/aic7xxx/aic7xxx.reg). */
-#ifndef HW_SGI_GPU_SGI_AIC7880_REGS_H
-#define HW_SGI_GPU_SGI_AIC7880_REGS_H
+#ifndef HW_SGI_AIC7880_REGS_H
+#define HW_SGI_AIC7880_REGS_H
 
 #include "hw/core/registerfields.h"
 
@@ -683,4 +683,4 @@ FIELD(SGI_AIC7880_SEQ_BRANCH_INSTRUCTION, IMMEDIATE, 0, 8) /* inferred */
 #define SGI_AIC7880_P_STATUS 0xc0u /* inferred */
 #define SGI_AIC7880_STACK_SIZE 0x4u /* inferred */
 
-#endif /* HW_SGI_GPU_SGI_AIC7880_REGS_H */
+#endif /* HW_SGI_AIC7880_REGS_H */
