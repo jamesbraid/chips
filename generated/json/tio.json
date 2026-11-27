@@ -1,6 +1,6 @@
 {
  "generator": "defs-gen 4",
- "input_sha256": "82495df0d7eedc91b89a6e0c8ddf186e0033ae8fd9826652644e08db4e3fbe11",
+ "input_sha256": "c5877febf91453b08cc44bf64d490bacaf413a6047b51e091be5d116e08524f2",
  "schema": "defs-flat/1",
  "source": "devices/tio/registers.toml",
  "profile": "public",
@@ -57,6 +57,19 @@
    "hi": 11,
    "lo": 1,
    "grade": "established"
+  },
+  {
+   "unit": "tio",
+   "kind": "register",
+   "name": "rtc",
+   "offset": 2417754112,
+   "access": "rw",
+   "width": 64,
+   "count": 1,
+   "stride": 8,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred"
   },
   {
    "unit": "tio",

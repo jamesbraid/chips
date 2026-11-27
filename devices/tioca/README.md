@@ -47,6 +47,15 @@ PCI offset held in control 1 bits 31:24, one fixed to PCI 0 to `0xbfffffff`).
   coherent table needs no flush apart from the revision A erratum above.
 - A GART fetch error is cleared through the alias registers of the status and multiple-error registers and enabled through the mask.
 
+## What the SHub 1 PROM and the EFI do to it (Prism, read 2026-11-27)
+
+The Prism's SHub 1 PROM touches the TIOCA in four places: a function probe during the TIO's late initialisation, the attach (error and status words cleared, `control1` and `control2`
+trimmed, the internal arrays initialised), the error-interrupt set-up, and the PCI function probing with BAR sizing. The order and values are in
+[the SHub 1 PROM page](../tio/prom-access-shub1.md#4-tioca-set-up-by-the-prom-register-by-register-established-roles-from-the-kernel-header) and
+[section 15.3](../tio/prom-access-shub1.md#153-what-the-prom-and-the-efi-do-to-a-tioca-after-the-identification-read). The EFI core has no TIOCA register code; it reaches the bus through SAL calls and
+configuration cycles. The PROM writes `0x38`, `0x40`, `0x48`, `0x70`, `0x88` to `0xb8` and the arrays at `0x2_0000` and `0x3_0000`, which the kernel never touches; it does not write `0x28`, `0x30`, `0xe0`, `0xe8` or `0x200`.
+The PROM's initialisation code (a route listed under Questions) has now been read. It reads `0x08` and `0x10` before writing them but only to keep the bits it does not change, and tests nothing in them, so it gives no reset value.
+
 ## Questions
 
 - The AGP DMA address extension places a 16-bit node-id field at bit 20, which overlaps the one-bit "PIO memory type" the header puts at bit 28, and
@@ -54,7 +63,7 @@ PCI offset held in control 1 bits 31:24, one fixed to PCI 0 to `0xbfffffff`).
 - Which Altix product carries a TIOCA (graphics, an AGP slot): [PIC versus TIO by product](../../questions/altix-io-sn2-cross-check.md#pic-versus-tio-by-product).
   The error interrupt name in the interrupt header is a TIOCA-specific vector, so the platform expected the chip in the field.
 - The provider's 48-bit direct check compares the whole AGP DMA extension word shifted right 20 with the target's upper node bits, so on that path bit 28 and the bits above 35 must read as zero. That makes the header's 16-bit node-id span the likelier error and the bit 28 name the lesser claim. Grade: inferred.
-- Reset values are **unknown** for every register: neither the header nor the provider states one, and the provider's only reads of a register are read-modify-writes and the 48-bit direct check, none of which looks at a power-on value. The Prism kernel's copy of the provider was read with Ghidra (see Review) and agrees with the source; it adds no reset value. Routes not yet tried: the SNPROM images' TIOCA initialisation code (read with Ghidra, to see which registers firmware assumes at reset) and the TIO AEGIS Programmers' Reference, which is not held.
+- Reset values are **unknown** for every register: neither the header nor the provider states one, and the provider's only reads of a register are read-modify-writes and the 48-bit direct check, none of which looks at a power-on value. The Prism kernel's copy of the provider was read with Ghidra (see Review) and agrees with the source; it adds no reset value. Routes not yet tried: the TIO AEGIS Programmers' Reference, which is not held. The SNPROM initialisation code has since been read (see the section above) and gives none.
 
 ## Access (registers.toml `access`)
 

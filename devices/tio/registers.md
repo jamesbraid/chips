@@ -1,6 +1,6 @@
 <!-- generated from devices/tio/registers.toml by defs-gen - do not edit, change the source -->
 <!-- defs-gen 4 -->
-<!-- input sha256 82495df0d7eedc91b89a6e0c8ddf186e0033ae8fd9826652644e08db4e3fbe11 -->
+<!-- input sha256 c5877febf91453b08cc44bf64d490bacaf413a6047b51e091be5d116e08524f2 -->
 
 # TIO (NUMAlink I/O node ASIC of the Altix generation), as SGI's Linux platform code names its registers
 
@@ -15,6 +15,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
 | `node_id` | 0x90060e80 | rw | 64 |  |  | unknown | established |  |
+| `rtc` | 0x901c0000 | rw | 64 |  |  | unknown | inferred |  |
 | `ice_frz_cfg` | 0xb0008100 | rw | 64 |  |  | unknown | established |  |
 | `itte` | 0xb0008800 | rw | 64 | 8 |  | unknown | established |  |
 | `ice_pmi_tx_cfg` | 0xb000b100 | rw | 64 |  |  | unknown | established |  |
@@ -32,6 +33,10 @@ Widget-format identification word of the TIO itself (`TIO_NODE_ID`). The kernel 
 | 31:28 | `rev` | established |  |  | Revision. 1 is the revision the TIOCP flush erratum applies to. |
 | 27:12 | `part` | established |  |  |  |
 | 11:1 | `mfg` | established |  |  |  |
+
+### Register `rtc`
+
+Real-time clock counter. The PROM stores the master node's counter value into it and, 5 microseconds of the master's clock later, reads it back and expects a strictly greater value; a register that returns the stored value makes the PROM print `clock is bad` for the TIO. The access is established. That it is a free-running counter of the SHub's kind is inferred from the offset and from that check. Its rate and whether it needs an enable in the control register at `0x9006_0700` are unknown.
 
 ### Register `ice_frz_cfg`
 

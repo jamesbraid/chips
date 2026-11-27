@@ -728,6 +728,20 @@ SAL calls `SN_SAL_IOIF_GET_PCIBUS_INFO` (`0x02000056`) and `SN_SAL_IOIF_GET_PCID
   is unknown). Smaller BARs take addresses from `0x100000` upward, also outside a 1 MiB window. The result depends on what was allocated before: a 128 MiB or larger BAR ahead of them, or two BARs of 64 MiB or more ahead of them, shifts both addresses (a 128 MiB BAR ahead takes `0x08000000`; two 64 MiB BARs take `0x04000000` and `0x08000000`); smaller BARs do not. Both builds assign identically, so the addresses do not separate 4.65 from 5.04.
 - *Unknown.* For 4.65, the bus and segment numbering that `0x02000056` matches (5.04: segment mode by default, linked above), how a TIOCA object reaches the lists the lookup walks, whether 5.04's three memory windows change the PIO addresses `0x02000057` returns, and the card's BAR set.
 
+### From the node walk to the EFI shell: what the PROM asks of a TIO, a TIOCA and an OPbrick PIC (read 2026-11-27)
+
+A model run of the 5.04 image reached the EFI shell with a TIO, a DORADO's TIOCA on corelet 2 and an OPbrick (a PIC with two buses on widget 15). It is model behaviour; the image was read for the rest.
+Three lines of that boot need an answer from the model, none is an EFI driver:
+
+- **"module/001l02/slab/1/xtalk: clock is bad"** is the clock check after the board-walk clock distribution: the TIO's clock counter (register `0x901c_0000`) must read more than the master's value 5 microseconds
+  after the master stored it. Harmless to boot; the fix is a counter in the TIO ([section 15.1](../../devices/tio/prom-access-shub1.md#151-the-clock-check-and-clock-is-bad-established-harmless)).
+- **"WARNING: unable to retrieve system serial number"** is L1 request `0x0008` (no arguments) answered with an error; it needs status 0 and one string ([section 15.2](../../devices/tio/prom-access-shub1.md#152-the-system-serial-number-request-established)).
+  The topology table then shows the string as `Serial Number:`.
+- **The OPbrick PIC's end-of-attach accesses** (`wid_stat` read, `control`, `intr_device` and `device[n]` writes, `rrb_status` reads) are listed with what each needs on [the PIC page](../../devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer).
+
+What the PROM and the EFI do to the TIOCA after its identification word is read is in [section 15.3](../../devices/tio/prom-access-shub1.md#153-what-the-prom-and-the-efi-do-to-a-tioca-after-the-identification-read),
+with the Linux provider's register list in order of first access. The EFI core has no TIOCA register code; it uses SAL calls and configuration cycles.
+
 ## Software SGI shipped
 
 Established, from the guides:
