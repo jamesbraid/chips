@@ -319,7 +319,7 @@ hand. Each item is established as what the source says, rated *software expectat
   of 20 no-ops, commented as the up-to-2.4 microsecond wait before the read data is valid. The PROM copies' ready wait never gives up and
   flashes the LED instead (IP20 toggles the console-LED bit, IP22 the HPC3 write register's LED bits); the `endian` command's own wait
   gives up after about 20 ms and returns an error.
-- **The two bits in word 0.** The same shared-library file defines `0x0400` as the big-endian bit and `0x8000` as the little-endian bit
+- **The two bits in word 0.** The `endian` command's file, `lib/libsk/cmd/endian_cmd.c`, defines `0x0400` as the big-endian bit and `0x8000` as the little-endian bit
   and the command clears both before setting one, so the PROM's XOR of `0x8400` is a swap only while exactly one is set. This is the source
   behind the IP22 reset page's word-0 table; the roles themselves are grounded there in the MC specification and the R4000 manual.
 - **The `endian` monitor command is debug-only and the shipped images agree.** `lib/libsk/cmd/endian_cmd.c` reads word 0, replaces the two
