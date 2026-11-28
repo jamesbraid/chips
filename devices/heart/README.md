@@ -163,8 +163,7 @@ XBAR_CREDIT_UNDER, 29 XBAR_CREDIT_OVER. The expansion of "WCR" is not read.
 Vector names by ISR bit: 63 HEART_EXC, 62 to 59 BERR3 to BERR0, 58 XBOW, 57 BASEIO, 56 to 51 WIDE to WID9 (widgets
 14 to 9), 50 TIMER, 49 to 46 IPI3 to IPI0, 45 to 42 DBG3 to DBG0, 41 POWER, 40 ACFAIL, 15 ETHER, 14 SERIAL, 2 FC1,
 1 FC0, 0 IRQ; the other bits print as `vecN`. The kernel agrees on the processor-specific groups: `heart_mlreset`
-arms IMR[n] with bits 42+n (DBG), 46+n (IPI), 59+n (BERR) and 63 (HEART_EXC). Priority levels (bit 63 to 51 level
-4, 50 level 3, 49 to 32 level 2, 31 to 16 level 1, 15 to 0 level 0) are the public driver's; not read in the kernel.
+arms IMR[n] with bits 42+n (DBG), 46+n (IPI), 59+n (BERR) and 63 (HEART_EXC). Priority levels (bit 63 to 51 level 4, 50 level 3, 49 to 32 level 2, 31 to 16 level 1, 15 to 0 level 0) are **established** from the IRIX 6.5.7 header `irix-6.5.7/irix/kern/sys/RACER/heart.h` (IRIX source tree): `HEART_INT_LEVEL4` to `HEART_INT_LEVEL0`, lines 347 to 351, give the same bit ranges. Which processor pin each level drives is unknown here: the header's comments pair LEVEL4 with IP7, while the Linux header pairs its level-4 mask with IP6.
 
 Linux's header at the same commit names the level-4 vectors `HEART_L4_INT_XWID_ERR_9` to `XWID_ERR_F` for 51 to 57 (so
 57 is `XWID_ERR_F`, where the monitor says BASEIO), `XWID_ERR_XBOW` for 58, `CPU_BUS_ERR_0` to `_3` for 59 to 62 and
