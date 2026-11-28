@@ -1,7 +1,7 @@
 <!-- generated from devices/mace_audio/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 8ed630f47f7a381ce51df278452fcfcb5e7683233cc47f54530fb374b8f1850a -->
+<!-- input sha256 fd4fb731641d0818f9113349d8f9909f08b6bdc997b29626ae63661981e8d52f -->
 
 # O2 MACE audio interface: codec command, stereo DMA ring control and pointers
 
@@ -45,7 +45,7 @@ Codec register access. The word written here is sent to the codec on every seria
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 23:17 | `codec_address` | established |  | census: 4 sites, 4 routines | Codec register number. The AD1843 decodes only five address bits of it (see ad1843.toml). |
+| 23:17 | `codec_address` | established |  | census: 4 sites, 4 routines | Codec register number, seven bits wide (established, MACE 2.0 specification table 28). The AD1843 control word has a five-bit address, IA4:0, with the two bits above it reserved (established, AD1843 REV.0 page 22); what the codec does with a nonzero value there is unknown. |
 | 16 | `codec_direction` | established | codec_direction (write=0, read=1) | census: 4 sites, 4 routines | 0 writes the data field to the register, 1 reads the register. |
 | 15:0 | `codec_word` | established |  | census: 4 sites, 4 routines | Data word for a write. |
 

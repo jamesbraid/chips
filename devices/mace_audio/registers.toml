@@ -67,7 +67,7 @@ doc = """
 Codec register access. The word written here is sent to the codec on every serial frame and repeats until it is replaced. A read request makes the codec's answer appear in codec_read. The reset value is a read request with the address field zero (established, printed page 63, table 28)."""
 
 [registers.codec_control.fields]
-codec_address = { bits = [23, 17], grade = "established", doc = "Codec register number. The AD1843 decodes only five address bits of it (see ad1843.toml)." }
+codec_address = { bits = [23, 17], grade = "established", doc = "Codec register number, seven bits wide (established, MACE 2.0 specification table 28). The AD1843 control word has a five-bit address, IA4:0, with the two bits above it reserved (established, AD1843 REV.0 page 22); what the codec does with a nonzero value there is unknown." }
 codec_direction = { bits = [16, 16], grade = "established", enum = "codec_direction", doc = "0 writes the data field to the register, 1 reads the register." }
 codec_word = { bits = [15, 0], grade = "established", doc = "Data word for a write." }
 
