@@ -22,8 +22,9 @@ reading, unknown is not settled.
   addresses are physical `0x01800000` and the entry code does not initialise the CPU first. Inferred from the load addresses and the entry code, which
   begins by testing a handoff block (see below). The IP19 payloads differ: their entry code sets Status, Cause and the watch registers itself, so
   that inference does not extend to them.
-- **The log lines "Downloading PROM code" and "Jumping into IO4 PROM" are in none of the 13 images.** They come from firmware we do not hold,
-  presumably the CPU board's own boot PROM. Unknown.
+- **The log lines "Downloading PROM code" and "Jumping into IO4 PROM" are in none of the 13 images.** They are printed by the CPU board's
+  reset PROM: the IP21 and IP25 sources print both in `transfer.c` (the IP19 source prints "Downloading PROM header information..." and the second
+  line). The reset PROM copies only the first segment (the loader) from flash offset `0x1000`; see [the CPU board page](../../platforms/everest/cpu-board.md#the-reset-prom). Established (source).
 
 ## Images
 
@@ -77,7 +78,9 @@ Established unless marked.
   larger than where the data is, and the table's end falls `0xce0` bytes past the end of the file. The loader's stored length is not biased: it
   is `0x3570` bytes in the 1.0 builds, `0x4870` in the Feb and Sep 1996 builds and `0x4600` in the 1998 build, and it ends right before the first
   `_LZW` header. Subtracting `0xce0` lands each payload on its `_LZW` header and the last one exactly on the end of file. `0xce0` is `0x1000` minus
-  `0x320`, so the offsets are written as if the header area were padded to `0x1000`. Why the table is written that way is unknown.
+  `0x320`, so the offsets are written as if the header area were padded to `0x1000`. The offsets are the **flash offsets**: the flash image has the header at 0, the segment table at `0x100` and the data from `0x1000`, and the file
+  squeezes the first two into the 24-byte header and a 776-byte table (the data starts at file offset `0x320`), so file offset = flash offset minus `0xce0`. The IRIX
+  flash tool and the monitor's `flash` command read the file sequentially and write at the flash offsets. Established ([the IO4 page](../../platforms/everest/io4.md#the-io4-flash)).
 - **Record checksum:** the sum of the big-endian 16-bit halfwords of the whole stored segment (for a payload, header included). It matches for
   the loader and every payload in all seven images.
 - **Payload record, 16-byte header then the stream:** `_LZW`, the uncompressed length, the 32-bit byte sum of the uncompressed data, and one word
@@ -85,8 +88,8 @@ Established unless marked.
 - **Loader (the first segment, about 13 to 18 KiB):** carries the strings of the "Everest PROM Segment Loader" menu (list, power-on diagnostic mode, reset,
   select slot, load and execute a segment, copy in a segment, jump), the "Loading and executing %s boot prom image..." message, and error text that
   names the LZW magic, decompressed length and checksum checks. Its CPU-name table lists R4400 IP19, R8000 IP21 and R10000 IP25 (2.1 builds)
-  or R4400 IP19, an R4400 IP23 entry, R8000 IP21, master and graphics (1.0 builds). The table is read from strings only; the selection code was not
-  read.
+  or R4400 IP19, an R4400 IP23 entry, R8000 IP21, master and graphics (1.0 builds). The selection code was read in the source: the loader takes the processor's PRId implementation (`0x400` R4400, `0x1000` R8000, `0x900` R10000), maps it to
+  a segment type, and picks the first segment whose type (`0xff00` mask) matches; the segment's endianness flag is ignored ([the IO4 page](../../platforms/everest/io4.md#the-io4-flash)).
 - **Decompressed payloads:** the stream ends with the exact stored length, except that the 1998 IP19 payload decompresses to one extra trailing zero
   byte, which does not change the byte sum; the header length is the right size.
 
@@ -124,19 +127,17 @@ The 1.0 IP21 PROMs have entry `+0x5000` and a load segment of 499712 bytes (the 
 
 The IP21 and IP25 entry code loads the word at uncached physical address `0x400` and compares it with the ASCII tag `XFER`. On a match it reads the
 next word as a count and, when the count is 1 to 5, branches into a separate path; on a mismatch, which is the normal case, it runs its
-initialisation routine and then continues. That is a handoff block some earlier stage may leave; what writes it was not traced. The IP19
+initialisation routine and then continues. That is the global data area, whose magic the CPU PROM stores and whose next word the kernel uses to ask the monitor to halt, restart or reboot ([the monitor page](../../platforms/everest/prom-software.md)). The IP19
 payloads carry no such test: their entry code sets Status, Cause and the watch registers directly. The graphics payload starts with a 0x100-byte
 data table of load and code offsets; its code begins at offset 0x100.
 
 ## Unknowns
 
-- Why the segment table's offsets are written as if the header area were `0x1000` bytes (they are `0xce0` too large).
 - The meaning of the word after the byte sum in each `_LZW` header (0 or 1), of the low byte of each segment id, and of the record's
   `0x10000000`-range word.
 - Whether the "R4400 IP23" name in the 1.0 loaders ever selects a payload; no held image has one.
-- Where "Downloading PROM code" and "Jumping into IO4 PROM" are printed; neither is in any of these images.
 - How the IP25 start-up differs from IP21 beyond entry offset: the two images were not compared function by function.
-- What writes the `XFER` block at physical `0x400` (none of the three 4.21 monitors does; see [the monitor page](../../platforms/everest/prom-software.md)).
+- The flash part number. The image fits the 1 MiB flash with 9,344 bytes to spare (Sep 1996 image; 32,972 for the Nov 1998 one).
 
 ## How to reproduce
 

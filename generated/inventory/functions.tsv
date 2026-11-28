@@ -5902,7 +5902,7 @@ IP27/unix	kernel	n64	.text	0xc0000000001a93f4	48	ghostpagewait	dwarf+symtab	4377
 IP27/unix	kernel	n64	.text	0xc0000000001a9424	308	kvpalloc	dwarf+symtab	85d5521497c5		out:5	named-only	devices/dm2/README.md#4-dma-dm2	4. DMA (DM2)
 IP27/unix	kernel	n64	.text	0xc0000000001a9558	76	kvpalloc_node_hint	dwarf+symtab	dea1536785b6		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc0000000001a95a4	1332	kvpalloc_node	dwarf+symtab	81ed9601c9f1		out:5	undocumented		
-IP27/unix	kernel	n64	.text	0xc0000000001a9ad8	240	kvalloc	dwarf+symtab	1c652aaaa762		out:5	named-only	software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel	Odyssey graphics routines of the IP30 kernel
+IP27/unix	kernel	n64	.text	0xc0000000001a9ad8	240	kvalloc	dwarf+symtab	1c652aaaa762		out:5	named-only	platforms/everest/io4.md#the-io4-flash	The IO4 flash
 IP27/unix	kernel	n64	.text	0xc0000000001a9bc8	728	kpalloc_node	dwarf	3bc8bd9c6764		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc0000000001a9ea0	204	kmem_contig_alloc	dwarf+symtab	aff002f1e11a		out:5	named-only	devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo	Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`
 IP27/unix	kernel	n64	.text	0xc0000000001a9f6c	460	kmem_contig_alloc_node	dwarf+symtab	9ced6b851d99		out:5	named-only	devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix	Further routines of the IP27 kernel (`IP27/unix`)
@@ -6004,7 +6004,7 @@ IP27/unix	kernel	n64	.text	0xc0000000001b1f04	184	recalc_pdcount	dwarf	da03242a7
 IP27/unix	kernel	n64	.text	0xc0000000001b1fbc	168	reset_pdcount	dwarf	5b316c275c2b		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc0000000001b2064	528	second_thread	dwarf	707155a91859		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc0000000001b2274	96	init_second	dwarf+symtab	526ca592b691		out:5	undocumented		
-IP27/unix	kernel	n64	.text	0xc0000000001b22d4	2520	clock	dwarf+symtab	367dc1a56bca		out:5	named-only	devices/dp8573a/README.md#3-get-the-time-of-day-0xbfc2c390-established-and-the-not-moving-test-0xbfc2c878-established	3. Get the time of day (`0xbfc2c390`, established) and the "not moving" test (`0xbfc2c878`, established)
+IP27/unix	kernel	n64	.text	0xc0000000001b22d4	2520	clock	dwarf+symtab	367dc1a56bca		out:5	named-only	devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis	AIC-7880 against AIC-7870: identity basis
 IP27/unix	kernel	n64	.text	0xc0000000001b2cac	228	updateload	dwarf	1154ea5e8baa		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc0000000001b2d90	168	getrss	dwarf	810ff1e00412		out:5	undocumented		
 IP27/unix	kernel	n64	.text	0xc0000000001b2e38	324	calcrss	dwarf	65c9dd89700f		out:5	undocumented		
@@ -23543,7 +23543,7 @@ IP27/usr/cpu/sysgen/IP27boot/os.a(clock.o)	kernel-object	n64	.text	0x98	184	reca
 IP27/usr/cpu/sysgen/IP27boot/os.a(clock.o)	kernel-object	n64	.text	0x150	168	reset_pdcount	dwarf+symtab	3d3d44311be0		out:3	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/os.a(clock.o)	kernel-object	n64	.text	0x1f8	528	second_thread	dwarf+symtab	47c966e035b5		out:3	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/os.a(clock.o)	kernel-object	n64	.text	0x408	96	init_second	dwarf+symtab	60a6b35f4fd5		out:3	undocumented		
-IP27/usr/cpu/sysgen/IP27boot/os.a(clock.o)	kernel-object	n64	.text	0x468	2520	clock	dwarf+symtab	4ef34c92af92		out:3	named-only	devices/dp8573a/README.md#3-get-the-time-of-day-0xbfc2c390-established-and-the-not-moving-test-0xbfc2c878-established	3. Get the time of day (`0xbfc2c390`, established) and the "not moving" test (`0xbfc2c878`, established)
+IP27/usr/cpu/sysgen/IP27boot/os.a(clock.o)	kernel-object	n64	.text	0x468	2520	clock	dwarf+symtab	4ef34c92af92		out:3	named-only	devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis	AIC-7880 against AIC-7870: identity basis
 IP27/usr/cpu/sysgen/IP27boot/os.a(clock.o)	kernel-object	n64	.text	0xe40	228	updateload	dwarf+symtab	69fcf3a4127d		out:3	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/os.a(clock.o)	kernel-object	n64	.text	0xf24	168	getrss	dwarf+symtab	3e278c83eeb8		out:3	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/os.a(clock.o)	kernel-object	n64	.text	0xfcc	324	calcrss	dwarf+symtab	7f7c8518605c		out:3	undocumented		
@@ -24312,7 +24312,7 @@ IP27/usr/cpu/sysgen/IP27boot/os.a(page.o)	kernel-object	n64	.text	0x29c	48	ghost
 IP27/usr/cpu/sysgen/IP27boot/os.a(page.o)	kernel-object	n64	.text	0x2cc	308	kvpalloc	dwarf+symtab	af409a78e60d		out:3	named-only	devices/dm2/README.md#4-dma-dm2	4. DMA (DM2)
 IP27/usr/cpu/sysgen/IP27boot/os.a(page.o)	kernel-object	n64	.text	0x400	76	kvpalloc_node_hint	dwarf+symtab	fcd10f351ce1		out:3	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/os.a(page.o)	kernel-object	n64	.text	0x44c	1332	kvpalloc_node	dwarf+symtab	5d8f2f2e936f		out:3	undocumented		
-IP27/usr/cpu/sysgen/IP27boot/os.a(page.o)	kernel-object	n64	.text	0x980	240	kvalloc	dwarf+symtab	5f9e311bb986		out:3	named-only	software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel	Odyssey graphics routines of the IP30 kernel
+IP27/usr/cpu/sysgen/IP27boot/os.a(page.o)	kernel-object	n64	.text	0x980	240	kvalloc	dwarf+symtab	5f9e311bb986		out:3	named-only	platforms/everest/io4.md#the-io4-flash	The IO4 flash
 IP27/usr/cpu/sysgen/IP27boot/os.a(page.o)	kernel-object	n64	.text	0xa70	728	kpalloc_node	dwarf+symtab	1a816e81f655		out:3	undocumented		
 IP27/usr/cpu/sysgen/IP27boot/os.a(page.o)	kernel-object	n64	.text	0xd48	204	kmem_contig_alloc	dwarf+symtab	36673b396e65		out:3	named-only	devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo	Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`
 IP27/usr/cpu/sysgen/IP27boot/os.a(page.o)	kernel-object	n64	.text	0xe14	460	kmem_contig_alloc_node	dwarf+symtab	4df905e217e1		out:3	named-only	devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix	Further routines of the IP27 kernel (`IP27/unix`)
@@ -37474,7 +37474,7 @@ IP30/unix	kernel	n64	.text	0xa8000000201707d8	60	pagebad	dwarf+symtab	6a51349d11
 IP30/unix	kernel	n64	.text	0xa800000020170814	40	ghostpagedone	dwarf+symtab	751731e705f5		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa80000002017083c	48	ghostpagewait	dwarf+symtab	cceee586f587		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa80000002017086c	1072	kvpalloc	dwarf+symtab	6d210d01db6d		out:8	named-only	devices/dm2/README.md#4-dma-dm2	4. DMA (DM2)
-IP30/unix	kernel	n64	.text	0xa800000020170c9c	212	kvalloc	dwarf+symtab	a48fa85839c5		out:8	named-only	software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel	Odyssey graphics routines of the IP30 kernel
+IP30/unix	kernel	n64	.text	0xa800000020170c9c	212	kvalloc	dwarf+symtab	a48fa85839c5		out:8	named-only	platforms/everest/io4.md#the-io4-flash	The IO4 flash
 IP30/unix	kernel	n64	.text	0xa800000020170d70	612	kpalloc	dwarf	1bf09e54f26b		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa800000020170fd4	428	kmem_contig_alloc	dwarf+symtab	0941e5ab4f82		out:8	named-only	devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo	Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`
 IP30/unix	kernel	n64	.text	0xa800000020171180	780	kmem_contig_free	dwarf+symtab	38ef1ca0d5b5		out:8	named-only	devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix	Further routines of the IP27 kernel (`IP27/unix`)
@@ -37558,7 +37558,7 @@ IP30/unix	kernel	n64	.text	0xa8000000201760d8	192	async_call	dwarf+symtab	c07c0f
 IP30/unix	kernel	n64	.text	0xa800000020176198	152	calcavenrun	dwarf	700ca6e2f9ab		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa800000020176230	468	second_thread	dwarf	62f0e36b50dd		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa800000020176404	96	init_second	dwarf+symtab	b638bf480277		out:8	undocumented		
-IP30/unix	kernel	n64	.text	0xa800000020176464	2400	clock	dwarf+symtab	911b0268287c		out:8	named-only	devices/dp8573a/README.md#3-get-the-time-of-day-0xbfc2c390-established-and-the-not-moving-test-0xbfc2c878-established	3. Get the time of day (`0xbfc2c390`, established) and the "not moving" test (`0xbfc2c878`, established)
+IP30/unix	kernel	n64	.text	0xa800000020176464	2400	clock	dwarf+symtab	911b0268287c		out:8	named-only	devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis	AIC-7880 against AIC-7870: identity basis
 IP30/unix	kernel	n64	.text	0xa800000020176dc4	228	updateload	dwarf	0f4d88f7d57f		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa800000020176ea8	168	getrss	dwarf	64f3e2423db7		out:8	undocumented		
 IP30/unix	kernel	n64	.text	0xa800000020176f50	324	calcrss	dwarf	ed90ee5172bf		out:8	undocumented		
@@ -53835,7 +53835,7 @@ IP30/usr/cpu/sysgen/IP30boot/os.a(behavior.o)	kernel-object	n64	.text	0x1d0	156	
 IP30/usr/cpu/sysgen/IP30boot/os.a(clock.o)	kernel-object	n64	.text	0x0	152	calcavenrun	dwarf+symtab	9e3a7bdf4fb2		out:3	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/os.a(clock.o)	kernel-object	n64	.text	0x98	468	second_thread	dwarf+symtab	389500235e5b		out:3	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/os.a(clock.o)	kernel-object	n64	.text	0x26c	96	init_second	dwarf+symtab	a99ca64c858e		out:3	undocumented		
-IP30/usr/cpu/sysgen/IP30boot/os.a(clock.o)	kernel-object	n64	.text	0x2cc	2400	clock	dwarf+symtab	2d23635f2d11		out:3	named-only	devices/dp8573a/README.md#3-get-the-time-of-day-0xbfc2c390-established-and-the-not-moving-test-0xbfc2c878-established	3. Get the time of day (`0xbfc2c390`, established) and the "not moving" test (`0xbfc2c878`, established)
+IP30/usr/cpu/sysgen/IP30boot/os.a(clock.o)	kernel-object	n64	.text	0x2cc	2400	clock	dwarf+symtab	2d23635f2d11		out:3	named-only	devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis	AIC-7880 against AIC-7870: identity basis
 IP30/usr/cpu/sysgen/IP30boot/os.a(clock.o)	kernel-object	n64	.text	0xc2c	228	updateload	dwarf+symtab	69fcf3a4127d		out:3	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/os.a(clock.o)	kernel-object	n64	.text	0xd10	168	getrss	dwarf+symtab	f76ad1e21a54		out:3	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/os.a(clock.o)	kernel-object	n64	.text	0xdb8	324	calcrss	dwarf+symtab	61c32100f509		out:3	undocumented		
@@ -54558,7 +54558,7 @@ IP30/usr/cpu/sysgen/IP30boot/os.a(page.o)	kernel-object	n64	.text	0x220	60	pageb
 IP30/usr/cpu/sysgen/IP30boot/os.a(page.o)	kernel-object	n64	.text	0x25c	40	ghostpagedone	dwarf+symtab	08b04f056136		out:3	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/os.a(page.o)	kernel-object	n64	.text	0x284	48	ghostpagewait	dwarf+symtab	3177056a3534		out:3	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/os.a(page.o)	kernel-object	n64	.text	0x2b4	1072	kvpalloc	dwarf+symtab	78b4a869ba1c		out:3	named-only	devices/dm2/README.md#4-dma-dm2	4. DMA (DM2)
-IP30/usr/cpu/sysgen/IP30boot/os.a(page.o)	kernel-object	n64	.text	0x6e4	212	kvalloc	dwarf+symtab	1828e810e5fc		out:3	named-only	software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel	Odyssey graphics routines of the IP30 kernel
+IP30/usr/cpu/sysgen/IP30boot/os.a(page.o)	kernel-object	n64	.text	0x6e4	212	kvalloc	dwarf+symtab	1828e810e5fc		out:3	named-only	platforms/everest/io4.md#the-io4-flash	The IO4 flash
 IP30/usr/cpu/sysgen/IP30boot/os.a(page.o)	kernel-object	n64	.text	0x7b8	612	kpalloc	dwarf+symtab	a3a9e4319d8b		out:3	undocumented		
 IP30/usr/cpu/sysgen/IP30boot/os.a(page.o)	kernel-object	n64	.text	0xa1c	428	kmem_contig_alloc	dwarf+symtab	6114c0fae3ba		out:3	named-only	devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo	Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`
 IP30/usr/cpu/sysgen/IP30boot/os.a(page.o)	kernel-object	n64	.text	0xbc8	780	kmem_contig_free	dwarf+symtab	bb5ce83d30e0		out:3	named-only	devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix	Further routines of the IP27 kernel (`IP27/unix`)
@@ -61461,7 +61461,7 @@ IP32/usr/cpu/sysgen/IP32boot/adphim.a(him.o)	kernel-object	n32	.text	0x2a80	80	P
 IP32/usr/cpu/sysgen/IP32boot/adphim.a(him.o)	kernel-object	n32	.text	0x2ad0	180	PH_WriteHcntrl	dwarf+symtab	a323fdced352		out:4	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/adphim.a(him.o)	kernel-object	n32	.text	0x2b84	212	PH_ReadIntstat	dwarf+symtab	11aeef5f06d2		out:4	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/adphim.a(him.o)	kernel-object	n32	.text	0x2c58	136	Ph_EnableNextScbArray	dwarf+symtab	05e42a040b97		out:4	named-only	devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis	AIC-7880 against AIC-7870: identity basis
-IP32/usr/cpu/sysgen/IP32boot/adphim.a(him.o)	kernel-object	n32	.text	0x2ce0	224	Ph_ClearFast20Reg	dwarf+symtab	dd6517c59355		out:4	undocumented		
+IP32/usr/cpu/sysgen/IP32boot/adphim.a(him.o)	kernel-object	n32	.text	0x2ce0	224	Ph_ClearFast20Reg	dwarf+symtab	dd6517c59355		out:4	named-only	devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis	AIC-7880 against AIC-7870: identity basis
 IP32/usr/cpu/sysgen/IP32boot/adphim.a(him.o)	kernel-object	n32	.text	0x2dc0	372	Ph_LogFast20Map	dwarf+symtab	67440c1d3c45		out:4	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/adphim.a(himd.o)	kernel-object	n32	.text	0x0	104	PH_ScbSend	dwarf+symtab	89a6e7ef2241		out:4	named-only	devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis	AIC-7880 against AIC-7870: identity basis
 IP32/usr/cpu/sysgen/IP32boot/adphim.a(himd.o)	kernel-object	n32	.text	0x68	148	Ph_checkqout	dwarf+funcnames+symtab	3522b15f9964		out:4	undocumented		
@@ -70347,7 +70347,7 @@ IP32/usr/cpu/sysgen/IP32boot/os.a(behavior.o)	kernel-object	n32	.text	0x190	44	b
 IP32/usr/cpu/sysgen/IP32boot/os.a(clock.o)	kernel-object	n32	.text	0x0	156	calcavenrun	dwarf+funcnames+symtab	14f88f36d601		out:3	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/os.a(clock.o)	kernel-object	n32	.text	0x9c	412	second_thread	dwarf+funcnames+symtab	02d415d82657		out:3	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/os.a(clock.o)	kernel-object	n32	.text	0x238	100	init_second	dwarf+symtab	1e05ca0ae683		out:3	undocumented		
-IP32/usr/cpu/sysgen/IP32boot/os.a(clock.o)	kernel-object	n32	.text	0x29c	2376	clock	dwarf+symtab	1fc7bf45bd17		out:3	named-only	devices/dp8573a/README.md#3-get-the-time-of-day-0xbfc2c390-established-and-the-not-moving-test-0xbfc2c878-established	3. Get the time of day (`0xbfc2c390`, established) and the "not moving" test (`0xbfc2c878`, established)
+IP32/usr/cpu/sysgen/IP32boot/os.a(clock.o)	kernel-object	n32	.text	0x29c	2376	clock	dwarf+symtab	1fc7bf45bd17		out:3	named-only	devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis	AIC-7880 against AIC-7870: identity basis
 IP32/usr/cpu/sysgen/IP32boot/os.a(clock.o)	kernel-object	n32	.text	0xbe4	228	updateload	dwarf+funcnames+symtab	670d868d6d18		out:3	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/os.a(clock.o)	kernel-object	n32	.text	0xcc8	168	getrss	dwarf+funcnames+symtab	ec0f3b1a4148		out:3	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/os.a(clock.o)	kernel-object	n32	.text	0xd70	348	calcrss	dwarf+funcnames+symtab	0d411413ba2c		out:3	undocumented		
@@ -71102,7 +71102,7 @@ IP32/usr/cpu/sysgen/IP32boot/os.a(page.o)	kernel-object	n32	.text	0x2b8	68	pageb
 IP32/usr/cpu/sysgen/IP32boot/os.a(page.o)	kernel-object	n32	.text	0x2fc	44	ghostpagedone	dwarf+symtab	b952ee88da93		out:3	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/os.a(page.o)	kernel-object	n32	.text	0x328	52	ghostpagewait	dwarf+symtab	5ede41ba3d04		out:3	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/os.a(page.o)	kernel-object	n32	.text	0x35c	2468	kvpalloc	dwarf+symtab	9093be93ee28		out:3	named-only	devices/dm2/README.md#4-dma-dm2	4. DMA (DM2)
-IP32/usr/cpu/sysgen/IP32boot/os.a(page.o)	kernel-object	n32	.text	0xd00	216	kvalloc	dwarf+symtab	08a8cd8a36d4		out:3	named-only	software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel	Odyssey graphics routines of the IP30 kernel
+IP32/usr/cpu/sysgen/IP32boot/os.a(page.o)	kernel-object	n32	.text	0xd00	216	kvalloc	dwarf+symtab	08a8cd8a36d4		out:3	named-only	platforms/everest/io4.md#the-io4-flash	The IO4 flash
 IP32/usr/cpu/sysgen/IP32boot/os.a(page.o)	kernel-object	n32	.text	0xdd8	1008	kpalloc	dwarf+funcnames+symtab	71067b71e0cc		out:3	undocumented		
 IP32/usr/cpu/sysgen/IP32boot/os.a(page.o)	kernel-object	n32	.text	0x11c8	988	kmem_contig_alloc	dwarf+symtab	202b399e612a		out:3	named-only	devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo	Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`
 IP32/usr/cpu/sysgen/IP32boot/os.a(page.o)	kernel-object	n32	.text	0x15a4	852	kmem_contig_free	dwarf+symtab	5bfecdbb377d		out:3	named-only	devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix	Further routines of the IP27 kernel (`IP27/unix`)
@@ -88389,7 +88389,7 @@ IP35/usr/cpu/sysgen/IP35boot/os.a(clock.o)	kernel-object	n64	.text	0x98	196	reca
 IP35/usr/cpu/sysgen/IP35boot/os.a(clock.o)	kernel-object	n64	.text	0x15c	184	reset_pdcount	dwarf+symtab	b63db15c0352		out:3	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/os.a(clock.o)	kernel-object	n64	.text	0x214	528	second_thread	dwarf+symtab	b8b7f65a8b36		out:3	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/os.a(clock.o)	kernel-object	n64	.text	0x424	96	init_second	dwarf+symtab	cedf3acb2bfa		out:3	undocumented		
-IP35/usr/cpu/sysgen/IP35boot/os.a(clock.o)	kernel-object	n64	.text	0x484	2528	clock	dwarf+symtab	168e2d465ddc		out:3	named-only	devices/dp8573a/README.md#3-get-the-time-of-day-0xbfc2c390-established-and-the-not-moving-test-0xbfc2c878-established	3. Get the time of day (`0xbfc2c390`, established) and the "not moving" test (`0xbfc2c878`, established)
+IP35/usr/cpu/sysgen/IP35boot/os.a(clock.o)	kernel-object	n64	.text	0x484	2528	clock	dwarf+symtab	168e2d465ddc		out:3	named-only	devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis	AIC-7880 against AIC-7870: identity basis
 IP35/usr/cpu/sysgen/IP35boot/os.a(clock.o)	kernel-object	n64	.text	0xe64	228	updateload	dwarf+symtab	13cc73cb6a6f		out:3	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/os.a(clock.o)	kernel-object	n64	.text	0xf48	168	getrss	dwarf+symtab	e0f1a6963ee4		out:3	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/os.a(clock.o)	kernel-object	n64	.text	0xff0	324	calcrss	dwarf+symtab	7ad6d5b7f6a5		out:3	undocumented		
@@ -89117,7 +89117,7 @@ IP35/usr/cpu/sysgen/IP35boot/os.a(page.o)	kernel-object	n64	.text	0x29c	48	ghost
 IP35/usr/cpu/sysgen/IP35boot/os.a(page.o)	kernel-object	n64	.text	0x2cc	308	kvpalloc	dwarf+symtab	25a3ecdad936		out:3	named-only	devices/dm2/README.md#4-dma-dm2	4. DMA (DM2)
 IP35/usr/cpu/sysgen/IP35boot/os.a(page.o)	kernel-object	n64	.text	0x400	76	kvpalloc_node_hint	dwarf+symtab	fcd10f351ce1		out:3	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/os.a(page.o)	kernel-object	n64	.text	0x44c	1332	kvpalloc_node	dwarf+symtab	33b9f6b55e31		out:3	undocumented		
-IP35/usr/cpu/sysgen/IP35boot/os.a(page.o)	kernel-object	n64	.text	0x980	240	kvalloc	dwarf+symtab	5f9e311bb986		out:3	named-only	software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel	Odyssey graphics routines of the IP30 kernel
+IP35/usr/cpu/sysgen/IP35boot/os.a(page.o)	kernel-object	n64	.text	0x980	240	kvalloc	dwarf+symtab	5f9e311bb986		out:3	named-only	platforms/everest/io4.md#the-io4-flash	The IO4 flash
 IP35/usr/cpu/sysgen/IP35boot/os.a(page.o)	kernel-object	n64	.text	0xa70	732	kpalloc_node	dwarf+symtab	4c142e7337b3		out:3	undocumented		
 IP35/usr/cpu/sysgen/IP35boot/os.a(page.o)	kernel-object	n64	.text	0xd4c	204	kmem_contig_alloc	dwarf+symtab	d4d3c4ce0843		out:3	named-only	devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo	Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`
 IP35/usr/cpu/sysgen/IP35boot/os.a(page.o)	kernel-object	n64	.text	0xe18	460	kmem_contig_alloc_node	dwarf+symtab	ae678463d061		out:3	named-only	devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix	Further routines of the IP27 kernel (`IP27/unix`)

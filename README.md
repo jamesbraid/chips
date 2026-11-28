@@ -13,6 +13,8 @@ What comes out the other end is headers you can build against, in C, Rust, Pytho
 
 - **O2:** CRIME, GBE, MACE and VICE. These ones have published specs to check against.
 - **Octane:** HEART, the BaseIO board and the PCI module.
+- **Challenge and Onyx (Everest, IP19, IP21, IP25):** the CPU boards, the MC3 memory boards and the IO4. Machine pages only so far:
+  the CPU PROM and byte order, the address map, the IO4, and the IO4 PROM monitor, under [platforms/everest/](platforms/README.md#everest).
 - **Origin 200, Origin 2000, Onyx2:** the Hub, the routers, and the XIO boards (MENET, MSCSI, the PCI shoebox
   and shoehorn).
 - **Origin 300, Origin 3000, Fuel, Tezro:** the Bedrock, PIC, the routers and the L1.

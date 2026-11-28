@@ -41,13 +41,35 @@ a table in low memory (below). It then runs the diagnostics, builds the console 
 5. **Differences.** Address forms (kseg1 or xkphys), the parameter block layout, a two-page difference in where free memory starts on IP21, and where
    the IP21 build addresses the CPU-local block (physical `0x4_1800_0000` against `0x1800_0000`).
 
+## Settled since this page was written
+
+Reading the CPU board PROM source and the shipped `sys/EVEREST` headers answers most of what the monitor listings left open. The detail is on
+[cpu-board.md](cpu-board.md), [address-map.md](address-map.md), [memory.md](memory.md) and [io4.md](io4.md); the points that change a statement
+below are:
+
+- The `XFER` block at physical `0x400` is the global data area: word 0 is the magic `0x58464552` (the ASCII `XFER`), word 1 a request from the kernel to
+  the PROM (1 halt, 2 power down, 3 restart, 4 reboot, 5 interactive mode). The CPU PROM stores the magic; the kernel stores requests.
+  Established (shipped `gda.h`, CPU PROM source).
+- The tables at `0x2000` and `0x3000` and the words at `0x26d0`-`0x26dc` are the shipped `evcfginfo` and MPCONF structures; `0x26d0` is the total
+  memory in **256-byte blocs** and `0x26d8` is the virtual dip-switch word (bit `0x80` is manufacturing mode, which selects the system-controller
+  console). The board entry's `+0x60` is the union's last byte (the MC3 or window number), the slot is at `+0x69`. Established.
+- The CPU PROM programs MC3, so the monitor's not doing so is expected; bank records are base bloc, slot, enable, inventory, diagnostic value,
+  position, factor, size code and count. Established.
+- The monitor calls the reset PROM's re-slave (`0xbfc00010`), POD-over-EPC-UART (`0xbfc00020`) and flash-LEDs (`0xbfc00028`) entries.
+  CPU-local `+0x010` is the whole-system reset register. Established.
+- Every CPU-local and slot-block register the monitor touches is named in [address-map.md](address-map.md) and [io4.md](io4.md). The window in the
+  adapter-window formula is the IO4's window number (the master is window 1), not its slot. The adapter IDs `0x11`, `0x12`, `0x20`, `0x30`, `0x31` are
+  the FCI master IDs VMECC, HIPPI, graphics (FCG), HIP1A and HIP1B; `0x2b` is DANG.
+- The EPC's serial banks are Zilog Z85130 controllers; the NVRAM is a Dallas DS1397 with 4 KiB of RAM and its layout is in [io4.md](io4.md#epc-peripheral-bus-and-nvram).
+- The IO4 flash is 1 MiB; a monitor flash command exists; the Everest byte order and its source are on [cpu-board.md](cpu-board.md).
+
 ## Entry and the handoff block (established)
 
 IP19 enters at `0x81800180`. It writes Status `0x24000080`, then clears Cause, WatchLo and WatchHi, then reads the word at uncached physical
 `0x400` and compares it with the four ASCII bytes `XFER`. IP21 and IP25 do the same read first (through a 64-bit uncached window, `0x9000…0400`) and
 write no Status on the way to the main routine. On a match with the next word between 1 and 5 all three skip the normal start and go to a shared re-entry path. Otherwise IP19
 zeroes its BSS (`0x8180042c`), stores the marker `0xfeeddead` in a data word at `0x8194c1f0` and runs the main routine at `0x81800930`. IP21 and IP25 run an
-initialisation routine (`0xa8…018013a0` and `0xa8…01800464`) and then their main routine (`0xa8…01801df4` and `0xa8…01800b20`). A `lui`/`ori` scan of the IP19 image found no store to physical `0x400`, so the writer of the block is probably the earlier stage. Unknown.
+initialisation routine (`0xa8…018013a0` and `0xa8…01800464`) and then their main routine (`0xa8…01801df4` and `0xa8…01800b20`). A `lui`/`ori` scan of the IP19 image found no store to physical `0x400`, so the writer of the block is the earlier stage; the CPU PROM source stores the magic (see above).
 
 Status writes in the start-up and re-entry code, all established: IP19 `0x24000080` at entry (`0x81800180`) and `0x04000080` in the re-entry and halt stubs (`0x818002b4`, `0x81800360`);
 IP25 `0x04000080` in the same kind of stubs (`0xa8…01800288`, `0xa8…01800338`, `0xa8…01800430`); IP21 `0x04000000` (`0xa8…01801178`) and `0x04000001` (`0xa8…01801238`, `0xa8…01801358`).
@@ -81,7 +103,7 @@ Established for the code and the single use. The register's name and its effect 
 **Everest or IO4 controls.** No string in the three images mentions endian, swap or byte order, and no other store of a byte-order value was found.
 What the monitor expects: a big-endian CPU (inferred: it is a big-endian program, and the ARC clients that read its tables are big-endian). What it checks: nothing about byte order beyond
 the single Config read above, and it takes no action on the result outside the IA test. Nothing in the three images refuses to run on a little-endian CPU.
-The reset-time setting stays unknown, because the CPU board's reset PROM is not held.
+The reset-time setting is in each IP19 slice's EAROM or in the IP25 PROM's mode block, read from the CPU PROM source ([cpu-board.md](cpu-board.md)); the real boards' PROMs are not held.
 
 ## Low memory and where RAM sits (question 2)
 
@@ -146,7 +168,7 @@ Whether the two views are one decode or two is unknown (the I/O adapter windows 
 **CPU-local block, physical `0x1800_0000` (`0xb8000000`).** Established for the accessed; names unknown unless given.
 
 - `+0x008`: read as a doubleword; bits 5 to 2 are the slot number and bits 1 to 0 the processor slice on the board (IP19 `0x81800e08`, the exception stubs, the IP25 and IP21 stubs). This is how a processor finds its own table entry.
-- `+0x010`: the routine at `0x8180b2b0` writes 1 here and then loops forever. Inferred to be a reset or halt request; the caller was not traced.
+- `+0x010`: the routine at `0x8180b2b0` writes 1 here and then loops forever. The register is the whole-system reset (the "kamikaze" reset) in the shipped header: established.
 - `+0x100`, `+0x200`, `+0x300`, `+0x308`, `+0x340`, `+0x800`, `+0x808`, `+0x820`, `+0x830`, `+0x840`, `+0x900`, `+0x908`: accessed, roles unknown. `+0x830` is written with 0 to 127 in a loop at start-up.
 - `+0x400`, `+0x408`: a status and data pair. In the status word bit 0 means transmit ready (the byte sender at `0x81812c6c` waits up to a million polls for it, then stores the byte to `+0x408`) and bit 1 means receive data present (`0x81812c48`, `0x81819f14`). Messages to the system controller go through it as `0x18`, `S`, `M`, text, newline (`0x818052d0`). It is also the console when bit 7 of the flag word at `0x26d8` is set (`0x8180b3e0`); with the bit clear the console is the EPC serial port below. The system-controller reading is inferred from the byte framing and the "Ctsysctlr_getserial" and serial-number strings.
 - `+0x20000` (`0xb8020000`): a 64-bit value read repeatedly by the delay routine (`0x818005e4`) and compared with a computed deadline, so it counts. Inferred to be a free-running counter.
@@ -161,7 +183,7 @@ block by the monitor: they come from the table at `0x2000`.
 Per-adapter record in the board-table entry: 12 bytes, `+7` adapter type, `+8` an index within that type, `+9` an ID. The scan at `0x81804e40` goes through slots 15 down to 0 and treats an entry as an IO4 when `(type & 0xf0) == 0x20`
 (the entry type is `0x21`). Adapter type byte values it recognises: `0x0e` (14) is "EPC", `0x0d` (13) is "S1" and `0x1d` (29) is "SCIP" (both SCSI controllers), `0x0f` (15) is "F" (the F-chip, VME) and `0x2b` (43) is counted separately and is not named.
 Only the F adapter is probed further: a 4-byte read test of the window (`0x81843ec8`), a write of 0 to `+0x58`, then the ID at `+8`; IDs `0x11`, `0x12`, `0x20`, `0x30` and `0x31` are accepted and anything else clears the adapter.
-IDs `0x11`, `0x12` and `0x20` are followed by a read test at `+0x1000`, IDs `0x30` and `0x31` by one at `+0x1108`. The names come from the strings in the print routine, the numbers from the dispatch tables; the connection between the ID and a specific VME part is not shown.
+IDs `0x11`, `0x12` and `0x20` are followed by a read test at `+0x1000`, IDs `0x30` and `0x31` by one at `+0x1108`. The names come from the strings in the print routine, the numbers from the dispatch tables. The IDs are the F chip's FCI master IDs ([io4.md](io4.md#adapter-map)).
 
 **EPC window (adapter type 14), established offsets.** The console and NVRAM code forms the EPC window as `0xb0080000 + (word at 0x26d4) * 0x10000`. The constant is the slot 1 window, so the master IO4 is assumed in slot 1 and the adapter
 number comes from the earlier stage (inferred; the constant could also be an artefact of how the earlier stage numbers things).
