@@ -1,7 +1,7 @@
 // @generated from devices/ioc4/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 ccef576c800b092fc2194a8aa07585500681e875bfc599b39ac495fed053d9e6
+// input sha256 a3e65694ea4e0ff2d9b7d464ba1773b714904f5b4f29de9f56d1899e6ad5274f
 // IOC4 (PCI I/O controller, later)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -53,7 +53,7 @@ pub mod sio_cr {
     pub const OFFSET: u64 = 0x20;
 }
 /// (established)
-pub mod ioc4_attach {
+pub mod attach {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x24;
 }

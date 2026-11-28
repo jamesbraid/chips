@@ -1,7 +1,7 @@
 <!-- generated from devices/ioc4/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 ccef576c800b092fc2194a8aa07585500681e875bfc599b39ac495fed053d9e6 -->
+<!-- input sha256 a3e65694ea4e0ff2d9b7d464ba1773b714904f5b4f29de9f56d1899e6ad5274f -->
 
 # IOC4 (PCI I/O controller, later)
 
@@ -25,7 +25,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `sio_iec` | 0x18 | w | 32 |  |  | unknown | established | census: 1 sites, 1 routines |
 | `other_iec` | 0x1c | w | 32 |  |  | unknown | established | census: 1 sites, 1 routines |
 | `sio_cr` | 0x20 | rw | 32 |  |  | unknown | established | census: 6 sites, 2 routines |
-| `ioc4_attach` | 0x24 | rw | 32 |  |  | unknown | established | census: 2 sites, 1 routines |
+| `attach` | 0x24 | rw | 32 |  |  | unknown | established | census: 2 sites, 1 routines |
 | `int_out` | 0x28 | w | 32 |  |  | unknown | established | census: 1 sites, 1 routines |
 | `gpcr_s` | 0x30 | w | 32 |  |  | unknown | established | census: 3 sites, 2 routines |
 | `gpcr_c` | 0x34 | w | 32 |  |  | unknown | established | census: 1 sites, 1 routines |
@@ -66,7 +66,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `sio_cr`
 
-### Register `ioc4_attach`
+### Register `attach`
 
 ### Register `int_out`
 

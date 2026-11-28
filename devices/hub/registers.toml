@@ -384,7 +384,7 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IRIX software (source not cited), register CORE_CACR (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd8250"
 
-[registers.hub_ifdr_fix_value]
+[registers.ifdr_fix_value]
 offset = 0x2000d0
 access = "r"
 width = 64
@@ -394,7 +394,7 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IRIX software (source not cited), register CORE_CRQQD (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd8268"
 
-[registers.hub_reply_queue_depth]
+[registers.reply_queue_depth]
 offset = 0x2000d8
 access = "r"
 width = 64
@@ -404,7 +404,7 @@ reset = 0x0
 reset_grade = "established"
 reset_from = "IRIX software (source not cited), register CORE_CRPQD (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd8280"
 
-[registers.hub_rev_war_ctrl]
+[registers.rev_war_ctrl]
 offset = 0x2000e0
 access = "rw"
 width = 64
@@ -450,7 +450,7 @@ reset = 0xffffffffffffffff
 reset_grade = "established"
 reset_from = "IRIX software (source not cited), register II_IIDEM (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7968"
 
-[registers.hub_piomap_alloc]
+[registers.piomap_alloc]
 offset = 0x400160
 access = "rw"
 width = 64
@@ -487,7 +487,7 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 1 routines"
 
-[registers.hub_error_devenable]
+[registers.error_devenable]
 offset = 0x4002c8
 access = "r"
 width = 64
@@ -665,13 +665,7 @@ grade = "established"
 from = "census: 1 sites, 1 routines"
 
 [constants]
-HUB_IFDR_FIX_VALUE_B_6_0 = { value = 0x7f, grade = "inferred" }
-HUB_PIOMAP_ALLOC_B_3_0 = { value = 0xf, grade = "inferred" }
-HUB_PIOMAP_ALLOC_B_4_0 = { value = 0x1f, grade = "inferred" }
-HUB_PIOMAP_ALLOC_B_7_0 = { value = 0xff, grade = "inferred" }
-HUB_PIOMAP_ALLOC_V_300 = { value = 0x300, grade = "inferred" }
-HUB_REPLY_QUEUE_DEPTH_B_6_0 = { value = 0x7f, grade = "inferred" }
-HUB_REV_WAR_CTRL_V_100 = { value = 0x100, grade = "inferred" }
+IFDR_FIX_VALUE_B_6_0 = { value = 0x7f, grade = "inferred" }
 IIO_IBCN_V_2 = { value = 0x2, grade = "inferred" }
 IIO_ICRB_A_B_0 = { value = 0x1, grade = "inferred" }
 IIO_ICRB_A_B_2_0 = { value = 0x7, grade = "inferred" }
@@ -728,6 +722,10 @@ MD_UREG1_0_V_CF = { value = 0xcf, grade = "inferred" }
 MD_UREG1_0_V_F = { value = 0xf, grade = "inferred" }
 MD_UREG1_0_V_F3 = { value = 0xf3, grade = "inferred" }
 MD_UREG1_0_V_FC = { value = 0xfc, grade = "inferred" }
+PIOMAP_ALLOC_B_3_0 = { value = 0xf, grade = "inferred" }
+PIOMAP_ALLOC_B_4_0 = { value = 0x1f, grade = "inferred" }
+PIOMAP_ALLOC_B_7_0 = { value = 0xff, grade = "inferred" }
+PIOMAP_ALLOC_V_300 = { value = 0x300, grade = "inferred" }
 PI_ERR_STACK_ADDR_A_B_8 = { value = 0x100, grade = "inferred" }
 PI_INT_PEND1_B_0 = { value = 0x1, grade = "inferred" }
 PI_PROF_EN_B_V_1 = { value = 0x1, grade = "inferred" }
@@ -755,3 +753,5 @@ PI_RT_COMPARE_A_V_B4 = { value = 0xb4, grade = "inferred" }
 PI_RT_COMPARE_A_V_C = { value = 0xc, grade = "inferred" }
 PI_RT_COUNT_B_11_0 = { value = 0xfff, grade = "inferred" }
 PI_RT_EN_A_V_1 = { value = 0x1, grade = "inferred" }
+REPLY_QUEUE_DEPTH_B_6_0 = { value = 0x7f, grade = "inferred" }
+REV_WAR_CTRL_V_100 = { value = 0x100, grade = "inferred" }

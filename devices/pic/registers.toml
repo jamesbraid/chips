@@ -312,21 +312,21 @@ width = 64
 grade = "established"
 from = "census: 2 sites, 2 routines"
 
-[registers.pic_attach2]
+[registers.attach2]
 offset = 0x18000
 access = "w"
 width = 64
 grade = "established"
 from = "census: 4 sites, 1 routines"
 
-[registers.pic_attach2_18800]
+[registers.attach2_18800]
 offset = 0x18800
 access = "w"
 width = 64
 grade = "established"
 from = "census: 4 sites, 1 routines"
 
-[registers.pic_attach2_19000]
+[registers.attach2_19000]
 offset = 0x19000
 access = "w"
 width = 64

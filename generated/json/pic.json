@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "3d439cd5a9c6040f4c489f3ad4fdb170d8de283af94a577d7c9668ef96e26cc9",
+ "input_sha256": "8b4bc6922541f71a4f1d8a4019f26afe49ae9f58f36f72caf98a8e2a2a1e37d2",
  "schema": "defs-flat/1",
  "source": "devices/pic/registers.toml",
  "profile": "public",
@@ -611,7 +611,7 @@
   {
    "unit": "pic",
    "kind": "register",
-   "name": "pic_attach2",
+   "name": "attach2",
    "offset": 98304,
    "access": "w",
    "width": 64,
@@ -625,7 +625,7 @@
   {
    "unit": "pic",
    "kind": "register",
-   "name": "pic_attach2_18800",
+   "name": "attach2_18800",
    "offset": 100352,
    "access": "w",
    "width": 64,
@@ -639,7 +639,7 @@
   {
    "unit": "pic",
    "kind": "register",
-   "name": "pic_attach2_19000",
+   "name": "attach2_19000",
    "offset": 102400,
    "access": "w",
    "width": 64,
