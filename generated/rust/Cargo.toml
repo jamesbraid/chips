@@ -3,7 +3,7 @@
 # defs-gen 5
 # input sha256 63bdf63648a033f557cf336d9fc8bf08bd8d841050bdb4e07182062e3ba7f2c1
 [package]
-name = "hwdefs"
+name = "chips-defs"
 version = "0.1.0"
 edition = "2021"
 publish = false
