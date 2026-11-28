@@ -1,7 +1,7 @@
 // @generated from devices/hub/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 b60d4fb7431ff51b63d99d670a08717509715e57155ebbd0e581bdd116cda08d
+// input sha256 882a6fd425e80804c5b0ce681ef609c8b0474a9593826bad77ac1bb9e4b30853
 // Hub (Origin 2000 node controller)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -203,17 +203,17 @@ pub mod per_hub_init {
     pub const OFFSET: u64 = 0x2000c8;
 }
 /// (established)
-pub mod hub_ifdr_fix_value {
+pub mod ifdr_fix_value {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2000d0;
 }
 /// (established)
-pub mod hub_reply_queue_depth {
+pub mod reply_queue_depth {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2000d8;
 }
 /// (established)
-pub mod hub_rev_war_ctrl {
+pub mod rev_war_ctrl {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x2000e0;
 }
@@ -238,7 +238,7 @@ pub mod iio_iidem {
     pub const OFFSET: u64 = 0x400120;
 }
 /// (established)
-pub mod hub_piomap_alloc {
+pub mod piomap_alloc {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x400160;
 }
@@ -258,7 +258,7 @@ pub mod iio_ibcn {
     pub const OFFSET: u64 = 0x400200;
 }
 /// (established)
-pub mod hub_error_devenable {
+pub mod error_devenable {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x4002c8;
 }
@@ -365,13 +365,7 @@ pub mod ni_local_table0 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x638100;
 }
-pub const HUB_IFDR_FIX_VALUE_B_6_0: u32 = 0x7f; // inferred
-pub const HUB_PIOMAP_ALLOC_B_3_0: u32 = 0xf; // inferred
-pub const HUB_PIOMAP_ALLOC_B_4_0: u32 = 0x1f; // inferred
-pub const HUB_PIOMAP_ALLOC_B_7_0: u32 = 0xff; // inferred
-pub const HUB_PIOMAP_ALLOC_V_300: u32 = 0x300; // inferred
-pub const HUB_REPLY_QUEUE_DEPTH_B_6_0: u32 = 0x7f; // inferred
-pub const HUB_REV_WAR_CTRL_V_100: u32 = 0x100; // inferred
+pub const IFDR_FIX_VALUE_B_6_0: u32 = 0x7f; // inferred
 pub const IIO_IBCN_V_2: u32 = 0x2; // inferred
 pub const IIO_ICRB_A_B_0: u32 = 0x1; // inferred
 pub const IIO_ICRB_A_B_2_0: u32 = 0x7; // inferred
@@ -428,6 +422,10 @@ pub const MD_UREG1_0_V_CF: u32 = 0xcf; // inferred
 pub const MD_UREG1_0_V_F: u32 = 0xf; // inferred
 pub const MD_UREG1_0_V_F3: u32 = 0xf3; // inferred
 pub const MD_UREG1_0_V_FC: u32 = 0xfc; // inferred
+pub const PIOMAP_ALLOC_B_3_0: u32 = 0xf; // inferred
+pub const PIOMAP_ALLOC_B_4_0: u32 = 0x1f; // inferred
+pub const PIOMAP_ALLOC_B_7_0: u32 = 0xff; // inferred
+pub const PIOMAP_ALLOC_V_300: u32 = 0x300; // inferred
 pub const PI_ERR_STACK_ADDR_A_B_8: u32 = 0x100; // inferred
 pub const PI_INT_PEND1_B_0: u32 = 0x1; // inferred
 pub const PI_PROF_EN_B_V_1: u32 = 0x1; // inferred
@@ -455,3 +453,5 @@ pub const PI_RT_COMPARE_A_V_B4: u32 = 0xb4; // inferred
 pub const PI_RT_COMPARE_A_V_C: u32 = 0xc; // inferred
 pub const PI_RT_COUNT_B_11_0: u32 = 0xfff; // inferred
 pub const PI_RT_EN_A_V_1: u32 = 0x1; // inferred
+pub const REPLY_QUEUE_DEPTH_B_6_0: u32 = 0x7f; // inferred
+pub const REV_WAR_CTRL_V_100: u32 = 0x100; // inferred

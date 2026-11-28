@@ -1,7 +1,7 @@
 <!-- generated from devices/hub/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 b60d4fb7431ff51b63d99d670a08717509715e57155ebbd0e581bdd116cda08d -->
+<!-- input sha256 882a6fd425e80804c5b0ce681ef609c8b0474a9593826bad77ac1bb9e4b30853 -->
 
 # Hub (Origin 2000 node controller)
 
@@ -55,18 +55,18 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `md_mem_error_clr` | 0x200078 | r | 64 |  |  | unknown | established | census: 1 sites, 1 routines (r); census: 5 sites, 3 routines (r, indexed) |
 | `md_misc_error_clr` | 0x200088 | r | 64 |  |  | unknown | established | census: 2 sites, 2 routines |
 | `per_hub_init` | 0x2000c8 | w | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
-| `hub_ifdr_fix_value` | 0x2000d0 | r | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
-| `hub_reply_queue_depth` | 0x2000d8 | r | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
-| `hub_rev_war_ctrl` | 0x2000e0 | rw | 64 |  |  | 0x0 (established) | established | census: 3 sites, 1 routines |
+| `ifdr_fix_value` | 0x2000d0 | r | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
+| `reply_queue_depth` | 0x2000d8 | r | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
+| `rev_war_ctrl` | 0x2000e0 | rw | 64 |  |  | 0x0 (established) | established | census: 3 sites, 1 routines |
 | `md_ureg0_0` | 0x220000 | rw | 64 |  |  | unknown | established | census: 6 sites, 2 routines (w); census: 22 sites, 6 routines (rw, indexed) |
 | `md_ureg0_1` | 0x220008 | rw | 64 |  |  | unknown | established | census: 9 sites, 2 routines (w); census: 36 sites, 5 routines (rw, indexed) |
 | `md_ureg1_0` | 0x220080 | w | 64 |  |  | 0x0 (established) | established | census: 38 sites, 9 routines |
 | `iio_iidem` | 0x400120 | rw | 64 |  |  | 0xffffffffffffffff (established) | established | census: 5 sites, 3 routines |
-| `hub_piomap_alloc` | 0x400160 | rw | 64 |  |  | 0x0 (established) | established | census: 5 sites, 4 routines |
+| `piomap_alloc` | 0x400160 | rw | 64 |  |  | 0x0 (established) | established | census: 5 sites, 4 routines |
 | `mlreset` | 0x400190 | w | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
 | `iio_ioprb_0` | 0x400198 | rw | 64 |  |  | 0x1 (established) | established | census: 7 sites, 4 routines |
 | `iio_ibcn` | 0x400200 | w | 64 |  |  | unknown | established | census: 2 sites, 1 routines |
-| `hub_error_devenable` | 0x4002c8 | r | 64 |  |  | unknown | established | census: 1 sites, 1 routines |
+| `error_devenable` | 0x4002c8 | r | 64 |  |  | unknown | established | census: 1 sites, 1 routines |
 | `iio_prte_0` | 0x400308 | rw | 64 |  |  | 0x0 (established) | established | census: 4 sites, 1 routines |
 | `iio_icto` | 0x4003b8 | w | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
 | `iio_ictp` | 0x4003c0 | w | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines |
@@ -165,11 +165,11 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `per_hub_init`
 
-### Register `hub_ifdr_fix_value`
+### Register `ifdr_fix_value`
 
-### Register `hub_reply_queue_depth`
+### Register `reply_queue_depth`
 
-### Register `hub_rev_war_ctrl`
+### Register `rev_war_ctrl`
 
 ### Register `md_ureg0_0`
 
@@ -179,7 +179,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `iio_iidem`
 
-### Register `hub_piomap_alloc`
+### Register `piomap_alloc`
 
 ### Register `mlreset`
 
@@ -187,7 +187,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `iio_ibcn`
 
-### Register `hub_error_devenable`
+### Register `error_devenable`
 
 ### Register `iio_prte_0`
 
@@ -239,13 +239,7 @@ Array of 15 registers, stride 32.
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `HUB_IFDR_FIX_VALUE_B_6_0` | 0x7f | inferred | census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names) |  |
-| `HUB_PIOMAP_ALLOC_B_3_0` | 0xf | inferred | census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names) |  |
-| `HUB_PIOMAP_ALLOC_B_4_0` | 0x1f | inferred | census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names) |  |
-| `HUB_PIOMAP_ALLOC_B_7_0` | 0xff | inferred | census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names) |  |
-| `HUB_PIOMAP_ALLOC_V_300` | 0x300 | inferred | census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names) |  |
-| `HUB_REPLY_QUEUE_DEPTH_B_6_0` | 0x7f | inferred | census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names) |  |
-| `HUB_REV_WAR_CTRL_V_100` | 0x100 | inferred | census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names) |  |
+| `IFDR_FIX_VALUE_B_6_0` | 0x7f | inferred | census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names) |  |
 | `IIO_IBCN_V_2` | 0x2 | inferred | census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names) |  |
 | `IIO_ICRB_A_B_0` | 0x1 | inferred | census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names) |  |
 | `IIO_ICRB_A_B_2_0` | 0x7 | inferred | census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names) |  |
@@ -302,6 +296,10 @@ Array of 15 registers, stride 32.
 | `MD_UREG1_0_V_F` | 0xf | inferred | census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names) |  |
 | `MD_UREG1_0_V_F3` | 0xf3 | inferred | census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names) |  |
 | `MD_UREG1_0_V_FC` | 0xfc | inferred | census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names) |  |
+| `PIOMAP_ALLOC_B_3_0` | 0xf | inferred | census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names) |  |
+| `PIOMAP_ALLOC_B_4_0` | 0x1f | inferred | census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names) |  |
+| `PIOMAP_ALLOC_B_7_0` | 0xff | inferred | census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names) |  |
+| `PIOMAP_ALLOC_V_300` | 0x300 | inferred | census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names) |  |
 | `PI_ERR_STACK_ADDR_A_B_8` | 0x100 | inferred | census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names) |  |
 | `PI_INT_PEND1_B_0` | 0x1 | inferred | census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names) |  |
 | `PI_PROF_EN_B_V_1` | 0x1 | inferred | census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names) |  |
@@ -329,3 +327,5 @@ Array of 15 registers, stride 32.
 | `PI_RT_COMPARE_A_V_C` | 0xc | inferred | census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names) |  |
 | `PI_RT_COUNT_B_11_0` | 0xfff | inferred | census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names) |  |
 | `PI_RT_EN_A_V_1` | 0x1 | inferred | census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names) |  |
+| `REPLY_QUEUE_DEPTH_B_6_0` | 0x7f | inferred | census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names) |  |
+| `REV_WAR_CTRL_V_100` | 0x100 | inferred | census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names) |  |

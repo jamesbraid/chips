@@ -10,7 +10,7 @@ public_from = ["census:"]
 offset_macro = "bare"
 
 [c.aliases]
-IOC4_24 = "IOC4_IOC4_ATTACH"
+IOC4_24 = "IOC4_ATTACH"
 
 # ---- registers (8-byte slots)
 [registers.pci_err_addr_l]
@@ -76,7 +76,7 @@ width = 32
 grade = "established"
 from = "census: 6 sites, 2 routines"
 
-[registers.ioc4_attach]
+[registers.attach]
 offset = 0x24
 access = "rw"
 width = 32

@@ -1,7 +1,7 @@
 <!-- generated from devices/pic/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 3d439cd5a9c6040f4c489f3ad4fdb170d8de283af94a577d7c9668ef96e26cc9 -->
+<!-- input sha256 8b4bc6922541f71a4f1d8a4019f26afe49ae9f58f36f72caf98a8e2a2a1e37d2 -->
 
 # PIC (dual-head PCI-X bridge), Origin 3000 family
 
@@ -59,9 +59,9 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `pcix_req_err_attr` | 0x628 | r | 64 |  |  | unknown | established | census: 1 sites, 1 routines |
 | `pcix_req_err_addr` | 0x630 | r | 64 |  |  | unknown | established | census: 1 sites, 1 routines |
 | `int_ate` | 0x10000 | rw | 64 |  |  | unknown | established | census: 2 sites, 2 routines |
-| `pic_attach2` | 0x18000 | w | 64 |  |  | unknown | established | census: 4 sites, 1 routines |
-| `pic_attach2_18800` | 0x18800 | w | 64 |  |  | unknown | established | census: 4 sites, 1 routines |
-| `pic_attach2_19000` | 0x19000 | w | 64 |  |  | unknown | established | census: 4 sites, 1 routines |
+| `attach2` | 0x18000 | w | 64 |  |  | unknown | established | census: 4 sites, 1 routines |
+| `attach2_18800` | 0x18800 | w | 64 |  |  | unknown | established | census: 4 sites, 1 routines |
+| `attach2_19000` | 0x19000 | w | 64 |  |  | unknown | established | census: 4 sites, 1 routines |
 | `ext_ate` | 0x80000 | rw | 64 |  |  | unknown | established | census: 4 sites, 2 routines |
 
 ### Register `pcibr_bridge_ptr`
@@ -150,11 +150,11 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `int_ate`
 
-### Register `pic_attach2`
+### Register `attach2`
 
-### Register `pic_attach2_18800`
+### Register `attach2_18800`
 
-### Register `pic_attach2_19000`
+### Register `attach2_19000`
 
 ### Register `ext_ate`
 

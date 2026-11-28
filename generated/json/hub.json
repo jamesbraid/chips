@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "b60d4fb7431ff51b63d99d670a08717509715e57155ebbd0e581bdd116cda08d",
+ "input_sha256": "882a6fd425e80804c5b0ce681ef609c8b0474a9593826bad77ac1bb9e4b30853",
  "schema": "defs-flat/1",
  "source": "devices/hub/registers.toml",
  "profile": "public",
@@ -555,7 +555,7 @@
   {
    "unit": "hub",
    "kind": "register",
-   "name": "hub_ifdr_fix_value",
+   "name": "ifdr_fix_value",
    "offset": 2097360,
    "access": "r",
    "width": 64,
@@ -569,7 +569,7 @@
   {
    "unit": "hub",
    "kind": "register",
-   "name": "hub_reply_queue_depth",
+   "name": "reply_queue_depth",
    "offset": 2097368,
    "access": "r",
    "width": 64,
@@ -583,7 +583,7 @@
   {
    "unit": "hub",
    "kind": "register",
-   "name": "hub_rev_war_ctrl",
+   "name": "rev_war_ctrl",
    "offset": 2097376,
    "access": "rw",
    "width": 64,
@@ -653,7 +653,7 @@
   {
    "unit": "hub",
    "kind": "register",
-   "name": "hub_piomap_alloc",
+   "name": "piomap_alloc",
    "offset": 4194656,
    "access": "rw",
    "width": 64,
@@ -709,7 +709,7 @@
   {
    "unit": "hub",
    "kind": "register",
-   "name": "hub_error_devenable",
+   "name": "error_devenable",
    "offset": 4195016,
    "access": "r",
    "width": 64,
@@ -989,62 +989,8 @@
   {
    "unit": "hub",
    "kind": "constant",
-   "name": "HUB_IFDR_FIX_VALUE_B_6_0",
+   "name": "IFDR_FIX_VALUE_B_6_0",
    "value": 127,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names)"
-  },
-  {
-   "unit": "hub",
-   "kind": "constant",
-   "name": "HUB_PIOMAP_ALLOC_B_3_0",
-   "value": 15,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names)"
-  },
-  {
-   "unit": "hub",
-   "kind": "constant",
-   "name": "HUB_PIOMAP_ALLOC_B_4_0",
-   "value": 31,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names)"
-  },
-  {
-   "unit": "hub",
-   "kind": "constant",
-   "name": "HUB_PIOMAP_ALLOC_B_7_0",
-   "value": 255,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names)"
-  },
-  {
-   "unit": "hub",
-   "kind": "constant",
-   "name": "HUB_PIOMAP_ALLOC_V_300",
-   "value": 768,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names)"
-  },
-  {
-   "unit": "hub",
-   "kind": "constant",
-   "name": "HUB_REPLY_QUEUE_DEPTH_B_6_0",
-   "value": 127,
-   "count": 1,
-   "grade": "inferred",
-   "from": "census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names)"
-  },
-  {
-   "unit": "hub",
-   "kind": "constant",
-   "name": "HUB_REV_WAR_CTRL_V_100",
-   "value": 256,
    "count": 1,
    "grade": "inferred",
    "from": "census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names)"
@@ -1556,6 +1502,42 @@
   {
    "unit": "hub",
    "kind": "constant",
+   "name": "PIOMAP_ALLOC_B_3_0",
+   "value": 15,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names)"
+  },
+  {
+   "unit": "hub",
+   "kind": "constant",
+   "name": "PIOMAP_ALLOC_B_4_0",
+   "value": 31,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names)"
+  },
+  {
+   "unit": "hub",
+   "kind": "constant",
+   "name": "PIOMAP_ALLOC_B_7_0",
+   "value": 255,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names)"
+  },
+  {
+   "unit": "hub",
+   "kind": "constant",
+   "name": "PIOMAP_ALLOC_V_300",
+   "value": 768,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names)"
+  },
+  {
+   "unit": "hub",
+   "kind": "constant",
    "name": "PI_ERR_STACK_ADDR_A_B_8",
    "value": 256,
    "count": 1,
@@ -1792,6 +1774,24 @@
    "kind": "constant",
    "name": "PI_RT_EN_A_V_1",
    "value": 1,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names)"
+  },
+  {
+   "unit": "hub",
+   "kind": "constant",
+   "name": "REPLY_QUEUE_DEPTH_B_6_0",
+   "value": 127,
+   "count": 1,
+   "grade": "inferred",
+   "from": "census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names)"
+  },
+  {
+   "unit": "hub",
+   "kind": "constant",
+   "name": "REV_WAR_CTRL_V_100",
+   "value": 256,
    "count": 1,
    "grade": "inferred",
    "from": "census: loads and stores in the shipped binaries; names from the public Linux SN0 Hub register headers (the processor, memory, I/O and network interface sets) by offset; IRIX prints no register names, so every name is inferred (config register_names)"

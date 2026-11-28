@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 3d439cd5a9c6040f4c489f3ad4fdb170d8de283af94a577d7c9668ef96e26cc9 */
+/* input sha256 8b4bc6922541f71a4f1d8a4019f26afe49ae9f58f36f72caf98a8e2a2a1e37d2 */
 /* PIC (dual-head PCI-X bridge), Origin 3000 family */
 #ifndef PIC_GEN_H
 #define PIC_GEN_H
@@ -139,14 +139,14 @@
 /* int_ate: rw64, reset unknown; census: 2 sites, 2 routines */
 #define PIC_INT_ATE                                  0x010000 /* established */
 
-/* pic_attach2: w64, reset unknown; census: 4 sites, 1 routines */
-#define PIC_PIC_ATTACH2                              0x018000 /* established */
+/* attach2: w64, reset unknown; census: 4 sites, 1 routines */
+#define PIC_ATTACH2                                  0x018000 /* established */
 
-/* pic_attach2_18800: w64, reset unknown; census: 4 sites, 1 routines */
-#define PIC_PIC_ATTACH2_18800                        0x018800 /* established */
+/* attach2_18800: w64, reset unknown; census: 4 sites, 1 routines */
+#define PIC_ATTACH2_18800                            0x018800 /* established */
 
-/* pic_attach2_19000: w64, reset unknown; census: 4 sites, 1 routines */
-#define PIC_PIC_ATTACH2_19000                        0x019000 /* established */
+/* attach2_19000: w64, reset unknown; census: 4 sites, 1 routines */
+#define PIC_ATTACH2_19000                            0x019000 /* established */
 
 /* ext_ate: rw64, reset unknown; census: 4 sites, 2 routines */
 #define PIC_EXT_ATE                                  0x080000 /* established */

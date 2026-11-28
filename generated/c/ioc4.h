@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 ccef576c800b092fc2194a8aa07585500681e875bfc599b39ac495fed053d9e6 */
+/* input sha256 a3e65694ea4e0ff2d9b7d464ba1773b714904f5b4f29de9f56d1899e6ad5274f */
 /* IOC4 (PCI I/O controller, later) */
 #ifndef IOC4_GEN_H
 #define IOC4_GEN_H
@@ -37,8 +37,8 @@
 /* sio_cr: rw32, reset unknown; census: 6 sites, 2 routines */
 #define IOC4_SIO_CR                                  0x000020 /* established */
 
-/* ioc4_attach: rw32, reset unknown; census: 2 sites, 1 routines */
-#define IOC4_IOC4_ATTACH                             0x000024 /* established */
+/* attach: rw32, reset unknown; census: 2 sites, 1 routines */
+#define IOC4_ATTACH                                  0x000024 /* established */
 
 /* int_out: w32, reset unknown; census: 1 sites, 1 routines */
 #define IOC4_INT_OUT                                 0x000028 /* established */

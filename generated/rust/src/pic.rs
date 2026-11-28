@@ -1,7 +1,7 @@
 // @generated from devices/pic/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 3d439cd5a9c6040f4c489f3ad4fdb170d8de283af94a577d7c9668ef96e26cc9
+// input sha256 8b4bc6922541f71a4f1d8a4019f26afe49ae9f58f36f72caf98a8e2a2a1e37d2
 // PIC (dual-head PCI-X bridge), Origin 3000 family
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -223,17 +223,17 @@ pub mod int_ate {
     pub const OFFSET: u64 = 0x10000;
 }
 /// (established)
-pub mod pic_attach2 {
+pub mod attach2 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x18000;
 }
 /// (established)
-pub mod pic_attach2_18800 {
+pub mod attach2_18800 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x18800;
 }
 /// (established)
-pub mod pic_attach2_19000 {
+pub mod attach2_19000 {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x19000;
 }
