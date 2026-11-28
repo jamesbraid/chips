@@ -52,7 +52,7 @@ present (`IO4_CFG_READ_WAR`: concurrent configuration reads corrupt each other; 
 | 9, 10 | `+0x48`, `+0x50` | 31:0 | r, r clear | Ebus error, read-and-clear | decoded below |
 | 11, 12 | `+0x58`, `+0x60` | 31:0, 63:32 | r | extra error info | the error Ebus address (published manual: "IA Error Ebus Address") and command |
 | 13 | `+0x68` | 0 | rw | reset | hard-reset the board |
-| 14 | `+0x70` | 0 | rw | endian | "reset to 0 little" |
+| 14 | `+0x70` | 0 | rw | endian | reset value 0, little-endian |
 | 15 | `+0x78` | 31:0 | rw | Ebus timeout | the monitor's test mask `0xfffff` |
 | 16 | `+0x80` | 31:0 | rw | resource timeout | test mask `0xfffff` |
 | 17 | `+0x88` | 31:0 | rw | interrupt mask | test mask `0x3`; both PROMs write `0x2` at bring-up |
@@ -91,7 +91,7 @@ detected by ID") is described but no ID register exists.
 
 ## EPC peripheral bus and NVRAM
 
-The EPC sits behind adapter 1 of the master IO4 ("by definition set up by the PROM"). Its **peripheral bus devices** are at small-window
+The EPC sits behind adapter 1 of the master IO4, a mapping the PROM always sets up. Its **peripheral bus devices** are at small-window
 offsets (`epc.h`): `+0x0000` boot PROM (flash; the flash itself is through the large window), `+0x2000` Ethernet ID PROM (the six address
 bytes are read in reverse at 8-byte stride and written to the EDLC's address registers), `+0x3000` the Dallas DS1397 clock and RAM,
 `+0x4000` DUART 0 (console, keyboard and mouse), `+0x5000` DUART 1 (two RS-232), `+0x6000` DUART 2 (one RS-232, one RS-422), `+0x7000`
@@ -192,7 +192,7 @@ An S1 or SCIP interrupt is delivered at level `0x4f + adapter` (the per-adapter 
 driver maps 64 pages of 16 KiB and skips the unmapped half of the window at page 32 (disassembly of `flash_open` in the shipped IP19 `flash.o`:
 `kvalloc` of 64 pages, a pfn skip at page 32). The published manual says "1 MB of flash PROM on the Pbus" (page 1-4, PDF page 18). Each
 halfword is two ganged byte-wide parts; the program and erase commands are the Intel byte-wide set written to both halves (`0x4040` program,
-`0xc0c0` program-verify, `0x2020` erase twice, `0xa0a0` erase-verify, `0xffff` reset). The source says "Intel documentation" and calls the
+`0xc0c0` program-verify, `0x2020` erase twice, `0xa0a0` erase-verify, `0xffff` reset). The source cites Intel's own documentation for the algorithm and calls the
 algorithm quick-pulse; the part number is not given. **Inferred**: four 256 KiB byte-wide parts in two pairs (the low and high banks); **unknown** which part.
 
 **Write path** (established from `flashio_everest.c`, the IP19 `flash.o` and the shipped IO4 payload strings): the IRIX tool `flash`
@@ -205,7 +205,7 @@ halfword** (retried up to 50 times each), then erase the low 512 KiB bank and th
 halfword, restarting the whole bank up to 3000 times; then write the header at flash offset 0, the segment table at `0x100` and all
 segments from `0x1000`; then compare. Timings: 10 us program pulse, 6 us verify delay, 10 ms erase pulse (a free-running clock mapped through `/dev/mmem` at 47
 ticks per microsecond). A halfword that will not take the zeroing pass, on an image under 512 KiB, makes the tool retry on the low bank alone
-(a workaround for "flash PROMs damaged by defective software"). The IO4 monitor carries the same code as its own `flash [-s SLOT] [-e] FILE`
+(a workaround for flash parts that buggy software left damaged). The IO4 monitor carries the same code as its own `flash [-s SLOT] [-e] FILE`
 command (shipped payload strings: "Programming flashproms in slot %d", "Writing PROM header to flash PROM...", "Flash data is too big and won't fit in Flash PROM.", and a
 manufacturing-mode retry mode), so a flash write does not need a running IRIX. Established.
 
@@ -221,9 +221,11 @@ hidden keys, `C` to copy a segment in without running it and `J` to jump to an a
 
 **Free room.** The flash is 1 MiB. A flash offset is the image file offset plus `0xce0` (file offset `0x320` is flash `0x1000`), which is why the
 segment table's offsets look `0xce0` too large, as [everest-prom-payloads.md](../../software/firmware/everest-prom-payloads.md)
-records. The image's flash length is therefore `file size + 3,296` bytes: the Sep 1996 image (1,035,936 bytes) ends at 1,039,232 and
-leaves **9,344 bytes**; the Nov 1998 image (1,012,308 bytes) ends at 1,015,604 and leaves **32,972 bytes**; the Feb 1996 image
-(1,029,914) leaves 15,366. The design's "about 12 KiB" matches no image. An image of 512 KiB or less fits the low bank alone. Established
+records. The image's flash length is therefore `file size + 3,296` bytes: the Sep 1996 image (sha256
+`7019deaeacfe5476ffb5e80c50181bb4590c39793de2fc722994ccca83d5a4f1`, 1,035,936 bytes) ends at 1,039,232 and leaves **9,344 bytes**; the
+Nov 1998 image (sha256 `bc9e654a8c05351d44e0ddb38aa35d42a4de5748c5627137213c5c49ad09254f`, 1,012,308 bytes) ends at 1,015,604 and leaves
+**32,972 bytes**; the Feb 1996 image (sha256 `935cda249801d3668b6910a526b94d4c50987a51298d5f31c5416365b62e02cf`, 1,029,914 bytes)
+leaves 15,366. The design's "about 12 KiB" matches no image. An image of 512 KiB or less fits the low bank alone. Established
 for the arithmetic; the segment table of the 1998 image was assumed to follow the same bias (the other six segmented images do).
 
 **Little-endian payload.** The container type has a little-endian flag and the monitor source builds in either order (its banner prints `BE`

@@ -96,7 +96,7 @@ per CPU speed and cache size (100, 150 and 200 MHz R4400 parts, 1 MiB and 4 MiB 
 The published diagnostic manual confirms the part's role: "There is an EAROM for each CPU on an IP19 board", and boards earlier than
 dash-008 could corrupt it at power-on; the IO4 PROM from 1.09 repairs it and prints "EAROM checksums" (108-7045-030, section 2.7.7, page
 2-38; checksum values by CPU speed and cache size are in the same section). Troubleshooting there also names the "R4k reset PAL" and the
-mode clock at about 200 kHz (section 2.5.1.6, page 2-37). Established (manual). Matching strings are in the shipped IO4 payloads for IP19 and
+mode clock at about 200 kHz (section 2.5.1.6, page 2-28). Established (manual). Matching strings are in the shipped IO4 payloads for IP19 and
 IP25 ("CPU's EAROM can't be corrected", "...checksum is bad", "...has been repaired - power-cycle the system", "Comparing EAROM
 checksums...", "Disabling CPU %d due to bad EAROM checksum"; checked in the 4.21 builds). The 6.5 IP19 and IP25 kernel objects carry no
 EAROM or byte-order string (`strings -a` on `kernel.o`; the same search finds the EAROM text in the IO4 payloads), so nothing in the stock kernel names the bit.
@@ -114,7 +114,7 @@ EAROM or byte-order string (`strings -a` on `kernel.o`; the same search finds th
    `endianess` is inside `#if 0`.
 3. A slave on level 4 or 5 compares its Config BE bit with the broadcast. If it differs it writes its **own** EAROM byte 0 with the
    other value, checks it took (else flashes LEDs: bad EAROM), and sends the master a reset-request interrupt (level 7).
-4. The master waits half a second, and on a reset request (or a "fix the EAROM" level 4 request) writes 1 to the CC-local kamikaze
+4. The master waits half a second, and on a reset request (or a level 4 request to repair the EAROM) writes 1 to the CC-local kamikaze
    reset register (`0x18000010`) and spins. After the reset each slice's reset logic loads the new byte 0 and the CPUs come up in the new order.
 5. The POD command `big N` (help text blank in the table) writes N into bit 2 of the master's EAROM and prints the write count; a
    following `reset` makes step 3 convert the slaves. There is no `big` command in the IP25 PROM source.
@@ -130,7 +130,7 @@ held and the 6.5.7 tree builds the big-endian one (the make fragment `ENDIANDEFS
 
 ## Byte order on IP25
 
-The IP25 PROM source says in its make file that the board "does not contain an EAROM" and instead links a **configuration block at
+The IP25 PROM source says in its make file that the board has no EAROM and instead links a **configuration block at
 `0x400`** (right after the exception vector, physical `0x1fc00400`): a doubleword holding the R10000 mode bits (the 32-bit word sits in the
 high half of the dword in the source), a doubleword of the byte `0x0a` repeated (an SCC configuration constant, present in the built images at `0x408`) and, in some
 variants, test patterns. The mode word's fields are the R10000 mode bits of table 8-1 of the R10000 user manual v2.0
@@ -153,7 +153,7 @@ the sources read and was not otherwise studied.
 ## The IO4 side of the order
 
 The IO4 holds a one-bit endian register in its configuration block, register `0x0e`, at slot-block offset `0x70` (the register the monitor's
-IA test writes). The shipped header says "reset to 0 little" (`io4.h`). Uses in the source: the CPU PROM and the IO4 monitor's IA bring-up code write
+IA test writes). The shipped header gives the reset value as 0, meaning little-endian (`io4.h`). Uses in the source: the CPU PROM and the IO4 monitor's IA bring-up code write
 it with the opposite of a helper's result; the CPU PROM's helper returns 1 for little-endian, so it stores **1 for a big-endian CPU**, and the
 POD register dump prints "Big" for 1. The IO4 monitor's own helper returns the Config BE bit directly (1 big), so the shipped monitor
 (`if the CPU is little-endian store 1`) stores the **opposite** value, consistent with its listing in [prom-software.md](prom-software.md).
