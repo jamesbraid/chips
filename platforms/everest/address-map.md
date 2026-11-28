@@ -23,7 +23,7 @@ IP19 and IP25 kernel objects, and the published diagnostic manual 108-7045-030. 
    reach RAM) is **inferred**: no document states the decode.
 4. **IP21 and IP25 move the small I/O windows to physical `0x4_0000_0000`**, above any RAM (8 memory boards at 2 GiB is 16 GiB, so RAM
    stops below `0x4_0000_0000`). Established for the addresses and the 16 GiB bound; that this is why they moved is inferred (a header
-   comment in `IP21.h` and `IP25.h` says low addresses "may overlay physical memory from 256MB to 512 MB").
+   comment in `IP21.h` and `IP25.h` says the low addresses overlap physical memory at 256 MB to 512 MB).
 5. **The CPU-local block stays at `0x18000000` on IP19 and IP25** and at `0x4_1800_0000` on IP21 (the TFP board). Established.
 6. **Interrupts are Ebus writes of a 15-bit vector** (level 0-127 in bits 14:8, destination in 6:0); a processor's pending levels are in
    two 64-bit registers and delivered to the CPU as one Cause bit. Established; the Cause-bit mapping of the CC's five pins is inferred.
@@ -41,7 +41,7 @@ IP19 and IP25 kernel objects, and the published diagnostic manual 108-7045-030. 
 | `0x1830_0000` | write-gatherer input | `0xbe00_0000_1830_0000` (graphics write input) | IP19 `WGDST` at `+0x300`; IP25 graphics-write registers `+0x300`/`+0x308` |
 | `0x1900_0000` | EAROM | none | [cpu-board.md](cpu-board.md) |
 | `0x1900_4000` | LED display | same | |
-| `0x1a00_0100` | sync-signal write | same | starts the processors' RTCs together ("CC sync signal") |
+| `0x1a00_0100` | sync-signal write | same | starts the processors' RTCs together |
 | `0x1c00_0000`, `0x1fc0_0000` | boot PROM windows | same | reset vector at `0x1fc00000` |
 | `0x4_0000_0000`-`0x4_07ff_ffff` | unused | IO4 small windows | same formula as IP19 with base `0x4_0000_0000`; ceiling `0x4_0800_0000` |
 | `0x4_4000_0000` to `0x5_ffff_ffff` | IO4 large windows | same | `0x4_0000_0000 + (window << 30) + (adapter << 27)` for windows 1 to 7: 128 MiB per adapter, 1 GiB per window; adapter 0 holds the IA map RAM ([io4.md](io4.md)) |
