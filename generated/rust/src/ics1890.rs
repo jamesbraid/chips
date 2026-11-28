@@ -1,7 +1,7 @@
 // @generated from devices/ics1890/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 49e1cffaca7af17f4b9512ae6a54f6612b24178fc5e00c797904b21d7cde7466
+// input sha256 559e524331369d73195604d168e1b8682aba955f9d9710877b92eb8a2f753220
 // ICS1890 10Base-T/100Base-TX PHYceiver, MII management registers (Octane base I/O)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -654,7 +654,7 @@ pub mod autoneg_link_partner {
         pub use super::super::enums::selector::Value;
     }
 }
-/// Auto-negotiation expansion, register 6, a read-only register. Bits 15:5 are reserved and CW (always 0). Bits 4 and 1 are latch-high. Linux names it MI (established)
+/// Auto-negotiation expansion, register 6, a read-only register. Bits 15:5 are reserved and CW (always 0): the table's CW class puts them outside the mas (established)
 pub mod autoneg_expansion {
     pub const WIDTH: u32 = 16;
     pub const OFFSET: u64 = 0x6;
