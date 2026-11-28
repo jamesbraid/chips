@@ -27,6 +27,9 @@ absent, not established absent.
   prompts for mode-word fields; none of those prompts names an endian field, and where each stores its answer was not traced.
   Detail and grades below.
 - **Nothing in any held image is aimed at Windows NT, except the Indigo PROM 4.0.5D's default boot variables** (below).
+- **The IRIX 6.5.7 firmware source goes further than the images.** It has a little-endian IP20 build product, an NT build variant of
+  the IP20 PROM, and an Everest PROM that stores a byte-order preference in the system EAROM. No held image is built from the first
+  two; the Everest payloads were not read for the third. See "What the 6.5.7 firmware source adds".
 
 ## Images read
 
@@ -106,10 +109,10 @@ The routine, identical in all five apart from the register offset and the addres
 result with `0x8400` (bits 15 and 10), write the word back (enable-write `0x9800`, write `0xa000`, then disable, with a ready poll),
 store `0x10000` at `0xbfa00000`, and return to the caller. The PROM bit-bangs the part through the MC register: chip select, shift
 out 11 bits, shift in 16. The store of `0x10000` is the restart request of the CPU-mode register at MC offset 0; because it is a
-restart the "return" is normally never reached. Established (the sequence), inferred (that bit 15 of the word is the byte-order bit
-that reaches Config.BE after the restart and that the store of `0x10000` is the CPU-restart-and-reload request, from the string and
-the structure; see [platforms/ip22/prom-software.md](../../platforms/ip22/prom-software.md) for the same 5.3 Rev E reading). Bit 10
-of the mask is unknown here too.
+restart the "return" is normally never reached. Established (the sequence), inferred (that the store of `0x10000` is the
+CPU-restart-and-reload request, from the string and the structure; see [platforms/ip22/prom-software.md](../../platforms/ip22/prom-software.md)
+for the same 5.3 Rev E reading). The two mask bits are settled by the firmware source below: bit 15 selects little-endian and bit 10
+big-endian, and [the Indigo2 reset page](../../platforms/ip22/reset-byte-order.md) grounds them in the MC specification.
 
 Callers, searched for `jal` and `j` to each routine across the whole image: the flip routine has exactly one caller, the reset-path
 `jal` at `0xbfc003f4` (all five). The word write routine has exactly one caller, the flip routine. The word read routine has one
@@ -289,6 +292,75 @@ mode bits.
 - IP5, IP6 and IP12 PROMs say "inappropriate byte order" on loading (IP6 and IP12); they have no Config register (R2000/R3000) and no
   byte-order test. Established for the strings; the absence of a test is inferred from the pattern scan.
 
+## What the 6.5.7 firmware source adds
+
+Source: the IRIX 6.5.7 tree, `stand/arcs/` (the standalone firmware) and `irix/include/make/` (product definitions), read at each
+site named. Where a held image covers the same code, the sections above read it; the offsets and strings here were checked against the
+held IP22 5.3 Rev E, IP24 5.3 Rev B10 and IP28 6.2 Rev A images only where said, and not against the IP20 4.0.5D image, which was not at
+hand. Each item is established as what the source says, rated *software expectation*, unless marked.
+
+- **One little-endian product exists in the build rules.** The product definition for a little-endian Indigo (`irix/include/make/4D40LEdefs`,
+  comments: kernel and standalone tree for every IP20 graphics option) is the only one in the directory that sets the compiler and linker
+  byte-order flag; the rest leave it empty. `stand/arcs/ENDIANdefs` turns the flag into an `EL` or `BE` path component, so each standalone
+  library has a separate output directory per order. The IP20, IP22, IP26, IP28, IP30 and baseio makefiles all include it. No held image is
+  built this way (above), so the product is a capability, not a shipped artefact.
+- **The reset-time test is absent from network-boot builds and has an IP20-only second half.** In both `IP20prom/csu.s` and
+  `IP22prom/csu.s` the Config.BE test and the flip call sit inside a conditional that network-boot builds leave out. A big-endian build
+  flips when `BE` is clear (the held images), a little-endian build when it is set. The
+  IP20 source then reads the HPC1 endian word (the word at `0x1fb800c0`), and a big-endian build zeroes it if its CPU bit is set while a
+  little-endian build sets that bit if it is clear; a comment says no reset is needed afterwards because the MC and the R4000 already
+  know. The IP20 little-endian build also adds the HPC-little bit (`0x2000`) to the CPUCTRL1 value that the big-endian build writes as
+  `0x1016`, and its initial CPUCTRL0 differs by the MC little-endian select (`0x40000`). This is the source behind the IP20 page's HPC
+  and CPUCTRL1 readings (platforms/ip20/prom-software.md); the value `0x1016` matches the image.
+- **Three copies of the flip routine, one address difference.** `IP20prom/r4k_eerom.s`, `IP22prom/r4k_eerom.s` and
+  `lib/libsk/ml/r4k_eerom.s` all XOR `0x8400` into word 0 and then store the CPUCTRL0 warm-restart bit. The IP20 copy derives the EEROM
+  address from the register's big-endian address with bit 2 flipped (MC `+0x30`), the IP22 copy hard-codes `+0x34`, matching the table above.
+  The CPUCTRL0 store uses the big-endian address with bit 2 flipped, `0x1fa00000`, in all three. Only the shared-library copy adds a run
+  of 20 no-ops, commented as the up-to-2.4 microsecond wait before the read data is valid. The PROM copies' ready wait never gives up and
+  flashes the LED instead (IP20 toggles the console-LED bit, IP22 the HPC3 write register's LED bits); the `endian` command's own wait
+  gives up after about 20 ms and returns an error.
+- **The two bits in word 0.** The same shared-library file defines `0x0400` as the big-endian bit and `0x8000` as the little-endian bit
+  and the command clears both before setting one, so the PROM's XOR of `0x8400` is a swap only while exactly one is set. This is the source
+  behind the IP22 reset page's word-0 table; the roles themselves are grounded there in the MC specification and the R4000 manual.
+- **The `endian` monitor command is debug-only and the shipped images agree.** `lib/libsk/cmd/endian_cmd.c` reads word 0, replaces the two
+  bits and writes it back without restarting. It builds only for R4000-class boards that are not Everest, IP30 or IP32, and the IP20 and
+  IP22 command tables list it, under a dot-prefixed name, only in debug builds. The IP28 table has no entry, although the IP28 and IP30
+  inventories list the file. No `endian -(b|l)` string is in the held IP22, IP24 or IP28 images. Established.
+- **The monitor banner tag is a compile-time constant.** The IP20 and IP22 `version` commands print `(BE)` or `(LE)`, and the baseio monitor
+  prints `BE` or `LE` followed by the word size, all chosen by the build. Nothing else in those PROM directories branches on the build's byte
+  order; the held IP22 and IP24 images print `(BE)`. Established.
+- **IP26 and IP28 never try to leave big-endian.** Their start-up sets the HPC3 descriptor-fetch order to big-endian (as the IP22 source also
+  does) and the start-up tune sets every audio DMA port big-endian, each with a comment saying so. Neither directory has a Config.BE test or
+  an EEROM write.
+- **IP27 and baseio set MemEnd to big-endian in the default mode word.** The baseio flash-programming code builds the default R10000 mode
+  word with Config bit 15 (MemEnd) set, commented as big-endian, and then prompts for the other fields (`IO6prom/flashprom.c`); the IP27
+  PROM edits other fields of the stored word and has no byte-order prompt. A routine that prints MemEnd as part of a mode-word dump exists in
+  `lib/libkl/ml/SN0.c`. Nothing calls the `get_endian` helper (see the section above), so it reports nothing to any caller.
+- **No IP35 PROM source.** The 6.5.7 tree has no IP35 firmware directory, and no PROM source exists in the 6.5.5 tree (it holds the
+  kernel and root only). The IP35 bytes are in the images above, not in source.
+- **An NT build variant of the IP20 PROM is compiled in by one flag.** The flag changes: a monitor command `nt DISK:PART [d|n]`
+  (`lib/libsc/cmd/nt_cmd.c`) that builds an ARC-style disk path, stores it in `SystemPartition` and `OSLoadPartition`, and sets
+  `OSLoadOptions` to `nodebug` or empty; the device tree, where the HPC becomes the parent of Ethernet, SCSI, serial and audio
+  (`IP20prom/IP20conf.cf`); the order of configuration classes and types, with memory last (`irix/kern/sys/arcs/hinv.h`,
+  `lib/libsc/cmd/hinv_cmd.c`), and no memory line in the inventory print; and the alternate NVRAM defaults used when a run-time flag says
+  the CPU is little-endian (`lib/libsk/ml/nvram.c`): `SystemPartition` and `OSLoadPartition` at SCSI disk 1 partition 1, loader
+  `osloader.exe`, load file `\nt\system\ntoskrnl.exe`, host id 6. The flag is set by a probe in `lib/libsk/ml/hpc.c` (it stores a word
+  and looks at the first byte), which also sets or clears the five HPC1 endian bits to match. The flag is defined in the shared library
+  (`lib/libsk/ml/nvram.c`), not left undefined. No makefile in the tree defines the flag, so which build used it is not shown. Only IP20 code and the shared
+  libraries mention it. The public Linux `arch/mips/include/asm/fw/arc/hinv.h` carries the same flag and the same class and type
+  reordering (checked in the current tree and in the linux-mips, linux-history and linux-fullhistory trees), so the reordering is public.
+  The held IP20 4.0.5D image carries the alternate-defaults table, so it was built with the flag (inferred from the table being compiled
+  only under it). Unknown: whether that image has the `nt` command and the memory-last class order; the image was not at hand.
+- **Everest CPU PROMs (IP19, IP21, IP25) carry a stored byte-order preference.** Their source keeps one bit of the system EAROM
+  (`irix/kern/sys/EVEREST/IP19.h`) as the preferred order. At start-up the master reads it, announces "Big endian" or "little endian" on
+  the console and the system controller display, interrupts the slave processors with that choice, waits, and resets the whole machine if
+  any processor reports that it changed order or repaired its EAROM (`IP19prom/config.c`; its banner prints `LE` or `BE`). A diagnostic command writes the bit and
+  prints how many times the EAROM has been written (`IP19prom/pod.c`). The shared flip macros (`include/biendian.h`, compiled only for
+  Everest PROMs) address PROM strings with the low two address bits flipped when the CPU is little-endian, and the NVRAM and UART access
+  offsets change with order the same way. This is source only: the unpacked IP19, IP21 and IP25 payloads (see
+  [everest-prom-payloads.md](everest-prom-payloads.md)) were not read for it, so whether the shipped builds carry the paths is unknown.
+  The IO4 board's endian configuration register is written from the CPU's order in the same code; which way round was not settled.
+
 ## Visual Workstation PROM 1.1005: a little-endian ARC firmware to copy the shape of
 
 The SGI Visual Workstation 320 and 540 firmware is SGI's own ARC firmware for x86 and Windows NT (loader `arcldr.exe`); it is
@@ -347,5 +419,7 @@ fields; no little-endian MIPS ARC firmware is held).
   and IP28 kernels: decode the kernel objects.
 - Whether the Hub and Bedrock replay the flash mode word at a cold reset (the stores are traced: the raw prompts keep bit 15 as
   typed; see [reset-mode-bits.md](../../platforms/ip35/reset-mode-bits.md)).
+- Whether the shipped Everest CPU PROM payloads and the IP20 4.0.5D image carry the source-only paths above (Everest EAROM preference,
+  `nt` command, memory-last class order): read the unpacked payloads and the IP20 image for them.
 - Whether any shipped software writes the O2 or Octane CPU mode word or the CRIME or HEART cold-reset bits: not found in the PROMs;
   the IRIX kernels and the IP30/IP32 diagnostics were not searched for them.
