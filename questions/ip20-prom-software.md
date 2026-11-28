@@ -8,7 +8,6 @@ Status: **unknown** for everything below.
 - **Little-endian continuation.** Whether the restart store of `0x10000` at MC `+0` always takes effect, so that the NT default table
   (flag at `0xa8741070`) is never consulted. Tried: every caller of the flip routine and every writer of the flag. Route: an R4000 manual page for
   Config.BE and the mode stream, the MC specification, or a run on a machine configured little-endian.
-- **Why `0x8400`.** What EEPROM bit 10 does (bit 15 is the byte-order bit by inference). Route: the same word in the Indigo2 images, or an R4000 mode-stream description.
 - **Low alias of RAM.** How far above physical `0x2000` the bank-0 alias at physical 0 reaches, and whether NT's 6 MiB requirement is met. Route:
   the MC address-decode description, or the shipped IRIX kernel binary's mapping of low memory (binary only, not source).
 - **Progress strings.** What prints "Initializing primary/secondary caches." to "All initialization and diagnostic completed." (`0xbfc42b60`..`0xbfc42c34`);
