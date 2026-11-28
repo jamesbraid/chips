@@ -16,7 +16,7 @@ Addresses are virtual addresses in the named image. Names are the strings and sy
 | Question | Answer | Grade |
 |---|---|---|
 | SD1100: which bus? | A proprietary "AV (Advanced Visualization)" board connector on the 540 system board, separate from the six PCI slots and from the flat-panel option connector. No PCI ID exists to model. | established (SD1100 guide p. 27; 540 guide Figure 2-6, p. 23, pp. 89 to 95) |
-| SD1100: how does software find it? | A one-byte I2C expander at write address `0x40` behind the I2C master at `0xff005000`. User mode treats a successful read of that byte as "digital option board present". | established (`sgival.dll` `ProbeForDigitalOptionBoard`); that the expander sits on the card is inferred |
+| SD1100: how does software find it? | A one-byte I2C expander at write address `0x40` behind the I2C master that `sgijack.sys` maps at `0xff005000`. User mode treats a successful read of that byte as "digital option board present". | established (`sgival.dll` `ProbeForDigitalOptionBoard`); that the expander sits on the card is inferred |
 | SD1100: does it have its own driver? | No. The guide says the system detects the card automatically. The jack driver `sgijack.sys` and the video driver `sgilivid.sys` carry the SDI jack names and channel windows whether or not the card is fitted. | established |
 | SD1100: which windows and interrupts? | The same four video channel windows (`0xf8000000` to `0xfb000000`) and levels 16 to 19 as the analogue path; two input channels, two output channels, shared with the analogue jacks. | established for the windows ([video-io.md](video-io.md)); that the SDI jacks use them is inferred |
 | DA1100: which bus? | 32-bit PCI, half size, universal signalling voltage, any PCI slot (three on the 320, six on the 540). Plus a cable to an internal video sync header on the system board. | established (DA1100 guide pp. 1 to 5, 63) |
@@ -46,6 +46,8 @@ Addresses are virtual addresses in the named image. Names are the strings and sy
   the Audio/Video guide lists the SD1100 only under the 540 (p. 5).
 - **Connectors**, all BNC (guide p. 1, 540 guide p. 95): SDI channel 1 in and out, SDI channel 2 in and out, GPI in and GPI out, reference video
   in and reference video loop-through.
+- **Chip path.** The guide's preface says the four SDI channels connect directly to the Cobalt I/O coprocessor, which does the format conversion and
+  the DMA in and out of memory (preface, p. iii).
 - **Signals.** Two 10-bit serial inputs and two outputs, CCIR 601 525 and 625 (SMPTE 259M). The two outputs can be combined to carry a
   4:2:2:4 signal: a jack set to carry "Alpha" sends the stripped alpha in the Y component, a jack set to "Program" sends the RGB image
   converted to YCrCb (guide pp. 10 to 11, 28). Reference video is an analogue black-burst input with a loop-through and is the
@@ -54,8 +56,7 @@ Addresses are virtual addresses in the named image. Names are the strings and sy
 - **Video path.** Capture at 29.97 or 25 frames per second with arbitrary clipping; arbitrary output placement; arbitrary downscaling on input; hardware
   Mitchell-filter conversion between square (640 by 486, 768 by 576) and non-square (720) pixels on input and output; 8-bit and 10-bit
   YCrCb in nominal range; RGBA at 8 bits per component or 16 bits (5551) through hardware colour-space conversion (guide pp. 27 to 28).
-- **Link to the on-board video.** "The SDI 1 output channel is linked with the on-board composite output and S-Video output channels":
-  video sent to any of the three also goes to the other two (guide p. 3).
+- **Link to the on-board video.** SDI 1 out is linked to the composite and S-Video outputs, so all three carry the same video (guide p. 3).
 - **No audio.** The card has no audio connection and uses the on-board analogue audio or a DA1100; both provide video clock synchronisation
   and the DA1100 also takes a proprietary "K-Sync" system (guide p. 28).
 - **Software.** Nothing is installed from the card's own media. After the card is fitted "the system automatically detects the card" and
@@ -69,11 +70,16 @@ All entries are established from the named function unless marked.
 
 - **Presence probe.** `sgival.dll` `entry` (`0x60062ea3`) calls `ProbeForDigitalOptionBoard` (`0x6006b0be`), which reads control `0xcf`
   through `HardwareGetCtrlValue` (`0x6006afcc`) and returns true when that read succeeds. Control `0xcf` is the whole of the
-  expander register at I2C write address `0x40` (`_digital_in_bits`, `0x6006f2e0`: mask `0x3f`, shift 0). The read goes through the jack driver's
-  get-register control (`0x222a80`, [analog-video-option.md](analog-video-option.md#driver-interface)). When the probe fails the
+  expander register at I2C write address `0x40` (`_digital_in_bits`, table base `0x6006f2e0`; the `0xcf` entry at `0x6006f334`: mask `0x3f`, shift 0).
+  The read goes through the jack driver's get-register control (IOCTL `0x222a80`, [analog-video-option.md](analog-video-option.md#driver-interface)).
+  `sgijack.sys` maps 0x20 bytes at `0xff005000` with `MmMapIoSpace` (call at `0x12328`) and stores the mapping at `0x13998`. The IOCTL `0x222a80`
+  dispatch is at `0x10fbb`. `sgival.dll`'s `HardwareGetCtrlValue` sends `{0x40, reg, 0xff, 0x00}` by `DeviceIoControl` on that IOCTL.
+  That the handler makes an I2C write to address `0x40` through the mapping is inferred: the handler was not traced to its register accesses. When the probe fails the
   library builds a smaller jack table: 8 jacks, 2 inputs. When it succeeds it builds 16 jacks and 4 inputs, with the
   SDI inputs and outputs, the reference input and the dual-link outputs. The control panel logs "SDI_IN jack exists, serial digital option
   present" or "SDI option not here" from the same result.
+- **Registry override.** The NT 4.0 build of `sgijack.sys` (sha256 `d6c9d4a6…`) carries the UTF-16 string `ForceOptionBoard`. The code that reads
+  it was not traced, so whether it overrides the presence result is unknown; tracing that read in `sgijack.sys` or `sgival.dll` would settle it.
 - **Why the expander is probably on the card (inferred).** The three analogue chips and the expander share one I2C master. The expander is the only one whose read the
   library uses to decide the option exists, its register is named "digital in signal sense", and the kernel driver files its upper two bits as the version of an `SD1100` registry key
   ([analog-video-option.md](analog-video-option.md#presence-and-load)). A read of an absent card's address would fail to acknowledge, which is what the probe tests. The
@@ -144,8 +150,8 @@ All entries are established from the named function unless marked.
   (guide pp. 2 to 5). The control panel's "Internal Video Sync Master" is one global choice among composite and S-Video in and out, and with an SD1100 also reference in and
   the four SDI jacks (pp. 30 to 32). In the guide's 320 example the single connector serves card 1 only (p. 46).
 - **Audio.** ADAT 8 channels of 24 bits in and out; AES 2 channels (24-bit professional AES3-1997 or consumer IEC 958 / S-PDIF, selectable); AES may use the optical
-  connectors instead of the coaxial ones, which then disables ADAT (pp. 23 to 29). Sample rates 32.00 kHz (AES only), 44.10 and 48.00 kHz "including high quality VCXO jitter attenuation". Master timebases: internal
-  crystal oscillators, video reference (internal or external), AES11 input, ADAT optical input; it generates AES11-1992 grade 2 clocks (pp. 63 to 64).
+  connectors instead of the coaxial ones, which then disables ADAT (pp. 23 to 29). Sample rates 32.00 kHz (AES only), 44.10 and 48.00 kHz "including high quality VCXO jitter attenuation". The card runs from its own
+  crystals, from a video reference (internal or external), from an AES11 clock on its AES input, or from the ADAT optical input, and outputs AES11-1992 grade 2 clocks (pp. 63 to 64).
 - **Host model.** The card appears to Windows NT as audio devices of the multimedia driver: five WAVE playback and five WAVE record devices per card by default, with the logical devices
   reconfigurable as mono, stereo or 8-channel (pp. 10 to 11, 59 to 61). Sample formats: 20 and 24 bit left-justified in four bytes with zero-filled low bits, or packed in three bytes; 16 bit; 8 bit unsigned (Appendix B, p. 67 to 68). The driver supports
   UST and MSC time stamps for the Digital Media SDK (p. 63). A workaround "start all active channels" holds queued buffers until the last device starts (p. 61).
@@ -194,7 +200,7 @@ A proposed stub for a model author: one row per fact, in the six ratings the mod
 |---|---|---|
 | SD1100 present on the 540 only, in a proprietary board connector, not PCI | established | SD1100 guide p. 27; 540 guide Figure 2-6 |
 | Connector set and signal formats of the SD1100 | established | SD1100 guide pp. 1, 3, 27 to 28 |
-| SD1100 detection by an I2C read at write address `0x40` | software expectation | `sgival.dll` `ProbeForDigitalOptionBoard` |
+| SD1100 detection by a read of the expander byte at I2C write address `0x40` | software expectation (the read); inferred (the address link through the `0xff005000` mapping) | `sgival.dll` `ProbeForDigitalOptionBoard`; `sgijack.sys` mapping at `0x12328` |
 | The expander is on the SD1100, not the system board | inferred | probe use plus the registry key name |
 | Expander byte: bits 5:0 signal sense in three pairs, bits 7:6 board version | software expectation | `sgival.dll` `HardwareGetSignalPresent`, `sgijack.sys` `AnVidStoreOptionBoardInfoInRegistry` |
 | NTSC against PAL meaning of sense states 1 and 2 | inferred | decoder status polarity |
