@@ -23,13 +23,13 @@ absent, not established absent.
   indexes two register-address tables by it, ships `endian` and `e2endian [big|little]` monitor commands, and refuses to load an
   executable of the wrong byte order. Established.
 - **The only code that changes a byte-order bit is the IP20/IP22/IP24 flip routine and the IP17 `e2endian` command.** On every
-  other MIPS board no shipped software writes the bit. On the Origin 200/2000 and Fuel/Origin 300/3000 boards the PROMs carry prompts for the CPU mode word and the IRIX `flash` tool
+  other MIPS board no shipped software writes the bit; the IP19 CPU PROM source also writes it (EAROM, not a shipped image). On the Origin 200/2000 and Fuel/Origin 300/3000 boards the PROMs carry prompts for the CPU mode word and the IRIX `flash` tool
   prompts for mode-word fields; none of those prompts names an endian field, and where each stores its answer was not traced.
   Detail and grades below.
 - **Nothing in any held image is aimed at Windows NT, except the Indigo PROM 4.0.5D's default boot variables** (below).
 - **The IRIX 6.5.7 firmware source goes further than the images.** It has a little-endian IP20 build product, an NT build variant of
-  the IP20 PROM, and an Everest PROM that stores a byte-order preference in the system EAROM. No held image is built from the first
-  two; the Everest payloads were not read for the third. See "What the 6.5.7 firmware source adds".
+  the IP20 PROM, and an Everest CPU PROM that stores a byte-order preference in each IP19 slice's EAROM (IP25: a mode block in the PROM).
+  No held image is built from any of the three; the Everest IO4 payloads are not the CPU PROM. See "What the 6.5.7 firmware source adds".
 
 ## Images read
 
@@ -351,15 +351,19 @@ hand. Each item is established as what the source says, rated *software expectat
   reordering (checked in the current tree and in the linux-mips, linux-history and linux-fullhistory trees), so the reordering is public.
   The held IP20 4.0.5D image carries the alternate-defaults table, so it was built with the flag (inferred from the table being compiled
   only under it). Unknown: whether that image has the `nt` command and the memory-last class order; the image was not at hand.
-- **Everest CPU PROMs (IP19, IP21, IP25) carry a stored byte-order preference.** Their source keeps one bit of the system EAROM
-  (`irix/kern/sys/EVEREST/IP19.h`) as the preferred order. At start-up the master reads it, announces "Big endian" or "little endian" on
-  the console and the system controller display, interrupts the slave processors with that choice, waits, and resets the whole machine if
-  any processor reports that it changed order or repaired its EAROM (`IP19prom/config.c`; its banner prints `LE` or `BE`). A diagnostic command writes the bit and
-  prints how many times the EAROM has been written (`IP19prom/pod.c`). The shared flip macros (`include/biendian.h`, compiled only for
-  Everest PROMs) address PROM strings with the low two address bits flipped when the CPU is little-endian, and the NVRAM and UART access
-  offsets change with order the same way. This is source only: the unpacked IP19, IP21 and IP25 payloads (see
-  [everest-prom-payloads.md](everest-prom-payloads.md)) were not read for it, so whether the shipped builds carry the paths is unknown.
-  The IO4 board's endian configuration register is written from the CPU's order in the same code; which way round was not settled.
+- **Everest CPU PROMs: IP19 stores the order in each slice's EAROM, IP25 in a mode block in the PROM.** On an IP19 board the
+  R4000 boot-time mode stream is the first 32 bytes of a serial EAROM, one per CPU slice, and bit 2 of byte 0 is the byte order (1 big). At
+  start-up the boot master announces its own EAROM's preference ("Big endian" or "little endian") on the console and the system controller
+  display, interrupts the slaves with it (levels 4 and 5), each disagreeing slave rewrites its own EAROM and asks for a reset, and the master
+  resets the whole machine (`IP19prom/config.c`, `slave.s`; the banner prints `LE` or `BE`). A power-on-diagnostic command `big N` writes
+  the master's bit and prints the write count (`IP19prom/pod.c`, `pod_parse.c`). The IP25 board has no EAROM: the R10000 mode word (bit 15
+  memory endian) is linked into the CPU PROM at physical `0x1fc00400`, set for big-endian in every variant in the tree, and the PROM has no
+  switch. The shared flip macros (`include/biendian.h`) address PROM strings with the low two address bits flipped when the CPU is
+  little-endian, and the UART, NVRAM and MC3 access paths switch with order. This is source only (CPU PROM binaries are not held); the
+  shipped IO4 monitor payloads carry the EAROM repair messages, and the 6.5 IP19 and IP25 kernel objects carry no EAROM or byte-order string,
+  so nothing in the stock kernel names the bit. The IO4 board's endian register is written from the CPU's order in the same code; the CPU PROM
+  stores 1 for big-endian and the IO4 monitor the opposite, so which way round the hardware wants is unsettled. Detail, addresses and grades:
+  [the Everest CPU board page](../../platforms/everest/cpu-board.md).
 
 ## Visual Workstation PROM 1.1005: a little-endian ARC firmware to copy the shape of
 
@@ -419,7 +423,8 @@ fields; no little-endian MIPS ARC firmware is held).
   and IP28 kernels: decode the kernel objects.
 - Whether the Hub and Bedrock replay the flash mode word at a cold reset (the stores are traced: the raw prompts keep bit 15 as
   typed; see [reset-mode-bits.md](../../platforms/ip35/reset-mode-bits.md)).
-- Whether the shipped Everest CPU PROM payloads and the IP20 4.0.5D image carry the source-only paths above (Everest EAROM preference,
-  `nt` command, memory-last class order): read the unpacked payloads and the IP20 image for them.
+- Whether the IP20 4.0.5D image carries the source-only paths above (`nt` command, memory-last class order): read the image for them. The
+  Everest case is read from the CPU PROM source; the shipped IO4 payloads are not the CPU PROM, so whether real Everest CPU PROMs carry the same
+  paths needs a dump of one ([questions/everest-prom-software.md](../../questions/everest-prom-software.md)).
 - Whether any shipped software writes the O2 or Octane CPU mode word or the CRIME or HEART cold-reset bits: not found in the PROMs;
   the IRIX kernels and the IP30/IP32 diagnostics were not searched for them.

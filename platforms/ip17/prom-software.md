@@ -173,6 +173,18 @@ byte-order strap on the next reset (**inferred**; the PROM neither reads it back
 non-volatile part, which fits a byte that is written with no ready poll only if it is a battery-backed or fast-write device (unknown which). Would settle it: an observation from any Crimson. The project has none and has not proposed a test. The `endian` command (handler
 `0xbfc0c7ac`) prints only `little` or `big`, from Config alone (`cpu endian:` is its help string at `0xbfc38588`).
 
+**The `e2` part, by comparison with the Everest IP19 board** (inferred). The IP19 CPU board keeps the R4000's boot-time mode bit stream in a serial
+EAROM, and bit 2 of its byte 0 is the byte order, 1 meaning big-endian ([the Everest CPU board page](../everest/cpu-board.md)); the source file that
+lays the stream out names the bit as the CPU's mode field. The Crimson's `e2` byte uses the **same bit of the same byte with the same sense** (the command
+prints `big` when it is set), on a board with the same CPU, so the `e2` part is most likely the same
+kind of device: a small serial EEPROM whose first bytes are the mode stream clocked into the R4000 at reset, which is also why the PROM never
+reads the bit at reset. The Crimson's cache-size byte at offset `0x80` lies outside the 32 mode-stream bytes, and the IP19's own cache-size
+byte sits among the board constants after the stream (`+0x128` in the CC window), so the rest of the layout differs. Grade: inferred (shared position and sense; no Crimson document or part number is held, and the NEC
+VR4000 manual the Everest source cites is not in the library). The store to byte 7 of `0xbd800000` stays **unknown**: the Everest IO4 has an endian
+register of its own (config register `0x0e`, [the IO4 page](../everest/io4.md)), a different part. A forum post on the IRIXNet board (a 2018 thread about PROM images) says the
+IO3B is the "bi-endian" I/O board with a jumper for R3000 or R4000 host mode and a second for endianness; one unreferenced author, so it is a lead, not a
+source, and the warning bit at `0xb7fffff4` may be that jumper's state (unknown).
+
 ## The loader refuses images of the wrong byte order (established)
 
 The file loader at `0xbfc03490` opens the named file, reads a 76-byte header into a local buffer and, at `0xbfc03538`, tests the flag:

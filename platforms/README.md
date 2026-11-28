@@ -37,6 +37,10 @@
 
 | Page | Title | Summary |
 |---|---|---|
+| [address-map.md](everest/address-map.md) | Everest address map: RAM, I/O windows, the CPU-local block and interrupts | Where RAM ends and I/O begins on IP19 and IP25, what the CPU-local block at `0x18000000` holds, how interrupts reach... |
+| [cpu-board.md](everest/cpu-board.md) | Everest CPU boards (IP19, IP21, IP25): the reset PROM, byte order and starting the other processors | What runs on an Everest CPU board before the IO4 monitor, where each board keeps its byte order, and how the other... |
+| [io4.md](everest/io4.md) | Everest IO4: the IA and ID configuration registers, DMA map RAM, EPC, SCSI parts, the flash and the FCI | What software can see of the Challenge and Onyx IO4 board: the IA/ID ASIC configuration registers at the slot block... |
+| [memory.md](everest/memory.md) | Everest MC3 memory boards: registers, bank encoding and how RAM is placed at 0 | The MC3 board's configuration registers, the bank size, base and interleave encoding, and the way the CPU PROM... |
 | [prom-software.md](everest/prom-software.md) | Everest IO4 PROM monitor 4.21 (IP19, IP21, IP25): what its own software does | This page records what the three CPU builds of the "IO4 PROM Monitor", version `SGI Version 4.21 Rev A`, build of... |
 
 ## ip17
