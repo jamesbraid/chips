@@ -21,15 +21,17 @@ register clears it is inferred from the absence of a write. Next: the specificat
 
 ## 4. Source numbering of the sync word
 
-[software now] What source values 0 to 7 mean for ports E and F, the audio sync pair, the graphics back end and the fifth output,
-and how genlock on the reference jack uses them (`ChangeSyncSource`, `SetConfigGenlock` in `sgival.dll`). Next: read those two
-functions and the 540 SD1100 path.
+[software now, partly answered] The per-jack source tables `sgival.dll` feeds `ChangeSyncSource` and `SetConfigGenlock` are tabulated in
+[option-cards.md](../software/visws/option-cards.md#what-the-shipped-software-does-digital-media-software-522-nt-40): 1 and 2 are the SDI inputs, 3 the analogue decoder, 4 the
+reference input, 5 and 6 the two output channels (inferred from use). Open: what the hardware does with source 7 and with the port E and F codes 4 to 7, and whether
+the sync word's group fields line up with those names. Next: a model run that counts which sync source each group follows, or the Lithium specification.
 
 ## 5. Which channel carries which jack, and the board-presence rule
 
-[software now] The jack-to-channel binding in `sgival.dll` (`JackToOutputPortSource`, `SetOutputPort`, `valOpenPath`) and which
-firmware bit `sgijack.sys` tests (adapter 3 of the ARC "SGI REV INFO" entry). Whether the analogue decoder and encoder are
-fitted to every machine or only some.
+[partly answered] The jack-to-channel binding is the `_jnJackToChannel` table in `sgival.dll`, tabulated in
+[option-cards.md](../software/visws/option-cards.md): every input jack feeds the first input channel and the outputs split over the two output channels. The
+option board's presence rule is a successful read of the I2C expander byte (`ProbeForDigitalOptionBoard`). Open: which firmware bit `sgijack.sys` tests (adapter 3 of the ARC
+"SGI REV INFO" entry) and whether the analogue decoder and encoder are fitted to every machine or only some.
 
 ## 6. I2C master behaviour
 

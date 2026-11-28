@@ -1,0 +1,209 @@
+# Visual Workstation 320 and 540: the SD1100 and DA1100 option cards
+
+What SGI's manuals and the shipped Windows software pin down about the two option cards of the Visual Workstation pair: the
+SD1100 serial digital video interface (540 only) and the DA1100 digital audio card (both models). Short version: **the SD1100 is
+not a PCI device and has no driver of its own**; the digital media pack's jack and video drivers detect it through one I2C byte
+and route its four SDI channels through the four video channel windows. **The DA1100 is a 32-bit PCI card whose driver (`sgirad`)
+is on a separate CD that is not held**, so its PCI identity, registers and interrupt are not recorded anywhere we hold.
+
+**Grades** follow [the directory README](README.md): *established* (read in full from a shipped binary, or stated by a published
+document), *software expectation* (what shipped software assumes), *inferred* (reasoned, reasoning given), *unknown* (with the
+route that would settle it). *Observed* is not used: no first-hand capture of either card is held. No approximation is proposed.
+Addresses are virtual addresses in the named image. Names are the strings and symbols the binaries carry; nothing is copied.
+
+## Short answers
+
+| Question | Answer | Grade |
+|---|---|---|
+| SD1100: which bus? | A proprietary "AV (Advanced Visualization)" board connector on the 540 system board, separate from the six PCI slots and from the flat-panel option connector. No PCI ID exists to model. | established (SD1100 guide p. 27; 540 guide Figure 2-6, p. 23, pp. 89 to 95) |
+| SD1100: how does software find it? | A one-byte I2C expander at write address `0x40` behind the I2C master at `0xff005000`. User mode treats a successful read of that byte as "digital option board present". | established (`sgival.dll` `ProbeForDigitalOptionBoard`); that the expander sits on the card is inferred |
+| SD1100: does it have its own driver? | No. The guide says the system detects the card automatically. The jack driver `sgijack.sys` and the video driver `sgilivid.sys` carry the SDI jack names and channel windows whether or not the card is fitted. | established |
+| SD1100: which windows and interrupts? | The same four video channel windows (`0xf8000000` to `0xfb000000`) and levels 16 to 19 as the analogue path; two input channels, two output channels, shared with the analogue jacks. | established for the windows ([video-io.md](video-io.md)); that the SDI jacks use them is inferred |
+| DA1100: which bus? | 32-bit PCI, half size, universal signalling voltage, any PCI slot (three on the 320, six on the 540). Plus a cable to an internal video sync header on the system board. | established (DA1100 guide pp. 1 to 5, 63) |
+| DA1100: PCI IDs? | Not recorded in any file we hold. The public PCI ID list gives SGI `10a9:0005` as "RAD Audio"; the driver's file names (`sgirad`) and the board's connector set match that family. | inferred; unknown for the VW card's revision, subsystem ids and class |
+| DA1100: driver? | `sgirad.sys` (kernel), `sgirad.dll` (user), `oemsetup.inf` and control-panel files, on the Digital Audio Installation CD. Not in any pack held. The tray program opens `\\.\SgiRad1` to see whether it is present. | established for the names and the device name; the files themselves are not held |
+
+## Sources and what was read
+
+| Source | Used for |
+|---|---|
+| *Silicon Graphics SD1100 Serial Digital Video Interface Card Owner's Guide*, 007-3866-001 (1999), read in full | connectors, formats, slot, control-panel behaviour |
+| *Silicon Graphics DA1100 Digital Audio Card Owner's Guide*, 007-3873-001 (1999), read in full | slots, connectors, clocks, sample formats, software file list |
+| 320 and 540 owner's guides, 007-3701-001 and 007-3882-001 | slot counts and voltages (540 table A-5, p. 159), SD1100 installation (540 pp. 89 to 99), SD1100 panel drawing (p. 172) |
+| *Audio/Video User's Guide*, 007-3870-001 | which options each model takes (p. 3 to 5), the jack list, genlock and signal-present controls (chapter 3) |
+| *PCI Digital Audio Board Installation Guide*, 007-3502-003 | the connector set of SGI's own PCI audio board, compared with the DA1100 |
+| Digital Media Software 5.2.2 for Windows NT 4.0 (`SGIDMediaSW522nt4.exe`): `sgijack.sys` (19,664 bytes, sha256 `d6c9d4a6…1fdf1a00`), `sgilivid.sys` (17,648 bytes, `ecdedddb…59a3af`), `sgival.dll` (66,320 bytes, `90ed79ac…ec8419`), `SgiTray.exe` (24,848 bytes, `fed4e4b4…f6cb3`), all with their `.dbg` and `.pdb` symbol files | what the drivers and libraries do for the SDI jacks and the audio card |
+| The same pack for Windows 2000, the 1999 builds on Recovery CD-2, the Supplemental Software Kit 5.1 for Windows 2000, the Cobalt Graphics 5.2.4 packs, the NT 4.0 install disc's INF files | searched for a card driver, INF or PCI vendor 10a9 entry; none found (see [No driver for either card](#no-driver-for-either-card)) |
+
+## SD1100
+
+### What the manuals state
+
+- **Position.** The card "occupies the proprietary AV (Advanced Visualization) slot on the Silicon Graphics 540 motherboard"
+  (SD1100 guide, p. 27). The 540 guide's interior drawing labels a separate "SD1100 connector" beside the "option adapter connector"
+  used by the flat-panel interface, and installation hooks the card's I/O panel over the chassis, behind a support post and over a fan, then pushes it
+  into that connector (540 guide pp. 92 to 94). It has its own I/O blank panel; it takes no PCI slot. The 320 has no such connector:
+  the Audio/Video guide lists the SD1100 only under the 540 (p. 5).
+- **Connectors**, all BNC (guide p. 1, 540 guide p. 95): SDI channel 1 in and out, SDI channel 2 in and out, GPI in and GPI out, reference video
+  in and reference video loop-through.
+- **Signals.** Two 10-bit serial inputs and two outputs, CCIR 601 525 and 625 (SMPTE 259M). The two outputs can be combined to carry a
+  4:2:2:4 signal: a jack set to carry "Alpha" sends the stripped alpha in the Y component, a jack set to "Program" sends the RGB image
+  converted to YCrCb (guide pp. 10 to 11, 28). Reference video is an analogue black-burst input with a loop-through and is the
+  genlock source for the outputs. SDTI payloads (SMPTE 305M) are carried at 856 by 525 and 862 by 625 words, "all horizontal pixels except for pixels 720 and 721"
+  (guide p. 27).
+- **Video path.** Capture at 29.97 or 25 frames per second with arbitrary clipping; arbitrary output placement; arbitrary downscaling on input; hardware
+  Mitchell-filter conversion between square (640 by 486, 768 by 576) and non-square (720) pixels on input and output; 8-bit and 10-bit
+  YCrCb in nominal range; RGBA at 8 bits per component or 16 bits (5551) through hardware colour-space conversion (guide pp. 27 to 28).
+- **Link to the on-board video.** "The SDI 1 output channel is linked with the on-board composite output and S-Video output channels":
+  video sent to any of the three also goes to the other two (guide p. 3).
+- **No audio.** The card has no audio connection and uses the on-board analogue audio or a DA1100; both provide video clock synchronisation
+  and the DA1100 also takes a proprietary "K-Sync" system (guide p. 28).
+- **Software.** Nothing is installed from the card's own media. After the card is fitted "the system automatically detects the card" and
+  the control panels, Video for Windows and QuickTime settings gain five jacks: Serial Digital 1 In, 2 In, 1 Out, 2 Out and Reference In (guide pp. 4 to 5).
+  The Audio/Video guide calls the same board a "DV100 Serial Digital Video Card" in three places (pp. 67 to 71); the same guide's option list names the SD1100, so this is treated as a
+  naming slip (inferred).
+
+### What the shipped software does (Digital Media Software 5.2.2, NT 4.0)
+
+All entries are established from the named function unless marked.
+
+- **Presence probe.** `sgival.dll` `entry` (`0x60062ea3`) calls `ProbeForDigitalOptionBoard` (`0x6006b0be`), which reads control `0xcf`
+  through `HardwareGetCtrlValue` (`0x6006afcc`) and returns true when that read succeeds. Control `0xcf` is the whole of the
+  expander register at I2C write address `0x40` (`_digital_in_bits`, `0x6006f2e0`: mask `0x3f`, shift 0). The read goes through the jack driver's
+  get-register control (`0x222a80`, [analog-video-option.md](analog-video-option.md#driver-interface)). When the probe fails the
+  library builds a smaller jack table: 8 jacks, 2 inputs. When it succeeds it builds 16 jacks and 4 inputs, with the
+  SDI inputs and outputs, the reference input and the dual-link outputs. The control panel logs "SDI_IN jack exists, serial digital option
+  present" or "SDI option not here" from the same result.
+- **Why the expander is probably on the card (inferred).** The three analogue chips and the expander share one I2C master. The expander is the only one whose read the
+  library uses to decide the option exists, its register is named "digital in signal sense", and the kernel driver files its upper two bits as the version of an `SD1100` registry key
+  ([analog-video-option.md](analog-video-option.md#presence-and-load)). A read of an absent card's address would fail to acknowledge, which is what the probe tests. The
+  driver does not know the card by any identifier other than this byte, and no document gives a schematic. Settling it needs a board photograph or a read of the
+  address on a 540 without the card.
+- **Signal sense.** `HardwareGetSignalPresent` (`0x6006b0d6`) takes the expander byte and tests bit pairs for three jacks: bits 1:0 for jack 2 (SDI 1 in),
+  bits 3:2 for jack 3 (SDI 2 in), bits 5:4 for jack `0xb` (reference in). For each pair: even bit set gives state 0; both clear gives state 2; odd bit alone gives state 1
+  (established as code). The analogue decoder's own sense in `valUpdateAnalogSignalPresent` (`0x6006d144`) uses the same three states, with status bit 0 clear
+  giving 0 and bit 5 choosing 1 or 2, and the control panel shows "NTSC, PAL or None", so state 0 is no signal (inferred from the panel's three values); which of 1 and 2 is NTSC is also inferred (state 1 is
+  60 Hz if the decoder's field-frequency status bit has the polarity of the Philips part it appears to be; not checked against a datasheet). The upper two bits are the board version and the lower six are
+  these three pairs (established as the mask, `0x3f`).
+- **Jack numbering with the card fitted.** From the assignments in `entry` (`0x60062ea3`): jack 0 composite in, 1 S-Video in, 2 SDI 1 in, 3 SDI 2 in, 4 composite out, 5 S-Video out, 6 SDI 1 out, 7 SDI 2 out,
+  8 to 10 the three dual-link outputs, `0xb` reference in, `0xc` to `0xf` the four sync outputs. Without the card jacks 0 and 1 are the inputs, 2 and 3 the outputs and 4 to 7 the sync outputs. The
+  numbers are established; the pairing of each number with the vendor's jack names follows the order of the driver's device list and is inferred.
+- **Which channel each jack uses.** `_jnJackToChannel` (option set `0x6006eb74`, analogue set `0x6006e964`) is indexed by jack and holds an index into the video driver's device list,
+  `SGILIVI1`, `SGILIVI2`, `SGILIVO1`, `SGILIVO2` (`_pucDeviceName`, `0x60061114`), so 0 is input window `0xfa000000`, 1 is `0xfb000000`, 2 is output window `0xf8000000` and 3 is `0xf9000000`
+  ([video-io.md](video-io.md#the-channels)). With the card fitted the values for jacks 0 to 8 are 0, 0, 0, 0, 2, 2, 2, 3, 3; without it, jacks 0 to 3 hold 0, 0, 2, 2 (established as table
+  contents). Nothing maps to index 1. The consequence, inferred, is that **all four inputs (composite, S-Video, SDI 1, SDI 2) are sources of the single first input channel**, selected by the video-in
+  source field (bits 5:4 of channel register 2, [video-io.md](video-io.md#channel-configuration-register-2)), and that composite, S-Video and SDI 1 outputs share the first output channel with SDI 2 out on the second. That fits
+  the guide's statement that SDI 1 out, composite out and S-Video out always carry the same picture; whether the second input window is ever used by this software is not shown by these tables.
+
+- **Source codes for genlock and the sync word.** Tables indexed by jack (option set `0x6006e9f4` to `0x6006eb34`, analogue set `0x6006e824` to `0x6006e964`):
+
+  | Table | comp in | S-Video in | SDI 1 in | SDI 2 in | comp out | S-Video out | SDI 1 out | SDI 2 out | ref in (`0xb`) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | genlock source | 3 | 3 | 1 | 2 | 0 | 0 | 0 | 0 | 4 |
+  | video out source | 3 | 3 | 1 | 2 | 0 | 0 | 0 | 0 | 0 |
+  | graphics framelock source | 3 | 3 | 1 | 2 | 5 | 5 | 5 | 6 | 4 |
+  | ksync source | 3 | 3 | 1 | 2 | 5 | 5 | 5 | 6 | 4 |
+  | audio sync 0 source | 2 | 2 | 0 | 1 | 0 | 0 | 0 | 0 | 3 |
+  | audio sync 1 source | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+
+  Without the card the genlock and video-out tables hold 3 for the two analogue inputs and 0 elsewhere, the framelock and ksync tables 3, 3, 5, 5 for jacks 0 to 3 (inputs, then
+  outputs), and audio sync 0 holds 2, 2; the audio sync 1 table is uninitialised data, so zero. The four sync output jacks (`0xc` to `0xf` with the card, 4 to 7 without) use, in order,
+  the ksync, audio sync 0, audio sync 1 and graphics framelock tables (`ChangeSyncSource`, `0x6006c8ec`). Established as contents and as which function reads which table.
+  Reading: a source of **1 is SDI 1 in, 2 is SDI 2 in, 3 is the analogue decoder (composite or S-Video), 4 is the reference input**, and **5 and 6 are the timing of output channel 1 and output channel 2**; 0 is internal or none. The output
+  genlock source is the field at bits 4:2 of output register 2 (`ProgramLiChannelOutConfigRegisters`, `0x1314c`), and `SetConfigGenlock` (`0x600683a4`) fills it from the genlock table, or with 5 when an output is
+  told to lock to the other output. That is inferred from names and from where each value is consumed. The port source for groups E and F of the sync word comes from a different function,
+  `JackToOutputPortSource` (`0x60068270`), which yields 4 or 5 for a jack on output channel 1 and 6 or 7 for output channel 2, the low bit set when the jack's dual-link field is 1. The close-time values (E to 4, F to 6,
+  [video-io.md](video-io.md#the-global-sync-word-register-0x11)) equal the plain output 1 and output 2 values; the load-time value 7 for both is not one that function produces for a plain jack (inferred: a startup state).
+- **GPI.** The two GPI jacks have no jack device of their own. The video driver reports a change of input bit 16 with messages `0x20` to `0x22` and sets
+  the output "general-purpose output" through bit 30 of the global sync word ([video-io.md](video-io.md#the-global-sync-word-register-0x11)). That these are the GPI in and out of the card is inferred.
+- **Routing modes** the library offers once the card is present (strings in `sgival.dll`): passthrough from composite in or SDI in to SDI out, from SDI in to composite or S-Video out;
+  loopback from SDI out; "duallink" outputs (composite and SDI, S-Video and SDI, SDI and SDI) that carry program on one jack and alpha on the other. These are the user-mode view of the sources above.
+
+### What is unknown for the SD1100
+
+| Item | Route that would settle it |
+|---|---|
+| The connector's signals and which bus it carries (a local bus, the I2C master, the channel pixel ports), and which ASIC decodes the four channel windows | a board photograph, a service manual or schematic; Lithium or Cobalt documentation ([questions/visws-video-open.md](../../questions/visws-video-open.md)) |
+| The SDI receiver, serialiser, reclocker and genlock parts | a board photograph; nothing in the drivers names them |
+| Whether the expander's upper two bits are a board revision, and what value the shipped card returns | a capture of the `SD1100\Version` registry value from a 540 with the card |
+| The pixel clock, the ten-bit packing and the format numbers used by the SDI channels (shared with the analogue path) | [questions/visws-video-open.md](../../questions/visws-video-open.md) items 2 and 4 |
+| The reference input's black-burst lock behaviour and the genlock delay unit beyond "CCIR 601 clock cycles" (guide p. 9) | no shipped software or published source depends on more |
+| What the `4, 6, 7` source codes of the sync word mean exactly | decoding the destination fields of the sync word against a model's timing; the table readings above are the best present evidence |
+
+## DA1100
+
+### What the manuals state
+
+- **Bus and slots.** A "32-bit PCI card", half size, universal PCI voltage, installable in any of the three PCI slots of the 320 or the six of the 540
+  (guide pp. 1 to 4, 63). On the 540 slots 1 to 4 are the 5 V and universal 64-bit slots and 5 and 6 the 3.3 V and universal slots (540 guide p. 72). More than one card may be fitted; the
+  control panel numbers them 1 to 3 (320) or 1 to 6 (540) and has a "blink optical output" button to find a card.
+- **Connectors.** One DB15 on the bracket with a breakout cable (red coaxial AES-3id input, blue coaxial AES-3id output, two interchangeable video reference
+  loop-through BNCs), two ADAT optical connectors (EIAJ RCZ-6901, 12.8 Mbps, one in, one out), and a video sync connector on the card edge for a cable to the
+  system board (guide pp. 1, 16 to 19, 64 to 65). This is the connector set of SGI's own PCI Digital Audio Board (007-3502-003 Figure 1-1) minus the feature connector.
+- **Internal video sync.** The 320 has one internal video sync connector near the bottom edge of the board; the 540 has one next to each of its top five PCI slots
+  (guide pp. 2 to 5). The control panel's "Internal Video Sync Master" is one global choice among composite and S-Video in and out, and with an SD1100 also reference in and
+  the four SDI jacks (pp. 30 to 32). In the guide's 320 example the single connector serves card 1 only (p. 46).
+- **Audio.** ADAT 8 channels of 24 bits in and out; AES 2 channels (24-bit professional AES3-1997 or consumer IEC 958 / S-PDIF, selectable); AES may use the optical
+  connectors instead of the coaxial ones, which then disables ADAT (pp. 23 to 29). Sample rates 32.00 kHz (AES only), 44.10 and 48.00 kHz "including high quality VCXO jitter attenuation". Master timebases: internal
+  crystal oscillators, video reference (internal or external), AES11 input, ADAT optical input; it generates AES11-1992 grade 2 clocks (pp. 63 to 64).
+- **Host model.** The card appears to Windows NT as audio devices of the multimedia driver: five WAVE playback and five WAVE record devices per card by default, with the logical devices
+  reconfigurable as mono, stereo or 8-channel (pp. 10 to 11, 59 to 61). Sample formats: 20 and 24 bit left-justified in four bytes with zero-filled low bits, or packed in three bytes; 16 bit; 8 bit unsigned (Appendix B, p. 67 to 68). The driver supports
+  UST and MSC time stamps for the Digital Media SDK (p. 63). A workaround "start all active channels" holds queued buffers until the last device starts (p. 61).
+- **Software to install** from the Digital Audio Installation CD (p. 6): `oemsetup.inf`, `sgirad.dll` (user-level driver), `sgirad.sys` (kernel-level driver), `sgiradmp.exe` (meter panel),
+  `sgiradcp.exe` (control panel), `sgiradpi.dll` (shared library), `sgiradcp.cpl`, `sgiradmp.cpl` and `Readme.rtf`. It installs through the Multimedia Devices "Add" list and is
+  listed as "Audio for SGI Digital Audio X.X" (1.1 for the first release). Updates "can be downloaded from the Supportfolio".
+- **K-Sync.** The SD1100 guide says the DA1100 "also supports the SGI proprietary high-resolution K-Sync synchronization system" (p. 28). The DA1100 guide does not mention it.
+
+### What the shipped software shows
+
+- `SgiTray.exe` (24,848 bytes): `radHardwarePresent` (`0x40190c`) opens `\\.\SgiRad1` for reading and treats any valid handle as "a Digital Audio Card is installed";
+  `radSoftwarePresent` (`0x401944`) looks for two files in the system directory. The tray menu then offers "Digital Audio Control Panel" (`sgiradcp.exe`) and "Digital Audio Meter Panel" (`sgiradmp.exe`).
+  So the kernel driver names its first device `SgiRad1` (established; a second card is presumably `SgiRad2`, inferred).
+- The video control panel and Video Abstraction Layer (`sgival.dll`, `sgivcp.exe`) carry a "KSync" jack and "Ksync Output" sync source, and the table of its source codes is in the SD1100 section above. Its
+  existence in the analogue-only table means K-Sync output needs no SD1100.
+- Nothing else in the pack touches the card. No PCI vendor or device ids appear in any string of the pack's drivers or libraries.
+
+### What is unknown for the DA1100
+
+| Item | Route that would settle it |
+|---|---|
+| PCI vendor, device, revision, subsystem ids and class code | `oemsetup.inf` or `sgirad.sys` from the Digital Audio Installation CD (not held); a PCI configuration dump of a card |
+| Register map, interrupt, DMA model, BAR sizes | the same driver, or the chips repository's RAD register file ([devices/rad1](../../devices/rad1/README.md)) if the card's chip is confirmed to be that part |
+| The video sync cable's signals and how a card learns the field timing | the RAD register file's sync use; the board's schematic |
+| K-Sync's signal and register use | nothing held states it |
+
+The audio survey already records the DA1100 as "inferred to be the same part family" as the PCI Digital Audio Board ([software/kernel/audio-survey.md](../kernel/audio-survey.md)). This page adds one more reason:
+the DA1100 guide's connector set (ADAT in and out, AES-3id coax in and out, two video reference loops), sample rates, VCXO clock, AES11 and UST/MSC support are what the RAD register file describes, and the
+user-mode driver is named `sgirad`. It remains inferred: no file names the card's PCI id.
+
+## No driver for either card
+
+Searched, by file name and by every ASCII and UTF-16 string, for `sgirad`, `10a9`, `ven_10`, `SD1100`, `DA1100` and "digital audio card": the Digital Media Software 5.2.2 packs for NT 4.0 and for
+Windows 2000 (104 files in each of two cabinets), the Cobalt Graphics 5.2.4 packs for both (33 files each), the Supplemental Software Kit 5.1 for Windows 2000 (222 software files and the two firmware files), the
+112 SGI members of the NT 4.0 install and recovery discs that carry the 1999 builds of the same drivers, and the install discs' INF files. By member list only, from the disc images' directory listings: install discs 3 and 5 (third-party applications:
+network management, browser, anti-virus, X server, file sharing, graphics tools), disc 4 (two application installers) and disc 2's `opt` directory (a 3D optimiser and runtime, from its
+setup script). The only hits are `SgiTray.exe` (`sgirad` file and device names), `sgijack.sys` (the `\SD1100` registry key), the online Audio/Video guide in the kit (a PDF whose bookmarks name the DA1100 panels) and the 540
+owner's guide in the kit's help files. There is no INF for either card and no file with `sgirad` in its name. The SD1100 needs none; the DA1100's driver is on its own CD. Routes tried; next: the Digital Audio
+Installation CD, or an SGI support download of the Digital Audio Card software (none held; the guide's address `support.sgi.com/nt` is retired).
+
+## Datasheet stub proposal
+
+A proposed stub for a model author: one row per fact, in the six ratings the model documents use. "Approximation" is a model choice and none is proposed here.
+
+| Item | Rating | Basis |
+|---|---|---|
+| SD1100 present on the 540 only, in a proprietary board connector, not PCI | established | SD1100 guide p. 27; 540 guide Figure 2-6 |
+| Connector set and signal formats of the SD1100 | established | SD1100 guide pp. 1, 3, 27 to 28 |
+| SD1100 detection by an I2C read at write address `0x40` | software expectation | `sgival.dll` `ProbeForDigitalOptionBoard` |
+| The expander is on the SD1100, not the system board | inferred | probe use plus the registry key name |
+| Expander byte: bits 5:0 signal sense in three pairs, bits 7:6 board version | software expectation | `sgival.dll` `HardwareGetSignalPresent`, `sgijack.sys` `AnVidStoreOptionBoardInfoInRegistry` |
+| NTSC against PAL meaning of sense states 1 and 2 | inferred | decoder status polarity |
+| Four SDI channels share the four video windows, input channel 0 selects among four sources | inferred | `_jnJackToChannel` tables |
+| Genlock and sync source codes 0 to 6 as above | software expectation (use); inferred (meaning) | tables read by `SetConfigGenlock`, `ChangeSyncSource` |
+| SDI receiver, serialiser, genlock parts, pixel clock | unknown | no document or driver names them |
+| DA1100: 32-bit universal PCI, half size, three slots on the 320, six on the 540 | established | DA1100 guide pp. 1 to 5, 63 |
+| DA1100 connectors, sample rates, clocks, WAVE device model | established | DA1100 guide |
+| DA1100 PCI id `10a9:0005` | inferred | public PCI ID list, `sgirad` name, connector set |
+| DA1100 kernel device name `\\.\SgiRad1` | software expectation | `SgiTray.exe` `radHardwarePresent` |
+| DA1100 registers, interrupt, BARs, class and subsystem ids, K-Sync signal | unknown | driver not held |
+| Internal video sync header on the system board: one on the 320, five on the 540 | established (document); unknown (signals) | DA1100 guide pp. 2 to 5 |
