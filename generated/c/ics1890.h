@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 49e1cffaca7af17f4b9512ae6a54f6612b24178fc5e00c797904b21d7cde7466 */
+/* input sha256 559e524331369d73195604d168e1b8682aba955f9d9710877b92eb8a2f753220 */
 /* ICS1890 10Base-T/100Base-TX PHYceiver, MII management registers (Octane base
  * I/O) */
 #ifndef ICS1890_GEN_H
@@ -257,9 +257,10 @@
 
 /*
  * Auto-negotiation expansion, register 6, a read-only register. Bits 15:5 are
- * reserved and CW (always 0). Bits 4 and 1 are latch-high. Linux names it
- * MII_EXPANSION and the bits EXPANSION_*: its EXPANSION_MFAULTS is bit 4 and
- * EXPANSION_NPCAPABLE is bit 3 here.
+ * reserved and CW (always 0): the table's CW class puts them outside the masks,
+ * although the prose calls the contents permanently zero. Bits 4 and 1 are
+ * latch-high. Linux names it MII_EXPANSION and the bits EXPANSION_*: its
+ * EXPANSION_MFAULTS is bit 4 and EXPANSION_NPCAPABLE is bit 3 here.
  */
 /* autoneg_expansion: r16, space ics1890_mii, reset 0x0; ICS1890 revision G
  * datasheet, auto-negotiation expansion register (register 6), PDF p. 28
@@ -451,12 +452,13 @@
  * Extended control 2, register 19. Bits 15 and 14 mirror pins (NOD/REP and
  * HW/SW) and bits 12:11, 9:5, 3:1 are RW/0 reserved bits, so the reset is left
  * unknown. The datasheet's table calls bit 10 RW/0 though its text describes it
- * as a status bit reflecting the transmitted remote fault bit; the model reads
- * it as a status bit. NetBSD's ICS PHY register header names the register
- * MII_ICSPHY_ECR2; its ECR2_10AUTOPWRDN (bit 1) and ECR2_FORCERF (bit 10)
- * disagree with the datasheet, but the header's own chip matrix marks bit 1 for
- * the ICS1892 only and labels the 0x0400 row, for the ICS1890, 'Xmitted Remote
- * Fault status'.
+ * as a status bit reflecting the transmitted remote fault bit; the text makes
+ * it a status bit, so the ro mask carries it (inferred from the text on printed
+ * p. 35; the table's RW/0 class on p. 34 would have left it writable with
+ * zero). NetBSD's ICS PHY register header names the register MII_ICSPHY_ECR2;
+ * its ECR2_10AUTOPWRDN (bit 1) and ECR2_FORCERF (bit 10) disagree with the
+ * datasheet, but the header's own chip matrix marks bit 1 for the ICS1892 only
+ * and labels the 0x0400 row, for the ICS1890, 'Xmitted Remote Fault status'.
  */
 /* extended_control2: rw16, space ics1890_mii, reset unknown; ICS1890 revision G
  * datasheet, extended control register 2 (register 19), PDF p. 34 (printed p.

@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 49e1cffaca7af17f4b9512ae6a54f6612b24178fc5e00c797904b21d7cde7466 */
+/* input sha256 559e524331369d73195604d168e1b8682aba955f9d9710877b92eb8a2f753220 */
 /* ICS1890 10Base-T/100Base-TX PHYceiver, MII management registers (Octane base
  * I/O) */
 /* Names are ICS1890_*; name source: public (ICS1890 revision G datasheet,
@@ -38,7 +38,6 @@ FIELD(ICS1890_CONTROL, RESERVED, 0, 7) /* established */
 #define ICS1890_STATUS_RESET 0x7809u /* established */
 #define ICS1890_STATUS_RO 0x807fu /* established */
 #define ICS1890_STATUS_COR 0x12u /* established */
-#define ICS1890_STATUS_RSVD 0x780u /* established */
 FIELD(ICS1890_STATUS, T4_CAPABLE, 15, 1) /* established */
 FIELD(ICS1890_STATUS, TX_FULL_DUPLEX, 14, 1) /* established */
 FIELD(ICS1890_STATUS, TX_HALF_DUPLEX, 13, 1) /* established */
@@ -74,7 +73,7 @@ FIELD(ICS1890_PHYSID2, REVISION_NUMBER, 0, 4) /* established */
 #define ICS1890_AUTONEG_ADVERTISEMENT_INDEX 4 /* established */
 #define ICS1890_AUTONEG_ADVERTISEMENT_RESET 0x1e1u /* established */
 #define ICS1890_AUTONEG_ADVERTISEMENT_RO 0xc200u /* established */
-#define ICS1890_AUTONEG_ADVERTISEMENT_RSVD 0x5c00u /* established */
+#define ICS1890_AUTONEG_ADVERTISEMENT_RSVD 0x4000u /* established */
 FIELD(ICS1890_AUTONEG_ADVERTISEMENT, NEXT_PAGE, 15, 1) /* established */
 FIELD(ICS1890_AUTONEG_ADVERTISEMENT, RESERVED_IEEE_14, 14, 1) /* established */
 FIELD(ICS1890_AUTONEG_ADVERTISEMENT, REMOTE_FAULT, 13, 1) /* established */
@@ -109,7 +108,6 @@ FIELD(ICS1890_AUTONEG_LINK_PARTNER, SELECTOR, 0, 5) /* established */
 #define ICS1890_AUTONEG_EXPANSION_RESET 0x0u /* established */
 #define ICS1890_AUTONEG_EXPANSION_RO 0x1fu /* established */
 #define ICS1890_AUTONEG_EXPANSION_COR 0x12u /* established */
-#define ICS1890_AUTONEG_EXPANSION_RSVD 0xffe0u /* established */
 FIELD(ICS1890_AUTONEG_EXPANSION, RESERVED, 5, 11) /* established */
 /* established */
 FIELD(ICS1890_AUTONEG_EXPANSION, PARALLEL_DETECTION_FAULT, 4, 1)
@@ -183,7 +181,7 @@ FIELD(ICS1890_TENBASET_OPERATIONS, LINK_LOSS_INHIBIT, 1, 1) /* established */
 FIELD(ICS1890_TENBASET_OPERATIONS, SQUELCH_INHIBIT, 0, 1) /* established */
 
 #define ICS1890_EXTENDED_CONTROL2_INDEX 19 /* established */
-#define ICS1890_EXTENDED_CONTROL2_RO 0xe000u /* established */
+#define ICS1890_EXTENDED_CONTROL2_RO 0xe400u /* established */
 #define ICS1890_EXTENDED_CONTROL2_RSVD 0x1beeu /* established */
 FIELD(ICS1890_EXTENDED_CONTROL2, NODE_REPEATER_MODE, 15, 1) /* established */
 FIELD(ICS1890_EXTENDED_CONTROL2, HW_SW_PRIORITY, 14, 1) /* established */
