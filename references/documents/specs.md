@@ -8,7 +8,7 @@ unreliable: read register tables from the page image). "Registers transcribed" s
 
 | Chip | Title | Document number | Revision | Pages | Committed file | Text in `root/spec/` | Registers transcribed |
 |---|---|---|---|---:|---|---|---|
-| Bridge | Bridge ASIC Specification | none printed | 4.0 (for revision D silicon, 26 April 1998) | 178 | [bridge-asic-specification-rev4.0.pdf](specs/bridge-asic-specification-rev4.0.pdf) | `bridge-rev4.0.txt` (OCR) | no (census compares against it by page) |
+| Bridge | Bridge ASIC Specification | none printed | 4.0 (for Rev D silicon; most OCR page footers read 27 March 1997, a few read 26 April 1998) | 178 | [bridge-asic-specification-rev4.0.pdf](specs/bridge-asic-specification-rev4.0.pdf) | `bridge-rev4.0.txt` (OCR) | no (census compares against it by page) |
 | XBridge | XBridge ASIC Specification | none printed | 0.5 | 254 | [xbridge-asic-specification-rev0.5.pdf](specs/xbridge-asic-specification-rev0.5.pdf) | `xbridge-rev0.5.txt` (OCR) | no |
 | Xbow | Crossbow ASIC Specification | none printed | 12.0 | 134 | [crossbow-asic-specification-rev12.0.pdf](specs/crossbow-asic-specification-rev12.0.pdf) | `crossbow-rev12.0.txt` (OCR) | address map, printed pages 73 to 76: [crossbow-asic-specification-rev12.0.registers.md](specs/crossbow-asic-specification-rev12.0.registers.md) |
 | CRIME | CRIME 1.5 Specification | none printed | 0.3 (2 June 1997) | 236 | [crime-1.5-specification-rev0.3.pdf](specs/crime-1.5-specification-rev0.3.pdf) | `crime-1.5-rev0.3.txt` | CPU interface and memory controller map, printed pages 5-25 and 6-30: [crime-1.5-specification-rev0.3.registers.md](specs/crime-1.5-specification-rev0.3.registers.md); tables 5-7, 6-12, 7-1, 7-2, 7-3, 7-15 also in `tools/config/inventory-config.json` |
