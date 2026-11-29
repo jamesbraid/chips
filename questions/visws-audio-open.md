@@ -53,7 +53,7 @@ memory below 4 GiB. Whether the engine decodes the upper bits is unknown. Matter
 ## 7. Whether `sgisound.dll` installs and runs on Windows XP
 
 [route: a test boot] The kernel driver imports nothing XP lacks as far as the import list shows (not checked against an XP image),
-and asks the HAL for nothing beyond a stall and spin locks. The HAL side of line 22 does not change in XP build 2223: its three vector tables are byte-identical to Windows 2000 SP4's, so line 22 still maps to vector `0xb2` ([xp-2223](../software/visws/hal-builds/xp-2223.md#against-the-other-builds)); how that HAL's interrupt-vector query reads the tables was not re-read. The user-mode driver, which creates the kernel service and issues
+and asks the HAL for nothing beyond a stall and spin locks. The HAL side of line 22 does not change in XP build 2223: its four vector tables are byte-identical to Windows 2000 SP4's, so line 22 still maps to vector `0xb2` ([xp-2223](../software/visws/hal-builds/xp-2223.md#against-the-other-builds)); how that HAL's interrupt-vector query reads the tables was not re-read. The user-mode driver, which creates the kernel service and issues
 the device-control calls, was read for imports and strings only. Next: install the 5.2.2 Windows 2000 pack on an XP guest and
 see whether the mixer and wave devices appear; read the DLL's install entry if they do not. A 64-bit XP needs a new kernel
 driver in any case.

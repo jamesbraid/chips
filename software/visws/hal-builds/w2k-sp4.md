@@ -16,7 +16,7 @@ disassembly of the image (capstone over the function bounds Ghidra found); the e
 | Functions | 431 (decompiled 431) |
 | Name sources | DEFAULT 334, IMPORTED 97 |
 
-Source: Windows 2000 SP4 5-in-1 disc, `ROOT/WRKS/I386/HALBORG.DLL` (the same SHA-256 is in the other editions' trees), and the Library cache. No symbol file is held for any Windows 2000 build; the 97 code exports are the only names.
+Source: the third-party "5 in 1" Windows 2000 SP4 compilation (release `Windows.2000.SP4.5in1.READ.NFO-XiSO`, sha256 `a5fc6e869ace1059b85dc91cf6d4ea5511670030a96302472e2d3426e9ba7d20`, not a Microsoft-issued disc), `ROOT/WRKS/I386/HALBORG.DLL` (the same SHA-256 is in the other editions' trees), and the Library cache. No symbol file is held for any Windows 2000 build; the 97 code exports are the only names.
 
 ## Exports
 
