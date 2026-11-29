@@ -9,8 +9,9 @@ status 1 bit 42 is 1) and the error stack record's type field, and they do not f
   prints 2 as UNKNOWN. Linux's bus-error handler table in `ip27-berr.c` labels index 2 "PWERR" as well, where the read table
   has `DERR`.
 - Linux's stack record type field is 2 bits (`PI_ERR_STK_TYPE_MASK` `0x3`, line 267 of the same file). The shipped printer
-  reads 3 bits. The Bedrock header (`hubpi_next.h`, Linux v2.5.40) is cited as having a 3-bit type in both places and
-  defining codes up to 7; that header was not re-read in this pass.
+  reads 3 bits. The Bedrock header (`hubpi_next.h`, Linux v2.5.40, read in full) has a 3-bit type and defines read codes 0
+  to 7 and write codes 0, 1, 3, 6 and 7. Type 4 to 7 on the IP27 Hub printer is inferred to be an overrun of a 4-entry table
+  (see the binary check), not a conflict with the Bedrock codes, whose labels come from the SN1 header.
 
 ## Binary check (IP27 kernel)
 
@@ -30,6 +31,11 @@ Binary: `root/IP27/unix` in the re-roots chips tree (MANIFEST-SOURCE commit c5fb
   to 7 prints a write-table string.
 - The format string `02<->00: wrb error type %s` is at file offset `0x3eedb8`. The table strings carry their own numbers,
   so type 2 on a write prints `2 UNKNOWN`. I did not trace the call site of that format string.
+- Bounds: nothing in the printer checks the index. `decode_xrb_err` has only the bit 12 branch before its load, and
+  `print_spool_entry` passes the whole entry without a compare. The read pointer array ends where the write array begins
+  (`0xc000000001415f90`), so read types 4 to 7 load write entries 0 to 3. Write types 4 to 7 load the directory-state
+  pointers after them. So a 3-bit index above 3 reads past a 4-entry table into the next array. This is inferred as an
+  overrun in the shipped SN0 Hub printer. It says nothing about the Bedrock codes 4 to 7.
 
 What this settles: type 2 prints as UNKNOWN, and the stack type is read as three bits. What it does not settle: whether
 type 2 reaches the handler on a real write, and what the read entries 4 to 7 mean on hardware.

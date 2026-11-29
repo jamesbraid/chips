@@ -488,11 +488,13 @@ Totals: 22 rows, graded **16 established, 4 inferred, 2 unknown**. The sub-items
 **PI error status 0** (the binary prints these ranges): bits 2:0 error type; 5:3 request-buffer number; 16:6
 message supplemental; 24:17 message command (name table indexed 0 to 255); 61:25 error address, printed
 as `value << 3`; bit 62 overrun; bit 63 valid. The type is named from one of two tables chosen by bit 42 of status 1
-(0 read buffer, 1 write buffer). Read: 0 access error, 1 uncached partial error, 2 directory error, 3 timeout error,
-4 poisoned access violation, 5 too many NACKs, 6 response data error, 7 packet length error. Write: 0 access
-error, 1 uncached partial write error, 3 timeout error, 6 response data error, 7 packet length error; 2 is printed as
-"UNKNOWN", and 4 to 7 point at directory-state strings, not error names. (Established: both tables dumped from the data
-section; see [questions/hub-write-error-type-2.md](../../questions/hub-write-error-type-2.md).)
+(0 read buffer, 1 write buffer). The IP27 kernel's Hub printer (SN0) has these tables, dumped from its data section.
+Read: 0 access error, 1 uncached partial error, 2 directory error, 3 timeout error; its entries 4 to 7 load write-table
+strings. Write: 0 access error, 1 uncached partial write error, 3 timeout error; 2 is printed as "UNKNOWN", and 4 to 7
+point at directory-state strings, not error names. The labels for read 4 to 7 (poisoned access violation, too many NACKs,
+response data error, packet length error) and write 6 and 7 are from the SN1 header `hubpi_next.h` (Linux v2.5.40). The IP35
+kernel object prints a 0 to 7 label block as text, but which table uses it was not traced, so no shipped SN1 table is
+cited for them. See [questions/hub-write-error-type-2.md](../../questions/hub-write-error-type-2.md).
 
 **PI error status 1**: 20:0 spool count; 28:21 CRB timeout counter; 38:29 invalidate counter; 41:39 read or write
 buffer number; 42 write-buffer flag (selects the type table above and "WRB" or "RRB" in the print); 52:43 CRB status;
