@@ -26,7 +26,7 @@ absent, not established absent.
   other MIPS board no shipped software writes the bit; the IP19 CPU PROM source also writes it (EAROM, not a shipped image). On the Origin 200/2000 and Fuel/Origin 300/3000 boards the PROMs carry prompts for the CPU mode word and the IRIX `flash` tool
   prompts for mode-word fields; none of those prompts names an endian field, and where each stores its answer was not traced.
   Detail and grades below.
-- **Nothing in any held image is aimed at Windows NT, except the Indigo PROM 4.0.5D's default boot variables** (below).
+- **Nothing in any held image is aimed at Windows NT, except the Indigo PROMs' default boot variables** (4.0.5D read, 4.0.5G strings only; below).
 - **The IRIX 6.5.7 firmware source goes further than the images.** It has a little-endian IP20 build product, an NT build variant of
   the IP20 PROM, and an Everest CPU PROM that stores a byte-order preference in each IP19 slice's EAROM (IP25: a mode block in the PROM).
   No held image is built from any of the three; the Everest IO4 payloads are not the CPU PROM. See "What the 6.5.7 firmware source adds".
@@ -146,8 +146,8 @@ public driver); the revision basis is the specification's revisions A and B and 
 The Indigo PROM 4.0.5D Rev A contains a table of pointers at `0xbfc45c40` to `0xbfc45c4c` to four default values: two copies of
 `scsi()disk(1)rdisk()partition(1)`, `osloader.exe` and `\nt\system\ntoskrnl.exe`. They are in the same order as the four variable
 descriptors `SystemPartition`, `OSLoadPartition`, `OSLoader`, `OSLoadFilename` (descriptors at `0xbfc45760`, `0xbfc4578c`,
-`0xbfc457b8`, `0xbfc457e4`). The pairing is by order, so inferred; the strings are established. The table does not appear in any other
-PROM image (no other image contains `ntoskrnl`, `osloader.exe`, `winnt` or `windows nt`). The same PROM builds the ARC system
+`0xbfc457b8`, `0xbfc457e4`). The pairing is by order, so inferred; the strings are established. The strings `osloader.exe` and `\nt\system\ntoskrnl.exe` also occur in the Indigo 4.0.5G image (the table was not read there);
+no other image scanned contains `ntoskrnl`, `osloader.exe`, `winnt` or `windows nt`. The same PROM builds the ARC system
 parameter block (next section). The string "Setting endianness." exists in the image at `0xbfc42bb0`, among the start-up progress lines,
 but no code reference to it was found, and the Config.BE test runs before any console output, so the string is not tied to the
 test.
@@ -284,8 +284,9 @@ mode bits.
   any IP20, IP22, IP26, IP28, IP30, IP32 or IP35 kernel object, `os.a`, `sash`, `symmon` or `ide` (the only hits are `ide.IP22`
   above and noise in data sections). So no IRIX kernel or boot binary we hold writes the CPU-mode EEPROM except through the
   unreferenced `ide.IP22` copy: inferred (a word-pattern search that cannot see a mask built another way, not a full decode).
-- **Loaders.** `sash`, `sash64`, `ide*`, `ideloader`, `symmon.IP27/IP30/IP35` and the IO6, IP26, IP27, IP28, IP30, IP32 and IP35 PROMs
-  carry "WARNING: file loaded but not executed: opposite endian". In `ide.IP22` the print site is `0xa84fb270`, reached after a
+- **Loaders.** `sash` (the 32-bit `sash.ARCS`), `ide*`, `ideloader`, `symmon.IP27/IP35` and the IO6, IP26, IP27, IP28, IP30, IP32 and
+  IP35 PROMs carry "WARNING: file loaded but not executed: opposite endian"; a byte search of `sash64` and `symmon.IP30` finds no such
+  string (the earlier list named both). In `ide.IP22` the print site is `0xa84fb270`, reached after a
   successful load when a global flag at `0xa8668a30` is non-zero; the endian comparison and the flag's meaning were not decoded.
   `sash` and `ideloader` also contain `swapendian`. So the shipped loaders know the difference between executables of the two orders
   and refuse the opposite one. The strings are established; the check itself is unread, so what it compares is unknown.
