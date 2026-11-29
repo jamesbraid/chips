@@ -1,7 +1,7 @@
 <!-- generated from devices/mc/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 acc9019a02b1a26548ec745d8bae767899f6c94998d099c4b276d91704b14606 -->
+<!-- input sha256 10d80207feb097a514492337a167fb0c09694edee63da1d695b4edbe4220d3aa -->
 
 # SGI MC memory controller of the R4000 Indigo, Indy and Indigo2: CPU control, GIO arbitration, memory configuration, error reporting and the graphics DMA engine
 
@@ -427,12 +427,12 @@ DMA mode. The Indigo PROM's memory clear writes 0x5a (long burst, increment, fil
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 6 | `lburst` | established |  |  | Long-burst transfers; used when software flushes the cache instead of snooping. |
-| 5 | `snoop` | established |  |  | Snoop the CPU cache during the transfer (short bursts); needs cpuctrl0.snoop_en. |
-| 4 | `inca` | established |  |  | Memory address increments (clear: decrements, 16-bit aligned steps in the diagnostic). |
-| 3 | `fill` | established |  |  | Write a constant (the value in dma_gio_adrs) to memory instead of reading the GIO side. The constant is a 32-bit word whose byte lanes follow the memory address: a two-byte fill that starts at the last byte of a word writes that byte's lane of the constant and the first byte lane of the next word's. |
-| 2 | `sync` | established |  |  | Delay the transfer until the graphics board asserts its DMA synchronisation input (the MC's gio_dmasync_n pin, specification page 39); the Express board uses it to start on vertical retrace. |
-| 1 | `gtoh` | established |  |  | Transfer from graphics to host memory (clear: host to graphics). |
+| 6 | `lburst` | inferred |  |  | Long-burst transfers; used when software flushes the cache instead of snooping. |
+| 5 | `snoop` | inferred |  |  | Snoop the CPU cache during the transfer (short bursts); needs cpuctrl0.snoop_en. |
+| 4 | `inca` | inferred |  |  | Memory address increments (clear: decrements, 16-bit aligned steps in the diagnostic). |
+| 3 | `fill` | inferred |  |  | Write a constant (the value in dma_gio_adrs) to memory instead of reading the GIO side. The constant is a 32-bit word whose byte lanes follow the memory address: a two-byte fill that starts at the last byte of a word writes that byte's lane of the constant and the first byte lane of the next word's. |
+| 2 | `sync` | inferred |  |  | Delay the transfer until the graphics board asserts its DMA synchronisation input (the MC's gio_dmasync_n pin, specification page 39); the Express board uses it to start on vertical retrace. |
+| 1 | `gtoh` | inferred |  |  | Transfer from graphics to host memory (clear: host to graphics). |
 
 ### Register `dma_count`
 

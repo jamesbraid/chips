@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 acc9019a02b1a26548ec745d8bae767899f6c94998d099c4b276d91704b14606 */
+/* input sha256 10d80207feb097a514492337a167fb0c09694edee63da1d695b4edbe4220d3aa */
 /* SGI MC memory controller of the R4000 Indigo, Indy and Indigo2: CPU control,
  * GIO arbitration, memory configuration, error reporting and the graphics DMA
  * engine */
@@ -846,22 +846,22 @@
  */
 /* dma_mode: rw32, space mc, reset unknown */
 #define MC_DMA_MODE_OFFSET                           0x2034u /* established */
-#define MC_DMA_MODE_LBURST_SHIFT                     6 /* established */
+#define MC_DMA_MODE_LBURST_SHIFT                     6 /* inferred */
 #define MC_DMA_MODE_LBURST_MASK                      0x1u
 #define MC_DMA_MODE_LBURST_INPLACE (MC_DMA_MODE_LBURST_MASK << MC_DMA_MODE_LBURST_SHIFT)
-#define MC_DMA_MODE_SNOOP_SHIFT                      5 /* established */
+#define MC_DMA_MODE_SNOOP_SHIFT                      5 /* inferred */
 #define MC_DMA_MODE_SNOOP_MASK                       0x1u
 #define MC_DMA_MODE_SNOOP_INPLACE (MC_DMA_MODE_SNOOP_MASK << MC_DMA_MODE_SNOOP_SHIFT)
-#define MC_DMA_MODE_INCA_SHIFT                       4 /* established */
+#define MC_DMA_MODE_INCA_SHIFT                       4 /* inferred */
 #define MC_DMA_MODE_INCA_MASK                        0x1u
 #define MC_DMA_MODE_INCA_INPLACE (MC_DMA_MODE_INCA_MASK << MC_DMA_MODE_INCA_SHIFT)
-#define MC_DMA_MODE_FILL_SHIFT                       3 /* established */
+#define MC_DMA_MODE_FILL_SHIFT                       3 /* inferred */
 #define MC_DMA_MODE_FILL_MASK                        0x1u
 #define MC_DMA_MODE_FILL_INPLACE (MC_DMA_MODE_FILL_MASK << MC_DMA_MODE_FILL_SHIFT)
-#define MC_DMA_MODE_SYNC_SHIFT                       2 /* established */
+#define MC_DMA_MODE_SYNC_SHIFT                       2 /* inferred */
 #define MC_DMA_MODE_SYNC_MASK                        0x1u
 #define MC_DMA_MODE_SYNC_INPLACE (MC_DMA_MODE_SYNC_MASK << MC_DMA_MODE_SYNC_SHIFT)
-#define MC_DMA_MODE_GTOH_SHIFT                       1 /* established */
+#define MC_DMA_MODE_GTOH_SHIFT                       1 /* inferred */
 #define MC_DMA_MODE_GTOH_MASK                        0x1u
 #define MC_DMA_MODE_GTOH_INPLACE (MC_DMA_MODE_GTOH_MASK << MC_DMA_MODE_GTOH_SHIFT)
 

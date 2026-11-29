@@ -1,7 +1,7 @@
 // @generated from devices/mc/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 acc9019a02b1a26548ec745d8bae767899f6c94998d099c4b276d91704b14606
+// input sha256 10d80207feb097a514492337a167fb0c09694edee63da1d695b4edbe4220d3aa
 // SGI MC memory controller of the R4000 Indigo, Indy and Indigo2: CPU control, GIO arbitration, memory configuration, error reporting and the graphics DMA engine
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1510,7 +1510,7 @@ pub mod dma_gio_adrs {
 pub mod dma_mode {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2034;
-    pub mod lburst { // bits 6:6, established
+    pub mod lburst { // bits 6:6, inferred
         pub const SHIFT: u32 = 6;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1520,7 +1520,7 @@ pub mod dma_mode {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod snoop { // bits 5:5, established
+    pub mod snoop { // bits 5:5, inferred
         pub const SHIFT: u32 = 5;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1530,7 +1530,7 @@ pub mod dma_mode {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod inca { // bits 4:4, established
+    pub mod inca { // bits 4:4, inferred
         pub const SHIFT: u32 = 4;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1540,7 +1540,7 @@ pub mod dma_mode {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod fill { // bits 3:3, established
+    pub mod fill { // bits 3:3, inferred
         pub const SHIFT: u32 = 3;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1550,7 +1550,7 @@ pub mod dma_mode {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod sync { // bits 2:2, established
+    pub mod sync { // bits 2:2, inferred
         pub const SHIFT: u32 = 2;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1560,7 +1560,7 @@ pub mod dma_mode {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod gtoh { // bits 1:1, established
+    pub mod gtoh { // bits 1:1, inferred
         pub const SHIFT: u32 = 1;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
