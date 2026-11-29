@@ -136,14 +136,14 @@ comments, which describe behaviour and so are graded inferred:
   both of that processor's records.
 - The status 1 write flag is bit 42 (0 read, 1 write). The shipped kernel prints these buffers as RRB and WRB, and the
   header does not expand either. The error type codes in the Bedrock header (`hubpi_next.h`, Linux v2.5.40), given
-  for the error stack record (established from the header; the shipped printer applies the same tables to status 0): read 0 access error, 1 uncached
+  for the error stack record (established from the header; the IP27 Hub printer's tables differ, below): read 0 access error, 1 uncached
   partial read, 2 directory error, 3 timeout, 4 poison access violation, 5 excessive NACKs, 6 response data error, 7 packet
   length error; write 0 access error, 1 uncached write error, 3 timeout, 6 response data error, 7 packet length error. Write
-  codes 2, 4 and 5 are not defined. Which fault sets which pending bit or code is unknown. The shipped write table
-  ([devices/bedrock/README.md](../bedrock/README.md), "PI error status 0"; binary evidence in
+  codes 2, 4 and 5 are not defined. Which fault sets which pending bit or code is unknown. The IP27 kernel's Hub printer
+  (SN0, not Bedrock; [devices/bedrock/README.md](../bedrock/README.md), "PI error status 0"; binary evidence in
   [questions/hub-write-error-type-2.md](../../questions/hub-write-error-type-2.md)) has the same numeric codes for 0, 1 and 3, but
   its label for 1 is "Uncached Partial Write Error", not the header's "Uncached Write Error". Its entry for 2 is "UNKNOWN".
-  Its entries for 4 to 7 point at directory-state strings, not error names.
+  Its entries for 4 to 7 point at directory-state strings, not error names. Those are not Bedrock codes.
 - The error stack address is the next write to the error stack, and it increments after each write within the size the
   stack-size register selects. The header describes the size as a count of 64-bit entries. It gives no encoding.
 - Each processor has a NACK count with an enable bit, and the two share one compare value. A negative acknowledgement that
