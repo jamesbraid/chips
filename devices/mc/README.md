@@ -352,6 +352,33 @@ context-switch diagnostic stops a transfer, saves the registers `dma_memadr`, `d
 `dma_mode`, `dma_gio_mask`, `dma_gio_sub`, `dma_cause`, `dma_ctl`, runs another transfer, writes them back and restarts with
 `dma_gio_adrs`.
 
+**Driver flow and done-bit contract (established for the code; the bit meanings inferred).** Object: `io.a` member `vdma.o`
+(archive sha256 `e1a7b001aa6ecb5c5c3017686bef57c331a2746c94d6b989a919587ad412ed51`). Its `.comment` says MIPSpro 7.2.1, n32 ABI.
+The IRIX release is not known from these objects.
+
+- `MCdma(desc, mode)` (`vdma.o` 0x500) clears `dma_cause`, calls `VdmaInit` first if its init flag is clear, then stores the
+  descriptor in this order: word 0 to `0x2004`; halfword 4 (width) in the low half and halfword 6 (lines) in the high half to
+  `0x2014`; halfword 8 (stride) and halfword 10 (zoom) to `0x201c`; word 12 (GIO address) to `0x202c`; word 16 (mode) to `0x2034`.
+  The store to `0x202c` comes last and starts the transfer. A descriptor with one line stores stride zero.
+- `dma_ctl` (`0x16c`): mode 0 and mode 0x55 set bit 0x100 and clear bit 0x10; any other mode ORs in 0x110. Mode 0 returns the
+  result of `vdma_wait(0)`, mode 0x55 that of `vdma_wait(1)`, and any other mode returns 0 without waiting.
+- Done bit (`vdma_wait`, 0x2c0, polling `0x204c`): busy is 0x40, done is 0x08. In mode 0 the loop polls while busy, sleeping one
+  microsecond per poll, for at most 500000 polls. Once busy clears it reads the status: done set returns 0. Done clear goes to the
+  fault path. If `0x2004` reads zero, or `vdma_fault` returns nonzero, it prints the error with `mc_rev_level` and the status and
+  returns -2. If `vdma_fault` returns 0 (repaired), it clears `dma_cause`, writes 1 to `0x2044` and polls again. A busy timeout writes
+  0 to `0x2044` (mode 0 also prints), waits for busy to clear and returns -1.
+- `vdma_fault(status)` (0xe4): returns 0 when done (0x08) is set. Returns -1 when any of 0x36 (bits 1, 2, 4, 5) is set. Otherwise it
+  searches the four TLB pairs (high words at `0x184` + 16n, low words at `0x18c` + 16n): a pair matches when its high word equals
+  `0x2004` masked with `0xffc00000` and bit 1 of its low word is set. No match returns -1. On a match it computes the table address from
+  the low word shifted left 6 and compares it with `kvtophys` of the kernel's table pointer; a mismatch returns -1. It then reads the
+  table entry: bit 30 clear returns -1; `0x2034` bit 1 set with entry bit 2 clear returns -1; entry bit 1 already set returns -1.
+  Otherwise it sets entry bit 1, stores the entry (through KSEG0 and KSEG1, or through the cached alias and `cache_operation` for the
+  higher table indexes) and returns 0. It makes no call to `vdma_set_tlb`; the driver programs the TLB before `MCdma` (`Gr2MCPixDma`,
+  `gr2_dma.o` 0xdb0).
+- Bit meanings (inferred): `dma_mode` bit 1 is graphics-to-host, because the driver's two modes 0x54 and 0x56 differ only in
+  that bit and the fault path tests it against entry bit 2. The cause bit positions are not given by any held source (the header
+  defines no bit names, and this page's cause names have no numbers); bit 0x08 is `complete`, which `vdma_wait` treats as done.
+
 **Defaults registers (inferred).** `dma_memadrd` writes the memory address and loads defaults (the diagnostic's own comment says snooping
 turns on); from how the diagnostics use it the defaults are one line of 12 bytes, zoom 1, stride 0, increment, host to graphics.
 `dma_memadrds` is the same followed by the start; the diagnostic writes `dma_gio_adr` first (no start), then `dma_memadrds`.
