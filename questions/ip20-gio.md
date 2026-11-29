@@ -19,6 +19,7 @@ Status: **unknown** for everything below.
 - **The secondary cache line size and the strapped primary line sizes of the Indigo R4000 module.** `Config.SB`, `IB` and `DB` are
   boot-mode strapping; the PROM assumes 16-byte primary lines. Route: a console print of the PROM's cache report on a real board, or the
   module's data sheet.
+- **What the IRIX kernel does with the secondary cache size.** `boot_sidcache_size` is stored by `config_cache` and read by `initmasterpda` in the os.a member `pda.o`; the colour mask `cachecolormask` has no value in the objects. Route: decode those two routines in the IRIX 6.5 IP20 kernel.
 - **Whether an Indigo shipped with an R4000PC (no secondary cache).** Firmware handles `Config.SC` = 1; no capture or manual shows one.
   Route: a configuration list or price book for the Indigo R4000 family.
 - **Which SIMM sizes SGI shipped for the R4000 Indigo.** The encoding accepts 256K×36 to 8M×36; the held sources give 4 MB and 32 MB

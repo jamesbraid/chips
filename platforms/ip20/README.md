@@ -78,6 +78,27 @@ CPU speed discriminator: from the counter 2 load of `0x0164` to the first latch 
 | Maximum | **384 MiB** (three banks of 128 MiB). 256 MiB at the low window plus up to 128 MiB at the high window; IRIX caps the high window at 128 MiB (`mc.h`, `SEG1_SIZE`). | **established**: IRIX `mc.h` and `IP20.c` (`szmem`); the PROM 4.0.5D fails with 384 MiB, 4.0.5G does not (the [address map](address-map.md) and MC page, Usenet `3DF1F502.D82C6820@machtnix.net`); Usenet `7e37t2$lev$1@canopus.cc.umanitoba.ca`. The MC specification's 512 MiB (four banks) is the chip's limit, not the board's. |
 | Parity | Parity checked on every word; reporting enabled by the PROM and kernel only from board revision 2 up (the [MC page](../../devices/mc/README.md#indigo-against-indy-and-indigo2)). | **established**. |
 
+### Secondary tag and CACHE ops (R4000 manual)
+
+Source: MIPS R4000 Microprocessor User's Manual, second edition (Joe Heinrich, 1994; SGI 007-2489-001), printed page numbers. It gives the tag layout and op encoding, not a sizing algorithm.
+
+| Fact | Grade, source |
+|---|---|
+| TagLo on a secondary operation: STagLo bits 31:13 (PA 35:17), SState 12:10, VIndex 9:7 (VA 14:12), ECC 6:0. TagHi is undefined. | **established**, Figure 4-19 and Table 4-13, pp. 93–94. The in-array tag packs the fields differently (ECC 31:25, state 24:22, PIdx 21:19, tag 18:0; Figure 11-6, p. 252). Do not copy one layout onto the other. |
+| SState: 0 invalid, 4 clean exclusive, 5 dirty exclusive, 6 shared, 7 dirty shared; 1 to 3 reserved. | **established**, Figure 11-6, p. 252. |
+| No S-cache size field. Config (Table 4-12, pp. 91–92) and the boot-mode fields (Table 9-1, pp. 222–223) carry none; the size is found by probing. | **established**, by the field lists. |
+| Config.SB (bits 23:22): 0 = 4 words, 1 = 8, 2 = 16, 3 = 32, so 16, 32, 64 or 128 bytes. Hardware sets bits 31:6 at reset; software cannot change them (p. 90). SB comes from boot-mode serial bits 9:10 (SCBlkSz). | **established**, Table 4-12 and Table 9-1. |
+| Other S-cache Config fields: SS (bit 21) 0 joint, 1 split by SCAddr(17); SW (bit 20) 0 is the 128-bit path; SC (bit 17) 0 is present. | **established**, Table 4-12; bit numbers from the widths in Figure 4-16, p. 90. |
+| CACHE op = 4 × code + cache, with cache 0 I, 1 D, 2 SI, 3 SD. Index Load Tag is code 1 (7 for SD, 6 for SI); Index Store Tag is code 2 (0xb for SD, 0xa for SI). Index Store Tag ignores the P and ECC fields and computes ECC itself. | **established**, Appendix A pp. A-42 to A-44; p. 93. The PROM and kernel ops above (8, 9, 0xb, 7) match. |
+| Index selection: a secondary cache of 2^C bytes with 2^L-byte lines is indexed by PA(C-1:L). For 1 MiB and 128-byte lines that is PA(19:7). | **established**, the index rule on p. A-42; the 1 MiB value is derived. |
+| Virtual coherency: an exception when a primary miss hits the S-cache and VA(14:12) differs from PIdx. Software avoids it by using one virtual index per physical line. | **established**, p. 133 and the PIdx field, p. 252. That VA(14:12) gives 8 colours of 4 KiB pages is **inferred** from the field width. |
+
+The manual gives no tag-walk algorithm. From the index rule, the index wraps at the cache size, so a tag at address A + size reads the tag at A: a walk finds the size where that happens. The probe above is that walk, testing zero against nonzero; it is **established** in the binaries, and the wrap argument is **inferred** from the index rule.
+
+The Indigo's line size is **unknown**. The software constants point to 128-byte lines: the kernel's `scache_linemask` and the PROM's default of 128 bytes. If the hardware line is 128 bytes, SB reads 3 (32 words); that is **inferred**. The PROM writes CPUCTRL0 from SB (16 << SB bytes, or 16 when SC is set; see [the PROM page](prom-software.md#caches-established)), so a capture of the MC CPUCTRL0 after reset would show SB. No held capture has one.
+
+What the kernel does with the size is **unknown** past storing it. `config_cache` stores `boot_sidcache_size`. The os.a member `pda.o` reads it in `initmasterpda` (reference at offset `0x504`). The colour mask `cachecolormask` is used by `map_physaddr`, `mlreset`, `is_in_main_memory` and others, but its value is absent from the objects (absolute symbol, value 0). Route: decode `initmasterpda` and the linked `cachecolormask` value from the IRIX 6.5 IP20 kernel.
+
 ### What this changes in a model
 
 - Offer three SIMM groups, not four; a four-bank layout makes the PROM probe an empty bank 3, which a model must answer as "no SIMM
