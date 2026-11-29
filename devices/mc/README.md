@@ -385,6 +385,43 @@ The IRIX release is not known from these objects.
 turns on); from how the diagnostics use it the defaults are one line of 12 bytes, zoom 1, stride 0, increment, host to graphics.
 `dma_memadrds` is the same followed by the start; the diagnostic writes `dma_gio_adr` first (no start), then `dma_memadrds`.
 
+**Revision-0 descriptor path (established for the code, `vdma.o` `fakePICdma` 0xe38 to 0xf7c; builder `gr2_dma.o` `_Gr2mkudmada` 0x20 to 0x194).**
+Each entry is 20 bytes: word 0 the memory address, word 1 flags and width, word 2 the GIO address (stored to `dma_gio_adrs` at 0xf28), halfword
+at +12 the stride and halfword at +14 the zoom. The count argument passed to `write4vdma` is `(zoom field + 1) << 16 | width` (0xed0 to 0xef4). In word 1:
+- bits 11:0 are the width. Bit 30 (`0x40000000`) means a whole 4096-byte line and the width is then 4096 (the builder sets it on an entry of
+  exactly one page at 0x130 to 0x138; the reader tests it at 0xeb8 to 0xecc).
+- bit 29 (`0x20000000`) ends the list: the loop stops after an entry with it set (0xf3c to 0xf48). The builder sets it on the last entry (0x148 to 0x154).
+- bit 28 (`0x10000000`) sets mode bit 1 (`0x2`) and clear removes it (0xedc to 0xef0, 0xf6c to 0xf70). Nothing else in word 1 is read: not bits 15, 13 or 12.
+
+This is not the IP12 length-word layout beyond bits 11:0 and bit 30. The last-entry bit is `0x20000000`, not the `0x8000` the IP12 page gives,
+and the direction bit is bit 28, not a mode field at bits 13:12. The mode-bit meaning (graphics-to-host) stays inferred. `write4vdma`, which
+writes the four registers from the entry, is defined outside `vdma.o`; its register map is not checked here.
+
+**The IP12 flag names are not IP20 MC flags (established for the objects).** The accumulate (`0x1000`), line-increment (`0x4000`) and
+stride-increment (`0x80000000`) bits in the IP12 length word are described in [devices/pic1](../pic1/registers.md). No IP20 object sets or
+tests them. The nearby immediates are a cache-operation argument (`gr2_dma.o` 0x11ac to 0x11b0, value `0x21000`), page-range and kseg address
+arithmetic in `vdma.o` (0x23c to 0x248, 0x704 to 0x710), and a bit-31 toggle on a field of an LG1 driver structure (`light_dma.o` 0xb8c to 0xba0),
+which is not an MC register. The value `0x40000000` is bit 30 above, not `0x4000`. So the MC accumulate and line-increment behaviour is unknown on IP20.
+
+**Zero count (established for the code, effect unknown).** Neither `MCdma` (0x500) nor `fakePICdma` tests a zero width or line count. A zero width
+without bit 30 is written to `dma_count` as stored. `MCdma` zeroes the stride when the line count is 1 (0x558 to 0x620). `_Gr2mkudmada` returns early
+on a zero count (0xa0), but that path loads `s5` from stack slot 0(sp) (`lw s5,0(sp)` at 0x184), a slot the function never stores, and then ORs
+`0x20000000` into word 1 at `4(s5)` (0x148 to 0x154). Whether any caller reaches it is not traced. What the engine does with a zero count is unknown.
+
+**Acknowledge and wait (established for the code).** `MCIntClr` (`vdma.o` 0x664 to 0x690) writes zero to `dma_cause` in its delay slot and calls
+`setlclvector(4, 0, 0)`; what the argument 4 selects is unknown. `MCdma` also writes zero to `dma_cause` before it starts (0x52c). Neither waits on
+the interrupt. In mode 0, `vdma_wait` polls `dma_run` (0x204c) for busy (0x40) with a 500000-poll limit (0x2f4 to 0x304). In mode 1 (`MCdma` mode 0x55,
+`vdma_wait(1)`), it polls `dma_memadr` (0x2004) and waits for it to stop moving in 2 microsecond steps (0x36c to 0x3b0). The interrupt enable (`dma_ctl`
+bit 4) is cleared for modes 0 and 0x55 (0x5f8 to 0x60c) and set for other modes (`ORs 0x110`), so the interrupt is armed only for other modes.
+Whether the INT2 line is the one `setlclvector` arms is inferred from the routing table, not read.
+
+**GIO timeout (unknown).** The spec's `abort_en` control bit enables GIO bus timeouts, and `gio_err_addr` and `gio_err_stat` record them
+([registers.md](registers.md)). `dma_cause` has no timeout bit. `vdma_fault` returns -1 when cause bits 1, 2, 4 or 5 are set, and otherwise
+searches the TLB pairs and runs the table checks, so a timeout with no cause bit and no done bit reaches the table checks only if a TLB pair
+matches. Whether the engine keeps the bytes already moved, or where it stops in `dma_memadr` and `dma_gio_adr`, is unknown. The experiment
+that settles it: a graphics-to-host transfer to a GIO address with no slave and `abort_en` set, then read `dma_cause`, `dma_run`, `gio_err_stat`,
+`dma_memadr` and `dma_gio_adr`, and compare the memory written against the source.
+
 **Reset values.** `unknown` for every register: the PROM and kernel write the registers they use before starting, so no held code
 relies on a power-on value. A model can start every `dma_*` register at zero.
 
