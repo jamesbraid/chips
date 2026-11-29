@@ -26,7 +26,7 @@ a logical device and then indexes 0x30 to 0xff address that device. Index 0x02 b
 |---|---|---|---|
 | 0 | Keyboard controller | `ld0_*` | the PROM activates it; the HAL selects it to steer IRQ 1; the board's keyboard controller may be this one (inferred from the PIIX4's XBCS write) |
 | 1 | Mouse controller | `ld1_*` | the HAL selects it to steer IRQ 12 |
-| 2 | Real-time clock and advanced power control | `ld2_*` | the PROM activates it; which clock the board uses is unknown |
+| 2 | Real-time clock and advanced power control | `ld2_*` | the PROM activates it; it is the "307 64 byte CMOS" the PROM dumps; the time of day is the PIIX4's ([clock](#clock-and-straps)) |
 | 3 | Floppy disk controller | `ld3_*` | PROM activates it; floppy recovery; the HAL steers IRQ 6 |
 | 4 | Parallel port | `ld4_*` | PROM activates it; its ARC tree puts the port at 0x378 |
 | 5 | Second UART with infrared | `ld5_*` | COM2 at 0x2f8, IRQ 3 (the reset values), the firmware's second serial port |
@@ -68,6 +68,31 @@ Sources: [boot-path.md](../../software/visws/boot-path.md), [nt-hal.md](../../so
   entry 12 ([PIIX4 page](../piix4/README.md)), except where the HAL's no-8259 table steers an interrupt directly through
   the interrupt type register.
 
+## Clock and straps
+
+Read in PROM 1.1005 (boot block, self-test module and main module), `halborg.dll` 1.3 and the Library's public Linux trees (2.4.37.11, 2.6.23, 2.6.39).
+
+**The boot block's 26 writes, decoded** (step `0x10`, table of index and data bytes at `1.1005:flash+0x7c659`, loop at `flash+0x7c398`; the table is the same list that the earlier reading counted and did not decode). Established:
+
+| Logical device | What the table writes | Notes |
+|---|---|---|
+| 0 keyboard, 1 mouse, 2 clock, 3 floppy | index `0x30` (activate) = 1 for each | no base, interrupt or DMA programmed: the reset values stand (datasheet Tables 2-12 to 2-15) |
+| 4 parallel | base MSB `0x60` = `0x03`, interrupt type `0x71` = 2, DMA select `0x74` = 3, configuration `0xf0` = `0xe2`, activate | base becomes 0x378 with the reset LSB; `0xf0` is the reset `0xf2` with bit 4 (configuration registers accessible) cleared; the main module later rewrites `0xf0` to `0x02`, `0x22`, `0x62` or `0xe2` for the monitor's parallel-port mode (`1.1005@0x11027e9`) |
+| 5 second UART, 6 first UART | activate = 1 | reset bases 0x2f8 and 0x3f8 |
+| 7 GPIO | base MSB `0x60` = `0x0f`, base LSB `0x61` = `0xc0`, activate | base 0xfc0 |
+| 8 power management | base MSB = `0x0f`, base LSB = `0xc8`, activate | base 0xfc8 |
+| then, through the block just placed | port `0xfc8` = 1 (index), port `0xfc9` = `0x80` | function enable register 2 bit 7 (GPIO enable); function enable register 1 is never written, so it keeps its hard-reset value `0xff` and the clock function stays enabled |
+
+**Clock function (V-122).** The PROM activates the clock logical device at its reset base `0x70` (datasheet p.31 Table 2-14), interrupt 8, and the PROM's own `dumpcmos` command labels the device behind ports `0x70` and `0x71` with the PIIX4's RTCCFG
+bit 0 clear "307 64 byte CMOS" (`1.1005@0x1101860`, string at `0x1190b9c`) next to "PiiX4 256 byte CMOS" ([PIIX4 page](../piix4/README.md#the-boards-clocks-and-the-8254-which-chip-keeps-time)). Established: the board has the Super I/O's
+clock logical device live on the ISA side and the PROM uses 64 bytes of its RAM (a 16-byte tag at bytes `0x30` to `0x3f` and a one-shot marker in bytes `0x2e` and `0x2f`). Neither the HAL (it selects logical devices 0, 5, 6, 3, 4 and 1 only, for interrupt steering) nor
+Linux touches it. Whether it also keeps time, and what drives its clock input and battery: unknown. The keyboard and mouse
+controllers are the part's own (device 0 and 1 are activated and the PIIX4's external keyboard chip select is turned off by the boot block's XBCS write): inferred; the PROM's first port `0x60`/`0x64` access is in the main module's keyboard routine (`1.1005@0x110953b`), after step `0x10`.
+
+**Straps and configuration registers (V-126).** No held software reads the identification register (`0x20`), the two configuration registers (`0x21`, `0x22`) or anything else that would show the CFG0 to CFG3, SELCS or base-address strap levels: the PROM activates devices 0 to 8
+by explicit writes (so the wake-up state of devices 0, 2 and 3 does not matter to it), the HAL reads only the GPIO and power-management bases, and Linux writes the same bases. The clock source (crystal or external clock, and the oscillator behind the RTC) is not selectable by any register
+the software touches. Valid end state for software: no dependency. The strap levels stay unknown without the board schematic or a read of `0x20` to `0x22` on a real board (the PROM monitor's `ioread` could do it, a last-resort read that needs the owner's approval).
+
 ## Where sources disagree or say more than the datasheet
 
 - **Parallel port base.** The reset base is 0x278, but the PROM's ARC configuration tree names the port at 0x378, so the PROM's
@@ -86,8 +111,7 @@ Sources: [boot-path.md](../../software/visws/boot-path.md), [nt-hal.md](../../so
 
 - PC87307 or PC97307 on the board (the identification and stepping registers would say).
 - The strap settings: CFG0 (whether devices 0, 2 and 3 wake active), CFG1, CFG3 and CFG2, SELCS.
-- The values of the PROM's 26 configuration writes beyond the activation, the two bases and the final function enable write.
-- Which keyboard controller and clock the board uses: this part's or a separate one.
+- Whether the part's clock keeps time and has a battery, and whether its keyboard controller is the one the board uses (the PROM and the HAL use the PIIX4's clock for the time; see [Clock and straps](#clock-and-straps)).
 - What the floppy controller's drives are, and which status registers software reads.
 - What the board connects to the chip selects, the watchdog output and the multiplexed pins.
 - The wiring of the GPIO pins that carry the board revision, and what the pull-up and output type bits are set to.

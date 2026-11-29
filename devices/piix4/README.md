@@ -90,6 +90,27 @@ code on [boot-and-detection](../../platforms/visws/boot-and-detection.md).
   write only in its register page and read/write in Table 5; the USB base address (`f2_usbba`) is given default 00h while its bit 0 is hardwired to 1 (p.108), so this unit resets it to 1 (inferred); the PM timer is R/W in the register summary (p.51) and read only in its description (p.139); GENCFG bit 29 is printed "GPO2" and is GPO24 in the GPO table;
   Tables 1 and 2 label GENCFG and XBCS "PCI Function 1" but both are function 0 registers (pp.57, 65).
 
+## The board's clocks and the 8254 (which chip keeps time)
+
+Read in PROM 1.1005 (self-test module `test+`, boot block, main module `1.1005@`) and `halborg.dll` 1.3 by disassembly; the Linux trees 2.4.37.11, 2.6.23 and 2.6.39 add only the 8254 use below.
+
+- **Two clock RAMs sit behind ports `0x70` and `0x71`, and RTCCFG bit 0 chooses.** With bit 0 set the PIIX4's own clock answers (datasheet p.67, [registers](registers.md)). The PROM's `dumpcmos`
+  command prints "PiiX4 256 byte CMOS contents" (`1.1005@0x1101770`; standard bank through `0x70`/`0x71`, upper bank through `0x72`/`0x73`) and "307 64 byte CMOS contents"
+  (`1.1005@0x1101860`), the second with RTCCFG bit 0 cleared around the reads, so the ports are forwarded to the ISA bus, where the PROM names the answering device "307", the Super I/O
+  ([the Super I/O page](../ns-pc87307/README.md#clock-and-straps)). Established (strings and code). The self-test uses it too: it reads
+  standard bytes `0x30` to `0x3f` of that second RAM against a fixed 16-byte tag with bit 0 clear (`test+0x49a0`, writing the tag when it is absent) and keeps a one-byte-pair marker in its bytes `0x2e` and `0x2f` (`test+0x40ea` to
+  `test+0x4192`: if neither holds `0xa5` it writes `0xa5` to both, sets bit 0 and sets Cobalt CPU `+0x18` bit 0, which resets the machine on the earlier boards; either way it zeroes both bytes, then sets bit 0).
+  That reads as a power-on latch that forces one reset after the second RAM has lost its contents (inferred). Whether the 307's clock also keeps time, and whether it has a battery of its own, is unknown.
+- **The clock that keeps the time for software is the PIIX4's.** The PROM writes RTCCFG `0x25` (bit 0 set: early in the self-test, `test+0x46ba`, and again in the boot block's step `0x1a`) and leaves bit 0 set; its time-of-day reads (`1.1005@0x1101ca0`,
+  `test+0x98c9`), its state bytes (`0x40` to `0x4f`, `0x60` to `0x68`, the whole extended bank) and the NT HAL's `HalQueryRealTimeClock` (`1.3@0x80019320`) and `HalSetRealTimeClock` (`0x800194f0`) all go through ports `0x70` to `0x73` with bit 0 set. The HAL never touches bit 0; it sets bit 2 before the extended bank
+  (`1.3@0x800196e0`, see above). Established as what the software uses; that the PIIX4's integrated clock is the board's time-of-day chip is inferred from this.
+  The XBCS write of `0xf4` in the boot block's step `0x1a` clears bit 0, the external clock chip select. The self-test runs before that write, with XBCS at its reset value `0x03`; what an external clock select would reach is not shown by any software (unknown).
+- **The 8254.** Every use the shipped software makes of it is internal to the PIIX4: the PROM never touches ports `0x40` to `0x43` or `0x61`; the HAL's only access (`KeQueryPerformanceCounter` `1.3@0x800139d7`) is on a path guarded by a byte (`0x80020224`) that nothing sets, so it is dead
+  (the counter is the TSC). Linux 2.6.23's time-stamp calibration (`native_calculate_cpu_khz` in `arch/i386/kernel/tsc.c`, with `include/asm-i386/mach-default/mach_timer.h`) programs counter 2 in mode 0 through ports `0x43` and `0x42`, sets the gate through port `0x61` bit 0, and polls port `0x61` bit 5, so the model must provide the
+  counter 2 output at port `0x61` bit 5 (software expectation). No software reads counter 0 or relies on its output reaching interrupt 0: Linux takes interrupt 0 from the Cobalt timer, and the PROM starts with every 8259 input masked. The wiring of the 8254's outputs inside the chip is the datasheet's; any board-level use of OUT0 or OUT2 beyond that is unknown.
+- **Ports `0x72` to `0x77` with RTCCFG bit 2 clear (the datasheet conflict above).** No shipped software depends on it. The PROM's first access to port `0x72` is the self-test's (`test+0x40d3`), after an earlier write (`test+0x46ba`) has set bit 2; the HAL
+  sets bit 2 before its first access; a search for accesses to ports `0x74` to `0x77` found none in the PROM's self-test, boot block and main module, in `halborg.dll` 1.3, or in the Visual Workstation files of the three Linux trees (their generic clock code uses `0x70` and `0x71`). Valid end state: no software dependency (routes tried listed here); what the chip does stays unknown without a read on a real chip.
+
 ## Unknowns
 
 - Which silicon stepping the board carries (`f0_rid`; the update lists later values).

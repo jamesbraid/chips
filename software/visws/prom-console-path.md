@@ -151,6 +151,17 @@ fresh read of seconds and minutes equals the saved copy (the clock did not advan
 clock is not running!"), so a clock that does not advance, or a year outside the range, is a counted soft failure that stops
 the boot at the Esc prompt.
 
+**What separates the two reads (clock check, row `0x54`). Established (code); the real elapsed time is unknown.**
+The comparison is exact: the saved minutes and seconds (extended `0x9f` and `0x9e`) against a fresh read of registers 2 and 0, with no wait for a clock edge, so the
+check passes only if a second boundary fell between the reads (and fails with probability 1 minus the elapsed seconds when that is under one). The row sits in
+the second pass of the dispatcher (flags `0x1f`, bit 5 clear; the RAM rows carry `0xbf`), so it runs after the RAM probe's waits on the memory controller's counter pair
+and none of the rows after it run in a quick boot (`0xe1` has no mode bit, `0x51` and `0x15` are diagnostic or extended). Between the reads lie only: the rest of the self-test; the boot block's set-up steps; the copy of the
+512 KiB flash into RAM; the expansion of the three compressed sections (about 600 KB out); and the main module's start-up up to `1.1005@0x1101ca0`, called from `0x110125b`
+in the routine that `0x1100870` runs after the processor start-up routine `0x1103c80`. The one fixed wait in that stretch is `loop` counting: `0xfff` iterations at six places in the start-up routine, and
+after the first start-up IPI `0x180000` iterations when `(inb(0xfb2) >> 2) & 0xf` is 0 (a 320) or `0xe00000` otherwise (`1.1005@0x1103d39` to `0x1103d45`). So the counter pair's rate, which the
+RAM probe uses before the first read, has no effect on this check; what matters is how long the guest's processors and flash take to run that stretch. How long it took on
+a real machine is not shown by any code; 1.0006 has the same check (`1.0006@0xf01d56`). If a real 320 never stopped at the Esc prompt for this row, the stretch took more than a second; if it did on some boots, the check is a coin flip on the hardware too.
+
 ## Cobalt, Lithium and PIIX4 register tests
 
 **Established (listing of `test+0x910d` to `0x98c9`).** The bit-walk routine (`test+0x91ad`) takes an address and a mask and does, in
