@@ -210,6 +210,8 @@ tables differ at bits 1, 2, 5 and 6 of local 0 and at bits 0, 1, 2 and 4 of loca
 (AC fail, video, GIO 2) carry the same names, and local 0 bit 7 and local 1 bit 3 are the mappable-interrupt groups on both (NetBSD `int.c`), so the Indigo still cannot reuse an Indy table. Neither the Indy's mappable interrupts nor the power-button
 interrupt exist on the Indigo; the Indigo's `0x13` to `0x1f` are the VME block and the port register.
 
+On the Indigo2 the three GIO interrupt lines are shared across the graphics slot and the expansion slots; a separate word at `0x1fbd9900` says which slot is asserting. That demultiplexing is on [the Indigo2 GIO graphics slots page](../../platforms/ip22/gio-graphics-slots.md#interrupts).
+
 ## What a qtest can discriminate
 
 - Mask registers: byte write then read of `0xaa`, `0x55`, `0xff`, `0x00`.

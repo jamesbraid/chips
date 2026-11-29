@@ -422,6 +422,8 @@ other source says what it is for.
 
 ## Indigo against Indy and Indigo2
 
+The Indigo2's per-slot `gio64_arb` bits for graphics boards, the IMPACT probe's additions and the slot map are on [the Indigo2 GIO graphics slots page](../../platforms/ip22/gio-graphics-slots.md).
+
 The same chip family, but the board around it differs. Established unless marked; sources are the public Indigo and Indigo2 PROM
 start-up sources (`stand/arcs/IP20prom/csu.s`, `stand/arcs/IP22prom/csu.s`) and kernels (`irix/kern/ml/IP20.c`, `IP22.c`), and the
 specification notes.
