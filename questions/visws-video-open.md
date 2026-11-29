@@ -13,7 +13,7 @@ Next: the Lithium or Arsenic specification, or a Cobalt decode-register read on 
 ## 2. Pixel format numbers, scaling and the pixel clock
 
 [partly answered 2026-11-29] The format table is in [video-io.md](../software/visws/video-io.md#pixel-formats): sizes for all eleven; 0 (8-bit RGBA), 2 (BGRA), 4 (8-bit 4:2:2) and 7 (10-bit 4:2:2) identified; 3, 5, 6, 9 and 10 given a family; 1 and 8 unknown.
-The ten-bit packing, the YCbCr matrices, the blank black and the box-filter scaling the diagnostic demands are recorded as software expectations. The pixel rate is 13.5 MHz (document and driver defaults agree).
+The ten-bit packing, the YCbCr matrices, the blank black and the box-filter scaling the diagnostic demands are recorded as software expectations. The pixel rate of 13.5 MHz is inferred: the guide says 27 MHz sampling with 720 luma of 1440 samples per line (p. 64), and the driver's 858 x 525 and 864 x 625 defaults give the standard frame rates at that rate.
 Open: the library's enumerator names for the packing codes `0x28`, `0x50`, `0x1b`, `0x8c`, `0xb4`, `0xa0` and `0xd2`; what the ten-bit byte-order bit swaps; the hardware's own matrices and filter kernels; the clock source inside the ASIC.
 Next: the Digital Media SDK for Windows headers or documentation (the enumerator list), or `sgicolor.dll` conversion routines matched code by code.
 
@@ -31,7 +31,7 @@ codes 4 to 7, the lock behaviour itself, the meaning of the loopback-source bits
 ## 5. Which channel carries which jack, and the board-presence rule
 
 [answered for the software 2026-11-29] The jack-to-channel binding is the `_jnJackToChannel` table in `sgival.dll`, tabulated in [option-cards.md](../software/visws/option-cards.md). The option board's presence rule is a successful read of the I2C expander byte, or the cached byte `0x02` when the driver has no analogue
-hardware or `ForceOptionBoard` is set. The analogue chips' presence is a non-zero dword in the fourth child of the firmware's `SGI REV INFO` node (not a bit, and not top-level adapter 3) plus a BIOS date later than 16 September 1998
+hardware or `ForceOptionBoard` is set. The analogue chips' presence is a non-zero dword in the fourth child of the firmware's `SGI REV INFO` node (not a bit, and not top-level adapter 3; the path is inferred for the NT 4.0 build), a zero local flag in that build, plus a BIOS date later than 16 September 1998
 ([analog-video-option.md](../software/visws/analog-video-option.md#presence-and-load)). Open: that the fourth child is `COBALT I/O` (child creation order untraced), and whether any machine lacks the analogue chips.
 Next: the `Configuration Data` of `...\SGI REV INFO\MultifunctionAdapter\3` from a 320 and a 540.
 
@@ -42,7 +42,7 @@ Next: the specification, or a search of the extracted firmware module.
 
 ## 7. SD1100 hardware
 
-[missing source] The SDI receiver, serialiser and genlock parts; the connector's signals; what a fitted card's expander byte is; whether the expander sits on the card. The 1080-pixel Library photograph of board 030-1337 shows four square ICs whose markings cannot be read.
+[missing source] The SDI receiver, serialiser and genlock parts; the connector's signals; what a fitted card's expander byte is; whether the expander sits on the card. A 1080-pixel third-party photograph of board 030-1337 shows four square ICs whose markings cannot be read.
 Next: a sharper photograph or the board, the SD1100 service guide or schematic, or the `SD1100\Version` registry value and an expander read from a 540 with the card.
 
 ## 8. DA1100 Windows identity and signals

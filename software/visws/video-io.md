@@ -71,11 +71,10 @@ The field registers come in pairs: the first field (nFieldId 0) is programmed in
 into 5, 7, 9, 11, 13, 15 (`ProgramLiInputReg` `0x12ef0`, `ProgramLiOutputReg` `0x1305c`). `CopyReg` (`0x12a60`) copies registers 5, 7, 13, 15 into 4, 6, 12, 14 (or the reverse) whole for the repeat-field path. A table in `.data` at `0x135e0`
 holds ten records of four words (mask, shift, first-field register, second-field register) that name the input bank's bit fields:
 bits 9:0 and 19:10 of registers 8 and 9 (capture start and end), the same two fields of 10 and 11 (lines), bits 7:0 and 15:8 of 12 and 13
-(horizontal and vertical scale), bits 7:0 and 11:8 of 14 and 15 (alpha and format), and bits 12 and 13 of 14 and 15 (dither and ten-bit order); a second copy
-follows the four-word window address array at `0x13680` (`0xf9000000`, `0xf8000000`, `0xfb000000`, `0xfa000000`, which `VidIoctl` indexes by
-channel). **No instruction in the driver refers to the field table** (no operand or relocation hits `0x135e0` to `0x1367f`; the six relocated operands near it are the window array
-at `0x13680` and its end marker `0x13690`), so it is leftover data that restates the layout above and drives nothing. Established as a
-search of the image's operands and relocations (sgilivid.sys 5.2.2 NT 4.0, sha256 `ecdedddb…`). An earlier reading that the repeat path uses it was wrong.
+(horizontal and vertical scale), bits 7:0 and 11:8 of 14 and 15 (alpha and format), and bits 12 and 13 of 14 and 15 (dither and ten-bit order). The four-word window address array
+sits at `0x13680` (`0xf9000000`, `0xf8000000`, `0xfb000000`, `0xfa000000`, which `VidIoctl` indexes by channel).
+The ten-record block spans `0x135e0` to `0x1367f` (0xa0 bytes). A raw dword scan of the image finds no direct reference to it, so whether the driver uses it is unknown; indirect access is not excluded.
+The window array is read at `0x11440` to `0x11466`, and from `0x11357`, `0x11376`, `0x113e0`, `0x11400` and `0x1143a`; its extent is `0x13680` to `0x1368f` (sgilivid.sys 5.2.2 NT 4.0, sha256 `ecdedddb…`).
 
 ### Field registers as the driver composes them
 
@@ -236,7 +235,7 @@ and `Check625Parameters` check the same values), all established:
 | Input capture lines | 17 to 259 (243), start-of-field 2 | 22 to 309 (288), start-of-field 2 |
 
 These give 13.5 MHz sampling (858 clocks per line is the ITU-R 601 NTSC line) if the pixel clock is the usual one; **the
-channel's own clock is not named in any driver** (unknown), but the product's rate is settled: see [Pixel clock](#pixel-clock). The 525-line values equal the register values `CreateDevice` writes to an
+channel's own clock is not named in any driver** (unknown), but the product's rate is only inferred from the guide: see [Pixel clock](#pixel-clock). The 525-line values equal the register values `CreateDevice` writes to an
 output channel at load (`0xb408a`, `0x23f806`, `0x33f407`), so a freshly loaded output is already NTSC. The user guide gives
 NTSC square-pixel width 640 and PAL 768 against 720 non-square, which the `SqNonSqFilter` bits select between.
 
@@ -257,7 +256,7 @@ appears in the symbols), so the families below come from how `sgicolor.dll` size
 |---|---|---|---|---|
 | 0 | 4 | `0x28`, `0x14` | 8-bit RGB with alpha; viddiag names it "8-bit RGBA", and its converters read and write the bytes in memory order R, G, B, A (`ConvertToRGBA8` `0x4055ee`, `CbYCrY10_To_RGBA8` `0x40565a`, which stores alpha `0xff` when converting video) | software expectation |
 | 1 | 4 | `0x50`, `0x14` | four bytes at 8 bits; sgicolor puts `0x50` with the RGB codes, but the library's range checks (see [PAL](#pal)) restrict only formats 0, 2 and 3 to the colour-converted picture area, so it may not be a converted RGB form | unknown (the two readings disagree) |
-| 2 | 4 | `0x1b`, `0x14` | four-byte 8-bit RGB; the VidCap preset "Uncompressed 32 bit BGRA" programs format 2 (traced in a model run, `visws-video-pixels` evidence), so the order is B, G, R, A | software expectation (the preset's number comes from a model run's register trace, not from hardware) |
+| 2 | 4 | `0x1b`, `0x14` | four-byte 8-bit RGB; the VidCap preset "Uncompressed 32 bit BGRA" programs format 2 (traced in a model run), so the order is B, G, R, A | software expectation (the preset's number comes from a model run's register trace, not from hardware) |
 | 3 | 2 | `0x8c`, `0x0a` | 16-bit packed RGB (sgicolor sizes `0x78`, `0x82`, `0x8c` as two bytes and sets the packed sample type `0x0a`); one of three formats (3, 7, 10) that get the dither-or-ten-bit flag; the guide's "SGI 5551" preset is the likely user | inferred |
 | 4 | 2 | `0xaa`, `0x14` | 8-bit 4:2:2, byte order Cb, Y, Cr, Y; viddiag names it "8-bit YCbCr 4:2:2" and `ConvertFromCbYCrY10` case 4 (`0x4054b6`) takes the bytes in that order | software expectation |
 | 5 | 2 | `0xb4`, `0x14` | a second 8-bit 4:2:2 byte order (sgicolor groups `0xaa`, `0xb4`, `0xbe` as two-byte 4:2:2 and `0xc8` as 4:2:0) | inferred |
@@ -272,7 +271,7 @@ The byte sizes of all eleven agree with what sgicolor computes from the two code
 
 **Ten-bit packing (format 7).** Each pixel is two little-endian sixteen-bit words in memory: word 0 is chroma (Cb on even pixels, Cr on odd ones), word 1 is luma. viddiag fills only the high byte of each word
 (the 8-bit value shifted left by 8) and reads it back with a shift right by 8 (`ConvertToCbYCrY10` `0x405552`, `CbYCrY10_To_RGBA8` `0x40565a`), so the sample sits in the top bits of the word with the low bits zero
-for 8-bit sources (software expectation). What the "ten-bit byte order" bit (input bit 13, output bit 8 and up) swaps is not shown by any code; the diagnostic never sets it (unknown).
+for 8-bit sources (software expectation). What the "ten-bit byte order" bit (input bit 13, output bit 8 and up) swaps is not shown by any code; the diagnostic never sets it (unknown): settle it from the Digital Media SDK header or documentation that defines the flag, or a `sgicolor.dll` packing routine that reads it, matched code by code.
 
 ### Blank level (digital)
 
@@ -299,13 +298,12 @@ The colour test then demands that the hardware loopback reproduce the converted 
 - **Scale registers.** Registers 12 and 13 of an input channel hold an 8-bit horizontal scale (bits 7:0) and vertical scale (bits 15:8). The library computes each as 256 times the destination over source size, rounded to nearest, then walks the value up or down until a
   truncating accumulation lands on the destination size (`CalculateScaleFactor` `0x6006906a`; `CheckScaling` `0x6006918a`). The value must be 1 to 255, so the hardware only reduces (the SD1100 guide, p. 28, says "arbitrary downscaling on input", agreeing); equal sizes use no scale. The library also
   computes a second horizontal factor for half the width, the chroma sample count, and refuses sizes above 720 columns when scaling (software expectation).
-- **Reference scaler.** viddiag's `CScale::ScaleBuffer` (`0x405a10`) is an area-averaging box filter: each output sample is the average of the input samples its footprint covers, with the fractional edge weights given by the 8.8 factor and a `+0x80` rounding before each division by 256 (`ScaleHoriz` `0x405dc6`, `ScaleVert` `0x405c4c`, which keeps
-  one accumulated row in a 0x3000-byte scratch). It scales each plane of 8-bit 4:2:2 separately: luma with the factor, Cb and Cr with the factor for half the width; vertical scaling is applied to the interleaved result.
+- **Reference scaler.** viddiag's `CScale::ScaleBuffer` (`0x405a10`) is the dispatcher. The area-averaging box filter is its horizontal pass, `ScaleHoriz` (`0x405dc6`): each source sample is weighted by an 8.8 factor F, split at the window edge, then `+0x80` is added and the sum divided by 256. The first window starts at F/2 (half-sample phase). It scales each plane of 8-bit 4:2:2 separately: luma with the factor, Cb and Cr with the factor for half the width. The vertical pass (`0x405c4c`) and the factor routine (`0x405ba2`) were not read, so how F is computed and how the rows are combined are unknown. Established as code for the horizontal pass; the hardware filter is a software expectation.
 - **How the test judges it.** The scaling test (`OnScale` `0x408c18`) captures one frame unscaled, then one scaled by the chosen divisors (one to several of the diagnostic's `_scales` table, applied to the 720 columns and 243 or 288 lines), scales the first in software and compares. For the composite and S-video inputs it accepts a summed absolute
   error of at most 5.1 per byte over the buffer (`myMemcmp` `0x408282`, constant at `0x402650`); for the digital inputs it demands an exact match. So the hardware filter must equal this box filter to within about five levels per byte on average (software expectation). The two field parities captured must agree (the test re-captures when they do not).
 - **Square and non-square filter (`SqNonSqFilter`, two bits).** The library sets it from `GetMitchellFilter` (`0x6006917c`): 0 when no pixel-shape conversion is requested, 2 for 525-line timing, 1 for 625-line. The filter name is the vendor's own ("Mitchell", also in the SD1100 guide, p. 28).
   The accompanying "filter count" (input bits 29:20 of registers 8 and 9, and the output record's sample count) is the converted width: `GetSqSamples` (`0x60069116`) gives width x 10 / 11 for 525-line and x 12 / 11 for 625-line, rounded up to even; `GetNonSqSamples` (`0x6006914a`) is the inverse. These are the 704-sample active
-  picture conversions behind the guide's 640 and 768 square-pixel widths (software expectation). What the filter kernel is, beyond the name, is unknown.
+  picture conversions behind the guide's 640 and 768 square-pixel widths (software expectation). What the filter kernel is, beyond the name, is unknown: settle it from the Digital Media SDK documentation that gives the Mitchell taps, or from the `sgicolor.dll` conversion routine that applies them, read and matched code by code.
 
 ### PAL
 
@@ -320,12 +318,11 @@ The register values for 625 lines are established in [Timing](#timing). The libr
 | Narrower limits for pixel formats 0, 2 and 3 | first field 10 to 263, second 272 to 525, at most 720 columns | first field 23 to 310, second 336 to 623, at most 288 lines, at most 720 columns |
 
 The narrower limits apply only when the format is 0, 2 or 3 (`Check*Parameters` test the format argument): the colour-converted RGB formats must stay inside the standard active picture, while the YCbCr formats may use the whole field.
-The ranges are what the software enforces (established as code, with the standard PAL and NTSC active lines as the evident source); the hardware's behaviour on the half line of PAL field two, and on a placement outside these ranges, is unknown.
+The ranges are what the software enforces (established as code, with the standard PAL and NTSC active lines as the evident source); the hardware's behaviour on the half line of PAL field two, and on a placement outside these ranges, is unknown. Settle it from the Lithium specification's PAL field-two timing; a model run shows only the model's behaviour.
 
 ### Pixel clock
 
-The guide says CCIR 601 video is sampled at 27 MHz, 720 luma samples and 2 x 360 chroma samples to a 53 microsecond line (007-3870-001, ch. 3, p. 64). The established defaults agree: 13.5 MHz divided by 858 x 525 gives 29.970 frames per second, and by 864 x 625 gives 25.000. So the luma rate is
-13.5 MHz for both standards (established for the product's output timing from the document and the defaults). Where the ASIC derives it from, and whether its internal clock is 27 MHz, is unknown.
+The guide says CCIR 601 video is sampled at 27 MHz, with 1440 samples per 53 microsecond line, 720 of them luma (007-3870-001, ch. 3, p. 64). The driver defaults agree with 13.5 MHz: 13.5 MHz divided by 858 x 525 gives 29.970 frames per second, and by 864 x 625 gives 25.000. The luma rate of 13.5 MHz for both standards is arithmetic from the guide's sample count (inferred, not stated by the guide). Where the ASIC derives it from, and whether its internal clock is 27 MHz, is unknown: settle it from the Lithium or Arsenic specification's clock section, since no driver names the source.
 
 ## Sync sources and genlock from the library
 

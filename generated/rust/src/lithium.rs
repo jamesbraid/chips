@@ -1,7 +1,7 @@
 // @generated from devices/lithium/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 6dd2dce505425ab292ba9fee3fc82fa1eaf036fe29169d903485e2d4802c79bb
+// input sha256 d023cefed6c89ae8cff57f0147936a832d24724f18d3891d1446afe8cfe38c1e
 // Lithium (I/O ASIC of the SGI Visual Workstation 320 and 540): the PCI bridge window and the audio engine, as SGI's Linux platform code names them
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -720,7 +720,7 @@ pub mod video_size {
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 8;
 }
-/// Registers 8 and 9, horizontal timing. Output: horizontal blank in bits 9:0 and horizontal active in bits 19:10, in pixels (138 and 720 for 525-line, 1 (established)
+/// Registers 8 and 9, horizontal timing. Output: horizontal blank in bits 9:0 and horizontal active in bits 19:10, in pixels (138 and 720 for 525-line, 1 (inferred)
 pub mod video_h {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x40;
@@ -734,21 +734,21 @@ pub mod video_v {
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 8;
 }
-/// Registers 12 and 13. Output: horizontal place in bits 9:0, vertical place in bits 19:10, horizontal size in bits 29:20, square or non-square filter se (established)
+/// Registers 12 and 13. Output: horizontal place in bits 9:0, vertical place in bits 19:10, horizontal size in bits 29:20, square or non-square filter se (inferred)
 pub mod video_win {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x60;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 8;
 }
-/// Registers 14 and 15, pixel format. Output: format in bits 3:0, notch filter bit 4, clamp-and-expand in bits 7:5, ten-bit byte order in bits 8 and up.  (established)
+/// Registers 14 and 15, pixel format. Output: format in bits 3:0, notch filter bit 4, clamp-and-expand in bits 7:5, ten-bit byte order in bits 8 and up.  (unknown)
 pub mod video_fmt {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x70;
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 8;
 }
-/// Genlock delay of an output channel; the driver writes it from the genlock-delay request and from the output control record. The library supplies the p (established)
+/// Genlock delay of an output channel; the driver writes it from the genlock-delay request and from the output control record. The library supplies the p (inferred)
 pub mod video_genlock_delay {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x80;
