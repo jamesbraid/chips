@@ -131,13 +131,15 @@ Read-only. Format follows the IEEE 1149.1 JTAG device identification register.
 | REV_NUM | 31:28 | current revision | revision of the widget, starting at 1; marking is alphabetic, 1=A, 2=B, 3=C | VERIFIED |
 | PART_NUM | 27:12 | 0xC002 | part number, "widget type" | VERIFIED |
 | MFG_NUM | 11:1 | 00000110110 binary (0x036) | manufacturer identity | VERIFIED |
-| — | 0 | 1 | always reads as 1 | VERIFIED |
+| — | 0 | 1 | always reads as 1 | UNVERIFIED |
 
 The Linux widget identification masks put the revision at 0xf0000000, the part
 number at 0x0ffff000 and the manufacturer at 0x00000ffe, which is exactly 31:28,
 27:12 and 11:1. Linux names 0xc002 as the Bridge part number, so the part number
 is confirmed by two sources. The manufacturer value 0x036 matches the Bridge manufacturer
 number the Linux Crosstalk widget header records, so it is confirmed too.
+The masks above do not cover bit 0. The specification states it on PDF page 33
+(Table 7, printed 19) as "Always read as 1", so that row is UNVERIFIED.
 
 ## Bridge Status Register (Table 8, PDF page 34, printed 20)
 

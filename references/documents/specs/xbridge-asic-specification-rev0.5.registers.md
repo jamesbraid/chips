@@ -112,12 +112,13 @@ Read-only, IEEE 1149.1 JTAG device identification format.
 | 31:28 | Revision Number, current revision of the crossbow, starting at 1 | — | VERIFIED |
 | 27:12 | Part Number, "Crossbow Type" | 0xD000 | VERIFIED |
 | 11:1 | Manufacturer Identity | 0x00 | VERIFIED |
-| 0 | always reads as 1 | 1 | VERIFIED |
+| 0 | always reads as 1 | 1 | UNVERIFIED |
 
 The public Linux header records 0xd000 as the XBridge crossbar part number, against
 0x0 for a real Crossbow. Two sources agree on both the field spans and the
 constant. This is the cleanest way for firmware to tell an XBridge crossbar from
-a Crossbow.
+a Crossbow. The header comparison above does not cover bit 0. The specification
+states it on PDF page 71 (Table 16) as "Always read as 1", so that row is UNVERIFIED.
 
 The register set behind this identification is the Crossbow set: the link control,
 link status, link auxiliary status, link arbitration, widget 0 status, widget 0
@@ -137,13 +138,15 @@ Read-only, IEEE 1149.1 JTAG device identification format.
 | 31:28 | REV_NUM, current revision of the widget, starting at 1; marking is alphabetic, 1=A, 2=B, 3=C | — | VERIFIED |
 | 27:12 | PART_NUM, part number "widget type" | 0xD002 | VERIFIED |
 | 11:1 | MFG_NUM, manufacturer identity | 00000100100 binary (0x024) | VERIFIED |
-| 0 | always reads as 1 | 1 | VERIFIED |
+| 0 | always reads as 1 | 1 | UNVERIFIED |
 
 The public Linux header records 0xd002 as the XBridge part number against 0xc002 for
 a Bridge, so the part number is confirmed by two sources. The manufacturer value 0x024 matches the
 XBridge manufacturer number in the same header, which is a different value from
 the 0x036 the header gives for a Bridge — so the two identification registers are
 confirmed to differ in both fields, exactly as read off the two page images.
+The header comparison above does not cover bit 0. The specification states it on
+PDF page 132 (Table 38) as "Always read as 1", so that row is UNVERIFIED.
 
 ## PCI Bridge subsection: register address map (Table 37, PDF pages 124–131)
 
