@@ -38,7 +38,7 @@ audio board (revision `0xd0`, board 13).
 - **Configuration writes by the IRIX driver (established).** Before any BAR0 store, the start routine (`rad_start_subsys`: IP30 `0x888`
   and `0x89c`, IP35 `0x924` and `0x938`, IP27 `0x904` and `0x918`, IP32 `0x640` and `0x654`) sets config `0x04` (four bytes) to `0x00000006`,
   memory space and bus master on, I/O space off, and config `0x0c` (four bytes) to `0xffffffff`, which asks for the largest cache line size and
-  latency timer the chip will take; it then waits 1 ms and starts the register writes. Which of the byte values the chip keeps is **unknown**.
+  latency timer the chip will take; it then waits 1 ms and starts the register writes. In the IP30 build the first store through the `0x228` base is `sw` at `0x8bc`, which uses the pointer loaded from offset `0x228` of the driver structure; it comes after both config writes (`0x888` and `0x89c`). That the base is BAR0 is **inferred**. The four stores before the config writes (`0x864`, `0x868`, `0x874`, `0x880`) go through a pointer loaded from the global pointer area, not through the base. Which of the byte values the chip keeps is **unknown**.
   Config `0x0c` bits 31:16 (header type, BIST) are not writable in the PCI specification. The driver reads config `0x08` only, once, at attach.
 
 ## Access and byte order
@@ -251,9 +251,7 @@ Origin 2000's Bridge and the Origin 350, Onyx 350 and Tezro's PIC.
 | Video sync | the driver measures field events from the card's video reference path; the Origin 200 media-ready server uses a feature connector | the six-pin header carries the system's internal video sync (composite, S-Video or SDI jack choice in the control panel) from the system board; K-Sync is named in the SD1100 guide only | **unknown** (header signals); the IRIX driver's ksync code exists in all four builds (**established**) |
 | What `sgirad.sys` adds that IRIX does not | | five stereo WAVE devices each way (eight-channel ADAT plus AES), logical devices reconfigurable as mono, stereo or eight-channel, a "start all active channels" workaround that implies channels start one by one, a "blink optical output" identify button, numbering of cards 1 to 3 or 1 to 6, the kernel device name `\\.\SgiRad1`; not supported under Windows 2000 | **established** (DA1100 guide, SSK release notes, `SgiTray.exe`) for the behaviour; the registers behind each are **unknown** |
 
-One correction made while checking the access widths: the register file said one setup path made a 64-bit write to the clock register. Every
-store to `0xa0` in the IP27, IP30 and IP35 readings is a 32-bit `sw`, and the only `sd` at that offset is a store into the driver's own interface
-structure (`sd` at IP30 `0x19e4`, with the same pattern in the other builds), so the only 64-bit register accesses are the subcode buffers.
+One correction made while checking the access widths: the register file said one setup path made a 64-bit write to the clock register. In the IP30 build, the stores at `0xa0` that reach the register block are 32-bit `sw` (`0x3c58` in `rad_mclk_update_cg`, `0x4ac8` in `rad_set_clockgen`, `0xa38` in `rad_start_subsys`, and `0x7234` and `0x7300` in `rad_update_ksync`). Two `sd` stores use that offset too: `0x19e4` in `rad_create_ifs`, into a software structure loaded through gp (inferred, not a register write), and `0x2140` in `rad_create_subcodes`, onto the stack. IP27 and IP35 show the same pattern. The IP32 build has no `sw` at `0xa0`: its three stores there are `sd`, two onto the stack and one at `0x195c` through `$s3` that this page does not classify. So the subcode buffers are the only 64-bit accesses to the chip in the IP30 build, which is inferred from the two `sd` sites above.
 
 ## Public Linux driver (2008 posting)
 

@@ -500,8 +500,8 @@ offset = 0xa0
 access = "w"
 width = 32
 grade = "established"
-from = "IRIX 6.5.30 IP30 rad_dd.o rad_set_clockgen .text 0x4a74-0x4ac8; rad_update_ksync .text 0x7234, 0x7300; rad_start_subsys .text 0xa38 (0x02000001); public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg"
-doc = "Loads one clock generator: set select bit 28 + n and the integer divisor minus one in the low bits. Rate = master / (divisor + remainder / denominator), with the remainder in clockgen_frac. Every store to this offset in the shipped drivers is 32-bit. Bring-up value 0x02000001 loads no generator (bit 25 is set in such words; meaning unknown). Linux writes flag bits 10:9 as 0x600 or 0x200 and the Octane PROM 0x400; their effect is unknown."
+from = "IRIX 6.5.30 IP30 rad_dd.o rad_set_clockgen .text 0x4a74-0x4ac8; rad_update_ksync .text 0x7234, 0x7300; rad_mclk_update_cg .text 0x3c58; rad_start_subsys .text 0xa38 (0x02000001); public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_set_cg"
+doc = "Loads one clock generator: set select bit 28 + n and the integer divisor minus one in the low bits. Rate = master / (divisor + remainder / denominator), with the remainder in clockgen_frac. In the Octane driver build every store here that reaches the register block is a 32-bit sw (0x3c58, 0x4ac8, 0xa38, 0x7234, 0x7300). Two sd stores also use this offset: 0x19e4 in rad_create_ifs, into a software structure (inferred), and 0x2140 in rad_create_subcodes, onto the stack. Bring-up value 0x02000001 loads no generator (bit 25 is set in such words; meaning unknown). Linux writes flag bits 10:9 as 0x600 or 0x200 and the Octane PROM 0x400; their effect is unknown."
 
 [registers.clockgen_load.fields]
 divisor_minus_1 = { bits = [7, 0], grade = "established", from = "IRIX 6.5.30 IP30 rad_dd.o rad_set_clockgen .text 0x4a94-0x4a9c (divisor minus one masked with 0xff before it is added to the word)", doc = "Integer divisor less one, eight bits. The IRIX driver masks it to eight bits; Linux does not mask, so a divisor above 256 is not a case either driver exercises" }
