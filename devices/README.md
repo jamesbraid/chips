@@ -21,7 +21,7 @@
 | [bedrock_pi/](bedrock_pi/README.md) | Bedrock processor interface (PI) | The processor interface is the Bedrock unit a processor touches first and most. |
 | [bedrock_windows/](bedrock_windows/registers.md) | Bedrock register arrays whose extent is a fact of its own | Runs of consecutive Bedrock registers seen as one array each, so that the end of the run is data. |
 | [bedrock_xb/](bedrock_xb/README.md) | Bedrock internal crossbar (XB) | The crossbar is the switch inside the Bedrock node controller that connects its units to one another. |
-| [bridge/](bridge/README.md) | Bridge and XBridge | Mode: no-spec (see references/documents/specs.md: the Bridge and XBridge specification scans held in this repository... |
+| [bridge/](bridge/README.md) | Bridge and XBridge | Mode: no-spec (the census is not compared with the Bridge and XBridge specifications, which... |
 | [cad-duo-pci-card/](cad-duo-pci-card/README.md) | Cad Duo PCI card (030-1155-002) | The Cad Duo is an SGI option board, part 030-1155-002. |
 | [cobalt/](cobalt/README.md) | Cobalt: the Visual Workstation system ASIC (CPU block, interrupt controller, timer) | Mode: no-spec. |
 | [cobalt-graphics/](cobalt-graphics/README.md) | Cobalt graphics: the Visual Workstation 320 and 540 graphics subsystem | Overview of the 320 and 540 Visual Workstation graphics (the Cobalt rendering engine and the Arsenic display back... |
