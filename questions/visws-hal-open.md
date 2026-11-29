@@ -12,6 +12,10 @@ a trace of a real machine with two simultaneous legacy interrupts, or the Cobalt
 ## Meaning of bit 17 of an interrupt entry's low word, and of the remote-IRR bit's writability
 
 [missing source] The HAL aborts NMI set-up if bit 17 reads set after it writes 0, and clears bit 14 of the NMI entry by writing it.
+Re-read in `halborg.dll` 1.3 (`HalpEnableNMI` `0x8002e4e0`, `HalpHandleCoNMI` `0x80016390`): the HAL's text calls bit 14 `REMOTE_IRR` (the string `Entry & REMOTE_IRR`
+is printed when it reads clear in the NMI handler), expects it set after an NMI and verifies by re-reading that a write of zero cleared it; bit 17 is
+tested once after the set-up write and never named. The same two tests are in `halbrgup.dll`. The Windows 2000 RTM and SP4 images carry the `REMOTE_IRR` string but neither the "Failed to set NMI" string nor the `0x8ff` literal, so their NMI set-up either differs or sits elsewhere (not located). The 2.4.37.11, 2.6.23
+and 2.6.39 trees define only the mask and level bits of an entry and never read an entry back, so they add nothing.
 Tried: both HAL builds and PROM 1.1005, which writes entry 29's low word once as all ones (bit 17 included) and never reads it back. Settles it: the specification, or reads of the entry on a real machine.
 
 ## What raises Cobalt entry 29 and what ports `0xff0` to `0xff3` are

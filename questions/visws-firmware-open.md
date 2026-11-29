@@ -77,6 +77,10 @@ Next: trace the IDE and network drivers' use of the PCI code; the SCSI driver's 
   `0x11076d0` callers, and the BIOS start-up code at `0xf8000`.
 - **Other processors' local vector tables.** Inferred from the absence of writes; the microcode and cache hook routines were scanned,
   not read. Settled by reading `1.1005@0x1131239`, `0x1131410`, `0x1103160`, `0x110404d`.
+  Bearing on the clock: none found. `halborg.dll` 1.3 writes each processor's timer vector table entry (LVT `+0x320` = `0x300fd`, masked and periodic) and divide register (`+0x3e0` = `0xb`) itself before it reads the timer
+  (`HalpScaleTimers`, `0x8002c840`, run for the boot processor from `0x8001620a` and again from the per-processor start-up path at `0x8002ddec`, which prints the processor number first), and it ticks the other processors by a broadcast (all but self, vector `0xd1`, command `0xc00d1`
+  at `0x800141a0`) that needs no processor id, so neither the ids nor the vector tables the PROM leaves matter to NT's clock (established for the HAL's own writes, inferred for the PROM's state). The ids still matter to the HAL's logical-mode destinations
+  (NMI entry and kernel IPIs use `1 << processor number`). The processor table and count the loader writes, and the ids the PROM gives the other processors, stay as listed above.
 - **A20GATE.** What drives the PIIX4's A20GATE input on this board stays open; the PROM never sets A20 itself.
 - **Earlier releases.** 1.0002 to 1.0006 were not re-read for this page; the RAM probe is the same through the shared boot block and
   self-test, the main-module addresses are not.

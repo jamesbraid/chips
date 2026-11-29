@@ -50,7 +50,8 @@ Four registers (see [registers.md](registers.md)):
   2.2 and 2.4 handlers clear it on every tick. **The 2.5 to 3.14 code never does** (read in full: the start-up routine
   and the interrupt chip methods never touch the register). Either hardware drops the pending bit by itself when the line
   is acknowledged, or those kernels never ran correctly on the machine; the code was marked unmaintained from 2001 and
-  a later maintainer converted it for 2.5 (a name appears in the file header), which suggests it ran. **Unknown.**
+  a later maintainer converted it for 2.5 (a name appears in the file header), which suggests it ran. **Unknown**;
+  what the NT HAL and Linux 2.4.37.11, 2.6.23 and 2.6.39 add is in [the timer section](#timer-rate-reload-on-write-and-the-pending-bit).
   An emulation should clear the pending state on a write of 0 and also deassert the line when the mask bit is set, which
   satisfies both kernels.
 - **Time value** at `0x30`: the kernel writes `100,000,000 / HZ` (so 1,000,000 at HZ 100) as a "countdown value", sets
@@ -109,6 +110,13 @@ Full detail and addresses are in [hal-hot-path.md](../../software/visws/hal-hot-
 - **Entry format.** Low word: vector in bits 7:0, delivery mode in 10:8 (0 fixed for devices, 4 NMI for entry 29), destination
   mode in bit 11 (physical 0, logical 1), remote-IRR style bit 14, level bit 15, mask bit 16, and a bit 17 that the HAL
   treats as "not supported" if it reads set after writing the NMI entry (meaning unknown). High word: destination in bits 31:24.
+  The HAL's own text names bit 14: `HalpHandleCoNMI` (`1.3@0x80016390`) reads entry 29 and, when bit 14 reads clear, passes the string
+  `Entry & REMOTE_IRR` to its debug print (`0x80016370`); it then writes the low word back with bit 14 zero and reads it again,
+  returning false (NMI not handled) if bit 14 still reads set. So the HAL expects the bit to be set when an NMI has been taken and
+  to drop on a write of zero (established as the HAL's expectation; the chip's rule is inferred). `HalpEnableNMI` (`0x8002e4e0`)
+  writes `0x8ff` (edge, logical, vector `0xff`, unmasked) with `1 << processor number` in the high word's top byte, reads the entry back, and
+  if bit 17 of the low word is set writes `0x108ff` (masked) and prints "Failed to set NMI"; otherwise it writes the read-back words with
+  `0x400` (NMI delivery) ORed in. Bit 17 has no name in any binary or in the 2.4.37.11, 2.6.23 or 2.6.39 headers (they define only the mask and level bits).
 - **Start-up.** All 30 entries are written with low word `0x10000` (masked), high word 0. Then the id register (`+0xffc`) is
   read; if bits 27:24 are zero the HAL writes 4 into them (with the enable bit clear), then sets the enable bit (bit 8).
 - **Vector programming and unmask.** `HalEnableSystemInterrupt` keeps a use count per entry. The first user of an entry
@@ -139,6 +147,31 @@ CPU `+0x18` bit 0 resets the machine on early boards; `+0x38` is the timer's cur
 
 Timer start-up: after calibration the HAL writes the tick reload to `+0x30` (`halborg.dll` 1.3 `0x8002d86d`), then sets the run bit and clears the mask bit (`0x8002d870` to `0x8002d894`).
 
+## Timer: rate, reload on write and the pending bit
+
+Read from `halborg.dll` 1.3 (NT 4.0 multiprocessor) by disassembly, with Windows 2000 SP4 `halborg.dll` read for the calibration and the other
+builds checked by instruction search only, and from the public Linux trees 2.4.37.11 (`arch/i386/kernel/time.c`), 2.6.23
+(`arch/i386/mach-visws/setup.c`, `visws_apic.c`, `include/asm-i386/mach-visws/cobalt.h`) and 2.6.39 (`arch/x86/platform/visws/visws_quirks.c`).
+The HAL's behaviour is established as software; what it implies about the chip is inferred.
+
+| Question | What the code shows | Grade |
+|---|---|---|
+| Count rate | The HAL measures it instead of assuming one. `HalpCalibrateCobaltTimer` (`1.3@0x8002d240`) does two passes: poll CMOS register `0x0a` until bit 7 (update in progress) is clear, then until it is set (the once-a-second rising edge); store `0xffffffff` in `+0x30` (`0x8002d284`); poll for bit 7 clear then set again; read `+0x38` (`0x8002d2c0`). Only the second pass is kept: rate = `0xffffffff` minus the count read, rounded to the nearest 10,000 (`div 0x2710`, a remainder above `0x1388` rounds up). Windows 2000 SP4 (`0x8002ed44` to `0x8002ed9f`) does the same. Linux 2.4.37.11, 2.6.23 and 2.6.39 write `100000000 / HZ` (`CO_TIME_HZ`, "Cobalt core rate") and measure nothing | HAL procedure established; 100 MHz is Linux's constant and the HAL's result is recorded nowhere, so the rate is inferred |
+| Direction | `+0x38` falls: the HAL's elapsed count is `0xffffffff - read` | established (HAL) |
+| A write of `+0x30` while the timer runs | Calibration depends on the write loading the count at once. `HalpInitCoTimer` (`0x800161b0`) stores `0xffffffff`, sets the run bit and starts the calibration; each pass then stores `0xffffffff` again with the timer running. Were the write only to change a reload held for the next expiry, the final read would cover everything since the run bit was set (more than two seconds), the rate would come out two to three times too high, and the reload for a 10 ms tick (`increment * rate / 10,000,000`, rounded) would give a tick two to three times too long. That the shipped HAL ran NT at the right speed is the only support (nobody recorded a measured rate) | inferred |
+| A write of `+0x30` in the tick handler | When the kernel changes the time increment the handler stores the new reload in `+0x30` with the timer running (`0x800141d4`), with no wait for an expiry. Whether the chip applies it at once or at the next expiry: nothing depends on the difference | established that it is written, unknown which |
+| Where the reload comes from | `HalSetTimeIncrement` (`0x80016130`) clamps the increment between `0x2710` and `0x186a0` (1 and 10 ms, in 100 ns units) and `HalpInitializeClock` (`0x8002d7f0`) computes `(increment * rate + 5,000,000) / 10,000,000`; the unmask follows (run bit set, mask bit cleared) and the interrupt entry gets `0x80d1` (level, unmasked, vector `0xd1`; entry `0x1c`, or `0x1b` on a Lite revision) | established |
+| Who clears the pending bit | NT: both tick handlers write `0xfffffffd` to `+0x20` and read it back (`0x80014150` and `0x80014331` in 1.3; the same store appears at the matching places of `halbrgup.dll` and of the Windows 2000 RTM and SP4 images, found by search). The real handler (`0x8001408c`) reads status first: bit 0 set calls the cache-operation handler; bit 1 clear means the interrupt is not the timer's and it ends without advancing time. Linux 2.2 and 2.4.37.11 read-modify-write the status register clearing bit 1 on every tick (`time.c` line 590). Linux 2.5 to 2.6.39 never touch the register | established |
+| Does the bit clear by itself | Not shown. 2.6.23 and 2.6.39 acknowledge by writing the entry's low word with only the mask bit set (`ack_cobalt_irq`) and rewrite it (level and vector, unmasked) when the handler ends (2.6.23 `end_cobalt_irq`; 2.6.39 has no end method and relies on the kernel's generic unmask falling back to `enable_cobalt_irq`, inferred from the chip structure), never clearing status. With a level input still asserted that rewrite would deliver again at once, and those kernels ran for years (2.5.63 to 3.14), so the bit or the line must drop on mask or acknowledge. The NT write is harmless either way | inferred (the mask-or-acknowledge drop); self-clear unknown |
+| What a lost tick costs | Both NT tick handlers add the fixed increment per interrupt (`0x80020220`, `0x186a0` by default) and never consult the real-time clock. An interrupt that arrives while the previous one is still pending adds nothing, so a model that coalesces ticks loses guest time in proportion; real hardware loses them the same way if software holds the line off for more than a period | established (HAL); the chip's coalescing is unknown |
+
+NT starts the timer in two phases. `HalpInitializeClock(0)` (`0x8002d7f0`) installs a vector `0xd1` handler (`0x800142a8`) that only clears status bit 1, reads it back
+and writes the local APIC EOI; phase 1 replaces it with `0x8001408c` on the boot processor, or `0x80011788` (run-time accounting only) on the others
+(established). On a multiprocessor the boot processor's handler counts the interval down and, when it reaches zero, sends the other processors vector `0xd1` through
+the local APIC interrupt command register (`0xfffe0300` = `0xc00d1`: all but self, fixed), first polling the delivery-status bit (bit 12) up to `0x5000` times (established
+for `0x8001408c`). The other processors therefore need no local timer for the clock; the HAL uses the local APIC timer only as a measured counter
+(`HalpScaleTimers`, [hal-requirements.md](../../software/visws/hal-requirements.md#hr-clk-06-performance-counter-and-its-calibration)).
+
 ## Memory controller (unit [cobalt_mc](../cobalt_mc/registers.md))
 
 No Linux code programs the memory controller: the memory size is handed over by the loader (see
@@ -156,7 +189,7 @@ The frame buffer is the top 8 MB of memory that the kernel reserves from its own
 |---|---|
 | Interrupt controller reset state and enable default | The HAL does not depend on it (it masks all 30 entries at start-up); a boot log line `Cobalt APIC enabled: ID reg` on a real machine, or the specification |
 | Meaning of the identification field | The HAL and the firmware both write 4 into bits 27:24 when they read zero, and the HAL's NMI entry uses logical destination mode with a processor bit in the high word (established for the HAL); what the field means is unknown: the specification or a boot log |
-| Whether the timer's pending bit self-clears | A real machine running 2.6 with a status read in the handler |
+| Whether the timer's pending bit self-clears (also what a write of the reload register does to a running count, and the real count rate) | A real machine running 2.6 with a status read in the handler; a read of `+0x38` twice a known time apart; the specification. The shipped code settles what software expects, not the hardware ([timer section](#timer-rate-reload-on-write-and-the-pending-bit)) |
 | Bus-error and cache interrupt sources on line 28 | The HAL's timer handler treats status bit 0 as an unexpected cache-operation interrupt and bit 1 as the timer; further sources: the specification |
 | Revision register values and meaning | Boot logs from real boxes (the kernel prints the value) |
 | Anything the graphics engine does through this block | The graphics pages |

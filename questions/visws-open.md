@@ -18,6 +18,13 @@ held news and mail archives. The NT HAL registers bridge B first and gives each 
 pending bit self-clears or the later kernels never ran correctly. Routes tried: read the start-up and interrupt code of
 every version. Next: a real machine, or the NT HAL's timer routine.
 
+Update: the NT HAL's tick handlers (`halborg.dll` 1.3 `0x80014150`, `0x80014331`; the other builds by instruction search) write `0xfffffffd` to the status
+register on every tick, so NT clears the bit itself, as Linux 2.2 and 2.4.37.11 do (`time.c` line 590). 2.6.23 and 2.6.39 acknowledge by masking and
+rewriting the Cobalt entry and never touch the status register; with a level input that rewrite would re-deliver at once if the bit stayed set, so the bit or the line
+drops on mask or acknowledge (inferred). Whether the bit clears with no software action at all is still unknown: the shipped software never leaves it
+alone, and only a read of `+0x20` after a 2.6 tick, with the entry masked and unmasked in between, would show it
+([Cobalt timer section](../devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit)).
+
 ## Cobalt interrupt controller: in-service tracking, reset state, identification field
 
 [missing source] Whether the controller keeps a per-line in-service state, whether it is enabled at reset, and where the
