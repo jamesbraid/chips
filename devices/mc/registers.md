@@ -1,7 +1,7 @@
 <!-- generated from devices/mc/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 10d80207feb097a514492337a167fb0c09694edee63da1d695b4edbe4220d3aa -->
+<!-- input sha256 bf1e4a58e1751cf12df7295e4785dfba11f8c0f36677bf45c92074209a715759 -->
 
 # SGI MC memory controller of the R4000 Indigo, Indy and Indigo2: CPU control, GIO arbitration, memory configuration, error reporting and the graphics DMA engine
 
@@ -347,7 +347,7 @@ Sticky cause bits of the graphics DMA engine. The engine sets a bit when a trans
 | 5 | `bpte` | established |  |  | The address of the page table named by a DMA TLB entry is not backed by memory (the diagnostic uses a table a little past 512 KiB). |
 | 4 | `bmem` | established |  |  | The translated physical address is not backed by memory (the diagnostic points a page-table entry 0x80 pages beyond its buffer). |
 | 3 | `complete` | established |  |  | The transfer finished. A stop through dma_stdma does not set it. |
-| 2 | `clean` | established |  |  | The page-table entry lacks the dirty bit (the shipped diagnostics print "Attempt to access a write-protected page" for this bit [binary]). The diagnostic gets this cause on a host-to-graphics (read of memory) transfer through an entry with valid set and dirty clear, so the engine checks the dirty bit at least in that case; whether it checks it for every direction is not settled (the kernel's fault handler only demands the dirty bit for graphics-to-host transfers). |
+| 2 | `clean` | inferred |  |  | Inferred from the shipped diagnostic's message for this bit, "Attempt to access a write-protected page" [binary]: the page-table entry lacks the dirty bit. The host-to-graphics trigger is the source's claim and is unverified. Whether the engine checks dirty for every direction is not settled (the kernel's fault handler demands it only for graphics-to-host transfers). |
 | 1 | `utlbmiss` | established |  |  | No valid DMA TLB entry covers the segment of the address. A matching high word whose low word has the valid bit clear counts as a miss. |
 | 0 | `pagefault` | established |  |  | The page-table entry for the page had its valid bit clear. |
 
@@ -357,13 +357,13 @@ Graphics DMA control. Field positions are the diagnostic's own definitions; the 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 29:20 | `tlim` | established |  |  | TLB limit. The software value is 512. Position from the diagnostic; meaning unknown. |
-| 16:12 | `slim` | established |  |  | Slave limit. The software value is 4. Position from the diagnostic; meaning unknown. |
-| 9 | `decslv` | established |  |  | The GIO slave does true decrementing DMA: with the mode increment bit clear, tell the slave to count addresses down (the GIO 64 byte-count cycle carries a DMA count-direction-down bit). With it clear and the increment bit clear, only the memory side goes backwards. |
+| 29:20 | `tlim` | unknown |  |  | TLB limit, bits 29:20. The position is from the shipped decoding text ('Tlim 512'), and the software value is 512. The meaning is unknown. |
+| 16:12 | `slim` | unknown |  |  | Slave limit, bits 16:12. The position is from the shipped decoding text ('Slim 4'), and the software value is 4. The meaning is unknown. |
+| 9 | `decslv` | inferred |  |  | Inferred that this tells the GIO slave to count addresses down, from the DMA count-direction bit of the GIO 64 byte-count cycle (specification chapter 4). The bit position is in source only; no held binary reads it. With it clear and the increment bit clear, only the memory side goes backwards. |
 | 8 | `xlate` | established |  |  | Translate the DMA memory address as virtual through the DMA TLB; clear means physical. |
 | 4 | `ie` | established |  |  | Enable the DMA interrupt output. |
-| 3:2 | `cache_size` | established |  |  | Cache line size in words: 0 is 4, 1 is 8, 2 is 16, 3 is 32. The effect inside the engine is not stated. |
-| 1 | `page_size` | established |  |  | Page size: 0 is 4 KiB, 1 is 16 KiB. With the entry size it sets the span of one DMA TLB segment: page size times page size divided by entry size (4 MiB for 4 KiB pages and 4-byte entries). |
+| 3:2 | `cache_size` | unknown | words_4=0, words_8=1, words_16=2, words_32=3 |  | Cache line size in words, bits 3:2. The position is from the shipped decoding text, which prints 32 words for 3; the other values are in source only. The effect inside the engine is not stated. |
+| 1 | `page_size` | unknown | four_kib=0, sixteen_kib=1 |  | Page size, bit 1. The position is from the shipped decoding text, which prints 4k for a clear bit; the 16 KiB value is in source only. With the entry size it sets the span of one DMA TLB segment: page size times page size divided by entry size (4 MiB for 4 KiB pages and 4-byte entries). |
 | 0 | `pte_size` | established |  |  | Size of a page-table entry in the tables the engine walks: 0 is 4 bytes, 1 is 8 bytes. |
 
 ### Register `dma_tlb_hi`
@@ -452,7 +452,7 @@ DMA status: the cause bits plus a running bit. The PROM polls the running bit to
 | 5 | `bpte` | established |  |  | As in the cause register. |
 | 4 | `bmem` | established |  |  | As in the cause register. |
 | 3 | `complete` | established |  |  | As in the cause register. |
-| 2 | `clean` | established |  |  | As in the cause register. |
+| 2 | `clean` | inferred |  |  | As in the cause register. |
 | 1 | `utlbmiss` | established |  |  | As in the cause register. |
 | 0 | `pagefault` | established |  |  | As in the cause register. |
 
