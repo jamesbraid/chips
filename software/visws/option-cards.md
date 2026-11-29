@@ -20,7 +20,7 @@ Addresses are virtual addresses in the named image. Names are the strings and sy
 | SD1100: does it have its own driver? | No. The guide says the system detects the card automatically. The jack driver `sgijack.sys` and the video driver `sgilivid.sys` carry the SDI jack names and channel windows whether or not the card is fitted. | established |
 | SD1100: which windows and interrupts? | The same four video channel windows (`0xf8000000` to `0xfb000000`) and levels 16 to 19 as the analogue path; two input channels, two output channels, shared with the analogue jacks. | established for the windows ([video-io.md](video-io.md)); that the SDI jacks use them is inferred |
 | DA1100: which bus? | 32-bit PCI, half size, universal signalling voltage, any PCI slot (three on the 320, six on the 540). Plus a cable to an internal video sync header on the system board. | established (DA1100 guide pp. 1 to 5, 63) |
-| DA1100: PCI IDs? | Not recorded in any file we hold. The public PCI ID list gives SGI `10a9:0005` as "RAD Audio"; the driver's file names (`sgirad`) and the board's connector set match that family. | inferred; unknown for the VW card's revision, subsystem ids and class |
+| DA1100: PCI IDs? | Not recorded in any file we hold. The public PCI ID list gives SGI `10a9:0005` as "RAD Audio"; the driver's file names (`sgirad`) and the board's connector set match that family, and the board's own ASIC is marked RAD1 (see [DA1100 identity](#da1100-identity-from-a-board-photograph)). | inferred (strongly); unknown for the VW card's revision, subsystem ids and class |
 | DA1100: driver? | `sgirad.sys` (kernel), `sgirad.dll` (user), `oemsetup.inf` and control-panel files, on the Digital Audio Installation CD. Not in any pack held. The tray program opens `\\.\SgiRad1` to see whether it is present. | established for the names and the device name; the files themselves are not held |
 
 ## Sources and what was read
@@ -74,12 +74,11 @@ All entries are established from the named function unless marked.
   The read goes through the jack driver's get-register control (IOCTL `0x222a80`, [analog-video-option.md](analog-video-option.md#driver-interface)).
   `sgijack.sys` maps 0x20 bytes at `0xff005000` with `MmMapIoSpace` (call at `0x12328`) and stores the mapping at `0x13998`. The IOCTL `0x222a80`
   dispatch is at `0x10fbb`. `sgival.dll`'s `HardwareGetCtrlValue` sends `{0x40, reg, 0xff, 0x00}` by `DeviceIoControl` on that IOCTL.
-  That the handler makes an I2C write to address `0x40` through the mapping is inferred: the handler was not traced to its register accesses. When the probe fails the
+  The handler (`DispatchAnVid` `0x10f9a`, `AnVidchipsGetValue` `0x121cc`, NT 4.0 build) was traced on 2026-11-29: with analogue hardware present it reads the expander over the I2C master (write address `0x40`, read address `0x41`), and without hardware, or with `ForceOptionBoard`, it answers the cached byte `0x02` and the probe succeeds ([analog-video-option.md](analog-video-option.md#presence-and-load)). When the probe fails the
   library builds a smaller jack table: 8 jacks, 2 inputs. When it succeeds it builds 16 jacks and 4 inputs, with the
   SDI inputs and outputs, the reference input and the dual-link outputs. The control panel logs "SDI_IN jack exists, serial digital option
   present" or "SDI option not here" from the same result.
-- **Registry override.** The NT 4.0 build of `sgijack.sys` (sha256 `d6c9d4a6…`) carries the UTF-16 string `ForceOptionBoard`. The code that reads
-  it was not traced, so whether it overrides the presence result is unknown; tracing that read in `sgijack.sys` or `sgival.dll` would settle it.
+- **`ForceOptionBoard`.** It is a firmware environment variable, read with `HalGetEnvironmentVariable` in `DriverEntry` and true when its text starts with `y` (not a registry value; the UTF-16 string is the name passed to the HAL). When set, a read of the expander is answered from the driver's cached byte `0x02` (board version 0, no I2C access), so the card looks present to `ProbeForDigitalOptionBoard` and the SDI jacks appear without hardware. Established as code (`AnVidchipsGetValue` `0x121cc`, `DriverEntry`, NT 4.0 build; same in the 1999 build); a real card's byte is unknown.
 - **Why the expander is probably on the card (inferred).** The three analogue chips and the expander share one I2C master. The expander is the only one whose read the
   library uses to decide the option exists, its register is named "digital in signal sense", and the kernel driver files its upper two bits as the version of an `SD1100` registry key
   ([analog-video-option.md](analog-video-option.md#presence-and-load)). A read of an absent card's address would fail to acknowledge, which is what the probe tests. The
@@ -130,7 +129,7 @@ All entries are established from the named function unless marked.
 | Item | Route that would settle it |
 |---|---|
 | The connector's signals and which bus it carries (a local bus, the I2C master, the channel pixel ports), and which ASIC decodes the four channel windows | a board photograph, a service manual or schematic; Lithium or Cobalt documentation ([questions/visws-video-open.md](../../questions/visws-video-open.md)) |
-| The SDI receiver, serialiser, reclocker and genlock parts | a board photograph; nothing in the drivers names them |
+| The SDI receiver, serialiser, reclocker and genlock parts | a sharper photograph of the four square 28 to 32 pin ICs on board 030-1337 or a board in hand; nothing in the drivers names them. The 1080-pixel photograph in the Library was re-read on 2026-11-29: the four package markings cannot be read at that size (about three pixels per character), so no part number is recorded |
 | Whether the expander's upper two bits are a board revision, and what value the shipped card returns | a capture of the `SD1100\Version` registry value from a 540 with the card |
 | The pixel clock, the ten-bit packing and the format numbers used by the SDI channels (shared with the analogue path) | [questions/visws-video-open.md](../../questions/visws-video-open.md) items 2 and 4 |
 | The reference input's black-burst lock behaviour and the genlock delay unit beyond "CCIR 601 clock cycles" (guide p. 9) | no shipped software or published source depends on more |
@@ -169,18 +168,26 @@ All entries are established from the named function unless marked.
   existence in the analogue-only table means K-Sync output needs no SD1100.
 - Nothing else in the pack touches the card. No PCI vendor or device ids appear in any string of the pack's drivers or libraries.
 
+### DA1100 identity from a board photograph
+
+A hobbyist photograph of a DA1100 in a 540 (Library `photos/www.okqubit.net/machines_img_sgi_vws540_rad.jpg.jpg`, 1280 by 960; the evidence note is `visws-sd1100-da1100-20261128`) shows silkscreen "ASSY NO: 030-1441-001 REV A" and "RADICAL (c) Copyright 1997 Silicon Graphics", a 6-pin sync header, one DB15 and two optical connectors. The
+large BGA at U18 reads, in a crop read again on 2026-11-29, "LSI L2A0470 / RAD1 REV B / SGI (c) 1996 / 099-0142-002 / J 9843 / KOREA", the same part marking as the Octane's RAD1.
+**The DA1100's audio ASIC is a RAD1** (inferred: the marking is read directly from one third-party photograph, legible but with no second source or captured register read), so its register contract is [devices/rad1](../../devices/rad1/README.md), whose PCI Digital Audio Board section covers revision `0xd0` ("board 13", part 030-1441 among the candidates) and its
+start-up writes, and the IRIX driver's PCI identity `10a9:0005` and 8 KiB BAR0 apply to the silicon. That a Windows machine's DA1100 reports revision `0xd0`, which class code, subsystem ids and interrupt pin it shows, and what `sgirad.sys` does differently from the IRIX driver, are still unknown.
+The part markings for the card's other chips (CS8412 receiver, EL4583 sync separator, LM339 comparators, oscillators) are in the evidence note; the EL4583 and the video-reference loops are the card's video-sync input, which the RAD1 driver's "ksync" path measures.
+
 ### What is unknown for the DA1100
 
 | Item | Route that would settle it |
 |---|---|
-| PCI vendor, device, revision, subsystem ids and class code | `oemsetup.inf` or `sgirad.sys` from the Digital Audio Installation CD (not held); a PCI configuration dump of a card |
-| Register map, interrupt, DMA model, BAR sizes | the same driver, or the chips repository's RAD register file ([devices/rad1](../../devices/rad1/README.md)) if the card's chip is confirmed to be that part |
-| The video sync cable's signals and how a card learns the field timing | the RAD register file's sync use; the board's schematic |
-| K-Sync's signal and register use | nothing held states it |
+| PCI revision, subsystem ids and class code (vendor and device inferred `10a9:0005`; ASIC identity inferred from the chip marking) | `oemsetup.inf` or `sgirad.sys` from the Digital Audio Installation CD (not held; checked again 2026-11-29: the held Digital Audio Option 1.0 CD is IRIX software and carries only the IRIX RAD driver module); a PCI configuration dump of a card |
+| Interrupt, whether the Windows driver uses interrupts, and DMA differences from IRIX | the Windows driver; the IRIX driver imports no interrupt call, which says nothing about `sgirad.sys` |
+| The video sync cable's signals and how a card learns the field timing | the board's schematic or service guide; the RAD register file's sync status words are the receiving side only |
+| K-Sync's signal and register use | nothing held states it; a DA1100 or SD1100 service document |
 
 The audio survey already records the DA1100 as "inferred to be the same part family" as the PCI Digital Audio Board ([software/kernel/audio-survey.md](../kernel/audio-survey.md)). This page adds one more reason:
 the DA1100 guide's connector set (ADAT in and out, AES-3id coax in and out, two video reference loops), sample rates, VCXO clock, AES11 and UST/MSC support are what the RAD register file describes, and the
-user-mode driver is named `sgirad`. It remains inferred: no file names the card's PCI id.
+user-mode driver is named `sgirad`. The chip marking above settles the part; the PCI identity stays inferred from the IRIX driver, as no Windows file or capture names it.
 
 ## No driver for either card
 
@@ -190,7 +197,7 @@ Windows 2000 (104 files in each of two cabinets), the Cobalt Graphics 5.2.4 pack
 network management, browser, anti-virus, X server, file sharing, graphics tools), disc 4 (two application installers) and disc 2's `opt` directory (a 3D optimiser and runtime, from its
 setup script). The only hits are `SgiTray.exe` (`sgirad` file and device names), `sgijack.sys` (the `\SD1100` registry key), the online Audio/Video guide in the kit (a PDF whose bookmarks name the DA1100 panels) and the 540
 owner's guide in the kit's help files. There is no INF for either card and no file with `sgirad` in its name. The SD1100 needs none; the DA1100's driver is on its own CD. Routes tried; next: the Digital Audio
-Installation CD, or an SGI support download of the Digital Audio Card software (none held; the guide's address `support.sgi.com/nt` is retired).
+Installation CD, or an SGI support download of the Digital Audio Card software (none held; the guide's address `support.sgi.com/nt` is retired). Checked again on 2026-11-29: the SGI320WinNT disc images and the three InstallShield packs hold no file with `sgirad` in its name (the Digital Media 5.2.2 NT 4.0 pack was unpacked in full for this); the Library and the software mirrors hold the "Digital Audio Option 1.0" CD, but it is IRIX installable software (its inventory names the IRIX `rad_dd` module and audio libraries) and not the Windows driver; the public Linux 2.4.37.11, 2.6.23 and 2.6.39 trees carry only the Visual Workstation's onboard audio (`vwsnd.c`), the frame buffer and the Lithium and Cobalt headers, with no video-channel, I2C-master, SD1100 or RAD code (positive control: `LI_PCIA_VADDR` is found in `asm-i386/lithium.h`).
 
 ## Datasheet stub proposal
 
@@ -209,7 +216,9 @@ A proposed stub for a model author: one row per fact, in the six ratings the mod
 | SDI receiver, serialiser, genlock parts, pixel clock | unknown | no document or driver names them |
 | DA1100: 32-bit universal PCI, half size, three slots on the 320, six on the 540 | established | DA1100 guide pp. 1 to 5, 63 |
 | DA1100 connectors, sample rates, clocks, WAVE device model | established | DA1100 guide |
-| DA1100 PCI id `10a9:0005` | inferred | public PCI ID list, `sgirad` name, connector set |
+| DA1100 audio ASIC is a RAD1 (LSI L2A0470, "RAD1 REV B") | inferred (legible marking in one photograph) | U18 marking on the 030-1441-001 board photograph |
+| DA1100 PCI id `10a9:0005` | inferred | public PCI ID list, `sgirad` name, connector set, RAD1 marking, IRIX driver registration |
 | DA1100 kernel device name `\\.\SgiRad1` | software expectation | `SgiTray.exe` `radHardwarePresent` |
-| DA1100 registers, interrupt, BARs, class and subsystem ids, K-Sync signal | unknown | driver not held |
+| DA1100 register file | inferred (same ASIC as the IRIX audio boards; Windows driver not held) | [devices/rad1](../../devices/rad1/README.md) |
+| DA1100 interrupt, class and subsystem ids, K-Sync signal | unknown | driver not held |
 | Internal video sync header on the system board: one on the 320, five on the 540 | established (document); unknown (signals) | DA1100 guide pp. 2 to 5 |

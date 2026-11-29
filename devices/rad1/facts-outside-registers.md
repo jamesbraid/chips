@@ -79,6 +79,7 @@ or what the card's documents add.
 | Number with several cards | `number 2` and so on, by attach order; the audio panel names them `RAD 1`, `RAD 2` (board guide, pp. 11 and 14) | **inferred** |
 | Driver class and type | inventory class 10, type 5 | **established** |
 | Part numbers that report 13 | not recorded. The board guide covers 030-0950-001, 030-0950-002, 030-1649-001 and 030-1441-001 (Table 1-2, p. 8); no capture names its part | **unknown** |
+| Part 030-1441-001 (Visual Workstation DA1100) | carries a RAD1 (LSI L2A0470 "RAD1 REV B", date code 9843) at U18, from a hobbyist photograph of a DA1100; whether it reports board 13 is not shown ([option cards](../../software/visws/option-cards.md#da1100-identity-from-a-board-photograph)) | **inferred** (legible marking in one photograph) for the chip, **unknown** for the board number |
 | Class code | not recorded for the card. Do not carry the Octane's zero over as the card's value | **unknown** |
 | Subsystem vendor and device | not recorded; `hinv` prints vendor and device only | **unknown** |
 | Config Status half (bits 31:16) | not read on any board-13 card. The board-12 value `0x0480` is not this card's | **unknown** |

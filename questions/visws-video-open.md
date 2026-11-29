@@ -1,39 +1,51 @@
 # SGI Visual Workstation 320 and 540: video input and output open questions
 
-Open points from [software/visws/video-io.md](../software/visws/video-io.md). No Lithium specification is held; the evidence is
-`sgilivid.sys`, `sgijack.sys` and `sgival.dll` 5.2.2 with their symbol files.
+Open points from [software/visws/video-io.md](../software/visws/video-io.md) and [option-cards.md](../software/visws/option-cards.md). No Lithium specification is held; the evidence is
+`sgilivid.sys`, `sgijack.sys`, `sgival.dll`, `sgicolor.dll` and `viddiag.exe` of the Digital Media 5.2.2 packs with their symbol files, the Audio/Video User's Guide and the SD1100 and DA1100 guides.
+Items 2, 4 and 5 were reworked on 2026-11-29; what they still lack names the document or binary that would settle it.
 
 ## 1. Which chip decodes the video windows
 
-[missing source] The four windows, the sync word and the control pairs are Lithium's by name and shared counters only (inferred).
-Next: the Lithium specification, or a PROM or Linux access trace that shows the windows decoded on a real machine.
+[missing source] The four windows, the sync word and the control pairs are Lithium's by name and shared counters only (inferred): the driver is built from an object named `lithium`, and the channels
+share the audio engine's counter array. The Linux 2.4 tree's own overview gives the frame-buffer-to-video-connector DMA to Arsenic, so Arsenic and Cobalt are not excluded as the decoder. A raw byte search of the 1.1005 flash image finds no operand for the window addresses, but the main module is stored packed (even its identifier strings are absent from the raw file), so that search proves nothing; the extracted module has not been searched for them.
+Next: the Lithium or Arsenic specification, or a Cobalt decode-register read on a real machine.
 
 ## 2. Pixel format numbers, scaling and the pixel clock
 
-[software now] Formats 0 to 10 and their byte sizes are known (`GetPixelSize`); which is RGB, which 4:2:2, and the ten-bit packing
-are held in `sgival.dll` (`TranslateOutControlToLi`, `0x60069700` region) and `sgilivfw.dll`. The channel's pixel clock (13.5 MHz
-assumed from the 858-clock line) is named nowhere. Next: read the translate routines and the Video for Windows format table.
+[partly answered 2026-11-29] The format table is in [video-io.md](../software/visws/video-io.md#pixel-formats): sizes for all eleven; 0 (8-bit RGBA), 2 (BGRA), 4 (8-bit 4:2:2) and 7 (10-bit 4:2:2) identified; 3, 5, 6, 9 and 10 given a family; 1 and 8 unknown.
+The ten-bit packing, the YCbCr matrices, the blank black and the box-filter scaling the diagnostic demands are recorded as software expectations. The pixel rate is 13.5 MHz (document and driver defaults agree).
+Open: the library's enumerator names for the packing codes `0x28`, `0x50`, `0x1b`, `0x8c`, `0xb4`, `0xa0` and `0xd2`; what the ten-bit byte-order bit swaps; the hardware's own matrices and filter kernels; the clock source inside the ASIC.
+Next: the Digital Media SDK for Windows headers or documentation (the enumerator list), or `sgicolor.dll` conversion routines matched code by code.
 
 ## 3. Status bit meanings and when the interrupt line drops
 
-[missing source] The driver numbers each error bit (messages 4 to 19) without naming the condition; whether reading the status
-register clears it is inferred from the absence of a write. Next: the specification, or a driver build with message strings.
+[missing source] The driver numbers each error bit (messages 4 to 19) without naming the condition; whether reading the status register clears it is inferred from the absence of a write. `sgival.dll` hands the driver's message numbers to applications unchanged
+(`valReceiveMessage` `0x6006aa28`), and no shipped text names a message above 3 (1 transfer complete, 2 aborted). Next: the specification, a driver build with message strings, or the SDK header that names the messages.
 
 ## 4. Source numbering of the sync word
 
-[software now, partly answered] The per-jack source tables `sgival.dll` feeds `ChangeSyncSource` and `SetConfigGenlock` are tabulated in
-[option-cards.md](../software/visws/option-cards.md#what-the-shipped-software-does-digital-media-software-522-nt-40): 1 and 2 are the SDI inputs, 3 the analogue decoder, 4 the
-reference input, 5 and 6 the two output channels (inferred from use). Open: what the hardware does with source 7 and with the port E and F codes 4 to 7, and whether
-the sync word's group fields line up with those names. Next: a model run that counts which sync source each group follows, or the Lithium specification.
+[partly answered 2026-11-29] The jack tables are decoded in [video-io.md](../software/visws/video-io.md#sync-sources-and-genlock-from-the-library): port codes 4 and 5 are output channel 1 (program, alpha) and 6 and 7 output channel 2; port E carries composite, S-video and SDI 1 out, port F SDI 2 out;
+genlock source numbers 0 to 5; the genlock delay is the panel value minus 10 (reference lock) or 15; the input source field is 2 analogue, 0 SDI 1, 1 SDI 2, with 3 inferred as an output loopback. Open: what the hardware does with source 7 and the
+codes 4 to 7, the lock behaviour itself, the meaning of the loopback-source bits, and the PAL half-line behaviour. Next: the Lithium specification, or a model run that counts which source each group follows.
 
 ## 5. Which channel carries which jack, and the board-presence rule
 
-[partly answered] The jack-to-channel binding is the `_jnJackToChannel` table in `sgival.dll`, tabulated in
-[option-cards.md](../software/visws/option-cards.md): every input jack feeds the first input channel and the outputs split over the two output channels. The
-option board's presence rule is a successful read of the I2C expander byte (`ProbeForDigitalOptionBoard`). Open: which firmware bit `sgijack.sys` tests (adapter 3 of the ARC
-"SGI REV INFO" entry) and whether the analogue decoder and encoder are fitted to every machine or only some.
+[answered for the software 2026-11-29] The jack-to-channel binding is the `_jnJackToChannel` table in `sgival.dll`, tabulated in [option-cards.md](../software/visws/option-cards.md). The option board's presence rule is a successful read of the I2C expander byte, or the cached byte `0x02` when the driver has no analogue
+hardware or `ForceOptionBoard` is set. The analogue chips' presence is a non-zero dword in the fourth child of the firmware's `SGI REV INFO` node (not a bit, and not top-level adapter 3) plus a BIOS date later than 16 September 1998
+([analog-video-option.md](../software/visws/analog-video-option.md#presence-and-load)). Open: that the fourth child is `COBALT I/O` (child creation order untraced), and whether any machine lacks the analogue chips.
+Next: the `Configuration Data` of `...\SGI REV INFO\MultifunctionAdapter\3` from a 320 and a 540.
 
 ## 6. I2C master behaviour
 
-[missing source] The bit meanings of the command and status word at `+0x10`, from the polling code only; timeouts and the clock
-rate. Next: the specification, or a firmware that uses the master.
+[missing source] The bit meanings of the command and status word at `+0x10`, from the polling code only; timeouts and the clock rate. Whether the firmware uses the master is untested (the extracted PROM module has not been searched for `0xff005000`; a raw search of the packed flash image is not a valid negative).
+Next: the specification, or a search of the extracted firmware module.
+
+## 7. SD1100 hardware
+
+[missing source] The SDI receiver, serialiser and genlock parts; the connector's signals; what a fitted card's expander byte is; whether the expander sits on the card. The 1080-pixel Library photograph of board 030-1337 shows four square ICs whose markings cannot be read.
+Next: a sharper photograph or the board, the SD1100 service guide or schematic, or the `SD1100\Version` registry value and an expander read from a 540 with the card.
+
+## 8. DA1100 Windows identity and signals
+
+[missing source] The audio ASIC is a RAD1 (photograph; [option-cards.md](../software/visws/option-cards.md#da1100-identity-from-a-board-photograph)), so the register file is [devices/rad1](../devices/rad1/README.md). Open: the PCI revision, subsystem ids, class code and interrupt as the Windows driver sees them,
+and the sync header and K-Sync signals. Next: `oemsetup.inf` and `sgirad.sys` from the Digital Audio Installation CD, a PCI configuration dump of a card, or the board schematic.
