@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 6dd2dce505425ab292ba9fee3fc82fa1eaf036fe29169d903485e2d4802c79bb */
+/* input sha256 d023cefed6c89ae8cff57f0147936a832d24724f18d3891d1446afe8cfe38c1e */
 /* Lithium (I/O ASIC of the SGI Visual Workstation 320 and 540): the PCI bridge
  * window and the audio engine, as SGI's Linux platform code names them */
 #ifndef LITHIUM_GEN_H
@@ -636,7 +636,7 @@
  * expectation).
  */
 /* video_h: rw32, space video_chan, reset unknown */
-#define LITHIUM_VIDEO_H_OFFSET                       0x40u /* established */
+#define LITHIUM_VIDEO_H_OFFSET                       0x40u /* inferred */
 #define LITHIUM_VIDEO_H_COUNT                        2
 #define LITHIUM_VIDEO_H_STRIDE                       8
 
@@ -661,7 +661,7 @@
  * diagnostic's reference box filter).
  */
 /* video_win: rw32, space video_chan, reset unknown */
-#define LITHIUM_VIDEO_WIN_OFFSET                     0x60u /* established */
+#define LITHIUM_VIDEO_WIN_OFFSET                     0x60u /* inferred */
 #define LITHIUM_VIDEO_WIN_COUNT                      2
 #define LITHIUM_VIDEO_WIN_STRIDE                     8
 
@@ -673,12 +673,12 @@
  * per pixel 4, 4, 4, 2, 2, 2, 4, 4, 4, 1, 2 for formats 0 to 10. Format 0 is
  * 8-bit RGBA in memory order, 2 is 8-bit BGRA, 4 is 8-bit 4:2:2 in the byte
  * order Cb, Y, Cr, Y and 7 is the same at ten bits in sixteen-bit words; 9 and
- * 10 are one component at 8 and 16-bit width, 3 a packed 16-bit RGB; 1, 5, 6
- * and 8 are families only (software expectation or inferred per number; the
- * table and its grades are on the video page).
+ * 10 are one component at 8 and 16-bit width, 3 a packed 16-bit RGB; 5 and 6
+ * are families only (inferred), and 1 and 8 are unknown; the table and its
+ * grades are on the video page.
  */
 /* video_fmt: rw32, space video_chan, reset unknown */
-#define LITHIUM_VIDEO_FMT_OFFSET                     0x70u /* established */
+#define LITHIUM_VIDEO_FMT_OFFSET                     0x70u /* unknown */
 #define LITHIUM_VIDEO_FMT_COUNT                      2
 #define LITHIUM_VIDEO_FMT_STRIDE                     8
 
@@ -690,7 +690,7 @@
  * expectation).
  */
 /* video_genlock_delay: rw32, space video_chan, reset unknown */
-#define LITHIUM_VIDEO_GENLOCK_DELAY_OFFSET           0x80u /* established */
+#define LITHIUM_VIDEO_GENLOCK_DELAY_OFFSET           0x80u /* inferred */
 
 /*
  * Global sync and genlock routing word, reached only through the first window

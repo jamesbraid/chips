@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "6dd2dce505425ab292ba9fee3fc82fa1eaf036fe29169d903485e2d4802c79bb",
+ "input_sha256": "d023cefed6c89ae8cff57f0147936a832d24724f18d3891d1446afe8cfe38c1e",
  "schema": "defs-flat/1",
  "source": "devices/lithium/registers.toml",
  "profile": "public",
@@ -986,7 +986,7 @@
    "stride": 8,
    "space": "video_chan",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "inferred"
   },
   {
    "unit": "lithium",
@@ -1012,7 +1012,7 @@
    "stride": 8,
    "space": "video_chan",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "inferred"
   },
   {
    "unit": "lithium",
@@ -1025,7 +1025,7 @@
    "stride": 8,
    "space": "video_chan",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "unknown"
   },
   {
    "unit": "lithium",
@@ -1038,7 +1038,7 @@
    "stride": 4,
    "space": "video_chan",
    "reset": "unknown",
-   "grade": "established"
+   "grade": "inferred"
   },
   {
    "unit": "lithium",

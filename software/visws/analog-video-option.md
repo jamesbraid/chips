@@ -127,14 +127,15 @@ the driver has no analogue hardware, the controller get and set I/O controls use
 1. Creates eighteen jack devices (`AnVidCreateJackDevice` `0x10440`; names `\Device\sgijack_composite_1_in` through
    `\Device\sgijack_genlock_in_SH` with `\DosDevices\SGIJACK_*` links; list at `0x11c40`..`0x12528`) and then a main device
    `\Device\sgintjack` / `\DosDevices\SGIJACK` (`AnVidCreateDevice` `0x1286e`).
-2. `AnVidQueryHardwareConfiguration` (`0x113a8`) sets `analogHardware` (`0x13ee0`). Hardware is present when **both** hold: the
+2. `AnVidQueryHardwareConfiguration` (`0x113a8`) sets `analogHardware` (`0x13ee0`). Hardware is present when **all** of these hold: the
    ARC `SystemBiosDate` (`\Registry\Machine\Hardware\Description\System`, value `SystemBiosDate`) is not a September-1998-or-earlier
    date (month 9 or less, day `0x10` or less, year 98 means "old firmware, no board"; `0x114b6`..`0x114ca`), and the node found by the identifier
    `SGI REV INFO` has a **child** `MultifunctionAdapter\3` whose configuration-data value has a non-zero word at buffer offset `0x20`
-   (`0x11697`: `cmp [esi+0x20],1; jb`). The path is built as `...\System\MultifunctionAdapter\<n>`, where `<n>` is the adapter that matched the identifier,
+   (`0x11697`: `cmp [esi+0x20],1; jb`; the NT 4.0 build's test is at `0x11e31`). A further condition applies in the NT 4.0 build: the local flag at `[ebp-0x10]`
+   must also be zero (`0x11e37`). The flag is set while the path tokens are parsed (`0x11c19` to `0x11c64`); the parse alone does not show what it records.
+   The path is built as `...\System\MultifunctionAdapter\<n>`, where `<n>` is the adapter that matched the identifier,
    and the driver then appends `\MultifunctionAdapter\3`, so it reads the fourth child of the REV INFO node, not the machine's fourth top-level adapter
-   (the NT 4.0 build, `AnVidQueryHardwareConfiguration` `0x11b42`, and the 1999 build, `0x11d60`, are the same). The value is queried into a raw 36-byte buffer, so offset `0x20`
-   is the first dword after a 16-byte full-descriptor header and a 16-byte partial-descriptor header, which is the first dword of the node's device data (inferred from the
+   (the NT 4.0 build, `AnVidQueryHardwareConfiguration` `0x11b42`, and the 1999 build, `0x11d60`, are the same; in the NT 4.0 build the `MultifunctionAdapter` string at VA `0x11ac0` has no absolute reference, so this path is inferred there). The value is queried into a raw 36-byte buffer. Offset `0x20` is its last dword, after a 16-byte full-descriptor header and a 16-byte partial-descriptor header; it is read as the first dword of the node's device data (inferred from the
    registry layout of ARC configuration data; the buffer was not traced against a real tree). The buffer size, 36 bytes, equals the 8-byte descriptor prefix plus the `0x1c` bytes of the firmware's four-data-byte nodes ([boot-path.md](boot-path.md#the-configuration-tree)), which fits a child such as `COBALT I/O` and not the `0x118`-byte nodes. **The test is "word non-zero", not a bit**: neither build looks at bit 3 or any other
    bit of it. If the firmware creates the children in the order boot-path.md tabulates (SYS TYPE, BOARD REV, COBALT, COBALT I/O, DISPLAY ENGINE, ARC PROM; creation order was
    not traced separately), child 3 is `COBALT I/O`, whose data is the Cobalt I/O generation (1 to 6, or -2 on an unknown stamp), never zero on PROM 1.1005: then the analogue
