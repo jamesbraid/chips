@@ -31,8 +31,8 @@ IDE graphics diagnostics for Express); *driver object* is `gr2_dma.o` in the IRI
   (`0xb5c` to `0xb6c`: `MCIntClr`, then `MCdma(args, 0)`). The kernel's fault handler sets the valid bit on a present page and
   refuses a board-to-host fault whose entry is not dirty (see the MC page). On MC revision 0 (`vdma_rev` zero, tested at `0x1000` to `0x1008`) the driver instead builds page descriptors and runs them
   through the kernel's `fakePICdma` emulation (call at `0xa30`), which uses physical addresses and mode `0x54`, with bit 1 set for the other direction (taken from a bit in the descriptor).
-- **Completion.** The driver does not use the interrupt: `MCdma` is called with interrupts off, so it polls `dma_run` bit 6 with a delay of one
-  microsecond per poll; the board's own completion is read from the board's status register at base plus `0x6a040` bit 1 (`0xa5c` to `0xa88` on the
+- **Completion.** The driver does not use the interrupt: `MCdma` is called with interrupts off, so `vdma_wait` polls `dma_run` bit 6 (busy), sleeping one
+  microsecond per poll; success also needs done (0x08) set, and a clear done goes to the fault path (MC page, driver flow); the board's own completion is read from the board's status register at base plus `0x6a040` bit 1 (`0xa5c` to `0xa88` on the
   descriptor path and `0xc60` to `0xc9c` on the MC path, limit 100000 polls, then a console error), which is the "HQ2 status bit" in the host contract. The interrupt
   path (`dma_ctl.ie`, INT2 local-0 bit 4) exists in the kernel for other users and for the IDE tests; the Express driver does not need it.
 
