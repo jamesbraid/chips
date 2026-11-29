@@ -21,7 +21,7 @@ What an HPLC board lacks is **unknown**. **established** for the decode; the pro
 
 | Sheet | Part | Role |
 |---|---|---|
-| 3 | R3000A (U85), R3010 (U96) | CPU and FPU; the INT0 to INT5 inputs come from INT2 |
+| 3 | R3000A (U85), R3010 (U96) | CPU and FPU; INT1 to INT5 come from INT2, INT0 from a PAL (sheet 25) that sees INT2's `INTR0` and the FPU's `FPINT` |
 | 4 | three 8K x 20 SRAMs (U86, U87, U97) | external cache (size not stated on the sheet) |
 | 6 | two DBG2 (U100, U101) | a cache parity debugger, "not stuffed" |
 | 7 | five FCT373 latches | the read buffer between the GIO bus and the CPU |
@@ -34,6 +34,7 @@ What an HPLC board lacks is **unknown**. **established** for the decode; the pro
 | 17, 18 | serial controllers and drivers | |
 | 21 | INT2 (U53) | a gate array on the CPU board, wired to the HPC1's peripheral bus |
 | 22 | graphics registers | latches that pass the graphics board's FIFO-full, vertical-retrace and interrupt lines to the bus |
+| 25 | PAL16R6 (U69), buffers and gates (U42, U44, U59, U62, U70), reset circuit, LED | the PAL joins INT2's `INTR0` with the FPU interrupt, latches vertical retrace and gates `CPU.RESET-`; U59 reads the strap resistors `REV0` to `REV2` and `HP1` onto the data bus as the board id word (`0x1fbd0000`, bits 12 to 15) |
 | 23 to 28 | backplane connector (graphics board), option card connectors, reset and LEDs, GIO clocks, terminator | |
 | 29 to 36 | audio analogue and digital I/O, DSP56001, an Actel A1020 gate array glue | |
 
@@ -82,7 +83,7 @@ schematic does not say which pin is which local bit; the local bits are those of
 
 - In `intr`, pending bit 2 (Cause bit 10) selects the record whose relocation names `fp_intr` (`kernel.o 0xefd0`); pending bits 3 and 4 select the INT2 local 0 and 1 dispatchers (`0x2d30`, `0x2e50`), bits 5 and 6 the two 8254 counters and bit 7 `buserror_intr`. Bit 10 is the lowest hardware priority: its record's Status value is `0xf801` (bits 15 to 11 stay enabled while it runs), local 0's is `0xf001`.
 - The R3010 is an imprecise-exception FPU: a trapping FP condition raises this line, not a CPU exception. `fp_intr` finds the owning process (none: it turns the FPU on, clears FCSR with `ctc1 $0,fcsr` and prints "stray fp interrupt"), reads FCSR, obtains the faulting instruction (FCR30, the exception instruction register, on one path; the saved PC and delay slot otherwise, using `emulate_branch`), runs `softfp` and either resumes or posts SIGFPE through `psignal`/`checkfp`. So the line is read as a level that stays asserted until software clears the cause and enable bits in FCSR (**inferred** from the stray-interrupt clear; no R3010 data sheet is held); software never reads or writes an INT2 register for it.
-- Schematic [public, sheets 3, 21, 25]: the R3010's `FPINT` output is the net `CPU.FPINT-`; it enters INT2 (the pin `FPUINT` on sheet 21) and also a PAL (U69) on sheet 25. INT2's `INTR5` to `INTR1` outputs go straight to the CPU's interrupt bus, but its `INTR0` output goes to that PAL as `INT.INT0-`, and the PAL drives the bus. The PAL's logic is not readable, so that FPINT reaches CPU `INTR0` is **inferred**, from the table above: no other path reaches `fp_intr`. INT2 has no status or mask bit for it (the header names none and the local dispatchers never test one).
+- Schematic [public, sheets 3, 21, 25, read from the drawing 2026-11-29]: the R3010's `FPINT` output is the net `CPU.FPINT-`. It goes to two places: INT2's `FPINT\` input (pin 30, sheet 21) and pin 5 of the PAL U69 (a PAL16R6, sheet 25). INT2's `INTR5` to `INTR1` outputs (pins 54 to 58) go straight to bits 5 to 1 of the CPU interrupt bus `CPU.INT*-`; its `INTR0` output (pin 59) does not: it is the net `INT.INT0-`, which enters the PAL on pin 3. The PAL's combinatorial output on pin 19 drives bit 0 of `CPU.INT*-`, and the R3000A takes that bus on its `INTR0` to `INTR5` pins (sheet 3), so bit 0 is Cause bit 10, the line the kernel gives to `fp_intr`. So the FPU's interrupt reaches CPU line INT0 only through the PAL, whose other inputs are `INT.INT0-`, bit 3 of the bus, `INT2.RST.OUT-`, `GIO.RESET-`, `GFX.VERT.INT-`, `CLR.RETRACE-` and bit 6 of `INT2.DATA*`; it also makes the vertical-retrace latch (registered output `VERT.RETRACE-`, back to INT2) and `CPU.RESET-`. The PAL's equations are not printed, so that pin 19 is the OR of `INT.INT0-` and `CPU.FPINT-` (both active low, level) is **inferred** (the connectivity is **established**). What INT2 does with its own `FPINT\` input, and whether its `INTR0` follows that input, is **unknown**: no INT2 status or mask bit exists for it (the header names none and the dispatchers never test one). The R3000A's own `FPINT` pin (sheet 3, pin C6) has no wire on the drawing. No R3010 data sheet is held, so the line's level behaviour comes from the kernel's stray-interrupt clear (above).
 - What a qtest can discriminate: raise the FPU line only and expect Cause bit 10 and nothing in either local status register; mask it with Status bit 10; confirm bits 11 to 15 stay higher priority. The FPU line is level-sensitive.
 
 Differences from [the IP20 routing table](../ip20/interrupts.md) [binary]:
@@ -299,7 +300,7 @@ So the return value is the number of counter 2 ticks that passed during 1026 ROM
 ## Open
 
 See [questions/ip12-pic1.md](../../questions/ip12-pic1.md). Not read for this page: the IRIX 5.3 Ethernet, serial, keyboard and audio drivers against their IP20 counterparts; the PROM's boot menu, environment and console selection; the
-CPU clock (NetBSD lists 30, 33 or 36 MHz [public]); the cache line size and tag format (the sizing and cleaning code above does not depend on them), and the R3010 interrupt path.
+CPU clock (NetBSD lists 30, 33 or 36 MHz [public]); the cache line size and tag format (the sizing and cleaning code above does not depend on them).
 
 ## Review (2026-11-23)
 
