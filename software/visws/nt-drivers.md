@@ -188,8 +188,8 @@ its symbols. It drives analogue video chips over I2C; strings and tables are the
   get and set calls read and write 32-bit registers at `base + index`. The wait routines report "wait for ack timeout", "Idle Timeout" and "Bus Error".
   That window is not in any Lithium table here and the ASIC that decodes it is unknown.
 - The driver asks the firmware whether the board is present: it reads the ARC `SystemBiosDate` and treats a 1998 date with a month of 9 or less and a day of 16 or less as "no board" (a crude test for old firmware), then
-  searches the ARC `MultifunctionAdapter` entries for the identifier "SGI REV INFO" and reads the configuration data of adapter 3 (a non-zero word at
-  `+0x20` counts as present) (inferred from the decompiled code; not traced against the firmware's tree). Two firmware environment variables override it, read through
+  searches the ARC `MultifunctionAdapter` entries for the identifier "SGI REV INFO" and reads the configuration data of that node's fourth child (a non-zero word at
+  `+0x20` counts as present; corrected 2026-11-29, see [analog-video-option.md](analog-video-option.md#presence-and-load)) (inferred from the decompiled code; not traced against the firmware's tree). Two firmware environment variables override it, read through
   `HalGetEnvironmentVariable`: `ForceOptionBoard` and `AnalogVideo`, each true when the value is `y`. Defaults come from, and board information goes to, the
   registry.
 

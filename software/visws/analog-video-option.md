@@ -129,12 +129,16 @@ the driver has no analogue hardware, the controller get and set I/O controls use
    `\Device\sgintjack` / `\DosDevices\SGIJACK` (`AnVidCreateDevice` `0x1286e`).
 2. `AnVidQueryHardwareConfiguration` (`0x113a8`) sets `analogHardware` (`0x13ee0`). Hardware is present when **both** hold: the
    ARC `SystemBiosDate` (`\Registry\Machine\Hardware\Description\System`, value `SystemBiosDate`) is not a September-1998-or-earlier
-   date (month 9 or less, day `0x10` or less, year 98 means "old firmware, no board"; `0x114b6`..`0x114ca`), and the key
-   `...\MultifunctionAdapter\3` has an identifier of `SGI REV INFO` (read at `0x11354`..) with a configuration-data blob whose word at
-   buffer offset `0x20` is non-zero (`0x11697`: `cmp [esi+0x20],1; jb`). The firmware builds that node with `0x118` bytes
-   of data (a 24-byte header and a 256-byte text block, [boot-path.md](boot-path.md#the-configuration-tree)); the word falls in the text
-   block's first bytes, so on a firmware that writes text there it is non-zero (inferred; the exact buffer layout of the registry
-   value was not traced, unknown).
+   date (month 9 or less, day `0x10` or less, year 98 means "old firmware, no board"; `0x114b6`..`0x114ca`), and the node found by the identifier
+   `SGI REV INFO` has a **child** `MultifunctionAdapter\3` whose configuration-data value has a non-zero word at buffer offset `0x20`
+   (`0x11697`: `cmp [esi+0x20],1; jb`). The path is built as `...\System\MultifunctionAdapter\<n>`, where `<n>` is the adapter that matched the identifier,
+   and the driver then appends `\MultifunctionAdapter\3`, so it reads the fourth child of the REV INFO node, not the machine's fourth top-level adapter
+   (the NT 4.0 build, `AnVidQueryHardwareConfiguration` `0x11b42`, and the 1999 build, `0x11d60`, are the same). The value is queried into a raw 36-byte buffer, so offset `0x20`
+   is the first dword after a 16-byte full-descriptor header and a 16-byte partial-descriptor header, which is the first dword of the node's device data (inferred from the
+   registry layout of ARC configuration data; the buffer was not traced against a real tree). The buffer size, 36 bytes, equals the 8-byte descriptor prefix plus the `0x1c` bytes of the firmware's four-data-byte nodes ([boot-path.md](boot-path.md#the-configuration-tree)), which fits a child such as `COBALT I/O` and not the `0x118`-byte nodes. **The test is "word non-zero", not a bit**: neither build looks at bit 3 or any other
+   bit of it. If the firmware creates the children in the order boot-path.md tabulates (SYS TYPE, BOARD REV, COBALT, COBALT I/O, DISPLAY ENGINE, ARC PROM; creation order was
+   not traced separately), child 3 is `COBALT I/O`, whose data is the Cobalt I/O generation (1 to 6, or -2 on an unknown stamp), never zero on PROM 1.1005: then the analogue
+   chips are present on every machine with that firmware, and absent on firmware that lacks the node or carries a September 1998 or older date (inferred).
 3. Reads two firmware environment variables with `HalGetEnvironmentVariable` (`0x12528`: `ForceOptionBoard`; `0x1253c`: `AnalogVideo`).
    Each is true when its first character is `y`. `ForceOptionBoard` sets `forceOptionBoard` (`0x13edc`); `AnalogVideo`, when the variable
    exists, overwrites `analogHardware` with whether it begins with `y`.
@@ -149,6 +153,12 @@ the driver has no analogue hardware, the controller get and set I/O controls use
    right by 6 and stores it as `Version` under `\Registry\Machine\...\SD1100` (`0x110dc`, `0x110fc`).
    `AnVidchipsGetValue` returns the cached byte, with no I2C access, when `analogHardware` is zero, or when `forceOptionBoard` is set and
    the chip is the expander (`0x11a54`..`0x11a72`).
+   The expander's register entry is read from hardware otherwise (flags `0x06`: read from the bus, read-only); its cached byte is `0x02` with write mask `0x3f` (table entry at `0x13958`
+   in the NT 4.0 build; the same bytes in the 1999 build at `0x131c0`), so a driver with no analogue hardware, or with `ForceOptionBoard` set, reports expander byte `0x02`: board version 0, SDI 1
+   in pair `10b`, the other two pairs `00b`, and the read **succeeds without any I2C access**. `sgival.dll`'s `ProbeForDigitalOptionBoard` (`0x6006b0be`) counts any successful read of control `0xcf`
+   as "the card is there", so on such a driver the probe says yes whether or not a card exists. On a driver with analogue hardware and no `ForceOptionBoard` the read is
+   the bus sequence of the byte-read section (write address `0x40`, read address `0x41`, command `3`, wait for transfer done): no acknowledge from the card's side makes the
+   control call fail and the probe say no. Established as code (both builds); what a fitted card returns is unknown.
 
 The registry file shipped with the driver sets only the service dependency (`sgijack.reg`: `DependOnService` is `sgilivid`) and no
 `FACTORY` values (established).
@@ -180,5 +190,5 @@ which fails `DriverEntry` (established).
   (also unknown for the link block of [ieee1394.md](ieee1394.md)). Route: Lithium or Arsenic documentation, or the PROM's own I2C use (a search of the
   firmware for stores to `0xff005000`, not done).
 - Reset values of `+0x00`..`+0x1c`, and the real meaning of command values and status bits: no specification held.
-- Which firmware setting makes the `SGI REV INFO` word at `+0x20` zero on a board with no analogue chips, and whether the 320 differs from the 540.
+- Whether the REV INFO node's fourth child is `COBALT I/O` (creation order in the firmware), and whether any shipped machine has the analogue chips absent: a read of the `Configuration Data` value of `...\SGI REV INFO\MultifunctionAdapter\3` on a 320 and on a 540 would settle both.
 - The NT 4.0 2001 build's table contents (only string-level comparison done).
