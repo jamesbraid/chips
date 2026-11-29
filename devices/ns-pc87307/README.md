@@ -70,7 +70,7 @@ Sources: [boot-path.md](../../software/visws/boot-path.md), [nt-hal.md](../../so
 
 ## Clock and straps
 
-Read in PROM 1.1005 (boot block, self-test module and main module), `halborg.dll` 1.3 and the Library's public Linux trees (2.4.37.11, 2.6.23, 2.6.39).
+Read in PROM 1.1005 (boot block, self-test module and main module), `halborg.dll` 1.3 and the Linux trees 2.4.37.11, 2.6.23 and 2.6.39.
 
 **The boot block's 26 writes, decoded** (step `0x10`, table of index and data bytes at `1.1005:flash+0x7c659`, loop at `flash+0x7c398`; the table is the same list that the earlier reading counted and did not decode). Established:
 

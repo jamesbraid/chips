@@ -96,7 +96,7 @@ Read in PROM 1.1005 (self-test module `test+`, boot block, main module `1.1005@`
 
 - **Two clock RAMs sit behind ports `0x70` and `0x71`, and RTCCFG bit 0 chooses.** With bit 0 set the PIIX4's own clock answers (datasheet p.67, [registers](registers.md)). The PROM's `dumpcmos`
   command prints "PiiX4 256 byte CMOS contents" (`1.1005@0x1101770`; standard bank through `0x70`/`0x71`, upper bank through `0x72`/`0x73`) and "307 64 byte CMOS contents"
-  (`1.1005@0x1101860`), the second with RTCCFG bit 0 cleared around the reads, so the ports are forwarded to the ISA bus, where the PROM names the answering device "307", the Super I/O
+  (`1.1005@0x1101860`), the second with RTCCFG bit 0 cleared around the reads (indices 0 to `0x3f`; the bit is set again afterwards), so the ports are forwarded to the ISA bus, where the PROM names the answering device "307", the Super I/O
   ([the Super I/O page](../ns-pc87307/README.md#clock-and-straps)). Established (strings and code). The self-test uses it too: it reads
   standard bytes `0x30` to `0x3f` of that second RAM against a fixed 16-byte tag with bit 0 clear (`test+0x49a0`, writing the tag when it is absent) and keeps a one-byte-pair marker in its bytes `0x2e` and `0x2f` (`test+0x40ea` to
   `test+0x4192`: if neither holds `0xa5` it writes `0xa5` to both, sets bit 0 and sets Cobalt CPU `+0x18` bit 0, which resets the machine on the earlier boards; either way it zeroes both bytes, then sets bit 0).
