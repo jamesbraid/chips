@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 9e9a5b059e3a5ab050d52f3fcff71d7243ae3bcfd9ddcd90ebc7a923152abd5f */
+/* input sha256 4b21d85c763861d7a32c047961a31e1d5d4b63b11faafda821c4b5a60ab71063 */
 /* SGI RAD digital audio ASIC (PCI 10a9:0005) register contract */
 #ifndef RAD1_GEN_H
 #define RAD1_GEN_H
@@ -519,8 +519,8 @@
 /*
  * Loads one clock generator: set select bit 28 + n and the integer divisor
  * minus one in the low bits. Rate = master / (divisor + remainder /
- * denominator), with the remainder in clockgen_frac. A 64-bit store to this
- * offset appears in one setup path. Bring-up value 0x02000001 loads no
+ * denominator), with the remainder in clockgen_frac. Every store to this offset
+ * in the shipped drivers is 32-bit. Bring-up value 0x02000001 loads no
  * generator (bit 25 is set in such words; meaning unknown). Linux writes flag
  * bits 10:9 as 0x600 or 0x200 and the Octane PROM 0x400; their effect is
  * unknown.
