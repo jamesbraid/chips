@@ -9,6 +9,7 @@ What the [IP12 platform page](../platforms/ip12/README.md) and [PIC1 page](../de
 | `usr/include/sys/IP12addrs.h` | shipped header, physical memory layout | `7bcc8d6f7f3ab46649629ba4a1bdcc1c6af26dcfb052d1a8861677ff7558023f` |
 | `usr/cpu/sysgen/IP12boot/kernel.o` | linked kernel object, ECOFF, symbols present | `ca2ef95bbbdb07d1b93ee9170ffab38943192e6dccb506f750cf91d6ed0d19b9` |
 | `usr/cpu/sysgen/IP12boot/io.a`, `gr1.a`, `gr2.a`, `lg1.a`, `hdsp.o`, `hpcplp.o`, `if_ec2.o`, `wd93.o` | driver archives and objects | `a99b37cc...32ce`, `43d7b34e...66d9`, `bbe461d4...8e68`, `49cdfc81...94d2`, `5c8067e4...fdd4`, `316c4e13...f83c`, `4c03fe4e...7b8a`, `2aac2320...12be` |
+| `usr/cpu/sysgen/IP12boot/sduart.a` (member `zduart.o`), `keyboard.a`, `mouse.a`, `kbd.o`, `tportkbd.a` | serial, keyboard and mouse driver objects | `4a9dafbe...dca2e4cd`, `9d99c981...495871ed`, `c10f6629...b9d1a232`, `8183b69d...4f22e7c6`, `35261fb2...dd814c69` |
 | `stand/ide` for the Indigo, `hw_field.ide` (package list: `ide.CPUBOARD=IP12+GFXBOARD=LIGHT+GFXBOARD=EXPRESS`) | stripped ECOFF diagnostics, 636048 bytes | `5979f1532c4e0de0208115ff47197f9023901c8a663e713ed4a3c2859323ff4c` |
 | `stand/ide` for the Personal IRIS, `mg_field.ide` (`GFXBOARD=ECLIPSE+SERVER`) | stripped ECOFF diagnostics, 485744 bytes | `f75b7ca587a7c628d370b8e885f6b3f9f8dbece0c6705a15649828158bd36843` |
 
