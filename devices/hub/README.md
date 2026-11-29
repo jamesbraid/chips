@@ -648,6 +648,13 @@ Conflicts and gaps:
 - **Interrupt destination fields.** `hubii_eint_init` keeps seven bits of level (`& 0x7f`) and nine of node number (`& 0x1ff`, shifted
   by 8); `IIO_IIDSR_LVL_MASK` is six bits and `IIO_IIDSR_NODE_MASK` eight (`0xff00`). `get_nasid` also masks nine bits. The header's
   widths fit its M-mode node numbering; the IRIX code is written for the wider field. No conflict for values below 64 and 256.
+- **Write error type 2 and the stack record's type width.** Linux's bus-error handler (`arch/mips/sgi-ip27/ip27-berr.c`,
+  `db2ddb87143519e20a95aa36c60b36107b736a58`) labels write types 0 "WERR", 1 "Uncached Partial Write", 2 "PWERR" and 3 "Write
+  Timeout". The header's `PI_ERR_WR_*` define 0, 1 and 3 only, with `PWERR` as 1, and the shipped table prints 2 as undefined,
+  so the index-2 label is probably a slip in Linux's table, but no source says so (established that the table says it; type 2 on
+  a write stays unknown). Linux's `PI_ERR_STK_TYPE_MASK` is `0x3` (bits 1:0) where the shipped printer reads the stack entry's
+  type as bits 2:0; every other stack field position agrees. All Hub types defined in the header fit two bits, so no code
+  depends on the difference. See [questions/hub-write-error-type-2.md](../../questions/hub-write-error-type-2.md).
 - **Directory error bits 61 and 63.** See the MD section: the shipped labels disagree with the single-bit-error handler and with
   Linux.
 - Linux defines 105 registers the census does not reach. By block: PI 39, MD 33, II 21, NI 12. The
