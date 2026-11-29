@@ -2,7 +2,7 @@
 <!-- generated from devices/mc/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 acc9019a02b1a26548ec745d8bae767899f6c94998d099c4b276d91704b14606 -->
+<!-- input sha256 10d80207feb097a514492337a167fb0c09694edee63da1d695b4edbe4220d3aa -->
 <genxml unit="mc" prefix="MC" title="SGI MC memory controller of the R4000 Indigo, Indy and Indigo2: CPU control, GIO arbitration, memory configuration, error reporting and the graphics DMA engine" from="MC Chip Specification (R4000 project), revision 1.15">
   <doc>The MC gate array sits between the R4000, main memory and the GIO bus. This unit is every register software touches. Offsets are from the start of the MC window (physical 1fa00000) and are the big-endian view: the chip answers each register at two addresses four bytes apart, the higher one for a big-endian CPU and the lower one for a little-endian CPU (the lower is these offsets minus 4; the semaphore pages and the DMA block follow the same rule). All registers are 32-bit words on the CPU bus; the IRIX header marks some as byte or halfword registers, which says how many bits are meaningful, not a different access width. Grades: established means the public IRIX source tree, a shipped IRIX header or the MC chip specification states it; inferred means a reasoned reading, with the reasoning in devices/mc/README.md. The specification covers MC revisions A and B (Fast Forward machines, Indigo notes included); the Indigo board carries revisions A to C, so a reset value taken from the specification is graded for the specification's revision and is not a read of an Indigo.</doc>
   <space name="mc" unit="byte"/>
@@ -245,12 +245,12 @@
   </struct>
   <struct name="DMA_MODE" size="4" grade="established" register="yes" offset="0x2034" access="rw" space="mc" reset="unknown">
     <doc>DMA mode. The Indigo PROM's memory clear writes 0x5a (long burst, increment, fill, graphics-to-host). The IRIX 6.5 GR2 kernel driver writes 0x54 for host-to-graphics pixel transfers (long burst, increment, sync) and 0x56 for graphics-to-host. The snoop and long-burst bits are never set together in any held code. Bit 0 and bits 31:7 are not described. The reset value is unknown. A qtest can check readback and that fill mode writes the constant in dma_gio_adrs over the range.</doc>
-    <field name="lburst" start="6" size="1" type="uint" grade="established"/>
-    <field name="snoop" start="5" size="1" type="uint" grade="established"/>
-    <field name="inca" start="4" size="1" type="uint" grade="established"/>
-    <field name="fill" start="3" size="1" type="uint" grade="established"/>
-    <field name="sync" start="2" size="1" type="uint" grade="established"/>
-    <field name="gtoh" start="1" size="1" type="uint" grade="established"/>
+    <field name="lburst" start="6" size="1" type="uint" grade="inferred"/>
+    <field name="snoop" start="5" size="1" type="uint" grade="inferred"/>
+    <field name="inca" start="4" size="1" type="uint" grade="inferred"/>
+    <field name="fill" start="3" size="1" type="uint" grade="inferred"/>
+    <field name="sync" start="2" size="1" type="uint" grade="inferred"/>
+    <field name="gtoh" start="1" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="DMA_COUNT" size="4" grade="inferred" register="yes" offset="0x203c" access="rw" space="mc" reset="unknown">
     <doc>Working counters of the running transfer: the remaining zoom count and the remaining byte count of the current line. Established: the register reads and writes, the diagnostic saves and restores it with the other state across a stop, and the Indigo PROM writes 1 in bits 31:16 before a fill, commenting that this is the zoom factor of one. Inferred: the high half is the zoom count and the low half the bytes left in the line; the kernel never writes the register and starts transfers correctly ([binary]: the 6.5 kernel VDMA object has no write to this register), so the start write must reload it from dma_size and dma_stride (the PROM write is then redundant). The reset value is unknown. A qtest can check readback and that it is reloaded when a transfer starts.</doc>

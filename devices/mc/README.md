@@ -294,7 +294,7 @@ then polls `dma_run` bit 6 or waits for the interrupt. `dma_memadrd` and `dma_me
 - The memory side has byte granularity: any start address and any byte width (the fill diagnostic proves a two-byte fill across a word
   boundary writes only those two bytes). The graphics side is whole words; the engine aligns memory data to the slave (inferred from the
   skip-byte diagnostic, which starts at an offset inside a word, and from the GIO 64 byte-count cycle's "starting byte" field).
-- `dma_mode.inca` clear walks memory downward from the start address (the diagnostic points at the last byte of its buffer).
+- `dma_mode.inca` clear walks memory downward from the start address (the diagnostic points at the last byte of its buffer; inferred from driver use).
   With `dma_ctl.decslv` set the engine also tells the slave to count down (GIO 64 specification, chapter 4, byte-count cycle, "DMA
   count direction": the slave decrements instead of increments after each data cycle); inferred that this is what `decslv` means.
 - The GIO side is a normal GIO transaction: slave address, byte count, then data (GIO 32 specification section 2.5, GIO 64
@@ -302,14 +302,14 @@ then polls `dma_run` bit 6 or waits for the interrupt. `dma_memadrd` and `dma_me
   is passed through `dma_gio_mask` and `dma_gio_sub` first: bits set in the mask come from the substitution register. Whether the
   replacement is applied to the first address only or to every address generated is unknown. The GIO address the engine will use next is
   readable in `dma_gio_adr` after a stop (the context-switch diagnostic saves it and restarts with it).
-- Fill mode (`dma_mode.fill`): no GIO access. The 32-bit constant in `dma_gio_adrs` is written to memory at the walked addresses; each
+- Fill mode (`dma_mode.fill`, inferred from driver use): no GIO access. The 32-bit constant in `dma_gio_adrs` is written to memory at the walked addresses; each
   byte takes the byte lane of its own memory address (a two-byte fill beginning on the last byte of a word writes that lane of the
   constant and then the first lane of the next word's byte). This is the memory clear of the 4.0.5D Indigo PROM
   ([sizing section](#memory-sizing-and-the-bank-registers-established); 4.0.5G has the same fill with the clamp and a second run).
-- Snoop and burst: `dma_mode.snoop` (needs `cpuctrl0.snoop_en`) makes the engine snoop the CPU cache with short bursts; `lburst` makes
+- Snoop and burst (inferred from driver use): `dma_mode.snoop` (needs `cpuctrl0.snoop_en`) makes the engine snoop the CPU cache with short bursts; `lburst` makes
   long bursts and the software flushes its cache instead. Neither is a data-path difference visible to a model that has no cache
   coherence problem.
-- `dma_mode.sync` holds the transfer until the graphics board asserts `gio_dmasync_n` (specification page 39). A model without a sync
+- `dma_mode.sync` holds the transfer until the graphics board asserts `gio_dmasync_n` (specification page 39; the bit-to-pin link is inferred from driver use). A model without a sync
   source should treat the line as always asserted (inferred; the Express diagnostic parks its sync source in the inactive state with
   the sync bit still set, so the board can also hold the engine off).
 
