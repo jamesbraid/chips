@@ -2,10 +2,20 @@
 <!-- generated from devices/mc/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 10d80207feb097a514492337a167fb0c09694edee63da1d695b4edbe4220d3aa -->
+<!-- input sha256 bf1e4a58e1751cf12df7295e4785dfba11f8c0f36677bf45c92074209a715759 -->
 <genxml unit="mc" prefix="MC" title="SGI MC memory controller of the R4000 Indigo, Indy and Indigo2: CPU control, GIO arbitration, memory configuration, error reporting and the graphics DMA engine" from="MC Chip Specification (R4000 project), revision 1.15">
   <doc>The MC gate array sits between the R4000, main memory and the GIO bus. This unit is every register software touches. Offsets are from the start of the MC window (physical 1fa00000) and are the big-endian view: the chip answers each register at two addresses four bytes apart, the higher one for a big-endian CPU and the lower one for a little-endian CPU (the lower is these offsets minus 4; the semaphore pages and the DMA block follow the same rule). All registers are 32-bit words on the CPU bus; the IRIX header marks some as byte or halfword registers, which says how many bits are meaningful, not a different access width. Grades: established means the public IRIX source tree, a shipped IRIX header or the MC chip specification states it; inferred means a reasoned reading, with the reasoning in devices/mc/README.md. The specification covers MC revisions A and B (Fast Forward machines, Indigo notes included); the Indigo board carries revisions A to C, so a reset value taken from the specification is graded for the specification's revision and is not a read of an Indigo.</doc>
   <space name="mc" unit="byte"/>
+  <enum name="dma_ctl_cache_size">
+    <value name="words_4" value="0" grade="unknown"/>
+    <value name="words_8" value="1" grade="unknown"/>
+    <value name="words_16" value="2" grade="unknown"/>
+    <value name="words_32" value="3" grade="established"/>
+  </enum>
+  <enum name="dma_ctl_page_size">
+    <value name="four_kib" value="0" grade="established"/>
+    <value name="sixteen_kib" value="1" grade="unknown"/>
+  </enum>
   <struct name="CPUCTRL0" size="4" grade="established" from="MC Chip Specification, section 5.1; IRIX sys/mc.h" register="yes" offset="0x4" access="rw" space="mc" reset="0x100012">
     <doc>CPU control 0: refresh, parity reporting, watchdog enable, system and graphics reset, interrupt enable, PROM-write bus error, warm resets, the little-endian toggle, the MUX FIFO high-water mark and the bus-error data stall. The Indigo PROM reads this register back after every store to any MC register, as a write-buffer flush, and the kernel's first-revision workaround is a dummy PROM read before each MC store. A qtest can check the reset value, that the stall field and the high-water field read back what was written, and that writing the warm-restart bit restarts the CPU without clearing memory.</doc>
     <field name="bus_rate" start="28" size="4" type="uint" grade="established"/>
@@ -195,19 +205,19 @@
     <field name="bpte" start="5" size="1" type="uint" grade="established"/>
     <field name="bmem" start="4" size="1" type="uint" grade="established"/>
     <field name="complete" start="3" size="1" type="uint" grade="established"/>
-    <field name="clean" start="2" size="1" type="uint" grade="established"/>
+    <field name="clean" start="2" size="1" type="uint" grade="inferred"/>
     <field name="utlbmiss" start="1" size="1" type="uint" grade="established"/>
     <field name="pagefault" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="DMA_CTL" size="4" grade="established" register="yes" offset="0x16c" access="rw" space="mc" reset="unknown">
     <doc>Graphics DMA control. Field positions are the diagnostic's own definitions; the kernel start-up writes 0x2000410c for 4 KiB pages and 4-byte page-table entries ([binary]; 0x2000410e for 16 KiB pages is [source] only), which decodes to a time limit of 512, a slave limit of 4, cache line 32 words, 4-byte entries, 4 KiB pages, interrupt off and translation ON (bit 8 is set in that constant). Each transfer then sets or clears the bits [binary]: the virtual path sets bit 8 and sets bit 4 only for a caller that wants the interrupt; the kernel physical path and the revision-0 descriptor path clear bits 8 and 4. The 4.0.5G PROM DMA test and the Diagnostics 5.2 standalone diagnostic image (ide) write 0x2000400d (8-byte entries, translation off, interrupt off) and print the decoding 'Tlim 512 Slim 4' and 'PHYS, No Int, Cache 32 words, Page 4k, PTE 8 bytes'; the 6.5 ide writes 0x2000400c (4-byte entries). Those strings confirm the positions of pte_size, page_size (0 = 4 KiB), cache_size (3 = 32 words), ie, xlate, slim and tlim [binary]. Both Indigo PROMs write zero before their memory-clear fill [binary] (translation off, 4-byte entries, 4 KiB pages, cache line 4 words and both limits 0 by the field layout). What the two limit fields and the cache-line field do inside the engine is not stated by any held source (the names say a TLB-side limit and a slave-side limit; the cache-line size presumably sets the coherency granularity for snooped transfers). The reset value is unknown. A qtest can check that all defined fields store, that clearing xlate makes the memory address physical, and that ie gates the interrupt output.</doc>
-    <field name="tlim" start="20" size="10" type="uint" grade="established"/>
-    <field name="slim" start="12" size="5" type="uint" grade="established"/>
-    <field name="decslv" start="9" size="1" type="uint" grade="established"/>
+    <field name="tlim" start="20" size="10" type="uint" grade="unknown"/>
+    <field name="slim" start="12" size="5" type="uint" grade="unknown"/>
+    <field name="decslv" start="9" size="1" type="uint" grade="inferred"/>
     <field name="xlate" start="8" size="1" type="uint" grade="established"/>
     <field name="ie" start="4" size="1" type="uint" grade="established"/>
-    <field name="cache_size" start="2" size="2" type="uint" grade="established"/>
-    <field name="page_size" start="1" size="1" type="uint" grade="established"/>
+    <field name="cache_size" start="2" size="2" type="dma_ctl_cache_size" grade="unknown"/>
+    <field name="page_size" start="1" size="1" type="dma_ctl_page_size" grade="unknown"/>
     <field name="pte_size" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="DMA_TLB_HI" size="4" grade="established" register="yes" offset="0x184" access="rw" count="4" stride="16" space="mc" reset="unknown">
@@ -264,7 +274,7 @@
     <field name="bpte" start="5" size="1" type="uint" grade="established"/>
     <field name="bmem" start="4" size="1" type="uint" grade="established"/>
     <field name="complete" start="3" size="1" type="uint" grade="established"/>
-    <field name="clean" start="2" size="1" type="uint" grade="established"/>
+    <field name="clean" start="2" size="1" type="uint" grade="inferred"/>
     <field name="utlbmiss" start="1" size="1" type="uint" grade="established"/>
     <field name="pagefault" start="0" size="1" type="uint" grade="established"/>
   </struct>

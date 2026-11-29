@@ -1,7 +1,7 @@
 // @generated from devices/mc/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 10d80207feb097a514492337a167fb0c09694edee63da1d695b4edbe4220d3aa
+// input sha256 bf1e4a58e1751cf12df7295e4785dfba11f8c0f36677bf45c92074209a715759
 // SGI MC memory controller of the R4000 Indigo, Indy and Indigo2: CPU control, GIO arbitration, memory configuration, error reporting and the graphics DMA engine
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1281,7 +1281,7 @@ pub mod dma_cause {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod clean { // bits 2:2, established
+    pub mod clean { // bits 2:2, inferred
         pub const SHIFT: u32 = 2;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1316,7 +1316,7 @@ pub mod dma_cause {
 pub mod dma_ctl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x16c;
-    pub mod tlim { // bits 29:20, established
+    pub mod tlim { // bits 29:20, unknown
         pub const SHIFT: u32 = 20;
         pub const MASK: u32 = 0x3ff;
         pub const fn get(v: u32) -> u32 {
@@ -1326,7 +1326,7 @@ pub mod dma_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod slim { // bits 16:12, established
+    pub mod slim { // bits 16:12, unknown
         pub const SHIFT: u32 = 12;
         pub const MASK: u32 = 0x1f;
         pub const fn get(v: u32) -> u32 {
@@ -1336,7 +1336,7 @@ pub mod dma_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod decslv { // bits 9:9, established
+    pub mod decslv { // bits 9:9, inferred
         pub const SHIFT: u32 = 9;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1366,7 +1366,7 @@ pub mod dma_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod cache_size { // bits 3:2, established
+    pub mod cache_size { // bits 3:2, unknown
         pub const SHIFT: u32 = 2;
         pub const MASK: u32 = 0x3;
         pub const fn get(v: u32) -> u32 {
@@ -1375,8 +1375,40 @@ pub mod dma_ctl {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
+        pub const WORDS_4: u32 = 0; // unknown
+        pub const WORDS_8: u32 = 1; // unknown
+        pub const WORDS_16: u32 = 2; // unknown
+        pub const WORDS_32: u32 = 3; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            Words4,
+            Words8,
+            Words16,
+            Words32,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::Words4,
+                    1 => Self::Words8,
+                    2 => Self::Words16,
+                    3 => Self::Words32,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::Words4 => 0,
+                    Self::Words8 => 1,
+                    Self::Words16 => 2,
+                    Self::Words32 => 3,
+                    Self::Other(v) => v,
+                }
+            }
+        }
     }
-    pub mod page_size { // bits 1:1, established
+    pub mod page_size { // bits 1:1, unknown
         pub const SHIFT: u32 = 1;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1384,6 +1416,30 @@ pub mod dma_ctl {
         }
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+        pub const FOUR_KIB: u32 = 0; // established
+        pub const SIXTEEN_KIB: u32 = 1; // unknown
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            FourKib,
+            SixteenKib,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::FourKib,
+                    1 => Self::SixteenKib,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::FourKib => 0,
+                    Self::SixteenKib => 1,
+                    Self::Other(v) => v,
+                }
+            }
         }
     }
     pub mod pte_size { // bits 0:0, established
@@ -1625,7 +1681,7 @@ pub mod dma_run {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod clean { // bits 2:2, established
+    pub mod clean { // bits 2:2, inferred
         pub const SHIFT: u32 = 2;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {

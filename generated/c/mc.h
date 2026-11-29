@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 10d80207feb097a514492337a167fb0c09694edee63da1d695b4edbe4220d3aa */
+/* input sha256 bf1e4a58e1751cf12df7295e4785dfba11f8c0f36677bf45c92074209a715759 */
 /* SGI MC memory controller of the R4000 Indigo, Indy and Indigo2: CPU control,
  * GIO arbitration, memory configuration, error reporting and the graphics DMA
  * engine */
@@ -616,7 +616,7 @@
 #define MC_DMA_CAUSE_COMPLETE_SHIFT                  3 /* established */
 #define MC_DMA_CAUSE_COMPLETE_MASK                   0x1u
 #define MC_DMA_CAUSE_COMPLETE_INPLACE (MC_DMA_CAUSE_COMPLETE_MASK << MC_DMA_CAUSE_COMPLETE_SHIFT)
-#define MC_DMA_CAUSE_CLEAN_SHIFT                     2 /* established */
+#define MC_DMA_CAUSE_CLEAN_SHIFT                     2 /* inferred */
 #define MC_DMA_CAUSE_CLEAN_MASK                      0x1u
 #define MC_DMA_CAUSE_CLEAN_INPLACE (MC_DMA_CAUSE_CLEAN_MASK << MC_DMA_CAUSE_CLEAN_SHIFT)
 #define MC_DMA_CAUSE_UTLBMISS_SHIFT                  1 /* established */
@@ -652,13 +652,13 @@
  */
 /* dma_ctl: rw32, space mc, reset unknown */
 #define MC_DMA_CTL_OFFSET                            0x16cu /* established */
-#define MC_DMA_CTL_TLIM_SHIFT                        20 /* established */
+#define MC_DMA_CTL_TLIM_SHIFT                        20 /* unknown */
 #define MC_DMA_CTL_TLIM_MASK                         0x3ffu
 #define MC_DMA_CTL_TLIM_INPLACE (MC_DMA_CTL_TLIM_MASK << MC_DMA_CTL_TLIM_SHIFT)
-#define MC_DMA_CTL_SLIM_SHIFT                        12 /* established */
+#define MC_DMA_CTL_SLIM_SHIFT                        12 /* unknown */
 #define MC_DMA_CTL_SLIM_MASK                         0x1fu
 #define MC_DMA_CTL_SLIM_INPLACE (MC_DMA_CTL_SLIM_MASK << MC_DMA_CTL_SLIM_SHIFT)
-#define MC_DMA_CTL_DECSLV_SHIFT                      9 /* established */
+#define MC_DMA_CTL_DECSLV_SHIFT                      9 /* inferred */
 #define MC_DMA_CTL_DECSLV_MASK                       0x1u
 #define MC_DMA_CTL_DECSLV_INPLACE (MC_DMA_CTL_DECSLV_MASK << MC_DMA_CTL_DECSLV_SHIFT)
 #define MC_DMA_CTL_XLATE_SHIFT                       8 /* established */
@@ -667,12 +667,18 @@
 #define MC_DMA_CTL_IE_SHIFT                          4 /* established */
 #define MC_DMA_CTL_IE_MASK                           0x1u
 #define MC_DMA_CTL_IE_INPLACE (MC_DMA_CTL_IE_MASK << MC_DMA_CTL_IE_SHIFT)
-#define MC_DMA_CTL_CACHE_SIZE_SHIFT                  2 /* established */
+#define MC_DMA_CTL_CACHE_SIZE_SHIFT                  2 /* unknown */
 #define MC_DMA_CTL_CACHE_SIZE_MASK                   0x3u
 #define MC_DMA_CTL_CACHE_SIZE_INPLACE (MC_DMA_CTL_CACHE_SIZE_MASK << MC_DMA_CTL_CACHE_SIZE_SHIFT)
-#define MC_DMA_CTL_PAGE_SIZE_SHIFT                   1 /* established */
+#define MC_DMA_CTL_CACHE_SIZE_WORDS_4                0 /* unknown */
+#define MC_DMA_CTL_CACHE_SIZE_WORDS_8                1 /* unknown */
+#define MC_DMA_CTL_CACHE_SIZE_WORDS_16               2 /* unknown */
+#define MC_DMA_CTL_CACHE_SIZE_WORDS_32               3 /* established */
+#define MC_DMA_CTL_PAGE_SIZE_SHIFT                   1 /* unknown */
 #define MC_DMA_CTL_PAGE_SIZE_MASK                    0x1u
 #define MC_DMA_CTL_PAGE_SIZE_INPLACE (MC_DMA_CTL_PAGE_SIZE_MASK << MC_DMA_CTL_PAGE_SIZE_SHIFT)
+#define MC_DMA_CTL_PAGE_SIZE_FOUR_KIB                0 /* established */
+#define MC_DMA_CTL_PAGE_SIZE_SIXTEEN_KIB             1 /* unknown */
 #define MC_DMA_CTL_PTE_SIZE_SHIFT                    0 /* established */
 #define MC_DMA_CTL_PTE_SIZE_MASK                     0x1u
 #define MC_DMA_CTL_PTE_SIZE_INPLACE (MC_DMA_CTL_PTE_SIZE_MASK << MC_DMA_CTL_PTE_SIZE_SHIFT)
@@ -918,7 +924,7 @@
 #define MC_DMA_RUN_COMPLETE_SHIFT                    3 /* established */
 #define MC_DMA_RUN_COMPLETE_MASK                     0x1u
 #define MC_DMA_RUN_COMPLETE_INPLACE (MC_DMA_RUN_COMPLETE_MASK << MC_DMA_RUN_COMPLETE_SHIFT)
-#define MC_DMA_RUN_CLEAN_SHIFT                       2 /* established */
+#define MC_DMA_RUN_CLEAN_SHIFT                       2 /* inferred */
 #define MC_DMA_RUN_CLEAN_MASK                        0x1u
 #define MC_DMA_RUN_CLEAN_INPLACE (MC_DMA_RUN_CLEAN_MASK << MC_DMA_RUN_CLEAN_SHIFT)
 #define MC_DMA_RUN_UTLBMISS_SHIFT                    1 /* established */

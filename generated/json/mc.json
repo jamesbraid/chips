@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "10d80207feb097a514492337a167fb0c09694edee63da1d695b4edbe4220d3aa",
+ "input_sha256": "bf1e4a58e1751cf12df7295e4785dfba11f8c0f36677bf45c92074209a715759",
  "schema": "defs-flat/1",
  "source": "devices/mc/registers.toml",
  "profile": "public",
@@ -1391,7 +1391,7 @@
    "name": "dma_cause.clean",
    "hi": 2,
    "lo": 2,
-   "grade": "established"
+   "grade": "inferred"
   },
   {
    "unit": "mc",
@@ -1428,7 +1428,7 @@
    "name": "dma_ctl.tlim",
    "hi": 29,
    "lo": 20,
-   "grade": "established"
+   "grade": "unknown"
   },
   {
    "unit": "mc",
@@ -1436,7 +1436,7 @@
    "name": "dma_ctl.slim",
    "hi": 16,
    "lo": 12,
-   "grade": "established"
+   "grade": "unknown"
   },
   {
    "unit": "mc",
@@ -1444,7 +1444,7 @@
    "name": "dma_ctl.decslv",
    "hi": 9,
    "lo": 9,
-   "grade": "established"
+   "grade": "inferred"
   },
   {
    "unit": "mc",
@@ -1468,7 +1468,39 @@
    "name": "dma_ctl.cache_size",
    "hi": 3,
    "lo": 2,
-   "grade": "established"
+   "grade": "unknown"
+  },
+  {
+   "unit": "mc",
+   "kind": "enum_value",
+   "name": "dma_ctl.cache_size.words_4",
+   "value": 0,
+   "grade": "unknown",
+   "from": "MC Chip Specification (R4000 project), revision 1.15"
+  },
+  {
+   "unit": "mc",
+   "kind": "enum_value",
+   "name": "dma_ctl.cache_size.words_8",
+   "value": 1,
+   "grade": "unknown",
+   "from": "MC Chip Specification (R4000 project), revision 1.15"
+  },
+  {
+   "unit": "mc",
+   "kind": "enum_value",
+   "name": "dma_ctl.cache_size.words_16",
+   "value": 2,
+   "grade": "unknown",
+   "from": "MC Chip Specification (R4000 project), revision 1.15"
+  },
+  {
+   "unit": "mc",
+   "kind": "enum_value",
+   "name": "dma_ctl.cache_size.words_32",
+   "value": 3,
+   "grade": "established",
+   "from": "MC Chip Specification (R4000 project), revision 1.15"
   },
   {
    "unit": "mc",
@@ -1476,7 +1508,23 @@
    "name": "dma_ctl.page_size",
    "hi": 1,
    "lo": 1,
-   "grade": "established"
+   "grade": "unknown"
+  },
+  {
+   "unit": "mc",
+   "kind": "enum_value",
+   "name": "dma_ctl.page_size.four_kib",
+   "value": 0,
+   "grade": "established",
+   "from": "MC Chip Specification (R4000 project), revision 1.15"
+  },
+  {
+   "unit": "mc",
+   "kind": "enum_value",
+   "name": "dma_ctl.page_size.sixteen_kib",
+   "value": 1,
+   "grade": "unknown",
+   "from": "MC Chip Specification (R4000 project), revision 1.15"
   },
   {
    "unit": "mc",
@@ -1790,7 +1838,7 @@
    "name": "dma_run.clean",
    "hi": 2,
    "lo": 2,
-   "grade": "established"
+   "grade": "inferred"
   },
   {
    "unit": "mc",

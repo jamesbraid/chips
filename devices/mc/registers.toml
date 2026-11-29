@@ -456,7 +456,7 @@ doc = "Sticky cause bits of the graphics DMA engine. The engine sets a bit when 
 [registers.dma_cause.fields]
 pagefault = { bits = [0, 0], grade = "established", doc = "The page-table entry for the page had its valid bit clear." }
 utlbmiss = { bits = [1, 1], grade = "established", doc = "No valid DMA TLB entry covers the segment of the address. A matching high word whose low word has the valid bit clear counts as a miss." }
-clean = { bits = [2, 2], grade = "established", doc = "The page-table entry lacks the dirty bit (the shipped diagnostics print \"Attempt to access a write-protected page\" for this bit [binary]). The diagnostic gets this cause on a host-to-graphics (read of memory) transfer through an entry with valid set and dirty clear, so the engine checks the dirty bit at least in that case; whether it checks it for every direction is not settled (the kernel's fault handler only demands the dirty bit for graphics-to-host transfers)." }
+clean = { bits = [2, 2], grade = "inferred", doc = "Inferred from the shipped diagnostic's message for this bit, \"Attempt to access a write-protected page\" [binary]: the page-table entry lacks the dirty bit. The host-to-graphics trigger is the source's claim and is unverified. Whether the engine checks dirty for every direction is not settled (the kernel's fault handler demands it only for graphics-to-host transfers)." }
 complete = { bits = [3, 3], grade = "established", doc = "The transfer finished. A stop through dma_stdma does not set it." }
 bmem = { bits = [4, 4], grade = "established", doc = "The translated physical address is not backed by memory (the diagnostic points a page-table entry 0x80 pages beyond its buffer)." }
 bpte = { bits = [5, 5], grade = "established", doc = "The address of the page table named by a DMA TLB entry is not backed by memory (the diagnostic uses a table a little past 512 KiB)." }
@@ -473,13 +473,13 @@ doc = "Graphics DMA control. Field positions are the diagnostic's own definition
 
 [registers.dma_ctl.fields]
 pte_size = { bits = [0, 0], grade = "established", doc = "Size of a page-table entry in the tables the engine walks: 0 is 4 bytes, 1 is 8 bytes." }
-page_size = { bits = [1, 1], grade = "established", doc = "Page size: 0 is 4 KiB, 1 is 16 KiB. With the entry size it sets the span of one DMA TLB segment: page size times page size divided by entry size (4 MiB for 4 KiB pages and 4-byte entries)." }
-cache_size = { bits = [3, 2], grade = "established", doc = "Cache line size in words: 0 is 4, 1 is 8, 2 is 16, 3 is 32. The effect inside the engine is not stated." }
+page_size = { bits = [1, 1], grade = "unknown", enums = { four_kib = { value = 0, grade = "established" }, sixteen_kib = { value = 1, grade = "unknown" } }, doc = "Page size, bit 1. The position is from the shipped decoding text, which prints 4k for a clear bit; the 16 KiB value is in source only. With the entry size it sets the span of one DMA TLB segment: page size times page size divided by entry size (4 MiB for 4 KiB pages and 4-byte entries)." }
+cache_size = { bits = [3, 2], grade = "unknown", enums = { words_4 = { value = 0, grade = "unknown" }, words_8 = { value = 1, grade = "unknown" }, words_16 = { value = 2, grade = "unknown" }, words_32 = { value = 3, grade = "established" } }, doc = "Cache line size in words, bits 3:2. The position is from the shipped decoding text, which prints 32 words for 3; the other values are in source only. The effect inside the engine is not stated." }
 ie = { bits = [4, 4], grade = "established", doc = "Enable the DMA interrupt output." }
 xlate = { bits = [8, 8], grade = "established", doc = "Translate the DMA memory address as virtual through the DMA TLB; clear means physical." }
-decslv = { bits = [9, 9], grade = "established", doc = "The GIO slave does true decrementing DMA: with the mode increment bit clear, tell the slave to count addresses down (the GIO 64 byte-count cycle carries a DMA count-direction-down bit). With it clear and the increment bit clear, only the memory side goes backwards." }
-slim = { bits = [16, 12], grade = "established", doc = "Slave limit. The software value is 4. Position from the diagnostic; meaning unknown." }
-tlim = { bits = [29, 20], grade = "established", doc = "TLB limit. The software value is 512. Position from the diagnostic; meaning unknown." }
+decslv = { bits = [9, 9], grade = "inferred", doc = "Inferred that this tells the GIO slave to count addresses down, from the DMA count-direction bit of the GIO 64 byte-count cycle (specification chapter 4). The bit position is in source only; no held binary reads it. With it clear and the increment bit clear, only the memory side goes backwards." }
+slim = { bits = [16, 12], grade = "unknown", doc = "Slave limit, bits 16:12. The position is from the shipped decoding text ('Slim 4'), and the software value is 4. The meaning is unknown." }
+tlim = { bits = [29, 20], grade = "unknown", doc = "TLB limit, bits 29:20. The position is from the shipped decoding text ('Tlim 512'), and the software value is 512. The meaning is unknown." }
 
 [registers.dma_tlb_hi]
 offset = 0x184
@@ -640,7 +640,7 @@ doc = "DMA status: the cause bits plus a running bit. The PROM polls the running
 [registers.dma_run.fields]
 pagefault = { bits = [0, 0], grade = "established", doc = "As in the cause register." }
 utlbmiss = { bits = [1, 1], grade = "established", doc = "As in the cause register." }
-clean = { bits = [2, 2], grade = "established", doc = "As in the cause register." }
+clean = { bits = [2, 2], grade = "inferred", doc = "As in the cause register." }
 complete = { bits = [3, 3], grade = "established", doc = "As in the cause register." }
 bmem = { bits = [4, 4], grade = "established", doc = "As in the cause register." }
 bpte = { bits = [5, 5], grade = "established", doc = "As in the cause register." }
