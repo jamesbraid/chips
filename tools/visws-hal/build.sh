@@ -16,7 +16,7 @@
 # Windows 2000 SP4 5-in-1 disc, and the Microsoft HAL, HALAPIC and HALMPS symbol files from the Recovery CD-1
 # (needs isoinfo on the host), exports them, and writes per build: vs-stock.json (body match), names.json (NT 4.0
 # name test and SGI-specific candidates), ties.json (Windows 2000 body test and ties to NT 4.0), and the
-# build-against-build matches vs-*.json (up, mp, rc3, rtm, beta, sp4, nt4).
+# build-against-build matches vs-*.json (up, mp, rc3, rtm, beta, sp4, nt4, and w2k for the Windows XP build).
 set -eu
 cd "$(dirname "$0")/../.."
 : "${VISWS_HOLDINGS:?set VISWS_HOLDINGS to a directory holding the build files}"
@@ -110,3 +110,5 @@ M w2k-rtm-halborg "$out/w2k-rc3-halborg/fp.json" vs-rc3
 M w2k-sp4beta-halborg "$out/w2k-rtm-halborg/fp.json" vs-rtm
 M w2k-sp4-halborg "$out/w2k-sp4beta-halborg/fp.json" vs-beta
 M w2k-sp4beta-halborg "$out/w2k-sp4-halborg/fp.json" vs-sp4
+M xp2223-halborg "$out/w2k-sp4-halborg/fp.json" vs-w2k
+M xp2223-halborg "$out/nt4-halborg/fp.json" vs-nt4

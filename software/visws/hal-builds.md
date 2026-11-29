@@ -1,6 +1,6 @@
 # Visual Workstation HAL: build-by-build reading
 
-SGI's Windows HAL for the Visual Workstation 320 and 540 (`halborg.dll`, uniprocessor `halbrgup.dll`) exists in six held builds.
+SGI's Windows HAL for the Visual Workstation 320 and 540 (`halborg.dll`, uniprocessor `halbrgup.dll`) exists in seven held builds: six SGI-shipped ones and a Windows XP pre-release.
 This page is the index and the cross-build summary; each build has its own page under [hal-builds/](hal-builds/). The goal is a
 HAL program that can plan our own XP and XP x64 HAL from what SGI's HAL does, so every fact carries a requirement id and an evidence row.
 The same format is meant for later targets (SN2 IA-64 and the MIPS NT HALs): only the target prefix and the structure list change.
@@ -39,10 +39,11 @@ rather than from the image. Whether our HAL must do the same is for [hal-require
 | w2k-rtm | Windows 2000 RTM 5.00.2168.1 | `a51bb518` | 148,672 | 1999-10-30 | [w2k-rtm](hal-builds/w2k-rtm.md) |
 | w2k-sp4beta | Windows 2000 SP4 beta 5.00.2195.6615 | `66fb8086` | 148,960 | 2002-11-07 | [w2k-sp4beta](hal-builds/w2k-sp4beta.md) |
 | w2k-sp4 | Windows 2000 SP4 5.00.2195.6655 | `213b3d97` | 148,960 | 2003-01-15 | [w2k-sp4](hal-builds/w2k-sp4.md) |
+| xp-2223 | Windows XP build 2223 (pre-release) 5.1.2223.1 | `77bb1f4a` | 139,648 | 2000-04-12 | [xp-2223](hal-builds/xp-2223.md) |
 
 Sources: the NT 4.0 pair and its symbol files are on Silicon Graphics Recovery CD-1 v1.1 (ISO SHA-256 `041f74f9…e0a40`; `I386/` and
 `SUPPORT/DEBUG/I386/SYMBOLS/SGI/DLL/`); the same bytes are in the Library cache. The four Windows 2000 builds are in the Library cache
-under the visws driver set; RTM and SP4 are also on the Windows 2000 SP4 5-in-1 disc (RTM by SHA-256 only in the cache). The HAL of each
+under the visws driver set; RTM and SP4 are also on the Windows 2000 SP4 5-in-1 disc (RTM by SHA-256 only in the cache). The Windows XP build 2223 image is `I386\HALBORG.DLL` of that build's retail x86 disc (Internet Archive item `windows-xp-build-2223`); it has no symbol file. It is a software expectation for that pre-release, not for shipped XP. The HAL of each
 Windows 2000 build carries its own version resource (above) and no symbol file.
 
 ## Per-build counts
@@ -60,6 +61,7 @@ named functions are exactly the code exports.
 | w2k-rtm | 98 (97 + 1) | 430 | 430 | 97 | 97 | 0 | 333 |
 | w2k-sp4beta | 98 (97 + 1) | 431 | 431 | 97 | 97 | 0 | 334 |
 | w2k-sp4 | 98 (97 + 1) | 431 | 431 | 97 | 97 | 0 | 334 |
+| xp-2223 | 88 (87 + 1) | 426 | 426 | 87 | 87 | 0 | 339 |
 
 The symbol import reads 1,050 records for the MP image and 1,037 for the UP image (600 and 592 function-type records); 81 function
 records in each fall inside another function's body and stay labels. The decompiler failed on 19 and 20 functions of the NT 4.0 images
@@ -220,7 +222,7 @@ pointer at `+0x44` to a 64-bit bitmap header at `+0x58` initialised all-ones, an
 
 ## Differences between builds
 
-Details and function addresses are in each build page. Summary (VW-HAL-DIFF-01 to 06):
+Details and function addresses are in each build page. Summary (VW-HAL-DIFF-01 to 08):
 
 | Id | Pair | Result | Evidence |
 |---|---|---|---|
@@ -231,6 +233,7 @@ Details and function addresses are in each build page. Summary (VW-HAL-DIFF-01 t
 | VW-HAL-DIFF-05 | w2k-sp4beta against w2k-sp4 | Identical code, tables and exports. 26 bytes differ in the whole file: 16 in `.text` (debug-directory time stamps), 4 in the version resource and the PE header fields; the build strings are identical (`Nov  7 2002 10:22:33`) | established |
 | VW-HAL-DIFF-06 | Boards | Windows 2000 selects among four tables where NT 4.0 selects among three, and has `INTRROUTE=HUGH2` only: see [nt-hal.md](nt-hal.md#the-windows-2000-builds). Not re-read here | cited |
 | VW-HAL-DIFF-07 | NT 4.0 against Windows 2000, interrupt tables | The ISA route tables (six) are byte-identical; the vector tables hold the same 30 vectors but change from 4-byte entries to 8-byte entries (a zero dword, then the vector); the PCI pin blocks have the same pin bytes and different pointer fields. Windows 2000 adds a fourth vector set, a fourth pin set and two ISA tables. The first reference build for emulator wiring is SP4 (reasoning on the sp4beta page) | established; the recommendation is inferred |
+| VW-HAL-DIFF-08 | Windows 2000 SP4 against Windows XP build 2223 | 88 exports against 98: the partition-table, `HalxFlush*` and `KdPort*` exports are gone and the three in-stack queued spin lock exports are new. The three vector tables and six ISA route tables are byte-identical. The dispatch-table stores, the PCR and PRCB offsets (queued-lock slots at `0x3bc`), the load options, the power-button and soft-off code and the display stubs are the same in kind; the `HalDispatchTable` version test goes from 2 to 3. 156 of 426 functions match Windows 2000 SP4 by shape, so the image is a recompile. It has no `0xd0000000` and no I2C layer, as Windows 2000 SP4. It lacks the SP4 `PsGetCurrentProcessId` owner check. Details on the [xp-2223](hal-builds/xp-2223.md) page | established; the reading of why is inferred |
 
 ## Statements this page corrects elsewhere
 
