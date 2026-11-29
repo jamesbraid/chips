@@ -195,12 +195,36 @@
  "reference": {
   "bridge": {
    "datasheets": [],
-   "spec": [],
+   "spec": [
+    {
+     "file": "references/documents/specs/bridge-asic-specification-rev4.0.registers.md",
+     "label": "bridge-spec-rev4.0",
+     "headings": [
+      "^Widget configuration$",
+      "^PMU and map",
+      "^PCI/GIO$",
+      "^Interrupt$",
+      "^Device$"
+     ]
+    }
+   ],
    "model": []
   },
   "xbridge": {
    "datasheets": [],
-   "spec": [],
+   "spec": [
+    {
+     "file": "references/documents/specs/xbridge-asic-specification-rev0.5.registers.md",
+     "label": "xbridge-spec-rev0.5",
+     "headings": [
+      "^Widget configuration, PMU and map",
+      "^Interrupt$",
+      "^Device$",
+      "^Buffer address match registers$",
+      "^Buffer performance registers$"
+     ]
+    }
+   ],
    "model": []
   },
   "pic": {
@@ -271,10 +295,10 @@
    "name": "PCI interrupt acknowledge"
   }
  ],
- "mode": "no-spec",
+ "mode": "spec-backed",
  "accessor_calls": "^pcireg_",
  "status": "census run over the IP27 and IP30 kernels, the IP35 driver objects and the PROMs; page written (Bridge and XBridge; PIC and TIOCP rows come from the shared accessors)",
- "spec": "none compared: the Bridge rev 4.0 and XBridge rev 0.5 specifications are citable (references/documents/specs.md) but their register maps are not transcribed here",
+ "spec": "Bridge ASIC Specification, revision 4.0 (Bridge) and XBridge ASIC Specification, revision 0.5 (XBridge)",
  "name_source": "the public Linux Bridge register header and the public OpenBSD XBridge register header names by offset, else the shipped accessor name; every name is inferred (config register_names)",
  "register_names": {
   "0x0": "WID_ID",

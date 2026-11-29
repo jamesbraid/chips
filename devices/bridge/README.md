@@ -1,7 +1,7 @@
 # Bridge and XBridge
 
-Mode: **no-spec** (the census is not compared with the Bridge and XBridge specifications, which
-[references/documents/specs.md](../../references/documents/specs.md) lists as citable). Every fact below was first read from the IRIX
+Mode: **spec-backed** (the census is compared with the address maps of the Bridge and XBridge specifications, which
+[references/documents/specs.md](../../references/documents/specs.md) lists as citable; field layouts are not compared). Every fact below was first read from the IRIX
 6.5.30 shipped files: the IP27 and IP30 kernels (`unix`, linked, with symbols), the IP35 driver objects `pcibr.o` and
 `xbridge.o`, the IP30 CPU PROM (`IP30prom.bin`), and the IP27, IP35 and I/O-board PROMs (scanned, no access resolved,
 see "What the census does not reach"). The public Linux drivers (`arch/mips/include/asm/pci/bridge.h` and
