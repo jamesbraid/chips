@@ -50,8 +50,8 @@ unknown. Every unknown names the test that would settle it.
   `sys/arch/sgi/xbow/xbridgereg.h` and `xbridge.c`.
 - SGI manuals: 007-3439-002 p86; 007-4365-002 p10; 007-4240-002 p140; 007-4377-001 p67 and p78.
 - Project datasheets (cleared reviews and captures): bridge, xbridge, pic. They carry the Bridge, Xbridge and PIC
-  specification page citations; the specifications are marked proprietary and their clearance is under audit, so a
-  claim below that rests only on them says so.
+  specification page citations; the Bridge and Xbridge specifications are published SGI manuals and citable
+  ([specs.md](../../references/documents/specs.md)).
 - Public `hinv` captures (project boot-log archive and the datasheets' captured-population tables) for revisions.
 
 ## Common to all three: a Crosstalk widget
@@ -176,7 +176,7 @@ Octane, Origin 200 and Origin 2000 run the first; the Origin 350 runs the second
 
 - **What.** The Origin 300 / Origin 3000 successor. One chip contains two Bridge-style PCI sections (one PCI bus each) and
   a Crossbow-style crossbar section, so an Origin 300 has no separate Crossbow chip (the project xbridge datasheet and
-  component taxonomy; inferred for the exact internal topology, the specification is under audit). OpenBSD `xbowdevs` lists
+  component taxonomy; inferred for the exact internal topology). OpenBSD `xbowdevs` lists
   the crossbar family as `XXBOW` (part `0xd000`); IRIX widget zero on an Origin 300 reports
   revision 2 (established, captures).
 - **Placement.** Heads at widgets 14 and 15 on an Origin 300 (established, `hinv` "ASIC BRIDGE Rev 2" at both; the PROM prints
