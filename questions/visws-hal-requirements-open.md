@@ -39,7 +39,9 @@ run, or the processors' documentation.
 
 ## HAL routines not yet read
 
-[route: software now] Read in the follow-up pass: the stall loop (`0x800114e0`), the real-time clock write (`0x800194f0`), the broadcast-call
+[route: software now] Read in the follow-up pass and re-read from the disassembly for the clock questions: the stall loop (`0x800114e0`: `cpuid`, `rdtsc`, target
+= microseconds times the per-processor scale at PCR `+0x4c`, spin on `rdtsc`; no port access), the real-time clock write (`0x800194f0`: set bit 7 of register `0x0b`, write registers 0, 2, 4, 7, 8, 6, 9 in BCD,
+clear the bit; no century, no alarm, no register A write), the broadcast-call
 handshake (`0x800129d4`), the IPI wait loops, `HalReturnToFirmware`, `HalAllProcessorsStarted`, `HalInitializeProcessor`, `HalpInitMP`. Still
 unread: the end of `HalEndSystemInterrupt`'s argument decoding, the two I2C layers, `HalReportResourceUsage`'s port list, the common-buffer
 and crash-dump DMA routines, the ISA and internal bus handlers behind `HalGetBusData` and `HalTranslateBusAddress`, `HalpGetCmosData`'s use of

@@ -27,6 +27,13 @@ table if one is ever found.
 [missing source] The HAL's calibration needs it to; the hardware behaviour is inferred. Settles it: the specification, or a real
 machine's calibration result (the HAL prints none).
 
+Reasoning, read in `halborg.dll` 1.3 and Windows 2000 SP4: the timer is already running (`0x800161b0`) when each of the two calibration passes stores
+`0xffffffff` in `+0x30` (`0x8002d284`) and then reads `+0x38` one real-time-clock second later. If the store only changed a reload held for the next expiry, the
+final read would span all the time since the run bit was set, the measured rate would come out two to three times too high and a tick two to three times too long.
+Shipped hardware ran NT at the right speed, so the store loads the count at once (inferred; no measurement exists). The tick handler's store
+of a new reload with the timer running (`0x800141d4`) gives no evidence about the next-expiry case. See the
+[Cobalt timer section](../devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit).
+
 ## Lithium `+0x40`, `+0x48`, `+0x58`, `+0x60` to `+0xdc`: bit meanings
 
 [missing source] Only the firmware's two setting names give any, and the ISP2100 adapter's bits 9:8. Settles it: the Lithium specification; a driver that reads
