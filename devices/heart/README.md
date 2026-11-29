@@ -8,6 +8,8 @@ four shipped IP30 files: the IRIX 6.5.30 kernel (`unix`), the CPU PROM (`IP30pro
 Census: [census/](census/census.md) (`census.tsv`, `fields.tsv`, `context.tsv`, `census-sites.tsv`), config
 [`tools/configs/heart.json`](../../tools/configs/heart.json), header [`generated/c/heart.h`](../../generated/c/heart.h).
 
+Reset mode word: HEART's possible role in supplying it, and what is unknown, is in [platforms/ip30/reset-byte-order.md](../../platforms/ip30/reset-byte-order.md), section 1.
+
 ## Addresses (established)
 
 - The register block ("PIU") sits at physical `0x0ff00000`. The kernel holds it as a pointer, `heart_piu`, whose

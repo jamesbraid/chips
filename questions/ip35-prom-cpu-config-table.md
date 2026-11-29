@@ -175,7 +175,7 @@ OpenBSD IP35 code, the IRIX 6.5.30 IP35 kernel, the 6.5.30 flash updater and the
   fixed by SysClkDiv alone: 0xb385 for code 9. Captures pin tap bits 28:25 = 5, bit 22 set (printed tap 0x15), SCClkDiv 5 and
   SCSize 5. Inferred: every bit no capture pins keeps its value from the 700 to 900 MHz rows. 0x4aedb385 is the only word
   that satisfies that; it is a derivation, not a read.
-- Established (6.5.30 `usr/sbin/flash`, 115,384 bytes, sha256 718e0ea5...fcc253): the manual full-entry path of the IP35
+- Established (6.5.30 `usr/sbin/flash`, 115,384 bytes, sha256 115461be740d9abf749db013aba29fcebaf3b0ddb9af6cf2f92b09b52c110237): the manual full-entry path of the IP35
   branch (prompts at file offsets 0x18688 to 0x18b70; assembly at 0x1000eb54 to 0x1000ec00) builds the word from a 4-bit tap
   shifted to bit 25, a 1-bit DDR at bit 23, a 3-bit SCClkDiv at 19, a 3-bit SCSize at 16, a 4-bit SysClkDiv at 9, and the
   constant 0xa005. It offers only "R10K/R12K" or "R14K" and never writes bit 22. This updater therefore cannot produce a tap of
