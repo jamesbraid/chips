@@ -356,10 +356,11 @@ context-switch diagnostic stops a transfer, saves the registers `dma_memadr`, `d
 (archive sha256 `e1a7b001aa6ecb5c5c3017686bef57c331a2746c94d6b989a919587ad412ed51`). Its `.comment` says MIPSpro 7.2.1, n32 ABI.
 The IRIX release is not known from these objects.
 
-- `MCdma(desc, mode)` (`vdma.o` 0x500) clears `dma_cause`, calls `VdmaInit` first if its init flag is clear, then stores the
-  descriptor in this order: word 0 to `0x2004`; halfword 4 (width) in the low half and halfword 6 (lines) in the high half to
-  `0x2014`; halfword 8 (stride) and halfword 10 (zoom) to `0x201c`; word 12 (GIO address) to `0x202c`; word 16 (mode) to `0x2034`.
-  The store to `0x202c` comes last and starts the transfer. A descriptor with one line stores stride zero.
+- `MCdma(desc, mode)` (`vdma.o` 0x500) clears `dma_cause` (store at 0x52c), calls `VdmaInit` if its init flag is clear (test at
+  0x514 to 0x518), then stores the descriptor in this order: word 0 to `0x2004` (0x56c); word 16 (mode) to `0x2034` (0x57c);
+  halfword 4 (width) in the low half and halfword 6 (lines) in the high half to `0x2014` (0x59c); halfword 8 (stride) and halfword 10
+  (zoom) to `0x201c` (0x5b8); word 12 (GIO address) to `0x202c` (0x5cc), last. The store to `0x202c` starts the transfer. When
+  halfword 6 is 1, halfword 8 is stored as zero (0x558 to 0x620).
 - `dma_ctl` (`0x16c`): mode 0 and mode 0x55 set bit 0x100 and clear bit 0x10; any other mode ORs in 0x110. Mode 0 returns the
   result of `vdma_wait(0)`, mode 0x55 that of `vdma_wait(1)`, and any other mode returns 0 without waiting.
 - Done bit (`vdma_wait`, 0x2c0, polling `0x204c`): busy is 0x40, done is 0x08. In mode 0 the loop polls while busy, sleeping one
@@ -370,7 +371,8 @@ The IRIX release is not known from these objects.
 - `vdma_fault(status)` (0xe4): returns 0 when done (0x08) is set. Returns -1 when any of 0x36 (bits 1, 2, 4, 5) is set. Otherwise it
   searches the four TLB pairs (high words at `0x184` + 16n, low words at `0x18c` + 16n): a pair matches when its high word equals
   `0x2004` masked with `0xffc00000` and bit 1 of its low word is set. No match returns -1. On a match it computes the table address from
-  the low word shifted left 6 and compares it with `kvtophys` of the kernel's table pointer; a mismatch returns -1. It then reads the
+  the low word with bit 1 (valid) cleared, shifted left 6 (0x1b8 to 0x1cc), and compares it with `kvtophys` of the kernel's table
+  pointer; a mismatch returns -1. It then reads the
   table entry: bit 30 clear returns -1; `0x2034` bit 1 set with entry bit 2 clear returns -1; entry bit 1 already set returns -1.
   Otherwise it sets entry bit 1, stores the entry (through KSEG0 and KSEG1, or through the cached alias and `cache_operation` for the
   higher table indexes) and returns 0. It makes no call to `vdma_set_tlb`; the driver programs the TLB before `MCdma` (`Gr2MCPixDma`,
