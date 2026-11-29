@@ -17,8 +17,8 @@ IDE graphics diagnostics for Express); *driver object* is `gr2_dma.o` in the IRI
   the HQ2 DMA port, the same value the host contract names. Every pixel beat of both directions goes to or from that one GIO address.
   The engine's GIO transaction carries the start address and a byte count; the port does not use the address increments.
 - **Mode.** `0x54` and `0x56` (`gr2_dma.o` `0xd90` for `0x54` when the request's low flag bit is set and `0xf04` for `0x56` when it is clear):
-  long burst, address increments, sync set; the two differ only in bit 1. Reading bit 1 as graphics-to-host, so that `0x56` is board
-  to host and `0x54` host to board, is inferred (see the MC page's bit meanings). The sync bit is always set for Express (the IRIX
+  long burst, address increments, sync set; the two differ only in bit 1. Bit 1 is the MC Chip Specification's `gtoh` (graphics to host,
+  `[public]`), so `0x56` is board to host and `0x54` host to board. The sync bit is always set for Express (the IRIX
   diagnostic's own comment); the
   board's sync input decides when the transfer starts: with the board's sync source set inactive it runs at once, with the source
   set to retrace it waits for vertical retrace. A model with no sync model should treat `gio_dmasync_n` as asserted.
