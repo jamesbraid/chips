@@ -1,7 +1,7 @@
 <!-- generated from devices/lithium/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 fc085b885783ca729912a63fd77d10efa8909a1de489fa31e129ec60d2899744 -->
+<!-- input sha256 6dd2dce505425ab292ba9fee3fc82fa1eaf036fe29169d903485e2d4802c79bb -->
 
 # Lithium (I/O ASIC of the SGI Visual Workstation 320 and 540): the PCI bridge window and the audio engine, as SGI's Linux platform code names them
 
@@ -343,7 +343,7 @@ Array of 2 registers, stride 8.
 
 ### Register `video_h`
 
-Registers 8 and 9, horizontal timing. Output: horizontal blank in bits 9:0 and horizontal active in bits 19:10, in pixels (138 and 720 for 525-line, 144 and 720 for 625-line, from the shipped defaults). Input: capture start in bits 9:0, capture end in bits 19:10, a filter count in bits 29:20 and the square or non-square filter select in bits 31:30.
+Registers 8 and 9, horizontal timing. Output: horizontal blank in bits 9:0 and horizontal active in bits 19:10, in pixels (138 and 720 for 525-line, 144 and 720 for 625-line, from the shipped defaults). Input: capture start in bits 9:0, capture end in bits 19:10, a filter count in bits 29:20 and the square or non-square filter select in bits 31:30. The library sets the filter count to the pixel-shape-converted width (width x 10 / 11 for 525-line, x 12 / 11 for 625-line, rounded up to even) and the select to 2 for 525-line, 1 for 625-line and 0 with a zero count when the conversion is off (software expectation).
 
 Array of 2 registers, stride 8.
 
@@ -355,19 +355,19 @@ Array of 2 registers, stride 8.
 
 ### Register `video_win`
 
-Registers 12 and 13. Output: horizontal place in bits 9:0, vertical place in bits 19:10, horizontal size in bits 29:20, square or non-square filter select in bits 31:30. Input: horizontal scale in bits 7:0 and vertical scale in bits 15:8.
+Registers 12 and 13. Output: horizontal place in bits 9:0, vertical place in bits 19:10, horizontal size in bits 29:20, square or non-square filter select in bits 31:30. Input: horizontal scale in bits 7:0 and vertical scale in bits 15:8, each 256 times destination over source size (1 to 255, so reduction only; software expectation, from the library's scale routine and the diagnostic's reference box filter).
 
 Array of 2 registers, stride 8.
 
 ### Register `video_fmt`
 
-Registers 14 and 15, pixel format. Output: format in bits 3:0, notch filter bit 4, clamp-and-expand in bits 7:5, ten-bit byte order in bits 8 and up. Input: pixel alpha in bits 7:0, format in bits 11:8, dither bit 12, ten-bit byte order bit 13. The format numbers are the driver's enumeration and are not decoded (formats 0 to 2, 6 to 8 are four bytes per pixel, 3 to 5 and 10 are two, 9 is one, from the library's size routine).
+Registers 14 and 15, pixel format. Output: format in bits 3:0, notch filter bit 4, clamp-and-expand in bits 7:5, ten-bit byte order in bits 8 and up. Input: pixel alpha in bits 7:0, format in bits 11:8, dither bit 12, ten-bit byte order bit 13. The format numbers are the library's enumeration: bytes per pixel 4, 4, 4, 2, 2, 2, 4, 4, 4, 1, 2 for formats 0 to 10. Format 0 is 8-bit RGBA in memory order, 2 is 8-bit BGRA, 4 is 8-bit 4:2:2 in the byte order Cb, Y, Cr, Y and 7 is the same at ten bits in sixteen-bit words; 9 and 10 are one component at 8 and 16-bit width, 3 a packed 16-bit RGB; 1, 5, 6 and 8 are families only (software expectation or inferred per number; the table and its grades are on the video page).
 
 Array of 2 registers, stride 8.
 
 ### Register `video_genlock_delay`
 
-Genlock delay of an output channel; the driver writes it from the genlock-delay request and from the output control record.
+Genlock delay of an output channel; the driver writes it from the genlock-delay request and from the output control record. The library supplies the panel's delay (CCIR clock cycles) minus 10 when the output locks to the reference input and minus 15 for any other source (software expectation).
 
 ### Register `video_sync_cfg`
 
