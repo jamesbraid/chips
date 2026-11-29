@@ -192,10 +192,15 @@ only, in cache-size code).
 ## IP30 and IP32 (Octane, O2): no test
 
 - IP30 (21 images, 2.15 to 4.17): the reset path writes Config with `2` at `0xbfc0072c` (4.17) and never reads bit 15. Later copies of
-  the reset code write Config at `0xbfc30504` and `0xbfc309b4`, and other Config writes sit at `0xbfc17644`, `0xbfc17660`, `0xbfc4b554`,
-  `0xbfc4b570` and `0xbfca5ee8`; none of those was read here. No restart or mode-word write was found, which is
-  inferred, not established. The strings `LITTLE`, `BIG` and `ENDIAN` in the PROM (file offset `0x97e68` in 4.17) are the field names the
-  PROM uses when it decodes the Bridge control register (`IO_SWP`, `MEM_SWP` and neighbours), not CPU byte order. Established.
+  the reset code write Config at `0xbfc30504` and `0xbfc309b4`, and other Config writes sit at `0xbfc17644`, `0xbfc17660`, `0xbfc4b554`
+  and `0xbfc4b570`. [The IP30 page](../../platforms/ip30/reset-byte-order.md) reads all of them (in 4.17 and 3.7): the writes replace
+  bits 2:0 or store a whole K0 value (2 or 3), none touches bit 15, and the word at `0xbfca5ee8` that an earlier pass listed as a
+  Config write is in a data region (its neighbours decode as noise), not code. The same page searches the 6.5.30 kernel, `symmon.IP30`,
+  `ide.IP30`, `sash64` and the `flash` tool, with positive controls: none sets or tests byte order, no HEART field is known to
+  control it, and the `flash` tool has no mode-word option for this board (the options listed under the Origin family below do not
+  apply to IP30). Where the mode word comes from is **unknown**; that page records what was tried and what would settle it. The
+  strings `LITTLE`, `BIG` and `ENDIAN` in the PROM (file offset `0x97e68` in 4.17) are the field names the PROM uses when it decodes
+  the Bridge control register (`IO_SWP`, `MEM_SWP` and neighbours), not CPU byte order. Established.
 - IP32 (18 images, 2.3 to 4.18): the start-up replaces Config bits 2:0 with 3 (`0xbfc0073c` to `0xbfc00750` in 4.18, a
   read-modify-write that keeps bit 15) and no code tests bit 15. The banner says `PROM Monitor (BE)`. Established for the start-up
   write. Other Config writers exist and were read only at these sites: cache-bit read-modify-writes at `0xbfc01b50` (clears bits 12 and
@@ -244,7 +249,7 @@ is what the images say they do:
   `get_endian`. The strings are established. The routine is located and read in other builds, see "The `get_endian` routine" below; the
   4.9 to 5.19 images themselves were not available to read it in.
 - IRIX `/usr/sbin/flash` (6.5.30: identical bytes to `/usr/sbin/flashio`; the 6.5-base copy carries the same "Mode bit setting definitions" text; N32 big-endian) knows four board families
-  (`flashio_everest`, `flashio_racer`, `flashio_sn0`, `flashio_sn1`). With `-f` it offers an overlay of configuration, prompting for
+  (`flashio_everest`, `flashio_racer`, `flashio_sn0`, `flashio_sn1`). With `-f` the paths other than the IP30 one (`flashio_racer`, which ignores `-f`) offer an overlay of configuration, prompting for
   CPU type (R10K/R12K or R14K), L2 HSTL mode, SysAD HSTL mode, secondary cache size code, tandem mode, the SysClk-to-cache-clock
   alignment, CPU frequency, cache size, configuration type and machine type, and names the stored values `HubModeBits`, `CpuCfg0Reg` to
   `CpuCfg3Reg`, `CpuSpeed` and `HubSpeed`. Its text says "Mode bit setting definitions may be found in the MIPS R10000 manual".
@@ -427,5 +432,6 @@ fields; no little-endian MIPS ARC firmware is held).
 - Whether the IP20 4.0.5D image carries the source-only paths above (`nt` command, memory-last class order): read the image for them. The
   Everest case is read from the CPU PROM source; the shipped IO4 payloads are not the CPU PROM, so whether real Everest CPU PROMs carry the same
   paths needs a dump of one ([questions/everest-prom-software.md](../../questions/everest-prom-software.md)).
-- Whether any shipped software writes the O2 or Octane CPU mode word or the CRIME or HEART cold-reset bits: not found in the PROMs;
-  the IRIX kernels and the IP30/IP32 diagnostics were not searched for them.
+- Whether any shipped software writes the O2 or Octane CPU mode word or the CRIME or HEART cold-reset bits: not found in the PROMs.
+  For the Octane the 6.5.30 kernel, `symmon.IP30`, `ide.IP30` and `sash64` were searched too and have none
+  ([the IP30 page](../../platforms/ip30/reset-byte-order.md)); the O2 kernel and diagnostics were not searched.
