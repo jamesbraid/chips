@@ -377,9 +377,8 @@ The IRIX release is not known from these objects.
   Otherwise it sets entry bit 1, stores the entry (through KSEG0 and KSEG1, or through the cached alias and `cache_operation` for the
   higher table indexes) and returns 0. It makes no call to `vdma_set_tlb`; the driver programs the TLB before `MCdma` (`Gr2MCPixDma`,
   `gr2_dma.o` 0xdb0).
-- Bit meanings: `dma_mode` bit 1 is graphics-to-host (established: the MC Chip Specification's `gtoh`, see
-  [registers.md](registers.md)); the driver's two modes 0x54 and 0x56 differ only in that bit, and the fault path tests it against
-  entry bit 2. The cause bit positions are not given by any held source (the header
+- Bit meanings (inferred): `dma_mode` bit 1 is graphics-to-host, because the driver's two modes 0x54 and 0x56 differ only in
+  that bit and the fault path tests it against entry bit 2. The cause bit positions are not given by any held source (the header
   defines no bit names, and this page's cause names have no numbers); bit 0x08 is `complete`, which `vdma_wait` treats as done.
 
 **Defaults registers (inferred).** `dma_memadrd` writes the memory address and loads defaults (the diagnostic's own comment says snooping
