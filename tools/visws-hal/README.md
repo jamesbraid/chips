@@ -12,7 +12,7 @@ images, which have `.dbg` files). No PDB is held, so `--pdb` is not used.
 | `scan.py` | `facts`, `hw`, `fp`, `match`, `names`, `ties` (below) |
 
 ```sh
-VISWS_HOLDINGS=DIR tools/visws-hal/build.sh [OUTDIR]          # the six builds
+VISWS_HOLDINGS=DIR tools/visws-hal/build.sh [OUTDIR]          # the seven builds
 VISWS_HOLDINGS=DIR tools/visws-hal/build.sh --stock [OUTDIR]  # and the stock HALs and comparisons
 ```
 
