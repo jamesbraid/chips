@@ -294,7 +294,7 @@ bit number is **inferred** (the table is indexed by it; the dispatcher was not r
   | 5:3 | the "supp" number |
   | 8:6 | the "T5 req #" number |
   | 11:9 | the "CRB #" number |
-  | 12 | set: write response block ("WRB"); clear: read response block ("RRB") |
+  | 12 | set: "WRB"; clear: "RRB" (the shipped printer does not expand either; "write response block" for WRB is inferred from the pending-bit names, and no read expansion is in the binary) |
   | 22:13 | CRB status: bits 14:13 as a decimal digit after an "E", bits 22:15 as eight flag positions, lowest bit first, bit 15 to bit 22 each the letter P, V, R, A, W, H, I, T (the byte string at 0xc0000000014164a8) when set and a dash when clear; the string has a ninth position before the "E" that is always a dash, because the printer passes 10 bits and the ninth flag would be bit 23 |
   | 30:23 | command ("Cmd %02x") |
   | 63:31 | cache line address, printed as the field shifted left 7 |
@@ -650,7 +650,7 @@ Conflicts and gaps:
   widths fit its M-mode node numbering; the IRIX code is written for the wider field. No conflict for values below 64 and 256.
 - **Write error type 2 and the stack record's type width.** Linux's bus-error handler (`arch/mips/sgi-ip27/ip27-berr.c`,
   `db2ddb87143519e20a95aa36c60b36107b736a58`) labels write types 0 "WERR", 1 "Uncached Partial Write", 2 "PWERR" and 3 "Write
-  Timeout". The header's `PI_ERR_WR_*` define 0, 1 and 3 only, with `PWERR` as 1, and the shipped table prints 2 as undefined,
+  Timeout". The header's `PI_ERR_WR_*` define 0, 1 and 3 only, with `PWERR` as 1, and the shipped table prints 2 as UNKNOWN,
   so the index-2 label is probably a slip in Linux's table, but no source says so (established that the table says it; type 2 on
   a write stays unknown). Linux's `PI_ERR_STK_TYPE_MASK` is `0x3` (bits 1:0) where the shipped printer reads the stack entry's
   type as bits 2:0; every other stack field position agrees. All Hub types defined in the header fit two bits, so no code

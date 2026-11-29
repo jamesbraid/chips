@@ -490,8 +490,9 @@ message supplemental; 24:17 message command (name table indexed 0 to 255); 61:25
 as `value << 3`; bit 62 overrun; bit 63 valid. The type is named from one of two tables chosen by bit 42 of status 1
 (0 read buffer, 1 write buffer). Read: 0 access error, 1 uncached partial error, 2 directory error, 3 timeout error,
 4 poisoned access violation, 5 too many NACKs, 6 response data error, 7 packet length error. Write: 0 access
-error, 1 uncached partial error, 3 timeout error, 6 response data error, 7 packet length error; 2, 4 and 5 are
-"undefined". (Established: both tables dumped from the data section.)
+error, 1 uncached partial write error, 3 timeout error, 6 response data error, 7 packet length error; 2 is printed as
+"UNKNOWN", and 4 to 7 point at directory-state strings, not error names. (Established: both tables dumped from the data
+section; see [questions/hub-write-error-type-2.md](../../questions/hub-write-error-type-2.md).)
 
 **PI error status 1**: 20:0 spool count; 28:21 CRB timeout counter; 38:29 invalidate counter; 41:39 read or write
 buffer number; 42 write-buffer flag (selects the type table above and "WRB" or "RRB" in the print); 52:43 CRB status;

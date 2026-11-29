@@ -4,11 +4,35 @@ Three public and shipped sources describe the Hub processor interface's write-bu
 status 1 bit 42 is 1) and the error stack record's type field, and they do not fully agree (devices/hub/README.md,
 "Against the public headers").
 
-- Linux `hubpi.h` (db2ddb87143519e20a95aa36c60b36107b736a58) defines write types 0 `WERR`, 1 `PWERR` and 3 `TERR`. The
-  shipped kernel's text names 0 write access error, 1 uncached partial write error, 3 timeout and prints 2 as undefined.
-  Linux's bus-error handler table in `ip27-berr.c` labels index 2 "PWERR" as well, where the read table has `DERR`.
-- Linux's stack record type field is 2 bits (`PI_ERR_STK_TYPE_MASK` `0x3`). The shipped printer reads 3 bits. The Bedrock
-  header (Linux v2.5.40 `hubpi_next.h`) has a 3-bit type in both places and defines codes up to 7.
+- Linux `arch/mips/include/asm/sn/sn0/hubpi.h` (db2ddb87143519e20a95aa36c60b36107b736a58) defines write types 0 `WERR`, 1
+  `PWERR` and 3 `TERR`. The shipped kernel's text names 0 write access error, 1 uncached partial write error, 3 timeout and
+  prints 2 as UNKNOWN. Linux's bus-error handler table in `ip27-berr.c` labels index 2 "PWERR" as well, where the read table
+  has `DERR`.
+- Linux's stack record type field is 2 bits (`PI_ERR_STK_TYPE_MASK` `0x3`, line 267 of the same file). The shipped printer
+  reads 3 bits. The Bedrock header (`hubpi_next.h`, Linux v2.5.40) is cited as having a 3-bit type in both places and
+  defining codes up to 7; that header was not re-read in this pass.
+
+## Binary check (IP27 kernel)
+
+Binary: `root/IP27/unix` in the re-roots chips tree (MANIFEST-SOURCE commit c5fbdff7). Addresses are virtual, from
+`objdump -h` and `_gp` = `0xc0000000014d2170`.
+
+- The type printer is `decode_xrb_err` at `0xc000000000035390`. `dsll32 a4,a0,0x13` and `bltz` (`0xc000000000035390` to
+  `0xc000000000035398`) test bit 12, which selects the write table (gp-20128) or the read table (gp-20120). `andi a3,a0,0x7`
+  at `0xc000000000035394` masks three bits as the index. `print_spool_entry` (`0xc000000000035428`) calls it at
+  `0xc0000000000354a4`. So the shipped printer reads three type bits.
+- Write table: the pointer array is at `0xc000000001415f90`. Entry 2 (`0xc000000001415fa0`) points to the string `2 UNKNOWN` at
+  `0xc000000001409998` (file offset `0x3f0998`). Entries 0, 1 and 3 point to `0 Write Access Error`, `1 Uncached Partial
+  Write Error` and `3 Timeout Error`. Entries 4 to 7 point to `Directory shared`, `Directory poisoned`, `Directory
+  exclusive` and `Directory busy shared`, which are not error names.
+- Read table: the pointer array is at `0xc000000001415f70`, with `0 Read Access Error`, `1 Uncached Partial Read Error`,
+  `2 Directory Error` and `3 Timeout Error`. Its entries 4 to 7 are the write table's entries 0 to 3, so a read with type 4
+  to 7 prints a write-table string.
+- The format string `02<->00: wrb error type %s` is at file offset `0x3eedb8`. The table strings carry their own numbers,
+  so type 2 on a write prints `2 UNKNOWN`. I did not trace the call site of that format string.
+
+What this settles: type 2 prints as UNKNOWN, and the stack type is read as three bits. What it does not settle: whether
+type 2 reaches the handler on a real write, and what the read entries 4 to 7 mean on hardware.
 
 - Reading A: the Hub never produces a write type 2 and the stack type is two bits wide, as Linux's header says. The
   table label and the printer's third bit are then harmless.
