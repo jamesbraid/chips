@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 d023cefed6c89ae8cff57f0147936a832d24724f18d3891d1446afe8cfe38c1e */
+/* input sha256 0b5baa95ddc4c674dee7eeddd6672f5e937b709f39665b1aeb8fac6281c5c2a8 */
 /* Lithium (I/O ASIC of the SGI Visual Workstation 320 and 540): the PCI bridge
  * window and the audio engine, as SGI's Linux platform code names them */
 #ifndef LITHIUM_GEN_H
@@ -678,7 +678,7 @@
  * grades are on the video page.
  */
 /* video_fmt: rw32, space video_chan, reset unknown */
-#define LITHIUM_VIDEO_FMT_OFFSET                     0x70u /* unknown */
+#define LITHIUM_VIDEO_FMT_OFFSET                     0x70u /* inferred */
 #define LITHIUM_VIDEO_FMT_COUNT                      2
 #define LITHIUM_VIDEO_FMT_STRIDE                     8
 

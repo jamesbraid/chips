@@ -454,7 +454,7 @@ count = 2
 stride = 8
 access = "rw"
 width = 32
-grade = "unknown"
+grade = "inferred"
 doc = "Registers 14 and 15, pixel format. Output: format in bits 3:0, notch filter bit 4, clamp-and-expand in bits 7:5, ten-bit byte order in bits 8 and up. Input: pixel alpha in bits 7:0, format in bits 11:8, dither bit 12, ten-bit byte order bit 13. The format numbers are the library's enumeration: bytes per pixel 4, 4, 4, 2, 2, 2, 4, 4, 4, 1, 2 for formats 0 to 10. Format 0 is 8-bit RGBA in memory order, 2 is 8-bit BGRA, 4 is 8-bit 4:2:2 in the byte order Cb, Y, Cr, Y and 7 is the same at ten bits in sixteen-bit words; 9 and 10 are one component at 8 and 16-bit width, 3 a packed 16-bit RGB; 5 and 6 are families only (inferred), and 1 and 8 are unknown; the table and its grades are on the video page."
 
 [registers.video_genlock_delay]
