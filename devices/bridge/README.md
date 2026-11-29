@@ -6,7 +6,7 @@ Mode: **spec-backed** (the census is compared with the address maps of the Bridg
 `xbridge.o`, the IP30 CPU PROM (`IP30prom.bin`), and the IP27, IP35 and I/O-board PROMs (scanned, no access resolved,
 see "What the census does not reach"). The public Linux drivers (`arch/mips/include/asm/pci/bridge.h` and
 `arch/mips/pci/pci-xtalk-bridge.c` in the Linux v5.3 tree, and the older IP27 and IP30 trees) and the OpenBSD
-`xbridgereg.h` and `xbridge.c` are compared afterwards (section "Against the public drivers") and never supply a fact.
+`xbridgereg.h` and `xbridge.c` are compared afterwards (section "Against the public drivers") and never supply a fact. The tiocp (43), probe? (5) and pic-xbow-face (2) rows have no spec comparison: no TIOCP or PIC specification is held (specs.md lists both as not held), pic-xbow-face is the PIC's own crossbar identity, and a probe? row names no chip variant, so there is no map to compare it against.
 Census: [census/](census/census.md) (`census.tsv`, `fields.tsv`, `context.tsv`, `census-sites.tsv`,
 `census-windows.tsv`), config [`tools/configs/bridge.json`](../../tools/configs/bridge.json), headers
 [`generated/c/bridge.h`](../../generated/c/bridge.h) and [`generated/c/xbridge.h`](../../generated/c/xbridge.h).
