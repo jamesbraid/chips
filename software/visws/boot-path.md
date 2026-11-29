@@ -129,7 +129,7 @@ sets configuration flags; it is report-only ([above](#older-releases-and-reset))
 
 | Access | Use | If it reads otherwise |
 |---|---|---|
-| ports `0x70`/`0x71`, standard bytes `0x2e` and `0x2f` | looked at for an `0xa5` marker; if neither holds it, `0xa5` is written to both and Cobalt CPU block `+0x18` bit 0 is set. Both bytes are then always zeroed (`test+0x4161`); PIIX4 ISA register `0xcb` bit 0 is cleared at `test+0x40ea` and set again at `test+0x4192` in every case | the marker is rewritten; no halt |
+| ports `0x70`/`0x71`, standard bytes `0x2e` and `0x2f` | looked at for an `0xa5` marker; if neither holds it, `0xa5` is written to both and Cobalt CPU block `+0x18` bit 0 is set. Both bytes are then always zeroed (`test+0x4161`); PIIX4 ISA register `0xcb` bit 0 is cleared at `test+0x40ea` and set again at `test+0x4192` in every case; with bit 0 clear the ports reach the ISA-side clock RAM the PROM labels "307 64 byte CMOS", not the PIIX4's ([PIIX4 page](../../devices/piix4/README.md#the-boards-clocks-and-the-8254-which-chip-keeps-time)) | the marker is rewritten; no halt |
 | standard bytes `0x30` to `0x3f` | compared with a fixed 16-character tag; written when the tag is not there | CMOS counted as invalid and reinitialised; no halt |
 | standard bytes `0x40` to `0x4f` | sixteen bank codes written by the self-test (3 = 128 MiB, 2 = 32 MiB, 0 absent) and read by `1.1005@0x11012f0` | see [memory](#memory-controller-and-graphics-memory) |
 | standard bytes `0x50` to `0x53` | last-boot configuration word, read back and replaced by the self-test and main module | a difference only sets a flag |
