@@ -1,7 +1,7 @@
 // @generated from devices/lithium/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 d023cefed6c89ae8cff57f0147936a832d24724f18d3891d1446afe8cfe38c1e
+// input sha256 0b5baa95ddc4c674dee7eeddd6672f5e937b709f39665b1aeb8fac6281c5c2a8
 // Lithium (I/O ASIC of the SGI Visual Workstation 320 and 540): the PCI bridge window and the audio engine, as SGI's Linux platform code names them
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -741,7 +741,7 @@ pub mod video_win {
     pub const COUNT: u32 = 2;
     pub const STRIDE: u64 = 8;
 }
-/// Registers 14 and 15, pixel format. Output: format in bits 3:0, notch filter bit 4, clamp-and-expand in bits 7:5, ten-bit byte order in bits 8 and up.  (unknown)
+/// Registers 14 and 15, pixel format. Output: format in bits 3:0, notch filter bit 4, clamp-and-expand in bits 7:5, ten-bit byte order in bits 8 and up.  (inferred)
 pub mod video_fmt {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x70;

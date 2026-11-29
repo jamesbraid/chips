@@ -1,7 +1,7 @@
 <!-- generated from devices/lithium/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 d023cefed6c89ae8cff57f0147936a832d24724f18d3891d1446afe8cfe38c1e -->
+<!-- input sha256 0b5baa95ddc4c674dee7eeddd6672f5e937b709f39665b1aeb8fac6281c5c2a8 -->
 
 # Lithium (I/O ASIC of the SGI Visual Workstation 320 and 540): the PCI bridge window and the audio engine, as SGI's Linux platform code names them
 
@@ -74,7 +74,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `video_h` | 0x40 | rw | 32 | 2 | video_chan | unknown | inferred |  |
 | `video_v` | 0x50 | rw | 32 | 2 | video_chan | unknown | established |  |
 | `video_win` | 0x60 | rw | 32 | 2 | video_chan | unknown | inferred |  |
-| `video_fmt` | 0x70 | rw | 32 | 2 | video_chan | unknown | unknown |  |
+| `video_fmt` | 0x70 | rw | 32 | 2 | video_chan | unknown | inferred |  |
 | `video_genlock_delay` | 0x80 | rw | 32 |  | video_chan | unknown | inferred |  |
 | `video_sync_cfg` | 0x88 | rw | 32 |  | video_chan | unknown | established |  |
 
