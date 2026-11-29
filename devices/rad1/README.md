@@ -15,6 +15,10 @@ carrying this driver; the only other PCI audio driver in that build, `mad_dd.o`,
   (`0x5008`..`0x5040`). The PCI revision byte is `board << 4 | chip revision`; the hinv "revision 12.0" is board 12, chip
   revision 0.
 - **Established.** No interrupt call is imported (only PIO windows, DMA address translation and error registration).
+- **Established.** Before its first register write the driver sets config `0x04` to `0x0006` and config `0x0c` to `0xffffffff` (all four builds).
+- **Also the Visual Workstation DA1100.** The Visual Workstation 320 and 540's digital audio card (assembly 030-1441-001) is the PCI Digital Audio Board
+  design with a RAD1 on it (**inferred**; the part number is **established** by the board guide), so this register contract applies to it. What carries to a PC
+  PCI host and what does not is in [facts-outside-registers.md](facts-outside-registers.md#the-da1100-as-a-pci-card-on-the-visual-workstations-host).
 - **Register contract.** The registers read from the drivers, with grades, are in [registers.md](registers.md) (source [registers.toml](registers.toml)); the facts that
   are not registers (placement, byte order, board 13 differences, the public Linux driver and the answers for a new driver) are in
   [facts-outside-registers.md](facts-outside-registers.md). The driver is 138 KB and carries ADAT, AES, A/D and D/A engines, a Genlock/"ksync" video clock path and a
@@ -24,3 +28,4 @@ carrying this driver; the only other PCI audio driver in that build, `mad_dd.o`,
 
 - [HAL2, the Indy and Indigo2 audio chip](../hal2/README.md)
 - [Audio drivers in IRIX 6.5.30 and 6.5.22](../../software/kernel/audio-drivers.md)
+- [Visual Workstation option cards: the SD1100 and DA1100](../../software/visws/option-cards.md)

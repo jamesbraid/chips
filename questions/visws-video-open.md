@@ -47,5 +47,5 @@ Next: a sharper photograph or the board, the SD1100 service guide or schematic, 
 
 ## 8. DA1100 Windows identity and signals
 
-[missing source] The audio ASIC is a RAD1 (photograph; [option-cards.md](../software/visws/option-cards.md#da1100-identity-from-a-board-photograph)), so the register file is [devices/rad1](../devices/rad1/README.md). Open: the PCI revision, subsystem ids, class code and interrupt as the Windows driver sees them,
-and the sync header and K-Sync signals. Next: `oemsetup.inf` and `sgirad.sys` from the Digital Audio Installation CD, a PCI configuration dump of a card, or the board schematic.
+[missing source] The DA1100 is SGI's PCI Digital Audio Board (assembly 030-1441-001, board guide 007-3502-003 Table 1-2) with a RAD1 (photograph and the "RADICAL" silkscreen; [option-cards.md](../software/visws/option-cards.md#da1100-identity)), so the register file is [devices/rad1](../devices/rad1/README.md); [what carries to the Visual Workstation's PCI host](../devices/rad1/facts-outside-registers.md#the-da1100-as-a-pci-card-on-the-visual-workstations-host) is recorded there. Open: the PCI revision, subsystem ids, class code, BAR size and interrupt pin as the Windows driver sees them,
+whether the six-pin header is the board guide's feature connector, how the CS8412 and the optical-jack choice reach RAD1, what `sgirad.sys` writes that IRIX does not, and the sync header and K-Sync signals. Next: `oemsetup.inf` and `sgirad.sys` from the Digital Audio Installation CD, a PCI configuration dump of a card, or the board schematic.

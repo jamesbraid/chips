@@ -35,6 +35,12 @@ audio board (revision `0xd0`, board 13).
   happened, not a reset value. No public source gives a reset value or a
   post-firmware Status value for board 12. Both are **unknown**.
 
+- **Configuration writes by the IRIX driver (established).** Before any BAR0 store, the start routine (`rad_start_subsys`: IP30 `0x888`
+  and `0x89c`, IP35 `0x924` and `0x938`, IP27 `0x904` and `0x918`, IP32 `0x640` and `0x654`) sets config `0x04` (four bytes) to `0x00000006`,
+  memory space and bus master on, I/O space off, and config `0x0c` (four bytes) to `0xffffffff`, which asks for the largest cache line size and
+  latency timer the chip will take; it then waits 1 ms and starts the register writes. Which of the byte values the chip keeps is **unknown**.
+  Config `0x0c` bits 31:16 (header type, BIST) are not writable in the PCI specification. The driver reads config `0x08` only, once, at attach.
+
 ## Access and byte order
 
 - The IP30 driver reads and writes the registers it uses (the counter at `0x30`
@@ -79,7 +85,7 @@ or what the card's documents add.
 | Number with several cards | `number 2` and so on, by attach order; the audio panel names them `RAD 1`, `RAD 2` (board guide, pp. 11 and 14) | **inferred** |
 | Driver class and type | inventory class 10, type 5 | **established** |
 | Part numbers that report 13 | not recorded. The board guide covers 030-0950-001, 030-0950-002, 030-1649-001 and 030-1441-001 (Table 1-2, p. 8); no capture names its part | **unknown** |
-| Part 030-1441-001 (Visual Workstation DA1100) | carries a RAD1 (LSI L2A0470 "RAD1 REV B", date code 9843) at U18, from a hobbyist photograph of a DA1100; whether it reports board 13 is not shown ([option cards](../../software/visws/option-cards.md#da1100-identity-from-a-board-photograph)) | **inferred** (legible marking in one photograph) for the chip, **unknown** for the board number |
+| Part 030-1441-001 (Visual Workstation DA1100) | the board guide's Table 1-2 lists it as designed for the Visual Workstation 320 and 540 and usable on every IRIX platform; a photograph of a DA1100 shows that assembly number and a RAD1 (LSI L2A0470 "RAD1 REV B", date code 9843) at U18. Whether it reports board 13 is not shown. See [the DA1100 section below](#the-da1100-as-a-pci-card-on-the-visual-workstations-host) and [option cards](../../software/visws/option-cards.md#da1100-identity) | **established** (guide) for the assembly; **inferred** (legible marking in one photograph) for the chip, **unknown** for the board number |
 | Class code | not recorded for the card. Do not carry the Octane's zero over as the card's value | **unknown** |
 | Subsystem vendor and device | not recorded; `hinv` prints vendor and device only | **unknown** |
 | Config Status half (bits 31:16) | not read on any board-13 card. The board-12 value `0x0480` is not this card's | **unknown** |
@@ -196,6 +202,59 @@ behind the bridge is **inferred** from listing order alone. The raw captures wer
 not re-read for this update, so the ICE1724 placement stays **inferred** until a
 capture settles it.
 
+## The DA1100 as a PCI card on the Visual Workstation's host
+
+The DA1100 is the Visual Workstation 320 and 540's digital audio card, assembly 030-1441-001 (verdict and evidence: [option cards](../../software/visws/option-cards.md#da1100-identity)).
+Its ASIC is a RAD1, so the register file, the status DMA and the descriptor rules above are the contract for it, and nothing in them is specific to
+the Octane or the Origin. Its Windows driver (`sgirad.sys`) and any capture of its configuration space are not held, so every row that depends on them is **unknown**.
+Where a row says the existing record covers an item, it covers it as the IRIX driver uses the chip; the grade says how far that carries to this card.
+
+### What the existing record covers
+
+| Item | Covered by this page and the register file? | Grade for the DA1100 | Gap |
+|---|---|---|---|
+| Vendor and device `10a9:0005` | yes: `rad_init` registers it in all four builds | **established** for the chip (driver registration); **inferred** for the card (no read) | a configuration dump of a card |
+| Revision byte | partly: board 13 is `0xd0`, from the hinv `13.0` line | **inferred** (the "RADICAL" silkscreen matches the driver's board 13 label; no capture shows the byte or which part numbers report 13) | the raw byte on any board 13 card; the chip revision nibble |
+| Class code | no: the Octane's onboard RAD reads `0x000000`, a card has not been read | **unknown** | a configuration dump; the model's `0x000000` is an approximation |
+| Subsystem vendor and device | no: the driver never reads config `0x2c`; the public PCI ID list holds no subsystem line under `10a9:0005` (list of 2026-10-01) | **unknown** | a dump; the Windows INF may match on it |
+| BARs and their sizes | partly: BAR0 is mapped as `0x2000` bytes (memory space 8, offset 0); the register file ends at `0x121f` | **established** for what the driver maps; **inferred** that BAR0 decodes at least that and is 32-bit memory | the size the card answers to the PROM's `0xffffffff` sizing write (the VW PROM sizes all six BARs and the ROM register); BAR flags; whether any other BAR or a ROM exists |
+| Interrupt pin and line | no: the driver imports no interrupt call and never reads config `0x3c` | **unknown** (pin); whether the silicon can raise an interrupt is **unknown** | a dump; the Windows driver's use |
+| Command and cache line or latency setup | yes, new on this page (see PCI configuration above) | **established** for IRIX's writes | which bits the chip implements |
+| Descriptor rings and status DMA | yes: sixteen 12-byte descriptor RAM entries, per-channel working descriptors, the status ring and the one-shot transfer | **established** as the IRIX driver's use; **inferred** as the hardware's structure | reset and read-back values; ring limit above 1 MiB; whether the chip drives single-address cycles when the high address word is zero (see the delta below) |
+| AES3 receiver | partly: the register side is the AES3 input channel (type 2), its subcode channel (type 6), the rate code in `chip_status0` bits 26:24 and the "no valid input" status bit. The MediaIO daughtercard pairs RAD1 with a CS8412 receiver ([baseio](../baseio/README.md)); which receiver the DA1100 uses is not recorded here | **inferred** (the status names); the DA1100's receiver part **unknown** here | how the receiver's serial port and error flag reach RAD1; whether RAD1 or the host sets the receiver's mode pins; the channel-status capture format. On the MediaIO the split among RAD1 and the receiver is also unknown |
+| ADAT paths | partly: ADAT input and output channels (types 4 and 5) with 16 KiB rings, the ADAT subcode channel (type 7), `central_ctrl` receiver enable and resync, the signal-present status bit | **established** (driver use); **inferred** (names) | whether the ADAT receiver and transmitter logic is in RAD1 or on the card; the lock behaviour |
+| Optical jacks shared by ADAT and AES | no: both guides say choosing AES on the optical jack turns ADAT off, and no register is identified for the choice | **unknown** (the guides: **established** for the behaviour) | the register or GPIO bit; the `0x7c` word on board 13 is a candidate only |
+| Video sync input and the six-pin header | partly: the driver's ksync path reads video-field events from status bits 7 and 8 and `0x7c` is a "mux" word on board 13 | **inferred** | the header's signals and what the card's sync separator feeds |
+| Reset | partly: the driver's block-reset sequence on `0x80` (five writes with 1 ms gaps), the UST control writes | **established** (the writes); **inferred** (set bit holds a block in reset) | reset values of every register; what a PCI reset leaves; no software read of a reset value exists |
+| Analog section | yes: none; the board 13 driver builds no analog interface | **inferred** | none for this card |
+
+### Delta from the Octane, Origin and Tezro uses to a PC PCI card on the Visual Workstation
+
+The Visual Workstation's PCI host is two bridges inside the Lithium I/O ASIC, 33 MHz, 64-bit slots, universal or 3.3 V cards in the 3.3 V slots
+([lithium](../lithium/README.md)); the PROM sizes and assigns every BAR and sets the command bits before the operating system runs
+([PCI scan](../../software/visws/prom-console-path.md#pci-scan-and-resource-assignment)). The IRIX uses are the Octane's Bridge, the Origin 200's and
+Origin 2000's Bridge and the Origin 350, Onyx 350 and Tezro's PIC.
+
+| Item | IRIX hosts (Octane, Origin, Tezro) | PC PCI card on the Visual Workstation | Grade and basis |
+|---|---|---|---|
+| Byte order of sample words in memory | big-endian CPU; the driver leaves the DMA swap bits at whatever the slot held (flags `0x50`, neither byte-stream nor word-values); Linux clears both and exposes 24-bit samples in 32-bit words | little-endian x86, no swapping bridge: a 32-bit word reaches the card with the same numeric value as a swap-clear Bridge delivers | **inferred** that the chip takes numeric 32-bit words and needs no swap setting: the Bridge specification's swap tables (see [Answers, 3](#answers-for-an-nt-audio-driver-design)) and the DA1100 guide's format of 20 or 24 bits left-justified in a four-byte word, which is a native 32-bit word on x86; whether a chip-level swap bit exists in an undecoded register is **unknown** |
+| Sample formats other than 24-bit in 32-bit | the IRIX driver converts in software | the DA1100 guide lists 8-bit unsigned, 16-bit, 20 and 24-bit in three or four bytes (Appendix B, pp. 67 to 68): the Windows driver converts too, as no packing control is known | **inferred** (no hardware packing control appears in any register read) |
+| Register access | aligned 32-bit loads and stores through the slot window; PIO swap setting unchanged; subcode buffers by aligned 64-bit stores that the Bridge splits | 32-bit accesses are the same numeric words; a 64-bit store becomes two 32-bit cycles in an order the host chooses | **established** for the IRIX accesses; **inferred** for x86; which half lands where for the subcode buffers is **unknown** (physical packing unknown) |
+| Bus interface and DMA addresses | Bridge, XBridge or PIC; the driver's DMA addresses are 64-bit with the bridge's attribute bits in the high word, never zero on IP35; two read-response buffers and PCI priority 1 asked of the bridge | Lithium bridge; the host's addresses fit 32 bits, so the high word of each descriptor is zero | **unknown** whether the chip issues a single-address cycle when the high word is zero, and whether Lithium accepts dual-address cycles; a model should treat a zero high word as a 32-bit address |
+| Reset | PCI reset from the bridge, then the driver's block-reset sequence | PCI reset from the board, the PROM's scan (command bits, BARs and the interrupt line byte), then whatever `sgirad.sys` writes | **established** (IRIX sequence); **unknown** for `sgirad.sys`. The IRIX sequence is the only start-up on record, so a model should expect it |
+| Configuration writes by the host | IRIX writes command `0x0006` and config `0x0c` all ones before first use | the PROM sets command bits 3 and 2, adds the memory bit when it assigns the BAR, and its listed writes include no latency timer; the NT bus driver's writes are not held | **established** (IRIX, and the PROM's writes as read); **unknown** (HAL, `sgirad.sys`, and whether the chip needs the latency timer IRIX asks for) |
+| Subsystem ids | not read | the Windows INF or driver may key on them | **unknown** |
+| Revision byte as the variant switch | the driver's board number comes from the revision high nibble: 7, 12 and 13 have paths, others none; board 12 on IP35 is a hazard | the same byte presumably chooses the "RADICAL" path in `sgirad.sys` | **inferred**; the DA1100's byte is **unknown**, present `0xd0` |
+| Interrupt routing | none connected; completion and position are polled | the HAL maps pin A of slot *n* to Cobalt entry *n* on bridge A (0 to 4) or 8 + *n* on bridge B, and B to D to shared entries 5 to 7 or 13 to 15; a pin of 0 gets no line | **established** (tables, [nt-hal](../../software/visws/nt-hal.md)); the card's pin and whether `sgirad.sys` connects an interrupt are **unknown** |
+| Bus number and slot | the Octane's RAD is bus 0, device 3; IP35's is behind a PIC head | the card can sit behind either bridge (bus 0 is bridge B, bus 1 bridge A, devices 0 to 3), so a driver that scans bus 0 only can miss slots | **inferred** (the DA1100 guide's slot figures show two PCI buses; which slots hang off which bridge is **unknown**) |
+| Time stamps | board 13 reset reads a Bedrock register and sets the tick period to 960 ns or to a value computed from it; reads the position register or the status copy by brick type | no Bedrock exists, yet the guide promises UST and MSC time stamps; the tick period `sgirad.sys` assumes is not held | **unknown** |
+| Video sync | the driver measures field events from the card's video reference path; the Origin 200 media-ready server uses a feature connector | the six-pin header carries the system's internal video sync (composite, S-Video or SDI jack choice in the control panel) from the system board; K-Sync is named in the SD1100 guide only | **unknown** (header signals); the IRIX driver's ksync code exists in all four builds (**established**) |
+| What `sgirad.sys` adds that IRIX does not | | five stereo WAVE devices each way (eight-channel ADAT plus AES), logical devices reconfigurable as mono, stereo or eight-channel, a "start all active channels" workaround that implies channels start one by one, a "blink optical output" identify button, numbering of cards 1 to 3 or 1 to 6, the kernel device name `\\.\SgiRad1`; not supported under Windows 2000 | **established** (DA1100 guide, SSK release notes, `SgiTray.exe`) for the behaviour; the registers behind each are **unknown** |
+
+One correction made while checking the access widths: the register file said one setup path made a 64-bit write to the clock register. Every
+store to `0xa0` in the IP27, IP30 and IP35 readings is a 32-bit `sw`, and the only `sd` at that offset is a store into the driver's own interface
+structure (`sd` at IP30 `0x19e4`, with the same pattern in the other builds), so the only 64-bit register accesses are the subcode buffers.
+
 ## Public Linux driver (2008 posting)
 
 - **Identity.** Linux/MIPS mailing list, message-id `48914C74.6090309@gentoo.org`, 31 July 2008, from Kumba, subject "[PATCH/RFC]: SGI Octane (IP30)
@@ -277,6 +336,9 @@ Each answer carries its grade and what would settle the open part. Binary reads 
 - Byte order, data-phase width and dual-address cycles on the card's DMA side.
 - The PCI class code, subsystem IDs and interrupt pin of the card.
 - Whether a RAD runs in a Fuel.
+- For the Visual Workstation's DA1100: the revision byte and BAR size it reports, whether the six-pin sync header is the board guide's feature
+  connector, how the CS8412 and the optical jack choice reach RAD1, and what `sgirad.sys` writes that IRIX does not (see
+  [the DA1100 section](#the-da1100-as-a-pci-card-on-the-visual-workstations-host)).
 
 Settling any of these needs a card document, a PCI-side capture on a machine that
 carries the card, or a read of the IP30 routines named above. A register capture
@@ -290,4 +352,6 @@ from a running IP35 machine is a physical test and needs agreement first.
   for this page, and the routine offsets are not repeated here.
 - SGI, *PCI Digital Audio Board Installation Guide*, 007-3502-003 (2000). Page
   numbers are printed pages.
+- SGI, *Silicon Graphics DA1100 Digital Audio Card Owner's Guide*, 007-3873-001
+  (1999), printed pages.
 - Published hinv captures, counted in [drivers.md](../../software/kernel/audio-drivers.md).

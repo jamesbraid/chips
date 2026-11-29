@@ -4,7 +4,8 @@ What SGI's manuals and the shipped Windows software pin down about the two optio
 SD1100 serial digital video interface (540 only) and the DA1100 digital audio card (both models). Short version: **the SD1100 is
 not a PCI device and has no driver of its own**; the digital media pack's jack and video drivers detect it through one I2C byte
 and route its four SDI channels through the four video channel windows. **The DA1100 is a 32-bit PCI card whose driver (`sgirad`)
-is on a separate CD that is not held**, so its PCI identity, registers and interrupt are not recorded anywhere we hold.
+is on a separate CD that is not held**. The card is SGI's PCI Digital Audio Board with a RAD1 audio ASIC, so its register contract is
+[devices/rad1](../../devices/rad1/README.md); its Windows-side PCI revision, class, subsystem ids and interrupt are not recorded anywhere we hold.
 
 **Grades** follow [the directory README](README.md): *established* (read in full from a shipped binary, or stated by a published
 document), *software expectation* (what shipped software assumes), *inferred* (reasoned, reasoning given), *unknown* (with the
@@ -20,7 +21,7 @@ Addresses are virtual addresses in the named image. Names are the strings and sy
 | SD1100: does it have its own driver? | No. The guide says the system detects the card automatically. The jack driver `sgijack.sys` and the video driver `sgilivid.sys` carry the SDI jack names and channel windows whether or not the card is fitted. | established |
 | SD1100: which windows and interrupts? | The same four video channel windows (`0xf8000000` to `0xfb000000`) and levels 16 to 19 as the analogue path; two input channels, two output channels, shared with the analogue jacks. | established for the windows ([video-io.md](video-io.md)); that the SDI jacks use them is inferred |
 | DA1100: which bus? | 32-bit PCI, half size, universal signalling voltage, any PCI slot (three on the 320, six on the 540). Plus a cable to an internal video sync header on the system board. | established (DA1100 guide pp. 1 to 5, 63) |
-| DA1100: PCI IDs? | Not recorded in any file we hold. The public PCI ID list gives SGI `10a9:0005` as "RAD Audio"; the driver's file names (`sgirad`) and the board's connector set match that family, and the board's own ASIC is marked RAD1 (see [DA1100 identity](#da1100-identity-from-a-board-photograph)). | inferred (strongly); unknown for the VW card's revision, subsystem ids and class |
+| DA1100: PCI IDs? | Not read from any DA1100. The public PCI ID list gives SGI `10a9:0005` as "RAD Audio"; the card is the PCI Digital Audio Board design 030-1441-001 and its ASIC is marked RAD1 (see [DA1100 identity](#da1100-identity)). | inferred (document, photograph and driver binary agree); unknown for the VW card's revision, subsystem ids and class |
 | DA1100: driver? | `sgirad.sys` (kernel), `sgirad.dll` (user), `oemsetup.inf` and control-panel files, on the Digital Audio Installation CD. Not in any pack held. The tray program opens `\\.\SgiRad1` to see whether it is present. | established for the names and the device name; the files themselves are not held |
 
 ## Sources and what was read
@@ -168,26 +169,54 @@ All entries are established from the named function unless marked.
   existence in the analogue-only table means K-Sync output needs no SD1100.
 - Nothing else in the pack touches the card. No PCI vendor or device ids appear in any string of the pack's drivers or libraries.
 
-### DA1100 identity from a board photograph
+### DA1100 identity
 
-A third-party photograph of the board, a DA1100 in a 540 (1280 by 960), shows silkscreen "ASSY NO: 030-1441-001 REV A" and "RADICAL (c) Copyright 1997 Silicon Graphics", a 6-pin sync header, one DB15 and two optical connectors. The
-large BGA at U18 reads, in a crop read again on 2026-11-29, "LSI L2A0470 / RAD1 REV B / SGI (c) 1996 / 099-0142-002 / J 9843 / KOREA", the same part marking as the Octane's RAD1.
-**The DA1100's audio ASIC is a RAD1** (inferred: the marking is read directly from one third-party photograph, legible but with no second source or captured register read), so its register contract is [devices/rad1](../../devices/rad1/README.md), whose PCI Digital Audio Board section covers revision `0xd0` ("board 13", part 030-1441 among the candidates) and its
-start-up writes, and the IRIX driver's PCI identity `10a9:0005` and 8 KiB BAR0 apply to the silicon. That a Windows machine's DA1100 reports revision `0xd0`, which class code, subsystem ids and interrupt pin it shows, and what `sgirad.sys` does differently from the IRIX driver, are still unknown.
-The markings of the card's other chips (CS8412 receiver, EL4583 sync separator, LM339 comparators, oscillators) are not recorded in this repository and are not graded here. Taking the EL4583 and the video-reference loops as the card's video-sync input is inferred; the RAD1 driver's "ksync" path measures that input.
+**Verdict: the DA1100 is SGI's PCI Digital Audio Board, assembly 030-1441-001, and carries a RAD1.** Nobody has read a PCI identity from a
+DA1100, so the silicon identity is **inferred**, from a document, a photograph and the IRIX driver binary, which agree and share no author. The board design match is **established**.
+
+| Evidence | What it shows | Grade |
+|---|---|---|
+| IRIX *PCI Digital Audio Board Installation Guide* 007-3502-003, Table 1-2 (printed p. 8) | Lists assembly `030-1441-001` as one of the four boards the guide covers: "designed for the Silicon Graphics 320 and 540 Windows NT systems but is compatible with all IRIX-based platforms if the required software is installed". Its warning on the same page bars the other two early boards (030-0950-001 and -002) from the 320 and 540. | established (document) |
+| A third-party photograph of a DA1100 in a 540 (1280 by 960) | Silkscreen "ASSY NO: 030-1441-001 REV A", so the DA1100 is that assembly. | observed in one photograph, read twice |
+| Same photograph, U18 | "LSI L2A0470 / RAD1 REV B / SGI (c) 1996 / 099-0142-002 / J 9843 / KOREA", the part marking of the Octane's RAD1. | inferred (one photograph; no second source or register read) |
+| Same photograph, silkscreen "RADICAL (c) Copyright 1997 Silicon Graphics" | "RADICAL" is the name the IRIX `rad_dd` driver gives the board variant it selects when the PCI revision's high nibble is 13: `rad_vl_write_MUX_SEL_RADICAL`, `rad_vl_set_clockgen_RADICAL` and `radical_default_aes_pro_subcode` are symbols in the IP27, IP30, IP32 and IP35 objects ([devices/rad1](../../devices/rad1/facts-outside-registers.md)). The driver's branch label and the board's silkscreen are the same word, so the card is the board 13 variant. | inferred (name match) |
+| Connector and feature match across the two guides, below | One DB15 with a breakout cable, two ADAT optical connectors, AES-3id in and out, two video reference loops, ADAT and AES sharing the optical jacks. | established (both documents) |
+
+Feature match between the DA1100 guide (007-3873-001) and the board guide (007-3502-003):
+
+| Feature | DA1100 guide | Board guide | Same? |
+|---|---|---|---|
+| Bus and size | 32-bit PCI, half size, universal voltage (p. 63) | half-size PCI board (p. 2); Table 1-2 bars the early 030-0950 boards from the 320 and 540 "to prevent serious physical damage", which fits them being 5 V only (inferred); SGI's parts index, record 296, calls 030-1441-001 "3.3 or 5 volt" | yes |
+| Bracket connectors | one DB15, two ADAT optical (pp. 1, 16 to 19) | breakout cable on one DB15, ADAT optical in and out (Figure 1-1, p. 2) | yes |
+| Breakout cable | red AES-3id in, blue AES-3id out, black and green video reference loop BNCs, the loops interchangeable (pp. 16 to 17) | coaxial digital in (red), out (blue), two video ref loops (green, black) (Figure 1-3, p. 10); DB15 pinout: pin 2 digital in, 9 digital out, 3 and 5 video reference (Table 3-2, p. 19) | yes |
+| AES | AES3-1997 professional and IEC 958 consumer, two channels, 24-bit, AES11 grade 2 sync in and out (p. 64) | AES3 professional and IEC 958 consumer, two channels, 24-bit, AES11 grade 2 (10 ppm) (Table 3-1, p. 18) | yes |
+| ADAT | 8 channels, 24-bit, 12.8 Mbps, EIAJ RCZ-6901 connector (p. 65) | 8 channels, 24-bit, 12.8 Mbps, "SHARP multimode plastic fiber" connector (Table 3-1, p. 18) | yes; connector named differently |
+| Optical jacks shared by ADAT and AES | selecting AES on the optical jack disables ADAT (pp. 23 to 29) | the same rule (p. 15) | yes |
+| Rates | 32 kHz (AES only), 44.1 and 48 kHz with VCXO jitter attenuation (p. 64) | input 32 to 48 kHz continuous, output 32, 44.1 and 48 kHz, jitter attenuation at 44.1 and 48 (Table 3-1, p. 18) | yes |
+| Video sync | locks to external video reference, or to the system's internal video sync through a six-pin cable (pp. 1, 63) | locks to video reference; a feature connector used only on Origin 200 media-ready servers (pp. 2, 3, 9) | close; see below |
+| Time stamps | UST and MSC for the Digital Media SDK (p. 63) | not stated | the IRIX driver carries the UST counter ([devices/rad1](../../devices/rad1/README.md)) |
+
+The one open comparison is the card-edge six-pin header (silkscreen P3, "video sync connector" in the DA1100 guide) against the board guide's
+"feature connector". Both carry a cable to the host that synchronises the card, and Table 1-2 puts no Origin 200 restriction on 030-1441-001 (it does
+on the other three). Whether P3 is the feature connector is **unknown**; the IP27 build of the IRIX driver is the only one carrying the
+"feature connector not detected" message, and where it tests for it has not been traced.
+
+The markings of the card's other chips are not recorded in this repository and are not graded here. The register-side coverage of the PCI-card model, and the delta from the Octane and Origin uses of the same chip, are in
+[devices/rad1, the DA1100 as a card on the Visual Workstation's PCI host](../../devices/rad1/facts-outside-registers.md#the-da1100-as-a-pci-card-on-the-visual-workstations-host).
 
 ### What is unknown for the DA1100
 
 | Item | Route that would settle it |
 |---|---|
-| PCI revision, subsystem ids and class code (vendor and device inferred `10a9:0005`; ASIC identity inferred from the chip marking) | `oemsetup.inf` or `sgirad.sys` from the Digital Audio Installation CD (not held; checked again 2026-11-29: the held Digital Audio Option 1.0 CD is IRIX software and carries only the IRIX RAD driver module); a PCI configuration dump of a card |
-| Interrupt, whether the Windows driver uses interrupts, and DMA differences from IRIX | the Windows driver; the IRIX driver imports no interrupt call, which says nothing about `sgirad.sys` |
+| PCI revision (`0xd0` inferred), subsystem ids and class code (vendor and device inferred `10a9:0005`; ASIC identity inferred, see above) | `oemsetup.inf` or `sgirad.sys` from the Digital Audio Installation CD (not held; checked again 2026-11-29: the held Digital Audio Option 1.0 CD is IRIX software and carries only the IRIX RAD driver module); a PCI configuration dump of a card |
+| Interrupt pin, whether the Windows driver uses interrupts, and DMA differences from IRIX | the Windows driver or a PCI configuration dump; the IRIX driver imports no interrupt call, which says nothing about `sgirad.sys`. The slot wiring on the host side is known ([nt-hal.md](nt-hal.md)) |
+| Whether the card-edge six-pin header is the board guide's feature connector | the board's schematic, or the IP27 driver's feature-connector test |
 | The video sync cable's signals and how a card learns the field timing | the board's schematic or service guide; the RAD register file's sync status words are the receiving side only |
 | K-Sync's signal and register use | nothing held states it; a DA1100 or SD1100 service document |
 
 The audio survey already records the DA1100 as "inferred to be the same part family" as the PCI Digital Audio Board ([software/kernel/audio-survey.md](../kernel/audio-survey.md)). This page adds one more reason:
 the DA1100 guide's connector set (ADAT in and out, AES-3id coax in and out, two video reference loops), sample rates, VCXO clock, AES11 and UST/MSC support are what the RAD register file describes, and the
-user-mode driver is named `sgirad`. The chip marking supports the RAD1 identification, which is inferred from one photograph; the PCI identity stays inferred from the IRIX driver, as no Windows file or capture names it.
+user-mode driver is named `sgirad`. The chip marking and the board guide support the RAD1 identification (see the verdict above); the PCI identity stays inferred from the IRIX driver, as no Windows file or capture names it.
 
 ## No driver for either card
 
@@ -216,7 +245,9 @@ A proposed stub for a model author: one row per fact, in the six ratings the mod
 | SDI receiver, serialiser, genlock parts, pixel clock | unknown | no document or driver names them |
 | DA1100: 32-bit universal PCI, half size, three slots on the 320, six on the 540 | established | DA1100 guide pp. 1 to 5, 63 |
 | DA1100 connectors, sample rates, clocks, WAVE device model | established | DA1100 guide |
-| DA1100 audio ASIC is a RAD1 (LSI L2A0470, "RAD1 REV B") | inferred (legible marking in one photograph) | U18 marking on the 030-1441-001 board photograph |
+| DA1100 is the PCI Digital Audio Board design, assembly 030-1441-001 | established | 007-3502-003 Table 1-2 (p. 8); silkscreen on the board photograph; the connector and feature match above |
+| DA1100 audio ASIC is a RAD1 (LSI L2A0470, "RAD1 REV B") | inferred (legible marking in one photograph; the board guide's RAD hinv line and the "RADICAL" silkscreen agree) | U18 marking on the 030-1441-001 board photograph; [DA1100 identity](#da1100-identity) |
+| DA1100 is board 13, PCI revision `0xd0` | inferred | "RADICAL" silkscreen against the driver's board 13 label; a supported card in an Origin 3000 or Onyx 3000 is 030-1649-001 or 030-1441-001 (Table 1-2 bars the 030-0950 boards there) and those captures report 13.0, but they do not say which of the two it was; no capture shows the raw byte |
 | DA1100 PCI id `10a9:0005` | inferred | public PCI ID list, `sgirad` name, connector set, RAD1 marking, IRIX driver registration |
 | DA1100 kernel device name `\\.\SgiRad1` | software expectation | `SgiTray.exe` `radHardwarePresent` |
 | DA1100 register file | inferred (same ASIC as the IRIX audio boards; Windows driver not held) | [devices/rad1](../../devices/rad1/README.md) |
