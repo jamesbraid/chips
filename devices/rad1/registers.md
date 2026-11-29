@@ -1,7 +1,7 @@
 <!-- generated from devices/rad1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 4b21d85c763861d7a32c047961a31e1d5d4b63b11faafda821c4b5a60ab71063 -->
+<!-- input sha256 340af96edf8e475ff9d681c3c8c785fc290e30d3e5e4395a0d6163ce68cbd61a -->
 
 # SGI RAD digital audio ASIC (PCI 10a9:0005) register contract
 
@@ -352,7 +352,7 @@ Analog-output level or mode. Written 2 on board modes 7 and 12, 0 on mode 13, an
 
 ### Register `clockgen_load`
 
-Loads one clock generator: set select bit 28 + n and the integer divisor minus one in the low bits. Rate = master / (divisor + remainder / denominator), with the remainder in clockgen_frac. Every store to this offset in the shipped drivers is 32-bit. Bring-up value 0x02000001 loads no generator (bit 25 is set in such words; meaning unknown). Linux writes flag bits 10:9 as 0x600 or 0x200 and the Octane PROM 0x400; their effect is unknown.
+Loads one clock generator: set select bit 28 + n and the integer divisor minus one in the low bits. Rate = master / (divisor + remainder / denominator), with the remainder in clockgen_frac. In the Octane driver build every store here that reaches the register block is a 32-bit sw (0x3c58, 0x4ac8, 0xa38, 0x7234, 0x7300). Two sd stores also use this offset: 0x19e4 in rad_create_ifs, into a software structure (inferred), and 0x2140 in rad_create_subcodes, onto the stack. Bring-up value 0x02000001 loads no generator (bit 25 is set in such words; meaning unknown). Linux writes flag bits 10:9 as 0x600 or 0x200 and the Octane PROM 0x400; their effect is unknown.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
