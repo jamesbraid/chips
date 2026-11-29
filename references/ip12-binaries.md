@@ -5,6 +5,7 @@ What the [IP12 platform page](../platforms/ip12/README.md) and [PIC1 page](../de
 | Item | Identity | sha256 |
 |---|---|---|
 | IRIX 5.3 install disc image (SGI disk label, EFS partition), the `dist/eoe1.sw` and `dist/eoe1.idb` pair, subsystem `eoe1.sw.unix` | disc, `eoe1.sw`, `eoe1.idb` | `a194caea63d280109c37d50be929c34a0f80a23c3e951c3cfa2af1315a0d8cad`, `070ab3b3447879f5c7e44fbe27430d9d2bc6db7d2983b096e2010e1ea7b45780`, `b2db306f94fb366a70fa6e07e55baa02e3924a312ddfaf05daf749271e5d344c` |
+| IRIX 5.3 network-install tree `irix-5.3.tar.gz` (the tree whose `dist/eoe1.sw` and `dist/eoe1.idb` match the pair above; read for `dist/sa`, the zero-length `dist/mr`, `stand/sash.IP12`, `stand/fx.IP12` and the release notes) | gzip tar | `c1112273043468fe3a7cabf5748c55ff47cf298e52d323d98e4122b096960539`; `dist/sa` `54000d0d4004239b28054d59cf5c39229cd704d78cba303af48021f1cb96d757` |
 | `usr/include/sys/IP12.h` | shipped header, cpu board defines for the R3000 Indigo | `beb33e5251627f22f3ae33e54439cc8308ab1b74ed4e25c112e57f3c09523078` |
 | `usr/include/sys/IP12addrs.h` | shipped header, physical memory layout | `7bcc8d6f7f3ab46649629ba4a1bdcc1c6af26dcfb052d1a8861677ff7558023f` |
 | `usr/cpu/sysgen/IP12boot/kernel.o` | linked kernel object, ECOFF, symbols present | `ca2ef95bbbdb07d1b93ee9170ffab38943192e6dccb506f750cf91d6ed0d19b9` |

@@ -252,6 +252,8 @@ delay slot with a `jal` on the fall-through path, which only works if `jal`'s li
 
 ## PROM
 
+The network boot and install path is on [the netboot page](netboot.md), the audio probe on [the audio page](audio.md).
+
 Images held: 070-8088-xxx (4.0.1 Rev C, Jul 9 1992, 256 KiB, the usable file is the `.bin`; its `.u56` twin is the same data with every byte pair swapped), 070-8088-002 (4.0.1 Rev D, Mar 24 1992, only a swapped `.u56` is held; swap
 it to read it), 070-8086-002 (4.0.1 Rev C, Feb 14 1992, a 512 KiB file of which the first 256 KiB is code). The reset vector is `0xbfc00000: j 0xbfc00200`. Their PIC1 behaviour is the sequence on the
 [PIC1 page](../../devices/pic1/README.md#bring-up-as-the-prom-does-it-binary). Hashes are in [references/prom-images.md](../../references/prom-images.md). The PROM has an EEPROM environment, a boot menu and serial and graphics consoles; none was read here.
