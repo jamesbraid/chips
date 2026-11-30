@@ -18,12 +18,11 @@ related chip (PIC from Bridge and XBridge) is stated as a hypothesis, inferred a
 
 ## Sources
 
-Allowed: shipped IRIX binaries and PROM images; the public IRIX source tree (by path); published specifications (title,
+Allowed: shipped IRIX binaries and PROM images; the public IRIX source tree; published specifications (title,
 number, revision); public Linux, OpenBSD and NetBSD drivers (file and version); published patents; published `hinv` and
 PROM-console captures, described generically; Usenet posts by message-id.
 
-Not allowed in any file, commit message or entry: vendor source text or internal identifiers beyond the function,
-symbol and string names the shipped binaries carry; paths into any private store or document library; names of the
+Not allowed in any file, commit message or entry: vendor source text, or source file names and paths (names from the IRIX source itself are fine; see `retools/docs/irix-source.md`); paths into any private store or document library; names of the
 emulator projects or people who work with this repository; machine nicknames from private archives. Write findings in
 your own words. Proprietary binaries live in `root/` (ignored) and are never committed.
 
@@ -31,7 +30,7 @@ your own words. Proprietary binaries live in `root/` (ignored) and are never com
 
 For a register or behaviour fact, take it from the highest source that states it and grade it by that source:
 
-1. IRIX source (public `irix-657m-src` tree): read it, write the fact in your own words, never copy source text, cite the path in the tree. A fact it defines is `established`.
+1. IRIX source (public `irix-657m-src` tree): read it, write the fact in your own words, use its names, never copy source text or name its files. A fact it defines is `established`. The rules: `retools/docs/irix-source.md`.
 2. Shipped binaries (PROMs, kernels, libraries): confirm the source matches what shipped, and the release differences (6.5.7 source, 6.5.22 and 6.5.30 binaries).
 3. Public Linux, OpenBSD and NetBSD headers and drivers: `established` once the IRIX source confirms them.
 4. Published SGI and vendor manuals.
