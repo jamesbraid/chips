@@ -796,7 +796,7 @@
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3042,"section":"How the tree is filled","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-and-xbridge","grade":"named-only","row":3080,"section":"Bridge and XBridge","state":"To do"}
 {"doc":"devices/bridge/README.md#what-the-census-does-not-reach","grade":"named-only","row":3081,"section":"What the census does not reach","state":"To do"}
-{"doc":"platforms/ip27/prom-console-input.md#which-prom","grade":"understood","row":3082,"section":"Which PROM","state":"Done"}
+{"doc":"devices/crosstown-ktown/README.md#sources","grade":"named-only","row":3082,"section":"Sources","state":"To do"}
 {"doc":"devices/mace/coverage.md#calendar-clock-user-ram-base-register-and-size-established-the-stride-conflicts-with-the-specification","grade":"named-only","row":3083,"section":"Calendar-clock user RAM: base register and size established, the stride conflicts with the specification","state":"To do"}
 {"doc":"devices/bedrock/README.md#what-the-prom-adds-to-the-census","grade":"named-only","row":3084,"section":"What the PROM adds to the census","state":"To do"}
 {"doc":"devices/scan/README.md#l2-and-the-rack-controller-image","grade":"named-only","row":3085,"section":"L2 and the rack controller image","state":"To do"}
