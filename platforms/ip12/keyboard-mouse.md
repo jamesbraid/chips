@@ -10,8 +10,8 @@ Labels are **established**, **inferred** and **unknown** per [AGENTS.md](../../A
 ## Which chip, which channels
 
 [public, established for the wiring] Sheet 17 draws two Z85C30PL chips on the HPC1's peripheral bus: U58, labelled "keyboard/mouse", and U52, "serial ports". Each is selected by its own
-chip enable (`SCC.CE0-`, `SCC.CE1-`) and shares `SCC.RD-`, `SCC.WR-` and the `A/B` and `D/C` inputs from `PBUS.ADDR`. On U58 channel A carries `KBD.TXD` and `KBD.RXD`; channel B has `MOUSE.RXD` in and
-no transmit line wired, so the mouse is receive-only. Channel A's RTS output goes to the net `LED.SEL`, an input of the LED driver U70 (sheet 25), and channel B's DCD and CTS
+chip enable (`SCC.CE0-`, `SCC.CE1-`) and shares `SCC.RD-`, `SCC.WR-` and the `A/B` and `D/C` inputs from `PBUS.ADDR`. On U58 channel A carries `KBD.TXD` and `KBD.RXD`; channel B has `MOUSE.RXD` in, and its
+TxDB pin (29) is on net `T1704`. Whether that transmit path is wired is unresolved at the scan's resolution, so the mouse is receive-only in software. Channel A's RTS output goes to the net `LED.SEL`, an input of the LED driver U70 (sheet 25), and channel B's DCD and CTS
 inputs go to the Ethernet `CSN` and `COLL` nets; what software does with either is **unknown**. U52 channel A is `SER0` and channel B `SER1` (data, RTS, DTR, CTS, DCD each).
 
 [binary, established] The IRIX 5.3 R3000 driver (`zduart.o` inside `sduart.a`) keeps six port records, port n being channel B of chip n/2 for even n and channel A for odd n, at the same
@@ -42,10 +42,10 @@ The same bit on the R4000 board is on the [INT2 page](../../devices/int2/README.
 
 ## What software does to the channels
 
-- **Line settings [binary, established].** The IRIX 5.3 keyboard module's termios block (`keyboard.a` `.data`) carries control flags `0x7b8`: eight data bits, receiver on, parity enabled and odd, one stop
+- **Line settings [binary, established for the flags and table entries; baud rates inferred].** The IRIX 5.3 keyboard module's termios block (`keyboard.a` `.data`) carries control flags `0x7b8`: eight data bits, receiver on, parity enabled and odd, one stop
   bit, hang-up on close, and speed code `0x8` in the low nibble. The mouse module's block (`mouse.a` `.data`) carries `0x4bc`: eight bits, no parity, one stop bit, speed code `0xc`. The driver's
   `mips_du_config` takes the low nibble of the flags as an index (zero means hang up) into a table of baud-generator time constants (`zduart.o` `baud_table`, `.data+0x84`): entry 8 is `0x00bd` (189) and entry
-  12 is `0x0016` (22), which with the same 3.672 MHz literal (`0x3807c0`) as the R4000 board is 600 and 4800 baud. The R4000 board's blocks are the same except that the speed is held in another
+  12 is `0x0016` (22), the baud figures are **inferred** from the Z85C30 time-constant formula, rate = clock / (2 × (TC + 2) × 16), at the 3.672 MHz literal (`0x3807c0`) the R4000 board also uses. By that formula entry 8 gives about 600 baud and entry 12 about 4781 (the nominal rate is 4800). No Z85C30 or Z8530 datasheet is in the Library to confirm the formula. The R4000 board's blocks are the same except that the speed is held in another
   field (`0x7b0`, `0x4b0`).
 - **The PROM [binary, established].** `0xbfc21498` fills its RAM port table (1052 bytes per record, control pointer at `+0x410`, data at `+0x414`, base `0xa03965a8`, the PROM's own order): console `0x1fb80d13`/`0x1fb80d17`, port 1
   `0x1fb80d1b`/`0x1fb80d1f`, **keyboard `0x1fb80d0b`/`0x1fb80d0f` (index 2)**, **mouse `0x1fb80d03`/`0x1fb80d07` (index 3)**, then `0x1fb80d23` and `0x1fb80d2b` (indexes 4 and 5), and also writes write registers 9 (zero), 15 (`0x08`) and 1
@@ -60,11 +60,11 @@ The same bit on the R4000 board is on the [INT2 page](../../devices/int2/README.
 - **The kernel [binary, established for the release bit].** `kbd_intr` in `keyboard.a` tests bit 7 of each received byte for key release as on the R4000 board; the mouse and keyboard modules are the same objects by name. The
   five-byte mouse packet and the keyboard control byte were not re-read on this board; they are the same published devices ([keyboard and mouse page](../ip20/keyboard-mouse.md)), so the protocol is **inferred** to be identical.
 - **The self-test [binary, established].** The PROM's keyboard/mouse diagnostic (`0xbfc31d54`, "Keyboard/Mouse diagnostic *FAILED*") runs internal loopback, external loopback and an "Apple compatibility" test over the channels
-  and refuses an external loopback on the mouse channel, which matches the schematic's missing mouse transmit line.
+  and refuses an external loopback on the mouse channel. That fits a mouse with no transmit path, but whether the schematic wires one is unresolved (see the wiring section).
 
 ## What a model needs, and what stays open
 
-- Two Z85C30 models at `0x1fb80d00` and `0x1fb80d10` on the low byte lane of the HPC1 window (three on a Personal IRIS), channel A the keyboard at 600 baud 8O1 and channel B the receive-only mouse at 4800 baud 8N1,
+- Two Z85C30 models at `0x1fb80d00` and `0x1fb80d10` on the low byte lane of the HPC1 window (three on a Personal IRIS), channel A the keyboard at 600 baud 8O1 and channel B the mouse, receive-only in software, at 4800 baud 8N1,
   `/INT` of each ORed into INT2 local 0 bit 5. The generator input is 3.672 MHz. These are the same models the R4000 Indigo needs. qtest: write the pointer-then-value sequence to `0x1fb80d0b`/`0x1fb80d0f`, send the
   byte `0x10` and expect `0xaa`, or `0x6e` and an id, back in read register 0; check local 0 bit 5 follows `/INT`.
 - Which of the chip's pins carry the clock, and the electrical meaning of the RTS and DCD wiring above, are **unknown** (the same open points as on [the R4000 board](../ip20/serial.md)). Whether a Personal IRIS keyboard

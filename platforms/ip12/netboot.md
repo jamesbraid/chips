@@ -27,22 +27,22 @@ read from its disassembly, and the IRIX 5.3 network-install tree and `eoe1` subs
   `stand/ide` through `dbootfile`.
 - **Install menu (`0xbfc13030` to `0xbfc131f8`).** "Select device for installation" lists disk, CD-ROM and tape devices found; a network install prompts `Enter the hostname of the server that has the installation
   software (e.g. hostname:directory):`, a tape install `Enter the hostname of the server with the tape drive`. For the network case the routine prepends `bootp()` to what the user typed unless it already has a `(`, and appends
-  `/sa(sash.` plus the board's name from a table (`IP12`, selected by inventory code 7, `0xbfc11e00`) and `) --m`. Read as a whole, the string handed to the boot command is **`bootp()<host>:<dir>/sa(sash.IP12) --m`**:
+  `/sa(sash.` plus the board's name from a table (selected by inventory code 7, `0xbfc11e00`) and `) --m`. There is no literal `sash.IP12` string: the PROM builds it from the fragments `sash.`, `(sash.` and `--m` plus a board-name table that holds `IP12` at offset 212204. Composed, the string handed to the boot command is **`bootp()<host>:<dir>/sa(sash.IP12) --m`**:
   the file `sa` is the standalone archive in the install directory, `(sash.IP12)` selects its member, and `--m` asks sash for the miniroot. The exact order of the fragments was not run (**inferred**); `bad sash filename
   format, can't load ide` is the error for a malformed member name.
 - **Variables.** `netaddr` (an address of the form the PROM validates, with warnings `'netaddr' is set to the default address` and `$netaddr is not a valid Internet address`), `srvaddr`, `gateaddr`, `hostname` and `eaddr`.
 
 ## What it sends and expects
 
-[binary, established; Rev C `0xbfc2b9f8` request, `0xbfc2bb04` send and retry, `0xbfc2bc94` reply check]
+[binary, graded per item; Rev C `0xbfc2b9f8` request, `0xbfc2bb04` send and retry, `0xbfc2bc94` reply check]
 
-- **BOOTP request.** A 300-byte UDP datagram to port 67 from port 68 (constants at `0xbfc2b2b0` and `0xbfc2b2e4`): op 1, hardware type 1, address length 6, transaction id from a generator at `0xbfc2c444`, client address
+- **BOOTP request.** A UDP datagram to port 67 from port 68 (constants at `0xbfc2b2b0` and `0xbfc2b2e4`, **established**), 300 bytes long (`li a1,300` at `0xbfc2ba1c`; **inferred**: the length was not traced to the packet): op 1, hardware type 1, address length 6, transaction id from a generator at `0xbfc2c444`, client address
   `$netaddr`, hardware address the board's Ethernet address, the boot string's host name in the server-name field and its file name in the boot-file field when the string has them. When the interface's flag `0x20` is set and
   `hostname` is non-empty it also writes the word `0xc01a330a` at offset 236 of the packet and the host name from offset 244; what the flag means was not traced (**unknown**), and the R4000 PROMs send no such field.
-- **Retries.** At most five sends; the wait before each retry is 5, 10, 15 and 30 (the unit was not read; seconds is **inferred**) when the flag is set and 5 otherwise.
+- **Retries.** The guard is `slti 5` at `0xbfc2bb70`, read as at most five sends (**inferred**: the exact send count was not traced). The wait before each retry is 5, 10, 15 and 30 (the unit was not read; seconds is **inferred**) when the flag is set and 5 otherwise.
 - **Reply check.** At least 300 bytes, op 2, the same transaction id and the board's own hardware address in the reply.
 - **After the reply.** A non-zero assigned address is applied and stored back in `netaddr`: `Setting $netaddr to %s (from server %s)`. A failure to bind prints `bootp bind failed`.
-- **TFTP.** A read request in `octet` mode with 512-byte blocks and lock-step acknowledgements; the PROM refuses a backward seek (`Backward seek on bootp device (not supported)`), reports `TFTP error: %s (code %d)`,
+- **TFTP.** A read request in `octet` mode (**established**) with 512-byte blocks (**inferred**: the block-size constant was not traced) and lock-step acknowledgements; the PROM refuses a backward seek (`Backward seek on bootp device (not supported)`), reports `TFTP error: %s (code %d)`,
   `tftp bind failed`, `tftp receive too large (protocol error)` and `tftpread: internal error, no connection`. That the file requested is the reply's boot-file field, as on the R4000 PROMs, was not re-read here (**inferred**).
 - **File names.** The R3000-specific names are `sash.IP12` (inside `sa`), `fx.IP12` and `stand/ide`; no `unix.IP12` name appears in the PROM.
 
