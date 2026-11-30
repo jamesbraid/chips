@@ -20,8 +20,7 @@ No earlier audio board exists in what is held; "HAL1 or earlier" is therefore an
 finds (below).
 
 The headphone gain converters at HPC1 `+0xd30` and `+0xd34` (the fourth block of the serial window) are one AD7528 dual multiplying DAC (U16, sheet 30). [public, established] Its chip select is the net
-`SCC.CE3-` (the fourth peripheral-bus chip enable; the two Z85C30 chips use `CE0-` and `CE1-`), its write strobe `SCC.WR-`, its data lines `PBUS.DATA` and its channel-select input `PBUS.ADDR`;
-its reference inputs are the two `AUD.UBLO` levels and its outputs go through an AD712 and an LM2877 to the headphone jack and speaker. So the block is not a serial chip, and the PROM's
+`SCC.CE3-` (the fourth peripheral-bus chip enable; the two Z85C30 chips use `CE0-` and `CE1-`), its write strobe `SCC.WR-`, its data lines `PBUS.DATA` and its channel-select input `PBUS.ADDR`. The mapping of `+0xd30` to `SCC.CE3-` is **inferred** from the block spacing; no decoder was traced. Its reference inputs are the two `AUD.UBLO` levels and its outputs go through an AD712 and an LM2877 to the headphone jack and speaker. So the block is not a serial chip, and the PROM's
 byte stores of zero to `+0xd33` and `+0xd37` (Rev C `0xbfc00554`, `0xbfc00560`) set both channels' codes to zero, which is a mute (**inferred**: the DAC multiplies its reference by the code).
 There is no third Z85C30: the `CE2-` block at `+0xd20` has no chip on the Indigo (the schematic ties that `DUART2` interrupt input high), so the PROM's resets there reach nothing.
 
