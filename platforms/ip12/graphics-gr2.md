@@ -38,3 +38,19 @@ Route: PIC1 documentation (not held), or on hardware a run of the PROM's own gra
 
 What a model needs: INT2 local 1 bit 1 reads **0** on an Indigo whose slot can hold an LG1 or GR2 (a model option for a Personal IRIS, which reads 1 with a GR1), so the PROM sets `cpuctrl` bit 8. The bit itself can be a stored
 bit with no effect. qtest: with the strap clear, run the PROM's start-up read and check `cpuctrl` bit 8 afterwards is set; with it set, check the bit stays clear.
+
+## The PROM's graphics power-on test
+
+What the Rev C PROM does to a GR2 at power-on, and what it needs back. [binary, established] unless marked; addresses are the PROM's own, Rev D has the same code (the DMA routine's token store is at `0xbfc07764` there).
+
+**Call chain.** The power-on self-test (`0xbfc03150`) calls the graphics check (`0xbfc03960`). That tries an LG1 first (`0xbfc062c0`), then the GR2 probe and bring-up (`0xbfc069c0`, board base `0xbf000000`), which ends in the routine at `0xbfc210f0`: it loads the PROM's own HQ2 and GE7 images (`0xbfc21090` and `0xbfc210c0` return them, at `0xbfc3ab84` and `0xbfc38880`), writes 0 to `+0x6a070` and `+0x6a078` to start the microcode, and sends INIT, COLOR and a rectangle. If a board answered, `0xbfc07be8` runs four tests and adds their results: DAC (`0xbfc06c38`), VC1 (`0xbfc07aa0`), XMAP (`0xbfc07290`) and "CPU to bitplanes DMA" (`0xbfc07058`). A non-zero sum prints the failure, flags the board as failed (`0xbfc1eaa4`) and makes the graphics check return 2; no board gives 1; a board that passes and is taken as console gives 0 (a board that passes but cannot be made the console, when `console` is `g`, also gives 2, **inferred** from the helper's use). A return with bit 1 set makes the self-test re-run the audio probe with tune 2, which adds a second audio inventory node ([audio page](audio.md#why-the-audio-processor-line-can-print-twice)).
+
+**The DMA test** is the routine at `0xbfc06efc` called twice from `0xbfc07058`: a 256-word ramp is written to the row y = 0 (x = 0 to 255) and read back, then the same at y = 1023, and the words that differ are counted. For each transfer it
+1. builds a PIC1 descriptor array for the buffer (`0xbfc06d08`; [one descriptor per page](../../devices/pic1/README.md#graphics-dma), graphics address `(board + 0x6a068) & 0x1fffffff`, last entry marked with bit 15);
+2. stores 0 to `fin1` (`+0x6a048`), then 1 (write) or 0 (readback) to the FIFO window at `+0x40684` and the four words x0, y0, x1, y1 to `+0x40000`;
+3. writes the array's physical address to `dabr`, zero to `gdma_start`, and polls `sysid` bit 3 about 100 times with a 200 microsecond delay call, printing "Time out. DMA still not completed." if it never sets (`0xbfc06e64`);
+4. polls HQ2 status bit 2 (`+0x6a040`, `fin1`) up to 20 times, each after a 1000 microsecond delay call, printing "DMA test: GE7 not responding." and failing when it stays clear; on success it stores 0 to `fin1` again.
+
+The word at `+0x40684` is HQ2 FIFO slot 417, which exists only in the PROM's own microcode image, not in the microcode IRIX loads later. What that command takes and what it does is in the gr2 repository's pipeline page ("Slot 417"): five words, a rectangle transfer, and the finish flag rising at the end of the routine. The IP20 PROMs do not send it: 4.0.5G has a copy of the same routine that stores slot 9 and is never called, and 4.0.5D has none.
+
+So a board model must, for the PROM to pass: accept the five-word command, move the DMA'd words to or from the rectangle, and make status bit 2 read 1 within 20 ms after `sysid` bit 3 sets. The PROM clears `fin1` before it starts, so a model that raises it when the command has been consumed also passes. Without it the board fails its power-on test, the PROM logs "DMA test: GE7 not responding." and its inventory lists the audio processor twice.
