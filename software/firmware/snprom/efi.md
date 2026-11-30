@@ -1,5 +1,7 @@
 # The PROM's EFI component (SAL 5.04, SHub 1)
 
+The SHub 2 image's EFI (4700, build differs) is read on [efi-shub2.md](efi-shub2.md).
+
 What the FIT's EFI component is, how SAL_B enters it, which configuration tables it installs, how its console reaches
 the system controller, where its variables live, how it finds a boot loader on disk, and what an emulated machine has to
 provide for it to reach the boot manager menu. It closes stage 4 of [the Altix 350 boot path](../../../platforms/sn2/boot-path.md#4-efi).

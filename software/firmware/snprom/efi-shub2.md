@@ -1,0 +1,107 @@
+# The SHub 2 PROM's EFI: what the hand-off and the start-up need to reach `Shell>` (Altix 4700)
+
+Question. What must exist for the SHub 2 PROM (`shub2snprom.bin`, snprom 10.54 build 70399, SAL 1.54, sha256 `3ea833181fda8968a5297043f2260d2fc255983ecca1d418292ee008b5e2c793`, base `0xff400000`) to hand off to its EFI and for that EFI to reach the `Shell>` prompt on an Altix 4700, with or without the base I/O blade? The PROM stages up to the jump are on [the SHub 2 to-shell page](../../../devices/shub/shub2-to-shell.md); the EFI account in [efi.md](efi.md) and [efi-boot.md](efi-boot.md) is the SHub 1 image's (SAL 5.04). This page reads the SHub 2 image's own hand-off builder and EFI component and compares them with it. The disk chain behind the EFI is [the 4700 I/O chain page](../../../platforms/sn2/altix-4700-io-chain.md) and [the TIOCP storage contract](../../../devices/tiocp/storage-contract.md).
+
+**Grades.** *established*: read in the listing of the image or of the expanded component. *software expectation*: what the code needs or tolerates, never a hardware fact. *inferred*: reasoned, reason given. *unknown*: not settled, with the route. Nothing was run and no hardware was read.
+
+**Method.** The FIT components were cut out of the image by their FIT entries and gunzipped (zlib, window 31) in the toolchain container; they are not committed. `ia64-linux-gnu-objdump -d` of each expanded ELF and of the flat PROM image was read for every constant, width and branch below. Ghidra's decompiler was used for structure (callers, argument order). Addresses of the EFI component and of the SAL runtime are ELF addresses of the expanded file (the Ghidra export adds `0x100000`); `0xff......` addresses are PROM machine addresses.
+
+| FIT entry | Type | Address in the image | Expanded size | sha256 of the expanded file |
+|---|---|---|---|---|
+| 11 SAL runtime | `0x12` | `0xff677000` | 996,184 | `09a4c6b8160238071daeb93b7771b806f5f80d04e32f5aa470b6386738190b72` |
+| 12 BIOS emulator | `0x13` | `0xff6b6c00` | 619,440 | `4f2c42619ab132bc598091143b8f510a5a3849f0c2ace2115ff4689925e6c4b1` |
+| 13 EFI | `0x1f` | `0xff6cd6c0` | 2,454,584 | `d93276b087c8b6821e95f85dd2eaffb7ddcda858ce254dbd8c312a3a5ea6c4b8` |
+| 14 driver archive | `0x22` | `0xff78cc80` | 860,160 (tar) | `bb432c82a85680995de521bd0e0d415d77714605992bc46d40f00c76c309cb9c` |
+
+The EFI is an IA-64 ELF shared object (entry `0x5000`, one RWE load segment, 15 sections). It is a different build from the SHub 1 one (2,495,544 bytes there): it reads the SHub 2 chip registers, listed below.
+
+## Short answers
+
+| Question | Answer | Rating |
+|---|---|---|
+| Does `Shell>` need the base I/O blade, a disk, a TIO or a router? | No. The EFI's PCI root bridge asks SAL `0x02000056` for each segment and bus and builds a root bridge only for a non-null answer; with none it returns and start-up goes on. Console, memory map, SAL system table and the variable store are what it needs. | established for the root-bridge loop; inferred for the whole path (not run) |
+| How does it reach `Shell>`? | Debug word bit 10 (`0x400`, "plain console") set: straight to the shell. Clear: the boot manager loop, whose default options end with the built-in shell. | established for the two branches in `MainEntry`; inferred for the fall-through to the shell (as on SHub 1) |
+| What does the PROM hand over? | A `0x58`-byte record and the call `MainEntry(1, record)`; the layout differs from SHub 1 in the variable-store words. | established |
+| What must the chip and the SAL runtime answer before the first prompt? | Section 3 and the checklist in section 4. | established (accesses); software expectation (values) |
+
+## 1. The hand-off record (SHub 2, `0xff51db70`, established)
+
+`0xff519770` loads "SAL runtime", "Bios Emulator" and "EFI" ([to-shell page section 7](../../../devices/shub/shub2-to-shell.md#7-the-last-stage-and-the-console); its only chip access is the memory-present read `0x1_0010`), then `0xff51db70` allocates `0x58` bytes, zeroes them, fills the record, prints `SAL->EFI handoff at 0x%llx`, stores the record address and the value 1 as the two arguments, and the caller calls the EFI entry. The record, with the SHub 1 values from [efi.md](efi.md#2-the-hand-off-from-sal_b) beside it:
+
+| Offset | SHub 2 value | Builder | SHub 1 |
+|---|---|---|---|
+| `0x00` | count of memory descriptors | `0xff4d5da0` (prints `%d memory descriptors at 0x%llx`) | same |
+| `0x08` | pointer to the descriptor array | same | same |
+| `0x10` | `0x1fffc00` | | same |
+| `0x18` | pointer to the SAL system table (`0xe0` bytes, five entries, `SAL system table at 0x%llx`) | `0xff51e4c0` | same |
+| `0x20` | 0 (no MPS table) | listing `0xff51dc60` | same |
+| `0x28` | 0: the ACPI 1.0 RSDP builder only stores 0 | `0xff580060` | same |
+| `0x30` | pointer to a `0x24`-byte ACPI 2.0 RSDP (`RSD PTR `, revision 2; `ACPI 2.0 rsdp at 0x%llx`) | `0xff57d9a0` | same |
+| `0x38`, `0x40` | `0x1fffc00`, `0x1fffc00` (the SAL callback entry pair) | listing `0xff51dc26`, `0xff51dc56` | same |
+| `0x48` | **6** (variable-store bank count) | listing `0xff51dc2c`, `0xff51dc36` | `0x10` |
+| `0x50` | **`0x20000`** (variable-store bank size) | listing `0xff51dc3c`, `0xff51dc50` | `0x10000` |
+| `0x58` to `0x70` | not written; EFI reads them | | same |
+
+Descriptor array (`0xff4d5da0`; structure from the decompiler, the types and constants re-read): per populated node and bank an entry of type 7 (conventional) when the memory record's bit 0 is set, type 8 (unusable) when clear, with a length of the bank size less one thirty-second; with attribute 9; then one type `0xb` (memory-mapped I/O) entry of attribute `0x8000000000000001` for the 16 MiB at `0xff000000`. EFI asserts if no conventional entry exists, so one populated bank is the minimum ([efi.md](efi.md#2-the-hand-off-from-sal_b)). The arithmetic of the base and length was not checked in the listing.
+
+**The record's last four words.** As on SHub 1: EFI reads `+0x58` to `+0x70` and the allocation is exactly `0x58` bytes, so what follows is whatever the arena holds. A model that builds its own record should write zeros there (no option ROM table, a null core-image record). Established for the sizes; the arena contents unknown, as on SHub 1.
+
+## 2. The EFI start-up on SHub 2 (`MainEntry`, established)
+
+`MainEntry(1, record)` returns at once when the first argument is 0 (`0x5016`). In order (listing addresses in the EFI component): `PlInitializeTables` (`0x5110`), `PlInstallMemoryMap` (`0x513c`), the record's pointers installed as configuration tables (`+0x18` SAL system table, `+0x20`, `+0x28` and `+0x30` as written in section 1; the call is made for each, and what the installer does with a zero pointer was not read here; the option ROM table only when record `+0x58` is non-zero), `PlInitSalPalProc(record +0x38, +0x40)` (`0x54cc`), `PlTimer(1, 10, handler)` (`0x54fc`), `InitializeLib`, `BuildEfiCoreImageHandle` (record `+0x68`, `+0x70`), `PlInitWatchdogTimer`, `SnStartIo` (`0x558c`: SAL `0x02000045` with a 16 MiB pool buffer), `PlInstallBaseDevices(1, record +0x48, +0x50)` (`0x55bc`), the language variables, then the driver registrations. The registration list is the SHub 1 one name for name: `AltixPciRootBridge`, `PciBus`; with debug word bit 10 clear `USBOhciHC`, `UsbBusDriver`, `UsbKeyboardDriver`, `UsbMouseDriver`, `USBMassStorageDriver`, `PciVgaMiniPort` and `VgaClass` (only if a VGA device was chosen), `GraphicsConsole`, `SNSerialConsole`, `Terminal`, `ConPlatform`, `ConSplitter`, then connect and set the console variables; with it set only `SNPlainConsole` and `ConnectAllDriversToAllControllers`. Then `SNConsoleCallbackRegister(1)` (SAL `0x0200002d`), the banners, `SataBus`, `ScsiBus`, `ScsiDisk`, `Ioc4AtapiScsiPassThru`, `QlogicScsiPassThru`, `Sil0680ScsiPassThru`, `DiskIo`, `Partition`, `Fat`, `Snp3264`, `PxeBc`, `PxeDhcp4`, `PlLoadDrivers` (the type `0x22` archive: `drv_fpswa.efi`, `drv_lsisas.efi`, `drv_b57undi64.efi`), and `PlInitializeInternalLoad`, which installs the protocol the built-in shell option is made from (GUID `d65a6b8c-71e5-4df0-a909-f0d2992b5aa9`).
+
+The last step (`chipset_dipsw_get(10)` at the end of `MainEntry`):
+
+- **bit 10 clear:** an endless loop that runs the internal commands `bootmgr` and `bmaint` (`InitializeBootManager`, `0x109760`: read variables, load drivers, `BmBootNextOption`, then `BmBootMenu` forever). With no `Boot####` variable `BmSetDefaultBootOptions` makes one option per removable block handle, then per file system, per simple network and per internal-shell handle, writes `BootOrder` as 0, 1, 2, ... and `Timeout` as 7 (`0x241a20`, read here). `BmBootMenu` runs `BmLoad` on the first option after the timeout and moves to the next on failure (`0x243960`). **Established** for those routines; **inferred** that an empty machine ends at the shell option (the loop was read, the end state not run), as on SHub 1.
+- **bit 10 set:** prints, `BmPlatBanner` (`HinvReport`), `ConnectAll`, `PlStartShell` (`0x106600`: registers the shell's built-in commands and starts the shell, whose prompt string is `%EShell> `). Established.
+
+Both branches test the same register, so the L1's answer to the debug-switch request (`0x0001`, [to-shell page](../../../devices/shub/shub2-to-shell.md#7-the-last-stage-and-the-console)) decides. The PROM asks on the console when the L1 does not answer; which word a 4700 gets is unknown.
+
+## 3. What the EFI and the SAL runtime touch before the first prompt
+
+**Chip registers read by the EFI itself (established, listing).**
+
+| Register | By | Use |
+|---|---|---|
+| R `0x2_101d_0380` (8 bytes, `chipset_dipsw_get`, `0x1349a0`) | `MainEntry` | the debug word; bit 10 chooses the console and the shell route. The same word the PROM stages write ([to-shell page](../../../devices/shub/shub2-to-shell.md)). SHub 1's EFI read `0x81_5003_1560` instead |
+| R `0x2_101c_0000` (`chipset_rtc_time`, `0x134010`) and `0x2_1006_0700` (`chipset_rtc_period`, `0x133fa0`) | `Stall`, timers, time | the real-time counter and its period: period = ((register >> 4) & `0x3ff`) x 10 + 10. `chipset_rtc_sleep` (`0x134130`) busy-waits on the counter and loops forever if it does not advance. With `cpuid[2]` = `0xaeeeeeee8badbeef` the wait is shifted right by 7 and the spin delay skipped |
+| R `0x2_1006_0f00` (node id, bits 63:32) and R `0x2_101d_0c00` (read in the listing; the decompiler shows the word at `+0x38` of what it holds being used as a mask) | `chipset_get_nasid` (`0x134340`) | the local NASID, masked; the second register must read back what the PROM stored there |
+
+**SAL calls EFI makes (ids found as `movl` immediates in the EFI component; arguments from the call sites; the SAL runtime table is `0xb4590` in the expanded runtime).** Only those on the path to `Shell>` are listed.
+
+| Id | EFI caller | What the SHub 2 runtime does |
+|---|---|---|
+| `0x02000045` | `SnStartIo` | forwarded to the PROM (`0xff544b10`) with the buffer, its size `0x1000000`, 0 and 1: `0xff551a80` calls a set-up of the 16 MiB pool (`0xff551220`, only when the third argument is 0) and rebuilds the I/O objects (`0xff54d6e0`, `0xff569520`, `0xff58e350`, `0xff54f8e0`, `0xff550430`, `0xff54d9b0`, `0xff568b60`, two calls on the object at offset `0xc0` of the structure the word at `0x1000040` points to); status 0 on success, -3 otherwise. `SnStartIo` ignores the result. The bodies were not read here (structure only) |
+| `0x02000021`, `22`, `23`, `26`, `28`, `29`, `2b`, `2c` | the consoles | runtime handlers (`salruntime_console_*`): each calls the console device of the CPU (`get_rt_console_device`: a per-CPU table indexed by the word at offset `0x88` of the structure the word at `0x1000040` points to) through its method table (puts at `+0x30`, poll `+0x10`, read-char `+0x18`, flush `+0x38`). Status -3 on a failed put or read. Where the device's characters go (the L1 over the UART, [shub2.md](../../../devices/shub/shub2.md)) was not traced for the runtime: unknown |
+| `0x0200002d` | `SNConsoleCallbackRegister(1)` | `0xff4f4d50`: for each node in the node list at `0x1000038 + 0x18` it builds a console object (`0xff4cf140(0x8c, ...)`) and stores it at node record `+0xe8`; -1 when one cannot be built or the call is repeated. EFI's use of the status was not read |
+| `0x02000008` | `PlInitNvVarStoreFlash`, the variable engine | forwarded to `0xff53bb60`. **New on SHub 2:** op 4 accepts a bank count below 7 and a bank size up to `0x20000` (else it zeroes the count and returns -2); ops 2 and 3 address flash byte `0x140000 + bank * 0x20000 + offset`; op 1 erases block `bank + 10` of 128 KiB (the same 128 KiB banks). So the store is 6 banks of 128 KiB at flash `0x140000..0x1fffff`, not SHub 1's 16 x 64 KiB at `0x100000`. Per-node flash methods (`+0x40` map, `+0x48` reset, `+0x50` probe) and the "Flash PROM on node %d not writable" message are as on SHub 1. A failed probe is not an error ([efi-boot.md](efi-boot.md#1-boot-options-and-the-variables), SHub 1) |
+| `0x0200000a`, `0x0200000b` | set and get time | `0xff42f290`, `0xff42efa0`: time from the PROM's clock object (reached through the word at `0x1000038`, offset `0x48`); -3 when it fails. Where the clock object's value comes from was not read |
+| `0x02000056`, `0x02000057`, `0x02000052`, `0x01000010`, `0x01000011` | the PCI root bridge | one handler `0xff542e20`; for no I/O the answer to `0x56` is a null bus ([TIOCP storage contract](../../../devices/tiocp/storage-contract.md)) |
+| callback `0x6000` (the timer) | `PlTimer(1, 10, ...)` | `salruntime_timer` (`0x104f50`): op 1 `cpu_timer_start` stores the RTC time and the two handler words in the CPU's record, takes the ITC frequency from PAL's frequency ratios or, when that is -1, twice the chipset's front-side-bus frequency, and sets the interval timer: `ar.itc` := 0, then `cr.itm` and `cr.itv` (listing `0xff4b4090..0xff4b4100`); op 3 cancels; any other op returns -2 |
+
+**The PCI root bridge loop** (`InitializeAltixPciRootBridge`, `0x134810`, structure from the decompiler). It calls SAL `0x56` for segment s, bus b. With the PROM's PCI-domain state off it walks segment 0 and buses 0 to `0x20`; with it on, segments 0 up to the PROM's maximum and bus 0 each. A non-null bus pointer gets a `0x180`-byte root bridge record (signature `iofi`), a device path and a scan of devices 0 to 31, functions 0 to 7 by config reads through SAL `0x01000010` (register 0 as 2 bytes, then `0x10` bytes of header); a vendor of `-1` ends the device. A null answer builds nothing. A failure to allocate returns 0 from the driver, which EFI ignores.
+
+## 4. Ordered checklist for a model that must reach `Shell>`
+
+1. **The PROM stages to the jump** as in the to-shell page, with the L1 answering debug-word request `0x0001` (bit 10 set to go straight to the shell; clear to see the boot manager). *(established)*
+2. **Memory.** At least one populated bank with the memory-present read `0x1_0010` non-zero, so the descriptor builder emits a type 7 entry. *(established)*
+3. **FIT components** present: "SAL runtime" (`0x12`), "Bios Emulator" (`0x13`), "EFI" (`0x1f`), and the type `0x22` archive if the drivers are wanted. *(established)*
+4. **At the jump:** `MainEntry(1, record)` with the record of section 1; zeros for `+0x58..+0x70`; `+0x48` = 6 and `+0x50` = `0x20000` for the store geometry. *(established)*
+5. **Chip words the EFI reads:** `0x2_101d_0380` (debug word), `0x2_101c_0000` advancing with `0x2_1006_0700` giving a plausible period, `0x2_1006_0f00` and the pointer at `0x2_101d_0c00` the PROM wrote. A frozen RTC hangs `Stall`. *(established for the accesses; software expectation for values)*
+6. **SAL runtime** answering the console ids with status 0 and the character or ready flag, `0x02000045` with status 0, `0x02000008` ops 4, 2, 3 and 1 with the geometry above (a flash that does not probe still works for the current boot), `0x0a`, `0x0b`, `0x0200002d`, and the physical-mode forwarding of the ids that use it. *(established for the calls; the console's data path is unknown)*
+7. **Timer.** The CPU's interval timer (`ar.itc`, `cr.itm`, `cr.itv`) must run and interrupt: `PlTimer` arms it at start-up and the boot manager's 7 second countdown and every EFI event timeout depend on it. Stall does not (RTC busy-wait). *(established for the arming; inferred for the dependence)*
+8. **No PCI bus** needs to exist: SAL `0x56` answers a null bus for every segment and bus. *(established for the loop)*
+9. **PAL.** EFI calls PAL for the ratios and for cache flushes; exact calls and their tolerance were not read. *(unknown)*
+
+## 5. Still unknown, and what would settle it
+
+| Unknown | Route |
+|---|---|
+| Where the runtime's console characters go on SHub 2 and what the console device's method table does (per-CPU table indexed from the structure at `0x1000040`, offset `0x88`) | read `console_probe` and the `e` object's put and poll methods in the SAL runtime (`salruntime_console_*`, `console_shared_*`); the SHub 1 equivalent is [boot-sequence.md](boot-sequence.md#console-path) |
+| What `0x02000045` does in full and whether EFI tolerates its failure | read `0xff551a80` and the objects it rebuilds; `SnStartIo` ignores the result |
+| Where `0x0a`/`0x0b` get the time (`0xff42f290`, `0xff42efa0`, the clock object at offset `0x48` of the structure the word at `0x1000038` points to) | read the object's writer and `0xff42e870` |
+| The values of the five SAL system table entries after the entry-point descriptor (`0xff51e030`, `0xff51e080`, `0xff51e0b0`, `0xff51e3e0`, `0xff51e440`) and the table's checksum rule | read the five writers; EFI uses only entry 0 ([efi.md](efi.md#3-configuration-tables-and-where-sn2-data-lives)) |
+| The descriptor arithmetic (`0xff4d5da0`) and the `0xff4def70` range split | read the routines in the listing; the memory-map page for a lone node ([efi-boot.md](efi-boot.md#efi-memory-map-on-a-lone-node)) is the SHub 1 account |
+| Whether the 4700 IA blade changes the EFI's start-up: a TIO and TIOCP only add root bridges and devices (section 3), but the node list at `0x1000038 + 0x18` also feeds the callback registration | read `0xff4f4d50` and `0xff4cf140` with a TIO node in the list |
+| The debug word a real 4700 reports and so whether it boots to the menu or the shell | the L1 reply to request `0x0001`, or a console capture |
+| PAL calls EFI makes (frequency ratios, cache flush, cache preload) | read `RtPlCacheFlush` and `PlTimer`'s callers in the EFI component |
