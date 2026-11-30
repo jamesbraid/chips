@@ -16,7 +16,7 @@ The console-choice side (what `ConsoleIn` becomes when no keyboard component exi
 | Fact | Rating |
 |---|---|
 | `firmware/IP30prom.bin`, 879312 bytes, sha256 `ee4722ca6f9b821f...` (the inventory row in `generated/inventory/binaries.jsonl` carries the first 16 hex digits) | established |
-| The whole image is linked at `0x9fc00000` plus the file offset, code and data alike. Of 1104 distinct `jal` targets in file offsets `0x30000` to `0x90000`, 622 land on a stack-adjust function prologue; the same targets shifted by `0x1000` give 16. Every function named below starts at its listed address. Data tables hold 64-bit sign-extended pointers `0xffffffff9fcXXXXX` that name strings at file offset `0xXXXXX` (for example the name `IOC3 keyboard/mouse` at `0x94628` is pointed to from `0xb499c`) | established |
+| The whole image is linked at `0x9fc00000` plus the file offset, code and data alike. Of 1104 distinct `jal` targets in file offsets `0x30000` to `0x90000`, 622 land on a stack-adjust function prologue; the same targets shifted by `+0x1000` give 16. Every function named below starts at its listed address. Data tables hold 64-bit sign-extended pointers `0xffffffff9fcXXXXX` that name strings at file offset `0xXXXXX` (for example the name `IOC3 keyboard/mouse` at `0x94628` is pointed to from `0xb499c`) | established |
 | The earlier statement that the main program's link address was not settled, and that its string references are not `0x9fc` addresses, is wrong. Code builds string addresses as a 64-bit sum: `lui`/`daddiu` of a per-module string-pool base with `0x9fc9` high half, then fixed offsets from that base. A search for `lui 0x9fc9` plus the string's own low half therefore finds nothing, which is why the strings looked unreferenced | established |
 | Program variables live in RAM at `0xa800000020f.....`, outside the image; the image holds only their initial tables | established |
 | IOC3 registers are reached through `0x9000000000000000 | 0x1f600000` (uncached physical window, base `0x1f600000`), always as 32-bit loads and stores | established |
@@ -102,7 +102,7 @@ Let f0 and f1 be the flags returned for ports 0 and 1 (1 keyboard, 2 mouse, 4 se
 |---|---|---|
 | `f0` and `f1` both have flag 1 | fail bit `0x1000` (keyboard diagnostic failed) | `0x3a03c`-`0x3a100` |
 | `f0` and `f1` both have flag 2 | fail bit `0x2000` (mouse diagnostic failed); replaces `0x1000` | `0x3a048`-`0x3a05c` |
-| `f0` or `f1` has flag 4 | fail bit `0x1000` | `0x3a064`-`0x3a06c` |
+| `f0` or `f1` has flag 4 | fail bit `0x1000` | `0x3a064`-`0x3a09c` |
 | neither port has flag 1, `console` is unset | no further failure | `0x3a0b0`-`0x3a0b8` |
 | neither port has flag 1, first byte of `console` is not `g`/`G` | no further failure | `0x3a0c0`-`0x3a0d0` |
 | neither port has flag 1, `console` starts `g`/`G`, `nogfxkbd` is unset | fail bit `0x1000` | `0x3a0d8`-`0x3a0f8` |
@@ -146,12 +146,12 @@ With blank NVRAM the PROM's default for `console` is `g` and for `nogfxkbd` empt
 1. `0x32d38`: looks up `fastfan`; only a RAM halfword changes (`0x330b8`). No effect on the wait.
 2. `0x32da4`: calls the re-initialisation routine `0x333f0` with argument 0. When the running CPU matches the word at `0xa800000000000410` (taken to be the boot CPU; inferred) it runs the standard-I/O setup `0x4c7d8` (at `0x334e8`), which opens the console (`0x4c978` calls the console-open routine `0x4caa4`).
 3. `0x32dac`: a zero result jumps to the normal start (`0x32f2c`). Nonzero continues.
-4. `0x32db4`: looks up `diagmode`. If it is unset, go to the wait. If set, `0x32dc8` searches it for the substring `dc` (`0x8fa18`); a match prints `Diagnostics failed.` / `Continuing with diagmode=dc.` (`0x92238`) and returns without waiting. No match goes to the wait.
+4. `0x32db4`: looks up `diagmode`. If it is unset, go to the wait. If set, `0x32dc8` searches it for the substring `dc` (`0x8fa18`); a match prints one string (`0x92238`) whose lines are `Diagnostics failed.` and `Continuing with diagmode=dc.`, and returns without waiting. No match goes to the wait.
 5. The wait, `0x32df4`-`0x32e28`: `0x8a1cc(0x3498c, 1, 1)`, then print `\nDiagnostics failed.\n[Press any key to continue.]` (`0x92270`, via `0x8bab0`), then `0x8a468`, then `0x3498c`. The returns of `0x8a1cc` and `0x8a468` are not examined.
 
 What each piece does:
 
-- `0x8a468` calls the PROM's read entry (`0x4f7f0`) once on handle 0 for one byte and returns the byte, or -1 on error. There is no timer, no loop and no retry around it, and the byte is not compared with anything: any one byte, or an error return, ends the wait. Established.
+- `0x8a468` calls the PROM's read entry (`0x4f7f0`) once on handle 0 for one byte and returns the byte, or -1 on an error or when the read count is not 1. There is no timer, no loop and no retry around it, and the byte is not compared with anything: any one byte, or an error return, ends the wait. Established.
 - `0x8a1cc` does anything only when `0x8061c(1)` is true: before the console is open that tests that `console` starts `g`/`G`; afterwards it asks handle 1 for its device class and tests for the value `0x14` (`0x4cfc4`-`0x4cfdc`), which I take to mean a display. In that case it stores `0x3498c` in a record and issues two control calls on handle 1. After the serial fallback handle 1 is serial and it does nothing. What it shows on a display is inferred from the arguments and not traced.
 - After the byte, `0x3498c` is the PROM's main routine; the normal pass path calls the same address (`0x32f58`, `0x331ec`, `0x337c4`). Everything that follows (autoboot, menu, command monitor with its `>> ` prompt in pool `0x92ab0`) is that routine's, not the diagnostic's. Established that the same routine is reached; its internals were not traced.
 
@@ -176,12 +176,12 @@ The serial driver's read loop (`0x5e084`-`0x5e164`) spins calling the PROM's pol
 
 For the PROM to reproduce a real Octane's behaviour:
 
-1. Accept a 32-bit write of `0x00c00000` at `+0x9c`; read it back with bits 7 and 11 (`0x880`) clear. Anything else fails the test with "Keyboard/mouse controller diagnostic" before any port is probed. Established.
-2. Keep ctl bits 0 and 1 (transmit pending) clear after a transmit write. If they stay set, each send costs up to 25 ms of extra polling; the PROM does not fail on it. Established.
-3. Make `+0xa0` and `+0xa4` read-only 32-bit receive words: bits 31:29 valid flags for slots 0 to 2, bytes at 23:16, 15:8, 7:0, parity flags at 26:24 clear. Absent device: all of bits 31:29 and 26:24 clear. Established.
-4. Accept 32-bit writes at `+0xa8` and `+0xac`; the PROM writes the byte `0xf2` in the low bits. Established.
-5. For a keyboard: have `0xaa` in slot 0 of the receive word when the port is first read, about 5 ms after the test starts (that alone passes the test), and answer an `0xf2` write within 25 ms with `0xfa`, `0xab`, `0x83` (the three slots of one word, or across reads). No `0xfc` ever. Established. The later installer needs the `0xf2` answer, not the `0xaa` (it never relies on the self-test byte).
-6. For a mouse: `0xaa` then `0x00` in slots 0 and 1; and `0xfa` then `0x00` after `0xf2`. Never present a keyboard on both ports or a mouse on both. Established.
+1. Accept a 32-bit write of `0x00c00000` at `+0x9c`; read it back with bits 7 and 11 (`0x880`) clear. Anything else fails the test with "Keyboard/mouse controller diagnostic" before any port is probed. Software expectation (what the PROM requires).
+2. Keep ctl bits 0 and 1 (transmit pending) clear after a transmit write. If they stay set, each send costs up to 25 ms of extra polling; the PROM does not fail on it. Software expectation.
+3. Make `+0xa0` and `+0xa4` read-only 32-bit receive words: bits 31:29 valid flags for slots 0 to 2, bytes at 23:16, 15:8, 7:0, parity flags at 26:24 clear. Absent device, as the PROM reads it: all of bits 31:29 and 26:24 clear. Software expectation; what a real unplugged port reads is unknown (item 1 below).
+4. Accept 32-bit writes at `+0xa8` and `+0xac`; the PROM writes the byte `0xf2` in the low bits. Software expectation.
+5. For a keyboard: have `0xaa` in slot 0 of the receive word when the port is first read, about 5 ms after the test starts (that alone passes the test), and answer an `0xf2` write within 25 ms with `0xfa`, `0xab`, `0x83` (the three slots of one word, or across reads). No `0xfc` ever. Software expectation. The later installer needs the `0xf2` answer, not the `0xaa` (it never relies on the self-test byte).
+6. For a mouse: `0xaa` then `0x00` in slots 0 and 1; and `0xfa` then `0x00` after `0xf2`. Never present a keyboard on both ports or a mouse on both. Software expectation.
 7. A read of `rx` that returns the same valid bytes again is harmless for these two probes; whether a real part clears valid bits on read is unknown, so do not rely on either.
 
 With no keyboard model attached (all of 3's flags clear), expect on a real Octane: with `console=g` and `nogfxkbd` empty, fail, console falls back to serial, wait on serial. Setting `nogfxkbd=1` passes the test and keeps the graphics console. With `console=d`, no failure and no keyboard use at all. Inferred for real hardware (no capture of a keyboard-less Octane is held); established for what the code does given those register images.
