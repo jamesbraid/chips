@@ -1,0 +1,6 @@
+{"_names":["sn0drv_ioctl"],"binaries":1,"evidence":"boundary,handled","example":"IP27/unix:sn0drv_ioctl","handler":"sn0drv_ioctl","hex":"0x8","number":8,"senders":"","table":""}
+{"_names":["sn0drv_ioctl"],"binaries":1,"evidence":"handled","example":"IP27/unix:sn0drv_ioctl","handler":"sn0drv_ioctl","hex":"0xc","number":12,"senders":"","table":""}
+{"_names":["sn0drv_ioctl"],"binaries":1,"evidence":"handled","example":"IP27/unix:sn0drv_ioctl","handler":"sn0drv_ioctl","hex":"0xe","number":14,"senders":"","table":""}
+{"_names":["sn0drv_ioctl"],"binaries":1,"evidence":"boundary,handled","example":"IP27/unix:sn0drv_ioctl","handler":"sn0drv_ioctl","hex":"0xf","number":15,"senders":"","table":""}
+{"_names":["sn0drv_ioctl"],"binaries":1,"evidence":"handled","example":"IP27/unix:sn0drv_ioctl","handler":"sn0drv_ioctl","hex":"0x10","number":16,"senders":"","table":""}
+{"_names":["sn0drv_ioctl"],"binaries":1,"evidence":"handled","example":"IP27/unix:sn0drv_ioctl","handler":"sn0drv_ioctl","hex":"0x16","number":22,"senders":"","table":""}
