@@ -78,7 +78,7 @@ decode fixes it at 99, `0xff4a159c`) and the partition byte are not compared. Co
 
 **Routers on SHub 2.** Same code as SHub 1: two NL4 routers whose controller answers agree on rack, bay, slot and slab are one object. The numbering a real
 4700 or 450 presents is a printed label only ("Slab 0" and "Slab 1" for the 450's two router boards, router boards in slots 10 and 11 of the 4700 IRU,
-[altix-4700-iru.md](../../platforms/sn2/altix-4700-iru.md#chassis)); whether the controller reports those in the PROM's answers is inferred, not read.
+[altix-4700-iru.md](../../platforms/sn2/altix-4700-iru.md#chassis)); whether the controller reports those in the PROM's answers is inferred, not read. The router's three requests, their registers and what the PROM does when a router's mailbox answers with an error, with silence, or not at all (a module id of -1 gives kind 0 and merges every failed object; silence halts the processor; the slot and slab tests for 255 and -1 can never fire for a router because both fields are 4 bits) are on [the router discovery page](shub2-router-discovery.md#4-router-identity-0xff470e40-calling-0xff470670-established).
 
 ## Still unread
 
