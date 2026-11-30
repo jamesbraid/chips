@@ -1,0 +1,174 @@
+{"count":1,"name":"ID-Revision","offset":"0x0","page":113,"reached_in_code":1,"rw":"","spec":"CRIME 1.5","stride":0,"table":"5-7","width":64,"window":"CRIME"}
+{"count":1,"name":"CPU Interface Control","offset":"0x8","page":113,"reached_in_code":1,"rw":"","spec":"CRIME 1.5","stride":0,"table":"5-7","width":64,"window":"CRIME"}
+{"count":1,"name":"Interrupt Status","offset":"0x10","page":113,"reached_in_code":1,"rw":"","spec":"CRIME 1.5","stride":0,"table":"5-7","width":64,"window":"CRIME"}
+{"count":1,"name":"Interrupt Enable","offset":"0x18","page":113,"reached_in_code":1,"rw":"","spec":"CRIME 1.5","stride":0,"table":"5-7","width":64,"window":"CRIME"}
+{"count":1,"name":"Software Interrupt","offset":"0x20","page":113,"reached_in_code":1,"rw":"","spec":"CRIME 1.5","stride":0,"table":"5-7","width":64,"window":"CRIME"}
+{"count":1,"name":"Hardware Interrupt","offset":"0x28","page":113,"reached_in_code":1,"rw":"","spec":"CRIME 1.5","stride":0,"table":"5-7","width":64,"window":"CRIME"}
+{"count":1,"name":"Watchdog Timer","offset":"0x30","page":113,"reached_in_code":1,"rw":"","spec":"CRIME 1.5","stride":0,"table":"5-7","width":64,"window":"CRIME"}
+{"count":1,"name":"Crime Timer","offset":"0x38","page":113,"reached_in_code":1,"rw":"","spec":"CRIME 1.5","stride":0,"table":"5-7","width":64,"window":"CRIME"}
+{"count":1,"name":"CPU Error Address","offset":"0x40","page":113,"reached_in_code":1,"rw":"","spec":"CRIME 1.5","stride":0,"table":"5-7","width":64,"window":"CRIME"}
+{"count":1,"name":"MC Status/Control","offset":"0x200","page":150,"reached_in_code":1,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
+{"count":1,"name":"Bank 0 Control","offset":"0x208","page":150,"reached_in_code":0,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
+{"count":1,"name":"Bank 1 Control","offset":"0x210","page":150,"reached_in_code":0,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
+{"count":1,"name":"Bank 2 Control","offset":"0x218","page":150,"reached_in_code":0,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
+{"count":1,"name":"Bank 3 Control","offset":"0x220","page":150,"reached_in_code":0,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
+{"count":1,"name":"Bank 4 Control","offset":"0x228","page":150,"reached_in_code":0,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
+{"count":1,"name":"Bank 5 Control","offset":"0x230","page":150,"reached_in_code":0,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
+{"count":1,"name":"Bank 6 Control","offset":"0x238","page":150,"reached_in_code":0,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
+{"count":1,"name":"Bank 7 Control","offset":"0x240","page":150,"reached_in_code":0,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
+{"count":1,"name":"Refresh Counter","offset":"0x248","page":150,"reached_in_code":0,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
+{"count":1,"name":"Memory Error Status","offset":"0x250","page":150,"reached_in_code":1,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
+{"count":1,"name":"Memory Error Address","offset":"0x258","page":150,"reached_in_code":1,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
+{"count":1,"name":"ECC Syndrome Bits","offset":"0x260","page":150,"reached_in_code":1,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
+{"count":1,"name":"ECC Generated Check Bits","offset":"0x268","page":150,"reached_in_code":1,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
+{"count":1,"name":"ECC Replacement Check Bits","offset":"0x270","page":150,"reached_in_code":0,"rw":"","spec":"CRIME 1.5","stride":0,"table":"6-12","width":64,"window":"CRIME"}
+{"count":1,"name":"CPU Error Status","offset":"0x4048","page":113,"reached_in_code":0,"rw":"","spec":"CRIME 1.5","stride":0,"table":"5-7","width":64,"window":"CRIME"}
+{"count":128,"name":"IntfBuf.data[128]","offset":"0x0","page":163,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-1","width":64,"window":"RE"}
+{"count":128,"name":"IntfBuf.addr[128]","offset":"0x200","page":164,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-1","width":64,"window":"RE"}
+{"count":1,"name":"IntfBuf.ctl","offset":"0x400","page":164,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-1","width":32,"window":"RE"}
+{"count":64,"name":"TLB.fbA[64]","offset":"0x1000","page":164,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-2","width":64,"window":"RE"}
+{"count":64,"name":"TLB.fbB[64]","offset":"0x1200","page":164,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-2","width":64,"window":"RE"}
+{"count":64,"name":"TLB.fbC[64]","offset":"0x1400","page":164,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-2","width":64,"window":"RE"}
+{"count":28,"name":"TLB.tex[28]","offset":"0x1600","page":164,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-2","width":64,"window":"RE"}
+{"count":4,"name":"TLB.cid[4]","offset":"0x16e0","page":164,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-2","width":64,"window":"RE"}
+{"count":16,"name":"TLB.linearA[16]","offset":"0x1700","page":164,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-2","width":64,"window":"RE"}
+{"count":16,"name":"TLB.linearB[16]","offset":"0x1780","page":164,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":8,"table":"7-2","width":64,"window":"RE"}
+{"count":1,"name":"BufMode.src","offset":"0x2000","page":165,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"BufMode.dst","offset":"0x2008","page":165,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"ClipMode","offset":"0x2010","page":165,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"DrawMode","offset":"0x2018","page":165,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"ScrMask[0]","offset":"0x2020","page":165,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":64,"window":"RE"}
+{"count":1,"name":"ScrMask[1]","offset":"0x2028","page":165,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":64,"window":"RE"}
+{"count":1,"name":"ScrMask[2]","offset":"0x2030","page":165,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":64,"window":"RE"}
+{"count":1,"name":"ScrMask[3]","offset":"0x2038","page":165,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":64,"window":"RE"}
+{"count":1,"name":"ScrMask[4]","offset":"0x2040","page":165,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":64,"window":"RE"}
+{"count":1,"name":"Scissor","offset":"0x2048","page":165,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":64,"window":"RE"}
+{"count":1,"name":"WinOffset.src","offset":"0x2050","page":165,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"WinOffset.dst","offset":"0x2058","page":165,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Primitive","offset":"0x2060","page":165,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Vertex.X[0]","offset":"0x2070","page":165,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Vertex.X[1]","offset":"0x2074","page":165,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Vertex.X[2]","offset":"0x2078","page":166,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Vertex.GL[0].x","offset":"0x2080","page":166,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Vertex.GL[0].y","offset":"0x2084","page":166,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Vertex.GL[1].x","offset":"0x2088","page":166,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Vertex.GL[1].y","offset":"0x208c","page":166,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Vertex.GL[2].x","offset":"0x2090","page":166,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Vertex.GL[2].y","offset":"0x2094","page":166,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"PixelXfer.src.addr","offset":"0x20a0","page":166,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"PixelXfer.src.xStep","offset":"0x20a8","page":166,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"PixelXfer.src.yStep","offset":"0x20ac","page":166,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"PixelXfer.dst.linAddr","offset":"0x20b0","page":166,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"PixelXfer.dst.linStride","offset":"0x20b4","page":166,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Stipple.mode","offset":"0x20c0","page":166,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Stipple.pattern","offset":"0x20c4","page":166,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Shade.fgColor","offset":"0x20d0","page":166,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Shade.bgColor","offset":"0x20d8","page":166,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Shade.Rs","offset":"0x20e0","page":166,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Shade.Gs","offset":"0x20e4","page":167,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Shade.Bs","offset":"0x20e8","page":167,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Shade.As","offset":"0x20ec","page":167,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Shade.drdx","offset":"0x20f0","page":167,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Shade.dgdx","offset":"0x20f4","page":167,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Shade.drdy","offset":"0x20f8","page":167,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Shade.dgdy","offset":"0x20fc","page":167,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Shade.dbdx","offset":"0x2100","page":167,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Shade.dadx","offset":"0x2104","page":167,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Shade.dbdy","offset":"0x2108","page":167,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Shade.dady","offset":"0x210c","page":167,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Texture.mode","offset":"0x2110","page":167,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Texture.format","offset":"0x2118","page":167,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":64,"window":"RE"}
+{"count":1,"name":"Texture.SQs","offset":"0x2120","page":167,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":64,"window":"RE"}
+{"count":1,"name":"Texture.TQs","offset":"0x2128","page":168,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":64,"window":"RE"}
+{"count":1,"name":"Texture.Qs","offset":"0x2130","page":168,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Texture.dsqdx","offset":"0x2138","page":168,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":64,"window":"RE"}
+{"count":1,"name":"Texture.dsqdy","offset":"0x2140","page":168,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":64,"window":"RE"}
+{"count":1,"name":"Texture.dtqdx","offset":"0x2148","page":168,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":64,"window":"RE"}
+{"count":1,"name":"Texture.dtqdy","offset":"0x2150","page":168,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":64,"window":"RE"}
+{"count":1,"name":"Texture.dqdx","offset":"0x2158","page":168,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Texture.dqdy","offset":"0x215c","page":168,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Texture.borderColor","offset":"0x2160","page":168,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Texture.envColor","offset":"0x2168","page":168,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Fog.color","offset":"0x2170","page":168,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Fog.Fs","offset":"0x2178","page":169,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Fog.dfdx","offset":"0x2180","page":169,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Fog.dfdy","offset":"0x2188","page":169,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Antialias.line","offset":"0x2190","page":169,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Antialias.cov","offset":"0x2194","page":169,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"AlphaTest","offset":"0x2198","page":169,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Blend.constColor","offset":"0x21a0","page":169,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Blend.func","offset":"0x21a8","page":169,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"LogicOp","offset":"0x21b0","page":169,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"ColorMask","offset":"0x21b8","page":169,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Depth.func","offset":"0x21c0","page":169,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Depth.Zs","offset":"0x21c8","page":169,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":64,"window":"RE"}
+{"count":1,"name":"Depth.dzdx","offset":"0x21d0","page":169,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":64,"window":"RE"}
+{"count":1,"name":"Depth.dzdy","offset":"0x21d8","page":169,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":64,"window":"RE"}
+{"count":1,"name":"Stencil.mode","offset":"0x21e0","page":169,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"Stencil.mask","offset":"0x21e8","page":170,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"PixPipeNull","offset":"0x21f0","page":170,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"PixPipeFlush","offset":"0x21f8","page":170,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-3","width":32,"window":"RE"}
+{"count":1,"name":"MTE.mode","offset":"0x3000","page":183,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
+{"count":1,"name":"MTE.byteMask","offset":"0x3008","page":183,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
+{"count":1,"name":"MTE.stippleMask","offset":"0x3010","page":183,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
+{"count":1,"name":"MTE.fgValue","offset":"0x3018","page":183,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
+{"count":1,"name":"MTE.src0","offset":"0x3020","page":183,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
+{"count":1,"name":"MTE.src1","offset":"0x3028","page":183,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
+{"count":1,"name":"MTE.dst0","offset":"0x3030","page":183,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
+{"count":1,"name":"MTE.dst1","offset":"0x3038","page":183,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
+{"count":1,"name":"MTE.srcYStep","offset":"0x3040","page":184,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
+{"count":1,"name":"MTE.dstYStep","offset":"0x3048","page":184,"reached_in_code":0,"rw":"R/W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
+{"count":1,"name":"MTE.null","offset":"0x3070","page":184,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
+{"count":1,"name":"MTE.ﬂush","offset":"0x3078","page":184,"reached_in_code":0,"rw":"W","spec":"CRIME 1.5","stride":0,"table":"7-15","width":32,"window":"RE"}
+{"count":1,"name":"CTRLSTAT","offset":"0x0","page":36,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"DOTCLK","offset":"0x4","page":36,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"I2C","offset":"0x8","page":37,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"SYSCLK","offset":"0xc","page":37,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"I2CFP","offset":"0x10","page":37,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"DEVICE_ID","offset":"0x14","page":37,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_0","offset":"0x10000","page":38,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_1","offset":"0x10004","page":38,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_2","offset":"0x10008","page":38,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_3","offset":"0x1000c","page":38,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_4","offset":"0x10010","page":38,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_5","offset":"0x10014","page":38,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_6","offset":"0x10018","page":39,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_7","offset":"0x1001c","page":39,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_8","offset":"0x10020","page":39,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_9","offset":"0x10024","page":39,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_10","offset":"0x10028","page":39,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_11","offset":"0x1002c","page":39,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_12","offset":"0x10030","page":40,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_13","offset":"0x10034","page":40,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_14","offset":"0x10038","page":40,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_15","offset":"0x1003c","page":40,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_16","offset":"0x10040","page":40,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_17","offset":"0x10044","page":40,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_18","offset":"0x10048","page":40,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VT_19","offset":"0x1004c","page":41,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"OVR_0","offset":"0x20000","page":42,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"OVR_1","offset":"0x20004","page":42,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"OVR_2","offset":"0x20008","page":42,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"FRM_0","offset":"0x30000","page":43,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"FRM_1","offset":"0x30004","page":43,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"FRM_2","offset":"0x30008","page":43,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"FRM_3","offset":"0x3000c","page":43,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"DID","offset":"0x40000","page":44,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"DID_SHADOW","offset":"0x40004","page":44,"reached_in_code":1,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":32,"name":"WID[32]","offset":"0x48000","page":44,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":4,"table":"3.2","width":32,"window":"GBE"}
+{"count":4608,"name":"CMAP[4608]","offset":"0x50000","page":45,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":4,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"CMFIFO","offset":"0x58000","page":45,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":256,"name":"GMAP[256]","offset":"0x60000","page":45,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":4,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"CRS_0","offset":"0x70000","page":46,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"CRS_1","offset":"0x70004","page":46,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":3,"name":"CRS_CM[3]","offset":"0x70008","page":46,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":4,"table":"3.2","width":32,"window":"GBE"}
+{"count":64,"name":"CRS_GLY[64]","offset":"0x78000","page":46,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":4,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VC_0","offset":"0x80000","page":47,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VC_1","offset":"0x80004","page":47,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VC_2","offset":"0x80008","page":47,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VC_3","offset":"0x8000c","page":47,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VC_4","offset":"0x80010","page":47,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VC_5","offset":"0x80014","page":48,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VC_6","offset":"0x80018","page":48,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VC_7","offset":"0x8001c","page":48,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}
+{"count":1,"name":"VC_8","offset":"0x80020","page":48,"reached_in_code":0,"rw":"R/W","spec":"GBE rev 1.1","stride":0,"table":"3.2","width":32,"window":"GBE"}

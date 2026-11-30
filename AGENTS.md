@@ -62,6 +62,28 @@ Full text and the checks that enforce it: `retools/tools/README-analysis.md#evid
 - Commit small. Subjects are lowercase, component-prefixed imperatives (`docs: ...`, `tools: ...`); the body says why.
   No trailers of any kind.
 
+## Inventory status
+
+- Never edit anything under `generated/inventory/`, nor the `inventory:` and `re-status:` blocks of
+  `COVERAGE.md` and `README.md`. They are generated. Fix the page or header, then regenerate.
+- Before pushing a change to a page or header, run `retools/tools/re-run python3 retools/tools/inventory.py
+  status` (no `root/` needed) and commit what it changes in the same commit as the page.
+- Rebuild the checklist with `retools/tools/re-run python3 retools/tools/inventory.py checklist` (needs
+  `root/`) only when `inventory.py checklist --check` says it is stale: you changed the binaries, the inventory
+  config, a header or table the config names, a family block's pattern, or retools' `inventory.py`.
+  Commit the rebuilt files with that change.
+- To do: no entry explains the row, or an entry only names it. Partial: an entry says where it is but not
+  what it does. Done: an entry states its role and effect with a derivation of its own, or says no shipped
+  software depends on it.
+- The README block is produced by `inventory.py status` from `generated/inventory/summary.json`, between
+  `<!-- re-status:begin -->` and `<!-- re-status:end -->`. If a README has no markers, status inserts them after
+  the first paragraph.
+- When CI fails the status check: run `inventory.py status` locally and commit the result. If it says the
+  checklist is stale, run `inventory.py checklist --check` to see which part changed and rebuild the checklist.
+  A sibling pinned at a commit with no `roles.json` is skipped and named in the README; once that sibling has
+  landed one, run `inventory.py status --update-pins` to turn the cross-check on. Never rebase around a
+  generated file: take either side and regenerate.
+
 ## Where new work goes
 
 There is no `evidence/` directory. File each page by what it is about:
@@ -74,7 +96,7 @@ There is no `evidence/` directory. File each page by what it is about:
 - `references/`: what we hold and cite: binary, PROM and firmware lists with checksums, scope lists, source lists.
   Code submodules stay under `references/code/`.
 - `generated/`: tool output that is regenerated and never hand-edited (`generated/inventory/`, diff tables, symbol
-  tables, register output). Hand-kept audit tables sit in `generated/inventory/audits.tsv` by exception.
+  tables, register output). Hand-kept audit tables sit in `generated/inventory/audits.jsonl` by exception.
 - `COVERAGE.md` at the root: progress tallies. The inventory block in it is rewritten by `retools/tools/inventory.py`.
 - `questions/`: open questions.
 
@@ -84,7 +106,7 @@ There is no `evidence/` directory. File each page by what it is about:
 
 A chip row is done when every inventory row in its area is `understood` (label, role and hardware effect, a derivation
 specific to the item) or `no-software-dependency`. `generated/inventory/README.md` has the grading rules. An independent
-audit re-derives a sample of `understood` rows from the binaries and records the result in `generated/inventory/audits.tsv`
+audit re-derives a sample of `understood` rows from the binaries and records the result in `generated/inventory/audits.jsonl`
 (procedure: tools/reading-brief.md).
 
 ## Reading MIPS code from the shipped binaries
@@ -109,7 +131,8 @@ audit re-derives a sample of `understood` rows from the binaries and records the
 
 ## Procedure for a chip
 
-1. Fill `root/` (references/irix-files.md) and run `retools/tools/inventory.py` to see the rows.
+1. Fill `root/` (references/irix-files.md) and run `retools/tools/re-run python3 retools/tools/inventory.py checklist`
+   to see the rows.
 2. Write `tools/configs/<chip>.json`: the images, the seeds, the chip-type compares and the literal-pool settings.
 3. Run `retools/tools/chips/run.sh tools/configs/<chip>.json` (tools/README.md); read `devices/<chip>/census/census.md`.
 4. Turn each register into an entry in `devices/<chip>/README.md`; read the function in full before labelling it established.
