@@ -22,7 +22,7 @@ flat `ia64-linux-gnu-objdump -D -b binary -m ia64 --adjust-vma=0xff400000` listi
 | route 0 (local) | `0xff41ad30` branches to the vector path only for a non-zero route (`0xff41ad6c`); route 0 falls through | forms an address, then calls the leaf |
 | leaf write 64 | call `0xff41aeac` to `0xff420840`, store `st8 [r32]=r33` at `0xff420856` (bundle `0xff420850`) | the faulting store |
 
-Frame arithmetic (not settled): `0xff41ad30` opens with `alloc r57=ar.pfs,30,27,0`. Read as the standard alloc operands (inputs, locals, outputs), that declares no output registers, so "first output register is r59" does not follow; r59 falls in the input range r32 to r61. The leaf `0xff420840` has no alloc. Which register of the caller reaches its r32 and r33 is unknown until the `shub2snprom-10.54` bytes are decoded again. The read helper `0xff4207a0` is not carried over.
+Frame arithmetic (established): `0xff41ad30` opens with `alloc r57=ar.pfs,30,27,0`. The disassembler prints alloc as frame size, local size and rotating size, so the frame is r32 to r61, the locals are r32 to r58 (r57 keeps `ar.pfs`) and the outputs are r59 to r61. The leaf `0xff420840` has no alloc, so after the call its r32 and r33 are the caller's r59 and r60: the address formed in r59 is the store address, and r60 is the data. That the read helper `0xff4207a0` receives the V-register address the same way is inferred.
 
 Address formed on route 0 (established, `0xff41ad76` to `0xff41aea6`): two reads of `V` at `0x8000000220110000` (`0xff41ad8c`, `0xff41ae2c`), then
 for an even node id `N`: `0x8000000300000000 | offset | N << (40 - V)`, the global window of node `N`; for an odd `N`: `0x8000000000000000 | offset | N << (40 - V) | 0x80000000 | 1 << (38 - V)`.
