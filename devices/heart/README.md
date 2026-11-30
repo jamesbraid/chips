@@ -588,17 +588,17 @@ entry ends with the route that would settle it. Collected in [questions/README.m
   (`BAD_SYSWR_ERE`). When set, the kernel reads BERR_ADDR (physical address, bits 39:0) and BERR_MISC (processor
   in bits 22:21) and flags the record as a write error. The kernel's own write probe (`wbadaddr`) never tests this
   bit: it expects a refused store to show up as IP6 pending or CAUSE bit 16. **Trigger (established, IRIX 6.5.7m source,
-  `irix/kern/ml/RACER/heart_err.c`, the comment above the bus-error group in `heart_error_intr`):** the processor tried to
-  write the HEART PIU register space with a write that was neither a word nor a doubleword; the address and the
-  processor are logged in BERR_ADDR and BERR_MISC. The earlier inference that the bit means a store HEART refuses on
+  `irix/kern/ml/RACER/heart_err.c`, the comment above the bus-error group in `heart_error_intr`):** a processor store into
+  the HEART PIU register space whose size is not 4 or 8 bytes. BERR_ADDR and BERR_MISC record where it went and which
+  processor sent it. The earlier inference that the bit means a store HEART refuses on
   the bus, such as a hole in the physical map, is **wrong**: a refused store shows up as a widget error (CAUSE bit 16), not here.
   Unknown: whether BERR_ADDR is valid for every setting. Next: the PROM error dump at `0xffffffffbfc16680` in full.
 - **BAD_SYSRD_ERR (bit 40).** Established: `BadSysRdErr` / `SYSAD_RD_ERR`; enable MODE bit 9; same latches and
   decode as bit 41, flagged read. Reads of unanswered addresses take the data bus error exception (`VEC_dbe`
-  masks the error vectors first). **Trigger (established, same source):** the processor made a read request of the wrong size
-  or type. The source comment lists the cases: badly sized reads of PIU registers, processor upgrade requests to PIU
-  registers, accesses to I/O space outside PROM space for a block read while the cached-PIO enable is clear (MODE bit 18, `CACHED_PIO_EN`, matched by name: inferred), accesses to PROM
-  space for a block read while the cached-PROM enable is clear, and any coherent read or upgrade transaction to I/O space.
+  masks the error vectors first). **Trigger (established, same source):** a processor read request of a kind HEART does not accept,
+  by target. PIU registers: a read of an unsupported size, or an upgrade request. I/O space: any coherent read or
+  upgrade, and a block read outside PROM space while the cached-PIO enable is clear (MODE bit 18, `CACHED_PIO_EN`, matched by name: inferred).
+  PROM space: a block read while the cached-PROM enable is clear.
   Unknown: the MODE bit behind the cached-PROM enable (not named in the kernel table read here).
 - **PIUR_ACC_ERR (bit 42).** Established: named `PIUR_AccessErr` / `PIU_REG_ACC_ERR`; PIU_ERR holds the
   processor (bits 21:20) and the register offset (bits 19:3); the kernel treats it for its own processor as fatal
