@@ -9,7 +9,7 @@ Question. What does the SHub 2 PROM (`shub2snprom.bin`, snprom 10.54 build 70399
 ## The answer in brief
 
 1. **FIT.** 16 entries after the header, all checksums verify. The processor-side firmware reads the FIT through the pointer at `0xffffffe0` and the PAL_A and PAL_B entries; SAL_A reads it to find SAL_B (type `0x11`). Section 1.
-2. **The lookup** reads only `cpuid[3]`. Table 1 (4 rows of 24 bytes) is keyed on `cpuid[3] & 0xffffff0000` and yields a PAL_A and a PAL_B version. Table 2 (16 records of `0x60` bytes) is keyed on the whole 64-bit `cpuid[3]` and carries a version window per record; a record counts only if table 1's pair lies inside its window. In SAL_A (reason 3) **neither a match nor a miss changes anything the PAL sees**: the only output is `r37 |= 0` (established). The same search in SAL_B returns a record pointer whose fields are used later (feature settings, stepping name, test words); a miss returns an all-default terminator record. Section 2.
+2. **The lookup** reads only `cpuid[3]`. Table 1 (4 rows of 24 bytes) is keyed on `cpuid[3] & 0xffffff0000` and yields a PAL_A and a PAL_B version. Table 2 (16 records of `0x60` bytes) is keyed on the whole 64-bit `cpuid[3]` and carries a version window per record; a record counts only if table 1's pair lies inside its window. In SAL_A (reason 3) **a match and a miss give the same `r37`**: the only architected output is `r37 |= 0`; `r10` and `r11` carry table 1's pair or -1 on return (established). PAL_A 1.27 calls SAL_A reason 3 only on its FIT-error path, so this lookup does not run on a normal boot (section 6). The same search in SAL_B returns a record pointer whose fields are used later (feature settings, stepping name, test words); a miss returns an all-default terminator record. Section 2.
 3. **Madison 9M `0x1f020204` misses.** Table 1 gives it PAL_A 1.27 and PAL_B 2.25; its own record demands PAL_A 2.10 or later, so the record is skipped and the search ends on the terminator. The consequences are a "stepping table entry ... not found" print instead of the stepping name `A2`, and nothing else: the terminator carries the same feature, bus and test values the record would. **Montecito (`0x2000_0r04`) matches** table 1 row `0x20000104` (PAL_A 7.46, PAL_B 9.68) and a record in every family `0x20` window; it adds feature sets 0x10 and 0x12 and, for the early steppings, a different test word. Section 3.
 4. **No processor count is checked in the lookup** (confirmed). Processor counts come from PAL procedure 42 in other code and from the node's slice data. Section 4.
 5. **What a model must present:** section 5.
@@ -20,7 +20,7 @@ The pointer words at the top of flash are `0xffffffe0` = `0x80000000ff400000` (t
 
 Header at `0xff400000`: signature `_FIT_   `, 17 entries counting the header, header version `0x0260`, C_V set, checksum `0xe7`. The 272 header bytes sum to zero.
 
-| # | Type | Version | Address | Length | C_V | Checksum | Component sums to zero |
+| # | Type | Version | Address | Length | C_V | Checksum | Component plus checksum byte is zero |
 |---|---|---|---|---|---|---|---|
 | 1 | `0x01` PAL_B | 5.73 | `0xff7e8000` | `0xaa140` | 0 | none | n/a |
 | 2 | `0x01` PAL_B | 2.25 | `0xff898000` | `0x9afc0` | 0 | none | n/a |
@@ -54,7 +54,7 @@ There is no PAL_A or PAL_B for family `0x1f` model 0.
 
 **What relies on which entry** (software expectation unless noted).
 - The processor's reset path and the generic PAL_A: the pointer at `0xffffffe0` (listing `0xffff83a6`, `0xffff84d6`), the signature and, when C_V is set, the header sum; type `0x0e` entries matched on family and model, highest revision wins; type `0x01` entries for the machine-check and INIT hand-off ([the boot-sequence page](../../software/firmware/snprom/boot-sequence.md#the-generic-pal_a-search-and-the-hand-off-established); the bytes are the same code). A model that boots the shipped PAL_A needs no FIT entry beyond these and the checksums above.
-- SAL_A (reasons 0, 1, 2; `0xff6742e0` to `0xff674450`, established): reads `0xffffffe0` with bit 63 set, requires the signature `_FIT_   ` (`movl r8=0x2020205f5449465f`, compare at `0xff67431c`), a header type of 0 (`extr.u r3=r9,48,7` then compare at `0xff674346`) and an entry count above 1, then walks 16-byte entries until type 17 (`0x11`, SAL_B; compare at `0xff674396`). A failure goes to `0xff6744d0`, the progress-178 stop. No byte sum is taken in that range. The type-`0x11` entry's address is where reason 0, 1 and 2 enter SAL_B at offsets `+0`, `+0x20` and `+0x10` (progress 48, 56, 59).
+- SAL_A (reasons 0, 1, 2; `0xff6742e0` to `0xff674450`, established): reads `0xffffffe0` with bit 63 set, requires the signature `_FIT_   ` (`movl r8=0x2020205f5449465f`, compare at `0xff67431c`), a header type of 0 (`extr.u r3=r9,48,7` then compare at `0xff674346`) and an entry count other than 1 (the count is decremented and a result of 0 is the error, `0xff674340` to `0xff67437c`, so a count of 0 passes and a count of 1 does not), then walks 16-byte entries until type 17 (`0x11`, SAL_B; compare at `0xff674396`). A failure goes to `0xff6744d0`, the progress-178 stop. No byte sum is taken in that range. The type-`0x11` entry's address is where reason 0, 1 and 2 enter SAL_B at offsets `+0`, `+0x20` and `+0x10` (progress 48, 56, 59).
 - Nothing in the lookup itself reads the FIT.
 - SAL runtime, EFI and the two OEM entries are used after this step and were not re-read.
 
@@ -62,7 +62,7 @@ There is no PAL_A or PAL_B for family `0x1f` model 0.
 
 ### 2.1 Where it runs (established)
 
-SAL_A is entered at `0xff674000` with the reason in the low byte of `r20`. For reason 3 (the PAL-pair query; the only reason that reaches the lookup) the order is:
+SAL_A is entered at `0xff674000` with the reason in the low byte of `r20`. For reason 3 (the only reason that reaches the lookup; the name "PAL-pair query" used by earlier pages is inferred, see section 6) the order is:
 
 1. `0xff674a50`: set PSR bit 24, serialise.
 2. `0xff674d10`: 64-bit read of `0x2_1003_8200`, bit 39 into `r8`. If set and bit 3 of `r33` is also set, spin forever (`0xff674ad0`). If set, argument `r29` gets bit 2.
@@ -111,7 +111,7 @@ Both ends of each window are the same for PAL_A and PAL_B in every record. The t
 
 ### 2.3 What follows from a match and from a miss in SAL_A (established)
 
-`+0x40` is `0x51` in all 15 records and the terminator, so `r37 |= 0` for every `cpuid[3]`. Match and miss are indistinguishable to PAL: the same `r37`, the same return address, no progress write, no stop. A `cpuid[3]` with no table 1 row (for example family `0x1f` model 0) sets `r10 = r11 = -1`; every window test then fails and the result is the same. Nothing in the 1.54 SAL_A (or its callers up to the return) tests the matched record. The pairing the pages describe as "SAL_A selects the pair" is therefore only a table-1 versus table-2 consistency check with no effect in SAL_A; the actual pair comes from the FIT dwords in section 1 (inferred: the processor-specific PAL_A and PAL_B images are chosen by the generic PAL_A and the PAL, not by SAL_A's answer).
+`+0x40` is `0x51` in all 15 records and the terminator, so `r37 |= 0` for every `cpuid[3]`. A match and a miss give the same `r37`, the same return address, no progress write and no stop; `r10` and `r11` differ (table 1's pair against -1), and nothing in PAL_A reads them after the return (section 6). A `cpuid[3]` with no table 1 row (for example family `0x1f` model 0) sets `r10 = r11 = -1`; every window test then fails and the result is the same. Nothing in the 1.54 SAL_A (or its callers up to the return) tests the matched record. The pairing the pages describe as "SAL_A selects the pair" is therefore only a table-1 versus table-2 consistency check with no effect in SAL_A; the actual pair comes from the FIT dwords in section 1 (inferred: the processor-specific PAL_A and PAL_B images are chosen by the generic PAL_A and the PAL, not by SAL_A's answer).
 
 ### 2.4 The second user: the same search in SAL_B (established)
 
@@ -152,10 +152,12 @@ What other code does with counts, for orientation (established that it exists, n
 
 ## 5. What a model must present to get past this step
 
+Items 4 to 6 are the SAL_A reason-3 call, which PAL_A 1.27 makes only on its FIT-error path (section 6); on a normal boot the lookup that runs is SAL_B's copy, which needs only items 1 to 3 and the PAL procedures of item 8.
+
 1. Flash mapped at `0xff400000` to `0xffffffff` as shipped, so `0xffffffe0` reads `0x80000000ff400000` and `0xffffffe8` reads `0x80000000ff674000`; bit 63 handling as the existing pages.
-2. `cpuid[3]` readable, constant, with the whole 64-bit value equal to a table key if a record match is wanted: `0x1f020204` for the 9M (it will miss), `0x1f010504` or `0x1f020104` for a Madison that matches, `0x2000_0104` or later for Montecito. `cpuid[3]` bits 63:40 must be zero for an exact match.
+2. `cpuid[3]` readable, constant, with the whole 64-bit value equal to a table key if a record match is wanted: `0x1f020204` for the 9M (it will miss), `0x1f010504` or `0x1f020104` for a Madison that matches. Montecito table 2 keys exist only for revisions 1, 2, 3, 4, 5 and 7 (`0x2000_0104`, `0204`, `0304`, `0404`, `0504`, `0704`); revision 6 and revisions 8 and later still match table 1 (mask `0x2000`) but miss table 2, like the 9M. `cpuid[3]` bits 63:40 must be zero for an exact match.
 3. The generic PAL_A and the type `0x0e` image chosen by family and model (1.27 for the 9M), then PAL_B 2.25, as on the existing pages. Not read here beyond the FIT dwords.
-4. PAL_A calling SAL_A at `0xff674000` with `r20` low byte 3 and bits 15:8 equal to 0 or 7, `r33` bit 3 clear (or `0x2_1003_8200` bit 39 clear), `r34` a callable PAL entry, `r35` bit 2 clear (or its low two bits zero), `r36` a return address.
+4. PAL_A calling SAL_A at `0xff674000` with `r20` low byte 3 and bits 15:8 equal to 0 or 7 (PAL_A 1.27 sets bits 15:8 from predicates at `0xffad2720` to `0xffad2754`: p16 gives 1, p17 2, p18 6, p19 3, p20 7, p21 8, p22 5, default 6; only p20 gives a value SAL_A accepts and the rest stop with progress 178; this is the error path only, see section 6), `r33` bit 3 clear (or `0x2_1003_8200` bit 39 clear), `r34` a callable PAL entry, `r35` bit 2 clear (or its low two bits zero), `r36` a return address.
 5. SHub 2 before the lookup: `0x2_1003_8200` readable (bit 39 clear is enough); `0x2_1002_0000` and `0x2_101d_0c00` accept 64-bit writes; `0x2_2011_0000` reads 0 to 4 (the table has five entries).
 6. Static PAL procedure 528 with argument 1 (5 if bit 39 was set) must return; its status and results are not tested by SAL_A.
 7. The lookup itself needs nothing else: no PAL call, no memory, no other cpuid register. The return is `b6 = r36` with `r37` unchanged.
@@ -164,12 +166,20 @@ What other code does with counts, for orientation (established that it exists, n
 ## 6. Corrections to earlier statements
 
 - The strings "Minimum PAL A: %x PAL B: %x" and "Current PAL A: %x PAL B: %x" are printed by `0xff545cb0` after PAL procedure 20 (VERSION, `mov r36=20` at `0xff545ccc`); they do not show that the table's windows are checked, and the table has no "minimum" field apart from the window lows. [The firmware page](../../software/firmware/snprom/README.md) said they did; corrected there.
-- "SAL_A selects the pair": in this image SAL_A's lookup has no output other than a zero OR into `r37` (section 2.3).
+- "SAL_A selects the pair": in this image SAL_A's lookup has no output other than a zero OR into `r37` (section 2.3). "PAL-pair query" as a name for reason 3 is inferred: the lookup is what reason 3 runs, but PAL does not use its answer (below).
+
+### When PAL_A 1.27 calls SAL_A reason 3 (established for the control flow)
+
+Read in the PAL_A 1.27 image (`0xffad0860`, the 9M's PAL_A). It calls SAL_A reason 3 only on its FIT-error path: the block `0xffad2390` to `0xffad27dc`, entered from `0xffad0c9c` (FIT signature mismatch), `0xffad0ccc` (FIT header checksum) and `0xffad0e9c` (PAL_B search exhausted). The normal hand-off to PAL_B at `0xffad27f0` jumps to `r97 + 0x10060` and never calls SAL_A.
+
+On the error path it sets `r20` bits 15:8 from predicates (checklist item 4), sets `r20` bits 7:0 to 3 (`0xffad27c6`), loads SAL_A's entry from `0xffffffe8`, and sets the return address `r36` to `0xffad27e0`. The return lands there, sets `r30` to 7 and branches to `0xffad0880`. That code loads the pointer at `0xffffffe0`, adds 24 (FIT offset `+0x18`, the second quadword of the first entry after the 8-byte signature) and tests bit 25 (`tbit` at `0xffad08ec`), a reserved bit that is 0 in every entry of this FIT. With the bit clear it falls into a nop run and spins at `0xffad096c`. With it set it branches to `0xffad0970` to `0xffad0afc`, which also loops forever. PAL_A never reads `r10` or `r11` after the return.
+
+So for a 9M model with a valid FIT, SAL_A's lookup does not affect normal boot: the lookup that matters is SAL_B's copy (section 2.4). Scope: this is PAL_A 1.27 only; the other PAL_A images and PAL_B were not read for reason 3 callers.
 - For SHub 1, [the images page](../../software/firmware/snprom/images.md) read a window low of 2.10 for `0x1f020204` and called a rejection possible. The SHub 2 1.54 image has the same low and the same table 1 pair, and the rejection is real here and harmless in SAL_A; the SHub 1 image was not re-read.
 
 ## Still unknown, and what would settle it
 
-- **Whether PAL_A 1.27 reads `r10` or `r11` after SAL_A returns, and why its code at `0xffad08c6` to `0xffad0960` tests bit 25 of the FIT's second quadword and spins when clear** (this image: clear). The return from SAL_A reaches `0xffad27e0` then `0xffad0880`; the stop looks like the deliberate halt on [the PAL_B halts page](../../software/firmware/snprom/pal-b-halts.md) but whether it is on the normal path was not decoded. Route: read `0xffad0880` to `0xffad0b00` and the code that sets `r30` there, or run a 9M model with a trace of `ip` after the SAL_A return.
+- **The instruction at `0xffad0a50` does not decode** (the bundle shows a `data8`; it sits in the set-bit loop of section 6, which loops either way). Route: decode the bundle by hand against the IA-64 encoding tables.
 - **What the feature, bus and test word bits mean** (`0x0100000000000000` for set 0, `0x1680000000000000`, `0x51`, `0x10000051`, the sets 0x10 and 0x12 values). Route: the Itanium 2 and Montecito processor reference manuals' PAL_PROC_GET_FEATURES, PAL_BUS_GET_FEATURES and PAL_TEST_INFO tables.
 - **The family `0x20` block in the switch-to-RAM function (`0xff4d4420`) and the hook at `0xff5354d0`.** Route: read them; relevant only when a Montecito is modelled.
 - **Whether a one-processor node 0 passes `number_cpus_and_nodes` and the klconfig CPU steps** (section 4). Route: read `0xff5045b0` and its callers; the SHub 2 slice data it walks.
