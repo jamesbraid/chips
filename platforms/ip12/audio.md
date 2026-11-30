@@ -41,12 +41,22 @@ The DSP program is what reads the gate array: it pulses the converter-control re
 The Rev C table is byte for byte the table in both held R4000 PROMs (4.0.5D at image offset `0x43360`, 4.0.5G at `0x46480`; sha256 of the 2224 bytes starts `8f969d80`), and Rev D carries the same bytes
 (offset `0x31cf0`). The 4.0.1 PROM for the 4D/35 (070-8086-002) uses a different table (390 words at `0xbfc33930`, the same 80 pairs layout at `0xbfc33f48`) that was not decoded.
 
-The probe has four call sites, none conditional on the board id: `0xbfc00f00` (power-on, tune 0), `0xbfc01158` (probe only), `0xbfc011f0` (tune 1) and `0xbfc03210` (tune 2, only when a self-test status bit 1 is set).
+The probe has four call sites, none conditional on the board id: `0xbfc00f00` (power-on, tune 0), `0xbfc01158` (probe only), `0xbfc011f0` (tune 1) and `0xbfc03210` (tune 2, only when a self-test status bit 1 is set; that status is the graphics check's, [below](#why-the-audio-processor-line-can-print-twice)).
 A Personal IRIS, which has no DSP, leaves word 0 at `0xffffffff` and gets no audio node. The start-up banner prints the node as `System option: Audio processor, revision %d` (string `0xbfc34dc0`, printed from the node's
 key field by the routine at `0xbfc163b0`). The IRIX 5.3 kernel's `get_dsp_hinv_info` (`kernel.o 0x4ff4`) reads the same node back from the PROM's inventory and `hinv` prints `Iris Audio Processor: revision N`.
 
 The one PROM access to HPC1 `+0x5f` (`0xbfc02ce4`, a discarded byte read, then `0x5a` stored to `+0x5b`) is in the peripheral-bus self-test beside the SCSI and real-time-clock checks, not in the audio path; the
 [HPC1 page](../../devices/hpc1/README.md) puts those two bytes with the Ethernet FIFO.
+
+## Why the audio processor line can print twice
+
+[binary, established] unless marked; addresses are Rev C's.
+
+- **One node per successful probe.** The PROM's append routine (`0xbfc119a0`) stores a class 10 node in a 32-entry array and does not look for an existing one. The start-up listing walks that array a node at a time (iterator `0xbfc12100`, dispatch on the node class at `0xbfc15b3c`, class 10 to the print at `0xbfc163b0`), so each node prints one "System option: Audio processor, revision N" line.
+- **When the probe runs again.** `0xbfc00f00` runs on every power-on and sets the flag at `0xa0380010` afterwards; `0xbfc01158` runs only while that flag is clear, so it does not follow a power-on probe; `0xbfc011f0` (tune 1) is on a reset-time path that starts at `0xbfc00390` (its entry was not traced); `0xbfc03210` (tune 2) follows the self-test's graphics check (`0xbfc03960`) whenever that returns a value with bit 1 set. The graphics check returns 1 with no graphics board, 0 for a board that passed and became the console, and 2 for a board that answered and failed one of its tests ([graphics page](graphics-gr2.md#the-proms-graphics-power-on-test)). So a power-on with no board, or with one that passes, makes one probe and prints one line; a board that fails its power-on test makes two probes and prints two lines with the same revision.
+- **On an Express board** the test that fails when the board never raises HQ2 status bit 2 after the PROM's pixel transfer is the "CPU to bitplanes DMA test", which sums into the check's result. Any other failing sub-test (DAC, VC1, XMAP) does the same. That the second line of a given run comes from this path and not another is **inferred** from the code, not seen in a capture; fixing the failing test removes it.
+- **Other readers of SRAM word 1 (`0x1fbe0004`).** None reads the revision. In the PROM only the probe forms the `0xbfbe0000` base (no other `lui` of `0xbfbe`, `0x9fbe` or `0x1fbe`). In the IRIX 5.3 kernel objects there is none in `kernel.o`; the DSP driver's init (`hdsp.o` `hdspinit`, offset `0x0`) reaches the SRAM through its address table (entry at `+48` is `0xbfbe0000`) and touches words 0 and 1 only when the kernel found no PROM audio node: it saves both, writes the patterns `0x555555` and `0xaaaaaa`, checks and restores. With a PROM node it adds an inventory node from the saved revision instead.
+- **IRIX prints it once.** `get_dsp_hinv_info` (`kernel.o` `0x4ff4`, called from `0x2770`) walks the PROM's list and keeps the key of the last class 10, type 0 node in `dsp_rev_level`, so a second PROM node changes nothing; `hdspinit` adds one node from it, and the kernel's add routine (`0x256dc`) first calls `find_inventory` with the class, type, controller, unit and state and returns when it finds a match. What `find_inventory` matches on was not read, so that a second kernel node cannot appear is **inferred**.
 
 ## What a model needs
 
