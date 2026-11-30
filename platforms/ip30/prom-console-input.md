@@ -33,12 +33,12 @@ Differences on IP30:
 |---|---|---|
 | Install guard | the install routine returns at once if it has already run (`pckbd_installed`), so the probe happens once | software expectation (source) |
 | Component tree | with a keyboard port set, the PROM adds a keyboard controller (`pckbd`) and keyboard peripheral flagged ConsoleIn and Input; with a mouse port set (always) a pointer controller (`pcms`) and pointer peripheral. With no keyboard port, there is no keyboard component | software expectation (source) |
-| Console strings | `ConsoleOut=video()`, `ConsoleIn=keyboard()`, serial `serial(0)` | software expectation (source, `IP30.c`) |
+| Console strings | `ConsoleOut=video()`, `ConsoleIn=keyboard()`, serial `serial(0)` | software expectation (IRIX source) |
 | Function keys | the keyboard path maps function keys to `F<n>` environment strings; irrelevant when absent | software expectation |
 | Power-on keyboard test | before the probe above, the IP30 power-on tests include "IOC3 keyboard/mouse": it writes the same `0xc00000` to the control register and fails with "pull-clock set" if bits 7 or 11 stay set, then reads each port's receive register for a keyboard self-test result (`0xaa` pass, `0xfc` fail, `0x00` mouse after a pass) before falling back to the identify command | software expectation (source) |
 | Test verdict | with no keyboard on either port the test fails only when `console` starts with `g` and `nogfxkbd` is not `1`; with any other `console`, or `nogfxkbd=1`, absence passes | software expectation (source) |
 | Effect of a failed power-on test on the console | not traced. The messages exist; whether the failure forces serial or only prints is unknown | unknown |
-| Jumper | with the password jumper pulled, `console` is forced to `g` and `ConsoleWarning` is set to "PASSWD JUMPER MISSING--forced to g." | software expectation (source, `nvram.c`); the string is in the image |
+| Jumper | with the password jumper pulled, `console` is forced to `g` and `ConsoleWarning` is set to "PASSWD JUMPER MISSING--forced to g." | software expectation (IRIX source); the string is in the image |
 
 ## Console choice
 
