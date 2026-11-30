@@ -150,8 +150,8 @@ labels "OEM type".
   walks a table inside SAL_A. In both SHub 2 images the table has keys for processor family 0x1f (models 0, 1 and 2,
   the Itanium 2 line, revisions 4 to 7, 5 and 1 to 2) and family 0x20 (the Montecito line), fifteen steppings in the
   1.40 image and thirteen in 1.11 (established as table contents; the marketing names are inferred from Intel's CPUID
-  numbering, which is not in the image). Each row also holds the minimum PAL_A and PAL_B version the SAL wants (the
-  strings "Minimum PAL A" and "Current PAL A" show them are checked and printed). In the SHub 1 images SAL_A holds two tables.
+  numbering, which is not in the image). Each row also holds a PAL_A and PAL_B version window (the
+  strings "Minimum PAL A" and "Current PAL A" are printed from PAL_VERSION, not from the table; [the SHub 2 CPU lookup page](../../../devices/shub/shub2-cpu-lookup.md) has the 1.54 tables and what the match does). In the SHub 1 images SAL_A holds two tables.
   The first has three rows keyed by `cpuid[3] & 0xffffff0000` (family 0x1f, models 0, 1 and 2). The second, keyed by the exact
   `cpuid[3]` and holding the version windows, is at `0xffc51000` in SAL_A 5.04 (a copy at `0xffbe0a08` in SAL_B) and has 15 rows
   of `0x60` bytes: seven with family 0x1f (Itanium 2 models 0, 1 and 2) and eight with family 0x20 (established, from the
@@ -276,7 +276,7 @@ are inferred, not read from SAL_B.
    - **Reason sanity.** Byte 1 of `r20` must be 0 or 7; anything else is the fatal hang with progress code 178.
    - **Reason 3 ends here.** Selects the PAL pair: reads `cpuid[3]`, masks it to architecture revision, family and model,
      looks the row up in a table in SAL_A, then walks a second table keyed by the full `cpuid[3]` value that
-     carries version limits (the "Minimum PAL A" strings show they are checked); ORs a field of the chosen row (shifted right 16) into `r37` and returns to PAL through `b6 = r36`. No more
+     carries version windows; ORs a field of the row (shifted right 16, always zero in 1.54, match or miss: [CPU lookup page](../../../devices/shub/shub2-cpu-lookup.md)) into `r37` and returns to PAL through `b6 = r36`. No more
      register writes. The pair is therefore chosen only on reason 3 and after the identity writes above, not first.
    - **Reason 0 only, the processor-location word.** Saves PAL's `r33` to `r37` and `r20` in the bank-0 registers
      (`r16` to `r22`). Reads `0x2_2011_0010`; when it reads 0 takes bits 2:1 of `r33`, otherwise bits 3:2, swaps the
