@@ -794,7 +794,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3040,"section":"IP35 build","state":"Done"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3041,"section":"IP35 build","state":"Done"}
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3042,"section":"How the tree is filled","state":"To do"}
-{"doc":"devices/bridge/README.md#bridge-and-xbridge","grade":"named-only","row":3080,"section":"Bridge and XBridge","state":"To do"}
+{"doc":"platforms/ip30/prom-keyboard-diagnostic.md#the-image-and-where-code-and-strings-sit","grade":"understood","row":3080,"section":"The image and where code and strings sit","state":"Done"}
 {"doc":"devices/bridge/README.md#what-the-census-does-not-reach","grade":"named-only","row":3081,"section":"What the census does not reach","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#sources","grade":"named-only","row":3082,"section":"Sources","state":"To do"}
 {"doc":"devices/mace/coverage.md#calendar-clock-user-ram-base-register-and-size-established-the-stride-conflicts-with-the-specification","grade":"named-only","row":3083,"section":"Calendar-clock user RAM: base register and size established, the stride conflicts with the specification","state":"To do"}

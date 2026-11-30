@@ -80,6 +80,7 @@
 | [flash.md](ip30/flash.md) | IP30 boot flash | The IP30 boot PROM sits in flash that the Bridge chip drives. |
 | [prom-console-input.md](ip30/prom-console-input.md) | IP30 PROM: keyboard detection and the console choice with no keyboard | Question answered: on an Octane (IP30), how does the PROM find out that no PS/2 keyboard is attached to the IOC3... |
 | [prom-environment.md](ip30/prom-environment.md) | IP30 PROM environment: the DS1687 NVRAM and the flash PDS | Question answered: where does the Octane (IP30) PROM keep its environment variables, how is the store protected, and... |
+| [prom-keyboard-diagnostic.md](ip30/prom-keyboard-diagnostic.md) | IP30 PROM: the "IOC3 keyboard/mouse" power-on test and the "Diagnostics failed" stop | What the 6.5.30 Octane (IP30) PROM's "IOC3 keyboard/mouse" power-on test reads and writes, when it fails with no... |
 | [reset-byte-order.md](ip30/reset-byte-order.md) | Octane: what sets the CPU's byte order at reset, and whether firmware can change it | Question answered: where the R10000, R12000 and R14000 in the Octane (IP30) get their byte order and mode bits at... |
 | [xio-slots.md](ip30/xio-slots.md) | IP30 and Octane2: XIO slot letters and Crossbow widget numbers | Question answered: on an Octane (IP30) and an Octane2, which Crossbow widget number does each XIO slot (A, B, C, D)... |
 

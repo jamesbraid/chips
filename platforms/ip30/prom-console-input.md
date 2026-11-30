@@ -2,7 +2,7 @@
 
 Question answered: on an Octane (IP30), how does the PROM find out that no PS/2 keyboard is attached to the IOC3, what does it do with the answer,
 and what does it leave in `ConsoleIn` and `ConsoleOut`. Ratings follow [AGENTS.md](../../AGENTS.md): **established**, **software expectation**,
-**inferred**, **unknown**. The IP30 PROM code was **not** decompiled; the sections below rest on IRIX software (source not cited), on the shipped image
+**inferred**, **unknown**. Only the power-on keyboard test, the failure stop and the console-open and keyboard-install routines were read in the IP30 binary ([prom-keyboard-diagnostic.md](prom-keyboard-diagnostic.md)); the rest of this page rests on IRIX software (source not cited), on the shipped image
 containing the same strings, and on the matching code in the IO6 PROM, which was decompiled ([ip27/prom-console-input.md](../ip27/prom-console-input.md)).
 Nothing here is observed on hardware.
 
@@ -10,9 +10,9 @@ The kernel side is in kudzu `software/kernel/ip27-ip30-ioc3-pckm-absent-device.m
 
 ## Evidence and its limits
 
-- Image: `root/firmware/IP30prom.bin` (`platforms/ip30/prom.bin`), the 6.5.30 PROM, flat from `0xbfc00000`. The first `0x40000` bytes are the reset and
-  start-up code; the large program that holds the console and driver code is linked to run from memory (the references to its strings are not
-  `0x9fc` or `0xbfc` addresses), and the link address was not settled, so addresses in that program are given as image offsets.
+- Image: `root/firmware/IP30prom.bin` (`platforms/ip30/prom.bin`), the 6.5.30 PROM, flat from `0xbfc00000`. Code and data are linked at `0x9fc00000` plus
+  the file offset throughout; string references are built from a per-module pool base plus an offset, which is why they are not plain `0x9fc` constants
+  ([prom-keyboard-diagnostic.md](prom-keyboard-diagnostic.md) shows the evidence). Addresses below are image offsets.
 - Strings present in the image, as file offsets: "IOC3 keyboard/mouse" (`0x94628`, the power-on test name), "Keyboard/mouse controller
   diagnostic *FAILED*" (`0x936d0`), "Keyboard diagnostic *FAILED*" (`0x93708`), "Mouse diagnostic *FAILED*" (`0x93768`), "Cannot connect to keyboard --
   check the cable." (`0x96e80`), "CONSOLE OPEN FAILED." (`0x96ed8`), "Cannot open any console!" (`0x96ef8`), "ConsoleIn" and "ConsoleOut" (`0x97320`,
@@ -35,10 +35,10 @@ Differences on IP30:
 | Component tree | with a keyboard port set, the PROM adds a keyboard controller (`pckbd`) and keyboard peripheral flagged ConsoleIn and Input; with a mouse port set (always) a pointer controller (`pcms`) and pointer peripheral. With no keyboard port, there is no keyboard component | software expectation (source) |
 | Console strings | `ConsoleOut=video()`, `ConsoleIn=keyboard()`, serial `serial(0)` | software expectation (IRIX source) |
 | Function keys | the keyboard path maps function keys to `F<n>` environment strings; irrelevant when absent | software expectation |
-| Power-on keyboard test | before the probe above, the IP30 power-on tests include "IOC3 keyboard/mouse": it writes the same `0xc00000` to the control register and fails with "pull-clock set" if bits 7 or 11 stay set, then reads each port's receive register for a keyboard self-test result (`0xaa` pass, `0xfc` fail, `0x00` mouse after a pass) before falling back to the identify command | software expectation (source) |
-| Test verdict | with no keyboard on either port the test fails only when `console` starts with `g` and `nogfxkbd` is not `1`; with any other `console`, or `nogfxkbd=1`, absence passes | software expectation (source) |
-| Effect of a failed power-on test on the console | not traced. The messages exist; whether the failure forces serial or only prints is unknown | unknown |
-| Jumper | with the password jumper pulled, `console` is forced to `g` and `ConsoleWarning` is set to "PASSWD JUMPER MISSING--forced to g." | software expectation (IRIX source); the string is in the image |
+| Power-on keyboard test | before the probe above, the IP30 power-on tests include "IOC3 keyboard/mouse": it writes the same `0xc00000` to the control register and fails the controller check if bits 7 or 11 read set, then reads each port's receive register for a keyboard self-test result (`0xaa` pass, `0xfc` fail, `0x00` mouse after a pass) before falling back to the identify command | established (disassembly); see [prom-keyboard-diagnostic.md](prom-keyboard-diagnostic.md) |
+| Test verdict | with no keyboard on either port the test fails only when `console` starts with `g` or `G` and `nogfxkbd` does not start with `1`; with any other `console`, or `nogfxkbd=1`, absence passes. The graphics board is not an input | established (disassembly) |
+| Effect of a failed power-on test on the console | the failure does not change the console. It prints the failure lines and waits for one byte on the console that the standard-I/O setup opens, which is the serial port when no keyboard component exists. Details and ratings in [prom-keyboard-diagnostic.md](prom-keyboard-diagnostic.md) | established for the diagnostic code; inferred for the link to the serial read |
+| Jumper | with the password jumper pulled, `console` is forced to `g` and `ConsoleWarning` is set to "PASSWD JUMPER MISSING--forced to g." | software expectation (IRIX source); that message is not in the image (a string search finds only "Password jumper %s" and "Power off system and re-install passwd jumper"), so the claim is unconfirmed |
 
 ## Console choice
 
@@ -65,6 +65,5 @@ Octane returns the same is inferred, because the PROM routine itself was not dec
 
 ## Unknowns
 
-1. Code-level confirmation in `IP30prom.bin`: the main program's link address and the routine addresses.
-2. Whether a failed "IOC3 keyboard/mouse" power-on test changes the console.
-3. Register image of an unplugged port on a real Octane IOC3.
+1. Which routine in `IP30prom.bin` implements the jumper rule above, if any.
+2. Register image of an unplugged port on a real Octane IOC3.
