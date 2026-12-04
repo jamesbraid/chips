@@ -32,7 +32,7 @@ the other `eaddr` names are the UUID code's.
 
 - **Reads it.** Step 4 above, and the monitor's own Ethernet driver at `0xbfc2dcb8`, which calls the same reader at `0xbfc2dcf8` and copies the six bytes into its interface structure. It checks **only the first byte**, against 8; any
   other value prints `ec0: bad ethernet address %s` (string at `0xbfc3f42c`) and the network device fails to open. So a network boot with an address starting 08 passes the PROM and may still be refused by the kernel
-  (the kernel also wants `00:69` after it).
+  (the kernel accepts only the full prefixes `08:00:69` or `00:00:1d`, given above).
 - **Initialises it.** Only the monitor command `eaddr`, whose table entry points at `0xbfc14aa0`. With no argument it prints `Ethernet address is xx:xx:xx:xx:xx:xx` from the six EEPROM bytes (`0xbfc14c6c`, reading byte by
   byte through `0xbfc0bfc4`). With one argument it parses six colon-separated hex pairs (`0xbfc14b08`; anything else returns 1) and writes each byte to offset 122 plus its index through `0xbfc0c274`, then prints the result.
   The write routine sends the write-enable command, the word, waits for the part's ready line and disables writing, once per word, and on success rewrites the checksum byte (below). A write the part refuses returns nonzero and the
