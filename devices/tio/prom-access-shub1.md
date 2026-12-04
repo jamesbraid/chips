@@ -651,12 +651,13 @@ hardware; the reads here are of the image.
 - **What the model must return.** A TIO register `0x901c_0000` that behaves as a counter: after the PROM stores `T` it must read greater than `T` five microseconds
   of the master's clock later. As plain storage it reads back `T`, and the check prints. A counter that advances at the SHub's 20 MHz (50 ns) passes; the TIO's rate
   and whether it counts without a separate enable are unknown (the TIO's own control register `0x9006_0700` is written by slot `0x140`, as for the SHub).
+- **Rate, enable and readers:** [rtc.md](rtc.md) (inferred 20 MHz from the period the PROM writes into `0x9006_0700`; Linux reads no TIO counter).
 - **Harmless?** Yes for boot: the odd branch only prints and stores nothing (the status 211 branch is the SHub's). Evidence: the model run printed the line and went on to `Shell>`. Whether Linux reads the TIO counter is not established (the SHub counter is the clock source).
 
 ### 15.2 The system serial number request (established)
 
 - **Code.** `0xffaa9d70` asks the L1 for the system serial through `0xffa7dda0` (call at `0xffaa9e3c`) and prints the warning at `0xffaa9ebc` when the wrapper returns
-  non-zero. The simulator CPU-id signature skips the print. The default text it then uses is `00000000`, which the "Altix IO Topology Information" table shows as `Serial Number:00000000`.
+  non-zero. The simulator CPU-id signature skips the print and selects the default `N0000105`; without it the default is `00000000`, which the "Altix IO Topology Information" table shows as `Serial Number:00000000` (corrected and extended in [the system serial page](../../software/firmware/snprom/l1-system-serial.md)).
 - **Request.** L1 request code `0x0008`, no arguments, to destination word `0x0ffff006` (the open target `0x0ffff000` ORed with 6) on the master node's own L1 link
   (the C-brick's L1, rack 1 bay 1 on the model run). The wrapper opens the link (`0xffa819c0`), builds the frame with code 8 and zero argument slots (`0xffa81f40`, call at
   `0xffa7de3c`), sends it with the 3 s timeout wrapper (`0xffa82c10`) and interprets the reply with `0xffa82270` (call at `0xffa7decc`). It is sent once, with the `0x0012` and `0x0010` group of
