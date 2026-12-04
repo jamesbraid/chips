@@ -16,8 +16,7 @@ interface sheet, AD712 and LM2877 amplifiers, a headphone jack and a mono speake
 DSP's host interface to the HPC1's peripheral bus (`PBUS.*`, `AUD.CE-`, `DSP.IRQA-` and `DSP.IRQB-`). The IP20 audio pages call the gate array HAL1, a name the R4000 PROM carries in its
 configuration node. The IP12 PROM carries no such name, but it loads the same DSP program and reads the same revision key (below), so the gate array's register interface is the one the
 [HAL1 page](../../devices/hal1/README.md) describes. That the part is the same silicon is **inferred**: the R4000 pages call theirs a custom gate array and the R3000 schematic draws an Actel A1020.
-No earlier audio board exists in what is held; "HAL1 or earlier" is therefore answered for the Indigo CPU board only. The Personal IRIS (id bit 15 clear) has no audio hardware that the PROM or kernel
-finds (below).
+No earlier audio board exists in what is held; "HAL1 or earlier" is therefore answered for the Indigo CPU board only. What the Personal IRIS (id bit 15 clear) board has is on [the board revisions page](board-revisions.md#the-personal-iris-boards-id-bit-15-clear) and [below](#a-board-with-no-audio-part-and-the-personal-iris).
 
 The headphone gain converters at HPC1 `+0xd30` and `+0xd34` (the fourth block of the serial window) are one AD7528 dual multiplying DAC (U16, sheet 30). [public, established] Its chip select is the net
 `SCC.CE3-` (the fourth peripheral-bus chip enable; the two Z85C30 chips use `CE0-` and `CE1-`), its write strobe `SCC.WR-`, its data lines `PBUS.DATA` and its channel-select input `PBUS.ADDR`. The mapping of `+0xd30` to `SCC.CE3-` is **inferred** from the block spacing; no decoder was traced. Its reference inputs are the two `AUD.UBLO` levels and its outputs go through an AD712 and an LM2877 to the headphone jack and speaker. So the block is not a serial chip, and the PROM's
@@ -42,7 +41,7 @@ The Rev C table is byte for byte the table in both held R4000 PROMs (4.0.5D at i
 (offset `0x31cf0`). The 4.0.1 PROM for the 4D/35 (070-8086-002) uses a different table (390 words at `0xbfc33930`, the same 80 pairs layout at `0xbfc33f48`) that was not decoded.
 
 The probe has four call sites, none conditional on the board id: `0xbfc00f00` (power-on, tune 0), `0xbfc01158` (probe only), `0xbfc011f0` (tune 1) and `0xbfc03210` (tune 2, only when a self-test status bit 1 is set; that status is the graphics check's, [below](#why-the-audio-processor-line-can-print-twice)).
-A Personal IRIS, which has no DSP, leaves word 0 at `0xffffffff` and gets no audio node. The start-up banner prints the node as `System option: Audio processor, revision %d` (string `0xbfc34dc0`, printed from the node's
+A board that never runs the DSP program leaves word 0 at `0xffffffff` and gets no audio node. The start-up banner prints the node as `System option: Audio processor, revision %d` (string `0xbfc34dc0`, printed from the node's
 key field by the routine at `0xbfc163b0`). The IRIX 5.3 kernel's `get_dsp_hinv_info` (`kernel.o 0x4ff4`) reads the same node back from the PROM's inventory and `hinv` prints `Iris Audio Processor: revision N`.
 
 The one PROM access to HPC1 `+0x5f` (`0xbfc02ce4`, a discarded byte read, then `0x5a` stored to `+0x5b`) is in the peripheral-bus self-test beside the SCSI and real-time-clock checks, not in the audio path; the
@@ -63,7 +62,100 @@ The one PROM access to HPC1 `+0x5f` (`0xbfc02ce4`, a discarded byte read, then `
 - DSP SRAM at `0x1fbe0000` (32K words, 24 bits kept) and the control word `0x1fb801b0`; on the store that releases reset, write word 1 a revision byte with bit 7 clear and word 0 the value 1
   (or 2 when word 2 is zero), synchronously, since the PROM waits 50 microseconds. The same minimal model as the R4000 board passes the R3000 PROM. qtest: store `1`, `0xffffffff` to word 0, store `8` to
   `+0x1b0`, read words 0 and 1.
-- The revision value: published captures show 3 or 10 on R3000 Indigos (see the [IP12 page](README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows)). Which board revision gives which is **unknown**.
+- The revision value: published captures show 3 or 10 on R3000 Indigos (see the [IP12 page](README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows)). The parts lists link 3 to the HAL1 gate array of the first board revision and 10 to AUD1 (**inferred**, [board revisions](board-revisions.md)); what the genuine hardware returns for each is unknown.
   The gate array is an Actel A1020 on this board; those parts are programmed once, so a different value means a different programming of the part, not a runtime setting (**inferred**). Route: a `hinv`
   capture taken together with a read of the board id word `0x1fbd0000`, or an Indigo hardware guide's parts list for each board revision (none held).
 - The AD7528 block needs only two byte-wide write-only (or read-back) cells at `+0xd33` and `+0xd37`; no software read was found. A model that ignores them loses nothing the PROM or kernel can see.
+
+## The DSP program against the R4000 board's and the 4D/35 PROM's
+
+Compared word by word on 2026-12-04, with the 396 program words decoded by the shared DSP56300-family disassembler (it reads the DSP56001 program words used here) and the 80 pairs taken as raw words.
+[binary, established]
+
+| Image | Program table | Pairs | Result against the Rev C table |
+|---|---|---|---|
+| PROM 4.0.1 Rev C, 070-8088-003 (this board) | `0xbfc31140`, 396 words | `0xbfc31770`, 80 pairs | the reference |
+| PROM 4.0.1 Rev D, 070-8088-002 | `0xbfc31cf0` | `0xbfc32320` | 0 of 396 words and 0 of 160 pair words differ |
+| PROM 4.0.5D, 070-8116-004 (IP20) | `0xbfc43360` | `0xbfc43990` | 0 of 396 and 0 of 160 differ |
+| PROM 4.0.1 Rev C, 070-8086-002 (4D/35) | `0xbfc33930`, 390 words | `0xbfc33f48` | pairs equal; table differs as below |
+
+The 2224 bytes of table and pairs are the same sequence in Rev C, Rev D and 4.0.5D (sha256 `8f969d80d97b7c0a3a9e477c0b57a9e2ffd65e10af79d8242b6b95b30b70304b`). So the R3000 board's DSP program is the R4000 board's,
+and Rev C and Rev D differ only in the host code around it. The 4.0.5G image (070-8116-005) was not held for this comparison; [the IP20 page](../ip20/audio.md) records its table as identical to 4.0.5D's.
+
+The 4D/35 image's table is the same program minus six words. Its word 15 onward lacks the three port B stores `0x6600`, `0x2600`, `0x6600` that the other three carry between the port C setup and the stores for
+register 2, which are one write of zero to HAL1 register 6 (the `sim` register: register field in bits 11:8, write strobe in bit 14, as [the HAL1 page](../../devices/hal1/README.md#how-software-reaches-the-registers)
+decodes). The 23 other differing words are absolute program addresses (jump and load operands) each exactly 6 lower, the relocation that six missing words cause; 367 words are equal. The February build therefore
+never writes register 6, and the March and July builds do. Why is **unknown**: the register's function is unknown, and a PAL or gate array that needed the zero would be a hardware change in step (inferred only as a
+possibility; the board lists show the audio gate array changing later, [board revisions](board-revisions.md)).
+
+## The IRIX 5.3 `hdsp` object, IP12 against IP20
+
+Both objects (IP12boot `hdsp.o` sha256 `5c8067e4...fdd4`, IP20boot `hdsp.o` `37ccd66a...84da`) were disassembled with relocations. [binary, established]
+
+- **Same registers, same order.** The `.data` address table at the head of the object is word for word the same: entries for `+0x180`, `+0x184`, `+0x188`, `+0x18c`, `+0x190`, `+0x198`, `+0x19c`, `+0x1a0`, `+0x1a4`, `+0x1b0`, `+0x1b4` and the SRAM base
+  `0xbfbe0000`. The count of each relocation kind per function is equal in all fifteen functions. A symbolic walk that follows loads from that table finds the identical sequence of accesses in the ioctl routine
+  (31 accesses) and, once the IP20 object's branch-likely scheduling is allowed for, in the attach routine and the interrupt handler.
+- **The `+0x1b0` sequence.** Three stores in the IP12 object, three in the IP20 one, in the same places: `9` at attach (hardware reset held, 32K SRAM) and `9` again in two ioctl cases (the second followed by `us_delay(50)`);
+  and `8` on the boot ioctl, stored after the SRAM image is in place and after bit 0 of a flag word at the head of the table is set (the sleeper's wake condition), in the delay slot of the `splhi` call that precedes the sleep.
+  The PROM's own stores are `9`, `1` and `8` ([above](#where-the-revision-is-read)).
+- **The handshake.** The handler reads `+0x1a0`. Bit 1 (the DSP wrote the transmit word) is cleared by storing `0xfffffffd`; then `+0x198` is read: a value below 30 selects the client whose byte at offset 61 equals it and calls that
+  client's handler, a value of 30 or more clears bit 0 of the flag word and wakes the sleeper. Bits 2 and 0 are cleared by read-modify-write. The walk found no access through the table entry for `+0x19c`, so these drivers never store the handshake receive word. Identical in both objects.
+- **The vector and mask.** `hdspinit` calls `setlclvector` with vector 12, the handler and a zero argument, then stores `6` to `+0x1a4` (bits 1 and 2 enabled, end of DMA not). Identical.
+- **Does it read the revision?** Neither object reads the part. `hdspinit` takes the revision from the kernel's `dsp_rev_level` (the PROM's audio node key, [above](#where-the-revision-is-read)) and adds an inventory node of class 10
+  with it, or, when the kernel found no node (the variable is -1), writes `0x555555` and `0xaaaaaa` to SRAM words 0 and 1, reads them back through a 24-bit mask, restores both and clears its "exists" flag on a mismatch.
+  `hdspopen` fails with ENODEV (19) when the flag is clear or `dsp_rev_level` is -1, and otherwise never looks at the value.
+- **What differs.** Instruction scheduling (the IP12 object has 151 `nop`s, the IP20 object 43 and uses branch-likely forms; text is `0x2200` bytes against `0x20a0`) and the `.bss` base, which moves every offset into
+  the client table. No register access, value or order differs. **Established** that the two objects agree in the accesses read; the walk follows table loads only, so a store through a pointer built another way would be missed
+  (none was seen in the full listing of the interrupt handler and the init routine, both read to the end).
+
+## Does software behave differently by revision?
+
+No difference was found in anything held. [binary, established for the objects named; nothing else read]
+
+- The kernel's `get_dsp_hinv_info` (`kernel.o 0x4ff4`) sets `dsp_rev_level` to -1, takes the PROM restart block's list head from `0x80000408`, walks it for a node of class 10 and type 0 and keeps its word at offset 16.
+  Only `hdspopen` (test against -1) and `hdspinit` (copy into an inventory node) use it. `hinv` prints the value.
+- The PROM tests only bit 7 of SRAM word 1 and keeps the low byte; the DSP program passes the byte through. The IRIX microcode (IP20 5.3 and 6.5 copies, [microcode page](../ip20/audio-microcode.md)) reads register 5 once and
+  discards it. The IP12 5.3 copy of the microcode was not read.
+- The shipped audio diagnostic refuses to run on a revision of 1 or less (a [source] statement on [the HAL1 page](../../devices/hal1/README.md)); 3 and 10 both pass.
+
+## Which board or PROM gives revision 3 and which gives 10
+
+The PROM does not decide: Rev C and Rev D load the identical DSP program, which only passes along what the gate array returns. The board does: see [the board revisions](board-revisions.md). The first assembly (-003) carries the HAL1
+part, later ones AUD1, and the R4000 board always AUD1. **Inferred** that revision 3 is HAL1 and 10 is AUD1. A model that offers both values should tie 3 to the -003 board's other early parts (WD33C93A, PROM 070-8088-001) and 10
+to the later ones, and keep them independent settings, because the published captures show crossovers the list does not explain.
+
+## The schematic (sheets 29 to 36)
+
+Schematic 032-8044 was searched for by number and by title in the Library (artifacts and text), and no document answered; it was not read again for this page. The readings of sheets 29 to 36 in [the first section](#which-board) (DSP56001
+U32, three 32K x 8 RAMs, the A1020 glue, crystals of 22.5792 and 24.576 MHz, the AD7528 headphone DAC) stand as recorded, **not re-verified**. The parts list agrees with the crystals (oscillators of 22.579 and 24.576 MHz), the
+single DSP and the dual D/A converter, and names the glue as HAL1 (programmed) or AUD1 (bought) where the drawing says A1020. The SSI clock net, the DSP's crystal and whether port B is wired as on the R4000 board are **unknown** here.
+
+## The HPC1 DSP block against the R4000 board's
+
+- **Same registers in both boards' software.** The IRIX 5.3 headers for both boards carry the same names and offsets for `+0x180` to `+0x1b4` and the same bit names for the DMA control, interrupt status and the misc register
+  (including the handshake pair `+0x198` and `+0x19c` and status `+0x1a0`); the two `hdsp.o` objects read above make the same accesses. The PROM's table and probe are the same. So software expects the same block. [binary, established]
+- **Pre-1.5 HPC1.** No shipped IP12 software reads the revision bits, and the parts lists give every Indigo board the 1.5 part ([board revisions](board-revisions.md)), so no board is known that has a pre-1.5 HPC1 and a DSP. Whether the
+  first-generation HPC1 has the handshake registers or the DSP interrupt is **unknown**; no document and no shipped object separates the two.
+
+## The DSP interrupt
+
+[binary, established] The kernel's `setlclvector` (`kernel.o 0x28d8`) takes a vector below 8 to the local 0 mask at `0x1fb801c7` and 8 to 15 to the local 1 mask at `0x1fb801cf`, bit (vector - 8); it enables by ORing the bit and
+disables by clearing it, and `hdspinit` registers vector 12. That is bit 4 of local 1 (`LIO_DSP`, `0x10`, the header's `VECTOR_DSP` is 12), with a set mask bit enabling it: the same decode and the same polarity as the R4000 kernel's
+`setlclvector` (read in the IP20 5.3 object: local 1 mask at `0x1fb801cf`, `sllv`/`or`). The source of the line (the HPC1's `+0x1a0` and `+0x1a4` block) is the header's statement; the schematic does not say which INT2 pin it drives ([IP12 page](README.md#interrupts)).
+
+## A board with no audio part, and the Personal IRIS
+
+- The PROM can only report no audio in two ways: SRAM word 0 never becomes 1 or 2 (the DSP never ran or the SRAM is absent), or word 1 has bit 7 set. The kernel then runs its own SRAM pattern test (above).
+- Whether a board with the DSP but no gate array reads bit 7 set is **inferred** yes: the only statement is the comment in the public source of the program that the pins float high, and nothing shipped contradicts it. The Personal
+  IRIS boards ([board revisions](board-revisions.md#the-personal-iris-boards-id-bit-15-clear)) are the held case: the parts list gives them the DSP, its three RAMs and the oscillators but no gate array and no converters, and
+  their PROM carries the six-word-shorter program. So the 4D/35 PROM runs the program on a board whose port B reads float: the probable "no audio" case. The earlier statement that the
+  Personal IRIS has no DSP is withdrawn. Whether those boards' port B floats high (and so whether the PROM reports no audio there) is **unknown**; no capture of a 4D/35 start-up is held.
+
+## Still unknown, and what would settle it
+
+- What the genuine gate arrays return as revision 3 and 10, and which assembly gives which. Route: a `hinv` capture with the assembly label and board id word, or a catalogue naming the programming of 070-8053-003 and 9700847.
+- Register 6 (`sim`): what it does and why the February PROM did not write it. Route: a HAL1 or AUD1 data sheet or a trace of a board.
+- Whether the first-generation HPC1 has the DSP block, and the INT2 pin that the DSP interrupt drives. Route: a sheet-13 and sheet-21 reading of the schematic with pin names, or a board.
+- Sheets 29 to 36 as above. Route: the schematic itself, held in the Library under its number.
+- Whether the Personal IRIS reports audio and what its word 1 holds. Route: a 4D/35 start-up capture.
+- Whether the IP12 5.3 microcode matches the IP20 one. Route: read it from the 5.3 digital-media packages.

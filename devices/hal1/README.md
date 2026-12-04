@@ -101,6 +101,8 @@ differently from the register index the DSP stores (the DSP instruction reads in
 
 The IRIX 5.3 R3000-board kernel does not touch the audio part to print its revision: `get_dsp_hinv_info` (`kernel.o 0x4ff4`) walks the PROM's inventory list for the audio entry and keeps its state field (`dsp_rev_level`), and `hinv` prints that as `Iris Audio Processor: revision N` [binary, established]. So the printed number is the revision the PROM's DSP program read from the gate array's revision key. Published `hinv` captures (Usenet, 2026-11-27, about 100 post snippets per board family, reposts possible): R3000 Indigos print 3 (38) or 10 (25); R4000 Indigos print 10 in every one that shows it (70). No capture records the board id word, PROM revision or chip revision beside the audio revision, so which board revision gives 3 or 10 is **unknown**; see the pairings with the SCSI chip on [the IP12 platform page](../../platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows).
 
+The service parts lists for the R3000 board name two audio gate arrays, HAL1 (a programmed part, first assembly only) and AUD1 (every later R3000 assembly and the R4000 board); **inferred** that revision 3 is HAL1 and 10 AUD1 ([board revisions](../../platforms/ip12/board-revisions.md)).
+
 ## Review (2026-11-23)
 
 Examined revision `6dafb53c` against both PROM tables (decoded by hand against the DSP56001 manual), the public audio diagnostic and its
