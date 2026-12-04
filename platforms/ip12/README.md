@@ -195,7 +195,7 @@ Both LG1 probes therefore take only the value: an absent read counts as "no boar
 
 ## Caches and Status.IsC, SwC
 
-Two external write-through caches, instruction and data. Published `hinv` captures of R3000 Indigos report 32 Kbytes for each (Usenet message-ids `376577A2.4A9CD53D@vt.edu`, `378CDC41.5617F9DD@kistler.com`) [public], and the sizing code below returns `0x8000` for a 32 KiB array, so the
+Two external write-through caches, instruction and data (the refill width and partial-word stores are on [the caches page](caches.md)). Published `hinv` captures of R3000 Indigos report 32 Kbytes for each (Usenet message-ids `376577A2.4A9CD53D@vt.edu`, `378CDC41.5617F9DD@kistler.com`) [public], and the sizing code below returns `0x8000` for a 32 KiB array, so the
 PROM's own result agrees. The Status bits come from the shipped IRIX 5.3 `sbd.h` (revision 3.71): `SR_ISC` `0x10000` isolate data cache, `SR_SWC` `0x20000` swap caches, `SR_CM` `0x80000` cache miss, and the exception stack and `BEV` (`0x400000`), which the PROM sets alone at
 `0xbfc00200` (`mtc0 0x400000`) [binary, established for names and values; what the bits do to the cache is the R3000 architecture, not read from a manual here, so the behaviour below is **software expectation** from the PROM and kernel code]. Offsets below are Rev C; the sizing words are identical in
 Rev D (`0xbfc0fd2c`) and 070-8086-002 (`0xbfc0f59c`), and the kernel's `size_cache` has the same instructions (it adds one `nop` after reading Status).

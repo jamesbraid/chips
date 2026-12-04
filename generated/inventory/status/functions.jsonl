@@ -532,6 +532,8 @@
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":875,"section":"Other rows","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":876,"section":"Other rows","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":877,"section":"Other rows","state":"To do"}
+{"doc":"","grade":"named-only","row":879,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":880,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":881,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":882,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":883,"section":"","state":"To do"}
@@ -2604,6 +2606,7 @@
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":7291,"section":"Window and how it is reached","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":7292,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":7296,"section":"Graphics DMA engine","state":"To do"}
+{"doc":"platforms/ip12/caches.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":7303,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":7305,"section":"Access sequences","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":7310,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":7312,"section":"Readings: `IP27/unix`","state":"To do"}
@@ -5778,6 +5781,8 @@
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":19310,"section":"Other rows","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":19311,"section":"Other rows","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":19312,"section":"Other rows","state":"To do"}
+{"doc":"","grade":"named-only","row":19314,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":19315,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":19316,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":19317,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":19318,"section":"","state":"To do"}
@@ -6488,6 +6493,7 @@
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":24022,"section":"Window and how it is reached","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":24023,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":24027,"section":"Graphics DMA engine","state":"To do"}
+{"doc":"platforms/ip12/caches.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":24034,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":24036,"section":"Access sequences","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":24041,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":24043,"section":"","state":"To do"}
@@ -7654,6 +7660,8 @@
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":32314,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":32315,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":32316,"section":"Readings: `IP30/unix`","state":"To do"}
+{"doc":"","grade":"named-only","row":32317,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":32318,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":32319,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":32320,"section":"","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#193-descriptors-and-cache-handling","grade":"named-only","row":32321,"section":"19.3 Descriptors and cache handling","state":"To do"}
@@ -9623,6 +9631,7 @@
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":37813,"section":"Window and how it is reached","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":37814,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":37818,"section":"Graphics DMA engine","state":"To do"}
+{"doc":"platforms/ip12/caches.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":37825,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":37827,"section":"Access sequences","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":37832,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":37921,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
@@ -12087,6 +12096,8 @@
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":49985,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":49986,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":49987,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
+{"doc":"","grade":"named-only","row":49988,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":49989,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":49990,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":49991,"section":"","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#193-descriptors-and-cache-handling","grade":"named-only","row":49992,"section":"19.3 Descriptors and cache handling","state":"To do"}
@@ -12803,6 +12814,7 @@
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":54293,"section":"Window and how it is reached","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":54294,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":54298,"section":"Graphics DMA engine","state":"To do"}
+{"doc":"platforms/ip12/caches.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":54305,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":54307,"section":"Access sequences","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":54312,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/shub/prom-reset.md#slot-5-after-the-permission-set-up-slot-by-slot","grade":"located","row":54315,"section":"Slot 5 after the permission set-up, slot by slot","state":"Partial"}
@@ -15450,7 +15462,9 @@
 {"doc":"","grade":"named-only","row":66071,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":66073,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":66075,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":66076,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":66077,"section":"","state":"To do"}
+{"doc":"platforms/ip12/caches.md#does-software-depend-on-partial-store-miss-behaviour","grade":"named-only","row":66078,"section":"Does software depend on partial-store miss behaviour?","state":"To do"}
 {"doc":"devices/crime/README.md#interrupt-and-bus-routines-kernelo","grade":"understood","row":66083,"section":"Interrupt and bus routines (`kernel.o`)","state":"Done"}
 {"doc":"","grade":"named-only","row":66088,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":66089,"section":"","state":"To do"}
@@ -16350,6 +16364,7 @@
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":70810,"section":"Window and how it is reached","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":70811,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":70816,"section":"Graphics DMA engine","state":"To do"}
+{"doc":"platforms/ip12/caches.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":70823,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":70825,"section":"Access sequences","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#193-descriptors-and-cache-handling","grade":"named-only","row":70826,"section":"19.3 Descriptors and cache handling","state":"To do"}
 {"doc":"devices/ecplp/readings/IP32-ecplp.o.md#readings-ip32usrcpusysgenip32bootecplpo","grade":"named-only","row":70827,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/ecplp.o`","state":"To do"}
@@ -19063,6 +19078,8 @@
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":84089,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":84091,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"devices/bedrock/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"named-only","row":84095,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"To do"}
+{"doc":"","grade":"named-only","row":84098,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":84099,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":84100,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":84101,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":84102,"section":"","state":"To do"}
@@ -19944,6 +19961,7 @@
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":88848,"section":"Window and how it is reached","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":88849,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":88853,"section":"Graphics DMA engine","state":"To do"}
+{"doc":"platforms/ip12/caches.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":88860,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":88862,"section":"Access sequences","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":88867,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/shub/prom-reset.md#slot-5-after-the-permission-set-up-slot-by-slot","grade":"located","row":88870,"section":"Slot 5 after the permission set-up, slot by slot","state":"Partial"}
