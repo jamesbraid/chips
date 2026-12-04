@@ -24,9 +24,9 @@ No hardware was read and nothing was run.
 | Deskside | 1 or 2, slots AGP-5 and AGP-6 (007-4772-001 pp.7, 19, 25) | none named in the guide | unknown: no document names a chip for the deskside board | established for pipes; unknown for GPU |
 | Power | 1 to 2 XG2N modules, 2 or 4 pipes (007-4701-003 pp.60, 61) | FireGL X2PRO-256 or X3-256 (007-4701-003 p.iii, Figs 1-1, 1-2, pp.3, 4) | X2PRO: R350; X3: R420 | boards established; chips inferred |
 | Team | 2 to 4 XG2N modules, 4 to 8 pipes (same tables) | same | same | same |
-| Extreme | up to 8 pipes in a rack; the system limit is 8 pipes and 128 CPUs in -001 (007-4774-001 p.57) but 256 CPUs and 16 pipes in -002 (007-4774-002 p.57), whose own chapter intro says 128 CPUs (p.55) | same XG2N | same | established as printed; the two editions disagree |
+| Extreme | up to 8 pipes in a rack; the system limit is 8 pipes and 128 CPUs in -001 (007-4774-001 printed p.57, PDF 83) but 256 CPUs and 16 pipes in -002 (007-4774-002 printed p.57, PDF 85), whose own chapter intro says 128 CPUs (printed p.55, PDF 83) | same XG2N | same | established as printed; the two editions disagree |
 
-- **GPU identity.** Established: SGI's sample `lspci` for a Prism pipe (printed in all four editions of 007-4701; read in -003
+- **GPU identity.** Established: SGI's sample `lspci` for a Prism pipe (read in 007-4701-003, printed p.23; the other editions were not re-read
   p.23) shows per pipe a VGA-class function `Radeon R350 NG [FireGL X2]` and a display-class function
   `Radeon R350 [FireGL X2] (Secondary)`, on two buses (`11:01.x` and `12:01.x`) with `(rev xx)`; it is a documentation sample,
   not a capture. The PCI ID list names `4e4b` "R350 GL [FireGL X2 AGP Pro]" and `4a4d` "R420 GL [FireGL X3-256]"
@@ -103,7 +103,7 @@ the GPU reads them.
 
 **Microcode and blobs.** Linux loads `radeon/R300_cp.bin` for R300 and R350 and `radeon/R420_cp.bin` for R420 (`r100.c` line 58;
 voyager's delta page reads the selection). The ISO carries both under `/lib/firmware/radeon` (2048 bytes each, from the package
-`linux-firmware-20260916`): `R300_cp.bin` sha256 `c3e2184fe221a1ee872075fef7e4a1e71860a7f87823801339d5be010d524fe5`,
+`linux-firmware-20260916`, a name not checked against the ISO's package metadata): `R300_cp.bin` sha256 `c3e2184fe221a1ee872075fef7e4a1e71860a7f87823801339d5be010d524fe5`,
 `R420_cp.bin` sha256 `76ca2621fe624524e4c09f4b1e7f71ae84bce435abcb50cc8e52814f7b54ca14` (established, hashed from the ISO). They
 differ in 155 of 256 word pairs (voyager, host copy). The era-correct driver was ATI's `fglrx` 8.12.1 for SLES 9 with its own
 microcode (`fglrx_drv.o` chip table, see the overview); its microcode and its Linux register traffic are closed and unread. The
