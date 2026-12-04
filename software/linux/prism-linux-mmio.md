@@ -119,7 +119,7 @@ Same as A except:
 | T1 | `+0x20` (control), once per bus | R8 then W8 (`__sn_setq_relaxed` / `__sn_clrq_relaxed`) | any; the write is the read OR or AND-NOT `0x20_0000` | storage contract B1 |
 | T2 | TIOCP `+0x10000 + 8i` (internal ATE RAM), then `+0x50` (tflush) read | W8 then R8 | tflush reads 0 or the kernel panics | B7 |
 | T3 | `+0x108` (int enable) and `+0x130 + 8s` (int addr), on retarget only: clear enable bit, rewrite the address, set the bit | R8/W8 (RMW) | plain storage | B8 |
-| T4 | `+0x1c0 + 8s` (force pin) | W8 of 1 | must not leave the line asserted | A and B after every device interrupt; C only on retarget |
+| T4 | `+0x1c0 + 8s` (force pin) | W8 of 1 (TIOCP `cp_force_pin`; PIC uses `p_force_pin`, reached through the provider's `force_interrupt` in `pcibr_reg.c`; TIOCA has none) | must not leave the line asserted | A and B after every device interrupt; C on retarget and from the periodic lost-interrupt check `sn_check_intr`, not per interrupt |
 | T5 | `+0x100` (int status) | R8 | bits 7:0 pending; read only for **PIC** buses, by the SHub 1 timer-tick check (not TIOCP, not SHub 2) | row 5 of A |
 | T6 | `+0x240 + 8s` (write request buffer, the flush read) | R8 | any | B6 |
 
@@ -179,7 +179,7 @@ For a Prism (SHub 1, TIO with TIOCA and TIOCP) model, in the order a boot meets 
 
 1. **R1.** One 55-bit counter per SHub, advancing at the `SAL_FREQ_BASE` type 2 rate, reading the same on every CPU of the node. Needed from the first line of `sn_setup`.
 2. **R2.** Make `SH1_SHUB_ID` bits 31:28 at least 3. Otherwise the kernel turns on the SHub 1.1 workarounds (R4 on every tick, the IPI lock).
-3. **R7.** Make `SH1_PIO_WRITE_STATUS_0` and `_1` read `0x3f00_0000_0000_0000` when idle (count field all ones), deadlock bit clear, and return to that after every PTC pair and any posted write. A zero-valued storage register hangs the first `mmiowb`. Provide the alias at `+8` (writes of 7 clear status bits). SHub 2: count 0.
+3. **R7.** Make `SH1_PIO_WRITE_STATUS_0` and `_1` read `0x3f00_0000_0000_0000` when idle (count field all ones: `__sn_mmiowb` spins with no timeout until the masked field equals the mask on SHub 1, or 0 on SHub 2), deadlock bit clear, and return to that after every PTC pair and any posted write. A zero-valued storage register hangs the first `mmiowb`. Provide the alias at `+8` (writes of 7 clear status bits). SHub 2: count 0.
 4. **R3.** Accept 16-bit writes at `0x7_fed0_0000 + slice << 16`.
 5. **R5.** `SH_IPI_INT` at `0x1_1000_0380` of the target node: deliver vector `bits 59:52` with delivery mode `bits 2:0` to the CPU whose id is in `bits 19:4`; `SEND` is bit 63; the first user is the AP wakeup.
 6. **R6.** `SH_EVENT_OCCURRED` reads 0 unless an event is pending; the alias at `+8` clears the written bits. The L1 UART interrupt is bit 20; do not leave it set (B and A loop on it).
