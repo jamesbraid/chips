@@ -91,6 +91,8 @@ that does to the minimum. No document read says which shipped.
 
 ## Graphics attachment
 
+The scoping note for the graphics boards, windows, driver needs and first steps is [prism-graphics.md](prism-graphics.md).
+
 Established, from SGI's Linux platform code (v5.3 tree). The TIO bridge chips themselves are described on the I/O pages:
 
 - The AGP bridge is the **TIOCA** (part number `0xE020`, manufacturer `0x24`, revision A `1`:
