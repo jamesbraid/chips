@@ -8,9 +8,17 @@ bytes the tables were made from, and `retools/tools/inventory.py` fails on any d
 file system, plus `spec/` (text extractions of the published specifications, see references/documents/specs.md).
 
 ```files
+IP12/stand/fx.IP12
+IP12/stand/sash.IP12
+IP12/unix.IP12
 IP27/unix
 IP30/unix
 firmware/IP30prom.bin
+firmware/ip12prom.070-8086-002.bin
+firmware/ip12prom.070-8088-002.bin
+firmware/ip12prom.070-8088-002.u56
+firmware/ip12prom.070-8088-xxx.bin
+firmware/ip12prom.070-8088-xxx.u56
 firmware/io6prom.img
 firmware/ip27prom.img
 firmware/ip32prom.image
@@ -39,6 +47,15 @@ What is held (each remaining gap is a question in questions/README.md):
 - Diagnostics and loaders in `sbin/stand/`: `ide` for IP30 and IP32, `symmon` for IP30 and IP32, `sash`.
   No `ide` for IP27 or IP35.
 - System-controller firmware `l1.bin`, `l2.bin` and `mmscfw.bin` are listed on the media; only `mmscfw.bin` is a file here.
+- The R3000 Indigo (IP12) build, from the IRIX 5.3 install image (sha256 `a194caea…`): `IP12/unix.IP12` is the linked
+  kernel from the miniroot, `IP12/stand/sash.IP12` and `IP12/stand/fx.IP12` are standalone programs from the image's
+  standalone archive. The 115 files of `IP12/usr/cpu/sysgen/IP12boot/` come from the `eoe1` subsystem's unix image:
+  kernel objects, archives and `bwhen.h`. Their archive members are not unpacked. The inventory config excludes the
+  `*stubs.a` archives and `gfx.o`, `gfxs.a`, `rrm.o` and `tport.a`, so those are held but not pinned or graded.
+- PROMs for IP12, all in `firmware/`: `ip12prom.070-8088-xxx.bin` (4.0.1 Rev C, Indigo) and its byte-swapped
+  `.u56` dump; `ip12prom.070-8088-002.u56` (4.0.1 Rev D, the swapped dump of the 070-8088-002 file) and
+  `ip12prom.070-8088-002.bin`, the same image swapped back; `ip12prom.070-8086-002.bin` (4.0.1 Rev C, 4D/35 file).
+  The `.bin` files are the usable images; see [prom-images](prom-images.md) for their checksums.
 
 ## How the tree is filled
 
