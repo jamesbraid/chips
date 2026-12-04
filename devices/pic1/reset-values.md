@@ -16,7 +16,8 @@ The reset vector jumps to `0xbfc00200`. The accesses to PIC1 before the first ca
 | Address | Access | Value used? |
 |---|---|---|
 | `0xbfc00214`, `0xbfc00218` | word store `0x0f`, then byte load, at physical `0x1faa0000` (outside the register file) | the byte must read 0 to continue; otherwise the code stores `0x200` to `cpuctrl` in a loop (a reset request) |
-| `0xbfc00250` | `parity_clear` store of 0 | no |
+| `0xbfc00234`, `0xbfc00240` (error path only) | `cpuctrl` load, then store `0x200`, looping at `0xbfc00244` | taken only when the byte at `0x1faa0000` reads non-zero |
+| `0xbfc00250` | `parity_clear` store of 0: the first PIC1 register store on the continuing path | no |
 | `0xbfc00258` | `cpuctrl` load | **no**: the loaded register is never used; the load flushes the `parity_clear` write |
 | `0xbfc00264` | `cpuctrl` store `0x0c00` (the whole word: `slave` and `mpr` set, everything else clear) | |
 | `0xbfc0026c`, `0xbfc0027c` | `cpuctrl` loads | no, flushes |
@@ -29,7 +30,7 @@ The reset vector jumps to `0xbfc00200`. The accesses to PIC1 before the first ca
 
 070-8086-002 starts with a `parity_clear` store and a flush read and has no `0x1faa0000` probe. **Established [binary]** for the sequence.
 
-So the only reads that precede the first store to the same register are value-discarded loads of `cpuctrl` (and `sysid`, which is read-only). No path reads a writable PIC1 register and uses what it got before writing it.
+So, on the continuing path, the first PIC1 register store is `parity_clear` at `0xbfc00250`, and the only reads that precede the first store to the same register are value-discarded loads of `cpuctrl` (and `sysid`, which is read-only). No path reads a writable PIC1 register and uses what it got before writing it.
 
 ## Everything else
 
