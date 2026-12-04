@@ -1,21 +1,21 @@
 {
   "elf_images": 3085,
   "families": {},
-  "images": 3092,
-  "key": "51b5e4dea38975fd6c6d9678b681c96b5251393aa52d9d7c166b854c1b176e44",
+  "images": 3356,
+  "key": "5d82f922e767ba72e841710e7e4f9365fa2a0add230e0359af8e6bc9bd604a62",
   "parts": {
-    "config": "8b629eb4d9ec05342c37352e56f04d5c7161d0dfdf3ba541a6a84e14e7354e66",
+    "config": "0b32747563e3b21168f8df794aa84c2ba73f56c3d696c8dbe1931a774bad5af9",
     "families": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "inputs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "manifest": "500055fe4acccbc9256d61eb7716475b355bdd721167f32bf1c18b9c15f2372d",
+    "manifest": "4684faf1c3075a01bae983adf78b206bd5c119b8bde7cb14793fce2d4843f471",
     "schema": 1,
     "tool": "5e01ece926e4a87b3b6d4fd065d7388fa1a60daa05f809e21da1357754b912c7",
     "toolchain": "GNU objdump (GNU Binutils for Debian) 2.44; dwarfdump /usr/bin/dwarfdump [Mar 24 2025 07:54:16 (libdwarf 1.11.1 dwarfdump 1.11.1)]; pyelftools 0.32"
   },
   "resolved_sites": 1258,
-  "root_files": 928,
+  "root_files": 1021,
   "rows": {
-    "binaries": 3092,
+    "binaries": 3356,
     "functions": 98293,
     "ioctls": 6,
     "mmio": 87,
@@ -123,7 +123,7 @@
     }
   ],
   "sha256": {
-    "binaries.jsonl": "697dbf515d7c353f93f931f8dfa07fd57dcb6061aedc56b41c09f4722c1fd693",
+    "binaries.jsonl": "adc8dbd699d3feb45d9b8e1198591cca42bd91a63bc1b4ece85df883e19a02ad",
     "families-check.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "functions.jsonl": "797f463f0141c92d06817844c352d643f11e3fcbfc774330f86632b82df6226d",
     "ioctls.jsonl": "4f4a3c94135932cee0f8787ef9967f65114f4116c54c03c7fb655a44a1dd883a",

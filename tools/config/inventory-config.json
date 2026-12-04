@@ -89,6 +89,14 @@
    ]
   },
   {
+   "group": "kernel-IP12",
+   "role": "kernel-object",
+   "paths": [
+    "IP12/usr/cpu/sysgen/IP12boot/*.o",
+    "IP12/usr/cpu/sysgen/IP12boot/*.a"
+   ]
+  },
+  {
    "group": "kernel-IP27",
    "role": "kernel",
    "paths": [
@@ -103,10 +111,18 @@
    ]
   },
   {
+   "group": "kernel-IP12",
+   "role": "kernel",
+   "paths": [
+    "IP12/unix.IP12"
+   ]
+  },
+  {
    "group": "standalone",
    "role": "diagnostic",
    "paths": [
-    "sbin/stand/*"
+    "sbin/stand/*",
+    "IP12/stand/*"
    ]
   },
   {
