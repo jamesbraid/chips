@@ -38,6 +38,8 @@ Established from the tree, commit messages quoted by meaning. The author's messa
 
 Software expectation, in kernel order. Register detail is on the linked pages; this is the list the model has to satisfy.
 
+The registers the kernels read and write themselves, outside SAL (SHub RTC, IPI, interrupt event, PIO write status, TLB purge, LEDs, TIOCA, TIOCP, TIOCX, BTE), with the value each needs and what a wrong one does, for the SLES 9 and ProPack 2.6.5 kernels, 2.6.18 and the ISO kernel, are on [the direct-access page](prism-linux-mmio.md).
+
 1. **Early console and SAL.** `early_sn_setup()` finds the SAL entry; `console=ttySG0,38400n8` is the L1 serial console ([L1 requests](../firmware/snprom/l1-requests.md)). SAL `SET_OS_FEATURE_SET` is called first, features 3 then 2; the PROM answers by rebuilding the DSDT and SSDTs (unless the PROM variable `NoACPIIO` is set: [PROM variables](../firmware/snprom/efi-boot.md#prom-variables), which then selects the direct SAL walk with `0x55`, `0x56`, `0x57`).
 2. **SHub and TIO nodes.** The kernel's own tables come from ACPI SRAT and SAL `GET_SN_INFO` (`0x1e`). A TIO appears as an `SGITIO` ACPI device (ACPI path) or through `SN_SAL_IOIF_GET_HUBDEV_INFO` `0x55` (direct path), with an odd NASID and widget identities in the hub record. `sn_common_hubdev_init` calls `ice_error_init`: shared interrupt vector `0x36`, handler SAL `SN_SAL_HUB_ERROR_INTERRUPT` `0x02000060`. [TIO page](../../devices/tio/README.md).
 3. **Buses.** Each bus: ASIC type (3 TIOCP, 4 TIOCA, 2 PIC), widget number, segment and bus numbers, legacy windows, base address: SAL `0x56` (direct) or ACPI vendor `_CRS` resources (ACPI path, finished by SAL `0x5f`). A TIOCA bus is refused below SAL revision `0x0406` on SHub 1.
