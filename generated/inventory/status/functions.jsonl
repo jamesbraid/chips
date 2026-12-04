@@ -394,7 +394,7 @@
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"named-only","row":642,"section":"Clock, timer and processor identity","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":643,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":649,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
-{"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":659,"section":"Graded register table","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":659,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":660,"section":"Graded register table","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":665,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":666,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
@@ -753,7 +753,7 @@
 {"doc":"","grade":"named-only","row":1596,"section":"","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":1597,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#what-this-census-covers-and-what-it-does-not","grade":"named-only","row":1598,"section":"What this census covers, and what it does not","state":"To do"}
-{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":1599,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":1599,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":1600,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":1601,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":1602,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
@@ -763,7 +763,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":1606,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#84-hardware-accesses-the-model-must-serve-every-one-on-the-attach-and-init-path","grade":"named-only","row":1607,"section":"8.4 Hardware accesses the model must serve (every one on the attach and init path)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":1608,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":1609,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":1609,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":1610,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":1611,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
 {"doc":"devices/bedrock/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"named-only","row":1612,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"To do"}
@@ -1222,7 +1222,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":2203,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":2205,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":2206,"section":"IP27 build","state":"To do"}
-{"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"named-only","row":2207,"section":"The chain, in call order","state":"To do"}
+{"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"located","row":2207,"section":"The chain, in call order","state":"Partial"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":2208,"section":"IP27 build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":2211,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":2214,"section":"IP27 build","state":"To do"}
@@ -2271,7 +2271,7 @@
 {"doc":"","grade":"named-only","row":5135,"section":"","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":5136,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":5139,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":5140,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":5140,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":5141,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":5149,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-port-count-and-names-by-board-origin-2000-onyx2","grade":"named-only","row":5165,"section":"Serial port count and names by board (Origin 2000, Onyx2)","state":"To do"}
@@ -5643,7 +5643,7 @@
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"named-only","row":19077,"section":"Clock, timer and processor identity","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":19078,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":19084,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
-{"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":19094,"section":"Graded register table","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":19094,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":19095,"section":"Graded register table","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":19100,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19101,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
@@ -6321,7 +6321,7 @@
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":21881,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":21882,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
 {"doc":"devices/ioc3/README.md#one-wire-port-0x30-established-nic_access_mcr32","grade":"understood","row":21883,"section":"One-wire port (`0x30`, established: `nic_access_mcr32`)","state":"Done"}
-{"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":21884,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":21884,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":21885,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":21886,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":21887,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
@@ -6331,7 +6331,7 @@
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":21891,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":21892,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":21893,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
-{"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":21894,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":21894,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":21895,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":21896,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":21897,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
@@ -7210,7 +7210,7 @@
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":27195,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":27230,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":27233,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":27234,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":27234,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":27235,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":27243,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-port-count-and-names-by-board-origin-2000-onyx2","grade":"named-only","row":27259,"section":"Serial port count and names by board (Origin 2000, Onyx2)","state":"To do"}
@@ -7452,7 +7452,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":29693,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":29695,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":29696,"section":"IP27 build","state":"To do"}
-{"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"named-only","row":29697,"section":"The chain, in call order","state":"To do"}
+{"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"located","row":29697,"section":"The chain, in call order","state":"Partial"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":29698,"section":"IP27 build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":29701,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":29704,"section":"IP27 build","state":"To do"}
@@ -7941,7 +7941,7 @@
 {"doc":"","grade":"named-only","row":33190,"section":"","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":33191,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/ioc3/README.md#what-this-census-covers-and-what-it-does-not","grade":"named-only","row":33192,"section":"What this census covers, and what it does not","state":"To do"}
-{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":33193,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":33193,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":33194,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":33195,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":33196,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
@@ -7949,7 +7949,7 @@
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":33198,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#84-hardware-accesses-the-model-must-serve-every-one-on-the-attach-and-init-path","grade":"named-only","row":33199,"section":"8.4 Hardware accesses the model must serve (every one on the attach and init path)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":33200,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":33201,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":33201,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":33202,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":33203,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
 {"doc":"devices/bedrock/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"named-only","row":33204,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"To do"}
@@ -8453,7 +8453,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":33792,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":33794,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":33795,"section":"IP27 build","state":"To do"}
-{"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"named-only","row":33796,"section":"The chain, in call order","state":"To do"}
+{"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"located","row":33796,"section":"The chain, in call order","state":"Partial"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":33797,"section":"IP27 build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":33800,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":33803,"section":"IP27 build","state":"To do"}
@@ -9399,7 +9399,7 @@
 {"doc":"","grade":"named-only","row":36740,"section":"","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":36741,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":36744,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":36745,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":36745,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":36746,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":36753,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-port-count-and-names-by-board-origin-2000-onyx2","grade":"named-only","row":36769,"section":"Serial port count and names by board (Origin 2000, Onyx2)","state":"To do"}
@@ -12684,7 +12684,7 @@
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":52493,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":52494,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
 {"doc":"devices/ioc3/README.md#one-wire-port-0x30-established-nic_access_mcr32","grade":"understood","row":52495,"section":"One-wire port (`0x30`, established: `nic_access_mcr32`)","state":"Done"}
-{"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":52496,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":52496,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP30-nic.o.md#readings-ip30usrcpusysgenip30bootnico","grade":"located","row":52497,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/nic.o`","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":52498,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":52499,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
@@ -12692,7 +12692,7 @@
 {"doc":"devices/ds2502/readings/IP30-nic.o.md#readings-ip30usrcpusysgenip30bootnico","grade":"located","row":52501,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/nic.o`","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":52502,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":52503,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
-{"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":52504,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":52504,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":52505,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":52506,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":52507,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
@@ -13443,7 +13443,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":57161,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":57293,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":57296,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":57297,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":57297,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":57298,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":57305,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-port-count-and-names-by-board-origin-2000-onyx2","grade":"named-only","row":57321,"section":"Serial port count and names by board (Origin 2000, Onyx2)","state":"To do"}
@@ -13621,7 +13621,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":59443,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":59445,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":59446,"section":"IP27 build","state":"To do"}
-{"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"named-only","row":59447,"section":"The chain, in call order","state":"To do"}
+{"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"located","row":59447,"section":"The chain, in call order","state":"Partial"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":59448,"section":"IP27 build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":59451,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":59454,"section":"IP27 build","state":"To do"}
@@ -15663,7 +15663,7 @@
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"named-only","row":66550,"section":"Clock, timer and processor identity","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":66551,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":66557,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
-{"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66567,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":66567,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":66568,"section":"Graded register table","state":"To do"}
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":66573,"section":"Interrupts","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66579,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
@@ -16769,7 +16769,7 @@
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":73623,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":73658,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":73661,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":73662,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":73662,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":73663,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":73670,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-port-count-and-names-by-board-origin-2000-onyx2","grade":"named-only","row":73686,"section":"Serial port count and names by board (Origin 2000, Onyx2)","state":"To do"}
@@ -18659,7 +18659,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":83392,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83393,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83394,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
-{"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83395,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
+{"doc":"devices/scan/README.md#call-chain-established","grade":"located","row":83395,"section":"Call chain (established)","state":"Partial"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83396,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":83397,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83398,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
@@ -19000,7 +19000,7 @@
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"named-only","row":83951,"section":"Clock, timer and processor identity","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83952,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":83958,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
-{"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":83968,"section":"Graded register table","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":83968,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":83969,"section":"Graded register table","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":83974,"section":"Graded register table","state":"To do"}
 {"doc":"","grade":"named-only","row":83975,"section":"","state":"To do"}
@@ -19814,7 +19814,7 @@
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":86828,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":86829,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
 {"doc":"devices/ioc3/README.md#one-wire-port-0x30-established-nic_access_mcr32","grade":"understood","row":86830,"section":"One-wire port (`0x30`, established: `nic_access_mcr32`)","state":"Done"}
-{"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":86831,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":86831,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":86832,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":86833,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":86834,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
@@ -19824,7 +19824,7 @@
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":86838,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":86839,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":86840,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
-{"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":86841,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":86841,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":86842,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":86843,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"located","row":86844,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"Partial"}
@@ -20199,7 +20199,7 @@
 {"doc":"devices/bridge/readings/IP35-pcibr.o.md#readings-ip35usrcpusysgenip35bootpcibro","grade":"located","row":90252,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP35-pcibr.o.md#readings-ip35usrcpusysgenip35bootpcibro","grade":"located","row":90253,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP35-pcibr.o.md#readings-ip35usrcpusysgenip35bootpcibro","grade":"located","row":90254,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pcibr.o`","state":"Partial"}
-{"doc":"devices/bridge/readings/IP35-pcibr.o.md#readings-ip35usrcpusysgenip35bootpcibro","grade":"located","row":90255,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pcibr.o`","state":"Partial"}
+{"doc":"devices/pic/facts-outside-census.md#direct-map-and-64-bit-direct-attributes-for-node-0","grade":"located","row":90255,"section":"Direct map and 64-bit direct attributes for node 0","state":"Partial"}
 {"doc":"devices/bridge/readings/IP35-pcibr.o.md#readings-ip35usrcpusysgenip35bootpcibro","grade":"located","row":90256,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":90257,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP35-pcibr.o.md#readings-ip35usrcpusysgenip35bootpcibro","grade":"located","row":90258,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pcibr.o`","state":"Partial"}
@@ -20694,7 +20694,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":91849,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":91981,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":91984,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":91985,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":91985,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":91986,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":91993,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-port-count-and-names-by-board-origin-2000-onyx2","grade":"named-only","row":92009,"section":"Serial port count and names by board (Origin 2000, Onyx2)","state":"To do"}
@@ -21138,253 +21138,357 @@
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":96540,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":96962,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":97044,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"devices/shub/prom-reset.md#slot-5-after-the-permission-set-up-slot-by-slot","grade":"located","row":97194,"section":"Slot 5 after the permission set-up, slot by slot","state":"Partial"}
-{"doc":"platforms/ip32/prom-software.md#boot-menu-and-monitor-commands","grade":"named-only","row":97202,"section":"Boot menu and monitor commands","state":"To do"}
-{"doc":"platforms/ip17/prom-software.md#monitor-commands-established","grade":"named-only","row":97203,"section":"Monitor commands (established)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":97205,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":97209,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"devices/hpc1/README.md#auxiliary-byte-and-the-serial-eeprom","grade":"named-only","row":97216,"section":"Auxiliary byte and the serial EEPROM","state":"To do"}
-{"doc":"devices/shub/shub2.md#the-flash-open-and-the-lbi-byte-registers","grade":"named-only","row":97218,"section":"The flash open and the LBI byte registers","state":"To do"}
-{"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":97225,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":97230,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/dm2/README.md#7-the-vbob-link-dm2","grade":"named-only","row":97232,"section":"7. The VBOB link (DM2)","state":"To do"}
-{"doc":"devices/ioc4/ata.md#6-what-each-consumer-reads-or-needs","grade":"named-only","row":97238,"section":"6. What each consumer reads or needs","state":"To do"}
-{"doc":"devices/hpc1/README.md#auxiliary-byte-and-the-serial-eeprom","grade":"named-only","row":97239,"section":"Auxiliary byte and the serial EEPROM","state":"To do"}
-{"doc":"devices/baseio/README.md#sources","grade":"named-only","row":97243,"section":"Sources","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97244,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97246,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97247,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97248,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97251,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97252,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97253,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97254,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip22/prom-software.md#arcs-system-parameter-block-and-call-table-established","grade":"named-only","row":97255,"section":"ARCS system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip22/prom-software.md#arcs-system-parameter-block-and-call-table-established","grade":"named-only","row":97256,"section":"ARCS system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip22/prom-software.md#arcs-system-parameter-block-and-call-table-established","grade":"named-only","row":97257,"section":"ARCS system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":97258,"section":"What decides it (established)","state":"To do"}
-{"doc":"platforms/ip32/prom-firmware-arcs.md#node-layout-and-the-vector-entries-on-the-tree","grade":"located","row":97259,"section":"Node layout and the vector entries on the tree","state":"Partial"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97260,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97261,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97262,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97263,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97264,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97265,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97266,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97267,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"","grade":"named-only","row":97269,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":97270,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":97271,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":97272,"section":"","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":97274,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":97277,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":97279,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":97280,"section":"Graphics member routines (`crime.a`)","state":"To do"}
-{"doc":"","grade":"named-only","row":97291,"section":"","state":"To do"}
-{"doc":"devices/shub/prom-reset.md#accesses-in-order-on-a-lone-node","grade":"named-only","row":97296,"section":"Accesses, in order, on a lone node","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#204-the-setup-word-bits-section-192","grade":"named-only","row":97297,"section":"20.4 The setup-word bits (section 19.2)","state":"To do"}
-{"doc":"platforms/ip20/netboot.md#entry-points-that-build-such-strings","grade":"named-only","row":97309,"section":"Entry points that build such strings","state":"To do"}
-{"doc":"platforms/ip20/netboot.md#entry-points-that-build-such-strings","grade":"named-only","row":97311,"section":"Entry points that build such strings","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#memory-descriptors-established","grade":"named-only","row":97312,"section":"Memory descriptors (established)","state":"To do"}
-{"doc":"platforms/ip35/prom-boot-waits-and-reply-parser.md#1-checkpoints-and-the-pollers","grade":"named-only","row":97323,"section":"1. Checkpoints and the pollers","state":"To do"}
-{"doc":"platforms/ip32/prom-firmware-console.md#console-input-ring-and-raw-output-inferred-not-re-read-in-review","grade":"named-only","row":97324,"section":"Console input ring and raw output (inferred: not re-read in review)","state":"To do"}
-{"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":97330,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":97332,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/router_nl4/global-config.md#inputs-of-the-table-writer","grade":"named-only","row":97344,"section":"Inputs of the table writer","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":97345,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"platforms/ip12/README.md#graphics-probes-in-prom-rev-c-and-the-interrupt-diagnostic","grade":"named-only","row":97350,"section":"Graphics probes in PROM Rev C and the interrupt diagnostic","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#131-where-the-message-comes-from-and-what-it-asks","grade":"named-only","row":97356,"section":"13.1 Where the message comes from and what it asks","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":97360,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"platforms/ip32/prom-sloader.md#addresses-other-code-depends-on-established","grade":"named-only","row":97429,"section":"Addresses other code depends on (established)","state":"To do"}
-{"doc":"platforms/everest/prom-software.md#entry-and-the-handoff-block-established","grade":"named-only","row":97430,"section":"Entry and the handoff block (established)","state":"To do"}
-{"doc":"devices/xthd/README.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":97439,"section":"6. How the Discreet video layer selects the board","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":97440,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":97441,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":97443,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"platforms/ip12/ethernet.md#what-the-prom-does-with-it","grade":"named-only","row":97450,"section":"What the PROM does with it","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":97457,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":97459,"section":"Window and how it is reached","state":"To do"}
-{"doc":"references/ia64-binaries.md#ia-64-binaries","grade":"understood","row":97464,"section":"IA-64 binaries","state":"Done"}
-{"doc":"devices/l2/README.md#hardware-and-firmware-as-shipped-quoted-from-sysco","grade":"named-only","row":97471,"section":"Hardware and firmware, as shipped (quoted from sysco)","state":"To do"}
-{"doc":"","grade":"named-only","row":97484,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":97486,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":97487,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":97491,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":97492,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":97493,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":97494,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":97495,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":97496,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":97497,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":97501,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":97503,"section":"","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":97505,"section":"Access sequences (established unless marked)","state":"To do"}
-{"doc":"devices/baseio/README.md#facts-this-page-leaves-open","grade":"named-only","row":97506,"section":"Facts this page leaves open","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":97535,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"platforms/everest/prom-software.md#arc-question-4","grade":"named-only","row":97537,"section":"ARC (question 4)","state":"To do"}
-{"doc":"devices/crime/README.md#pixel-transfer-stipple-and-colour","grade":"named-only","row":97538,"section":"Pixel transfer, stipple and colour","state":"To do"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":97548,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":97561,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":97562,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":97599,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"devices/pic/README.md#register-inventory","grade":"named-only","row":97610,"section":"Register inventory","state":"To do"}
-{"doc":"devices/bridge/README.md#device-register-bits-written-by-the-flag-routines-established","grade":"named-only","row":97624,"section":"Device register bits written by the flag routines (established)","state":"To do"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"named-only","row":97656,"section":"Readings: `sbin/stand/symmon.IP32`","state":"To do"}
-{"doc":"references/ia64-binaries.md#ia-64-binaries","grade":"named-only","row":97672,"section":"IA-64 binaries","state":"To do"}
-{"doc":"platforms/ip32/prom-software.md#boot-menu-and-monitor-commands","grade":"named-only","row":97686,"section":"Boot menu and monitor commands","state":"To do"}
-{"doc":"platforms/ip17/prom-software.md#monitor-commands-established","grade":"named-only","row":97687,"section":"Monitor commands (established)","state":"To do"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"named-only","row":97694,"section":"Readings: `sbin/stand/symmon.IP32`","state":"To do"}
-{"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":97710,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
-{"doc":"platforms/ip20/netboot.md#entry-points-that-build-such-strings","grade":"named-only","row":97714,"section":"Entry points that build such strings","state":"To do"}
-{"doc":"platforms/ip20/netboot.md#entry-points-that-build-such-strings","grade":"named-only","row":97716,"section":"Entry points that build such strings","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":97725,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":97762,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":97763,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":97772,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":97773,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":97780,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":97800,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"named-only","row":97803,"section":"Readings: `sbin/stand/symmon.IP32`","state":"To do"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":97806,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":97807,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"platforms/ip32/prom-firmware-arcs.md#node-layout-and-the-vector-entries-on-the-tree","grade":"named-only","row":97809,"section":"Node layout and the vector entries on the tree","state":"To do"}
-{"doc":"devices/ioc4/ata.md#6-what-each-consumer-reads-or-needs","grade":"named-only","row":97811,"section":"6. What each consumer reads or needs","state":"To do"}
-{"doc":"platforms/ip22/reset-byte-order.md#71-which-view-the-flip-routine-uses","grade":"named-only","row":97812,"section":"7.1 Which view the flip routine uses","state":"To do"}
-{"doc":"platforms/ip32/prom-firmware-memory.md#assertion-and-panic-established-for-the-strings-and-the-flow-read","grade":"named-only","row":97815,"section":"Assertion and panic (established for the strings and the flow read)","state":"To do"}
-{"doc":"platforms/ip17/prom-software.md#monitor-commands-established","grade":"named-only","row":97818,"section":"Monitor commands (established)","state":"To do"}
-{"doc":"platforms/everest/prom-software.md#arc-question-4","grade":"named-only","row":97820,"section":"ARC (question 4)","state":"To do"}
-{"doc":"generated/c/bedrock_md.h:755","grade":"named-only","row":97823,"section":"","state":"To do"}
-{"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":97824,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
-{"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":97825,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
-{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":97832,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
-{"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":97833,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":97834,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"","grade":"named-only","row":97836,"section":"","state":"To do"}
-{"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":97838,"section":"Caches and Status.IsC, SwC","state":"To do"}
-{"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":97839,"section":"Secondary cache sizing (established)","state":"To do"}
-{"doc":"devices/crime/README.md#against-the-published-specification","grade":"named-only","row":97849,"section":"Against the published specification","state":"To do"}
-{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":97851,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
-{"doc":"","grade":"named-only","row":97855,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":97856,"section":"","state":"To do"}
-{"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":97863,"section":"1. The mode word and HEART","state":"To do"}
-{"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":97864,"section":"1. The mode word and HEART","state":"To do"}
-{"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":97865,"section":"1. The mode word and HEART","state":"To do"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"named-only","row":97871,"section":"Readings: `sbin/stand/symmon.IP32`","state":"To do"}
-{"doc":"platforms/ip32/prom-firmware-arcs.md#the-tree-build-established-for-the-order-and-the-records","grade":"named-only","row":97872,"section":"The tree build (established for the order and the records)","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97873,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip22/prom-software.md#arcs-system-parameter-block-and-call-table-established","grade":"named-only","row":97874,"section":"ARCS system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip22/prom-software.md#arcs-system-parameter-block-and-call-table-established","grade":"named-only","row":97875,"section":"ARCS system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip22/prom-software.md#arcs-system-parameter-block-and-call-table-established","grade":"named-only","row":97876,"section":"ARCS system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":97877,"section":"What decides it (established)","state":"To do"}
-{"doc":"platforms/ip32/prom-firmware-arcs.md#node-layout-and-the-vector-entries-on-the-tree","grade":"located","row":97878,"section":"Node layout and the vector entries on the tree","state":"Partial"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97879,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":97898,"section":"Interrupts","state":"To do"}
-{"doc":"","grade":"named-only","row":97906,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":97916,"section":"","state":"To do"}
-{"doc":"platforms/ip20/netboot.md#tftp-client-established-0xbfc232fc-open-0xbfc23598-read-0xbfc236c8-and-0xbfc2387c-receive-0xbfc23c1c-ack-0xbfc23cf0-abort","grade":"named-only","row":97921,"section":"TFTP client (established, `0xbfc232fc` open, `0xbfc23598` read, `0xbfc236c8` and `0xbfc2387c` receive, `0xbfc23c1c` ack, `0xbfc23cf0` abort)","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97923,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97924,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97925,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97928,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97929,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97931,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97932,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97934,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97935,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97936,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97937,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#161-status-register-fields-the-driver-consumes-beyond-the-low-bits-of-section-14","grade":"named-only","row":97940,"section":"16.1 Status register fields the driver consumes (beyond the low bits of section 14)","state":"To do"}
-{"doc":"platforms/bricks/origin3900-cabling.md#7-the-cable-table-script","grade":"named-only","row":97942,"section":"7. The cable table script","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":97943,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"devices/dm2/README.md#7-the-vbob-link-dm2","grade":"named-only","row":97958,"section":"7. The VBOB link (DM2)","state":"To do"}
-{"doc":"platforms/ip30/reset-byte-order.md#2-what-heart-and-the-prom-expose-about-byte-order","grade":"named-only","row":97979,"section":"2. What HEART and the PROM expose about byte order","state":"To do"}
-{"doc":"generated/c/cobalt.h:147","grade":"named-only","row":97981,"section":"","state":"To do"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":97982,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":97983,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":97984,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":97988,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"devices/lithium/audio.md#4-interrupts","grade":"named-only","row":97989,"section":"4. Interrupts","state":"To do"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":97998,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"named-only","row":97999,"section":"Readings: `sbin/stand/symmon.IP32`","state":"To do"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"named-only","row":98001,"section":"Readings: `sbin/stand/symmon.IP32`","state":"To do"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":98002,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":98005,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":98006,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/hpc1/README.md#auxiliary-byte-and-the-serial-eeprom","grade":"named-only","row":98007,"section":"Auxiliary byte and the serial EEPROM","state":"To do"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":98018,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":98019,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":98024,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":98025,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":98026,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":98027,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":98028,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":98029,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":98030,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":98032,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
-{"doc":"platforms/ip32/prom-firmware-env.md#ds2502-id-chip-and-the-ethernet-address-established","grade":"named-only","row":98033,"section":"DS2502 ID chip and the Ethernet address (established)","state":"To do"}
-{"doc":"platforms/ip32/prom-firmware-env.md#ds2502-id-chip-and-the-ethernet-address-established","grade":"named-only","row":98036,"section":"DS2502 ID chip and the Ethernet address (established)","state":"To do"}
-{"doc":"platforms/ip32/prom-firmware-env.md#ds2502-id-chip-and-the-ethernet-address-established","grade":"named-only","row":98037,"section":"DS2502 ID chip and the Ethernet address (established)","state":"To do"}
-{"doc":"platforms/ip32/prom-firmware-env.md#ds2502-id-chip-and-the-ethernet-address-established","grade":"named-only","row":98039,"section":"DS2502 ID chip and the Ethernet address (established)","state":"To do"}
-{"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":98043,"section":"Graded register table","state":"To do"}
-{"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":98044,"section":"Window and how it is reached","state":"To do"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":98047,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":98048,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"platforms/ip20/prom-software.md#memory-descriptors-established","grade":"named-only","row":98050,"section":"Memory descriptors (established)","state":"To do"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":98051,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":98052,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":98053,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":98054,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":98064,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"devices/ioc4/bytebus-clock.md#year-base","grade":"named-only","row":98066,"section":"Year base","state":"To do"}
-{"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":98068,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":98071,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":98072,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"","grade":"named-only","row":98077,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":98085,"section":"","state":"To do"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"named-only","row":98099,"section":"Readings: `sbin/stand/symmon.IP32`","state":"To do"}
-{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":98119,"section":"ARC system parameter block and call table (established)","state":"To do"}
-{"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":98123,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":98128,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":98130,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":98135,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"devices/hpc1/README.md#auxiliary-byte-and-the-serial-eeprom","grade":"named-only","row":98141,"section":"Auxiliary byte and the serial EEPROM","state":"To do"}
-{"doc":"devices/shub/shub2.md#the-flash-open-and-the-lbi-byte-registers","grade":"named-only","row":98143,"section":"The flash open and the LBI byte registers","state":"To do"}
-{"doc":"platforms/ip32/prom-sloader.md#addresses-other-code-depends-on-established","grade":"named-only","row":98148,"section":"Addresses other code depends on (established)","state":"To do"}
-{"doc":"platforms/everest/prom-software.md#entry-and-the-handoff-block-established","grade":"named-only","row":98149,"section":"Entry and the handoff block (established)","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#131-where-the-message-comes-from-and-what-it-asks","grade":"named-only","row":98157,"section":"13.1 Where the message comes from and what it asks","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":98161,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":98163,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":98164,"section":"Graphics member routines (`crime.a`)","state":"To do"}
-{"doc":"","grade":"named-only","row":98175,"section":"","state":"To do"}
-{"doc":"platforms/ip35/prom-boot-waits-and-reply-parser.md#1-checkpoints-and-the-pollers","grade":"named-only","row":98179,"section":"1. Checkpoints and the pollers","state":"To do"}
-{"doc":"platforms/ip32/prom-firmware-console.md#console-input-ring-and-raw-output-inferred-not-re-read-in-review","grade":"named-only","row":98180,"section":"Console input ring and raw output (inferred: not re-read in review)","state":"To do"}
-{"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":98189,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":98192,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/router_nl4/global-config.md#inputs-of-the-table-writer","grade":"named-only","row":98207,"section":"Inputs of the table writer","state":"To do"}
-{"doc":"devices/shub/prom-reset.md#accesses-in-order-on-a-lone-node","grade":"named-only","row":98209,"section":"Accesses, in order, on a lone node","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#204-the-setup-word-bits-section-192","grade":"named-only","row":98211,"section":"20.4 The setup-word bits (section 19.2)","state":"To do"}
-{"doc":"platforms/ip12/README.md#graphics-probes-in-prom-rev-c-and-the-interrupt-diagnostic","grade":"named-only","row":98225,"section":"Graphics probes in PROM Rev C and the interrupt diagnostic","state":"To do"}
-{"doc":"devices/xthd/README.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":98234,"section":"6. How the Discreet video layer selects the board","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":98235,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":98236,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":98238,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":98243,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":98245,"section":"Window and how it is reached","state":"To do"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":98247,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":98248,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":98249,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":98250,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
-{"doc":"","grade":"named-only","row":98257,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":98259,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":98260,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":98264,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":98265,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":98266,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":98267,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":98268,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":98269,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":98270,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":98274,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":98276,"section":"","state":"To do"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":98278,"section":"Access sequences (established unless marked)","state":"To do"}
-{"doc":"platforms/everest/prom-software.md#arc-question-4","grade":"named-only","row":98292,"section":"ARC (question 4)","state":"To do"}
+{"doc":"platforms/ip30/prom-keyboard-diagnostic.md#routines","grade":"understood","row":97614,"section":"Routines","state":"Done"}
+{"doc":"platforms/ip30/prom-keyboard-diagnostic.md#routines","grade":"understood","row":97673,"section":"Routines","state":"Done"}
+{"doc":"platforms/ip30/prom-keyboard-diagnostic.md#routines","grade":"named-only","row":97695,"section":"Routines","state":"To do"}
+{"doc":"platforms/ip30/prom-keyboard-diagnostic.md#routines","grade":"named-only","row":97696,"section":"Routines","state":"To do"}
+{"doc":"platforms/ip30/prom-keyboard-diagnostic.md#routines","grade":"named-only","row":97704,"section":"Routines","state":"To do"}
+{"doc":"platforms/ip30/prom-keyboard-diagnostic.md#routines","grade":"named-only","row":97705,"section":"Routines","state":"To do"}
+{"doc":"platforms/ip30/prom-keyboard-diagnostic.md#routines","grade":"named-only","row":98365,"section":"Routines","state":"To do"}
+{"doc":"platforms/ip30/prom-keyboard-diagnostic.md#routines","grade":"named-only","row":98366,"section":"Routines","state":"To do"}
+{"doc":"platforms/ip30/prom-keyboard-diagnostic.md#routines","grade":"named-only","row":98367,"section":"Routines","state":"To do"}
+{"doc":"platforms/ip30/prom-keyboard-diagnostic.md#routines","grade":"named-only","row":98369,"section":"Routines","state":"To do"}
+{"doc":"platforms/ip30/prom-keyboard-diagnostic.md#routines","grade":"named-only","row":98415,"section":"Routines","state":"To do"}
+{"doc":"platforms/ip30/prom-keyboard-diagnostic.md#routines","grade":"understood","row":98748,"section":"Routines","state":"Done"}
+{"doc":"platforms/ip30/prom-keyboard-diagnostic.md#routines","grade":"named-only","row":98879,"section":"Routines","state":"To do"}
+{"doc":"platforms/ip32/prom-r5000.md#what-else-the-reset-path-does-on-an-r5000-418-48-is-the-same-except-for-the-cpu-test","grade":"named-only","row":101710,"section":"What else the reset path does on an R5000 (4.18; 4.8 is the same except for the CPU test)","state":"To do"}
+{"doc":"platforms/ip32/prom-sloader.md#serial-recovery-loader-established","grade":"understood","row":101717,"section":"Serial recovery loader (established)","state":"Done"}
+{"doc":"platforms/ip32/prom-sloader.md#serial-recovery-loader-established","grade":"named-only","row":101718,"section":"Serial recovery loader (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-sloader.md#serial-recovery-loader-established","grade":"named-only","row":101719,"section":"Serial recovery loader (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-sloader.md#serial-recovery-loader-established","grade":"named-only","row":101720,"section":"Serial recovery loader (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-sloader.md#serial-recovery-loader-established","grade":"named-only","row":101721,"section":"Serial recovery loader (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-sloader.md#addresses-other-code-depends-on-established","grade":"named-only","row":101728,"section":"Addresses other code depends on (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-r5000.md#where-the-prom-writes-config","grade":"named-only","row":101738,"section":"Where the PROM writes Config","state":"To do"}
+{"doc":"platforms/ip32/prom-memory.md#question-3-the-smallest-accepted-configuration","grade":"named-only","row":101760,"section":"Question 3: the smallest accepted configuration","state":"To do"}
+{"doc":"platforms/ip32/prom-software.md#memory-and-cache-initialisation","grade":"named-only","row":101769,"section":"Memory and cache initialisation","state":"To do"}
+{"doc":"platforms/ip32/prom-memory.md#question-3-the-smallest-accepted-configuration","grade":"named-only","row":101772,"section":"Question 3: the smallest accepted configuration","state":"To do"}
+{"doc":"platforms/ip32/prom-software.md#memory-and-cache-initialisation","grade":"named-only","row":101818,"section":"Memory and cache initialisation","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-gbe.md#where-it-sits-in-the-start-up-established","grade":"named-only","row":101821,"section":"Where it sits in the start-up (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-sloader.md#addresses-other-code-depends-on-established","grade":"named-only","row":101823,"section":"Addresses other code depends on (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-arcs.md#halt-vector-stubs-established","grade":"named-only","row":101824,"section":"Halt-vector stubs (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-arcs.md#halt-vector-stubs-established","grade":"named-only","row":101825,"section":"Halt-vector stubs (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-arcs.md#halt-vector-stubs-established","grade":"named-only","row":101826,"section":"Halt-vector stubs (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-arcs.md#halt-vector-stubs-established","grade":"named-only","row":101827,"section":"Halt-vector stubs (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-arcs.md#halt-vector-stubs-established","grade":"named-only","row":101828,"section":"Halt-vector stubs (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-software.md#boot-menu-and-monitor-commands","grade":"named-only","row":101834,"section":"Boot menu and monitor commands","state":"To do"}
+{"doc":"platforms/ip32/prom-assets.md#sound","grade":"understood","row":101838,"section":"Sound","state":"Done"}
+{"doc":"platforms/ip32/prom-firmware-video-i2c.md#the-mace-i2c-controller-as-the-code-drives-it-established-for-the-bits-tested","grade":"named-only","row":101850,"section":"The MACE i2c controller as the code drives it (established for the bits tested)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-video-i2c.md#the-mace-i2c-controller-as-the-code-drives-it-established-for-the-bits-tested","grade":"named-only","row":101851,"section":"The MACE i2c controller as the code drives it (established for the bits tested)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-video-i2c.md#the-mace-i2c-controller-as-the-code-drives-it-established-for-the-bits-tested","grade":"named-only","row":101852,"section":"The MACE i2c controller as the code drives it (established for the bits tested)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-video-i2c.md#the-mace-i2c-controller-as-the-code-drives-it-established-for-the-bits-tested","grade":"named-only","row":101853,"section":"The MACE i2c controller as the code drives it (established for the bits tested)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-env.md#routines","grade":"named-only","row":101880,"section":"Routines","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-env.md#rtc-power-request-poll-established","grade":"named-only","row":101883,"section":"RTC power-request poll (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-env.md#rtc-power-request-poll-established","grade":"named-only","row":101884,"section":"RTC power-request poll (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-env.md#rtc-power-request-poll-established","grade":"understood","row":101886,"section":"RTC power-request poll (established)","state":"Done"}
+{"doc":"platforms/ip32/prom-r5000.md#finding-the-cpu-clock","grade":"named-only","row":101887,"section":"Finding the CPU clock","state":"To do"}
+{"doc":"platforms/ip32/prom-r5000.md#finding-the-cpu-clock","grade":"named-only","row":101888,"section":"Finding the CPU clock","state":"To do"}
+{"doc":"platforms/ip32/prom-software.md#configuration-tree","grade":"named-only","row":101896,"section":"Configuration tree","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-memory.md#memory-size-0x81003cec-established","grade":"named-only","row":101898,"section":"Memory size (`0x81003cec`; established)","state":"To do"}
+{"doc":"platforms/ip32/prom-r5000.md#what-else-the-reset-path-does-on-an-r5000-418-48-is-the-same-except-for-the-cpu-test","grade":"named-only","row":101899,"section":"What else the reset path does on an R5000 (4.18; 4.8 is the same except for the CPU test)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-memory.md#assertion-and-panic-established-for-the-strings-and-the-flow-read","grade":"named-only","row":101902,"section":"Assertion and panic (established for the strings and the flow read)","state":"To do"}
+{"doc":"platforms/ip32/prom-r5000.md#which-versions-carry-r5000-support-and-ram","grade":"named-only","row":101905,"section":"Which versions carry R5000 support, and RAM","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-memory.md#shared-hardware-helpers-established-unless-noted","grade":"named-only","row":101914,"section":"Shared hardware helpers (established unless noted)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-memory.md#shared-hardware-helpers-established-unless-noted","grade":"named-only","row":101916,"section":"Shared hardware helpers (established unless noted)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-memory.md#shared-hardware-helpers-established-unless-noted","grade":"named-only","row":101917,"section":"Shared hardware helpers (established unless noted)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-start.md#cpu-family-and-caches-established-r10000-read-in-full","grade":"named-only","row":101918,"section":"CPU family and caches (established; R10000 read in full)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-memory.md#shared-hardware-helpers-established-unless-noted","grade":"named-only","row":101919,"section":"Shared hardware helpers (established unless noted)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-memory.md#shared-hardware-helpers-established-unless-noted","grade":"named-only","row":101920,"section":"Shared hardware helpers (established unless noted)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-memory.md#shared-hardware-helpers-established-unless-noted","grade":"named-only","row":101921,"section":"Shared hardware helpers (established unless noted)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-memory.md#shared-hardware-helpers-established-unless-noted","grade":"named-only","row":101922,"section":"Shared hardware helpers (established unless noted)","state":"To do"}
+{"doc":"platforms/ip32/prom-r5000.md#finding-the-cpu-clock","grade":"named-only","row":101924,"section":"Finding the CPU clock","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-start.md#cpu-family-and-caches-established-r10000-read-in-full","grade":"named-only","row":101932,"section":"CPU family and caches (established; R10000 read in full)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-start.md#cpu-family-and-caches-established-r10000-read-in-full","grade":"named-only","row":101938,"section":"CPU family and caches (established; R10000 read in full)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-start.md#cpu-family-and-caches-established-r10000-read-in-full","grade":"named-only","row":101961,"section":"CPU family and caches (established; R10000 read in full)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-memory.md#shared-hardware-helpers-established-unless-noted","grade":"named-only","row":101962,"section":"Shared hardware helpers (established unless noted)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-start.md#cpu-family-and-caches-established-r10000-read-in-full","grade":"named-only","row":101973,"section":"CPU family and caches (established; R10000 read in full)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-console.md#driver-entry-and-request-protocol-established","grade":"named-only","row":102014,"section":"Driver entry and request protocol (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-software.md#environment-and-nvram-layout-established-unless-marked","grade":"named-only","row":102030,"section":"Environment and NVRAM layout (established unless marked)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-arcs.md#the-tree-build-established-for-the-order-and-the-records","grade":"named-only","row":102050,"section":"The tree build (established for the order and the records)","state":"To do"}
+{"doc":"platforms/ip32/prom-software.md#configuration-tree","grade":"understood","row":102060,"section":"Configuration tree","state":"Done"}
+{"doc":"platforms/ip32/prom-firmware-gbe.md#identity-values-the-prom-checks-and-the-board-strap-software-expectations","grade":"named-only","row":102063,"section":"Identity values the PROM checks, and the board strap (software expectations)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-console.md#power-on-message-0x8100df48-0x810202fc-to-0x81020448-established","grade":"named-only","row":102075,"section":"Power-on message (`0x8100df48`, `0x810202fc` to `0x81020448`; established)","state":"To do"}
+{"doc":"platforms/ip32/prom-software.md#arcs-vectors-and-the-system-parameter-block-established","grade":"named-only","row":102089,"section":"ARCS vectors and the system parameter block (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-video-i2c.md#panel-identification-0x810103d4-established","grade":"named-only","row":102118,"section":"Panel identification, `0x810103d4` (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-video-i2c.md#panel-control-0x810110b8-to-0x81011898-not-run-when-no-panel-answers","grade":"named-only","row":102133,"section":"Panel control (`0x810110b8` to `0x81011898`; not run when no panel answers)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-video-i2c.md#panel-control-0x810110b8-to-0x81011898-not-run-when-no-panel-answers","grade":"named-only","row":102136,"section":"Panel control (`0x810110b8` to `0x81011898`; not run when no panel answers)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-video-i2c.md#panel-control-0x810110b8-to-0x81011898-not-run-when-no-panel-answers","grade":"named-only","row":102138,"section":"Panel control (`0x810110b8` to `0x81011898`; not run when no panel answers)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-video-i2c.md#panel-control-0x810110b8-to-0x81011898-not-run-when-no-panel-answers","grade":"named-only","row":102146,"section":"Panel control (`0x810110b8` to `0x81011898`; not run when no panel answers)","state":"To do"}
+{"doc":"platforms/ip32/prom-software.md#boot-menu-and-monitor-commands","grade":"named-only","row":102159,"section":"Boot menu and monitor commands","state":"To do"}
+{"doc":"platforms/ip32/prom-software.md#console-paths-and-input","grade":"named-only","row":102210,"section":"Console paths and input","state":"To do"}
+{"doc":"platforms/ip32/prom-software.md#console-paths-and-input","grade":"named-only","row":102211,"section":"Console paths and input","state":"To do"}
+{"doc":"platforms/ip32/prom-software.md#arcs-vectors-and-the-system-parameter-block-established","grade":"named-only","row":102224,"section":"ARCS vectors and the system parameter block (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-software.md#arcs-vectors-and-the-system-parameter-block-established","grade":"named-only","row":102225,"section":"ARCS vectors and the system parameter block (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-keyboard.md#probes-and-port-set-up-established","grade":"named-only","row":102338,"section":"Probes and port set-up (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-keyboard.md#probes-and-port-set-up-established","grade":"named-only","row":102339,"section":"Probes and port set-up (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-keyboard.md#probes-and-port-set-up-established","grade":"named-only","row":102340,"section":"Probes and port set-up (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-keyboard.md#send-and-retry-established","grade":"named-only","row":102343,"section":"Send and retry (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-keyboard.md#send-and-retry-established","grade":"named-only","row":102345,"section":"Send and retry (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-console.md#signals-and-timeout-0x8100e240-to-0x8100e42c-established-for-the-signal-table","grade":"named-only","row":102431,"section":"Signals and timeout (`0x8100e240` to `0x8100e42c`; established for the signal table)","state":"To do"}
+{"doc":"platforms/ip32/prom-environment.md#review","grade":"named-only","row":102461,"section":"Review","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-gbe.md#identity-values-the-prom-checks-and-the-board-strap-software-expectations","grade":"named-only","row":102591,"section":"Identity values the PROM checks, and the board strap (software expectations)","state":"To do"}
+{"doc":"platforms/ip32/prom-assets.md#palette","grade":"named-only","row":102607,"section":"Palette","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-console.md#console-input-ring-and-raw-output-inferred-not-re-read-in-review","grade":"named-only","row":102675,"section":"Console input ring and raw output (inferred: not re-read in review)","state":"To do"}
+{"doc":"platforms/ip32/prom-environment.md#review","grade":"named-only","row":102677,"section":"Review","state":"To do"}
+{"doc":"platforms/ip32/prom-environment.md#review","grade":"named-only","row":102678,"section":"Review","state":"To do"}
+{"doc":"platforms/ip32/prom-software.md#boot-menu-and-monitor-commands","grade":"named-only","row":102682,"section":"Boot menu and monitor commands","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-arcs.md#the-restart-block-established","grade":"named-only","row":102697,"section":"The restart block (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-assets.md#menu","grade":"named-only","row":102764,"section":"Menu","state":"To do"}
+{"doc":"platforms/ip32/prom-software.md#boot-menu-and-monitor-commands","grade":"named-only","row":102767,"section":"Boot menu and monitor commands","state":"To do"}
+{"doc":"platforms/ip32/prom-software.md#hinv-established","grade":"named-only","row":102806,"section":"hinv (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-software.md#hinv-established","grade":"named-only","row":102808,"section":"hinv (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-assets.md#menu","grade":"named-only","row":102844,"section":"Menu","state":"To do"}
+{"doc":"platforms/ip32/prom-assets.md#glyph-and-font-format","grade":"named-only","row":102894,"section":"Glyph and font format","state":"To do"}
+{"doc":"platforms/ip32/prom-assets.md#background-gradient","grade":"named-only","row":102912,"section":"Background gradient","state":"To do"}
+{"doc":"platforms/ip32/prom-assets.md#glyph-and-font-format","grade":"named-only","row":102913,"section":"Glyph and font format","state":"To do"}
+{"doc":"platforms/ip27/prom-node-numbering.md#where-the-code-and-the-data-live-the-mappings","grade":"named-only","row":102972,"section":"Where the code and the data live: the mappings","state":"To do"}
+{"doc":"devices/pic/README.md#reset-expectations","grade":"understood","row":103732,"section":"Reset expectations","state":"Done"}
+{"doc":"devices/shub/prom-reset.md#slot-5-after-the-permission-set-up-slot-by-slot","grade":"located","row":104243,"section":"Slot 5 after the permission set-up, slot by slot","state":"Partial"}
+{"doc":"platforms/ip32/prom-software.md#boot-menu-and-monitor-commands","grade":"named-only","row":104251,"section":"Boot menu and monitor commands","state":"To do"}
+{"doc":"platforms/ip17/prom-software.md#monitor-commands-established","grade":"named-only","row":104252,"section":"Monitor commands (established)","state":"To do"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":104254,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":104258,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/hpc1/README.md#auxiliary-byte-and-the-serial-eeprom","grade":"named-only","row":104265,"section":"Auxiliary byte and the serial EEPROM","state":"To do"}
+{"doc":"devices/shub/shub2.md#the-flash-open-and-the-lbi-byte-registers","grade":"named-only","row":104267,"section":"The flash open and the LBI byte registers","state":"To do"}
+{"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":104274,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
+{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":104279,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
+{"doc":"devices/dm2/README.md#7-the-vbob-link-dm2","grade":"named-only","row":104281,"section":"7. The VBOB link (DM2)","state":"To do"}
+{"doc":"devices/ioc4/ata.md#6-what-each-consumer-reads-or-needs","grade":"named-only","row":104287,"section":"6. What each consumer reads or needs","state":"To do"}
+{"doc":"devices/hpc1/README.md#auxiliary-byte-and-the-serial-eeprom","grade":"named-only","row":104288,"section":"Auxiliary byte and the serial EEPROM","state":"To do"}
+{"doc":"devices/tpu/README.md#8-shipments-and-end-of-life","grade":"understood","row":104292,"section":"8. Shipments and end of life","state":"Done"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104293,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104295,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104296,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104297,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104300,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104301,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104302,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104303,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip22/prom-software.md#arcs-system-parameter-block-and-call-table-established","grade":"named-only","row":104304,"section":"ARCS system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip22/prom-software.md#arcs-system-parameter-block-and-call-table-established","grade":"named-only","row":104305,"section":"ARCS system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip22/prom-software.md#arcs-system-parameter-block-and-call-table-established","grade":"named-only","row":104306,"section":"ARCS system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":104307,"section":"What decides it (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-arcs.md#node-layout-and-the-vector-entries-on-the-tree","grade":"located","row":104308,"section":"Node layout and the vector entries on the tree","state":"Partial"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104309,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104310,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104311,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104312,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104313,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104314,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104315,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104316,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"","grade":"named-only","row":104318,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":104319,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":104320,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":104321,"section":"","state":"To do"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":104323,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":104326,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":104328,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":104329,"section":"Graphics member routines (`crime.a`)","state":"To do"}
+{"doc":"","grade":"named-only","row":104340,"section":"","state":"To do"}
+{"doc":"devices/shub/prom-reset.md#accesses-in-order-on-a-lone-node","grade":"named-only","row":104345,"section":"Accesses, in order, on a lone node","state":"To do"}
+{"doc":"devices/octane-digital-video/README.md#204-the-setup-word-bits-section-192","grade":"named-only","row":104346,"section":"20.4 The setup-word bits (section 19.2)","state":"To do"}
+{"doc":"platforms/ip20/netboot.md#entry-points-that-build-such-strings","grade":"named-only","row":104358,"section":"Entry points that build such strings","state":"To do"}
+{"doc":"platforms/ip20/netboot.md#entry-points-that-build-such-strings","grade":"named-only","row":104360,"section":"Entry points that build such strings","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#memory-descriptors-established","grade":"named-only","row":104361,"section":"Memory descriptors (established)","state":"To do"}
+{"doc":"platforms/ip35/prom-boot-waits-and-reply-parser.md#1-checkpoints-and-the-pollers","grade":"named-only","row":104372,"section":"1. Checkpoints and the pollers","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-console.md#console-input-ring-and-raw-output-inferred-not-re-read-in-review","grade":"named-only","row":104373,"section":"Console input ring and raw output (inferred: not re-read in review)","state":"To do"}
+{"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":104379,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":104381,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
+{"doc":"devices/router_nl4/global-config.md#inputs-of-the-table-writer","grade":"named-only","row":104393,"section":"Inputs of the table writer","state":"To do"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":104394,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"platforms/ip12/README.md#graphics-probes-in-prom-rev-c-and-the-interrupt-diagnostic","grade":"named-only","row":104399,"section":"Graphics probes in PROM Rev C and the interrupt diagnostic","state":"To do"}
+{"doc":"devices/octane-digital-video/README.md#131-where-the-message-comes-from-and-what-it-asks","grade":"named-only","row":104405,"section":"13.1 Where the message comes from and what it asks","state":"To do"}
+{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":104409,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"platforms/ip32/prom-sloader.md#addresses-other-code-depends-on-established","grade":"named-only","row":104478,"section":"Addresses other code depends on (established)","state":"To do"}
+{"doc":"platforms/everest/prom-software.md#entry-and-the-handoff-block-established","grade":"named-only","row":104479,"section":"Entry and the handoff block (established)","state":"To do"}
+{"doc":"devices/xthd/README.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":104488,"section":"6. How the Discreet video layer selects the board","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":104489,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":104490,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":104492,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"platforms/ip12/ethernet.md#what-the-prom-does-with-it","grade":"named-only","row":104499,"section":"What the PROM does with it","state":"To do"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":104506,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
+{"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":104508,"section":"Window and how it is reached","state":"To do"}
+{"doc":"references/ia64-binaries.md#ia-64-binaries","grade":"understood","row":104513,"section":"IA-64 binaries","state":"Done"}
+{"doc":"devices/l2/README.md#hardware-and-firmware-as-shipped-quoted-from-sysco","grade":"named-only","row":104520,"section":"Hardware and firmware, as shipped (quoted from sysco)","state":"To do"}
+{"doc":"","grade":"named-only","row":104533,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":104535,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":104536,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":104540,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":104541,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":104542,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":104543,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":104544,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":104545,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":104546,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":104550,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":104552,"section":"","state":"To do"}
+{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":104554,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/baseio/README.md#facts-this-page-leaves-open","grade":"named-only","row":104555,"section":"Facts this page leaves open","state":"To do"}
+{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":104584,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"platforms/everest/prom-software.md#arc-question-4","grade":"named-only","row":104586,"section":"ARC (question 4)","state":"To do"}
+{"doc":"devices/crime/README.md#pixel-transfer-stipple-and-colour","grade":"named-only","row":104587,"section":"Pixel transfer, stipple and colour","state":"To do"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":104597,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":104610,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":104611,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":104648,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/pic/README.md#register-inventory","grade":"named-only","row":104659,"section":"Register inventory","state":"To do"}
+{"doc":"devices/bridge/README.md#device-register-bits-written-by-the-flag-routines-established","grade":"named-only","row":104673,"section":"Device register bits written by the flag routines (established)","state":"To do"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"named-only","row":104705,"section":"Readings: `sbin/stand/symmon.IP32`","state":"To do"}
+{"doc":"references/ia64-binaries.md#ia-64-binaries","grade":"named-only","row":104721,"section":"IA-64 binaries","state":"To do"}
+{"doc":"platforms/ip32/prom-software.md#boot-menu-and-monitor-commands","grade":"named-only","row":104735,"section":"Boot menu and monitor commands","state":"To do"}
+{"doc":"platforms/ip17/prom-software.md#monitor-commands-established","grade":"named-only","row":104736,"section":"Monitor commands (established)","state":"To do"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"named-only","row":104743,"section":"Readings: `sbin/stand/symmon.IP32`","state":"To do"}
+{"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":104759,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"platforms/ip20/netboot.md#entry-points-that-build-such-strings","grade":"named-only","row":104763,"section":"Entry points that build such strings","state":"To do"}
+{"doc":"platforms/ip20/netboot.md#entry-points-that-build-such-strings","grade":"named-only","row":104765,"section":"Entry points that build such strings","state":"To do"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":104774,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":104811,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":104812,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":104821,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
+{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":104822,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
+{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":104829,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":104849,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"named-only","row":104852,"section":"Readings: `sbin/stand/symmon.IP32`","state":"To do"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":104855,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":104856,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"platforms/ip32/prom-firmware-arcs.md#node-layout-and-the-vector-entries-on-the-tree","grade":"named-only","row":104858,"section":"Node layout and the vector entries on the tree","state":"To do"}
+{"doc":"devices/ioc4/ata.md#6-what-each-consumer-reads-or-needs","grade":"named-only","row":104860,"section":"6. What each consumer reads or needs","state":"To do"}
+{"doc":"platforms/ip22/reset-byte-order.md#71-which-view-the-flip-routine-uses","grade":"named-only","row":104861,"section":"7.1 Which view the flip routine uses","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-memory.md#assertion-and-panic-established-for-the-strings-and-the-flow-read","grade":"named-only","row":104864,"section":"Assertion and panic (established for the strings and the flow read)","state":"To do"}
+{"doc":"platforms/ip17/prom-software.md#monitor-commands-established","grade":"named-only","row":104867,"section":"Monitor commands (established)","state":"To do"}
+{"doc":"platforms/everest/prom-software.md#arc-question-4","grade":"named-only","row":104869,"section":"ARC (question 4)","state":"To do"}
+{"doc":"generated/c/bedrock_md.h:755","grade":"named-only","row":104872,"section":"","state":"To do"}
+{"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":104873,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
+{"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":104874,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
+{"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":104881,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
+{"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":104882,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
+{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":104883,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"","grade":"named-only","row":104885,"section":"","state":"To do"}
+{"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":104887,"section":"Caches and Status.IsC, SwC","state":"To do"}
+{"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":104888,"section":"Secondary cache sizing (established)","state":"To do"}
+{"doc":"devices/crime/README.md#against-the-published-specification","grade":"named-only","row":104898,"section":"Against the published specification","state":"To do"}
+{"doc":"devices/tio/README.md#widget-numbering-and-windows-established-addrsh-v53","grade":"named-only","row":104900,"section":"Widget numbering and windows (established, `addrs.h` v5.3)","state":"To do"}
+{"doc":"","grade":"named-only","row":104904,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":104905,"section":"","state":"To do"}
+{"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":104912,"section":"1. The mode word and HEART","state":"To do"}
+{"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":104913,"section":"1. The mode word and HEART","state":"To do"}
+{"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":104914,"section":"1. The mode word and HEART","state":"To do"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"named-only","row":104920,"section":"Readings: `sbin/stand/symmon.IP32`","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-arcs.md#the-tree-build-established-for-the-order-and-the-records","grade":"named-only","row":104921,"section":"The tree build (established for the order and the records)","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104922,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip22/prom-software.md#arcs-system-parameter-block-and-call-table-established","grade":"named-only","row":104923,"section":"ARCS system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip22/prom-software.md#arcs-system-parameter-block-and-call-table-established","grade":"named-only","row":104924,"section":"ARCS system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip22/prom-software.md#arcs-system-parameter-block-and-call-table-established","grade":"named-only","row":104925,"section":"ARCS system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":104926,"section":"What decides it (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-arcs.md#node-layout-and-the-vector-entries-on-the-tree","grade":"located","row":104927,"section":"Node layout and the vector entries on the tree","state":"Partial"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104928,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":104947,"section":"Interrupts","state":"To do"}
+{"doc":"","grade":"named-only","row":104955,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":104965,"section":"","state":"To do"}
+{"doc":"platforms/ip20/netboot.md#tftp-client-established-0xbfc232fc-open-0xbfc23598-read-0xbfc236c8-and-0xbfc2387c-receive-0xbfc23c1c-ack-0xbfc23cf0-abort","grade":"named-only","row":104970,"section":"TFTP client (established, `0xbfc232fc` open, `0xbfc23598` read, `0xbfc236c8` and `0xbfc2387c` receive, `0xbfc23c1c` ack, `0xbfc23cf0` abort)","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104972,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104973,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104974,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104977,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104978,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104980,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104981,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104983,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104984,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104985,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104986,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"devices/octane-digital-video/README.md#161-status-register-fields-the-driver-consumes-beyond-the-low-bits-of-section-14","grade":"named-only","row":104989,"section":"16.1 Status register fields the driver consumes (beyond the low bits of section 14)","state":"To do"}
+{"doc":"platforms/bricks/origin3900-cabling.md#7-the-cable-table-script","grade":"named-only","row":104991,"section":"7. The cable table script","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":104992,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"devices/dm2/README.md#7-the-vbob-link-dm2","grade":"named-only","row":105007,"section":"7. The VBOB link (DM2)","state":"To do"}
+{"doc":"platforms/ip30/reset-byte-order.md#2-what-heart-and-the-prom-expose-about-byte-order","grade":"named-only","row":105028,"section":"2. What HEART and the PROM expose about byte order","state":"To do"}
+{"doc":"generated/c/cobalt.h:147","grade":"named-only","row":105030,"section":"","state":"To do"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105031,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105032,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105033,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105037,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"devices/lithium/audio.md#4-interrupts","grade":"named-only","row":105038,"section":"4. Interrupts","state":"To do"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105047,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"named-only","row":105048,"section":"Readings: `sbin/stand/symmon.IP32`","state":"To do"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"named-only","row":105050,"section":"Readings: `sbin/stand/symmon.IP32`","state":"To do"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105051,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105054,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":105055,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
+{"doc":"devices/hpc1/README.md#auxiliary-byte-and-the-serial-eeprom","grade":"named-only","row":105056,"section":"Auxiliary byte and the serial EEPROM","state":"To do"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105067,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105068,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105073,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105074,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105075,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105076,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105077,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105078,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105079,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":105081,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-env.md#ds2502-id-chip-and-the-ethernet-address-established","grade":"named-only","row":105082,"section":"DS2502 ID chip and the Ethernet address (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-env.md#ds2502-id-chip-and-the-ethernet-address-established","grade":"named-only","row":105085,"section":"DS2502 ID chip and the Ethernet address (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-env.md#ds2502-id-chip-and-the-ethernet-address-established","grade":"named-only","row":105086,"section":"DS2502 ID chip and the Ethernet address (established)","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-env.md#ds2502-id-chip-and-the-ethernet-address-established","grade":"named-only","row":105088,"section":"DS2502 ID chip and the Ethernet address (established)","state":"To do"}
+{"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":105092,"section":"Graded register table","state":"To do"}
+{"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":105093,"section":"Window and how it is reached","state":"To do"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105096,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105097,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"platforms/ip20/prom-software.md#memory-descriptors-established","grade":"named-only","row":105099,"section":"Memory descriptors (established)","state":"To do"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105100,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105101,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105102,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105103,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105113,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"devices/ioc4/bytebus-clock.md#year-base","grade":"named-only","row":105115,"section":"Year base","state":"To do"}
+{"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":105117,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105120,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105121,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"","grade":"named-only","row":105126,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":105134,"section":"","state":"To do"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"named-only","row":105148,"section":"Readings: `sbin/stand/symmon.IP32`","state":"To do"}
+{"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":105168,"section":"ARC system parameter block and call table (established)","state":"To do"}
+{"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":105172,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
+{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":105177,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":105179,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":105184,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/hpc1/README.md#auxiliary-byte-and-the-serial-eeprom","grade":"named-only","row":105190,"section":"Auxiliary byte and the serial EEPROM","state":"To do"}
+{"doc":"devices/shub/shub2.md#the-flash-open-and-the-lbi-byte-registers","grade":"named-only","row":105192,"section":"The flash open and the LBI byte registers","state":"To do"}
+{"doc":"platforms/ip32/prom-sloader.md#addresses-other-code-depends-on-established","grade":"named-only","row":105197,"section":"Addresses other code depends on (established)","state":"To do"}
+{"doc":"platforms/everest/prom-software.md#entry-and-the-handoff-block-established","grade":"named-only","row":105198,"section":"Entry and the handoff block (established)","state":"To do"}
+{"doc":"devices/octane-digital-video/README.md#131-where-the-message-comes-from-and-what-it-asks","grade":"named-only","row":105206,"section":"13.1 Where the message comes from and what it asks","state":"To do"}
+{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":105210,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":105212,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":105213,"section":"Graphics member routines (`crime.a`)","state":"To do"}
+{"doc":"","grade":"named-only","row":105224,"section":"","state":"To do"}
+{"doc":"platforms/ip35/prom-boot-waits-and-reply-parser.md#1-checkpoints-and-the-pollers","grade":"named-only","row":105228,"section":"1. Checkpoints and the pollers","state":"To do"}
+{"doc":"platforms/ip32/prom-firmware-console.md#console-input-ring-and-raw-output-inferred-not-re-read-in-review","grade":"named-only","row":105229,"section":"Console input ring and raw output (inferred: not re-read in review)","state":"To do"}
+{"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":105238,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":105241,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
+{"doc":"devices/router_nl4/global-config.md#inputs-of-the-table-writer","grade":"named-only","row":105256,"section":"Inputs of the table writer","state":"To do"}
+{"doc":"devices/shub/prom-reset.md#accesses-in-order-on-a-lone-node","grade":"named-only","row":105258,"section":"Accesses, in order, on a lone node","state":"To do"}
+{"doc":"devices/octane-digital-video/README.md#204-the-setup-word-bits-section-192","grade":"named-only","row":105260,"section":"20.4 The setup-word bits (section 19.2)","state":"To do"}
+{"doc":"platforms/ip12/README.md#graphics-probes-in-prom-rev-c-and-the-interrupt-diagnostic","grade":"named-only","row":105274,"section":"Graphics probes in PROM Rev C and the interrupt diagnostic","state":"To do"}
+{"doc":"devices/xthd/README.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":105283,"section":"6. How the Discreet video layer selects the board","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":105284,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":105285,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":105287,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":105292,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
+{"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":105294,"section":"Window and how it is reached","state":"To do"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105296,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105297,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105298,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":105299,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"","grade":"named-only","row":105306,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":105308,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":105309,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":105313,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":105314,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":105315,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":105316,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":105317,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":105318,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":105319,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":105323,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":105325,"section":"","state":"To do"}
+{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":105327,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"platforms/everest/prom-software.md#arc-question-4","grade":"named-only","row":105341,"section":"ARC (question 4)","state":"To do"}

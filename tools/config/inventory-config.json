@@ -126,6 +126,55 @@
    ]
   },
   {
+   "group": "prom-ip30",
+   "role": "prom",
+   "arch": "mips",
+   "layout": "flat",
+   "load": "0x9fc00000",
+   "paths": [
+    "firmware/IP30prom.bin"
+   ]
+  },
+  {
+   "group": "prom-io6",
+   "role": "prom",
+   "arch": "mips",
+   "layout": "sgi-prom",
+   "segments": [
+    "io6prom"
+   ],
+   "paths": [
+    "firmware/io6prom.img"
+   ]
+  },
+  {
+   "group": "prom-ip27",
+   "role": "prom",
+   "arch": "mips",
+   "layout": "sgi-prom",
+   "paths": [
+    "firmware/ip27prom.img"
+   ]
+  },
+  {
+   "group": "prom-ip35",
+   "role": "prom",
+   "arch": "mips",
+   "layout": "sgi-prom",
+   "paths": [
+    "firmware/ip35prom.img"
+   ]
+  },
+  {
+   "group": "prom-ip32",
+   "role": "prom",
+   "arch": "mips",
+   "layout": "sgi-prom",
+   "paths": [
+    "firmware/ip32prom.image"
+   ]
+  },
+  {
    "group": "firmware",
    "role": "prom",
    "paths": [
