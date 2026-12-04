@@ -742,6 +742,8 @@ Three lines of that boot need an answer from the model, none is an EFI driver:
 What the PROM and the EFI do to the TIOCA after its identification word is read is in [section 15.3](../../devices/tio/prom-access-shub1.md#153-what-the-prom-and-the-efi-do-to-a-tioca-after-the-identification-read),
 with the Linux provider's register list in order of first access. The EFI core has no TIOCA register code; it uses SAL calls and configuration cycles.
 
+Follow-up pages for the same boot: the PIC rows by machine and what a shared PIC model must keep ([PIC rows](../../devices/pic/prism-pic-rows.md)); the TIO counter's rate, enable and readers ([TIO counter](../../devices/tio/rtc.md)); the serial request's reply and what the PROM does with it ([system serial](../../software/firmware/snprom/l1-system-serial.md)); TIOCA against TIOCP attach order ([attach order](../../devices/tioca/storage-attach-order.md)); the Linux kernel and image for a Prism login ([Prism Linux](../../software/linux/prism-linux.md)).
+
 ## Software SGI shipped
 
 Established, from the guides:
