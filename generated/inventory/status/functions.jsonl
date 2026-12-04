@@ -7629,6 +7629,8 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":32265,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":32266,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":32267,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"platforms/ip12/ethernet.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":32271,"section":"Still unknown, and what would settle it","state":"To do"}
+{"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":32272,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":32275,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":32282,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":32286,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -7677,7 +7679,7 @@
 {"doc":"devices/crime/README.md#pixel-transfer-stipple-and-colour","grade":"named-only","row":32345,"section":"Pixel transfer, stipple and colour","state":"To do"}
 {"doc":"","grade":"named-only","row":32346,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":32352,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":32355,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":32355,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"understood","row":32357,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"Done"}
 {"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":32358,"section":"Review (2026-11-23)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":32360,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -7787,7 +7789,7 @@
 {"doc":"devices/dp8573a/README.md#ip12-and-405g","grade":"named-only","row":32581,"section":"IP12 and 4.0.5G","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":32582,"section":"Other rows","state":"To do"}
 {"doc":"devices/ds1685/README.md#year-base-and-century-as-irix-reads-them-ip30-ip32","grade":"named-only","row":32586,"section":"Year base and century as IRIX reads them (IP30, IP32)","state":"To do"}
-{"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":32588,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
+{"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":32588,"section":"Answer","state":"To do"}
 {"doc":"platforms/ip22/prom-software.md#images-and-differences-from-51-rev-b","grade":"named-only","row":32589,"section":"Images and differences from 5.1 Rev B","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":32591,"section":"Evidence and its limits","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":32595,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -12060,6 +12062,8 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":49936,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":49937,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":49938,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"platforms/ip12/ethernet.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":49942,"section":"Still unknown, and what would settle it","state":"To do"}
+{"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":49943,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":49946,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":49953,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":49957,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -12108,7 +12112,7 @@
 {"doc":"devices/crime/README.md#pixel-transfer-stipple-and-colour","grade":"named-only","row":50016,"section":"Pixel transfer, stipple and colour","state":"To do"}
 {"doc":"","grade":"named-only","row":50017,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":50023,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":50026,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":50026,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":50028,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
 {"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":50029,"section":"Review (2026-11-23)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":50031,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -12218,7 +12222,7 @@
 {"doc":"devices/dp8573a/README.md#ip12-and-405g","grade":"named-only","row":50252,"section":"IP12 and 4.0.5G","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":50253,"section":"Other rows","state":"To do"}
 {"doc":"devices/ds1685/README.md#year-base-and-century-as-irix-reads-them-ip30-ip32","grade":"named-only","row":50257,"section":"Year base and century as IRIX reads them (IP30, IP32)","state":"To do"}
-{"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":50259,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
+{"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":50259,"section":"Answer","state":"To do"}
 {"doc":"platforms/ip22/prom-software.md#images-and-differences-from-51-rev-b","grade":"named-only","row":50260,"section":"Images and differences from 5.1 Rev B","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":50262,"section":"Evidence and its limits","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":50266,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -15433,6 +15437,8 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":66030,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":66031,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":66032,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"platforms/ip12/ethernet.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":66036,"section":"Still unknown, and what would settle it","state":"To do"}
+{"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":66037,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":66040,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":66046,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":66050,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -15457,8 +15463,8 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":66110,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/crime/README.md#pixel-transfer-stipple-and-colour","grade":"named-only","row":66112,"section":"Pixel transfer, stipple and colour","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66113,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
-{"doc":"platforms/ip17/prom-software.md#monitor-commands-established","grade":"named-only","row":66122,"section":"Monitor commands (established)","state":"To do"}
-{"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":66131,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
+{"doc":"platforms/ip12/ethernet.md#the-checksum-around-it","grade":"named-only","row":66122,"section":"The checksum around it","state":"To do"}
+{"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":66131,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66133,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66134,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
 {"doc":"devices/at29c040a/README.md#how-the-shipped-irix-o2-kernel-programs-it-software-expectation","grade":"named-only","row":66135,"section":"How the shipped IRIX O2 kernel programs it (software expectation)","state":"To do"}
@@ -15503,7 +15509,7 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":66289,"section":"Graded register table","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"understood","row":66290,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}
 {"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":66291,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
-{"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":66292,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":66292,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":66293,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"understood","row":66294,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"understood","row":66295,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}
@@ -21177,7 +21183,7 @@
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":97440,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":97441,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":97443,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"platforms/ip17/prom-software.md#environment-and-nvram-established","grade":"named-only","row":97450,"section":"Environment and NVRAM (established)","state":"To do"}
+{"doc":"platforms/ip12/ethernet.md#what-the-prom-does-with-it","grade":"named-only","row":97450,"section":"What the PROM does with it","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":97457,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":97459,"section":"Window and how it is reached","state":"To do"}
 {"doc":"references/ia64-binaries.md#ia-64-binaries","grade":"understood","row":97464,"section":"IA-64 binaries","state":"Done"}
