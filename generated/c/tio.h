@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 2fcb459d2200c0f6f977d3dd213ebe0046a38478da76af92da056cc1ddae4cb9 */
+/* input sha256 be045310740e205a890a6db6d46318d843561249267e6edaf146d6fbc5697b13 */
 /* TIO (NUMAlink I/O node ASIC of the Altix generation), as SGI's Linux platform
  * code names its registers */
 #ifndef TIO_GEN_H
@@ -45,8 +45,11 @@
  * a strictly greater value; a register that returns the stored value makes the
  * PROM print `clock is bad` for the TIO. The access is established. That it is
  * a free-running counter of the SHub's kind is inferred from the offset and
- * from that check. Its rate and whether it needs an enable in the control
- * register at `0x9006_0700` are unknown.
+ * from that check. The PROM writes period 50 ns (`0x1_0000_0041`) into the
+ * clock-control register `0x9006_0700` just before it first stores 0 here, so
+ * the rate is inferred to be the SHub's 20 MHz; whether the counter needs that
+ * register's bit 0 to count is unknown. Linux reads no TIO counter. Details and
+ * addresses: devices/tio/rtc.md.
  */
 /* rtc: rw64, reset unknown */
 #define TIO_RTC                                      0x901c0000 /* inferred */

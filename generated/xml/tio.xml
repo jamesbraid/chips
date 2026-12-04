@@ -2,7 +2,7 @@
 <!-- generated from devices/tio/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 2fcb459d2200c0f6f977d3dd213ebe0046a38478da76af92da056cc1ddae4cb9 -->
+<!-- input sha256 be045310740e205a890a6db6d46318d843561249267e6edaf146d6fbc5697b13 -->
 <genxml unit="tio" prefix="TIO" title="TIO (NUMAlink I/O node ASIC of the Altix generation), as SGI's Linux platform code names its registers">
   <doc>Offsets, field positions and constants are software definitions from SGI's Linux Altix platform code (header and driver, v5.3); the TIO's own register specification is not held. Only five registers are named by that code; `ni_llp_reset_en` is named by the SHub 1 PROM's own register-name table instead. Reset values are unknown throughout. Offsets are node offsets inside the TIO's address space, not CPU addresses.</doc>
   <struct name="NODE_ID" size="8" grade="established" register="yes" offset="0x90060e80" access="rw" reset="unknown">
@@ -14,7 +14,7 @@
     <field name="mfg" start="1" size="11" type="uint" grade="established"/>
   </struct>
   <struct name="RTC" size="8" grade="inferred" register="yes" offset="0x901c0000" access="rw" reset="unknown">
-    <doc>Real-time clock counter. The PROM stores the master node's counter value into it and, 5 microseconds of the master's clock later, reads it back and expects a strictly greater value; a register that returns the stored value makes the PROM print `clock is bad` for the TIO. The access is established. That it is a free-running counter of the SHub's kind is inferred from the offset and from that check. Its rate and whether it needs an enable in the control register at `0x9006_0700` are unknown.</doc>
+    <doc>Real-time clock counter. The PROM stores the master node's counter value into it and, 5 microseconds of the master's clock later, reads it back and expects a strictly greater value; a register that returns the stored value makes the PROM print `clock is bad` for the TIO. The access is established. That it is a free-running counter of the SHub's kind is inferred from the offset and from that check. The PROM writes period 50 ns (`0x1_0000_0041`) into the clock-control register `0x9006_0700` just before it first stores 0 here, so the rate is inferred to be the SHub's 20 MHz; whether the counter needs that register's bit 0 to count is unknown. Linux reads no TIO counter. Details and addresses: devices/tio/rtc.md.</doc>
   </struct>
   <struct name="ICE_FRZ_CFG" size="8" grade="established" register="yes" offset="0xb0008100" access="rw" reset="unknown">
     <doc>ICE chiplet freeze configuration (`TIO_ICE_FRZ_CFG`). Bit 61 disables the conveyor of the FPGA port: the FPGA-port driver clears it to enable and sets it to disable, reading before writing and skipping the write when the bit is already right. Other bits are not read by any code.</doc>

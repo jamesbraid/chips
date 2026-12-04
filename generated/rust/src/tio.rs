@@ -1,7 +1,7 @@
 // @generated from devices/tio/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 2fcb459d2200c0f6f977d3dd213ebe0046a38478da76af92da056cc1ddae4cb9
+// input sha256 be045310740e205a890a6db6d46318d843561249267e6edaf146d6fbc5697b13
 // TIO (NUMAlink I/O node ASIC of the Altix generation), as SGI's Linux platform code names its registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
