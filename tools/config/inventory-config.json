@@ -175,6 +175,18 @@
    ]
   },
   {
+   "group": "prom-ip12",
+   "role": "prom",
+   "arch": "mips",
+   "layout": "flat",
+   "load": "0xbfc00000",
+   "paths": [
+    "firmware/ip12prom.070-8086-002.bin",
+    "firmware/ip12prom.070-8088-xxx.bin",
+    "firmware/ip12prom.070-8088-002.bin"
+   ]
+  },
+  {
    "group": "firmware",
    "role": "prom",
    "paths": [

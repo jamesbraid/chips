@@ -12,14 +12,14 @@ Done is a role written, graded and cited; Partial is located but not yet explain
 | Table | Rows | To do | Partial | Done | % Done | Copies |
 |---|---:|---:|---:|---:|---:|---:|
 | binaries | 3360 | 2728 | 5 | 627 | 18.7 | - |
-| functions | 12429 | 8688 | 2799 | 942 | 7.6 | 13885 (1213) |
+| functions | 14497 | 10751 | 2800 | 946 | 6.5 | 15953 (1217) |
 | mmio | 87 | 23 | 0 | 64 | 73.6 | - |
 | tokens | 0 | 0 | 0 | 0 | 0.0 | - |
 | ioctls | 6 | 0 | 0 | 6 | 100.0 | - |
 | ucode | 0 | 0 | 0 | 0 | 0.0 | - |
 | spec-registers | 174 | 0 | 0 | 174 | 100.0 | - |
 
-Checklist key `afcfec4cb4fe` (3360 files in scope); cross-workspace check: skipped.
+Checklist key `b4e2c42beb48` (3360 files in scope); cross-workspace check: skipped.
 <!-- re-status:end -->
 
 Most of SGI's own silicon has no public datasheet, so this is worked out the long way. IRIX 6.5.30's kernels,
