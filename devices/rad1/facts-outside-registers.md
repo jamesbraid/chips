@@ -69,7 +69,7 @@ audio board (revision `0xd0`, board 13).
   `0x00acfd8f` (0x73b4) and `0x0039ff83` (0x73f4). It runs when the shadow word or the `0xa0` word differs from the
   table pair (compares at 0x7220, 0x7270, 0x727c, 0x73c0, 0x73cc, 0x7404, 0x7418). The 0x72e8 store replays the word
   `rad_set_clockgen` left in its shadow. **Established** for the instructions. The four constants have the layout above
-  (`0x011ffe89` is 0x11f over 0x177): **inferred**. One branch near 0x7428 stores a register that was not traced.
+  (`0x011ffe89` is 0x11f over 0x177): **inferred**. The path 0x71fc, 0x7254, 0x725c, 0x73a8, 0x7428 reaches the same store with a word read from the stack (`lw a4,4(sp)` at 0x71fc) instead of a table constant.
 - No store in the IP27, IP30, IP32 or IP35 objects uses displacement `0xac`. In `rad_set_clockgen` (IP30 0x49d0 to
   0x49f8) the `0xac` store takes its offset from the `.rodata` table `0xb4, 0xb0, 0xac, 0xa8`, indexed by the clock
   generator's id (field +520 of the generator object), and stores the master object's select value masked with 7. All
@@ -78,7 +78,7 @@ audio board (revision `0xd0`, board 13).
   at +512 of the generator object) is non-null. **Established.**
 - Which ids occur depends on the board mode. `rad_create_clockgen` (0x268c) gives creation index 0 to 3 ids 0 to 3, but
   on mode 13 gives index 2 id 0 and index 3 id 1, and `rad_start_subsys` creates indexes 0 and 1 only when the mode is
-  not 13. `rad_get_cg_id` (0x586c) returns at once on mode 13, so the ids stay 0 and 1. On other modes it picks an id
+  not 13. `rad_get_cg_id` (0x586c) returns at once on mode 13, and nothing in `rad_dd.o` calls it, so the ids stay 0 and 1. Generators 4 and 5 never reach the table: creation stores 0 to their +524 (0x2908, 0x291c), so `rad_set_clockgen` leaves at 0x4950. On other modes it picks an id
   from 0 to 3 for each generator. So on mode 13 the driver writes `0xb4` and `0xb0` but never `0xac` or `0xa8`; on
   the other modes all four can be written. **Established** for the code (IP30 build; the IP27 and IP35 objects have the
   same function shapes, compared by structure and not instruction by instruction). What any of these registers does

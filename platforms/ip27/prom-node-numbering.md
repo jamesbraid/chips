@@ -367,11 +367,11 @@ brackets:
 
 9. Which processor reads the marker, in order (6.156, **E** for each address, **I** for the ordering between processors):
    the kernel stores it to every node at 0xc000000000029854 and 0xc00000000002987c (6.5.30), waits, then resets. After the
-   reset **every** processor runs the cold path, because the only slice-dependent code in front of the first read is two of the
+   reset every processor runs the cold path if the ErrorEPC tests at 0x1fc00bd0 to 0x1fc00c28 and the k0/k1 tests at 0x1fc00860, 0x1fc00c94 and 0x1fc00ccc fall through (reset ErrorEPC is not traced); then the only slice-dependent code in front of the first read is two of the
    four 128-count delay loops at 0x1fc00d9c, 0x1fc00dc4, 0x1fc00e28 and 0x1fc00e3c (0x1fc00dc4 for B, 0x1fc00e28 for A). Each slice, slave included, reads the marker
-   at 0x1fc012c8 (it first writes its own LED word, 0x1fc012b0). Nothing before that point stores to it. The slave then
+   at 0x1fc012c8 (the store at 0x1fc012b0 before it is the slice's LED word when k1 is zero at 0x1fc01264, otherwise a word in the 0x220080 block). Nothing before that point stores to it. The slave then
    never reads it again: the second read (0x1fc58fe4) and the zeroing of PI +0x420 (0x1fc58fe0) sit behind the election
-   test at 0x1fc58fc0, and the store that overwrites the marker with the error-stack address (0x1fc5128c, in the routine
+   test at 0x1fc58fc0, and the store that overwrites the marker with the error-stack address (0x1fc5128c, conditional on a flag loaded at 0x1fc51268, through a pointer the image initialises to 0x9200000001000418 at payload offset 0xddae0, in the routine
    at 0x1fc51244, called at 0x1fc515f0) sits behind the election test at 0x1fc515b8. So the slave's one read happens at
    reset, long before the master's overwrite, which comes after memory and directory set-up. The slave loop entered
    later (0x1fc04884) does not touch the marker; it only rewrites its launch block (0x1fc048dc to 0x1fc04900).
