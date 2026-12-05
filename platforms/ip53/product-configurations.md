@@ -168,3 +168,23 @@ pin does the chip report for each function. "Device 2" is the configuration devi
 - Daughtercard part, serial chip and attachment: a published Onyx 350 service photograph or part list.
 - V6 and V8 on Octane2, Fuel and Tezro: a published product guide or inventory that names the board.
 - Fuel PCI INTx table: a Fuel `hinv -v` or `ioconfig` capture, a Fuel board route, or the OpenBSD IP35 table.
+
+## H. Fuel PCI interrupts
+
+Question: which XBridge input does a Fuel PCI slot's INTA drive. Settled in software: INTA of device d goes to input d.
+Physical routing from each slot to the board is still unknown.
+
+- **The Linux `d - 1` rule is the PIC branch only.** `pci-sgipic.c` in the linux-ip35 tree (last changed in 5fca4b63bdc5)
+  uses `PCI_SLOT - 1` only when `is_pic` is set (lines 395 to 398; set to 1 at line 224, to 0 at line 315). The Fuel is
+  XBridge, so this does not apply. This corrects the Linux bullet in section B. Software expectation.
+- **Linux XBridge and Bridge rule.** `pci-xtalk-bridge.c` in the linux-sn2 tree (commit bf4afc53b77a), lines 703 and 704:
+  input `slot` for pins A and C, `slot ^ 4` for pins B and D. That is the default; board overrides were not checked.
+  The B and D case was added in 2634e5a651e7. Software expectation.
+- **OpenBSD XBridge rule.** `sys/arch/sgi/xbow/xbridge.c` at 7011342f6a72, the last commit before bfc185c1fc3 retired
+  OpenBSD/sgi, lines 1280 to 1283: odd pin gives device, even pin gives device ^ 4. The code is generic XBridge, not a
+  Fuel table. Software expectation.
+- **One boot, one slot.** The OpenBSD boot published as "OpenBSD on SGI: a rollercoaster story" prints
+  `fxp0 at pci0 dev 2 ... i82550: irq 2` on the widget 14 XBridge (raw page, line 5674). Device 2 used input 2, not 1.
+  The print does not show the card's interrupt pin, so this confirms INTA only if the card uses pin A.
+- **Not settled.** Board routing for each slot. Which widget 15 slot is device 2 or 3. INTB and INTD on a Fuel, which
+  rest on the software rules alone.
