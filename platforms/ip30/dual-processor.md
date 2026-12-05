@@ -48,7 +48,7 @@ Source tags used in the tables and text:
 | G2 | MODE 63:60 are per-processor disable bits. Power-on value inferred 0 (all processors running). A set bit stops that processor taking part (the PROM sets it to stop a polling slave loading the bus, and the kernel sets it on a processor that failed to start); clearing it lets the processor run again where it stopped, with its state kept. The PROM sets all other installed processors' bits at its first instruction block, clears each in turn to start it, sets it again on a timeout, and clears all four before handing over to the main firmware. | writes and order: established; hold-in-reset vs stalling: inferred (stalling); reset value: inferred | PROM@0xbfc00918, PROM@0xbfc15ed8, PROM@0xbfc15f7c, PROM@0xbfc160e8, PROM@0xbfc306d0, PROM@0xbfc32fdc |
 | G3 | Both processors leave reset together and run the PROM from the reset vector. The lowest-numbered present processor is master; the other polls ISR for its own IPI bit. Master relaunches the slave twice, waiting 1 s for the cache-diagnostic start flag in the second. Slave parks in a loop polling its MPCONF launch word. CPU 1 never answering: the first wake has no timeout and hangs the master; the second times out after 1 s and disables CPU 1. | established (what the PROM does); that processor 1 runs at reset: inferred | PROM@0xbfc00878-0xbfc00930, PROM@0xbfc15e80-0xbfc16120, PROM@0xbfc30650-0xbfc306e8, PROM@0xbfc32fb0-0xbfc330a8, SRC |
 | G4 | `bootmaster` (one ASCII digit) overrides the default master after the diagnostics if that processor is present and passed; CPU 1 can be master and the PROM then moves the error-interrupt enable. NVRAM CPU-disable mask (magic `0xB210`, bits 3:0) makes the master set the others' disable bits. | established | PROM@0xbfc15c04, PROM@0xbfc15cf0, SRC |
-| G5 | Each processor's mask filters the global ISR into that processor's own five level pins; a bit set in two masks reaches both. All five levels are per processor. Level 4 drives Cause IP6 (not IP7), 3 drives IP5, 2 IP4, 1 IP3, 0 IP2. | pin map: established; per-processor delivery and both-masks: software expectation; per-CPU pins for levels 0, 1, 3: inferred | K badaddr (chips), SRC, LNX heart.h, K@0xa80000002003edd4 |
+| G5 | Each processor's mask filters the global ISR into that processor's own five level pins; a bit set in two masks reaches both. All five levels are per processor. Level 4 drives Cause IP6 (not IP7), 3 drives IP5, 2 IP4, 1 IP3, 0 IP2. | pin map: established; per-processor delivery and both-masks: software expectation; per-CPU pins for levels 0, 1, 3: inferred | K badaddr (chips), SRC, LNX heart.h |
 | G6 | IMSR (`0x10038`) is the global ISR ANDed with the reading processor's own mask. | inferred (strong) | K@0xa80000002003fe98, SRC |
 | G7 | Timer bit 50 and COMPARE are not used by any held software. No processor is known to receive it. | unknown | K, PROM, SRC, LNX |
 | G8 | NMI: the source of the signal is not in any held file; the PROM and kernel handlers expect it on both processors, with the non-master one a little behind. | source: unknown; both processors: software expectation | PROM@0xbfc003c0, PROM@0xbfc00410, SRC |
@@ -192,7 +192,7 @@ with no `0x2000` check (PROM@0xbfc306b8 to PROM@0xbfc306c0).
 **Master, first stage:** disable the other processors (G2 step 1); run the I/O, memory and diagnostic set-up, then the
 C start-up (PROM@0xbfc15870). In its master branch (PROM@0xbfc15e80): zero the word at `0x2000`
 (PROM@0xbfc15e9c, in a branch delay slot); if the flash holds a valid main firmware: store the address of the
-relaunch stub (`0xbfc00634`) in that word (PROM@0xbfc15ecc), clear all four disable bits, wake all processors, and jump
+relaunch stub in that word (`0xffffffff9fc00634`, the cached alias of the stub at `0xbfc00634`; PROM@0xbfc15ecc), clear all four disable bits, wake all processors, and jump
 to the stub, which jumps to the main firmware (PROM@0xbfc00634). The wake routine (PROM@0xbfc156a4; FPROM copy
 PROM@0xbfc339b0) is, for each processor other than the caller that is present and not disabled: write SET_ISR with
 bit `46+i`, then poll ISR until that bit clears or until the timeout, which is `ms * 12500` counts of the 12.5 MHz
@@ -435,7 +435,8 @@ signals (OTR p.2-17); no document or capture says which physical position that i
 
 - PRId values: R10000 revision `0x09xx`, R12000 `0x0Exx`, R14000 `0x0Fxx`. The kernel compares the implementation byte of
   the PRId with 14 and 15 in `mlreset` (K@0xa80000002001249c and K@0xa8000000200124b4) and refuses a revision below 2.6
-  of the R10000 (PRId `< 0x0926`; `slti 2342` at K@0xa800000020012b24).
+  of the R10000 (`slti 2342`, `< 0x0926`, at K@0xa800000020012b24, on the word at offset 1540 of the per-CPU record;
+  that this word is the PRId is inferred, since what writes it is not traced).
 - The PROM's `system` command prints the divisors from CPU 0's Config word only ("Cache speed divisor", "SysAD speed
   divisor", "n outstanding reads") plus each processor's revision; no document held says which pairs shipped, and no
   capture of those lines from a dual machine is held. IRIX assumes the processors run at the same speed ("all cpu run
