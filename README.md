@@ -19,7 +19,7 @@ Done is a role written, graded and cited; Partial is located but not yet explain
 | ucode | 0 | 0 | 0 | 0 | 0.0 | - |
 | spec-registers | 174 | 0 | 0 | 174 | 100.0 | - |
 
-Checklist key `b4e2c42beb48` (3360 files in scope); cross-workspace check: skipped.
+Checklist key `002d02dbdc91` (3360 files in scope); cross-workspace check: skipped.
 <!-- re-status:end -->
 
 Most of SGI's own silicon has no public datasheet, so this is worked out the long way. IRIX 6.5.30's kernels,
