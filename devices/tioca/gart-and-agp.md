@@ -1,0 +1,89 @@
+# TIOCA GART and aperture: what Linux programs, in order, and what `agpmode=8` needs from the bridge
+
+Which TIOCA registers Linux's TIOCA provider and the `sgi-agp` AGP backend write on the way to a working AGP aperture, with the values, and what `radeon` with `agpmode=8` asks of that bridge. The register names and offsets are on [the TIOCA register page](registers.md); the PROM's own accesses are on [the TIO PROM access page](../tio/prom-access-shub1.md#4-tioca-set-up-by-the-prom-register-by-register-established-roles-from-the-kernel-header); the pipe's enumeration is on [the pipe page](../../platforms/sn2/prism-pipe-enumeration.md).
+
+**Grades.** *established*: read in a public source file (the TIOCA is documented nowhere else, so these are software definitions, never silicon measurements) or in the shipped PROM image. *software expectation*: what Linux needs. *inferred*: reasoned, reason given. *unknown*: not settled, with the route. *observed* is not used: no real-hardware capture is held. Sources: Linux `linux-sn2` at `master-epic-sn2` `641358e48ce9` (`arch/ia64/sn/pci/tioca_provider.c`, `arch/ia64/include/asm/sn/tioca.h`, `tioca_provider.h`, `addrs.h`, `drivers/char/agp/sgi-agp.c`, `agp.h`); its `master-epic-sn2-gpu` branch tip `eb5ca12536d3`, the kernel on the T2 Prism ISO, has identical copies of `sgi-agp.c`, `tioca_provider.c` and `pci.c` (diff empty); Linux `db2ddb871435` (`radeon_agp.c`, `radeon_device.c`, `radeon_drv.c`, `radeon_kms.c`). Nothing was run.
+
+## 1. Constants
+
+| Name | Value | Source |
+|---|---|---|
+| `CA_APERATURE_BASE` | `0x80000000` | `tioca.h:593` |
+| `CA_AGP_MAPPED_BASE`, `_SIZE` | `0x80000000`, `0x40000000` (1 GiB; the header's comment says 2 GB) | `tioca.h:587-588` |
+| `CA_PCI32_MAPPED_BASE`, `_SIZE` | `0xc0000000`, `0x40000000` (1 GiB) | `tioca.h:584-585` |
+| `CA_APERATURE_SIZE` | the two sizes added: `0x80000000` (2 GiB) | `tioca.h:594` |
+| GART entry | `(PHYS_TO_TIODMA(addr) >> 12) \| (1 << 63)`; SHub 1: `PHYS_TO_TIODMA(x) = NASID << 40 \| node offset` | `tioca_provider.h:122-152`, `addrs.h:155` |
+| GART size | `2 GiB / page size` entries of 8 bytes: 131,072 entries (1 MiB) with 16 KiB pages, 524,288 (4 MiB) with 4 KiB | `tioca_provider.c` `tioca_gart_init` |
+| AGP window in the table | entries `0` to `1 GiB / page size - 1`; the PCI window starts at entry `0x40000000 / page size` (65,536 with 16 KiB pages) | same |
+
+All established as source. The Prism kernel's page size is not stated by the source read; the PROM-side value `0x80200007` in [the TIOCA page review](README.md#review) shows that build used 16 KiB pages.
+
+## 2. Register sequence, in order
+
+**Before Linux (the PROM).** `tioca_attach`, `tioca_error_intr_init`, `tioca_pci_init` and, when the card passes the AGP gate, `tioca_agp_func_init` leave: `int_status`/error words cleared, `control1` bits 6:0 clear then, for the AGP card, `control1` bits 9:7 := the card's calibration-cycle field, `control2` `pci_max_retry` clear and `crm_tnumto_period` `0x1ff`, `int_mask` `0xffffffffffdfc01e`, and the card's AGP command `0x7d006322` ([pipe page](../../platforms/sn2/prism-pipe-enumeration.md#4-the-agp-capability-the-prom-checks)). It never writes `0x28`, `0x200`, `0xe8` or the fast-write bit. Established, from the PROM page.
+
+**Linux, `tioca_bus_fixup` then `tioca_gart_init` (`tioca_provider.c`), per TIOCA with at least one device on its bus.** The kernel first refuses an SHub 1 PROM older than SAL 4.06, asks SAL `0x02000056` (segment, bus) for the PROM's bus record, maps the register block, finds the bus, then:
+
+| # | Access | Value | Register |
+|---|---|---|---|
+| 1 | validate `CA_APERATURE_SIZE`; compute `ap_reg` | see below | |
+| 2 | allocate the GART (zeroed pages on the closest node) | `1 MiB` or `4 MiB` | memory |
+| 3 | `control1` set bit 42 | `CA_AGPDMA_OP_ENB_COMBDELAY` | `0x08` |
+| 4 | `control2` clear bits 33:32, then set `2 << 32` | `CA_GART_MEM_PARAM` = 2 (coherent GET fetches) | `0x10` |
+| 5 | `control2` clear bits 35:34 | GART read and write prefetch off (hardware bug PV930029) | `0x10` |
+| 6 | write `0x10` | `CA_GART_FETCH_ERR`, to `int_status_alias` then `mult_error_alias` | `0x58`, `0x68` |
+| 7 | `int_mask` clear bit 4 | unmask GART fetch errors | `0x78` |
+| 8 | write `ap_reg` | `0x80200007` (16 KiB pages) or `0x80200005` (4 KiB) | `0x28` `gart_aperature` |
+| 9 | write `gart_coretalk_addr \| 1` | table address in coretalk form, bit 0 set | `0x200` `gart_ptr_table` |
+| 10 | `request_irq(0x35)` and affinity | error interrupt | |
+
+`ap_reg` = size field `0x200 << 12` (2 GiB; `0x3ff` is 4 MiB, one fewer low bit per doubling, 0 is 4 GiB) `| 2` if pages are 16 KiB `| 1` (AGP enable) `| 4` (PCI enable) `| 0x80000000` (base). Each `control` write is a read-modify-write of the whole register. Established as source; the PROM-image cross-check of the stores is in [the TIOCA page](README.md#review) (read at `tioca_bus_fixup`, `tioca_fastwrite_enable`, `tioca_dma_map`).
+
+**After that, per mapping.** Writing a GART entry then `tioca_tlbflush`: with the table coherent (`ca_gart_iscoherent`, set here) nothing is needed except on a revision A part, where the PV910244 sequence is: clear `control2` bits 33:32, set bit 36 (`CA_GART_FLUSH_TLB`), set bits 33:32 back to 2, read `control2` back. An uncoherent table would set bit 36 and read back. Established as source.
+
+## 3. `sgi-agp` and the bridge mode
+
+`agp_sgi_init` (`sgi-agp.c`) runs when the module loads and `tioca_gart_found` is nonzero. For each TIOCA in `tioca_list` it walks that bus's devices for one with class `PCI_CLASS_DISPLAY_VGA << 8` (`0x030000`) and an AGP capability; a TIOCA with none gets no bridge. For that device it registers one AGP bridge with:
+
+| Field | Value |
+|---|---|
+| `dev` | the VGA function (primary function only) |
+| `gart_bus_addr` | `info->ca_gfxap_base` = `0x80000000` |
+| `mode` | `0x7d00023a` = request depth `0x7d` (125) `\| SBA (0x200) \| 64-bit (0x20) \| FW (0x10) \| AGP 3.0 (0x8) \| 8x only (0x2)` |
+| aperture | one fixed size: `ca_gfxap_size / 1 MiB` = 1024 MiB, `ca_gfxgart_entries` entries |
+| GATT | `gatt_table` is the AGP window's part of the kernel GART (`ca_gfxgart`); `gatt_bus_addr` = `ca_gfxgart_base`; nothing is allocated or freed |
+| `cant_use_aperture` | true (the CPU does not reach memory through the aperture) |
+| flags | `size_type` `U16_APER_SIZE`, `needs_scratch_page` false, memory types: all of the generic types map to one entry format (`agp_type_to_mask_type` must return 0) |
+
+Page insert writes `tioca_physpage_to_gart(page_phys)` for each page and flushes with `tioca_tlbflush`; remove writes 0. The CA has no AGP capability of its own, so `agp_enable` only talks to the card (`sgi_tioca_agp_enable`):
+
+1. read the card's AGP STATUS and COMMAND and log them ("TIOCA AGP: status ... command ... requested ...");
+2. if `AGP_ENABLE` (bit 8) is already set in the card's command, leave it alone ("the rate must not change while AGP_ENABLE is set");
+3. otherwise write `min(card RQ depth, bridge RQ depth) | (3 << 13) | SBA | rate` (4x if the request has `AGPSTAT3_4X`, else 8x), then the same value with `AGP_ENABLE`;
+4. if the request has FW (bit 4), call `tioca_fastwrite_enable`: every class `0x030000` function on the bus must have an AGP capability with status FW; then each gets `PCI_AGP_COMMAND_FW` and the TIOCA gets `control1` bit 6.
+
+A community commit reports that on a Prism the PROM has already enabled AGP, so only the log and the fast-write branch ran, and that "the path that programs the card has not run" (linux-sn2 `44674bf1b75a`): third-party text, inferred at best. It agrees with the PROM writing `0x7d006322` ([pipe page](../../platforms/sn2/prism-pipe-enumeration.md#4-the-agp-capability-the-prom-checks)).
+
+## 4. What `radeon` with `agpmode=8` needs from the host bridge
+
+`radeon` disables AGP when `agpmode` is -1 (`radeon_device.c:1341`), the default, and sets `RADEON_IS_AGP` for a function with an AGP capability (`radeon_kms.c:123`). The ISO's `radeon-prism.conf` sets `agpmode=8` ([scoping note](../../platforms/sn2/prism-graphics.md#2-what-the-prom-efi-and-linux-touch)). With it set, `radeon_agp_init` (`radeon_agp.c`) needs, in order:
+
+1. `agpgart` and `sgi-agp` loaded first, so `agp_find_bridge` or `agp_backend_acquire` finds a bridge for the card (`radeon_agp_head_init`); a bridge whose chipset is `NOT_SUPPORTED` makes AGP unavailable and the driver falls back to PCI mode.
+2. An aperture of at least 32 MiB (`agp_info.aper_size < 32` disables AGP): 1024 MiB is provided.
+3. A bridge mode word carrying AGP 3.0 and 8x. `is_v3` comes from the bridge's `info.mode` and, for chips up to RV350 (so for the R350), also from the card's own `RADEON_AGP_STATUS` register (MMIO `0x0f5c`) ORed with the AGP 3.0 bit and ANDed with the bridge mode. For R420 and later the bridge mode is used alone. Mode 8 is legal only when `is_v3`; otherwise the driver logs "Illegal AGP Mode" and falls back to the default. `sgi-agp` provides `0x7d00023a`: both bits set. For an R350 the **card** must also report 8x in its AGP STATUS register (software expectation).
+4. `mode.mode` is then the bridge mode with the rate bits replaced by `RADEON_AGPv3_8X_MODE` (2) and FW cleared (`&= ~RADEON_AGP_FW_MODE`); `agp_enable` is called with it. On a Prism the PROM has already enabled AGP 8x, so step 2 of the enable above does nothing.
+5. The GTT is then the AGP aperture: `gtt_start = agp_base = aper_base = 0x80000000`, `gtt_size` 1024 MiB (`radeon_agp.c`, after the enable). The card gets a 32-bit DMA mask when AGP (`radeon_device.c:1362`), which sends all of its DMA through the aperture and the GART. The community kernel also forces VRAM to MC address 0 so the aperture is not shadowed ([scoping note](../../platforms/sn2/prism-graphics.md#2-what-the-prom-efi-and-linux-touch)).
+6. The card's own AGP, GART and memory-controller registers (`AGP_BASE`, `MC_AGP_LOCATION`, `AIC_*`) are the card side, not the bridge's: see [the R420 and R350 page](../../platforms/sn2/prism-r420-vs-r350.md).
+
+So the bridge needs: the register accesses of section 2 (storage that holds what is written; `0x200` pointing at a table the bridge may fetch 8-byte entries from; `0x28` readable back), a GART fetch that translates an AGP-window bus address in `0x80000000..0xbfffffff` to the coretalk page in each entry, and an interrupt at vector `0x35` for fetch errors. Nothing here needs fast writes: radeon clears the FW bit it was handed.
+
+## Still unknown, and what would settle it
+
+| Unknown | Route |
+|---|---|
+| Reset values of every register above | the TIO AEGIS Programmers' Reference (not held); no PROM or kernel code states one |
+| The TIOCA GART fetch behaviour: coretalk read size, error codes, and what a wrong or invalid entry (bit 63 clear) returns | the same reference; a model's tests would be the only check until then |
+| Whether the card's request-queue and 64-bit bits work as the command `0x7d006322` assumes | an AGP STATUS print from the PROM console or a Prism `lspci -vv` |
+| The aperture page size on the Prism kernel (16 KiB per the earlier PROM-image read, not rechecked for the ISO kernel) | `CONFIG_PAGE_SIZE` of the ISO kernel, or the `ap_reg` print |
+| Whether `agpmode=8` works on an R350 board (the card's own 8x bit) | an R350 boot log; only R420-class evidence exists, as a commit message |
+| Who sets `agp_dma_addr_extn` (`0xe8`) for the 48-bit direct mode | [TIO PROM access section 7.5](../tio/prom-access-shub1.md#75-agp_dma_addr_extn-0xe8-no-writer-in-the-prom-inferred-negative-unknown-who-sets-it); with a 32-bit DMA mask the radeon path never uses it |

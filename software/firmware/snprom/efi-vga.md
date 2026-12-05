@@ -81,7 +81,7 @@ Linux copies `mmio_tra` (uncached) and `ioport_tra` into its VGA console base ad
 
 SAL_B calls it from `0xffb3eb50` (the routine whose own message is "pciio_exec_rom: execing ROM"), which is itself called from the PROM's per-device set-up routine `0xffb3ef90` (the one that prints "pciio_device_setup: win %d is in space ..." and "pciio_pio_addr: ROM [...]", called from `0xffb2bf0c`, `0xffb3514c` and `0xffb439ac`). The conditions, from that routine's listing:
 
-1. the device record's ROM size word (`+0x200`) is nonzero, set by `tioca_pci_init` when the expansion ROM BAR (config `0x30`) sized and was placed ("tioca_pci_init: Expansion ROM size %#x pci addr range %#08x-%#08x"; "No PCI space available for ROM BAR." when it was not);
+1. the device record's word at `+0x200` is nonzero (presumably the ROM size that `tioca_pci_init` stores when the expansion ROM BAR, config `0x30`, sized and was placed: "tioca_pci_init: Expansion ROM size %#x pci addr range %#08x-%#08x", or "No PCI space available for ROM BAR."; the store to `+0x200` was not traced);
 2. the class test `0xffb3e6a0` passes (class code `0x030000`); the device is then made the legacy VGA device with `0xffb3e7b0`, the same routine SAL `0x5d` uses;
 3. the ROM is mapped ("pciio_pio_addr: ROM [0x%lx..0x%lx]") and shadowed ("pciio_pio_addr: ROM shadow failed" otherwise);
 4. the POD environment variable `NoBiosEmu` is not set. When it is, the PROM prints "NOTICE: PCI Rom Bios Emulation disabled via %s POD env variable" and skips the execution;

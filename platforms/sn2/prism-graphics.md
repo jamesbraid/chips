@@ -178,6 +178,18 @@ image is not held (unknown).
 
 Booting the Altix 330, Altix 350 and a Prism needs none of steps 2 to 5; step 1 is the only one that could change what the PROM requires.
 
+## 6. Reading of 2026-12-04: the contract for one pipe, in four pages
+
+- **EFI VGA path** ([VGA page](../../software/firmware/snprom/efi-vga.md)): GOP absent, UGA GUIDs present but no producer; the EFI shows an
+  80x25 text console through `PciVgaMiniPort` and `VgaClass` on a class `0x030000` function with I/O and memory decode on, and never
+  runs the card's ROM; SAL_B does, through the x86 emulator, unless `NoBiosEmu`.
+- **Enumeration** ([pipe page](prism-pipe-enumeration.md)): behind a TIOCA, device 0 of a one-device bus, two functions, IDs
+  `1002:4e4b` or `1002:4a4d` (secondaries `4e6b`, `4a6d` by pattern, inferred); the PROM's AGP gate is status bits 3 and 1 and
+  it writes command `0x7d006322`; BARs and ROM are sized and placed by the PROM from fixed pools.
+- **GART and AGP** ([GART page](../../devices/tioca/gart-and-agp.md)): the ordered register writes Linux makes, the bridge mode word
+  `0x7d00023a` that `sgi-agp` registers, and what `agpmode=8` needs.
+- **R420 against R350** ([R420 page](prism-r420-vs-r350.md)): pipe counts, microcode and the Linux and Mesa register deltas.
+
 ## Still unknown, and what would settle it
 
 - **The PCI vendor, device, revision and subsystem IDs a Prism pipe reports, for each board.** Route: a Prism `lspci -nn` or boot log
