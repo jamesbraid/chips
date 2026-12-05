@@ -82,13 +82,12 @@ database snapshot of 2026-10-01.
 
 ## B. Fuel PCI interrupt wiring
 
-Status: **not established**. Only the software side was read, and it conflicts with itself.
+Status: physical wiring unknown; the software rule is resolved in section H.
 
 - **Physical wiring.** unknown. The Fuel guide (007-4480-001) has no interrupt routing table. No schematic is held.
 - **Software expectation, Linux.** The Linux IP35 PCI layer (`arch/mips/pci/pci-sgipic.c` in the Library's linux-ip35
   tree) maps each PCI interrupt pin to a bridge input through the slot index. The IP53 manual page reads that as INTA
-  of device d going to input d minus one. Only the startup routine was read here; its table at the lines the manual
-  cites was not checked.
+  of device d going to input d minus one, but that branch runs only for a PIC; section H has the XBridge rule.
 - **Software expectation, IRIX (as graded on the existing XBridge page).** The chips page on Origin 300 head E says
   INTA and INTC of device d go to input d, and INTB and INTD go to input d xor 4. For INTA and INTC the two readings differ by one device
   number; for INTB and INTD they differ more. Neither is reconciled against a capture here.
@@ -171,12 +170,12 @@ pin does the chip report for each function. "Device 2" is the configuration devi
 
 ## H. Fuel PCI interrupts
 
-Question: which XBridge input does a Fuel PCI slot's INTA drive. Settled in software: INTA of device d goes to input d.
+Question: which XBridge input does a Fuel PCI slot's INTA drive. Software expectation: INTA of device d goes to input d.
 Physical routing from each slot to the board is still unknown.
 
 - **The Linux `d - 1` rule is the PIC branch only.** `pci-sgipic.c` in the linux-ip35 tree (last changed in 5fca4b63bdc5)
-  uses `PCI_SLOT - 1` only when `is_pic` is set (lines 395 to 398; set to 1 at line 224, to 0 at line 315). The Fuel is
-  XBridge, so this does not apply. This corrects the Linux bullet in section B. Software expectation.
+  uses `PCI_SLOT - 1` only when `is_pic` is set (lines 395 to 399; set to 1 at line 224, to 0 at line 315). The Fuel is
+  XBridge, so this does not apply, assuming its bridge goes through `bridge_probe` (inferred from the function names). This corrects the Linux bullet in section B. Software expectation.
 - **Linux XBridge and Bridge rule.** `pci-xtalk-bridge.c` in the linux-sn2 tree (commit bf4afc53b77a), lines 703 and 704:
   input `slot` for pins A and C, `slot ^ 4` for pins B and D. That is the default; board overrides were not checked.
   The B and D case was added in 2634e5a651e7. Software expectation.
