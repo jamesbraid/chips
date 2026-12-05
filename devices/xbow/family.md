@@ -471,6 +471,29 @@ The IP27 PROM caller test and the I/O-board PROM's tie to IMPACT are **inferred*
 them was not. The IP30 `unix` symbol table shows 8-byte stubs for the IMPACT entry points; the IP30 IMPACT
 code is read from the `mgras.a` archive object, and whether a given shipped kernel links it was not checked.
 
+**The address the IMPACT driver's direct path forms (established, `MgrasReset`, `mgras_init.o` of the 6.5.22
+and 6.5.30 IP27 and IP30 archives; the disassembly of the routine is identical across the two releases).** For widget
+`w` (8 to 15, so `w & 7` is the port index) the store is one 32-bit word at `base + 0x40 * (w & 7) + 0x134`: the slot
+`0x130 + 0x40 * (w - 8)` plus 4. `base` is the constant `0x9000000010000000` on IP30, and on IP27 the constant
+`0x92000000e0000000` plus the node number, which the routine takes from bits 39:32 of the board's own address. The
+order is: load link control (`+0x10c`), store the value 1 at `+0x134` in the delay slot of the call that waits 1000
+microseconds, restore link control; there is no status poll. The kernel's `xbow_reset_link` (IP27 `unix`
+`0xc00000000006eefc`, re-read) forms the same address from the port's register pointer, stores 0 and polls status
+bit 31 before it restores control. So for a big-endian 32-bit access the offset is confirmed: slot `0x130` family, at
+`+4`, value not decoded (0 and 1 both shipped).
+
+**A little-endian host (inferred; nothing shipped runs one).** Every shipped access to a Crossbow register is a
+big-endian 32-bit store or load at slot + 4. For a little-endian processor the lane is not read anywhere. Two
+established rules bear on it: Crosstalk data-section numbering does not depend on endianness (Bridge ASIC
+Specification 4.0, section 7.2, printed p. 87), and on a processor bus the byte lane of a sub-doubleword request
+follows the address modulo 8 and the endian mode (NEC VR10000/VR12000 User's Manual, p. 126; the R10000 manual is not
+held, so this is inferred for the R10000). Together they put a little-endian 32-bit store at slot + 0, not slot + 4, in
+the register's data half (bits 31:0) with the value's bits unchanged, so no byte reversal of the value; a
+little-endian store at slot + 4 would reach bits 63:32 and the specification calls any access other than the
+doubleword form with byte enables 0x0f a register access error. Whether the node controller does anything else for a
+little-endian R10000 is **unknown**. Because the value is not decoded, writing 0 (what the kernel and the three PROM
+routines write) makes the question of its byte order moot.
+
 **A rule hidden in the V12 path (established as code, inferred as meaning).** `odsyLowLevelReset` in the IP30
 kernel and the IP30 PROM's copy of it (`0xbfc48dec`) both test the Crossbow's revision code (identification
 bits 31:28) against 4. For code 5 and above they pulse the board's own reset register (`+0x100c` = 0x200, wait,
