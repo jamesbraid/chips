@@ -57,6 +57,18 @@ audio board (revision `0xd0`, board 13).
   [bridge-family.md](../bridge/family.md). Whether the RAD itself maps each PCI
   byte to the same register byte is **unknown**.
 
+## Clock generator writes (IRIX 6.5.30 IP30 `rad_dd.o`)
+
+- `0xa4` has two store sites. `rad_set_clockgen` (`.text` 0x4a58) stores the word it builds from the divisor fraction:
+  remainder in bits 31:16, `-denominator & 0xffff` in bits 15:0. `rad_update_ksync` (`.text` 0x722c) stores the constant
+  `0x011ffe89`, and only where a table word differs from it (compare at 0x7220). **Established** for the instructions.
+  What the constant means is **unknown**.
+- So a `0xffff` written to `0xa4` is a value, not a fixed one. It is the word for remainder 0 and denominator 1, an
+  integer divisor. **Inferred** from the layout above.
+- No store in the IP27, IP30, IP32 or IP35 objects uses displacement `0xac`. The `0xac` store in `rad_set_clockgen`
+  (IP30 `0x49d0` to `0x49f8`) takes its offset from a `.rodata` table indexed by generator number, so a displacement
+  search misses it. Whether that store runs on board 13 only is **unknown**: the register test at 0x49c8 was not traced.
+
 ## DMA request
 
 - The IP30 driver's memory-to-PCI helper (`Mem_to_PCI_DMA`, `.text` `0x4fb0` to
