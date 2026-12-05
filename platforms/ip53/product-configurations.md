@@ -109,14 +109,17 @@ pin does the chip report for each function. "Device 2" is the configuration devi
 
 | Function | Core | Interrupt Pin (config `0x3d`, read-only) | Grade |
 |---|---|---|---|
-| 0 | OHCI #1 | 01h, INTA | established |
-| 1 | OHCI #2 | 02h, INTB | established |
-| 2 | EHCI | 03h, INTC | established |
+| 0 | OHCI #1 | 01h, INTA | established, one reader |
+| 1 | OHCI #2 | 02h, INTB | established, one reader |
+| 2 | EHCI | 03h, INTC | established, one reader |
 
 - Source: µPD720101 User's Manual S16336EJ4V0UM00 (4th edition, September 2004; public copy at
   bitsavers.informatik.uni-stuttgart.de, sha256 `e905a4342aa303d16e5231f1192147fcc83c542ba149f716cea42f7ac27ee17b`), sections 4.1.1 to 4.1.3, the configuration header
   table. The data sheet S16265EJ4V0DS pins INTA0 to OHCI #1, INTB0 to OHCI #2 and INTC0 to EHCI (pin functions and
   block diagram). The chip has no INTD pin.
+- The register values and the EEPROM byte map below come from one reading of the user's manual. A second
+  reader could not fetch it (bitsavers answered 403), so they and the manual's sha256 are not re-checked. The
+  data sheet's pin names (INTA0, INTB0, INTC0 only) are checked.
 - The register is read-only, and its default is the value the chip reports after power-on (established).
 - No strap or EEPROM changes it. The EEPROM byte map (user's manual chapter 8, Table 8-1) covers subsystem IDs,
   Min_Gnt, Max_Lat, PME support, Aux current and EXT1/EXT2 bits, not `0x3d` (established for the 4th edition). The 5th
@@ -135,8 +138,9 @@ pin does the chip report for each function. "Device 2" is the configuration devi
 - INTA and INTC give input `s`, and INTB and INTD give `(s + 4) & 7`. The PROM 6.210 pin formula and the IRIX 6.5.30
   `pcibr_intr_bits` rule are as recorded on [devices/pic](../../devices/pic/README.md) and the
   [IO9 wiring question](../../questions/ip35-io9-pci-wiring.md). The OpenBSD `xbridge.c` rule gives the same inputs on
-  PIC bus 0: an odd pin uses the logical device, an even pin uses the logical device xor 4, and the PIC adds one to
-  the configuration device number on bus 0 (lines 1034 to 1037 and 1116 to 1119).
+  PIC bus 0: the configuration accessors add one on PIC bus 0 (lines 1034 to 1037 and 1116 to 1119), so the logical
+  device is the configuration device minus one, and `xbridge_intr_map` (lines 1280 to 1283) uses the logical device
+  for an odd pin and the logical device xor 4 for an even pin.
 - The board wiring of INTA and INTC is inferred. The wiring of INTB and INTD is unknown.
 - The XBridge rule on [the head E page](origin300-head-e-option-slots.md) (input `d`, not `d - 1`) is for XBridge,
   not the PIC. Linux's `bridge_map_irq` (`arch/mips/pci/pci-xtalk-bridge.c`, commit `bf4afc53`, lines 435 to 464 and
