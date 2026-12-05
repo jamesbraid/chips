@@ -187,3 +187,5 @@ Physical routing from each slot to the board is still unknown.
   The print does not show the card's interrupt pin, so this confirms INTA only if the card uses pin A.
 - **Not settled.** Board routing for each slot. Which widget 15 slot is device 2 or 3. INTB and INTD on a Fuel, which
   rest on the software rules alone.
+
+The hinv archive (Fuel, Origin 300, Tezro, Origin 350 and Onyx 350 IRIX and PROM records) prints PCI device numbers per bridge widget and bus-slot paths, but no record ties a device number to a physical slot label, so the slot question stays open.
