@@ -99,6 +99,52 @@ Status: **not established**. Only the software side was read, and it conflicts w
 - **Missing for this question.** A Fuel slot-to-device table, a board-level route or schematic, and an IRIX `hinv -v` or
   `ioconfig` capture that names each slot's device and pin. The OpenBSD IP35 interrupt table was not read.
 
+## G. Onyx 350 USB card interrupts
+
+Question: which PIC input does each interrupt pin of the USB functions at configuration device 2 reach, and what
+pin does the chip report for each function. "Device 2" is the configuration device number that `hinv` prints as
+`pci id`. On a PIC bus 0 the PIC itself is configuration device 0, so OpenBSD's logical device number is one less.
+
+**The chip (if the card carries a µPD720101).** Whether the card is this part is unknown (section A).
+
+| Function | Core | Interrupt Pin (config `0x3d`, read-only) | Grade |
+|---|---|---|---|
+| 0 | OHCI #1 | 01h, INTA | established |
+| 1 | OHCI #2 | 02h, INTB | established |
+| 2 | EHCI | 03h, INTC | established |
+
+- Source: µPD720101 User's Manual S16336EJ4V0UM00 (4th edition, September 2004; public copy at
+  bitsavers.informatik.uni-stuttgart.de, sha256 `e905a4342aa303d16e5231f1192147fcc83c542ba149f716cea42f7ac27ee17b`), sections 4.1.1 to 4.1.3, the configuration header
+  table. The data sheet S16265EJ4V0DS pins INTA0 to OHCI #1, INTB0 to OHCI #2 and INTC0 to EHCI (pin functions and
+  block diagram). The chip has no INTD pin.
+- The register is read-only, and its default is the value the chip reports after power-on (established).
+- No strap or EEPROM changes it. The EEPROM byte map (user's manual chapter 8, Table 8-1) covers subsystem IDs,
+  Min_Gnt, Max_Lat, PME support, Aux current and EXT1/EXT2 bits, not `0x3d` (established for the 4th edition). The 5th
+  edition, S16336EJ5V0UM00, was not read. The data sheet's block diagram says INTB0 and INTC0 "can be shared with
+  INTA0 through BIOS setting" and marks it "(Planning)" (established as a planned feature; not in this revision).
+
+**The PIC side (software expectation, not wiring).** Configuration device `d` on a PIC bus has slot `s = d - 1`:
+
+| Function | Pin | PIC input | Grade |
+|---|---|---|---|
+| OHCI #1 | INTA | 1 | software expectation |
+| EHCI | INTC | 1 (shared with INTA) | software expectation |
+| OHCI #2 | INTB | 5 | software expectation |
+| (none) | INTD | 5 (shared with INTB) | software expectation |
+
+- INTA and INTC give input `s`, and INTB and INTD give `(s + 4) & 7`. The PROM 6.210 pin formula and the IRIX 6.5.30
+  `pcibr_intr_bits` rule are as recorded on [devices/pic](../../devices/pic/README.md) and the
+  [IO9 wiring question](../../questions/ip35-io9-pci-wiring.md). The OpenBSD `xbridge.c` rule gives the same inputs on
+  PIC bus 0: an odd pin uses the logical device, an even pin uses the logical device xor 4, and the PIC adds one to
+  the configuration device number on bus 0 (lines 1034 to 1037 and 1116 to 1119).
+- The board wiring of INTA and INTC is inferred. The wiring of INTB and INTD is unknown.
+- The XBridge rule on [the head E page](origin300-head-e-option-slots.md) (input `d`, not `d - 1`) is for XBridge,
+  not the PIC. Linux's `bridge_map_irq` (`arch/mips/pci/pci-xtalk-bridge.c`, commit `bf4afc53`, lines 435 to 464 and
+  the defaults at lines 700 to 704) is also the Bridge rule: input `slot` for pins A and C and `slot ^ 4` for B and D.
+  Mainline Linux has no PIC driver that was read, so Linux gives no PIC evidence.
+- The current model puts INTA of configuration device 2 on PIC input 1. That agrees with the PIC rule above and with
+  the OpenBSD PIC numbering. It is a software expectation, not a board measurement.
+
 ## Claims to check
 
 1. The Onyx 350 base module has a "PCI 4-port USB card" (007-4632-001, printed p. 47). Read the page, not this summary.
