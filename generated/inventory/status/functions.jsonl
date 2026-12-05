@@ -540,7 +540,7 @@
 {"doc":"","grade":"named-only","row":884,"section":"","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":885,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":886,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":887,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip30/dual-processor.md#g8-nmi","grade":"named-only","row":887,"section":"G8. NMI","state":"To do"}
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":888,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"","grade":"named-only","row":890,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":891,"section":"","state":"To do"}
@@ -7694,7 +7694,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":32361,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":32362,"section":"Other rows","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":32363,"section":"Other rows","state":"To do"}
-{"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":32366,"section":"Readings: `IP30/unix`","state":"To do"}
+{"doc":"platforms/ip30/dual-processor.md#g2-processor-disable-bits-mode-6360","grade":"named-only","row":32366,"section":"G2. Processor-disable bits, MODE 63:60","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"understood","row":32367,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Done"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":32368,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"platforms/ip27/prom-node-numbering.md#the-slave-loop-and-the-launch-handshake","grade":"named-only","row":32369,"section":"The slave loop and the launch handshake","state":"To do"}
@@ -7881,6 +7881,7 @@
 {"doc":"devices/int2/README.md#which-cpu-interrupt-each-output-drives","grade":"named-only","row":32829,"section":"Which CPU interrupt each output drives","state":"To do"}
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":32858,"section":"Interrupts","state":"To do"}
 {"doc":"","grade":"named-only","row":32866,"section":"","state":"To do"}
+{"doc":"platforms/ip30/dual-processor.md#g3-how-the-second-processor-starts","grade":"named-only","row":32875,"section":"G3. How the second processor starts","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":32877,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/pic1/README.md#parity-and-errors","grade":"named-only","row":32879,"section":"Parity and errors","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":32880,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
@@ -12107,7 +12108,7 @@
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":49996,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"understood","row":49997,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"understood","row":49998,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Done"}
-{"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":49999,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip30/dual-processor.md#g8-nmi","grade":"named-only","row":49999,"section":"G8. NMI","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":50000,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"","grade":"named-only","row":50001,"section":"","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":50002,"section":"Access sequences (established unless marked)","state":"To do"}
@@ -12317,6 +12318,7 @@
 {"doc":"devices/int2/README.md#which-cpu-interrupt-each-output-drives","grade":"named-only","row":50500,"section":"Which CPU interrupt each output drives","state":"To do"}
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":50529,"section":"Interrupts","state":"To do"}
 {"doc":"","grade":"named-only","row":50537,"section":"","state":"To do"}
+{"doc":"platforms/ip30/dual-processor.md#g3-how-the-second-processor-starts","grade":"named-only","row":50546,"section":"G3. How the second processor starts","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":50548,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/pic1/README.md#parity-and-errors","grade":"named-only","row":50550,"section":"Parity and errors","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":50551,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
@@ -19086,7 +19088,7 @@
 {"doc":"","grade":"named-only","row":84103,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":84104,"section":"","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":84105,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":84106,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip30/dual-processor.md#g8-nmi","grade":"named-only","row":84106,"section":"G8. NMI","state":"To do"}
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":84107,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"","grade":"named-only","row":84109,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":84110,"section":"","state":"To do"}
@@ -21419,7 +21421,7 @@
 {"doc":"platforms/bricks/origin3900-cabling.md#7-the-cable-table-script","grade":"named-only","row":107059,"section":"7. The cable table script","state":"To do"}
 {"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":107060,"section":"ARC system parameter block and call table (established)","state":"To do"}
 {"doc":"devices/dm2/README.md#7-the-vbob-link-dm2","grade":"named-only","row":107075,"section":"7. The VBOB link (DM2)","state":"To do"}
-{"doc":"platforms/ip30/reset-byte-order.md#2-what-heart-and-the-prom-expose-about-byte-order","grade":"named-only","row":107096,"section":"2. What HEART and the PROM expose about byte order","state":"To do"}
+{"doc":"platforms/ip30/dual-processor.md#g13-reset-scope-of-mode-bits-22-and-23","grade":"named-only","row":107096,"section":"G13. Reset scope of MODE bits 22 and 23","state":"To do"}
 {"doc":"generated/c/cobalt.h:147","grade":"named-only","row":107098,"section":"","state":"To do"}
 {"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":107099,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
 {"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":107100,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
