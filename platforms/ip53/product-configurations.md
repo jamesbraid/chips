@@ -15,14 +15,14 @@ database snapshot of 2026-10-01.
 |---|---|---|
 | Onyx 350 base module | A PCI card, the "4-port USB card", ships factory-installed with the base compute module. It is one of the module's PCI boards. | established: Onyx 350 Visualization System User's Guide, 007-4632-001, printed p. 47 |
 | Onyx 350 USB card part, PCI vendor and device ID, chip, OHCI or EHCI | Not printed in the guide. | unknown |
-| Onyx 350 USB functions in a published two-module hinv | Two `USB controller: type OHCI` lines and three USB HID entries. In the PCI list, the entries `1033:0035` (twice) and `1033:00e0` sit in one group printed as "PCI slot 2". | observed: published Onyx 350 hinv, public forum thread 16722294, page 1. pci.ids names: `1033:0035` "OHCI USB Controller"; `1033:00e0` "uPD72010x USB 2.0 Controller" |
+| Onyx 350 USB functions in a published two-module hinv | Two `USB controller: type OHCI` lines and two USB HID entries (keyboard and mouse). In the PCI list, the entries `1033:0035` (twice) and `1033:00e0` sit in one group printed as "PCI slot 2". | observed: published Onyx 350 hinv, public forum thread 16722294, page 1. pci.ids names: `1033:0035` "OHCI USB Controller"; `1033:00e0` "uPD72010x USB 2.0 Controller" |
 | Vendor of the USB functions | NEC (PCI vendor 0x1033). | observed (vendor ID) |
 | Chip of the USB functions | Two OHCI functions and a third NEC function. The chips page on IP35 USB reads the pair as the NEC uPD720101 and calls it inferred. The pci.ids name for `1033:00e0` is uPD72010x, which does not match the uPD720101 label. | inferred; unresolved against pci.ids (see claim 4) |
 | Card bus, slot and bridge | Not printed. The hinv "PCI slot" number has no bus, and the group's module is not named in the summary. | unknown |
 | Port count | The guide says four ports. A pair of two-port OHCI functions would give four. | established (four ports, guide); the two-function split is inferred |
 | Onyx 350 IO9 USB, behind the PIC | A listing from an Origin 350 or Onyx 350 prints two OHCI functions at widget 15, "pci id 2". Whether those are the same two-function card as the factory USB card is not settled. | observed listing, as cited on the IP35 USB page (usb-ohci.md, row 1c). Same card: inferred |
 | Origin 350 | The Origin 350 guide describes a USB hub on the L2 controller, not a PCI USB card. | established (007-4566-001, USB hub section). A PCI USB card on the Origin 350 is unknown. |
-| Tezro | USB is an optional PCI card. The rack guide lists a "USB-A port on optional USB card" (table A-9). The tower guide's sample list of PCI options has no USB card. Which USB card, and its chip, are unknown. | established (007-4643-003, printed p. 99; 007-4564-001 PCI options list). Chip: unknown |
+| Tezro | USB is an optional PCI card. The rack guide lists a "USB-A port on optional USB card" (Table A-3; Table A-9 gives the pinout). The tower guide's sample list of PCI options has no USB card. Which USB card, and its chip, are unknown. | established (007-4643-003, Table A-3, printed p. 89; 007-4564-001 PCI options list). Chip: unknown |
 | Tezro onboard OHCI | No onboard OHCI on the IO9 head. One capture shows a NEC OHCI function on head 1, slot 3. | as graded on the IP35 USB page (usb-ohci.md, row 1d) |
 
 ## D. Tezro configurations
@@ -73,7 +73,7 @@ database snapshot of 2026-10-01.
 
 | Product | Boards printed in the guide | Grade and source |
 |---|---|---|
-| Fuel | VPro V10 (32 MB) and V12 (128 MB). V6 and V8 are not in the guide. | established: Fuel Visual Workstation Hardware User's Guide, 007-4480-001 (options list; printed page not read) |
+| Fuel | VPro V10 (32 MB) and V12 (128 MB). V6 and V8 are not in the guide. | established: Fuel Visual Workstation Hardware User's Guide, 007-4480-001 (options list, printed p. 42) |
 | Octane2 | The guide says "VPro graphics" and gives no V-number in its text. V12 on Octane2 is supported by the owner's inventory, which is private and cannot be cited here. | 007-4207-002: established (no V-number). Octane2 V12: unknown from published sources |
 | Tezro | VPro V12 on the tech-spec page. Captures: 12 V12, one V10 in 13 IP53 records. V6 and V8: unknown. | established: 2006 Tezro tech specs (cached); captures as cited in the Tezro datasheet |
 
@@ -90,8 +90,8 @@ Status: **not established**. Only the software side was read, and it conflicts w
   of device d going to input d minus one. Only the startup routine was read here; its table at the lines the manual
   cites was not checked.
 - **Software expectation, IRIX (as graded on the existing XBridge page).** The chips page on Origin 300 head E says
-  INTA and INTC of device d go to input d, and INTB and INTD go to input d xor 4. The two readings differ by one
-  device number. Neither is reconciled against a capture here.
+  INTA and INTC of device d go to input d, and INTB and INTD go to input d xor 4. For INTA and INTC the two readings differ by one device
+  number; for INTB and INTD they differ more. Neither is reconciled against a capture here.
 - **Fuel USB.** The single-function OHCI on the Fuel uses INTA, and its input is its device number (chips IP35 USB page,
   row 2). That is inferred for the Fuel from the Origin 300 IO-8 case.
 - **Naming.** The chips USB page calls the Fuel IP34, and the chips tree keeps it under platforms/ip34. The QEMU
@@ -103,7 +103,7 @@ Status: **not established**. Only the software side was read, and it conflicts w
 
 1. The Onyx 350 base module has a "PCI 4-port USB card" (007-4632-001, printed p. 47). Read the page, not this summary.
 2. The factory SCSI disk sits on IO9 device 3, bus 1 (listing for "pci id 3" plus p. 47 and p. 53).
-3. The Tezro optional USB card appears at 007-4643-003 printed p. 99 (Table A-9).
+3. The Tezro optional USB card appears at 007-4643-003 printed p. 89 (Table A-3, which points to Table A-9 on p. 99 for the pinout).
 4. The NEC USB pair in the Onyx 350 listing is uPD720101 (chips IP35 USB page, row 1c). pci.ids has `1033:00e0` as
    uPD72010x, so the chip label is unsettled.
 5. The ICE1724 in the Tezro captures is a DM8 option (chips ice1724 page; the DM8 link is not re-read).
