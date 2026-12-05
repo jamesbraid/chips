@@ -61,7 +61,7 @@ The table was read in full (19 rows); the rows for `^` and `b` carry `2 1 3 ...`
 
 ## 4. The AGP capability the PROM checks
 
-`tioca_agp_func_init` (`0xffb7b250`; the capability pointer is saved at record `+632`, the caller at `0xffb7af6c`) runs when the function has capability id 2. It reads the revision byte at capability `+2` and the status dword at `+4`, prints "Found AGP capability: rev %d.%d status %#x" (major in bits 7:4, minor in 3:0), and then gates:
+`tioca_agp_func_init` (`0xffb7b250`; the caller tests capability id 2 at `0xffb7ae16` before the call at `0xffb7af6c`; the capability pointer is saved at record `+632`, the caller at `0xffb7af6c`) runs when the function has capability id 2. It reads the revision byte at capability `+2` and the status dword at `+4`, prints "Found AGP capability: rev %d.%d status %#x" (major in bits 7:4, minor in 3:0), and then gates:
 
 - **Gate (established).** `status & 0xa` must equal `0xa` (`0xffb7b350`, `cmp4.eq 10` at `0xffb7b366`): bit 3 (AGP 3.0 mode) **and** bit 1 (8x transfers) of AGP STATUS. Otherwise it prints "Function is not AGP 3.0 and 8x capable, running bus in PCI mode" and returns without touching the TIOCA or the card. The revision byte is printed but not tested.
 - **Calibration.** `control1` := `(control1 & ~0x3c0) | (cal << 7)`, with `cal` = status bits 12:10 (a value of 7 becomes 0); bit 6 (FW enable) is cleared in the same write (established).

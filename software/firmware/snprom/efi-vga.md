@@ -13,7 +13,7 @@ Question. What does the EFI in the SHub 1 PROM (`shub1snprom.bin`, snprom 10.54,
 | 11 EFI | `0x1f` | 2,495,544 | `801b45c8d2a688dc235d20247a934924a354adba5a0cfc1e5e4d13084dcd9e7e` |
 | 12 driver archive | `0x22` | 860,160 (tar) | `1c04b330f86095a087bb95abc25007c746d93e4f0b6374e49bbe28c479cda384` |
 
-The EFI and the BIOS emulator are IA-64 ELF shared objects with a dynamic symbol table (2,701 and 534 entries), so most routine names below are the image's own. Addresses are ELF virtual addresses of the expanded file unless written `0xffNNNNNN`, which are machine addresses in SAL_B (the flat image at `0xffa01000`, gp `0xffd98000`). The decompiler (Ghidra, which adds `0x100000` to ELF addresses) was used for structure; every constant, width and branch quoted was re-read in the `ia64-linux-gnu-objdump` listing. A gp-relative `addl` was resolved by hand against the `.rela` table and the string pool.
+The EFI and the BIOS emulator are IA-64 ELF shared objects with a dynamic symbol table (2,701 and 534 entries), so most routine names below are the image's own. Addresses are ELF virtual addresses of the expanded file unless written `0xffNNNNNN`, which are machine addresses in SAL_B (the flat image at `0xffa00000`, gp `0xffd98000`). A decompiler's output (which adds `0x100000` to ELF addresses) was used for structure; every constant, width and branch quoted was re-read in the `ia64-linux-gnu-objdump` listing. A gp-relative `addl` was resolved by hand against the `.rela` table and the string pool.
 
 ## Short answers
 
