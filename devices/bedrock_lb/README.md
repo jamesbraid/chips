@@ -26,6 +26,10 @@ Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as 
 - The header says IBM assigns the manufacturer, part and revision values under IEEE 1149.1. It does not say whether
   those fields accept writes, and it gives no reset value for the register. The widget identification register in the
   I/O interface echoes the manufacturer and revision fields.
+- No raw reading of this word from an Origin 350 is in the published captures. The captures print decoded text only. A
+  Tezro PROM 6.210 line reads `ASIC BEDROCK Rev 2`, which matches the field value 2. An Origin 350 OpenBSD boot reads
+  `Bedrock revision 3`, which is not one of the values 1 and 2 this page lists. Which field that number comes from is
+  **unknown**. The reset value `0x23012049` is from the PROM table, not a read from an Origin 350.
 
 ## Access permissions and soft reset
 
