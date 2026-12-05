@@ -104,7 +104,7 @@ bytes.
     (0x1fc520b4), local barrier (0x1fc520bc), busy loop, the three stores to `NI_STATUS_REV_ID` at 0x1fc4d37c (call at
     0x1fc520dc), busy loop, local barrier, global barrier (0x1fc521c4), then the ASID 4 mapping that carries the new
     number (call at 0x1fc5220c, setter 0x1fc05a98). The processors that finish main then `jalr` to the reset-vector
-    slot 0xbfc00010 (0x1fc52998) and run the slave loop from flash. **E** for the sequence (re-read here for the
+    slot 0xbfc00010 (`lui` at 0x1fc52998, `ori` at 0x1fc5299c, `jalr` at 0x1fc529a0) and run the slave loop from flash. **E** for the sequence (re-read here for the
     call sites; the full account is in [node numbering](ip27/prom-node-numbering.md)).
   - IP35 6.210: the node-number routine 0x1fc5c328 is called at 0x1fc61254; the helper that installs the node-qualified
     cached mapping, whose first act is a hop to KSEG1, is called at 0x1fc613ec, after the write; "Local %s entering slave
@@ -146,7 +146,7 @@ kernel). **E** for each classification below (the listing was read at every site
 | TLB-helper hop: `lui 0xa000; or $13,$13,$1; jr $13` | 6.156: 0x1fc05808, 0x1fc05858, 0x1fc0589c, 0x1fc05930, 0x1fc059bc, 0x1fc05a38, 0x1fc05ab4; 6.210: 0x1fc05b48, 0x1fc05b98, 0x1fc05bdc, 0x1fc05c70, 0x1fc05cfc, 0x1fc05d78, 0x1fc05df4 | each routine that writes or reads the TLB jumps to the ckseg1 alias of its own flash address first, so the mapping it is changing cannot be the one it fetches from; the return value is the address masked and re-or'd into the mapped window | E |
 | Return-address alias | 6.156 0x1fc05b44 (`or $2,$2,$1`); 6.210 0x1fc05e84 | helper returns its argument with 0xa0000000 or'd in when the current ASID is 1, the "running from the flash window" state | E |
 | Exception-entry alias | 6.156 0x1fc02544; 6.210 0x1fc01d24 | the exception path ors 0xa0000000 into an address inside the flash window and keeps it in a floating-point register; the same path then reads the node number from `NI_STATUS_REV_ID` (9 bits at 6.156 0x1fc02560; 8 bits at 6.210 0x1fc01d40) to address its save area | E for the code, I for the purpose |
-| Calls through the jump table at the top of the image: `jalr` to 0xbfc00010 and 0xbfc00038 | 6.156: 0x1fc2af3c, 0x1fc52998 (slot 0x10), 0x1fc188b0 (slot 0x38); 6.210: 0x1fc30398, 0x1fc61af4 (slot 0x10), 0x1fc1a9c8 (slot 0x38) | re-entry into the slave loop and the launch call; slot roles from [node numbering](ip27/prom-node-numbering.md) | E |
+| Calls through the jump table at the top of the image: `jalr` to 0xbfc00010 and 0xbfc00038 | 6.156: 0x1fc2af3c, 0x1fc52998 (slot 0x10), 0x1fc188b0 (slot 0x38), each the `lui` that starts the `lui`/`ori`/`jalr` sequence; 6.210: 0x1fc30398, 0x1fc61af4 (slot 0x10), 0x1fc1a9c8 (slot 0x38) | re-entry into the slave loop and the launch call; slot roles from [node numbering](ip27/prom-node-numbering.md) | E |
 | Comparisons against 0xbfc00000 and 0xbfd00000 | 6.156: 0x1fc00bdc, 0x1fc0279c, 0x1fc06128, 0x1fc0612c, 0x1fc312bc; 6.210: 0x1fc00600, 0x1fc01f78, 0x1fc063e0, 0x1fc063e4, 0x1fc3b36c | tests whether ErrorEPC, EPC or a pointer lies in the flash window | E for the sites, I for the purpose |
 
 No load or store through a kseg1 base exists in either PROM, and neither PROM image holds a 64-bit word in
