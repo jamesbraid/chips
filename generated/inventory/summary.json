@@ -13335,7 +13335,7 @@
       "rows": 84,
       "shared_address": 0,
       "table": "functions in IP27/usr/cpu/sysgen/IP27boot/rad_dd.o",
-      "templated": 84,
+      "templated": 83,
       "to_do": 0,
       "understood_distinct": 0,
       "understood_with_open": 0
@@ -29448,7 +29448,7 @@
       "rows": 84,
       "shared_address": 0,
       "table": "functions in IP30/usr/cpu/sysgen/IP30boot/rad_dd.o",
-      "templated": 84,
+      "templated": 83,
       "to_do": 0,
       "understood_distinct": 0,
       "understood_with_open": 0
@@ -45768,7 +45768,7 @@
       "rows": 84,
       "shared_address": 0,
       "table": "functions in IP32/usr/cpu/sysgen/IP32boot/rad_dd.o",
-      "templated": 84,
+      "templated": 83,
       "to_do": 0,
       "understood_distinct": 0,
       "understood_with_open": 0
@@ -61793,7 +61793,7 @@
       "rows": 84,
       "shared_address": 0,
       "table": "functions in IP35/usr/cpu/sysgen/IP35boot/rad_dd.o",
-      "templated": 84,
+      "templated": 83,
       "to_do": 0,
       "understood_distinct": 0,
       "understood_with_open": 0
@@ -67365,7 +67365,7 @@
       "rows": 14497,
       "shared_address": 18,
       "table": "functions",
-      "templated": 3674,
+      "templated": 3670,
       "to_do": 10751,
       "understood_distinct": 936,
       "understood_with_open": 187
@@ -67387,7 +67387,7 @@
       "reused": 0,
       "rows": 11632,
       "table": "functions (distinct names)",
-      "templated": 1823,
+      "templated": 1822,
       "to_do": 9109,
       "understood_distinct": 659,
       "understood_with_open": 154

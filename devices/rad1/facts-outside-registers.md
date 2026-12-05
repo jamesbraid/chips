@@ -59,15 +59,30 @@ audio board (revision `0xd0`, board 13).
 
 ## Clock generator writes (IRIX 6.5.30 IP30 `rad_dd.o`)
 
-- `0xa4` has two store sites. `rad_set_clockgen` (`.text` 0x4a58) stores the word it builds from the divisor fraction:
-  remainder in bits 31:16, `-denominator & 0xffff` in bits 15:0. `rad_update_ksync` (`.text` 0x722c) stores the constant
-  `0x011ffe89`, and only where a table word differs from it (compare at 0x7220). **Established** for the instructions.
-  What the constant means is **unknown**.
-- So a `0xffff` written to `0xa4` is a value, not a fixed one. It is the word for remainder 0 and denominator 1, an
-  integer divisor. **Inferred** from the layout above.
-- No store in the IP27, IP30, IP32 or IP35 objects uses displacement `0xac`. The `0xac` store in `rad_set_clockgen`
-  (IP30 `0x49d0` to `0x49f8`) takes its offset from a `.rodata` table indexed by generator number, so a displacement
-  search misses it. Whether that store runs on board 13 only is **unknown**: the register test at 0x49c8 was not traced.
+- `0xa4` has three store sites. `rad_set_clockgen` (`.text` 0x4a58) stores the word it builds from its fraction
+  arguments: remainder in bits 31:16, `-denominator & 0xffff` in bits 15:0. The board-mode 7 and 13 branches (0x4a0c,
+  0x4a14) call `rad_vl_set_clockgen` and rejoin at 0x4a1c, before the word is built, so the store runs on every board
+  mode that gets past the three early exits at 0x4934, 0x4950 and 0x498c. A `0xffff` word is remainder 0 over
+  denominator 1, an integer divisor, not a fixed write. **Established** for the instructions.
+- `rad_update_ksync` stores `0xa4` at 0x722c and 0x72e8. The 0x722c store is the common tail of several branches and
+  writes whichever of these rate-table words the branch loaded: `0x011ffe89` (0x7214), `0x0054fd8f` (0x71f4),
+  `0x00acfd8f` (0x73b4) and `0x0039ff83` (0x73f4). It runs when the shadow word or the `0xa0` word differs from the
+  table pair (compares at 0x7220, 0x7270, 0x727c, 0x73c0, 0x73cc, 0x7404, 0x7418). The 0x72e8 store replays the word
+  `rad_set_clockgen` left in its shadow. **Established** for the instructions. The four constants have the layout above
+  (`0x011ffe89` is 0x11f over 0x177): **inferred**. One branch near 0x7428 stores a register that was not traced.
+- No store in the IP27, IP30, IP32 or IP35 objects uses displacement `0xac`. In `rad_set_clockgen` (IP30 0x49d0 to
+  0x49f8) the `0xac` store takes its offset from the `.rodata` table `0xb4, 0xb0, 0xac, 0xa8`, indexed by the clock
+  generator's id (field +520 of the generator object), and stores the master object's select value masked with 7. All
+  four objects carry the same table. **Established** for the instructions.
+- The test at 0x49c8 is not a board-mode test. It branches on whether the master argument (the second argument, saved
+  at +512 of the generator object) is non-null. **Established.**
+- Which ids occur depends on the board mode. `rad_create_clockgen` (0x268c) gives creation index 0 to 3 ids 0 to 3, but
+  on mode 13 gives index 2 id 0 and index 3 id 1, and `rad_start_subsys` creates indexes 0 and 1 only when the mode is
+  not 13. `rad_get_cg_id` (0x586c) returns at once on mode 13, so the ids stay 0 and 1. On other modes it picks an id
+  from 0 to 3 for each generator. So on mode 13 the driver writes `0xb4` and `0xb0` but never `0xac` or `0xa8`; on
+  the other modes all four can be written. **Established** for the code (IP30 build; the IP27 and IP35 objects have the
+  same function shapes, compared by structure and not instruction by instruction). What any of these registers does
+  on the PCI board is **unknown**.
 
 ## DMA request
 

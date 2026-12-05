@@ -1734,7 +1734,7 @@
 {"doc":"devices/rad1/facts-outside-registers.md#delta-from-the-octane-origin-and-tezro-uses-to-a-pc-pci-card-on-the-visual-workstation","grade":"named-only","row":3693,"section":"Delta from the Octane, Origin and Tezro uses to a PC PCI card on the Visual Workstation","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design","grade":"named-only","row":3694,"section":"Answers for an NT audio driver design","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3695,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3696,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#clock-generator-writes-irix-6530-ip30-rad_ddo","grade":"named-only","row":3696,"section":"Clock generator writes (IRIX 6.5.30 IP30 `rad_dd.o`)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3697,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3698,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design","grade":"named-only","row":3699,"section":"Answers for an NT audio driver design","state":"To do"}
@@ -1750,7 +1750,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3709,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3710,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3711,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
-{"doc":"devices/rad1/facts-outside-registers.md#delta-from-the-octane-origin-and-tezro-uses-to-a-pc-pci-card-on-the-visual-workstation","grade":"named-only","row":3712,"section":"Delta from the Octane, Origin and Tezro uses to a PC PCI card on the Visual Workstation","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#clock-generator-writes-irix-6530-ip30-rad_ddo","grade":"named-only","row":3712,"section":"Clock generator writes (IRIX 6.5.30 IP30 `rad_dd.o`)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3713,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3714,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"","grade":"named-only","row":3715,"section":"","state":"To do"}
@@ -1793,8 +1793,8 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3752,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3753,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3754,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3755,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3756,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
+{"doc":"devices/rad1/facts-outside-registers.md#clock-generator-writes-irix-6530-ip30-rad_ddo","grade":"named-only","row":3755,"section":"Clock generator writes (IRIX 6.5.30 IP30 `rad_dd.o`)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#clock-generator-writes-irix-6530-ip30-rad_ddo","grade":"located","row":3756,"section":"Clock generator writes (IRIX 6.5.30 IP30 `rad_dd.o`)","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3757,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3758,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3759,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -7193,7 +7193,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":26573,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":26574,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":26575,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":26576,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
+{"doc":"devices/rad1/facts-outside-registers.md#clock-generator-writes-irix-6530-ip30-rad_ddo","grade":"located","row":26576,"section":"Clock generator writes (IRIX 6.5.30 IP30 `rad_dd.o`)","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":26577,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":26578,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":26579,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
@@ -8892,7 +8892,7 @@
 {"doc":"devices/rad1/facts-outside-registers.md#delta-from-the-octane-origin-and-tezro-uses-to-a-pc-pci-card-on-the-visual-workstation","grade":"named-only","row":35394,"section":"Delta from the Octane, Origin and Tezro uses to a PC PCI card on the Visual Workstation","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design","grade":"named-only","row":35395,"section":"Answers for an NT audio driver design","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":35396,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35397,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#clock-generator-writes-irix-6530-ip30-rad_ddo","grade":"named-only","row":35397,"section":"Clock generator writes (IRIX 6.5.30 IP30 `rad_dd.o`)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35398,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35399,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design","grade":"named-only","row":35400,"section":"Answers for an NT audio driver design","state":"To do"}
@@ -8908,7 +8908,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":35410,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35411,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":35412,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
-{"doc":"devices/rad1/facts-outside-registers.md#delta-from-the-octane-origin-and-tezro-uses-to-a-pc-pci-card-on-the-visual-workstation","grade":"named-only","row":35413,"section":"Delta from the Octane, Origin and Tezro uses to a PC PCI card on the Visual Workstation","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#clock-generator-writes-irix-6530-ip30-rad_ddo","grade":"named-only","row":35413,"section":"Clock generator writes (IRIX 6.5.30 IP30 `rad_dd.o`)","state":"To do"}
 {"doc":"devices/rad1/readings/IP30-rad_dd.o.md#readings-ip30usrcpusysgenip30bootrad_ddo","grade":"located","row":35414,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":35415,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"","grade":"named-only","row":35416,"section":"","state":"To do"}
@@ -8951,8 +8951,8 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35453,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35454,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35455,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35456,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
-{"doc":"devices/rad1/readings/IP30-rad_dd.o.md#readings-ip30usrcpusysgenip30bootrad_ddo","grade":"located","row":35457,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/rad_dd.o`","state":"Partial"}
+{"doc":"devices/rad1/facts-outside-registers.md#clock-generator-writes-irix-6530-ip30-rad_ddo","grade":"named-only","row":35456,"section":"Clock generator writes (IRIX 6.5.30 IP30 `rad_dd.o`)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#clock-generator-writes-irix-6530-ip30-rad_ddo","grade":"located","row":35457,"section":"Clock generator writes (IRIX 6.5.30 IP30 `rad_dd.o`)","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35458,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35459,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35460,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -13427,7 +13427,7 @@
 {"doc":"devices/rad1/readings/IP30-rad_dd.o.md#readings-ip30usrcpusysgenip30bootrad_ddo","grade":"located","row":56628,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":56629,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":56630,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
-{"doc":"devices/rad1/readings/IP30-rad_dd.o.md#readings-ip30usrcpusysgenip30bootrad_ddo","grade":"located","row":56631,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/rad_dd.o`","state":"Partial"}
+{"doc":"devices/rad1/facts-outside-registers.md#clock-generator-writes-irix-6530-ip30-rad_ddo","grade":"located","row":56631,"section":"Clock generator writes (IRIX 6.5.30 IP30 `rad_dd.o`)","state":"Partial"}
 {"doc":"devices/rad1/readings/IP30-rad_dd.o.md#readings-ip30usrcpusysgenip30bootrad_ddo","grade":"located","row":56632,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP30-rad_dd.o.md#readings-ip30usrcpusysgenip30bootrad_ddo","grade":"located","row":56633,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP30-rad_dd.o.md#readings-ip30usrcpusysgenip30bootrad_ddo","grade":"located","row":56634,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/rad_dd.o`","state":"Partial"}
@@ -16752,7 +16752,7 @@
 {"doc":"devices/rad1/readings/IP32-rad_dd.o.md#readings-ip32usrcpusysgenip32bootrad_ddo","grade":"located","row":72915,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP32-rad_dd.o.md#readings-ip32usrcpusysgenip32bootrad_ddo","grade":"located","row":72916,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP32-rad_dd.o.md#readings-ip32usrcpusysgenip32bootrad_ddo","grade":"located","row":72917,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/rad_dd.o`","state":"Partial"}
-{"doc":"devices/rad1/readings/IP32-rad_dd.o.md#readings-ip32usrcpusysgenip32bootrad_ddo","grade":"located","row":72918,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/rad_dd.o`","state":"Partial"}
+{"doc":"devices/rad1/facts-outside-registers.md#clock-generator-writes-irix-6530-ip30-rad_ddo","grade":"located","row":72918,"section":"Clock generator writes (IRIX 6.5.30 IP30 `rad_dd.o`)","state":"Partial"}
 {"doc":"devices/rad1/readings/IP32-rad_dd.o.md#readings-ip32usrcpusysgenip32bootrad_ddo","grade":"located","row":72919,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP32-rad_dd.o.md#readings-ip32usrcpusysgenip32bootrad_ddo","grade":"located","row":72920,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP32-rad_dd.o.md#readings-ip32usrcpusysgenip32bootrad_ddo","grade":"located","row":72921,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/rad_dd.o`","state":"Partial"}
@@ -20678,7 +20678,7 @@
 {"doc":"devices/rad1/readings/IP35-rad_dd.o.md#readings-ip35usrcpusysgenip35bootrad_ddo","grade":"located","row":91316,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":91317,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":91318,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
-{"doc":"devices/rad1/readings/IP35-rad_dd.o.md#readings-ip35usrcpusysgenip35bootrad_ddo","grade":"located","row":91319,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/rad_dd.o`","state":"Partial"}
+{"doc":"devices/rad1/facts-outside-registers.md#clock-generator-writes-irix-6530-ip30-rad_ddo","grade":"located","row":91319,"section":"Clock generator writes (IRIX 6.5.30 IP30 `rad_dd.o`)","state":"Partial"}
 {"doc":"devices/rad1/readings/IP35-rad_dd.o.md#readings-ip35usrcpusysgenip35bootrad_ddo","grade":"located","row":91320,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP35-rad_dd.o.md#readings-ip35usrcpusysgenip35bootrad_ddo","grade":"located","row":91321,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP35-rad_dd.o.md#readings-ip35usrcpusysgenip35bootrad_ddo","grade":"located","row":91322,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/rad_dd.o`","state":"Partial"}
