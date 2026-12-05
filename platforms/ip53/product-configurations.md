@@ -1,0 +1,120 @@
+# IP53 product configurations: USB, PCI audio, TI bridge, system disk, serial and VPro
+
+This page answers five product questions for the IP53 family (Origin 350, Onyx 350, Tezro): the USB card, the Tezro
+PCI parts, the Onyx 350 system disk and serial daughtercard, and which VPro boards each host shipped with. It also
+records the PCI interrupt facts available for the Fuel. Each fact carries one grade: **established** (a printed guide
+page, or a published capture described generically), **software expectation** (a driver or kernel table), **inferred**,
+or **unknown**. Printed page numbers are the guide's own; PDF page numbers are not used.
+
+Captures are described by their public thread or page, not by any local path. Pci.ids names are from the public PCI ID
+database snapshot of 2026-10-01.
+
+## A. USB on the IP53 machines
+
+| Product | Answer | Grade and source |
+|---|---|---|
+| Onyx 350 base module | A PCI card, the "4-port USB card", ships factory-installed with the base compute module. It is one of the module's PCI boards. | established: Onyx 350 Visualization System User's Guide, 007-4632-001, printed p. 47 |
+| Onyx 350 USB card part, PCI vendor and device ID, chip, OHCI or EHCI | Not printed in the guide. | unknown |
+| Onyx 350 USB functions in a published two-module hinv | Two `USB controller: type OHCI` lines and three USB HID entries. In the PCI list, the entries `1033:0035` (twice) and `1033:00e0` sit in one group printed as "PCI slot 2". | observed: published Onyx 350 hinv, public forum thread 16722294, page 1. pci.ids names: `1033:0035` "OHCI USB Controller"; `1033:00e0` "uPD72010x USB 2.0 Controller" |
+| Vendor of the USB functions | NEC (PCI vendor 0x1033). | observed (vendor ID) |
+| Chip of the USB functions | Two OHCI functions and a third NEC function. The chips page on IP35 USB reads the pair as the NEC uPD720101 and calls it inferred. The pci.ids name for `1033:00e0` is uPD72010x, which does not match the uPD720101 label. | inferred; unresolved against pci.ids (see claim 4) |
+| Card bus, slot and bridge | Not printed. The hinv "PCI slot" number has no bus, and the group's module is not named in the summary. | unknown |
+| Port count | The guide says four ports. A pair of two-port OHCI functions would give four. | established (four ports, guide); the two-function split is inferred |
+| Onyx 350 IO9 USB, behind the PIC | A listing from an Origin 350 or Onyx 350 prints two OHCI functions at widget 15, "pci id 2". Whether those are the same two-function card as the factory USB card is not settled. | observed listing, as cited on the IP35 USB page (usb-ohci.md, row 1c). Same card: inferred |
+| Origin 350 | The Origin 350 guide describes a USB hub on the L2 controller, not a PCI USB card. | established (007-4566-001, USB hub section). A PCI USB card on the Origin 350 is unknown. |
+| Tezro | USB is an optional PCI card. The rack guide lists a "USB-A port on optional USB card" (table A-9). The tower guide's sample list of PCI options has no USB card. Which USB card, and its chip, are unknown. | established (007-4643-003, printed p. 99; 007-4564-001 PCI options list). Chip: unknown |
+| Tezro onboard OHCI | No onboard OHCI on the IO9 head. One capture shows a NEC OHCI function on head 1, slot 3. | as graded on the IP35 USB page (usb-ohci.md, row 1d) |
+
+## D. Tezro configurations
+
+| Form | Processors | PCI TI PCI2050 (104c:ac28) | ICE1724 audio (1412:1724) | Graphics |
+|---|---|---|---|---|
+| Tower, deskside | 1, 2 or 4 | 4-processor: observed in two IP53_4CPU inventories (below). Deskside: observed in a PROM verbose boot of a deskside Tezro, at widget 15 "PCI slot 2", class 6 subclass 6. The one-processor and two-processor placement: unknown. | 4-processor: observed in the same two inventories at "PCI slot 2". Form not named in those captures. Identity as DM8 option: inferred (see below). | VPro V12 on the 4-processor records. One-processor: unknown. |
+| Rack | 1, 2 or 4 | Unknown; no rack capture carries it. | Rack guide lists the DMediaPro DM8 Audio I/O PCI option (007-4643-003, option list). Installed in a rack capture: unknown. | Rack guide: VPro board (printed p. 32). Which V-number in a rack: unknown. |
+
+- **TI PCI2050.** pci.ids names `104c:ac28` "PCI2050 PCI-to-PCI Bridge" (established as the name in the public ID list).
+  It appears at "PCI slot 2" in two published four-processor IP53 Tezro inventories: a 700 MHz IP53_4CPU, part
+  030-1868-001 rev -C (public thread: graphics collection page, `graphica-hinv`), and an 800 MHz IP53_4CPU, part
+  030-1956-002 rev -C (public forum thread 26015). Grade: observed in those inventories.
+- **ICE1724.** pci.ids `1412:1724` is "VT1720/24 [Envy24PT/HT]" (established). The chips page for the part says its
+  IRIX driver serves the SGI DMediaPro DM8 PCI audio option (software expectation from the driver's registration
+  call, and the DM8 link is from the chips DM8 page, not re-read here). On the captures it is an add-in card, so on
+  these machines it is inferred to be a DM8 option. It is not onboard.
+- **Tezro baseline audio.** The 2006 Tezro tech specs (cached) say the tower has baseline analog audio output, and the
+  rackmount takes an analog audio PCI card. Which chip does the tower baseline is unknown. Both boards list the
+  "Iris Audio Processor" MAD and RAD in their hinv; whether MAD and RAD are onboard in the Tezro is unknown.
+- **Processor variants.** Tower: one, two or four processors, 4 MB caches (007-4564-001, printed pp. 26-30, 38, as
+  summarised on the Tezro datasheet). Rack: same processor choices, 8 or 16 GiB, one or two enclosures
+  (007-4643-003, printed pp. 21-32).
+- **Interface board.** The two- and four-processor board has two XIO slots and eight PCI-X slots in four buses. The
+  one-processor board has one XIO slot and four PCI-X slots in two buses (007-4564-001, printed p. 38; the two-bus
+  count on p. 29 conflicts with p. 38 and is not settled). Graphics widget: 12 in 13 of 13 Tezro IP53 records, 12
+  V12 and one V10 (chips Tezro datasheet, citing the captures).
+
+## E. Onyx 350 system disk and serial daughtercard
+
+- **Factory system disk.** The base compute module ships with a factory-installed SCSI disk drive (007-4632-001,
+  printed p. 47). The IO9 card's 68-pin VHDCI Ultra3 SCSI connector supports two internal disks (printed p. 50).
+  established.
+- **Disk controller and bus.** The IO9 is the first PCI board, bus 1 slot 1 (printed p. 47 and p. 53 diagram).
+  Its SCSI adapter prints at "pci id 3" in an Onyx 350 PROM listing, with a SEAGATE ST336753LC at ID 1 (public forum
+  thread 16722294, page 1). Observed: IO9 device 3 is the SCSI adapter. The adapter's vendor and device are QLogic
+  `1077:1216` in the same listing (observed). The chips IP53 page names that part ISP12160 (its own grade; not
+  re-checked here). Bus 1, IO9 device 3, is the attachment.
+- **Serial daughtercard.** A factory-installed serial daughtercard carries 2 PS/2 connectors and 3 DB-9 serial ports
+  (007-4632-001, printed p. 50). established.
+- **Daughtercard part and chip.** Part number, serial chip and the bus it hangs from: unknown. The printed diagram
+  (p. 53) shows it on the interface board beside the PS/2 and serial ports.
+- **Where it attaches.** The Tezro rack guide notes that serial ports 2, 3 and 4 and the keyboard and mouse reside on
+  a daughtercard (007-4643-003, footnote to the I/O table). That is established for the Tezro. Applying it to the
+  Onyx 350 is inferred. Which IO9 device, if any, drives the daughtercard's ports is unknown.
+
+## F. VPro V6, V8, V10 and V12
+
+| Product | Boards printed in the guide | Grade and source |
+|---|---|---|
+| Fuel | VPro V10 (32 MB) and V12 (128 MB). V6 and V8 are not in the guide. | established: Fuel Visual Workstation Hardware User's Guide, 007-4480-001 (options list; printed page not read) |
+| Octane2 | The guide says "VPro graphics" and gives no V-number in its text. V12 on Octane2 is supported by the owner's inventory, which is private and cannot be cited here. | 007-4207-002: established (no V-number). Octane2 V12: unknown from published sources |
+| Tezro | VPro V12 on the tech-spec page. Captures: 12 V12, one V10 in 13 IP53 records. V6 and V8: unknown. | established: 2006 Tezro tech specs (cached); captures as cited in the Tezro datasheet |
+
+- V6, V8: not on any host page here. The parts list (2026 snapshot) names V6 030-1403, V8 030-1404, V10 030-1655
+  and V12 030-1611, but it does not name hosts. Its part numbers are a parts list, not a host statement.
+
+## B. Fuel PCI interrupt wiring
+
+Status: **not established**. Only the software side was read, and it conflicts with itself.
+
+- **Physical wiring.** unknown. The Fuel guide (007-4480-001) has no interrupt routing table. No schematic is held.
+- **Software expectation, Linux.** The Linux IP35 PCI layer (`arch/mips/pci/pci-sgipic.c` in the Library's linux-ip35
+  tree) maps each PCI interrupt pin to a bridge input through the slot index. The IP53 manual page reads that as INTA
+  of device d going to input d minus one. Only the startup routine was read here; its table at the lines the manual
+  cites was not checked.
+- **Software expectation, IRIX (as graded on the existing XBridge page).** The chips page on Origin 300 head E says
+  INTA and INTC of device d go to input d, and INTB and INTD go to input d xor 4. The two readings differ by one
+  device number. Neither is reconciled against a capture here.
+- **Fuel USB.** The single-function OHCI on the Fuel uses INTA, and its input is its device number (chips IP35 USB page,
+  row 2). That is inferred for the Fuel from the Origin 300 IO-8 case.
+- **Naming.** The chips USB page calls the Fuel IP34, and the chips tree keeps it under platforms/ip34. The QEMU
+  IP35 manual page calls the Fuel IP35. Which name the board takes is not settled here.
+- **Missing for this question.** A Fuel slot-to-device table, a board-level route or schematic, and an IRIX `hinv -v` or
+  `ioconfig` capture that names each slot's device and pin. The OpenBSD IP35 interrupt table was not read.
+
+## Claims to check
+
+1. The Onyx 350 base module has a "PCI 4-port USB card" (007-4632-001, printed p. 47). Read the page, not this summary.
+2. The factory SCSI disk sits on IO9 device 3, bus 1 (listing for "pci id 3" plus p. 47 and p. 53).
+3. The Tezro optional USB card appears at 007-4643-003 printed p. 99 (Table A-9).
+4. The NEC USB pair in the Onyx 350 listing is uPD720101 (chips IP35 USB page, row 1c). pci.ids has `1033:00e0` as
+   uPD72010x, so the chip label is unsettled.
+5. The ICE1724 in the Tezro captures is a DM8 option (chips ice1724 page; the DM8 link is not re-read).
+6. Fuel is IP34 in chips and IP35 in the QEMU manual page (naming conflict).
+7. INTA goes to input d (chips origin300 head E page) or to input d minus one (Linux, manual page ip53). These are not reconciled.
+
+## Unknown, and what would settle it
+
+- USB card part, PCI ID and chip on the Onyx 350, and its bus and slot: a published hinv with `hinv -v` bus and slot
+  output for a module carrying the card, or the service guide's parts list.
+- Tezro TI PCI2050 and ICE1724 on one-processor and rack forms: a published rack or one-processor inventory.
+- Daughtercard part, serial chip and attachment: a published Onyx 350 service photograph or part list.
+- V6 and V8 on Octane2, Fuel and Tezro: a published product guide or inventory that names the board.
+- Fuel PCI INTx table: a Fuel `hinv -v` or `ioconfig` capture, a Fuel board route, or the OpenBSD IP35 table.
