@@ -62,6 +62,7 @@ are **I**.
 | NI 0x600000 | NI_STATUS_REV_ID | node number in bits 16:8; region size in bit 17 |
 | NI 0x600100 | NI_SCRATCH_REG0 | one store at reset |
 | NI 0x600108 | NI_SCRATCH_REG1 | the PROM's mailbox: node number to be used in bits 15:0 (0xffff means not yet assigned), barrier state in bits 39:24 and 17, and a flag in bit 51 |
+| MD 0x220048 | MD_SLOTID_USTAT | read only, **E**: local alias at 0x1fc5aaf0 (a helper nothing in the payload calls), and the node alias (window at +0x1800000, so +0x1a20048) at 0x1fc3a1d4 and 0x1fc511c0, once per discovered node; the low byte goes to the node record. No store found; the PROM's park and wake-up paths do not use it |
 | II 0x400150 | (scratch word, name not read) | PROM flag word: bit 23 and bit 22 are the processor-A and processor-B enable flags, bit 35 is "this node is the global master" (I, from the uses below) |
 | LB 0x30100 | real-time counter | the PROM's microsecond timer, E (0x1fc5ad88: count = microseconds * 1.25) |
 
@@ -363,6 +364,29 @@ brackets:
    diagnostics set to None. The monitor's restart command at 0x1fc53470 to 0x1fc53484 writes 0x0ead0030 (masked into
    CP0 register 17), and the routine at 0x1fc479ac stores CP0 register 17 into +0x1800418 of every node (0x1fc479d0): that
    is the monitor's own way to leave the marker for the next start (E for the stores, U for the command that calls them).
+
+9. Which processor reads the marker, in order (6.156, **E** for each address, **I** for the ordering between processors):
+   the kernel stores it to every node at 0xc000000000029854 and 0xc00000000002987c (6.5.30), waits, then resets. After the
+   reset **every** processor runs the cold path, because the only slice-dependent code in front of the first read is two of the
+   four 128-count delay loops at 0x1fc00d9c, 0x1fc00dc4, 0x1fc00e28 and 0x1fc00e3c (0x1fc00dc4 for B, 0x1fc00e28 for A). Each slice, slave included, reads the marker
+   at 0x1fc012c8 (it first writes its own LED word, 0x1fc012b0). Nothing before that point stores to it. The slave then
+   never reads it again: the second read (0x1fc58fe4) and the zeroing of PI +0x420 (0x1fc58fe0) sit behind the election
+   test at 0x1fc58fc0, and the store that overwrites the marker with the error-stack address (0x1fc5128c, in the routine
+   at 0x1fc51244, called at 0x1fc515f0) sits behind the election test at 0x1fc515b8. So the slave's one read happens at
+   reset, long before the master's overwrite, which comes after memory and directory set-up. The slave loop entered
+   later (0x1fc04884) does not touch the marker; it only rewrites its launch block (0x1fc048dc to 0x1fc04900).
+   The marker is a mailbox for the boot path, not for the slave.
+
+10. "SPB". The ARCS system parameter block is not on this path: the restart routine calls no ARCS vector (item 2), and
+   nothing in the cold-path stretch above reads or writes physical 0x1000. The payload of `ip27prom.img` holds no
+   "SPB" in any case (checked with a control string that does match). The inflated monitor does hold one lowercase
+   "spb": the text "No valid loader function in spb." beside "dbgmon", "dbgname" and "startpc", in the debugger-load path
+   (monitor offset 0x9b974; the monitor is the gzip stream at payload offset 0x75e00, an ELF of 741,486 bytes loaded at 0xc000000011c00000, not read
+   further). So the monitor treats "spb" as a table with a loader entry; what it points to is **U**. A store address
+   error (cause 0x14) at 0xa0010000 after the first restart is not explained by anything read: neither the payload nor
+   the monitor holds that constant (no `lui` of 0xa001, no 0xa0010000 word), the launch jump (0x1fc04b44) takes its
+   target from the launch block, and the kernel's restart routine does not branch there. **U**; a trace of the
+   processor's last branch would settle it.
 
 The marker as written by the kernel and read by the PROM is the same word in the IP35 pair of images, at local-block
 +0x8010 (see the IP35 page). Neither PROM was run.
