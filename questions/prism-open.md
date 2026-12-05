@@ -31,6 +31,11 @@ Status: **unknown** for everything below. What is established is on [the Prism o
   boot capture of the EFI shell. The 2019 logs (kernels 3.8.13 and 4.14.83) print `PCDP: v3 at 0x31efead110`, the address of the
   EFI `HCDP=` entry, so the firmware passes a PCDP v3 table (observed, as posted). The dump does not show its entries,
   so whether one describes the graphics adapter is unknown.
+  Partly answered 2026-12-04 by reading the 5.04 EFI and SAL_B ([the VGA page](../software/firmware/snprom/efi-vga.md)): the EFI adds one 41-byte
+  VGA device record for each PCI function of class `0x030000` that carries its VGA mini-port protocol and appears in `ConOutDev`
+  (primary flag only for the device named by the `VGACons` shell variable); the SAL_B code runs a VGA-class device's expansion ROM
+  through the BIOS emulator unless the POD variable `NoBiosEmu` is set. Still unknown: whether the boards carry a ROM, and whether
+  any shipped default sets `VGACons`.
   Partly answered 2026-11-22 by a Ghidra comparison of SAL 4.65 (snprom 10.15) and SAL 5.04 (10.54), recorded in
   [the Prism platform page](../platforms/sn2/prism.md#sal-465-against-sal-504-ghidra-read-2026-11-22): the two need the same L1
   requests, CPU rows and TIO and TIOCA discovery, so 5.04 is enough for a model (inferred; neither has been seen booting a Prism).

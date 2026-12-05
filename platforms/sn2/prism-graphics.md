@@ -75,13 +75,15 @@ and [Linux register access](../../software/linux/prism-linux-mmio.md); this sect
 | Aperture `0x80000000..0xffffffff`, GART table (1 MiB at 16 KiB pages), DMA mode choice (64-bit direct, 48-bit direct, GART) | Linux `tioca_gart_init`, `tioca_dma_map`; `sgi-agp` | the card's DMA addresses | software expectation |
 | Legacy VGA I/O ports and `0xa0000` | EFI through SAL `0x02000052` (legacy I/O port access done by the PROM); the memory map has no descriptor for `0xa0000` | the VGA text console | established for the call; inferred for use |
 | VGA choice | EFI `SnSelectVGAConsole` calls SAL `0x0200005d`; variables `NoVGA`, `VGACons`; PCDP/HCDP v3 table written by `PcdpSetup` with entries for PCI class 3 subclass 0 only ([EFI](../../software/firmware/snprom/efi.md)) | selects the console VGA device, publishes it to Linux | established for 5.04; SAL 4.65 has no such call |
-| Option ROM | the PROM carries an x86 BIOS emulator component (FIT type `0x13`, `0x16ab0` bytes) and EFI `PciVgaMiniPort`/`VgaClass` drivers; the TIOCA places and sizes the ROM BAR | run the card's ROM to post and set a mode | established that the drivers exist; whether the Prism boards carry a ROM, and whether the PROM runs it, unknown |
+| Option ROM | the PROM carries an x86 BIOS emulator component (FIT type `0x13`, `0x16ab0` bytes) that SAL_B runs on a class `0x030000` device's ROM during I/O set-up unless the POD variable `NoBiosEmu` is set; the TIOCA code sizes and places the ROM BAR; the EFI only copies the ROM into memory and never executes it ([VGA page](../../software/firmware/snprom/efi-vga.md#5-option-rom-and-the-x86-bios-emulator)) | post the card and set text mode | established for the code; whether the Prism boards carry a ROM is unknown |
 | Card BARs (R3xx-class layout) | Linux `radeon`: BAR 0 aperture, an I/O BAR, BAR 2 64 KB register window (`radeon_device_init`: BAR 2 at line 1399, counted from a read at 1330) | MMIO | software expectation; Prism BAR sizes beyond the 2019 log's 128 MB BAR 0 unknown |
 
-**What the EFI shows.** The EFI is a 1.10 sample-implementation lineage with `GraphicsConsole` on a VGA device; the held notes list
-no `GraphicsOutput` or `Uga` protocol, so an EFI GOP framebuffer is **inferred absent** (UEFI 2.x feature; string search in the EFI
-image would confirm). The EFI shell's VGA path is VGA text through `VgaClass`, **inferred**; the serial console is always
-present (SAL `0x21` to `0x2d`) and is the console the T2 image uses (`console=ttySG0,38400n8`).
+**What the EFI shows.** The EFI is a 1.10 sample-implementation lineage. A string and GUID search of the whole image
+([the VGA page](../../software/firmware/snprom/efi-vga.md#short-answers)) finds no GOP and no `GraphicsOutput` text (established
+absent, with positive controls); the UGA Draw, UGA I/O and UGA Splash GUIDs are present and `GraphicsConsole` consumes UGA Draw, but
+nothing on a PCI device produces it (inferred), so the console on a VGA card is the text path `PciVgaMiniPort` plus `VgaClass`
+(established). The serial console is always present (SAL `0x21` to `0x2d`) and is the console the T2 image uses
+(`console=ttySG0,38400n8`).
 
 **What Linux needs for a console, in order (software expectation):** (1) a PCDP/HCDP revision 3 table with a primary-console VGA
 descriptor, else `sn_setup` prints "Disabling VGA console" ([early boot](../../software/linux/sn2-early-boot.md)); (2) the TIOCA bus record (type 4, revision 2 or
@@ -148,10 +150,10 @@ image is not held (unknown).
 0. **Serial console without graphics.** Nothing graphical is needed to boot Linux on a Prism (`console=ttySG0`, `radeon` blacklisted);
    a TIOCA with no function behind it is tolerated (an empty vendor read is skipped). This is the Prism machine's baseline, not a
    graphics deliverable.
-1. **Read the EFI's VGA path before modelling anything** (a reading task, no model code). Decode `PciVgaMiniPort`/`VgaClass` binding
-   and the BIOS-emulator contract, `SnSelectVGAConsole`/SAL `0x5d`, `PcdpSetup`, and `GraphicsConsole`'s protocol (UGA or text), in the
-   held 5.04 EFI. It settles whether the shell needs the card's option ROM to be executed. Prerequisite: the 5.04 EFI image in the
-   RE root. Output: a section in [EFI](../../software/firmware/snprom/efi.md) and a closed entry in [open questions](../../questions/prism-open.md).
+1. **Read the EFI's VGA path before modelling anything** (a reading task, no model code). Done 2026-12-04: [the VGA page](../../software/firmware/snprom/efi-vga.md)
+   decodes `PciVgaMiniPort`/`VgaClass` binding, the BIOS-emulator contract, `SnSelectVGAConsole`/SAL `0x5d`, `PcdpSetup` and
+   `GraphicsConsole`. Result: the EFI does not need the card's ROM run, only a card already in colour text mode (step 3 stays small
+   for a device that powers up in text mode).
 2. **Enumeration only: the pipe as two PCI functions behind a TIOCA bus.** Primary VGA function (class `0x0300`) and secondary (class
    `0x0380`), vendor `1002`, device `4e4b` (R350) or `4a4d` (R420) as inferred above, AGP capability (3.0, 8x, fast writes), BAR 0 a
    128 MB prefetchable aperture, an I/O BAR, BAR 2 a 64 KB register window, ROM BAR present or absent per step 1. Prerequisites:
@@ -181,11 +183,11 @@ Booting the Altix 330, Altix 350 and a Prism needs none of steps 2 to 5; step 1 
 - **The PCI vendor, device, revision and subsystem IDs a Prism pipe reports, for each board.** Route: a Prism `lspci -nn` or boot log
   that prints `1002:` IDs, or a ProPack disc `pci.ids`/`XF86Config` listing; none held.
 - **Which board the deskside carries and whether it has an R420 variant.** Route: deskside guide pages not read, a deskside boot log or `lspci`.
-- **Whether the boards carry an option ROM and whether the PROM runs it.** Route: decode the EFI `PciVgaMiniPort` path and the BIOS
-  emulator component in the held 5.04 image; look for a Prism ROM in a ProPack flash package (the Onyx4 has `sg2flash` for its ROMs).
-  Weak evidence for a ROM: the TIOCA header defines a workaround mask for "ATI configuration-space trouble after BIOS execution"
-  (PV908234; the mask is never referenced in the code read, [TIOCA](../../devices/tioca/README.md)).
-- **EFI GOP or UGA presence.** Route: string and protocol-GUID search of the EFI image.
+- **Whether the boards carry an option ROM.** The PROM side is answered (it runs a VGA-class device's ROM through the BIOS emulator unless
+  `NoBiosEmu` is set; [VGA page](../../software/firmware/snprom/efi-vga.md#5-option-rom-and-the-x86-bios-emulator)). Route for the
+  boards: a Prism ROM in a ProPack flash package (the Onyx4 has `sg2flash` for its ROMs). Weak evidence for a ROM: the TIOCA header
+  defines a workaround mask for "ATI configuration-space trouble after BIOS execution" (PV908234; the mask is never referenced in the
+  code read, [TIOCA](../../devices/tioca/README.md)).
 - **TIOCAs per XG2N and the pipe-to-bus map**, and the deskside's AGP-5/AGP-6 wiring. Route: a Prism boot log with bus numbers, or the PROM's klconfig
   builder for the XG2N lboard.
 - **The chip-side AGP and GART registers an R350 or R420 uses on Prism.** Route: AMD's R3xx guide for the AGP block, `radeon` AGP
