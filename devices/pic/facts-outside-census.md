@@ -593,3 +593,53 @@ Unknown: whether head 1 is bus 2 on every module. The captures that print a bus 
 - *IRIX Device Driver Programmer's Guide*, 007-0911-210 (2003), printed pages 718 to 719.
 - Broadcom, *BCM57XX Programmer's Guide*, 57XX-PG105-R (2008), printed pages 232 to 234.
 - Origin 350 and Onyx 350 user's guides, as listed in the slot section.
+
+## Bridge diagnostic: the Bedrock addresses it builds, its interrupt destination, and the credit table (added)
+
+Re-read of `bridge_sanity` (`0x1fc4ca98`, PROM 6.210, unpacked segment sha256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`)
+from `0x1fc4ccb4` to `0x1fc4cd64` and `0x1fc4ce1c` to `0x1fc4cf0c`. Global pointer `0x1fd6f740`. Grades as above.
+
+**Addresses (established).** With `W` the head's window base (`s5`):
+- node `N = (W >> 33) & 0x7f` (`0x1fc4cccc`, `0x1fc4ccd4`).
+- Hub block `H = 0x9200000001800000 + (N << 33)`; pending-modify register `H + 0x90`, pending register 0 `H + 0x98`.
+  When bit 1 of the doubleword at `0x9200000001000020` (`PI_CPU_NUM`, read by `0x1fc6b530`) is set, the modify
+  and pending addresses are instead `H + 0x200090` and `H + 0x200098`, the second processor interface
+  (`0x1fc4ce6c` to `0x1fc4ce9c`, `0x1fc4cea8` to `0x1fc4cec8`; the offsets are `lui 0x20` plus `0x90` and `0x98`).
+  The poll loop at `0x1fc4ce1c` always reads `H + 0x98`.
+- The hub's widget number `w = *(0x9200000001c00020 + (N << 33)) & 0xf` (`0x1fc4cd1c`, `0x1fc4cd34`), the same local
+  widget-control register as in [prom-host-xio-port.md](../../platforms/ip35/prom-host-xio-port.md).
+
+**Interrupt destination it programs (established as stores, inferred as a Bridge-format destination).** Before enabling
+anything the routine stores `+0x34` = `(w << 16) | (N << 7) | 0x8000` and `+0x3c` = `0x01800090` (both 32-bit, `0x1fc4cd4c`,
+`0x1fc4cd58`). Read as the Bridge-family widget interrupt destination (upper register at `+0x30`, lower at `+0x38`; names from OpenBSD
+`sys/arch/sgi/xbow/widget.h` lines 49 and 50, commit `2df91d80c104636deeef8124252ddd5951b55fbf`), that is
+target widget `w` in bits 51:48, address bit 47, node `N` in bits 46:39 and low address `0x01800090`. The public Linux
+IP35 driver programs the same form in the PIC's widget destination: `p_wid_int_lower = 0x800001800090 | masterwid << 48`
+(`arch/mips/pci/pci-sgipic.c` line 252, `linux-ip35` `9f613a321ea03fb91bd9947cca7dda2888ccb447`; the per-pin registers
+at line 73 instead carry a software level in bits 63:48), written as one 64-bit store with no node term. OpenBSD's PIC path agrees on the 64-bit write: its comment (`xbridge.c` lines 2154 to
+2157) says the PIC lower register is 64 bits wide and needs the whole address, and that the upper register is hardwired
+to zero and ignores writes. The PROM instead writes only the low 32-bit word of each register. How a PIC turns those two
+32-bit stores into a destination that reaches the Hub is **unknown**; the published Tezro verbose capture runs this
+diagnostic on both PICs with no failure printed (see the section on the `0x7c` write above), so a real PIC does deliver
+it. Route: a bus capture of the XIO write the PIC emits.
+
+**Order of the Hub check (established; settles a mismatch between two readings).** The store to `H + 0x90` at
+`0x1fc4cea4` comes after the poll of `H + 0x98` (`0x1fc4ce1c` to `0x1fc4ce44`) and after the `+0x114` = 8 store
+(`0x1fc4ce68`), on both the pass path and the timeout path. It writes the test number `n` (bit 8 clear) and is the
+acknowledgement that clears pending bit `n` after the check, not a clear issued before waiting. The wait is for the
+Hub to receive an interrupt packet whose level is `n`, the host-error number written to `+0x12c` at `0x1fc4cd90`.
+
+**Part table the PROM keeps for link credits (established as data).** Fourteen 16-byte entries at image `0x163ad8`,
+each (part number, default value, field mask, field shift), looked up by `0x1fc4ba5c`:
+`0xc110` 4 `0xe000` 13; `0xc002`, `0xd102`, `0xd112`, `0xd002` 3 `0xf000` 12; part 0, `0xd100`, `0xd000` 4
+`0x7c0000` 18; `0xc102`, `0xc003`, `0xc013` 4 `0xf000` 12; `0xc104`, `0xc105` 4 `0xff000000` 24; `0xc202` 2
+`0xff000000` 24. For a PIC part the field is Control bits 15:12 (the crossbar credit) and the default is 3. The same
+credit nibble is the difference between the two Control words `bridge_sanity` accepts (`0x0f003200`, `0x0f004200`).
+The routine `0x1fc4dc44` sets bits 15:13 of the hub's own widget-control register to 3 or 4 by crossbar revision
+(`0x1fc4bd08` to `0x1fc4bd24`: 4 when the revision, plus 5 for parts `0xd000` and `0xd100`, is at least 3). That the
+second Control value comes from this credit choice is **inferred**: no store of a PIC Control word with credit 4 was
+found, so the origin of `0x0f004200` stays **unknown** as recorded above.
+
+Sources for this section: PROM 6.210 as above; OpenBSD SGI (`2df91d80c104636deeef8124252ddd5951b55fbf`)
+`sys/arch/sgi/xbow/widget.h`, `xbridge.c`; Linux `linux-ip35` `9f613a321ea03fb91bd9947cca7dda2888ccb447`
+`arch/mips/pci/pci-sgipic.c` lines 73 and 252.
