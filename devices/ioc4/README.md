@@ -156,6 +156,8 @@ public driver as timing and the current memory address, which no IOC4 path reach
 IP35 PROM, SGI Version 6.210 built Aug 26 2004, unpacked segment loaded at `0xc00000001fc00000` (no symbols; routines named
 by effect, addresses low 32 bits). Read as instructions, not run.
 
+- Every one of these accesses to `0x20`, `0x28`, `0x30`, `0x34` and `0x38` is a 32-bit `lw` or `sw` at the plain offset (checked in
+  `0x1fc2af84`, `0x1fc4757c`, `0x1fc45f0c` and `0x1fc2c10c`; established); only the UART set-up at `0x380` and up uses `sb`.
 - `0x1fc2af84`: `0x20` <- 1, `0x20` <- 0, read `0x28`, store it back with bit 30 cleared (`lui 0x4000; not; and`), `0x20` <- `0xf`,
   `0x38` <- 0, `0x30` <- `0x1000f0`.
 - `0x1fc4757c`: read `0x28`, clear bit 30, `0x20` <- 8, `0x38` <- 0, `0x34` <- `0xfff7f`, `0x30` <- `0x1000f0`, then the UART set-up
