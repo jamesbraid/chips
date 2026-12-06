@@ -442,7 +442,7 @@ and revisions, each followed by `2 N MHZ IP30 Processors`:
 The suffix does not always match the printed CPU clock: `PM20250MHZ` 030-1286-002 sits with `2 350 MHZ`.
 A single-processor module prints as `PM10400MHZ` 030-1605-002 rev A with `1 400 MHZ IP30 Processor`.
 
-Sources: /storage/nvme/hinv/harvest/gold-new.jsonl, captures light-robin
+Sources: the owner's hinv harvest (gold-new set), captures light-robin
 (https://just.graphica.com.au/tips/what-is-inside-that-box-sgi-hinv/#octane2-with-dual-600-mhz-cpu-and-v12),
 amazed-fish (https://nekonomicon.irixnet.org/forum/14/16972/1.html), choice-filly
 (https://nekonomicon.irixnet.org/forum/14/16719393/1.html), usable-goat
