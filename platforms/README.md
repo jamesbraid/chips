@@ -77,6 +77,7 @@
 
 | Page | Title | Summary |
 |---|---|---|
+| [dual-processor.md](ip30/dual-processor.md) | IP30 dual-processor Octane: start-up, HEART and module facts | How a two-processor Octane (IP30 with two R10000 or R12000 parts) starts its second processor, what the HEART... |
 | [flash.md](ip30/flash.md) | IP30 boot flash | The IP30 boot PROM sits in flash that the Bridge chip drives. |
 | [prom-console-input.md](ip30/prom-console-input.md) | IP30 PROM: keyboard detection and the console choice with no keyboard | Question answered: on an Octane (IP30), how does the PROM find out that no PS/2 keyboard is attached to the IOC3... |
 | [prom-environment.md](ip30/prom-environment.md) | IP30 PROM environment: the DS1687 NVRAM and the flash PDS | Question answered: where does the Octane (IP30) PROM keep its environment variables, how is the store protected, and... |
@@ -147,3 +148,9 @@
 | [tezro-widgets.md](ip35/tezro-widgets.md) | Tezro widgets: what sits at widget 0, 11, 12, 13 and 15, how many PICs a board has, and what the TI bridge carries | Question. |
 | [usb-ohci.md](ip35/usb-ohci.md) | IP35: the USB OHCI controller on the Origin 300, Onyx 300, Fuel, Origin 350 and Tezro | Question. |
 | [xio-graphics-dma.md](ip35/xio-graphics-dma.md) | IP35: the address a graphics widget presents for host memory, and how it differs from the Bridge's mapped DMA | Question. |
+
+## ip53
+
+| Page | Title | Summary |
+|---|---|---|
+| [product-configurations.md](ip53/product-configurations.md) | IP53 product configurations: USB, PCI audio, TI bridge, system disk, serial and VPro | This page answers five product questions for the IP53 family (Origin 350, Onyx 350, Tezro): the USB card, the Tezro... |
