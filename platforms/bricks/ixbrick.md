@@ -101,7 +101,7 @@ two labels swapped. This is established for the Altix IX-brick and inferred for 
 3000 or Onyx 3000 IX-brick, which has no capture held. Details are in
 [the Altix 3000 wiring section](../sn2/altix-3000.md#ix-brick-wiring).
 
-Board type: the SAL 10.54 table maps L1 type byte `0x3d` (`=`) to klconfig board type `0x77` (`IXbrick`), **established**
+Board type: the `bridge_discover` compare chain in snprom 10.54 (SAL 5.04) maps L1 type byte `0x3d` (`=`) to klconfig board type `0x77` (`IXbrick`) (`cmp4.eq 0x3d` sets `0x77` near `0xffabfc40` in `shub1snprom.bin`, sha256 `51ccf9ad...`), **established**
 ([klconfig page](../sn2/klconfig.md); the PX-brick's pair is `0x23` to `0x76`). The L1 character and the board type are
 two fields. The `hinv -v` line an IX-brick prints is **unknown**.
 

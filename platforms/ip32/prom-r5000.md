@@ -131,7 +131,7 @@ The phase ends in three steps, in this order (4.8 addresses in brackets):
 
 1. **Explicit copy** (`0xbfc060a0`, 4.8 `0xbfc06080`, called at `0xbfc04490`). After the 4 KiB test it copies 4104
    bytes (offsets `0`..`0x1000` inclusive, 513 doublewords; the loop is `0xbfc060bc` to `0xbfc060dc`, its offset counter
-   running from 0 to `0x1008` in steps of 8) with a helper (`0xbfc05070`) that loads a doubleword
+   running from 0 to `0x1000` in steps of 8, with `0x1008` as the exit bound) with a helper (`0xbfc05070`) that loads a doubleword
    through `0x80000000 | offset` (a cache hit, so the stack bytes) and stores it to `0xa0000000 | offset` (DRAM, uncached).
    The offsets `0x1000`..`0x1007` come from the 129th tagged line, whose data was never written. This is the only
    point that moves cache contents into DRAM. It is a plain load and store pair: there is no writeback instruction.

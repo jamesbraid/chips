@@ -213,7 +213,7 @@ No IOC4, IOC3, SCSI or Tigon component is built on this image: the strings `init
 images carry ([base I/O cards](altix-350-base-io.md)) are absent from 10.54, and the routines that call the board and bridge
 builders above are the only I/O klconfig builders found. That no other builder exists in 10.54 is **inferred**: a census of callers of the component allocator `0xffaed090` finds nine (`0xffaa06e0`, `0xffaa1310` hub, `0xffaa1930` hub UART, `0xffaa1a10` memory bank, `0xffaacbd0` CPU, `0xffaae490`, `0xffab1800` crossbar, `0xffabf850` bridge, `0xffaf1fc0` VGA). Only the crossbar and bridge builders are on the I/O path; `0xffaa06e0` (reached from `0xffaa0a30`) and `0xffaae490` (from `0xffaae6a0`) were not traced to their callers.
 
-**Brick-type table in `bridge_discover` (established).** The board type comes from the module id's type byte (bits 15:8),
+**Brick-type compare chain in `bridge_discover` (established).** This is code, not a data table: a chain of `cmp4.eq` tests from `0xffabfc40` to `0xffabfcfc` in `bridge_discover` (`0xffabfb10`) of snprom 10.54 (SAL 5.04), `shub1snprom.bin`. The board type comes from the module id's type byte (bits 15:8),
 read through `0xffa80430` for an even NASID (a compute SHub) and `0xffa80210` for an odd one. Non-positive result: type
 `0x70`, name `WEIRDIO`.
 
