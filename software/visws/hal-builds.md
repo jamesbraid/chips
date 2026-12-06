@@ -240,6 +240,16 @@ Details and function addresses are in each build page. Summary (VW-HAL-DIFF-01 t
 - [nt-hal.md](nt-hal.md#windows-2000-hal-tables), "Findings": "every vector and ISA table is byte-identical, and every pin block has the same pins" between RTM and SP4 is confirmed for all eight ISA tables, four vector tables and eight pin blocks, and extends to RC3 and SP4 beta. The statement that the NT 4.0 and Windows 2000 vectors agree is true for the three shared sets, with NT 4.0 storing 4-byte entries and Windows 2000 8-byte entries.
 - [hal-requirements.md](hal-requirements.md) makes no claim about the Windows 2000 interrupt entry code, so nothing there changes; a Windows 2000 HAL reading that says the NT 4.0 stubs were removed would be wrong (VW-HAL-DIFF-02).
 
+Earlier Windows 2000 statements this page replaced in place (commits `3fdee41b` and `214f8ad3`; the text above is the corrected one):
+
+- The Windows 2000 images had not lost the NT 4.0 interrupt entry stubs: the same 17 are there, and Ghidra had left them as uncovered code (VW-HAL-DIFF-02).
+- A stride change in the DMA channel record written by `HalGetAdapter` (3 bytes to 4) is not an interrupt route change.
+- The range-merge routine did not gain an argument.
+- Dispatch-store conditions, the bus handler allocation size, the uniprocessor image's mixed `fs:` and fixed-address PCR use, the PRCB `0x3bc` array and the write-once latch in the RTM `HalSetSystemInformation` were corrected after review against `objdump`.
+- The SGI-specific classification of Windows 2000 functions is inferred, and its tie count to NT 4.0 names is 10, not 7.
+- [nt-hal.md](nt-hal.md) said RTM and SP4 differ "in a few strings and one import"; 14 functions change (VW-HAL-DIFF-04), including `HalSetSystemInformation` moving from a write-once latch to an owner-process check. That page now says so.
+- [hal-requirements.md](hal-requirements.md) needs no change.
+
 ## Not held, and searches
 
 - **Symbol files for Windows 2000 builds.** No `halborg.pdb` or `.dbg` for any Windows 2000 build is held. Searches: the Library for `halborg pdb` and
