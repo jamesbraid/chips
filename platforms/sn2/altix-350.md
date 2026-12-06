@@ -203,7 +203,8 @@ list are unknown.
   and gets a character stream, with an interrupt on vector 0xe9 (`v5.3:drivers/tty/serial/sn_console.c`;
   `v5.3:arch/ia64/include/asm/sn/sn_sal.h` lines 40 to 49). Established for the kernel; the 350 PROM that implements
   those calls is not held, so what the PROM does below the call is **unknown**. The order of the SHub acknowledge, the status
-  call and the UART drain in the 2.6.5, 2.6.18 and 3.2 kernels is on [the console interrupt page](linux-console-interrupt.md).
+  call and the UART drain in the 2.6.5, 2.6.18 and 3.2 kernels, and what bit 20 must do, is in
+  [the L1 request page](../../software/firmware/snprom/l1-requests.md#console-interrupt-in-linux-2618-and-265-and-what-bit-20-must-do-read-2026-11-20-nothing-run).
 - The base I/O (IDE or SATA, SCSI on the IO9, Ethernet, serial on the IO10) reaches the guest through the base I/O card on PIC, not through the L1.
 
 ## Interrupts
