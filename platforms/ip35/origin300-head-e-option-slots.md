@@ -63,6 +63,11 @@ software expectation of the hardware, not a measurement of it.
 - **OpenBSD** (`sys/arch/sgi/xbow/xbridge.c`, `xbridge_intr_map`, and the interrupt section of its header comment) uses
   the same rule: odd letters to the device number, even letters to the number xor 4. It has one special case, for
   an onboard IOC3's SuperIO interrupt, which it sends to the INTA input of the first empty slot.
+- **Linux** (`arch/mips/pci/pci-xtalk-bridge.c` at the pin `db2ddb871435`, `bridge_map_irq` and the per-slot default in the bridge
+  set-up) gives the same rule for the Bridge and XBridge host: INTA and INTC use input `slot`, INTB and INTD input `slot ^ 4`
+  (established as public driver behaviour). The `d - 1` rule seen in Linux's IA-64 SN2 code is the PIC's pin rule ([PIC page](../../devices/pic/README.md#which-pic-pin-an-inta-to-intd-lands-on-and-what-sal-call-0x02000057-returns-snprom-1054-and-443-shub-1)), so
+  there is no IRIX against Linux disagreement for an XBridge machine such as the Fuel: all three sources agree. Which physical
+  slot sits at which device number on a Fuel is **unknown** here.
 - **What the captures add.** The Origin 300 log prints interrupt 1 for the BCM5701 at device 1 and 2 for the one at
   device 2, and 1, 4 and 5 for the head F ISP12160, IOC3 Ethernet and OHCI. The IOC3 SuperIO prints 0, which is
   device 4 xor 4 as well as OpenBSD's first-empty-slot choice. The numbers are the XBridge input, not the device number
