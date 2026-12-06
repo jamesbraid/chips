@@ -294,9 +294,9 @@ space = "hpc1"
 access = "rw"
 width = 32
 reset = "unknown"
-grade = "inferred"
-from = "shipped code"
-doc = "SCSI FIFO pointer register. Present in both headers and in the chip interface table; no driver read or write of it was found."
+grade = "established"
+from = "IRIX 5.3 IP12 kernel, flush routine"
+doc = "SCSI FIFO pointer. The flush routine reads it as a halfword and takes bits 22:16 as the byte count left in the channel FIFO. The kernel's DMA routines never store to it."
 
 [registers.scsi_fifo]
 offset = 0x9c
@@ -304,9 +304,9 @@ space = "hpc1"
 access = "rw"
 width = 32
 reset = "unknown"
-grade = "inferred"
-from = "shipped code"
-doc = "SCSI FIFO data port. No driver access was found."
+grade = "established"
+from = "IRIX 5.3 IP12 kernel, flush routine"
+doc = "SCSI FIFO data port. When one to three bytes are left in the channel FIFO, the flush routine reads one word here and copies those bytes out of it. The kernel's DMA routines never store to it."
 
 # ---------------------------------------------------------------- parallel port DMA
 

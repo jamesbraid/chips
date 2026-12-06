@@ -2,7 +2,7 @@
 <!-- generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 45adeda30c4c9140ad177d57cc2bb2af6c93173a5acb1ceccc0ab36c55ee2785 -->
+<!-- input sha256 4f11fc35a7a4c3253da1a0ff34a4c0c46cbb2afd1d9dcc1656a51bb19bbaf504 -->
 <genxml unit="hpc1" prefix="HPC1" title="SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)" from="shipped code">
   <doc>The first-generation peripheral controller of the Indigo: Ethernet, SCSI and parallel-port DMA channels, the DSP audio interface, an endian and revision byte, the auxiliary byte that bit-bangs the serial EEPROM, and the decode of the peripheral windows behind it (Ethernet, SCSI, serial, clock, interrupt controller). Offsets are from the start of one HPC1 window; the primary HPC1 sits at physical 1fb80000. Every register sits in a 32-bit slot and a narrower register uses the byte lane its field bits name. Grades say how each item was derived: established means read in a shipped driver object, the shipped header, a PROM image or a public driver as the source records; inferred means a reasoned reading, with the reasoning in devices/hpc1/README.md. No specification for the HPC1 is held.</doc>
   <space name="hpc1" unit="byte"/>
@@ -99,11 +99,11 @@
     <field name="flush" start="1" size="1" type="uint" grade="established"/>
     <field name="reset" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="SCSI_FIFO_PTR" size="4" grade="inferred" from="shipped code" register="yes" offset="0x98" access="rw" space="hpc1" reset="unknown">
-    <doc>SCSI FIFO pointer register. Present in both headers and in the chip interface table; no driver read or write of it was found.</doc>
+  <struct name="SCSI_FIFO_PTR" size="4" grade="established" register="yes" offset="0x98" access="rw" space="hpc1" reset="unknown">
+    <doc>SCSI FIFO pointer. The flush routine reads it as a halfword and takes bits 22:16 as the byte count left in the channel FIFO. The kernel's DMA routines never store to it.</doc>
   </struct>
-  <struct name="SCSI_FIFO" size="4" grade="inferred" from="shipped code" register="yes" offset="0x9c" access="rw" space="hpc1" reset="unknown">
-    <doc>SCSI FIFO data port. No driver access was found.</doc>
+  <struct name="SCSI_FIFO" size="4" grade="established" register="yes" offset="0x9c" access="rw" space="hpc1" reset="unknown">
+    <doc>SCSI FIFO data port. When one to three bytes are left in the channel FIFO, the flush routine reads one word here and copies those bytes out of it. The kernel's DMA routines never store to it.</doc>
   </struct>
   <struct name="PAR_BC" size="4" grade="established" from="shipped code" register="yes" offset="0xa8" access="rw" space="hpc1" reset="unknown">
     <doc>Parallel port byte count with the strobe timing fields. The header gives three seven-bit timing fields at bits 30:24, 22:16 and 14:8; the driver stores a placeholder here before it loads a descriptor.</doc>

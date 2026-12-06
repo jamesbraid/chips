@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "45adeda30c4c9140ad177d57cc2bb2af6c93173a5acb1ceccc0ab36c55ee2785",
+ "input_sha256": "4f11fc35a7a4c3253da1a0ff34a4c0c46cbb2afd1d9dcc1656a51bb19bbaf504",
  "schema": "defs-flat/1",
  "source": "devices/hpc1/registers.toml",
  "profile": "public",
@@ -509,8 +509,7 @@
    "stride": 4,
    "space": "hpc1",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "shipped code"
+   "grade": "established"
   },
   {
    "unit": "hpc1",
@@ -523,8 +522,7 @@
    "stride": 4,
    "space": "hpc1",
    "reset": "unknown",
-   "grade": "inferred",
-   "from": "shipped code"
+   "grade": "established"
   },
   {
    "unit": "hpc1",

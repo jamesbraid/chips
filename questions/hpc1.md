@@ -17,7 +17,7 @@ Status: **unknown** for everything below.
   driver's bounce path (`wd93_dma`).
 - **Ethernet registers nothing writes.** `+0x08`, `+0x0c`, `+0x14`, `+0x18`, `+0x1c`, `+0x28`, `+0x44`, `+0x4c`, `+0x58`, `+0x5c`: the driver dump labels
   fix the names; meanings and side effects are unknown. The PROM stores `0x5a` to the byte at `+0x5b` and reads `+0x5f` during its power-on check.
-- **SCSI `+0x98` and `+0x9c`, parallel `+0xbc`, and the strobe timing fields of `+0xa8`.** Named by the shipped header and the public driver; no
+- **Parallel `+0xbc`, and the strobe timing fields of `+0xa8`.** Named by the shipped header and the public driver; no
   object touches them.
 - **DSP interface.** Every field of `+0x180` to `+0x1b4`. The audio driver is held and read (5.3 `hdsp.o`, 6.5 `indigo_dd.o`; [audio page](../platforms/ip20/audio.md#irix-hdsp-driver-and-dsploader)): it uses only `+0x198`, `+0x1a0`, `+0x1a4` and `+0x1b0`,
   so the DMA, burst, counter and handshake-receive fields stay unknown to software on the host side. Route: the microcode's DSP-side use of them, or the HPC1 specification. The PROM's SRAM load (tables at `0xbfc43360` and `0xbfc43990`) and its pass criterion (SRAM word 0 is 1 or 2) are read; what the

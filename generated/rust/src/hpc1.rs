@@ -1,7 +1,7 @@
 // @generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 45adeda30c4c9140ad177d57cc2bb2af6c93173a5acb1ceccc0ab36c55ee2785
+// input sha256 4f11fc35a7a4c3253da1a0ff34a4c0c46cbb2afd1d9dcc1656a51bb19bbaf504
 // SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -303,12 +303,12 @@ pub mod scsi_ctrl {
         }
     }
 }
-/// SCSI FIFO pointer register. Present in both headers and in the chip interface table; no driver read or write of it was found. (inferred)
+/// SCSI FIFO pointer. The flush routine reads it as a halfword and takes bits 22:16 as the byte count left in the channel FIFO. The kernel's DMA routines (established)
 pub mod scsi_fifo_ptr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x98;
 }
-/// SCSI FIFO data port. No driver access was found. (inferred)
+/// SCSI FIFO data port. When one to three bytes are left in the channel FIFO, the flush routine reads one word here and copies those bytes out of it. The (established)
 pub mod scsi_fifo {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x9c;

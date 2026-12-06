@@ -205,8 +205,14 @@ port and reads it back, expecting the same value. **Established.** The chip's ow
 Interrupt: the SCSI chip's interrupt line goes to the interrupt controller as local source 2; HPC1 itself raises none for SCSI. **Established**
 (`wd93_init`, `setlclvector(2, wd93intr)`).
 
+The FIFO pointer and the FIFO port. `wd93dma_flush` reads `+0x98` as a halfword and takes bits 22:16 as the bytes left in the channel FIFO. If
+that count is one to three, it reads one word at `+0x9c` and copies the bytes out of it; otherwise it runs the flush above. No store to either
+register appears in the kernel's DMA routines. **Established** (IRIX 5.3 IP12 kernel, flush routine at `0x800062e0`, read in full). NetBSD's header
+calls `+0x98` the DMA configuration and `+0x9c` the device FIFO pointer; no NetBSD code reads or writes either, and the IRIX reads show a FIFO count
+and a FIFO data port.
+
 **Unknown:** the reset value of `+0x94`; whether the channel raises an interrupt of its own at end of chain (the driver takes completion from the
-chip); what `+0x98` and `+0x9c` do (no driver code touches them).
+chip).
 
 QEMU qtest hooks: flush bit self-clears and start bit reads back; the address/data ports pass a byte to the chip model; `+0x94` write 1 resets
 the chip.

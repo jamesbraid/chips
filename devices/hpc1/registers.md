@@ -1,7 +1,7 @@
 <!-- generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 45adeda30c4c9140ad177d57cc2bb2af6c93173a5acb1ceccc0ab36c55ee2785 -->
+<!-- input sha256 4f11fc35a7a4c3253da1a0ff34a4c0c46cbb2afd1d9dcc1656a51bb19bbaf504 -->
 
 # SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)
 
@@ -47,8 +47,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `scsi_cbp` | 0x8c | rw | 32 |  | hpc1 | unknown | established | shipped code; Indigo PROM |
 | `scsi_next_desc` | 0x90 | rw | 32 |  | hpc1 | unknown | established | shipped code |
 | `scsi_ctrl` | 0x94 | rw | 32 |  | hpc1 | unknown | established | shipped code; Indigo PROM |
-| `scsi_fifo_ptr` | 0x98 | rw | 32 |  | hpc1 | unknown | inferred | shipped code |
-| `scsi_fifo` | 0x9c | rw | 32 |  | hpc1 | unknown | inferred | shipped code |
+| `scsi_fifo_ptr` | 0x98 | rw | 32 |  | hpc1 | unknown | established |  |
+| `scsi_fifo` | 0x9c | rw | 32 |  | hpc1 | unknown | established |  |
 | `par_bc` | 0xa8 | rw | 32 |  | hpc1 | unknown | established | shipped code |
 | `par_cbp` | 0xac | rw | 32 |  | hpc1 | unknown | established | shipped code; Indigo PROM |
 | `par_next_desc` | 0xb0 | rw | 32 |  | hpc1 | unknown | established | shipped code |
@@ -207,11 +207,11 @@ SCSI channel control. The reset bit holds the WD33C93 chip in reset while set. T
 
 ### Register `scsi_fifo_ptr`
 
-SCSI FIFO pointer register. Present in both headers and in the chip interface table; no driver read or write of it was found.
+SCSI FIFO pointer. The flush routine reads it as a halfword and takes bits 22:16 as the byte count left in the channel FIFO. The kernel's DMA routines never store to it.
 
 ### Register `scsi_fifo`
 
-SCSI FIFO data port. No driver access was found.
+SCSI FIFO data port. When one to three bytes are left in the channel FIFO, the flush routine reads one word here and copies those bytes out of it. The kernel's DMA routines never store to it.
 
 ### Register `par_bc`
 

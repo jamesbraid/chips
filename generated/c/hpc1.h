@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 45adeda30c4c9140ad177d57cc2bb2af6c93173a5acb1ceccc0ab36c55ee2785 */
+/* input sha256 4f11fc35a7a4c3253da1a0ff34a4c0c46cbb2afd1d9dcc1656a51bb19bbaf504 */
 /* SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards) */
 #ifndef HPC1_GEN_H
 #define HPC1_GEN_H
@@ -263,17 +263,20 @@
 #define HPC1_SCSI_CTRL_RESET_INPLACE (HPC1_SCSI_CTRL_RESET_MASK << HPC1_SCSI_CTRL_RESET_SHIFT)
 
 /*
- * SCSI FIFO pointer register. Present in both headers and in the chip interface
- * table; no driver read or write of it was found.
+ * SCSI FIFO pointer. The flush routine reads it as a halfword and takes bits
+ * 22:16 as the byte count left in the channel FIFO. The kernel's DMA routines
+ * never store to it.
  */
-/* scsi_fifo_ptr: rw32, space hpc1, reset unknown; shipped code */
-#define HPC1_SCSI_FIFO_PTR_OFFSET                    0x98u /* inferred */
+/* scsi_fifo_ptr: rw32, space hpc1, reset unknown */
+#define HPC1_SCSI_FIFO_PTR_OFFSET                    0x98u /* established */
 
 /*
- * SCSI FIFO data port. No driver access was found.
+ * SCSI FIFO data port. When one to three bytes are left in the channel FIFO,
+ * the flush routine reads one word here and copies those bytes out of it. The
+ * kernel's DMA routines never store to it.
  */
-/* scsi_fifo: rw32, space hpc1, reset unknown; shipped code */
-#define HPC1_SCSI_FIFO_OFFSET                        0x9cu /* inferred */
+/* scsi_fifo: rw32, space hpc1, reset unknown */
+#define HPC1_SCSI_FIFO_OFFSET                        0x9cu /* established */
 
 /*
  * Parallel port byte count with the strobe timing fields. The header gives
