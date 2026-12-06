@@ -64,6 +64,14 @@ IP59_1CPU name anywhere).
    PROM text, its interface-board assembly, and whether the manufacturing-ID data behind the graphics board differ by
    board.
 
+9. **Unknown (a peer answer said "optional on both boards", not supported by the guide).** Whether a Tezro is sold or
+   runs without the V12, on either board. Guide 007-4564-001 (printed pp. 23 and 29 to 30) says the workstation "features VPro
+   graphics" and names one of the interface board's XIO slots as the VPro slot ("one for the VPro graphics board, and one
+   for the DMediaPro DM3-to-VBOB board"); the interface board of a one-processor workstation is stated to have one XIO slot
+   (the note under Figure 2-5). It calls only the second slot's board, the dual-channel display daughterboard and the media options optional. No
+   capture in the store lists a Tezro with no graphics board. Settled by a sales configuration list or a capture of a Tezro
+   without a graphics board.
+
 What would settle the unknowns: one capture from any one-processor Tezro with VPro (`hinv -mv`, `gfxinfo -vv`, a
 verbose PROM boot showing the "Found PIC" and Odyssey lines); and one 32-bit read each of widget 0's identity word
 (0x9200000000000004) and link 12's status and auxiliary words from the PROM monitor on a Tezro.
