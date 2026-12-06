@@ -2,7 +2,7 @@
 <!-- generated from devices/shub/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 5dfa5d6136b4c08fae308128945a80b9894d121bfe2998c1cf84611b70a906e3 -->
+<!-- input sha256 65bcbb835def916af5376570242434a2f0762e8147e54222a56d44da41fd823c -->
 <genxml unit="shub" prefix="SHUB" title="SHub 1 registers outside the I/O interface: interrupts, local block, real-time clock, PIO write status, TLB purge, junk bus LEDs">
   <doc>SHub 1 offsets as the SGI Linux ia64 platform header defines them (SH1_ names), relative to the node's register space; the SHub 2 overlay changes them. Every register is 64 bits wide unless noted, because the kernel reaches all of them with 64-bit loads and stores. The header gives neither the unit a register belongs to nor reset values; the unit named in each doc is inferred from the register's name prefix and address block. Reset values are unknown except where the header's INIT macro names a value, which is recorded as inferred. Roles are paraphrased from the header comments and the kernel's use. For a register Linux does not define, a register-level grade of established covers the offset, width and direction read in the PROM image; what the register means is graded in its fields and doc, inferred unless stated.</doc>
   <struct name="CHIP_ID" size="8" grade="established" from="SAL 5.04 PROM site 0xffa0be1c (read), 0xffa0f8c0 (storage of the fields), 0xffa0f7e0 (table walk), 0xffa959a6 (compare against 17251)" register="yes" offset="0x100000000" access="r" reset="unknown">
@@ -477,7 +477,7 @@
     <field name="skid" start="0" size="6" type="uint" grade="established" from="SGI Linux 2.4 ia64 SN2 header"/>
   </struct>
   <struct name="PI_REG_2001_0100" size="8" grade="established" from="SAL 5.04 PROM site 0xffc4e800 and 0xffc4e816 (read-modify-write); Linux v5.3 defines no name" register="yes" offset="0x120010100" access="rw" reset="unknown">
-    <doc>FSB system agent configuration (SH_FSB_SYSTEM_AGENT_CONFIG in the SGI 2.4 SN2 header at Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5 and in the PROM's name table; the key is our earlier label). SAL_A reads it and writes it back with bit 24 (serialize_fsb_en) set, using the read value for nothing else. The PROM sets bit 24 around the NASID change in 0xffa976e0 and around writes to 0x120000000. Any reset value is tolerated; bit 24 must be settable and read back as written.</doc>
+    <doc>FSB system agent configuration (SH_FSB_SYSTEM_AGENT_CONFIG in the SGI 2.4 SN2 header at Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5 and in the PROM's name table; the key is our earlier label). SAL_A reads it, ORs in bit 24 (serialize_fsb_en) and writes the result back, so every other bit keeps the value it read (decoded from the bundles: ld8, movl of the bit 24 constant, or, st8). The PROM sets bit 24 around the NASID change in 0xffa976e0 and around writes to 0x120000000. Any reset value is tolerated; bit 24 must be settable and read back as written.</doc>
     <field name="bit24" start="24" size="1" type="uint" grade="established"/>
     <field name="bit17" start="17" size="1" type="uint" grade="established"/>
     <field name="bit3" start="3" size="1" type="uint" grade="established"/>

@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 5dfa5d6136b4c08fae308128945a80b9894d121bfe2998c1cf84611b70a906e3 */
+/* input sha256 65bcbb835def916af5376570242434a2f0762e8147e54222a56d44da41fd823c */
 /* SHub 1 registers outside the I/O interface: interrupts, local block,
  * real-time clock, PIO write status, TLB purge, junk bus LEDs */
 #ifndef SHUB_GEN_H
@@ -1918,11 +1918,12 @@
 /*
  * FSB system agent configuration (SH_FSB_SYSTEM_AGENT_CONFIG in the SGI 2.4 SN2
  * header at Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5 and in the
- * PROM's name table; the key is our earlier label). SAL_A reads it and writes
- * it back with bit 24 (serialize_fsb_en) set, using the read value for nothing
- * else. The PROM sets bit 24 around the NASID change in 0xffa976e0 and around
- * writes to 0x120000000. Any reset value is tolerated; bit 24 must be settable
- * and read back as written.
+ * PROM's name table; the key is our earlier label). SAL_A reads it, ORs in bit
+ * 24 (serialize_fsb_en) and writes the result back, so every other bit keeps
+ * the value it read (decoded from the bundles: ld8, movl of the bit 24
+ * constant, or, st8). The PROM sets bit 24 around the NASID change in
+ * 0xffa976e0 and around writes to 0x120000000. Any reset value is tolerated;
+ * bit 24 must be settable and read back as written.
  */
 /* pi_reg_2001_0100: rw64, reset unknown; SAL 5.04 PROM site 0xffc4e800 and
  * 0xffc4e816 (read-modify-write); Linux v5.3 defines no name */

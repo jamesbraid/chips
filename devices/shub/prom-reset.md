@@ -41,7 +41,7 @@ SAL_A is entered twice: reason 3 first (PAL asks which PAL pair to use), then, a
 |---|---|---|---|---|---|
 | A1 | `0xffc4e7f0` | W64 `0x8000_0081_1002_0000` | `0x0000_0000_1503_1010` (bits 28, 26, 24, 17, 16, 12, 4 set) | the write is accepted; the constant appears nowhere else in SAL_A or SAL_B, so it is never read back (a search for the address constant, not a trace) | established (access); unknown (meaning) |
 | A2 | `0xffc4e800` | R64 `0x8000_0081_2001_0100` | whole word | the value is used only as the base of A3; no test, no branch; any value | established |
-| A3 | `0xffc4e816` | W64 same address | A2 value with bit 24 set | bit 24 must be settable; the later write-enable use (SAL_B `0xffa97796`, below) needs it to read back as written | established (access); inferred (role) |
+| A3 | `0xffc4e816` | W64 same address | A2 value with bit 24 set: the bundles at `0xffc4e800` and `0xffc4e810` decode as `ld8 r12=[r11]`, `movl r9=0x1000000`, `or r12=r12,r9`, `st8 [r11]=r12`, so the read value is used and every other bit is written back as read | bit 24 must be settable; the later write-enable use (SAL_B `0xffa97796`, below) needs it to read back as written | established (access); inferred (role) |
 | A4 | `0xffc4e866` | R64 `0x8000_0081_5003_1510` | whole word (progress history of slice 1) | value used only as LED data; any value | established |
 | A5 | `0xffc4e8c0` | W16 `0x8000_0087_fed1_0000` | `(A4 | 0x60) & 0xffff` | accepted | established |
 | A6 | `0xffc4e906` | R64 `0x8000_0081_5003_1530` | whole word (history of slice 3) | as A4 | established |

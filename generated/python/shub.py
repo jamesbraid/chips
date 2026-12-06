@@ -1,7 +1,7 @@
 """generated from devices/shub/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 5dfa5d6136b4c08fae308128945a80b9894d121bfe2998c1cf84611b70a906e3
+input sha256 65bcbb835def916af5376570242434a2f0762e8147e54222a56d44da41fd823c
 SHub 1 registers outside the I/O interface: interrupts, local block, real-time clock, PIO write status, TLB purge, junk bus LEDs"""
 
 UNIT = 'shub'
