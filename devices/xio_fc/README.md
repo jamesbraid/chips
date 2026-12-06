@@ -496,7 +496,7 @@ or the firmware's PCI scan. The kudzu repository's kernel I/O page names the slo
 
 #### What the IP30 PROM does with a PCI card on an XIO Bridge
 
-From the 6.5.30 IP30 PROM (SHA-256 `ee4722ca…`, routine at 0x1fc53218, started from the bridge set-up at
+[The PROM's PCI assignment pass](../../platforms/ip30/prom-pci-assignment.md) has the branch-by-branch read. From the 6.5.30 IP30 PROM (SHA-256 `ee4722ca…`, routine at 0x1fc53218, started from the bridge set-up at
 0x1fc52a38) and the 6.5-base PROM (SHA-256 `73bf1087…`, same routine at 0x1fc54560 to 0x1fc54a20). It runs for
 every XBridge widget, and for a Bridge widget whose status bit 0x20 (PCI mode) is set, whether or not the
 widget is the boot path (E). For each slot with a non-zero ID word it clears the command word, walks BARs at

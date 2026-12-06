@@ -2603,7 +2603,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":7280,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"platforms/ip32/prom-firmware-console.md#receive-and-transmit","grade":"named-only","row":7288,"section":"Receive and transmit","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":7291,"section":"Window and how it is reached","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":7292,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip30/prom-pci-assignment.md#short-answers","grade":"named-only","row":7292,"section":"Short answers","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":7296,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"platforms/ip12/caches.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":7303,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":7305,"section":"Access sequences","state":"To do"}
@@ -6491,7 +6491,7 @@
 {"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":23997,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"platforms/ip32/prom-firmware-console.md#receive-and-transmit","grade":"named-only","row":24019,"section":"Receive and transmit","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":24022,"section":"Window and how it is reached","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":24023,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip30/prom-pci-assignment.md#short-answers","grade":"named-only","row":24023,"section":"Short answers","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":24027,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"platforms/ip12/caches.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":24034,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":24036,"section":"Access sequences","state":"To do"}
@@ -9629,7 +9629,7 @@
 {"doc":"references/indigo-challenge-era-holdings.md#shared-boards-mc-hpc1-everest-backplane-ebus-io4-and-options","grade":"named-only","row":37763,"section":"Shared boards: MC, HPC1, Everest backplane, EBus, IO4 and options","state":"To do"}
 {"doc":"platforms/ip32/prom-firmware-console.md#receive-and-transmit","grade":"named-only","row":37810,"section":"Receive and transmit","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":37813,"section":"Window and how it is reached","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":37814,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip30/prom-pci-assignment.md#short-answers","grade":"named-only","row":37814,"section":"Short answers","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":37818,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"platforms/ip12/caches.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":37825,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":37827,"section":"Access sequences","state":"To do"}
@@ -12813,7 +12813,7 @@
 {"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":54268,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"platforms/ip32/prom-firmware-console.md#receive-and-transmit","grade":"named-only","row":54290,"section":"Receive and transmit","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":54293,"section":"Window and how it is reached","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":54294,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip30/prom-pci-assignment.md#short-answers","grade":"named-only","row":54294,"section":"Short answers","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":54298,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"platforms/ip12/caches.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":54305,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":54307,"section":"Access sequences","state":"To do"}
@@ -16362,7 +16362,7 @@
 {"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":70783,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"platforms/ip32/prom-firmware-console.md#receive-and-transmit","grade":"named-only","row":70807,"section":"Receive and transmit","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":70810,"section":"Window and how it is reached","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":70811,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip30/prom-pci-assignment.md#short-answers","grade":"named-only","row":70811,"section":"Short answers","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":70816,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"platforms/ip12/caches.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":70823,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":70825,"section":"Access sequences","state":"To do"}
@@ -19958,7 +19958,7 @@
 {"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":88823,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"platforms/ip32/prom-firmware-console.md#receive-and-transmit","grade":"named-only","row":88845,"section":"Receive and transmit","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":88848,"section":"Window and how it is reached","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":88849,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip30/prom-pci-assignment.md#short-answers","grade":"named-only","row":88849,"section":"Short answers","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":88853,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"platforms/ip12/caches.md#still-unknown-and-what-would-settle-it","grade":"named-only","row":88860,"section":"Still unknown, and what would settle it","state":"To do"}
 {"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":88862,"section":"Access sequences","state":"To do"}
