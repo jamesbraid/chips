@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 f2a4608fdbd4d27b2b24f58edb32836d773001a7aa22d33d2182003f5024c51a */
+/* input sha256 3b408061a3d742625865f62feb4bff9ac599d7951fda594be70158aaf68c6e28 */
 /* SGI MC memory controller of the R4000 Indigo, Indy and Indigo2: CPU control,
  * GIO arbitration, memory configuration, error reporting and the graphics DMA
  * engine */
@@ -382,9 +382,9 @@
 /* cpu_memacc: rw32, space mc, reset 0x1454333; MC Chip Specification, section
  * 5.13; shipped code */
 #define MC_CPU_MEMACC_OFFSET                         0xd4u /* established */
-#define MC_CPU_MEMACC_BIG_ALIAS_SHIFT                29 /* established */
-#define MC_CPU_MEMACC_BIG_ALIAS_MASK                 0x1u
-#define MC_CPU_MEMACC_BIG_ALIAS_INPLACE (MC_CPU_MEMACC_BIG_ALIAS_MASK << MC_CPU_MEMACC_BIG_ALIAS_SHIFT)
+#define MC_CPU_MEMACC_ALIAS_512M_SHIFT               29 /* established */
+#define MC_CPU_MEMACC_ALIAS_512M_MASK                0x1u
+#define MC_CPU_MEMACC_ALIAS_512M_INPLACE (MC_CPU_MEMACC_ALIAS_512M_MASK << MC_CPU_MEMACC_ALIAS_512M_SHIFT)
 #define MC_CPU_MEMACC_CAS_HALF_SHIFT                 28 /* established */
 #define MC_CPU_MEMACC_CAS_HALF_MASK                  0x1u
 #define MC_CPU_MEMACC_CAS_HALF_INPLACE (MC_CPU_MEMACC_CAS_HALF_MASK << MC_CPU_MEMACC_CAS_HALF_SHIFT)
@@ -418,9 +418,9 @@
 /* gio_memacc: rw32, space mc, reset 0x4333; MC Chip Specification, section
  * 5.13; shipped code */
 #define MC_GIO_MEMACC_OFFSET                         0xdcu /* established */
-#define MC_GIO_MEMACC_BIG_ALIAS_SHIFT                29 /* established */
-#define MC_GIO_MEMACC_BIG_ALIAS_MASK                 0x1u
-#define MC_GIO_MEMACC_BIG_ALIAS_INPLACE (MC_GIO_MEMACC_BIG_ALIAS_MASK << MC_GIO_MEMACC_BIG_ALIAS_SHIFT)
+#define MC_GIO_MEMACC_ALIAS_512M_SHIFT               29 /* established */
+#define MC_GIO_MEMACC_ALIAS_512M_MASK                0x1u
+#define MC_GIO_MEMACC_ALIAS_512M_INPLACE (MC_GIO_MEMACC_ALIAS_512M_MASK << MC_GIO_MEMACC_ALIAS_512M_SHIFT)
 #define MC_GIO_MEMACC_ADDR_HALF_SHIFT                17 /* established */
 #define MC_GIO_MEMACC_ADDR_HALF_MASK                 0x1u
 #define MC_GIO_MEMACC_ADDR_HALF_INPLACE (MC_GIO_MEMACC_ADDR_HALF_MASK << MC_GIO_MEMACC_ADDR_HALF_SHIFT)
@@ -597,35 +597,35 @@
  * causes and drops the DMA-done interrupt by writing zero (kernel, Indigo
  * PROM), the diagnostic clears one bit by writing back the value it read with
  * that bit cleared, and the context-switch diagnostic saves the register and
- * writes it back. With dma_ctl.ie set, the engine raises its interrupt output
- * (int_dma_done, INT2 local-0 bit 4) when it stops on any of these causes,
- * errors included: the diagnostic receives an interrupt for each of its five
- * error cases and for completion. A stop with an error cause can also show the
- * complete bit, in which case the kernel believes complete and ignores the
+ * writes it back. With dma_ctl.irq_enable set, the engine raises its interrupt
+ * output (int_dma_done, INT2 local-0 bit 4) when it stops on any of these
+ * causes, errors included: the diagnostic receives an interrupt for each of its
+ * five error cases and for completion. A stop with an error cause can also show
+ * the complete bit, in which case the kernel believes complete and ignores the
  * error bits. The reset value is unknown. A qtest can check that a write of
  * zero clears every cause and deasserts the interrupt output, that a write of a
  * value stores it, and that a finished DMA sets bit 3.
  */
 /* dma_cause: rw32, space mc, reset unknown */
 #define MC_DMA_CAUSE_OFFSET                          0x164u /* established */
-#define MC_DMA_CAUSE_BPTE_SHIFT                      5 /* established */
-#define MC_DMA_CAUSE_BPTE_MASK                       0x1u
-#define MC_DMA_CAUSE_BPTE_INPLACE (MC_DMA_CAUSE_BPTE_MASK << MC_DMA_CAUSE_BPTE_SHIFT)
-#define MC_DMA_CAUSE_BMEM_SHIFT                      4 /* established */
-#define MC_DMA_CAUSE_BMEM_MASK                       0x1u
-#define MC_DMA_CAUSE_BMEM_INPLACE (MC_DMA_CAUSE_BMEM_MASK << MC_DMA_CAUSE_BMEM_SHIFT)
+#define MC_DMA_CAUSE_TABLE_NOT_MEMORY_SHIFT          5 /* established */
+#define MC_DMA_CAUSE_TABLE_NOT_MEMORY_MASK           0x1u
+#define MC_DMA_CAUSE_TABLE_NOT_MEMORY_INPLACE (MC_DMA_CAUSE_TABLE_NOT_MEMORY_MASK << MC_DMA_CAUSE_TABLE_NOT_MEMORY_SHIFT)
+#define MC_DMA_CAUSE_PHYS_NOT_MEMORY_SHIFT           4 /* established */
+#define MC_DMA_CAUSE_PHYS_NOT_MEMORY_MASK            0x1u
+#define MC_DMA_CAUSE_PHYS_NOT_MEMORY_INPLACE (MC_DMA_CAUSE_PHYS_NOT_MEMORY_MASK << MC_DMA_CAUSE_PHYS_NOT_MEMORY_SHIFT)
 #define MC_DMA_CAUSE_COMPLETE_SHIFT                  3 /* established */
 #define MC_DMA_CAUSE_COMPLETE_MASK                   0x1u
 #define MC_DMA_CAUSE_COMPLETE_INPLACE (MC_DMA_CAUSE_COMPLETE_MASK << MC_DMA_CAUSE_COMPLETE_SHIFT)
-#define MC_DMA_CAUSE_CLEAN_SHIFT                     2 /* inferred */
-#define MC_DMA_CAUSE_CLEAN_MASK                      0x1u
-#define MC_DMA_CAUSE_CLEAN_INPLACE (MC_DMA_CAUSE_CLEAN_MASK << MC_DMA_CAUSE_CLEAN_SHIFT)
-#define MC_DMA_CAUSE_UTLBMISS_SHIFT                  1 /* established */
-#define MC_DMA_CAUSE_UTLBMISS_MASK                   0x1u
-#define MC_DMA_CAUSE_UTLBMISS_INPLACE (MC_DMA_CAUSE_UTLBMISS_MASK << MC_DMA_CAUSE_UTLBMISS_SHIFT)
-#define MC_DMA_CAUSE_PAGEFAULT_SHIFT                 0 /* established */
-#define MC_DMA_CAUSE_PAGEFAULT_MASK                  0x1u
-#define MC_DMA_CAUSE_PAGEFAULT_INPLACE (MC_DMA_CAUSE_PAGEFAULT_MASK << MC_DMA_CAUSE_PAGEFAULT_SHIFT)
+#define MC_DMA_CAUSE_PTE_NOT_DIRTY_SHIFT             2 /* inferred */
+#define MC_DMA_CAUSE_PTE_NOT_DIRTY_MASK              0x1u
+#define MC_DMA_CAUSE_PTE_NOT_DIRTY_INPLACE (MC_DMA_CAUSE_PTE_NOT_DIRTY_MASK << MC_DMA_CAUSE_PTE_NOT_DIRTY_SHIFT)
+#define MC_DMA_CAUSE_TLB_MISS_SHIFT                  1 /* established */
+#define MC_DMA_CAUSE_TLB_MISS_MASK                   0x1u
+#define MC_DMA_CAUSE_TLB_MISS_INPLACE (MC_DMA_CAUSE_TLB_MISS_MASK << MC_DMA_CAUSE_TLB_MISS_SHIFT)
+#define MC_DMA_CAUSE_PTE_INVALID_SHIFT               0 /* established */
+#define MC_DMA_CAUSE_PTE_INVALID_MASK                0x1u
+#define MC_DMA_CAUSE_PTE_INVALID_INPLACE (MC_DMA_CAUSE_PTE_INVALID_MASK << MC_DMA_CAUSE_PTE_INVALID_SHIFT)
 
 /*
  * Graphics DMA control. Field positions are the diagnostic's own definitions;
@@ -638,51 +638,52 @@
  * interrupt; the kernel physical path and the revision-0 descriptor path clear
  * bits 8 and 4. The 4.0.5G PROM DMA test and the Diagnostics 5.2 standalone
  * diagnostic image (ide) write 0x2000400d (8-byte entries, translation off,
- * interrupt off) and print the decoding 'Tlim 512 Slim 4' and 'PHYS, No Int,
- * Cache 32 words, Page 4k, PTE 8 bytes'; the 6.5 ide writes 0x2000400c (4-byte
- * entries). Those strings confirm the positions of pte_size, page_size (0 = 4
- * KiB), cache_size (3 = 32 words), ie, xlate, slim and tlim [binary]. Both
+ * interrupt off) and their decoding text reports two limits of 512 and 4,
+ * translation off, interrupt off, a 32-word cache line, 4 KiB pages and 8-byte
+ * entries; the 6.5 ide writes 0x2000400c (4-byte entries). That text confirms
+ * the positions of pte_width, page_16k (0 = 4 KiB), cache_line_words (3 = 32
+ * words), irq_enable, tlb_translate, slave_limit and tlb_limit [binary]. Both
  * Indigo PROMs write zero before their memory-clear fill [binary] (translation
  * off, 4-byte entries, 4 KiB pages, cache line 4 words and both limits 0 by the
  * field layout). What the two limit fields and the cache-line field do inside
  * the engine is not stated by any held source (the names say a TLB-side limit
  * and a slave-side limit; the cache-line size presumably sets the coherency
  * granularity for snooped transfers). The reset value is unknown. A qtest can
- * check that all defined fields store, that clearing xlate makes the memory
- * address physical, and that ie gates the interrupt output.
+ * check that all defined fields store, that clearing tlb_translate makes the
+ * memory address physical, and that irq_enable gates the interrupt output.
  */
 /* dma_ctl: rw32, space mc, reset unknown */
 #define MC_DMA_CTL_OFFSET                            0x16cu /* established */
-#define MC_DMA_CTL_TLIM_SHIFT                        20 /* unknown */
-#define MC_DMA_CTL_TLIM_MASK                         0x3ffu
-#define MC_DMA_CTL_TLIM_INPLACE (MC_DMA_CTL_TLIM_MASK << MC_DMA_CTL_TLIM_SHIFT)
-#define MC_DMA_CTL_SLIM_SHIFT                        12 /* unknown */
-#define MC_DMA_CTL_SLIM_MASK                         0x1fu
-#define MC_DMA_CTL_SLIM_INPLACE (MC_DMA_CTL_SLIM_MASK << MC_DMA_CTL_SLIM_SHIFT)
-#define MC_DMA_CTL_DECSLV_SHIFT                      9 /* inferred */
-#define MC_DMA_CTL_DECSLV_MASK                       0x1u
-#define MC_DMA_CTL_DECSLV_INPLACE (MC_DMA_CTL_DECSLV_MASK << MC_DMA_CTL_DECSLV_SHIFT)
-#define MC_DMA_CTL_XLATE_SHIFT                       8 /* established */
-#define MC_DMA_CTL_XLATE_MASK                        0x1u
-#define MC_DMA_CTL_XLATE_INPLACE (MC_DMA_CTL_XLATE_MASK << MC_DMA_CTL_XLATE_SHIFT)
-#define MC_DMA_CTL_IE_SHIFT                          4 /* established */
-#define MC_DMA_CTL_IE_MASK                           0x1u
-#define MC_DMA_CTL_IE_INPLACE (MC_DMA_CTL_IE_MASK << MC_DMA_CTL_IE_SHIFT)
-#define MC_DMA_CTL_CACHE_SIZE_SHIFT                  2 /* unknown */
-#define MC_DMA_CTL_CACHE_SIZE_MASK                   0x3u
-#define MC_DMA_CTL_CACHE_SIZE_INPLACE (MC_DMA_CTL_CACHE_SIZE_MASK << MC_DMA_CTL_CACHE_SIZE_SHIFT)
-#define MC_DMA_CTL_CACHE_SIZE_WORDS_4                0 /* unknown */
-#define MC_DMA_CTL_CACHE_SIZE_WORDS_8                1 /* unknown */
-#define MC_DMA_CTL_CACHE_SIZE_WORDS_16               2 /* unknown */
-#define MC_DMA_CTL_CACHE_SIZE_WORDS_32               3 /* established */
-#define MC_DMA_CTL_PAGE_SIZE_SHIFT                   1 /* unknown */
-#define MC_DMA_CTL_PAGE_SIZE_MASK                    0x1u
-#define MC_DMA_CTL_PAGE_SIZE_INPLACE (MC_DMA_CTL_PAGE_SIZE_MASK << MC_DMA_CTL_PAGE_SIZE_SHIFT)
-#define MC_DMA_CTL_PAGE_SIZE_FOUR_KIB                0 /* established */
-#define MC_DMA_CTL_PAGE_SIZE_SIXTEEN_KIB             1 /* unknown */
-#define MC_DMA_CTL_PTE_SIZE_SHIFT                    0 /* established */
-#define MC_DMA_CTL_PTE_SIZE_MASK                     0x1u
-#define MC_DMA_CTL_PTE_SIZE_INPLACE (MC_DMA_CTL_PTE_SIZE_MASK << MC_DMA_CTL_PTE_SIZE_SHIFT)
+#define MC_DMA_CTL_TLB_LIMIT_SHIFT                   20 /* unknown */
+#define MC_DMA_CTL_TLB_LIMIT_MASK                    0x3ffu
+#define MC_DMA_CTL_TLB_LIMIT_INPLACE (MC_DMA_CTL_TLB_LIMIT_MASK << MC_DMA_CTL_TLB_LIMIT_SHIFT)
+#define MC_DMA_CTL_SLAVE_LIMIT_SHIFT                 12 /* unknown */
+#define MC_DMA_CTL_SLAVE_LIMIT_MASK                  0x1fu
+#define MC_DMA_CTL_SLAVE_LIMIT_INPLACE (MC_DMA_CTL_SLAVE_LIMIT_MASK << MC_DMA_CTL_SLAVE_LIMIT_SHIFT)
+#define MC_DMA_CTL_SLAVE_COUNT_DOWN_SHIFT            9 /* inferred */
+#define MC_DMA_CTL_SLAVE_COUNT_DOWN_MASK             0x1u
+#define MC_DMA_CTL_SLAVE_COUNT_DOWN_INPLACE (MC_DMA_CTL_SLAVE_COUNT_DOWN_MASK << MC_DMA_CTL_SLAVE_COUNT_DOWN_SHIFT)
+#define MC_DMA_CTL_TLB_TRANSLATE_SHIFT               8 /* established */
+#define MC_DMA_CTL_TLB_TRANSLATE_MASK                0x1u
+#define MC_DMA_CTL_TLB_TRANSLATE_INPLACE (MC_DMA_CTL_TLB_TRANSLATE_MASK << MC_DMA_CTL_TLB_TRANSLATE_SHIFT)
+#define MC_DMA_CTL_IRQ_ENABLE_SHIFT                  4 /* established */
+#define MC_DMA_CTL_IRQ_ENABLE_MASK                   0x1u
+#define MC_DMA_CTL_IRQ_ENABLE_INPLACE (MC_DMA_CTL_IRQ_ENABLE_MASK << MC_DMA_CTL_IRQ_ENABLE_SHIFT)
+#define MC_DMA_CTL_CACHE_LINE_WORDS_SHIFT            2 /* unknown */
+#define MC_DMA_CTL_CACHE_LINE_WORDS_MASK             0x3u
+#define MC_DMA_CTL_CACHE_LINE_WORDS_INPLACE (MC_DMA_CTL_CACHE_LINE_WORDS_MASK << MC_DMA_CTL_CACHE_LINE_WORDS_SHIFT)
+#define MC_DMA_CTL_CACHE_LINE_WORDS_WORDS_4          0 /* unknown */
+#define MC_DMA_CTL_CACHE_LINE_WORDS_WORDS_8          1 /* unknown */
+#define MC_DMA_CTL_CACHE_LINE_WORDS_WORDS_16         2 /* unknown */
+#define MC_DMA_CTL_CACHE_LINE_WORDS_WORDS_32         3 /* established */
+#define MC_DMA_CTL_PAGE_16K_SHIFT                    1 /* unknown */
+#define MC_DMA_CTL_PAGE_16K_MASK                     0x1u
+#define MC_DMA_CTL_PAGE_16K_INPLACE (MC_DMA_CTL_PAGE_16K_MASK << MC_DMA_CTL_PAGE_16K_SHIFT)
+#define MC_DMA_CTL_PAGE_16K_FOUR_KIB                 0 /* established */
+#define MC_DMA_CTL_PAGE_16K_SIXTEEN_KIB              1 /* unknown */
+#define MC_DMA_CTL_PTE_WIDTH_SHIFT                   0 /* established */
+#define MC_DMA_CTL_PTE_WIDTH_MASK                    0x1u
+#define MC_DMA_CTL_PTE_WIDTH_INPLACE (MC_DMA_CTL_PTE_WIDTH_MASK << MC_DMA_CTL_PTE_WIDTH_SHIFT)
 
 /*
  * DMA TLB entry high word, four entries (the pairs sit 0x10 apart, high word
@@ -740,15 +741,15 @@
 #define MC_RPSS_CTR_OFFSET                           0x1004u /* established */
 
 /*
- * DMA memory address in bytes, virtual or physical according to dma_ctl.xlate.
- * Any byte alignment is accepted for the start. It advances as the DMA runs:
- * after a stop or fault it holds an address in the page that stopped the engine
- * (the kernel uses it to find the faulting page) and the engine resumes from
- * it, so a context switch can save and restore it. With the mode increment bit
- * clear the diagnostic starts at the last byte of the buffer and the address
- * counts down. The reset value is unknown. A qtest can check readback, and that
- * after a physical-mode DMA it has moved by the bytes transferred (inferred for
- * the exact value).
+ * DMA memory address in bytes, virtual or physical according to
+ * dma_ctl.tlb_translate. Any byte alignment is accepted for the start. It
+ * advances as the DMA runs: after a stop or fault it holds an address in the
+ * page that stopped the engine (the kernel uses it to find the faulting page)
+ * and the engine resumes from it, so a context switch can save and restore it.
+ * With the mode increment bit clear the diagnostic starts at the last byte of
+ * the buffer and the address counts down. The reset value is unknown. A qtest
+ * can check readback, and that after a physical-mode DMA it has moved by the
+ * bytes transferred (inferred for the exact value).
  */
 /* dma_memadr: rw32, space mc, reset unknown */
 #define MC_DMA_MEMADR_OFFSET                         0x2004u /* established */
@@ -853,24 +854,24 @@
  */
 /* dma_mode: rw32, space mc, reset unknown */
 #define MC_DMA_MODE_OFFSET                           0x2034u /* established */
-#define MC_DMA_MODE_LBURST_SHIFT                     6 /* inferred */
-#define MC_DMA_MODE_LBURST_MASK                      0x1u
-#define MC_DMA_MODE_LBURST_INPLACE (MC_DMA_MODE_LBURST_MASK << MC_DMA_MODE_LBURST_SHIFT)
+#define MC_DMA_MODE_LONG_BURST_SHIFT                 6 /* inferred */
+#define MC_DMA_MODE_LONG_BURST_MASK                  0x1u
+#define MC_DMA_MODE_LONG_BURST_INPLACE (MC_DMA_MODE_LONG_BURST_MASK << MC_DMA_MODE_LONG_BURST_SHIFT)
 #define MC_DMA_MODE_SNOOP_SHIFT                      5 /* inferred */
 #define MC_DMA_MODE_SNOOP_MASK                       0x1u
 #define MC_DMA_MODE_SNOOP_INPLACE (MC_DMA_MODE_SNOOP_MASK << MC_DMA_MODE_SNOOP_SHIFT)
-#define MC_DMA_MODE_INCA_SHIFT                       4 /* inferred */
-#define MC_DMA_MODE_INCA_MASK                        0x1u
-#define MC_DMA_MODE_INCA_INPLACE (MC_DMA_MODE_INCA_MASK << MC_DMA_MODE_INCA_SHIFT)
+#define MC_DMA_MODE_INCREMENT_SHIFT                  4 /* inferred */
+#define MC_DMA_MODE_INCREMENT_MASK                   0x1u
+#define MC_DMA_MODE_INCREMENT_INPLACE (MC_DMA_MODE_INCREMENT_MASK << MC_DMA_MODE_INCREMENT_SHIFT)
 #define MC_DMA_MODE_FILL_SHIFT                       3 /* inferred */
 #define MC_DMA_MODE_FILL_MASK                        0x1u
 #define MC_DMA_MODE_FILL_INPLACE (MC_DMA_MODE_FILL_MASK << MC_DMA_MODE_FILL_SHIFT)
 #define MC_DMA_MODE_SYNC_SHIFT                       2 /* inferred */
 #define MC_DMA_MODE_SYNC_MASK                        0x1u
 #define MC_DMA_MODE_SYNC_INPLACE (MC_DMA_MODE_SYNC_MASK << MC_DMA_MODE_SYNC_SHIFT)
-#define MC_DMA_MODE_GTOH_SHIFT                       1 /* inferred */
-#define MC_DMA_MODE_GTOH_MASK                        0x1u
-#define MC_DMA_MODE_GTOH_INPLACE (MC_DMA_MODE_GTOH_MASK << MC_DMA_MODE_GTOH_SHIFT)
+#define MC_DMA_MODE_GFX_TO_HOST_SHIFT                1 /* inferred */
+#define MC_DMA_MODE_GFX_TO_HOST_MASK                 0x1u
+#define MC_DMA_MODE_GFX_TO_HOST_INPLACE (MC_DMA_MODE_GFX_TO_HOST_MASK << MC_DMA_MODE_GFX_TO_HOST_SHIFT)
 
 /*
  * Working counters of the running transfer: the remaining zoom count and the
@@ -916,24 +917,24 @@
 #define MC_DMA_RUN_RUNNING_SHIFT                     6 /* established */
 #define MC_DMA_RUN_RUNNING_MASK                      0x1u
 #define MC_DMA_RUN_RUNNING_INPLACE (MC_DMA_RUN_RUNNING_MASK << MC_DMA_RUN_RUNNING_SHIFT)
-#define MC_DMA_RUN_BPTE_SHIFT                        5 /* established */
-#define MC_DMA_RUN_BPTE_MASK                         0x1u
-#define MC_DMA_RUN_BPTE_INPLACE (MC_DMA_RUN_BPTE_MASK << MC_DMA_RUN_BPTE_SHIFT)
-#define MC_DMA_RUN_BMEM_SHIFT                        4 /* established */
-#define MC_DMA_RUN_BMEM_MASK                         0x1u
-#define MC_DMA_RUN_BMEM_INPLACE (MC_DMA_RUN_BMEM_MASK << MC_DMA_RUN_BMEM_SHIFT)
+#define MC_DMA_RUN_TABLE_NOT_MEMORY_SHIFT            5 /* established */
+#define MC_DMA_RUN_TABLE_NOT_MEMORY_MASK             0x1u
+#define MC_DMA_RUN_TABLE_NOT_MEMORY_INPLACE (MC_DMA_RUN_TABLE_NOT_MEMORY_MASK << MC_DMA_RUN_TABLE_NOT_MEMORY_SHIFT)
+#define MC_DMA_RUN_PHYS_NOT_MEMORY_SHIFT             4 /* established */
+#define MC_DMA_RUN_PHYS_NOT_MEMORY_MASK              0x1u
+#define MC_DMA_RUN_PHYS_NOT_MEMORY_INPLACE (MC_DMA_RUN_PHYS_NOT_MEMORY_MASK << MC_DMA_RUN_PHYS_NOT_MEMORY_SHIFT)
 #define MC_DMA_RUN_COMPLETE_SHIFT                    3 /* established */
 #define MC_DMA_RUN_COMPLETE_MASK                     0x1u
 #define MC_DMA_RUN_COMPLETE_INPLACE (MC_DMA_RUN_COMPLETE_MASK << MC_DMA_RUN_COMPLETE_SHIFT)
-#define MC_DMA_RUN_CLEAN_SHIFT                       2 /* inferred */
-#define MC_DMA_RUN_CLEAN_MASK                        0x1u
-#define MC_DMA_RUN_CLEAN_INPLACE (MC_DMA_RUN_CLEAN_MASK << MC_DMA_RUN_CLEAN_SHIFT)
-#define MC_DMA_RUN_UTLBMISS_SHIFT                    1 /* established */
-#define MC_DMA_RUN_UTLBMISS_MASK                     0x1u
-#define MC_DMA_RUN_UTLBMISS_INPLACE (MC_DMA_RUN_UTLBMISS_MASK << MC_DMA_RUN_UTLBMISS_SHIFT)
-#define MC_DMA_RUN_PAGEFAULT_SHIFT                   0 /* established */
-#define MC_DMA_RUN_PAGEFAULT_MASK                    0x1u
-#define MC_DMA_RUN_PAGEFAULT_INPLACE (MC_DMA_RUN_PAGEFAULT_MASK << MC_DMA_RUN_PAGEFAULT_SHIFT)
+#define MC_DMA_RUN_PTE_NOT_DIRTY_SHIFT               2 /* inferred */
+#define MC_DMA_RUN_PTE_NOT_DIRTY_MASK                0x1u
+#define MC_DMA_RUN_PTE_NOT_DIRTY_INPLACE (MC_DMA_RUN_PTE_NOT_DIRTY_MASK << MC_DMA_RUN_PTE_NOT_DIRTY_SHIFT)
+#define MC_DMA_RUN_TLB_MISS_SHIFT                    1 /* established */
+#define MC_DMA_RUN_TLB_MISS_MASK                     0x1u
+#define MC_DMA_RUN_TLB_MISS_INPLACE (MC_DMA_RUN_TLB_MISS_MASK << MC_DMA_RUN_TLB_MISS_SHIFT)
+#define MC_DMA_RUN_PTE_INVALID_SHIFT                 0 /* established */
+#define MC_DMA_RUN_PTE_INVALID_MASK                  0x1u
+#define MC_DMA_RUN_PTE_INVALID_INPLACE (MC_DMA_RUN_PTE_INVALID_MASK << MC_DMA_RUN_PTE_INVALID_SHIFT)
 
 /*
  * Writes dma_memadr, loads the same defaults as dma_memadrd and starts the

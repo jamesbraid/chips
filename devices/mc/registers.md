@@ -1,7 +1,7 @@
 <!-- generated from devices/mc/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 f2a4608fdbd4d27b2b24f58edb32836d773001a7aa22d33d2182003f5024c51a -->
+<!-- input sha256 3b408061a3d742625865f62feb4bff9ac599d7951fda594be70158aaf68c6e28 -->
 
 # SGI MC memory controller of the R4000 Indigo, Indy and Indigo2: CPU control, GIO arbitration, memory configuration, error reporting and the graphics DMA engine
 
@@ -236,7 +236,7 @@ DRAM timing used for CPU accesses, in CPU clocks. The Indigo PROM writes 0x11453
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 29 | `big_alias` | established |  | shipped code (revision D); Linux asm/sgi/mc.h | Place the low-memory alias at 512 MiB. Revision D parts only, never the Indigo. |
+| 29 | `alias_512m` | established |  | shipped code (revision D); Linux asm/sgi/mc.h | Place the low-memory alias at 512 MiB. Revision D parts only, never the Indigo. |
 | 28 | `cas_half` | established |  | MC Chip Specification, section 5.13; shipped code | Hold CAS high for only half a cycle in page-mode reads; needed for three-cycle page-mode reads. |
 | 27:24 | `cbr` | established |  | MC Chip Specification, section 5.13; shipped code | Refresh: cycles CAS is low before RAS drops. |
 | 23:20 | `rasl` | established |  | MC Chip Specification, section 5.13; shipped code | Refresh: cycles RAS is high before CAS drops between lines. |
@@ -252,7 +252,7 @@ DRAM timing used for GIO accesses, in GIO clocks. The specification recommends w
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 29 | `big_alias` | established |  | shipped code (revision D); Linux asm/sgi/mc.h | As in the CPU register. Revision D only. |
+| 29 | `alias_512m` | established |  | shipped code (revision D); Linux asm/sgi/mc.h | As in the CPU register. Revision D only. |
 | 17 | `addr_half` | established |  | MC Chip Specification, section 5.13; shipped code | Change the column address on the falling clock edge. |
 | 16 | `cas_half` | established |  | MC Chip Specification, section 5.13; shipped code | Hold CAS high for half a cycle in page-mode reads. |
 | 15:12 | `rash` | established |  | MC Chip Specification, section 5.13; shipped code | Cycles RAS must stay high. |
@@ -340,31 +340,31 @@ GIO address substitution bits: the values the mask register's set bits take in t
 
 ### Register `dma_cause`
 
-Sticky cause bits of the graphics DMA engine. The engine sets a bit when a transfer stops for that reason; the low six bits of dma_run show the same bits. The register is ordinary read and write storage: software clears all causes and drops the DMA-done interrupt by writing zero (kernel, Indigo PROM), the diagnostic clears one bit by writing back the value it read with that bit cleared, and the context-switch diagnostic saves the register and writes it back. With dma_ctl.ie set, the engine raises its interrupt output (int_dma_done, INT2 local-0 bit 4) when it stops on any of these causes, errors included: the diagnostic receives an interrupt for each of its five error cases and for completion. A stop with an error cause can also show the complete bit, in which case the kernel believes complete and ignores the error bits. The reset value is unknown. A qtest can check that a write of zero clears every cause and deasserts the interrupt output, that a write of a value stores it, and that a finished DMA sets bit 3.
+Sticky cause bits of the graphics DMA engine. The engine sets a bit when a transfer stops for that reason; the low six bits of dma_run show the same bits. The register is ordinary read and write storage: software clears all causes and drops the DMA-done interrupt by writing zero (kernel, Indigo PROM), the diagnostic clears one bit by writing back the value it read with that bit cleared, and the context-switch diagnostic saves the register and writes it back. With dma_ctl.irq_enable set, the engine raises its interrupt output (int_dma_done, INT2 local-0 bit 4) when it stops on any of these causes, errors included: the diagnostic receives an interrupt for each of its five error cases and for completion. A stop with an error cause can also show the complete bit, in which case the kernel believes complete and ignores the error bits. The reset value is unknown. A qtest can check that a write of zero clears every cause and deasserts the interrupt output, that a write of a value stores it, and that a finished DMA sets bit 3.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 5 | `bpte` | established |  |  | The address of the page table named by a DMA TLB entry is not backed by memory (the diagnostic uses a table a little past 512 KiB). |
-| 4 | `bmem` | established |  |  | The translated physical address is not backed by memory (the diagnostic points a page-table entry 0x80 pages beyond its buffer). |
+| 5 | `table_not_memory` | established |  |  | The address of the page table named by a DMA TLB entry is not backed by memory (the diagnostic uses a table a little past 512 KiB). |
+| 4 | `phys_not_memory` | established |  |  | The translated physical address is not backed by memory (the diagnostic points a page-table entry 0x80 pages beyond its buffer). |
 | 3 | `complete` | established |  |  | The transfer finished. A stop through dma_stdma does not set it. |
-| 2 | `clean` | inferred |  |  | Inferred from the shipped diagnostic's message for this bit, "Attempt to access a write-protected page" [binary]: the page-table entry lacks the dirty bit. The host-to-graphics trigger is the source's claim and is unverified. Whether the engine checks dirty for every direction is not settled (the kernel's fault handler demands it only for graphics-to-host transfers). |
-| 1 | `utlbmiss` | established |  |  | No valid DMA TLB entry covers the segment of the address. A matching high word whose low word has the valid bit clear counts as a miss. |
-| 0 | `pagefault` | established |  |  | The page-table entry for the page had its valid bit clear. |
+| 2 | `pte_not_dirty` | inferred |  |  | Inferred from the shipped diagnostic's message for this bit, "Attempt to access a write-protected page" [binary]: the page-table entry lacks the dirty bit. The host-to-graphics trigger is the source's claim and is unverified. Whether the engine checks dirty for every direction is not settled (the kernel's fault handler demands it only for graphics-to-host transfers). |
+| 1 | `tlb_miss` | established |  |  | No valid DMA TLB entry covers the segment of the address. A matching high word whose low word has the valid bit clear counts as a miss. |
+| 0 | `pte_invalid` | established |  |  | The page-table entry for the page had its valid bit clear. |
 
 ### Register `dma_ctl`
 
-Graphics DMA control. Field positions are the diagnostic's own definitions; the kernel start-up writes 0x2000410c for 4 KiB pages and 4-byte page-table entries ([binary]; 0x2000410e for 16 KiB pages is [source] only), which decodes to a time limit of 512, a slave limit of 4, cache line 32 words, 4-byte entries, 4 KiB pages, interrupt off and translation ON (bit 8 is set in that constant). Each transfer then sets or clears the bits [binary]: the virtual path sets bit 8 and sets bit 4 only for a caller that wants the interrupt; the kernel physical path and the revision-0 descriptor path clear bits 8 and 4. The 4.0.5G PROM DMA test and the Diagnostics 5.2 standalone diagnostic image (ide) write 0x2000400d (8-byte entries, translation off, interrupt off) and print the decoding 'Tlim 512 Slim 4' and 'PHYS, No Int, Cache 32 words, Page 4k, PTE 8 bytes'; the 6.5 ide writes 0x2000400c (4-byte entries). Those strings confirm the positions of pte_size, page_size (0 = 4 KiB), cache_size (3 = 32 words), ie, xlate, slim and tlim [binary]. Both Indigo PROMs write zero before their memory-clear fill [binary] (translation off, 4-byte entries, 4 KiB pages, cache line 4 words and both limits 0 by the field layout). What the two limit fields and the cache-line field do inside the engine is not stated by any held source (the names say a TLB-side limit and a slave-side limit; the cache-line size presumably sets the coherency granularity for snooped transfers). The reset value is unknown. A qtest can check that all defined fields store, that clearing xlate makes the memory address physical, and that ie gates the interrupt output.
+Graphics DMA control. Field positions are the diagnostic's own definitions; the kernel start-up writes 0x2000410c for 4 KiB pages and 4-byte page-table entries ([binary]; 0x2000410e for 16 KiB pages is [source] only), which decodes to a time limit of 512, a slave limit of 4, cache line 32 words, 4-byte entries, 4 KiB pages, interrupt off and translation ON (bit 8 is set in that constant). Each transfer then sets or clears the bits [binary]: the virtual path sets bit 8 and sets bit 4 only for a caller that wants the interrupt; the kernel physical path and the revision-0 descriptor path clear bits 8 and 4. The 4.0.5G PROM DMA test and the Diagnostics 5.2 standalone diagnostic image (ide) write 0x2000400d (8-byte entries, translation off, interrupt off) and their decoding text reports two limits of 512 and 4, translation off, interrupt off, a 32-word cache line, 4 KiB pages and 8-byte entries; the 6.5 ide writes 0x2000400c (4-byte entries). That text confirms the positions of pte_width, page_16k (0 = 4 KiB), cache_line_words (3 = 32 words), irq_enable, tlb_translate, slave_limit and tlb_limit [binary]. Both Indigo PROMs write zero before their memory-clear fill [binary] (translation off, 4-byte entries, 4 KiB pages, cache line 4 words and both limits 0 by the field layout). What the two limit fields and the cache-line field do inside the engine is not stated by any held source (the names say a TLB-side limit and a slave-side limit; the cache-line size presumably sets the coherency granularity for snooped transfers). The reset value is unknown. A qtest can check that all defined fields store, that clearing tlb_translate makes the memory address physical, and that irq_enable gates the interrupt output.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 29:20 | `tlim` | unknown |  |  | TLB limit, bits 29:20. The position is from the shipped decoding text ('Tlim 512'), and the software value is 512. The meaning is unknown. |
-| 16:12 | `slim` | unknown |  |  | Slave limit, bits 16:12. The position is from the shipped decoding text ('Slim 4'), and the software value is 4. The meaning is unknown. |
-| 9 | `decslv` | inferred |  |  | Inferred that this tells the GIO slave to count addresses down, from the DMA count-direction bit of the GIO 64 byte-count cycle (specification chapter 4). The bit position is in source only; no held binary reads it. With it clear and the increment bit clear, only the memory side goes backwards. |
-| 8 | `xlate` | established |  |  | Translate the DMA memory address as virtual through the DMA TLB; clear means physical. |
-| 4 | `ie` | established |  |  | Enable the DMA interrupt output. |
-| 3:2 | `cache_size` | unknown | words_4=0, words_8=1, words_16=2, words_32=3 |  | Cache line size in words, bits 3:2. The position is from the shipped decoding text, which prints 32 words for 3; the other values are in source only. The effect inside the engine is not stated. |
-| 1 | `page_size` | unknown | four_kib=0, sixteen_kib=1 |  | Page size, bit 1. The position is from the shipped decoding text, which prints 4k for a clear bit; the 16 KiB value is in source only. With the entry size it sets the span of one DMA TLB segment: page size times page size divided by entry size (4 MiB for 4 KiB pages and 4-byte entries). |
-| 0 | `pte_size` | established |  |  | Size of a page-table entry in the tables the engine walks: 0 is 4 bytes, 1 is 8 bytes. |
+| 29:20 | `tlb_limit` | unknown |  |  | TLB limit, bits 29:20. The position is from the shipped decoding text, and the software value is 512. The meaning is unknown. |
+| 16:12 | `slave_limit` | unknown |  |  | Slave limit, bits 16:12. The position is from the shipped decoding text, and the software value is 4. The meaning is unknown. |
+| 9 | `slave_count_down` | inferred |  |  | Inferred that this tells the GIO slave to count addresses down, from the DMA count-direction bit of the GIO 64 byte-count cycle (specification chapter 4). The bit position is in source only; no held binary reads it. With it clear and the increment bit clear, only the memory side goes backwards. |
+| 8 | `tlb_translate` | established |  |  | Translate the DMA memory address as virtual through the DMA TLB; clear means physical. |
+| 4 | `irq_enable` | established |  |  | Enable the DMA interrupt output. |
+| 3:2 | `cache_line_words` | unknown | words_4=0, words_8=1, words_16=2, words_32=3 |  | Cache line size in words, bits 3:2. The position is from the shipped decoding text, which prints 32 words for 3; the other values are in source only. The effect inside the engine is not stated. |
+| 1 | `page_16k` | unknown | four_kib=0, sixteen_kib=1 |  | Page size, bit 1. The position is from the shipped decoding text, which reports 4 KiB for a clear bit; the 16 KiB value is in source only. With the entry size it sets the span of one DMA TLB segment: page size times page size divided by entry size (4 MiB for 4 KiB pages and 4-byte entries). |
+| 0 | `pte_width` | established |  |  | Size of a page-table entry in the tables the engine walks: 0 is 4 bytes, 1 is 8 bytes. |
 
 ### Register `dma_tlb_hi`
 
@@ -389,7 +389,7 @@ RPSS counter: 32 bits, read only, rolls over without an interrupt. It advances b
 
 ### Register `dma_memadr`
 
-DMA memory address in bytes, virtual or physical according to dma_ctl.xlate. Any byte alignment is accepted for the start. It advances as the DMA runs: after a stop or fault it holds an address in the page that stopped the engine (the kernel uses it to find the faulting page) and the engine resumes from it, so a context switch can save and restore it. With the mode increment bit clear the diagnostic starts at the last byte of the buffer and the address counts down. The reset value is unknown. A qtest can check readback, and that after a physical-mode DMA it has moved by the bytes transferred (inferred for the exact value).
+DMA memory address in bytes, virtual or physical according to dma_ctl.tlb_translate. Any byte alignment is accepted for the start. It advances as the DMA runs: after a stop or fault it holds an address in the page that stopped the engine (the kernel uses it to find the faulting page) and the engine resumes from it, so a context switch can save and restore it. With the mode increment bit clear the diagnostic starts at the last byte of the buffer and the address counts down. The reset value is unknown. A qtest can check readback, and that after a physical-mode DMA it has moved by the bytes transferred (inferred for the exact value).
 
 ### Register `dma_memadrd`
 
@@ -427,12 +427,12 @@ DMA mode. The Indigo PROM's memory clear writes 0x5a (long burst, increment, fil
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 6 | `lburst` | inferred |  |  | Long-burst transfers; used when software flushes the cache instead of snooping. |
+| 6 | `long_burst` | inferred |  |  | Long-burst transfers; used when software flushes the cache instead of snooping. |
 | 5 | `snoop` | inferred |  |  | Snoop the CPU cache during the transfer (short bursts); needs cpuctrl0.snoop_en. |
-| 4 | `inca` | inferred |  |  | Memory address increments (clear: decrements, 16-bit aligned steps in the diagnostic). |
+| 4 | `increment` | inferred |  |  | Memory address increments (clear: decrements, 16-bit aligned steps in the diagnostic). |
 | 3 | `fill` | inferred |  |  | Write a constant (the value in dma_gio_adrs) to memory instead of reading the GIO side. The constant is a 32-bit word whose byte lanes follow the memory address: a two-byte fill that starts at the last byte of a word writes that byte's lane of the constant and the first byte lane of the next word's. |
 | 2 | `sync` | inferred |  |  | Delay the transfer until the graphics board asserts its DMA synchronisation input (the MC's gio_dmasync_n pin, specification page 39); the Express board uses it to start on vertical retrace. |
-| 1 | `gtoh` | inferred |  |  | Transfer from graphics to host memory (clear: host to graphics). |
+| 1 | `gfx_to_host` | inferred |  |  | Transfer from graphics to host memory (clear: host to graphics). |
 
 ### Register `dma_count`
 
@@ -449,12 +449,12 @@ DMA status: the cause bits plus a running bit. The PROM polls the running bit to
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 6 | `running` | established |  |  | A DMA is in progress. |
-| 5 | `bpte` | established |  |  | As in the cause register. |
-| 4 | `bmem` | established |  |  | As in the cause register. |
+| 5 | `table_not_memory` | established |  |  | As in the cause register. |
+| 4 | `phys_not_memory` | established |  |  | As in the cause register. |
 | 3 | `complete` | established |  |  | As in the cause register. |
-| 2 | `clean` | inferred |  |  | As in the cause register. |
-| 1 | `utlbmiss` | established |  |  | As in the cause register. |
-| 0 | `pagefault` | established |  |  | As in the cause register. |
+| 2 | `pte_not_dirty` | inferred |  |  | As in the cause register. |
+| 1 | `tlb_miss` | established |  |  | As in the cause register. |
+| 0 | `pte_invalid` | established |  |  | As in the cause register. |
 
 ### Register `dma_memadrds`
 

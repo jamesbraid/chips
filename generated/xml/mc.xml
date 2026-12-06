@@ -2,17 +2,17 @@
 <!-- generated from devices/mc/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 f2a4608fdbd4d27b2b24f58edb32836d773001a7aa22d33d2182003f5024c51a -->
+<!-- input sha256 3b408061a3d742625865f62feb4bff9ac599d7951fda594be70158aaf68c6e28 -->
 <genxml unit="mc" prefix="MC" title="SGI MC memory controller of the R4000 Indigo, Indy and Indigo2: CPU control, GIO arbitration, memory configuration, error reporting and the graphics DMA engine" from="MC Chip Specification (R4000 project), revision 1.15">
   <doc>The MC gate array sits between the R4000, main memory and the GIO bus. This unit is every register software touches. Offsets are from the start of the MC window (physical 1fa00000) and are the big-endian view: the chip answers each register at two addresses four bytes apart, the higher one for a big-endian CPU and the lower one for a little-endian CPU (the lower is these offsets minus 4; the semaphore pages and the DMA block follow the same rule). All registers are 32-bit words on the CPU bus; the shipped header marks some as byte or halfword registers, which says how many bits are meaningful, not a different access width. Grades: established means the shipped code, a shipped header or the MC chip specification states it; inferred means a reasoned reading, with the reasoning in devices/mc/README.md. The specification covers MC revisions A and B (Fast Forward machines, Indigo notes included); the Indigo board carries revisions A to C, so a reset value taken from the specification is graded for the specification's revision and is not a read of an Indigo.</doc>
   <space name="mc" unit="byte"/>
-  <enum name="dma_ctl_cache_size">
+  <enum name="dma_ctl_cache_line_words">
     <value name="words_4" value="0" grade="unknown"/>
     <value name="words_8" value="1" grade="unknown"/>
     <value name="words_16" value="2" grade="unknown"/>
     <value name="words_32" value="3" grade="established"/>
   </enum>
-  <enum name="dma_ctl_page_size">
+  <enum name="dma_ctl_page_16k">
     <value name="four_kib" value="0" grade="established"/>
     <value name="sixteen_kib" value="1" grade="unknown"/>
   </enum>
@@ -132,7 +132,7 @@
   </struct>
   <struct name="CPU_MEMACC" size="4" grade="established" from="MC Chip Specification, section 5.13; shipped code" register="yes" offset="0xd4" access="rw" space="mc" reset="0x1454333">
     <doc>DRAM timing used for CPU accesses, in CPU clocks. The Indigo PROM writes 0x11453433 and tests the register by walking a one bit through the low 28 bits, then restoring the old value. A qtest can check the reset value and that bits 27 to 0 store.</doc>
-    <field name="big_alias" start="29" size="1" type="uint" grade="established" from="shipped code (revision D); Linux asm/sgi/mc.h"/>
+    <field name="alias_512m" start="29" size="1" type="uint" grade="established" from="shipped code (revision D); Linux asm/sgi/mc.h"/>
     <field name="cas_half" start="28" size="1" type="uint" grade="established"/>
     <field name="cbr" start="24" size="4" type="uint" grade="established"/>
     <field name="rasl" start="20" size="4" type="uint" grade="established"/>
@@ -144,7 +144,7 @@
   </struct>
   <struct name="GIO_MEMACC" size="4" grade="established" from="MC Chip Specification, section 5.13; shipped code" register="yes" offset="0xdc" access="rw" space="mc" reset="0x4333">
     <doc>DRAM timing used for GIO accesses, in GIO clocks. The specification recommends write and read column 2, row 3 and precharge 2; the Indigo PROM writes read column 3, the Indy and Indigo2 PROMs read column 2.</doc>
-    <field name="big_alias" start="29" size="1" type="uint" grade="established" from="shipped code (revision D); Linux asm/sgi/mc.h"/>
+    <field name="alias_512m" start="29" size="1" type="uint" grade="established" from="shipped code (revision D); Linux asm/sgi/mc.h"/>
     <field name="addr_half" start="17" size="1" type="uint" grade="established"/>
     <field name="cas_half" start="16" size="1" type="uint" grade="established"/>
     <field name="rash" start="12" size="4" type="uint" grade="established"/>
@@ -201,24 +201,24 @@
     <doc>GIO address substitution bits: the values the mask register's set bits take in the GIO address of a graphics DMA. The diagnostic loads it with the physical address of its target register ANDed with the mask. The reset value is unknown. A qtest can check readback and, with a mask of 0xffffffff, that a transfer programmed with GIO address 0 lands on the substitution address.</doc>
   </struct>
   <struct name="DMA_CAUSE" size="4" grade="established" register="yes" offset="0x164" access="rw" space="mc" reset="unknown">
-    <doc>Sticky cause bits of the graphics DMA engine. The engine sets a bit when a transfer stops for that reason; the low six bits of dma_run show the same bits. The register is ordinary read and write storage: software clears all causes and drops the DMA-done interrupt by writing zero (kernel, Indigo PROM), the diagnostic clears one bit by writing back the value it read with that bit cleared, and the context-switch diagnostic saves the register and writes it back. With dma_ctl.ie set, the engine raises its interrupt output (int_dma_done, INT2 local-0 bit 4) when it stops on any of these causes, errors included: the diagnostic receives an interrupt for each of its five error cases and for completion. A stop with an error cause can also show the complete bit, in which case the kernel believes complete and ignores the error bits. The reset value is unknown. A qtest can check that a write of zero clears every cause and deasserts the interrupt output, that a write of a value stores it, and that a finished DMA sets bit 3.</doc>
-    <field name="bpte" start="5" size="1" type="uint" grade="established"/>
-    <field name="bmem" start="4" size="1" type="uint" grade="established"/>
+    <doc>Sticky cause bits of the graphics DMA engine. The engine sets a bit when a transfer stops for that reason; the low six bits of dma_run show the same bits. The register is ordinary read and write storage: software clears all causes and drops the DMA-done interrupt by writing zero (kernel, Indigo PROM), the diagnostic clears one bit by writing back the value it read with that bit cleared, and the context-switch diagnostic saves the register and writes it back. With dma_ctl.irq_enable set, the engine raises its interrupt output (int_dma_done, INT2 local-0 bit 4) when it stops on any of these causes, errors included: the diagnostic receives an interrupt for each of its five error cases and for completion. A stop with an error cause can also show the complete bit, in which case the kernel believes complete and ignores the error bits. The reset value is unknown. A qtest can check that a write of zero clears every cause and deasserts the interrupt output, that a write of a value stores it, and that a finished DMA sets bit 3.</doc>
+    <field name="table_not_memory" start="5" size="1" type="uint" grade="established"/>
+    <field name="phys_not_memory" start="4" size="1" type="uint" grade="established"/>
     <field name="complete" start="3" size="1" type="uint" grade="established"/>
-    <field name="clean" start="2" size="1" type="uint" grade="inferred"/>
-    <field name="utlbmiss" start="1" size="1" type="uint" grade="established"/>
-    <field name="pagefault" start="0" size="1" type="uint" grade="established"/>
+    <field name="pte_not_dirty" start="2" size="1" type="uint" grade="inferred"/>
+    <field name="tlb_miss" start="1" size="1" type="uint" grade="established"/>
+    <field name="pte_invalid" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="DMA_CTL" size="4" grade="established" register="yes" offset="0x16c" access="rw" space="mc" reset="unknown">
-    <doc>Graphics DMA control. Field positions are the diagnostic's own definitions; the kernel start-up writes 0x2000410c for 4 KiB pages and 4-byte page-table entries ([binary]; 0x2000410e for 16 KiB pages is [source] only), which decodes to a time limit of 512, a slave limit of 4, cache line 32 words, 4-byte entries, 4 KiB pages, interrupt off and translation ON (bit 8 is set in that constant). Each transfer then sets or clears the bits [binary]: the virtual path sets bit 8 and sets bit 4 only for a caller that wants the interrupt; the kernel physical path and the revision-0 descriptor path clear bits 8 and 4. The 4.0.5G PROM DMA test and the Diagnostics 5.2 standalone diagnostic image (ide) write 0x2000400d (8-byte entries, translation off, interrupt off) and print the decoding 'Tlim 512 Slim 4' and 'PHYS, No Int, Cache 32 words, Page 4k, PTE 8 bytes'; the 6.5 ide writes 0x2000400c (4-byte entries). Those strings confirm the positions of pte_size, page_size (0 = 4 KiB), cache_size (3 = 32 words), ie, xlate, slim and tlim [binary]. Both Indigo PROMs write zero before their memory-clear fill [binary] (translation off, 4-byte entries, 4 KiB pages, cache line 4 words and both limits 0 by the field layout). What the two limit fields and the cache-line field do inside the engine is not stated by any held source (the names say a TLB-side limit and a slave-side limit; the cache-line size presumably sets the coherency granularity for snooped transfers). The reset value is unknown. A qtest can check that all defined fields store, that clearing xlate makes the memory address physical, and that ie gates the interrupt output.</doc>
-    <field name="tlim" start="20" size="10" type="uint" grade="unknown"/>
-    <field name="slim" start="12" size="5" type="uint" grade="unknown"/>
-    <field name="decslv" start="9" size="1" type="uint" grade="inferred"/>
-    <field name="xlate" start="8" size="1" type="uint" grade="established"/>
-    <field name="ie" start="4" size="1" type="uint" grade="established"/>
-    <field name="cache_size" start="2" size="2" type="dma_ctl_cache_size" grade="unknown"/>
-    <field name="page_size" start="1" size="1" type="dma_ctl_page_size" grade="unknown"/>
-    <field name="pte_size" start="0" size="1" type="uint" grade="established"/>
+    <doc>Graphics DMA control. Field positions are the diagnostic's own definitions; the kernel start-up writes 0x2000410c for 4 KiB pages and 4-byte page-table entries ([binary]; 0x2000410e for 16 KiB pages is [source] only), which decodes to a time limit of 512, a slave limit of 4, cache line 32 words, 4-byte entries, 4 KiB pages, interrupt off and translation ON (bit 8 is set in that constant). Each transfer then sets or clears the bits [binary]: the virtual path sets bit 8 and sets bit 4 only for a caller that wants the interrupt; the kernel physical path and the revision-0 descriptor path clear bits 8 and 4. The 4.0.5G PROM DMA test and the Diagnostics 5.2 standalone diagnostic image (ide) write 0x2000400d (8-byte entries, translation off, interrupt off) and their decoding text reports two limits of 512 and 4, translation off, interrupt off, a 32-word cache line, 4 KiB pages and 8-byte entries; the 6.5 ide writes 0x2000400c (4-byte entries). That text confirms the positions of pte_width, page_16k (0 = 4 KiB), cache_line_words (3 = 32 words), irq_enable, tlb_translate, slave_limit and tlb_limit [binary]. Both Indigo PROMs write zero before their memory-clear fill [binary] (translation off, 4-byte entries, 4 KiB pages, cache line 4 words and both limits 0 by the field layout). What the two limit fields and the cache-line field do inside the engine is not stated by any held source (the names say a TLB-side limit and a slave-side limit; the cache-line size presumably sets the coherency granularity for snooped transfers). The reset value is unknown. A qtest can check that all defined fields store, that clearing tlb_translate makes the memory address physical, and that irq_enable gates the interrupt output.</doc>
+    <field name="tlb_limit" start="20" size="10" type="uint" grade="unknown"/>
+    <field name="slave_limit" start="12" size="5" type="uint" grade="unknown"/>
+    <field name="slave_count_down" start="9" size="1" type="uint" grade="inferred"/>
+    <field name="tlb_translate" start="8" size="1" type="uint" grade="established"/>
+    <field name="irq_enable" start="4" size="1" type="uint" grade="established"/>
+    <field name="cache_line_words" start="2" size="2" type="dma_ctl_cache_line_words" grade="unknown"/>
+    <field name="page_16k" start="1" size="1" type="dma_ctl_page_16k" grade="unknown"/>
+    <field name="pte_width" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="DMA_TLB_HI" size="4" grade="established" register="yes" offset="0x184" access="rw" count="4" stride="16" space="mc" reset="unknown">
     <doc>DMA TLB entry high word, four entries (the pairs sit 0x10 apart, high word first). Holds the virtual address of one segment, the span that one page of page-table entries maps (4 MiB for 4 KiB pages with 4-byte entries), with the low bits clear. An entry matches when its high word equals the segment of the DMA address and its low word is valid. Software clears unused entries by writing zero and fills a spare entry for the segment after the last one: the 6.5 kernel does this on every virtual transfer that uses fewer than four entries, not only for negative strides ([binary]: high word = last segment plus 4 MiB, low word = 2, valid with table address 0), and clears the high words of the remaining entries. The reason (the engine looks up the following segment even when it never reads from it) is [source] only. With 8-byte entries the segment is 2 MiB (the Diagnostics 5.2 standalone diagnostic image (ide) masks the address with 0xffe00000, the 6.5 ide with 0xffc00000 for 4-byte entries) [binary]. The reset value is unknown. A qtest can check that each of the four pairs stores independently and that a DMA whose segment matches no pair stops with the TLB-miss cause.</doc>
@@ -232,7 +232,7 @@
     <doc>RPSS counter: 32 bits, read only, rolls over without an interrupt. It advances by the divider register's increment every divider-plus-one CPU clocks; at reset that is one every 100 nanoseconds at 50 MHz. The page is mappable by user processes. A qtest can check that two reads differ and that a write is ignored.</doc>
   </struct>
   <struct name="DMA_MEMADR" size="4" grade="established" register="yes" offset="0x2004" access="rw" space="mc" reset="unknown">
-    <doc>DMA memory address in bytes, virtual or physical according to dma_ctl.xlate. Any byte alignment is accepted for the start. It advances as the DMA runs: after a stop or fault it holds an address in the page that stopped the engine (the kernel uses it to find the faulting page) and the engine resumes from it, so a context switch can save and restore it. With the mode increment bit clear the diagnostic starts at the last byte of the buffer and the address counts down. The reset value is unknown. A qtest can check readback, and that after a physical-mode DMA it has moved by the bytes transferred (inferred for the exact value).</doc>
+    <doc>DMA memory address in bytes, virtual or physical according to dma_ctl.tlb_translate. Any byte alignment is accepted for the start. It advances as the DMA runs: after a stop or fault it holds an address in the page that stopped the engine (the kernel uses it to find the faulting page) and the engine resumes from it, so a context switch can save and restore it. With the mode increment bit clear the diagnostic starts at the last byte of the buffer and the address counts down. The reset value is unknown. A qtest can check readback, and that after a physical-mode DMA it has moved by the bytes transferred (inferred for the exact value).</doc>
   </struct>
   <struct name="DMA_MEMADRD" size="4" grade="inferred" register="yes" offset="0x200c" access="w" space="mc" reset="unknown">
     <doc>Writes dma_memadr and loads default values into the other parameters. Established: the write sets the memory address, and one comment in the diagnostic says the write turns snooping on in the mode register. Inferred from the diagnostic's use: a default transfer of one line of 12 bytes (the diagnostic writes dma_size only when it wants another length), zoom 1 and stride 0, host-to-graphics with the increment bit set (the diagnostic ORs in the graphics-to-host bit afterwards to read back, and ORs in the sync bit). The header lists the register write-only; the specification lists it read-write. Which registers the defaults cover (the GIO address and the working count are not known to be among them) is unknown. A qtest can check that after a write the memory address reads back, that mode reads back with snoop set and graphics-to-host clear, and that dma_size reads back one line of 12 bytes.</doc>
@@ -255,12 +255,12 @@
   </struct>
   <struct name="DMA_MODE" size="4" grade="established" register="yes" offset="0x2034" access="rw" space="mc" reset="unknown">
     <doc>DMA mode. The Indigo PROM's memory clear writes 0x5a (long burst, increment, fill, graphics-to-host). The shipped 6.5 GR2 kernel driver writes 0x54 for host-to-graphics pixel transfers (long burst, increment, sync) and 0x56 for graphics-to-host. The snoop and long-burst bits are never set together in any held code. Bit 0 and bits 31:7 are not described. The reset value is unknown. A qtest can check readback and that fill mode writes the constant in dma_gio_adrs over the range.</doc>
-    <field name="lburst" start="6" size="1" type="uint" grade="inferred"/>
+    <field name="long_burst" start="6" size="1" type="uint" grade="inferred"/>
     <field name="snoop" start="5" size="1" type="uint" grade="inferred"/>
-    <field name="inca" start="4" size="1" type="uint" grade="inferred"/>
+    <field name="increment" start="4" size="1" type="uint" grade="inferred"/>
     <field name="fill" start="3" size="1" type="uint" grade="inferred"/>
     <field name="sync" start="2" size="1" type="uint" grade="inferred"/>
-    <field name="gtoh" start="1" size="1" type="uint" grade="inferred"/>
+    <field name="gfx_to_host" start="1" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="DMA_COUNT" size="4" grade="inferred" register="yes" offset="0x203c" access="rw" space="mc" reset="unknown">
     <doc>Working counters of the running transfer: the remaining zoom count and the remaining byte count of the current line. Established: the register reads and writes, the diagnostic saves and restores it with the other state across a stop, and the Indigo PROM writes 1 in bits 31:16 before a fill, commenting that this is the zoom factor of one. Inferred: the high half is the zoom count and the low half the bytes left in the line; the kernel never writes the register and starts transfers correctly ([binary]: the 6.5 kernel VDMA object has no write to this register), so the start write must reload it from dma_size and dma_stride (the PROM write is then redundant). The reset value is unknown. A qtest can check readback and that it is reloaded when a transfer starts.</doc>
@@ -271,12 +271,12 @@
   <struct name="DMA_RUN" size="4" grade="established" register="yes" offset="0x204c" access="r" space="mc" reset="unknown">
     <doc>DMA status: the cause bits plus a running bit. The PROM polls the running bit to wait for its memory clear; the kernel polls bit 6 up to 500000 times with a one microsecond delay each, about half a second, and restarts the count after each repaired fault ([binary] vdma_wait; the 4.0.5G PROM and ide diagnostics use the same count). A write is ignored. The reset value is unknown. A qtest can check that bit 6 reads 1 while a long fill runs and 0 afterwards, and that bits 5:0 equal dma_cause.</doc>
     <field name="running" start="6" size="1" type="uint" grade="established"/>
-    <field name="bpte" start="5" size="1" type="uint" grade="established"/>
-    <field name="bmem" start="4" size="1" type="uint" grade="established"/>
+    <field name="table_not_memory" start="5" size="1" type="uint" grade="established"/>
+    <field name="phys_not_memory" start="4" size="1" type="uint" grade="established"/>
     <field name="complete" start="3" size="1" type="uint" grade="established"/>
-    <field name="clean" start="2" size="1" type="uint" grade="inferred"/>
-    <field name="utlbmiss" start="1" size="1" type="uint" grade="established"/>
-    <field name="pagefault" start="0" size="1" type="uint" grade="established"/>
+    <field name="pte_not_dirty" start="2" size="1" type="uint" grade="inferred"/>
+    <field name="tlb_miss" start="1" size="1" type="uint" grade="established"/>
+    <field name="pte_invalid" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="DMA_MEMADRDS" size="4" grade="inferred" register="yes" offset="0x2074" access="w" space="mc" reset="unknown">
     <doc>Writes dma_memadr, loads the same defaults as dma_memadrd and starts the transfer: with dma_gio_adr already written, the one write runs a default transfer (the diagnostic sends three words to a slave with only this register and dma_gio_adr). The header lists it write-only. Which parameters the defaults cover is unknown, as for dma_memadrd. A qtest can check that one write after dma_gio_adr runs a default 12-byte transfer to completion.</doc>

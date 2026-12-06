@@ -654,7 +654,6 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":1095,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":1096,"section":"Interrupts to the processor","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":1100,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/mc/README.md#register-notes-and-what-a-qtest-can-discriminate","grade":"named-only","row":1115,"section":"Register notes and what a qtest can discriminate","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":1140,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":1141,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":1144,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -5903,7 +5902,6 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":19530,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":19531,"section":"Interrupts to the processor","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":19535,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/mc/README.md#register-notes-and-what-a-qtest-can-discriminate","grade":"named-only","row":19550,"section":"Register notes and what a qtest can discriminate","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":19575,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":19576,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":19579,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -7863,7 +7861,6 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":32759,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":32760,"section":"Interrupts to the processor","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":32764,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/mc/README.md#register-notes-and-what-a-qtest-can-discriminate","grade":"named-only","row":32779,"section":"Register notes and what a qtest can discriminate","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":32804,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"understood","row":32805,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"Done"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"understood","row":32806,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"Done"}
@@ -12300,7 +12297,6 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":50430,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":50431,"section":"Interrupts to the processor","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":50435,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/mc/README.md#register-notes-and-what-a-qtest-can-discriminate","grade":"named-only","row":50450,"section":"Register notes and what a qtest can discriminate","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"understood","row":50475,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Done"}
 {"doc":"","grade":"named-only","row":50476,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":50477,"section":"","state":"To do"}
@@ -15703,7 +15699,6 @@
 {"doc":"devices/divo/README.md#1-identity","grade":"named-only","row":66631,"section":"1. Identity","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":66634,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":66635,"section":"Interrupts to the processor","state":"To do"}
-{"doc":"","grade":"named-only","row":66641,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":66679,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":66681,"section":"","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":66686,"section":"Caches and Status.IsC, SwC","state":"To do"}
@@ -19201,7 +19196,6 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":84298,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":84299,"section":"Interrupts to the processor","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":84303,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/mc/README.md#register-notes-and-what-a-qtest-can-discriminate","grade":"named-only","row":84317,"section":"Register notes and what a qtest can discriminate","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":84342,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":84343,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":84344,"section":"","state":"To do"}

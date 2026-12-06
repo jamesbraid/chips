@@ -2839,7 +2839,7 @@
 "dksc.o":["# routines in a # byte object a scsi disk class driver rather than file system code although the scope list files it under the file system rule", "the scsi disk driver # routines in a # byte object"],
 "dma.o":["the mapping of a buffer s pages into kernel virtual space six routines in a # byte member"],
 "dma_ctl":["mode # and mode # set bit # and clear bit #"],
-"dma_mode.inca":["id clear walks memory downward from the start address the diagnostic points at the last byte of its buffer"],
+"dma_mode.increment":["id clear walks memory downward from the start address the diagnostic points at the last byte of its buffer"],
 "dma_mode.sync":["id holds the transfer until the graphics board asserts id specification page #"],
 "dma_run":["id bit # set while a transfer is in progress and clear afterwards or the driver s poll never ends"],
 "dma_tile_pool_init":["id sets head and start to id links # tiles of # kib the last link is # and sets the end to id id pops the head # when empty"],

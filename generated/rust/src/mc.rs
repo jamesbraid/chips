@@ -1,7 +1,7 @@
 // @generated from devices/mc/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 f2a4608fdbd4d27b2b24f58edb32836d773001a7aa22d33d2182003f5024c51a
+// input sha256 3b408061a3d742625865f62feb4bff9ac599d7951fda594be70158aaf68c6e28
 // SGI MC memory controller of the R4000 Indigo, Indy and Indigo2: CPU control, GIO arbitration, memory configuration, error reporting and the graphics DMA engine
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -826,7 +826,7 @@ pub mod memcfg1 {
 pub mod cpu_memacc {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xd4;
-    pub mod big_alias { // bits 29:29, established
+    pub mod alias_512m { // bits 29:29, established
         pub const SHIFT: u32 = 29;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -921,7 +921,7 @@ pub mod cpu_memacc {
 pub mod gio_memacc {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xdc;
-    pub mod big_alias { // bits 29:29, established
+    pub mod alias_512m { // bits 29:29, established
         pub const SHIFT: u32 = 29;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1251,7 +1251,7 @@ pub mod dma_gio_sub {
 pub mod dma_cause {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x164;
-    pub mod bpte { // bits 5:5, established
+    pub mod table_not_memory { // bits 5:5, established
         pub const SHIFT: u32 = 5;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1261,7 +1261,7 @@ pub mod dma_cause {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod bmem { // bits 4:4, established
+    pub mod phys_not_memory { // bits 4:4, established
         pub const SHIFT: u32 = 4;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1281,7 +1281,7 @@ pub mod dma_cause {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod clean { // bits 2:2, inferred
+    pub mod pte_not_dirty { // bits 2:2, inferred
         pub const SHIFT: u32 = 2;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1291,7 +1291,7 @@ pub mod dma_cause {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod utlbmiss { // bits 1:1, established
+    pub mod tlb_miss { // bits 1:1, established
         pub const SHIFT: u32 = 1;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1301,7 +1301,7 @@ pub mod dma_cause {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod pagefault { // bits 0:0, established
+    pub mod pte_invalid { // bits 0:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1316,7 +1316,7 @@ pub mod dma_cause {
 pub mod dma_ctl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x16c;
-    pub mod tlim { // bits 29:20, unknown
+    pub mod tlb_limit { // bits 29:20, unknown
         pub const SHIFT: u32 = 20;
         pub const MASK: u32 = 0x3ff;
         pub const fn get(v: u32) -> u32 {
@@ -1326,7 +1326,7 @@ pub mod dma_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod slim { // bits 16:12, unknown
+    pub mod slave_limit { // bits 16:12, unknown
         pub const SHIFT: u32 = 12;
         pub const MASK: u32 = 0x1f;
         pub const fn get(v: u32) -> u32 {
@@ -1336,7 +1336,7 @@ pub mod dma_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod decslv { // bits 9:9, inferred
+    pub mod slave_count_down { // bits 9:9, inferred
         pub const SHIFT: u32 = 9;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1346,7 +1346,7 @@ pub mod dma_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod xlate { // bits 8:8, established
+    pub mod tlb_translate { // bits 8:8, established
         pub const SHIFT: u32 = 8;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1356,7 +1356,7 @@ pub mod dma_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod ie { // bits 4:4, established
+    pub mod irq_enable { // bits 4:4, established
         pub const SHIFT: u32 = 4;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1366,7 +1366,7 @@ pub mod dma_ctl {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod cache_size { // bits 3:2, unknown
+    pub mod cache_line_words { // bits 3:2, unknown
         pub const SHIFT: u32 = 2;
         pub const MASK: u32 = 0x3;
         pub const fn get(v: u32) -> u32 {
@@ -1408,7 +1408,7 @@ pub mod dma_ctl {
             }
         }
     }
-    pub mod page_size { // bits 1:1, unknown
+    pub mod page_16k { // bits 1:1, unknown
         pub const SHIFT: u32 = 1;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1442,7 +1442,7 @@ pub mod dma_ctl {
             }
         }
     }
-    pub mod pte_size { // bits 0:0, established
+    pub mod pte_width { // bits 0:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1492,7 +1492,7 @@ pub mod rpss_ctr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1004;
 }
-/// DMA memory address in bytes, virtual or physical according to dma_ctl.xlate. Any byte alignment is accepted for the start. It advances as the DMA runs (established)
+/// DMA memory address in bytes, virtual or physical according to dma_ctl.tlb_translate. Any byte alignment is accepted for the start. It advances as the  (established)
 pub mod dma_memadr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2004;
@@ -1566,7 +1566,7 @@ pub mod dma_gio_adrs {
 pub mod dma_mode {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2034;
-    pub mod lburst { // bits 6:6, inferred
+    pub mod long_burst { // bits 6:6, inferred
         pub const SHIFT: u32 = 6;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1586,7 +1586,7 @@ pub mod dma_mode {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod inca { // bits 4:4, inferred
+    pub mod increment { // bits 4:4, inferred
         pub const SHIFT: u32 = 4;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1616,7 +1616,7 @@ pub mod dma_mode {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod gtoh { // bits 1:1, inferred
+    pub mod gfx_to_host { // bits 1:1, inferred
         pub const SHIFT: u32 = 1;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1651,7 +1651,7 @@ pub mod dma_run {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod bpte { // bits 5:5, established
+    pub mod table_not_memory { // bits 5:5, established
         pub const SHIFT: u32 = 5;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1661,7 +1661,7 @@ pub mod dma_run {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod bmem { // bits 4:4, established
+    pub mod phys_not_memory { // bits 4:4, established
         pub const SHIFT: u32 = 4;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1681,7 +1681,7 @@ pub mod dma_run {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod clean { // bits 2:2, inferred
+    pub mod pte_not_dirty { // bits 2:2, inferred
         pub const SHIFT: u32 = 2;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1691,7 +1691,7 @@ pub mod dma_run {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod utlbmiss { // bits 1:1, established
+    pub mod tlb_miss { // bits 1:1, established
         pub const SHIFT: u32 = 1;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
@@ -1701,7 +1701,7 @@ pub mod dma_run {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod pagefault { // bits 0:0, established
+    pub mod pte_invalid { // bits 0:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {

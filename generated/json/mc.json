@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "f2a4608fdbd4d27b2b24f58edb32836d773001a7aa22d33d2182003f5024c51a",
+ "input_sha256": "3b408061a3d742625865f62feb4bff9ac599d7951fda594be70158aaf68c6e28",
  "schema": "defs-flat/1",
  "source": "devices/mc/registers.toml",
  "profile": "public",
@@ -880,7 +880,7 @@
   {
    "unit": "mc",
    "kind": "field",
-   "name": "cpu_memacc.big_alias",
+   "name": "cpu_memacc.alias_512m",
    "hi": 29,
    "lo": 29,
    "grade": "established",
@@ -975,7 +975,7 @@
   {
    "unit": "mc",
    "kind": "field",
-   "name": "gio_memacc.big_alias",
+   "name": "gio_memacc.alias_512m",
    "hi": 29,
    "lo": 29,
    "grade": "established",
@@ -1364,7 +1364,7 @@
   {
    "unit": "mc",
    "kind": "field",
-   "name": "dma_cause.bpte",
+   "name": "dma_cause.table_not_memory",
    "hi": 5,
    "lo": 5,
    "grade": "established"
@@ -1372,7 +1372,7 @@
   {
    "unit": "mc",
    "kind": "field",
-   "name": "dma_cause.bmem",
+   "name": "dma_cause.phys_not_memory",
    "hi": 4,
    "lo": 4,
    "grade": "established"
@@ -1388,7 +1388,7 @@
   {
    "unit": "mc",
    "kind": "field",
-   "name": "dma_cause.clean",
+   "name": "dma_cause.pte_not_dirty",
    "hi": 2,
    "lo": 2,
    "grade": "inferred"
@@ -1396,7 +1396,7 @@
   {
    "unit": "mc",
    "kind": "field",
-   "name": "dma_cause.utlbmiss",
+   "name": "dma_cause.tlb_miss",
    "hi": 1,
    "lo": 1,
    "grade": "established"
@@ -1404,7 +1404,7 @@
   {
    "unit": "mc",
    "kind": "field",
-   "name": "dma_cause.pagefault",
+   "name": "dma_cause.pte_invalid",
    "hi": 0,
    "lo": 0,
    "grade": "established"
@@ -1425,7 +1425,7 @@
   {
    "unit": "mc",
    "kind": "field",
-   "name": "dma_ctl.tlim",
+   "name": "dma_ctl.tlb_limit",
    "hi": 29,
    "lo": 20,
    "grade": "unknown"
@@ -1433,7 +1433,7 @@
   {
    "unit": "mc",
    "kind": "field",
-   "name": "dma_ctl.slim",
+   "name": "dma_ctl.slave_limit",
    "hi": 16,
    "lo": 12,
    "grade": "unknown"
@@ -1441,7 +1441,7 @@
   {
    "unit": "mc",
    "kind": "field",
-   "name": "dma_ctl.decslv",
+   "name": "dma_ctl.slave_count_down",
    "hi": 9,
    "lo": 9,
    "grade": "inferred"
@@ -1449,7 +1449,7 @@
   {
    "unit": "mc",
    "kind": "field",
-   "name": "dma_ctl.xlate",
+   "name": "dma_ctl.tlb_translate",
    "hi": 8,
    "lo": 8,
    "grade": "established"
@@ -1457,7 +1457,7 @@
   {
    "unit": "mc",
    "kind": "field",
-   "name": "dma_ctl.ie",
+   "name": "dma_ctl.irq_enable",
    "hi": 4,
    "lo": 4,
    "grade": "established"
@@ -1465,7 +1465,7 @@
   {
    "unit": "mc",
    "kind": "field",
-   "name": "dma_ctl.cache_size",
+   "name": "dma_ctl.cache_line_words",
    "hi": 3,
    "lo": 2,
    "grade": "unknown"
@@ -1473,7 +1473,7 @@
   {
    "unit": "mc",
    "kind": "enum_value",
-   "name": "dma_ctl.cache_size.words_4",
+   "name": "dma_ctl.cache_line_words.words_4",
    "value": 0,
    "grade": "unknown",
    "from": "MC Chip Specification (R4000 project), revision 1.15"
@@ -1481,7 +1481,7 @@
   {
    "unit": "mc",
    "kind": "enum_value",
-   "name": "dma_ctl.cache_size.words_8",
+   "name": "dma_ctl.cache_line_words.words_8",
    "value": 1,
    "grade": "unknown",
    "from": "MC Chip Specification (R4000 project), revision 1.15"
@@ -1489,7 +1489,7 @@
   {
    "unit": "mc",
    "kind": "enum_value",
-   "name": "dma_ctl.cache_size.words_16",
+   "name": "dma_ctl.cache_line_words.words_16",
    "value": 2,
    "grade": "unknown",
    "from": "MC Chip Specification (R4000 project), revision 1.15"
@@ -1497,7 +1497,7 @@
   {
    "unit": "mc",
    "kind": "enum_value",
-   "name": "dma_ctl.cache_size.words_32",
+   "name": "dma_ctl.cache_line_words.words_32",
    "value": 3,
    "grade": "established",
    "from": "MC Chip Specification (R4000 project), revision 1.15"
@@ -1505,7 +1505,7 @@
   {
    "unit": "mc",
    "kind": "field",
-   "name": "dma_ctl.page_size",
+   "name": "dma_ctl.page_16k",
    "hi": 1,
    "lo": 1,
    "grade": "unknown"
@@ -1513,7 +1513,7 @@
   {
    "unit": "mc",
    "kind": "enum_value",
-   "name": "dma_ctl.page_size.four_kib",
+   "name": "dma_ctl.page_16k.four_kib",
    "value": 0,
    "grade": "established",
    "from": "MC Chip Specification (R4000 project), revision 1.15"
@@ -1521,7 +1521,7 @@
   {
    "unit": "mc",
    "kind": "enum_value",
-   "name": "dma_ctl.page_size.sixteen_kib",
+   "name": "dma_ctl.page_16k.sixteen_kib",
    "value": 1,
    "grade": "unknown",
    "from": "MC Chip Specification (R4000 project), revision 1.15"
@@ -1529,7 +1529,7 @@
   {
    "unit": "mc",
    "kind": "field",
-   "name": "dma_ctl.pte_size",
+   "name": "dma_ctl.pte_width",
    "hi": 0,
    "lo": 0,
    "grade": "established"
@@ -1716,7 +1716,7 @@
   {
    "unit": "mc",
    "kind": "field",
-   "name": "dma_mode.lburst",
+   "name": "dma_mode.long_burst",
    "hi": 6,
    "lo": 6,
    "grade": "inferred"
@@ -1732,7 +1732,7 @@
   {
    "unit": "mc",
    "kind": "field",
-   "name": "dma_mode.inca",
+   "name": "dma_mode.increment",
    "hi": 4,
    "lo": 4,
    "grade": "inferred"
@@ -1756,7 +1756,7 @@
   {
    "unit": "mc",
    "kind": "field",
-   "name": "dma_mode.gtoh",
+   "name": "dma_mode.gfx_to_host",
    "hi": 1,
    "lo": 1,
    "grade": "inferred"
@@ -1811,7 +1811,7 @@
   {
    "unit": "mc",
    "kind": "field",
-   "name": "dma_run.bpte",
+   "name": "dma_run.table_not_memory",
    "hi": 5,
    "lo": 5,
    "grade": "established"
@@ -1819,7 +1819,7 @@
   {
    "unit": "mc",
    "kind": "field",
-   "name": "dma_run.bmem",
+   "name": "dma_run.phys_not_memory",
    "hi": 4,
    "lo": 4,
    "grade": "established"
@@ -1835,7 +1835,7 @@
   {
    "unit": "mc",
    "kind": "field",
-   "name": "dma_run.clean",
+   "name": "dma_run.pte_not_dirty",
    "hi": 2,
    "lo": 2,
    "grade": "inferred"
@@ -1843,7 +1843,7 @@
   {
    "unit": "mc",
    "kind": "field",
-   "name": "dma_run.utlbmiss",
+   "name": "dma_run.tlb_miss",
    "hi": 1,
    "lo": 1,
    "grade": "established"
@@ -1851,7 +1851,7 @@
   {
    "unit": "mc",
    "kind": "field",
-   "name": "dma_run.pagefault",
+   "name": "dma_run.pte_invalid",
    "hi": 0,
    "lo": 0,
    "grade": "established"
