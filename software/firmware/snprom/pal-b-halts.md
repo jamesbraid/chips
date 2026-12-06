@@ -475,6 +475,15 @@ psr.ic = 1, psr.it = 1, psr.ss = 0 and psr.tb = 0. Otherwise the processor traps
 Software Development and Optimization (order 251110-003, `cpu/itanium/itanium2-processor-reference-manual-251110-003.pdf`): section 2.4.1,
 p. 18, with the same list again in section 2.4.3, p. 20.
 
+*Established (what the manual says), unknown (what it leaves out).* The Itanium 2 ALAT has 32 fully associative entries, each holding the register
+number, the type and the low 20 bits of the physical address (Itanium 2 Processor Reference Manual, 251110-003, section 5.1, p. 37). A new entry replaces, in this
+order, the entry with the same register number, then the first invalid entry, then a valid entry chosen by "advancing pointers associated with ports M0 and M1",
+which "approximates" first-in first-out (section 5.1.1, p. 38). The manual does not say whether a pointer advances on every allocation or only on a
+replacement, what step it takes, whether general and floating-point entries share a pointer (two pointers are named, one per memory port, and none per register
+type), or whether the same-register-number rule compares the type as well. It does not address whether a `ld.c.nc` hit changes any entry. All four are
+**unknown**; a model must record any rule it picks as an estimate. Settled by a processor specification below the reference manual, or by an ALAT
+stress test on a part.
+
 *Inferred.* PAL code that runs with translation off (psr.it = 0) does not get the hardware resteer. A failing check in PAL therefore
 faults rather than branches. The manual's trap goes to an OS, and PAL has none, so the handler that runs is the one at the Speculation
 vector below. This follows from the two rules above; no manual states it for PAL.
