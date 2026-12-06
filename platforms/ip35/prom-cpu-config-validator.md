@@ -1,0 +1,82 @@
+# IP35 BaseIO monitor: how it validates each node's CPU configuration record
+
+After the CPU PROM has started the machine, the BaseIO monitor inside the IP35 PROM image builds an expected 80-byte CPU configuration record for every node, compares it with the record in the node's boot flash, and prints "CPU configuration values mismatch" for each node that differs; this page records the code path, the three producers of the expected record, and the board-EEPROM area format the first producer reads.
+
+The CPU PROM's own use of the flash record and the speed table is on [the speed-table page](../../questions/ip35-prom-cpu-config-table.md) and [reset-mode-bits.md](reset-mode-bits.md). That page already records which nine offsets are compared; this page adds the code, the widths, the producers and the area parser.
+
+Grades follow [AGENTS.md](../../AGENTS.md). Everything below is read from the BaseIO monitor in IP35 PROM 6.210, the gzip ELF at container offset `0x8cbb0` (decompressed sha256 `f903b3ce33b86c286f168ba43395f36a0073c24b1d4e703adce240f683b8c2d7`, loaded at `0xc000000013000000`, container sha256 `d74b4b7ef9c11c66692019db9af698104595be7a0573a86feae8a83441921318`). The image has no symbols; routines are named by address. Each routine named was disassembled in full (objdump over the loaded segment) unless marked "scanned". Only 6.210 was read.
+
+## The scan and the warning (established)
+
+- The scan loop is in the routine around `0x130e1fb0` to `0x130e2080`. It requires the node-descriptor table's first word to be `0x58464552`, then walks 128 halfword entries starting at descriptor `+0x80`; an entry of `0xffff` is skipped. For each node number it calls the validator `0x130d6808`. A zero return counts a mismatch: the first one prints a leading blank line, every one prints `*** Module %M CPU configuration values mismatch.` (string `0x130ed480`, output helper `0x130e46a4`), and after the last node a summary prints "The CPU configuration values from board EEPROM/PSC did not match on %d module(s). Please reflash the PROM image on the above listed module(s)." (string `0x130ed4b8`).
+- The loop continues past a mismatch; the warning does not stop the monitor.
+
+## The validator `0x130d6808` (established)
+
+1. Call `0x130d66bc` to fill an 80-byte expected record at the stack top. If it returns zero, call the table lookup `0x130d6550` instead (the "PSC fallback"); if that also returns zero, the validator returns 0.
+2. Copy 80 bytes from `0x9000000038000060 + (node << 33)` to the stack at `+0x50` (copy helper `0x130e6744`). That is the node's flash configuration block at flash offset `0x60`, read through the remote boot window; no field is changed on the way.
+3. Compare the two records, in this order, returning 0 on the first difference and 1 when all are equal:
+
+| Record offset | Width | Compare site |
+|---|---|---|
+| `+0x00` | 32 | `0x130d685c` |
+| `+0x04` | 32 | `0x130d6874` |
+| `+0x08` | 64 | `0x130d688c` |
+| `+0x10` (CPU clock, Hz) | 64 | `0x130d6898` |
+| `+0x18` (hub clock, Hz) | 64 | `0x130d68a0` |
+| `+0x28` | 32 | `0x130d68a8` |
+| `+0x2c` | 32 | `0x130d68b0` |
+| `+0x30` (machine class) | 32 | `0x130d68b8` |
+| `+0x3c` | 32 | `0x130d68c0` |
+
+So the CPU and hub clocks are compared as full 64-bit values, and the word at `+0x34` (checksum adjustment), `+0x38` and `+0x40` onward are not compared.
+
+## The expected record: three producers (established)
+
+`0x130d66bc` first asks the area reader `0x130c3630` (mode `0x100`, the "EEPROM" reader). If it returns nonzero the helper returns zero. On zero it calls `0x130c3570`, which fixes the constant fields and takes the rest from the text the area decoded to:
+
+| Field | Source in `0x130c3570` |
+|---|---|
+| `+0x00` | `0x15` |
+| `+0x04`, `+0x10`, `+0x18` | the text parser `0x130c30ec` (see below) |
+| `+0x08` | ASCII `ip27conf` |
+| `+0x20` | `0x1312d0` (64-bit) |
+| `+0x28` | 1 |
+| `+0x2c`, `+0x3c` | `0x10` |
+| `+0x34` | 0 |
+| `+0x30` | machine class from the 64-bit word at `0x9000000014000000` (the local board ID word, not shifted by node), bits 15:12: `0x4000` gives 2, `0x8000` gives 1, anything else gives 0 |
+
+The text parser `0x130c30ec` reads `DataValid:Yes;HubModeBits:...;CpuCfg0Reg:...;CpuCfg1Reg` to `CpuCfg3Reg`, `HubSpeed`, `CpuSpeed`, `MinIrixVer`, `MinPromVer`, `MinL1Ver` (format strings at `0x1310aea0` to `0x1310af80`, key names at `0x131168c0`). It keeps `CpuCfg0Reg` (hexadecimal) in `+0x04` and the two speeds (decimal MHz, multiplied by one million) in `+0x18` (hub) and `+0x10` (CPU). The other keys are required but not stored. This is the same key set the CPU PROM's parser reads (see the speed-table page).
+
+Producer 2, the PSC fallback `0x130d6550` (established): it reads the board word at `0x9000000034000000 + (node << 33)` and selects an index by bits 15:12 exactly as the CPU PROM's `0x1fc1f3a0` does (`0x2000`: `0x30 + low nibble`; `0x4000`: `0x20 + low nibble`; `0x8000`: `0x10 + low byte`; otherwise the first low nibble from the bottom that is not `0xf`). It indexes a 64-entry signed-word selector table (`-1` means no row) and copies the 16-byte row it selects into the record: row word to `+0x04`, CPU clock to `+0x10`, hub clock to `+0x18`, row bytes 12, 13, 14 to `+0x2c`, `+0x30`, `+0x3c`, and constants `0x15`, `ip27conf`, `0x1312d0`, 1 and 0 as above. The BaseIO selector table (`0x13164490`) and the 29 rows (`0x13164590`) are byte-identical to the CPU PROM's (checked: selector table at CPU PROM offset `0x151f20`, rows at `0x152020`); the contents are on the speed-table page. A selector `-1` returns zero and the validator reports a mismatch.
+
+Record "producers" therefore differ in what they put in `+0x30`: the area route derives it from the board ID word (0, 1 or 2 as in the table above); the table route copies row byte 13. A row can disagree with its own board class; the validator compares whichever it got.
+
+## The board-EEPROM area format the first producer reads (established for the code; field meanings inferred)
+
+The area reader `0x13057b58` requests data from the node's board EEPROM through the system controller (the L1) in 64-byte chunks into a 128-byte buffer. It returns 1 if the request builder `0x130d83ac` or the response parser `0x130d80b8` fails, or if the stream helper `0x130d82cc` returns nonzero, and 0 otherwise. The request frame is the L1 request layout of [devices/l1/host-link.md](../../devices/l1/host-link.md): a task 6 request whose arguments are a component number, an area number (1 or 2 in the callers), a byte offset and a length; the L1's own answer and the area bytes it returns are the controller's side and are not in this image. Two callers matter:
+
+- **Area 1 (chassis area, `0x13059ba4`).** Copies bytes 0 to 3, then a first field (descriptor byte at `+3`, low six bits give its length, data from `+4`) and a second field (descriptor at `+4+n`, same rule). Byte `+1` times 8 is the area's extent; the sum of all bytes over the extent must be zero modulo 256 or it returns 3; byte 1 equal to zero returns 1. A nonzero result from the reader returns 1 without parsing. The caller then looks up the key `OverrideNIC`. This path does not parse a CPU record.
+- **Area 2 (`0x130598e8`, mode `0x100`).** Same extent byte and checksum rule (status 1 for zero extent, 3 for a bad sum). If byte 0 is below 2 it takes a legacy header path (two prefix parsers `0x13057a68` and `0x130579cc`, then sets context flags). From byte 2 on, it walks tagged fields: each is a descriptor byte, whose low six bits are the payload length, followed by the payload. The first payload byte selects an action: 0 or 1 set context flags at `+0x4a`/`+0xb3` and call small handlers; 2 continues; **3 sets the context validity byte at `+0x60` and calls the ten-field decoder `0x130576c0`**; any other value prints a message. The decoder stores ten consecutive (descriptor, payload) pairs: descriptor bytes at context `+0x61`, `+0x68`, `+0x70`, `+0x78`, `+0x80`, `+0x88`, `+0x90`, `+0x98`, `+0xa1`, `+0xaa` and payloads at `+0x64`, `+0x6c`, `+0x74`, `+0x7c`, `+0x84`, `+0x8c`, `+0x94`, `+0x99`, `+0xa2`, `+0xab`. It does not check that field lengths fit the declared extent.
+- The formatter `0x1305a104` turns the context into the text above: with `+0x60` clear it emits `DataValid:No;`; otherwise `DataValid:Yes;` followed by the keys in the order `HubModeBits`, `CpuCfg0Reg`, `CpuCfg1Reg`, `CpuCfg2Reg`, `CpuCfg3Reg`, `HubSpeed`, `CpuSpeed`, `MinIrixVer`, `MinPromVer`, `MinL1Ver`, loading the first seven payloads as 32-bit words from `+0x64`, `+0x6c`, `+0x74`, `+0x7c`, `+0x84`, `+0x8c`, `+0x94` and the last three as byte strings (checked for the first two words and the prefix; the remaining loads were scanned, not read in full).
+- **Inferred:** because the decoder fills ten slots in order and the formatter prints ten keys in order, binary field n is the n-th key: hub mode bits, four CPU configuration words, hub speed, CPU speed, then the three minimum-version strings. The speeds are decimal MHz in the text, so the payload words are MHz integers (200 and 700 for a 200 MHz hub and a 700 MHz CPU), converted to Hz by the text parser. The binary layout of a real board's area 2 and the discriminator value its bytes carry are **unknown**: no held capture or published document shows a real node board's EEPROM bytes. A published Origin 300 guide (007-4498-002, printed pp. 181-182, Examples C-11 and the node board information area) shows an IP45 node-board EEPROM sample; it does not describe an IP53 CPU extension.
+
+If the area reader fails or the context's validity byte stays clear, the formatter yields no record and the validator falls to the table. So on a board whose EEPROM lacks a type-3 CPU field, the comparison is against a selector row, and a 700 MHz module whose selector reaches only a 400 MHz row (the Origin 350 board word class `0x2000` reaches rows 24 and 25, both 400 MHz, 1 MB) reports a mismatch against its 700 MHz flash record. Whether a real Origin 350 module takes that route is **unknown**; no held capture shows the PROM's two records on one.
+
+## Where this sits
+
+- The selector read at `0x9000000034000000` and the flash block at `0x9000000038000060` use the remote (node-shifted) boot-window forms; the machine-class read at `0x9000000014000000` is the local form. Both are the Bedrock local-block view described on [ip35-board-word-and-config-block.md](../../questions/ip35-board-word-and-config-block.md).
+- On an update path, IRIX 6.5.30 `flash(1M)` has its own two sources for the same record (a driver request that returns the board EEPROM text, and its own embedded table); see [origin350-board.md](../ip53/origin350-board.md).
+
+## Unknown
+
+| What | Route |
+|---|---|
+| Which route a real Origin 350 module takes, and its two records | a capture of the monitor's record dump on a labelled board |
+| Real board EEPROM area-2 bytes and the discriminator value | a published EEPROM dump of an IP53 node board |
+| Whether 6.211 changes any of this | reading the 6.211 BaseIO monitor |
+
+## Sources
+
+- IP35 PROM 6.210, container and BaseIO monitor as above; CPU PROM payload sha256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b` for the selector-table comparison.
+- SGI, *Origin 300 System with NUMAlink Module User's Guide*, 007-4498-002, printed pp. 181-182.

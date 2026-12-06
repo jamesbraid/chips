@@ -1,0 +1,8 @@
+# What do an Origin 350's board ID word, node-board EEPROM record and flash configuration record hold when the BaseIO monitor compares them?
+
+Question. The BaseIO monitor compares each node's flash configuration record with an expected record built from the board EEPROM (area 2) or, failing that, from a table row chosen by the board ID word. On a real Origin 350 module, what is the board ID word, which route supplies the expected record, and do the two records agree?
+
+Short answer. Unknown. The code is read (see [prom-cpu-config-validator.md](../platforms/ip35/prom-cpu-config-validator.md)): the validator compares nine offsets, the clocks as 64-bit values; the table route for a board ID class `0x2000` reaches only 400 MHz rows, so an EEPROM record with a valid type-3 CPU field is required for a 600 or 700 MHz module to pass. OpenBSD reads product nibble 2 for the Origin 350 (an `0x2000` class), nothing else of the word is known, no real EEPROM area bytes are held, and the IRIX `flash` updater's rows do not include 600 MHz with 4 MiB or 1 GHz with 16 MiB. Published Origin 350 listings print CPU, cache and clock after the PROM has run, not the records.
+
+What would settle it: a capture of the monitor's two 80-byte records (or the "Config values flashed" and "loaded from board EEPROM" lines it prints) from a labelled board, the raw board ID word, and a node-board EEPROM dump.
+Routes tried: SGI Origin 350 guide pp. 114-116 (EEPROM exists, contents not given); public Linux and OpenBSD sources (no PSC definition); published `hinv` listings; the held 6.210 PROM. A physical read needs the owner's agreement and a proposal; see [origin350-board.md](../platforms/ip53/origin350-board.md).
