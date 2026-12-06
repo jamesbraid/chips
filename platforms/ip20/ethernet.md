@@ -224,7 +224,11 @@ descriptor bits. PROM 4.0.5G's transmit path was not compared (**unknown**; its 
 1. **Reclaim first** (free-count test `+0x1824` to `+0x1830`, loop `+0x1844` to `+0x198c`, only when the free count is not 255), the same walk as completion below.
 2. **Room check** (`+0x1a94` to `+0x1ad8`): fragments are counted, a fragment that crosses a 4 KiB page needs two descriptors, and the
    frame is accepted only if twice the fragment count is strictly less than the free count. Otherwise the frame is dropped, nothing is
-   written to the HPC, and the call returns 132.
+   written to the HPC, and the call returns 132. With one descriptor per frame the free count falls by one per frame from 255, so
+   frames 1 to 253 (indices 0 to 252) are accepted and the 254th is the first refused, and every later frame is dropped silently until
+   a reclaim frees descriptors. The reclaim frees only descriptors whose w0 bit 30 is still **set** (see below), so a model that
+   clears bit 30 on completion makes the driver write `+0x34` <- 0 and `+0x10` <- head and free nothing, and transmit stalls at that
+   frame. Derived from the room check above (established as arithmetic; the stall itself is a model observation, not run here).
 3. **Fill one descriptor per piece**: w0 count in bits 12:0 (the `0x1fff` mask), w1 buffer address in bits 27:0, and **w0 bit 30 set**
    on every descriptor of the frame (`ori 0x40`, `+0x1ea8`, `+0x1f7c`); the first descriptor of the frame also holds the mbuf chain
    pointer at `+12`, the others hold zero. A frame under 60 bytes is padded by raising the last count (a 60-byte frame is count `0x3c`).
