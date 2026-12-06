@@ -3753,6 +3753,7 @@
 "pp.65":["three digits compute racks from # p #"],
 "ppsratecheck.o":["one routine id in a # byte member", "the packets per second limit check one routine id in a # byte member"],
 "printf.o":["one entry per routine filed here from the reading batches by binary"],
+"printk":["it puts the text out raw through id adding a carriage return before each newline after first flushing anything in the serial core s transmit buffer raw"],
 "probe_keyboard":["drain port # send id repeatedly while the answer is id"],
 "probe_mouse":["drain port # send id once more if the answer is not id two sends at most"],
 "proc":["id and the hwperf code print a location as id for a brick rack type character bay slab or id for a blade system adding a slot id id"],

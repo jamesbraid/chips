@@ -20975,6 +20975,7 @@
 {"doc":"devices/ioc3/readings/IP35-ioc3_pckm.o.md#readings-ip35usrcpusysgenip35bootioc3_pckmo","grade":"named-only","row":94490,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":95120,"section":"Other rows","state":"To do"}
 {"doc":"platforms/visws/boards-320-540.md#board-generations-the-hal-selects","grade":"named-only","row":95123,"section":"Board generations the HAL selects","state":"To do"}
+{"doc":"platforms/sn2/linux-console-interrupt.md#printk-and-resetting-scsi-bus-with-no-uart-access-established-32","grade":"named-only","row":95143,"section":"printk and \"Resetting SCSI BUS\" with no UART access (established, 3.2)","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":95187,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":95213,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":95231,"section":"IP27 build","state":"To do"}

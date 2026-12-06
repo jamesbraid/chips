@@ -202,7 +202,8 @@ list are unknown.
 - The guest console is a different path. Linux does not touch the L1's port: it asks the PROM through SAL console calls
   and gets a character stream, with an interrupt on vector 0xe9 (`v5.3:drivers/tty/serial/sn_console.c`;
   `v5.3:arch/ia64/include/asm/sn/sn_sal.h` lines 40 to 49). Established for the kernel; the 350 PROM that implements
-  those calls is not held, so what the PROM does below the call is **unknown**.
+  those calls is not held, so what the PROM does below the call is **unknown**. The order of the SHub acknowledge, the status
+  call and the UART drain in the 2.6.5, 2.6.18 and 3.2 kernels is on [the console interrupt page](linux-console-interrupt.md).
 - The base I/O (IDE or SATA, SCSI on the IO9, Ethernet, serial on the IO10) reaches the guest through the base I/O card on PIC, not through the L1.
 
 ## Interrupts
