@@ -46,6 +46,19 @@ LWR loads the high part of an unaligned word. When the word's sign bit (bit 31) 
 
 The manual permits both results and names neither as the R14000's. Established that the manual permits both. The R14000 choice is unknown.
 
+## Config words at 500 and 600 MHz in the IP35 PROM
+
+The IP35 PROM 6.210 speed table ([the table](../../questions/ip35-prom-cpu-config-table.md), read in full, offset `0x152020`) holds these 500 and 600 MHz words. Bits 24:0 are the mode bits the processor latches at reset, and the PROM's early check writes the flashed word to Config and compares the readback (`0x1fc006ac` to `0x1fc006f4`: bits 15:0, then bits 24:16, so the clock-divisor fields are inside the compare, and a mismatch disables the processor). Nothing in the table names the processor type, so tying a row to the R14000 rests on the clock, cache size and printed tap: **inferred**.
+
+| Clock, L2 | Row | Word | Bits 24:0 | Tap |
+| --- | --- | --- | --- | --- |
+| 500 MHz, 8 MiB | 3 | `0x549ca985` | `0x009ca985` | `0xa` |
+| 500 MHz, 2 MiB | 7 and 9 | `0x549aa985` | `0x009aa985` | `0xa` |
+| 600 MHz, 8 MiB | 8 | `0x549cab85` | `0x009cab85` | `0xa` |
+| 600 MHz, 4 MiB | 12 and 23 | `0x549bab85` | `0x009bab85` | `0xa` |
+
+These are firmware table values, not values read from a part.
+
 ## Unknown, and what would settle it
 
 - **R14000 Config write mask.** The VR10000 manual gives the read-only bit and the hardwired fields, and no full write mask. Settled by an R14000 processor manual, or by a write test on a part that writes each field and reads it back after a cold reset.

@@ -17,7 +17,8 @@ Nothing here was read from silicon or from a running machine. No R16000 processo
 - OpenBSD prints an R16000 with two subtracted from the major revision nibble (`cpu.c` lines 195-201; for the FPU line, `cpu.c` lines 312-318 subtract two only when the CPU and FPU words are equal). Established for OpenBSD at the pin; the meaning for the raw word is inferred from its print code (`R10K_R16000_DISPLAY_MAJOR_OFFSET` in the defs). Under this rule the printed 3.0 of a 1.0 GHz part is raw major nibble 5, so its raw word is `0x0f50`. A printed 2.1 is raw major nibble 4, so its raw word would be `0x0f41`.
 - The OpenBSD print takes its CPU and FPU revisions from firmware KLCONFIG records, not from a CP0 or CP1 read. A printed revision therefore shows what firmware wrote to KLCONFIG. Inferred.
 - A printed 2.x does not read as an R14000 once the offset is applied. The Linux test on raw `0x0f41` gives major nibble 4, which is an R16000. The R14000 example in [devices/r10000_identity/README.md](../r10000_identity/README.md) (`2.4` reads as R14000) is about raw words only. Do not run a printed revision through that raw test.
-- The raw `0x0f50` value for the 1.0 GHz part (`R10K_R16000_PRID_1GHZ`) is inferred. The PROM banner prints `f50` for four processors on a public Tezro capture. The step from that print to a raw PRId read depends on a review of a PROM image that is not public. No raw read on a part exists.
+- The raw `0x0f50` value for the 1.0 GHz part (`R10K_R16000_PRID_1GHZ`) is inferred. The PROM banner prints `f50` for four processors on a public Tezro capture. The held IP35 PROM 6.210 (unpacked segment sha256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`, load address `0x1fc00000`) prints that field from a raw read: the master path at `0x1fc6a1c8` calls the CP0 reader with register 15, whose table entry at `0x1fc03ce0` is `dmfc0 v0, c0_prid`, and the result goes to the console formatter at `0x1fc6a1d0` to `0x1fc6a1d4` with no mask or adjustment between (the slave path at `0x1fc6af50` is the same). **Established** for that image. The capture carries no image hash; its banner (6.210, built Aug 26 2004) and payload length `0x1686a8` match the held image, so the capture's `f50` being the full CP0 word is **inferred**, not established. No raw read on a part exists, and nothing here transfers it to the 700 or 800 MHz parts.
+- The other raw-revision candidates are weaker. A printed 2.1 (600 and 700 MHz Origin 350 posts) and a printed 2.2 (800 MHz Tezro) give `0x0f41` and `0x0f42` only through the OpenBSD subtract-two rule, which is a decoding of KLCONFIG, not of a raw word: inferred. Two PROM prints of raw `f42` exist (a Fuel on PROM 6.211 and a four-processor graphics blade on PROM 6.210); they show the printed text, not the clock or L2 size. Whether `0x0f41` is uniform across 700 MHz parts is **unknown**: the Tezro 700 MHz listings print 2.1, but a 700 MHz board of part `030-1868-002` (an Onyx-class host board in a public listing) prints 2.2, so one raw word does not cover every 700 MHz board. Settled by a raw PRId print from each 700 MHz board population.
 
 ## Printed identity by population
 
@@ -41,6 +42,17 @@ The PROM that printed revision 2.1 in the forum post has not been shown to use t
 - SGI's *SpeedShop User's Guide*, 007-3311-011, printed page 61, groups the R12000, R14000 and R16000 in its hardware-counter table (Table 4-3, printed page 61; checked) in its hardware-counter event table. The event numbering is covered in [devices/r14000_perf_counters/README.md](../r14000_perf_counters/README.md).
 
 ## Config0 reset words
+
+The PROM speed table has one row per candidate part ([the table](../../questions/ip35-prom-cpu-config-table.md)), read in full in PROM 6.210 at offset `0x152020`; the electrical mode bits the processor latches at reset are bits 24:0 of the flashed word, and tap sits above them (bits 28:25 plus bit 22). Rows whose cache size, clock and tap match the printed tap and L2 of an R16000 population, with the mode bits (bits 24:0) beside them (**inferred**: nothing in the table names the processor type, so the match rests on the printed tap and L2 size):
+
+| Population | Row, offset | Word | Bits 24:0 | Tap |
+| --- | --- | --- | --- | --- |
+| 700 MHz, 4 MiB L2 | 26, `0x1521c0` | `0x589bad85` | `0x009bad85` | `0xc` |
+| 800 MHz, 4 MiB L2 | 20, `0x152160` | `0x549baf85` | `0x009baf85` | `0xa` |
+| 800 MHz, 8 MiB L2 | 21, `0x152170` | `0x549caf85` | `0x009caf85` | `0xa` |
+| 900 MHz, 8 MiB L2 | 28, `0x1521e0` | `0x569cb185` | `0x009cb185` | `0xb` |
+
+Rows 17 and 26 share bits 24:0 and differ only in tap, so the 700 MHz mode bits do not by themselves say which of the two a part uses; the printed `Tap 0xc` picks row 26. These are firmware table values, not values read from a part, and nothing here shows reset latches them into Config0 unchanged.
 
 The 700 MHz, 200 MHz bus, 8 MiB reset word that the IRIX 6.5.30 flash updater holds is the same word as row 10 of the PROM speed table, `0x569cad85`. See [questions/ip35-prom-cpu-config-table.md](../../questions/ip35-prom-cpu-config-table.md). That is a firmware table value. It is not a reset value read from a part, and nothing here shows that reset latches it into Config0. The 1.0 GHz word is unknown, as that page explains.
 
