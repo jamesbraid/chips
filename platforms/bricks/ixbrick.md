@@ -101,6 +101,10 @@ two labels swapped. This is established for the Altix IX-brick and inferred for 
 3000 or Onyx 3000 IX-brick, which has no capture held. Details are in
 [the Altix 3000 wiring section](../sn2/altix-3000.md#ix-brick-wiring).
 
+Board type: the SAL 10.54 table maps L1 type byte `0x3d` (`=`) to klconfig board type `0x77` (`IXbrick`), **established**
+([klconfig page](../sn2/klconfig.md); the PX-brick's pair is `0x23` to `0x76`). The L1 character and the board type are
+two fields. The `hinv -v` line an IX-brick prints is **unknown**.
+
 Unknown: the QLogic revision and part for this product; the IOC4, BCM5701 and QLogic
 subsystem IDs; which IOC4 pins or functions drive RTI and RTO; whether the DVD-ROM's
 IDE link is the IOC4's ATA function. A PCI identification read from an Origin 3000 or

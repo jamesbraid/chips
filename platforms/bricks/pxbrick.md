@@ -202,7 +202,12 @@ with no PX entry.
 Inferred from the Linux IA-64 SN headers (checked at the pinned commit):
 
 - The PX-brick is the I/O brick class `KLCLASS_IOBRICK` (`0x70`) plus `0x6`, so `KLTYPE_PXBRICK` is
-  `0x76` (`arch/ia64/include/asm/sn/klconfig.h`). `KLCLASS_IOBRICK` is a different class from
+  `0x76` (`arch/ia64/include/asm/sn/klconfig.h`). That constant is the klconfig board type, not the byte the L1
+  answers: the SAL 10.54 table maps L1 type byte `0x23` (`#`) to board type `0x76` (`PXbrick`), and `0x3d` (`=`, the
+  IX-brick) to `0x77` (`IXbrick`), **established** from `bridge_discover` in `shub1snprom.bin`
+  ([klconfig page](../sn2/klconfig.md)). Two numbers per brick are two fields, not a conflict: `0x23` and `0x3d` are
+  L1 characters, `0x76` and `0x77` are klconfig board types. The `hinv -v` text a PX- or IX-brick prints is **unknown**
+  (no capture held; a Linux or IRIX `hinv -v` from a machine with one attached would settle it). `KLCLASS_IOBRICK` is a different class from
   `KLCLASS_IO` (`0x20`), which the base I/O and PCI board types use in [crosstown-ktown.md](../../devices/crosstown-ktown/README.md).
 - The module type `MODULE_PXBRICK` is `9` (`arch/ia64/include/asm/sn/module.h`).
 - The L1 brick-type response `L1_BRICKTYPE_PX` is `0x23`, the character `#`

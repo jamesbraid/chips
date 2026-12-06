@@ -21369,7 +21369,7 @@
 {"doc":"devices/ioc4/ata.md#6-what-each-consumer-reads-or-needs","grade":"named-only","row":106928,"section":"6. What each consumer reads or needs","state":"To do"}
 {"doc":"platforms/ip22/reset-byte-order.md#71-which-view-the-flip-routine-uses","grade":"named-only","row":106929,"section":"7.1 Which view the flip routine uses","state":"To do"}
 {"doc":"platforms/ip32/prom-firmware-memory.md#assertion-and-panic-established-for-the-strings-and-the-flow-read","grade":"named-only","row":106932,"section":"Assertion and panic (established for the strings and the flow read)","state":"To do"}
-{"doc":"platforms/ip17/prom-software.md#monitor-commands-established","grade":"named-only","row":106935,"section":"Monitor commands (established)","state":"To do"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":106935,"section":"Register inventory","state":"To do"}
 {"doc":"platforms/everest/prom-software.md#arc-question-4","grade":"named-only","row":106937,"section":"ARC (question 4)","state":"To do"}
 {"doc":"generated/c/bedrock_md.h:755","grade":"named-only","row":106940,"section":"","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":106941,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
