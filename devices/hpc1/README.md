@@ -166,7 +166,7 @@ Registers and bits are in [registers.md](registers.md). The names come from the 
 Sequence that the IRIX driver issues, which is what the receive and transmit channels must support:
 
 1. `ec_reset` (`if_ec2.o+0x574`): writes zero to `+0x38` and `+0x34` (stop both channels), writes 7 to `+0x3c` (reset the chip and the channel,
-   clear any interrupt, normal mode), waits 10 microseconds, writes 4 (normal mode, out of reset).
+   clear any interrupt, and set bit 2), waits 10 microseconds, writes 4 (out of reset, bit 2 still set). Bit 2's meaning is **unknown**: see the registers page.
 2. `seeq_init` (`+0x35c`): station address bytes one per slot at `+0x100`..`+0x114` (each store a word, byte in bits 7:0), the transmit
    command at `+0x11c`, the inter-packet gap value at `+0x108`, and `0x01000000` to `+0x2c` to disable the receive interrupt delay. The writes
    to the chip window are word stores and each store reaches one chip register.
@@ -175,10 +175,10 @@ Sequence that the IRIX driver issues, which is what the receive and transmit cha
    to `+0x38`, then writes the receive command again with bit 0 also set (`0x3f`).
 4. Transmit (`ec_transmit`): writes the queue head to `+0x10`, `+0x20`, `+0x24` and starts transmit by writing `0x400000` to `+0x34`.
 5. Interrupt (`if_ecintr`): reads `+0x3c` bit 1 (pending), reads `+0x38` and `+0x34` for the channel state, acknowledges by writing 6 to
-   `+0x3c` (clear interrupt, normal mode), clears a receive overflow by writing 12 (`0x0c`), and sets `+0x2c` to its delay value.
+   `+0x3c` (clear interrupt, bit 2 kept set), clears a receive overflow by writing 12 (`0x0c`), and sets `+0x2c` to its delay value.
 
 The kernel and the PROM write the same registers at the same offsets. The PROM's reset writes 5 to `+0x3c` where the kernel writes 7 (the PROM sets
-reset and normal mode, without clearing an interrupt). **Established.**
+reset and bit 2, without clearing an interrupt). **Established.**
 
 **Unknown:** what `+0x34` and `+0x38` return above the channel bit (public drivers and the dump treat them as the Ethernet chip's status
 shifted up; no decision of the IRIX driver depends on it); whether `+0x2c` counts anything the model needs; the effect of reading `+0x3c`.

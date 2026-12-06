@@ -76,8 +76,8 @@ HPC1 `+0x3c` (Ethernet control, HPC1 page) resets the chip and the channel. The 
 | Who | Sequence | Notes |
 |---|---|---|
 | IRIX presence probe (`if_ec2.o+0x2cdc` to `+0x2e84`) | guarded word write `0xaaaa` to `+0x10`; guarded write `0x5555` to `+0x50`; guarded read of `+0x10` must return `0xaaaa`; guarded read of `+0x00`; write 1 to `+0x3c`; delay 10 us; write 0 to `+0x3c`; guarded read of `+0x11c` must have low byte `0x80` | Done once per HPC slot (on-board unit and two possible GIO-slot units, base addresses `0x1fb80000`, `0x1fb00000`, `0x1f980000`). A bus error on any guarded access means no unit. The probe writes the two channel pointer registers as scratch cells, which fixes `+0x10` and `+0x50` as full 32-bit read-write registers that do not alias. After a unit passes, writes zero to its `+0xc0` (the endian register, HPC1 page; `if_ec2.o+0x2eac`). |
-| IRIX `ec_reset` (`+0x574`) | `+0x38 = 0`, `+0x34 = 0`, `+0x3c = 7`, delay 10 us, `+0x3c = 4` | 7 is reset, clear-interrupt, normal mode. |
-| PROM 4.0.5D reset (`0xbfc10800`) and 4.0.5G (`0xbfc136e4`) | `+0x38 = 0`, `+0x34 = 0`, `+0x3c = 5`, delay (argument 15), `+0x3c = 4` | 5 is reset and normal mode, no clear-interrupt bit. |
+| IRIX `ec_reset` (`+0x574`) | `+0x38 = 0`, `+0x34 = 0`, `+0x3c = 7`, delay 10 us, `+0x3c = 4` | 7 is reset, clear-interrupt and bit 2; the meaning of bit 2 is unknown (NetBSD's header calls it loopback-enable and its driver leaves it clear). |
+| PROM 4.0.5D reset (`0xbfc10800`) and 4.0.5G (`0xbfc136e4`) | `+0x38 = 0`, `+0x34 = 0`, `+0x3c = 5`, delay (argument 15), `+0x3c = 4` | 5 is reset and bit 2, no clear-interrupt bit. |
 
 **The chip's transmit status reads `0x80` after the reset release**: the probe depends on it, and NetBSD's `sq_match` compares the same
 word (low byte) with `0x80` after a `1`, 20 us, `0` pulse. So on both stacks the transmit status register's old/new bit is set at reset and
@@ -152,7 +152,7 @@ The six bytes are written to chip registers 0 to 5 in order; byte 0 bit 0 goes o
 The chip's INT is not wired to the host. The on-board unit reaches the CPU through INT2 local 0 bit 3 (`LIO_ENET`, mask `0x08`): IRIX
 registers `integral_ecintr` with `setlclvector(3, ...)` (`if_ec2.o+0x34c`); a unit on a second or third HPC is registered with
 `setgiovector(1, slot-1, gio_ecintr)` (`if_ec2.o+0x324`) and `gio_ecintr` reads the HPC's `+0x3c` and tests bit 1 before it calls the common
-handler. The common handler (`if_ecintr`) reads `+0x3c` bit 1 and, if set, writes 6 (`clear interrupt` plus `normal mode`) to `+0x3c`
+handler. The common handler (`if_ecintr`) reads `+0x3c` bit 1 and, if set, writes 6 (`clear interrupt` plus bit 2, whose meaning is unknown) to `+0x3c`
 (`if_ec2.o+0xaa8` to `+0xabc`), then reads `+0x34`, `+0x38` and `+0x3c` bit 3 for the work; when bit 3 is set it writes `0xc` to `+0x3c` (`if_ec2.o+0x11e8` to `+0x11f8`), which the
 HPC1 page does not yet decode. The PROM's interrupt routing for this unit was not
 traced; its receive and transmit paths poll the descriptors and `+0x34` and `+0x38` directly. **Established** for IRIX; **unknown**
