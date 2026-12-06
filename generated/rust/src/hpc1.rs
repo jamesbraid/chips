@@ -1,7 +1,7 @@
 // @generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 47c4820a28f76fdc1c727857b4c79ef3b6d00f93de6eba4439d9452045a0781b
+// input sha256 45adeda30c4c9140ad177d57cc2bb2af6c93173a5acb1ceccc0ab36c55ee2785
 // SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -37,22 +37,22 @@ pub mod enums {
 }
 
 /// The word at the window base. Software probes it with a guarded read to find out whether a controller is present at the slot; what the word holds is no (inferred)
-pub mod enet_probe {
+pub mod enet_presence {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x0;
 }
 /// Transmit count register. The driver's register dump prints it and nothing writes it; its meaning is not settled. (unknown)
-pub mod enet_xcount {
+pub mod enet_xmit_count {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x8;
 }
 /// Current transmit buffer pointer, by the dump label. Read by the register dump only; no driver writes it. (unknown)
-pub mod enet_cxbp {
+pub mod enet_xmit_cur_buf {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xc;
 }
 /// Next transmit buffer descriptor pointer: the physical address of the descriptor the transmit channel fetches next. Software writes the first posted de (established)
-pub mod enet_nxbdp {
+pub mod enet_xmit_next_desc {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x10;
 }
@@ -62,37 +62,37 @@ pub mod enet_xbc {
     pub const OFFSET: u64 = 0x14;
 }
 /// Transmit FIFO pointer, by the dump label. Only dumped. (unknown)
-pub mod enet_xpntr {
+pub mod enet_xmit_fifo_ptr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x18;
 }
 /// Transmit FIFO data port, by the dump label. Only dumped. (unknown)
-pub mod enet_xfifo {
+pub mod enet_xmit_fifo_data {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1c;
 }
 /// Current transmit buffer descriptor pointer. The drivers load it with the same address as the next-descriptor pointer when they start or restart the ch (established)
-pub mod enet_cxbdp {
+pub mod enet_xmit_cur_desc {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x20;
 }
 /// Current first transmit buffer descriptor pointer: the first descriptor of the frame being sent. Written with the first posted descriptor at a restart. (established)
-pub mod enet_cpfxbdp {
+pub mod enet_xmit_cur_first_desc {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x24;
 }
-/// Previous first transmit buffer descriptor pointer: the first descriptor of the frame before the one in progress. IRIX reads it as a second reclaim bou (inferred)
-pub mod enet_ppfxbdp {
+/// Previous first transmit buffer descriptor pointer: the first descriptor of the frame before the one in progress. The shipped code reads it as a second (inferred)
+pub mod enet_xmit_prev_first_desc {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x28;
 }
-/// Receive interrupt delay count. Bit 24 set (0x01000000) disables the delay; the IRIX driver writes that value at initialisation and writes its tunable  (established)
+/// Receive interrupt delay count. Bit 24 set (0x01000000) disables the delay; the shipped driver writes that value at initialisation and writes its tunab (established)
 pub mod enet_intdelay {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2c;
 }
 /// Transmit status and channel start. Bit 22 starts the transmit channel when written one and reads one while the channel is running. The bits above it c (established)
-pub mod enet_trstat {
+pub mod enet_xmit_status {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x34;
     pub mod seeq_tx_status_high { // bits 23:23, inferred
@@ -127,7 +127,7 @@ pub mod enet_trstat {
     }
 }
 /// Receive status and channel start. Bit 14 starts the receive channel when written one and reads one while it runs; the other bits of the upper byte car (established)
-pub mod enet_rcvstat {
+pub mod enet_rcv_status {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x38;
     pub mod seeq_rx_status_high { // bits 15:15, inferred
@@ -207,7 +207,7 @@ pub mod enet_ctl {
     }
 }
 /// Receive count register, by the dump label. Only dumped. (unknown)
-pub mod enet_rcount {
+pub mod enet_rcv_count {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x44;
 }
@@ -217,27 +217,27 @@ pub mod enet_rbc {
     pub const OFFSET: u64 = 0x48;
 }
 /// Current receive buffer pointer, by the dump label. (inferred)
-pub mod enet_crbp {
+pub mod enet_rcv_cur_buf {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x4c;
 }
 /// Next receive buffer descriptor pointer: physical address of the first descriptor the receive channel fetches. Software writes the head of the ring her (established)
-pub mod enet_nrbdp {
+pub mod enet_rcv_next_desc {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x50;
 }
-/// Current receive buffer descriptor pointer. The IRIX driver loads it with the ring head at start and its watchdog reads it to see whether the channel h (established)
-pub mod enet_crbdp {
+/// Current receive buffer descriptor pointer. The shipped driver loads it with the ring head at start and its watchdog reads it to see whether the channe (established)
+pub mod enet_rcv_cur_desc {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x54;
 }
 /// Receive FIFO pointer, by the dump label. The PROM's early test stores the byte 0x5a to its low byte lane and reads the register after it, without a re (unknown)
-pub mod enet_rpntr {
+pub mod enet_rcv_fifo_ptr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x58;
 }
 /// Receive FIFO data port, by the dump label. (unknown)
-pub mod enet_rfifo {
+pub mod enet_rcv_fifo_data {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x5c;
 }
@@ -252,7 +252,7 @@ pub mod scsi_cbp {
     pub const OFFSET: u64 = 0x8c;
 }
 /// SCSI next descriptor pointer. Software writes the physical address of the first descriptor, then the control register with the start bit; the channel  (established)
-pub mod scsi_nbdp {
+pub mod scsi_next_desc {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x90;
 }
@@ -304,7 +304,7 @@ pub mod scsi_ctrl {
     }
 }
 /// SCSI FIFO pointer register. Present in both headers and in the chip interface table; no driver read or write of it was found. (inferred)
-pub mod scsi_pntr {
+pub mod scsi_fifo_ptr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x98;
 }
@@ -354,7 +354,7 @@ pub mod par_cbp {
     pub const OFFSET: u64 = 0xac;
 }
 /// Parallel next descriptor pointer: the physical address of the first descriptor, written before the control register. (established)
-pub mod par_nbdp {
+pub mod par_next_desc {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xb0;
 }
@@ -448,7 +448,7 @@ pub mod par_fifo {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xb8;
 }
-/// Parallel DMA configuration, named by the public header only. No IRIX object touches it. (unknown)
+/// Parallel DMA configuration, named by the NetBSD header only. No shipped object touches it. (unknown)
 pub mod par_dmacfg {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xbc;
@@ -565,12 +565,12 @@ pub mod dsp_dma_count {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x180;
 }
-/// Bits 15:0 of the memory-side DMA byte address. A DSP store at y:$ffe1 of a 24-bit value must keep only bits 15:0: the IRIX microcode writes an accumul (established)
+/// Bits 15:0 of the memory-side DMA byte address. A DSP store at y:$ffe1 of a 24-bit value must keep only bits 15:0: the shipped microcode writes an accu (established)
 pub mod dsp_gio_low {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x184;
 }
-/// Bits 27:16 of the memory-side DMA byte address (28 bits in all): the diagnostic writes 0x840 for 0x08400000 and masks the host value with 0xfff; the I (established)
+/// Bits 27:16 of the memory-side DMA byte address (28 bits in all): the diagnostic writes 0x840 for 0x08400000 and masks the host value with 0xfff; the s (established)
 pub mod dsp_gio_high {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x188;
@@ -615,7 +615,7 @@ pub mod dsp_dma_ctrl {
         }
     }
 }
-/// A free-running 24-bit counter, read only. The IRIX microcode timestamps sample times with it and times its own instruction rate against it; the public (inferred)
+/// A free-running 24-bit counter, read only. The shipped microcode timestamps sample times with it and times its own instruction rate against it; the pub (inferred)
 pub mod dsp_counter {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x194;
@@ -635,7 +635,7 @@ pub mod dsp_int_status {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1a0;
 }
-/// Enable bits for the three DSP interrupt sources: 1 enables (the shipped header's comment). Both IRIX drivers store 6 once the interrupt is hooked, ena (established)
+/// Enable bits for the three DSP interrupt sources: 1 enables (the shipped header's comment). Both shipped drivers store 6 once the interrupt is hooked,  (established)
 pub mod dsp_int_mask {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1a4;
@@ -695,7 +695,7 @@ pub mod dsp_misc {
         }
     }
 }
-/// The kernel header's 'DMA ballistics register (16 bit)'; the fields are not stated. The microcode and both diagnostics' DSP programs write 0x4100 once  (inferred)
+/// A 16-bit DMA register; the fields are not stated. The microcode and both diagnostics' DSP programs write 0x4100 once at start-up and never read it (th (inferred)
 pub mod dsp_burst {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1b4;
@@ -907,7 +907,7 @@ pub mod scsi_desc_w0 {
 /// Word 1 of the SCSI and parallel DMA descriptor. (established)
 pub mod scsi_desc_w1 {
     pub const WIDTH: u32 = 32;
-    pub mod eox { // bits 31:31, established
+    pub mod eochain { // bits 31:31, established
         pub const SHIFT: u32 = 31;
         pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {

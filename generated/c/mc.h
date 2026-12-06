@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 bf1e4a58e1751cf12df7295e4785dfba11f8c0f36677bf45c92074209a715759 */
+/* input sha256 f2a4608fdbd4d27b2b24f58edb32836d773001a7aa22d33d2182003f5024c51a */
 /* SGI MC memory controller of the R4000 Indigo, Indy and Indigo2: CPU control,
  * GIO arbitration, memory configuration, error reporting and the graphics DMA
  * engine */
@@ -23,7 +23,7 @@
  * that writing the warm-restart bit restarts the CPU without clearing memory.
  */
 /* cpuctrl0: rw32, space mc, reset 0x100012; MC Chip Specification, section 5.1;
- * IRIX sys/mc.h */
+ * shipped code */
 #define MC_CPUCTRL0_OFFSET                           0x4u /* established */
 #define MC_CPUCTRL0_BUS_RATE_SHIFT                   28 /* established */
 #define MC_CPUCTRL0_BUS_RATE_MASK                    0xfu
@@ -97,8 +97,8 @@
  * the defined ones read back as written or as zero (the source does not say
  * which).
  */
-/* cpuctrl1: rw32, space mc, reset 0xc; MC Chip Specification, section 5.2; IRIX
- * sys/mc.h */
+/* cpuctrl1: rw32, space mc, reset 0xc; MC Chip Specification, section 5.2;
+ * shipped code */
 #define MC_CPUCTRL1_OFFSET                           0xcu /* established */
 #define MC_CPUCTRL1_EXP1_LITTLE_SHIFT                17 /* established */
 #define MC_CPUCTRL1_EXP1_LITTLE_MASK                 0x1u
@@ -129,10 +129,11 @@
  * Watchdog timer. A read returns the 20-bit counter, which counts refresh
  * bursts and so wraps in about 67 seconds at the 62 microsecond refresh
  * interval; any write clears it. When CPUCTRL0 enables the watchdog, a wrap
- * resets the machine. IRIX names the read and the write DOGC and DOGR.
+ * resets the machine. The shipped code names the read and the write DOGC and
+ * DOGR.
  */
-/* dogc: rw32, space mc, reset 0x0; MC Chip Specification, section 5.3; IRIX
- * sys/mc.h */
+/* dogc: rw32, space mc, reset 0x0; MC Chip Specification, section 5.3; shipped
+ * code */
 #define MC_DOGC_OFFSET                               0x14u /* established */
 #define MC_DOGC_COUNT_SHIFT                          0 /* established */
 #define MC_DOGC_COUNT_MASK                           0xfffffu
@@ -140,11 +141,11 @@
 
 /*
  * MC revision and EISA-present bit. The specification gives revision A as 0 and
- * revision B as 1; IRIX code treats revisions 0 and 1 specially and refers to a
- * 'revision C' part for large DRAM, which is inferred to read 3.
+ * revision B as 1; shipped code treats revisions 0 and 1 specially and refers
+ * to a 'revision C' part for large DRAM, which is inferred to read 3.
  */
-/* sysid: r32, space mc, reset unknown; MC Chip Specification, section 5.4; IRIX
- * sys/mc.h */
+/* sysid: r32, space mc, reset unknown; MC Chip Specification, section 5.4;
+ * shipped code */
 #define MC_SYSID_OFFSET                              0x1cu /* established */
 #define MC_SYSID_EISA_SHIFT                          4 /* established */
 #define MC_SYSID_EISA_MASK                           0x1u
@@ -158,10 +159,10 @@
  * each time the CPU clock has been divided by the divider plus one. At a 50 MHz
  * CPU clock the reset value (divide by five, add one) counts every 100
  * nanoseconds; for a 33 MHz clock the specification says divide by ten and add
- * three. IRIX kernels write a different value (divide by two, add one).
+ * three. The shipped kernels write a different value (divide by two, add one).
  */
 /* rpss_divider: rw32, space mc, reset 0x104; MC Chip Specification, section
- * 5.5; IRIX sys/mc.h */
+ * 5.5; shipped code */
 #define MC_RPSS_DIVIDER_OFFSET                       0x2cu /* established */
 #define MC_RPSS_DIVIDER_INC_SHIFT                    8 /* established */
 #define MC_RPSS_DIVIDER_INC_MASK                     0xffu
@@ -178,8 +179,8 @@
  * data-in bit cannot be written. A qtest can check that data-in follows the
  * modelled EEPROM and that chip-select and clock read back.
  */
-/* eerom: rw32, space mc, reset 0x0; MC Chip Specification, section 5.6; IRIX
- * sys/mc.h */
+/* eerom: rw32, space mc, reset 0x0; MC Chip Specification, section 5.6; shipped
+ * code */
 #define MC_EEROM_OFFSET                              0x34u /* established */
 #define MC_EEROM_SDATA_IN_SHIFT                      4 /* established */
 #define MC_EEROM_SDATA_IN_MASK                       0x1u
@@ -202,8 +203,8 @@
  * reaching zero, reloads from this register and requests a refresh burst. It
  * should hold the number of CPU clocks in 62.5 microseconds.
  */
-/* ctrld: rw32, space mc, reset 0xc30; MC Chip Specification, section 5.7; IRIX
- * sys/mc.h */
+/* ctrld: rw32, space mc, reset 0xc30; MC Chip Specification, section 5.7;
+ * shipped code */
 #define MC_CTRLD_OFFSET                              0x44u /* established */
 #define MC_CTRLD_REF_SHIFT                           0 /* established */
 #define MC_CTRLD_REF_MASK                            0xffffu
@@ -213,7 +214,7 @@
  * Current value of the refresh counter.
  */
 /* ref_ctr: r32, space mc, reset unknown; MC Chip Specification, section 5.8;
- * IRIX sys/mc.h */
+ * shipped code */
 #define MC_REF_CTR_OFFSET                            0x4cu /* established */
 #define MC_REF_CTR_REFC_SHIFT                        0 /* established */
 #define MC_REF_CTR_REFC_MASK                         0xffffu
@@ -223,13 +224,13 @@
  * GIO arbitration parameters: per-device bus width, real-time or long-burst
  * class, bus-master ability and pipelining. Real-time devices are served in
  * fixed priority; long-burst devices round-robin with the CPU between each. The
- * IRIX kernel comments that reads of this register and of the two time
+ * shipped kernel comments that reads of this register and of the two time
  * registers can return corrupted values, so it writes from a software copy and
  * never reads back. A qtest can check the reset value and that every defined
  * bit stores.
  */
 /* gio64_arb: rw32, space mc, reset 0x400; MC Chip Specification, section 5.9;
- * IRIX sys/mc.h */
+ * shipped code */
 #define MC_GIO64_ARB_OFFSET                          0x84u /* established */
 #define MC_GIO64_ARB_EXP1_PIPED_SHIFT                15 /* established */
 #define MC_GIO64_ARB_EXP1_PIPED_MASK                 0x1u
@@ -282,11 +283,11 @@
 
 /*
  * Length of the CPU's arbitration slot in GIO clocks. The CPU holds the bus for
- * the whole period even if idle. IRIX writes 43 (about 1.3 microseconds at 33
- * MHz).
+ * the whole period even if idle. The shipped code writes 43 (about 1.3
+ * microseconds at 33 MHz).
  */
 /* cpu_time: rw32, space mc, reset 0x100; MC Chip Specification, section 5.10;
- * IRIX sys/mc.h */
+ * shipped code */
 #define MC_CPU_TIME_OFFSET                           0x8cu /* established */
 #define MC_CPU_TIME_TIME_SHIFT                       0 /* established */
 #define MC_CPU_TIME_TIME_MASK                        0xffffu
@@ -294,11 +295,11 @@
 
 /*
  * Length of the long-burst devices' arbitration slot in GIO clocks. Unlike the
- * CPU's, a long-burst slot ends when the device stops using the bus. IRIX
- * writes 847 (about 25 microseconds at 33 MHz).
+ * CPU's, a long-burst slot ends when the device stops using the bus. The
+ * shipped code writes 847 (about 25 microseconds at 33 MHz).
  */
 /* lb_time: rw32, space mc, reset 0x200; MC Chip Specification, section 5.11;
- * IRIX sys/mc.h */
+ * shipped code */
 #define MC_LB_TIME_OFFSET                            0x9cu /* established */
 #define MC_LB_TIME_TIME_SHIFT                        0 /* established */
 #define MC_LB_TIME_TIME_MASK                         0xffffu
@@ -313,7 +314,7 @@
  * banks overlap, accesses raise a bus error and do not complete.
  */
 /* memcfg0: rw32, space mc, reset unknown; MC Chip Specification, section 5.12;
- * IRIX sys/mc.h and the IRIX kernel's bank code */
+ * shipped code */
 #define MC_MEMCFG0_OFFSET                            0xc4u /* established */
 #define MC_MEMCFG0_BNK0_SHIFT                        30 /* established */
 #define MC_MEMCFG0_BNK0_MASK                         0x1u
@@ -345,7 +346,7 @@
  * that of the first configuration register.
  */
 /* memcfg1: rw32, space mc, reset unknown; MC Chip Specification, section 5.12;
- * IRIX sys/mc.h and the IRIX kernel's bank code */
+ * shipped code */
 #define MC_MEMCFG1_OFFSET                            0xccu /* established */
 #define MC_MEMCFG1_BNK2_SHIFT                        30 /* established */
 #define MC_MEMCFG1_BNK2_MASK                         0x1u
@@ -379,7 +380,7 @@
  * that bits 27 to 0 store.
  */
 /* cpu_memacc: rw32, space mc, reset 0x1454333; MC Chip Specification, section
- * 5.13; IRIX sys/mc.h */
+ * 5.13; shipped code */
 #define MC_CPU_MEMACC_OFFSET                         0xd4u /* established */
 #define MC_CPU_MEMACC_BIG_ALIAS_SHIFT                29 /* established */
 #define MC_CPU_MEMACC_BIG_ALIAS_MASK                 0x1u
@@ -415,7 +416,7 @@
  * writes read column 3, the Indy and Indigo2 PROMs read column 2.
  */
 /* gio_memacc: rw32, space mc, reset 0x4333; MC Chip Specification, section
- * 5.13; IRIX sys/mc.h */
+ * 5.13; shipped code */
 #define MC_GIO_MEMACC_OFFSET                         0xdcu /* established */
 #define MC_GIO_MEMACC_BIG_ALIAS_SHIFT                29 /* established */
 #define MC_GIO_MEMACC_BIG_ALIAS_MASK                 0x1u
@@ -447,7 +448,7 @@
  * address when a write follows a read that failed parity.
  */
 /* cpu_err_addr: r32, space mc, reset 0x0; MC Chip Specification, section 5.14;
- * IRIX sys/mc.h */
+ * shipped code */
 #define MC_CPU_ERR_ADDR_OFFSET                       0xe4u /* established */
 #define MC_CPU_ERR_ADDR_ADDR_SHIFT                   0 /* established */
 #define MC_CPU_ERR_ADDR_ADDR_MASK                    0xffffffffu
@@ -459,7 +460,7 @@
  * bit and that a CPU read of an unmapped address sets the address-error bit.
  */
 /* cpu_err_stat: rw32, space mc, reset 0x0; MC Chip Specification, section 5.15;
- * IRIX sys/mc.h */
+ * shipped code */
 #define MC_CPU_ERR_STAT_OFFSET                       0xecu /* established */
 #define MC_CPU_ERR_STAT_BAD_DATA_SHIFT               13 /* established */
 #define MC_CPU_ERR_STAT_BAD_DATA_MASK                0x1u
@@ -488,7 +489,7 @@
  * set. Low two bits are meaningless for 32-bit devices, low three for 64-bit.
  */
 /* gio_err_addr: r32, space mc, reset 0x0; MC Chip Specification, section 5.16;
- * IRIX sys/mc.h */
+ * shipped code */
 #define MC_GIO_ERR_ADDR_OFFSET                       0xf4u /* established */
 #define MC_GIO_ERR_ADDR_ADDR_SHIFT                   0 /* established */
 #define MC_GIO_ERR_ADDR_ADDR_MASK                    0xffffffffu
@@ -498,7 +499,7 @@
  * GIO error status. Any write clears it. The bits are sticky.
  */
 /* gio_err_stat: rw32, space mc, reset 0x0; MC Chip Specification, section 5.17;
- * IRIX sys/mc.h */
+ * shipped code */
 #define MC_GIO_ERR_STAT_OFFSET                       0xfcu /* established */
 #define MC_GIO_ERR_STAT_PIO_WR_PAR_SHIFT             15 /* established */
 #define MC_GIO_ERR_STAT_PIO_WR_PAR_MASK              0x1u
@@ -533,7 +534,7 @@
  * sets it to one; a write stores bit 0.
  */
 /* sys_semaphore: rw32, space mc, reset 0x0; MC Chip Specification, sections
- * 2.6.1 and 5.18; IRIX sys/mc.h */
+ * 2.6.1 and 5.18; shipped code */
 #define MC_SYS_SEMAPHORE_OFFSET                      0x104u /* established */
 #define MC_SYS_SEMAPHORE_SEM_SHIFT                   0 /* established */
 #define MC_SYS_SEMAPHORE_SEM_MASK                    0x1u
@@ -544,7 +545,7 @@
  * CPU sequence; 1 releases.
  */
 /* lock_memory: rw32, space mc, reset 0x1; MC Chip Specification, section 5.19;
- * IRIX sys/mc.h */
+ * shipped code */
 #define MC_LOCK_MEMORY_OFFSET                        0x10cu /* established */
 #define MC_LOCK_MEMORY_LOCK_N_SHIFT                  0 /* established */
 #define MC_LOCK_MEMORY_LOCK_N_MASK                   0x1u
@@ -555,7 +556,7 @@
  * register has no effect there (inferred from the absent bus).
  */
 /* eisa_lock: rw32, space mc, reset 0x1; MC Chip Specification, section 5.20;
- * IRIX sys/mc.h */
+ * shipped code */
 #define MC_EISA_LOCK_OFFSET                          0x114u /* established */
 #define MC_EISA_LOCK_LOCK_SHIFT                      0 /* established */
 #define MC_EISA_LOCK_LOCK_MASK                       0x1u
@@ -735,7 +736,7 @@
  * a write is ignored.
  */
 /* rpss_ctr: r32, space mc, reset 0x0; MC Chip Specification, sections 2.6.2 and
- * 5.21; IRIX sys/mc.h */
+ * 5.21; shipped code */
 #define MC_RPSS_CTR_OFFSET                           0x1004u /* established */
 
 /*
@@ -843,7 +844,7 @@
 
 /*
  * DMA mode. The Indigo PROM's memory clear writes 0x5a (long burst, increment,
- * fill, graphics-to-host). The IRIX 6.5 GR2 kernel driver writes 0x54 for
+ * fill, graphics-to-host). The shipped 6.5 GR2 kernel driver writes 0x54 for
  * host-to-graphics pixel transfers (long burst, increment, sync) and 0x56 for
  * graphics-to-host. The snoop and long-burst bits are never set together in any
  * held code. Bit 0 and bits 31:7 are not described. The reset value is unknown.
@@ -951,7 +952,7 @@
  * stores bit 0.
  */
 /* semaphore: rw32, space mc, reset 0x0; MC Chip Specification, sections 2.6.1
- * and 5.18; IRIX sys/mc.h */
+ * and 5.18; shipped code */
 #define MC_SEMAPHORE_OFFSET                          0x10004u /* established */
 #define MC_SEMAPHORE_COUNT                           16
 #define MC_SEMAPHORE_STRIDE                          4096

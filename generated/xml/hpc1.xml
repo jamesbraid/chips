@@ -2,122 +2,122 @@
 <!-- generated from devices/hpc1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 47c4820a28f76fdc1c727857b4c79ef3b6d00f93de6eba4439d9452045a0781b -->
-<genxml unit="hpc1" prefix="HPC1" title="SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)" from="IRIX developer header">
-  <doc>The first-generation peripheral controller of the Indigo: Ethernet, SCSI and parallel-port DMA channels, the DSP audio interface, an endian and revision byte, the auxiliary byte that bit-bangs the serial EEPROM, and the decode of the peripheral windows behind it (Ethernet, SCSI, serial, clock, interrupt controller). Offsets are from the start of one HPC1 window; the primary HPC1 sits at physical 1fb80000. Every register sits in a 32-bit slot and a narrower register uses the byte lane its field bits name. Grades say how each item was derived: established means read in a shipped IRIX driver object, the shipped developer header, a PROM image or a public driver as the source records; inferred means a reasoned reading, with the reasoning in devices/hpc1/README.md. No specification for the HPC1 is held.</doc>
+<!-- input sha256 45adeda30c4c9140ad177d57cc2bb2af6c93173a5acb1ceccc0ab36c55ee2785 -->
+<genxml unit="hpc1" prefix="HPC1" title="SGI HPC1 peripheral controller (Indigo, R3000 and R4000 boards)" from="shipped code">
+  <doc>The first-generation peripheral controller of the Indigo: Ethernet, SCSI and parallel-port DMA channels, the DSP audio interface, an endian and revision byte, the auxiliary byte that bit-bangs the serial EEPROM, and the decode of the peripheral windows behind it (Ethernet, SCSI, serial, clock, interrupt controller). Offsets are from the start of one HPC1 window; the primary HPC1 sits at physical 1fb80000. Every register sits in a 32-bit slot and a narrower register uses the byte lane its field bits name. Grades say how each item was derived: established means read in a shipped driver object, the shipped header, a PROM image or a public driver as the source records; inferred means a reasoned reading, with the reasoning in devices/hpc1/README.md. No specification for the HPC1 is held.</doc>
   <space name="hpc1" unit="byte"/>
   <enum name="scsi_direction">
     <value name="to_device" value="0" grade="established"/>
     <value name="to_memory" value="1" grade="established"/>
   </enum>
-  <struct name="ENET_PROBE" size="4" grade="inferred" from="IRIX developer header" register="yes" offset="0x0" access="r" space="hpc1" reset="unknown">
+  <struct name="ENET_PRESENCE" size="4" grade="inferred" from="shipped code" register="yes" offset="0x0" access="r" space="hpc1" reset="unknown">
     <doc>The word at the window base. Software probes it with a guarded read to find out whether a controller is present at the slot; what the word holds is not stated.</doc>
   </struct>
-  <struct name="ENET_XCOUNT" size="4" grade="unknown" from="IRIX Ethernet driver" register="yes" offset="0x8" access="rw" space="hpc1" reset="unknown">
+  <struct name="ENET_XMIT_COUNT" size="4" grade="unknown" from="shipped code" register="yes" offset="0x8" access="rw" space="hpc1" reset="unknown">
     <doc>Transmit count register. The driver's register dump prints it and nothing writes it; its meaning is not settled.</doc>
   </struct>
-  <struct name="ENET_CXBP" size="4" grade="unknown" from="IRIX Ethernet driver" register="yes" offset="0xc" access="rw" space="hpc1" reset="unknown">
+  <struct name="ENET_XMIT_CUR_BUF" size="4" grade="unknown" from="shipped code" register="yes" offset="0xc" access="rw" space="hpc1" reset="unknown">
     <doc>Current transmit buffer pointer, by the dump label. Read by the register dump only; no driver writes it.</doc>
   </struct>
-  <struct name="ENET_NXBDP" size="4" grade="established" from="IRIX Ethernet driver; NetBSD register header" register="yes" offset="0x10" access="rw" space="hpc1" reset="unknown">
-    <doc>Next transmit buffer descriptor pointer: the physical address of the descriptor the transmit channel fetches next. Software writes the first posted descriptor here, with bits 31:29 clear, before it starts the channel. NetBSD and the PROM read it back after a stop as the descriptor after the last one sent (the end-of-chain descriptor's next pointer) and restart there; IRIX does not read it. Software expectation; the hardware rule is inferred.</doc>
+  <struct name="ENET_XMIT_NEXT_DESC" size="4" grade="established" from="shipped code; NetBSD register header" register="yes" offset="0x10" access="rw" space="hpc1" reset="unknown">
+    <doc>Next transmit buffer descriptor pointer: the physical address of the descriptor the transmit channel fetches next. Software writes the first posted descriptor here, with bits 31:29 clear, before it starts the channel. NetBSD and the PROM read it back after a stop as the descriptor after the last one sent (the end-of-chain descriptor's next pointer) and restart there; shipped code does not read it. Software expectation; the hardware rule is inferred.</doc>
   </struct>
-  <struct name="ENET_XBC" size="4" grade="inferred" from="IRIX Ethernet driver; NetBSD register header" register="yes" offset="0x14" access="rw" space="hpc1" reset="unknown">
+  <struct name="ENET_XBC" size="4" grade="inferred" from="shipped code; NetBSD register header" register="yes" offset="0x14" access="rw" space="hpc1" reset="unknown">
     <doc>Transmit byte count of the descriptor in progress. Named by the dump and by the public driver; no driver reads it in a decision.</doc>
   </struct>
-  <struct name="ENET_XPNTR" size="4" grade="unknown" from="IRIX Ethernet driver" register="yes" offset="0x18" access="rw" space="hpc1" reset="unknown">
+  <struct name="ENET_XMIT_FIFO_PTR" size="4" grade="unknown" from="shipped code" register="yes" offset="0x18" access="rw" space="hpc1" reset="unknown">
     <doc>Transmit FIFO pointer, by the dump label. Only dumped.</doc>
   </struct>
-  <struct name="ENET_XFIFO" size="4" grade="unknown" from="IRIX Ethernet driver" register="yes" offset="0x1c" access="rw" space="hpc1" reset="unknown">
+  <struct name="ENET_XMIT_FIFO_DATA" size="4" grade="unknown" from="shipped code" register="yes" offset="0x1c" access="rw" space="hpc1" reset="unknown">
     <doc>Transmit FIFO data port, by the dump label. Only dumped.</doc>
   </struct>
-  <struct name="ENET_CXBDP" size="4" grade="established" from="IRIX Ethernet driver; NetBSD register header" register="yes" offset="0x20" access="rw" space="hpc1" reset="unknown">
-    <doc>Current transmit buffer descriptor pointer. The drivers load it with the same address as the next-descriptor pointer when they start or restart the channel. When the channel is idle IRIX reads it to find the end of the last frame sent and accepts any descriptor inside that frame or the one at its end; hardware update rule inferred.</doc>
+  <struct name="ENET_XMIT_CUR_DESC" size="4" grade="established" from="shipped code; NetBSD register header" register="yes" offset="0x20" access="rw" space="hpc1" reset="unknown">
+    <doc>Current transmit buffer descriptor pointer. The drivers load it with the same address as the next-descriptor pointer when they start or restart the channel. When the channel is idle shipped code reads it to find the end of the last frame sent and accepts any descriptor inside that frame or the one at its end; hardware update rule inferred.</doc>
   </struct>
-  <struct name="ENET_CPFXBDP" size="4" grade="established" from="IRIX Ethernet driver; NetBSD register header" register="yes" offset="0x24" access="rw" space="hpc1" reset="unknown">
-    <doc>Current first transmit buffer descriptor pointer: the first descriptor of the frame being sent. Written with the first posted descriptor at a restart. IRIX uses it as a reclaim bound while the channel runs; PROM 4.0.5D frees every descriptor before it (and, when idle, the one at it), so it has to advance as each frame starts. Software expectation.</doc>
+  <struct name="ENET_XMIT_CUR_FIRST_DESC" size="4" grade="established" from="shipped code; NetBSD register header" register="yes" offset="0x24" access="rw" space="hpc1" reset="unknown">
+    <doc>Current first transmit buffer descriptor pointer: the first descriptor of the frame being sent. Written with the first posted descriptor at a restart. The shipped code uses it as a reclaim bound while the channel runs; PROM 4.0.5D frees every descriptor before it (and, when idle, the one at it), so it has to advance as each frame starts. Software expectation.</doc>
   </struct>
-  <struct name="ENET_PPFXBDP" size="4" grade="inferred" from="IRIX Ethernet driver; NetBSD register header" register="yes" offset="0x28" access="rw" space="hpc1" reset="unknown">
-    <doc>Previous first transmit buffer descriptor pointer: the first descriptor of the frame before the one in progress. IRIX reads it as a second reclaim bound while the channel runs (it never writes it); the PROM does not use it. Software expectation.</doc>
+  <struct name="ENET_XMIT_PREV_FIRST_DESC" size="4" grade="inferred" from="shipped code; NetBSD register header" register="yes" offset="0x28" access="rw" space="hpc1" reset="unknown">
+    <doc>Previous first transmit buffer descriptor pointer: the first descriptor of the frame before the one in progress. The shipped code reads it as a second reclaim bound while the channel runs (it never writes it); the PROM does not use it. Software expectation.</doc>
   </struct>
-  <struct name="ENET_INTDELAY" size="4" grade="established" from="IRIX Ethernet driver; NetBSD register header" register="yes" offset="0x2c" access="rw" space="hpc1" reset="unknown">
-    <doc>Receive interrupt delay count. Bit 24 set (0x01000000) disables the delay; the IRIX driver writes that value at initialisation and writes its tunable delay when it re-enables the delay after a received frame.</doc>
+  <struct name="ENET_INTDELAY" size="4" grade="established" from="shipped code; NetBSD register header" register="yes" offset="0x2c" access="rw" space="hpc1" reset="unknown">
+    <doc>Receive interrupt delay count. Bit 24 set (0x01000000) disables the delay; the shipped driver writes that value at initialisation and writes its tunable delay when it re-enables the delay after a received frame.</doc>
   </struct>
-  <struct name="ENET_TRSTAT" size="4" grade="established" from="IRIX Ethernet driver; NetBSD register header" register="yes" offset="0x34" access="rw" space="hpc1" reset="unknown">
+  <struct name="ENET_XMIT_STATUS" size="4" grade="established" from="shipped code; NetBSD register header" register="yes" offset="0x34" access="rw" space="hpc1" reset="unknown">
     <doc>Transmit status and channel start. Bit 22 starts the transmit channel when written one and reads one while the channel is running. The bits above it carry the SEEQ transmit status byte; the drivers only test bit 22.</doc>
     <field name="seeq_tx_status_high" start="23" size="1" type="uint" grade="inferred"/>
     <field name="tx_active" start="22" size="1" type="uint" grade="established"/>
     <field name="seeq_tx_status_low" start="16" size="6" type="uint" grade="inferred"/>
   </struct>
-  <struct name="ENET_RCVSTAT" size="4" grade="established" from="IRIX Ethernet driver; NetBSD register header" register="yes" offset="0x38" access="rw" space="hpc1" reset="unknown">
+  <struct name="ENET_RCV_STATUS" size="4" grade="established" from="shipped code; NetBSD register header" register="yes" offset="0x38" access="rw" space="hpc1" reset="unknown">
     <doc>Receive status and channel start. Bit 14 starts the receive channel when written one and reads one while it runs; the other bits of the upper byte carry the Ethernet chip's receive status.</doc>
     <field name="seeq_rx_status_high" start="15" size="1" type="uint" grade="inferred"/>
     <field name="rx_active" start="14" size="1" type="uint" grade="established"/>
     <field name="seeq_rx_status_low" start="8" size="6" type="uint" grade="inferred"/>
   </struct>
-  <struct name="ENET_CTL" size="4" grade="established" from="IRIX Ethernet driver; NetBSD register header; Indigo PROM" register="yes" offset="0x3c" access="rw" space="hpc1" reset="unknown">
+  <struct name="ENET_CTL" size="4" grade="established" from="shipped code; NetBSD register header; Indigo PROM" register="yes" offset="0x3c" access="rw" space="hpc1" reset="unknown">
     <doc>Ethernet channel control: reset, interrupt clear and loopback. Reading bit 1 reports a pending interrupt.</doc>
     <field name="clear_overflow" start="3" size="1" type="uint" grade="inferred"/>
     <field name="bit2" start="2" size="1" type="uint" grade="unknown"/>
     <field name="clear_int" start="1" size="1" type="uint" grade="established"/>
     <field name="reset" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="ENET_RCOUNT" size="4" grade="unknown" from="IRIX Ethernet driver" register="yes" offset="0x44" access="rw" space="hpc1" reset="unknown">
+  <struct name="ENET_RCV_COUNT" size="4" grade="unknown" from="shipped code" register="yes" offset="0x44" access="rw" space="hpc1" reset="unknown">
     <doc>Receive count register, by the dump label. Only dumped.</doc>
   </struct>
-  <struct name="ENET_RBC" size="4" grade="inferred" from="IRIX Ethernet driver; NetBSD register header" register="yes" offset="0x48" access="rw" space="hpc1" reset="unknown">
+  <struct name="ENET_RBC" size="4" grade="inferred" from="shipped code; NetBSD register header" register="yes" offset="0x48" access="rw" space="hpc1" reset="unknown">
     <doc>Receive byte count of the descriptor in progress.</doc>
   </struct>
-  <struct name="ENET_CRBP" size="4" grade="inferred" from="IRIX Ethernet driver" register="yes" offset="0x4c" access="rw" space="hpc1" reset="unknown">
+  <struct name="ENET_RCV_CUR_BUF" size="4" grade="inferred" from="shipped code" register="yes" offset="0x4c" access="rw" space="hpc1" reset="unknown">
     <doc>Current receive buffer pointer, by the dump label.</doc>
   </struct>
-  <struct name="ENET_NRBDP" size="4" grade="established" from="IRIX Ethernet driver; NetBSD register header" register="yes" offset="0x50" access="rw" space="hpc1" reset="unknown">
+  <struct name="ENET_RCV_NEXT_DESC" size="4" grade="established" from="shipped code; NetBSD register header" register="yes" offset="0x50" access="rw" space="hpc1" reset="unknown">
     <doc>Next receive buffer descriptor pointer: physical address of the first descriptor the receive channel fetches. Software writes the head of the ring here, with bits 31:29 clear, before it sets the receive start bit.</doc>
   </struct>
-  <struct name="ENET_CRBDP" size="4" grade="established" from="IRIX Ethernet driver; NetBSD register header" register="yes" offset="0x54" access="rw" space="hpc1" reset="unknown">
-    <doc>Current receive buffer descriptor pointer. The IRIX driver loads it with the ring head at start and its watchdog reads it to see whether the channel has moved.</doc>
+  <struct name="ENET_RCV_CUR_DESC" size="4" grade="established" from="shipped code; NetBSD register header" register="yes" offset="0x54" access="rw" space="hpc1" reset="unknown">
+    <doc>Current receive buffer descriptor pointer. The shipped driver loads it with the ring head at start and its watchdog reads it to see whether the channel has moved.</doc>
   </struct>
-  <struct name="ENET_RPNTR" size="4" grade="unknown" from="IRIX Ethernet driver; Indigo PROM" register="yes" offset="0x58" access="rw" space="hpc1" reset="unknown">
+  <struct name="ENET_RCV_FIFO_PTR" size="4" grade="unknown" from="shipped code; Indigo PROM" register="yes" offset="0x58" access="rw" space="hpc1" reset="unknown">
     <doc>Receive FIFO pointer, by the dump label. The PROM's early test stores the byte 0x5a to its low byte lane and reads the register after it, without a recorded check.</doc>
   </struct>
-  <struct name="ENET_RFIFO" size="4" grade="unknown" from="IRIX Ethernet driver; Indigo PROM" register="yes" offset="0x5c" access="rw" space="hpc1" reset="unknown">
+  <struct name="ENET_RCV_FIFO_DATA" size="4" grade="unknown" from="shipped code; Indigo PROM" register="yes" offset="0x5c" access="rw" space="hpc1" reset="unknown">
     <doc>Receive FIFO data port, by the dump label.</doc>
   </struct>
-  <struct name="SCSI_BC" size="4" grade="established" from="IRIX developer header; IRIX kernel; Indigo PROM" register="yes" offset="0x88" access="rw" space="hpc1" reset="unknown">
+  <struct name="SCSI_BC" size="4" grade="established" from="shipped code; Indigo PROM" register="yes" offset="0x88" access="rw" space="hpc1" reset="unknown">
     <doc>SCSI channel byte count of the descriptor being moved. The channel loads it from the descriptor; software does not write it in normal operation.</doc>
   </struct>
-  <struct name="SCSI_CBP" size="4" grade="established" from="IRIX developer header; IRIX kernel; Indigo PROM" register="yes" offset="0x8c" access="rw" space="hpc1" reset="unknown">
+  <struct name="SCSI_CBP" size="4" grade="established" from="shipped code; Indigo PROM" register="yes" offset="0x8c" access="rw" space="hpc1" reset="unknown">
     <doc>SCSI channel current buffer pointer: the physical address of the data being moved, loaded from a descriptor.</doc>
   </struct>
-  <struct name="SCSI_NBDP" size="4" grade="established" from="IRIX developer header; IRIX kernel" register="yes" offset="0x90" access="rw" space="hpc1" reset="unknown">
+  <struct name="SCSI_NEXT_DESC" size="4" grade="established" from="shipped code" register="yes" offset="0x90" access="rw" space="hpc1" reset="unknown">
     <doc>SCSI next descriptor pointer. Software writes the physical address of the first descriptor, then the control register with the start bit; the channel then walks the chain by itself.</doc>
   </struct>
-  <struct name="SCSI_CTRL" size="4" grade="established" from="IRIX developer header; IRIX kernel; Indigo PROM" register="yes" offset="0x94" access="rw" space="hpc1" reset="unknown">
+  <struct name="SCSI_CTRL" size="4" grade="established" from="shipped code; Indigo PROM" register="yes" offset="0x94" access="rw" space="hpc1" reset="unknown">
     <doc>SCSI channel control. The reset bit holds the WD33C93 chip in reset while set. The flush bit drains the channel FIFO and the start bit reads one while the channel is active, so software sets flush and waits for the start bit to read zero.</doc>
     <field name="start" start="7" size="1" type="uint" grade="established"/>
     <field name="direction" start="4" size="1" type="scsi_direction" grade="established"/>
     <field name="flush" start="1" size="1" type="uint" grade="established"/>
     <field name="reset" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="SCSI_PNTR" size="4" grade="inferred" from="IRIX developer header; IRIX kernel" register="yes" offset="0x98" access="rw" space="hpc1" reset="unknown">
+  <struct name="SCSI_FIFO_PTR" size="4" grade="inferred" from="shipped code" register="yes" offset="0x98" access="rw" space="hpc1" reset="unknown">
     <doc>SCSI FIFO pointer register. Present in both headers and in the chip interface table; no driver read or write of it was found.</doc>
   </struct>
-  <struct name="SCSI_FIFO" size="4" grade="inferred" from="IRIX developer header; IRIX kernel" register="yes" offset="0x9c" access="rw" space="hpc1" reset="unknown">
+  <struct name="SCSI_FIFO" size="4" grade="inferred" from="shipped code" register="yes" offset="0x9c" access="rw" space="hpc1" reset="unknown">
     <doc>SCSI FIFO data port. No driver access was found.</doc>
   </struct>
-  <struct name="PAR_BC" size="4" grade="established" from="IRIX developer header; IRIX parallel driver" register="yes" offset="0xa8" access="rw" space="hpc1" reset="unknown">
+  <struct name="PAR_BC" size="4" grade="established" from="shipped code" register="yes" offset="0xa8" access="rw" space="hpc1" reset="unknown">
     <doc>Parallel port byte count with the strobe timing fields. The header gives three seven-bit timing fields at bits 30:24, 22:16 and 14:8; the driver stores a placeholder here before it loads a descriptor.</doc>
     <field name="strobe_min" start="24" size="7" type="uint" grade="inferred"/>
     <field name="strobe_lead" start="16" size="7" type="uint" grade="inferred"/>
     <field name="strobe_trail" start="8" size="7" type="uint" grade="inferred"/>
   </struct>
-  <struct name="PAR_CBP" size="4" grade="established" from="IRIX developer header; Indigo PROM" register="yes" offset="0xac" access="rw" space="hpc1" reset="unknown">
+  <struct name="PAR_CBP" size="4" grade="established" from="shipped code; Indigo PROM" register="yes" offset="0xac" access="rw" space="hpc1" reset="unknown">
     <doc>Parallel current buffer pointer. The PROM's power-on test writes a walking one from bit 27 down to bit 0 and reads each value back, so at least the low 28 bits are plain storage (the test cannot show bits 31:28 clear).</doc>
   </struct>
-  <struct name="PAR_NBDP" size="4" grade="established" from="IRIX developer header; IRIX parallel driver" register="yes" offset="0xb0" access="rw" space="hpc1" reset="unknown">
+  <struct name="PAR_NEXT_DESC" size="4" grade="established" from="shipped code" register="yes" offset="0xb0" access="rw" space="hpc1" reset="unknown">
     <doc>Parallel next descriptor pointer: the physical address of the first descriptor, written before the control register.</doc>
   </struct>
-  <struct name="PAR_CTRL" size="4" grade="established" from="IRIX developer header; IRIX parallel driver" register="yes" offset="0xb4" access="rw" space="hpc1" reset="unknown">
+  <struct name="PAR_CTRL" size="4" grade="established" from="shipped code" register="yes" offset="0xb4" access="rw" space="hpc1" reset="unknown">
     <doc>Parallel port control.</doc>
     <field name="start" start="7" size="1" type="uint" grade="established"/>
     <field name="flush" start="6" size="1" type="uint" grade="established"/>
@@ -128,13 +128,13 @@
     <field name="interrupt" start="1" size="1" type="uint" grade="established"/>
     <field name="reset" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="PAR_FIFO" size="4" grade="inferred" from="IRIX parallel driver; NetBSD register header" register="yes" offset="0xb8" access="r" space="hpc1" reset="unknown">
+  <struct name="PAR_FIFO" size="4" grade="inferred" from="shipped code; NetBSD register header" register="yes" offset="0xb8" access="r" space="hpc1" reset="unknown">
     <doc>Parallel FIFO status. Bits 22:16 hold the number of bytes still in the port FIFO; the stop routine drains that many bytes by hand when the count is under four.</doc>
   </struct>
   <struct name="PAR_DMACFG" size="4" grade="unknown" from="NetBSD register header" register="yes" offset="0xbc" access="rw" space="hpc1" reset="unknown">
-    <doc>Parallel DMA configuration, named by the public header only. No IRIX object touches it.</doc>
+    <doc>Parallel DMA configuration, named by the NetBSD header only. No shipped object touches it.</doc>
   </struct>
-  <struct name="ENDIAN" size="4" grade="established" from="IRIX developer header; IRIX kernel; NetBSD register header; Indigo PROM" register="yes" offset="0xc0" access="rw" space="hpc1" reset="unknown">
+  <struct name="ENDIAN" size="4" grade="established" from="shipped code; NetBSD register header; Indigo PROM" register="yes" offset="0xc0" access="rw" space="hpc1" reset="unknown">
     <doc>DMA byte order of each channel and the controller revision. A set bit makes that channel's DMA words and descriptors little-endian; clear leaves them big-endian. Only the low byte is used.</doc>
     <field name="revision" start="6" size="2" type="uint" grade="inferred"/>
     <field name="dsp_little" start="4" size="1" type="uint" grade="established"/>
@@ -143,54 +143,54 @@
     <field name="enet_little" start="1" size="1" type="uint" grade="established"/>
     <field name="cpu_little" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="SEEQ" size="4" grade="established" from="IRIX Ethernet driver; NetBSD register header" register="yes" offset="0x100" access="rw" count="8" stride="4" space="hpc1" reset="unknown">
+  <struct name="SEEQ" size="4" grade="established" from="shipped code; NetBSD register header" register="yes" offset="0x100" access="rw" count="8" stride="4" space="hpc1" reset="unknown">
     <doc>The Ethernet chip's eight registers, one per 32-bit slot with the byte in bits 7:0; register n is at 0x100 plus 4n. Registers 0 to 5 hold the station address, register 6 is the receive command and status and register 7 the transmit command and status. The registers themselves are in devices/seeq_8003.</doc>
   </struct>
-  <struct name="WD33C93_ADDRESS" size="4" grade="established" from="IRIX developer header; IRIX kernel; Indigo PROM" register="yes" offset="0x120" access="rw" space="hpc1" reset="unknown">
+  <struct name="WD33C93_ADDRESS" size="4" grade="established" from="shipped code; Indigo PROM" register="yes" offset="0x120" access="rw" space="hpc1" reset="unknown">
     <doc>The WD33C93's address/auxiliary-status port. The chip sits on the 15:8 byte lane of the word: a big-endian byte access is at +2 and a little-endian one at +1.</doc>
     <field name="data" start="8" size="8" type="uint" grade="established"/>
   </struct>
-  <struct name="WD33C93_DATA" size="4" grade="established" from="IRIX developer header; IRIX kernel; Indigo PROM" register="yes" offset="0x124" access="rw" space="hpc1" reset="unknown">
+  <struct name="WD33C93_DATA" size="4" grade="established" from="shipped code; Indigo PROM" register="yes" offset="0x124" access="rw" space="hpc1" reset="unknown">
     <doc>The WD33C93's data port, on the same byte lane.</doc>
     <field name="data" start="8" size="8" type="uint" grade="established"/>
   </struct>
-  <struct name="PAR_STATUS" size="4" grade="established" from="IRIX developer header; IRIX parallel driver" register="yes" offset="0x134" access="rw" space="hpc1" reset="unknown">
+  <struct name="PAR_STATUS" size="4" grade="established" from="shipped code" register="yes" offset="0x134" access="rw" space="hpc1" reset="unknown">
     <doc>Parallel port external status and remote register, one byte in bits 23:16 of the word. A DMA read start stores 1 and a write start stores 3; the reset routine clears it then stores 3.</doc>
   </struct>
-  <struct name="DSP_DMA_COUNT" size="4" grade="established" from="IRIX developer headers; public IRIX diagnostics (host and DSP sides); IRIX microcode" register="yes" offset="0x180" access="rw" space="hpc1" reset="unknown">
+  <struct name="DSP_DMA_COUNT" size="4" grade="established" from="shipped code (host and DSP sides); shipped code" register="yes" offset="0x180" access="rw" space="hpc1" reset="unknown">
     <doc>DSP DMA transfer length in DSP words (the shipped header says SRAM words and 16 bits; the microcode never exceeds 1024, the diagnostics use 48). The DSP programs it at y:$ffe0. See platforms/ip20/audio-microcode.md.</doc>
   </struct>
-  <struct name="DSP_GIO_LOW" size="4" grade="established" from="IRIX developer header; public IRIX diagnostic; the IRIX microcode" register="yes" offset="0x184" access="rw" space="hpc1" reset="unknown">
-    <doc>Bits 15:0 of the memory-side DMA byte address. A DSP store at y:$ffe1 of a 24-bit value must keep only bits 15:0: the IRIX microcode writes an accumulator whose bits 23:16 are not zero.</doc>
+  <struct name="DSP_GIO_LOW" size="4" grade="established" from="shipped code" register="yes" offset="0x184" access="rw" space="hpc1" reset="unknown">
+    <doc>Bits 15:0 of the memory-side DMA byte address. A DSP store at y:$ffe1 of a 24-bit value must keep only bits 15:0: the shipped microcode writes an accumulator whose bits 23:16 are not zero.</doc>
   </struct>
-  <struct name="DSP_GIO_HIGH" size="4" grade="established" from="IRIX developer header; public IRIX diagnostic; the IRIX microcode" register="yes" offset="0x188" access="rw" space="hpc1" reset="unknown">
-    <doc>Bits 27:16 of the memory-side DMA byte address (28 bits in all): the diagnostic writes 0x840 for 0x08400000 and masks the host value with 0xfff; the IRIX microcode writes at most 0xfff.</doc>
+  <struct name="DSP_GIO_HIGH" size="4" grade="established" from="shipped code" register="yes" offset="0x188" access="rw" space="hpc1" reset="unknown">
+    <doc>Bits 27:16 of the memory-side DMA byte address (28 bits in all): the diagnostic writes 0x840 for 0x08400000 and masks the host value with 0xfff; the shipped microcode writes at most 0xfff.</doc>
   </struct>
-  <struct name="DSP_PBUS_ADDR" size="4" grade="established" from="IRIX developer header; public IRIX diagnostic (host and DSP sides); IRIX microcode" register="yes" offset="0x18c" access="rw" space="hpc1" reset="unknown">
-    <doc>Start address of the DMA in the DSP's Y-space view of the SRAM, in DSP words, counting up one per word. The diagnostic's host test programs 0xc030, the address of its DSP-side buffer read_back (y:$c030); the IRIX microcode also points it at its own descriptor words. Whether on-chip DSP memory or the peripherals are reachable is unknown.</doc>
+  <struct name="DSP_PBUS_ADDR" size="4" grade="established" from="shipped code (host and DSP sides); shipped code" register="yes" offset="0x18c" access="rw" space="hpc1" reset="unknown">
+    <doc>Start address of the DMA in the DSP's Y-space view of the SRAM, in DSP words, counting up one per word. The diagnostic's host test programs 0xc030, the address of its DSP-side buffer read_back (y:$c030); the shipped microcode also points it at its own descriptor words. Whether on-chip DSP memory or the peripherals are reachable is unknown.</doc>
   </struct>
-  <struct name="DSP_DMA_CTRL" size="4" grade="established" from="IRIX developer header; NetBSD register header; public IRIX diagnostic; the IRIX microcode" register="yes" offset="0x190" access="rw" space="hpc1" reset="unknown">
+  <struct name="DSP_DMA_CTRL" size="4" grade="established" from="shipped code; NetBSD register header; shipped code" register="yes" offset="0x190" access="rw" space="hpc1" reset="unknown">
     <doc>DSP DMA control.</doc>
     <field name="folded" start="2" size="1" type="uint" grade="inferred"/>
     <field name="direction" start="1" size="1" type="uint" grade="established"/>
     <field name="go" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="DSP_COUNTER" size="4" grade="inferred" from="IRIX developer header; public IRIX diagnostic audiotst.asm; the IRIX microcode" register="yes" offset="0x194" access="r" space="hpc1" reset="unknown">
-    <doc>A free-running 24-bit counter, read only. The IRIX microcode timestamps sample times with it and times its own instruction rate against it; the public audio diagnostic's comment calls it the GIO bus clock. The R3000 Indigo kernel reads it as its cycle counter, keeping successive differences modulo 2^24, and reports the period as 30030 ps (no graphics board or one LG1), 40000 ps (a GR2 or two or more LG1) or 33333 ps (a GR1); that the counter runs from the GIO clock is inferred from the match, not stated. The kernel adds current minus previous, so it counts up; reset value unknown.</doc>
+  <struct name="DSP_COUNTER" size="4" grade="inferred" from="shipped code" register="yes" offset="0x194" access="r" space="hpc1" reset="unknown">
+    <doc>A free-running 24-bit counter, read only. The shipped microcode timestamps sample times with it and times its own instruction rate against it; the public audio diagnostic's comment calls it the GIO bus clock. The R3000 Indigo kernel reads it as its cycle counter, keeping successive differences modulo 2^24, and reports the period as 30030 ps (no graphics board or one LG1), 40000 ps (a GR2 or two or more LG1) or 33333 ps (a GR1); that the counter runs from the GIO clock is inferred from the match, not stated. The kernel adds current minus previous, so it counts up; reset value unknown.</doc>
   </struct>
-  <struct name="DSP_HAND_TX" size="4" grade="established" from="IRIX developer header; public IRIX diagnostic; both IRIX drivers; the IRIX microcode" register="yes" offset="0x198" access="rw" space="hpc1" reset="unknown">
-    <doc>Handshake transmit word, written by the DSP for the host. A DSP store sets host status bit 1; a host read of this word sets the DSP's own status bit 5 (the IRIX microcode queues further words behind that event).</doc>
+  <struct name="DSP_HAND_TX" size="4" grade="established" from="shipped code" register="yes" offset="0x198" access="rw" space="hpc1" reset="unknown">
+    <doc>Handshake transmit word, written by the DSP for the host. A DSP store sets host status bit 1; a host read of this word sets the DSP's own status bit 5 (the shipped microcode queues further words behind that event).</doc>
   </struct>
-  <struct name="DSP_HAND_RX" size="4" grade="established" from="IRIX developer header; public IRIX diagnostic" register="yes" offset="0x19c" access="rw" space="hpc1" reset="unknown">
+  <struct name="DSP_HAND_RX" size="4" grade="established" from="shipped code" register="yes" offset="0x19c" access="rw" space="hpc1" reset="unknown">
     <doc>Handshake receive word, written by the host for the DSP. A host store sets the DSP's status bit 6; a DSP read of it sets host status bit 2.</doc>
   </struct>
-  <struct name="DSP_INT_STATUS" size="4" grade="established" from="IRIX developer header; public IRIX diagnostic; both IRIX drivers" register="yes" offset="0x1a0" access="r" space="hpc1" reset="unknown">
+  <struct name="DSP_INT_STATUS" size="4" grade="established" from="shipped code" register="yes" offset="0x1a0" access="r" space="hpc1" reset="unknown">
     <doc>DSP-to-CPU interrupt status: bit 0 end of DMA, bit 1 the DSP wrote the transmit word, bit 2 the DSP read the receive word. A set bit stays set until software clears it; the drivers' stores (all ones except one bit) require write-zero-to-clear, which is inferred, not measured. The DSP's own status register at the same index has different bit numbers (0 DMA done, 5 host read transmit, 6 host wrote receive, 7 software yield) and clears by storing zero.</doc>
   </struct>
-  <struct name="DSP_INT_MASK" size="4" grade="established" from="IRIX developer header; the IRIX 5.3 and 6.5 audio drivers" register="yes" offset="0x1a4" access="rw" space="hpc1" reset="unknown">
-    <doc>Enable bits for the three DSP interrupt sources: 1 enables (the shipped header's comment). Both IRIX drivers store 6 once the interrupt is hooked, enabling the two handshake sources and not end of DMA.</doc>
+  <struct name="DSP_INT_MASK" size="4" grade="established" from="shipped code" register="yes" offset="0x1a4" access="rw" space="hpc1" reset="unknown">
+    <doc>Enable bits for the three DSP interrupt sources: 1 enables (the shipped header's comment). Both shipped drivers store 6 once the interrupt is hooked, enabling the two handshake sources and not end of DMA.</doc>
   </struct>
-  <struct name="DSP_MISC" size="4" grade="inferred" from="IRIX developer header; NetBSD register header; Indigo PROM" register="yes" offset="0x1b0" access="rw" space="hpc1" reset="unknown">
+  <struct name="DSP_MISC" size="4" grade="inferred" from="shipped code; NetBSD register header; Indigo PROM" register="yes" offset="0x1b0" access="rw" space="hpc1" reset="unknown">
     <doc>DSP miscellaneous control, shared with the DSP, which stores 8 or 0x48 through it before each DMA. The PROM stores 9 (reset with 32K SRAM) at start-up, 1 (reset) while it loads the DSP and 8 (run, 32K SRAM) afterwards; the DSP must never write bit 0.</doc>
     <field name="pbus_extend" start="4" size="3" type="uint" grade="established"/>
     <field name="sram_32k" start="3" size="1" type="uint" grade="established"/>
@@ -198,10 +198,10 @@
     <field name="irqa" start="1" size="1" type="uint" grade="inferred"/>
     <field name="reset" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="DSP_BURST" size="4" grade="inferred" from="IRIX developer header; NetBSD register header" register="yes" offset="0x1b4" access="rw" space="hpc1" reset="unknown">
-    <doc>The kernel header's 'DMA ballistics register (16 bit)'; the fields are not stated. The microcode and both diagnostics' DSP programs write 0x4100 once at start-up and never read it (the audio diagnostic calls the store a workaround for an HPC1 bug); the PROM's chime program and the host drivers never touch it.</doc>
+  <struct name="DSP_BURST" size="4" grade="inferred" from="shipped code; NetBSD register header" register="yes" offset="0x1b4" access="rw" space="hpc1" reset="unknown">
+    <doc>A 16-bit DMA register; the fields are not stated. The microcode and both diagnostics' DSP programs write 0x4100 once at start-up and never read it (the audio diagnostic calls the store a workaround for an HPC1 bug); the PROM's chime program and the host drivers never touch it.</doc>
   </struct>
-  <struct name="AUX" size="4" grade="established" from="IRIX developer header; IRIX kernel; NetBSD register header; Indigo PROM" register="yes" offset="0x1bc" access="rw" space="hpc1" reset="unknown">
+  <struct name="AUX" size="4" grade="established" from="shipped code; NetBSD register header; Indigo PROM" register="yes" offset="0x1bc" access="rw" space="hpc1" reset="unknown">
     <doc>The auxiliary byte: the console LED and the four wires of the serial EEPROM. Bit 0 is shared by the LED and the EEPROM protect-register enable.</doc>
     <field name="eeprom_do" start="4" size="1" type="uint" grade="established"/>
     <field name="eeprom_di" start="3" size="1" type="uint" grade="established"/>
@@ -209,49 +209,49 @@
     <field name="eeprom_cs" start="1" size="1" type="uint" grade="established"/>
     <field name="led_pre" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="INT2_WINDOW" size="4" grade="established" from="IRIX developer header" register="yes" offset="0x1c0" access="rw" count="16" stride="4" space="hpc1" reset="unknown">
+  <struct name="INT2_WINDOW" size="4" grade="established" from="shipped code" register="yes" offset="0x1c0" access="rw" count="16" stride="4" space="hpc1" reset="unknown">
     <doc>The interrupt controller window, 64 bytes at 0x1c0. The registers are in the interrupt controller's own unit; the controller is not part of the HPC1.</doc>
   </struct>
-  <struct name="SERIAL_WINDOW" size="4" grade="established" from="IRIX developer header; IRIX serial driver" register="yes" offset="0xd00" access="rw" count="16" stride="4" space="hpc1" reset="unknown">
+  <struct name="SERIAL_WINDOW" size="4" grade="established" from="shipped code" register="yes" offset="0xd00" access="rw" count="16" stride="4" space="hpc1" reset="unknown">
     <doc>Four 16-byte blocks of 8-bit registers at 0xd00, 0xd10, 0xd20, 0xd30, each register in its own slot with the byte in bits 7:0 (offset +3 big-endian). Blocks 0 to 2 are Z85C30 serial controllers; block 3 holds the two headphone gain converters. The chip's registers are in its own unit.</doc>
   </struct>
-  <struct name="CLOCK_WINDOW" size="4" grade="established" from="IRIX developer header; IRIX kernel" register="yes" offset="0xe00" access="rw" count="32" stride="4" space="hpc1" reset="unknown">
+  <struct name="CLOCK_WINDOW" size="4" grade="established" from="shipped code" register="yes" offset="0xe00" access="rw" count="32" stride="4" space="hpc1" reset="unknown">
     <doc>The battery-backed real-time clock window, one 8-bit register per 32-bit slot, accessed by word at the slot. The chip's registers are in its own unit.</doc>
   </struct>
-  <struct name="BOARD_REV" size="4" grade="established" from="IRIX developer header; IRIX kernel; Indigo PROM" register="yes" offset="0x50000" access="r" space="hpc1" reset="unknown">
+  <struct name="BOARD_REV" size="4" grade="established" from="shipped code; Indigo PROM" register="yes" offset="0x50000" access="r" space="hpc1" reset="unknown">
     <doc>Board revision word, in the modem SRAM space. The kernel inverts the word and takes bits 14:12; bit 15 is the header's marker for the HP1 base board.</doc>
     <field name="hp1_marker" start="15" size="1" type="uint" grade="inferred"/>
     <field name="revision_inverted" start="12" size="3" type="uint" grade="established"/>
   </struct>
-  <struct name="DSP_SRAM" size="4" grade="established" from="IRIX developer header; NetBSD register header; Indigo PROM" register="yes" offset="0x60000" access="rw" count="32768" stride="4" space="hpc1" reset="unknown">
+  <struct name="DSP_SRAM" size="4" grade="established" from="shipped code; NetBSD register header; Indigo PROM" register="yes" offset="0x60000" access="rw" count="32768" stride="4" space="hpc1" reset="unknown">
     <doc>The DSP SRAM, one 24-bit word per 32-bit slot, 128 KB.</doc>
   </struct>
-  <struct name="ENET_DESC_W0" size="4" grade="established" from="IRIX Ethernet driver; NetBSD register header">
+  <struct name="ENET_DESC_W0" size="4" grade="established" from="shipped code; NetBSD register header">
     <doc>Word 0 of the Ethernet DMA descriptor: flags and byte count. The HPC3 puts the buffer address first and the flags second; the HPC1 order is the reverse.</doc>
     <field name="eop" start="31" size="1" type="uint" grade="inferred"/>
     <field name="own" start="30" size="1" type="uint" grade="inferred"/>
     <field name="intr" start="15" size="1" type="uint" grade="inferred"/>
     <field name="byte_count" start="0" size="13" type="uint" grade="established"/>
   </struct>
-  <struct name="ENET_DESC_W1" size="4" grade="established" from="IRIX Ethernet driver; NetBSD register header">
+  <struct name="ENET_DESC_W1" size="4" grade="established" from="shipped code; NetBSD register header">
     <doc>Word 1 of the Ethernet DMA descriptor: the buffer address with the end-of-chain flag.</doc>
     <field name="eochain" start="31" size="1" type="uint" grade="established"/>
     <field name="buffer" start="0" size="28" type="uint" grade="established"/>
   </struct>
-  <struct name="ENET_DESC_W2" size="4" grade="established" from="IRIX Ethernet driver; NetBSD register header">
+  <struct name="ENET_DESC_W2" size="4" grade="established" from="shipped code; NetBSD register header">
     <doc>Word 2 of the Ethernet DMA descriptor.</doc>
     <field name="next" start="0" size="28" type="uint" grade="established"/>
   </struct>
-  <struct name="SCSI_DESC_W0" size="4" grade="established" from="IRIX developer header; IRIX kernel">
+  <struct name="SCSI_DESC_W0" size="4" grade="established" from="shipped code">
     <doc>Word 0 of the SCSI and parallel DMA descriptor. A descriptor is three hardware words in a 16-byte slot; the fourth word is software-only. The words are in the byte order that the endian register selects for the channel.</doc>
     <field name="byte_count" start="0" size="13" type="uint" grade="established"/>
   </struct>
-  <struct name="SCSI_DESC_W1" size="4" grade="established" from="IRIX developer header; IRIX kernel">
+  <struct name="SCSI_DESC_W1" size="4" grade="established" from="shipped code">
     <doc>Word 1 of the SCSI and parallel DMA descriptor.</doc>
-    <field name="eox" start="31" size="1" type="uint" grade="established"/>
+    <field name="eochain" start="31" size="1" type="uint" grade="established"/>
     <field name="buffer" start="0" size="28" type="uint" grade="established"/>
   </struct>
-  <struct name="SCSI_DESC_W2" size="4" grade="established" from="IRIX developer header">
+  <struct name="SCSI_DESC_W2" size="4" grade="established" from="shipped code">
     <doc>Word 2 of the SCSI and parallel DMA descriptor.</doc>
     <field name="next" start="0" size="28" type="uint" grade="established"/>
   </struct>

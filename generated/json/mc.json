@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "bf1e4a58e1751cf12df7295e4785dfba11f8c0f36677bf45c92074209a715759",
+ "input_sha256": "f2a4608fdbd4d27b2b24f58edb32836d773001a7aa22d33d2182003f5024c51a",
  "schema": "defs-flat/1",
  "source": "devices/mc/registers.toml",
  "profile": "public",
@@ -18,7 +18,7 @@
    "space": "mc",
    "reset": 1048594,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.1; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.1; shipped code"
   },
   {
    "unit": "mc",
@@ -27,7 +27,7 @@
    "hi": 31,
    "lo": 28,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.1; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.1; shipped code"
   },
   {
    "unit": "mc",
@@ -36,7 +36,7 @@
    "hi": 27,
    "lo": 27,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.1; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.1; shipped code"
   },
   {
    "unit": "mc",
@@ -45,7 +45,7 @@
    "hi": 26,
    "lo": 26,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.1; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.1; shipped code"
   },
   {
    "unit": "mc",
@@ -54,7 +54,7 @@
    "hi": 25,
    "lo": 25,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.1; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.1; shipped code"
   },
   {
    "unit": "mc",
@@ -63,7 +63,7 @@
    "hi": 24,
    "lo": 20,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.1; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.1; shipped code"
   },
   {
    "unit": "mc",
@@ -72,7 +72,7 @@
    "hi": 19,
    "lo": 19,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.1; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.1; shipped code"
   },
   {
    "unit": "mc",
@@ -81,7 +81,7 @@
    "hi": 18,
    "lo": 18,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.1; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.1; shipped code"
   },
   {
    "unit": "mc",
@@ -90,7 +90,7 @@
    "hi": 16,
    "lo": 16,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.1; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.1; shipped code"
   },
   {
    "unit": "mc",
@@ -99,7 +99,7 @@
    "hi": 15,
    "lo": 15,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.1; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.1; shipped code"
   },
   {
    "unit": "mc",
@@ -108,7 +108,7 @@
    "hi": 14,
    "lo": 14,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.1; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.1; shipped code"
   },
   {
    "unit": "mc",
@@ -117,7 +117,7 @@
    "hi": 13,
    "lo": 13,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.1; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.1; shipped code"
   },
   {
    "unit": "mc",
@@ -126,7 +126,7 @@
    "hi": 12,
    "lo": 12,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.1; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.1; shipped code"
   },
   {
    "unit": "mc",
@@ -135,7 +135,7 @@
    "hi": 11,
    "lo": 11,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.1; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.1; shipped code"
   },
   {
    "unit": "mc",
@@ -144,7 +144,7 @@
    "hi": 10,
    "lo": 10,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.1; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.1; shipped code"
   },
   {
    "unit": "mc",
@@ -153,7 +153,7 @@
    "hi": 9,
    "lo": 9,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.1; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.1; shipped code"
   },
   {
    "unit": "mc",
@@ -162,7 +162,7 @@
    "hi": 8,
    "lo": 8,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.1; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.1; shipped code"
   },
   {
    "unit": "mc",
@@ -171,7 +171,7 @@
    "hi": 7,
    "lo": 7,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.1; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.1; shipped code"
   },
   {
    "unit": "mc",
@@ -180,7 +180,7 @@
    "hi": 6,
    "lo": 6,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.1; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.1; shipped code"
   },
   {
    "unit": "mc",
@@ -189,7 +189,7 @@
    "hi": 5,
    "lo": 5,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.1; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.1; shipped code"
   },
   {
    "unit": "mc",
@@ -198,7 +198,7 @@
    "hi": 4,
    "lo": 4,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.1; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.1; shipped code"
   },
   {
    "unit": "mc",
@@ -207,7 +207,7 @@
    "hi": 3,
    "lo": 0,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.1; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.1; shipped code"
   },
   {
    "unit": "mc",
@@ -221,7 +221,7 @@
    "space": "mc",
    "reset": 12,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.2; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.2; shipped code"
   },
   {
    "unit": "mc",
@@ -230,7 +230,7 @@
    "hi": 17,
    "lo": 17,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.2; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.2; shipped code"
   },
   {
    "unit": "mc",
@@ -239,7 +239,7 @@
    "hi": 16,
    "lo": 16,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.2; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.2; shipped code"
   },
   {
    "unit": "mc",
@@ -248,7 +248,7 @@
    "hi": 15,
    "lo": 15,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.2; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.2; shipped code"
   },
   {
    "unit": "mc",
@@ -257,7 +257,7 @@
    "hi": 14,
    "lo": 14,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.2; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.2; shipped code"
   },
   {
    "unit": "mc",
@@ -266,7 +266,7 @@
    "hi": 13,
    "lo": 13,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.2; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.2; shipped code"
   },
   {
    "unit": "mc",
@@ -275,7 +275,7 @@
    "hi": 12,
    "lo": 12,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.2; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.2; shipped code"
   },
   {
    "unit": "mc",
@@ -284,7 +284,7 @@
    "hi": 4,
    "lo": 4,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.2; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.2; shipped code"
   },
   {
    "unit": "mc",
@@ -293,7 +293,7 @@
    "hi": 3,
    "lo": 0,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.2; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.2; shipped code"
   },
   {
    "unit": "mc",
@@ -307,7 +307,7 @@
    "space": "mc",
    "reset": 0,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.3; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.3; shipped code"
   },
   {
    "unit": "mc",
@@ -316,7 +316,7 @@
    "hi": 19,
    "lo": 0,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.3; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.3; shipped code"
   },
   {
    "unit": "mc",
@@ -330,7 +330,7 @@
    "space": "mc",
    "reset": "unknown",
    "grade": "established",
-   "from": "MC Chip Specification, section 5.4; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.4; shipped code"
   },
   {
    "unit": "mc",
@@ -339,7 +339,7 @@
    "hi": 4,
    "lo": 4,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.4; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.4; shipped code"
   },
   {
    "unit": "mc",
@@ -348,7 +348,7 @@
    "hi": 3,
    "lo": 0,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.4; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.4; shipped code"
   },
   {
    "unit": "mc",
@@ -362,7 +362,7 @@
    "space": "mc",
    "reset": 260,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.5; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.5; shipped code"
   },
   {
    "unit": "mc",
@@ -371,7 +371,7 @@
    "hi": 15,
    "lo": 8,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.5; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.5; shipped code"
   },
   {
    "unit": "mc",
@@ -380,7 +380,7 @@
    "hi": 7,
    "lo": 0,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.5; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.5; shipped code"
   },
   {
    "unit": "mc",
@@ -394,7 +394,7 @@
    "space": "mc",
    "reset": 0,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.6; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.6; shipped code"
   },
   {
    "unit": "mc",
@@ -403,7 +403,7 @@
    "hi": 4,
    "lo": 4,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.6; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.6; shipped code"
   },
   {
    "unit": "mc",
@@ -412,7 +412,7 @@
    "hi": 3,
    "lo": 3,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.6; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.6; shipped code"
   },
   {
    "unit": "mc",
@@ -421,7 +421,7 @@
    "hi": 2,
    "lo": 2,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.6; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.6; shipped code"
   },
   {
    "unit": "mc",
@@ -430,7 +430,7 @@
    "hi": 1,
    "lo": 1,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.6; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.6; shipped code"
   },
   {
    "unit": "mc",
@@ -439,7 +439,7 @@
    "hi": 0,
    "lo": 0,
    "grade": "inferred",
-   "from": "Linux asm/sgi/mc.h names it as the EEPROM PRE pin; the specification and the IRIX header call it reserved"
+   "from": "Linux asm/sgi/mc.h names it as the EEPROM PRE pin; the specification and shipped code"
   },
   {
    "unit": "mc",
@@ -453,7 +453,7 @@
    "space": "mc",
    "reset": 3120,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.7; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.7; shipped code"
   },
   {
    "unit": "mc",
@@ -462,7 +462,7 @@
    "hi": 15,
    "lo": 0,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.7; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.7; shipped code"
   },
   {
    "unit": "mc",
@@ -476,7 +476,7 @@
    "space": "mc",
    "reset": "unknown",
    "grade": "established",
-   "from": "MC Chip Specification, section 5.8; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.8; shipped code"
   },
   {
    "unit": "mc",
@@ -485,7 +485,7 @@
    "hi": 15,
    "lo": 0,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.8; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.8; shipped code"
   },
   {
    "unit": "mc",
@@ -499,7 +499,7 @@
    "space": "mc",
    "reset": 1024,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.9; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.9; shipped code"
   },
   {
    "unit": "mc",
@@ -508,7 +508,7 @@
    "hi": 15,
    "lo": 15,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.9; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.9; shipped code"
   },
   {
    "unit": "mc",
@@ -517,7 +517,7 @@
    "hi": 14,
    "lo": 14,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.9; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.9; shipped code"
   },
   {
    "unit": "mc",
@@ -526,7 +526,7 @@
    "hi": 13,
    "lo": 13,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.9; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.9; shipped code"
   },
   {
    "unit": "mc",
@@ -535,7 +535,7 @@
    "hi": 12,
    "lo": 12,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.9; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.9; shipped code"
   },
   {
    "unit": "mc",
@@ -544,7 +544,7 @@
    "hi": 11,
    "lo": 11,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.9; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.9; shipped code"
   },
   {
    "unit": "mc",
@@ -553,7 +553,7 @@
    "hi": 10,
    "lo": 10,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.9; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.9; shipped code"
   },
   {
    "unit": "mc",
@@ -562,7 +562,7 @@
    "hi": 9,
    "lo": 9,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.9; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.9; shipped code"
   },
   {
    "unit": "mc",
@@ -571,7 +571,7 @@
    "hi": 8,
    "lo": 8,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.9; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.9; shipped code"
   },
   {
    "unit": "mc",
@@ -580,7 +580,7 @@
    "hi": 7,
    "lo": 7,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.9; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.9; shipped code"
   },
   {
    "unit": "mc",
@@ -589,7 +589,7 @@
    "hi": 6,
    "lo": 6,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.9; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.9; shipped code"
   },
   {
    "unit": "mc",
@@ -598,7 +598,7 @@
    "hi": 5,
    "lo": 5,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.9; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.9; shipped code"
   },
   {
    "unit": "mc",
@@ -607,7 +607,7 @@
    "hi": 4,
    "lo": 4,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.9; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.9; shipped code"
   },
   {
    "unit": "mc",
@@ -616,7 +616,7 @@
    "hi": 3,
    "lo": 3,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.9; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.9; shipped code"
   },
   {
    "unit": "mc",
@@ -625,7 +625,7 @@
    "hi": 2,
    "lo": 2,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.9; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.9; shipped code"
   },
   {
    "unit": "mc",
@@ -634,7 +634,7 @@
    "hi": 1,
    "lo": 1,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.9; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.9; shipped code"
   },
   {
    "unit": "mc",
@@ -643,7 +643,7 @@
    "hi": 0,
    "lo": 0,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.9; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.9; shipped code"
   },
   {
    "unit": "mc",
@@ -657,7 +657,7 @@
    "space": "mc",
    "reset": 256,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.10; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.10; shipped code"
   },
   {
    "unit": "mc",
@@ -666,7 +666,7 @@
    "hi": 15,
    "lo": 0,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.10; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.10; shipped code"
   },
   {
    "unit": "mc",
@@ -680,7 +680,7 @@
    "space": "mc",
    "reset": 512,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.11; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.11; shipped code"
   },
   {
    "unit": "mc",
@@ -689,7 +689,7 @@
    "hi": 15,
    "lo": 0,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.11; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.11; shipped code"
   },
   {
    "unit": "mc",
@@ -703,7 +703,7 @@
    "space": "mc",
    "reset": "unknown",
    "grade": "established",
-   "from": "MC Chip Specification, section 5.12; IRIX sys/mc.h and the IRIX kernel's bank code"
+   "from": "MC Chip Specification, section 5.12; shipped code"
   },
   {
    "unit": "mc",
@@ -712,7 +712,7 @@
    "hi": 30,
    "lo": 30,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.12; IRIX sys/mc.h and the IRIX kernel's bank code"
+   "from": "MC Chip Specification, section 5.12; shipped code"
   },
   {
    "unit": "mc",
@@ -721,7 +721,7 @@
    "hi": 29,
    "lo": 29,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.12; IRIX sys/mc.h and the IRIX kernel's bank code"
+   "from": "MC Chip Specification, section 5.12; shipped code"
   },
   {
    "unit": "mc",
@@ -730,7 +730,7 @@
    "hi": 28,
    "lo": 24,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.12; IRIX sys/mc.h and the IRIX kernel's bank code"
+   "from": "MC Chip Specification, section 5.12; shipped code"
   },
   {
    "unit": "mc",
@@ -739,7 +739,7 @@
    "hi": 23,
    "lo": 16,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.12; IRIX sys/mc.h and the IRIX kernel's bank code"
+   "from": "MC Chip Specification, section 5.12; shipped code"
   },
   {
    "unit": "mc",
@@ -748,7 +748,7 @@
    "hi": 14,
    "lo": 14,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.12; IRIX sys/mc.h and the IRIX kernel's bank code"
+   "from": "MC Chip Specification, section 5.12; shipped code"
   },
   {
    "unit": "mc",
@@ -757,7 +757,7 @@
    "hi": 13,
    "lo": 13,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.12; IRIX sys/mc.h and the IRIX kernel's bank code"
+   "from": "MC Chip Specification, section 5.12; shipped code"
   },
   {
    "unit": "mc",
@@ -766,7 +766,7 @@
    "hi": 12,
    "lo": 8,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.12; IRIX sys/mc.h and the IRIX kernel's bank code"
+   "from": "MC Chip Specification, section 5.12; shipped code"
   },
   {
    "unit": "mc",
@@ -775,7 +775,7 @@
    "hi": 7,
    "lo": 0,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.12; IRIX sys/mc.h and the IRIX kernel's bank code"
+   "from": "MC Chip Specification, section 5.12; shipped code"
   },
   {
    "unit": "mc",
@@ -789,7 +789,7 @@
    "space": "mc",
    "reset": "unknown",
    "grade": "established",
-   "from": "MC Chip Specification, section 5.12; IRIX sys/mc.h and the IRIX kernel's bank code"
+   "from": "MC Chip Specification, section 5.12; shipped code"
   },
   {
    "unit": "mc",
@@ -798,7 +798,7 @@
    "hi": 30,
    "lo": 30,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.12; IRIX sys/mc.h and the IRIX kernel's bank code"
+   "from": "MC Chip Specification, section 5.12; shipped code"
   },
   {
    "unit": "mc",
@@ -807,7 +807,7 @@
    "hi": 29,
    "lo": 29,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.12; IRIX sys/mc.h and the IRIX kernel's bank code"
+   "from": "MC Chip Specification, section 5.12; shipped code"
   },
   {
    "unit": "mc",
@@ -816,7 +816,7 @@
    "hi": 28,
    "lo": 24,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.12; IRIX sys/mc.h and the IRIX kernel's bank code"
+   "from": "MC Chip Specification, section 5.12; shipped code"
   },
   {
    "unit": "mc",
@@ -825,7 +825,7 @@
    "hi": 23,
    "lo": 16,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.12; IRIX sys/mc.h and the IRIX kernel's bank code"
+   "from": "MC Chip Specification, section 5.12; shipped code"
   },
   {
    "unit": "mc",
@@ -834,7 +834,7 @@
    "hi": 14,
    "lo": 14,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.12; IRIX sys/mc.h and the IRIX kernel's bank code"
+   "from": "MC Chip Specification, section 5.12; shipped code"
   },
   {
    "unit": "mc",
@@ -843,7 +843,7 @@
    "hi": 13,
    "lo": 13,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.12; IRIX sys/mc.h and the IRIX kernel's bank code"
+   "from": "MC Chip Specification, section 5.12; shipped code"
   },
   {
    "unit": "mc",
@@ -852,7 +852,7 @@
    "hi": 12,
    "lo": 8,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.12; IRIX sys/mc.h and the IRIX kernel's bank code"
+   "from": "MC Chip Specification, section 5.12; shipped code"
   },
   {
    "unit": "mc",
@@ -861,7 +861,7 @@
    "hi": 7,
    "lo": 0,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.12; IRIX sys/mc.h and the IRIX kernel's bank code"
+   "from": "MC Chip Specification, section 5.12; shipped code"
   },
   {
    "unit": "mc",
@@ -875,7 +875,7 @@
    "space": "mc",
    "reset": 21316403,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.13; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.13; shipped code"
   },
   {
    "unit": "mc",
@@ -884,7 +884,7 @@
    "hi": 29,
    "lo": 29,
    "grade": "established",
-   "from": "IRIX sys/mc.h (revision D); Linux asm/sgi/mc.h"
+   "from": "shipped code (revision D); Linux asm/sgi/mc.h"
   },
   {
    "unit": "mc",
@@ -893,7 +893,7 @@
    "hi": 28,
    "lo": 28,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.13; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.13; shipped code"
   },
   {
    "unit": "mc",
@@ -902,7 +902,7 @@
    "hi": 27,
    "lo": 24,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.13; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.13; shipped code"
   },
   {
    "unit": "mc",
@@ -911,7 +911,7 @@
    "hi": 23,
    "lo": 20,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.13; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.13; shipped code"
   },
   {
    "unit": "mc",
@@ -920,7 +920,7 @@
    "hi": 19,
    "lo": 16,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.13; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.13; shipped code"
   },
   {
    "unit": "mc",
@@ -929,7 +929,7 @@
    "hi": 15,
    "lo": 12,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.13; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.13; shipped code"
   },
   {
    "unit": "mc",
@@ -938,7 +938,7 @@
    "hi": 11,
    "lo": 8,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.13; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.13; shipped code"
   },
   {
    "unit": "mc",
@@ -947,7 +947,7 @@
    "hi": 7,
    "lo": 4,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.13; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.13; shipped code"
   },
   {
    "unit": "mc",
@@ -956,7 +956,7 @@
    "hi": 3,
    "lo": 0,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.13; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.13; shipped code"
   },
   {
    "unit": "mc",
@@ -970,7 +970,7 @@
    "space": "mc",
    "reset": 17203,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.13; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.13; shipped code"
   },
   {
    "unit": "mc",
@@ -979,7 +979,7 @@
    "hi": 29,
    "lo": 29,
    "grade": "established",
-   "from": "IRIX sys/mc.h (revision D); Linux asm/sgi/mc.h"
+   "from": "shipped code (revision D); Linux asm/sgi/mc.h"
   },
   {
    "unit": "mc",
@@ -988,7 +988,7 @@
    "hi": 17,
    "lo": 17,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.13; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.13; shipped code"
   },
   {
    "unit": "mc",
@@ -997,7 +997,7 @@
    "hi": 16,
    "lo": 16,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.13; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.13; shipped code"
   },
   {
    "unit": "mc",
@@ -1006,7 +1006,7 @@
    "hi": 15,
    "lo": 12,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.13; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.13; shipped code"
   },
   {
    "unit": "mc",
@@ -1015,7 +1015,7 @@
    "hi": 11,
    "lo": 8,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.13; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.13; shipped code"
   },
   {
    "unit": "mc",
@@ -1024,7 +1024,7 @@
    "hi": 7,
    "lo": 4,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.13; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.13; shipped code"
   },
   {
    "unit": "mc",
@@ -1033,7 +1033,7 @@
    "hi": 3,
    "lo": 0,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.13; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.13; shipped code"
   },
   {
    "unit": "mc",
@@ -1047,7 +1047,7 @@
    "space": "mc",
    "reset": 0,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.14; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.14; shipped code"
   },
   {
    "unit": "mc",
@@ -1056,7 +1056,7 @@
    "hi": 31,
    "lo": 0,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.14; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.14; shipped code"
   },
   {
    "unit": "mc",
@@ -1070,7 +1070,7 @@
    "space": "mc",
    "reset": 0,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.15; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.15; shipped code"
   },
   {
    "unit": "mc",
@@ -1079,7 +1079,7 @@
    "hi": 13,
    "lo": 13,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.15; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.15; shipped code"
   },
   {
    "unit": "mc",
@@ -1088,7 +1088,7 @@
    "hi": 12,
    "lo": 12,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.15; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.15; shipped code"
   },
   {
    "unit": "mc",
@@ -1097,7 +1097,7 @@
    "hi": 11,
    "lo": 11,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.15; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.15; shipped code"
   },
   {
    "unit": "mc",
@@ -1106,7 +1106,7 @@
    "hi": 10,
    "lo": 10,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.15; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.15; shipped code"
   },
   {
    "unit": "mc",
@@ -1115,7 +1115,7 @@
    "hi": 9,
    "lo": 9,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.15; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.15; shipped code"
   },
   {
    "unit": "mc",
@@ -1124,7 +1124,7 @@
    "hi": 8,
    "lo": 8,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.15; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.15; shipped code"
   },
   {
    "unit": "mc",
@@ -1133,7 +1133,7 @@
    "hi": 7,
    "lo": 0,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.15; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.15; shipped code"
   },
   {
    "unit": "mc",
@@ -1147,7 +1147,7 @@
    "space": "mc",
    "reset": 0,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.16; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.16; shipped code"
   },
   {
    "unit": "mc",
@@ -1156,7 +1156,7 @@
    "hi": 31,
    "lo": 0,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.16; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.16; shipped code"
   },
   {
    "unit": "mc",
@@ -1170,7 +1170,7 @@
    "space": "mc",
    "reset": 0,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.17; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.17; shipped code"
   },
   {
    "unit": "mc",
@@ -1179,7 +1179,7 @@
    "hi": 15,
    "lo": 15,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.17; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.17; shipped code"
   },
   {
    "unit": "mc",
@@ -1188,7 +1188,7 @@
    "hi": 14,
    "lo": 14,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.17; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.17; shipped code"
   },
   {
    "unit": "mc",
@@ -1197,7 +1197,7 @@
    "hi": 13,
    "lo": 13,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.17; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.17; shipped code"
   },
   {
    "unit": "mc",
@@ -1206,7 +1206,7 @@
    "hi": 12,
    "lo": 12,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.17; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.17; shipped code"
   },
   {
    "unit": "mc",
@@ -1215,7 +1215,7 @@
    "hi": 11,
    "lo": 11,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.17; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.17; shipped code"
   },
   {
    "unit": "mc",
@@ -1224,7 +1224,7 @@
    "hi": 10,
    "lo": 10,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.17; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.17; shipped code"
   },
   {
    "unit": "mc",
@@ -1233,7 +1233,7 @@
    "hi": 9,
    "lo": 9,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.17; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.17; shipped code"
   },
   {
    "unit": "mc",
@@ -1242,7 +1242,7 @@
    "hi": 8,
    "lo": 8,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.17; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.17; shipped code"
   },
   {
    "unit": "mc",
@@ -1251,7 +1251,7 @@
    "hi": 7,
    "lo": 0,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.17; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.17; shipped code"
   },
   {
    "unit": "mc",
@@ -1265,7 +1265,7 @@
    "space": "mc",
    "reset": 0,
    "grade": "established",
-   "from": "MC Chip Specification, sections 2.6.1 and 5.18; IRIX sys/mc.h"
+   "from": "MC Chip Specification, sections 2.6.1 and 5.18; shipped code"
   },
   {
    "unit": "mc",
@@ -1274,7 +1274,7 @@
    "hi": 0,
    "lo": 0,
    "grade": "established",
-   "from": "MC Chip Specification, sections 2.6.1 and 5.18; IRIX sys/mc.h"
+   "from": "MC Chip Specification, sections 2.6.1 and 5.18; shipped code"
   },
   {
    "unit": "mc",
@@ -1288,7 +1288,7 @@
    "space": "mc",
    "reset": 1,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.19; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.19; shipped code"
   },
   {
    "unit": "mc",
@@ -1297,7 +1297,7 @@
    "hi": 0,
    "lo": 0,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.19; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.19; shipped code"
   },
   {
    "unit": "mc",
@@ -1311,7 +1311,7 @@
    "space": "mc",
    "reset": 1,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.20; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.20; shipped code"
   },
   {
    "unit": "mc",
@@ -1320,7 +1320,7 @@
    "hi": 0,
    "lo": 0,
    "grade": "established",
-   "from": "MC Chip Specification, section 5.20; IRIX sys/mc.h"
+   "from": "MC Chip Specification, section 5.20; shipped code"
   },
   {
    "unit": "mc",
@@ -1588,7 +1588,7 @@
    "space": "mc",
    "reset": 0,
    "grade": "established",
-   "from": "MC Chip Specification, sections 2.6.2 and 5.21; IRIX sys/mc.h"
+   "from": "MC Chip Specification, sections 2.6.2 and 5.21; shipped code"
   },
   {
    "unit": "mc",
@@ -1881,7 +1881,7 @@
    "space": "mc",
    "reset": 0,
    "grade": "established",
-   "from": "MC Chip Specification, sections 2.6.1 and 5.18; IRIX sys/mc.h"
+   "from": "MC Chip Specification, sections 2.6.1 and 5.18; shipped code"
   },
   {
    "unit": "mc",
@@ -1890,7 +1890,7 @@
    "hi": 0,
    "lo": 0,
    "grade": "established",
-   "from": "MC Chip Specification, sections 2.6.1 and 5.18; IRIX sys/mc.h"
+   "from": "MC Chip Specification, sections 2.6.1 and 5.18; shipped code"
   }
  ]
 }

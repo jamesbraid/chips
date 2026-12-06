@@ -1,7 +1,7 @@
 """generated from devices/mc/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 bf1e4a58e1751cf12df7295e4785dfba11f8c0f36677bf45c92074209a715759
+input sha256 f2a4608fdbd4d27b2b24f58edb32836d773001a7aa22d33d2182003f5024c51a
 SGI MC memory controller of the R4000 Indigo, Indy and Indigo2: CPU control, GIO arbitration, memory configuration, error reporting and the graphics DMA engine"""
 
 UNIT = 'mc'

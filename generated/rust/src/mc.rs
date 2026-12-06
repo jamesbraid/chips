@@ -1,7 +1,7 @@
 // @generated from devices/mc/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 bf1e4a58e1751cf12df7295e4785dfba11f8c0f36677bf45c92074209a715759
+// input sha256 f2a4608fdbd4d27b2b24f58edb32836d773001a7aa22d33d2182003f5024c51a
 // SGI MC memory controller of the R4000 Indigo, Indy and Indigo2: CPU control, GIO arbitration, memory configuration, error reporting and the graphics DMA engine
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -322,7 +322,7 @@ pub mod dogc {
         }
     }
 }
-/// MC revision and EISA-present bit. The specification gives revision A as 0 and revision B as 1; IRIX code treats revisions 0 and 1 specially and refers (established)
+/// MC revision and EISA-present bit. The specification gives revision A as 0 and revision B as 1; shipped code treats revisions 0 and 1 specially and ref (established)
 pub mod sysid {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1c;
@@ -622,7 +622,7 @@ pub mod gio64_arb {
         }
     }
 }
-/// Length of the CPU's arbitration slot in GIO clocks. The CPU holds the bus for the whole period even if idle. IRIX writes 43 (about 1.3 microseconds at (established)
+/// Length of the CPU's arbitration slot in GIO clocks. The CPU holds the bus for the whole period even if idle. The shipped code writes 43 (about 1.3 mic (established)
 pub mod cpu_time {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x8c;
@@ -637,7 +637,7 @@ pub mod cpu_time {
         }
     }
 }
-/// Length of the long-burst devices' arbitration slot in GIO clocks. Unlike the CPU's, a long-burst slot ends when the device stops using the bus. IRIX w (established)
+/// Length of the long-burst devices' arbitration slot in GIO clocks. Unlike the CPU's, a long-burst slot ends when the device stops using the bus. The sh (established)
 pub mod lb_time {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x9c;
@@ -1562,7 +1562,7 @@ pub mod dma_gio_adrs {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x202c;
 }
-/// DMA mode. The Indigo PROM's memory clear writes 0x5a (long burst, increment, fill, graphics-to-host). The IRIX 6.5 GR2 kernel driver writes 0x54 for h (established)
+/// DMA mode. The Indigo PROM's memory clear writes 0x5a (long burst, increment, fill, graphics-to-host). The shipped 6.5 GR2 kernel driver writes 0x54 fo (established)
 pub mod dma_mode {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2034;

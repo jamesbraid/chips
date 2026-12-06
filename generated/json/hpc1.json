@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "47c4820a28f76fdc1c727857b4c79ef3b6d00f93de6eba4439d9452045a0781b",
+ "input_sha256": "45adeda30c4c9140ad177d57cc2bb2af6c93173a5acb1ceccc0ab36c55ee2785",
  "schema": "defs-flat/1",
  "source": "devices/hpc1/registers.toml",
  "profile": "public",
@@ -9,7 +9,7 @@
   {
    "unit": "hpc1",
    "kind": "register",
-   "name": "enet_probe",
+   "name": "enet_presence",
    "offset": 0,
    "access": "r",
    "width": 32,
@@ -18,12 +18,12 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "inferred",
-   "from": "IRIX developer header"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
    "kind": "register",
-   "name": "enet_xcount",
+   "name": "enet_xmit_count",
    "offset": 8,
    "access": "rw",
    "width": 32,
@@ -32,12 +32,12 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "unknown",
-   "from": "IRIX Ethernet driver"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
    "kind": "register",
-   "name": "enet_cxbp",
+   "name": "enet_xmit_cur_buf",
    "offset": 12,
    "access": "rw",
    "width": 32,
@@ -46,12 +46,12 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "unknown",
-   "from": "IRIX Ethernet driver"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
    "kind": "register",
-   "name": "enet_nxbdp",
+   "name": "enet_xmit_next_desc",
    "offset": 16,
    "access": "rw",
    "width": 32,
@@ -60,7 +60,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
@@ -74,12 +74,12 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "inferred",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
    "kind": "register",
-   "name": "enet_xpntr",
+   "name": "enet_xmit_fifo_ptr",
    "offset": 24,
    "access": "rw",
    "width": 32,
@@ -88,12 +88,12 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "unknown",
-   "from": "IRIX Ethernet driver"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
    "kind": "register",
-   "name": "enet_xfifo",
+   "name": "enet_xmit_fifo_data",
    "offset": 28,
    "access": "rw",
    "width": 32,
@@ -102,12 +102,12 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "unknown",
-   "from": "IRIX Ethernet driver"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
    "kind": "register",
-   "name": "enet_cxbdp",
+   "name": "enet_xmit_cur_desc",
    "offset": 32,
    "access": "rw",
    "width": 32,
@@ -116,12 +116,12 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
    "kind": "register",
-   "name": "enet_cpfxbdp",
+   "name": "enet_xmit_cur_first_desc",
    "offset": 36,
    "access": "rw",
    "width": 32,
@@ -130,12 +130,12 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
    "kind": "register",
-   "name": "enet_ppfxbdp",
+   "name": "enet_xmit_prev_first_desc",
    "offset": 40,
    "access": "rw",
    "width": 32,
@@ -144,7 +144,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "inferred",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
@@ -158,12 +158,12 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
    "kind": "register",
-   "name": "enet_trstat",
+   "name": "enet_xmit_status",
    "offset": 52,
    "access": "rw",
    "width": 32,
@@ -172,39 +172,39 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
    "kind": "field",
-   "name": "enet_trstat.seeq_tx_status_high",
+   "name": "enet_xmit_status.seeq_tx_status_high",
    "hi": 23,
    "lo": 23,
    "grade": "inferred",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
    "kind": "field",
-   "name": "enet_trstat.tx_active",
+   "name": "enet_xmit_status.tx_active",
    "hi": 22,
    "lo": 22,
    "grade": "established",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
    "kind": "field",
-   "name": "enet_trstat.seeq_tx_status_low",
+   "name": "enet_xmit_status.seeq_tx_status_low",
    "hi": 21,
    "lo": 16,
    "grade": "inferred",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
    "kind": "register",
-   "name": "enet_rcvstat",
+   "name": "enet_rcv_status",
    "offset": 56,
    "access": "rw",
    "width": 32,
@@ -213,34 +213,34 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
    "kind": "field",
-   "name": "enet_rcvstat.seeq_rx_status_high",
+   "name": "enet_rcv_status.seeq_rx_status_high",
    "hi": 15,
    "lo": 15,
    "grade": "inferred",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
    "kind": "field",
-   "name": "enet_rcvstat.rx_active",
+   "name": "enet_rcv_status.rx_active",
    "hi": 14,
    "lo": 14,
    "grade": "established",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
    "kind": "field",
-   "name": "enet_rcvstat.seeq_rx_status_low",
+   "name": "enet_rcv_status.seeq_rx_status_low",
    "hi": 13,
    "lo": 8,
    "grade": "inferred",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
@@ -254,7 +254,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX Ethernet driver; NetBSD register header; Indigo PROM"
+   "from": "shipped code; NetBSD register header; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -263,7 +263,7 @@
    "hi": 3,
    "lo": 3,
    "grade": "inferred",
-   "from": "IRIX Ethernet driver; NetBSD register header; Indigo PROM"
+   "from": "shipped code; NetBSD register header; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -272,7 +272,7 @@
    "hi": 2,
    "lo": 2,
    "grade": "unknown",
-   "from": "IRIX Ethernet driver; NetBSD register header; Indigo PROM"
+   "from": "shipped code; NetBSD register header; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -281,7 +281,7 @@
    "hi": 1,
    "lo": 1,
    "grade": "established",
-   "from": "IRIX Ethernet driver; NetBSD register header; Indigo PROM"
+   "from": "shipped code; NetBSD register header; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -290,12 +290,12 @@
    "hi": 0,
    "lo": 0,
    "grade": "established",
-   "from": "IRIX Ethernet driver; NetBSD register header; Indigo PROM"
+   "from": "shipped code; NetBSD register header; Indigo PROM"
   },
   {
    "unit": "hpc1",
    "kind": "register",
-   "name": "enet_rcount",
+   "name": "enet_rcv_count",
    "offset": 68,
    "access": "rw",
    "width": 32,
@@ -304,7 +304,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "unknown",
-   "from": "IRIX Ethernet driver"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -318,12 +318,12 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "inferred",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
    "kind": "register",
-   "name": "enet_crbp",
+   "name": "enet_rcv_cur_buf",
    "offset": 76,
    "access": "rw",
    "width": 32,
@@ -332,12 +332,12 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "inferred",
-   "from": "IRIX Ethernet driver"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
    "kind": "register",
-   "name": "enet_nrbdp",
+   "name": "enet_rcv_next_desc",
    "offset": 80,
    "access": "rw",
    "width": 32,
@@ -346,12 +346,12 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
    "kind": "register",
-   "name": "enet_crbdp",
+   "name": "enet_rcv_cur_desc",
    "offset": 84,
    "access": "rw",
    "width": 32,
@@ -360,12 +360,12 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
    "kind": "register",
-   "name": "enet_rpntr",
+   "name": "enet_rcv_fifo_ptr",
    "offset": 88,
    "access": "rw",
    "width": 32,
@@ -374,12 +374,12 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "unknown",
-   "from": "IRIX Ethernet driver; Indigo PROM"
+   "from": "shipped code; Indigo PROM"
   },
   {
    "unit": "hpc1",
    "kind": "register",
-   "name": "enet_rfifo",
+   "name": "enet_rcv_fifo_data",
    "offset": 92,
    "access": "rw",
    "width": 32,
@@ -388,7 +388,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "unknown",
-   "from": "IRIX Ethernet driver; Indigo PROM"
+   "from": "shipped code; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -402,7 +402,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel; Indigo PROM"
+   "from": "shipped code; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -416,12 +416,12 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel; Indigo PROM"
+   "from": "shipped code; Indigo PROM"
   },
   {
    "unit": "hpc1",
    "kind": "register",
-   "name": "scsi_nbdp",
+   "name": "scsi_next_desc",
    "offset": 144,
    "access": "rw",
    "width": 32,
@@ -430,7 +430,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -444,7 +444,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel; Indigo PROM"
+   "from": "shipped code; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -453,7 +453,7 @@
    "hi": 7,
    "lo": 7,
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel; Indigo PROM"
+   "from": "shipped code; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -462,7 +462,7 @@
    "hi": 4,
    "lo": 4,
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel; Indigo PROM"
+   "from": "shipped code; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -470,7 +470,7 @@
    "name": "scsi_ctrl.direction.to_device",
    "value": 0,
    "grade": "established",
-   "from": "IRIX developer header"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -478,7 +478,7 @@
    "name": "scsi_ctrl.direction.to_memory",
    "value": 1,
    "grade": "established",
-   "from": "IRIX developer header"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -487,7 +487,7 @@
    "hi": 1,
    "lo": 1,
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel; Indigo PROM"
+   "from": "shipped code; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -496,12 +496,12 @@
    "hi": 0,
    "lo": 0,
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel; Indigo PROM"
+   "from": "shipped code; Indigo PROM"
   },
   {
    "unit": "hpc1",
    "kind": "register",
-   "name": "scsi_pntr",
+   "name": "scsi_fifo_ptr",
    "offset": 152,
    "access": "rw",
    "width": 32,
@@ -510,7 +510,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "inferred",
-   "from": "IRIX developer header; IRIX kernel"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -524,7 +524,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "inferred",
-   "from": "IRIX developer header; IRIX kernel"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -538,7 +538,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX developer header; IRIX parallel driver"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -547,7 +547,7 @@
    "hi": 30,
    "lo": 24,
    "grade": "inferred",
-   "from": "IRIX developer header; IRIX parallel driver"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -556,7 +556,7 @@
    "hi": 22,
    "lo": 16,
    "grade": "inferred",
-   "from": "IRIX developer header; IRIX parallel driver"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -565,7 +565,7 @@
    "hi": 14,
    "lo": 8,
    "grade": "inferred",
-   "from": "IRIX developer header; IRIX parallel driver"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -579,12 +579,12 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX developer header; Indigo PROM"
+   "from": "shipped code; Indigo PROM"
   },
   {
    "unit": "hpc1",
    "kind": "register",
-   "name": "par_nbdp",
+   "name": "par_next_desc",
    "offset": 176,
    "access": "rw",
    "width": 32,
@@ -593,7 +593,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX developer header; IRIX parallel driver"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -607,7 +607,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX developer header; IRIX parallel driver"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -616,7 +616,7 @@
    "hi": 7,
    "lo": 7,
    "grade": "established",
-   "from": "IRIX developer header; IRIX parallel driver"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -625,7 +625,7 @@
    "hi": 6,
    "lo": 6,
    "grade": "established",
-   "from": "IRIX developer header; IRIX parallel driver"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -634,7 +634,7 @@
    "hi": 5,
    "lo": 5,
    "grade": "inferred",
-   "from": "IRIX developer header; IRIX parallel driver"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -643,7 +643,7 @@
    "hi": 4,
    "lo": 4,
    "grade": "established",
-   "from": "IRIX developer header; IRIX parallel driver"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -652,7 +652,7 @@
    "hi": 3,
    "lo": 3,
    "grade": "established",
-   "from": "IRIX developer header; IRIX parallel driver"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -661,7 +661,7 @@
    "hi": 2,
    "lo": 2,
    "grade": "inferred",
-   "from": "IRIX developer header; IRIX parallel driver"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -670,7 +670,7 @@
    "hi": 1,
    "lo": 1,
    "grade": "established",
-   "from": "IRIX developer header; IRIX parallel driver"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -679,7 +679,7 @@
    "hi": 0,
    "lo": 0,
    "grade": "established",
-   "from": "IRIX developer header; IRIX parallel driver"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -693,7 +693,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "inferred",
-   "from": "IRIX parallel driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
@@ -721,7 +721,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel; NetBSD register header; Indigo PROM"
+   "from": "shipped code; NetBSD register header; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -730,7 +730,7 @@
    "hi": 7,
    "lo": 6,
    "grade": "inferred",
-   "from": "IRIX developer header; IRIX kernel; NetBSD register header; Indigo PROM"
+   "from": "shipped code; NetBSD register header; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -739,7 +739,7 @@
    "hi": 4,
    "lo": 4,
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel; NetBSD register header; Indigo PROM"
+   "from": "shipped code; NetBSD register header; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -748,7 +748,7 @@
    "hi": 3,
    "lo": 3,
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel; NetBSD register header; Indigo PROM"
+   "from": "shipped code; NetBSD register header; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -757,7 +757,7 @@
    "hi": 2,
    "lo": 2,
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel; NetBSD register header; Indigo PROM"
+   "from": "shipped code; NetBSD register header; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -766,7 +766,7 @@
    "hi": 1,
    "lo": 1,
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel; NetBSD register header; Indigo PROM"
+   "from": "shipped code; NetBSD register header; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -775,7 +775,7 @@
    "hi": 0,
    "lo": 0,
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel; NetBSD register header; Indigo PROM"
+   "from": "shipped code; NetBSD register header; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -789,7 +789,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
@@ -803,7 +803,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel; Indigo PROM"
+   "from": "shipped code; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -812,7 +812,7 @@
    "hi": 15,
    "lo": 8,
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel; Indigo PROM"
+   "from": "shipped code; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -826,7 +826,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel; Indigo PROM"
+   "from": "shipped code; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -835,7 +835,7 @@
    "hi": 15,
    "lo": 8,
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel; Indigo PROM"
+   "from": "shipped code; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -849,7 +849,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX developer header; IRIX parallel driver"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -863,7 +863,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX developer headers; public IRIX diagnostics (host and DSP sides); IRIX microcode"
+   "from": "shipped code (host and DSP sides); shipped code"
   },
   {
    "unit": "hpc1",
@@ -877,7 +877,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX developer header; public IRIX diagnostic; the IRIX microcode"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -891,7 +891,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX developer header; public IRIX diagnostic; the IRIX microcode"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -905,7 +905,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX developer header; public IRIX diagnostic (host and DSP sides); IRIX microcode"
+   "from": "shipped code (host and DSP sides); shipped code"
   },
   {
    "unit": "hpc1",
@@ -919,7 +919,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX developer header; NetBSD register header; public IRIX diagnostic; the IRIX microcode"
+   "from": "shipped code; NetBSD register header; shipped code"
   },
   {
    "unit": "hpc1",
@@ -928,7 +928,7 @@
    "hi": 2,
    "lo": 2,
    "grade": "inferred",
-   "from": "IRIX developer header; NetBSD register header; public IRIX diagnostic; the IRIX microcode"
+   "from": "shipped code; NetBSD register header; shipped code"
   },
   {
    "unit": "hpc1",
@@ -937,7 +937,7 @@
    "hi": 1,
    "lo": 1,
    "grade": "established",
-   "from": "IRIX developer header; NetBSD register header; public IRIX diagnostic; the IRIX microcode"
+   "from": "shipped code; NetBSD register header; shipped code"
   },
   {
    "unit": "hpc1",
@@ -946,7 +946,7 @@
    "hi": 0,
    "lo": 0,
    "grade": "established",
-   "from": "IRIX developer header; NetBSD register header; public IRIX diagnostic; the IRIX microcode"
+   "from": "shipped code; NetBSD register header; shipped code"
   },
   {
    "unit": "hpc1",
@@ -960,7 +960,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "inferred",
-   "from": "IRIX developer header; public IRIX diagnostic audiotst.asm; the IRIX microcode"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -974,7 +974,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX developer header; public IRIX diagnostic; both IRIX drivers; the IRIX microcode"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -988,7 +988,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX developer header; public IRIX diagnostic"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -1002,7 +1002,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX developer header; public IRIX diagnostic; both IRIX drivers"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -1016,7 +1016,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX developer header; the IRIX 5.3 and 6.5 audio drivers"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -1030,7 +1030,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "inferred",
-   "from": "IRIX developer header; NetBSD register header; Indigo PROM"
+   "from": "shipped code; NetBSD register header; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -1039,7 +1039,7 @@
    "hi": 6,
    "lo": 4,
    "grade": "established",
-   "from": "IRIX developer header; NetBSD register header; Indigo PROM"
+   "from": "shipped code; NetBSD register header; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -1048,7 +1048,7 @@
    "hi": 3,
    "lo": 3,
    "grade": "established",
-   "from": "IRIX developer header; NetBSD register header; Indigo PROM"
+   "from": "shipped code; NetBSD register header; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -1057,7 +1057,7 @@
    "hi": 2,
    "lo": 2,
    "grade": "inferred",
-   "from": "IRIX developer header; NetBSD register header; Indigo PROM"
+   "from": "shipped code; NetBSD register header; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -1066,7 +1066,7 @@
    "hi": 1,
    "lo": 1,
    "grade": "inferred",
-   "from": "IRIX developer header; NetBSD register header; Indigo PROM"
+   "from": "shipped code; NetBSD register header; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -1075,7 +1075,7 @@
    "hi": 0,
    "lo": 0,
    "grade": "established",
-   "from": "IRIX developer header; NetBSD register header; Indigo PROM"
+   "from": "shipped code; NetBSD register header; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -1089,7 +1089,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "inferred",
-   "from": "IRIX developer header; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
@@ -1103,7 +1103,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel; NetBSD register header; Indigo PROM"
+   "from": "shipped code; NetBSD register header; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -1112,7 +1112,7 @@
    "hi": 4,
    "lo": 4,
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel; NetBSD register header; Indigo PROM"
+   "from": "shipped code; NetBSD register header; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -1121,7 +1121,7 @@
    "hi": 3,
    "lo": 3,
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel; NetBSD register header; Indigo PROM"
+   "from": "shipped code; NetBSD register header; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -1130,7 +1130,7 @@
    "hi": 2,
    "lo": 2,
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel; NetBSD register header; Indigo PROM"
+   "from": "shipped code; NetBSD register header; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -1139,7 +1139,7 @@
    "hi": 1,
    "lo": 1,
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel; NetBSD register header; Indigo PROM"
+   "from": "shipped code; NetBSD register header; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -1148,7 +1148,7 @@
    "hi": 0,
    "lo": 0,
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel; NetBSD register header; Indigo PROM"
+   "from": "shipped code; NetBSD register header; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -1162,7 +1162,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX developer header"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -1176,7 +1176,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX developer header; IRIX serial driver"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -1190,7 +1190,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -1204,7 +1204,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel; Indigo PROM"
+   "from": "shipped code; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -1213,7 +1213,7 @@
    "hi": 15,
    "lo": 15,
    "grade": "inferred",
-   "from": "IRIX developer header; IRIX kernel; Indigo PROM"
+   "from": "shipped code; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -1222,7 +1222,7 @@
    "hi": 14,
    "lo": 12,
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel; Indigo PROM"
+   "from": "shipped code; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -1236,7 +1236,7 @@
    "space": "hpc1",
    "reset": "unknown",
    "grade": "established",
-   "from": "IRIX developer header; NetBSD register header; Indigo PROM"
+   "from": "shipped code; NetBSD register header; Indigo PROM"
   },
   {
    "unit": "hpc1",
@@ -1244,7 +1244,7 @@
    "name": "ENET_DESC_W0",
    "width": 32,
    "grade": "established",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
@@ -1253,7 +1253,7 @@
    "hi": 31,
    "lo": 31,
    "grade": "inferred",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
@@ -1262,7 +1262,7 @@
    "hi": 30,
    "lo": 30,
    "grade": "inferred",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
@@ -1271,7 +1271,7 @@
    "hi": 15,
    "lo": 15,
    "grade": "inferred",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
@@ -1280,7 +1280,7 @@
    "hi": 12,
    "lo": 0,
    "grade": "established",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
@@ -1288,7 +1288,7 @@
    "name": "ENET_DESC_W1",
    "width": 32,
    "grade": "established",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
@@ -1297,7 +1297,7 @@
    "hi": 31,
    "lo": 31,
    "grade": "established",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
@@ -1306,7 +1306,7 @@
    "hi": 27,
    "lo": 0,
    "grade": "established",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
@@ -1314,7 +1314,7 @@
    "name": "ENET_DESC_W2",
    "width": 32,
    "grade": "established",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
@@ -1323,7 +1323,7 @@
    "hi": 27,
    "lo": 0,
    "grade": "established",
-   "from": "IRIX Ethernet driver; NetBSD register header"
+   "from": "shipped code; NetBSD register header"
   },
   {
    "unit": "hpc1",
@@ -1331,7 +1331,7 @@
    "name": "SCSI_DESC_W0",
    "width": 32,
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -1340,7 +1340,7 @@
    "hi": 12,
    "lo": 0,
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -1348,16 +1348,16 @@
    "name": "SCSI_DESC_W1",
    "width": 32,
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
    "kind": "field",
-   "name": "SCSI_DESC_W1.eox",
+   "name": "SCSI_DESC_W1.eochain",
    "hi": 31,
    "lo": 31,
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -1366,7 +1366,7 @@
    "hi": 27,
    "lo": 0,
    "grade": "established",
-   "from": "IRIX developer header; IRIX kernel"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -1374,7 +1374,7 @@
    "name": "SCSI_DESC_W2",
    "width": 32,
    "grade": "established",
-   "from": "IRIX developer header"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -1383,7 +1383,7 @@
    "hi": 27,
    "lo": 0,
    "grade": "established",
-   "from": "IRIX developer header"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -1392,7 +1392,7 @@
    "value": 65535,
    "count": 1,
    "grade": "established",
-   "from": "IRIX developer header"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -1401,7 +1401,7 @@
    "value": 49152,
    "count": 1,
    "grade": "established",
-   "from": "IRIX developer header"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -1410,7 +1410,7 @@
    "value": 40960,
    "count": 1,
    "grade": "established",
-   "from": "IRIX developer header"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -1419,7 +1419,7 @@
    "value": 34816,
    "count": 1,
    "grade": "established",
-   "from": "IRIX developer header"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -1428,7 +1428,7 @@
    "value": 32768,
    "count": 1,
    "grade": "established",
-   "from": "IRIX developer header"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -1437,7 +1437,7 @@
    "value": 38912,
    "count": 1,
    "grade": "established",
-   "from": "IRIX developer header"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -1446,7 +1446,7 @@
    "value": 250,
    "count": 1,
    "grade": "established",
-   "from": "IRIX developer header"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -1455,7 +1455,7 @@
    "value": 6,
    "count": 1,
    "grade": "established",
-   "from": "IRIX developer header"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -1464,7 +1464,7 @@
    "value": 256,
    "count": 1,
    "grade": "established",
-   "from": "IRIX developer header"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -1473,7 +1473,7 @@
    "value": 128,
    "count": 1,
    "grade": "established",
-   "from": "IRIX developer header"
+   "from": "shipped code"
   },
   {
    "unit": "hpc1",
@@ -1482,7 +1482,7 @@
    "value": 144,
    "count": 1,
    "grade": "established",
-   "from": "IRIX developer header"
+   "from": "shipped code"
   }
  ]
 }
