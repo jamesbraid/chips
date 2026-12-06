@@ -5,6 +5,10 @@ diagnostics' two test programs. This page collects what they do to the parts of 
 registers seen at `y:$ffe0` to `$ffed`, HAL1 behind port B, the SSI, the timer and the interrupt priority register. It is the register-level
 companion of [the ring protocol](audio-rings.md) and of [the audio platform page](audio.md). Labels as in [AGENTS.md](../../AGENTS.md).
 
+The IRIX drivers (`hdsp.o`, `indigo_dd.o`) and `hdsp.lod` are held, so the answer to "does attach succeed with no DSP core" is
+known: no. With an audio node in the PROM's tree, attach sleeps with no timeout until the DSP writes its alive word, so a model
+needs that word or no audio node ([minimal model](audio.md#minimal-model-irix-attach), **established** for 5.3 `hdsp.o`, read for 6.5 `indigo_dd.o`).
+
 **Basis.** The tags are **[source]** (the public IRIX source tree: the standalone diagnostics under `stand/arcs/ide/IP20/dsp/`, the
 PROM source under `stand/arcs/IP20prom/`, the kernel header `irix/kern/sys/IP20.h` and the shipped header `hdsp_kern.h`), **[lod]** (the
 shipped microcode, read with a DSP56300-family decoder and the DSP56001 manual) and **[PROM]** (the shipped PROM table). A fact read from

@@ -51,9 +51,11 @@ fills it in RAM) lists the same twelve.
   5 zero) and a public emulator marks it "V50 only", which fits a chip of the R3000 boards' variants. A model that omits the third chip must
   still return something for the PROM's access (it is write-only there: four byte stores). Nothing in either PROM or `zduart.o` reads it, and
   no probe of presence was found. Whether the chip is physically fitted stays **inferred** (absent) from the count and the missing consumers.
-- **Signals.** Each chip's interrupt output is an ordinary active level; the three outputs are ORed into INT2 local 0 bit 5 (vector 5; see
-  [interrupts](interrupts.md) and [the INT2 page](../../devices/int2/README.md)). IRIX registers its handler with `setlclvector` and never
-  uses the chip's vector or acknowledge cycle (write register 9 vector bits stay clear). **Established.** The PROM polls the local 0 status
+- **Signals.** Each chip's interrupt output is an ordinary active level; the three outputs, all channels, are ORed into INT2 local 0 bit 5 (the
+  kernel's local vector number 5 is that INT2 input, not a Z85C30 vector; see [interrupts](interrupts.md) and
+  [the INT2 page](../../devices/int2/README.md)). IRIX registers its handler with `setlclvector` and never uses the chip's vector or
+  acknowledge cycle: write register 9 gets `0xc0` then `0x08` (master interrupt enable only; the vector-includes-status bit stays clear),
+  and nothing drives an interrupt-acknowledge cycle. **Established.** The PROM polls the local 0 status
   bit for received characters and never enables chip interrupts for the console (write register 1 is not written for the console port).
 
 ## Clock and baud rate (established)
