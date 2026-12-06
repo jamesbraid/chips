@@ -3107,7 +3107,7 @@
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":11738,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":11739,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":11740,"section":"Corrections (2026-11-10)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"named-only","row":11741,"section":"Completion and the FCP response","state":"To do"}
+{"doc":"devices/xio_fc/README.md#how-the-driver-turns-the-residual-block-into-a-byte-count","grade":"named-only","row":11741,"section":"How the driver turns the residual block into a byte count","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":11742,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#the-same-board-on-an-octane-ip30-irix-6521","grade":"named-only","row":11746,"section":"The same board on an Octane (IP30, IRIX 6.5.21)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":11747,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
@@ -3158,6 +3158,7 @@
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":11858,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":11860,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#composition","grade":"named-only","row":11861,"section":"Composition","state":"To do"}
+{"doc":"devices/xio_fc/README.md#how-the-driver-turns-the-residual-block-into-a-byte-count","grade":"named-only","row":11862,"section":"How the driver turns the residual block into a byte count","state":"To do"}
 {"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"named-only","row":11863,"section":"Completion and the FCP response","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":11864,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":11865,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
@@ -4374,6 +4375,7 @@
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15957,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15959,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#composition","grade":"named-only","row":15960,"section":"Composition","state":"To do"}
+{"doc":"devices/xio_fc/README.md#how-the-driver-turns-the-residual-block-into-a-byte-count","grade":"named-only","row":15961,"section":"How the driver turns the residual block into a byte count","state":"To do"}
 {"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"named-only","row":15962,"section":"Completion and the FCP response","state":"To do"}
 {"doc":"devices/xio_fc/README.md#the-same-board-on-an-octane-ip30-irix-6521","grade":"located","row":15963,"section":"The same board on an Octane (IP30, IRIX 6.5.21)","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15964,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
@@ -4399,7 +4401,7 @@
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":16001,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":16002,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":16003,"section":"Corrections (2026-11-10)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"named-only","row":16004,"section":"Completion and the FCP response","state":"To do"}
+{"doc":"devices/xio_fc/README.md#how-the-driver-turns-the-residual-block-into-a-byte-count","grade":"named-only","row":16004,"section":"How the driver turns the residual block into a byte count","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":16005,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#the-same-board-on-an-octane-ip30-irix-6521","grade":"named-only","row":16009,"section":"The same board on an Octane (IP30, IRIX 6.5.21)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":16010,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
@@ -10219,7 +10221,7 @@
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":43590,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":43591,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":43592,"section":"Corrections (2026-11-10)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"named-only","row":43593,"section":"Completion and the FCP response","state":"To do"}
+{"doc":"devices/xio_fc/README.md#how-the-driver-turns-the-residual-block-into-a-byte-count","grade":"named-only","row":43593,"section":"How the driver turns the residual block into a byte count","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":43594,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#the-same-board-on-an-octane-ip30-irix-6521","grade":"named-only","row":43598,"section":"The same board on an Octane (IP30, IRIX 6.5.21)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":43599,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
@@ -10270,6 +10272,7 @@
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":43710,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":43712,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#composition","grade":"named-only","row":43713,"section":"Composition","state":"To do"}
+{"doc":"devices/xio_fc/README.md#how-the-driver-turns-the-residual-block-into-a-byte-count","grade":"named-only","row":43714,"section":"How the driver turns the residual block into a byte count","state":"To do"}
 {"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"named-only","row":43715,"section":"Completion and the FCP response","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":43716,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":43717,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
@@ -11285,7 +11288,7 @@
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":47447,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":47448,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":47449,"section":"Corrections (2026-11-10)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"named-only","row":47450,"section":"Completion and the FCP response","state":"To do"}
+{"doc":"devices/xio_fc/README.md#how-the-driver-turns-the-residual-block-into-a-byte-count","grade":"named-only","row":47450,"section":"How the driver turns the residual block into a byte count","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":47451,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#the-same-board-on-an-octane-ip30-irix-6521","grade":"named-only","row":47455,"section":"The same board on an Octane (IP30, IRIX 6.5.21)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":47456,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
@@ -17762,7 +17765,7 @@
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":80025,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":80026,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":80027,"section":"Corrections (2026-11-10)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"named-only","row":80028,"section":"Completion and the FCP response","state":"To do"}
+{"doc":"devices/xio_fc/README.md#how-the-driver-turns-the-residual-block-into-a-byte-count","grade":"named-only","row":80028,"section":"How the driver turns the residual block into a byte count","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":80029,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#the-same-board-on-an-octane-ip30-irix-6521","grade":"named-only","row":80033,"section":"The same board on an Octane (IP30, IRIX 6.5.21)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":80034,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}

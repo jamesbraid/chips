@@ -492,7 +492,7 @@ initialises on the I/O path (the only other writer stores a memory-space code), 
 and a later allocation of the unassigned BAR 3 can land on BAR 0; the 6.5.30 kernel passes the recorded code.
 Established from both kernels and a breakpoint run. What a real board does depends on whether the real firmware
 places BAR 0 at the first free I/O unit (0x200000) or at all: unknown, and settled by reading a real board's BAR 0
-or the firmware's PCI scan. The IRIX-side description is in the kudzu repository (`docs/ip35-pci-bridge.md`).
+or the firmware's PCI scan. The kudzu repository's kernel I/O page names the slot set-up routines; the reserve defect itself is not written up there yet.
 
 #### What the IP30 PROM does with a PCI card on an XIO Bridge
 
@@ -683,7 +683,50 @@ size). It is a standard FCP_RSP IU:
 | 0x10 | 4 | FCP sense-data length | established |
 | 0x14 | 4 | FCP response-data length | established |
 | 0x18… | — | Response-info then sense-info payload | established (the completion routine reads the byte at 0x1b; IP27 build `fcadp.o:fc_scsi_complete`, re-read); inferred (that it is the response code, and that the sense data follows the response info, from the standard unit layout) |
-| 0x80 | 16 | **Adapter residual-info block.** The chip writes it little-endian and the driver reads it as written (its swap call is an empty stub in the shipped objects), so every field is plain **little-endian**: an 8-byte little-endian bus pointer to the current scatter-gather page at +0, a 3-byte little-endian current-segment residual (low byte first) at +8, and the current scatter-gather element index (high nibble) at +12. `hwutil.o:sh_get_residual_length` walks it plus the remaining scatter-gather entries to compute the untransferred byte count, and **cross-checks it against the FCP_RSP residual**; a mismatch is a hard error. So the FCP_RSP residual is the primary figure and this block is the independent check — not a plain bytes-moved counter. The fields are plain little-endian as listed, with no per-unit byte reversal | established (the 8-byte value at +0x80, three single-byte loads at +0x88 to +0x8a and a byte load at +0x8c in `hwutil.o:sh_get_residual_length`, IP27 build; re-read); inferred (the roles of the pointer and the nibble, from how the routine uses them) |
+| 0x80 | 16 | **Adapter residual-info block.** The chip writes it little-endian and the driver reads it as written (its swap call is an empty stub in the shipped objects), so every field is plain **little-endian**: an 8-byte little-endian bus pointer to the current scatter-gather page at +0, a 3-byte little-endian current-segment residual (low byte first) at +8, and the current scatter-gather element index (high nibble) at +12. `hwutil.o:sh_get_residual_length` walks it plus the remaining scatter-gather entries to compute the untransferred byte count (derivation below), and **cross-checks it against the FCP_RSP residual**; a mismatch is a hard error. So the FCP_RSP residual is the primary figure and this block is the independent check — not a plain bytes-moved counter. The fields are plain little-endian as listed, with no per-unit byte reversal | established (the 8-byte value at +0x80, three single-byte loads at +0x88 to +0x8a and a byte load at +0x8c in `hwutil.o:sh_get_residual_length`, IP27 build; re-read); inferred (the roles of the pointer and the nibble, from how the routine uses them) |
+
+#### How the driver turns the residual block into a byte count
+
+Read in full from `hwutil.o:sh_get_residual_length` (6.5.30; the IP27 and IP30 copies have identical code) and its
+one call site, `fcadp.o:fc_scsi_complete` at 0x54ac of the IP30 build.
+
+**Call site (established).** Only the error-response path (status byte 0x04) gets here. The driver first sets the
+command's residual from the FCP_RSP: on the underrun flag (0x08) the big-endian word at response +0x0c; on the overrun
+flag (0x04) the CDB/data-length mismatch error; with neither flag, a hard error unless the response-length-valid (0x01) or sense-length-valid
+(0x02) flag is set, then zero. It then calls the routine with four arguments: the adapter's state block, the response
+buffer, the kernel address of the command's scatter-gather list buffer and that buffer's PCI bus address. A return of
+zero leaves the FCP_RSP figure alone. A non-zero return that differs from it logs "residual mismatch A/B", stores result code 2 (a hard error) in the
+command and reports the whole buffer as untransferred. In single-buffer mode (0x08) the list buffer is
+not filled (inferred: only `fcadp_maplist`, used for list mode, writes descriptors there), so its contents mean nothing.
+
+**Arithmetic (established, all 32-bit unsigned unless noted).**
+
+1. `R` = the 3-byte residual at block +8 (low byte first). Byte +11 is not read.
+2. `i` = the high nibble of byte +12 (stored back shifted down); the 16 bytes are zeroed on exit (`bzero` at 0x33dc).
+3. If the 8 bytes at +0 are all zero, return `R`.
+4. Otherwise `P` = the 64-bit little-endian value at +0 (`sh_convert`, 0x32b4), `L` = the list buffer's bus address,
+   `base` = its kernel address. `off = ((P - 0x80 - L) mod 2^32) + 16*i`, `k = off / 16`, and the cursor is
+   `base + 16*k - 16`, the descriptor before element `k`.
+5. If the cursor descriptor's byte +11 (the end-of-list byte of a scatter-gather descriptor) is non-zero, return `R`.
+6. Otherwise step forward one 16-byte descriptor at a time, adding each descriptor's 3-byte length (bytes +8 to +10)
+   to `R`, and stop after adding the one whose byte +11 is non-zero. Return `R`.
+
+The result is the current segment's remaining count plus the full length of every descriptor from element `k` to the
+end of the list. The walk has no bounds check: a pointer that is not a position inside the command's own list makes it
+read arbitrary host memory.
+
+**What the chip must write (the driver's need is established; what the silicon does is not).**
+
+| Mode | Pointer at +0 | Grade |
+|---|---|---|
+| Single buffer (0x08) | Must be zero. Any non-zero value makes the walk read memory the driver never wrote. | established for the driver's need; unknown for what the chip writes here |
+| List (0x0b) | The bus address of the list page after the one holding the descriptor in flight, `L + 0x80*n + 0x80`, with `i` the in-page index of the next descriptor | established for the arithmetic; inferred for the 0x80-byte page (eight descriptors), from the constant alone |
+| A chip-internal scatter-gather cache address | Not used: the pointer is compared only against the list buffer's bus address | established |
+
+For a short transfer in single-buffer mode the block is a zero pointer, the FCP_RSP residual in the 3 bytes at +8 and
+a zero index nibble; a zero 3-byte residual also passes, because a zero return skips the comparison. Whether the
+chip's own underrun figure is trustworthy when a frame is cut short is unknown; the driver treats the FCP_RSP figure as
+primary.
 
 TCB bookkeeping uses a free list (`fc_get_rrtcb`/`fc_next_rrtcb`), and the driver
 guards against "TCB maximum count exceeded" and checksum/parity errors on TCBs
