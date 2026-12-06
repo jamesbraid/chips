@@ -296,8 +296,9 @@ Both PROM builds and IRIX use the same id order. **Established** [binary: PROM i
 - **IRIX STREAMS keyboard module repeats on the host (established, [binary: `kbd_open`, `kbd_intr`, `autorepeat`])** and turns hardware
   repeat off (first state byte `0x00`). A press starts a timer of **66** ticks, then each expiry resends the press event and re-arms for
   **4** ticks; a release or another key cancels it. Every key repeats unless the X server clears its bit in a 128-bit set (all set at open).
-  The tick is the STREAMS timeout tick; at 100 Hz the numbers are 0.66 s and 25 a second, close to the keyboard's own (**inferred**,
-  the tick rate was not read). A delay of 0 disables host repeat; the controls clamp delay to at least 3 ticks and period to at least 2.
+  The tick is the STREAMS timeout tick, one clock tick; the kernel's clock constant is 100 ticks a second (10 ms; IRIX source,
+  **established**), so the numbers are 0.66 s and 25 a second, close to the keyboard's own. That `timeout` counts in those ticks is **inferred** (the
+  call was not decoded). A delay of 0 disables host repeat; the controls clamp delay to at least 3 ticks and period to at least 2.
 
 ## Mouse
 
