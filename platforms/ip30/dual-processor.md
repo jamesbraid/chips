@@ -421,11 +421,36 @@ Unknown. No held program arms vector 50 in any mask or writes COMPARE.
 - The PROM's `system` command lists NIC records for HEART, the base-I/O board, the Bridge and other widgets; it
   prints no per-CPU record; it prints HEART's record under "heart(rev X)" (SRC). The PROM's dump splits the record text at `Part:` and `NIC:` markers; the kernel parses `Part:`,
   `Revision:` and `Group:` fields out of the Bridge's record (SRC). No capture of that text
-  from a dual machine is held, so the strings are unknown.
+  from a dual machine is held, so that text is unknown. The printed board names are below.
 - The processor-module NIC is therefore the record on the one-wire bus behind HEART's MicroLAN register (the PROM's
   and kernel's `0xb8` reads; the OpenBSD driver's command timings are in the HEART page). Whether HEART's bus is
   shared with the HEART package's own record, which holds the part number of the HEART board: unknown. The record
   could be the module's or the motherboard's. Established only that one record is read there.
+
+**Printed hinv board names (observed).** On a dual machine the board line under `Location: /hw/node` reads
+`PM20`, or `PM20` followed by a clock suffix. Captures print these module names with these part numbers
+and revisions, each followed by `2 N MHZ IP30 Processors`:
+
+- `PM20` 030-0890-003 rev G and rev D, with `2 195 MHZ`.
+- `PM20` 030-1356-001 rev J, with `2 300 MHZ`.
+- `PM20250MHZ` 030-1427-001 rev A, with `2 250 MHZ`; and `PM20250MHZ` 030-1286-002 rev C, with `2 350 MHZ`.
+- `PM20300MHZ` 030-1356-001 rev J, with `2 300 MHZ`.
+- `PM20360MHZ` 030-1591-001 rev B, with `2 360 MHZ`.
+- `PM20400MHZ` 030-1476-001 rev D, with `2 400 MHZ`.
+- `PM20600MHZ` 030-1778-001 rev C, with `2 600 MHZ` and R14000. The harvest labels this capture Octane2.
+
+The suffix does not always match the printed CPU clock: `PM20250MHZ` 030-1286-002 sits with `2 350 MHZ`.
+A single-processor module prints as `PM10400MHZ` 030-1605-002 rev A with `1 400 MHZ IP30 Processor`.
+
+Sources: /storage/nvme/hinv/harvest/gold-new.jsonl, captures light-robin
+(https://just.graphica.com.au/tips/what-is-inside-that-box-sgi-hinv/#octane2-with-dual-600-mhz-cpu-and-v12),
+amazed-fish (https://nekonomicon.irixnet.org/forum/14/16972/1.html), choice-filly
+(https://nekonomicon.irixnet.org/forum/14/16719393/1.html), usable-goat
+(https://nekonomicon.irixnet.org/forum/14/12262/1.html), tight-pig (https://forums.irixnet.org/thread-117.html),
+expert-lion (https://nekonomicon.irixnet.org/forum/14/16723033/1.html), saved-duck
+(https://nekonomicon.irixnet.org/forum/14/16726610/1.html), crack-falcon
+(https://nekonomicon.irixnet.org/forum/14/16723603/1.html). Single-processor record: bright-skunk
+(https://forums.irixnet.org/thread-3227.html).
 
 **Processor 0 socket.** Not held. The "single processor" board sits nearest the connector panel (OG p.51). Which of the two
 parts on the dual board answers PRID 0 is decided by wiring HEART sees through its per-processor request and grant
