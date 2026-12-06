@@ -302,7 +302,7 @@ resetting the PCI bus.
   the clock has no DMA channel (established, [mace] 121, 125 and 133).
 - Deassertion is taken to come from the clock's own status acknowledgment, and the MACE
   to have no separate response (inferred; [mace] 125 to 126 names none).
-- The contents of battery-backed RAM and the power-on calendar value are unknown.
+- The contents of battery-backed RAM and the power-on calendar value are unknown. What the first-stage PROM writes there (bytes `0x37` to `0x3f`, with `0x3b` to `0x3e` always zero) is on [the first-stage page](prom-sloader.md).
   Register meanings belong to the clock's own contract, which this repository
   does not yet hold.
 

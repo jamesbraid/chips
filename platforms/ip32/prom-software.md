@@ -79,7 +79,7 @@ Two forever-loops (`0xbfc00738`, `0xbfc00754`) write `0x400` or `0x800` to the C
 
 Battery-RAM use (established accesses, **inferred** purpose): the first stage writes the 64-bit value in `$25` to bytes
 `0x37`..`0x3e` of the clock chip's RAM, through the MACE ISA window at `0x1f3a0007 + 0x100*n` (`0xbfc00520`..`0xbfc00560`).
-On the normal reset path `$25` has just been zeroed, so these bytes are cleared. When Status.BEV is set (the normal reset
+On the normal reset path `$25` has just been zeroed, so these bytes are cleared. The code shifts with the 32-bit `srl`, so bytes `0x3b`..`0x3e` are zero on every path, whatever `$25` held (established, `0xbfc00524`..`0xbfc00560` in 4.18). When Status.BEV is set (the normal reset
 path, `0xbfc00594` to `0xbfc005f0`) it increments byte `0x3f`. No environment variable is stored there.
 
 ## Memory and cache initialisation

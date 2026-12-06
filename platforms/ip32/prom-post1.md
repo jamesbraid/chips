@@ -87,7 +87,7 @@ of returning.
    uncached alias.
 4. **Cache and TLB initialisation** (`0xbfc06b28`, which calls `0xbfc06740`). The same instruction sequence the loader runs (see the
    loader page), including the R5000, RM52xx and RM7000 variants selected by PRId bits 15:8 (`0x23`, `0x28`, `0x27`); the two copies
-   differ in one word, the address of their uncached jump. Its first call here discards the cached stack contents, so the stack is
+   differ in one word, the address of their uncached jump. On the R10000 path one pass is `17,920 + 5S/64` `cache` instructions for a secondary cache of `S` bytes (58,880 for 512 KiB; the count is derived on [the loader page](prom-sloader.md#cache-and-tlb-initialisation-established-r10000-read-r5000-rm52xx-and-rm7000-branches-read-and-run-under-an-emulator)). Its first call here discards the cached stack contents, so the stack is
    DRAM from now on.
 5. **Diagnostic copy** (`0xbfc060f8`). Clears CRIME control bit 0 again (read, write). Copies seven words (a doubleword copy loop, its
    return and a nop) from `0xbfc04fc4` to `0xa0010000` and runs them at `0x80010000` to copy `0xbfc06fd0` up to `0xbfc09120`
