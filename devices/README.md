@@ -41,6 +41,7 @@
 | [ds2502/](ds2502/README.md) | DS2502 one-wire identity part | The Maxim DS2502 is a 1-Wire add-only memory: a factory-lasered 64-bit ROM (family code, unique serial number and... |
 | [dual-serial-pci-card/](dual-serial-pci-card/README.md) | Dual-serial PCI card (030-1657) | SGI's dual-serial PCI card carries one IOC3 wired for serial ports A and B and nothing else. |
 | [emu10k2/](emu10k2/README.md) | Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`) | Mode: no-spec. |
+| [flat-panel-1600sw/](flat-panel-1600sw/README.md) | SGI 1600SW flat-panel adapter board (O2) | The 1600SW adapter is the O2's optional flat-panel board, reached through the flat-panel I2C bus of the GBE graphics... |
 | [gbe/](gbe/README.md) | GBE | The register header for GBE is canonical in the crime repository (`GBE.h` and `GBE_DECODE.h`); this repository does... |
 | [hal1/](hal1/README.md) | HAL1: the Indigo's audio converter and digital-audio logic | The audio hardware of the SGI Indigo (R3000 board IP12 and R4000 board IP20) is a Motorola DSP56001 with 32K words... |
 | [hal2/](hal2/README.md) | HAL2: the Indy and Indigo2 audio chip | HAL2 is the audio ASIC of the Indy (IP24) and Indigo2 (IP22); `hinv` calls it "A2" (`version A2 revision 4.1.0` on... |
@@ -149,6 +150,12 @@
 | [xio_fc/](xio_fc/README.md) | Datasheet: SGI XIO Fibre Channel board (XT-FC-2P / X9-FC-2P family, Adaptec AIC-1160) | Status: research draft, not independently reviewed. |
 | [xthd/](xthd/README.md) | XT-HD (XT-DIGVID): the present, enumerates, opens, passes-start-up contract | Status: scoping draft, not independently reviewed. |
 | [z85c30/](z85c30/README.md) | Z85C30 serial communications controller | The Zilog Z85C30 is a two-channel serial controller (an SCC: two independent full-duplex channels, A and B, each... |
+
+## ecplp
+
+| Page | Title | Summary |
+|---|---|---|
+| [ecp-fuel-public.md](ecplp/ecp-fuel-public.md) | Fuel parallel port: who owns the ECP FIFO, and what public drivers expect of an ECP test-mode FIFO | The Fuel's ECP FIFO is a byte register in the IOC3's SuperIO aperture, separate from the IOC3's own parallel DMA... |
 
 ## hpc3
 

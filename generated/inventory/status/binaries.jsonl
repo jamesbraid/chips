@@ -742,7 +742,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"understood","row":2689,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"Done"}
 {"doc":"devices/emu10k2/README.md#creative-emu10k2-audio-controller-pci-11020004-ip35-build-driver-emu_ddo","grade":"understood","row":2690,"section":"Creative EMU10K2 audio controller, PCI 1102:0004 (IP35 build driver `emu_dd.o`)","state":"Done"}
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2693,"section":"How the tree is filled","state":"To do"}
-{"doc":"platforms/sn2/prism.md#what-carries-over-from-voyager","grade":"named-only","row":2694,"section":"What carries over from voyager","state":"To do"}
+{"doc":"platforms/ip53/onyx4-ati-graphics.md#the-irix-6530-ip35-graphics-module","grade":"named-only","row":2694,"section":"The IRIX 6.5.30 IP35 graphics module","state":"To do"}
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":2698,"section":"How the tree is filled","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":2727,"section":"IP35 build","state":"Done"}
 {"doc":"devices/ioc4/README.md#ioc4","grade":"named-only","row":2730,"section":"IOC4","state":"To do"}

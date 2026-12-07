@@ -141,7 +141,7 @@ pin does the chip report for each function. "Device 2" is the configuration devi
   device is the configuration device minus one, and `xbridge_intr_map` (lines 1280 to 1283) uses the logical device
   for an odd pin and the logical device xor 4 for an even pin.
 - The board wiring of INTA and INTC is inferred. The wiring of INTB and INTD is unknown.
-- The XBridge rule on [the head E page](origin300-head-e-option-slots.md) (input `d`, not `d - 1`) is for XBridge,
+- The XBridge rule on [the head E page](../ip35/origin300-head-e-option-slots.md) (input `d`, not `d - 1`) is for XBridge,
   not the PIC. Linux's `bridge_map_irq` (`arch/mips/pci/pci-xtalk-bridge.c`, commit `bf4afc53`, lines 435 to 464 and
   the defaults at lines 700 to 704) is also the Bridge rule: input `slot` for pins A and C and `slot ^ 4` for B and D.
   Mainline Linux has no PIC driver that was read, so Linux gives no PIC evidence.

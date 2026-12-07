@@ -165,6 +165,7 @@
 {"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":352,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-os.a-vmdump.o.md#readings-ip35usrcpusysgenip35bootosavmdumpo","grade":"named-only","row":353,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/os.a(vmdump.o)`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":357,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"platforms/ip53/tezro-fitment.md#observed-populations","grade":"named-only","row":358,"section":"Observed populations","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":359,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":360,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":361,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
@@ -1246,7 +1247,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":2234,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"located","row":2235,"section":"The chain, in call order","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":2236,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
-{"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"named-only","row":2237,"section":"The chain, in call order","state":"To do"}
+{"doc":"platforms/ip53/onyx4-ati-graphics.md#the-irix-6530-ip35-graphics-module","grade":"named-only","row":2237,"section":"The IRIX 6.5.30 IP35 graphics module","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":2238,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":2239,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":2240,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
@@ -1262,7 +1263,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":2250,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":2251,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":2252,"section":"Readings: `IP27/unix`","state":"To do"}
-{"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":2253,"section":"DMA: which memory is swapped","state":"To do"}
+{"doc":"platforms/ip53/onyx4-ati-graphics.md#the-irix-6530-ip35-graphics-module","grade":"named-only","row":2253,"section":"The IRIX 6.5.30 IP35 graphics module","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":2254,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":2255,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":2256,"section":"Readings: `IP27/unix`","state":"To do"}
@@ -1580,6 +1581,7 @@
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":3250,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":3251,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":3256,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"platforms/ip35/prom-baseio-io9-init.md#ethernet-start-up-baseios-tg-driver-established","grade":"named-only","row":3258,"section":"Ethernet start-up (BaseIO's `tg` driver; established)","state":"To do"}
 {"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":3261,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":3264,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":3265,"section":"What IRIX's driver programs","state":"To do"}
@@ -4851,6 +4853,7 @@
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":17479,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":17480,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":17485,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"platforms/ip35/prom-baseio-io9-init.md#ethernet-start-up-baseios-tg-driver-established","grade":"named-only","row":17487,"section":"Ethernet start-up (BaseIO's `tg` driver; established)","state":"To do"}
 {"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":17490,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":17493,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":17494,"section":"What IRIX's driver programs","state":"To do"}
@@ -5415,6 +5418,7 @@
 {"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":18787,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-os.a-vmdump.o.md#readings-ip35usrcpusysgenip35bootosavmdumpo","grade":"named-only","row":18788,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/os.a(vmdump.o)`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18792,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"platforms/ip53/tezro-fitment.md#observed-populations","grade":"named-only","row":18793,"section":"Observed populations","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18794,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#groups-by-routine-names-inferred","grade":"named-only","row":18795,"section":"Groups by routine names (inferred)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":18796,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
@@ -8478,7 +8482,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":33823,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"located","row":33824,"section":"The chain, in call order","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":33825,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
-{"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"named-only","row":33826,"section":"The chain, in call order","state":"To do"}
+{"doc":"platforms/ip53/onyx4-ati-graphics.md#the-irix-6530-ip35-graphics-module","grade":"named-only","row":33826,"section":"The IRIX 6.5.30 IP35 graphics module","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33827,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":33828,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":33829,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
@@ -8494,7 +8498,7 @@
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33839,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":33840,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33841,"section":"Readings: `IP30/unix`","state":"To do"}
-{"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":33842,"section":"DMA: which memory is swapped","state":"To do"}
+{"doc":"platforms/ip53/onyx4-ati-graphics.md#the-irix-6530-ip35-graphics-module","grade":"named-only","row":33842,"section":"The IRIX 6.5.30 IP35 graphics module","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33843,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33844,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33845,"section":"Readings: `IP30/unix`","state":"To do"}
@@ -8738,6 +8742,7 @@
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":34950,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":34951,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":34956,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"platforms/ip35/prom-baseio-io9-init.md#ethernet-start-up-baseios-tg-driver-established","grade":"named-only","row":34958,"section":"Ethernet start-up (BaseIO's `tg` driver; established)","state":"To do"}
 {"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":34961,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":34964,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":34965,"section":"What IRIX's driver programs","state":"To do"}
@@ -11738,6 +11743,7 @@
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":49077,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":49078,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":49083,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"platforms/ip35/prom-baseio-io9-init.md#ethernet-start-up-baseios-tg-driver-established","grade":"named-only","row":49085,"section":"Ethernet start-up (BaseIO's `tg` driver; established)","state":"To do"}
 {"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":49088,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":49091,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":49092,"section":"What IRIX's driver programs","state":"To do"}
@@ -17797,6 +17803,12 @@
 {"doc":"devices/xio_fc/README.md#pci-front-door","grade":"named-only","row":80098,"section":"PCI front door","state":"To do"}
 {"doc":"devices/xio_fc/README.md#queue-and-status-block-setup-how-the-chip-finds-the-rings","grade":"located","row":80100,"section":"Queue and status-block setup (how the chip finds the rings)","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#serial-seeprom-identity-store","grade":"named-only","row":80103,"section":"Serial SEEPROM (identity store)","state":"To do"}
+{"doc":"platforms/ip53/onyx4-ati-graphics.md#the-irix-6530-ip35-graphics-module","grade":"named-only","row":80123,"section":"The IRIX 6.5.30 IP35 graphics module","state":"To do"}
+{"doc":"platforms/ip53/onyx4-ati-graphics.md#the-irix-6530-ip35-graphics-module","grade":"named-only","row":80129,"section":"The IRIX 6.5.30 IP35 graphics module","state":"To do"}
+{"doc":"platforms/ip53/onyx4-ati-graphics.md#the-irix-6530-ip35-graphics-module","grade":"named-only","row":80313,"section":"The IRIX 6.5.30 IP35 graphics module","state":"To do"}
+{"doc":"platforms/ip53/onyx4-ati-graphics.md#the-irix-6530-ip35-graphics-module","grade":"named-only","row":80343,"section":"The IRIX 6.5.30 IP35 graphics module","state":"To do"}
+{"doc":"platforms/ip53/onyx4-ati-graphics.md#the-irix-6530-ip35-graphics-module","grade":"named-only","row":80346,"section":"The IRIX 6.5.30 IP35 graphics module","state":"To do"}
+{"doc":"platforms/ip53/onyx4-ati-graphics.md#the-irix-6530-ip35-graphics-module","grade":"named-only","row":80484,"section":"The IRIX 6.5.30 IP35 graphics module","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":80505,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":80507,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":80512,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -18167,6 +18179,7 @@
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":82131,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":82132,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":82137,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"platforms/ip35/prom-baseio-io9-init.md#ethernet-start-up-baseios-tg-driver-established","grade":"named-only","row":82139,"section":"Ethernet start-up (BaseIO's `tg` driver; established)","state":"To do"}
 {"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":82142,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":82145,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":82146,"section":"What IRIX's driver programs","state":"To do"}
@@ -18550,13 +18563,13 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82915,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/scan/README.md#what-this-page-covers-and-what-it-does-not","grade":"named-only","row":82916,"section":"What this page covers, and what it does not","state":"To do"}
 {"doc":"devices/scan/README.md#call-chain-established","grade":"understood","row":82917,"section":"Call chain (established)","state":"Done"}
-{"doc":"devices/scan/README.md#what-this-page-covers-and-what-it-does-not","grade":"named-only","row":82918,"section":"What this page covers, and what it does not","state":"To do"}
+{"doc":"devices/l1/irouter-chunk-transport.md#l1-irouter-chunk-transport-the-0x3001-0x3002-and-0x3003-wrapper","grade":"named-only","row":82918,"section":"L1 IRouter chunk transport: the 0x3001, 0x3002 and 0x3003 wrapper","state":"To do"}
 {"doc":"devices/scan/README.md#what-this-page-covers-and-what-it-does-not","grade":"named-only","row":82919,"section":"What this page covers, and what it does not","state":"To do"}
 {"doc":"devices/scan/README.md#what-this-page-covers-and-what-it-does-not","grade":"named-only","row":82920,"section":"What this page covers, and what it does not","state":"To do"}
 {"doc":"devices/scan/README.md#what-this-page-covers-and-what-it-does-not","grade":"named-only","row":82921,"section":"What this page covers, and what it does not","state":"To do"}
-{"doc":"devices/scan/README.md#what-this-page-covers-and-what-it-does-not","grade":"named-only","row":82922,"section":"What this page covers, and what it does not","state":"To do"}
+{"doc":"devices/l1/irouter-chunk-transport.md#l1-irouter-chunk-transport-the-0x3001-0x3002-and-0x3003-wrapper","grade":"named-only","row":82922,"section":"L1 IRouter chunk transport: the 0x3001, 0x3002 and 0x3003 wrapper","state":"To do"}
 {"doc":"devices/scan/README.md#what-this-page-covers-and-what-it-does-not","grade":"named-only","row":82923,"section":"What this page covers, and what it does not","state":"To do"}
-{"doc":"devices/scan/README.md#what-this-page-covers-and-what-it-does-not","grade":"named-only","row":82924,"section":"What this page covers, and what it does not","state":"To do"}
+{"doc":"devices/l1/irouter-chunk-transport.md#l1-irouter-chunk-transport-the-0x3001-0x3002-and-0x3003-wrapper","grade":"named-only","row":82924,"section":"L1 IRouter chunk transport: the 0x3001, 0x3002 and 0x3003 wrapper","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":82979,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":82984,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":82985,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -18774,6 +18787,7 @@
 {"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":83673,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-os.a-vmdump.o.md#readings-ip35usrcpusysgenip35bootosavmdumpo","grade":"named-only","row":83674,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/os.a(vmdump.o)`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83678,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"platforms/ip53/tezro-fitment.md#observed-populations","grade":"named-only","row":83679,"section":"Observed populations","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83680,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#groups-by-routine-names-inferred","grade":"named-only","row":83681,"section":"Groups by routine names (inferred)","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83682,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
@@ -21168,6 +21182,7 @@
 {"doc":"platforms/ip12/README.md#graphics-probes-in-prom-rev-c-and-the-interrupt-diagnostic","grade":"understood","row":102470,"section":"Graphics probes in PROM Rev C and the interrupt diagnostic","state":"Done"}
 {"doc":"platforms/ip12/netboot.md#what-it-sends-and-expects","grade":"named-only","row":102590,"section":"What it sends and expects","state":"To do"}
 {"doc":"platforms/ip12/netboot.md#what-it-sends-and-expects","grade":"named-only","row":102591,"section":"What it sends and expects","state":"To do"}
+{"doc":"devices/l1/text-commands.md#the-service-established","grade":"named-only","row":103035,"section":"The service (established)","state":"To do"}
 {"doc":"platforms/ip32/prom-r5000.md#what-else-the-reset-path-does-on-an-r5000-418-48-is-the-same-except-for-the-cpu-test","grade":"named-only","row":103778,"section":"What else the reset path does on an R5000 (4.18; 4.8 is the same except for the CPU test)","state":"To do"}
 {"doc":"platforms/ip32/prom-sloader.md#serial-recovery-loader-established","grade":"understood","row":103785,"section":"Serial recovery loader (established)","state":"Done"}
 {"doc":"platforms/ip32/prom-sloader.md#serial-recovery-loader-established","grade":"named-only","row":103786,"section":"Serial recovery loader (established)","state":"To do"}

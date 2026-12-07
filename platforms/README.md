@@ -23,8 +23,11 @@
 | [gbrick.md](bricks/gbrick.md) | Onyx 3000 G-brick: enclosure, pipe board sets and L1 | The G-brick is the graphics enclosure of the Onyx 3000 family. |
 | [graphics-topology.md](bricks/graphics-topology.md) | Onyx 3000 graphics bricks: where the pipe and the V12 sit | Three questions about the Onyx 3000 family (IP35 platform, Bedrock hosts, Xbridge I/O bricks): which Crosstalk... |
 | [ixbrick.md](bricks/ixbrick.md) | IX-brick: Origin 3000 and Onyx 3000 I/O enclosure | The IX-brick is a 4U I/O enclosure that holds three PIC chips, two Xtown2 XIO ports, six PCI/PCI-X buses and a base... |
+| [l1-package-origin3800.md](bricks/l1-package-origin3800.md) | Which L1 package an Origin 3800 C-brick and R-brick can run | Question: the 1.44.0 L1 firmware is a composite of seven packages. |
 | [origin300-numalink-module.md](bricks/origin300-numalink-module.md) | Origin 300 NUMAlink module | The Origin 300 NUMAlink module is the router enclosure that joins Origin 300 base modules and PCI expansion modules... |
 | [origin300-pci-expansion-module.md](bricks/origin300-pci-expansion-module.md) | Origin 300 PCI expansion module | The Origin 300 PCI expansion module adds six PCI buses to an Origin 300 over NUMAlink. |
+| [origin3000-router-fabric-tables.md](bricks/origin3000-router-fabric-tables.md) | Origin 3000 router cabling for 48 to 128 processors, as the preliminary cabling guide prints it | This page lists the router-to-router cables the preliminary System Cabling guide prints for the 48, 64, 80, 96, 112... |
+| [origin3800-io-rack-cabling.md](bricks/origin3800-io-rack-cabling.md) | Origin 3800 I/O rack cabling: what the published figures show | This page records what the system diagram and the rack layout figures of the published Origin 3000 manuals show... |
 | [origin3900-cabling.md](bricks/origin3900-cabling.md) | Origin 3900 router cabling: what the held documents fix, and what a PROM replay accepts | Question. |
 | [pbrick.md](bricks/pbrick.md) | P-brick: Origin 3000 and Onyx 3000 PCI enclosure | The P-brick is an Origin 3000 and Onyx 3000 PCI enclosure with twelve PCI slots on six buses, three XBridge chips... |
 | [powerbay.md](bricks/powerbay.md) | Origin 3000 power bay | The power bay is the rack unit that holds the supplies for the Origin 3000 and Onyx 3000 bricks. |
@@ -119,6 +122,8 @@
 
 | Page | Title | Summary |
 |---|---|---|
+| [ioc3-masks-and-driver-expectations.md](ip34/ioc3-masks-and-driver-expectations.md) | Fuel (IP34): which IOC3 functions IRIX enables for class 0x4000, and what OpenBSD assumes about the same board | The IRIX 6.5.30 IP35 IOC3 driver picks the enabled-function mask from the node's board class, and class `0x4000`... |
+| [prom-fuel-class-paths.md](ip34/prom-fuel-class-paths.md) | Fuel (IP34) in the IP35 PROM 6.210: which image, the PS/2 diagnostic and the base I/O type letter | The IP35 PROM that ships for the Fuel (board class `0x4000`) takes its own branch in the PS/2 keyboard and mouse... |
 | [system-timekeeper.md](ip34/system-timekeeper.md) | IP34 (Fuel) system Timekeeper | The Fuel has a second battery-backed clock and calendar, apart from the Dallas DS1742W that holds the L1's state. |
 
 ## ip35
@@ -127,16 +132,21 @@
 |---|---|---|
 | [boot-flash.md](ip35/boot-flash.md) | IP35 boot flash: the address windows and the two PROM positions | The IP35 node controller (Bedrock) drives a boot flash that holds the CPU PROM code and the system configuration and... |
 | [dual-boot.md](ip35/dual-boot.md) | IP35 family: can one PROM carry a big-endian and a little-endian build, and what remembers the choice | Question answered: on the IP35 family node boards (Origin 300 and 350, Fuel, Tezro), can firmware choose the byte... |
+| [ip34-prom-node-identity-and-module-number.md](ip35/ip34-prom-node-identity-and-module-number.md) | IP35 PROM 6.210: the node identity fallback, the LastModule lookup and the CPU count (read for the Fuel) | Three start-up paths of the shared IP35 PROM that decide what a single-node machine such as the Fuel prints and... |
 | [memory-population.md](ip35/memory-population.md) | IP35 node board: which DIMM pair is populated, and what the PROM and the kernel do when pair 0 is empty | Question. |
 | [metarouter-route-and-roles.md](ip35/metarouter-route-and-roles.md) | IP35 PROM on MetaRouter systems: route calculation, role values and size limits | Question. nasid-numbering.md and the router number walk stop at the numbers. |
 | [nasid-numbering.md](ip35/nasid-numbering.md) | Origin 3000 NASID numbering | This page covers how the IP35 (Bedrock) PROM numbers the hubs of a Bedrock system (their NASIDs), what it does with... |
 | [origin300-head-e-option-slots.md](ip35/origin300-head-e-option-slots.md) | Origin 300 option slots on XBridge head E: which interrupt input each INTx reaches | Question. |
 | [pic-alias-big-window.md](ip35/pic-alias-big-window.md) | IP35 kernel: how a Bedrock processor reaches a PIC's memory aliases at 0x4000_0000 and 0xc000_0000 | Question. |
 | [pic-option-connector-map.md](ip35/pic-option-connector-map.md) | IP53 machines: which PIC head and which PCI device number each option connector uses | Question. |
+| [prom-baseio-io9-init.md](ip35/prom-baseio-io9-init.md) | IP35 PROM and the base I/O: how the board record is built, how the BaseIO monitor finds its devices, and its Ethernet and SCSI start-up checks | The CPU PROM builds a linked list of board records in each node's KLCONFIG area, and the BaseIO monitor inside the... |
 | [prom-boot-waits-and-reply-parser.md](ip35/prom-boot-waits-and-reply-parser.md) | IP35 PROM 6.210: the waits behind the stall, the L1 reply parser and the UART inputs | Question. |
 | [prom-console-input.md](ip35/prom-console-input.md) | IP35 PROM 6.210: what the boot PROM does when no PS/2 keyboard or mouse answers | Question. |
+| [prom-cpu-config-validator.md](ip35/prom-cpu-config-validator.md) | IP35 BaseIO monitor: how it validates each node's CPU configuration record | After the CPU PROM has started the machine, the BaseIO monitor inside the IP35 PROM image builds an expected 80-byte... |
 | [prom-environment.md](ip35/prom-environment.md) | IP35 PROM environment: the base I/O NVRAM and the CPU PROM log in node flash | Question answered: on a Fuel, a Tezro or Origin 350, or an Origin 3200 or Onyx 3000, where do the PROMs keep their... |
+| [prom-global-barrier-sites.md](ip35/prom-global-barrier-sites.md) | IP35 PROM: the global barrier routine and the places the boot calls it | The master's boot calls one barrier routine, `0x1fc5ea08`, ten times with a source line number as its argument; this... |
 | [prom-host-xio-port.md](ip35/prom-host-xio-port.md) | IP35 PROM 6.210: how the node's own crossbar (XIO) port is chosen | Question. |
+| [prom-io-link-rate-check.md](ip35/prom-io-link-rate-check.md) | IP35 PROM: the I/O link rate check ("Found link to I/O module ... set to 400Mhz. Expected 600Mhz") | During hub I/O initialisation the CPU PROM asks the system controller (L1) for the link speed to the node's I/O... |
 | [prom-kona-widget-discovery.md](ip35/prom-kona-widget-discovery.md) | IP35 PROM 6.210: how a graphics widget on a node's crossbar becomes a KLCONFIG graphics board | Question. |
 | [prom-l1-link-and-delay-loop.md](ip35/prom-l1-link-and-delay-loop.md) | IP35 PROM 6.210: the delay loop at 0x1fc6b834 and the node side of the L1 link | Question. |
 | [prom-l1-request-timeouts.md](ip35/prom-l1-request-timeouts.md) | IP35 PROM 6.210: what the boot PROM does when the system controller does not answer | Question. |
@@ -144,6 +154,8 @@
 | [prom-md-config.md](ip35/prom-md-config.md) | IP35 PROM: every write to the memory controller's bank configuration during boot | Question. |
 | [prom-memory-bringup.md](ip35/prom-memory-bringup.md) | IP35 PROM 6.210: the order of everything written to the memory controller before bank 0 is used, with the waits | Question. |
 | [prom-module-ids.md](ip35/prom-module-ids.md) | IP35 PROM: how module ids are formed, and what the duplicate rack/bay check compares | Question. |
+| [prom-rack-bay-consistency.md](ip35/prom-rack-bay-consistency.md) | IP35 PROM: what "L1 provides an inconsistent rack and bay location" compares, and when it runs | This page reads the PROM routine that prints the message `peer_iobrick_type_get: L1 provides an inconsistent rack... |
+| [prom-router-role-flags.md](ip35/prom-router-role-flags.md) | IP35 PROM: how the router role bits are stored, read back and printed, and what the L1 `router` command reports | This page records where the Origin 3000 PROM keeps a router's repeater and MetaRouter flags after discovery, which... |
 | [prom-tod-clock.md](ip35/prom-tod-clock.md) | IP35 PROM 6.210: reading the time-of-day clock | Scope. |
 | [reset-mode-bits.md](ip35/reset-mode-bits.md) | Reset mode bits on IP27 and IP35: what sets the processor's byte order, and whether firmware can change it | This page answers four questions about the Origin 200/2000 node board (IP27, Hub) and the Origin 300/3000, Onyx 300... |
 | [tezro-widgets.md](ip35/tezro-widgets.md) | Tezro widgets: what sits at widget 0, 11, 12, 13 and 15, how many PICs a board has, and what the TI bridge carries | Question. |
@@ -154,4 +166,12 @@
 
 | Page | Title | Summary |
 |---|---|---|
+| [ip53-family-software.md](ip53/ip53-family-software.md) | IP53 family software: the 2026 Linux IP35 patch series and the standalone diagnostics monitor | A 38-patch Linux series for the Bedrock machines and SGI's customer-diagnostics manuals say what public software... |
+| [onyx350-fitment.md](ip53/onyx350-fitment.md) | Onyx 350: what the guide fixes about the base module, and what published captures add | The Onyx 350 guide (007-4632-001) fixes the base module's role, board, CPU and memory ranges, IO9 slot and graphics... |
+| [onyx4-ati-graphics.md](ip53/onyx4-ati-graphics.md) | Onyx4 graphics cards: which ATI parts the captures show, what the IRIX driver does at attach, and how the PROM prints them | The Onyx4 captures print ATI device `1002:4e47`, an R300-class FireGL X1 part, while SGI's porting guide describes... |
+| [onyx4-fitment.md](ip53/onyx4-fitment.md) | Onyx4: host, G2 and G2N bricks, and what three published captures show | Onyx4 is a host compute module with IO9 plus graphics bricks, G2 over XIO or G2N over NUMAlink, and the guide fixes... |
+| [origin350-board.md](ip53/origin350-board.md) | Origin 350 (IP53) board: identity, observed populations, and what is still unmeasured | The Origin 350 compute module is an IP53 node board (a Bedrock, two or four R16000 processors, DIMMs) with one PIC... |
+| [origin350-io9-nvram-clock.md](ip53/origin350-io9-nvram-clock.md) | IO9 timekeeper and NVRAM: what public evidence says about the part, the aperture and the year base | The IO9's clock and NVRAM sit on the IOC4's byte bus at select 0, but no held source names the fitted package or... |
+| [pic-xio-attachment-and-identity.md](ip53/pic-xio-attachment-and-identity.md) | How the Origin 350's PIC attaches to the Bedrock and the XIO fabric, and which identities software sees | In an Origin 350 compute module the published block diagram draws one PIC on a 2.4 GB/s link to the Bedrock, two PCI... |
 | [product-configurations.md](ip53/product-configurations.md) | IP53 product configurations: USB, PCI audio, TI bridge, system disk, serial and VPro | This page answers five product questions for the IP53 family (Origin 350, Onyx 350, Tezro): the USB card, the Tezro... |
+| [tezro-fitment.md](ip53/tezro-fitment.md) | Tezro: tower and rack guide facts, captured populations, the rack second enclosure and the graphics route | The tower and rack guides fix slot counts, memory limits, connector roles and the second rack enclosure's role, and... |
