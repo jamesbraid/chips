@@ -91,7 +91,7 @@ forwards traffic for the outer buses over its internal ports. No cited source sa
 PX-brick's middle PIC presents a widget-zero crossbar face, the question [crosstalk-link.md](../../devices/crosstalk/README.md)
 raises for PXBOW, so none is assumed here. Whether the upper and lower PICs route and whether they can be reached without the middle PIC are
 **unknown**. The three PICs are widgets 12 (lower), 15 (middle) and 13 (upper) on an Altix host (**established as
-drawn**, 007-4520-006 pp.38, 52, 54), and the SAL 10.54 table at `0xffc2b2d8` gives the PX type byte `0x23` first buses
+drawn**, 007-4520-006 pp.38, 52, 54), and the snprom 10.54 (SAL 5.04) table at `0xffc2b2d8` gives the PX type byte `0x23` first buses
 1, 5 and 3 for widgets 12, 13 and 15 (established, binary reading; sysco `software/firmware/ix-px-brick-topology.md`).
 Whether an Origin 3000 compute brick assigns the same widget numbers is **unknown**.
 

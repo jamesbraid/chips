@@ -164,8 +164,8 @@ by effect, addresses low 32 bits). Read as instructions, not run.
   `0x38` <- 0, `0x30` <- `0x1000f0`.
 - `0x1fc4757c`: read `0x28`, clear bit 30, `0x20` <- 8, `0x38` <- 0, `0x34` <- `0xfff7f`, `0x30` <- `0x1000f0`, then the UART set-up
   at `0x380`. `0x1fc45f0c`: read `0x28`, clear bit 30, `0x30` <- `0x1000f0`.
-- `0x1fc2c10c` (shared with IOC3): for PCI id `0x100a10a9` it stores `0xf` to `0x20`, 0 to `0x38`, `0x1000f0` to `0x30`; it makes no
-  `0x28` access for this chip.
+- `0x1fc2c10c` (shared with IOC3): for PCI id `0x100a10a9` it stores `0xf` to `0x20`, 0 to `0x38`, `0x1000f0` to `0x30`; whether the
+  `+0x28` access at `0x1fc2c150` is on the IOC4 or the IOC3 branch is not traced.
 - The kernel never reads `0x28`: `ioc4_eiattach` stores 0 as a plain write. So the firmware needs the read to complete and the
   write to be accepted, and tests no value. The public driver uses the register only to run toggle mode (mode 7) and read bit 31
   for clock calibration; no firmware seen does.

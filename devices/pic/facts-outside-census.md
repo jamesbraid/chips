@@ -602,10 +602,10 @@ from `0x1fc4ccb4` to `0x1fc4cd64` and `0x1fc4ce1c` to `0x1fc4cf0c`. Global point
 **Addresses (established).** With `W` the head's window base (`s5`):
 - node `N = (W >> 33) & 0x7f` (`0x1fc4cccc`, `0x1fc4ccd4`).
 - Hub block `H = 0x9200000001800000 + (N << 33)`; pending-modify register `H + 0x90`, pending register 0 `H + 0x98`.
-  When bit 1 of the doubleword at `0x9200000001000020` (`PI_CPU_NUM`, read by `0x1fc6b530`) is set, the modify
-  and pending addresses are instead `H + 0x200090` and `H + 0x200098`, the second processor interface
-  (`0x1fc4ce6c` to `0x1fc4ce9c`, `0x1fc4cea8` to `0x1fc4cec8`; the offsets are `lui 0x20` plus `0x90` and `0x98`).
-  The poll loop at `0x1fc4ce1c` always reads `H + 0x98`.
+  When bit 1 of the doubleword at `0x9200000001000020` (`PI_CPU_NUM`, read by `0x1fc6b530`) is set, the store goes to
+  `H + 0x200090` instead of `H + 0x90`, the second processor interface (movn at `0x1fc4ce90`; the offsets are `lui 0x20`
+  plus `0x90`). The single post-store read at `0x1fc4cec0` reads `H + 0x200098` instead of `H + 0x98` (movn at
+  `0x1fc4cebc`), and its value is unused on the path read. The poll loop at `0x1fc4ce1c` always reads `H + 0x98`.
 - The hub's widget number `w = *(0x9200000001c00020 + (N << 33)) & 0xf` (`0x1fc4cd1c`, `0x1fc4cd34`), the same local
   widget-control register as in [prom-host-xio-port.md](../../platforms/ip35/prom-host-xio-port.md).
 
@@ -623,10 +623,10 @@ to zero and ignores writes. The PROM instead writes only the low 32-bit word of 
 diagnostic on both PICs with no failure printed (see the section on the `0x7c` write above), so a real PIC does deliver
 it. Route: a bus capture of the XIO write the PIC emits.
 
-**Order of the Hub check (established; settles a mismatch between two readings).** The store to `H + 0x90` at
-`0x1fc4cea4` comes after the poll of `H + 0x98` (`0x1fc4ce1c` to `0x1fc4ce44`) and after the `+0x114` = 8 store
-(`0x1fc4ce68`), on both the pass path and the timeout path. It writes the test number `n` (bit 8 clear) and is the
-acknowledgement that clears pending bit `n` after the check, not a clear issued before waiting. The wait is for the
+**Order of the Hub check (established; settles a mismatch between two readings).** The store to `H + 0x90` (`H + 0x200090`
+when bit 1 is set) at `0x1fc4cea4` comes after the poll of `H + 0x98` (`0x1fc4ce1c` to `0x1fc4ce44`) and after the `+0x114` = 8 store
+(`0x1fc4ce68`), on both the pass path and the timeout path. It writes the test number `n` (bit 8 clear). That this store
+clears pending bit `n` is register semantics, not shown by the binary (**inferred**). The wait is for the
 Hub to receive an interrupt packet whose level is `n`, the host-error number written to `+0x12c` at `0x1fc4cd90`.
 
 **Part table the PROM keeps for link credits (established as data).** Fourteen 16-byte entries at image `0x163ad8`,
