@@ -698,7 +698,7 @@
 {"doc":"","grade":"named-only","row":1274,"section":"","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":1277,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":1297,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"platforms/bricks/graphics-topology.md#question-3-the-graphics-console-keyboard","grade":"named-only","row":1317,"section":"Question 3: the graphics console keyboard","state":"To do"}
+{"doc":"devices/dm3/guest-software.md#3-nodes-the-unit-number-and-the-hardware-graph","grade":"named-only","row":1317,"section":"3. Nodes, the unit number and the hardware graph","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":1331,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":1332,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":1333,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
@@ -2583,7 +2583,7 @@
 {"doc":"devices/mace_video_out/mace-video.md#control-status-and-next-descriptor-registers","grade":"named-only","row":7100,"section":"Control, status and next-descriptor registers","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":7106,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":7126,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
-{"doc":"devices/l1/host-link.md#the-register-file","grade":"named-only","row":7138,"section":"The register file","state":"To do"}
+{"doc":"devices/dm3/guest-software.md#4-enumeration-and-open-in-the-library","grade":"named-only","row":7138,"section":"4. Enumeration and open, in the library","state":"To do"}
 {"doc":"devices/xthd/README.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":7142,"section":"5. Enumerate and open: the ML module","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":7145,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":7147,"section":"1. The test, and what +0x1400150 is","state":"To do"}
@@ -5957,7 +5957,7 @@
 {"doc":"","grade":"named-only","row":19709,"section":"","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":19712,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":19732,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"platforms/bricks/graphics-topology.md#question-3-the-graphics-console-keyboard","grade":"named-only","row":19752,"section":"Question 3: the graphics console keyboard","state":"To do"}
+{"doc":"devices/dm3/guest-software.md#3-nodes-the-unit-number-and-the-hardware-graph","grade":"named-only","row":19752,"section":"3. Nodes, the unit number and the hardware graph","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":19766,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":19767,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":19768,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
@@ -6631,7 +6631,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":25124,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"located","row":25125,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"Partial"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":25128,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/l1/host-link.md#the-register-file","grade":"named-only","row":25129,"section":"The register file","state":"To do"}
+{"doc":"devices/dm3/guest-software.md#4-enumeration-and-open-in-the-library","grade":"named-only","row":25129,"section":"4. Enumeration and open, in the library","state":"To do"}
 {"doc":"devices/xthd/README.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":25133,"section":"5. Enumerate and open: the ML module","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":25136,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":25138,"section":"1. The test, and what +0x1400150 is","state":"To do"}
@@ -7932,7 +7932,7 @@
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":32922,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":32927,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":32947,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"platforms/bricks/graphics-topology.md#question-3-the-graphics-console-keyboard","grade":"named-only","row":32975,"section":"Question 3: the graphics console keyboard","state":"To do"}
+{"doc":"devices/dm3/guest-software.md#3-nodes-the-unit-number-and-the-hardware-graph","grade":"named-only","row":32975,"section":"3. Nodes, the unit number and the hardware graph","state":"To do"}
 {"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":32977,"section":"What decides it (established)","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":32981,"section":"Graded register table","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":32993,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -9715,7 +9715,7 @@
 {"doc":"devices/mace_video_out/mace-video.md#control-status-and-next-descriptor-registers","grade":"named-only","row":38559,"section":"Control, status and next-descriptor registers","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":38646,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":38666,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
-{"doc":"devices/l1/host-link.md#the-register-file","grade":"named-only","row":38678,"section":"The register file","state":"To do"}
+{"doc":"devices/dm3/guest-software.md#4-enumeration-and-open-in-the-library","grade":"named-only","row":38678,"section":"4. Enumeration and open, in the library","state":"To do"}
 {"doc":"devices/xthd/README.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":38682,"section":"5. Enumerate and open: the ML module","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":38685,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":38687,"section":"1. The test, and what +0x1400150 is","state":"To do"}
@@ -12377,7 +12377,7 @@
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":50593,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":50598,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":50618,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"platforms/bricks/graphics-topology.md#question-3-the-graphics-console-keyboard","grade":"named-only","row":50646,"section":"Question 3: the graphics console keyboard","state":"To do"}
+{"doc":"devices/dm3/guest-software.md#3-nodes-the-unit-number-and-the-hardware-graph","grade":"named-only","row":50646,"section":"3. Nodes, the unit number and the hardware graph","state":"To do"}
 {"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":50648,"section":"What decides it (established)","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"understood","row":50652,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Done"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":50658,"section":"Sources","state":"To do"}
@@ -12962,7 +12962,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"named-only","row":55305,"section":"IP35 build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-vmdump.o.md#readings-ip27usrcpusysgenip27bootosavmdumpo","grade":"named-only","row":55308,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(vmdump.o)`","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":55314,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
-{"doc":"devices/l1/host-link.md#the-register-file","grade":"named-only","row":55318,"section":"The register file","state":"To do"}
+{"doc":"devices/dm3/guest-software.md#4-enumeration-and-open-in-the-library","grade":"named-only","row":55318,"section":"4. Enumeration and open, in the library","state":"To do"}
 {"doc":"devices/xthd/README.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":55322,"section":"5. Enumerate and open: the ML module","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":55325,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":55327,"section":"1. The test, and what +0x1400150 is","state":"To do"}
@@ -15777,7 +15777,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":66818,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":66823,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":66824,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"platforms/bricks/graphics-topology.md#question-3-the-graphics-console-keyboard","grade":"named-only","row":66829,"section":"Question 3: the graphics console keyboard","state":"To do"}
+{"doc":"devices/dm3/guest-software.md#3-nodes-the-unit-number-and-the-hardware-graph","grade":"named-only","row":66829,"section":"3. Nodes, the unit number and the hardware graph","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"understood","row":66831,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":66837,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":66838,"section":"Sources","state":"To do"}
@@ -16527,7 +16527,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"named-only","row":71859,"section":"IP35 build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-vmdump.o.md#readings-ip27usrcpusysgenip27bootosavmdumpo","grade":"named-only","row":71862,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(vmdump.o)`","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":71868,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
-{"doc":"devices/l1/host-link.md#the-register-file","grade":"named-only","row":71872,"section":"The register file","state":"To do"}
+{"doc":"devices/dm3/guest-software.md#4-enumeration-and-open-in-the-library","grade":"named-only","row":71872,"section":"4. Enumeration and open, in the library","state":"To do"}
 {"doc":"devices/xthd/README.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":71876,"section":"5. Enumerate and open: the ML module","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":71879,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":71881,"section":"1. The test, and what +0x1400150 is","state":"To do"}
@@ -19379,7 +19379,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":84557,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":84577,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":84596,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
-{"doc":"platforms/bricks/graphics-topology.md#question-3-the-graphics-console-keyboard","grade":"named-only","row":84598,"section":"Question 3: the graphics console keyboard","state":"To do"}
+{"doc":"devices/dm3/guest-software.md#3-nodes-the-unit-number-and-the-hardware-graph","grade":"named-only","row":84598,"section":"3. Nodes, the unit number and the hardware graph","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":84612,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":84613,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":84614,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
@@ -20161,7 +20161,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":89903,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"located","row":89904,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-os.a-vmdump.o.md#readings-ip35usrcpusysgenip35bootosavmdumpo","grade":"located","row":89907,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/os.a(vmdump.o)`","state":"Partial"}
-{"doc":"devices/l1/host-link.md#the-register-file","grade":"named-only","row":89908,"section":"The register file","state":"To do"}
+{"doc":"devices/dm3/guest-software.md#4-enumeration-and-open-in-the-library","grade":"named-only","row":89908,"section":"4. Enumeration and open, in the library","state":"To do"}
 {"doc":"devices/xthd/README.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":89912,"section":"5. Enumerate and open: the ML module","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":89915,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":89917,"section":"1. The test, and what +0x1400150 is","state":"To do"}

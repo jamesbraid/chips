@@ -28,6 +28,7 @@ firmware or driver initialisation is not a reset value.
 | [dma.md](dma.md) | map RAM, the DMA pipes, the status ring, start, stop and abort |
 | [interrupts.md](interrupts.md) | the three interrupts, the error cause word, the status-ring flags and what software does with each |
 | [firmware-load.md](firmware-load.md) | the eight FPGA configurations, how they are loaded, the identity text, the board-reset sequence |
+| [guest-software.md](guest-software.md) | the software chain around the board: install set, tunables, attach checks, nodes and unit numbers, library enumeration, how Discreet's video layer selects it |
 | [registers.toml](registers.toml), [registers.md](registers.md) | the register map of the 16 MiB widget window; the generated C header is `generated/c/dm3.h` |
 | [questions.md](questions.md) | every open item with the smallest read-only test that would settle it |
 
