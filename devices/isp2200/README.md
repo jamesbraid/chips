@@ -287,6 +287,42 @@ no part list was read. Whether a real part drives a dummy zero before the first 
 
 The contents of the I-brick card's own NVRAM are unknown. No public source records them.
 
+### What IRIX's Fibre Channel driver does with it
+
+Read from `qlfc.o` (member of `qlfc.a` in the IRIX 6.5.30 IP35 kernel objects, sha256 prefix `1036068d`); the driver's own
+function names are used. Established for what the code does, unless marked.
+
+- **Register access.** The NVRAM port is touched as a halfword at `0x0c`, which is the public offset `0x0e` with bit 1 flipped (the
+  same halfword-lane image as the SCSI adapter driver's offsets, see [PIC facts](../pic/facts-outside-census.md)). Inferred for the
+  lane rule.
+- **Reading it** (`read_nvram`, `nvram_rd`). One word is an 11-bit command (`0x600` OR the word index: start bit, read opcode `10`,
+  eight address bits), then 16 clocks sampling register bit 3, with writes of 2 and 3 as the clock and select pattern. `nvram_rd`
+  reads 128 words (256 bytes) into the controller record. Where the device id read from the controller is `0x2312` and the PCI
+  function is 1, the word index starts at 128 (the second port's half); the ISP2200 reads from word 0.
+- **Validity.** The 256 bytes must sum to 0 modulo 256, else the driver logs a message and returns 2; a store whose words are all zero
+  returns 3 with another message.
+- **Port name.** `qlfc_nvram_config` takes the eight bytes at image offsets 18 to 25 as the port name. If byte 20 is not 0, byte 21
+  is not `0xe0` or byte 22 is not `0x8b` (QLogic's OUI `00-e0-8b`), or byte 19 is `0xff`, it logs a configuration message and keeps
+  going; otherwise it sets a flag in the controller record. The name is also copied, with its top nibble cleared, into two further
+  fields. Nothing in this path stops the attach.
+- **Mailbox commands the driver sends** (command word in mailbox 0 is the fifth argument of the common send routine, inferred from
+  the helper's shape; the constants and the sending functions are read). Hex, with the driver's function: `0x15` abort IOCB, `0x16` abort
+  LUN, `0x20` get controller loop id, `0x22` get retry count and `0x32` set it (both in `qlfc_reset_interface`), `0x29` get port queue
+  parameters, `0x39` set port queue parameters, `0x40` loop port bypass, `0x41` loop port enable, `0x52` reset controller link status,
+  `0x5d` get HBA port speed, `0x60` initialize firmware, `0x62` do LIP, `0x63` get position map (DMA reply), `0x64` get port
+  database (DMA reply), `0x69` get firmware state, `0x6a` get port name or node name, `0x6b` get link status (32-byte DMA reply),
+  `0x6c` LIP reset target, `0x6e` and `0x7d` name-server and link-service sends (DMA command and reply), `0x6f` login fabric port,
+  `0x71` logout fabric port, `0x72` LIP with login, `0x74` login loop port, plus `0x02` execute, `0x06` register test, `0x07` verify
+  checksum and `0x09` load RAM by DMA in the firmware loader. The names of the sending functions are the only meaning given here:
+  inferred for each command's reply layout, which the driver parses but this page does not decode. What real firmware returns for
+  `0x29`, `0x32`, `0x52` and `0x6b` is **unknown**: no capture exists. `0x4001` is a status the firmware returns in mailbox 0 (invalid
+  command), not a command.
+- **`0x39` and its seven call sites.** `qlfc_set_port_queue_parameters` loads mailbox 1 with the loop id shifted left 8 and sends
+  nothing in the higher mailboxes. It has seven call sites (two in `qlfc_target_set_awol_pending`, one in `qlfc_login_fabric_ports`, one in
+  each of `qlfc_demon_target_awol_recovery_fabric` and `qlfc_demon_process_scn`, two in `qlfc_probe_bus`). The eight instructions
+  after each call do not use the return value, so a model may answer it with any status. Whether a later check reads the
+  stored result was not followed (unknown).
+
 ## DMA and byte order
 
 The adapter is a PCI bus master. It reads the control block, request entries, descriptor lists, data segments and
