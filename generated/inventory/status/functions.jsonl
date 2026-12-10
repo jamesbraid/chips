@@ -93,7 +93,7 @@
 {"doc":"","grade":"named-only","row":204,"section":"","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":205,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":206,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
-{"doc":"devices/shub/shub2-memctl-init.md#6-the-memory-test-command-in-full-steps-22-to-24","grade":"named-only","row":236,"section":"6. The memory-test command in full (steps 22 to 24)","state":"To do"}
+{"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":236,"section":"1. The channel","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":251,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":252,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"","grade":"named-only","row":256,"section":"","state":"To do"}
@@ -755,12 +755,12 @@
 {"doc":"","grade":"named-only","row":1595,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":1596,"section":"","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":1597,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
-{"doc":"devices/ioc3/README.md#what-this-census-covers-and-what-it-does-not","grade":"named-only","row":1598,"section":"What this census covers, and what it does not","state":"To do"}
+{"doc":"devices/dm3/firmware-load.md#7-the-identity-text","grade":"named-only","row":1598,"section":"7. The identity text","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":1599,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":1600,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
-{"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":1601,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
+{"doc":"devices/dm3/firmware-load.md#7-the-identity-text","grade":"named-only","row":1601,"section":"7. The identity text","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":1602,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":1603,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/dm3/firmware-load.md#7-the-identity-text","grade":"named-only","row":1603,"section":"7. The identity text","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":1604,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":1605,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":1606,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -2350,7 +2350,7 @@
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":5428,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":5429,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":5431,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
-{"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":5433,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
+{"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":5433,"section":"1. The channel","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":5434,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":5436,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":5438,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
@@ -2489,9 +2489,11 @@
 {"doc":"devices/ioc3/README.md#interrupt-registers-0x1c-0x20-0x24-established","grade":"named-only","row":6018,"section":"Interrupt registers (`0x1c`, `0x20`, `0x24`): established","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":6020,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":6021,"section":"What `hdsp.o` does (5.3)","state":"To do"}
+{"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":6023,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":6025,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":6026,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":6030,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
+{"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":6031,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":6033,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":6034,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":6036,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -2513,6 +2515,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":6094,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":6111,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":6124,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":6175,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":6183,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/pic/README.md#review-prom-set-up-of-a-pic","grade":"named-only","row":6189,"section":"Review (PROM set-up of a PIC)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":6327,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
@@ -2542,7 +2545,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":6849,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":6850,"section":"IP35 build: process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":6870,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/router_nl4/global-config.md#the-router-lock","grade":"named-only","row":6891,"section":"The router lock","state":"To do"}
+{"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":6891,"section":"1. The channel","state":"To do"}
 {"doc":"devices/dm2/README.md#2-pio-window-and-register-map-reachable-from-the-driver-dm2","grade":"named-only","row":6901,"section":"2. PIO window and register map reachable from the driver (DM2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":6914,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/dm2/README.md#4-dma-dm2","grade":"named-only","row":6916,"section":"4. DMA (DM2)","state":"To do"}
@@ -5349,7 +5352,7 @@
 {"doc":"","grade":"named-only","row":18639,"section":"","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":18640,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":18641,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
-{"doc":"devices/shub/shub2-memctl-init.md#6-the-memory-test-command-in-full-steps-22-to-24","grade":"named-only","row":18671,"section":"6. The memory-test command in full (steps 22 to 24)","state":"To do"}
+{"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":18671,"section":"1. The channel","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":18686,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":18687,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"","grade":"named-only","row":18691,"section":"","state":"To do"}
@@ -6432,7 +6435,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":23458,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":23470,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":23471,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"devices/router_nl4/global-config.md#the-router-lock","grade":"named-only","row":23492,"section":"The router lock","state":"To do"}
+{"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":23492,"section":"1. The channel","state":"To do"}
 {"doc":"devices/dm2/README.md#2-pio-window-and-register-map-reachable-from-the-driver-dm2","grade":"named-only","row":23502,"section":"2. PIO window and register map reachable from the driver (DM2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":23515,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/dm2/README.md#4-dma-dm2","grade":"named-only","row":23517,"section":"4. DMA (DM2)","state":"To do"}
@@ -6448,9 +6451,11 @@
 {"doc":"devices/ioc3/README.md#interrupt-registers-0x1c-0x20-0x24-established","grade":"named-only","row":23557,"section":"Interrupt registers (`0x1c`, `0x20`, `0x24`): established","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":23559,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":23560,"section":"What `hdsp.o` does (5.3)","state":"To do"}
+{"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":23562,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":23564,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":23565,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":23569,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
+{"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":23570,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":23572,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":23573,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":23575,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -6575,6 +6580,7 @@
 {"doc":"devices/octane-digital-video/README.md#195-what-mgvso-programs-in-order","grade":"named-only","row":24493,"section":"19.5 What `mgv.so` programs, in order","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":24543,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"platforms/ip20/netboot.md#tftp-client-established-0xbfc232fc-open-0xbfc23598-read-0xbfc236c8-and-0xbfc2387c-receive-0xbfc23c1c-ack-0xbfc23cf0-abort","grade":"named-only","row":24549,"section":"TFTP client (established, `0xbfc232fc` open, `0xbfc23598` read, `0xbfc236c8` and `0xbfc2387c` receive, `0xbfc23c1c` ack, `0xbfc23cf0` abort)","state":"To do"}
+{"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":24591,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":24599,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/pic/README.md#review-prom-set-up-of-a-pic","grade":"named-only","row":24605,"section":"Review (PROM set-up of a PIC)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":24657,"section":"What `hdsp.o` does (5.3)","state":"To do"}
@@ -7963,12 +7969,12 @@
 {"doc":"","grade":"named-only","row":33189,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":33190,"section":"","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":33191,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
-{"doc":"devices/ioc3/README.md#what-this-census-covers-and-what-it-does-not","grade":"named-only","row":33192,"section":"What this census covers, and what it does not","state":"To do"}
+{"doc":"devices/dm3/firmware-load.md#7-the-identity-text","grade":"named-only","row":33192,"section":"7. The identity text","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":33193,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":33194,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
-{"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":33195,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
+{"doc":"devices/dm3/firmware-load.md#7-the-identity-text","grade":"named-only","row":33195,"section":"7. The identity text","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":33196,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":33197,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/dm3/firmware-load.md#7-the-identity-text","grade":"named-only","row":33197,"section":"7. The identity text","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":33198,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#84-hardware-accesses-the-model-must-serve-every-one-on-the-attach-and-init-path","grade":"named-only","row":33199,"section":"8.4 Hardware accesses the model must serve (every one on the attach and init path)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":33200,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -9497,7 +9503,7 @@
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":37021,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":37022,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":37024,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
-{"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":37026,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
+{"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":37026,"section":"1. The channel","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":37027,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":37029,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":37031,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
@@ -9624,9 +9630,11 @@
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":37569,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":37573,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":37574,"section":"What `hdsp.o` does (5.3)","state":"To do"}
+{"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":37576,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":37578,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":37579,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":37583,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
+{"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":37584,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":37586,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":37587,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":37589,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -9649,6 +9657,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":37658,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":37675,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":37688,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":37739,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":37747,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/pic/README.md#review-prom-set-up-of-a-pic","grade":"named-only","row":37753,"section":"Review (PROM set-up of a PIC)","state":"To do"}
 {"doc":"platforms/ip32/prom-firmware-console.md#receive-and-transmit","grade":"named-only","row":37810,"section":"Receive and transmit","state":"To do"}
@@ -9683,7 +9692,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":38434,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":38455,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":38459,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
-{"doc":"devices/router_nl4/global-config.md#the-router-lock","grade":"named-only","row":38473,"section":"The router lock","state":"To do"}
+{"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":38473,"section":"1. The channel","state":"To do"}
 {"doc":"devices/dm2/README.md#2-pio-window-and-register-map-reachable-from-the-driver-dm2","grade":"named-only","row":38483,"section":"2. PIO window and register map reachable from the driver (DM2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":38496,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/dm2/README.md#4-dma-dm2","grade":"named-only","row":38498,"section":"4. DMA (DM2)","state":"To do"}
@@ -12503,7 +12512,7 @@
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":51099,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":51100,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":51102,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
-{"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":51104,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
+{"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":51104,"section":"1. The channel","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":51105,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":51107,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":51109,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
@@ -12785,7 +12794,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":53766,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":53778,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":53779,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"devices/router_nl4/global-config.md#the-router-lock","grade":"named-only","row":53800,"section":"The router lock","state":"To do"}
+{"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":53800,"section":"1. The channel","state":"To do"}
 {"doc":"devices/dm2/README.md#2-pio-window-and-register-map-reachable-from-the-driver-dm2","grade":"named-only","row":53810,"section":"2. PIO window and register map reachable from the driver (DM2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":53823,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/dm2/README.md#4-dma-dm2","grade":"named-only","row":53825,"section":"4. DMA (DM2)","state":"To do"}
@@ -12795,9 +12804,11 @@
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":53846,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":53850,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":53851,"section":"What `hdsp.o` does (5.3)","state":"To do"}
+{"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":53853,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":53855,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":53856,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":53860,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
+{"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":53861,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":53863,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":53864,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":53866,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -12907,6 +12918,7 @@
 {"doc":"devices/octane-digital-video/README.md#195-what-mgvso-programs-in-order","grade":"named-only","row":54707,"section":"19.5 What `mgv.so` programs, in order","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":54757,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"platforms/ip20/netboot.md#tftp-client-established-0xbfc232fc-open-0xbfc23598-read-0xbfc236c8-and-0xbfc2387c-receive-0xbfc23c1c-ack-0xbfc23cf0-abort","grade":"named-only","row":54763,"section":"TFTP client (established, `0xbfc232fc` open, `0xbfc23598` read, `0xbfc236c8` and `0xbfc2387c` receive, `0xbfc23c1c` ack, `0xbfc23cf0` abort)","state":"To do"}
+{"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":54805,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":54813,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/pic/README.md#review-prom-set-up-of-a-pic","grade":"named-only","row":54819,"section":"Review (PROM set-up of a PIC)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":54870,"section":"What `hdsp.o` does (5.3)","state":"To do"}
@@ -15850,7 +15862,7 @@
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":67103,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":67104,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":67106,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
-{"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":67108,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
+{"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":67108,"section":"1. The channel","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":67109,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":67111,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":67113,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
@@ -15894,7 +15906,7 @@
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":67267,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":67268,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":67270,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
-{"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":67272,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
+{"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":67272,"section":"1. The channel","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":67273,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":67275,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":67277,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
@@ -15944,7 +15956,7 @@
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":67442,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":67443,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":67445,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
-{"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":67447,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
+{"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":67447,"section":"1. The channel","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":67448,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":67450,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":67452,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
@@ -15988,7 +16000,7 @@
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":67606,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":67607,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":67609,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
-{"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":67611,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
+{"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":67611,"section":"1. The channel","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":67612,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":67614,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":67616,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
@@ -16337,7 +16349,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":70265,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":70276,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":70277,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"devices/router_nl4/global-config.md#the-router-lock","grade":"named-only","row":70298,"section":"The router lock","state":"To do"}
+{"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":70298,"section":"1. The channel","state":"To do"}
 {"doc":"devices/dm2/README.md#2-pio-window-and-register-map-reachable-from-the-driver-dm2","grade":"named-only","row":70308,"section":"2. PIO window and register map reachable from the driver (DM2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":70321,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/dm2/README.md#4-dma-dm2","grade":"named-only","row":70323,"section":"4. DMA (DM2)","state":"To do"}
@@ -16352,7 +16364,9 @@
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":70358,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":70362,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":70363,"section":"What `hdsp.o` does (5.3)","state":"To do"}
+{"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":70365,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":70370,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
+{"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":70371,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":70373,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":70374,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":70376,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -16472,6 +16486,7 @@
 {"doc":"devices/octane-digital-video/README.md#195-what-mgvso-programs-in-order","grade":"named-only","row":71281,"section":"19.5 What `mgv.so` programs, in order","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":71326,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"platforms/ip20/netboot.md#tftp-client-established-0xbfc232fc-open-0xbfc23598-read-0xbfc236c8-and-0xbfc2387c-receive-0xbfc23c1c-ack-0xbfc23cf0-abort","grade":"named-only","row":71332,"section":"TFTP client (established, `0xbfc232fc` open, `0xbfc23598` read, `0xbfc236c8` and `0xbfc2387c` receive, `0xbfc23c1c` ack, `0xbfc23cf0` abort)","state":"To do"}
+{"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":71365,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":71373,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/pic/README.md#review-prom-set-up-of-a-pic","grade":"named-only","row":71379,"section":"Review (PROM set-up of a PIC)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":71427,"section":"What `hdsp.o` does (5.3)","state":"To do"}
@@ -19964,7 +19979,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":88318,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":88330,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":88331,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"devices/router_nl4/global-config.md#the-router-lock","grade":"named-only","row":88351,"section":"The router lock","state":"To do"}
+{"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":88351,"section":"1. The channel","state":"To do"}
 {"doc":"devices/dm2/README.md#2-pio-window-and-register-map-reachable-from-the-driver-dm2","grade":"named-only","row":88362,"section":"2. PIO window and register map reachable from the driver (DM2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":88375,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/dm2/README.md#4-dma-dm2","grade":"named-only","row":88377,"section":"4. DMA (DM2)","state":"To do"}
@@ -19975,9 +19990,11 @@
 {"doc":"devices/ioc3/README.md#interrupt-registers-0x1c-0x20-0x24-established","grade":"named-only","row":88403,"section":"Interrupt registers (`0x1c`, `0x20`, `0x24`): established","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":88405,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":88406,"section":"What `hdsp.o` does (5.3)","state":"To do"}
+{"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":88408,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":88410,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":88411,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":88415,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
+{"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":88416,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":88418,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":88419,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":88421,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -20093,6 +20110,7 @@
 {"doc":"devices/octane-digital-video/README.md#195-what-mgvso-programs-in-order","grade":"named-only","row":89284,"section":"19.5 What `mgv.so` programs, in order","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":89334,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"platforms/ip20/netboot.md#tftp-client-established-0xbfc232fc-open-0xbfc23598-read-0xbfc236c8-and-0xbfc2387c-receive-0xbfc23c1c-ack-0xbfc23cf0-abort","grade":"named-only","row":89340,"section":"TFTP client (established, `0xbfc232fc` open, `0xbfc23598` read, `0xbfc236c8` and `0xbfc2387c` receive, `0xbfc23c1c` ack, `0xbfc23cf0` abort)","state":"To do"}
+{"doc":"devices/dm3/interrupts.md#6-sync-loss-and-the-watchdog","grade":"named-only","row":89382,"section":"6. Sync loss and the watchdog","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":89390,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/pic/README.md#review-prom-set-up-of-a-pic","grade":"named-only","row":89396,"section":"Review (PROM set-up of a PIC)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":89448,"section":"What `hdsp.o` does (5.3)","state":"To do"}
@@ -21415,6 +21433,7 @@
 {"doc":"","grade":"named-only","row":106613,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":106614,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":106618,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":106619,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":106620,"section":"","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":106622,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/baseio/README.md#facts-this-page-leaves-open","grade":"named-only","row":106623,"section":"Facts this page leaves open","state":"To do"}
@@ -21584,6 +21603,7 @@
 {"doc":"","grade":"named-only","row":107386,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":107387,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":107391,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":107392,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":107393,"section":"","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":107395,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"platforms/everest/prom-software.md#arc-question-4","grade":"named-only","row":107409,"section":"ARC (question 4)","state":"To do"}
