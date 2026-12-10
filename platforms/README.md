@@ -6,6 +6,7 @@
 |---|---|---|
 | [decode-mapped-uncached-and-region.md](decode-mapped-uncached-and-region.md) | Mapped uncached accesses, the region-present register and the memory configuration word: what the manuals, the PROMs and IRIX show about address decode | Questions answered, for the Origin 2000/Onyx2 node controller (Hub, IP27) and the Origin 300/3000 node controller... |
 | [decode-reset-and-kseg1.md](decode-reset-and-kseg1.md) | Reset fetch, the compatibility segment and the Bedrock node number: what the PROMs and IRIX show about address decode | Questions answered, for the Origin 2000/Onyx2 node controller (Hub, IP27) and the Origin 300/3000 node controller... |
+| [prom-environment-compared.md](prom-environment-compared.md) | PROM environment stores compared: where each family keeps `console`, how it writes, and what is unknown | Question. |
 | [ip12/](ip12/README.md) | R3000 Indigo (IP12): what differs from the R4000 Indigo | The first-generation Indigo CPU board, an R3000A with an R3010 FPU and external caches. |
 | [ip20/](ip20/README.md) | Indigo R4000 (IP20) | The R4000 Indigo workstation: the processor board, its memory, its slots and the pages that describe them. |
 | [sn1-ia64/](sn1-ia64/README.md) | SN1 on IA-64 (Bedrock node with Itanium processors) | In 2000 to 2003 SGI ran Linux on a node that is the Origin 3000 node with Itaniums in place of R12000s: the same... |
@@ -73,6 +74,7 @@
 | [power-and-reset-domains.md](ip27/power-and-reset-domains.md) | SN0 power domains and reset reach | Status: draft. |
 | [prom-console-input.md](ip27/prom-console-input.md) | IP27 PROMs: keyboard detection and the console choice with no keyboard | Question answered: on an Origin 200, Origin 2000 or Onyx2, which PROM probes the PS/2 keyboard and mouse on the base... |
 | [prom-environment.md](ip27/prom-environment.md) | IP27 PROM environment: the base I/O Timekeeper NVRAM and the node flash log | Question answered: on an Origin 200, Origin 2000 or Onyx2, where do the PROMs keep their environment variables, how... |
+| [prom-module-controller-and-stored-state.md](ip27/prom-module-controller-and-stored-state.md) | IP27 PROM 6.156 on a one-processor Origin 200: what it asks the module controller, and what stored state it needs | Question. |
 | [prom-multiprocessor-start.md](ip27/prom-multiprocessor-start.md) | IP27 PROM multiprocessor start-up: the pair liveness check, the early stack and the peer wait | Question answered: on an Origin 200, Origin 2000 or Onyx2 node board with both processor slots filled, how do slices... |
 | [prom-node-numbering.md](ip27/prom-node-numbering.md) | IP27 PROM node numbering: the order of the Hub writes, and what the other processors do meanwhile | Question answered: in what order does the IP27 boot PROM write the Hub's node number, cached-alias size... |
 
