@@ -9,8 +9,8 @@ it says so and [questions.md](questions.md) names the smallest read-only test.
 
 | Host | Slot | Widget number | Bridge | Grade |
 |---|---|---|---|---|
-| Tezro tower, 2 or 4 processors | the interface board's second XIO slot (the first is the VPro graphics board) | 13 | none: a direct XIO widget on the PIC crossbar's port 13 | slot cited from GT, not checked against the PDF; widget 13 observed in one Library capture; "port 13" and "no bridge" inferred |
-| Tezro tower, 1 processor | none: the one-processor interface board has one XIO slot, taken by the VPro board | not applicable | not applicable | cited from GT, not checked against the PDF (quoted as "DM3-to-VBOB board (2- or 4-processor workstations only)") |
+| Tezro tower, 2 or 4 processors | the interface board's second XIO slot (the first is the VPro graphics board) | 13 | none: a direct XIO widget on the PIC crossbar's port 13 | slot established (GT pp. 29, 38, 42, checked against the PDF); widget 13 observed in one Library capture; "port 13" and "no bridge" inferred |
+| Tezro tower, 1 processor | none: the one-processor interface board has one XIO slot, taken by the VPro board | not applicable | not applicable | established (GT p. 29 note: one XIO slot; p. 42: "2-or 4-processor workstations only") |
 | Tezro rackmount | none named: the rackmount guide's option list has no XIO video board | not applicable | not applicable | unknown (absence from the list is established; that none can be fitted is inferred) |
 | Onyx 350 | the special slot on the back of the module's PCI riser, the slot that otherwise holds a graphics or "digital media" board | 12 | none: a direct XIO widget behind the module's PIC | slot established (GO, checked); widget 12 observed in four listings; "no bridge" inferred |
 | Origin 350 | not documented | not documented | not documented | unknown; no capture, no guide text |
@@ -68,9 +68,7 @@ of {graphics board, DM3} per module.
 
 ## 2. Tezro
 
-- **Cited, not verified (GT, 007-4564-001 pp. 29, 38, 42, 43).** The guide is in the Library techpubs index, but its PDF is not
-  on the mirror this pass could reach, and the cache copy is chapter 1 only (installation; no XIO text). The text below is as first
-  written, not checked. Grade is unknown until the PDF pages are read. The tower's interface board has two XIO slots on two- and
+- **Established (GT, 007-4564-001 pp. 29, 38, 42, 43; read in the techpubs mirror PDF, printed page = PDF page - 22).** The tower's interface board has two XIO slots on two- and
   four-processor workstations: "one for the VPro graphics board, and one for the DMediaPro DM3-to-VBOB board" (p. 29).
   A one-processor workstation has one XIO slot. The option list says "DMedia DM3-to-VBOB board (2-or 4-processor
   workstations only)" (p. 42). PCI bus 4 slot 2 shares a chassis opening with the second XIO slot, so a DM3 and a PCI

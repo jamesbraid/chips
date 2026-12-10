@@ -39,7 +39,7 @@ firmware or driver initialisation is not a reset value.
 | G3 | SGI *DMediaPro DM3 Board User's Guide*, 007-4647-001 (August 2003), cited by printed page | hosts, IRIX release, block diagram, timings, packings, controls, genlock, restrictions |
 | G2 | SGI *DMediaPro DM2/DM3 Board Owner's Guide*, 007-4317-001, cited by printed page | the same architecture described for both boards; Onyx 3000 and Origin 3000 wording |
 | GV | SGI *Video Breakout Box Owner's Guide*, 007-4243-003 and *Flashing the VBOB for Use with HD GVO*, 007-4636-001 | the breakout box side |
-| GT | SGI *Tezro Visual Workstation Hardware User's Guide* (tower), 007-4564-001; (rackmount), 007-4643-003 | slots. Not checked against the PDF in this pass; see [placement.md](placement.md) section 2 |
+| GT | SGI *Tezro Visual Workstation Hardware User's Guide* (tower), 007-4564-001; (rackmount), 007-4643-003 | slots; tower guide pp. 29, 38, 42 and 43 checked against the techpubs mirror PDF; see [placement.md](placement.md) section 2 |
 | GO | SGI *Onyx 350 Visualization System User's Guide*, 007-4632-001 | the riser slot for digital media boards; pages xvii, 6 and 59 checked against the PDF text |
 | K35 | `usr/cpu/sysgen/IP35boot/xtdigvid.o`, sha256 `64c024a59b6b1dd7962af6d7857e83ff93ef29e498816b91c524a4d00fab1976`, of the SGI "DMediaPro DM2 and DM3 Software 1.1.3ml" set. The build used on every IP35 host | the driver that runs on the DM3 |
 | K30, K27 | the same set's `IP30boot` (sha256 `952c3d9ecca0864360619236b807e38c58f5025a90e85745b956ee7a275d772b`) and `IP27boot` (sha256 `138ab5488ed6263b14582c61cf324a79929459ba62f29f92113fed36630f38ae`) objects | what is identical and what differs |
@@ -56,7 +56,7 @@ Where the objects are, by RE-root role (no host paths):
 | K35, K30, K27 | kudzu RE root, the `dmediapro-dm2-1.1.3ml` set: `usr/cpu/sysgen/IP35boot/xtdigvid.o`, `IP30boot/xtdigvid.o`, `IP27boot/xtdigvid.o` |
 | L | kudzu RE root, the same set: `usr/lib32/mlmodule/libdigvid.so` and its debug build |
 | IK | kudzu RE root, the IRIX 6.5.30 tree: `usr/cpu/sysgen/IP35boot/kernel.o`. The 6.5.22 copy has another hash and is not used |
-| PR | not located in this pass |
+| PR | chips RE root, `firmware/ip35prom.img` (the sha256 above) |
 | G3, G2, GO, GV, GT | Library techpubs index. The Onyx 350 guide is in the Library cache; the Tezro guide is not reachable (see [placement.md](placement.md) section 2) |
 | H | Library cache: the irixnet forum thread 3009 and a hinv article (paths in [placement.md](placement.md) section 1.2) |
 | S | this repository |
