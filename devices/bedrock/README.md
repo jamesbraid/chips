@@ -236,6 +236,28 @@ The same register can appear under three offsets, and none of them is a conflict
   header has no row there. The three words at `0x680108`, `0x680110` and `0x680118` of the local alias are read directly
   (absolute addresses, `0xc000000000058de8` to `0xc000000000058e10`) and printed in the link-level error report; their
   roles are not read. Established for the accesses.
+- **What the kernel's network-interface error check does with them.** The check (`kernel.o` `0x18a24` to `0x18ebf`, the routine
+  that holds the `0xc000000000058ba4` site above) is the kernel's first step on every processor bus error and every
+  processor-interface or I/O-interface error interrupt. Read from the object's disassembly; established for the control flow,
+  inferred for the machines it matters on. It reads port errors (`+0x680100`) and port status (`+0x680000`) and tests the error
+  bits 52:24 against a literal mask (`.lit8` words `0x001fffffff000000` and `0x000fffffff000000` are both present; which one this
+  routine loads was not resolved).
+  - Error bits 52:24 all clear, port status bits 1:0 zero: the routine goes to a separate path that reads reset enable (`+0x680010`).
+    It is not taken on a one-node machine whose port status reads 1.
+  - Error bits 52:24 all clear, port status bits 1:0 not zero: it reads processor-interface pending 1 (`+0xa0`) and acts only when
+    bit 39 or bit 40 is set (the broadcast-error pair); otherwise it returns 0 and prints nothing. A failed widget read on a one-node
+    machine therefore leaves no message from this check.
+  - Some error bit 52:24 set: it asks the partition-id routine. A positive partition number writes zero to port errors, runs the
+    port-down reset helper, reads the clear word `+0x680120` and returns 0 without printing. With no partition (zero or negative),
+    bit 52 (link reset received) set and reset enable (`+0x680010`) reading 0, it prints through `cmn_err` at level 21 the line
+    "Detected a link reset due to other partition reset NASID %d", then does the same clear and returns 0. Any other combination
+    prints "Fatal NUMAlink error" (level 20) with one line per set error field and takes the fatal path.
+  So the NOTICE text comes from this check, not from a processor-interface or I/O-interface error record. Which error record real
+  silicon latches for a read that no widget answers is **unknown**: no shipped code depends on it. Port errors 0 and port status 1
+  (bit 0 set, bit 1 clear) on an uncabled one-node machine are **inferred** from a published one-node Fuel console whose installation
+  kernel took a read bus error with none of these messages (an older kernel than 6.5.30). With port status bit 1 clear the clock-tick
+  statistics read of `+0x680120` is skipped; the boot-time reads of `+0x680120` discard their value, so the reset values of
+  `+0x680100` and `+0x680120` are not constrained by boot (the statistics paths were not re-read in this pass; inferred).
 - **Migration threshold.** `0xfc0040` in `bedrock.h` is `+0x1fc0040`, which by the alias rule above is hub register offset
   `0x7c0040` (inferred), and `+0x40` of the block that starts at `+0x1fc0000`. `migr_effthreshold_diff_set` stores one doubleword
   there (`sd` at `0xc00000000032b5f0` in the IP35 `unix`) and the census has no load of it, so the kernel's access is
