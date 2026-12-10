@@ -31,7 +31,8 @@ A cycle is a store (or load) of port B's data register `x:$ffe4`, with the pins'
 | 11:8 | register index 0 to 12 used | established **[PROM]** (5, 6, 2, 9, 10, 12); 0, 1, 3, 7, 8, 11 **[source]** |
 | 13 | read strobe, idle high, taken low for a read | established **[PROM]** (the read word has it low) |
 | 14 | write strobe, idle high; a write stores the word three times, strobe set, clear, set | established **[PROM]** (every write triple in the table) |
-| 12, 15 | never set by any word | established (absence in the three programs, not a hardware fact) |
+| 12 | never set by any word; on the R3000 board it is wired as a fifth register-address line to the gate array (drawing, [IP12 audio page](../../platforms/ip12/audio.md#the-audio-sheets-read-from-the-drawing-2026-12-09)), so whether the part decodes it is unknown | established (absence in the programs; the wiring from the drawing) |
+| 15 | not a port B pin (the DSP's port B has 15 pins, bits 14:0) | established (DSP56001 manual) |
 
 `x:$ffe0` (port B control) is set to 0, which makes all pins general-purpose I/O (DSP56001 manual, port B). **[PROM]** The direction register
 is `0x7fff` for a write cycle (all outputs) and `0x7f00` for a read cycle (low byte input), restored to `0x7fff` after the read.

@@ -26,10 +26,10 @@ tune player and its call sites, what calls `dsp_activate` in 6.5, and the boards
 - **The SSI word clock and frame format.** The programs fix the DSP side (24-bit words, one per frame, slave to external clock and sync, left word first); the rate follows `tx_ctl` and the
   bit clock multiple is not stated. Route: the gate array's documentation.
 - **The converters.** The shipped diagnostic names an AD7118 for the input attenuators (1.5 dB per step); the DACs, ADCs, the headphone converters' part and resolution and the digital
-  transceiver are not named in any held software. Route: the Indigo hardware guide or schematic.
+  transceiver are not named in any held software. **Answered 2026-12-09 for the R3000 board** by its schematic ([IP12 audio page](../platforms/ip12/audio.md#the-audio-sheets-read-from-the-drawing-2026-12-09): CS5336, AD1864, YM3434, YM3436, YM3437, AD7528); the R4000 board's audio sheets are not held. Route for the R4000 board: its schematic or the hardware guide.
 - **The factory Y and X ROM contents of the DSP56001** (sine, mu-law, A-law): **answered 2026-11-26.** The Motorola DSP56001 data sheet (Rev. 2, 1991) is now held and tabulates them (Appendices C and D); the contents, with the formulas that reproduce them, are on
   [the DSP56001 page](../platforms/ip20/audio-dsp56001.md#the-factory-roms). Still unknown: the bootstrap ROM, which no IP20 program uses.
-- **The DSP crystal frequency.** 20 MHz is inferred from a comment in the PROM source; the diagnostic's calibration disagrees. Route: a board photograph of the crystal marking, or the hardware guide.
+- **The DSP crystal frequency.** 20 MHz is inferred from a comment in the PROM source; the diagnostic's calibration disagrees. **Answered 2026-12-09 for the R3000 board:** its schematic divides a 40 MHz oscillator by two for the DSP clock input ([IP12 audio page](../platforms/ip12/audio.md#the-audio-sheets-read-from-the-drawing-2026-12-09)). The R4000 board is open: a board photograph of the crystal marking, or its schematic.
 - **The 6.5 gain tables.** The mapping from a client's decibel gain to the converter value is computed at attach time from tables that were not extracted. Route: dump the `indigo_dd` parameter tables
   or run the driver.
 - **What reaches each PROM tune call in a particular boot.** The call sites are named by the public source; which are reached depends on the environment (`volume`, the graphics diagnostic result).
