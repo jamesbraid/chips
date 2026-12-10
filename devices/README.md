@@ -135,6 +135,7 @@
 | [tl16pir552/](tl16pir552/README.md) | TI TL16PIR552 parallel port (Fuel and Origin 200) | The TL16PIR552 is a dual UART and IEEE 1284 parallel-port controller with ECP and EPP support, with a 16-byte... |
 | [tpu/](tpu/README.md) | TPU: the SGI Tensor Processing Unit XIO board | The SGI Tensor Processing Unit (TPU) is a signal and image processing coprocessor on a Crosstalk I/O (XIO) option... |
 | [tsb12lv22/](tsb12lv22/README.md) | TI TSB12LV22 PCI-to-IEEE 1394 link controller | The TSB12LV22 is Texas Instruments' PCI-to-1394 link controller. |
+| [tvo/](tvo/README.md) | TVO option board (HD GVO) of the InfiniteReality DG5-2: overview, identity, interfaces and sources | Status: first pass, not independently reviewed. |
 | [upd720101/](upd720101/README.md) | NEC µPD720101 USB 2.0 host controller (the Altix 330's "NEC USB Host Controller"), under ohci-pci and ehci-pci | The µPD720101 is NEC's three-function USB 2.0 host controller (two OHCI cores and one EHCI core), and the working... |
 | [uv1/](uv1/README.md) | UV1 (UV 1000 generation) hub registers | Per-generation hub MMR map: part number 0x88a5. |
 | [uv2/](uv2/README.md) | UV2 (UV 2000 and 3000 generation) hub registers | Per-generation hub MMR map: part numbers 0x8eb8 and 0x1111. |

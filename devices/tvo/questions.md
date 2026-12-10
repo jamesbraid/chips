@@ -1,0 +1,23 @@
+# TVO open questions
+
+Every unknown of the [TVO unit](README.md) with the smallest test. No hardware was contacted; each physical read needs the repository
+owner's agreement first, and none is proposed because the first four have a document or software route.
+
+| # | Unknown | Smallest test | Route class |
+|---|---|---|---|
+| 1 | What the breakout box does with each command byte (0x98, 0x99, 0x9a, 0x9b, 0xa0, 0xa2, 0xa3, 0xa4), and the meaning of the zero or one byte after the length | the box's operating firmware, not in any held package (`vbob` ships only boot and flash images); or a bus capture | missing source |
+| 2 | How the board configures itself with no logic download, and its clock programming | a netlist, board photograph or configuration-device dump of part 030-1511 | missing source |
+| 3 | Whether a TVO fits an Onyx2 IR2 pipe | an Onyx2 or DG5-2 hardware guide table of option boards, or a capture with option type 3 on an IR2 pipe | missing document |
+| 4 | Which Onyx 3000 pipe of the published two-pipe capture carries the option | the full `hinv -vm` of that post (the held lines omit the option record) | missing capture |
+| 5 | What the pixel mux low bits select, and the meaning of data format codes 3 to 9 | the X module's data-format request caller and the format table it reads | software now |
+| 6 | Whether the 625-line load fails because the X module names a file that is not on the media | a trace of a 625-line `hdgvo` load, or the media of a release that ships the file | software now |
+| 7 | Who sends the reply request and what the reply bytes mean | the X module's callers of the VBOB reply request | software now |
+| 8 | The serial controller part and its register set | a datasheet match against the control values; none held | missing document |
+| 9 | Whether the serial channel rides in the TMDS cables | the cable pinout of the TVO output, or the board's schematic | missing document |
+| 10 | Which Discreet release's `hdgvo` preview opens which channel, and what it does with no option | read the Inferno 6.2.5 video classes; the program binary is not in the held roots | missing binary |
+| 11 | The `TOI` option's role inside the box (TMDS to SDI conversion is inferred from the guide) | the box's service guide or the TOI part's documentation | missing document |
+| 12 | Whether the HD GVO output locks to anything the host can read | no shipped software reads lock or error bits for the TVO; the X server lock handler reads video chip 1 only | none needed |
+
+Tried and empty: a string search of the shipped IRIX 6.5.30 trees (kernel, X modules, tools, firmware and format files, kona, odsy and kudzu RE roots) for
+`TVO` and `HDGVO` finds the board only in `gfxinfo`, `gfxinit`, `setmon`, `ircombine`, `irsaudit`, the four X modules, the microcode and the format files, never in the
+kernel or `hinv`. The Library search for TVO and HD GVO documents found only 007-4264-002, 007-4636-001 and 007-4243-003.

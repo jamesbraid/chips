@@ -1,0 +1,68 @@
+unit = "tvo"
+prefix = "TVO"
+title = "TVO option board (HD GVO) of the InfiniteReality DG5-2: the display-bus words and the serial controller the shipped firmware uses for it"
+doc = """\
+The TVO has no register window of its own and no host driver: the display-generator firmware reaches it through the display bus, a space of 32-bit words addressed by word number (the firmware reaches it through a window of its own address space, one word per address). \
+The video-output chips of the board are three instances of the common video-output register file, described in the voc unit of the InfiniteReality repository, at word 0x200 + 0x100 x id for ids 0x5e, 0x5f and 0x60. \
+This unit lists the words that only the TVO paths touch: the option mode word, the pixel mux word, and the two words of the serial-bus controller that carries the breakout-box command packets. \
+Every item is a software expectation read from the firmware image (the display-generator microcode); the repository's grade scale has no separate word for that, so such items are graded established and the TVO page lists the firmware address of each access. \
+No reset value is known. No hardware was read."""
+from = "display-generator firmware, read as a listing"
+public_from = ["display-generator firmware, read as a listing"]
+
+[spaces.dg_bus]
+unit = "reg"
+doc = "Display-bus words, one 32-bit word per address."
+
+[constants]
+VOC_ID_0 = { value = 94, grade = "established", doc = "First video-output chip id of the TVO (0x5e), the id the X module gives the TVO channel. Firmware option table entry, board type 3." }
+VOC_ID_1 = { value = 95, grade = "established", doc = "Second video-output chip id of the TVO (0x5f)." }
+VOC_ID_2 = { value = 96, grade = "established", doc = "Third video-output chip id of the TVO (0x60)." }
+BOARD_TYPE = { value = 3, grade = "established", doc = "Board type (option type of the display board's identity word, bits 21-19) the firmware's option table and the X module give the TVO. The option mask the firmware reports for it is 0x40." }
+SLAVE_WRITE = { value = 238, grade = "established", doc = "Serial-bus slave address (0xee) every TVO command packet is written to, by the HD GVO configurator, the data-format request, the phase and blank handlers and the command request." }
+SLAVE_READ = { value = 239, grade = "established", doc = "Serial-bus slave address (0xef) the reply request reads from." }
+I2C_CTRL_RESET = { value = 128, grade = "established", doc = "Value 0x80 written to the controller's control word by the controller reset." }
+I2C_CTRL_ENABLE = { value = 193, grade = "established", doc = "Value 0xc1 written to the control word before the slave address." }
+I2C_CTRL_START = { value = 197, grade = "established", doc = "Value 0xc5 written to the control word to send the start condition and the slave address." }
+I2C_CTRL_STOP = { value = 195, grade = "established", doc = "Value 0xc3 written to the control word to send the stop condition." }
+I2C_STATUS_BUSY = { value = 128, grade = "established", doc = "Bit 7 of the status word: the byte send polls until it is clear, up to 30000 reads. Role inferred from the polling." }
+I2C_STATUS_NOACK = { value = 8, grade = "established", doc = "Bit 3 of the status word: read after the busy bit clears; set means the byte was not acknowledged and the send returns 0. Role inferred." }
+
+[registers.option_mode]
+offset = 0x8400
+access = "w"
+width = 32
+grade = "established"
+space = "dg_bus"
+doc = "Option mode word. The TVO path keeps a saved copy of it in the firmware's display state, clears bits 12-11, sets the field to 1 and stores the word, in `dgMakeTvoFetal` and again in the data-format request for ids 0x5e-0x60. The GVO writes the same field value; DPLEX and DVP write 2. What the field selects on the board is unknown."
+
+[registers.option_mode.fields]
+board_type = { bits = [12, 11], grade = "established", doc = "1 for the TVO (and the GVO); 2 for DPLEX and DVP. The other bits are carried from the saved copy unchanged." }
+
+[registers.pixel_mux]
+offset = 0x6300
+access = "rw"
+width = 32
+grade = "established"
+space = "dg_bus"
+doc = "TVO pixel mux word. The format loader reads it, replaces the low bits from the format's pixels-per-clock divisor and writes it back, for the channels 0x5e-0x60. The read value is not tested by the firmware, so any stored value is accepted."
+
+[registers.pixel_mux.fields]
+mux = { bits = [5, 0], grade = "established", doc = "0x20 for a divisor of 1, 0x0c for 2, 0x1f for any other value. What the values select is inferred to be the pixels per clock." }
+bit6 = { bits = [6, 6], grade = "established", doc = "Cleared by every format load." }
+
+[registers.i2c_data]
+offset = 0xa000
+access = "rw"
+width = 32
+grade = "established"
+space = "dg_bus"
+doc = "Serial-bus controller data word. A byte to send, including the slave address after a start, is stored here; the controller reset stores 0x50 here after the 0x80 reset; a received byte is read from the same word once the status shows ready (the first read of a transfer is a discarded dummy). Only the low 8 bits are used."
+
+[registers.i2c_ctl]
+offset = 0xa001
+access = "rw"
+width = 32
+grade = "established"
+space = "dg_bus"
+doc = "Serial-bus controller control and status word. Written with 0x80 (reset), 0xc1 (enable), 0xc5 (start) and 0xc3 (stop); read as the status, bit 7 busy and bit 3 no acknowledge. Before the last byte of a read the firmware writes 0x40, which is inferred to stop the controller acknowledging. The firmware sleeps 22000 ticks between steps. Inferred from the values to be an I2C controller of the PCF8584 kind; no source names the part."

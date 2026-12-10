@@ -557,3 +557,7 @@ prose_offsets = false
 [gen.qemu.units.ics1890]
 
 [gen.qemu.units.at29c040a]
+
+[units.tvo]
+group = "tvo.h"
+prose_offsets = false

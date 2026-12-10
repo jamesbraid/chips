@@ -1,0 +1,201 @@
+{
+ "license": "BSD-3-Clause",
+ "generator": "defs-gen 5",
+ "input_sha256": "4596e8e581c37ef9e0f9293757fa8f4417098babdc84a96ef18aa3bc0a018a3d",
+ "schema": "defs-flat/1",
+ "source": "devices/tvo/registers.toml",
+ "profile": "public",
+ "rows": [
+  {
+   "unit": "tvo",
+   "kind": "register",
+   "name": "pixel_mux",
+   "offset": 25344,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "dg_bus",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "display-generator firmware, read as a listing"
+  },
+  {
+   "unit": "tvo",
+   "kind": "field",
+   "name": "pixel_mux.bit6",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "display-generator firmware, read as a listing"
+  },
+  {
+   "unit": "tvo",
+   "kind": "field",
+   "name": "pixel_mux.mux",
+   "hi": 5,
+   "lo": 0,
+   "grade": "established",
+   "from": "display-generator firmware, read as a listing"
+  },
+  {
+   "unit": "tvo",
+   "kind": "register",
+   "name": "option_mode",
+   "offset": 33792,
+   "access": "w",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "dg_bus",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "display-generator firmware, read as a listing"
+  },
+  {
+   "unit": "tvo",
+   "kind": "field",
+   "name": "option_mode.board_type",
+   "hi": 12,
+   "lo": 11,
+   "grade": "established",
+   "from": "display-generator firmware, read as a listing"
+  },
+  {
+   "unit": "tvo",
+   "kind": "register",
+   "name": "i2c_data",
+   "offset": 40960,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "dg_bus",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "display-generator firmware, read as a listing"
+  },
+  {
+   "unit": "tvo",
+   "kind": "register",
+   "name": "i2c_ctl",
+   "offset": 40961,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 1,
+   "space": "dg_bus",
+   "reset": "unknown",
+   "grade": "established",
+   "from": "display-generator firmware, read as a listing"
+  },
+  {
+   "unit": "tvo",
+   "kind": "constant",
+   "name": "BOARD_TYPE",
+   "value": 3,
+   "count": 1,
+   "grade": "established",
+   "from": "display-generator firmware, read as a listing"
+  },
+  {
+   "unit": "tvo",
+   "kind": "constant",
+   "name": "I2C_CTRL_ENABLE",
+   "value": 193,
+   "count": 1,
+   "grade": "established",
+   "from": "display-generator firmware, read as a listing"
+  },
+  {
+   "unit": "tvo",
+   "kind": "constant",
+   "name": "I2C_CTRL_RESET",
+   "value": 128,
+   "count": 1,
+   "grade": "established",
+   "from": "display-generator firmware, read as a listing"
+  },
+  {
+   "unit": "tvo",
+   "kind": "constant",
+   "name": "I2C_CTRL_START",
+   "value": 197,
+   "count": 1,
+   "grade": "established",
+   "from": "display-generator firmware, read as a listing"
+  },
+  {
+   "unit": "tvo",
+   "kind": "constant",
+   "name": "I2C_CTRL_STOP",
+   "value": 195,
+   "count": 1,
+   "grade": "established",
+   "from": "display-generator firmware, read as a listing"
+  },
+  {
+   "unit": "tvo",
+   "kind": "constant",
+   "name": "I2C_STATUS_BUSY",
+   "value": 128,
+   "count": 1,
+   "grade": "established",
+   "from": "display-generator firmware, read as a listing"
+  },
+  {
+   "unit": "tvo",
+   "kind": "constant",
+   "name": "I2C_STATUS_NOACK",
+   "value": 8,
+   "count": 1,
+   "grade": "established",
+   "from": "display-generator firmware, read as a listing"
+  },
+  {
+   "unit": "tvo",
+   "kind": "constant",
+   "name": "SLAVE_READ",
+   "value": 239,
+   "count": 1,
+   "grade": "established",
+   "from": "display-generator firmware, read as a listing"
+  },
+  {
+   "unit": "tvo",
+   "kind": "constant",
+   "name": "SLAVE_WRITE",
+   "value": 238,
+   "count": 1,
+   "grade": "established",
+   "from": "display-generator firmware, read as a listing"
+  },
+  {
+   "unit": "tvo",
+   "kind": "constant",
+   "name": "VOC_ID_0",
+   "value": 94,
+   "count": 1,
+   "grade": "established",
+   "from": "display-generator firmware, read as a listing"
+  },
+  {
+   "unit": "tvo",
+   "kind": "constant",
+   "name": "VOC_ID_1",
+   "value": 95,
+   "count": 1,
+   "grade": "established",
+   "from": "display-generator firmware, read as a listing"
+  },
+  {
+   "unit": "tvo",
+   "kind": "constant",
+   "name": "VOC_ID_2",
+   "value": 96,
+   "count": 1,
+   "grade": "established",
+   "from": "display-generator firmware, read as a listing"
+  }
+ ]
+}

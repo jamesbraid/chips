@@ -1,7 +1,7 @@
 // @generated from devices/ and formats/ by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 c05f18b2cce2b8986399575b93d81b796a8ba87694559a71c9c7ba110f89317c
+// input sha256 3bee4c1ada59de662595c29dcc61fab0efa24cdaddd5603c232f9ccf0f14e9c1
 #![no_std]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 pub mod ad1843;
@@ -108,6 +108,7 @@ pub mod tiocp_extra;
 pub mod tl16pir552;
 pub mod tpu;
 pub mod tsb12lv22;
+pub mod tvo;
 pub mod uv1;
 pub mod uv2;
 pub mod uv3;
