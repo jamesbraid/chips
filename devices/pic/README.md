@@ -361,7 +361,10 @@ relocations; `pcibr_force_interrupt` and `pcibr_intr_func` read in full).
   for a pin chosen from a per-chip mask whose meaning was not read, so whether that pin's enable was set elsewhere is
   open. Its packet's data is **inferred** to be `0x1ed`: what is established is that the spin routine waits for the word at the programmed address to equal 493,
   which is `0x100 | 0xed`, the vector; nothing read writes 493 (the interrupt service routine was not read). If so, a forced packet is a write of `0x100 | vector` to the programmed address,
-  the same shape the type-0 software path stores. Settling route: one physical read, below.
+  the same shape the type-0 software path stores. Settling route for the enable question and for a refused packet: a published PIC
+  specification, or a bus capture on a PIC-based board (an Origin 350 base I/O board) of one forced packet taken with the pin's enable
+  clear and of one interrupt write the Bedrock refuses, with the PIC's interrupt status and error registers read afterwards. Both are
+  listed in [questions/README.md](../../questions/README.md) (PIC interrupt loss and DMA write granularity).
 
 - **A pending bit cleared at the Bedrock while the pin is still active**: no source read describes a Bedrock
   timer that sets it again. **Unknown**; the Bedrock page owns the processor-interface side.
