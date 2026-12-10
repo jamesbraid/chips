@@ -93,18 +93,22 @@ component of config tree.` and `Incomplete config tree -- cannot continue.`
 The install routine at `0x81009248` (whole routine and its helpers read) adds the MACE Ethernet under the root. It adds a network node and, when the PHY set-up routine's result
 (saved at `24(sp)`) is positive, a PHY node under it.
 
+File offsets in the 4.18 image (container header included), per section: code is the address minus `0x81000000` plus `0x9300`; read-only data and strings
+are the address minus `0x81000000` plus `0x9308` (the pointer `0x8104a418` reads `SGI-MH` at file offset `0x53720`); initialised data, where the
+templates sit, is plus `0x9310` (the template at `0x810551e8` decodes there). The three shifts are the section shifts of [prom-assets.md](prom-assets.md).
+
 - **Network node.** Template at `0x810551e8` (36 bytes): class 5, type `0x14` (20), flags 0, version 1, revision 10, key 0, affinity 1, configuration data size `0x4c`,
-  identifier length `0x15` and an identifier at `0x8104a388` which reads `110Base-TX revision 0` as stored (no terminator is counted). The
-  third argument of the first AddChild is a stack block built by `0x81009198`; AddChild copies `0x4c` bytes of it into the node's private data
-  (see "Node layout" above). A failed AddChild asserts with `IP32k.c` line 1079 for this node and 1087 for the PHY node.
+  identifier length `0x15` and an identifier at `0x8104a388` which reads `110Base-TX revision 0` as stored (no terminator is counted). The size `0x4c` is the
+  template's own seventh word; no routine stores it. The installer calls `0x81009198` at `0x81009280` with `a0` = `sp + 36` to build the data block there and passes
+  that address as the third argument of the first AddChild, which copies `0x4c` bytes of it into the node's private data (see "Node layout" above). A failed AddChild asserts with `IP32k.c` line 1079 for this node and 1087 for the PHY node.
 - **The configuration data is a six-byte address and four labels, not an empty block.** Layout of the block as `0x81009198` fills it (offsets in bytes):
   `+0x00` halfword 1, `+0x02` halfword 10, `+0x04`, `+0x08` and `+0x0c` pointers to the strings `net`, `SGI-MH` and `MACE-EC`
   (`0x8104a414`, `0x8104a418`, `0x8104a420`), `+0x10` word 0, `+0x14` to `+0x1c` the nine bytes `Ethernet` and its terminator (`0x8104a428`), `+0x24`
   word 1500 (inferred: the Ethernet payload limit), `+0x28` word 6 (inferred: the address length), `+0x2c` to `+0x31` the six address bytes, `+0x3c` and `+0x40` words 0 and
   `+0x44` byte 0. The bytes `+0x32` to `+0x3b` and `+0x45` to `+0x4b` are not written by this routine, so they carry whatever the stack held. The names of the fields
   after the first two halfwords are descriptive (inferred); the offsets, values and the pointed-to strings are what the code stores.
-- **Where the address comes from.** `0x81009198` passes `+0x2c` of the block to `0x81002d08`, which calls the DS2502 reader `0x81005674` (see
-  [prom-firmware-env.md](prom-firmware-env.md), "DS2502 ID chip and the Ethernet address") unchanged. So the six bytes are the part's address bytes in the order that reader
+- **Where the address comes from.** `0x81009198` calls the wrapper `0x81002d08` (at `0x81009220`) with `a0` = block `+ 0x2c`; the wrapper calls the DS2502 reader `0x81005674` (see
+  [prom-firmware-env.md](prom-firmware-env.md), "DS2502 ID chip and the Ethernet address") with `a0` unchanged. So the six bytes are the part's address bytes in the order that reader
   produces, the same bytes the `eaddr` variable is printed from (`0x81002d68`, which calls the same reader into its own buffer and formats it). The installer reads the part
   once for the node, so a later `eaddr` change does not reach the node (inferred: no code path rewrites the block after AddChild).
 - **PHY node.** Template at `0x8105520c`: class 6, type `0x25` (37), flags `0x60`, version 1, revision 10, key 0, no configuration data, identifier length and

@@ -94,10 +94,13 @@ how it waits for the device's reply. Sources: **[irix]** the 6.5.30 O2 keyboard 
 `pckm_flushinp` `0x1430`, `pckm_enable_interrupt` `0x1710`), read from the disassembly; **[netbsd]** `sys/arch/sgimips/mace/macekbc.c`
 (`macekbc_send_devcmd`, `macekbc_intr`, `macekbc_poll_data1`), NetBSD `07004b2a9dac`.
 
-- Send (established for both drivers' code): wait for the port to be idle, write Control `0`, wait 100 us, write the byte to the Transmit
-  Buffer, then write Control back as the saved value with bits 1 (transmit enable) and 4 (clock enable) set. IRIX idles by polling Status every 2 us until
-  bit 2 (transmission in progress) and bit 5 (reception in progress) are both clear, giving up after 20 834 polls; NetBSD waits for bit 3
-  (transmit buffer empty) for up to 1 000 polls of 10 us, as Linux does. The 100 us matches the specification's statement that the
+- Send (established for both drivers' code): read Control and save it, wait for the port to be idle, write Control `0`, wait 100 us,
+  write the byte to the Transmit Buffer, then write Control back as the saved low byte ORed with `0x12` (bit 1 transmit enable and bit 4 clock enable). In IRIX all of
+  that is `outb` (`0x1154`): the Control write of `0`, the 100 us delay (`0x1198`) and the write-back (`a2 | 0x12 | saved`, with `a2` zero at its only caller,
+  `_pckm_pollcmd` at `0x1230`). The idle wait is the separate helper `pckm_sendok` (`0x13d0`), which `outb` calls between the save and the Control write: it
+  polls Status (`+0x18`) every 2 us until bit 2 (transmission in progress) and bit 5 (reception in progress) are both clear, giving up after 20 834 polls and
+  returning either way. NetBSD's `macekbc_send_devcmd` does the same steps inline and waits for bit 3 (transmit buffer empty) for up to 1 000 polls
+  of 10 us, as Linux does. The 100 us matches the specification's statement that the
   device polls the clock at 100 us intervals. NetBSD's comment calls the Control write of `0` "disable TX/RX, inhibit clock", so bit 4
   clear is the inhibit and the device starts clocking once it is set again; this is the sequence a PS/2 host uses to request a send
   (inferred: the specification's procedure sections are placeholders).
