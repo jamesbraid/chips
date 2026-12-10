@@ -1,7 +1,7 @@
 // @generated from devices/dm3/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 4a2a4feef646a6e9548967caa94e8f8ae2417cbc3e79d04a5b57953295f58ef6
+// input sha256 b6c0b4e42808958a3dad794bde3b45b9fd19bef822a2d96df472666ae1274743
 // DMediaPro DM3 (XT-DIGVID on Tezro, Onyx 350 and Origin 3000 hosts) XIO video board: widget window, XG block, FPGA load, GIF register file and word layouts
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -2140,7 +2140,7 @@ pub mod oxcc_prog_lut_control {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x803004;
 }
-/// Output colour-converter LUT data (register number 0x3008); same behaviour as the input block. (established)
+/// Output colour-converter LUT data (register number 0x3008); same behaviour as the input block, including the store to the data-port alias, FPGA_DATA_PO (established)
 pub mod oxcc_prog_lut_data {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x80300c;

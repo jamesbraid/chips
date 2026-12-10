@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 4a2a4feef646a6e9548967caa94e8f8ae2417cbc3e79d04a5b57953295f58ef6 */
+/* input sha256 b6c0b4e42808958a3dad794bde3b45b9fd19bef822a2d96df472666ae1274743 */
 /* DMediaPro DM3 (XT-DIGVID on Tezro, Onyx 350 and Origin 3000 hosts) XIO video
  * board: widget window, XG block, FPGA load, GIF register file and word layouts
  */
@@ -423,8 +423,8 @@
  * the pulse shape, so the names are inferred.
  */
 /* gif_prog_control: rw32, reset unknown; shipped kernel driver and media
- * library readings; L libdigvid .text 0x424ca0 (unnamed, after
- * xthd_program_xilinx) */
+ * library readings; L libdigvid .text 0x416e8c, 0x416ebc, 0x416ecc
+ * (others_start_programming, stores through the mapped window) */
 #define DM3_GIF_PROG_CONTROL_OFFSET                  0x80000cu /* established */
 #define DM3_GIF_PROG_CONTROL_PROG_STROBE_SHIFT       7 /* inferred */
 #define DM3_GIF_PROG_CONTROL_PROG_STROBE_MASK        0x1u
@@ -614,21 +614,21 @@
  * (see PACK_INIT_R0800). Roles unknown.
  */
 /* pack_r0800: rw32, reset unknown; shipped kernel driver and media library
- * readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO) */
+ * readings; L libdigvid .text 0x408adc (xhdSendPIO) */
 #define DM3_PACK_R0800_OFFSET                        0x800804u /* established */
 
 /*
  * Packer register number 0x808. Init constant PACK_INIT_R0808. Roles unknown.
  */
 /* pack_r0808: rw32, reset unknown; shipped kernel driver and media library
- * readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO) */
+ * readings; L libdigvid .text 0x408b24 (xhdSendPIO) */
 #define DM3_PACK_R0808_OFFSET                        0x80080cu /* established */
 
 /*
  * Packer register number 0x810. Init constant PACK_INIT_R0810. Roles unknown.
  */
 /* pack_r0810: rw32, reset unknown; shipped kernel driver and media library
- * readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO) */
+ * readings; L libdigvid .text 0x4089d4 (xhdSendPIO) */
 #define DM3_PACK_R0810_OFFSET                        0x800814u /* established */
 
 /*
@@ -637,7 +637,7 @@
  * library stores 1 during init. Role unknown.
  */
 /* pack_misc_sel: rw32, reset unknown; shipped diagnostic tables; L libdigvid
- * .text 0x4096b0-0x409b4f (xhdSendPIO) */
+ * .text 0x408a50 (xhdSendPIO) */
 #define DM3_PACK_MISC_SEL_OFFSET                     0x800824u /* established */
 #define DM3_PACK_MISC_SEL_STORAGE_BIT2_SHIFT         2 /* established */
 #define DM3_PACK_MISC_SEL_STORAGE_BIT2_MASK          0x1u
@@ -651,21 +651,21 @@
  * (PACK_INIT_R0840). Roles unknown.
  */
 /* pack_r0840: rw32, reset unknown; shipped kernel driver and media library
- * readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO) */
+ * readings; L libdigvid .text 0x408844 (xhdSendPIO) */
 #define DM3_PACK_R0840_OFFSET                        0x800844u /* established */
 
 /*
  * Packer register number 0x848. Init constant PACK_INIT_R0848. Roles unknown.
  */
 /* pack_r0848: rw32, reset unknown; shipped kernel driver and media library
- * readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO) */
+ * readings; L libdigvid .text 0x4088d8 (xhdSendPIO) */
 #define DM3_PACK_R0848_OFFSET                        0x80084cu /* established */
 
 /*
  * Packer register number 0x850. Init constant PACK_INIT_R0850. Roles unknown.
  */
 /* pack_r0850: rw32, reset unknown; shipped kernel driver and media library
- * readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO) */
+ * readings; L libdigvid .text 0x408958 (xhdSendPIO) */
 #define DM3_PACK_R0850_OFFSET                        0x800854u /* established */
 
 /*
@@ -673,7 +673,7 @@
  * unknown.
  */
 /* unpack_r1000: rw32, reset unknown; shipped kernel driver and media library
- * readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO) */
+ * readings; L libdigvid .text 0x40891c (xhdSendPIO) */
 #define DM3_UNPACK_R1000_OFFSET                      0x801004u /* established */
 
 /*
@@ -681,7 +681,7 @@
  * unknown.
  */
 /* unpack_r1008: rw32, reset unknown; shipped kernel driver and media library
- * readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO) */
+ * readings; L libdigvid .text 0x408a14 (xhdSendPIO) */
 #define DM3_UNPACK_R1008_OFFSET                      0x80100cu /* established */
 
 /*
@@ -699,7 +699,7 @@
  * mask are either not storage or not tested. Roles unknown.
  */
 /* unpack_misc_sel: rw32, reset unknown; shipped kernel driver and media library
- * readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO) */
+ * readings; L libdigvid .text 0x408a9c (xhdSendPIO) */
 #define DM3_UNPACK_MISC_SEL_OFFSET                   0x80101cu /* established */
 #define DM3_UNPACK_MISC_SEL_FLAG28_SHIFT             28 /* inferred */
 #define DM3_UNPACK_MISC_SEL_FLAG28_MASK              0x1u
@@ -735,7 +735,7 @@
  * (UNPACK_INIT_R1040). Roles unknown.
  */
 /* unpack_r1040: rw32, reset unknown; shipped kernel driver and media library
- * readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO) */
+ * readings; L libdigvid .text 0x408890 (xhdSendPIO) */
 #define DM3_UNPACK_R1040_OFFSET                      0x801044u /* established */
 
 /*
@@ -743,7 +743,7 @@
  * unknown.
  */
 /* unpack_r1048: rw32, reset unknown; shipped kernel driver and media library
- * readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO) */
+ * readings; L libdigvid .text 0x408994 (xhdSendPIO) */
 #define DM3_UNPACK_R1048_OFFSET                      0x80104cu /* established */
 
 /*
@@ -757,8 +757,7 @@
  * from a format-table word and bit 12 is a nonzero test.
  */
 /* vif_control: rw32, reset unknown; shipped kernel driver and media library
- * readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls); L
- * libdigvid .text 0x410fb8 (xhdDoTransfer) */
+ * readings; L libdigvid .text 0x40a698 (xhdCommitPathControls) */
 #define DM3_VIF_CONTROL_OFFSET                       0x801804u /* established */
 #define DM3_VIF_CONTROL_NONZERO_TEST_SHIFT           12 /* established */
 #define DM3_VIF_CONTROL_NONZERO_TEST_MASK            0x1u
@@ -808,7 +807,9 @@
  * pulse is inferred.
  */
 /* vif_scratch: rw32, reset unknown; shipped diagnostic tables; L libdigvid
- * .text 0x410ecc (xhdDoTransfer) */
+ * debug build (sha256
+ * a6bcd5d2da2531c9191c5bec8e4c76bea8816d42f109ba4841b46fe6524fbc24) .text
+ * 0x410ecc read, 0x411878 read (xhdDoTransfer) */
 #define DM3_VIF_SCRATCH_OFFSET                       0x801814u /* inferred */
 #define DM3_VIF_SCRATCH_ERR_FLAG_SHIFT               5 /* inferred */
 #define DM3_VIF_SCRATCH_ERR_FLAG_MASK                0x1u
@@ -822,7 +823,7 @@
  * unknown.
  */
 /* vif_dmux: rw32, reset unknown; shipped kernel driver and media library
- * readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) */
+ * readings; L libdigvid .text 0x40a784 (xhdCommitPathControls) */
 #define DM3_VIF_DMUX_OFFSET                          0x80182cu /* established */
 #define DM3_VIF_DMUX_BIT7_SHIFT                      7 /* established */
 #define DM3_VIF_DMUX_BIT7_MASK                       0x1u
@@ -843,7 +844,7 @@
  * each line is, is unknown.
  */
 /* vif_f0_actvid: rw32, reset unknown; shipped kernel driver and media library
- * readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) */
+ * readings; L libdigvid .text 0x40a8e8 (xhdCommitPathControls) */
 #define DM3_VIF_F0_ACTVID_OFFSET                     0x801884u /* established */
 #define DM3_VIF_F0_ACTVID_LINE1_SHIFT                11 /* established */
 #define DM3_VIF_F0_ACTVID_LINE1_MASK                 0x7ffu
@@ -856,7 +857,7 @@
  * VIF field 1 active video (register number 0x1888): same layout as field 0.
  */
 /* vif_f1_actvid: rw32, reset unknown; shipped kernel driver and media library
- * readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) */
+ * readings; L libdigvid .text 0x40aaf4 (xhdCommitPathControls) */
 #define DM3_VIF_F1_ACTVID_OFFSET                     0x80188cu /* established */
 #define DM3_VIF_F1_ACTVID_LINE1_SHIFT                11 /* established */
 #define DM3_VIF_F1_ACTVID_LINE1_MASK                 0x7ffu
@@ -870,8 +871,7 @@
  * count minus 1 (1124 for the 1125-line HD rows).
  */
 /* vif_lines_per_frame: rw32, reset unknown; shipped kernel driver and media
- * library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)
- */
+ * library readings; L libdigvid .text 0x40ad98 (xhdCommitPathControls) */
 #define DM3_VIF_LINES_PER_FRAME_OFFSET               0x801894u /* established */
 
 /*
@@ -884,8 +884,9 @@
  * path flag. Formula established; field meanings unknown. 26 bits.
  */
 /* hdoc_status: rw32, reset unknown; shipped kernel driver and media library
- * readings; L libdigvid .text 0x409c94 (unnamed, after xhdSendPIO); L libdigvid
- * .text 0x40c470-0x410c53 (xhdCommitPathControls) */
+ * readings; L libdigvid .text 0x408c00 read, 0x408c4c, 0x409254
+ * (xhdProgHdocTimingRegs); L libdigvid .text 0x40ac24, 0x40b078
+ * (xhdCommitPathControls) */
 #define DM3_HDOC_STATUS_OFFSET                       0x802004u /* established */
 #define DM3_HDOC_STATUS_HOLD_OFF_SHIFT               24 /* established */
 #define DM3_HDOC_STATUS_HOLD_OFF_MASK                0x1u
@@ -930,7 +931,7 @@
  * 59.94).
  */
 /* hdoc_format: rw32, reset unknown; shipped kernel driver and media library
- * readings; L libdigvid .text 0x409e44 (unnamed, after xhdSendPIO) */
+ * readings; L libdigvid .text 0x408cb8 (xhdProgHdocTimingRegs) */
 #define DM3_HDOC_FORMAT_OFFSET                       0x802014u /* established */
 #define DM3_HDOC_FORMAT_LINES_MINUS_1_SHIFT          12 /* established */
 #define DM3_HDOC_FORMAT_LINES_MINUS_1_MASK           0x7ffu
@@ -945,7 +946,7 @@
  * meaning unknown.
  */
 /* hdoc_xcc_rden: rw32, reset unknown; shipped kernel driver and media library
- * readings; L libdigvid .text 0x40a118 (unnamed, after xhdSendPIO) */
+ * readings; L libdigvid .text 0x408d84 (xhdProgHdocTimingRegs) */
 #define DM3_HDOC_XCC_RDEN_OFFSET                     0x80201cu /* established */
 #define DM3_HDOC_XCC_RDEN_WIDTH_PLUS_41_SHIFT        0 /* established */
 #define DM3_HDOC_XCC_RDEN_WIDTH_PLUS_41_MASK         0xfffu
@@ -957,7 +958,7 @@
  * by the same flag. Formula established; meaning unknown.
  */
 /* hdoc_trs_hblank: rw32, reset unknown; shipped kernel driver and media library
- * readings; L libdigvid .text 0x40a440 (unnamed, after xhdSendPIO) */
+ * readings; L libdigvid .text 0x408ea0 (xhdProgHdocTimingRegs) */
 #define DM3_HDOC_TRS_HBLANK_OFFSET                   0x802024u /* established */
 #define DM3_HDOC_TRS_HBLANK_HBLANK_END_SHIFT         12 /* established */
 #define DM3_HDOC_TRS_HBLANK_HBLANK_END_MASK          0xfffu
@@ -974,7 +975,8 @@
  * established; meaning unknown. 22 bits each.
  */
 /* hdoc_line_regs: rw32, reset unknown; shipped kernel driver and media library
- * readings; L libdigvid .text 0x40a600 (unnamed, after xhdSendPIO) */
+ * readings; L libdigvid .text 0x408f30, 0x408fdc, 0x409074, 0x409114, 0x4091c0
+ * (xhdProgHdocTimingRegs) */
 #define DM3_HDOC_LINE_REGS_OFFSET                    0x80202cu /* established */
 #define DM3_HDOC_LINE_REGS_COUNT                     5
 #define DM3_HDOC_LINE_REGS_STRIDE                    8
@@ -991,7 +993,7 @@
  * equals the full raster both are samples per line minus 41.
  */
 /* hdoc_xcc_rden2: rw32, reset unknown; shipped kernel driver and media library
- * readings; L libdigvid .text 0x40a2c4 (unnamed, after xhdSendPIO) */
+ * readings; L libdigvid .text 0x408e28 (xhdProgHdocTimingRegs) */
 #define DM3_HDOC_XCC_RDEN2_OFFSET                    0x802054u /* established */
 #define DM3_HDOC_XCC_RDEN2_BLANK_FIELD_SHIFT         12 /* established */
 #define DM3_HDOC_XCC_RDEN2_BLANK_FIELD_MASK          0xfffu
@@ -1013,8 +1015,8 @@
  * from the resync routine.
  */
 /* hdoc_resync: rw32, reset unknown; shipped kernel driver and media library
- * readings; L libdigvid .text 0x4082d0-0x4093fb (xhdInit); L libdigvid .text
- * 0x40b384 (xhdProgramHdocResyncRegs) */
+ * readings; L libdigvid .text 0x408174 read (xhdInit); L libdigvid .text
+ * 0x4094e4 (xhdProgramHdocResyncRegs) */
 #define DM3_HDOC_RESYNC_OFFSET                       0x802064u /* established */
 #define DM3_HDOC_RESYNC_LINE_SHIFT                   12 /* established */
 #define DM3_HDOC_RESYNC_LINE_MASK                    0x7ffu
@@ -1029,7 +1031,7 @@
  * semantics are inferred from the name.
  */
 /* hdoc_resync_wndw: rw32, reset unknown; shipped kernel driver and media
- * library readings; L libdigvid .text 0x40b608 (xhdProgramHdocResyncRegs) */
+ * library readings; L libdigvid .text 0x409588 (xhdProgramHdocResyncRegs) */
 #define DM3_HDOC_RESYNC_WNDW_OFFSET                  0x80206cu /* established */
 #define DM3_HDOC_RESYNC_WNDW_LINE_SHIFT              12 /* established */
 #define DM3_HDOC_RESYNC_WNDW_LINE_MASK               0x7ffu
@@ -1044,7 +1046,7 @@
  * flag.
  */
 /* hdoc_data_rden: rw32, reset unknown; shipped kernel driver and media library
- * readings; L libdigvid .text 0x409fb0 (unnamed, after xhdSendPIO) */
+ * readings; L libdigvid .text 0x408d28 (xhdProgHdocTimingRegs) */
 #define DM3_HDOC_DATA_RDEN_OFFSET                    0x802074u /* established */
 #define DM3_HDOC_DATA_RDEN_MODE_SHIFT                12 /* established */
 #define DM3_HDOC_DATA_RDEN_MODE_MASK                 0x3u
@@ -1099,7 +1101,7 @@
  * path); in normal operation it is never written. Role inferred.
  */
 /* clink_pgen_lo: rw32, reset unknown; shipped kernel driver and media library
- * readings; L libdigvid .text 0x4082d0-0x4093fb (xhdInit) */
+ * readings; L libdigvid .text 0x407fe8 (xhdInit) */
 #define DM3_CLINK_PGEN_LO_OFFSET                     0x803864u /* established */
 #define DM3_CLINK_PGEN_LO_DIVIDER_LO_SHIFT           0 /* inferred */
 #define DM3_CLINK_PGEN_LO_DIVIDER_LO_MASK            0xffffu
@@ -1111,7 +1113,7 @@
  * condition as the low register. Role inferred.
  */
 /* clink_pgen_hi: rw32, reset unknown; shipped kernel driver and media library
- * readings; L libdigvid .text 0x4082d0-0x4093fb (xhdInit) */
+ * readings; L libdigvid .text 0x4081b4 (xhdInit) */
 #define DM3_CLINK_PGEN_HI_OFFSET                     0x80386cu /* established */
 #define DM3_CLINK_PGEN_HI_DIVIDER_HI_SHIFT           0 /* inferred */
 #define DM3_CLINK_PGEN_HI_DIVIDER_HI_MASK            0xffu
@@ -1147,8 +1149,8 @@
  * Name from the diagnostic, accesses from the library.
  */
 /* clink_uart_reset: rw32, reset unknown; shipped kernel driver and media
- * library readings; L libdigvid .text 0x4082d0-0x4093fb (xhdInit); L libdigvid
- * .text 0x40bac8 (xhdOpenPath) */
+ * library readings; L libdigvid .text 0x407f1c, 0x407f60 (xhdInit); L libdigvid
+ * .text 0x409bec, 0x409c00 (xhdOpenPath) */
 #define DM3_CLINK_UART_RESET_OFFSET                  0x8038e4u /* established */
 #define DM3_CLINK_UART_RESET_RESET_SHIFT             0 /* established */
 #define DM3_CLINK_UART_RESET_RESET_MASK              0x1u
@@ -1269,18 +1271,20 @@
  * control values is unknown.
  */
 /* ixcc_prog_lut_control: rw32, space dm3_xcc_prog, reset unknown; shipped
- * kernel driver and media library readings; L libdigvid .text 0x407340-0x4076b3
- * (xhdLUTDownload) */
+ * kernel driver and media library readings; L libdigvid .text 0x407158,
+ * 0x4071c4, 0x4072cc (xhdLUTDownload) */
 #define DM3_IXCC_PROG_LUT_CONTROL_OFFSET             0x802804u /* established */
 
 /*
  * Input colour-converter LUT data (register number 0x2808). Each of the 8192
  * entries per component is one 32-bit store carrying no index; whether the
- * entry index auto-increments is unknown.
+ * entry index auto-increments is unknown. The library stores to the data-port
+ * alias, FPGA_DATA_PORT_ADD above this offset (0x88280c), not to the listed
+ * offset.
  */
 /* ixcc_prog_lut_data: rw32, space dm3_xcc_prog, reset unknown; shipped kernel
- * driver and media library readings; L libdigvid .text 0x407340-0x4076b3
- * (xhdLUTDownload) */
+ * driver and media library readings; L libdigvid .text 0x407238, 0x407270
+ * (xhdLUTDownload, stores to the data-port alias 0x88280c) */
 #define DM3_IXCC_PROG_LUT_DATA_OFFSET                0x80280cu /* established */
 
 /*
@@ -1289,8 +1293,8 @@
  * 32-bit values.
  */
 /* ixcc_prog_offset: rw32, space dm3_xcc_prog, reset unknown; shipped kernel
- * driver and media library readings; L libdigvid .text 0x40c470-0x410c53
- * (xhdCommitPathControls) */
+ * driver and media library readings; L libdigvid .text 0x40af80, 0x40b024,
+ * 0x40b108, 0x40b278 (xhdCommitPathControls) */
 #define DM3_IXCC_PROG_OFFSET_OFFSET                  0x802814u /* established */
 #define DM3_IXCC_PROG_OFFSET_COUNT                   4
 #define DM3_IXCC_PROG_OFFSET_STRIDE                  8
@@ -1301,7 +1305,7 @@
  * Formula established; meaning unknown.
  */
 /* ixcc_prog_misc: rw32, space dm3_xcc_prog, reset unknown; shipped kernel
- * driver and media library readings; L libdigvid .text 0x40c470-0x410c53
+ * driver and media library readings; L libdigvid .text 0x40b308
  * (xhdCommitPathControls) */
 #define DM3_IXCC_PROG_MISC_OFFSET                    0x802834u /* established */
 #define DM3_IXCC_PROG_MISC_MODE_BIT0_SHIFT           8 /* established */
@@ -1318,7 +1322,7 @@
  * field, else 3 or the path mode. Offsets established; meaning unknown.
  */
 /* ixcc_prog_alpha: rw32, space dm3_xcc_prog, reset unknown; shipped kernel
- * driver and media library readings; L libdigvid .text 0x40c470-0x410c53
+ * driver and media library readings; L libdigvid .text 0x40b38c, 0x40b42c
  * (xhdCommitPathControls) */
 #define DM3_IXCC_PROG_ALPHA_OFFSET                   0x80283cu /* established */
 #define DM3_IXCC_PROG_ALPHA_COUNT                    2
@@ -1329,7 +1333,7 @@
  * Written before the high bit and the index.
  */
 /* ixcc_prog_coeflo: rw32, space dm3_xcc_prog, reset unknown; shipped kernel
- * driver and media library readings; L libdigvid .text 0x40c470-0x410c53
+ * driver and media library readings; L libdigvid .text 0x40b4e4, 0x40b5a4
  * (xhdCommitPathControls) */
 #define DM3_IXCC_PROG_COEFLO_OFFSET                  0x80284cu /* established */
 #define DM3_IXCC_PROG_COEFLO_VALUE_SHIFT             0 /* established */
@@ -1340,7 +1344,7 @@
  * Input colour converter coefficient, bit 16 (register number 0x2850).
  */
 /* ixcc_prog_coefhi: rw32, space dm3_xcc_prog, reset unknown; shipped kernel
- * driver and media library readings; L libdigvid .text 0x40c470-0x410c53
+ * driver and media library readings; L libdigvid .text 0x40b4cc, 0x40b588
  * (xhdCommitPathControls) */
 #define DM3_IXCC_PROG_COEFHI_OFFSET                  0x802854u /* established */
 #define DM3_IXCC_PROG_COEFHI_BIT16_SHIFT             0 /* established */
@@ -1356,7 +1360,7 @@
  * indices 0 to 6.
  */
 /* ixcc_prog_coefind: rw32, space dm3_xcc_prog, reset unknown; shipped kernel
- * driver and media library readings; L libdigvid .text 0x40c470-0x410c53
+ * driver and media library readings; L libdigvid .text 0x40b534, 0x40b690
  * (xhdCommitPathControls) */
 #define DM3_IXCC_PROG_COEFIND_OFFSET                 0x80285cu /* established */
 #define DM3_IXCC_PROG_COEFIND_INDEX_SHIFT            0 /* established */
@@ -1368,17 +1372,18 @@
  * same sequence as the input block.
  */
 /* oxcc_prog_lut_control: rw32, space dm3_xcc_prog, reset unknown; shipped
- * kernel driver and media library readings; L libdigvid .text 0x407340-0x4076b3
- * (xhdLUTDownload) */
+ * kernel driver and media library readings; L libdigvid .text 0x407158,
+ * 0x4071c4, 0x4072cc (xhdLUTDownload) */
 #define DM3_OXCC_PROG_LUT_CONTROL_OFFSET             0x803004u /* established */
 
 /*
  * Output colour-converter LUT data (register number 0x3008); same behaviour as
- * the input block.
+ * the input block, including the store to the data-port alias,
+ * FPGA_DATA_PORT_ADD above this offset (0x88300c).
  */
 /* oxcc_prog_lut_data: rw32, space dm3_xcc_prog, reset unknown; shipped kernel
- * driver and media library readings; L libdigvid .text 0x407340-0x4076b3
- * (xhdLUTDownload) */
+ * driver and media library readings; L libdigvid .text 0x407238, 0x407270
+ * (xhdLUTDownload, stores to the data-port alias 0x88300c) */
 #define DM3_OXCC_PROG_LUT_DATA_OFFSET                0x80300cu /* established */
 
 /*
@@ -1387,8 +1392,8 @@
  * is followed by a register holding bit 16 of the same offset.
  */
 /* oxcc_prog_offset_lo: rw32, space dm3_xcc_prog, reset unknown; shipped kernel
- * driver and media library readings; L libdigvid .text 0x40c470-0x410c53
- * (xhdCommitPathControls) */
+ * driver and media library readings; L libdigvid .text 0x40b210, 0x40b348,
+ * 0x40b468 (xhdCommitPathControls) */
 #define DM3_OXCC_PROG_OFFSET_LO_OFFSET               0x803014u /* established */
 #define DM3_OXCC_PROG_OFFSET_LO_COUNT                3
 #define DM3_OXCC_PROG_OFFSET_LO_STRIDE               16
@@ -1401,8 +1406,8 @@
  * 0x3018, 0x3028, 0x3038).
  */
 /* oxcc_prog_offset_bit16: rw32, space dm3_xcc_prog, reset unknown; shipped
- * kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53
- * (xhdCommitPathControls) */
+ * kernel driver and media library readings; L libdigvid .text 0x40b2bc,
+ * 0x40b3d0, 0x40b5ec (xhdCommitPathControls) */
 #define DM3_OXCC_PROG_OFFSET_BIT16_OFFSET            0x80301cu /* established */
 #define DM3_OXCC_PROG_OFFSET_BIT16_COUNT             3
 #define DM3_OXCC_PROG_OFFSET_BIT16_STRIDE            16
@@ -1415,7 +1420,7 @@
  * word 13.
  */
 /* oxcc_prog_around: rw32, space dm3_xcc_prog, reset unknown; shipped kernel
- * driver and media library readings; L libdigvid .text 0x40c470-0x410c53
+ * driver and media library readings; L libdigvid .text 0x40b714
  * (xhdCommitPathControls) */
 #define DM3_OXCC_PROG_AROUND_OFFSET                  0x803044u /* established */
 
@@ -1424,7 +1429,7 @@
  * size is 8 bits.
  */
 /* oxcc_prog_pack8: rw32, space dm3_xcc_prog, reset unknown; shipped kernel
- * driver and media library readings; L libdigvid .text 0x40c470-0x410c53
+ * driver and media library readings; L libdigvid .text 0x40b7e0
  * (xhdCommitPathControls) */
 #define DM3_OXCC_PROG_PACK8_OFFSET                   0x80304cu /* established */
 
@@ -1433,7 +1438,7 @@
  * mode, chosen by the path. Offset established; formula unknown.
  */
 /* oxcc_prog_dec: rw32, space dm3_xcc_prog, reset unknown; shipped kernel driver
- * and media library readings; L libdigvid .text 0x40c470-0x410c53
+ * and media library readings; L libdigvid .text 0x40b87c
  * (xhdCommitPathControls) */
 #define DM3_OXCC_PROG_DEC_OFFSET                     0x803054u /* established */
 
@@ -1441,7 +1446,7 @@
  * Output colour converter coefficient, low 16 bits (register number 0x3058).
  */
 /* oxcc_prog_coeflo: rw32, space dm3_xcc_prog, reset unknown; shipped kernel
- * driver and media library readings; L libdigvid .text 0x40c470-0x410c53
+ * driver and media library readings; L libdigvid .text 0x40bb0c, 0x40bbcc
  * (xhdCommitPathControls) */
 #define DM3_OXCC_PROG_COEFLO_OFFSET                  0x80305cu /* established */
 #define DM3_OXCC_PROG_COEFLO_VALUE_SHIFT             0 /* established */
@@ -1452,7 +1457,7 @@
  * Output colour converter coefficient, bit 16 (register number 0x3060).
  */
 /* oxcc_prog_coefhi: rw32, space dm3_xcc_prog, reset unknown; shipped kernel
- * driver and media library readings; L libdigvid .text 0x40c470-0x410c53
+ * driver and media library readings; L libdigvid .text 0x40baf4, 0x40bbb0
  * (xhdCommitPathControls) */
 #define DM3_OXCC_PROG_COEFHI_OFFSET                  0x803064u /* established */
 #define DM3_OXCC_PROG_COEFHI_BIT16_SHIFT             0 /* established */
@@ -1464,7 +1469,7 @@
  * written after the low and high parts.
  */
 /* oxcc_prog_coefind: rw32, space dm3_xcc_prog, reset unknown; shipped kernel
- * driver and media library readings; L libdigvid .text 0x40c470-0x410c53
+ * driver and media library readings; L libdigvid .text 0x40bb5c, 0x40bcd4
  * (xhdCommitPathControls) */
 #define DM3_OXCC_PROG_COEFIND_OFFSET                 0x80306cu /* established */
 #define DM3_OXCC_PROG_COEFIND_INDEX_SHIFT            0 /* established */
