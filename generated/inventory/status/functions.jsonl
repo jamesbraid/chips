@@ -2590,7 +2590,7 @@
 {"doc":"devices/octane-digital-video/README.md#131-where-the-message-comes-from-and-what-it-asks","grade":"named-only","row":7209,"section":"13.1 Where the message comes from and what it asks","state":"To do"}
 {"doc":"devices/dm2/README.md#7-the-vbob-link-dm2","grade":"named-only","row":7212,"section":"7. The VBOB link (DM2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":7213,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":7238,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
+{"doc":"devices/bedrock/README.md#views-of-one-register-offsets-in-this-table-the-header-and-other-documents","grade":"named-only","row":7238,"section":"Views of one register (offsets in this table, the header and other documents)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":7239,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":7242,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":7244,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
@@ -6549,7 +6549,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":24429,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-vmdump.o.md#readings-ip27usrcpusysgenip27bootosavmdumpo","grade":"named-only","row":24430,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(vmdump.o)`","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":24435,"section":"4. The VL module: enumerate and open","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":24436,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
+{"doc":"devices/bedrock/README.md#views-of-one-register-offsets-in-this-table-the-header-and-other-documents","grade":"named-only","row":24436,"section":"Views of one register (offsets in this table, the header and other documents)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":24437,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":24440,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":24442,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
@@ -7119,7 +7119,17 @@
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":26246,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":26247,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":26248,"section":"Command / response path","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":26257,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":26260,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":26267,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":26344,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":26348,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":26377,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp12160/README.md#microcode-carried-in-the-cpu-proms","grade":"named-only","row":26392,"section":"Microcode carried in the CPU PROMs","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":26394,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":26398,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":26402,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":26403,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":26474,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":26498,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":26499,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
@@ -9706,7 +9716,7 @@
 {"doc":"platforms/ip20/netboot.md#tftp-client-established-0xbfc232fc-open-0xbfc23598-read-0xbfc236c8-and-0xbfc2387c-receive-0xbfc23c1c-ack-0xbfc23cf0-abort","grade":"named-only","row":38829,"section":"TFTP client (established, `0xbfc232fc` open, `0xbfc23598` read, `0xbfc236c8` and `0xbfc2387c` receive, `0xbfc23c1c` ack, `0xbfc23cf0` abort)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":38883,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"platforms/ip17/prom-software.md#monitor-commands-established","grade":"named-only","row":38885,"section":"Monitor commands (established)","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":38890,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
+{"doc":"devices/bedrock/README.md#views-of-one-register-offsets-in-this-table-the-header-and-other-documents","grade":"named-only","row":38890,"section":"Views of one register (offsets in this table, the header and other documents)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":38891,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":38894,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":38896,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
@@ -12867,7 +12877,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":54646,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-vmdump.o.md#readings-ip27usrcpusysgenip27bootosavmdumpo","grade":"named-only","row":54647,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(vmdump.o)`","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":54652,"section":"4. The VL module: enumerate and open","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":54653,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
+{"doc":"devices/bedrock/README.md#views-of-one-register-offsets-in-this-table-the-header-and-other-documents","grade":"named-only","row":54653,"section":"Views of one register (offsets in this table, the header and other documents)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":54654,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":54657,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":54659,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
@@ -13359,7 +13369,17 @@
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":56352,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":56353,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":56354,"section":"Command / response path","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":56363,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":56366,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":56373,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":56448,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":56452,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":56481,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp12160/README.md#microcode-carried-in-the-cpu-proms","grade":"named-only","row":56496,"section":"Microcode carried in the CPU PROMs","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":56499,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":56503,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":56507,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":56508,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":56553,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":56554,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":56555,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
@@ -16420,7 +16440,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":71218,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-vmdump.o.md#readings-ip27usrcpusysgenip27bootosavmdumpo","grade":"named-only","row":71219,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(vmdump.o)`","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":71226,"section":"4. The VL module: enumerate and open","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":71227,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
+{"doc":"devices/bedrock/README.md#views-of-one-register-offsets-in-this-table-the-header-and-other-documents","grade":"named-only","row":71227,"section":"Views of one register (offsets in this table, the header and other documents)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":71228,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":71231,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":71233,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
@@ -16684,7 +16704,17 @@
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":72640,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":72641,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":72642,"section":"Command / response path","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":72651,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":72654,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":72661,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":72736,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":72740,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":72769,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp12160/README.md#microcode-carried-in-the-cpu-proms","grade":"named-only","row":72784,"section":"Microcode carried in the CPU PROMs","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":72786,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":72790,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":72794,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":72795,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":72840,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP32-rad_dd.o.md#readings-ip32usrcpusysgenip32bootrad_ddo","grade":"located","row":72841,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":72842,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
@@ -20028,7 +20058,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":89221,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-vmdump.o.md#readings-ip27usrcpusysgenip27bootosavmdumpo","grade":"named-only","row":89222,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(vmdump.o)`","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":89227,"section":"4. The VL module: enumerate and open","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":89228,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
+{"doc":"devices/bedrock/README.md#views-of-one-register-offsets-in-this-table-the-header-and-other-documents","grade":"named-only","row":89228,"section":"Views of one register (offsets in this table, the header and other documents)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":89229,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":89232,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":89234,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
@@ -20618,7 +20648,17 @@
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":91035,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":91036,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":91037,"section":"Command / response path","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":91046,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":91049,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":91056,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":91131,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":91135,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":91164,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/isp12160/README.md#microcode-carried-in-the-cpu-proms","grade":"named-only","row":91180,"section":"Microcode carried in the CPU PROMs","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":91182,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":91186,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":91190,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
+{"doc":"devices/isp2200/README.md#what-irixs-fibre-channel-driver-does-with-it","grade":"named-only","row":91191,"section":"What IRIX's Fibre Channel driver does with it","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":91241,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP35-rad_dd.o.md#readings-ip35usrcpusysgenip35bootrad_ddo","grade":"located","row":91242,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":91243,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
