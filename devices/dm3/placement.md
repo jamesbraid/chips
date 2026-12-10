@@ -99,7 +99,7 @@ of {graphics board, DM3} per module.
   graphics widget sits at 10 on the Onyx 350 / Onyx 4 captures; see [prom-host-xio-port](../../platforms/ip35/prom-host-xio-port.md) section 4).
 - **Software difference on this host.** For a node whose chimera type (README section 2) is 1 or 2, the interrupt
   service takes the UST from the host clock instead of from the board (see [video-paths.md](video-paths.md)
-  section 8). Which type an Onyx 350 module reports is **inferred** 1 (`'7'`); a graphics blade reports 2.
+  section 8). Which of the two an Onyx 350 module with a DM3 reports is **unknown** (`'7'` gives 1, `'8'` gives 2; both take the host-derived UST).
 
 ## 4. Origin 350, Origin 3000 and Onyx 3000
 
@@ -113,7 +113,7 @@ of {graphics board, DM3} per module.
   the Tezro and says "in the future" other systems. No published inventory of an Origin 3000 or Onyx 3000 lists an
   `XT-DIGVID` board.
 - **What software shows.** The IP35 driver object (K35) is the one build for every IP35 host, and it contains a
-  code path for chimera type 0, which is every non-SN12 node: the Origin 3000 compute node. On such a node the
+  code path for chimera type 0, which is every node the kernel does not classify as SN12 family; the Origin 3000 compute node is **inferred** to be one (its L1 type is not one of the five characters the kernel tests). On such a node the
   board-reset case calls `xwidget_reset` and `xtdigvid_init_xg`, and UST comes from the board (README section 2).
   That shows the driver was built to run on Origin 3000 hosts; it does not show where the board sat.
 - **Candidate placement, inferred.** The only XIO option brick on those systems is the X-brick: one XBridge, two

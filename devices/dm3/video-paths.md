@@ -286,7 +286,7 @@ no clock function).
   counter's low bit with the flag FIF at each field interrupt and adds one extra when they differ. The library
   expects a step of 1 per buffer for progressive and single-field paths and 2 for interleaved interlaced frames, and
   posts `SEQUENCE_LOST` on a larger jump.
-- **UST, board-derived path** (K35 on chimera types 0 and 3, which are the Origin 3000 compute node and the Tezro): the
+- **UST, board-derived path** (K35 on chimera type 3, the Tezro, and on type 0, which is every node the kernel does not classify, **inferred** to include the Origin 3000 compute node): the
   status entry's word 0 is a 24-bit counter, extended by the driver to 64 bits (`E`); the event's UST is
   `ust_to_nano(E + host_ust_at_zero)`, where `host_ust_at_zero` is a host UST sample taken when the driver stores 0 to
   `ust_msc_counter` (window `0x80008c`) at every transfer start. **The IP35 and IP27 builds apply no scale to `E`; the
