@@ -252,7 +252,7 @@ The same register can appear under three offsets, and none of them is a conflict
     bit 52 (link reset received) set and reset enable (`+0x680010`) reading 0, it prints through `cmn_err` at level 21 the line
     "Detected a link reset due to other partition reset NASID %d", then does the same clear and returns 0. Any other combination
     prints "Fatal NUMAlink error" (level 20) with one line per set error field and takes the fatal path.
-  So the NOTICE text comes from this check, not from a processor-interface or I/O-interface error record. Which error record real
+  So the NOTICE text comes from this check, not from a processor-interface or I/O-interface error record, and only when error bit 52 is set, the partition ID is zero or negative (`<= 0`) and reset enable (`+0x680010`) reads 0. Which error record real
   silicon latches for a read that no widget answers is **unknown**: no shipped code depends on it. Port errors 0 and port status 1
   (bit 0 set, bit 1 clear) on an uncabled one-node machine are **inferred** from a published one-node Fuel console whose installation
   kernel took a read bus error with none of these messages (an older kernel than 6.5.30). With port status bit 1 clear the clock-tick

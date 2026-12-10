@@ -77,8 +77,7 @@ QEMU manual-page rating for what a stock PROM carries or relies on is *software 
 each hold a gzip stream of the base I/O PROM in their payload (payload offsets `0x66370` in 6.11, `0x75e00` in 6.156, `0x8bbb0` in 6.210 and
 6.211; the IO6 PROM's whole payload is such a stream). Inflated, each image carries its own copy of QLogic RISC microcode, in the vendor's array
 form: a branch word (`0x0078` for the ISP1020 and ISP1240 arrays, `0x0804` for the ISP1216 one), then `0x1041`, zero, the length in 16-bit words, zero, a banner
-string, and the code, big-endian, the words summing to zero modulo 65536 (checked for the ISP1020, ISP1240 and ISP1216 arrays; the ISP2200 image has a
-different header and was not checked). Established, *software expectation*; the images are not committed.
+string, and the code, big-endian, the words summing to zero modulo 65536 (checked for the ISP1020, ISP1240 and ISP1216 arrays). The ISP2200 image's banner `02.00.35` is present, but the image has no `0x1041` header word, so its length and word sum were not located: a zero sum for it is **unverified**. Established for the other three, *software expectation*; the images are not committed.
 
 | PROM | Inflated image offset of the array | Banner | Length (words) |
 |---|---|---|---|

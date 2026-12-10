@@ -21,10 +21,7 @@ The processor manuals (NEC VR10000 and VR12000, MIPS R10000) are the usual owner
 Bits 31:16 of PRId are outside the fields these sources test. Raw full words are known from published Linux boot captures, which print
 the register unmodified (`PrId  : %08x` and `CPU revision is: %08x`): an R14000 revision 1.4 on an Origin-class machine printed
 `00000f14` in two postings of 2017 on the linux-mips list, and an Octane R14000 revision 2.4 printed `00000f24` in a 2019 posting that also
-printed the floating-point word as `00000900`. So bits 31:16 read zero on both. Established for those prints (the words as printed on those two
-machines); a generalisation to other R14000 revisions or to the R16000 is inferred, and no raw read exists from a C-brick or a Tezro. These two
-prints are taken from a project research note that cites the postings; the postings were not re-fetched for this page (the mail archive was
-unreachable), so grade them **inferred** until a message identifier is recorded here.
+printed the floating-point word as `00000900`. So bits 31:16 read zero on both (**inferred**: the words are as printed on those two machines, taken from a project research note, and the postings' message identifiers are unrecorded). A generalisation to other R14000 revisions or to the R16000 is also inferred, and no raw read exists from a C-brick or a Tezro. The postings were not re-fetched for this page (the mail archive was unreachable); a recorded message identifier would let the prints be graded on their own.
 
 ## How IRIX `hinv` turns the identity words into text (established, IRIX 6.5.30 `/sbin/hinv`)
 
