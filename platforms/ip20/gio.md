@@ -88,7 +88,13 @@ by the MC spec (5.17, p. 36: `TIME`, bit 10, "timeouts are enabled with the ABOR
   if it is clear, "the system will hang on a bad GIO bus address" (MC spec 5.2, p. 28). The PROM sets it (`cpuctrl1` ← `0x1016`).
 - The MC records the failure in `gio_err_stat` bit 10 (`GIO_ERR_STAT_TIME`) and `gio_err_addr` (MC spec 5.16 and 5.17, p. 36; `mc.h`).
   The kernel's bus-error code treats `TIME` and `PROM` as a plain bus error, not a memory parity error (`irix/kern/ml/IP20.c`,
-  `dobuserr_common`).
+  `dobuserr_common`). **Established** (public IRIX source, the IP20 bus-error code). What a latched `TIME` costs: the handler first
+  saves both MC error registers and clears them by writing zero, then a `TIME` or `PROM` bit, with no parity bit, takes the bus-error
+  path. In user mode that is a SIGBUS to the process; in kernel mode, or on the idle stack, it is a panic ("IRIX Killed due to Bus
+  Error"). A kernel access under a no-fault guard (`badaddr`) returns early and does not panic. The kernel's first reset code clears
+  `cpu_err_stat` and `gio_err_stat` before any interrupt is unmasked, so a `TIME` the PROM left latched is gone by then; a model that
+  latches `TIME` for a read the kernel did not guard must expect the panic, because the MC interrupt reaches the handler as soon as
+  the kernel unmasks Cause bit 14 (INT2 route in [interrupts](interrupts.md)) unless the register was cleared first.
 - The MC interrupts on every such error (INT2 / Cause bit 14 per [the routing table](interrupts.md)); if the failing access was a CPU
   **read** it also asserts the R4000 bus-error pin, so the CPU takes a data bus error exception and the interrupt handler saves and
   clears the MC registers first. A **write** to an empty slot produces the interrupt only. Both sentences are the kernel comment above
