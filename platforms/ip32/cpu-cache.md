@@ -48,6 +48,7 @@ cache facts describe the processor, not a board.
 - **Unknown** (pp. 201–202): the diagnostic value of a word that came from an ordinary refill. The manual does not
   give the predecode algorithm, and it does not say that the low 32 bits equal the raw instruction. Route: a
   reference that defines predecode, or a read of a word on hardware under a stated plan.
+- **Inferred** (partial layout; the fetch-hit inverse is **unknown**): a shipped IP35 boot PROM stores a table of 49 distinct predecoded words with Index Store Data (I). [Its page](../../questions/ip35-prom-cache-staging.md#primary-i-word-format) decodes them against the instructions in the image: 45 of 49 follow one layout, with the opcode's low three bits kept in p[28:26], a 7-bit class in p[35:29] (eleven classes seen, each paired with the instructions that carry it) and even parity over all 36 bits in every word. Nothing describes how a fetch hit turns the stored word back into the instruction, and the classes seen cover only the opcodes in that image; an unseen class is **unknown**. A model that stages words must either decode the seen classes, or keep the architectural word beside the 36-bit value and say so; which choice a model makes is its own, not hardware behaviour.
 - **Established** (p. 161): power-on reset initializes all internal state. The manual gives no post-reset tag
   image, so none is asserted here.
 

@@ -6,6 +6,8 @@ as SGI's Linux platform code defines it, so a machine model knows what the PROM 
 the chassis and blades are on [altix-4700-iru.md](altix-4700-iru.md), the node address map on
 [address-map.md](address-map.md) and the call list on [the SAL page](../../software/sal/README.md).
 
+The other direction, the PROM's own discovery of nodes and routers before Linux runs, is in [SHub 2 router discovery](../../devices/shub/shub2-router-discovery.md): the minimum ordered answers for a one-node and an N-node first discovery are in its section 8a, and the halt branch at `0xff4b7c66` (reached only with route 0 and a matching node id, or through a silent system-controller request) is in section 8b.
+
 Sources: Linux v5.3 files (SGI's Linux platform code, graded established as the evidence order says), cited as
 `v5.3:path`: `arch/ia64/include/asm/sn/{l1.h,geo.h,module.h,types.h,klconfig.h,sn_sal.h,pcibus_provider_defs.h}`,
 `arch/ia64/include/asm/sn/sn2/sn_hwperf.h`, `arch/ia64/sn/kernel/{setup.c,io_init.c,io_common.c}`, `arch/ia64/sn/pci/tioce_provider.c`,
