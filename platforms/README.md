@@ -77,6 +77,7 @@
 | [prom-module-controller-and-stored-state.md](ip27/prom-module-controller-and-stored-state.md) | IP27 PROM 6.156 on a one-processor Origin 200: what it asks the module controller, and what stored state it needs | Question. |
 | [prom-multiprocessor-start.md](ip27/prom-multiprocessor-start.md) | IP27 PROM multiprocessor start-up: the pair liveness check, the early stack and the peer wait | Question answered: on an Origin 200, Origin 2000 or Onyx2 node board with both processor slots filled, how do slices... |
 | [prom-node-numbering.md](ip27/prom-node-numbering.md) | IP27 PROM node numbering: the order of the Hub writes, and what the other processors do meanwhile | Question answered: in what order does the IP27 boot PROM write the Hub's node number, cached-alias size... |
+| [prom-routing-tables.md](ip27/prom-routing-tables.md) | IP27 PROM 6.156: node numbers, routing tables and reaching nodes beyond the partner | Question answered: on an Origin 2000 or Onyx2 with more than two nodes, how does the boot PROM number the nodes and... |
 
 ## ip30
 

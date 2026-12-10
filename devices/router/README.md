@@ -120,8 +120,13 @@ units. The machine-readable form is [`devices/router_sn1/registers.toml`](../rou
 - **Turn arithmetic (E as arithmetic).** `RR_TURN` and `RR_DISTANCE` count clockwise turns over the eight ports. They
   are software helpers. The header does not say that the table fields hold turn counts.
 
-Open: which routine reaches the tables, what a table value selects and how a route is chosen across ports, the
-global table's size and layout, and every reset value. A dynamic capture on identified silicon would answer the
+IP27 build, from the PROM: the IP27 router's local table (16 entries) is at register `0x70100` and its meta table (32 entries) at
+`0x70000`, 8 bytes apart, written by the PROM's distribution routine with turn counts (field `p - 1` of a word is the clockwise turns
+from input port `p`), together with registers `0x10`, `0x18` and `0x20`; see
+[platforms/ip27/prom-routing-tables.md](../../platforms/ip27/prom-routing-tables.md) for addresses, values and grades.
+
+Open: the IP35 tables (which routine reaches them, the global table's size and layout), what the fields of the IP27 registers `0x10`,
+`0x18` and `0x20` are called, and every reset value. A dynamic capture on identified silicon would answer the
 selection question; the header cannot.
 
 ## Open

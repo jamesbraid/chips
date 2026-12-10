@@ -101,11 +101,10 @@ type being a router (2), so they address a router register, not PI 0x18. The ker
 ([devices/hub/README.md](../../devices/hub/README.md), `mlreset`); see the kudzu page. The inflated monitor ELF may
 also write it (**U**).
 
-What the node number comes from, **U** in general and **E** for one case: the number for each Hub is computed
-by 0x1fc4def0 from the topology table (router and port positions). That routine was read only as far as one case:
-a Hub with no router neighbour gets 0 (0x1fc4e808). The `NASIDOffset` environment value is added to every Hub's
-number after the computation (0x1fc51d3c..0x1fc51dd8, E). For a multi-node machine this page does not say which numbers come
-out (**U**; route: read 0x1fc4def0 and 0x1fc4dd10 in full, or run them against a recorded topology table).
+What the node number comes from: the calculation at 0x1fc4def0 numbers routers by hypercube position and Hubs by router and port,
+and the routing tables follow from it. Read, run over synthetic tables and graded in [prom-routing-tables.md](prom-routing-tables.md): a
+Hub with no router neighbour gets 0 (0x1fc4e808), two directly linked Hubs get 0 and 1, and with routers the master's router is 0.
+The `NASIDOffset` environment value is added to every Hub's number after the computation (0x1fc51d3c..0x1fc51dd8, E).
 
 ### The step order in the main routine
 
@@ -278,7 +277,8 @@ other processor's wait both run from that RAM copy while the node number changes
   matters to the PROM's node-0 address mapping. Route: an early-boot read. The PROM's exception path reads the node field (nine bits, 0x1fc02560) to address its save
   area at 0x9600000000003000 + (node << 32), plus 64 for processor B; the slave loop reads eight bits (0x1fc04858).
 - Whether processor B leaves reset together with A. Route: PI enable registers, not touched by the PROM before main.
-- The node numbers the PROM computes for a multi-node machine (0x1fc4def0, 0x1fc4dd10).
+- The node numbers for a real multi-node machine: the calculation is read and run, but its input (wiring, discovery order) is not captured
+  ([prom-routing-tables.md](prom-routing-tables.md)).
 - The meaning of bit 51 of the mailbox (the polarity of region-size bit 17 is settled: set is fine, see [decode-mapped-uncached-and-region.md](../decode-mapped-uncached-and-region.md)), and whether the monitor ELF writes
   PI_REGION_PRESENT or node numbers (route: inflate the ELF and read it).
 - What the Hub does with node-0-numbered physical addresses after the node number changes.
