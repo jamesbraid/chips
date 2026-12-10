@@ -132,6 +132,8 @@ byte write to `0x05000004`, and flushes. Nothing compares the values with consta
 value on an ioctl error) and an all-zero answer both let the routine finish. SE for the sequence, U for what the bits
 mean.
 
+The board's firmware reads bit 0 of `[0x05000004]` once at start: 1 makes the pipe an input (capture) pipe, 0 an output pipe, and the library keeps that bit when it writes the word back. The library also takes bit 7 of `[0x07e08000]` as an input marker (it picks the packer file with it) and bit 3 of `[0x07e08004]` as 625-line at source setup. Pipe 0 is the input pipe. Details and grades: [video-in.md](video-in.md) sections 2 and 5.
+
 ## 6. The packet buffer and the interrupt packets
 
 At attach the driver allocates 16 KiB per pipe, DMA-mapped (one `pciio_dmatrans_addr` call, flags `0x40060`). The first
@@ -148,7 +150,7 @@ index. Word 0 of the entry is the type.
 | `0x80` | firmware error report: word 1 is a code; codes `0x1f` to `0x31` go through a jump table, any other value is posted as an event | SE |
 | `0x800` | call the audio-library hook registered by `divo_al` (board index, packet) | SE |
 | `0x8000`, `0x80000000` | an image transfer finished: word 1 (below 2) selects the channel; the host copies the packet and runs the DMA bookkeeping | SE |
-| `0x10000`, `0x20000` | **synchronous reply**: word 1 is the value, word 2 the status code returned to the caller of an opcode-`0x10` read; `0x10000` also posts an event | SE |
+| `0x10000`, `0x20000` | **synchronous reply**: word 1 is the value, word 2 the status code returned to the caller of an opcode-`0x10` read; `0x10000` also posts an event | SE for what the driver does; the board firmware sends these two types only as the field skip packet and replies to a register read with `0x04000000` (value in word 1, return code in word 2): see [video-in.md](video-in.md) section 5 |
 | `0x01000000` | mailbox consumer index in word 1 | SE |
 | `0x02000000` | firmware console text starting at byte 4; logged as a message | SE |
 | `0x04000000` | mailbox consumer index in word 1, word 2 stored beside it | SE |
