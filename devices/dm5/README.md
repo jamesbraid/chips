@@ -66,7 +66,7 @@ No IRIX source was read.
 | Interface | What | Grade |
 |---|---|---|
 | Pixels | two 2-meter DVI cables from the DCD's DVI (L) and DVI (R) to `DVI IN 0` and `DVI IN 1`; the guide says the DCD option's own DVI cables are not suitable. Pixels never pass through host memory | established (G pp. 4-5); software expectation (no host video path exists for the DM5) |
-| Control | two-wire messages to slave address 0x77 through the DCD option port: ten requests at format load, one on input-window moves, one for blanking, a presence probe and an optional reply read. Framing and request set: [registers.md](registers.md) and the VPro page | software expectation |
+| Control | two-wire messages to slave address 0x77 (7-bit form; on the bus that is byte 0xee for a write and 0xef for a read, the values the TVO pages give) through the DCD option port: ten requests at format load, one on input-window moves, one for blanking, a presence probe and an optional reply read. Framing and request set: [registers.md](registers.md) and the VPro page | software expectation |
 | Monitor | DVI out of the DM5 is cabled to the monitor with the DVI-to-HD15 cable from the DCD kit | established (G p. 5) |
 | Genlock | a BNC from the DCD's genlock "T" connector to the box's "Timing Out", terminated; external genlock to the box's HD or SD genlock BNCs | established (G pp. 5-7) |
 | DMA, interrupts | none | software expectation (no code path) |
