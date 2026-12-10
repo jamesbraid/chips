@@ -52,10 +52,10 @@ Layout (specification section 5.4, page 29; IRIX `sys/mc.h`): bits 3:0 chip revi
 So on the evidence held, `SYSID` reads `0x13` on both the Indy and the Indigo2 R4x00 (`0x15` on the R8000 Indigo2), and the low nibble is the same chip revision. Revision 0 is not a
 possible Indigo2 value: the IP22 5.3 Rev E PROM stops with "Rev A MC detected. Need rev B or greater" when the nibble is 0 (`0xbfc02378` to
 `0xbfc02388`, message at ROM offset `0x52c84`; the IP24 5.3 Rev B10 image has neither the test nor the message), and the IRIX source says a rev A MC is
-unsupported on IP22 (`irix/kern/ml/IP22.c`). `established`. A `0x10` value (revision 0 with the EISA bit) therefore has no source; the Indigo2 notes that
+unsupported on IP22 (the IP22 kernel board code). `established`. A `0x10` value (revision 0 with the EISA bit) therefore has no source; the Indigo2 notes that
 give it name none.
 
-The two boards are told apart by the HPC3 system-ID register (`setup_ip22_flags`, `irix/kern/ml/IP22.c`), not by `SYSID`.
+The two boards are told apart by the HPC3 system-ID register (`setup_ip22_flags`, the IP22 kernel board code), not by `SYSID`.
 
 Revision meanings: 0 is A and 1 is B (specification, `established`). C reads 3: the kernel's "may require the revision C" warning fires below 3 and the logs show
 3 on 1990s Indy and Indigo2 boards, `inferred`. D reads 5: `sys/mc.h` calls the chip on IP26 and IP28 "rev D" (`MEMACC_BIGALIAS`, the 512 MB alias; the
@@ -66,7 +66,7 @@ What reads the register (static scan for loads of `0xbfa0001c`, so a read throug
 `kernel.o` sha256 `633902b9…`, `vino.o` `f7b71675…`; PROMs listed in [prom-images.md](../../references/prom-images.md)):
 
 - IP22 5.3 Rev E: `0xbfc01a08` to `0xbfc01a20` keeps `SYSID & 0xf` and selects the 4 MiB or 16 MiB memory unit at 5; `0xbfc0b1f0` to `0xbfc0b200` stores `& 0xf` in the library's revision variable; `0xbfc02378` is the rev A stop above. IP24 5.3 Rev B10: `0xbfc01b08` to `0xbfc01b20` and `0xbfc0ab60`. No PROM code tests bit 4. `established`.
-- Kernel `mlreset` (`kernel.o` `.text+0x40ac` to `+0x40c0`): `& 0xf` into `mc_rev_level`. Later code warns for 16 Mbit SIMMs below 3 and uses 16 MiB memory units at 5 and above (`irix/kern/ml/IP22.c`). `established`.
+- Kernel `mlreset` (`kernel.o` `.text+0x40ac` to `+0x40c0`): `& 0xf` into `mc_rev_level`. Later code warns for 16 Mbit SIMMs below 3 and uses 16 MiB memory units at 5 and above (the IP22 kernel board code). `established`.
 - `vino_init` (`vino.o` `.text+0x330` to `+0x360`): returns if `is_fullhouse()`, then reads `SYSID`, ANDs with `0x10` and returns without probing when the result is zero. `established` as code. Since VINO attaches on Indys, bit 4 must read 1 there (`inferred`, from the driver working, not from a register read). NetBSD's `imc.c` reads the bit only on the Indigo2 board and forces it to 0 elsewhere, which fits a bit that is set but meaningless on the Indy.
 
 Open: a direct `SYSID` read on an Indy and an Indigo2 would settle bit 4 (a read-only register; physical test needs the usual proposal), see [questions/ip20-mc.md](../../questions/ip20-mc.md).
@@ -76,8 +76,8 @@ Open: a direct `SYSID` read on an Indy and an Indigo2 would settle bit 4 (a read
 Bit 16 `wr_st` (warm restart, starts an R4000 reset sequence), bit 17 reserved, bit 18 `little` (MC little-endian mode), bit 19 `wrst` (R4000 warm reset that does not re-read the EEROM). `established`; the Linux header is wrong. Cross-checks:
 
 - Specification section 5.1, page 27, states all four. IRIX `sys/mc.h` has `CPUCTRL0_WR_ST` `0x10000`, `CPUCTRL0_LITTLE` `0x40000`, `CPUCTRL0_WRST` `0x80000`; NetBSD `imcreg.h` agrees. Linux v5.3 `mc.h` puts `LENDIAN` at `0x20000` (bit 17) and a memory-destroying warm reset at `0x40000` (bit 18).
-- The PROM source's start-up value for CPUCTRL0 is `0x3c002010` in a big-endian build and `0x3c042010` in a little-endian one (`stand/arcs/IP22prom/csu.s`), which differ by `0x40000`. The flip routine's final store is `0x00010000` (bit 16), at `0xbfc01f18` to `0xbfc01f20` in IP22 5.3 Rev E and `0xbfc0a828` to `0xbfc0a830` in IP24 5.3 Rev B10.
-- The kernel never sets or tests `little`: its CPUCTRL0 stores are read-modify-writes of the parity and refresh bits (`mlreset`), and an IRIX diagnostic clears `CPUCTRL0_LITTLE` to select big-endian (`stand/arcs/ide/fforward/graphics/dmautil.c`).
+- The PROM source's start-up value for CPUCTRL0 is `0x3c002010` in a big-endian build and `0x3c042010` in a little-endian one (the IP22 PROM source (start-up code)), which differ by `0x40000`. The flip routine's final store is `0x00010000` (bit 16), at `0xbfc01f18` to `0xbfc01f20` in IP22 5.3 Rev E and `0xbfc0a828` to `0xbfc0a830` in IP24 5.3 Rev B10.
+- The kernel never sets or tests `little`: its CPUCTRL0 stores are read-modify-writes of the parity and refresh bits (`mlreset`), and an IRIX diagnostic clears `CPUCTRL0_LITTLE` to select big-endian (the standalone diagnostic source (graphics DMA utilities)).
 
 Does `wr_st` reload `little` from the EEROM? **Unknown, not established.** The specification says only that `little` "is automatically set by the boot time initialization EEROM" and that `wr_st` starts "a R4000 reset sequence without resetting any of the other chips and most of MC". Two readings, both `inferred`:
 
@@ -105,7 +105,7 @@ Neither the stock PROM nor the kernel depends on the answer: the PROM's store cl
 
 From the image `070-8116-004` (4.0.5D Rev A, 19 Aug 1992); sha256 `e6e1f1ed…` as in [prom-images.md](../../references/prom-images.md).
 Addresses are PROM addresses; every value is read from the listing. The values match the later PROM's public source
-(`stand/arcs/IP20prom/csu.s`, `lmem_conf.s`), which is organised differently in places. Details of the little-endian flip are on the [PROM page](../../platforms/ip20/prom-software.md#the-flip-routine-and-what-runs-little-endian-established-unless-marked).
+(the IP20 PROM source: start-up code and memory-configuration code), which is organised differently in places. Details of the little-endian flip are on the [PROM page](../../platforms/ip20/prom-software.md#the-flip-routine-and-what-runs-little-endian-established-unless-marked).
 
 | Address | Access | What |
 |---|---|---|
@@ -138,10 +138,10 @@ reads CP0, not the MC).
 
 ### Memory sizing and the bank registers (`established`)
 
-Sources: `stand/arcs/IP20prom/lmem_conf.s` in the public tree and the 4.0.5D listing at `0xbfc00a00`–`0xbfc01110`. The listing and
+Sources: the IP20 PROM source (memory configuration) in the public tree and the 4.0.5D listing at `0xbfc00a00`–`0xbfc01110`. The listing and
 the source follow the same idea (probe with one bank at a time, grow a trial size by four, then test for two sub-banks); the listing
 does it in two stages at `0xa8000000` and `0xac000000` and is the authority for 4.0.5D. Kernel readers of the same
-fields: `get_mem_conf`, `bank_addrlo`, `banksz`, `szmem` in the Indigo kernel (`irix/kern/ml/IP20.c`).
+fields: `get_mem_conf`, `bank_addrlo`, `banksz`, `szmem` in the Indigo kernel (the IP20 kernel board code).
 
 - A bank word is 16 bits: base (4 MiB units), size code, valid, two-subbank. Bank size in bytes = `((word & 0x1f00) + 0x100) << 14`
   (4 MiB × (code + 1)); `szmem` sums the four. Valid only if the valid bit is set; a zero word is "no memory".
@@ -251,7 +251,7 @@ One row per register. Offsets are the big-endian view. "IP12" says whether the R
 
 ### What the IRIX kernel does to the MC (`mlreset`, `established`)
 
-Source: `irix/kern/ml/IP20.c`; confirmed against the IRIX 6.5 Indigo kernel object (`mlreset`, same constants). In order: clear both
+Source: the IP20 kernel board code; confirmed against the IRIX 6.5 Indigo kernel object (`mlreset`, same constants). In order: clear both
 error status registers; write `rpss_divider` = `0x0101`; clear the SysAD parity bit (`disable_sysad_parity`); if board revision is 2 or more, OR
 `gpr|mpr|cpr|cmd_par` into `cpuctrl0`, otherwise clear them; read `sysid` low nibble into the revision variable; set `cpuctrl1.mc_hwm` to 13
 (keeping the other bits); write `gio64_arb` from a software copy that starts as `one_gio` alone (slot bits are added later by
@@ -330,7 +330,7 @@ entries, the same words the CPU's TLB refill uses, so the entry is the R4000 Ent
 bits in the 5.3 header; the 6.5 header splits them into a two-bit count and a lock bit), 26 software end-of-page workaround bit (`PG_EOP`, no use found), **25:6 page frame number
 (20 bits, so physical address bits 31:12 of a 4 KiB page; the mask is `0x03ffffc0`)**, 5:3 cache attribute, 2 modified (the "dirty" the engine checks), 1
 valid, 0 global. Sources: the published IRIX 5.3 header `usr/include/sys/immu.h` (disc `eoe1.sw`; `PG_ADDR`, `PG_D`, `PG_SV`, `PG_NDREF`, `PG_EOP`, `PG_M`,
-`PG_VR`, `PG_G` and the IP20 `pte_t` field list), and the same layout in the 6.5.7 tree (`[source]` `irix/kern/sys/immu.h`, 20-bit `PFNDWIDTH`). The kernel
+`PG_VR`, `PG_G` and the IP20 `pte_t` field list), and the same layout in the 6.5.7 tree (`[source]` `sys/immu.h`, 20-bit `PFNDWIDTH`). The kernel
 fault handler agrees (`[binary]` 5.3 `IP20boot/io.a` `vdma.o` `vdma_fault` `0x100000e4`, which reads the entry: bit 30 must be set or the fault is refused, bit 2
 must be set for a graphics-to-host transfer, then it sets bit 1 and stores the word back; and its table-address arithmetic, the low word with the valid bit cleared shifted
 left by 6, is the same bits 25:6). Worked example, an entry reported from a model run of the 5.3 Express guest (not re-observed here), `0xf823aa5e`: software bits 31:27 all set
@@ -496,7 +496,7 @@ other source says what it is for.
 The Indigo2's per-slot `gio64_arb` bits for graphics boards, the IMPACT probe's additions and the slot map are on [the Indigo2 GIO graphics slots page](../../platforms/ip22/gio-graphics-slots.md).
 
 The same chip family, but the board around it differs. Established unless marked; sources are the public Indigo and Indigo2 PROM
-start-up sources (`stand/arcs/IP20prom/csu.s`, `stand/arcs/IP22prom/csu.s`) and kernels (`irix/kern/ml/IP20.c`, `IP22.c`), and the
+start-up sources (the IP20 PROM source (start-up code), the IP22 PROM source (start-up code)) and kernels (the IP20 and IP22 kernel board code), and the
 specification notes.
 
 | Item | Indigo R4000 | Indy / Indigo2 |

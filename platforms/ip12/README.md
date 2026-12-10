@@ -6,7 +6,7 @@ Everything else is the Indigo parts list, so this page links the reviewed R4000 
 
 Provenance tags: **[binary]** a shipped binary read here (the PROM, the IRIX 5.3 R3000-board objects, its field diagnostic); **[public]** a published document or public driver (the HP-1 schematic, GIO
 specification, NetBSD); **[source]** public IRIX source: none for this board (the public tree has no IP12 directory). The shipped IRIX 5.3 header `IP12.h` (a binary-side source, tagged [binary]) names most registers and bits; it is
-read as a software expectation, as the R4000 pages read `IP20.h`. Grades follow [AGENTS.md](../../AGENTS.md). Where a statement rests on NetBSD alone it is **inferred**, because no IRIX source confirms it. Nothing was
+read as a software expectation, as the R4000 pages read `sys/IP20.h`. Grades follow [AGENTS.md](../../AGENTS.md). Where a statement rests on NetBSD alone it is **inferred**, because no IRIX source confirms it. Nothing was
 measured on a board. Sources are identified (with hashes) on the PIC1 page.
 
 ## Which board

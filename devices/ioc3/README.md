@@ -137,9 +137,9 @@ inferred, 4 unknown** as graded by the code alone; the coverage pass ([devices/i
     `0x20`. `bits` is stored to `0x24` last, unconditionally.
   - So while either of the two top interrupt bits (27 and 28, the mask `0x18000000` that `eiattach` connects) is enabled,
     the driver keeps bits 22:0 out of the hardware enable register and services them by polling every tick.
-    **What it is** (established, IRIX 6.5.7m public source `irix/kern/io/ioc3.c`, `ioc3_write_ireg` and `ioc3_poll`): the
+    **What it is** (established, IRIX 6.5.7m public source: the kernel IOC3 driver, `ioc3_write_ireg` and `ioc3_poll`): the
     code is a build-time workaround, named `RTINT_WAR` in the tree. Bits 27 and 28 are the real-time output pulse and the
-    real-time input pulse (`SIO_IR_RT` in `irix/kern/sys/PCI/ioc3.h`); bits 22:0 are the serial A, serial B, parallel and
+    real-time input pulse (`SIO_IR_RT` in `sys/PCI/ioc3.h`); bits 22:0 are the serial A, serial B, parallel and
     keyboard/mouse interrupts (`POLL_INTR_MASK`). The source's entering condition is "the real-time interrupt is being
     enabled"; the poll timer runs on the master processor and only while some polled interrupt is enabled. The shipped code's
     `0x7fffff` store to `0x24` (disable) is the source's store of the whole mask. **Why** (unknown): the source names the

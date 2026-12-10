@@ -332,7 +332,7 @@ level number is not a constant in the binary, but the allocator is read in full:
   125 "MD Correct. Error", 126 "NI Error", 103 and 104 "Remote NI Error", 127 "MSC Panic", 105 and 106 "LLP Pfail WAR" (one shared name string). The reserved levels 126 and 103/104
   match the network-interface levels `hubni_eint_init` connects. A level named "IO Error" at 121 is therefore reserved but is not the one the
   II error interrupt receives: `hubii_eint_init` allocates its own.
-  The public IRIX 6.5.7m interrupt header (`irix/kern/sys/SN/intr.h`) states the same assignments by bit of each pending
+  The public IRIX 6.5.7m interrupt header (the SN interrupt header) states the same assignments by bit of each pending
   register (established, and it agrees with the table above): pending register 0 bits 0 reserved, 1 and 2 graphics A and B, 3 page migration, 4 UART (the 6.5.30 table above calls level 4 "Hub I2C"),
   5 and 6 `CC_PEND` A and B (the table above calls them crosscall), 7 and 8 CPU action A and B, 9 system-controller message; pending register 1 bits 39 and 40 network broadcast error B and A
   (levels 103 and 104), 41 and 42 link power-fail B and A (105, 106), 57 I/O error ("set up by prom"), 58 clock error, 59 and 60 correctable error A and B, 61 memory/directory
@@ -1851,7 +1851,7 @@ Graded entries; each ends with the route that would settle it. Collected in [que
 
 - **PI write-buffer error bits: which fault sets which (bits 4 to 7, 18, 19).** Established: names, positions, handler class and the
   latched status (above). Inferred: write error = an error response to a write, timeout = no response within the CRB time-out
-  (`0x30`, `0x38`, written by `per_hub_init` from kernel variables; the unit is not read). The 6.5.7m source (`irix/kern/ml/SN/init.c`) adds the
+  (`0x30`, `0x38`, written by `per_hub_init` from kernel variables; the unit is not read). The 6.5.7m source (the SN kernel initialisation code) adds the
   values: a comment says the time-out comes up as `0x64` and the PROM sets it to `0x2000` (it does not name which register of the pair), and for a system with a metarouter the kernel writes `0x30` = `0xd0` and
   `0x38` = `0xd400` (`0xfe` and `0xfffe` in the extra-large option); the I/O-side time-out register `IIO_ICTP` is set to `0x1000`, which the same comment calls 10 ms
   (`0xfffe` in the extra-large option). The unit of the PI pair stays unknown. Unknown: the transaction that produces

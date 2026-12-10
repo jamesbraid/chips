@@ -9,7 +9,7 @@ Indigo2 captures). It sits on the HPC3's peripheral bus (PBUS): four PIO windows
 **No HAL2 specification, schematic or data sheet is held.** Every fact comes from software: the IRIX `a2_dd.o` kernel driver
 (IRIX 6.5 base set, `usr/cpu/sysgen/IP22boot/a2_dd.o`, SHA-256 `fec2b34d5e93b0565412c16f9ddb466c8628606e156382c853c6e73e97fea516`), the IP22 PROM
 5.3 Rev E (`7b3eb338…`, see [prom-software.md](../../platforms/ip22/prom-software.md)), the public IRIX 6.5.7 header and audio diagnostics
-(`irix/kern/sys/hal2.h`, `irix/kern/sys/hpc3.h`, `irix/kern/sys/pbus.h`, `stand/arcs/IP22audio/`, `stand/arcs/ide/fforward/hal2/`), the HPC3 Chip
+(the HAL2 header, the HPC3 header, the peripheral-bus header, the IP22 audio diagnostic source, the standalone diagnostic source (HAL2 tests)), the HPC3 Chip
 Specification rev 1.4 (the one part of the system documentation that talks about audio: section 2.6.4), and the public Linux `sound/mips/hal2.c` and
 `hal2.h` (commit `db2ddb871435`) and NetBSD `sys/arch/sgimips/hpc/haltwo.c` and `haltworeg.h` (commit `07004b2a9dac`). The `a2_dd.o` objects of the
 IP26 and IP28 builds (SHA-256 `1d231649…` and `a698e53f…`, 64-bit) were not read; the IP22 object is 32-bit. The earlier statement in

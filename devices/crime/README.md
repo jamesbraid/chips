@@ -326,8 +326,8 @@ numbers are printed pages of the CRIME 1.5 Specification, revision 0.3.
   read-only. Effect unknown.
 - **Access width.** The specification says doubleword access only; the diagnostic and PROM routines read the
   identification word and the bank controls with 32-bit loads. Unknown whether the chip honours that.
-- **Not confirmed by the shipped code, read in the public IRIX 6.5.7m source** (`irix/kern/sys/crime.h`, `irix/kern/ml/MOOSEHEAD/IP32err.c`
-  and `IP32init.c`; established for that release, inferred for the shipped builds): memory control bit 1 is `USE_ECC_REPL`. The debug-only
+- **Not confirmed by the shipped code, read in the public IRIX 6.5.7m source** (the CRIME header, the IP32 kernel error-handling code
+  and the IP32 kernel initialisation code; established for that release, inferred for the shipped builds): memory control bit 1 is `USE_ECC_REPL`. The debug-only
   `set_ecc` writes the check bits to `0x270`, sets the bit in `0x200`, performs one doubleword store with interrupts off and clears the bit again, so the
   next store to memory carries those check bits instead of computed ones: the register holds a check-bit value to inject (32-bit mask). The
   watchdog enable (control bit 9, `DOG_ENA`) is cleared by `mlreset` in the normal build and set only in a build option named for another board

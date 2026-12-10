@@ -127,14 +127,14 @@ were not consulted for any fact here.
    tests, 0x21 unexpected exception, 0x28 PROM checksum, 0x2b DIMMs failed the memory test, 0x2c the directory test,
    0x2d memory disabled from the monitor, 0x2e "Unuseable bank 0.", **0x2f** "256 MB dimm bank not supported on IP27 node
    boards." (pointer at 0x1fd60e80, text at 0x1fc86aa8), then the Ethernet failures from 0x65. The public 6.5.7m IP27 PROM
-   source has the same list as code-to-text strings (`irix/kern/sys/SN/SN0/diagval_strs.i`, codes in
-   `irix/kern/sys/SN/kldiag.h`: bank 0 unusable 46, the 256 MB bank 47, Ethernet from 101), so the IP35 table is not
+   source has the same list as code-to-text strings (the SN0 diagnostic-code string table, codes in
+   the SN diagnostic-code header: bank 0 unusable 46, the 256 MB bank 47, Ethernet from 101), so the IP35 table is not
    renumbered. (An earlier version of this item paired each text with the code of the following record, which put the
    256 MB text under 0x65.)
    **What the public PROM did.** The 6.5.7m IP27 PROM refuses a 256 MB bank when the node board's processor clock is
-   180 or 195 MHz (the IP27 node boards): `stand/arcs/IP27prom/memory.c` (the bank sizing, with the console warning
+   180 or 195 MHz (the IP27 node boards): the IP27 PROM source (memory sizing) (the bank sizing, with the console warning
    "256 MB dimm banks not allowed on IP27 node boards" and the bank disabled, and a second check that records the reason as
-   a 256 MB disable) and `stand/arcs/IP27prom/main.c` (a check that sets the memory-disable bit for the bank). The
+   a 256 MB disable) and the IP27 PROM source (main code) (a check that sets the memory-disable bit for the bank). The
    memory listing in `exec.c` prints code 47 for that disable reason. Established from that source.
    **What the IP35 image does.** The outer segment (the CPU PROM, which holds the memory code; the compressed base
    I/O image nested in it was not searched) has neither warning text ("not allowed" is absent) nor a compare of a clock

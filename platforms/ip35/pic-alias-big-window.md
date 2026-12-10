@@ -13,8 +13,8 @@ image A's, with image B's where they differ. `hub_piomap_alloc` (`0xc00000000006
 `pcibr_piomap_alloc` (A `0xc00000000009f1e4`, B `0xc0000000000976b4`, 636 bytes, read in full) and the PCI-address-to-crosstalk-address
 routine it calls (A `0xc00000000009e910`, B `0xc000000000096de0`, 2260 bytes, no symbol in either; the PIC branches read in full, the
 rest skimmed). Compared against the public
-IRIX 6.5.7 source's Origin 2000 version of the same algorithm (`irix/kern/ml/SN/io.c`, `hub_piomap_alloc`;
-`irix/kern/sys/SN/SN0/addrs.h` and `hubio.h` for the window arithmetic). Nothing was run. The register facts are in
+IRIX 6.5.7 source's Origin 2000 version of the same algorithm (the SN kernel I/O mapping code, `hub_piomap_alloc`;
+the SN0 address header and Hub I/O header for the window arithmetic). Nothing was run. The register facts are in
 [devices/hub/io-interface.md](../../devices/hub/io-interface.md) and
 [devices/crosstalk/host-ends.md](../../devices/crosstalk/host-ends.md); this page adds the sequence.
 
@@ -26,7 +26,7 @@ IRIX 6.5.7 source's Origin 2000 version of the same algorithm (`irix/kern/ml/SN/
 2. **The big-window path. Established (kernel binary and public source agree).**
    - A request may not cross a 512 MiB boundary, and the crosstalk address is rounded down to 512 MiB.
    - There are six allocatable big windows, numbered 0 to 5 (the allocation loop at `0x6235c` stops below 6); the seventh
-     translation entry, number 6, stands in for widget 0's small window (public source: `SWIN0_BIGWIN`, `irix/kern/sys/SN/SN0/hubio.h`;
+     translation entry, number 6, stands in for widget 0's small window (public source: `SWIN0_BIGWIN`, the SN0 Hub I/O header;
      not traced in the IP35 kernel or PROM here).
    - To establish a window the kernel writes translation entry *n* of the I/O interface block: node-addressed at
      `0x9200_0000_01c0_0000 + (nasid << 33) + 0x160 + 8 * n` (the table word at global-pointer offset `0x8b0` in A, `0x418` in B, is
@@ -37,7 +37,7 @@ IRIX 6.5.7 source's Origin 2000 version of the same algorithm (`irix/kern/ml/SN/
    - The processor address of window *n* is `0x9200_0000_2000_0000 + (nasid << 33) + (n << 29)`, plus the low 29 bits of the
      crosstalk address (the word at global-pointer offset `0xb00` in A, `0x668` in B, is `0x9200000020000000`). That is 512 MiB windows from node
      offset `0x2000_0000` upward in the I/O space: in the `0x92` prefix, bits 58:57 pick the I/O space and bits 61:59 hold the
-     uncached cache attribute, 2 (public source: `IO_BASE` in `irix/kern/sys/SN/SN0/addrs.h`). The public source's
+     uncached cache attribute, 2 (public source: `IO_BASE` in the SN0 address header). The public source's
      `NODE_BWIN_BASE` is the same expression with a 32-bit node shift.
    - A request flag (bit 3 of the flags argument) ORs `7 << 59` into the stored address, replacing the cache attribute
      with 7, the processor's "uncached accelerated" algorithm; the small-window path applies the same OR. What the flag means to the PCI layer was not traced.

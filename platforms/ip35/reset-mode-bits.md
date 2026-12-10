@@ -78,24 +78,24 @@ reading in [Who loads the mode word at reset](#who-loads-the-mode-word-at-reset)
 
 | Fact | Grade | Source |
 |---|---|---|
-| The flash image carries the mode word at offset `0x64`: the first word at `0x60` is a time constant, the second is `r10k_mode` ("R10k boot mode bits"), then the magic `ip27conf`, CPU, Hub and real-time clocks, ECC flag, flash timing, machine type, a checksum-adjust word at `0x94`, a flash counter, the PROM version and revision. | established | `irix/kern/sys/SN/SN0/ip27config.h` (`ip27config_t`, `CONFIG_INFO_OFFSET` `0x60`); `stand/arcs/IP27prom/start.s` (the block is assembled at offset `0x60`) |
-| The source gives the reason for the placement: the board has no EAROM for the processor's mode bits, so a per-configuration object holding them is linked into the PROM at offset `0x60`, in the exception-vector area. | established (design statement, in a comment) | `stand/arcs/IP27prom/Makefile`, above the configuration list |
-| The word's layout is the Config layout, with the field starts at bits 0 (K0), 3, 5, 6, 7, 9, 13, 14, **15 (memory endianness, `MemEnd`)**, 16, 19, 23, 25, 29, 30 and 31, as in R10000 manual Table 8-1. | established | `irix/kern/sys/SN/SN0/ip27config.h` field definitions; R10000 manual Table 8-1 |
+| The flash image carries the mode word at offset `0x64`: the first word at `0x60` is a time constant, the second is `r10k_mode` ("R10k boot mode bits"), then the magic `ip27conf`, CPU, Hub and real-time clocks, ECC flag, flash timing, machine type, a checksum-adjust word at `0x94`, a flash counter, the PROM version and revision. | established | the IP27 PROM configuration header (`ip27config_t`, `CONFIG_INFO_OFFSET` `0x60`); the IP27 PROM source (start-up code) (the block is assembled at offset `0x60`) |
+| The source gives the reason for the placement: the board has no EAROM for the processor's mode bits, so a per-configuration object holding them is linked into the PROM at offset `0x60`, in the exception-vector area. | established (design statement, in a comment) | the IP27 PROM source (build rules), above the configuration list |
+| The word's layout is the Config layout, with the field starts at bits 0 (K0), 3, 5, 6, 7, 9, 13, 14, **15 (memory endianness, `MemEnd`)**, 16, 19, 23, 25, 29, 30 and 31, as in R10000 manual Table 8-1. | established | the IP27 PROM configuration header field definitions; R10000 manual Table 8-1 |
 | All 22 mode-word definitions in the source set the endianness field to 1 (big-endian): the 17 rows of the table of known clock and cache configurations, and 5 per-configuration words in the assembler block; none sets it to 0. The PROM 6.156 payload's own table (`0x1fcd1fb8`, stride 16) has 8 populated rows, all with bit 15 set, and the image's default word `0x1211a785` has it set. | established | `ip27config.h` (22 rows, 22 uses of the set form, none of the clear form); PROM 6.156 payload, read |
-| The processor module identifies itself through a 4-bit code that software reads, not through the mode word: on the later R12000 node boards (IP31) the Hub's slot-ID and status register at local offset `0x220048` carries it in bits 7:4, and the PROM maps it through a table to a full configuration row, mode word included. A 4-bit code cannot be the whole 25-bit word, so the word is either supplied from a software-held row (the flash record) or from straps not seen in software. The IP35 board word's low nibble does the same job (see below). | established for the register, the field and the table; the reading about the source of the word is **inferred** | `irix/kern/sys/SN/SN0/IP31.h`, `hubmd.h` (register `0x220048`, field at bit 4), `ip27config.h` (the code-to-row table), `stand/arcs/lib/libkl/ml/IP31.c` (the row is copied into the record) |
+| The processor module identifies itself through a 4-bit code that software reads, not through the mode word: on the later R12000 node boards (IP31) the Hub's slot-ID and status register at local offset `0x220048` carries it in bits 7:4, and the PROM maps it through a table to a full configuration row, mode word included. A 4-bit code cannot be the whole 25-bit word, so the word is either supplied from a software-held row (the flash record) or from straps not seen in software. The IP35 board word's low nibble does the same job (see below). | established for the register, the field and the table; the reading about the source of the word is **inferred** | the IP31 board header, the SN0 Hub memory and directory header (register `0x220048`, field at bit 4), the IP27 PROM configuration header (the code-to-row table), the PROM's configuration-library source (IP31 board code) (the row is copied into the record) |
 | The hardware drives the flash word onto SysAD at cold reset. | **inferred** from the Makefile statement and from the fact that no software can supply the bits before the first instruction fetch; the Hub is the only agent on the processor's system interface | no register in the Hub headers (`hubpi.h`, `hubmd.h`) names a mode word |
-| The Hub's own reset reaches the processor as a cold reset, so a Hub reset reloads the bits. | **inferred** | `stand/arcs/IP27prom/entry.s`: the cold path (Status `SR` clear) does a first pass that records a marker in a processor-interface register and writes the network-interface port reset (the port-reset and local-reset bits together), then relies on the second pass reaching the same cold path |
+| The Hub's own reset reaches the processor as a cold reset, so a Hub reset reloads the bits. | **inferred** | the IP27 PROM source (reset entry): the cold path (Status `SR` clear) does a first pass that records a marker in a processor-interface register and writes the network-interface port reset (the port-reset and local-reset bits together), then relies on the second pass reaching the same cold path |
 
 ### The `0xb4` check, IP27
 
-The source and PROM 6.156 do the same thing. In `stand/arcs/IP27prom/entry.s`, on the cold path (after the soft-reset test and
+The source and PROM 6.156 do the same thing. In the IP27 PROM source (reset entry), on the cold path (after the soft-reset test and
 before the first I2C reset), the code writes the flash word to Config, compares the low 16 bits, re-reads the flash word, and
 compares bits 24:16 (shift 16, mask `0x1ff`); on a difference it records the progress code for "error copying modebits" and
 halts the processor. **Established.** The source comment says the write is there to set the K0 bits and avoid a Config
-mismatch. The progress code is `0xb4` (`stand/arcs/IP27prom/prom_leds.h`); the table in the PROM's HTML documentation
-(`stand/arcs/IP27prom/doc/html/ip27prom.html`) prints `0xb3` for it, which collides with the partition-error code and disagrees with
+mismatch. The progress code is `0xb4` (the IP27 PROM source (progress codes)); the table in the PROM's HTML documentation
+(the IP27 PROM source (HTML documentation)) prints `0xb3` for it, which collides with the partition-error code and disagrees with
 the header and with the shipped images. The diagnostic text for it is "CPU and PROM modebits mismatch" (diagnostic value 36 in
-`irix/kern/sys/SN/kldiag.h`).
+the SN diagnostic-code header).
 
 | Step | PROM 6.156 address | Read |
 |---|---|---|
@@ -109,7 +109,7 @@ the header and with the shipped images. The diagnostic text for it is "CPU and P
 - **Established:** the callee `0x1fc38fe0` prints a notice, clears one bit of a global processor mask, and calls `0x1fc38ee8`, which
   writes zero to the slice's processor-interface CPU-enable doubleword (offsets `0x50` and `0x58` in the interface block, `PI_CPU_ENABLE_A`
   and `_B` in `hubpi.h`) and passes progress code `0x86` ("CPU disabled by another node" in the source's table) to a helper not read further. The source's
-  halt routine (`stand/arcs/lib/libkl/ml/hub.c`) does the same job: it marks the processor not alive, zeroes the same enable
+  halt routine (the PROM's configuration-library source (Hub code)) does the same job: it marks the processor not alive, zeroes the same enable
   doubleword, and notes that control does not return.
 - **Unknown:** whether the shipped arm halts the processor on silicon. The callee starts with global-pointer loads, and the global
   pointer is first set at `0x1fc02154`, after this call; no instruction on the straight path from the reset vector to the check
@@ -119,7 +119,7 @@ the header and with the shipped images. The diagnostic text for it is "CPU and P
   `0x1fc00d90`, IP35 `0x1fc00780`). Route: a cold start with a deliberately wrong flash word, which is a physical test and is not
   proposed here.
 - **Established:** the `0xb4` store happens before that call, so a mismatch is always visible as `0xb4` in the progress
-  register and on the LEDs. Later, `stand/arcs/lib/libkl/ml/klconfig.c` turns a slice whose progress code is `0xb4` into a
+  register and on the LEDs. Later, the PROM's configuration-library source (configuration-data code) turns a slice whose progress code is `0xb4` into a
   `DisableA` or `DisableB` environment record carrying the diagnostic text.
 
 ## IP35 (Origin 300/3000, Onyx 300, Fuel, Tezro; Bedrock)
@@ -157,16 +157,16 @@ and a word no software reads, not a measurement), so it is **inferred** against,
 
 | # | Fact | Grade | QEMU rating | Source |
 |---|---|---|---|---|
-| 1 | The configuration structure at flash offset `0x60` is described as used by hardware and software; the README says this of the whole record, not of the mode word alone. Its first two words are a time constant, which the source says must sit at `0x60`, and the mode word, labelled as the R10000 mode bits. | established | *software expectation* | `stand/arcs/IP27prom/README` (entry for the configuration header), `stand/arcs/IP27prom/start.s`, `irix/kern/sys/SN/SN0/ip27config.h` |
-| 2 | Two minimal sources in the tree, an LED flasher (`ledprom.s`) and a sample start-up file (`csu.s`, marked unused by real PROMs), carry those two words at `0x60` and nothing else of the block. The LED flasher never reads or writes Config, so a word its code never uses is still placed in the image: something other than PROM code consumes it. | established for the content and for the flasher not touching Config; **inferred** for the conclusion | *software expectation* for the content, *inferred* for the conclusion | `stand/arcs/IP27prom/ledprom.s`, `csu.s` (read; the CP0 accesses in `ledprom.s` are Cause, Cache Error, Status and BrDiag only) |
-| 3 | The Makefile says the IP27 has no EAROM for the R10000 mode bits and that, instead, a per-configuration object holding them is linked in at `0x60`. The flash is non-volatile, so the statement is about where the bits live, not about volatility. | established | *software expectation* | `stand/arcs/IP27prom/Makefile` |
+| 1 | The configuration structure at flash offset `0x60` is described as used by hardware and software; the README says this of the whole record, not of the mode word alone. Its first two words are a time constant, which the source says must sit at `0x60`, and the mode word, labelled as the R10000 mode bits. | established | *software expectation* | the IP27 PROM source (README) (entry for the configuration header), the IP27 PROM source (start-up code), the IP27 PROM configuration header |
+| 2 | Two minimal sources in the tree, an LED flasher (the LED test program) and a sample start-up file (the PROM start-up code, marked unused by real PROMs), carry those two words at `0x60` and nothing else of the block. The LED flasher never reads or writes Config, so a word its code never uses is still placed in the image: something other than PROM code consumes it. | established for the content and for the flasher not touching Config; **inferred** for the conclusion | *software expectation* for the content, *inferred* for the conclusion | the IP27 PROM source (LED test program), the PROM start-up code (read; the CP0 accesses in the LED test program are Cause, Cache Error, Status and BrDiag only) |
+| 3 | The Makefile says the IP27 has no EAROM for the R10000 mode bits and that, instead, a per-configuration object holding them is linked in at `0x60`. The flash is non-volatile, so the statement is about where the bits live, not about volatility. | established | *software expectation* | the IP27 PROM source (build rules) |
 | 4 | The manual's remote-flash procedure says a PROM must not be copied to a node with a different secondary-cache size or clock speed, and that the IO6 and IRIX flash commands reconfigure the image themselves. Cache size and clock divisors are mode-word fields, but the record also holds the CPU and Hub frequencies and the flash timing, so the text does not single out the mode word. | established for the text; the link to the mode word is **inferred** | *established*, *inferred* | Origin200/2000 IP27 PROM Technical Reference Manual, 108-0170-001, section 4.5.4, printed p. 4-34 |
-| 5 | The source's flash command warns and asks before overwriting when the time constant or mode word of the target differs from the running PROM's. It treats the pair as configuration that has to match the node. | established | *software expectation* | `stand/arcs/IP27prom/exec.c` (flash command, field comparison) |
-| 6 | The Hub has a flash-PROM interface with its own cycle and write-timing fields, set to reset defaults before any software runs, and the flash record carries matching cycle fields. The Hub can therefore read the flash with no software help. | established for the fields and defaults | *software expectation* | `irix/kern/sys/SN/SN0/hubmd.h` (`MMC_FPROM_*`, reset defaults), `ip27config.h` (`fprom_cyc`, `fprom_wr`) |
+| 5 | The source's flash command warns and asks before overwriting when the time constant or mode word of the target differs from the running PROM's. It treats the pair as configuration that has to match the node. | established | *software expectation* | the IP27 PROM source (flash and execute commands) (flash command, field comparison) |
+| 6 | The Hub has a flash-PROM interface with its own cycle and write-timing fields, set to reset defaults before any software runs, and the flash record carries matching cycle fields. The Hub can therefore read the flash with no software help. | established for the fields and defaults | *software expectation* | the SN0 Hub memory and directory header (`MMC_FPROM_*`, reset defaults), the IP27 PROM configuration header (`fprom_cyc`, `fprom_wr`) |
 | 7 | No Hub register, header, source file or manual page held names a strap, a switch or a software-writable mode-word register. | established as a named absence | *unknown* for the strap | name search of `hubpi.h`, `hubmd.h`, `hubio.h`, `hubni.h`, `ip27config.h` and the PROM source |
 | 8 | The Origin2000 and Onyx2 power-on diagnostics manual lists `0xb4` (an error copying the mode bits) and diagnostic value 36 (the CPU and PROM mode bits do not match), both with the node board as the failing part. That fits replay (the word failed to arrive) and a strap (the PROM does not match the board) equally, so it does not discriminate. | established for the text | *established* | Origin2000 and Onyx2 Power-On Diagnostics, 108-0161-002, Appendix A table, printed p. A-30, and Table B-1, printed p. B-2 |
-| 9 | The Everest R10000 board's PROM source also builds the mode word for its processor into the image (`stand/arcs/IP25prom/ip25config.s`), and Everest R4400 boards kept their byte-order bit in an EAROM. SGI therefore already read mode words out of PROM images on a sibling machine. | established for the content; sibling context only | *software expectation* | `ip25config.s`, `irix/kern/sys/EVEREST/IP19.h` |
-| 10 | `time_const` (value `0xb`, which the source says must sit at `0x60`) has no software reader in the tree: the flash tools and the PROM's flash command only write it or compare it between PROM images, and no code uses the parsed value. A field that must sit at a fixed flash offset and that no code consumes points to a hardware reader of the record. | established for the absence of a reader (name search of `irix/kern`, `stand/arcs`, `irix/cmd/flashio`); **inferred** for the conclusion | *software expectation* for the absence, *inferred* for the conclusion | `ip27config.h` (`CONFIG_TIME_CONST`), `stand/arcs/IP27prom/exec.c`, `stand/arcs/IO6prom/flashprom.c`, `irix/cmd/flashio/flashio_sn0.c`, `stand/arcs/lib/libkl/ml/IP31.c` |
+| 9 | The Everest R10000 board's PROM source also builds the mode word for its processor into the image (the IP25 PROM source's processor mode-word data), and Everest R4400 boards kept their byte-order bit in an EAROM. SGI therefore already read mode words out of PROM images on a sibling machine. | established for the content; sibling context only | *software expectation* | the IP25 PROM source (processor mode-word data), the IP19 board header |
+| 10 | `time_const` (value `0xb`, which the source says must sit at `0x60`) has no software reader in the tree: the flash tools and the PROM's flash command only write it or compare it between PROM images, and no code uses the parsed value. A field that must sit at a fixed flash offset and that no code consumes points to a hardware reader of the record. | established for the absence of a reader (name search of the kernel source, the standalone firmware source, the flash-update command source); **inferred** for the conclusion | *software expectation* for the absence, *inferred* for the conclusion | the IP27 PROM configuration header (`CONFIG_TIME_CONST`), the IP27 PROM source (flash and execute commands), the IO6 PROM source (flash command), the flash-update command source for SN0, the PROM's configuration-library source (IP31 board code) |
 
 What the rows leave open: the time-constant word's meaning (a count of unknown unit, the same in every configuration the source
 builds; row 10 suggests hardware reads it), which chip drives SysAD, how the read is timed against the processor's reset release, and whether a mode word with bit 15
@@ -220,7 +220,7 @@ Command number `0x177`, table entry at payload offset `0x13f9c0` (6.211: `0x13f9
 
 ### IP27 PROM flash commands
 
-- **Established** (source, the flash command handler in `stand/arcs/IP27prom/exec.c`): the POD `flash` and `fflash` commands reprogram a remote
+- **Established** (source, the flash command handler in the IP27 PROM source (flash and execute commands)): the POD `flash` and `fflash` commands reprogram a remote
   node's flash from the running PROM's text, overlaying `ip27config_t` at offset `0x60` of the first block, after zeroing the
   target's CPU enables; the local node is refused ("Can't flash local node"). `flash` copies the running PROM's own record
   (re-adjusting the checksum word); `fflash` prompts. The editor edits fields by mask and never touches `ME`. After the flash it sets both CPU enables to 1 and sends each CPU an NMI;
@@ -238,11 +238,11 @@ Command number `0x177`, table entry at payload offset `0x13f9c0` (6.211: `0x13f9
   with it clear when the code is 1 (`0x1fc1d4e8`); the source passes 0 for `flash` and 1 for `fflash`. Three grammar actions pass
   the codes 2, 1 and 0 (`0x1fc35b60`, `0x1fc35b90`, `0x1fc35bc0`). Which action belongs to which command was not decoded from the
   grammar tables; code 2 for `powerflash` is the reading that fits.
-- **Established** (`stand/arcs/IO6prom/flashprom.c`, the full-configuration entry of the `flash` command, `-F`): the word starts from fixed
+- **Established** (the IO6 PROM source (flash command), the full-configuration entry of the `flash` command, `-F`): the word starts from fixed
   defaults, K0 algorithm 5, secondary-cache block size 1 and memory endianness 1 (big-endian), which a comment calls
   unnecessary to change, and the prompts cover only cache size, the tandem bit, the two clock divisors, the cache tap and
   outstanding requests.
-- **Established** (`irix/cmd/flashio/flashio_sn0.c`, lines 1940 to 1990): IRIX `flash` with its configuration options (`-f`,
+- **Established** (the flash-update command source for SN0, lines 1940 to 1990): IRIX `flash` with its configuration options (`-f`,
   `-F`) fixes the memory-endianness field to 1. The prompt for it is present only inside a block comment that disables a group of
   prompts as fixed settings. Without those options (lines 1185 to 1250) it copies the node's existing flash record into the new
   image, so a mode word with bit 15 clear survives an ordinary IRIX flash; only the R12000 module table (`ip31_get_config`, every
@@ -260,7 +260,7 @@ The sequence the stock code supports, in order:
 1. Build a record whose mode word has bit 15 clear: the stock PROM's own default word becomes `0x52192785` on IP35 and
    `0x12112785` on IP27 (the shipped default `0x5219a785` and `0x1211a785` with `0x8000` cleared; derived arithmetic). Only the
    raw-entry prompts (IP35 `setmodebits`, IP27 6.156 `powerflash`) can produce it; the menus and IRIX `flash -f` or `-F` force `ME` to 1.
-2. Keep the image sum right. The PROM text must add to zero modulo 256: the PROM's copy-to-RAM step (`stand/arcs/IP27prom/memory.c`) sums
+2. Keep the image sum right. The PROM text must add to zero modulo 256: the PROM's copy-to-RAM step (the IP27 PROM source (memory sizing)) sums
    the copy in RAM and, when diagnostics are on, reports "PROM checksum is incorrect" otherwise, and both PROMs carry the same
    strings. The record's own checksum word (`+0x34`) exists to keep the sum unchanged after an edit: each writer sets it to the running
    PROM record's byte sum minus the new record's byte sum, modulo 256 (IP27 source `copy_buffer_adj_sum` and IRIX `flash`; IP35 6.210
@@ -326,15 +326,15 @@ None for IP27 or IP35. **Established as absences in the held material:**
   LE from the compiler's byte-order macro), but every IP27, IO6 and IP35 image held is big-endian, and neither CPU PROM tests the
   processor's byte order at start-up. The IP27 PROM source has a small helper that reads Config bit 15, with no caller. No IP35
   PROM source directory exists in the tree.
-- The shipped NVRAM layout for the Origin 200/2000 (`irix/kern/sys/SN/nvram.h`) still lists a byte that says whether to run the
+- The shipped NVRAM layout for the Origin 200/2000 (the SN NVRAM header) still lists a byte that says whether to run the
   PROM big- or little-endian, copied from the Everest layout. No code in the tree reads it for these boards; the one reader is in the
-  Everest PROM source (`stand/arcs/IP19prom/config.c`), where it sits in a block that is compiled out.
+  Everest PROM source (the IP19 PROM source (configuration code)), where it sits in a block that is compiled out.
 - Linux: `SGI_IP27` selects `SYS_SUPPORTS_BIG_ENDIAN` and not `SYS_SUPPORTS_LITTLE_ENDIAN` (Linux `arch/mips/Kconfig`, Linux 7.2
   release candidate as held).
 - **Sibling context, not graded for IP27 or IP35:** the Everest R4400 CPU PROM has code to choose its byte order from a
-  non-volatile byte and reset the machine when a processor disagrees (`stand/arcs/IP19prom/config.c`, `set_endianess`;
-  `irix/kern/sys/EVEREST/IP19.h`, `EV_BE_LOC` and `EAROM_BE_MASK`). The Everest R10000 board's PROM source also holds
-  per-configuration mode-word data, with the endianness field 1, in the PROM image (`stand/arcs/IP25prom/ip25config.s`). So SGI
+  non-volatile byte and reset the machine when a processor disagrees (the IP19 PROM source (configuration code), `set_endianess`;
+  the IP19 board header, `EV_BE_LOC` and `EAROM_BE_MASK`). The Everest R10000 board's PROM source also holds
+  per-configuration mode-word data, with the endianness field 1, in the PROM image (the IP25 PROM source (processor mode-word data)). So SGI
   had a firmware route to a byte-order choice on the earlier R4400 servers, which it did not carry to these boards (inferred
   from the absence above).
 

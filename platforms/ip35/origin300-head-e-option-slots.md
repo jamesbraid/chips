@@ -5,7 +5,7 @@ XBridge's second PCI head, widget 14 ("head E"), and which of the XBridge's eigh
 pins of those option slots drive? What do the IRIX PCI setup and the IP35 PROM expect, and does the PROM look at those
 slots at all?
 
-Method. The public IRIX 6.5.7 source tree (`irix-657m-src`, `irix/kern/io/pcibr.c`, `irix/kern/io/vme/xiovme.c`); the
+Method. The public IRIX 6.5.7 source tree (`irix-657m-src`, the kernel PCI Bridge driver, the kernel Crosstalk VME driver); the
 shipped IRIX 6.5.30 IP35 objects `pcibr.o` and `xbridge.o` (`usr/cpu/sysgen/IP35boot/`), read with the repository's
 host-side routine reader and a plain Capstone listing; the shipped IP35 PROM 6.210 (outer segment, addresses are
 `0x1fc00000` plus the offset, payload SHA-256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`); the
@@ -47,10 +47,10 @@ software expectation of the hardware, not a measurement of it.
 ## 2. The interrupt-input rule
 
 - **IRIX 6.5.7 source** (established for that release). The Bridge driver's default mapping from a device number and
-  an INTx letter to an interrupt input is in `pcibr_intr_bits` (`irix/kern/io/pcibr.c`, about lines 5218 to 5247). A and
+  an INTx letter to an interrupt input is in `pcibr_intr_bits` (the kernel PCI Bridge driver, about lines 5218 to 5247). A and
   C give the input with the device's own number; B and D give the input with bit 2 of the number flipped, which is
   the other half of the eight. Devices 8 and up get no input. The only caller that replaces this rule is the VME-over-XIO
-  driver, which registers its own through `pcibr_hints_intr_bits` (`irix/kern/io/vme/xiovme.c`, line 81).
+  driver, which registers its own through `pcibr_hints_intr_bits` (the kernel Crosstalk VME driver, line 81).
 - **IRIX 6.5.30, IP35 objects** (established). `pcibr_intr_bits` in `pcibr.o` (`0x7534` to `0x7580`, 19 instructions,
   read whole) computes the same two cases (masks `0x5` for A and C, `0xa` for B and D, `xori 4`) and returns 0 for a
   device number at or above a count its caller passes in. `pcibr_intr_alloc` (`0x78cc`) passes the bridge's last

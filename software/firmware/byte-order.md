@@ -261,7 +261,7 @@ is what the images say they do:
 ## The `get_endian` routine (IP27 and IP35 PROMs)
 
 The IP27 PROM source has a four-instruction leaf routine named `get_endian` that returns 1 when Config bit 15 is clear (little-endian)
-and 0 when it is set (`stand/arcs/IP27prom/libasm.s`, declared in `libasm.h`). It only reads: `mfc0` Config, shift right 15, mask 1, exclusive-or
+and 0 when it is set (the IP27 PROM source (assembly helpers), declared in `libasm.h`). It only reads: `mfc0` Config, shift right 15, mask 1, exclusive-or
 with 1, return. Established, rated *software expectation*. It sets, selects and drives nothing, so it is not an agent that loads or changes the
 mode bits.
 
@@ -300,35 +300,33 @@ mode bits.
 
 ## What the 6.5.7 firmware source adds
 
-Source: the IRIX 6.5.7 tree, `stand/arcs/` (the standalone firmware) and `irix/include/make/` (product definitions), read at each
+Source: the IRIX 6.5.7 tree, the standalone firmware source and the IRIX product build definitions, read at each
 site named. Where a held image covers the same code, the sections above read it; the offsets and strings here were checked against the
 held IP22 5.3 Rev E, IP24 5.3 Rev B10 and IP28 6.2 Rev A images only where said, and not against the IP20 4.0.5D image, which was not at
 hand. Each item is established as what the source says, rated *software expectation*, unless marked.
 
-- **One little-endian product exists in the build rules.** The product definition for a little-endian Indigo (`irix/include/make/4D40LEdefs`,
+- **One little-endian product exists in the build rules.** The product definition for a little-endian Indigo (the IRIX product build definitions;
   comments: kernel and standalone tree for every IP20 graphics option) is the only one in the directory that sets the compiler and linker
-  byte-order flag; the rest leave it empty. `stand/arcs/ENDIANdefs` turns the flag into an `EL` or `BE` path component, so each standalone
+  byte-order flag; the rest leave it empty. The PROM byte-order build rules turn the flag into an `EL` or `BE` path component, so each standalone
   library has a separate output directory per order. The IP20, IP22, IP26, IP28, IP30 and baseio makefiles all include it. No held image is
   built this way (above), so the product is a capability, not a shipped artefact.
-- **The reset-time test is absent from network-boot builds and has an IP20-only second half.** In both `IP20prom/csu.s` and
-  `IP22prom/csu.s` the Config.BE test and the flip call sit inside a conditional that network-boot builds leave out. A big-endian build
+- **The reset-time test is absent from network-boot builds and has an IP20-only second half.** In both the IP20 and IP22 PROM start-up code the Config.BE test and the flip call sit inside a conditional that network-boot builds leave out. A big-endian build
   flips when `BE` is clear (the held images), a little-endian build when it is set. The
   IP20 source then reads the HPC1 endian word (the word at `0x1fb800c0`), and a big-endian build zeroes it if its CPU bit is set while a
   little-endian build sets that bit if it is clear; a comment says no reset is needed afterwards because the MC and the R4000 already
   know. The IP20 little-endian build also adds the HPC-little bit (`0x2000`) to the CPUCTRL1 value that the big-endian build writes as
   `0x1016`, and its initial CPUCTRL0 differs by the MC little-endian select (`0x40000`). This is the source behind the IP20 page's HPC
   and CPUCTRL1 readings (platforms/ip20/prom-software.md); the value `0x1016` matches the image.
-- **Three copies of the flip routine, one address difference.** `IP20prom/r4k_eerom.s`, `IP22prom/r4k_eerom.s` and
-  `lib/libsk/ml/r4k_eerom.s` all XOR `0x8400` into word 0 and then store the CPUCTRL0 warm-restart bit. The IP20 copy derives the EEROM
+- **Three copies of the flip routine, one address difference.** The IP20 and IP22 PROM copies and the standalone library's copy of the serial-EEROM routines all XOR `0x8400` into word 0 and then store the CPUCTRL0 warm-restart bit. The IP20 copy derives the EEROM
   address from the register's big-endian address with bit 2 flipped (MC `+0x30`), the IP22 copy hard-codes `+0x34`, matching the table above.
   The CPUCTRL0 store uses the big-endian address with bit 2 flipped, `0x1fa00000`, in all three. Only the shared-library copy adds a run
   of 20 no-ops, commented as the up-to-2.4 microsecond wait before the read data is valid. The PROM copies' ready wait never gives up and
   flashes the LED instead (IP20 toggles the console-LED bit, IP22 the HPC3 write register's LED bits); the `endian` command's own wait
   gives up after about 20 ms and returns an error.
-- **The two bits in word 0.** The `endian` command's file, `lib/libsk/cmd/endian_cmd.c`, defines `0x0400` as the big-endian bit and `0x8000` as the little-endian bit
+- **The two bits in word 0.** The `endian` command's file, the byte-order command, defines `0x0400` as the big-endian bit and `0x8000` as the little-endian bit
   and the command clears both before setting one, so the PROM's XOR of `0x8400` is a swap only while exactly one is set. This is the source
   behind the IP22 reset page's word-0 table; the roles themselves are grounded there in the MC specification and the R4000 manual.
-- **The `endian` monitor command is debug-only and the shipped images agree.** `lib/libsk/cmd/endian_cmd.c` reads word 0, replaces the two
+- **The `endian` monitor command is debug-only and the shipped images agree.** the byte-order command reads word 0, replaces the two
   bits and writes it back without restarting. It builds only for R4000-class boards that are not Everest, IP30 or IP32, and the IP20 and
   IP22 command tables list it, under a dot-prefixed name, only in debug builds. The IP28 table has no entry, although the IP28 and IP30
   inventories list the file. No `endian -(b|l)` string is in the held IP22, IP24 or IP28 images. Established.
@@ -339,20 +337,20 @@ hand. Each item is established as what the source says, rated *software expectat
   does) and the start-up tune sets every audio DMA port big-endian, each with a comment saying so. Neither directory has a Config.BE test or
   an EEROM write.
 - **IP27 and baseio set MemEnd to big-endian in the default mode word.** The baseio flash-programming code builds the default R10000 mode
-  word with Config bit 15 (MemEnd) set, commented as big-endian, and then prompts for the other fields (`IO6prom/flashprom.c`); the IP27
+  word with Config bit 15 (MemEnd) set, commented as big-endian, and then prompts for the other fields (the IO6 PROM source's flash command); the IP27
   PROM edits other fields of the stored word and has no byte-order prompt. A routine that prints MemEnd as part of a mode-word dump exists in
-  `lib/libkl/ml/SN0.c`. Nothing calls the `get_endian` helper (see the section above), so it reports nothing to any caller.
+  the PROM's configuration-library source (SN0 code). Nothing calls the `get_endian` helper (see the section above), so it reports nothing to any caller.
 - **No IP35 PROM source.** The 6.5.7 tree has no IP35 firmware directory, and no PROM source exists in the 6.5.5 tree (it holds the
   kernel and root only). The IP35 bytes are in the images above, not in source.
 - **An NT build variant of the IP20 PROM is compiled in by one flag.** The flag changes: a monitor command `nt DISK:PART [d|n]`
-  (`lib/libsc/cmd/nt_cmd.c`) that builds an ARC-style disk path, stores it in `SystemPartition` and `OSLoadPartition`, and sets
+  (the PROM's standalone command source) that builds an ARC-style disk path, stores it in `SystemPartition` and `OSLoadPartition`, and sets
   `OSLoadOptions` to `nodebug` or empty; the device tree, where the HPC becomes the parent of Ethernet, SCSI, serial and audio
-  (`IP20prom/IP20conf.cf`); the order of configuration classes and types, with memory last (`irix/kern/sys/arcs/hinv.h`,
-  `lib/libsc/cmd/hinv_cmd.c`), and no memory line in the inventory print; and the alternate NVRAM defaults used when a run-time flag says
-  the CPU is little-endian (`lib/libsk/ml/nvram.c`): `SystemPartition` and `OSLoadPartition` at SCSI disk 1 partition 1, loader
-  `osloader.exe`, load file `\nt\system\ntoskrnl.exe`, host id 6. The flag is set by a probe in `lib/libsk/ml/hpc.c` (it stores a word
+  (the IP20 PROM source's configuration file); the order of configuration classes and types, with memory last (the ARCS hardware-inventory header,
+  the PROM's `hinv` command source), and no memory line in the inventory print; and the alternate NVRAM defaults used when a run-time flag says
+  the CPU is little-endian (the PROM's standalone library NVRAM code): `SystemPartition` and `OSLoadPartition` at SCSI disk 1 partition 1, loader
+  `osloader.exe`, load file `\nt\system\ntoskrnl.exe`, host id 6. The flag is set by a probe in the PROM's standalone library HPC code (it stores a word
   and looks at the first byte), which also sets or clears the five HPC1 endian bits to match. The flag is defined in the shared library
-  (`lib/libsk/ml/nvram.c`), not left undefined. No makefile in the tree defines the flag, so which build used it is not shown. Only IP20 code and the shared
+  (the NVRAM code), not left undefined. No makefile in the tree defines the flag, so which build used it is not shown. Only IP20 code and the shared
   libraries mention it. The public Linux `arch/mips/include/asm/fw/arc/hinv.h` carries the same flag and the same class and type
   reordering (checked in the current tree and in the linux-mips, linux-history and linux-fullhistory trees), so the reordering is public.
   The held IP20 4.0.5D image carries the alternate-defaults table, so it was built with the flag (inferred from the table being compiled
@@ -361,8 +359,8 @@ hand. Each item is established as what the source says, rated *software expectat
   R4000 boot-time mode stream is the first 32 bytes of a serial EAROM, one per CPU slice, and bit 2 of byte 0 is the byte order (1 big). At
   start-up the boot master announces its own EAROM's preference ("Big endian" or "little endian") on the console and the system controller
   display, interrupts the slaves with it (levels 4 and 5), each disagreeing slave rewrites its own EAROM and asks for a reset, and the master
-  resets the whole machine (`IP19prom/config.c`, `slave.s`; the banner prints `LE` or `BE`). A power-on-diagnostic command `big N` writes
-  the master's bit and prints the write count (`IP19prom/pod.c`, `pod_parse.c`). The IP25 board has no EAROM: the R10000 mode word (bit 15
+  resets the whole machine (the IP19 PROM source's configuration and slave-start code; the banner prints `LE` or `BE`). A power-on-diagnostic command `big N` writes
+  the master's bit and prints the write count (the IP19 PROM source's POD monitor). The IP25 board has no EAROM: the R10000 mode word (bit 15
   memory endian) is linked into the CPU PROM at physical `0x1fc00400`, set for big-endian in every variant in the tree, and the PROM has no
   switch. The shared flip macros (`include/biendian.h`) address PROM strings with the low two address bits flipped when the CPU is
   little-endian, and the UART, NVRAM and MC3 access paths switch with order. This is source only (CPU PROM binaries are not held); the

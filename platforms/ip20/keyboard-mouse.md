@@ -20,7 +20,7 @@ Nothing was measured on a keyboard or mouse.
 - **[public]** The reference pages keyboard(7) and mouse(7) (electrical interface, key codes, control bytes, packet) and pckeyboard(7), as
   shipped in the IRIX 6.5 base installation (`usr/share/catman/a_man/cat7/keyboard`, `mouse`, `pckeyboard`). An earlier version of this
   page read the same text from the source tree's manual-page directory; the shipped pages carry every fact used here.
-- **[source]** IRIX source tree `stand/arcs/lib/libsk/io/sgi_kbd.c` (the PROM's keyboard driver for IP20). Used only for names (the
+- **[source]** IRIX source tree the PROM's standalone library source (keyboard driver) (the PROM's keyboard driver for IP20). Used only for names (the
   type names, `US_KBD`, the `_prom` build flag) and for the delay constant of the lamp chase; every behaviour on this page was re-read
   from the binaries. The two header files that driver includes (`sys/kbd.h`, `sys/gfx_kb.h`) are not in the tree, so the numeric values
   of the protocol constants come from the reference pages and the binaries below.
@@ -332,7 +332,7 @@ page's open item about the wire format.
   mouse plugged into the keyboard; the Indy, Indigo2, O2, Octane and Onyx2 use a PS/2 keyboard with a different scan code set
   (pckeyboard(7)). The mouse is likewise the serial mouse on the same systems and a PS/2 mouse on the others (mouse(7)). So the protocol
   on this page is the 4D-series protocol, not the Indy's.
-- **[public]** NetBSD's driver comment targets IP12 and IP20 together. **[source]** The PROM driver `sgi_kbd.c` is built for IP20 and Everest
+- **[public]** NetBSD's driver comment targets IP12 and IP20 together. **[source]** The PROM driver the PROM keyboard driver is built for IP20 and Everest
   and sends the same request. So the R3000 Indigo's keyboard is the same device (**inferred**, from the NetBSD comment alone for QEMU
   purposes; the R3000 PROM was not read here).
 - **[public]** The keyboard connector differs between systems (DB-15, DB-9 on the 4D/20 and 4D/25, DIN-6 on newer boards); the signals
@@ -363,9 +363,9 @@ Independent check of the page as first written. Re-read: the shipped keyboard(7)
 files, the IP20 objects `keyboard.o`, `kern_kb.o`, `gfx_kb.o`, `table.o`, `mouse.o` (disassembled, offsets object-relative) and both PROM images
 (4.0.5D and 4.0.5G; the keyboard configuration, keymap selection, translation and mouse routines are the same code in both apart from data addresses).
 
-- **Provenance fixed.** The manual pages had been read from the source tree and tagged [public], and `sgi_kbd.c` was tagged [public] in several
+- **Provenance fixed.** The manual pages had been read from the source tree and tagged [public], and the PROM keyboard driver was tagged [public] in several
   places. The shipped reference pages carry every fact taken from them (key legends and marks, control bytes, 0.65 s and 28 a second, the
-  two-byte configuration reply, mouse packet), so they are cited as published. `sgi_kbd.c` is now [source], and only the names `US_KBD`, the
+  two-byte configuration reply, mouse packet), so they are cited as published. the PROM keyboard driver is now [source], and only the names `US_KBD`, the
   compose type and `_prom`, the claim that the driver is built for Everest, and the delay constant behind the lamp-chase slip rest on it alone.
 - **Confirmed against the binaries.** All 111 key records (kernel table, +1 and +60 storage, types, strings; the two PROM maps are identical
   to each other); key bytes and the reserved, no-repeat and no-click marks for keys 0 to 109 against the shipped legend list; the XKB offset of

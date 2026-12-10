@@ -2515,7 +2515,6 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":6124,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":6183,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/pic/README.md#review-prom-set-up-of-a-pic","grade":"named-only","row":6189,"section":"Review (PROM set-up of a PIC)","state":"To do"}
-{"doc":"references/indigo-challenge-era-holdings.md#shared-boards-mc-hpc1-everest-backplane-ebus-io4-and-options","grade":"named-only","row":6199,"section":"Shared boards: MC, HPC1, Everest backplane, EBus, IO4 and options","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":6327,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#1-identity","grade":"named-only","row":6328,"section":"1. Identity","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":6333,"section":"Differences by device","state":"To do"}
@@ -6578,7 +6577,6 @@
 {"doc":"platforms/ip20/netboot.md#tftp-client-established-0xbfc232fc-open-0xbfc23598-read-0xbfc236c8-and-0xbfc2387c-receive-0xbfc23c1c-ack-0xbfc23cf0-abort","grade":"named-only","row":24549,"section":"TFTP client (established, `0xbfc232fc` open, `0xbfc23598` read, `0xbfc236c8` and `0xbfc2387c` receive, `0xbfc23c1c` ack, `0xbfc23cf0` abort)","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":24599,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/pic/README.md#review-prom-set-up-of-a-pic","grade":"named-only","row":24605,"section":"Review (PROM set-up of a PIC)","state":"To do"}
-{"doc":"references/indigo-challenge-era-holdings.md#shared-boards-mc-hpc1-everest-backplane-ebus-io4-and-options","grade":"named-only","row":24615,"section":"Shared boards: MC, HPC1, Everest backplane, EBus, IO4 and options","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":24657,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":24658,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":24662,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -9653,7 +9651,6 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":37688,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":37747,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/pic/README.md#review-prom-set-up-of-a-pic","grade":"named-only","row":37753,"section":"Review (PROM set-up of a PIC)","state":"To do"}
-{"doc":"references/indigo-challenge-era-holdings.md#shared-boards-mc-hpc1-everest-backplane-ebus-io4-and-options","grade":"named-only","row":37763,"section":"Shared boards: MC, HPC1, Everest backplane, EBus, IO4 and options","state":"To do"}
 {"doc":"platforms/ip32/prom-firmware-console.md#receive-and-transmit","grade":"named-only","row":37810,"section":"Receive and transmit","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":37813,"section":"Window and how it is reached","state":"To do"}
 {"doc":"platforms/ip30/prom-pci-assignment.md#short-answers","grade":"named-only","row":37814,"section":"Short answers","state":"To do"}
@@ -12912,7 +12909,6 @@
 {"doc":"platforms/ip20/netboot.md#tftp-client-established-0xbfc232fc-open-0xbfc23598-read-0xbfc236c8-and-0xbfc2387c-receive-0xbfc23c1c-ack-0xbfc23cf0-abort","grade":"named-only","row":54763,"section":"TFTP client (established, `0xbfc232fc` open, `0xbfc23598` read, `0xbfc236c8` and `0xbfc2387c` receive, `0xbfc23c1c` ack, `0xbfc23cf0` abort)","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":54813,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/pic/README.md#review-prom-set-up-of-a-pic","grade":"named-only","row":54819,"section":"Review (PROM set-up of a PIC)","state":"To do"}
-{"doc":"references/indigo-challenge-era-holdings.md#shared-boards-mc-hpc1-everest-backplane-ebus-io4-and-options","grade":"named-only","row":54829,"section":"Shared boards: MC, HPC1, Everest backplane, EBus, IO4 and options","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":54870,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":54871,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":54875,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -16478,7 +16474,6 @@
 {"doc":"platforms/ip20/netboot.md#tftp-client-established-0xbfc232fc-open-0xbfc23598-read-0xbfc236c8-and-0xbfc2387c-receive-0xbfc23c1c-ack-0xbfc23cf0-abort","grade":"named-only","row":71332,"section":"TFTP client (established, `0xbfc232fc` open, `0xbfc23598` read, `0xbfc236c8` and `0xbfc2387c` receive, `0xbfc23c1c` ack, `0xbfc23cf0` abort)","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":71373,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/pic/README.md#review-prom-set-up-of-a-pic","grade":"named-only","row":71379,"section":"Review (PROM set-up of a PIC)","state":"To do"}
-{"doc":"references/indigo-challenge-era-holdings.md#shared-boards-mc-hpc1-everest-backplane-ebus-io4-and-options","grade":"named-only","row":71389,"section":"Shared boards: MC, HPC1, Everest backplane, EBus, IO4 and options","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":71427,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":71428,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":71432,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -20100,7 +20095,6 @@
 {"doc":"platforms/ip20/netboot.md#tftp-client-established-0xbfc232fc-open-0xbfc23598-read-0xbfc236c8-and-0xbfc2387c-receive-0xbfc23c1c-ack-0xbfc23cf0-abort","grade":"named-only","row":89340,"section":"TFTP client (established, `0xbfc232fc` open, `0xbfc23598` read, `0xbfc236c8` and `0xbfc2387c` receive, `0xbfc23c1c` ack, `0xbfc23cf0` abort)","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":89390,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/pic/README.md#review-prom-set-up-of-a-pic","grade":"named-only","row":89396,"section":"Review (PROM set-up of a PIC)","state":"To do"}
-{"doc":"references/indigo-challenge-era-holdings.md#shared-boards-mc-hpc1-everest-backplane-ebus-io4-and-options","grade":"named-only","row":89406,"section":"Shared boards: MC, HPC1, Everest backplane, EBus, IO4 and options","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":89448,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#what-hdspo-does-53","grade":"named-only","row":89449,"section":"What `hdsp.o` does (5.3)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":89453,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -21025,7 +21019,7 @@
 {"doc":"software/kernel/ip35/usb-ohci-driver.md#attach-which-pci-functions-the-driver-takes","grade":"named-only","row":94305,"section":"Attach: which PCI functions the driver takes","state":"To do"}
 {"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":94309,"section":"DMA: which memory is swapped","state":"To do"}
 {"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":94398,"section":"DMA: which memory is swapped","state":"To do"}
-{"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"understood","row":94399,"section":"DMA: which memory is swapped","state":"Done"}
+{"doc":"software/kernel/ip35/usb-ohci-driver.md#attach-which-pci-functions-the-driver-takes","grade":"named-only","row":94399,"section":"Attach: which PCI functions the driver takes","state":"To do"}
 {"doc":"software/kernel/ip35/usb-ohci-driver.md#root-hub-power-over-current-reset-usb_ohci_rh_init-0x10b8-and-the-routines-it-feeds-read-in-full","grade":"named-only","row":94401,"section":"Root hub: power, over-current, reset (`usb_ohci_rh_init` 0x10b8 and the routines it feeds, read in full)","state":"To do"}
 {"doc":"software/kernel/ip35/usb-ohci-driver.md#dma-which-memory-is-swapped","grade":"named-only","row":94402,"section":"DMA: which memory is swapped","state":"To do"}
 {"doc":"software/kernel/ip35/usb-ohci-driver.md#root-hub-power-over-current-reset-usb_ohci_rh_init-0x10b8-and-the-routines-it-feeds-read-in-full","grade":"named-only","row":94404,"section":"Root hub: power, over-current, reset (`usb_ohci_rh_init` 0x10b8 and the routines it feeds, read in full)","state":"To do"}

@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 07aae9f5104ca4802b815a119bfe33d4af5f74a47ad083960bb61bc5245242cf */
+/* input sha256 39b23416d3b3049bd7a950ffd322ed0b6a41135c146902e29202cb56c0bc0f60 */
 /* HAL1 audio gate array behind the Indigo's DSP56001 (R3000 and R4000 boards)
  */
 #ifndef HAL1_GEN_H
@@ -16,15 +16,15 @@
  * diagnostics build the byte as the host's gain value shifted left two bits OR
  * the select, one word for microphone and one for line. The diagnostic also
  * stores 0xfe to this register and then 0xfc and 0xfe to register 1 under the
- * comment 'calibrate the ADC' before anything else (audiotst.asm only; the PROM
- * program never writes registers 0 or 1). A model can ignore the register
- * unless it produces sound; a qtest of the DSP-visible side can write and read
- * nothing back (there is no read path). The microcode writes 0x32 at start-up
- * (gain index 12, microphone) and later masks the client's value with 0xfc, so
- * bits 7:2 are the index. The shipped audio diagnostic names the gain part as
- * an AD7118 and expects 1.5 dB of attenuation per index (its expected powers
- * fall by 10^0.15 per index; index 11 is 16.5 dB, index 14 21.0 dB), over 45
- * indices (0 to 44).
+ * comment 'calibrate the ADC' before anything else (the audio diagnostic DSP
+ * program only; the PROM program never writes registers 0 or 1). A model can
+ * ignore the register unless it produces sound; a qtest of the DSP-visible side
+ * can write and read nothing back (there is no read path). The microcode writes
+ * 0x32 at start-up (gain index 12, microphone) and later masks the client's
+ * value with 0xfc, so bits 7:2 are the index. The shipped audio diagnostic
+ * names the gain part as an AD7118 and expects 1.5 dB of attenuation per index
+ * (its expected powers fall by 10^0.15 per index; index 11 is 16.5 dB, index 14
+ * 21.0 dB), over 45 indices (0 to 44).
  */
 /* adc_left: w8, space hal1, reset unknown */
 #define HAL1_ADC_LEFT_OFFSET                         0x0u /* inferred */
@@ -56,11 +56,12 @@
  * not start' ones; the low three bits take the values 0, 1 and 7; bits 3 and 6
  * appear only in the 0x1f and 0x5f test variants. What the individual bits do
  * is unknown. The PROM program stores 0x01 (binary, both builds); the other
- * values are audiotst.asm only. A model needs only to accept the writes. The
- * IRIX microcode writes 6 then 7 at start-up and keeps its copy of the register
- * in a variable whose bit 4 it sets when the digital input is selected and
- * clears when an analogue input is, so bit 4 is the receiver go bit it uses (as
- * the diagnostics' values suggest); the microcode changes nothing else.
+ * values are the audio diagnostic DSP program only. A model needs only to
+ * accept the writes. The IRIX microcode writes 6 then 7 at start-up and keeps
+ * its copy of the register in a variable whose bit 4 it sets when the digital
+ * input is selected and clears when an analogue input is, so bit 4 is the
+ * receiver go bit it uses (as the diagnostics' values suggest); the microcode
+ * changes nothing else.
  */
 /* aes_ctl: w8, space hal1, reset unknown */
 #define HAL1_AES_CTL_OFFSET                          0x2u /* inferred */
@@ -127,18 +128,19 @@
  * stored, including 0x0f, which the diagnostic uses both to 'enable soft
  * interrupts' and to 'disable all interrupts', so the soft interrupt is either
  * never maskable by this register or enabled by the same bits-3:0-high value;
- * bit 4 itself has no demonstrated role. Basis: audiotst.asm only; the PROM
- * program never writes this register. The interrupt output reaches the DSP's
- * IRQB pin. The IRIX microcode writes 0x0f (all four masked) at start-up and
- * 0x02 once its transmit sequence is running; with the active-low sense that
- * leaves the receive block, transmit block and transmit non-audio sources
- * enabled and the receive non-audio source masked, which is what a
- * transmitter-driven microcode needs (it polls and services exactly those). The
- * opposite sense would enable only the one source the microcode has no use for.
- * Bit 4 is never set: the microcode stores only 0x0f, 0x02 and 0x00 here (0x00
- * in its receive block handler, enabling the receive non-audio source until
- * that handler stores 0x02), and no program stores a value with bit 4 set; its
- * function, and whether the soft interrupt is maskable at all, is unknown.
+ * bit 4 itself has no demonstrated role. Basis: the audio diagnostic DSP
+ * program only; the PROM program never writes this register. The interrupt
+ * output reaches the DSP's IRQB pin. The IRIX microcode writes 0x0f (all four
+ * masked) at start-up and 0x02 once its transmit sequence is running; with the
+ * active-low sense that leaves the receive block, transmit block and transmit
+ * non-audio sources enabled and the receive non-audio source masked, which is
+ * what a transmitter-driven microcode needs (it polls and services exactly
+ * those). The opposite sense would enable only the one source the microcode has
+ * no use for. Bit 4 is never set: the microcode stores only 0x0f, 0x02 and 0x00
+ * here (0x00 in its receive block handler, enabling the receive non-audio
+ * source until that handler stores 0x02), and no program stores a value with
+ * bit 4 set; its function, and whether the soft interrupt is maskable at all,
+ * is unknown.
  */
 /* int_enable: w8, space hal1, reset unknown */
 #define HAL1_INT_ENABLE_OFFSET                       0x7u /* inferred */

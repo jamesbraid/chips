@@ -7,9 +7,9 @@ there is no `devices/gio32` page: arbitration, error reporting and slot sizing l
 interrupt lines in [INT2](../../devices/int2/README.md). Window addresses repeat the [address map](address-map.md); interrupt bit
 numbers repeat the [routing table](interrupts.md).
 
-Labels follow [AGENTS.md](../../AGENTS.md). Sources, in evidence order: *IRIX source* is the public tree (`irix/kern/ml/IP20.c`,
-`irix/kern/sys/giobus.h`, `irix/kern/sys/IP20.h`, `irix/kern/sys/mc.h`, `irix/kern/master.d/system.gen`,
-`stand/arcs/lib/libsk/graphics/LIGHT/lg1_init.c`, `stand/arcs/lib/libsk/graphics/EXPRESS/gr2_init.c`); *PROM* is the Indigo PROM
+Labels follow [AGENTS.md](../../AGENTS.md). Sources, in evidence order: *IRIX source* is the public tree (the IP20 kernel board code,
+the GIO bus header, `sys/IP20.h`, `sys/mc.h`, the kernel system-configuration file,
+and the PROM's standalone library source for LG1 and GR2 graphics initialisation); *PROM* is the Indigo PROM
 4.0.5D (`070-8116-004`, listing addresses) and 4.0.5G (`070-8116-005`); *GIO spec* is the GIO bus specification, version 1.1 (draft),
 7 April 1992 (its chapter 2 is dated 6 May 1992); *MC spec* is the MC chip specification, revision 1.15; *NetBSD* is
 `sys/arch/sgimips/gio/gio.c`, `gioreg.h`, `grtwo.c`, `light.c` and `lightreg.h` (public driver, used to confirm). The GIO spec's
@@ -26,7 +26,7 @@ card, so it names no slot order; the kernel's own numbering is slot 0, slot 1, g
 
 | Slot (IRIX name, number) | Physical window | Size | Grade, source |
 |---|---|---|---|
-| graphics (`GIO_SLOT_GFX`, 2) | `0x1f000000`–`0x1f3fffff` | 4 MiB | **established**: `IP20.h` (`LIO_ADDR`, `LIO_GFX_SIZE` 4 MiB), MC spec section 4 (p. 22), `giobus.h` slot numbers. |
+| graphics (`GIO_SLOT_GFX`, 2) | `0x1f000000`–`0x1f3fffff` | 4 MiB | **established**: `sys/IP20.h` (`LIO_ADDR`, `LIO_GFX_SIZE` 4 MiB), MC spec section 4 (p. 22), `giobus.h` slot numbers. |
 | option slot 0 (`GIO_SLOT_0`, 0) | `0x1f400000`–`0x1f5fffff` | 2 MiB | **established**: GIO spec 2.11.1 (p. 2-13), MC spec p. 22, `system.gen` (`GIO_SLOT0` = `0x1f400000` as a kseg1 address), NetBSD. |
 | option slot 1 (`GIO_SLOT_1`, 1) | `0x1f600000`–`0x1f7fffff` per the GIO spec; the MC decodes `0x1f600000`–`0x1f9fffff` (4 MiB) | 2 MiB defined, 4 MiB decoded | **established** for both statements and they differ: the GIO spec says `0x1f800000`–`0x1f9fffff` is "reserved for future definition", the MC spec (p. 22) and the header's 6 MiB option-slot span (`LIO_GIO_SIZE`) cover it. What a read of `0x1f800000`–`0x1f9fffff` returns: **unknown**. |
 
@@ -36,7 +36,7 @@ the same range in the GIO spec and the MC spec). Option slot 1 answers `0x1f6000
 software defines anything there, so the upper half is an address no card answers (the same case as an empty slot). Neither PROM, nor
 IRIX, nor NetBSD touches it. **inferred** for what a read there does; the two specifications' text is **established**.
 
-`kmem_ioaddr` in `IP20.c` lets IRIX map `0x1f000000` for 4 + 6 MiB (the whole graphics-plus-option span), established.
+`kmem_ioaddr` in the IP20 board code lets IRIX map `0x1f000000` for 4 + 6 MiB (the whole graphics-plus-option span), established.
 The slot windows are 32-bit-wide on this board: `exp0_size_64`, `exp1_size_64` and `grx_size_64` in `gio64_arb` stay 0 (MC spec 5.9,
 p. 30–31: "For Indigo this should be 0"; NetBSD refuses pipelining on this board). The IP12 board has two configuration registers per
 slot at `0x1fa20000` and `0x1fa20004` (GIO spec 2.11.2, p. 2-13, `giobus.h`); they belong to the R3000 board's [`PIC1`](../../devices/pic1/README.md#gio-arbitration-and-timing) and are not part
@@ -66,7 +66,7 @@ Established by the GIO spec 2.10 (pp. 2-12 to 2-13), the `system.gen` comment an
 
 Who probes, on this board:
 
-- **IRIX kernel**: through the configuration file, not code in `IP20.c`. The only expansion-slot driver the IP20 build lists in
+- **IRIX kernel**: through the configuration file, not code in the IP20 board code. The only expansion-slot driver the IP20 build lists in
   `system.gen` is the FDDI card (`if_xpi`): it reads the 4-byte word at `GIO_SLOT1` then `GIO_SLOT0` and accepts it when the low byte is
   `0x01` (`ex_pr((r,GIO_SLOT1,4,1,0xff))`, lines 635 to 638). The graphics slot is not probed by this mechanism on the IP20 build (the
   graphics slot address is defined for the Indigo2 builds only). Established.
@@ -87,7 +87,7 @@ by the MC spec (5.17, p. 36: `TIME`, bit 10, "timeouts are enabled with the ABOR
   whether a device exists in a GIO32 slot"). On the R4000 board the MC does this: `cpuctrl1.abort_en` (bit 4) turns time-outs on and,
   if it is clear, "the system will hang on a bad GIO bus address" (MC spec 5.2, p. 28). The PROM sets it (`cpuctrl1` ← `0x1016`).
 - The MC records the failure in `gio_err_stat` bit 10 (`GIO_ERR_STAT_TIME`) and `gio_err_addr` (MC spec 5.16 and 5.17, p. 36; `mc.h`).
-  The kernel's bus-error code treats `TIME` and `PROM` as a plain bus error, not a memory parity error (`irix/kern/ml/IP20.c`,
+  The kernel's bus-error code treats `TIME` and `PROM` as a plain bus error, not a memory parity error (the IP20 kernel board code,
   `dobuserr_common`). **Established** (public IRIX source, the IP20 bus-error code). What a latched `TIME` costs: the handler first
   saves both MC error registers and clears them by writing zero, then a `TIME` or `PROM` bit, with no parity bit, takes the bus-error
   path. In user mode that is a SIGBUS to the process; in kernel mode, or on the idle stack, it is a panic ("IRIX Killed due to Bus
@@ -98,7 +98,7 @@ by the MC spec (5.17, p. 36: `TIME`, bit 10, "timeouts are enabled with the ABOR
 - The MC interrupts on every such error (INT2 / Cause bit 14 per [the routing table](interrupts.md)); if the failing access was a CPU
   **read** it also asserts the R4000 bus-error pin, so the CPU takes a data bus error exception and the interrupt handler saves and
   clears the MC registers first. A **write** to an empty slot produces the interrupt only. Both sentences are the kernel comment above
-  `dobuserre` in `IP20.c` (public IRIX source only: a QEMU manual page must not cite it). The MC spec says the same for the MC's unused
+  `dobuserre` in the IP20 board code (public IRIX source only: a QEMU manual page must not cite it). The MC spec says the same for the MC's unused
   and reserved regions (p. 22) and the GIO spec says only that the arbiter "generates a bus error interrupt" (2.7). So a pin on a read of
   an empty *option slot* is **inferred**, and see the headless graphics case below, which points the other way for the graphics window. IRIX therefore probes with a fault catcher (`badaddr`, which returns nonzero when the read faulted).
 - A reserved or unmapped address inside the MC's own physical map behaves the same way (bus error on read, interrupt on write; MC spec
@@ -133,7 +133,7 @@ Notes:
      result 1 is a designed outcome: it sets the LED amber and is then cleared from the failure mask (`0xbfc03248`–`0xbfc03270`), as the
      public `FAIL_NOGRAPHICS` flag does for the other Indigo-family PROMs. **established** (read in full).
   2. Nothing in that chain sets a no-fault jump (`0xbfc036cc`, `0xbfc0f6a8`, `0xbfc10320` contain no `setjmp`-style call) and the
-     exception vectors are already hooked and BEV cleared by then: the binary sets status to 0 at `0xbfc015e0` and calls POST at `0xbfc01604` (public `IP20prom/IP20.c`, `sysinit`, does the same in that order). A data bus
+     exception vectors are already hooked and BEV cleared by then: the binary sets status to 0 at `0xbfc015e0` and calls POST at `0xbfc01604` (public the IP20 board code, `sysinit`, does the same in that order). A data bus
      error there would reach the generic fault handler, which prints "Exception" and "Unexpected exception" (strings at `0xbfc530bc` and
      `0xbfc53068`) and stops. Interrupts are masked with status 0, so an MC bus-error *interrupt* alone is not taken. **established**
      for the software path.
@@ -155,14 +155,14 @@ Notes:
 - NetBSD probes LG1 differently (page-1 register at base + `0x47fc` reads `0x08000800`) and accepts GR2 at any of `0x1f000000`,
   `0x1f400000`, `0x1f600000`. Both are software expectations; the PROM's are the ones to model first.
 - LG1 board revision: base + `0x47e4` (after writing 4 to base + `0x47ec`): bits 2:0 board revision, bits 5:3 monitor type, bit 6 clear
-  when a video board is fitted (`lg1_init.c`, `Lg1InitInfo`; PROM `0xbfc0fa48`–`0xbfc0fa84`). GR2 revisions and video-backend board
-  revisions: `gr2_init.c`, not read in detail.
+  when a video board is fitted (the PROM's LG1 graphics initialisation, `Lg1InitInfo`; PROM `0xbfc0fa48`–`0xbfc0fa84`). GR2 revisions and video-backend board
+  revisions: the PROM's GR2 graphics initialisation, not read in detail.
 - The MC's physical map does not distinguish the graphics boards; `gio64_arb.grx_size_64` is 0 (32-bit), `grx_rt` and `grx_mst` are
   never set by IRIX (`GRX_MST` "should be zero for all devices that exist", MC spec p. 31).
 
 ## Interrupts
 
-Three lines, shared by every slot (GIO spec 2.9, p. 2-12; `IP20.h`; NetBSD `gio_intr_establish` uses one line for both option slots on
+Three lines, shared by every slot (GIO spec 2.9, p. 2-12; `sys/IP20.h`; NetBSD `gio_intr_establish` uses one line for both option slots on
 this board). Established.
 
 | GIO line | INT2 bit | Use |
@@ -182,16 +182,16 @@ A model needs no per-slot interrupt source for the first boards it supports: one
 - **Arbiter**: the MC (spec 2.1, pp. 6–7), not a separate chip. The slot and graphics bits in `gio64_arb` are `*_rt` (real time or long
   burst), `*_mst` (can be a bus master), `*_size_64` and `*_piped`. On the Indigo every size and pipelining bit is 0, `one_gio` is 1,
   `eisa_mst` 0 (MC spec 5.9). The PROM 4.0.5D never writes `gio64_arb` (reset `0x400` stays); the kernel keeps a software copy that
-  starts as `one_gio` alone, writes it in `mlreset`, and `setgioconfig(slot, flags)` (`IP20.c`) ORs a slot's `size_64`, `rt`, `mst` and
+  starts as `one_gio` alone, writes it in `mlreset`, and `setgioconfig(slot, flags)` (the IP20 board code) ORs a slot's `size_64`, `rt`, `mst` and
   `piped` bits in at the slot-0 bit positions (shifted left by one for slot 1) and rewrites the register. Established. The kernel never
   reads the register back (the MC has a read-corruption defect on silicon, per its comment). The graphics slot is not configured through
-  `setgioconfig`: its `grx_*` bits are never set. Established from `IP20.c`.
+  `setgioconfig`: its `grx_*` bits are never set. Established from the IP20 board code.
 - **DMA masters on GIO**: the MC's graphics DMA engine (virtual DMA to the graphics slot; see the [MC page](../../devices/mc/README.md#the-graphics-dma-engine-in-brief)),
   the HPC1 (SCSI, Ethernet, parallel and audio DMA, a 32-bit device here: `hpc_size_64` 0), and an option card if `exp*_mst` is set.
   The graphics board itself is a slave. EISA is absent. Endianness of option-card DMA is controlled by `cpuctrl1.exp0_fx`,
   `exp0_little`, `exp1_fx`, `exp1_little` (MC spec 5.2); the IRIX and PROM stores leave them clear. **inferred** from the stores.
 - **Timing**: `gio_memacc` is `0x34332` on this board (MC page). The kernel's burst and delay estimates assume a 33 MHz GIO clock
-  (`GIO_CYCLE` 30 ns in `IP20.c`: "assume 33 MHZ"); the actual GIO clock of the board is **unknown**. The spec's "about fifteen bus
+  (`GIO_CYCLE` 30 ns in the IP20 board code: "assume 33 MHZ"); the actual GIO clock of the board is **unknown**. The spec's "about fifteen bus
   clocks for a single-word read" is for the `PIC1` (IP12), not the MC.
 
 ## What the checks in a qtest or functional test can use

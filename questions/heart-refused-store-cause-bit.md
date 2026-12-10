@@ -9,6 +9,6 @@ Linux's header (db2ddb87143519e20a95aa36c60b36107b736a58) gives bit 41 a name bu
 - Reading B: unknown. No source states whether a processor store to an unclaimed address sets bit 41, sets bit 16,
   or raises an exception.
 
-Routes tried: the kernel probe routines (`badaddr`, `wbadaddr`), the IRIX `heart_err.c` trigger comment for bit 41
+Routes tried: the kernel probe routines (`badaddr`, `wbadaddr`), the IRIX the HEART error code trigger comment for bit 41
 (which covers non-word stores to PIU space, not unclaimed addresses). Next: the PROM error dump at
 `0xffffffffbfc16680`, read in full, which the README already lists.

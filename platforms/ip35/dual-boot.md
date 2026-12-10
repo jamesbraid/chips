@@ -10,7 +10,7 @@ the `+0x34` adjust), [IP27 power and reset domains](../ip27/power-and-reset-doma
 
 Sources, in addition to those pages: the IP35 PROM 6.210 and 6.211 payloads (the first doublewords and the record at `0x60`, read for this page),
 the IP27 PROM 6.156 payload, the MIPS R10000 Microprocessor User's Manual 2.0 (printed pp. 104, 163 to 166, 256 and 336), the public IRIX 6.5.7 header
-`irix/kern/sys/SN/nvram.h` and the PROM environment page. Nothing was run and no hardware was read.
+the SN NVRAM header and the PROM environment page. Nothing was run and no hardware was read.
 
 Ratings: the six ratings of the emulator manual-page format (*established*, *observed*, *software expectation*, *inferred*, *approximation*, *unknown*). Nothing is
 *observed* or an *approximation* here: no capture of a little-endian node and no emulator behaviour is cited. In the labels of

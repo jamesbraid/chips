@@ -2,7 +2,7 @@
 
 What runs on an Everest CPU board before the IO4 monitor, where each board keeps its byte order, and how the other processors are
 started. The CPU board's own reset PROM is not among the PROM images we hold, so this page reads the CPU PROM source in the 6.5.7 tree
-(`stand/arcs/IP19prom`, `IP21prom`, `IP25prom`), the shipped `sys/EVEREST` headers on the 6.5 media, the shipped IO4 monitor payloads
+(the IP19, IP21 and IP25 PROM source), the shipped `sys/EVEREST` headers on the 6.5 media, the shipped IO4 monitor payloads
 (see [prom-software.md](prom-software.md)) and the shipped IP19 and IP25 kernel objects. Labels follow [AGENTS.md](../../AGENTS.md).
 **Established** from the source tree is the source's statement, not a reading of the CPU PROM in a board: the shipped CPU PROM binaries
 are not held, so a build difference between the 6.5.7 source and the PROMs on real boards is not excluded. Where a shipped binary
@@ -38,7 +38,7 @@ EPC presents the flash to a little-endian CPU the same way, and whether the IP19
 
 Physical `0x1fc00000` (reset vector `0xbfc00000`). Board constants: IP19 PROM window `0x20000` bytes, IP25 `0x40000` (shipped headers).
 
-| Offset | Entry | What it does (source `IP19prom/entry.s`; `IP25prom/vector.s` has the same first six) |
+| Offset | Entry | What it does (source: the IP19 PROM source's reset entry; the IP25 PROM source's vector code has the same first six) |
 |---|---|---|
 | `0x000` | reset | the bring-up sequence below |
 | `0x008` | restart | run bring-up again |
@@ -164,7 +164,7 @@ wants is **unknown**; the IA documentation or one trace of the register on a rea
 
 **What the memory board and IO4 do about order.** The MC3 access-control register (config register 3) bit 0 is the memory board's
 endian mode: big-endian systems write 1; it resets to little-endian addressing with a 256-bit data bus and sub-block ordering
-(source `IP19prom/docs/memory.txt`, written by the board's designers). Established (source). The CPU PROM writes `0x2 | big`.
+(source: the IP19 PROM source's memory notes, written by the board's designers). Established (source). The CPU PROM writes `0x2 | big`.
 
 ## Starting the other processors
 
@@ -182,7 +182,7 @@ endian mode: big-endian systems write 1; it resets to little-endian addressing w
 | 8 | launch from MPCONF |
 
 Destination 65 addresses the slave group, 64 the boot-master group and 127 everyone (the header comment calls the slave group #2, destination 65). The shipped monitor's start
-loop (`stand/arcs/IO4prom/sysinit.c`) skips every entry whose tag is not `0xbaddeed2` or whose virtual id is not the loop index (the
+loop (the IO4 PROM source (system initialisation)) skips every entry whose tag is not `0xbaddeed2` or whose virtual id is not the loop index (the
 test the monitor page records at `0x81800860`), writes the launch fields, then sends vector `(8 << 8) | physical id`.
 
 **The MPCONF entry** (64 bytes at `0x3000`, indexed by physical id = `(slot << 2) | slice`, up to 64 entries; the monitor walks 52; shipped `evmp.h`):

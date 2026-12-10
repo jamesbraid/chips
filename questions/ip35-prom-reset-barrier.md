@@ -150,7 +150,7 @@ The kernel citation (item 12) is to the IRIX 6.5.30 IP35 kernel at link addresse
     and the processor acknowledges by clearing 14 + slot. **What sets them is not found:** no instruction loads the
     level numbers 12 to 17 (0xc to 0x11) or the modify-write values 0x10c to 0x111 as immediates, so the setter
     computes the level. **No other reader is named anywhere:** the IRIX 6.5.7m header lists the IP27 levels
-    (`irix/kern/sys/SN/intr.h`: 1 to 9 for devices and software, bank 1 levels 45 to 52 "reserved for the PROM"),
+    (the SN interrupt header: 1 to 9 for devices and software, bank 1 levels 45 to 52 "reserved for the PROM"),
     with nothing at 12 to 17; the IP35 6.5.30 kernel's hardwired table (kudzu `software/kernel/interrupts.md`) has
     levels 0 to 9, 102 to 106 and 118 to 127 and nothing there either. Grade: established for the helpers, the table
     copies, the wait loop and its progress codes; unknown for the setter and for the hardware meaning of the

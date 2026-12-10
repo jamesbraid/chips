@@ -39,16 +39,16 @@ The file is a scan with no text layer; the pages cited were read as images.
 
 The IRIX kernel's `pcibr_map` sets control bit 31 and `pcibr_unmap` clears it (the widget control row in
 `devices/bridge/README.md`). That is not a conflict with the specification's `FLASH_WR_EN`. In the IRIX 6.5.7m
-public source (`irix/kern/io/pcibr.c`, `pcibr_map` and `pcibr_unmap`) the set is guarded: `pcibr_map` sets the bit
+public source (the kernel PCI Bridge driver, `pcibr_map` and `pcibr_unmap`) the set is guarded: `pcibr_map` sets the bit
 only after a successful mapping whose offset is the flash base (`0xc00000`) or whose length reaches past it, and
 reads the register back at once. `pcibr_unmap` clears the bit if it is set. The source comment calls this a
-stopgap in favour of a real flash driver. That driver exists in the same tree (`irix/kern/io/sflash.c`,
-`irix/kern/io/lio/sflash.c`): it sets the bit with a read-back before probing or programming, and clears it
+stopgap in favour of a real flash driver. That driver exists in the same tree (the kernel flash driver,
+the kernel flash driver's second copy): it sets the bit with a read-back before probing or programming, and clears it
 afterwards. So control bit 31 is the flash write enable on every path the source shows, and no path
 uses it for anything else. Established for the 6.5.7m source; the 6.5.22 and 6.5.30 kernel objects were not
 re-read, so that they match is inferred.
 
-The same probe also settles an alternate flash position: `sflash.c` looks for the flash identification at
+The same probe also settles an alternate flash position: the flash driver looks for the flash identification at
 `0xc00000`, and if the manufacturer and device codes do not match, tries `0xc00000 + 0x200000` (`0xe00000`), the
 comment saying a damaged flash may have to be recovered from the second address. That is the second window the
 "Not imported" list below names; its use is established, the board wiring that makes a part answer there is not.

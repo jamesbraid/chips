@@ -47,17 +47,17 @@ access. The PROM's one exception is that it writes the first 8254 counter at `+0
 ## Status and mask behaviour
 
 **Status registers: documented read-only, and a masked source still shows in them (inferred); the effect of a write is unknown.** The shipped
-header marks both status bytes "(b,ro)", byte-wide and read-only (source: `irix/kern/sys/IP20.h`, the `LIO_0_ISR_ADDR` and `LIO_1_ISR_ADDR` lines).
+header marks both status bytes "(b,ro)", byte-wide and read-only (source: `sys/IP20.h`, the `LIO_0_ISR_ADDR` and `LIO_1_ISR_ADDR` lines).
 The reading that a masked source still shows rests on four things. IRIX computes `status AND mask` itself (the 6.5 `IP20boot/kernel.o` local 0 handler at `.text` +0x28c8,
-local 1 at +0x2a1c, each reading the status and mask bytes and ANDing them; source `irix/kern/ml/IP20.c`, `lcl0_intr` and `lcl1_intr`), which a status that the part masks would not need. The
-interrupt-mask diagnostic (`stand/arcs/ide/fforward/int2/int2_mask.c`, source) writes both masks to zero and then requires no pending
+local 1 at +0x2a1c, each reading the status and mask bytes and ANDing them; source: the IP20 kernel board code, `lcl0_intr` and `lcl1_intr`), which a status that the part masks would not need. The
+interrupt-mask diagnostic (the standalone diagnostic source's INT2 mask test) writes both masks to zero and then requires no pending
 bit except the GIO ones, which its comments say may float: a floating input shows in status with the mask clear. The PROM tolerates some set
 status bits with both masks zero (`0xbfc03824`). And the Entry board's FIFO handler (`lg1.a` `lightFIFO`, +0x0 of `light.o`) clears local 0
 mask bit 0 and then polls local 0 status bit 0 until it falls, which only waits for something if a masked source shows. None of the four
 proves it (a masked status would also pass the PROM's check), so the reading stays **inferred**. One
 exception is recorded in the IRIX kernel source: the handler for local 0 notes that INT2 does not show the FIFO-full (GIO line 0) condition in
 the status register although it latches the condition internally, where only masking it clears it, and treats an interrupt whose
-`status AND mask` is zero as FIFO full (`lcl0_intr`, `irix/kern/ml/IP20.c`). So **for local 0 bit 0 the output can be asserted while its status
+`status AND mask` is zero as FIFO full (`lcl0_intr`, the IP20 kernel board code). So **for local 0 bit 0 the output can be asserted while its status
 bit reads 0**; the other bits' behaviour is only inferred.
 
 Shipped code does write local 0 status once: the IRIX 5.3 `lg1.a` member `lightInitInfo` reads the byte at `0x1fb801c3` after its graphics-DMA
@@ -144,8 +144,8 @@ while lines are being scanned out.** Three independent software uses agree:
 
 - The Express (GR2) power-on test waits for the bit to read 0 and then for it to read 1, and a comment on the
   second loop saying it waits for vertical blanking to begin before it touches the XMAP5 colour tables; the VDMA diagnostics that read the XMAP colour table wait for 1 under a comment saying they
-  wait for the vertical blanking state (`[source]` `stand/arcs/ide/fforward/graphics/EXPRESS/gr2_pon.c` `chk_xmap_regs`, and `.../EXPRESS/vdma/gr2_stpstrt.c`
-  and `gr2_skpbyte.c`). The header comment on the bit (`IP20.h` `VRSTAT_MASK`, which calls it a "no interrupt" status) does not say which level is blanking; the diagnostics do.
+  wait for the vertical blanking state (`[source]` the standalone diagnostic source: the GR2 power-on test's `chk_xmap_regs`, the GR2 start/stop test
+  and the GR2 skip-byte test). The header comment on the bit (`sys/IP20.h` `VRSTAT_MASK`, which calls it a "no interrupt" status) does not say which level is blanking; the diagnostics do.
 - The IRIX 5.3 kernel's retrace handler (`[binary]` `IP20boot/gr2.a`, `gr2_retrace.o`, `Gr2RetraceHandler` `0x100000dc` to `0x10000104`) reads the bit and,
   while it reads 0, waits one microsecond and reads again, at most ten times; it then carries on whatever the bit says. It runs this at the head of a
   retrace interrupt, before it rewrites XMAP5 mode words. So the 0-to-1 edge of this bit and the latch in local 1 bit 7 arrive together (inferred: the
@@ -156,7 +156,7 @@ while lines are being scanned out.** Three independent software uses agree:
   then until it reads 1, and hangs if the bit never changes.
 
 How long it stays high: the blanking interval of the frame. The only numbers in the tree are a diagnostic's: it treats lines 1059 onwards, and lines up to
-about 29, as safe for XMAP5 writes (`[source]` `xmaptest1.c`: `HI_FRNTPORCH_START` 1059, `HI_BCKPORCH_END` 34 less a margin of 5) with a 1024-line active
+about 29, as safe for XMAP5 writes (`[source]` the XMAP5 test: `HI_FRNTPORCH_START` 1059, `HI_BCKPORCH_END` 34 less a margin of 5) with a 1024-line active
 picture. The frame's total line count is in no document held and the timing images are not decoded, so a total of about 1065 is assumed here; with it, blanking is
 roughly 40 lines, a few percent of the frame, under a millisecond at 60 Hz (inferred, and only as good as that assumed total). Nothing reads the bit for its
 duration or its edges beyond the uses above.

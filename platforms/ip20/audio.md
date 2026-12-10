@@ -16,13 +16,12 @@ public diagnostic); **[source]** stated only by the public 6.5.7 source or its h
 
 ## Sources and what was not available
 
-- **Public IRIX source (6.5.7 tree), by path:** the DSP diagnostics `stand/arcs/ide/IP20/dsp/` (`dsp_diag.c`, `dsp_diag.asm`,
-  `dsp_sram.c`, `audiotst.asm`, `audiotst.h`, `hdsp.inc`) and the PROM's own audio probe `stand/arcs/IP20prom/hello_tune.c` and
-  `hello_tune.asm`, and the host-side audio test `audiosa.c`. Facts they state are **established** by the evidence order but tagged
+- **Public IRIX source (6.5.7 tree), by path:** the DSP diagnostics in the standalone diagnostic source (IP20 DSP tests: the host side and DSP side of the DSP diagnostic,
+  the DSP SRAM test, the audio diagnostic DSP program with its header and the DSP include file), the PROM's own audio probe in the IP20 PROM source (its host side and DSP program), and the host-side audio test. Facts they state are **established** by the evidence order but tagged
   **[source]** here unless a shipped binary was read; the DSP programs' comments are the only description of the HAL1 registers.
 - **Shipped PROM images** 070-8116-004 (4.0.5D) and 070-8116-005 (4.0.5G): the DSP program the PROM loads is in both
   (**established**); the two builds carry **identical** 396-word text tables (`0xbfc43360` in 4.0.5D, `0xbfc46480` in 4.0.5G) followed by
-  the same 80 pairs. The author compared the opening of the table (56 words) with the source of `hello_tune.asm`; the review decoded
+  the same 80 pairs. The author compared the opening of the table (56 words) with the source of the PROM audio probe DSP program; the review decoded
   words 0 to 63 by hand against the DSP56001 manual (bus control, operating mode, port B, port C, SSI, the five register stores, the
   revision read, the state words and the volume test, and the finish at `p:$e0b7`) and they match the source. The rest of the table,
   the tune player and tune data, was not decoded. The program bytes are not reproduced here.
@@ -32,7 +31,7 @@ public diagnostic); **[source]** stated only by the public 6.5.7 source or its h
   revision of this page denied: `hdsp.o` in the IRIX 5.3 `IP20boot` and `IP12boot` directories (read in full, see
   [the driver section](#irix-hdsp-driver-and-dsploader)), and in IRIX 6.5 the same code inside `indigo_dd.o`, a kdsp-framework driver in
   `IP20boot`. The 6.5 `IP20boot` directory has no `hdsp.o`; the 6.5 `master.d/hdsp` entry names no object there.
-- **Shipped developer headers** `hdsp.h`, `hdsp_kern.h`, `IP20.h` (names, structure, limits): software expectation, **inferred** where
+- **Shipped developer headers** `hdsp.h`, `hdsp_kern.h`, `sys/IP20.h` (names, structure, limits): software expectation, **inferred** where
   no code confirms.
 - **Shipped `ide.IP20` of Diagnostics 5.2** (sha256 `744fdebc...fedf14`): the host side of the DSP functional test and the SRAM test
   was read in it and matches the 6.5.7 source on every point used below (see the tags and the Review section). The diagnostic's DSP text
@@ -47,21 +46,21 @@ public diagnostic); **[source]** stated only by the public 6.5.7 source or its h
 ## HPC1 DSP registers: what the diagnostics add
 
 The DSP interface registers are at `HPC1+0x180` to `+0x1b4` (see the [HPC1 page](../../devices/hpc1/README.md)). The ide DSP
-functional test (`dsp_diag.c`) exercises them from the MIPS and its DSP program (`dsp_diag.asm`) from the DSP side, so this is the first
+functional test (the DSP diagnostic (host side)) exercises them from the MIPS and its DSP program (the DSP diagnostic (DSP side)) from the DSP side, so this is the first
 source that shows **behaviour**:
 
 | Fact | Evidence | Label |
 |---|---|---|
-| The CPU interrupt status register (`+0x1a0`) is cleared by storing 0 (all three bits) or by storing the value read with one bit cleared; a bit set by a source stays set until then. The test reads back 0 after a store of 0. | `dsp_diag.c`; diag image | established as software behaviour **[diag image]** (store of 0 and the masked read test at `0x8851f1d0`, read-modify-write clears at `0x8851f328`, `0x8851f528`, `0x8851f8e4`); whether the bits are write-zero-to-clear or plain read-write bits cleared by software is not distinguishable here |
-| Bit 0 is end of DMA, bit 1 the DSP wrote the handshake transmit word, bit 2 the DSP **read** the handshake receive word. | `dsp_diag.c`, `IP20.h`; diag image | established **[diag image]** for the use (it polls bit 0 after a DMA, bit 1 before reading `+0x198`, bit 2 after storing `+0x19c`); the names of the bits are **[source]** (header) |
-| The handshake: the host stores a 16-bit value to `+0x19c` (receive); when the DSP's interrupt handler reads it, status bit 2 sets (host acknowledge). The DSP then stores a value to `+0x198` (transmit) and status bit 1 sets; the host reads `+0x198`. The DSP echoes the **complement** of the 16-bit value; a stored 0 makes it return its running count of host stores instead (33 after the 32 echo cycles plus the diagnostic result word). | `dsp_diag.c`, `dsp_diag.asm`; diag image | host side established **[diag image]**: 2 passes of 16 values (`0x8851f7e4` loop), expected value is the 16-bit complement of the value stored, a zero store (`0x8851fa28`) then expects `0x21` (33) at `0x8851fb94`. The DSP's echo and counting is **[source]**: its handler in the image's DSP text was not decoded |
-| A DMA run: store the word count (`+0x180`), the memory address low 16 bits (`+0x184`) and the next 12 bits (`+0x188`, the diagnostic masks to `0xfff`, so a 28-bit address), the peripheral-bus (DSP) address (`+0x18c`), then `+0x190` with bit 0 (go). End of DMA sets status bit 0. Bit 1 of `+0x190` **set** moves data from the DSP to memory (the diagnostics' read); clear moves memory to the DSP. | `dsp_diag.c`; diag image | established **[diag image]**: count `0x30` to `+0x180`, low 16 address bits to `+0x184`, `(addr >> 16) & 0xfff` to `+0x188`, `0xc030` to `+0x18c`, then `+0x190` = 1 (`0x8851f588`, the run whose failure text says "from the MIPS to the DSP") and 3 (`0x8851f684`, "from the DSP to the MIPS"); this settles the HPC1 page's recorded direction conflict in favour of the shipped header (0 is memory to DSP), and the HPC1 register file now says so. The `& 0xfff` is the test's own mask: the register's width is not shown (28 bits is **inferred**) |
-| The DSP address used in the DMA is `0xc000 + count` for both directions of a 48-word test. What that value is (a start, an end, or an offset into a window the DSP maps) is not shown. | `dsp_diag.c`; diag image | established as a fact of the test **[diag image]** (`0xc030` at `0x8851f578`), meaning unknown |
-| Data moved by DMA is 24 bits per word (the readback is masked to `0xffffff`); the 32-bit slot's upper byte is not part of the contract. Folded mode (bit 2 of `+0x190`) is never used by any held code. | `dsp_diag.c`, header; diag image | established for the test **[diag image]** (mask at `0x8851f760`; the image stores only 1 and 3 to `+0x190`); folded mode **unknown** |
-| `+0x1b0` stores: 1 holds the DSP in reset, 8 runs it with the 32K-word SRAM, `0x48` runs it with the sign-extension mode for 24-bit peripheral reads. | `dsp_diag.c`, `hello_tune.c`, `dsp_sram.c`, `IP20.h` | values established **[PROM]** (1 and 8 at `0xbfc01f78`, `0xbfc02040` in 4.0.5D; 9 at `0xbfc0089c`) and **[diag image]** (1 at `0x8851f110`, `0x48` at `0x8851f238`); bit meanings (reset, 32K SRAM, bits 6:4 the 24-to-32 bit signed read) are **[source]** from the header, so the meaning of `0x48` is a software expectation, not inferred |
-| The SRAM test (`dsp_sram`) holds the DSP in reset (store 1), then writes and reads all **32768 words at 4-byte spacing**, checking 24 bits. | `dsp_sram.c`; diag image | established **[diag image]** (`0x8851e12c`: store 1; base `0xbfbe0000`, count `0x8000`, size 4, mask `0xffffff`) |
-| DSP-side view: the same registers appear as DSP Y-space words, `y:$ffe0` count, `$ffe1` address low, `$ffe2` address high, `$ffe3` peripheral address, `$ffe4` DMA control, `$ffe5` counter, `$ffe6` handshake transmit, `$ffe7` handshake receive, `$ffe8` interrupt status, `$ffe9` mask, `$ffea` interrupt configuration, `$ffeb` polarity, `$ffec` miscellaneous control, `$ffed` burst control. The DSP's status register uses its **own** bit numbers (DMA done 0, handshake transmit 5, handshake receive 6), not the CPU's 0, 1, 2; the DSP clears a bit by storing the complement. Both IRIX DSP programs store `0x0008` or `0x0048` to miscellaneous control, `0x4100` to burst control, and `0x61` or `0x3e1` to configuration. | `hdsp.inc`, `dsp_diag.asm`, `audiotst.asm`; diag image | register map **[source]**; the diagnostic's own stores (`0x61`, `0x48`, `0x4100`, interrupt priority 3) are **[diag image]** (words 0 to 17 of its DSP text); `audiotst.asm`'s are **[source]**; the HPC1 page lists the CPU side only |
-| The DSP also sees the Z85C30 serial controllers (`y:$fff2` etc., one 4-word step per controller), the real-time clock (`y:$ffc0`) and the headphone converters (`y:$fffc/$fffd`) through the HPC1 peripheral bus; the diagnostic DSP program exercises the first two. | `dsp_diag.asm`; diag image | established that the diagnostic does so (`y:$ffc0`, `$fff2`, `$fff6`, `$fffa` constants appear in the image's DSP text) **[diag image]**; the HPC1 base for each stays the HPC1 page's |
+| The CPU interrupt status register (`+0x1a0`) is cleared by storing 0 (all three bits) or by storing the value read with one bit cleared; a bit set by a source stays set until then. The test reads back 0 after a store of 0. | the DSP diagnostic (host side); diag image | established as software behaviour **[diag image]** (store of 0 and the masked read test at `0x8851f1d0`, read-modify-write clears at `0x8851f328`, `0x8851f528`, `0x8851f8e4`); whether the bits are write-zero-to-clear or plain read-write bits cleared by software is not distinguishable here |
+| Bit 0 is end of DMA, bit 1 the DSP wrote the handshake transmit word, bit 2 the DSP **read** the handshake receive word. | the DSP diagnostic (host side), `sys/IP20.h`; diag image | established **[diag image]** for the use (it polls bit 0 after a DMA, bit 1 before reading `+0x198`, bit 2 after storing `+0x19c`); the names of the bits are **[source]** (header) |
+| The handshake: the host stores a 16-bit value to `+0x19c` (receive); when the DSP's interrupt handler reads it, status bit 2 sets (host acknowledge). The DSP then stores a value to `+0x198` (transmit) and status bit 1 sets; the host reads `+0x198`. The DSP echoes the **complement** of the 16-bit value; a stored 0 makes it return its running count of host stores instead (33 after the 32 echo cycles plus the diagnostic result word). | the DSP diagnostic (host side), the DSP diagnostic (DSP side); diag image | host side established **[diag image]**: 2 passes of 16 values (`0x8851f7e4` loop), expected value is the 16-bit complement of the value stored, a zero store (`0x8851fa28`) then expects `0x21` (33) at `0x8851fb94`. The DSP's echo and counting is **[source]**: its handler in the image's DSP text was not decoded |
+| A DMA run: store the word count (`+0x180`), the memory address low 16 bits (`+0x184`) and the next 12 bits (`+0x188`, the diagnostic masks to `0xfff`, so a 28-bit address), the peripheral-bus (DSP) address (`+0x18c`), then `+0x190` with bit 0 (go). End of DMA sets status bit 0. Bit 1 of `+0x190` **set** moves data from the DSP to memory (the diagnostics' read); clear moves memory to the DSP. | the DSP diagnostic (host side); diag image | established **[diag image]**: count `0x30` to `+0x180`, low 16 address bits to `+0x184`, `(addr >> 16) & 0xfff` to `+0x188`, `0xc030` to `+0x18c`, then `+0x190` = 1 (`0x8851f588`, the run whose failure text says "from the MIPS to the DSP") and 3 (`0x8851f684`, "from the DSP to the MIPS"); this settles the HPC1 page's recorded direction conflict in favour of the shipped header (0 is memory to DSP), and the HPC1 register file now says so. The `& 0xfff` is the test's own mask: the register's width is not shown (28 bits is **inferred**) |
+| The DSP address used in the DMA is `0xc000 + count` for both directions of a 48-word test. What that value is (a start, an end, or an offset into a window the DSP maps) is not shown. | the DSP diagnostic (host side); diag image | established as a fact of the test **[diag image]** (`0xc030` at `0x8851f578`), meaning unknown |
+| Data moved by DMA is 24 bits per word (the readback is masked to `0xffffff`); the 32-bit slot's upper byte is not part of the contract. Folded mode (bit 2 of `+0x190`) is never used by any held code. | the DSP diagnostic (host side), header; diag image | established for the test **[diag image]** (mask at `0x8851f760`; the image stores only 1 and 3 to `+0x190`); folded mode **unknown** |
+| `+0x1b0` stores: 1 holds the DSP in reset, 8 runs it with the 32K-word SRAM, `0x48` runs it with the sign-extension mode for 24-bit peripheral reads. | the DSP diagnostic (host side), the PROM audio probe (host side), the DSP SRAM test, `sys/IP20.h` | values established **[PROM]** (1 and 8 at `0xbfc01f78`, `0xbfc02040` in 4.0.5D; 9 at `0xbfc0089c`) and **[diag image]** (1 at `0x8851f110`, `0x48` at `0x8851f238`); bit meanings (reset, 32K SRAM, bits 6:4 the 24-to-32 bit signed read) are **[source]** from the header, so the meaning of `0x48` is a software expectation, not inferred |
+| The SRAM test (`dsp_sram`) holds the DSP in reset (store 1), then writes and reads all **32768 words at 4-byte spacing**, checking 24 bits. | the DSP SRAM test; diag image | established **[diag image]** (`0x8851e12c`: store 1; base `0xbfbe0000`, count `0x8000`, size 4, mask `0xffffff`) |
+| DSP-side view: the same registers appear as DSP Y-space words, `y:$ffe0` count, `$ffe1` address low, `$ffe2` address high, `$ffe3` peripheral address, `$ffe4` DMA control, `$ffe5` counter, `$ffe6` handshake transmit, `$ffe7` handshake receive, `$ffe8` interrupt status, `$ffe9` mask, `$ffea` interrupt configuration, `$ffeb` polarity, `$ffec` miscellaneous control, `$ffed` burst control. The DSP's status register uses its **own** bit numbers (DMA done 0, handshake transmit 5, handshake receive 6), not the CPU's 0, 1, 2; the DSP clears a bit by storing the complement. Both IRIX DSP programs store `0x0008` or `0x0048` to miscellaneous control, `0x4100` to burst control, and `0x61` or `0x3e1` to configuration. | the DSP include file, the DSP diagnostic (DSP side), the audio diagnostic DSP program; diag image | register map **[source]**; the diagnostic's own stores (`0x61`, `0x48`, `0x4100`, interrupt priority 3) are **[diag image]** (words 0 to 17 of its DSP text); the audio diagnostic DSP program's are **[source]**; the HPC1 page lists the CPU side only |
+| The DSP also sees the Z85C30 serial controllers (`y:$fff2` etc., one 4-word step per controller), the real-time clock (`y:$ffc0`) and the headphone converters (`y:$fffc/$fffd`) through the HPC1 peripheral bus; the diagnostic DSP program exercises the first two. | the DSP diagnostic (DSP side); diag image | established that the diagnostic does so (`y:$ffc0`, `$fff2`, `$fff6`, `$fffa` constants appear in the image's DSP text) **[diag image]**; the HPC1 base for each stays the HPC1 page's |
 
 ### SRAM layout (established points, inferred rule)
 
@@ -101,7 +100,7 @@ constants (the review diffed the two listings of the function).
    at the same offsets plus `0x4000` words, i.e. `0xbfbf8630` and up); stores `8` to `+0x1b0`; waits 50 microseconds.
 3. It reads word 0 masked to 24 bits and word 1. If word 0 is 1 or 2 and bit 7 of word 1 is clear it reports the audio
    controller present and the revision is the low byte of word 1; anything else reports no audio. That bit 7 reads set when the part is
-   absent, because the pins float high, is stated only by a comment in `hello_tune.c` (**[source]**); the PROM only tests the bit.
+   absent, because the pins float high, is stated only by a comment in the PROM audio probe (host side) (**[source]**); the PROM only tests the bit.
 4. What the DSP does in those 50 microseconds, decoded from the shipped table (words 0 to 63 and the finish at `p:$e0b7`, **[PROM]**):
    program the bus-control register (4 wait states), write the operating mode register with 6 (mode 2 and the on-chip data ROM
    enabled, DSP manual 6.4.3), set up port B and the SSI, pulse HAL1 registers 6, 2, 9, 10 and 12 once each, read HAL1 register 5 into
@@ -135,10 +134,10 @@ section, or no audio node at all.
 
 ## The PROM tune player
 
-The PROM's DSP program, tune data included, is the program of the public source `stand/arcs/IP20prom/hello_tune.asm` (its assembled form is
-`hello_tune.lod.uue` in the same directory). **Established, by comparison**: the 396 program words of that assembled file equal the 396-word table of both
+The PROM's DSP program, tune data included, is the program of the audio probe DSP program in the public IP20 PROM source (its assembled form is
+the uuencoded `.lod` file in the same directory). **Established, by comparison**: the 396 program words of that assembled file equal the 396-word table of both
 shipped PROMs word for word (4.0.5D at `0xbfc43360`, 4.0.5G at `0xbfc46480`), and its long-memory data (80 pairs) equals the 80 pairs the PROMs copy (the last two are zero-filled slots, `amp0` and `amp2` in the source, that
-the player uses for amplitude state). The host side is `hello_tune.c` in the same directory, which matches the PROM function read above. The tune player is therefore a **[source]** fact
+the player uses for amplitude state). The host side is the PROM audio probe's host-side code, in the same directory, which matches the PROM function read above. The tune player is therefore a **[source]** fact
 with a **[PROM]** identity check, not a separate decode.
 
 **What it plays.** Four oscillators, each stepping through the Y ROM's 256-entry sine with linear interpolation; each has a piecewise-linear amplitude envelope; the four are summed and
@@ -176,12 +175,12 @@ QEMU WAV backend defaults to that rate and resamples the model's 48 kHz voice to
 spectral peaks at 261.8, 329.7, 392.3 and 523.5 Hz, which agrees with the table. Read as if it were a 48 kHz file the same samples show 284.9, 358.9, 427.0 and 569.8 Hz and a 1.315 s stretch: a factor of 48/44.1 on
 both, which is 146.7 cents (about 1.47 semitones) sharp and is not a property of the chime. The earlier note that the model found 260, 328, 392 and 524 Hz agrees with the corrected reading.
 
-**Who calls it** (public source, `stand/arcs/IP20prom/IP20.c` and `stand/arcs/ide/IP20/pon/pon_more.c`, flag 0):
+**Who calls it** (public source, the IP20 PROM source (board code) and the standalone diagnostic source (IP20 power-on test), flag 0):
 
-- Tune 0 plays in the PROM's `main`, after the environment is initialised and before the remaining power-on diagnostics run (`IP20.c`, line 68 of the 6.5.7 file). The `volume` variable
+- Tune 0 plays in the PROM's `main`, after the environment is initialised and before the remaining power-on diagnostics run (the IP20 board code, line 68 of the 6.5.7 file). The `volume` variable
   scales every tune, and a volume of 0 plays none.
 - Tune 1 plays first in the PROM's `halt`, `powerdown` and `restart` routines (three call sites; the binary has three, listed above); `restart` then shows the "Okay to power off" dialogue.
-- Tune 2 plays when the power-on graphics diagnostic reports a bad graphics board, immediately and before the power-on message is printed (`pon_more.c`; one call site in the binary at `0xbfc0306c`).
+- Tune 2 plays when the power-on graphics diagnostic reports a bad graphics board, immediately and before the power-on message is printed (the IP20 power-on test; one call site in the binary at `0xbfc0306c`).
 - The audio probe in the PROM's inventory code calls it with flag 1 (volume forced to zero, so no tune), which is the call that decides whether the audio node exists.
 
 The default `volume` is read from the environment variable of that name; 0 means no tune and the probe's run reads the revision only. The default is 128 in 4.0.5D and 80 in 4.0.5G
@@ -313,9 +312,9 @@ A qtest can discriminate: (1) after a store of 9 then 8 to `+0x1b0`, `+0x198` re
 
 ### Does every IP20 board carry the DSP?
 
-**No, per the public source, but the source's only test is the PROM's own audio probe.** The IRIX kernel board file (`irix/kern/ml/IP20.c`) calls the VME-based variant of the board the "V50" and notes that it has no audio; it
+**No, per the public source, but the source's only test is the PROM's own audio probe.** The IRIX kernel board file (the IP20 kernel board code) calls the VME-based variant of the board the "V50" and notes that it has no audio; it
 decides it with a single rule: `has_vmax` is set when `dsp_rev_level` is -1, that is, when the PROM presented no audio node (`is_v50()`, same file). The standalone diagnostics skip every DSP test when that
-function returns 1 (`audiosa.c`, `dsp_diag.c`, `dsp_sram.c`). A V50 board therefore has either no DSP block or one whose revision byte fails the PROM's check; the source does not say which. An Indigo with the audio block
+function returns 1 (the host-side audio test, the DSP diagnostic (host side), the DSP SRAM test). A V50 board therefore has either no DSP block or one whose revision byte fails the PROM's check; the source does not say which. An Indigo with the audio block
 fitted always has the node (the probe above is the whole test). **Established [source]** for the rule, **unknown** for the hardware difference.
 
 ### IRIX 6.5

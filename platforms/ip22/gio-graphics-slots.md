@@ -6,7 +6,7 @@ Labels follow [AGENTS.md](../../AGENTS.md). Nothing here was measured on hardwar
 
 ## Sources
 
-- Public IRIX 6.5.7 source, by path, in my own words: `irix/kern/sys/IP22.h`, `hpc3.h`, `mc.h`, `GIO/gioio.h`; `irix/kern/ml/IP22.c` and `IP28.c` (`setgiovector`, `setgioconfig`, the three GIO fan-out handlers, `lcl0_intr`); `stand/arcs/lib/libsk/ml/IP22.c` and `IP28.c` (`ip22_setup_gio64_arb` and the default arbitration words); `stand/arcs/lib/libsk/graphics/MGRAS/mgras_init.c` (the board table and probe).
+- Public IRIX 6.5.7 source, by path, in my own words: the IP22 board header, the HPC3 header, `sys/mc.h`, the GIO I/O header; the IP22 and IP28 kernel board code (`setgiovector`, `setgioconfig`, the three GIO fan-out handlers, `lcl0_intr`); the PROM's standalone library source (IP22 and IP28 board code: `ip22_setup_gio64_arb` and the default arbitration words; IMPACT graphics initialisation: the board table and probe).
 - Shipped objects: the IRIX 6.5 base-media `IP22boot/mgras.a` and `IP28boot/mgras.a` (`mgras_init.o` and `mgras_retrace.o`), disassembled; shas are on the gr4 page.
 - Shipped PROMs: IP22 5.3 Rev E (sha256 `7b3eb338...`) and IP28 6.2 Rev A, part 070-1477-002 (sha256 `a2c1cf6a...`), both listed in [prom-images.md](../../references/prom-images.md). Addresses are in the `0xbfc00000` window.
 - Published: MC chip specification revision 1.15, printed p. 22 (CPU memory map), pp. 6 to 7 (arbiter), pp. 28 to 31 (`CPUCTRL1` and `GIO64_ARB`); GIO bus specification v1.1 draft, printed pp. 2-12, 2-13 (product identification word and option-slot address ranges) and 4-23 (GIO64 interrupts).
@@ -19,7 +19,7 @@ Labels follow [AGENTS.md](../../AGENTS.md). Nothing here was measured on hardwar
 | GIO64 expansion slot 0 (EXP0) | `GIO_SLOT_0` (0) | `0x1f400000` to `0x1f5fffff` | 2 MB | MC spec p. 22; GIO spec p. 2-13; `gioio.h` |
 | GIO64 expansion slot 1 (EXP1) | `GIO_SLOT_1` (1) | `0x1f600000` to `0x1f9fffff` per the MC spec map (4 MB) | 4 MB | MC spec p. 22. The GIO spec p. 2-13 gives the slot a 2 MB range to `0x1f7fffff` and reserves `0x1f800000` to `0x1f9fffff` |
 
-`gioio.h` names the same three slots 0 (graphics), 1 (EXP0) and 2 (EXP1) and warns about the clash with `IP22.h`, where `GIO_SLOT_0` is EXP0. The kernel comment on the IP22 interrupt code says EXP1 exists only on the later Indigo2 base board (the `IP22-006` revision of the extended-I/O register); the IP28 fan-out handlers consult only the graphics slot and slot 0 (established, `IP28.c`).
+The GIO I/O header names the same three slots 0 (graphics), 1 (EXP0) and 2 (EXP1) and warns about the clash with the IP22 board header, where `GIO_SLOT_0` is EXP0. The kernel comment on the IP22 interrupt code says EXP1 exists only on the later Indigo2 base board (the `IP22-006` revision of the extended-I/O register); the IP28 fan-out handlers consult only the graphics slot and slot 0 (established, the IP28 board code).
 
 The Indigo2 IMPACT backplane exposes two logical slots, 0 (connectors A and B) and 1 (C and D), one of each pair usable (Indigo2 IMPACT Dual Head Installation Guide `007-3301-001`, printed p. 8). Which memory-controller slot a logical slot is wired to is **inferred**: logical slot 0 is the graphics slot and logical slot 1 is EXP0, because the IMPACT driver's second board is the one at `0x1f400000` and the guide calls it board 1.
 
@@ -33,7 +33,7 @@ Each slot has three interrupt lines and one status pin (GIO spec p. 4-23). The I
 | 1 | `GIO_INTERRUPT_1`, "graphics" | local 0 bit 6 (`LIO_GIO_1`) | `VECTOR_GIO1` = 6 | hardint 3 |
 | 2 | `GIO_INTERRUPT_2`, vertical retrace | local 1 bit 7 (`LIO_GIO_2`) | `VECTOR_GIO2` = 15 | hardint 4 (`SR_IBIT4`) |
 
-(Local 0 is `lcl0_intr` on hardint 3 and local 1 is `lcl1_intr` on hardint 4, `c0vec_tbl` in `IP22.c`.) The three lines are shared by every slot: `setgiovector(line, slot, fn, arg)` stores the handler in a table indexed by slot and line and registers one fan-out handler per line (`ip22_gio0_intr`, `ip22_gio1_intr`, `ip22_gio2_intr`; `ip28_*` on IP28) the first time any slot uses the line. The fan-out handler reads one 32-bit register, the extended-I/O register at `0x1fbd9900` (`HPC3_EXT_IO_ADDR`), and calls the handler of each slot whose pending bit **reads 0** (the code tests `(extio & BIT) == 0`, so the bits are active low; established as software behaviour).
+(Local 0 is `lcl0_intr` on hardint 3 and local 1 is `lcl1_intr` on hardint 4, `c0vec_tbl` in the IP22 board code.) The three lines are shared by every slot: `setgiovector(line, slot, fn, arg)` stores the handler in a table indexed by slot and line and registers one fan-out handler per line (`ip22_gio0_intr`, `ip22_gio1_intr`, `ip22_gio2_intr`; `ip28_*` on IP28) the first time any slot uses the line. The fan-out handler reads one 32-bit register, the extended-I/O register at `0x1fbd9900` (`HPC3_EXT_IO_ADDR`), and calls the handler of each slot whose pending bit **reads 0** (the code tests `(extio & BIT) == 0`, so the bits are active low; established as software behaviour).
 
 | Extended-I/O bit | Mask | Meaning |
 |---|---|---|
@@ -49,11 +49,11 @@ Each slot has three interrupt lines and one status pin (GIO spec p. 4-23). The I
 
 The header also defines slot-1 bits (`EXTIO_S1_*`, low bits that overlap the layout above) and says the `IP22-006` board revision splits the register in two to support a third slot. The IP22 fan-out handlers test those bits against the same word they read from `0x1fbd9900`, after checking that a handler is registered for slot 1 because the original board does not set them; where the second register lives is unknown, and IMPACT never uses that slot.
 
-The status pins (`*_STAT_*`) are read by nothing in the IMPACT objects or in the Indigo2 kernel source. The only reader found in the source tree is the Express (GR2) power-on test, which uses the graphics slot's `STAT_0` and slot 0's `STAT_0` as the retrace input (`stand/arcs/ide/fforward/graphics/EXPRESS/gr2_pon.c`, `VRSTAT_MASK`). What the IMPACT board drives on them is unknown.
+The status pins (`*_STAT_*`) are read by nothing in the IMPACT objects or in the Indigo2 kernel source. The only reader found in the source tree is the Express (GR2) power-on test, which uses the graphics slot's `STAT_0` and slot 0's `STAT_0` as the retrace input (the standalone diagnostic source (GR2 power-on test), `VRSTAT_MASK`). What the IMPACT board drives on them is unknown.
 
 **Sharing.** The primary and second IMPACT board raise the same three controller bits. The only things that differ are which extended-I/O pending bit goes low and which `PORT_CONFIG` bit the retrace handler pulses to acknowledge (below). Because the kernel passes the board number as the handler argument, a handler sees only its own board. A model must therefore latch the three lines per slot, drive local 0 bits 0 and 6 and local 1 bit 7 from the OR of the slots, and drive the active-low extended-I/O bits per slot.
 
-Fan-out handler `ip22_gio0_intr` also masks local 0 bit 0 for the duration of the handlers and re-enables it afterwards (established, `IP22.c`). `lcl0_intr` treats a local 0 interrupt with no status bit set as "FIFO full" because the controller latches that line internally but does not show it in status (established, `IP22.c`).
+Fan-out handler `ip22_gio0_intr` also masks local 0 bit 0 for the duration of the handlers and re-enables it afterwards (established, the IP22 board code). `lcl0_intr` treats a local 0 interrupt with no status bit set as "FIFO full" because the controller latches that line internally but does not show it in status (established, the IP22 board code).
 
 ### `PORT_CONFIG` for the graphics slots (established)
 
@@ -83,7 +83,7 @@ The header comments call the `SG` bits "slot 0" and the `S0` bits "slot 1", the 
 | 12 | `0x1000` | `EXP0_MST` |
 | 14 | `0x4000` | `EXP0_PIPED` (slot 0 is a pipelined device) |
 
-The defaults are the per-board-revision words in the PROM and kernel (`_gio64_arb_003` and `_gio64_arb_004` in `libsk/ml/IP22.c`, with `_gio64_arb_004` the only one in IP28), and the IP22 PROM 5.3 Rev E carries the same constants (ROM image offsets `0x69780` to `0x69788`):
+The defaults are the per-board-revision words in the PROM and kernel (`_gio64_arb_003` and `_gio64_arb_004` in the IP22 board code, with `_gio64_arb_004` the only one in IP28), and the IP22 PROM 5.3 Rev E carries the same constants (ROM image offsets `0x69780` to `0x69788`):
 
 | Word | Value | Bits |
 |---|---|---|
@@ -93,7 +93,7 @@ The defaults are the per-board-revision words in the PROM and kernel (`_gio64_ar
 
 Slot 0 is already marked pipelined in both Indigo2 defaults, so no IMPACT in EXP0 changes that bit. The IMPACT probe adds `0x802 << board`: `0x802` for the graphics slot and `0x1004` for EXP0 (size and master for each). A two-IMPACT Indigo2 with a revision 2 board therefore holds `0xc621 | 0x0802 | 0x1004` = `0xde27` once both boards are probed (arithmetic from the values above; the stored value is never read back because reads of this register can return garbage on the silicon, see the MC page). The IP22 PROM 5.3 Rev E sets only the size bit (`2 << board`) for the board it finds, so under that PROM the master bit appears only when the kernel probes. Neither IMPACT object calls `setgioconfig`, so the real-time bits (`GRX_RT`, `EXP0_RT`) stay clear for IMPACT: both boards are long-burst devices (established: no MGRAS object imports `setgioconfig` and no write to the real-time bits appears in either `mgras_init.o`). The MC spec says `GRX_MST` "should be zero for all devices that exist" (p. 31), which was true of the spec's date, not of IMPACT.
 
-`setgioconfig(slot, flags)` (`IP22.c`, `IP28.c`) shifts the EXP0 mask left one place for `GIO_SLOT_1` and right one place for the graphics slot, which is the same one-bit-per-slot layout the IMPACT probe's `<< board` uses.
+`setgioconfig(slot, flags)` (the IP22 board code, the IP28 board code) shifts the EXP0 mask left one place for `GIO_SLOT_1` and right one place for the graphics slot, which is the same one-bit-per-slot layout the IMPACT probe's `<< board` uses.
 
 The arbiter serves a real-time device in the fixed order EISA, HPC, refresh, graphics, EXP0, EXP1; long-burst devices share round-robin, with the CPU between each (MC spec pp. 6 to 7). With both IMPACT boards long-burst, they differ only in their place in the long-burst round robin. The spec's one worked example of that order writes "Graphics" where its own sentence says expansion slot 0, so the relative position of the graphics slot and EXP0 in the ring is not reliably stated: unknown.
 

@@ -7,8 +7,8 @@ selector could use. This page adds only what the neighbouring pages do not say. 
 EEROM defect, sections 1 to 7), [HPC3 byte order](../../devices/hpc3/byte-order.md), [byte order in shipped firmware](../../software/firmware/byte-order.md)
 and the [PROM environment](prom-environment.md).
 
-Sources, in addition to those pages: the public IRIX 6.5.7 tree `stand/arcs/IP22prom/csu.s`, `r4k_eerom.s`, `Makefile`, `main.c` and
-`stand/arcs/lib/libsk/cmd/endian_cmd.c`; the IP22 5.3 Rev E and IP24 5.3 Rev B10 images (listed in [prom-images.md](../../references/prom-images.md));
+Sources, in addition to those pages: the public IRIX 6.5.7 tree: the IP22 PROM source (start-up code, serial-EEROM routines, build rules, main code) and
+the PROM's standalone library source (byte-order command); the IP22 5.3 Rev E and IP24 5.3 Rev B10 images (listed in [prom-images.md](../../references/prom-images.md));
 *HPC3 Chip Specification* 1.4 section 2.6.3.1; *MC Chip Specification* 1.15 sections 1.3, 2.9, 5.1 and 5.6; *MUX Chip Specification* (describing MUX revision 1.2). Nothing was run
 and no hardware was read.
 
@@ -35,23 +35,23 @@ word access. Each build uses its own address view of the MC registers (reset-byt
 
 1. Read EEROM word 0 (serial read command `0xc000`, register 0).
 2. Clear mask `0x8400`, then set `0x8000` for little-endian or `0x0400` for big-endian. The source's `endian -l` and `endian -b` do exactly this
-   (`endian_cmd.c`); the stock flip instead XORs `0x8400`, which gives the same result only if the two bits were complementary. Leave every other
+   (the byte-order command); the stock flip instead XORs `0x8400`, which gives the same result only if the two bits were complementary. Leave every other
    bit alone: bit 14 is the HPC3 width, and the rest of the stream is the processor's other mode bits.
 3. Write-enable (`0x9800`), write word 0 (`0xa000`), wait for `SI` to go high (about 10 ms worst case; the stock code has no timeout, so a dual PROM
    should add one), write-disable (`0x8000`).
 4. Start the restart: store `0x00010000` (`WR_ST`) to CPUCTRL0. The stock flip stores the whole register, which also zeroes `LITTLE`, the refresh enable (`RFE`, bit 4), the burst size and
-   every other field (`r4k_eerom.s`; the stores are at `0xbfc01f20` in IP22 5.3 Rev E and `0xbfc0a830` in IP24 5.3 Rev B10). The restart does not need them, since the PROM rewrites CPUCTRL0
+   every other field (the serial-EEROM routines; the stores are at `0xbfc01f20` in IP22 5.3 Rev E and `0xbfc0a830` in IP24 5.3 Rev B10). The restart does not need them, since the PROM rewrites CPUCTRL0
    from the start. MC spec 5.1 says `WR_ST` leaves refresh running, but not whether a stored `RFE` of 0 overrides that, so a change that must keep memory
    contents should OR `WR_ST` into the value it read.
 5. After the restart the CPU's `Config.BE` is the new order; the PROM's first test sees it. The little-endian build writes CPUCTRL0 with `LITTLE`
-   set itself (`csu.s`).
+   set itself (the PROM start-up code).
 
 | Fact | Rating | Source |
 |---|---|---|
-| Word 0's bits 15 and 10 are the MC's and the R4000's endian bits, little-endian = bit 15 set and bit 10 clear. The MC says both must be changed. | *established* for the roles; sense of bit 15 *software expectation* (source constant) | MC spec 2.9; `endian_cmd.c`; reset-byte-order section 1 |
-| The EEROM write protocol and the two address views. | *established* | MC spec 5.6; `r4k_eerom.s`; both images |
+| Word 0's bits 15 and 10 are the MC's and the R4000's endian bits, little-endian = bit 15 set and bit 10 clear. The MC says both must be changed. | *established* for the roles; sense of bit 15 *software expectation* (source constant) | MC spec 2.9; the byte-order command; reset-byte-order section 1 |
+| The EEROM write protocol and the two address views. | *established* | MC spec 5.6; the serial-EEROM routines; both images |
 | `SIN` (CPUCTRL0 bit 9) and the watchdog reset "as if power was cycled", so they reload the EEROM, the MC's three bits included. | *established* | MC spec 5.1 |
-| `WR_ST` restarts the R4000 through the sequence of MC spec 2.9. That the sequence re-reads the EEROM is what the source relies on; no specification sentence says it. Whether the MC's own three bits are re-read is separate: `WR_ST` leaves "most of MC" alone, so the MC's `LITTLE` register may keep its old value (reset-byte-order section 5). The little-endian build sets it in software either way. | *software expectation*; hardware behaviour *inferred* | MC spec 5.1; `r4k_eerom.s`; reset-byte-order sections 3, 5 and 7.1 |
+| `WR_ST` restarts the R4000 through the sequence of MC spec 2.9. That the sequence re-reads the EEROM is what the source relies on; no specification sentence says it. Whether the MC's own three bits are re-read is separate: `WR_ST` leaves "most of MC" alone, so the MC's `LITTLE` register may keep its old value (reset-byte-order section 5). The little-endian build sets it in software either way. | *software expectation*; hardware behaviour *inferred* | MC spec 5.1; the serial-EEROM routines; reset-byte-order sections 3, 5 and 7.1 |
 | `WRST` (bit 19) is a warm reset that does not re-read the EEROM; a processor warm reset keeps Config. | *established* | MC spec 5.1; R4000 manual chapter 9 |
 | R4000 and R4400: `EndBit` is stream bit 2, word 0 bit 10. | *established* | R4000 manual table 9-1; reset-byte-order section 1 |
 | R4600, R4700: stream layout. R5000: `EndBit` is stream bit 8 of the R5000's own table, which would be EEROM word 0 bit 4 if the module clocks the same EEROM from stream bit 3, and the stock flip never touches that bit. Whether an R5000 module's byte order comes from this EEROM at all. | R4600, R4700 *unknown*; R5000 position *inferred*, source of the bit *unknown* | reset-byte-order section 5 |
@@ -85,7 +85,7 @@ before it restarts it. *Software expectation*, never run.
   from the HPC3 text and the lane rule.
 - **Common prefix.** The reset vector, the order test and the four boot exception vectors are fetched before or outside either build. The test
   already exists (below). The vectors at `0xbfc00200`, `0x280`, `0x300` and `0x380` are `j` entries into build-specific handlers in the source
-  (`csu.s`); in a dual image each vector needs a short stub that tests `Config.BE` with `k0` and `k1` and jumps to its build's handler. They are `0x80`
+  (the PROM start-up code); in a dual image each vector needs a short stub that tests `Config.BE` with `k0` and `k1` and jumps to its build's handler. They are `0x80`
   apart, which leaves room. *Inferred* (layout from the source; no image has such a stub).
 - **Two links.** The stock link puts text at `0x9fc00000` (cached view of the PROM; `Makefile`). A second build needs its own text address inside the
   4 MiB boot window. The source builds little-endian through the same Makefile (`ENDIAN` selects the library directories), so the tool chain exists;
@@ -99,7 +99,7 @@ before it restarts it. *Software expectation*, never run.
 
 ### How the stock PROM finds out it is in the wrong order
 
-`csu.s` writes Config with `2` (uncached K0), reads it back, and tests bit 15 (`BE`, read-only). A big-endian build takes the flip when `BE` is
+the PROM start-up code writes Config with `2` (uncached K0), reads it back, and tests bit 15 (`BE`, read-only). A big-endian build takes the flip when `BE` is
 clear; a little-endian build takes it when `BE` is set. There is no other test: not a RAM magic, not NVRAM, not the reset cause. The flip is the
 routine of section 1 with a toggle, then `WR_ST`. Both shipped images are big-endian builds, so only the first case exists in a held image. IP22 5.3
 Rev E: test `0xbfc003e8`, flip `0xbfc01f00`; IP24 5.3 Rev B10: flip `0xbfc0a810` (reset-byte-order section 3). *Established*.
@@ -125,7 +125,7 @@ Consequences for a selector:
 - **A one-shot request ("next boot NT, then return") needs a byte that survives the restart.** The environment has 8 bytes labelled free at offset
   242 inside the checksummed area on the layout this repository reads; nothing held says IRIX or the PROM uses them. A new variable name has no
   home in the PROM's 27-row table. The OS-specific variables the PROM already has (`OSLoadFilename`, `OSLoader`, `SystemPartition`) can name the
-  other OS's loader without any new field. *Inferred* from the layout; whether a shipped binary uses those 8 bytes is **unknown**: the IRIX 6.5.7 source (`IP22nvram.h`, `IP22.c`) never names them and its checksum covers all 256 bytes, so a write there needs the checksum byte redone.
+  other OS's loader without any new field. *Inferred* from the layout; whether a shipped binary uses those 8 bytes is **unknown**: the IRIX 6.5.7 source (`IP22nvram.h`, the IP22 kernel board code) never names them and its checksum covers all 256 bytes, so a write there needs the checksum byte redone.
 - **RAM is not a mailbox** until a run shows the PROM leaves it alone across `WR_ST`.
 - A stock PROM put back in the machine undoes the choice: it rewrites little-endian to big-endian at its first reset (and may stall, section 7.1 of
   [reset-byte-order](reset-byte-order.md)). *Established* for the code.
@@ -143,5 +143,5 @@ Consequences for a selector:
 | Whether any little-endian PROM of the source ever ran | SGI-era evidence; none is held (reset-byte-order section 4) | no |
 | What an interrupted EEROM write leaves, and the part's write endurance | the part's data sheet (the part number is unknown) | no |
 | Whether the PROM clears RAM across `WR_ST`, and which MC registers survive it | the PROM's memory test code (read for the clearing), the MC's reset logic for the registers | the code: no; the registers: yes |
-| Whether any shipped binary uses environment offset 242 to 249 | the IRIX 6.5.7 source never names them (`IP22nvram.h` marks them free; `IP22.c` writes by named offset and re-checksums all 256 bytes); only a raw-offset use in a binary is left | no |
+| Whether any shipped binary uses environment offset 242 to 249 | the IRIX 6.5.7 source never names them (`IP22nvram.h` marks them free; the IP22 board code writes by named offset and re-checksums all 256 bytes); only a raw-offset use in a binary is left | no |
 | IP22 5.1 Rev B and IP24 5.0 Rev B6 behave like the two images read | read the routine in both (images held) | no |

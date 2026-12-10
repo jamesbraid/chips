@@ -13,7 +13,7 @@ nothing in the ISP1040 register contract transfers to this one.
 
 No QLogic programming manual for this part is held. The ISP12160A data sheet (four pages, no register map) and the QLA12160 hardware installation guide give the bus width, clock, channel count and the NVRAM setting ranges. The register map, the mailbox protocol and the queue entry formats come from programs that drive the part or its direct relatives:
 
-- the IRIX SCSI driver source (6.5.7: `irix/kern/sys/ql.h`, `irix/kern/io/ql.c`), which covers the ISP1040, ISP1240, ISP1080 and ISP1280 and predates the ISP12160 (no `0x1216` in it);
+- the IRIX SCSI driver source (6.5.7: the QLogic SCSI driver header, the kernel QLogic SCSI driver), which covers the ISP1040, ISP1240, ISP1080 and ISP1280 and predates the ISP12160 (no `0x1216` in it);
 - the shipped IRIX 6.5.30 IP35 controller object `ql.o` (sha256 `6d95ec4c32d288ce31a4ab38142db0154c22189736df282ae2ae393e7e22e23a`), which adds the ISP12160 and was read here routine by routine;
 - Linux `qla1280.c` and `qla1280.h` (mainline `db2ddb87143`), OpenBSD `sys/dev/ic/qlw.c`, `qlwreg.h` and `pci/qlw_pci.c` (`50f3b2c16c5b`), and NetBSD `sys/dev/ic/isp.c`, `ispreg.h`, `ispmbox.h` (`07004b2a9dac`).
 

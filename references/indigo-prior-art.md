@@ -11,7 +11,7 @@ Nothing here was verified on hardware. Grades are the surveyor's judgement of a 
 Restricted vendor-source hits turned up in several Library searches (the DS1286 clock headers, the system generation
 files). They were not opened and are not listed.
 
-Library ids: `origami-docs:` is the document cache, `techpubs:` the SGI publications mirror. A bare `refs/` name is a
+Where held: "Library cache copy" is the document cache, "techpubs mirror copy" the SGI publications mirror (paths are not recorded). A bare `refs/` name is a
 public tree held in the project checkout.
 
 ## Short answers
@@ -130,20 +130,20 @@ Held and open (read directly, nothing restricted):
 
 | Document | Id | Covers | Notes |
 |---|---|---|---|
-| MC chip specification | `origami-docs:library/cache/graphics/indy/erikarn-sgi_indy_mc.pdf` | 61 pages; the memory controller between the R4000, main memory, GIO64 and EISA | The Indy and Indigo2 generation. Whether the IP20 revision is the same part is not settled; MAME and NetBSD both use one MC for IP20 and IP22 |
-| HPC3 chip specification | `origami-docs:library/cache/io-chip/sgi-hpc3-chip-specification-bukosek.pdf` (a second copy `...-sigxcpu.pdf`; a third `sgi-hpc3-iris.pdf` is damaged) | 65 pages; successor to HPC1 | The only HPC family specification held; HPC1 differs (NetBSD notes the swapped descriptor fields) |
-| IOC2 specification | `origami-docs:library/cache/graphics/indy/erikarn-sgi_indy_ioc.pdf` | Indy I/O and interrupt controller | Not the Indigo INT2 |
-| GIO64 bus | `origami-docs:library/cache/graphics/indy/erikarn-sgi_indy_gio64.pdf` | The 64-bit GIO bus | The Indigo uses GIO32; the 64-bit spec is a superset reference |
+| MC chip specification | Library cache copy | 61 pages; the memory controller between the R4000, main memory, GIO64 and EISA | The Indy and Indigo2 generation. Whether the IP20 revision is the same part is not settled; MAME and NetBSD both use one MC for IP20 and IP22 |
+| HPC3 chip specification | Library cache copy (a second copy `...-sigxcpu.pdf`; a third `sgi-hpc3-iris.pdf` is damaged) | 65 pages; successor to HPC1 | The only HPC family specification held; HPC1 differs (NetBSD notes the swapped descriptor fields) |
+| IOC2 specification | Library cache copy | Indy I/O and interrupt controller | Not the Indigo INT2 |
+| GIO64 bus | Library cache copy | The 64-bit GIO bus | The Indigo uses GIO32; the 64-bit spec is a superset reference |
 | Newport family | `...erikarn-sgi_indy_rex3.pdf`, `_vc2.pdf`, `_xmap9.pdf`, `_rb2.pdf`, `_ro1.pdf`, `erikarn-bt445_ramdac.pdf` | REX3, VC2, XMAP9, RB2, RO1, Bt445 for Indy graphics | Not the Indigo graphics, but they are the nearest siblings of LG1 |
-| Seeq 8003 | `origami-docs:library/cache/io-chip/seeq-dq8003-datasheet-iris.pdf`, `seeq-1990-data-book.pdf` | EDLC register set and frame format | The chips page says the 80C03 data sheet is not held; the 8003 is |
-| Indigo board schematic (HP-1) | `origami-docs:library/cache/bitsavers/sgi/indigo/HP-1_Schematic.pdf` | 36 pages, text-searchable (about 64 kB of extracted text); the R3000 Indigo CPU board | The best primary hardware source for IP12: chip list, GIO wiring, INT2 connections. Not yet read for any page |
+| Seeq 8003 | Library cache copy, `seeq-1990-data-book.pdf` | EDLC register set and frame format | The chips page says the 80C03 data sheet is not held; the 8003 is |
+| Indigo board schematic (HP-1) | Library cache copy | 36 pages, text-searchable (about 64 kB of extracted text); the R3000 Indigo CPU board | The best primary hardware source for IP12: chip list, GIO wiring, INT2 connections. Not yet read for any page |
 | Other schematics | `.../bitsavers/sgi/iris4d/SGI_IP-6_Schematic.pdf`, `SGI_IP-10_Schematic.pdf`, `VIP-10_Schematic.pdf`, `GR-4_Schematic.pdf`, `VB-3_Schematic.pdf`, `VME-Eclipse_CPU_VIP10_Specification.pdf` | Earlier 4D boards and the GR2-family board generation that also appears in the Indy Elan | Context for PIC1, CTL1 and GR2 boards |
 | V30/35 integrator's guide, TG-V integrator's guide | `.../bitsavers/sgi/iris4d/007-5015-020_V30_35_System_Integrators_Guide_1992.pdf`, `007-5016-010_TG-V_Graphics_System_Integrators_Guide_1992.pdf` | The VME IP12 variants (4D/30, 4D/35) | |
-| IRIS Indigo Workstation Owner's Guide, 007-9065-050 | `techpubs:library/manuals/9000/007-9065-050/pdf/007-9065-050.pdf` | 228 pages; user-level, ports, options | Not a technical reference |
-| Audio/Serial Option User's Guide, 007-2645-001 and installation sheet 108-0134-001 | `techpubs:library/manuals/2000/007-2645-001/pdf/007-2645-001.pdf` | Option board, not the on-board audio | |
-| Hardware Developer Handbook 2.0 | `origami-docs:library/cache/sgi-hw/hardware-developer-handbook-2.0.pdf` | Graphics-family taxonomy | Late (1997); identity, not registers |
+| IRIS Indigo Workstation Owner's Guide, 007-9065-050 | techpubs mirror copy | 228 pages; user-level, ports, options | Not a technical reference |
+| Audio/Serial Option User's Guide, 007-2645-001 and installation sheet 108-0134-001 | techpubs mirror copy | Option board, not the on-board audio | |
+| Hardware Developer Handbook 2.0 | Library cache copy | Graphics-family taxonomy | Late (1997); identity, not registers |
 | Elan Graphics technical report | `techomancer/gr2` `docs/` page and Wikipedia's "Elan Graphics" | Architecture overview | Overview only |
-| Indigo photographs and brochure | `origami-docs:library/cache/photos/bukosek-indigo/`, `.../sgi-hw/archive-org-sgi-indigo-brochure-1992.pdf`, `.../sgi-hw/bukosek-sgi-indigo.html` | Boards, chip markings, product configurations | Chip markings are the way to confirm parts |
+| Indigo photographs and brochure | Library photo set, `.../sgi-hw/archive-org-sgi-indigo-brochure-1992.pdf`, `.../sgi-hw/bukosek-sgi-indigo.html` | Boards, chip markings, product configurations | Chip markings are the way to confirm parts |
 | MIPS R3000, R4000 user's manuals | see the holdings page | CPU | Held |
 
 Not held, no record found in the Library: any HPC1 specification, any INT2 specification, an MC revision list covering IP20, an

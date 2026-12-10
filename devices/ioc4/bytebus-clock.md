@@ -68,7 +68,7 @@ it for an IOC4, so neither need the HAL.
 | IP35 PROM 6.210 BaseIO monitor | **1970** | `cpu_get_tod` (`0xc000000013040560`) adds `0x7b2` (`0xc0000000130405c8`); one addition after both layouts | established; 6.211 not read |
 | OpenBSD | 1968 on IP35, 1970 on IP27 | `dsrtc.c` lines 173 to 174 and 213 to 214 (`POSIX_BASE_YEAR - 2` when the system type is IP35) | established as software |
 | 2015 Linux IP35 port | 1968 | `drivers/rtc/rtc-ioc4.c` adds 68 to the year since 1900 | established as software |
-| IRIX 6.5.7 IP27 source | 1970 with a correction | `irix/kern/ml/SN/klclock.c` | established |
+| IRIX 6.5.7 IP27 source | 1970 with a correction | the SN kernel clock code | established |
 
 - The IRIX 6.5.7 source explains the choice. The old base of 1970 is not a leap year, so a two-digit-year chip that tracks
   leap years by `year mod 4` drifts one day in every four years from a calendar counted from 1970. The IP27 code keeps a
@@ -104,7 +104,7 @@ it for an IOC4, so neither need the HAL.
 
 - IP35 `kernel.o` (sha256 `2e847fdc...`), IP35 PROM `ip35prom.img` 6.210 (sha256 `d74b4b7e...`, BaseIO monitor ELF at image offset
   `0x8cbb0`, sha256 of the decompressed ELF `f903b3ce...`). Disassembled with the repository's toolchain; no decompiler needed.
-- IRIX 6.5.7 source tree: `irix/kern/ml/SN/klclock.c` and `klclock.h` (IP27 clock, for the history), `irix/kern/sys/clock.h` (`YRREF`).
+- IRIX 6.5.7 source tree: the SN kernel clock code and its header (IP27 clock, for the history), the clock header (`YRREF`).
 - OpenBSD sgi sources at `7011342f6a72`: `sys/arch/sgi/dev/dsrtc.c`, `sys/arch/sgi/pci/iof.c`, `iofreg.h`; `sys/dev/ic/mk48txxreg.h`.
 - Out-of-tree Linux IP35 port, 2015 (commit `9f613a321ea0`): `drivers/rtc/rtc-ioc4.c`, `mach-ip35/mangle-port.h`.
 - Guides 007-4566-001, 007-4564-001, 007-4660-002 (pages above).

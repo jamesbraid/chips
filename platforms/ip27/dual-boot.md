@@ -8,7 +8,7 @@ bits](../ip35/reset-mode-bits.md), [power and reset domains](power-and-reset-dom
 [node numbering](prom-node-numbering.md) and [byte order in shipped firmware](../../software/firmware/byte-order.md).
 
 Sources, in addition to those pages: the IP27 PROM 6.156 payload (first doubleword and the record at `0x60`, read for this page), the public IRIX 6.5.7
-`stand/arcs/IP27prom/exec.c`, `Makefile`, `entry.s`, `irix/cmd/flashio/flashio_sn0.c` and `irix/kern/sys/SN/nvram.h`, the R10000 manual 2.0 and the
+the IP27 PROM source (flash and execute commands, build rules, reset entry), the flash-update command source for SN0 and the SN NVRAM header, the R10000 manual 2.0 and the
 Origin200/2000 IP27 PROM Technical Reference Manual 108-0170-001. Nothing was run and no hardware was read.
 
 Ratings: the six ratings of the emulator manual-page format (*established*, *observed*, *software expectation*, *inferred*, *approximation*, *unknown*). Nothing is
@@ -48,7 +48,7 @@ and the register; *inferred* that the record wins over the table on that board.
 |---|---|---|
 | The record and the word, the `0xb4` check, `powerflash` and its raw prompt. | *established* | reset mode bits |
 | No Hub register carries the mode word. | *established* as a name absence; an unnamed register *unknown* | reset mode bits, row 7 |
-| The source says the board has no EAROM for the mode bits and keeps them in the flash image. | *established* as a statement; replay *inferred* | `stand/arcs/IP27prom/Makefile` |
+| The source says the board has no EAROM for the mode bits and keeps them in the flash image. | *established* as a statement; replay *inferred* | the IP27 PROM source (build rules) |
 | Whether the controller (ELSC) or a board strap can override the word. | *unknown* | reset mode bits |
 
 ## 2. One image, two builds

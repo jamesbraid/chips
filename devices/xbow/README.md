@@ -314,7 +314,7 @@ open.
      first free level of 64 to 127 on the target processor. `hubii_eint_init` (call at 0x17f9c) makes the identical request (no descriptor,
      level -1, flag word 4) for the II error interrupt. **Inferred**: the Crossbow gets 65 when the II error interrupt took 64 on the same
      processor and nothing else holds a level in 65 to 124 there. **Processor choice (established for IP27, IRIX 6.5.7m source
-     `irix/kern/ml/SN/intr.c`; inferred for the 6.5.30 IP35 kernel):** with no descriptor target, `intr_heuristic` takes the master node of
+     the SN kernel interrupt code; inferred for the 6.5.30 IP35 kernel):** with no descriptor target, `intr_heuristic` takes the master node of
      the device and `intr_cpu_choose` picks a processor of it: the only enabled one that accepts interrupts, else the one of the two with
      the smaller count of connected interrupts, with a tie going to the second processor (slice B). The count is incremented by
      `intr_connect_level`, not by a reservation. So the II error request and the Crossbow request take the same processor only when

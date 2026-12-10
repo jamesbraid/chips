@@ -15,7 +15,7 @@ HAL1 has no address on the MIPS or GIO bus. The DSP56001 reaches it through its 
 DSP programs for output) and its **SSI** serial port (the sample path). The MIPS never touches it: it loads a DSP program, starts
 the DSP, and the DSP program drives the part. Every register fact below is therefore a fact about **what a DSP program stores to
 port B**, learned from two DSP programs that touch it: the PROM's boot-tune program (shipped in both IP20 PROMs) and the public IRIX audio
-diagnostic (`audiotst.asm`; the other public DSP diagnostic, `dsp_diag.asm`, only exercises the HPC1, the serial controllers and the clock).
+diagnostic (the audio diagnostic DSP program; the other public DSP diagnostic only exercises the HPC1, the serial controllers and the clock).
 **Basis tags** used below: **[PROM]** read in the shipped PROM table; **[source]** stated only by the public 6.5.7 files, no shipped binary
 read; an untagged established fact is **[PROM]** and also in the source. A **[source]** fact is a software expectation. **No HAL1 specification, schematic or data sheet is held.** What a given register value does is
 read from the call order, the surrounding stores and the programs' own comments, never from the part's documentation. A model of
@@ -107,7 +107,7 @@ The service parts lists for the R3000 board name two audio gate arrays, HAL1 (a 
 ## Review (2026-11-23)
 
 Examined revision `6dafb53c` against both PROM tables (decoded by hand against the DSP56001 manual), the public audio diagnostic and its
-host-side test source, and the manual. Not re-checked: the PROM's tune player, `dsp_diag.asm`'s remaining tests, the register values the
+host-side test source, and the manual. Not re-checked: the PROM's tune player, the DSP diagnostic's remaining DSP-side tests, the register values the
 IRIX microcode would store (not held).
 
 Confirmed: the two tables are identical; every port B word in the PROM table is as the file lists (registers 6, 2, 9, 10, 12 with

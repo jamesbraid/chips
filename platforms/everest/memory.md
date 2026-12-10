@@ -2,7 +2,7 @@
 
 The MC3 board's configuration registers, the bank size, base and interleave encoding, and the way the CPU PROM places RAM from
 physical 0. Sources: the shipped `sys/EVEREST/mc3.h` and `evconfig.h` (identical to the 6.5.7 source copies), the CPU PROM source
-(`stand/arcs/IP19prom/mc3_config.c`, `docs/memory.txt`, and the IP25 copy), the kernel's `ml/EVEREST/mc3.c` and the IO4 monitor
+(the IP19 PROM source (MC3 configuration and the board designers' memory notes) and the IP25 copy), the kernel's MC3 code and the IO4 monitor
 ([prom-software.md](prom-software.md)). The register reference `docs/memory.txt` is the board designers' own table. Labels follow
 [AGENTS.md](../../AGENTS.md); **established** means the source or shipped header states it. No MC3 data sheet or board manual is held.
 
@@ -55,7 +55,7 @@ Per-leaf registers (leaf 1 adds `0x40`):
 **Size codes**: `0` 16 MiB (256K-deep SIMMs), `1` 64 MiB, `2` 128 MiB, `3` 256 MiB, `4` 256 MiB (asymmetric), `5` 1 GiB, `6` 1 GiB
 (asymmetric), `7` bank not installed. Writing 7 disables a bank's BIST. The PROM's size table in blocs is
 `0x10000`, `0x40000`, `0x80000`, `0x100000`, `0x100000`, `0x400000`, `0x400000`, `0`. A board holds at most 2 GiB; eight boards give 16 GiB
-(`EV_MAX_MC3S`). Established (source tables; the kernel's `everror.c` carries the same table). What "asymmetric"
+(`EV_MAX_MC3S`). Established (source tables; the kernel's the Everest error code carries the same table). What "asymmetric"
 changes in the hardware is unknown.
 
 ## Placement algorithm

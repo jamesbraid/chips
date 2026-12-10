@@ -64,7 +64,7 @@ levels 0 to 2, 01 admits 1 and 2, 10 admits 2).
 - `$3000` (the value around every HAL1 access, p:$e586) is SSI level 2 and every other source disabled: the SCI timer, IRQA and IRQB are held off, the SSI is
   not. **Established.**
 - The published diagnostics confirm the field positions and coding: the DSP diagnostic stores `$3` with the comment "IRQA at priority level 2" (field 11 is level 2), and the audio
-  diagnostic stores `$8` to "enable IRQB interrupts" and `0` to disable them (`stand/arcs/ide/IP20/dsp/dsp_diag.asm`, `audiotst.asm`; IRQB's low priority bit is bit 3, so field 01, level 0).
+  diagnostic stores `$8` to "enable IRQB interrupts" and `0` to disable them (the standalone diagnostic source (IP20 DSP diagnostic program), the audio diagnostic DSP program; IRQB's low priority bit is bit 3, so field 01, level 0).
   Their include file also defines `THE_IPR = $b001`, which no program uses. **Established [source].**
 - No program writes the host-port field (bits 11:10). The 56300 core's own priority registers have other layouts, so the glue decodes this register itself and gives
   `dsp56300_irq_raise` the level (field value minus one) and none at all for field 00 (**inferred**, interface read only).

@@ -2,15 +2,15 @@ unit = "hal2_hpc3"
 prefix = "HAL2_HPC3"
 title = "HPC3 registers used by the HAL2 audio path (peripheral-bus DMA, PIO timing, interrupt status)"
 doc = "The registers of the Indy and Indigo2 HPC3 that the audio path programs: the eight peripheral-bus DMA channels (audio uses channels 0 to 3), their DMA and PIO timing registers, the DMA interrupt status and the descriptor-endian bit. Offsets are bytes from the first HPC3's I/O space (physical 0x1fb80000). This is not a full HPC3 map: SCSI, Ethernet and the general registers are out of scope, and a general HPC3 unit may absorb these entries later."
-from = "HPC3 Chip Specification, revision 1.4, 22 January 1993 (printed pages 23 to 27, 36 to 37 and 52 to 54); IRIX 6.5 IP22 a2_dd.o (SHA-256 fec2b34d5e93b0565412c16f9ddb466c8628606e156382c853c6e73e97fea516); IP22 PROM 5.3 Rev E (070-1367-012, SHA-256 7b3eb33889bcc40c3dadc7093c06d3e221b6e2a5073acc556f62932b08b6cd8a); IRIX 6.5.7 source irix/kern/sys/hpc3.h and irix/kern/sys/pbus.h; public Linux sound/mips/hal2.c and arch/mips/include/asm/sgi/hpc3.h at db2ddb871435; public NetBSD sys/arch/sgimips/hpc/haltwo.c and hpcreg.h at 07004b2a9dac"
+from = "HPC3 Chip Specification, revision 1.4, 22 January 1993 (printed pages 23 to 27, 36 to 37 and 52 to 54); IRIX 6.5 IP22 a2_dd.o (SHA-256 fec2b34d5e93b0565412c16f9ddb466c8628606e156382c853c6e73e97fea516); IP22 PROM 5.3 Rev E (070-1367-012, SHA-256 7b3eb33889bcc40c3dadc7093c06d3e221b6e2a5073acc556f62932b08b6cd8a); IRIX 6.5.7 source: the HPC3 header and the peripheral-bus header; public Linux sound/mips/hal2.c and arch/mips/include/asm/sgi/hpc3.h at db2ddb871435; public NetBSD sys/arch/sgimips/hpc/haltwo.c and hpcreg.h at 07004b2a9dac"
 public_from = ["public Linux", "public NetBSD", "public IRIX source"]
 name_source = "public"
 name_cite = "Linux arch/mips/include/asm/sgi/hpc3.h and NetBSD sys/arch/sgimips/hpc/hpcreg.h"
 
 [constants]
 HPC3_IO_BASE = { value = 0x1fb80000, grade = "established", from = "HPC3 Chip Specification rev 1.4 section 3.0 (first chip I/O space)", doc = "Physical address of the first HPC3's I/O space, the origin of every offset in this unit" }
-INT3_LOCAL1_HPC3_BIT = { value = 0x10, grade = "established", from = "IRIX 6.5.7 source irix/kern/sys/IP22.h (local I/O status 1, HPC3 bit); public Linux asm/sgi/ip22.h (SGI_HPCDMA_IRQ is local 1 bit 4)", doc = "Bit of the interrupt controller's local 1 status that the HPC3's shared DMA interrupt drives. The same bit on the Indy's INT3 and the Indigo2's INT2" }
-CFGDMA_AUDIO_SPEC = { value = 0x08248844, grade = "established", from = "HPC3 Chip Specification rev 1.4 section 2.6.4 (the value to use for the audio DMA channels); IRIX 6.5 IP22 a2_dd.o hal2_configure_dma .text 0x3320-0x3470 with its table at .data 0x2678 (read back and checked); IP22 PROM 5.3 Rev E 0xbfc00a7c-0xbfc00ab0 (channels 1 to 4); IRIX 6.5.7 source irix/kern/sys/pbus.h and stand/arcs/ide/fforward/hal2/pbus_dma.c", doc = "Peripheral-bus DMA configuration word for the audio channels. The kernel driver, the PROM, the diagnostics and the chip specification all use it. Decode in the cfgdma tests" }
+INT3_LOCAL1_HPC3_BIT = { value = 0x10, grade = "established", from = "IRIX 6.5.7 source: the IP22 board header (local I/O status 1, HPC3 bit); public Linux asm/sgi/ip22.h (SGI_HPCDMA_IRQ is local 1 bit 4)", doc = "Bit of the interrupt controller's local 1 status that the HPC3's shared DMA interrupt drives. The same bit on the Indy's INT3 and the Indigo2's INT2" }
+CFGDMA_AUDIO_SPEC = { value = 0x08248844, grade = "established", from = "HPC3 Chip Specification rev 1.4 section 2.6.4 (the value to use for the audio DMA channels); IRIX 6.5 IP22 a2_dd.o hal2_configure_dma .text 0x3320-0x3470 with its table at .data 0x2678 (read back and checked); IP22 PROM 5.3 Rev E 0xbfc00a7c-0xbfc00ab0 (channels 1 to 4); IRIX 6.5.7 source: the peripheral-bus header and the standalone diagnostic source (HAL2 peripheral-bus DMA test)", doc = "Peripheral-bus DMA configuration word for the audio channels. The kernel driver, the PROM, the diagnostics and the chip specification all use it. Decode in the cfgdma tests" }
 CFGDMA_AUDIO_PUBLIC_DRIVERS = { value = 0x08208844, grade = "established", from = "Linux hal2 driver hal2_create (comment: ignore the specification, use the value that works in practice); NetBSD haltwo_attach (copied from Linux)", doc = "The word the Linux and NetBSD drivers write to channels 0 and 1. It equals CFGDMA_AUDIO_SPEC with the data-size bit (bit 18) clear. Which of the two the chip needs is not settled: both drivers run on real Indys, and no shipped software uses this one" }
 AUDIO_FIFO_ROWS = { value = 48, grade = "established", from = "HPC3 Chip Specification rev 1.4 section 2.6.2 (one 384-byte RAM of 48 doubleword rows shared by every peripheral-bus channel)", doc = "Rows of 8 bytes in the shared peripheral-bus FIFO RAM; fifo_beg and fifo_end index it" }
 
@@ -22,7 +22,7 @@ width = 32
 count = 8
 stride = 0x2000
 grade = "established"
-from = "HPC3 Chip Specification rev 1.4 section 3.4 (pbus.bp); IRIX 6.5.7 source irix/kern/sys/hpc3.h; public Linux hal2.c (pbdma_bptr read for the playback and capture pointer)"
+from = "HPC3 Chip Specification rev 1.4 section 3.4 (pbus.bp); IRIX 6.5.7 source: the HPC3 header; public Linux hal2.c (pbdma_bptr read for the playback and capture pointer)"
 doc = "Current buffer pointer of peripheral-bus channel n (channels 0 to 7 are 0x2000 apart). The audio drivers of Linux read it to track the DMA position."
 
 [registers.pbus_dp]
@@ -42,7 +42,7 @@ width = 32
 count = 8
 stride = 0x2000
 grade = "established"
-from = "HPC3 Chip Specification rev 1.4 section 3.4 (pbus.ctrl, page 53); IRIX 6.5 IP22 a2_dd.o hal2_start_dma .text 0x1538-0x15f8 (word built), hal2_stop_dma .text 0x17c8 and 0x1810; IRIX 6.5.7 source irix/kern/sys/hpc3.h; public Linux hal2.c; public NetBSD haltwo.c"
+from = "HPC3 Chip Specification rev 1.4 section 3.4 (pbus.ctrl, page 53); IRIX 6.5 IP22 a2_dd.o hal2_start_dma .text 0x1538-0x15f8 (word built), hal2_stop_dma .text 0x17c8 and 0x1810; IRIX 6.5.7 source: the HPC3 header; public Linux hal2.c; public NetBSD haltwo.c"
 doc = "Channel n control. The layout below is the write layout. A read returns a different layout (word PBUS_CTRL_READ): the interrupt flag in bit 0, which clears when read, and the channel-active flag in bit 1. Software starts a channel with ch_act and ch_act_ld set and stops it by writing only ch_act_ld. The kernel driver builds the word with real_time, ch_act_ld and ch_act set, the receive bit set for input, the flush bit clear, and the little-endian bit clear."
 
 [registers.pbus_ctrl.fields]
@@ -68,7 +68,7 @@ width = 32
 count = 8
 stride = 0x200
 grade = "established"
-from = "HPC3 Chip Specification rev 1.4 section 3.4 (pbus.cfgdma, pages 52 and 53); IRIX 6.5 IP22 a2_dd.o hal2_configure_dma .text 0x3320-0x3470; IRIX 6.5.7 source irix/kern/sys/hpc3.h"
+from = "HPC3 Chip Specification rev 1.4 section 3.4 (pbus.cfgdma, pages 52 and 53); IRIX 6.5 IP22 a2_dd.o hal2_configure_dma .text 0x3320-0x3470; IRIX 6.5.7 source: the HPC3 header"
 doc = "Timing and data format of the device behind each DMA channel, a whole word per channel at a 0x200 stride. A cycle count of zero in a four-bit field means 16 cycles; D3 is two cycles when 0 and three when 1. The kernel driver builds the word from a table, writes it with a K1 store and reads it back to compare. The PROM sets channels 1 to 4 and leaves 0 alone; the kernel sets channels 0 to 3."
 
 [registers.cfgdma.fields]
@@ -138,7 +138,7 @@ offset = 0x30000
 access = "r"
 width = 32
 grade = "established"
-from = "HPC3 Chip Specification rev 1.4 section 3.1 (intstat, with the read-back bug note); IRIX 6.5.7 source irix/kern/ml/IP22.c hpcdma_intr"
+from = "HPC3 Chip Specification rev 1.4 section 3.1 (intstat, with the read-back bug note); IRIX 6.5.7 source: the IP22 kernel board code hpcdma_intr"
 doc = "DMA interrupt status of every channel except Ethernet: bits 7:0 the peripheral-bus channels, bit 8 and 9 the two SCSI channels. Reading it changes nothing. The register cannot be read in one piece: bits 4:0 are correct at this offset and bits 9:5 at intstat_hi, and the other bits of each read are indeterminate. The kernel interrupt dispatcher reads both and merges them. The status bits are also visible in each channel's own control register."
 
 [registers.intstat.fields]
@@ -149,7 +149,7 @@ offset = 0x3000c
 access = "r"
 width = 32
 grade = "established"
-from = "HPC3 Chip Specification rev 1.4 section 3.1 (intstat bug note); IRIX 6.5.7 source irix/kern/ml/IP22.c hpcdma_intr (mask 0x3e0)"
+from = "HPC3 Chip Specification rev 1.4 section 3.1 (intstat bug note); IRIX 6.5.7 source: the IP22 kernel board code hpcdma_intr (mask 0x3e0)"
 doc = "Second read window of the DMA interrupt status: bits 9:5 are valid here (peripheral-bus channels 5 to 7 and the two SCSI channels), the rest indeterminate."
 
 [registers.intstat_hi.fields]
@@ -181,7 +181,7 @@ active = { bits = [1, 1], grade = "established", doc = "Channel still running. T
 [words.DMA_DESC_COUNT]
 width = 32
 grade = "established"
-from = "HPC3 Chip Specification rev 1.4 section 2.2 (descriptor); IRIX 6.5.7 source irix/kern/sys/hpc3.h (the descriptor structure); IRIX 6.5 IP22 a2_dd.o hal2_init_descriptor .text 0x97c-0x9d8"
+from = "HPC3 Chip Specification rev 1.4 section 2.2 (descriptor); IRIX 6.5.7 source: the HPC3 header (the descriptor structure); IRIX 6.5 IP22 a2_dd.o hal2_init_descriptor .text 0x97c-0x9d8"
 doc = "Second word of a DMA descriptor (the first is the buffer address, the third the next-descriptor address, the fourth padding to 16 bytes). The kernel driver writes a 14-bit byte count and sets end-of-transfer only on a descriptor with no successor, and leaves interrupt-on-completion clear; Linux sets it on every block. A descriptor carries no endian bit: byte order comes from misc and the channel's control word."
 
 [words.DMA_DESC_COUNT.fields]

@@ -286,7 +286,7 @@ Each entry below was settled-unknown and now has a route the audit found in a so
 | Entry | Where | Route |
 |---|---|---|
 | IP27 and IP35: where the processor's reset mode bits come from. | README.md:118 | IP27 PROM technical reference, 108-0170-001. Read its mode-bit and flash-start sections for the IP27 half only; the IP35 half needs a Hub or Bedrock specification. |
-| IOC3: why interrupts are polled while the top interrupt bits are enabled. | README.md:174 | IRIX 6.5.7m source, irix/kern/io/ioc3.c (ioc3_poll and its poll-state flags). Read the comments and call site for the real-time interrupt defect. |
+| IOC3: why interrupts are polled while the top interrupt bits are enabled. | README.md:174 | IRIX 6.5.7m source, the kernel IOC3 driver (ioc3_poll and its poll-state flags). Read the comments and call site for the real-time interrupt defect. |
 | IP35 PROM: the wall-clock length of the L1 request timeout. | README.md:277 | held IP35 PROM image (the firmware set, ip35prom.img). Trace the stores to the clock-ratio register the entry names, as its own condition requires. |
 | MACE PCI DMA visibility. | README.md:380 | MACE specification held in the RE root: section 1.2 (DMA ring buffers) and section 2.3.6 (DMA descriptors), for the buffering and translation rules. |
 | Origin 3000 416-processor drawing: 204 cables. | README.md:409 | Origin 3000 internal technical configuration, document 108-0266-001. Check for cable counts and the 416-processor layout. |

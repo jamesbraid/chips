@@ -2,7 +2,7 @@
 
 Status: imported from published sources, not independently reviewed. Labels follow [AGENTS.md](../../AGENTS.md).
 The device-number map rests on the owner's guide and public `hinv` listings. The guest-slot behaviour is
-**established** for the IRIX 6.5.7m public source (`irix-657m-src`: `irix/kern/io/pcibr.c`, `irix/kern/ml/SN/iograph.c`).
+**established** for the IRIX 6.5.7m public source (`irix-657m-src`: the kernel PCI Bridge driver, the SN kernel I/O-graph code).
 That the 6.5.22 and 6.5.30 IP27 kernels, which carry the routine under the name `pcibr_slot_guest_info_init`, do the
 same is **inferred**: those objects were not read against the source.
 
@@ -22,7 +22,7 @@ for any card or on-board part.
 | 0 | On-board QLogic SCSI adapter (`1077:1020`) | Listings of the on-board QLogic at PCI slots 0 and 1 [5][6][7] | observed |
 | 1 | On-board QLogic SCSI adapter (`1077:1020`) | Same listings [5][6][7] | observed |
 | 2 | Integrated IOC3 (Ethernet, serial, parallel, keyboard and mouse, real-time clock, one-wire identity) | IRIX `hinv` path `xtalk/8/pci/2` [6]; the sub-device list is from the kernel reading in [8] | observed (IOC3 at 2); inferred (sub-device list) |
-| 3 | Guest half of the dual-slot pairing with device 2. Skipped before any configuration read, given a bare placeholder record and no driver | IRIX 6.5.7m source (`sn00_vmc` in `irix/kern/ml/SN/iograph.c` and `pcibr_attach` in `irix/kern/io/pcibr.c`); reading [8] | established (6.5.7m source); inferred (later builds) |
+| 3 | Guest half of the dual-slot pairing with device 2. Skipped before any configuration read, given a bare placeholder record and no driver | IRIX 6.5.7m source (`sn00_vmc` in the SN kernel I/O-graph code and `pcibr_attach` in the kernel PCI Bridge driver); reading [8] | established (6.5.7m source); inferred (later builds) |
 | 4 | Not a chassis slot. Whether anything answers here is not known | The owner's guide lists slots 5, 6 and 7 only [1]; no listing shows a device at 4 | unknown |
 | 5 | Option slot, chassis label 5 | Guide: "provide PCI IDs 5, 6, and 7" [1]; a card at `pci id 5` in a PROM listing [2] | established (the label); inferred (that the chassis label is the PCI ID) |
 | 6 | Option slot, middle chassis slot | Guide [1]; a card in the middle slot reported at PCI slot 6 [3][4]; a card at device 6 [5] | established (the label); observed (the chassis position) |
@@ -90,11 +90,11 @@ callback. The Bridge driver turns the hint into the per-slot host record at atta
 [ip30-kernel-bridge-routines.md](../../software/kernel/ip30/bridge-routines.md) is the same mechanism under another name).
 
 The same 6.5.7m source marks the other base-I/O boards the same way: the IP30 (Octane) base I/O pairs host 2 with
-guest 4 (`irix/kern/ml/RACER/IP30.c`), the Origin 2000 base I/O board pairs host 2 with guest 4
-(`irix/kern/io/io6.c`), and the four-Ethernet board pairs hosts 0 to 3 with guests 4 to 7 (`irix/kern/io/menet.c`).
+guest 4 (the IP30 kernel board code), the Origin 2000 base I/O board pairs host 2 with guest 4
+(the kernel IO6 driver), and the four-Ethernet board pairs hosts 0 to 3 with guests 4 to 7 (the kernel MENET driver).
 The Origin 200 pairing is therefore 2 with 3, not 2 with 4; an emulated Origin 200 must not borrow the other boards' guest slot.
 
-The reason for the pairing is stated in the Bridge driver's private header (`irix/kern/sys/PCI/pcibr_private.h`): an IOC3 can make use of more than one
+The reason for the pairing is stated in the Bridge driver's private header (the PCI Bridge driver's private header): an IOC3 can make use of more than one
 request, grant and interrupt line set, the slot whose IDSEL the device answers is the host, and the slot numbers whose bits
 it takes are the guests. The IP30 hint comment says the same for slot 4 (request, grant and the INTA line). **Established**
 (source text). Which physical Origin 200 board traces carry the stolen lines is not given: **unknown**.

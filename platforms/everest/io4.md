@@ -4,8 +4,8 @@ What software can see of the Challenge and Onyx IO4 board: the IA/ID ASIC config
 the EPC's peripheral bus (NVRAM, serial, Ethernet), the S1 and SCIP SCSI chips, the flash write path and its free room, and the F chip
 and flat cable interface that carry VME and graphics. Sources: the shipped `sys/EVEREST` headers on the 6.5 media (`io4.h`, `epc.h`,
 `s1chip.h`, `wd95a.h`, `fchip.h`, `nvram.h`, `promhdr.h`, `evconfig.h`; identical to the 6.5.7 source copies except trailing lines of
-`nvram.h`), the 6.5.7 source for the kernel (`irix/kern/ml/EVEREST`, `irix/kern/io/flash.c`), `irix/cmd/flashio/flashio_everest.c`, the
-IO4 monitor (`stand/arcs/IO4prom`), the shipped IO4 monitor payloads and the IP19 kernel objects, and the published manual 108-7045-030
+`nvram.h`), the 6.5.7 source for the kernel (the Everest kernel code, the kernel Everest flash driver), the flash-update command source for Everest, the
+IO4 monitor (the IO4 PROM source), the shipped IO4 monitor payloads and the IP19 kernel objects, and the published manual 108-7045-030
 (CHALLENGE/Onyx Diagnostic Road Map). Labels follow [AGENTS.md](../../AGENTS.md). No IA, ID, EPC, S1 or F-chip data sheet is held.
 Companion pages: [address-map.md](address-map.md), [cpu-board.md](cpu-board.md), [prom-software.md](prom-software.md).
 
@@ -64,12 +64,25 @@ bits and the sticky bit. The monitor's other slot-block offsets decode the same 
 sets, `+0x10` the adapter map it fills during its IO4 scan, `+0x28`, `+0x30` the adapter types, `+0x38` to `+0x50` the error registers it
 clears, `+0x88` the interrupt mask. Established (header, monitor source and the monitor listing's offsets).
 
-**Ibus error register** (`+0x38`, clear on `+0x40`; published manual page 2-20, PDF page 44): bit 0 sticky (more than one error);
-1 first-level map error for two-level mapping (map RAM parity seen by the ID); 2 two-level address-map response command error;
-3 one-level map data error; 4 one-level address-map response command error; 5 IA response data bad on the Ibus; 6 DMA read response command
-error; 7 graphics write command error; 8 PIO read command error; 9 PIO write data bad; 10 PIO write command error; 11 PIO read response
-data error; 12 DMA write data error (data from the adapter); 13 DMA write command error from the adapter; 14 PIO read response command error
-from the adapter; 15 command error on the adapter's operation; 18:16 the adapter number that caused it, valid for errors the IA or ID saw.
+**Ibus error register** (`+0x38`, cleared by a write to `+0x40`; described in the published manual on printed page 2-20, PDF page 44). Bit layout, in our words:
+
+| Bits | Meaning |
+|---|---|
+| 0 | a second error arrived while one was already latched |
+| 1 | parity fault in the map RAM during a two-level translation, reported by the ID |
+| 2 | bad response command during a two-level map lookup |
+| 3 | bad data during a one-level map lookup |
+| 4 | bad response command during a one-level map lookup |
+| 5 | the IA saw bad response data on the Ibus |
+| 6 | bad command on a DMA read response |
+| 7 | bad command on a graphics write |
+| 8, 10 | bad command on a PIO read, on a PIO write |
+| 9 | bad data on a PIO write |
+| 11 | bad data on a PIO read response |
+| 12, 13 | bad data, bad command on a DMA write coming from the adapter |
+| 14 | bad command on a PIO read response coming from the adapter |
+| 15 | bad command in the adapter's own operation |
+| 18:16 | number of the adapter involved; meaningful only for errors the IA or ID detected |
 The shipped header's bit-field order gives the same positions. Established (two sources agree).
 
 **Ebus error register** (`+0x48`, clear on `+0x50`; same manual page): 0 sticky; 1 my data error received (a board saw parity trouble in data
@@ -85,7 +98,7 @@ The map RAM is 8192 entries of 32 bits, each at a doubleword (64 KiB, `IO4_MAPRA
 Ebus address in 2 KiB units (the kernel writes a two-level pointer with the top two bits, `0xc0000000`, set). A one-level entry maps 2 MiB of I/O address space to a 2 MiB block of memory; a two-level entry
 points at a 2 KiB table (aligned) in memory whose entries are page numbers (each 4 KiB page the pair of 2 KiB halves). The kernel fills
 every first-level entry of an adapter's range once with two-level pointers and then only writes the second-level tables, flushing the
-F chip's TLB when it wraps the I/O address range (`iamap_*` in `evdma.c`). Map RAM must be written as words or doublewords. Established
+F chip's TLB when it wraps the I/O address range (`iamap_*` in the Everest DMA code). Map RAM must be written as words or doublewords. Established
 (shipped header and the kernel). The ID chips' role (data path and parity of the map RAM, per the manual's "map RAM data parity error
 detected by ID") is described but no ID register exists.
 
@@ -195,7 +208,7 @@ halfword is two ganged byte-wide parts; the program and erase commands are the I
 `0xc0c0` program-verify, `0x2020` erase twice, `0xa0a0` erase-verify, `0xffff` reset). The source cites Intel's own documentation for the algorithm and calls the
 algorithm quick-pulse; the part number is not given. **Inferred**: four 256 KiB byte-wide parts in two pairs (the low and high banks); **unknown** which part.
 
-**Write path** (established from `flashio_everest.c`, the IP19 `flash.o` and the shipped IO4 payload strings): the IRIX tool `flash`
+**Write path** (established from the flash-update command source for Everest, the IP19 `flash.o` and the shipped IO4 payload strings): the IRIX tool `flash`
 (`flashio` on the media) opens `/dev/flash/flashN` for IO4 slot N (minor 0 means the master IO4), maps 1 MiB with `mmap`, and stores 16-bit values
 itself; the kernel driver's `write` and `ioctl` return `ENXIO` (disassembly: `flash_write` is `li v0,6; jr ra`). The image file is
 read and checked first: the header magic is `JFK4` (old, one segment) or `JKSW` (new; the tool rewrites it to the old value before writing

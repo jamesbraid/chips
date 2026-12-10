@@ -3,7 +3,7 @@
 Where RAM ends and I/O begins on IP19 and IP25, what the CPU-local block at `0x18000000` holds, how interrupts reach a processor, and
 the structures the CPU PROM leaves in low memory. Sources: the shipped `sys/EVEREST` headers on the 6.5 media (identical to the 6.5.7
 source copies for `IP19.h`, `IP19addrs.h`, `IP25.h`, `IP25addrs.h`, `evconfig.h`, `evmp.h`, `gda.h`, `io4.h`, `mc3.h`), the CPU PROM
-and kernel source in the 6.5.7 tree (`stand/arcs/IP19prom`, `IP25prom`, `irix/kern/ml/EVEREST`), the shipped IO4 monitor payloads and the
+and kernel source in the 6.5.7 tree (the IP19 and IP25 PROM source, the Everest kernel code), the shipped IO4 monitor payloads and the
 IP19 and IP25 kernel objects, and the published diagnostic manual 108-7045-030. Labels follow [AGENTS.md](../../AGENTS.md). Companion pages:
 [cpu-board.md](cpu-board.md), [memory.md](memory.md), [io4.md](io4.md), [prom-software.md](prom-software.md).
 

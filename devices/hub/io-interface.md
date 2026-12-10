@@ -43,7 +43,7 @@ A widget raises an interrupt by writing to a Hub register. This is how the Hub t
 and the Bridge, which IRIX programs the same way).
 
 - **The Hub routes the write by its address, not by the widget that sent it.** Software expectation (**established** as one,
-  no Hub specification held): the IRIX 6.5.7 header `irix/kern/sys/SN/xtalkaddrs.h` gives the convention the Hub's I/O interface
+  no Hub specification held): the IRIX 6.5.7 SN Crosstalk address header gives the convention the Hub's I/O interface
   applies to a widget's request. Bit 47 set marks a register access, bits 46:38 are the destination node, the small-window field
   1 names the Hub itself, bit 23 selects remote, and the low bits are the register offset. The 6.5.30 kernel builds every widget
   interrupt address as the target CPU's node number shifted left by 38 plus 0x0000_8000_0180_0090 (the interrupt-modify register

@@ -36,7 +36,7 @@ Source tags used in the tables and text:
 - **LNX**: Linux v6.12, `arch/mips/include/asm/sgi/heart.h` and `arch/mips/sgi-ip30/ip30-{smp,irq,timer}.c`.
 - **OBSD**: OpenBSD sgi port at commit `7011342f6a72`, `sys/arch/sgi/xbow/xheart.c`, `xheartreg.h`,
   `sys/arch/sgi/sgi/ip30_machdep.c` (the sgi port is gone from OpenBSD master).
-- **OTR**: SGI, "OCTANE Technical Report" (1997), `docs/library/cache/graphics/mgras-ip27/octane-technical-report.pdf`
+- **OTR**: SGI, "OCTANE Technical Report" (1997)
   in the Origami repository, by printed page.
 - **OG**: SGI, "Octane Workstation Owner's Guide", 007-3435-004, by printed page.
 

@@ -10,7 +10,7 @@ Status: **unknown** for everything below. Route: read the named routine in the h
   `0x81032c28`, `0x8103a678`, `0x810181d0`).
 - **Driver table.** The three records at `0x810542e0`..`0x810542f8` with parent tag 0 (`0x810200c0`, `0x81027280`,
   `0x81035810`).
-- **Unused second copy.** Whether the `IP32.c` copy of the root, CPU and cache builders (`0x81023664`, `0x810236bc`) is
+- **Unused second copy.** Whether the the IP32 board code copy of the root, CPU and cache builders (`0x81023664`, `0x810236bc`) is
   ever executed.
 - **Menu flags.** What `0x81007010` programs. (Flag bit 0 greys a menu button, bit 1 gates the entry on `0x81025b00`,
   bit 2 hides it from the text menu; see [prom-assets.md](../platforms/ip32/prom-assets.md). What `0x81025b00` tests is

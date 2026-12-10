@@ -9,8 +9,8 @@ The IRIX drivers (`hdsp.o`, `indigo_dd.o`) and `hdsp.lod` are held, so the answe
 known: no. With an audio node in the PROM's tree, attach sleeps with no timeout until the DSP writes its alive word, so a model
 needs that word or no audio node ([minimal model](audio.md#minimal-model-irix-attach), **established** for 5.3 `hdsp.o`, read for 6.5 `indigo_dd.o`).
 
-**Basis.** The tags are **[source]** (the public IRIX source tree: the standalone diagnostics under `stand/arcs/ide/IP20/dsp/`, the
-PROM source under `stand/arcs/IP20prom/`, the kernel header `irix/kern/sys/IP20.h` and the shipped header `hdsp_kern.h`), **[lod]** (the
+**Basis.** The tags are **[source]** (the public IRIX source tree: the standalone diagnostics under the standalone diagnostic source (IP20 DSP tests), the
+PROM source under the IP20 PROM source, the kernel header `sys/IP20.h` and the shipped header `hdsp_kern.h`), **[lod]** (the
 shipped microcode, read with a DSP56300-family decoder and the DSP56001 manual) and **[PROM]** (the shipped PROM table). A fact read from
 a program is a **software expectation**: it shows what the program needs the hardware to do, and nothing was measured on a board. No HPC1 or HAL1
 document is held. Where a short immediate is shown, the decoder's `move #$08,x1` means X1 receives `$080000` (see the
@@ -27,7 +27,7 @@ access and takes the four wait states the programs configure (below).
 | `y:$ffe1` | `+0x184` | bits 15:0 of the memory-side **byte** address. The microcode writes a 24-bit accumulator here, whose bits 23:16 are generally not zero, so bits above 15 must be ignored. | established **[lod]**; the width is **[source]** |
 | `y:$ffe2` | `+0x188` | bits 27:16 of the byte address: the diagnostics write `$840` for `0x08400000` and mask the host-side value with `0xfff`. The microcode writes at most `$fff`. The address is 28 bits. | established **[source] [lod]** |
 | `y:$ffe3` | `+0x18c` | **start address, in DSP words, of the transfer in the DSP's Y-space view** of the SRAM, counting up by one per word. The host test programs the DMA to the buffer the DSP program declares at `y:$c030` with `0xc030`. The microcode also points it at its own descriptor words, so the engine reaches any SRAM word, not only buffers. On-chip memory is not reached (inferred from the microcode keeping every DMA'd structure in external SRAM). | established **[source] [lod]** |
-| `y:$ffe4` | `+0x190` | `1` starts a transfer from host memory to the DSP, `3` one from the DSP to host memory. Bit 2 is the folded-mode bit (`HPC1DMA_MODE`, "0 normal, 1 folded", in the kernel header `IP20.h`) and no program sets it: the microcode's control words are the constants 1 and 3 and ring descriptor words that hold only 1 or 3, and the diagnostics' host side stores only the go and direction bits. Whether the go bit clears itself is not shown: every program writes it afresh and waits on interrupt status bit 0. | established for 1 and 3; folded **unknown**, see [folded mode](#folded-dma-mode-and-the-unexplained-hpc1-bits) |
+| `y:$ffe4` | `+0x190` | `1` starts a transfer from host memory to the DSP, `3` one from the DSP to host memory. Bit 2 is the folded-mode bit (`HPC1DMA_MODE`, "0 normal, 1 folded", in the kernel header `sys/IP20.h`) and no program sets it: the microcode's control words are the constants 1 and 3 and ring descriptor words that hold only 1 or 3, and the diagnostics' host side stores only the go and direction bits. Whether the go bit clears itself is not shown: every program writes it afresh and waits on interrupt status bit 0. | established for 1 and 3; folded **unknown**, see [folded mode](#folded-dma-mode-and-the-unexplained-hpc1-bits) |
 | `y:$ffe5` | `+0x194` | free-running 24-bit counter, read only. The microcode timestamps sample times with it and measures instruction speed against it. The diagnostic's comment calls it the GIO bus clock; the rate is not stated in any held source. | established for the use; rate **unknown** |
 | `y:$ffe6` | `+0x198` | handshake transmit: a DSP store sets host interrupt status bit 1; a host read sets DSP interrupt status bit 5 | established |
 | `y:$ffe7` | `+0x19c` | handshake receive: a host store sets DSP interrupt status bit 6 (the microcode clears it and ignores it); a DSP read sets host interrupt status bit 2 | established |
@@ -84,7 +84,7 @@ polarity change and cleared by a store of zero (**inferred**). The SCI timer int
   the programs alternate by counting words after enabling the SSI, so the left and right assignment is by order, not by a signal the DSP sees
   (**inferred**). A word is a frame, so HAL1 must produce a frame sync for each channel word (**inferred**).
 - Converter resolution: the diagnostics treat a sample as 16 bits in the **upper** 16 of the 24-bit word and drop the low 8 bits when they read them
-  back ("a 16-bit value shifted left 8"). **[source]** (`get_dsp16` in `audiosa.c`). The converters' actual resolution is **unknown**; the digital interface carries
+  back ("a 16-bit value shifted left 8"). **[source]** (`get_dsp16` in the host-side audio test). The converters' actual resolution is **unknown**; the digital interface carries
   24 bits.
 - The sine used by the audio diagnostic peaks at full scale: its digital loop-back expects a mean square amplitude within 0.02 percent of a
   full-scale 16-bit sine (`4194000` to `4195000` against the full-scale value `4194304`, defined in the source's header comment). The diagnostic copies the table from the DSP's on-chip data ROM at `y:$100`, so the ROM's peak
@@ -132,7 +132,7 @@ A model may latch at the rising edge of bit 14, as it does now. A hardware measu
 
 What the sources show for each, read in full for the microcode and the drivers; **unknown** means no shipped or published software depends on it.
 
-- **Folded mode (`y:$ffe4` bit 2).** The kernel header `irix/kern/sys/IP20.h` (6.5.7 source tree) says only "mode: 0 = normal, 1 = folded"; the shipped audio header `hdsp.h` defines a ring type `HRB_FOLDED`
+- **Folded mode (`y:$ffe4` bit 2).** The kernel header `sys/IP20.h` (6.5.7 source tree) says only "mode: 0 = normal, 1 = folded"; the shipped audio header `hdsp.h` defines a ring type `HRB_FOLDED`
   as "dsp (24b,24b) pair <-> mips 32b word" against `HRB_UNFOLDED` "dsp 24b word <-> mips 32b word", and its kernel companion declares folded and unfolded mover routines. **Nothing selects it.** The 5.3 `hdsp.o`
   defines only `hrb_write_unfolded`, `hrb_read_unfolded`, `hrb_kernel_isr` and `hrb_user_isr`; the 6.5 `indigo_dd.o` calls only the unfolded pair (from `dsp_start_dma`, `dsp_stop_dma` and `dsp_set_pvlist`). The microcode's control word for a
   ring is the constant 1, or 3 when the direction word is zero, written to the descriptor at p:$d063 to $d06b; its header-fetch DMAs store the immediates 1 and 3 (p:$e1ab, $e1c6, $e3f8, $e4ca); the ring format
@@ -140,7 +140,7 @@ What the sources show for each, read in full for the microcode and the drivers; 
   diagnostics' use of 16 significant bits per sample (upper 16 of each 24-bit word) is two 16-bit halves, but no software shows which half is which, so it is not a fact. What would settle it: the HPC1
   specification (not held), or a DMA with bit 2 set from a known SRAM pattern on an Indigo (needs the owner's approval under the repository's hardware rule). A model should refuse or log the bit, not guess.
 - **Interrupt configuration (`y:$ffea`).** The slot test program in the public tree stores `$61` with a comment saying that the end-of-DMA, handshake-transmit and handshake-receive sources (status bits 0, 5, 6) are edge sensing
-  and the two peripheral-bus inputs (bits 4 and 7, which that program calls `DUART3` and `MODEM`) level sensing, so a set bit means edge (`stand/arcs/ide/IP20/slot/slot_dsp.asm`) **[source]**; every program keeps bits 0, 5, 6 set.
+  and the two peripheral-bus inputs (bits 4 and 7, which that program calls `DUART3` and `MODEM`) level sensing, so a set bit means edge (the standalone diagnostic source (IP20 DSP slot test)) **[source]**; every program keeps bits 0, 5, 6 set.
   The microcode and the audio diagnostic store `$3e1`, which adds bit 7 (edge by the same reading) and bits 8 and 9. No live code reads status bits 8 and 9: the two routines that clear them (p:$e5e7 and $e5ea) are not referenced from any
   instruction or data word of the load file. Bits 8 and 9 are **unknown**. A model that latches each source on the event gives the same result as edge sensing for the pulses these programs rely on.
 - **Interrupt polarity (`y:$ffeb`).** Zero everywhere except the microcode's toggle of bit 7 (`$e591`: store 0, then `$80`) to raise its software-yield interrupt (status bit 7, handler p:$eab7); the handler's

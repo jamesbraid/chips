@@ -6,7 +6,7 @@ and peripheral-bus channels, and the DMA descriptors. This page holds only the b
 
 Sources: *HPC3 Chip Specification*, revision 1.4, 22 January 1993 (cited "HPC3 spec p. N", printed page numbers equal PDF pages);
 *GIO Bus 64 Specification*, version 1.1 draft (title page 7 April 1992, "GIO64 spec"); *MC Chip Specification* revision 1.15 ("MC spec", see
-[reset-byte-order](../../platforms/ip22/reset-byte-order.md)); the IRIX 6.5.7 header `irix/kern/sys/hpc3.h` and the IP22 PROM and kernel
+[reset-byte-order](../../platforms/ip22/reset-byte-order.md)); the IRIX 6.5.7 HPC3 header and the IP22 PROM and kernel
 (as read in that page). Grades are this repository's (established, inferred, unknown); the second grade is the QEMU manual-page rating
 (*established* for a published specification, *software expectation* for what the stock PROM or IRIX relies on).
 
@@ -20,7 +20,7 @@ Sources: *HPC3 Chip Specification*, revision 1.4, 22 January 1993 (cited "HPC3 s
 | 6 | Descriptor fetches use one global bit, `des_endian`, bit 1 of the `misc` register at `0x1fbb0004`; 1 is little-endian. Its reset value is not stated. | established for the bit; reset value unknown | *established*; reset value *unknown* | HPC3 spec p. 37; `hpc3.h` (`HPC3_DES_ENDIAN`) |
 | 7 | A descriptor is three 32-bit words at increasing word addresses: buffer pointer, then byte count and flags (EOX 31, EOXP 30, XIE 29, IPG 23:16, TXD 15, count 13:0), then the next-descriptor pointer. It is quadword-aligned and does not cross a page. **It carries no endian bit**: byte order for the descriptor and its buffer comes from `des_endian` and the channel bit. IRIX lays the same three words out for both builds and changes only the C bit-field order. | established for the format; *software expectation* for IRIX's layout | *established*, *software expectation* | HPC3 spec p. 6; `hpc3.h` (`scdescr_t`) |
 | 8 | The MC's CPUCTRL1 has a fixed-endian mode for each DMA master (`HPC_FX`, `HPC_LITTLE` and the two expansion-slot pairs). `HPC_FX` is deasserted for HPC3, which sends the endian bit with each transfer, and asserted for the older HPC1.5, which has a fixed order that software sets to the CPU's. | established | *established* | MC spec 5.2 |
-| 9 | The PROM always clears the descriptor endian bit. The IP22 kernel sets it from a run-time byte-order test. | established | *software expectation* | IP22 PROM start-up and `irix/kern/ml/IP22.c`, as read in [reset-byte-order](../../platforms/ip22/reset-byte-order.md) |
+| 9 | The PROM always clears the descriptor endian bit. The IP22 kernel sets it from a run-time byte-order test. | established | *software expectation* | IP22 PROM start-up and the IP22 kernel board code, as read in [reset-byte-order](../../platforms/ip22/reset-byte-order.md) |
 | 10 | The MC specification's change log lists "Added Little bit to DMA descriptors" (4 February 1991). That is the MC's own graphics DMA, whose descriptor format is in a programmer's guide this repository does not hold. It is not an HPC3 descriptor field (row 7). | established for the log entry; the format unknown | *established*, *unknown* | MC spec change log |
 
 **What a little-endian CPU needs.** Word accesses to HPC3 and the devices behind it work with the same addresses and values in both

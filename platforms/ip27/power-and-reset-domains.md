@@ -113,13 +113,13 @@ register (Origin200/2000 IP27 PROM Technical Reference Manual, 108-0170-001, cha
 reset plus a warm reset sent out the network port. Established for the names and the example, *established*.
 
 **Who writes it.** The PROM's POD `reset` command is this store (the command prints "Resetting the system" and calls the routine that
-stores `0x81` after a delay; `stand/arcs/IP27prom/exec.c`, `pod.c`). IRIX's restart path stores it, as does its fallback when the
-controller's reset command fails (`irix/kern/ml/SN/klarcs.c`, `SN0/sysctlr.c`, `SN0/IP27.c`), and so do the PROM's partition code and its
+stores `0x81` after a delay; the IP27 PROM source (flash and execute commands, POD monitor)). IRIX's restart path stores it, as does its fallback when the
+controller's reset command fails (the SN kernel ARCS code, the system-controller code, the IP27 board code), and so do the PROM's partition code and its
 main routine, through the same routine. Established (read), *software expectation*. The manual says the POD `reset` command "causes the local node to reset"
 and that the signal propagates over the CrayLinks to the other nodes of the partition, stopping at barriers the operating system has
 set in the routers (section 4.3.6, printed p. 4-12; section 4.4.1, printed p. 4-27, says the same for the controller's reset). *Established*.
 
-**It resets the processors.** The cold path of the PROM's reset entry (`stand/arcs/IP27prom/entry.s`) does the following on its first
+**It resets the processors.** The cold path of the PROM's reset entry (the IP27 PROM source (reset entry)) does the following on its first
 pass: it stores a marker word (`0x52737430`) to a processor-interface register, stores `0x81` to the port reset register, sets
 the progress code "waiting for reset to go" and spins forever. The spin has no exit. The same code runs again after the reset, finds the
 marker, and carries on with normal start-up. So the PROM relies on the Hub reset restarting the very processor that wrote it. That the other processor restarts too is **inferred**: the source says either processor may do the store. That

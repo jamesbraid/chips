@@ -91,7 +91,7 @@ CLR_ISR, ISR, IMSR, COUNT, TRIGGER, PRID and SYNC are printed by no held file an
 | `0x100008` | WID_STAT | 8 | - | read after firmware init **established** for one machine; reset value and bit meanings unknown | A 64-bit read of the widget block's `+0x8` slot (`0x9000000018000008`, PROM monitor `dump -d -x`) on an Octane2 with HEART revision F returned `0x0000000000000060`: bits 6 and 5 set, the diagnostic's bits 4:0 clear. An owner capture taken after firmware initialisation, so it rules values out but is not a reset value, and says nothing about an Octane's HEART revision. Listed by the diagnostic (mask 0xffff001f); no held code touches it. The public OpenBSD common widget header (`widget.h`, same commit) names offset 0x08 `WIDGET_STATUS` for every widget and gives no HEART meaning; the Linux tree does not define it. Name inferred, contents unknown. End state: unknown, no software dependency in anything held; settling test: a PROM-monitor read right after reset on an Octane (hardware, not assumed here). |
 | `0x100010` | WID_ERR_UPPER | 4 | r | inferred | Failing-request address, upper part: the kernel reads the low word (offset 0x14), the PROM the word at 0x10; low 16 bits joined with WID_ERR_LOWER form a 48-bit address in `dobuserr_common`. |
 | `0x100018` | WID_ERR_LOWER | 4 | r | inferred | Failing-request address, lower 32 bits (kernel reads offset 0x1c). |
-| `0x100020` | WID_CONTROL | 8 | - | unknown | Listed by the diagnostic (mask 0xffffffff); no held code touches it. The public OpenBSD common widget header names offset 0x20 `WIDGET_CONTROL`; no HEART meaning is given. By the common widget register block it would be the widget's control word (inferred for HEART, a sibling hypothesis only); that block's Control register has a system-endianness bit 9 (`WIDGET_SYS_END` in `irix/kern/sys/xtalk/xwidget.h`, `SYS_END` in the Bridge specification, section 3.2.5, table 11, p. 22), and whether HEART's copy does anything is unknown. End state: unknown, no software dependency in anything held; settling test: a PROM-monitor read right after reset on an Octane (hardware, not assumed here). |
+| `0x100020` | WID_CONTROL | 8 | - | unknown | Listed by the diagnostic (mask 0xffffffff); no held code touches it. The public OpenBSD common widget header names offset 0x20 `WIDGET_CONTROL`; no HEART meaning is given. By the common widget register block it would be the widget's control word (inferred for HEART, a sibling hypothesis only); that block's Control register has a system-endianness bit 9 (`WIDGET_SYS_END` in the Crosstalk widget header, `SYS_END` in the Bridge specification, section 3.2.5, table 11, p. 22), and whether HEART's copy does anything is unknown. End state: unknown, no software dependency in anything held; settling test: a PROM-monitor read right after reset on an Octane (hardware, not assumed here). |
 | `0x100028` | WID_REQ_TIMEOUT | 4 | rw | inferred | Request timeout: `heart_startup` stores the word 40000 (`0x9c40`) when the halfword `kdebug` is zero and 128 (`0x80`) otherwise, before it registers any widget; `giobr_attach` stores 0x80. Unit unknown. |
 | `0x100040` | WID_ERR_CMDWORD | 8, 4 | rw | inferred | Command word of the failing request. Cleared before every probed access; the kernel reads it as a word at offset 0x44 and takes a read/write flag from bit 7, a command code from bits 7:0 and a source widget from bits 27:24. |
 | `0x100048` | WID_LLP | 8 | - | unknown | Listed by the diagnostic (mask 0x3ffffff); no held code touches it. The public OpenBSD common widget header names offset 0x48 `WIDGET_LLP_CFG`; no HEART meaning is given. By the common widget register block it would be the widget's link-layer control (inferred for HEART, a sibling hypothesis only). End state: unknown, no software dependency in anything held; settling test: a PROM-monitor read right after reset on an Octane (hardware, not assumed here). |
@@ -165,7 +165,7 @@ XBAR_CREDIT_UNDER, 29 XBAR_CREDIT_OVER. The expansion of "WCR" is not read.
 Vector names by ISR bit: 63 HEART_EXC, 62 to 59 BERR3 to BERR0, 58 XBOW, 57 BASEIO, 56 to 51 WIDE to WID9 (widgets
 14 to 9), 50 TIMER, 49 to 46 IPI3 to IPI0, 45 to 42 DBG3 to DBG0, 41 POWER, 40 ACFAIL, 15 ETHER, 14 SERIAL, 2 FC1,
 1 FC0, 0 IRQ; the other bits print as `vecN`. The kernel agrees on the processor-specific groups: `heart_mlreset`
-arms IMR[n] with bits 42+n (DBG), 46+n (IPI), 59+n (BERR) and 63 (HEART_EXC). Priority levels (bit 63 to 51 level 4, 50 level 3, 49 to 32 level 2, 31 to 16 level 1, 15 to 0 level 0) are **established** from the IRIX 6.5.7 header `irix-6.5.7/irix/kern/sys/RACER/heart.h` (IRIX source tree): `HEART_INT_LEVEL4` to `HEART_INT_LEVEL0`, lines 347 to 351, give the same bit ranges. Which pin each level drives: level 4 drives Cause IP6 (bit 14), 3 IP5, 2 IP4, 1 IP3, 0 IP2. The IRIX header's "IP7" for level 4 numbers the pins from one (its own "IBIT7"); the Linux header says IP6, and the kernel's probe routines test Cause bit 14 for the level-4 bus error (see [dual-processor.md](../../platforms/ip30/dual-processor.md) G5).
+arms IMR[n] with bits 42+n (DBG), 46+n (IPI), 59+n (BERR) and 63 (HEART_EXC). Priority levels (bit 63 to 51 level 4, 50 level 3, 49 to 32 level 2, 31 to 16 level 1, 15 to 0 level 0) are **established** from the IRIX 6.5.7 HEART header (IRIX source tree): `HEART_INT_LEVEL4` to `HEART_INT_LEVEL0` give the same bit ranges. Which pin each level drives: level 4 drives Cause IP6 (bit 14), 3 IP5, 2 IP4, 1 IP3, 0 IP2. The IRIX header's "IP7" for level 4 numbers the pins from one (its own "IBIT7"); the Linux header says IP6, and the kernel's probe routines test Cause bit 14 for the level-4 bus error (see [dual-processor.md](../../platforms/ip30/dual-processor.md) G5).
 
 Linux's header at the same commit names the level-4 vectors `HEART_L4_INT_XWID_ERR_9` to `XWID_ERR_F` for 51 to 57 (so
 57 is `XWID_ERR_F`, where the monitor says BASEIO), `XWID_ERR_XBOW` for 58, `CPU_BUS_ERR_0` to `_3` for 59 to 62 and
@@ -592,7 +592,7 @@ entry ends with the route that would settle it. Collected in [questions/README.m
   (`BAD_SYSWR_ERE`). When set, the kernel reads BERR_ADDR (physical address, bits 39:0) and BERR_MISC (processor
   in bits 22:21) and flags the record as a write error. The kernel's own write probe (`wbadaddr`) never tests this
   bit: it expects a refused store to show up as IP6 pending or CAUSE bit 16. **Trigger (established, IRIX 6.5.7m source,
-  `irix/kern/ml/RACER/heart_err.c`, the comment above the bus-error group in `heart_error_intr`):** a processor store into
+  the HEART error code in the IP30 kernel: the comment above the bus-error group in `heart_error_intr`):** a processor store into
   the HEART PIU register space whose size is not 4 or 8 bytes. BERR_ADDR and BERR_MISC record where it went and which
   processor sent it. The earlier inference that the bit means a store HEART refuses on
   the bus, such as a hole in the physical map, is **wrong**: a refused store shows up as a widget error (CAUSE bit 16), not here.
@@ -609,7 +609,7 @@ entry ends with the route that would settle it. Collected in [questions/README.m
   and compares the offset with the decoded faulting address, so the trigger is an access whose address is in the
   PIU block. Established by a public source, not by the shipped files: the Linux header says a write to the
   undefined register at offset 0x1000 triggers it. No held code touches offset 0x1000. **Trigger (established, IRIX 6.5.7m
-  source, `heart_err.c`, the `PIUR_AccessErr` comment):** an access to the PIU register space that names an undefined register or uses an
+  source, the HEART error code, the `PIUR_AccessErr` comment):** an access to the PIU register space that names an undefined register or uses an
   illegal access type; PIU_ERR (`h_piur_acc_err`) logs it, and the handler reports "Heart PIU Register Access Error" with
   the access type (write when `HPE_ACC_TYPE_WR`, bit 22) and treats it as fatal for the processor that issued it.
   Unknown: which accesses count as an illegal type beyond the undefined-register case. Next: the diagnostic's PIU access test.
@@ -631,7 +631,7 @@ entry ends with the route that would settle it. Collected in [questions/README.m
   kernel arms 59+n and 63 for each processor at reset and masks both on a data bus error. Vectors at or above 59
   go to `buserror_intr`; vectors below 59 go to the handler connected for them. Inferred: widget errors from a
   crossbar widget reach HEART as an interrupt packet to the vector the widget was configured with; HEART's own
-  widget (8) has no vector of its own and shares 58. **Cause to vector (established, IRIX 6.5.7m `irix/kern/sys/RACER/heart.h`, the
+  widget (8) has no vector of its own and shares 58. **Cause to vector (established, IRIX 6.5.7m, the HEART header, the
   `HC_PBUS_ERR` and `HC_HEART_EXC` macros and their comments):** vector 59 + n (processor bus error n) is asserted by the
   processor's own bits: SysState 36 + n, SysCmd 32 + n, NCorSysErr 28 + n, CorSysErr 24 + n, DataElmntErr 20 + n and MemAddrErrProc 4 + n.
   Vector 63 (HEART_EXC) is asserted by the all-processor bits: PE_SysCorErr 63:60, PIOWDB_OV 44, PIORWRB_OV 43, PIUR_AccessErr 42,
@@ -640,7 +640,7 @@ entry ends with the route that would settle it. Collected in [questions/README.m
   exactly this way is the header's statement, not a measurement. Next: the diagnostic's interrupt-register tests ("Heart Interrupt Registers").
 - **A widget interrupt packet whose vector is 64 or more.** **Unknown: no shipped software or published source depends on it.**
   The packet's vector is eight bits wide (data bits 7:0 in the Crossbow specification; the Bridge specification also gives an eight-bit field, section 11.1, printed p. 117, and INT_FLD at bits 7:0, section 3.8.7, table 35, p. 40; IRIX packs it at bits 31:24 of
-  a widget's interrupt destination upper word, `INT_DEST_UPPER` in `irix/kern/sys/RACER/heart.h`), and HEART's interrupt status
+  a widget's interrupt destination upper word, `INT_DEST_UPPER` in the HEART header), and HEART's interrupt status
   register has 64 bits. Whether HEART ignores the packet, masks the vector to six bits or raises an error is not stated anywhere
   read. No software here can send one: IRIX 6.5.7 `heart_intr_alloc` takes device vectors from 64-bit level masks (never above 63)
   and widget errors from the fixed 51 to 58, OpenBSD `xheart.c` allocates bits 3 to 15 for Bridge sources, and the census has no

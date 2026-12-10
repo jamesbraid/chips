@@ -1,7 +1,7 @@
 """generated from devices/int2/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 99065b9f8608587252309fddf900787d132106f24c22a030e04cbdea380b531a
+input sha256 4e9ac2ae298b6110cf568aacda4a442a0b2b57759add0685ede34b5067e056c7
 INT2 local interrupt controller and 8254 timer block (Indigo, R3000 and R4000 boards)"""
 
 UNIT = 'int2'
