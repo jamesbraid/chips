@@ -149,6 +149,7 @@ Printed once by the network discovery routine at `0x1fc4fe4c` (one caller, `0x1f
   (bit 0), and a GCLK filter register. The PROM sets USE_INT, so it does not select a global clock. Whether a global clock pin
   exists and what the GCLK bits do is **unknown**: only the names are held. Linux zeroes each node's own counter
   and reads node 0's counter remotely as its clock source, so it treats the counters as independent (software expectation).
+- IRIX side (inferred): the IP27 kernel's `hub_rtc_init` (`kernel.o` at `0x2f378`, [readings](../../software/kernel/ip27/readings/IP27-kernel.o.md)) takes a node number, compares it with the running node's compact id and, only on a match, stores four doublewords into that node's own register block (`0x2f3b4` to `0x2f3c0`). So IRIX, like the PROM, sets up each node's clock registers from a processor on that node, and nothing read has one node write another's counter; what the four stores hold is not resolved, so whether IRIX relies on a global clock is **unknown**.
 
 ## Unknown
 
