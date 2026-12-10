@@ -1,7 +1,7 @@
 <!-- generated from devices/rad1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 340af96edf8e475ff9d681c3c8c785fc290e30d3e5e4395a0d6163ce68cbd61a -->
+<!-- input sha256 d9bd84964b62d0ec8d9d06b3d5db474450ed070beb5159dfe2ccb557f80d9f7f -->
 
 # SGI RAD digital audio ASIC (PCI 10a9:0005) register contract
 
@@ -209,7 +209,7 @@ Receiver and video-event status. The shipped driver reads it only through its st
 
 ### Register `chip_status0`
 
-AES3 input status. Bits 26:24 are the received sample-rate code, the same field the shipped driver takes from the status slot (STATUS_DONE). Linux reads the register directly and decodes the code with an eight-entry table: 0 no lock (it keeps the last rate), 1 48000, 2 44100, 3 32000, 4 48000, 5 44100, 6 44056, 7 32000 Hz. That table is the one public reading of the code; the IRIX table was not decoded here.
+AES3 input status. Bits 26:24 are the received sample-rate code, the same field the shipped driver takes from the status slot (STATUS_DONE). Linux reads the register directly and decodes the code with an eight-entry table: 0 no lock (it keeps the last rate), 1 48000, 2 44100, 3 32000, 4 48000, 5 44100, 6 44056, 7 32000 Hz. The IRIX table in the shipped driver, decoded under STATUS_DONE, has the same entries 1 to 7.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -606,8 +606,8 @@ Slot word at byte offset 0x7c. The driver clears it before a transfer and waits 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 31 | `done` | established |  |  | Slot complete |
-| 26:24 | `aes_rate_code` | established |  |  | AES3 input sample-rate code, looked up in an eight-entry table; 0 means no rate |
-| 19 | `aes_no_input` | inferred |  |  | Set means no valid AES3 input, so the decoded rate is 0. Name inferred |
+| 26:24 | `aes_rate_code` | established |  |  | AES3 input sample-rate code, the index into the eight-entry rate table named in the word's source. Entries: 0 no rate, 1 48000, 2 44100, 3 32000, 4 48000, 5 44100, 6 44056, 7 32000 Hz. Each entry is the rate in bits 47:32 of a doubleword. All eight entries were read in full; the field is taken by a shift right by 24 and a mask of 7. |
+| 19 | `aes_no_input` | inferred |  |  | Set means no valid AES3 input, so the decoded rate is 0. Name inferred. The decode shifts the word left by 12, which puts this bit in the sign bit; the branch that tests the sign was not read in full. |
 
 ### Word `STATUS_FLAGS`
 

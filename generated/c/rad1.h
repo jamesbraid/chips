@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 340af96edf8e475ff9d681c3c8c785fc290e30d3e5e4395a0d6163ce68cbd61a */
+/* input sha256 d9bd84964b62d0ec8d9d06b3d5db474450ed070beb5159dfe2ccb557f80d9f7f */
 /* SGI RAD digital audio ASIC (PCI 10a9:0005) register contract */
 #ifndef RAD1_GEN_H
 #define RAD1_GEN_H
@@ -252,8 +252,8 @@
  * field the shipped driver takes from the status slot (STATUS_DONE). Linux
  * reads the register directly and decodes the code with an eight-entry table: 0
  * no lock (it keeps the last rate), 1 48000, 2 44100, 3 32000, 4 48000, 5
- * 44100, 6 44056, 7 32000 Hz. That table is the one public reading of the code;
- * the IRIX table was not decoded here.
+ * 44100, 6 44056, 7 32000 Hz. The IRIX table in the shipped driver, decoded
+ * under STATUS_DONE, has the same entries 1 to 7.
  */
 /* chip_status0: r32, reset unknown */
 #define RAD1_CHIP_STATUS0_OFFSET                     0x3cu /* inferred */

@@ -3287,7 +3287,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":12531,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":12533,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":12538,"section":"IP30 boot set","state":"To do"}
-{"doc":"platforms/ip20/audio-rings.md#who-moves-which-index","grade":"named-only","row":12542,"section":"Who moves which index","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":12542,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":12551,"section":"IRIX 6.5","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":12552,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":12554,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -5219,7 +5219,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":18134,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":18135,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":18138,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"platforms/ip20/audio-rings.md#who-moves-which-index","grade":"named-only","row":18182,"section":"Who moves which index","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":18182,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":18191,"section":"IRIX 6.5","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":18192,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":18194,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -10447,7 +10447,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":44446,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":44448,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":44453,"section":"IP30 boot set","state":"To do"}
-{"doc":"platforms/ip20/audio-rings.md#who-moves-which-index","grade":"named-only","row":44457,"section":"Who moves which index","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":44457,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":44466,"section":"IRIX 6.5","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":44467,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":44469,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -12063,7 +12063,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":49631,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":49632,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":49635,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"platforms/ip20/audio-rings.md#who-moves-which-index","grade":"named-only","row":49679,"section":"Who moves which index","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":49679,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":49688,"section":"IRIX 6.5","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":49689,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":49691,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -15457,7 +15457,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":65727,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":65728,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":65731,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"platforms/ip20/audio-rings.md#who-moves-which-index","grade":"named-only","row":65775,"section":"Who moves which index","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":65775,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":65784,"section":"IRIX 6.5","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":65785,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":65787,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -18659,7 +18659,7 @@
 {"doc":"devices/scan/README.md#the-command-record","grade":"named-only","row":83026,"section":"The command record","state":"To do"}
 {"doc":"devices/router/README.md#what-this-census-covers-and-what-it-does-not","grade":"named-only","row":83027,"section":"What this census covers, and what it does not","state":"To do"}
 {"doc":"devices/scan/README.md#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-established","grade":"located","row":83028,"section":"Sending the command: `simp_process_scancmd` and `scancmd_to_irtr` (established)","state":"Partial"}
-{"doc":"platforms/ip20/audio-rings.md#who-moves-which-index","grade":"named-only","row":83071,"section":"Who moves which index","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":83071,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":83080,"section":"IRIX 6.5","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":83081,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":83083,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}

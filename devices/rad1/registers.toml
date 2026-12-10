@@ -80,11 +80,11 @@ video_event_b = { bits = [8, 8], grade = "inferred", doc = "As video_event_a, co
 [words.STATUS_DONE]
 width = 32
 grade = "established"
-from = "IRIX 6.5.30 IP30 rad_dd.o rad_one_shot_status, rad_update_subsys, rad_process_aesrx_subcode"
+from = "IRIX 6.5.30 IP30 rad_dd.o rad_one_shot_status, rad_update_subsys, rad_process_aesrx_subcode; the rate table and the AES3 field decode from the IP27 6.5.30 rad_dd.o (SHA-256 7928b382, rate table at .data 0x8e48, field decode at .text 0x5cfc to 0x5d14)"
 doc = "Slot word at byte offset 0x7c. The driver clears it before a transfer and waits for the engine to set bit 31."
 [words.STATUS_DONE.fields]
-aes_rate_code = { bits = [26, 24], grade = "established", doc = "AES3 input sample-rate code, looked up in an eight-entry table; 0 means no rate" }
-aes_no_input = { bits = [19, 19], grade = "inferred", doc = "Set means no valid AES3 input, so the decoded rate is 0. Name inferred" }
+aes_rate_code = { bits = [26, 24], grade = "established", doc = "AES3 input sample-rate code, the index into the eight-entry rate table named in the word's source. Entries: 0 no rate, 1 48000, 2 44100, 3 32000, 4 48000, 5 44100, 6 44056, 7 32000 Hz. Each entry is the rate in bits 47:32 of a doubleword. All eight entries were read in full; the field is taken by a shift right by 24 and a mask of 7." }
+aes_no_input = { bits = [19, 19], grade = "inferred", doc = "Set means no valid AES3 input, so the decoded rate is 0. Name inferred. The decode shifts the word left by 12, which puts this bit in the sign bit; the branch that tests the sign was not read in full." }
 done = { bits = [31, 31], grade = "established", doc = "Slot complete" }
 
 [words.DESC_WORD]
@@ -267,7 +267,7 @@ access = "r"
 width = 32
 grade = "inferred"
 from = "IRIX 6.5.30 IP30 rad_dd.o status slot word at offset 0x7c (mirror rule: slot offset = register offset + 0x40); public Linux RAD1 driver (Linux/MIPS mailing list posting, 2008-07-31) snd_rad1_detect_aesrx_rate (reads it directly)"
-doc = "AES3 input status. Bits 26:24 are the received sample-rate code, the same field the shipped driver takes from the status slot (STATUS_DONE). Linux reads the register directly and decodes the code with an eight-entry table: 0 no lock (it keeps the last rate), 1 48000, 2 44100, 3 32000, 4 48000, 5 44100, 6 44056, 7 32000 Hz. That table is the one public reading of the code; the IRIX table was not decoded here."
+doc = "AES3 input status. Bits 26:24 are the received sample-rate code, the same field the shipped driver takes from the status slot (STATUS_DONE). Linux reads the register directly and decodes the code with an eight-entry table: 0 no lock (it keeps the last rate), 1 48000, 2 44100, 3 32000, 4 48000, 5 44100, 6 44056, 7 32000 Hz. The IRIX table in the shipped driver, decoded under STATUS_DONE, has the same entries 1 to 7."
 
 [registers.chip_status0.fields]
 aes_rate_code = { bits = [26, 24], grade = "inferred", doc = "Received AES3 sample-rate code, see the register text for Linux's table." }
