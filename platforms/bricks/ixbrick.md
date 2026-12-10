@@ -77,6 +77,8 @@ internal port. The BCM5701 is tied to 10/100/1000 Ethernet. The IOC4 block has l
 to both RT jacks, and the four RS-232 lines run from the IOC4 through the two
 daughtercards.
 
+The IO9 has no USB function (established as drawn: its three chips are the QLogic SCSI part, the BCM5701 and the IOC4, and neither Figure 3 nor the connector list shows a USB port or controller on it). The IX-brick's USB comes from the separate four-port card in bus 6 slot 2 (see [Drives, USB and bays](#drives-usb-and-bays)). Slot 2 beside the IO9 on bus 1 is the serial daughtercard position and has no PCI function of its own (established for the guide's statement that the daughtercard uses no PCI bus resources of that slot), so device 2 of bus 1 carries no function in the Altix 3300 capture below (inferred).
+
 Established as drawn (U3900 p.69, Figure 4-3; ALTIX p.115, Figure 6-3): a DVD-ROM
 joins the IOC4 block by a line labelled "IDE interface". The addendum's own Figure 3
 has no DVD-ROM and no IDE label, so only the two guides show the drive. The Altix guide
