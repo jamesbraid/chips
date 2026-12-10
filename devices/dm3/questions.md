@@ -9,7 +9,7 @@ owner's agreement could run it as a single read-only step. Software and document
 
 | # | Question | Why it matters | Route |
 |---|---|---|---|
-| A1 | Which brick and slot of an Origin 3000 or Onyx 3000 takes a DM3, and its widget number | placement of the model on those hosts | document: an Origin 3000 option list after 2002; published `hinv` of such a system listing an `XT-DIGVID` board; software: none (the shipped driver is placement-agnostic) |
+| A1 | Which brick and slot of an Origin 3000 or Onyx 3000 takes a DM3, and its widget number | placement of the model on those hosts | document: an Origin 3000 option list after 2002; published `hinv` of such a system listing an `XT-DIGVID` board; software: none (the shipped driver is placement-agnostic; the IP35 kernel's slot table and the driver package's configuration files were re-read and name no DM3 slot, see [placement.md](placement.md) section 4) |
 | A2 | Which XIO slot and widget does the DM3 use in a Tezro rackmount | placement and widget number on that host | document: the rackmount guide's slot and option text (007-4643-003); a published `hinv` of a rackmount with an `XT-DIGVID` board |
 | A3 | The widget identification word (`+0x04`): revision, and that part and manufacturer read `0xc102` and 682 | the PROM and kernel dispatch on it | hardware, read-only, one 32-bit read of the widget's `+0x04` through the PROM monitor on a machine with a DM3 (a standard identification register, no side effect) |
 | A4 | What `+0x64` bits 2:0 are (strap, fuse or register) and the map-RAM size and type codes | a model needs a value for each | hardware, one read of `+0x64`; software: the diagnostic's size branches in `hdtv_xgid` and `hdtv_xgram` (not decoded) |

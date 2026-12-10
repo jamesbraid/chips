@@ -57,7 +57,7 @@ The two captures show different graphics on the same module barcodes, so they ar
 |---|---|
 | Fitted CPU speed, cache, DIMM population and board revision of a stock base module | a published `hinv -mvv` of an unmodified single-module system |
 | PIC revision, head use, widget and PCI device numbers on the riser | the same listing plus a verbose PROM capture; the guide does not number them |
-| Widget, credits and interrupt destination of the Crosstown2 port | a verbose PROM capture of a stock base module with a pipe, plus a manual page for the port; none was found |
+| Widget, credits and interrupt destination of the Crosstown2 port | read from the PROM and kernel in [graphics-widget-attach.md](../ip35/graphics-widget-attach.md) section 5 (link 10, credit 4, interrupt target the Bedrock's widget id, pinned to one CPU); what stays open is the Bedrock's widget id of a stock module, which needs a verbose PROM capture |
 | Which module is the base module in the six-module captures | a capture that labels it, or the owner's own description |
 | Which serial port carries the OS console | a PROM console capture of a stock base module |
 

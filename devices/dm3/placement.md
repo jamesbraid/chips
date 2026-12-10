@@ -126,6 +126,14 @@ of {graphics board, DM3} per module.
   (007-4240-002 Table 7-1, 007-4311-002 Table 4-6) predate the DM2 and name `XT-HD` (the HD I/O option) and
   `XT-DIVO`, not `XT-DIGVID`. Whether a DM3 occupies one slot or two, and whether the X-brick's 50 W per-slot limit
   admits it, are **unknown**.
+- **What a further read of the IP35 kernel adds (software expectation, nothing about the DM3 itself).** The kernel's
+  widget-to-slot table has one row per I/O-brick letter. Only the X-brick and its sibling letter (`X` and `Y`) name
+  XIO slots (widgets 8, 9, 12, 13 as slots 1, 3, 2, 4); the I-brick row names only the two bridge heads (widgets 14, 15)
+  and there is no row for the N-brick. The IRIX DMediaPro driver package carries no placement file: its configuration
+  files name the driver and the device class only. So the X-brick remains the only brick on these systems with a free XIO
+  position that any shipped text names, and no shipped text, driver or capture says a DM3 sits in it. Plainly: **X-brick
+  (inferred), slot and widget unknown**; nothing sharper can be shown from what is held. See
+  [graphics-widget-attach.md](../../platforms/ip35/graphics-widget-attach.md) for the table.
 
 ## 5. What the host programs into the widget
 
@@ -185,7 +193,7 @@ bit 5 encodes is **unknown**. The DM3 guide says the board is a "full-duplex, du
 
 | Item | Route |
 |---|---|
-| Which XIO slots of an Origin 3000 or Onyx 3000 X-brick take the board, and the widget numbers | a published `hinv` of such a system with an `XT-DIGVID` board, or the X-brick option list of a revision after 2002 |
+| Which brick, which XIO slots of an Origin 3000 or Onyx 3000 X-brick take the board, and the widget numbers (nothing beyond "X-brick, inferred" can be shown; section 4) | a published `hinv` of such a system with an `XT-DIGVID` board, or the X-brick option list of a revision after 2002 |
 | Whether the Origin 350 can host a DM3 | the sales configuration list for that system |
 | Which XIO slot and widget a DM3 uses in a Tezro rackmount | the rackmount guide's slot text, or a published `hinv` of a rackmount with an `XT-DIGVID` board |
 | Whether `+0x64` bits 2:0 are strapped, fused or from a configuration register | the XG specification; a read of the register on a board |
