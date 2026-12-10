@@ -94,10 +94,10 @@
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":205,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":206,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/shub/shub2-memctl-init.md#6-the-memory-test-command-in-full-steps-22-to-24","grade":"named-only","row":236,"section":"6. The memory-test command in full (steps 22 to 24)","state":"To do"}
-{"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":251,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
-{"doc":"devices/mace_video_out/mace-video.md#timer-block","grade":"named-only","row":252,"section":"Timer block","state":"To do"}
+{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":251,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
+{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":252,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"","grade":"named-only","row":256,"section":"","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":257,"section":"Other rows","state":"To do"}
+{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":257,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":258,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":260,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":261,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -5351,8 +5351,8 @@
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":18640,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":18641,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/shub/shub2-memctl-init.md#6-the-memory-test-command-in-full-steps-22-to-24","grade":"named-only","row":18671,"section":"6. The memory-test command in full (steps 22 to 24)","state":"To do"}
-{"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":18686,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
-{"doc":"devices/mace_video_out/mace-video.md#timer-block","grade":"named-only","row":18687,"section":"Timer block","state":"To do"}
+{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":18686,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
+{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":18687,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"","grade":"named-only","row":18691,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":18692,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":18693,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
@@ -7644,7 +7644,7 @@
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":31592,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"named-only","row":31593,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":31594,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/xbow/family.md#link-reset-who-issues-it-what-the-widget-sees-what-software-expects","grade":"named-only","row":31595,"section":"Link reset: who issues it, what the widget sees, what software expects","state":"To do"}
+{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":31595,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"devices/xbow/family.md#link-reset-who-issues-it-what-the-widget-sees-what-software-expects","grade":"named-only","row":31596,"section":"Link reset: who issues it, what the widget sees, what software expects","state":"To do"}
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"named-only","row":31597,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"To do"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":31598,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
@@ -7832,10 +7832,10 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":32604,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":32605,"section":"Interrupts","state":"To do"}
 {"doc":"","grade":"named-only","row":32613,"section":"","state":"To do"}
-{"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":32615,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
-{"doc":"devices/mace_video_out/mace-video.md#timer-block","grade":"named-only","row":32616,"section":"Timer block","state":"To do"}
+{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":32615,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
+{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":32616,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"","grade":"named-only","row":32620,"section":"","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":32621,"section":"Other rows","state":"To do"}
+{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":32621,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":32622,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":32628,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":32631,"section":"1. The mode word and HEART","state":"To do"}
@@ -8043,7 +8043,7 @@
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":33267,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"named-only","row":33268,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33269,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/xbow/family.md#link-reset-who-issues-it-what-the-widget-sees-what-software-expects","grade":"named-only","row":33270,"section":"Link reset: who issues it, what the widget sees, what software expects","state":"To do"}
+{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":33270,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"devices/xbow/family.md#link-reset-who-issues-it-what-the-widget-sees-what-software-expects","grade":"named-only","row":33271,"section":"Link reset: who issues it, what the widget sees, what software expects","state":"To do"}
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"named-only","row":33272,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"To do"}
 {"doc":"devices/crosstalk/readings/IP30-xtalk.o.md#readings-ip30usrcpusysgenip30bootxtalko","grade":"located","row":33273,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/xtalk.o`","state":"Partial"}
@@ -12275,10 +12275,10 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":50275,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":50276,"section":"Interrupts","state":"To do"}
 {"doc":"","grade":"named-only","row":50284,"section":"","state":"To do"}
-{"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":50286,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
-{"doc":"devices/mace_video_out/mace-video.md#timer-block","grade":"named-only","row":50287,"section":"Timer block","state":"To do"}
+{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":50286,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
+{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":50287,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"","grade":"named-only","row":50291,"section":"","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":50292,"section":"Other rows","state":"To do"}
+{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":50292,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":50293,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":50299,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":50302,"section":"1. The mode word and HEART","state":"To do"}
@@ -13807,7 +13807,7 @@
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":60630,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"named-only","row":60631,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":60632,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/xbow/family.md#link-reset-who-issues-it-what-the-widget-sees-what-software-expects","grade":"named-only","row":60633,"section":"Link reset: who issues it, what the widget sees, what software expects","state":"To do"}
+{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":60633,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"devices/xbow/family.md#link-reset-who-issues-it-what-the-widget-sees-what-software-expects","grade":"named-only","row":60634,"section":"Link reset: who issues it, what the widget sees, what software expects","state":"To do"}
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"named-only","row":60635,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"To do"}
 {"doc":"devices/crosstalk/readings/IP30-xtalk.o.md#readings-ip30usrcpusysgenip30bootxtalko","grade":"located","row":60636,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/xtalk.o`","state":"Partial"}
@@ -15537,8 +15537,8 @@
 {"doc":"","grade":"named-only","row":66191,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":66192,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":66193,"section":"","state":"To do"}
-{"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":66200,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
-{"doc":"devices/mace_video_out/mace-video.md#timer-block","grade":"named-only","row":66201,"section":"Timer block","state":"To do"}
+{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":66200,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
+{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":66201,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"","grade":"named-only","row":66205,"section":"","state":"To do"}
 {"doc":"devices/mace_video_out/mace-video.md#timer-block","grade":"named-only","row":66206,"section":"Timer block","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66207,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
@@ -18710,7 +18710,8 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":83369,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83370,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83371,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
-{"doc":"devices/pic/README.md#access-sequences","grade":"named-only","row":83373,"section":"Access sequences","state":"To do"}
+{"doc":"devices/dm3/README.md#sources","grade":"named-only","row":83372,"section":"Sources","state":"To do"}
+{"doc":"devices/dm3/README.md#sources","grade":"named-only","row":83373,"section":"Sources","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":83374,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/crime/README.md#pixel-transfer-stipple-and-colour","grade":"named-only","row":83376,"section":"Pixel transfer, stipple and colour","state":"To do"}
 {"doc":"","grade":"named-only","row":83377,"section":"","state":"To do"}
@@ -18786,8 +18787,8 @@
 {"doc":"","grade":"named-only","row":83530,"section":"","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":83531,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":83532,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
-{"doc":"devices/crime/readings/IP32-crime.a-crime_retrace.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_retraceo","grade":"named-only","row":83591,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_retrace.o)`","state":"To do"}
-{"doc":"devices/mace_video_out/mace-video.md#timer-block","grade":"named-only","row":83592,"section":"Timer block","state":"To do"}
+{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":83591,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
+{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":83592,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83596,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":83597,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":83598,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
@@ -21207,7 +21208,7 @@
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":96532,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"named-only","row":96533,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":96534,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/xbow/family.md#link-reset-who-issues-it-what-the-widget-sees-what-software-expects","grade":"named-only","row":96535,"section":"Link reset: who issues it, what the widget sees, what software expects","state":"To do"}
+{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":96535,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"devices/xbow/family.md#link-reset-who-issues-it-what-the-widget-sees-what-software-expects","grade":"named-only","row":96536,"section":"Link reset: who issues it, what the widget sees, what software expects","state":"To do"}
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"named-only","row":96537,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"To do"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":96538,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
