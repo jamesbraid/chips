@@ -275,9 +275,11 @@ resetting the PCI bus.
   gives the 4.00 MHz MIDI base (established, [mace] 126).
 - Public Linux and OpenBSD code register the UART input clock as 1,843,200 Hz
   (inferred, a software expectation). That value is not what the 22 MHz path
-  above produces by itself. Which clock feeds the 16550 is unresolved.
+  above produces by itself. The PROM writes prescaler `0x18` (divide by 12, about 1.833 MHz), which is what makes Linux's 1,843,200 Hz
+  nearly right, and IRIX picks its own prescaler from 22 MHz; both are in the serial interrupts and clock section of [the MACE page](../../devices/mace/README.md).
 - Device interrupts reach peripheral status bit 20 (port 1) and bit 26 (port 2),
-  then CRIME bit 4 (established, [mace] 125 to 126 and 179).
+  then CRIME bit 4 and R10000 IP2 (established, [mace] 125 and 179, CRIME 1.5 specification Table 5-5; the IRIX driver and Linux use the same
+  bits, detail on the same MACE page).
 - The TL16PIR552PH data sheet controls the port's external interrupt output with
   modem control bit 3, which master reset clears (inferred, TI SLLS222A printed
   pages 25 and 30). The part's identity in the O2 is not established, so this
@@ -340,8 +342,7 @@ resetting the PCI bus.
   capable at bit 1 with reset 1. Public Linux and OpenBSD headers put DEVSEL at
   bits 7:6. Until that conflict is settled, no complete reset word and no
   DEVSEL bit placement is asserted.
-- Which clock feeds the 16550s (the 22 MHz path or the 1,843,200 Hz software
-  clock).
+- The prescaler's reset value. The PROM and IRIX both write it before use, so no shipped program depends on it.
 - Which part the O2's two external UARTs are. The TI data sheet is the only
   source for the modem control bit and the scratch reset above, so those stay
   inferred until the part is identified.

@@ -227,6 +227,37 @@ status calls the handler or, for an entry marked as a thread, disables that mask
 specification says (page 62). `powerintr` is installed on vector 5 with mask `0x100` (bit 8, the calendar-clock
 interrupt): the power button is wired through the clock chip.
 
+### Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)
+
+Each external 16550 raises one level interrupt, ISA status bit 20 (port 1, `0x1f390000`) or bit 26 (port 2, `0x1f398000`), read-only in
+`0x1f310010`; the same bit in the mask `0x1f310018` lets it through. Bits 16 to 31 are ORed into CRIME interrupt bit 4 (CRIME status
+`0x14000010`, mask `0x14000018`), which CRIME maps to R10000 IP2. A PIO-only driver therefore enables, in order: the UART's interrupt
+enable register, the ISA mask bit, CRIME mask bit 4. The other bits of a port (21 to 25, 27 to 31) belong to its DMA channel and stay quiet
+with serial DMA off.
+
+| Fact | Grade (QEMU rating) | Source |
+|---|---|---|
+| Bit 20 is "the primary 16550 core ... requesting an interrupt", bit 26 "the secondary"; both read-only | established (*established*) | MACE specification printed page 125 |
+| ISA bits 16 to 31 feed CRIME bit 4 ("MACE Peripheral Controller, Serial/Parallel"), which maps to IP2 | established (*established*) | MACE page 179; CRIME 1.5 specification Table 5-5, pages 5-19 and 5-20 |
+| IRIX attaches with `setmaceisavector(4, sio_drivermask, mh16550_isr)`; vector 4 is CRIME bit 4 (`setcrimevector` stores `1 << vector`, `kernel.o` `0xaaf8`; `setmaceisavector` passes its own vector on, `mace.o` `0x22c`) | established (*software expectation*) | `sio_ti16550.o` `mh16550_attach` `0xe1c`..`0xe68` |
+| `sio_drivermask` is `0x7df00000`: bits 20 to 24 and 26 to 30. Per port the driver holds three masks: receive threshold (bit 24 / 30), transmit threshold (21 / 27), UART device (20 / 26) | established (*software expectation*) | `sio_ti16550.o` `.sdata+0x10` and `.data+0x58..0x87`, used by `mh16550_handle_intr` `0x1158` (it reads the first two; the third is not read there) |
+| Linux binds port 1 and 2 to ISA bits 20 and 26, level triggered, one 8250 each in PIO mode, and unmasks by setting the ISA mask bit and CRIME mask bit 4 | established (*software expectation*) | `arch/mips/sgi-ip32/ip32-platform.c`, `ip32-irq.c` (`enable_maceisa_irq`), `asm/ip32/mace.h` |
+| The per-UART pending and mask registers are the 16550's own, IIR (register 2) and IER (register 1); with DMA off the part behaves as a National 16550 | established (*established*) | MACE specification 5.2.1 |
+| In DMA mode IRIX enables only the modem-status interrupt: `mh16550_notification` (`0xba4`) sets and clears IER bit 3 (`0x08`) and writes nothing else to IER; `mh16550_handle_intr` reads MSR (register 6) and never IIR. The specification asks for exactly that | established (*software expectation*) | `sio_ti16550.o` `0xc40`, `0xc8c`, `0x1158`..`0x12b8`; MACE specification 5.2.1 |
+| The PROM console is polled: initialisation writes IER 0, MCR 3, FCR 7 | established (*software expectation*) | PROM 4.18 `0x81009cb4`, [console page](../../platforms/ip32/prom-firmware-console.md) |
+| Whether MCR bit 3 (OUT2) gates the UART's line into ISA bit 20 or 26 | unknown (*unknown*). IRIX never sets it (the only MCR writes are `set_DTR_RTS` `0xcc8`, bits 0 and 1, and `mh16550_enable_hfc` `0x4e0`, bit 5); Linux's 8250 core raises it before enabling interrupts (`8250_port.c` line 2219, "Most PC uarts need OUT2 raised to enable interrupts"). A driver should set it. | `sio_ti16550.o`; public Linux |
+| The bit follows the UART's request and drops when the UART's cause is cleared; no software writes the status bit for it | inferred (*inferred*): Linux treats bits 20 and 26 as level interrupts and acks nothing in MACE; IRIX never writes the status register | `ip32-irq.c`; `mace_intr` `0x40c` |
+
+Baud clock. The data sheet block diagram feeds both UARTs from a 22 MHz input through a per-port prescaler: the 6-bit value at the scratch
+position with DLAB set, dividing by `value / 2` (specification table 55, page 126; reset value printed as X). Both shipped programs use it.
+The PROM writes prescaler `0x18` (divide by 12, about 1.833 MHz) and divisor `1843200 / (16 x baud)`, so 9600 baud is divisor 12 (PROM
+`0x81009d1c`..`0x81009d34`, `0x81009f18`; established, *software expectation*). IRIX `mh16550_config` (`0x534`) tries prescaler values 6 to 29
+(divide by 3 to 14.5) of the constant 22,000,000 (`lui 0x14f; ori 0xb180` at `0x540` and `0x5b4`) for the smallest baud error, then writes LCR `0x80`,
+the prescaler (register 7), divisor high (register 1), divisor low (register 0) and the line format (`0x690`..`0x6e0`; established, *software expectation*).
+Linux declares a 1,843,200 Hz clock and never writes the prescaler, so it is right only because the PROM left `0x18` there (inferred; the 0.5 per
+cent shortfall of 22 MHz / 12 is within UART tolerance). A driver that sets the prescaler itself needs the 22 MHz figure, which comes from the
+specification diagram (established), not from software.
+
 ## Calendar clock (established sequences, inferred chip)
 
 Registers are single bytes, one per 256 bytes, in byte lane 7 (`0x3a0000 + 0x100 * n + 7`), the spacing the

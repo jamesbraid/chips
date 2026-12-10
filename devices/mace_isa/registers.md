@@ -1,7 +1,7 @@
 <!-- generated from devices/mace_isa/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 26801b78488e46c8086b5b00826b22dd1f6d43ee54e419bc7813a08fb73f84e5 -->
+<!-- input sha256 b7eeb9656494539f23ae2f26c186f948fb3671cb51c1904b36e7e344b988ae8a -->
 
 # O2 MACE ISA control block: ring base, miscellaneous control, interrupt status and mask, DP-RAM and parallel DMA
 
@@ -62,13 +62,13 @@ Level sources summed into CRIME interrupt groups. Bits 16, 22 and 28 are read/wr
 | 29 | `serial_b_tx_error` | established |  | census: 9 sites, 7 routines | Read-only. A memory error stopped the port 2 transmit DMA; the channel is fatally stopped (printed page 125). |
 | 28 | `serial_b_tx_pair` | established |  | census: 9 sites, 7 routines | Read/write. A port 2 transmit pair with its interrupt bit set has been processed (printed page 125). The write behaviour is not given; see devices/mace_serial_dma/mace-serial-dma.md. |
 | 27 | `serial_b_tx_threshold` | established |  | census: 9 sites, 7 routines | Read-only. The port 2 transmit ring meets its interrupt threshold (printed page 125). |
-| 26 | `serial_b` | established |  | census: 9 sites, 7 routines |  |
+| 26 | `serial_b` | established |  | census: 9 sites, 7 routines | Read-only. The port 2 16550 core is requesting an interrupt (printed page 125). Follows the UART, so it clears when the UART cause is cleared (inferred). Part of the group that reaches CRIME bit 4; see devices/mace/README.md. |
 | 25 | `serial_a_rx_overrun` | established |  | census: 9 sites, 7 routines | Read-only. A UART overrun was indicated during receive DMA; the channel has stopped (printed page 125). |
 | 24 | `serial_a_rx_threshold` | established |  | census: 9 sites, 7 routines | Read-only. The port 1 receive ring meets its interrupt threshold (printed page 125). |
 | 23 | `serial_a_tx_error` | established |  | census: 9 sites, 7 routines | Read-only. A memory error stopped the port 1 transmit DMA; the channel is fatally stopped (printed page 125). |
 | 22 | `serial_a_tx_pair` | established |  | census: 9 sites, 7 routines | Read/write. A transmit pair with its interrupt bit set has been processed (printed page 125). The write behaviour is not given; see devices/mace_serial_dma/mace-serial-dma.md. |
 | 21 | `serial_a_tx_threshold` | established |  | census: 9 sites, 7 routines | Read-only. The port 1 transmit ring meets its interrupt threshold (printed page 125). |
-| 20 | `serial_a` | established |  | census: 9 sites, 7 routines |  |
+| 20 | `serial_a` | established |  | census: 9 sites, 7 routines | Read-only. The port 1 16550 core is requesting an interrupt (printed page 125). Follows the UART, so it clears when the UART cause is cleared (inferred). Part of the group that reaches CRIME bit 4; see devices/mace/README.md. |
 | 15 | `timer_compare2` | established |  | census: 9 sites, 7 routines |  |
 | 14 | `timer_compare1` | established |  | census: 9 sites, 7 routines |  |
 | 13 | `timer_compare0` | established |  | census: 9 sites, 7 routines |  |

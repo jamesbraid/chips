@@ -77,6 +77,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":142,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":143,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip35/nasid-numbering.md#what-irix-does-with-nasids","grade":"named-only","row":144,"section":"What IRIX does with NASIDs","state":"To do"}
+{"doc":"devices/int2/README.md#serial-controller-interrupt-on-the-indy-and-indigo2-ip22-ip24","grade":"named-only","row":150,"section":"Serial controller interrupt on the Indy and Indigo2 (IP22, IP24)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":151,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip35/nasid-numbering.md#what-irix-does-with-nasids","grade":"named-only","row":152,"section":"What IRIX does with NASIDs","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":154,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -5336,6 +5337,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":18577,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18578,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip35/nasid-numbering.md#what-irix-does-with-nasids","grade":"named-only","row":18579,"section":"What IRIX does with NASIDs","state":"To do"}
+{"doc":"devices/int2/README.md#serial-controller-interrupt-on-the-indy-and-indigo2-ip22-ip24","grade":"named-only","row":18585,"section":"Serial controller interrupt on the Indy and Indigo2 (IP22, IP24)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18586,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip35/nasid-numbering.md#what-irix-does-with-nasids","grade":"named-only","row":18587,"section":"What IRIX does with NASIDs","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18589,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -7714,6 +7716,7 @@
 {"doc":"","grade":"named-only","row":32346,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":32352,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":32355,"section":"Answer","state":"To do"}
+{"doc":"devices/int2/README.md#serial-controller-interrupt-on-the-indy-and-indigo2-ip22-ip24","grade":"named-only","row":32356,"section":"Serial controller interrupt on the Indy and Indigo2 (IP22, IP24)","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"understood","row":32357,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"Done"}
 {"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":32358,"section":"Review (2026-11-23)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":32360,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -12160,6 +12163,7 @@
 {"doc":"","grade":"named-only","row":50017,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":50023,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":50026,"section":"Answer","state":"To do"}
+{"doc":"devices/int2/README.md#serial-controller-interrupt-on-the-indy-and-indigo2-ip22-ip24","grade":"named-only","row":50027,"section":"Serial controller interrupt on the Indy and Indigo2 (IP22, IP24)","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":50028,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
 {"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":50029,"section":"Review (2026-11-23)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":50031,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -15688,6 +15692,7 @@
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":66509,"section":"Register inventory","state":"To do"}
 {"doc":"devices/pic1/README.md#parity-and-errors","grade":"named-only","row":66510,"section":"Parity and errors","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66512,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
+{"doc":"devices/int2/README.md#serial-controller-interrupt-on-the-indy-and-indigo2-ip22-ip24","grade":"named-only","row":66514,"section":"Serial controller interrupt on the Indy and Indigo2 (IP22, IP24)","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":66515,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":66516,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":66517,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -16844,6 +16849,13 @@
 {"doc":"","grade":"named-only","row":73704,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":73707,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":73719,"section":"IP30 build","state":"To do"}
+{"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"named-only","row":73726,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"To do"}
+{"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"named-only","row":73727,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"To do"}
+{"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"understood","row":73734,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"Done"}
+{"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"located","row":73736,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"Partial"}
+{"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"named-only","row":73742,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"To do"}
+{"doc":"devices/mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux","grade":"named-only","row":73743,"section":"Serial port interrupts and clock (IP32 `sio_ti16550.o`, MACE specification, public Linux)","state":"To do"}
+{"doc":"","grade":"named-only","row":73744,"section":"","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":73749,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":73816,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":73817,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -18773,6 +18785,7 @@
 {"doc":"devices/l1/readings/IP35-l1_command.o.md#readings-ip35usrcpusysgenip35bootl1_commando","grade":"named-only","row":83454,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1_command.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83455,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip35/nasid-numbering.md#what-irix-does-with-nasids","grade":"named-only","row":83456,"section":"What IRIX does with NASIDs","state":"To do"}
+{"doc":"devices/int2/README.md#serial-controller-interrupt-on-the-indy-and-indigo2-ip22-ip24","grade":"named-only","row":83462,"section":"Serial controller interrupt on the Indy and Indigo2 (IP22, IP24)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83464,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip35/nasid-numbering.md#what-irix-does-with-nasids","grade":"named-only","row":83465,"section":"What IRIX does with NASIDs","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83467,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}

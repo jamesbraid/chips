@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 26801b78488e46c8086b5b00826b22dd1f6d43ee54e419bc7813a08fb73f84e5 */
+/* input sha256 b7eeb9656494539f23ae2f26c186f948fb3671cb51c1904b36e7e344b988ae8a */
 /* O2 MACE ISA control block: ring base, miscellaneous control, interrupt status
  * and mask, DP-RAM and parallel DMA */
 #ifndef MACE_ISA_GEN_H
