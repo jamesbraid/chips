@@ -19,7 +19,7 @@ no directory for this board; the only names in it that mention the board are an 
 | the same media, `stand/ide` built from `IP12diags` | stripped ECOFF programs; the Indigo one is `hw_field.ide` (package entry `ide.CPUBOARD=IP12+GFXBOARD=LIGHT+GFXBOARD=EXPRESS`), the Personal IRIS one `mg_field.ide`. They test PIC1 directly: register patterns, parity, DMA, memory banks. [binary] | `hw_field.ide` sha256 `5979f153...3ff4c`, `mg_field.ide` sha256 `f75b7ca5...36843` |
 | PROM 4.0.1 Rev C, part 070-8088-xxx, 256 KiB | the start-up code. [binary] | `.bin` sha256 `00b95651...54c01`; its `.u56` twin is the same data with every byte pair swapped |
 | PROM 4.0.1 Rev D, part 070-8088-002, 256 KiB | same PIC1 accesses (equal access counts in a scan). [binary] | only a `.u56` dump is held; swapped, sha256 `3d1abc6a...da294` |
-| PROM 4.0.1 Rev C, part 070-8086-002 | a 512 KiB file whose first 256 KiB is a PROM of the same family (the rest is mostly erased); same PIC1 accesses. [binary] | sha256 `5fdc6b65...f6659` |
+| PROM 070-8086-002, "Rev C GR1/GR2/LG1, Feb 14 1992" | a 512 KiB file whose first 256 KiB is a PROM of the same family (the rest is mostly erased); its PIC1 accesses differ from Rev C's (see the bring-up sequence). [binary] | sha256 `5fdc6b65...f6659` |
 | HP-1 CPU board schematic 032-8044-003, revision C, 31 Oct 1991 | sheet 8 is PIC1 (U76) pin by pin; sheets 3, 6, 7, 9 to 13, 16, 21, 22 for what it connects to. [public] | |
 | GIO bus specification 1.1, chapter 2 (6 May 1992) | the two slot configuration registers (2.11.2), the PIC as the GIO arbiter (2.1, 2.12). [public] | |
 | NetBSD sgimips `dev/picreg.h`, `dev/pic.c`, `sgimips/machdep.c`, `sgimips/arcemu.c` (checkout 07004b2a) | register and bit names, defaults, board-id decode, observed hardware quirks. [public] | |
@@ -81,7 +81,7 @@ The header lists `PCON_PARITY` ("cache parity error") as bit 0 of INT2's port co
 A model must give this sequence its expected answers. Rev C addresses:
 
 1. `0xbfc00200`: Status is set to BEV only. The PROM writes `0xf` to `0x1faa0000` (`dabr`) and reads the first byte back; zero lets it continue, anything else sends it to a loop that stores `0x200`
-   (SYSRESET) to `cpuctrl` forever (`0xbfc00238`). Why it does this is **unknown**; a plain register that stores `0xf` and reads zero in the top byte passes.
+   (SYSRESET) to `cpuctrl` at `0xbfc0023c`, then spins on a branch to itself at `0xbfc00244`, forever. Why it does this is **unknown**; a plain register that stores `0xf` and reads zero in the top byte passes.
 2. `parity_clear` ← 0, dummy read of `cpuctrl`; `cpuctrl` ← `0x0c00` (parity read check and slave accesses on, graphics reset low); dummy read; `parity_clear` ← 0 again.
 3. Read `cpuctrl` (`0xbfc00284`), OR in `0x0e` (bits 1, 2, 3); read `sysid` (`0xbfc002a4`, field `rev`) and the INT2 local 1 status (`0x1fb801cb`, bit 1); OR in `0x100` if that INT2 bit is clear and
    `0x01` if `rev` is non-zero; store. Wait about 50 loop rounds.
@@ -95,7 +95,7 @@ A model must give this sequence its expected answers. Rev C addresses:
 9. Graphics: `cpuctrl` bit 15 low, a delay (5 µs at `0xbfc05f30`, 10 µs at `0xbfc1faa0`), bit 15 high.
 10. Graphics DMA (`0xbfc06e64`): address & `0x1fffffff` to `dabr`, zero to `gdma_start`, poll `sysid` bit 3.
 
-The Rev D image and the 070-8086-002 image carry the same constants (`0x3c020f00`/`0x34420f10` for the first bank word, the `0x3366cc99` probe pattern, the `0xc00` first store) at shifted addresses; the Rev D probe loop was read and is the same as Rev C's. The three images
+The Rev D image carries the same constants (`0x3c020f00`/`0x34420f10` for the first bank word, the `0x3366cc99` probe pattern, the `0xc00` store) at shifted addresses; its probe loop was read and is the same as Rev C's. The 070-8086-002 image carries the same constants, but its bring-up does not match Rev C's: it has no `dabr` access at `0xbfc00200`-`0xbfc002a0`, and it starts with a `parity_clear` store and then the `0xc00` store. The three images
 do not make identical accesses: a scan of `0x1fa0xxxx` immediates finds a `sysid` access count of 8 (Rev C), 7 (Rev D) and 8 (070-8086-002), so the rest was not compared instruction by instruction.
 
 ## Memory banks and sizing

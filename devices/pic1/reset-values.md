@@ -3,7 +3,7 @@
 The PIC1 register table gives every register a reset value of unknown. This page records what the held software could say about reset values: the first access to each register on the power-on path,
 and whether any value is read before it was written. Short answer: none is, so no reset value can be rated inferred from the code.
 
-Labels are **established**, **inferred** and **unknown** per [AGENTS.md](../../AGENTS.md). Tag **[binary]**: the three R3000-board PROMs (4.0.1 Rev C 070-8088-003, Rev D 070-8088-002, 070-8086-002; addresses are
+Labels are **established**, **inferred** and **unknown** per [AGENTS.md](../../AGENTS.md). Tag **[binary]**: the three R3000-board PROMs (4.0.1 Rev C 070-8088-xxx, Rev D 070-8088-002, 070-8086-002; addresses are
 Rev C's unless named), the IRIX 5.3 IP12 `kernel.o` and the Indigo field diagnostic `hw_field.ide` ([sources](../../references/ip12-binaries.md)). Nothing was measured on a board. No IRIX source was read.
 
 **Method.** A linear scan of each disassembly followed constants built with `lui`, `ori` and `addiu` and listed every load and store whose address falls in `0x1fa00000` to `0x1faaffff`, in address order; the first
@@ -11,14 +11,14 @@ accesses of the power-on path were then read by hand. The scan misses an access 
 
 ## The PROM's power-on path
 
-The reset vector jumps to `0xbfc00200`. The accesses to PIC1 before the first call out of the start-up code, in execution order (Rev D and 070-8086-002 repeat them at other addresses, 070-8086-002 without the first two):
+The reset vector jumps to `0xbfc00200`. The accesses to PIC1 before the first call out of the start-up code, in execution order (Rev C, 070-8088-xxx. Rev D repeats them at other addresses. 070-8086-002 does not make the same accesses: it starts with a `parity_clear` store and the `0xc00` store, with no `dabr` probe):
 
 | Address | Access | Value used? |
 |---|---|---|
 | `0xbfc00214`, `0xbfc00218` | word store `0x0f`, then byte load, at physical `0x1faa0000` (`dabr`, offset `0xa0000`) | the byte must read 0 to continue; otherwise the code stores `0x200` to `cpuctrl` in a loop (a reset request) |
-| `0xbfc00234`, `0xbfc00240` (error path only) | `cpuctrl` load, then store `0x200`, looping at `0xbfc00244` | taken only when the byte at `0x1faa0000` reads non-zero |
+| `0xbfc00234`, `0xbfc0023c` (error path only) | `cpuctrl` load, then store `0x200`, looping at `0xbfc00244` | taken only when the byte at `0x1faa0000` reads non-zero |
 | `0xbfc00250` | `parity_clear` store of 0: the first PIC1 register store on the continuing path | no |
-| `0xbfc00258` | `cpuctrl` load | **no**: the loaded register is never used; the load flushes the `parity_clear` write |
+| `0xbfc00258` | `cpuctrl` load | **no**: the loaded register is never used; the load flushes the `parity_clear` write. It is the first `cpuctrl` access on the zero path only; on the nonzero path it is the load at `0xbfc00234` |
 | `0xbfc00264` | `cpuctrl` store `0x0c00` (the whole word: `slave` and `mpr` set, everything else clear) | |
 | `0xbfc0026c`, `0xbfc0027c` | `cpuctrl` loads | no, flushes |
 | `0xbfc00274` | `parity_clear` store of 0 | |
@@ -45,7 +45,7 @@ So, on the continuing path, the first PIC1 register store is `parity_clear` at `
 
 - **`cpuctrl`.** The first full-word store sets `slave` and `mpr` and clears the other 14 bits, among them `gfx_reset_n` (bit 15, active low), so the first store asserts the graphics reset. The PROM's start-up
   code never sets bit 15; the graphics scans do. The PROM therefore makes no assumption about the previous state of any `cpuctrl` bit. **Established [binary]**; it gives no reset value.
-- **The flush read.** The PROM follows its PIC1 stores with a `cpuctrl` load, and the first such load (`0xbfc00258`) comes before any store to `cpuctrl`. It must complete without a bus error from reset. **Inferred**: no document
+- **The flush read.** The PROM follows its PIC1 stores with a `cpuctrl` load, and on the zero path the first such load (`0xbfc00258`) comes before any store to `cpuctrl`. It must complete without a bus error from reset. **Inferred**: no document
   states it; a read that raised a bus error would enter the exception vector at that instruction.
 - **`sysid` and `mode`.** Read-only registers that report the board's straps. Their values are board constants, not reset defaults. The schematic's sheet 8 is not held in the Library (searched by number and title),
   so which pins feed them is **unknown**. (Sheet 8, the PIC1 sheet, is now readable in the Library's scan of the schematic: it shows `CPU.FPPRES-` entering PIC1 but no pin I could identify as a `mode` or revision strap.)
@@ -54,7 +54,7 @@ So, on the continuing path, the first PIC1 register store is `parity_clear` at `
 
 Re-scanned on 2026-12-09 for the whole `0x1fa00000` window in the three PROM images, the 5.3 `kernel.o` and the graphics drivers, following `lui` bases ten instructions ahead and keeping
 the enclosing function name. The first accesses agree with the table above, and no PROM image reads a writable register and uses the value before the PROM has written it. A "flush" is a load whose result is thrown
-away. Rev C addresses unless named; Rev D and 070-8086-002 repeat the order at shifted addresses. [binary, established for the access order; nothing was measured on a board]
+away. Rev C addresses unless named; Rev D repeats the order at shifted addresses; 070-8086-002 does not (see the notes in the table). [binary, established for the access order; nothing was measured on a board]
 
 | Register | First access in the PROM | Value read before first write? | Reset value |
 |---|---|---|---|

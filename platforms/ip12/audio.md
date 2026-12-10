@@ -31,14 +31,14 @@ There is no third Z85C30: the `CE2-` block at `+0xd20` has no chip on the Indigo
 2. Read the environment variable `volume` (string at `0xbfc319f0`) into SRAM word 2, zero for the probe-only call, and the tune number into word 3.
 3. Copy a 1584-byte table (396 words) from `0xbfc31140` to DSP memory at `0x1fbe8000` onward, then 80 pairs of words (640 bytes at `0xbfc31770`): the first word of each pair continues after the table (`0x1fbe8630` onward) and the
    second goes to the same offset plus `0x10000`. These 2224 bytes are the DSP program.
-4. Store `8` to `0x1fb801b0` (reset released) and wait 50 microseconds.
+4. Store `8` to `0x1fb801b0` (reset released) and make a delay call (`0xbfc17354`) with argument 50 (unit not established).
 5. Read SRAM word 0 masked to 24 bits. If it is 1 or 2, read word 1 (`0x1fbe0004`). If bit 7 of word 1 is clear, the audio part is present and the revision is the low byte of word 1.
    The routine then creates an inventory node of class 10 with that byte as its key (`0xbfc119a0`, arguments 10, 0, 0, 0, key). Anything else means no audio.
 
 The DSP program is what reads the gate array: it pulses the converter-control registers and reads register index 5 of the part, then publishes that byte in SRAM word 1, as the
 [R4000 page](../ip20/audio.md#what-the-prom-does) decodes. So the revision key is a register of the gate array read by the DSP through port B, and the host only sees it in SRAM word 1 at `0x1fbe0004`.
 The Rev C table is byte for byte the table in both held R4000 PROMs (4.0.5D at image offset `0x43360`, 4.0.5G at `0x46480`; sha256 of the 2224 bytes starts `8f969d80`), and Rev D carries the same bytes
-(offset `0x31cf0`). The 4.0.1 PROM for the 4D/35 (070-8086-002) uses a different table (390 words at `0xbfc33930`, the same 80 pairs layout at `0xbfc33f48`) that was not decoded.
+(offset `0x31cf0`). The PROM for the 4D/35 (070-8086-002, "Rev C GR1/GR2/LG1, Feb 14 1992") uses a different table (390 words at `0xbfc33930`, the same 80 pairs layout at `0xbfc33f48`) that was not decoded.
 
 The probe has four call sites, none conditional on the board id: `0xbfc00f00` (power-on, tune 0), `0xbfc01158` (probe only), `0xbfc011f0` (tune 1) and `0xbfc03210` (tune 2, only when a self-test status bit 1 is set; that status is the graphics check's, [below](#why-the-audio-processor-line-can-print-twice)).
 A board that never runs the DSP program leaves word 0 at `0xffffffff` and gets no audio node. The start-up banner prints the node as `System option: Audio processor, revision %d` (string `0xbfc34dc0`, printed from the node's
@@ -60,7 +60,7 @@ The one PROM access to HPC1 `+0x5f` (`0xbfc02ce4`, a discarded byte read, then `
 ## What a model needs
 
 - DSP SRAM at `0x1fbe0000` (32K words, 24 bits kept) and the control word `0x1fb801b0`; on the store that releases reset, write word 1 a revision byte with bit 7 clear and word 0 the value 1
-  (or 2 when word 2 is zero), synchronously, since the PROM waits 50 microseconds. The same minimal model as the R4000 board passes the R3000 PROM. qtest: store `1`, `0xffffffff` to word 0, store `8` to
+  (or 2 when word 2 is zero), synchronously, since the PROM makes a delay call with argument 50 (unit not established). The same minimal model as the R4000 board passes the R3000 PROM. qtest: store `1`, `0xffffffff` to word 0, store `8` to
   `+0x1b0`, read words 0 and 1.
 - The revision value: published captures show 3 or 10 on R3000 Indigos (see the [IP12 page](README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows)). The parts lists link 3 to the HAL1 gate array of the first board revision and 10 to AUD1 (**inferred**, [board revisions](board-revisions.md)); what the genuine hardware returns for each is unknown.
   The gate array is an Actel A1020 on this board; those parts are programmed once, so a different value means a different programming of the part, not a runtime setting (**inferred**). Route: a `hinv`
@@ -74,13 +74,13 @@ Compared word by word on 2026-12-04, with the 396 program words decoded by the s
 
 | Image | Program table | Pairs | Result against the Rev C table |
 |---|---|---|---|
-| PROM 4.0.1 Rev C, 070-8088-003 (this board) | `0xbfc31140`, 396 words | `0xbfc31770`, 80 pairs | the reference |
+| PROM 070-8088-xxx, "SGI Version 4.0.1 Rev C LG1/GR2, Jul 9 1992" (this board) | `0xbfc31140`, 396 words | `0xbfc31770`, 80 pairs | the reference |
 | PROM 4.0.1 Rev D, 070-8088-002 | `0xbfc31cf0` | `0xbfc32320` | 0 of 396 words and 0 of 160 pair words differ |
 | PROM 4.0.5D, 070-8116-004 (IP20) | `0xbfc43360` | `0xbfc43990` | 0 of 396 and 0 of 160 differ |
-| PROM 4.0.1 Rev C, 070-8086-002 (4D/35) | `0xbfc33930`, 390 words | `0xbfc33f48` | pairs equal; table differs as below |
+| PROM 070-8086-002, "Rev C GR1/GR2/LG1, Feb 14 1992" (4D/35) | `0xbfc33930`, 390 words | `0xbfc33f48` | pairs equal; table differs as below |
 
 The 2224 bytes of table and pairs are the same sequence in Rev C, Rev D and 4.0.5D (sha256 `8f969d80d97b7c0a3a9e477c0b57a9e2ffd65e10af79d8242b6b95b30b70304b`). So the R3000 board's DSP program is the R4000 board's,
-and Rev C and Rev D differ only in the host code around it. The 4.0.5G image (070-8116-005) was not held for this comparison; [the IP20 page](../ip20/audio.md) records its table as identical to 4.0.5D's.
+and Rev C and Rev D differ only in the host code around it. The 4.0.5G image (070-8116-005) is held (gr2 root firmware/ip20prom-070-8116-005-4.0.5G.bin), and its 2224-byte DSP program equals 4.0.5D's and Rev C's (sha256 prefix `8f969d80`); [the IP20 page](../ip20/audio.md) records its table as identical to 4.0.5D's.
 
 The 4D/35 image's table is the same program minus six words. Its word 15 onward lacks the three port B stores `0x6600`, `0x2600`, `0x6600` that the other three carry between the port C setup and the stores for
 register 2, which are one write of zero to HAL1 register 6 (the `sim` register: register field in bits 11:8, write strobe in bit 14, as [the HAL1 page](../../devices/hal1/README.md#how-software-reaches-the-registers)
@@ -139,7 +139,7 @@ for what the drawing prints; the role of a net inferred from its name is marked]
   select-and-gain byte has ([HAL1 page](../../devices/hal1/README.md): select in bits 1:0, gain in 7:2, 1 line and 2 microphone), so the board wiring agrees with the software expectation. Which register index
   pulses which strobe is not on the drawing (**inferred**: 0 left, 1 right, from the diagnostic's use).
 - **DSP.** U32, a DSP56001 in the 20 MHz grade (QFP). A note on the sheet says it boots with IRQA low and IRQB high, "normal expanded mode". Its clock input is the net `CLK.20`: sheet 19 divides a 40 MHz
-  oscillator (U66) by two in a 74ACT74 stage (U60) and by two again for `CLK.10`, which the INT2 chip uses. The DSP therefore runs at 20 MHz (read from the divider and the net name). Its three static RAMs
+  oscillator (U66) by two in a 74ACT74 stage (U60) and by two again for `CLK.10`, which the INT2 chip uses. The DSP's EXTAL input is fed 20 MHz (CLK.20, sheet 19/35); the internal clock is not verified. Its three static RAMs
   are Sony CXK58258AJ, 32K x 8 (U41 the -30 grade, U31 and U36 the -35), one per byte of the 24-bit data bus, selected by `AUD.CE-` from the HPC1 and read and written by `PBUS.RD-` and `PBUS.WR-`. The DSP's
   address and data buses are the HPC1's peripheral-bus nets (`PBUS.DATA*`, `PBUS.ADDR*`, with `PBUS.BR-` and `PBUS.GNT-` for bus request and grant), and its X/Y pin goes to the HPC1's `/XY` input: the DSP and
   the CPU share the SRAM through the HPC1, as the host window needs.
