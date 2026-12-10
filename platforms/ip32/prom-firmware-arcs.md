@@ -88,6 +88,33 @@ above `0x40000000` never ends). The line and size come from the CPU set-up's wor
 name accessors return `video()`, `serial(0)`, `keyboard()` and `pointer()`; a failed component allocation prints `Cannot malloc %s
 component of config tree.` and `Incomplete config tree -- cannot continue.`
 
+## The Ethernet installer's nodes (established, PROM 4.18)
+
+The install routine at `0x81009248` (whole routine and its helpers read) adds the MACE Ethernet under the root. It adds a network node and, when the PHY set-up routine's result
+(saved at `24(sp)`) is positive, a PHY node under it.
+
+- **Network node.** Template at `0x810551e8` (36 bytes): class 5, type `0x14` (20), flags 0, version 1, revision 10, key 0, affinity 1, configuration data size `0x4c`,
+  identifier length `0x15` and an identifier at `0x8104a388` which reads `110Base-TX revision 0` as stored (no terminator is counted). The
+  third argument of the first AddChild is a stack block built by `0x81009198`; AddChild copies `0x4c` bytes of it into the node's private data
+  (see "Node layout" above). A failed AddChild asserts with `IP32k.c` line 1079 for this node and 1087 for the PHY node.
+- **The configuration data is a six-byte address and four labels, not an empty block.** Layout of the block as `0x81009198` fills it (offsets in bytes):
+  `+0x00` halfword 1, `+0x02` halfword 10, `+0x04`, `+0x08` and `+0x0c` pointers to the strings `net`, `SGI-MH` and `MACE-EC`
+  (`0x8104a414`, `0x8104a418`, `0x8104a420`), `+0x10` word 0, `+0x14` to `+0x1c` the nine bytes `Ethernet` and its terminator (`0x8104a428`), `+0x24`
+  word 1500 (inferred: the Ethernet payload limit), `+0x28` word 6 (inferred: the address length), `+0x2c` to `+0x31` the six address bytes, `+0x3c` and `+0x40` words 0 and
+  `+0x44` byte 0. The bytes `+0x32` to `+0x3b` and `+0x45` to `+0x4b` are not written by this routine, so they carry whatever the stack held. The names of the fields
+  after the first two halfwords are descriptive (inferred); the offsets, values and the pointed-to strings are what the code stores.
+- **Where the address comes from.** `0x81009198` passes `+0x2c` of the block to `0x81002d08`, which calls the DS2502 reader `0x81005674` (see
+  [prom-firmware-env.md](prom-firmware-env.md), "DS2502 ID chip and the Ethernet address") unchanged. So the six bytes are the part's address bytes in the order that reader
+  produces, the same bytes the `eaddr` variable is printed from (`0x81002d68`, which calls the same reader into its own buffer and formats it). The installer reads the part
+  once for the node, so a later `eaddr` change does not reach the node (inferred: no code path rewrites the block after AddChild).
+- **PHY node.** Template at `0x8105520c`: class 6, type `0x25` (37), flags `0x60`, version 1, revision 10, key 0, no configuration data, identifier length and
+  address patched after the add. The routine at `0x810090a4` chooses the name from the PHY identifier value it is given: `0x15f41` `ICS1889-0`, `0x15f42` `ICS1890-0`,
+  `0x15f43` `ICS1892-0`, `0x181440` `QS6612X-0`, `0x2005c0` `DP83840-0`, anything else the seven-digit hex of the word at `0x810601f0` followed by `-0` (format `%07x-0`). It sets the identifier length to the
+  string length plus one and replaces the character at index 8 with a hex digit indexed by the byte at `0x810601ec` (inferred to be the PHY revision; the code that sets it was not followed). The driver entry of the PHY node
+  is set with SetKey to `0x81020c9c`; the network node's own driver entry is not set by this routine (inferred: no call for it appears in the routine).
+
+What a guest sees as an adapter resource list for a bus-scanned NIC is not decided by this tree: the Ethernet node's data above is firmware-provided configuration, not a resource list.
+
 ## The restart block (established)
 
 `cpu_key_of_tree` (`0x8103a964`): the key of the first child of the root that is class 1, type 1, found once and remembered (flag
