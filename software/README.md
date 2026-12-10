@@ -38,3 +38,9 @@
 | [prism-linux.md](linux/prism-linux.md) | Linux on the Prism beyond the EFI Shell: kernel and image source, the TIO bring-up it needs, and the "7.0.0-SN2-GPU" note | Question. |
 | [sn2-early-boot.md](linux/sn2-early-boot.md) | SN2 early boot: what the 2.6.5-7.244 Altix kernel needs from firmware | From the kernel entry point through `start_kernel`, `setup_arch`, `sn_setup` and `sn_cpu_init`: every table... |
 | [sn2-io-discovery-3.2.md](linux/sn2-io-discovery-3.2.md) | SN2 I/O discovery in the Debian 7.11 ia64 kernel (Linux 3.2.78) | How the Linux 3.2 kernel that Debian 7.11 ships for ia64 finds the PCI buses and devices of an SN2 machine (Altix... |
+
+## video
+
+| Page | Title | Summary |
+|---|---|---|
+| [discreet-hd-video-boards.md](video/discreet-hd-video-boards.md) | The HD video boards Discreet Inferno 5.x and 6.x and Flame 9.x drive: what each is and where the facts live | Which board each Discreet high-definition video path reaches, under what names the shipped software and the... |

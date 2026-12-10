@@ -2100,7 +2100,7 @@
 {"doc":"devices/cobalt/README.md#timer-rate-reload-on-write-and-the-pending-bit","grade":"named-only","row":4463,"section":"Timer: rate, reload on write and the pending bit","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":4466,"section":"4. The VL module: enumerate and open","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#181-the-two-ioctls","grade":"named-only","row":4468,"section":"18.1 The two ioctls","state":"To do"}
-{"doc":"devices/xthd/README.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":4470,"section":"6. How the Discreet video layer selects the board","state":"To do"}
+{"doc":"devices/xthd/xt-digvid-startup.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":4470,"section":"6. How the Discreet video layer selects the board","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":4472,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":4473,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#131-where-the-message-comes-from-and-what-it-asks","grade":"named-only","row":4475,"section":"13.1 Where the message comes from and what it asks","state":"To do"}
@@ -2523,7 +2523,7 @@
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":6333,"section":"Differences by device","state":"To do"}
 {"doc":"platforms/ip12/audio.md#why-the-audio-processor-line-can-print-twice","grade":"named-only","row":6335,"section":"Why the audio processor line can print twice","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":6337,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
-{"doc":"devices/xthd/README.md#4-nodes-ioconfig-and-the-unit-number","grade":"named-only","row":6338,"section":"4. Nodes, `ioconfig` and the unit number","state":"To do"}
+{"doc":"devices/xthd/xt-digvid-startup.md#4-nodes-ioconfig-and-the-unit-number","grade":"named-only","row":6338,"section":"4. Nodes, `ioconfig` and the unit number","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-port-count-and-names-by-board-origin-2000-onyx2","grade":"named-only","row":6339,"section":"Serial port count and names by board (Origin 2000, Onyx2)","state":"To do"}
 {"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":6393,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"platforms/ip32/prom-memory.md#not-read","grade":"named-only","row":6409,"section":"Not read","state":"To do"}
@@ -2584,7 +2584,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":7106,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":7126,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"devices/dm3/guest-software.md#4-enumeration-and-open-in-the-library","grade":"named-only","row":7138,"section":"4. Enumeration and open, in the library","state":"To do"}
-{"doc":"devices/xthd/README.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":7142,"section":"5. Enumerate and open: the ML module","state":"To do"}
+{"doc":"devices/xthd/xt-digvid-startup.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":7142,"section":"5. Enumerate and open: the ML module","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":7145,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":7147,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/family.md#common-to-all-three-a-crosstalk-widget","grade":"named-only","row":7148,"section":"Common to all three: a Crosstalk widget","state":"To do"}
@@ -6487,7 +6487,7 @@
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":23884,"section":"Differences by device","state":"To do"}
 {"doc":"platforms/ip12/audio.md#why-the-audio-processor-line-can-print-twice","grade":"named-only","row":23886,"section":"Why the audio processor line can print twice","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":23888,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
-{"doc":"devices/xthd/README.md#4-nodes-ioconfig-and-the-unit-number","grade":"named-only","row":23889,"section":"4. Nodes, `ioconfig` and the unit number","state":"To do"}
+{"doc":"devices/xthd/xt-digvid-startup.md#4-nodes-ioconfig-and-the-unit-number","grade":"named-only","row":23889,"section":"4. Nodes, `ioconfig` and the unit number","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-port-count-and-names-by-board-origin-2000-onyx2","grade":"named-only","row":23890,"section":"Serial port count and names by board (Origin 2000, Onyx2)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":23897,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":23904,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -6632,7 +6632,7 @@
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"located","row":25125,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"Partial"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":25128,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/dm3/guest-software.md#4-enumeration-and-open-in-the-library","grade":"named-only","row":25129,"section":"4. Enumeration and open, in the library","state":"To do"}
-{"doc":"devices/xthd/README.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":25133,"section":"5. Enumerate and open: the ML module","state":"To do"}
+{"doc":"devices/xthd/xt-digvid-startup.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":25133,"section":"5. Enumerate and open: the ML module","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":25136,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":25138,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/family.md#common-to-all-three-a-crosstalk-widget","grade":"named-only","row":25139,"section":"Common to all three: a Crosstalk widget","state":"To do"}
@@ -7285,7 +7285,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":27485,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":27494,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":27515,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
-{"doc":"devices/xthd/README.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":27570,"section":"6. How the Discreet video layer selects the board","state":"To do"}
+{"doc":"devices/xthd/xt-digvid-startup.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":27570,"section":"6. How the Discreet video layer selects the board","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":27572,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":27573,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#131-where-the-message-comes-from-and-what-it-asks","grade":"named-only","row":27575,"section":"13.1 Where the message comes from and what it asks","state":"To do"}
@@ -9288,7 +9288,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":36190,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":36211,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"devices/divo/README.md#sources","grade":"named-only","row":36295,"section":"Sources","state":"To do"}
-{"doc":"devices/xthd/README.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":36336,"section":"6. How the Discreet video layer selects the board","state":"To do"}
+{"doc":"devices/xthd/xt-digvid-startup.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":36336,"section":"6. How the Discreet video layer selects the board","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":36338,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":36339,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#131-where-the-message-comes-from-and-what-it-asks","grade":"named-only","row":36341,"section":"13.1 Where the message comes from and what it asks","state":"To do"}
@@ -9672,7 +9672,7 @@
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":37927,"section":"Differences by device","state":"To do"}
 {"doc":"platforms/ip12/audio.md#why-the-audio-processor-line-can-print-twice","grade":"named-only","row":37929,"section":"Why the audio processor line can print twice","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":37931,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
-{"doc":"devices/xthd/README.md#4-nodes-ioconfig-and-the-unit-number","grade":"named-only","row":37932,"section":"4. Nodes, `ioconfig` and the unit number","state":"To do"}
+{"doc":"devices/xthd/xt-digvid-startup.md#4-nodes-ioconfig-and-the-unit-number","grade":"named-only","row":37932,"section":"4. Nodes, `ioconfig` and the unit number","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-port-count-and-names-by-board-origin-2000-onyx2","grade":"named-only","row":37933,"section":"Serial port count and names by board (Origin 2000, Onyx2)","state":"To do"}
 {"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":37979,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"platforms/ip32/prom-memory.md#not-read","grade":"named-only","row":37995,"section":"Not read","state":"To do"}
@@ -9716,7 +9716,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":38646,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":38666,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"devices/dm3/guest-software.md#4-enumeration-and-open-in-the-library","grade":"named-only","row":38678,"section":"4. Enumeration and open, in the library","state":"To do"}
-{"doc":"devices/xthd/README.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":38682,"section":"5. Enumerate and open: the ML module","state":"To do"}
+{"doc":"devices/xthd/xt-digvid-startup.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":38682,"section":"5. Enumerate and open: the ML module","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":38685,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":38687,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/family.md#common-to-all-three-a-crosstalk-widget","grade":"named-only","row":38688,"section":"Common to all three: a Crosstalk widget","state":"To do"}
@@ -12964,7 +12964,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-os.a-vmdump.o.md#readings-ip27usrcpusysgenip27bootosavmdumpo","grade":"named-only","row":55308,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(vmdump.o)`","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":55314,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"devices/dm3/guest-software.md#4-enumeration-and-open-in-the-library","grade":"named-only","row":55318,"section":"4. Enumeration and open, in the library","state":"To do"}
-{"doc":"devices/xthd/README.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":55322,"section":"5. Enumerate and open: the ML module","state":"To do"}
+{"doc":"devices/xthd/xt-digvid-startup.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":55322,"section":"5. Enumerate and open: the ML module","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":55325,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":55327,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/family.md#common-to-all-three-a-crosstalk-widget","grade":"named-only","row":55328,"section":"Common to all three: a Crosstalk widget","state":"To do"}
@@ -16399,7 +16399,7 @@
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":70673,"section":"Differences by device","state":"To do"}
 {"doc":"platforms/ip12/audio.md#why-the-audio-processor-line-can-print-twice","grade":"named-only","row":70675,"section":"Why the audio processor line can print twice","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":70677,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
-{"doc":"devices/xthd/README.md#4-nodes-ioconfig-and-the-unit-number","grade":"named-only","row":70678,"section":"4. Nodes, `ioconfig` and the unit number","state":"To do"}
+{"doc":"devices/xthd/xt-digvid-startup.md#4-nodes-ioconfig-and-the-unit-number","grade":"named-only","row":70678,"section":"4. Nodes, `ioconfig` and the unit number","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-port-count-and-names-by-board-origin-2000-onyx2","grade":"named-only","row":70679,"section":"Serial port count and names by board (Origin 2000, Onyx2)","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime.o.md#readings-ip32usrcpusysgenip32bootcrimeacrimeo","grade":"named-only","row":70686,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime.o)`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":70693,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -16529,7 +16529,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-os.a-vmdump.o.md#readings-ip27usrcpusysgenip27bootosavmdumpo","grade":"named-only","row":71862,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(vmdump.o)`","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":71868,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"devices/dm3/guest-software.md#4-enumeration-and-open-in-the-library","grade":"named-only","row":71872,"section":"4. Enumeration and open, in the library","state":"To do"}
-{"doc":"devices/xthd/README.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":71876,"section":"5. Enumerate and open: the ML module","state":"To do"}
+{"doc":"devices/xthd/xt-digvid-startup.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":71876,"section":"5. Enumerate and open: the ML module","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":71879,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":71881,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/family.md#common-to-all-three-a-crosstalk-widget","grade":"named-only","row":71882,"section":"Common to all three: a Crosstalk widget","state":"To do"}
@@ -16851,7 +16851,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":73903,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":73912,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":73933,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
-{"doc":"devices/xthd/README.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":73987,"section":"6. How the Discreet video layer selects the board","state":"To do"}
+{"doc":"devices/xthd/xt-digvid-startup.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":73987,"section":"6. How the Discreet video layer selects the board","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":73989,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":73990,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#131-where-the-message-comes-from-and-what-it-asks","grade":"named-only","row":73992,"section":"13.1 Where the message comes from and what it asks","state":"To do"}
@@ -20163,7 +20163,7 @@
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"located","row":89904,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-os.a-vmdump.o.md#readings-ip35usrcpusysgenip35bootosavmdumpo","grade":"located","row":89907,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/os.a(vmdump.o)`","state":"Partial"}
 {"doc":"devices/dm3/guest-software.md#4-enumeration-and-open-in-the-library","grade":"named-only","row":89908,"section":"4. Enumeration and open, in the library","state":"To do"}
-{"doc":"devices/xthd/README.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":89912,"section":"5. Enumerate and open: the ML module","state":"To do"}
+{"doc":"devices/xthd/xt-digvid-startup.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":89912,"section":"5. Enumerate and open: the ML module","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":89915,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":89917,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/family.md#common-to-all-three-a-crosstalk-widget","grade":"named-only","row":89918,"section":"Common to all three: a Crosstalk widget","state":"To do"}
@@ -21415,7 +21415,7 @@
 {"doc":"platforms/ip30/prom-console-input.md#what-a-standalone-program-sees-after-the-fallback","grade":"named-only","row":106533,"section":"What a standalone program sees after the fallback","state":"To do"}
 {"doc":"platforms/ip32/prom-sloader.md#addresses-other-code-depends-on-established","grade":"named-only","row":106546,"section":"Addresses other code depends on (established)","state":"To do"}
 {"doc":"platforms/everest/prom-software.md#entry-and-the-handoff-block-established","grade":"named-only","row":106547,"section":"Entry and the handoff block (established)","state":"To do"}
-{"doc":"devices/xthd/README.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":106556,"section":"6. How the Discreet video layer selects the board","state":"To do"}
+{"doc":"devices/xthd/xt-digvid-startup.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":106556,"section":"6. How the Discreet video layer selects the board","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":106557,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":106558,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":106560,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -21585,7 +21585,7 @@
 {"doc":"devices/shub/prom-reset.md#accesses-in-order-on-a-lone-node","grade":"named-only","row":107326,"section":"Accesses, in order, on a lone node","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#204-the-setup-word-bits-section-192","grade":"named-only","row":107328,"section":"20.4 The setup-word bits (section 19.2)","state":"To do"}
 {"doc":"platforms/ip12/README.md#graphics-probes-in-prom-rev-c-and-the-interrupt-diagnostic","grade":"named-only","row":107342,"section":"Graphics probes in PROM Rev C and the interrupt diagnostic","state":"To do"}
-{"doc":"devices/xthd/README.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":107351,"section":"6. How the Discreet video layer selects the board","state":"To do"}
+{"doc":"devices/xthd/xt-digvid-startup.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":107351,"section":"6. How the Discreet video layer selects the board","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":107352,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":107353,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":107355,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
