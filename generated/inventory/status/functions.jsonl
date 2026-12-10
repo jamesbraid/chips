@@ -21346,6 +21346,7 @@
 {"doc":"devices/hpc1/README.md#auxiliary-byte-and-the-serial-eeprom","grade":"named-only","row":106333,"section":"Auxiliary byte and the serial EEPROM","state":"To do"}
 {"doc":"devices/shub/shub2.md#the-flash-open-and-the-lbi-byte-registers","grade":"named-only","row":106335,"section":"The flash open and the LBI byte registers","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":106342,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
+{"doc":"platforms/ip30/prom-console-input.md#what-a-standalone-program-sees-after-the-fallback","grade":"named-only","row":106343,"section":"What a standalone program sees after the fallback","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":106347,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/dm2/README.md#7-the-vbob-link-dm2","grade":"named-only","row":106349,"section":"7. The VBOB link (DM2)","state":"To do"}
 {"doc":"devices/ioc4/ata.md#6-what-each-consumer-reads-or-needs","grade":"named-only","row":106355,"section":"6. What each consumer reads or needs","state":"To do"}
@@ -21386,6 +21387,7 @@
 {"doc":"platforms/ip20/netboot.md#entry-points-that-build-such-strings","grade":"named-only","row":106426,"section":"Entry points that build such strings","state":"To do"}
 {"doc":"platforms/ip20/netboot.md#entry-points-that-build-such-strings","grade":"named-only","row":106428,"section":"Entry points that build such strings","state":"To do"}
 {"doc":"platforms/ip20/prom-software.md#memory-descriptors-established","grade":"named-only","row":106429,"section":"Memory descriptors (established)","state":"To do"}
+{"doc":"platforms/ip30/prom-console-input.md#what-a-standalone-program-sees-after-the-fallback","grade":"named-only","row":106437,"section":"What a standalone program sees after the fallback","state":"To do"}
 {"doc":"platforms/ip35/prom-boot-waits-and-reply-parser.md#1-checkpoints-and-the-pollers","grade":"named-only","row":106440,"section":"1. Checkpoints and the pollers","state":"To do"}
 {"doc":"platforms/ip32/prom-firmware-console.md#console-input-ring-and-raw-output-inferred-not-re-read-in-review","grade":"named-only","row":106441,"section":"Console input ring and raw output (inferred: not re-read in review)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":106447,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -21395,6 +21397,7 @@
 {"doc":"platforms/ip12/README.md#graphics-probes-in-prom-rev-c-and-the-interrupt-diagnostic","grade":"named-only","row":106467,"section":"Graphics probes in PROM Rev C and the interrupt diagnostic","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#131-where-the-message-comes-from-and-what-it-asks","grade":"named-only","row":106473,"section":"13.1 Where the message comes from and what it asks","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":106477,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"platforms/ip30/prom-console-input.md#what-a-standalone-program-sees-after-the-fallback","grade":"named-only","row":106533,"section":"What a standalone program sees after the fallback","state":"To do"}
 {"doc":"platforms/ip32/prom-sloader.md#addresses-other-code-depends-on-established","grade":"named-only","row":106546,"section":"Addresses other code depends on (established)","state":"To do"}
 {"doc":"platforms/everest/prom-software.md#entry-and-the-handoff-block-established","grade":"named-only","row":106547,"section":"Entry and the handoff block (established)","state":"To do"}
 {"doc":"devices/xthd/README.md#6-how-the-discreet-video-layer-selects-the-board","grade":"named-only","row":106556,"section":"6. How the Discreet video layer selects the board","state":"To do"}
@@ -21544,6 +21547,7 @@
 {"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"named-only","row":107216,"section":"Readings: `sbin/stand/symmon.IP32`","state":"To do"}
 {"doc":"platforms/ip20/prom-software.md#arc-system-parameter-block-and-call-table-established","grade":"named-only","row":107236,"section":"ARC system parameter block and call table (established)","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":107240,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
+{"doc":"platforms/ip30/prom-console-input.md#what-a-standalone-program-sees-after-the-fallback","grade":"named-only","row":107241,"section":"What a standalone program sees after the fallback","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":107245,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":107247,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":107252,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
