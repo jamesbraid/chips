@@ -23,7 +23,8 @@ Grades are the six of the manual-page rules: **established** (read in the shippe
    programs no router and no network-interface table; it reads the node list the PROM leaves (`gda.h`, `g_nasidtable`, 64 halfwords
    at GDA offset 128, as `ip27-smp.c` `cpu_node_probe` walks it). Software expectation.
 2. **Numbers.** Two Hubs wired straight together (Origin 200, no router): the master gets 0 and its partner 1, and the PROM writes no
-   tables (the route calculation returns 0 when fewer than three objects were found, `0x1fc4dd9c`). With routers: the router
+   routing table (the route calculation returns 0 when fewer than three objects were found, `0x1fc4dd9c`; before that gate it calls
+   the arena allocator `0x1fc1ff64` and zeroes the arena offset global, store at `0x1fc4dd44`; it writes no table). With routers: the router
    holding the master gets number 0, each other router gets the sum of 2, 4, 8, 16 for its hypercube coordinate bits, and the Hubs of
    a router are numbered consecutively from the router's number, port 2 first and then port 1 (a lone Hub takes the router's
    number). A four-node deskside therefore numbers the master's router 0 (Hubs 0 and 1) and the other router 2 (Hubs 2 and 3, the
@@ -78,8 +79,10 @@ exceeded", `0x1fc64320`; hop count by `0x1fc238dc`).
 
 ## Numbering (`0x1fc4def0`)
 
-- It checks that the master record is a Hub. A Hub whose neighbour is another Hub gets 0 and the neighbour 1; if one of the two is
-  already numbered, the other gets 1 when that number is 0 and 0 otherwise. Established (`0x1fc4e694` to `0x1fc4e6a4`).
+- It checks that the master record is a Hub. For a Hub whose neighbour is another Hub: with neither numbered, the master gets 0 and
+  the neighbour 1 (`0x1fc4e848` to `0x1fc4e86c`). With the master already numbered, the neighbour gets 1 when the master is 0 and 0
+  otherwise (`0x1fc4e694` to `0x1fc4e6a4`); with only the neighbour numbered, the master gets the same (`0x1fc4e848` to `0x1fc4e858`).
+  Established.
 - With a router neighbour it classifies each router's six ports ("Port types, pre dimension assignment") and finds where the router
   links begin: the dimension count is from the number of ports that are router links. It then assigns hypercube dimensions to
   link ports scanning ports in the order 6, 1, 2, 3, 4, 5 (`0x1fc4e32c` loop: port index `n mod 6` for `n` = 5 to 10).
@@ -140,7 +143,8 @@ Established, read in full and run.
      number `>> 4`, write (a router with no number prints "metaid == -1" and is given 0, `0x1fc4dcf8`). Then 16 words to `0x70100 + 8i`
      from record `+0xa4` and 32 words to `0x70000 + 8j` from `+0xe4` (`0x1fc4dc64` to `0x1fc4dcd8`).
 3. The kernel's `router_init` (`0xc00000000001c084`, read to `0xc00000000001c1f8`) reads register `0x18` and, when bits 35:28 are not
-   32, sets bit 33, and when a kernel flag is set applies the same 47:36 pattern (0x57f) and clears bit 0. So the register layout
+   32, clears them (mask `0xfffffff00fffffff`, `0xc00000000001c1b8`) and sets bit 33; when a kernel flag is set it clears bit 0,
+   masks bits 47:36 (`0xffff000fffffffff`) and ORs in 0x57f << 37 (`0xc00000000001c1d4` to `0xc00000000001c1f8`). So the register layout
    above is the one both sides use. Established for both sides' stores; the field names are unknown (the public router header
    describes the other chip generation, [devices/router/README.md](../../devices/router/README.md)).
 
