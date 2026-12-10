@@ -147,7 +147,7 @@ at `0x5000_0000`, NI1 at `0x5000_2000` (a 0x2000 stride in both).
 | `+0x28` | `LLP_TEST_CTL` | `CBERROR` 62, `CAPTURED` 61, `FAKESNERROR` 60, `SENDSNERROR` 59, `SENDCBERROR` 58, `CAPTURECBONLY` 57, `ARMCAPTURE` 56, `NOISE_MODE` 55:54, `LFSR_MODE` 53:52, `WIRE_SEL` 49:44, `SEND_TEST_MODE` 41:40, `PATTERN` 39:0 |
 | `+0x30`, `+0x38` | `LLP_CAPT_WD1`, `LLP_CAPT_WD2` | `DATA` 63:0 |
 | `+0x40` | `LLP_CAPT_SBCB` | capture status bits 36:32, `CAPTUREDRCVCRC` 31:16, `CAPTUREDRCVSBSN` 15:0 |
-| `+0x48` | `LLP_ERR` | SHub 1: `WIRE_OVERFLOW` 52, `WIRE_CNT` 51:28, `POWER_NOT_OK` 27, `SQUASH` 26, `RCV_LINK_RESET` 25, `RETRY_TIMEOUT` 24, `RETRY_COUNT` 23:16, `RX_CB_ERR_COUNT` 15:8, `RX_SN_ERR_COUNT` 7:0. SHub 2: the same flags at 60 and 59:36 to 32, and the three counters moved to `LLP_ERR1` (`+0x50`: `RETRY_COUNT` 63:48, `RX_SN_ERR_COUNT` 47:0) and `LLP_ERR2` (`+0x58`: `RX_CB_ERR_COUNT` 47:0) |
+| `+0x48` | `LLP_ERR` | SHub 1: `WIRE_OVERFLOW` 52, `WIRE_CNT` 51:28, `POWER_NOT_OK` 27, `SQUASH` 26, `RCV_LINK_RESET` 25, `RETRY_TIMEOUT` 24, `RETRY_COUNT` 23:16, `RX_CB_ERR_COUNT` 15:8, `RX_SN_ERR_COUNT` 7:0. SHub 2: `WIRE_OVERFLOW` 60, `WIRE_CNT` 59:36, `POWER_NOT_OK` 35, `SQUASH` 34, `RCV_LINK_RESET` 33, `RETRY_TIMEOUT` 32 (the PROM's own table, [registers.shub2.md](../shub/registers.shub2.md)), and the three counters moved to `LLP_ERR1` (`+0x50`: `RETRY_COUNT` 63:48, `RX_SN_ERR_COUNT` 47:0) and `LLP_ERR2` (`+0x58`: `RX_CB_ERR_COUNT` 47:0) |
 | `+0x60` | `LLP_PKT` (SHub 2 only) | `COUNT` 47:0 |
 
 These resolve some earlier readings of the SHub 1 PROM ([boot-sequence.md](../../software/firmware/snprom/boot-sequence.md)):
