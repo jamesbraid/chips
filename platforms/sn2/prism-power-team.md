@@ -104,6 +104,7 @@ Board names as the manuals print them (established):
   that port's TIOCA is homed to another node (`ca_closest_nasid` is set by the PROM, see
   `v5.3:arch/ia64/sn/pci/tioca_provider.c`). The PCI bus numbers 23, 27, 39 and 43 are the system-wide bus numbers the X
   server uses (BusId `PCI:23:0:0` etc.).
+- **Slot letter of the XG2N.** In the guide's example the XG2N modules and the base module all print brick type letter `c` (`001c01` to `001c03`; the guide's printed output, established). A different letter, `g`, was reported for a module with an AGP riser in a posted capture; that capture is not held here, so the report is not graded and the two do not yet agree. Whether the letter `gfxtopology` prints is the L1 slot letter the PROM reads for the TIO attach ([prism-graphics.md](prism-graphics.md)) or only the location letter is **unknown**. A capture of `gfxtopology -v` and `l1cmd serial all` from one Prism with an XG2N would settle both.
 - Linux and the AGP bridge: [the overview](prism.md#graphics-attachment). The pipe-to-XIO-port reading (port 1 and 2 of one
   XG2N) is inferred there.
 - Pipe 0 carries the Linux console monitor (p.18). With an ImageSync card, the monitor must be on the left channel of the
