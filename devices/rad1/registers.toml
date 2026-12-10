@@ -84,7 +84,7 @@ from = "IRIX 6.5.30 IP30 rad_dd.o rad_one_shot_status, rad_update_subsys, rad_pr
 doc = "Slot word at byte offset 0x7c. The driver clears it before a transfer and waits for the engine to set bit 31."
 [words.STATUS_DONE.fields]
 aes_rate_code = { bits = [26, 24], grade = "established", doc = "AES3 input sample-rate code, the index into the eight-entry rate table named in the word's source. Entries: 0 no rate, 1 48000, 2 44100, 3 32000, 4 48000, 5 44100, 6 44056, 7 32000 Hz. Each entry is the rate in bits 47:32 of a doubleword. All eight entries were read in full; the field is taken by a shift right by 24 and a mask of 7." }
-aes_no_input = { bits = [19, 19], grade = "inferred", doc = "Set means no valid AES3 input, so the decoded rate is 0. Name inferred. The decode shifts the word left by 12, which puts this bit in the sign bit; the branch that tests the sign was not read in full." }
+aes_no_input = { bits = [19, 19], grade = "inferred", doc = "Set means no valid AES3 input, so the decoded rate is 0. Name inferred. The decode shifts the word left by 12, which puts this bit in the sign bit, and a branch on that sign tests it. The branch target is not decoded." }
 done = { bits = [31, 31], grade = "established", doc = "Slot complete" }
 
 [words.DESC_WORD]

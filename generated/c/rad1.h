@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 d9bd84964b62d0ec8d9d06b3d5db474450ed070beb5159dfe2ccb557f80d9f7f */
+/* input sha256 df9a1861659d2ffa3b494e42c7bc1094d82e1b113e15f339488b9378a68b96bc */
 /* SGI RAD digital audio ASIC (PCI 10a9:0005) register contract */
 #ifndef RAD1_GEN_H
 #define RAD1_GEN_H

@@ -94,7 +94,7 @@ audio board (revision `0xd0`, board 13).
 The kdsp framework member `kdsp_di.o` of the 6.5.30 IP27 `kdsp.a` (SHA-256 `ebd554d7`, 160,516 bytes) runs the periodic service for the started stream devices. Offsets here are `.text` offsets in that object. A listing of it numbers the same code 0x34c8 higher.
 
 - **Established for the instructions.** `kdsp_timercallback` (`.text` 0x0, 1192 bytes) calls each subsystem's entry at +0x1b0 (the load at 0x3c, the indirect call at 0x40), then, for each device, reads the byte at +0x274 (0x64) and calls the entry at +0x278 (load at 0x68, call at 0x6c). What the byte test selects is inferred.
-- **Established for the instructions.** `kdsp_timercallback` loads device +0x22c and stores it at header offset 4 (`.text` 0x2d4 and 0x2d8), which is the write index. The branch that selects this store for output devices is inferred.
+- **Established for the instructions.** `kdsp_timercallback` loads device +0x22c (at `.text` 0x2d4) and stores it into header word 1 (at 0x2d8). **Inferred.** That header word is the write index; the instructions do not show the name. The branch that selects this store for output devices is inferred.
 - **Inferred.** The fill is header word 1 minus word 0, plus device +0x220 when negative. For an output device the frames the tick may move are `device[+0x298] + (clock generator[+0x1d8] << device[+0x23c]) - fill`, shifted right by `device[+0x23c]`, and zero when negative. The input path storing word 0 and the meaning of the +0x274 byte are from the same listing reading. Single listing reading; the relocations that name the called routines were not read, so the link from the tick to the RAD's own update routine is also inferred.
 
 ## DMA request

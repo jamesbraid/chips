@@ -1,7 +1,7 @@
 <!-- generated from devices/rad1/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 d9bd84964b62d0ec8d9d06b3d5db474450ed070beb5159dfe2ccb557f80d9f7f -->
+<!-- input sha256 df9a1861659d2ffa3b494e42c7bc1094d82e1b113e15f339488b9378a68b96bc -->
 
 # SGI RAD digital audio ASIC (PCI 10a9:0005) register contract
 
@@ -607,7 +607,7 @@ Slot word at byte offset 0x7c. The driver clears it before a transfer and waits 
 |---|---|---|---|---|---|
 | 31 | `done` | established |  |  | Slot complete |
 | 26:24 | `aes_rate_code` | established |  |  | AES3 input sample-rate code, the index into the eight-entry rate table named in the word's source. Entries: 0 no rate, 1 48000, 2 44100, 3 32000, 4 48000, 5 44100, 6 44056, 7 32000 Hz. Each entry is the rate in bits 47:32 of a doubleword. All eight entries were read in full; the field is taken by a shift right by 24 and a mask of 7. |
-| 19 | `aes_no_input` | inferred |  |  | Set means no valid AES3 input, so the decoded rate is 0. Name inferred. The decode shifts the word left by 12, which puts this bit in the sign bit; the branch that tests the sign was not read in full. |
+| 19 | `aes_no_input` | inferred |  |  | Set means no valid AES3 input, so the decoded rate is 0. Name inferred. The decode shifts the word left by 12, which puts this bit in the sign bit, and a branch on that sign tests it. The branch target is not decoded. |
 
 ### Word `STATUS_FLAGS`
 
