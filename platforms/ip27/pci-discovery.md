@@ -101,6 +101,27 @@ it takes are the guests. The IP30 hint comment says the same for slot 4 (request
 For a second 6.5.x release the 6.5.7m source is itself a second release beside the 6.5.22 and 6.5.30 binaries: it marks the same pairing, which closes
 the earlier open item.
 
+## Interrupt levels on a carrier Bridge: what is fixed and what depends on probe order
+
+The XIO PCI carrier (board type `0x26`) adds a Bridge as PCI bus 1 behind its own Crosstalk widget. A guest that drives it has to match four things; the first three come from pages that read the code, the
+last is the part no held source fixes.
+
+| Item | Answer | Rating |
+|---|---|---|
+| Pin to slot | INTA and INTC go to slot `n`, INTB and INTD to slot `n ^ 4`; the Bridge pin registers are at `0x130 + 8n`, enable `0x108`, mode `0x118`, device-to-pin map `0x120` | established ([Bridge family](../../devices/bridge/family.md), "Interrupt delivery as Crosstalk writes") |
+| What leaves the Bridge | a Crosstalk write to the target Hub's interrupt-modify register (processor-interface offset `0x90`), data = the vector; the vector is the Hub level | established for the registers; the packet encoding is inferred |
+| Levels the allocator may give | 0 to 127 per processor. Hardwired: 0 to 9, 103 to 106, 121 to 127. A request with no wanted level takes the first free record of one block (0 to 63, or 64 to 127 when flag bit 2 is set), and the processor with the smaller connected count, a tie going to slice B | established for the search, [Hub](../../devices/hub/README.md) "Interrupts to the processor" |
+| Which level a given carrier pin gets | the first free level of the requested block at the time of the request. On a processor holding only the hardwired set, that is 10 in the first block, and in the second block 64 if no earlier request took it (the Hub's own I/O-error interrupt asks for the second block first, so a PCI request there starts at 65). The flag word the Bridge attach passes was not read, so which block a PCI pin requests is not stated | inferred; the worked numbers hold only while no other driver connected first |
+
+Any free level works for a guest, provided the three places agree: the vector in the pin register (`0x130 + 8n`), the target node and processor in the Bridge's interrupt-address registers, and the
+mask bit set in that processor's interrupt mask for the same level (inferred: nothing in the Bridge or the Hub keys on a level number other than the hardwired ones). IRIX's own numbers depend on the order
+in which drivers connect, which the PROM's probe order and the kernel's attach order fix per machine; they are not a constant. Delivery to a carrier on a node other than the interrupt's target also needs the
+router routes between the two nodes, which this page does not cover.
+
+Unknown, hardware only. The level numbers a populated Origin 2000 hands out need a read of the processors' interrupt mask words ([Hub](../../devices/hub/README.md), the `PI_INT_MASK` rows at `0xa8` and `0xb0`
+for processor A, `0x10` above for B) taken while IRIX runs; the registers are plain read and write and a read has no side effect. Smallest test: read both mask pairs on each processor of one node with
+a carrier fitted and with it removed, and compare the set bits.
+
 ## Open questions
 
 These are listed in [open questions](../../questions/README.md) with routes:
