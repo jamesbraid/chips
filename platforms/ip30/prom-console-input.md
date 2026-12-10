@@ -63,6 +63,15 @@ model with the stock 6.5.30 PROM, no board and `console=g`: object at `0x20f29d2
 null font table, bad address `0x38`, Install System Software from CD) is in kudzu `software/standalone/sash-console.md`. Observed; that a real
 Octane returns the same is inferred, because the PROM routine itself was not decompiled.
 
+**What `sash64` does with that object (established, `sbin/stand/sash64` of the 6.5.30 install, a relocatable ELF; offsets are `.text` offsets, listing read).**
+The graphics-mode test `doGui` (`0x7108`) returns 0 when the `nogui` environment variable starts with `y` and otherwise returns the result of `isgraphic(1)`
+(`0x375c`), which reads the `console` variable and answers 1 only when its first character is `g` or `G`; it asks for no board. The text-measuring routine
+`textSize` (`0x107e0`) then takes the pointer the program keeps at `+0x10` of its 56-byte `gfxgui` object (`ld ... 16(t8)` at `0x10824`), loads the font-table pointer at
+`+0x10` of that object (`0x1086c`), adds 24 times its row argument (`0x107f4` to `0x107fc`) and loads a doubleword at `+8` of the sum (`0x10874`). A null font table
+therefore faults at `8 + 24 * row`, and row 2 gives the bad address `0x38` of the failing run. So with `console=g` and no board, the program takes its graphics path
+and faults on the null table; `console=d` or `nogui=y` avoid it (read from the code; `nogui=y` was not run). That `gfxgui+0x10` holds the object the PROM's
+textport-state call returns is **inferred** from the run above, not traced in `sash64`.
+
 ## Unknowns
 
 1. Which routine in `IP30prom.bin` implements the jumper rule above, if any.
