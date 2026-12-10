@@ -550,7 +550,7 @@
 {"doc":"","grade":"named-only","row":891,"section":"","state":"To do"}
 {"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":897,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
 {"doc":"platforms/sn1-ia64/fake-prom.md#4-what-the-kernel-touches-at-boot","grade":"named-only","row":900,"section":"4. What the kernel touches at boot","state":"To do"}
-{"doc":"platforms/ip27/prom-node-numbering.md#the-slave-loop-and-the-launch-handshake","grade":"named-only","row":902,"section":"The slave loop and the launch handshake","state":"To do"}
+{"doc":"platforms/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":902,"section":"What the IRIX kernel does with it","state":"Partial"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":904,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":907,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":908,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -5810,7 +5810,7 @@
 {"doc":"","grade":"named-only","row":19326,"section":"","state":"To do"}
 {"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":19332,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
 {"doc":"platforms/sn1-ia64/fake-prom.md#4-what-the-kernel-touches-at-boot","grade":"named-only","row":19335,"section":"4. What the kernel touches at boot","state":"To do"}
-{"doc":"platforms/ip27/prom-node-numbering.md#the-slave-loop-and-the-launch-handshake","grade":"named-only","row":19337,"section":"The slave loop and the launch handshake","state":"To do"}
+{"doc":"platforms/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":19337,"section":"What the IRIX kernel does with it","state":"Partial"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":19339,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19342,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19343,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
@@ -7701,7 +7701,7 @@
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"understood","row":32327,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"understood","row":32328,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"Done"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":32329,"section":"1. The mode word and HEART","state":"To do"}
-{"doc":"","grade":"named-only","row":32330,"section":"","state":"To do"}
+{"doc":"platforms/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":32330,"section":"What the IRIX kernel does with it","state":"Partial"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":32331,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"understood","row":32332,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Done"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":32333,"section":"Window and how it is reached","state":"To do"}
@@ -7726,7 +7726,7 @@
 {"doc":"platforms/ip30/dual-processor.md#g2-processor-disable-bits-mode-6360","grade":"named-only","row":32366,"section":"G2. Processor-disable bits, MODE 63:60","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"understood","row":32367,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Done"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":32368,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
-{"doc":"platforms/ip27/prom-node-numbering.md#the-slave-loop-and-the-launch-handshake","grade":"named-only","row":32369,"section":"The slave loop and the launch handshake","state":"To do"}
+{"doc":"platforms/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":32369,"section":"What the IRIX kernel does with it","state":"Partial"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":32370,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":32372,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":32375,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
@@ -12148,7 +12148,7 @@
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"understood","row":49998,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Done"}
 {"doc":"platforms/ip30/dual-processor.md#g8-nmi","grade":"named-only","row":49999,"section":"G8. NMI","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":50000,"section":"1. The mode word and HEART","state":"To do"}
-{"doc":"","grade":"named-only","row":50001,"section":"","state":"To do"}
+{"doc":"platforms/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":50001,"section":"What the IRIX kernel does with it","state":"Partial"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":50002,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"understood","row":50003,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Done"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":50004,"section":"Window and how it is reached","state":"To do"}
@@ -12173,7 +12173,7 @@
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"understood","row":50037,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"understood","row":50038,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Done"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":50039,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
-{"doc":"platforms/ip27/prom-node-numbering.md#the-slave-loop-and-the-launch-handshake","grade":"named-only","row":50040,"section":"The slave loop and the launch handshake","state":"To do"}
+{"doc":"platforms/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":50040,"section":"What the IRIX kernel does with it","state":"Partial"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":50041,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":50043,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":50046,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
@@ -15585,7 +15585,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"understood","row":66295,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}
 {"doc":"platforms/ip20/README.md#processor","grade":"named-only","row":66296,"section":"Processor","state":"To do"}
 {"doc":"platforms/sn1-ia64/fake-prom.md#5-open-points","grade":"named-only","row":66297,"section":"5. Open points","state":"To do"}
-{"doc":"platforms/ip27/prom-node-numbering.md#the-slave-loop-and-the-launch-handshake","grade":"named-only","row":66298,"section":"The slave loop and the launch handshake","state":"To do"}
+{"doc":"platforms/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":66298,"section":"What the IRIX kernel does with it","state":"Partial"}
 {"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-established","grade":"named-only","row":66300,"section":"Memory sizing and the bank registers (`established`)","state":"To do"}
 {"doc":"platforms/ip32/prom-memory.md#o2-prom-memory-sizing-how-the-first-stage-probes-orders-and-programs-the-crime-banks","grade":"named-only","row":66301,"section":"O2 PROM memory sizing: how the first stage probes, orders and programs the CRIME banks","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"understood","row":66302,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}
@@ -19175,7 +19175,7 @@
 {"doc":"","grade":"named-only","row":84101,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":84102,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":84103,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":84104,"section":"","state":"To do"}
+{"doc":"platforms/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":84104,"section":"What the IRIX kernel does with it","state":"Partial"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":84105,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip30/dual-processor.md#g8-nmi","grade":"named-only","row":84106,"section":"G8. NMI","state":"To do"}
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":84107,"section":"Small wrappers and one-register routines","state":"To do"}
@@ -19183,7 +19183,7 @@
 {"doc":"","grade":"named-only","row":84110,"section":"","state":"To do"}
 {"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":84116,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
 {"doc":"platforms/sn1-ia64/fake-prom.md#4-what-the-kernel-touches-at-boot","grade":"named-only","row":84119,"section":"4. What the kernel touches at boot","state":"To do"}
-{"doc":"platforms/ip27/prom-node-numbering.md#the-slave-loop-and-the-launch-handshake","grade":"named-only","row":84121,"section":"The slave loop and the launch handshake","state":"To do"}
+{"doc":"platforms/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":84121,"section":"What the IRIX kernel does with it","state":"Partial"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":84123,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":84126,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":84127,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
