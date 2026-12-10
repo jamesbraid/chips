@@ -2,7 +2,7 @@
 
 Status: **first full pass, not independently reviewed.** Grades and sources are defined in the [README](README.md);
 tags G3, G2, K35, K30 and L are the ones defined there. Register names are those of
-registers.toml. Where the page says "the library", it means `libdigvid.so` (L), the user-space
+[registers.toml](registers.toml). Where the page says "the library", it means `libdigvid.so` (L), the user-space
 module that programs the board for every client (Discreet's video layer, `mlquery`, the diagnostics).
 
 The page describes what software constrains. The video data path inside the FPGAs is **unknown** as hardware

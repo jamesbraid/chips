@@ -28,7 +28,7 @@ firmware or driver initialisation is not a reset value.
 | dma.md | map RAM, the DMA pipes, the status ring, start, stop and abort |
 | interrupts.md | the three interrupts, the error cause word, the status-ring flags and what software does with each |
 | firmware-load.md | the eight FPGA configurations, how they are loaded, the identity text, the board-reset sequence |
-| registers.toml, registers.md | the register map of the 16 MiB widget window; the generated C header is `generated/c/dm3.h` |
+| [registers.toml](registers.toml), [registers.md](registers.md) | the register map of the 16 MiB widget window; the generated C header is `generated/c/dm3.h` |
 | questions.md | every open item with the smallest read-only test that would settle it |
 
 ## Sources
@@ -81,7 +81,7 @@ touch the hardware identically. Result, all **software expectation**:
 
 | Function | K35 against K30 | Hardware consequence |
 |---|---|---|
-| `xtdigvid_init_xg`, `xtdigvid_init_gif`, `xtdigvid_init_ust`, `xtdigvid_write_mapram`, `xtdigvid_invalidate_mapram`, `xtdigvid_verify_gif_loaded`, `xtdigvid_configure_raster`, both video interrupt handlers, the error handler | same hardware constants and the same register offsets and widths. Only structure offsets and string addresses move | the register contract of registers.toml is the one both builds expect |
+| `xtdigvid_init_xg`, `xtdigvid_init_gif`, `xtdigvid_init_ust`, `xtdigvid_write_mapram`, `xtdigvid_invalidate_mapram`, `xtdigvid_verify_gif_loaded`, `xtdigvid_configure_raster`, both video interrupt handlers, the error handler | same hardware constants and the same register offsets and widths. Only structure offsets and string addresses move | the register contract of [registers.toml](registers.toml) is the one both builds expect |
 | `xtdigvid_init_board` (attach) | **adds** a test of the XG configuration word at window `0x64`: bits 2:0 must read 1, else the message `xg not an xtalk video device` and the attach fails (K35 0x998 to 0x9e0). K30 reads the word and prints it only. **Removes** the Xbow arbitration write (the two stores at the Xbow addresses `0x...11c` and `0x...124` and the tunable `xtdigvid_xbow_arb_reg_enable`). K27 carries the same message as K35 and, in addition, a Hub workaround (tunables `xtdigvid_hub_io_crb_enable` and `xtdigvid_hub_io_crb_cnt`, an interrupt-acknowledge workaround message) that K35 lacks | a DM3 must return 1 in `0x64` bits 2:0; there is no crossbar arbitration programming on IP35 |
 | `xtdigvid_ioctl` board-reset case | calls `get_chimera_type(get_nasid())` and, when the result is non-zero, **skips** `xwidget_reset` and `xtdigvid_init_xg` (K35 0xd56c to 0xd5ac, 0xec54 to 0xedd4). Zero on Origin 3000 compute nodes; non-zero on the SN12 family, which is the Tezro, Origin 350, Onyx 350 and Onyx 4 nodes | on Tezro and Onyx 350 the reset leaves the XG control word, interrupt vectors and error enable as attach left them |
 | UST handling | for chimera types other than 0 and 3 the interrupt service samples the host clock (`update_ust`, `get_ust_nano`) at entry, and `xtdigvid_post_event` reports the pipe's stored UST word directly, with no `ust_to_nano` scale or board offset. For type 0 and type 3 it applies `ust_to_nano` to the stored word plus the board offset (K35 0x10c78 to 0x10d84, 0x11cb4, 0x12a64, 0x34f28 to 0x34fdc, 0x35a70 to 0x35b50). The trace strings `Use sw_ust_at_intr` and `Use sw_ust_at_status_dma` name the two sites. **K35 and K27 do not multiply the board counter by 12 where K30 does** (K30 0x316e0 and 0x3559c) | on a type-3 host (Tezro) the board's counter is expected to run at the host UST rate, not at one twelfth of it; on Onyx 350 and Origin 350 the board's counter is not used for UST. See [video-paths.md](video-paths.md) section 8 |
@@ -103,7 +103,7 @@ non-1653 branches (the `_fast` HDOC images, status bit 17 left set).
 ## 3. The register window in one table
 
 The driver maps 16 MiB of the widget (`xtalk_piomap_alloc(widget, 0, 0, 0x1000000)`, K35 `xtdigvid_init_board`).
-Every register is a 32-bit word; each window store is followed by `sync`. Full map: registers.md.
+Every register is a 32-bit word; each window store is followed by `sync`. Full map: [registers.md](registers.md).
 
 | Offset | Block | Page |
 |---|---|---|
@@ -142,7 +142,7 @@ software constrains it.
 | Placement on Tezro tower | observed widget 13 on the interface board's second XIO port; established that a second XIO slot exists and the DM3 goes there |
 | Placement on Onyx 350 | observed widget 12 behind the module's PIC; the riser slot is established by the guide |
 | Placement on Origin 3000 | **unknown**: no capture, no manual names a brick or slot; one candidate (X-brick) is inferred |
-| Register offsets, widths, access order | software expectation for every register the shipped software touches; see registers.md for the count by grade |
+| Register offsets, widths, access order | software expectation for every register the shipped software touches; see [registers.md](registers.md) for the count by grade |
 | Reset values | unknown, all registers |
 | Hardware behaviour of the video path, FPGA internals, colour-converter maths | unknown |
 | VBOB protocol | host side software expectation; the box's own firmware is not shipped, so replies it generates are unknown |

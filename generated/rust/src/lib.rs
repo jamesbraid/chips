@@ -1,7 +1,7 @@
 // @generated from devices/ and formats/ by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 01923627e23ce770ab5436c951dbb27f52e7e9f58d88c3afb028f70678b0090d
+// input sha256 f991ea909f4a9184b33c6ca2ba17c7538b5ce4de3b8380b2c82b94679a953892
 #![no_std]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 pub mod ad1843;
@@ -23,6 +23,7 @@ pub mod bridge_extra;
 pub mod cobalt;
 pub mod cobalt_mc;
 pub mod dm2;
+pub mod dm3;
 pub mod dp83843;
 pub mod dp8573a;
 pub mod ds1685;
