@@ -878,6 +878,7 @@ as an NL4 router:
   `0xffa59030`.
 - `0x1f0` from `0xffa51650`, `0xffa516b0` in `0xffa51200` (the reset fences, string "intcon_pttn_erect_reset_fences") and
   `0xffa5272c`, `0xffa52780`, `0xffa52820`, `0xffa52880`, `0xffa52a40` in `0xffa517b0` (the meta-router set-up).
+  The two calls in the reset-fence routine `0xffa51200` (listing read) pass a port mask held in `r38` with flag 1 (the first call, `0xffa51650`) and its complement with flag 2 (the second, `0xffa516b0`), with the same trailing arguments 3 and 255 in both; where `r38` comes from was not traced here. Flag 1 reaches the protection word and flag 2 each port's reset mask (the routine's own rule above); what each call sets or clears is the rule on [the R-brick page](../../../platforms/bricks/rbrick.md). The order of table distribution, clock set-up and fences on SHub 1 beyond these call sites was not traced (**unknown**).
 - `0x168`, `0x170`, the advertisement register: `0xffa0affc`, `0xffa0b276`, `0xffa0b5e0`, `0xffa1a710`, `0xffa1a7d0`,
   `0xffa43f36`, `0xffa438ec`, `0xffa474b6`, `0xffa47b00`, `0xffa47eb6`, `0xffa480fc`, `0xffa5c020`, `0xffa605c6`,
   `0xffa637dc`, `0xffa99c06` and others; the strings are "Error: reading advertisement register". `0x108` from `0xffa97836`

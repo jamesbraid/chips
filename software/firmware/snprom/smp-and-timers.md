@@ -15,6 +15,8 @@ Method: Ghidra (`--sn2-prom --no-analysis`, address ranges, plus `--sal-runtime`
 
 Other slices are **not** woken by an IPI at all on the way up. Every present slice runs the same code from reset, in step, and is told apart by `cr.lid` and by the `cpu_bits` flag word. The wake IPI exists for threads. (established)
 
+Whether the hardware starts every slice together or holds the second socket in reset until the chipset or the L1 releases it is **unknown**: the PROM has no hold (SAL_A's election gives the losers no wait and the reset entry has no slice test), so a hold would have to sit outside the PROM, and no lockstep or barrier register that does it is named in any source read. The route that would settle it is an Altix 350 hardware reference or a logic-analyser trace of the second socket's reset line.
+
 ### Slice rendezvous (all established)
 
 Every processor starts at the PAL, enters SAL_A, and runs the SAL_B reset entry (`0xffa01000` to `0xffa1de00`) and `main` (`0xffa19a20`). They differ only in `cr.lid` bits 26:23 (slice, called `n` below).
