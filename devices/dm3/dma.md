@@ -122,7 +122,7 @@ arrives, write one control word for each, `(1 << this) | ...` then `(1 << pendin
 **Stop.** (1) drain: wait on every slot semaphore, retrying an interrupted wait every 200000 microseconds; unpin buffers;
 (2) read and clear the error word: bit 0 set returns errno 5; a word equal to 3 sets a "signal lost" flag; (3) **self-abort when
 leaving with an errno and no board-reported cause** (store `shadow | 0x10` to the control register): **present in K27, K30 and
-K35**. In K35 the `ori` is at 0x14b50 in `xtdigvid_dma_abort` (README section 2) and again inside `xtdigvid_dma` as the same read-modify-write (`lw` at 0x21dd4, `ori` at 0x21de0, `sw` at 0x21de4), on a path not traced; (4) clear bit 0 of the video-control shadow and store it (input: when no error bit was seen or a signal
+K35**. In K35 `xtdigvid_dma_abort` does it as a read-modify-write (`lw` of the shadow at 0x14b48, `ori` at 0x14b50, `sw` at 0x14b54; README section 2) and again inside `xtdigvid_dma` as the same read-modify-write (`lw` at 0x21dd4, `ori` at 0x21de0, `sw` at 0x21de4), on a path not traced; (4) clear bit 0 of the video-control shadow and store it (input: when no error bit was seen or a signal
 loss was; output: only when no error bit was seen); (5) interrupts off: `pipe + 0xa74 = 0`, control = bare shadow, post
 a software event; (6) release resources, return the errno.
 
