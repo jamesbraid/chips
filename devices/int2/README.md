@@ -210,6 +210,23 @@ tables differ at bits 1, 2, 5 and 6 of local 0 and at bits 0, 1, 2 and 4 of loca
 (AC fail, video, GIO 2) carry the same names, and local 0 bit 7 and local 1 bit 3 are the mappable-interrupt groups on both (NetBSD `int.c`), so the Indigo still cannot reuse an Indy table. Neither the Indy's mappable interrupts nor the power-button
 interrupt exist on the Indigo; the Indigo's `0x13` to `0x1f` are the VME block and the port register.
 
+### Serial controller interrupt on the Indy and Indigo2 (IP22, IP24)
+
+The Z85C30's interrupt output is mappable interrupt 0, bit 5. The path is: map status `+0x13` bit 5 (Linux `vmeistat`, NetBSD `INT2_MAP_STATUS`),
+enabled by map mask 0 `+0x17` bit 5 (Linux `cmeimask0`), ORed into local 0 status `+3` bit 7, enabled by local 0 mask `+7` bit 7, and from local 0 to
+R4000 IP2 (Cause bit 10). With the block at `0x1fbd9880` those are status `0x1fbd9893`, map mask `0x1fbd9897`, local 0 status `0x1fbd9883`, local 0 mask
+`0x1fbd9887`. The chip's registers are at `0x1fbd9830` (see [the Z85C30 page](../z85c30/README.md#indy-and-indigo2-ip22-and-ip24)).
+
+| Fact | Grade (QEMU rating) | Source |
+|---|---|---|
+| Serial is map-0 bit 5; Linux numbers it `SGINT_LOCAL2 + 5` and enables it by setting `cmeimask0` bit 5 and local 0 mask bit 7 | established (*software expectation*) | Linux `arch/mips/include/asm/sgi/ip22.h` (`SGI_SERIAL_IRQ`), `arch/mips/sgi-ip22/ip22-int.c` (`enable_local2_irq`, `indy_local0_irqdispatch`); NetBSD `hpc.c` gives the `zsc` entry irq 29 (24 + 5) |
+| IRIX registers `setlclvector(21, du_poll, 0)`; vector 21 is group 2 (map 0) bit 5, since `setlclvector` takes group = vector >> 3 and bit = vector & 7 | established (*software expectation*) | 6.5.22 IP22 `zduart.o` `du_init` `0x868`, call at `0x940`; `kernel.o` `setlclvector` `0x4344`, group 2 case `0x44f4`..`0x4518` |
+| `setlclvector` for group 2 sets the bit in the byte at base `+0x17` (map mask 0); the local 0 bit 7 path is installed once by `mlreset` with `setlclvector(7, handler at .text 0x4e18)`, whose body reads base `+0x13` AND base `+0x17` and serves the highest set bit first | established (*software expectation*) | `kernel.o` `0x4344`, `mlreset` call at `0x4154`, handler `0x4e18`..`0x4f60` |
+| The SCC drops its request when its causes are cleared; no INT register is written to acknowledge it | inferred (*inferred*): Linux uses a level handler with no acknowledge in INT; `du_poll` was not read in full | `ip22-int.c` |
+| Base selection: IRIX and the PROM use `0x1fbd9880` when the IOC ID byte at `0x1fbd985b` has bit 5 set (IRIX tests the chip revision field, bits 7:5, equal to 1) and `0x1fbd9000` otherwise; NetBSD uses `0x1fbd9000` for Indigo2 and `0x1fbd9880` for Indy; Linux uses `0x1fbd9880` for both | established (*software expectation*) for the selection; which Indigo2 boards take which base is unknown (the same block decodes at both is inferred, since Linux and NetBSD both boot an Indigo2) | `kernel.o` `getsysid` `0x34f0`..`0x3588`, `setlclvector` cases `0x4448`, `0x4480`, `0x44f4`; PROM 5.3 Rev E `0xbfc00cb4`..`0xbfc00cd4`; NetBSD `int2reg.h` |
+| The PROM zeroes the four mask registers (`+7`, `+0xf`, `+0x17`, `+0x1b`) and writes `0x1e` to the polarity register `+0x1f` at start-up; `0x1e` leaves bit 5 clear | established (*software expectation*) for the writes; what a set polarity bit does is unknown | PROM 5.3 Rev E `0xbfc00cdc`..`0xbfc00cec` |
+| Neither the PROM's early console routine (`0xbfc03e00`..`0xbfc03fec`) nor IRIX `du_init` writes the SCC's own interrupt vector register (write register 2), so no vector comes from the chip; the "vector" is the INT line above | established for those two routines (*software expectation*) | PROM 5.3 Rev E, `zduart.o` |
+
 On the Indigo2 the three GIO interrupt lines are shared across the graphics slot and the expansion slots; a separate word at `0x1fbd9900` says which slot is asserting. That demultiplexing is on [the Indigo2 GIO graphics slots page](../../platforms/ip22/gio-graphics-slots.md#interrupts).
 
 ## What a qtest can discriminate
