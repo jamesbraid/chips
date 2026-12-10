@@ -60,8 +60,8 @@ The zero row is followed at once by pointer data of another table (`0x11ca8638`)
   `OSLoader` at `0x11c959a8`, `OSLoadFilename` at `0x11c959b8`) and takes the "not set" path at `0x11c73a00` if any is missing. It then compares a
   word it read from the device with `0x0be5a941` at `0x11c73a6c`, which is the SGI disk volume-header magic that Linux names `SGI_LABEL_MAGIC`. Established
   [software expectation] for the reads and the compare; the label meaning is inferred from Linux.
-- The messages `No SystemPartition set`, `SystemPartition is not set correctly`, `No OSLoadPartition set` and `OSLoadPartition is not set correctly`
-  are in the same region (`0x11c95058` to `0x11c950f0`), referenced from `0x11c0ce6c`, `0x11c0cef0` and `0x11c73940`.
+- The names are also read at `0x11c0ce6c` (`SystemPartition`) and `0x11c0cef0` (`OSLoadPartition`) by a routine that copies a path string and rewrites separators (`;` becomes `/` followed by a space; the byte test
+  at `0x11c0cf08` to `0x11c0cf14`). The messages `No SystemPartition set`, `SystemPartition is not set correctly`, `No OSLoadPartition set` and `OSLoadPartition is not set correctly` sit at `0x11c95058` to `0x11c950f0`.
 - `boot [-f FILE] [-n] [ARGS]` loads and executes a named file (help text at `0x11c890b8`). `AutoLoad` is a one-letter flag, `NoAutoLoad` the
   run-time override that the console-open failure path sets ([prom-console-input.md](prom-console-input.md)).
 - The strings `OSLoadOptions=auto` (`0x11ca1830`, used at `0x11c75b98`) and `OSLoadOptions=mini` (`0x11c94ed0`) exist; what sets them was not traced.
