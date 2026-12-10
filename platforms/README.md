@@ -72,6 +72,7 @@
 | [node-configuration.md](ip27/node-configuration.md) | Origin 2000 node board: processor, Hub and secondary-cache configuration | Each Origin 2000 node board takes its processor clock, Hub clock, machine type and secondary-cache size from... |
 | [pci-discovery.md](ip27/pci-discovery.md) | PCI discovery and the Origin 200 device-number map | Status: imported from published sources, not independently reviewed. |
 | [power-and-reset-domains.md](ip27/power-and-reset-domains.md) | SN0 power domains and reset reach | Status: draft. |
+| [prom-boot-loader.md](ip27/prom-boot-loader.md) | IP27 base I/O PROM: how it picks, loads and refuses a program, and why it has no os_type | Question answered: on an Origin 200, Origin 2000 or Onyx2, does the stock PROM carry an operating-system type (an... |
 | [prom-console-input.md](ip27/prom-console-input.md) | IP27 PROMs: keyboard detection and the console choice with no keyboard | Question answered: on an Origin 200, Origin 2000 or Onyx2, which PROM probes the PS/2 keyboard and mouse on the base... |
 | [prom-environment.md](ip27/prom-environment.md) | IP27 PROM environment: the base I/O Timekeeper NVRAM and the node flash log | Question answered: on an Origin 200, Origin 2000 or Onyx2, where do the PROMs keep their environment variables, how... |
 | [prom-module-controller-and-stored-state.md](ip27/prom-module-controller-and-stored-state.md) | IP27 PROM 6.156 on a one-processor Origin 200: what it asks the module controller, and what stored state it needs | Question. |

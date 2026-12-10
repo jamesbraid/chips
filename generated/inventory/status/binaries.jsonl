@@ -833,6 +833,6 @@
 {"doc":"devices/heart/README.md#heart","grade":"named-only","row":3354,"section":"HEART","state":"To do"}
 {"doc":"devices/crime/README.md#crime","grade":"named-only","row":3355,"section":"CRIME","state":"To do"}
 {"doc":"devices/mace/README.md#mace","grade":"named-only","row":3356,"section":"MACE","state":"To do"}
-{"doc":"platforms/ip30/prom-console-input.md#what-a-standalone-program-sees-after-the-fallback","grade":"named-only","row":3357,"section":"What a standalone program sees after the fallback","state":"To do"}
+{"doc":"platforms/ip27/prom-boot-loader.md#ip27-base-io-prom-how-it-picks-loads-and-refuses-a-program-and-why-it-has-no-os_type","grade":"named-only","row":3357,"section":"IP27 base I/O PROM: how it picks, loads and refuses a program, and why it has no os_type","state":"To do"}
 {"doc":"devices/heart/README.md#heart","grade":"named-only","row":3358,"section":"HEART","state":"To do"}
 {"doc":"devices/crime/README.md#crime","grade":"named-only","row":3359,"section":"CRIME","state":"To do"}

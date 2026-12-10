@@ -54,7 +54,7 @@ A reconciliation of the firmware directories we hold against the table (2026-12-
 | `IP30prom.bin` (Octane) | 879312 | banners "SGI Version 6.5 Rev 4.9 IP30 Jan 20, 2004" and "6.5 Rev 4.17 IP30 Jan 20, 2004" in one file; not the 6.5 Rev 4.9 May 22 2003 image of the table | `ee4722ca6f9b821ffadf156346c4d69bf5be71fc4b911cee75e36a1f51a49972` |
 | `ip27prom.img` (Origin 200 and 2000, IP27) | 912848 | SGI Version 6.156, built 11:27:56 AM Nov 18, 2003 | `0dbd5d5f7027e380383ce81523e1f614d58343ca82e07ec48bb4740b287eba0e` |
 | `ip35prom.img` (Origin 300 and 350, Fuel, Tezro, IP35) | 1480360 | SGI Version 6.210, built 02:33:51 PM Aug 26, 2004 | `d74b4b7ef9c11c66692019db9af698104595be7a0573a86feae8a83441921318` |
-| `io6prom.img` (Origin 2000 base I/O board) | 365328 | version not read; the name string `io6prom` only | `024d2f28b526933e8f00d964fefdfcd9b0e873d504a43d9307099579e2b59ae9` |
+| `io6prom.img` (Origin 2000 base I/O board) | 365328 | SGI Version 6.156, built 11:26:28 AM Nov 18, 2003 (string in the unpacked segment) | `024d2f28b526933e8f00d964fefdfcd9b0e873d504a43d9307099579e2b59ae9` |
 | `mmscfw.bin` | 1023075 | strings "MMSC:" and "MMSC election"; version not read | `6c3db7ffd7fb4cc43ed02146f0c5bea0e85338def2530689c9990f877f2ddedc` |
 | `io4prom-1.09reva.bin` (Challenge, Onyx and Power Challenge IO4 bundle) | 369752 | CPU monitor 1.09 (IP19) | `248cfc68422fbd9b41d41e10c1ce6e3f0b4dae941f2ba0d26fac13c484654490` |
 | `io4prom-1.11reva.bin` | 381048 | monitor 1.11 (IP19) | `53f19c35205b7b1b81df2bc4e12b81da2c77f4232800ddbf18b170b328ca502b` |
