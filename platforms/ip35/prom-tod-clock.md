@@ -40,6 +40,14 @@ addresses. Grades: established (routine read in full), inferred, unknown.
   set reads two years later in the monitor. The two callers of the time routine (`0xc0000000130a6fdc`,
   `0xc0000000130d2fa4`) were not read, so what the monitor does with the value is unknown.
 
+## The IRIX side, for comparison (established, 6.5.30 `unix.IP35`, listing read)
+
+The kernel's clock reader `rtodc` is at `0xc00000000006a438` (1324 bytes) and its writer `wtodc` at `0xc00000000006a964` (1060 bytes). `rtodc` adds
+the BCD year to a base of **1968**, not 1970 (`addiu a5,v0,1968` at `0xc00000000006a5b4`); `wtodc` subtracts the same 1968 (`addiu ...,-1968` at
+`0xc00000000006abdc` and `0xc00000000006ad04`, one per layout). The layout probe is the monitor's sequence: store 0 to byte `0xb`, `0xff` to byte 6, `0x80` to byte
+`0xb`, then read byte 6 and compare with `0xff` (stores at `0xc00000000006a7a8`, `0xc00000000006a7b0`, `0xc00000000006a7b8`; the read-back `lbu` at `0xc00000000006a7bc`).
+So the two programs agree on the probe and the layouts and disagree on the year base by two years; the monitor never writes the clock.
+
 ## Review
 
 Independent re-read of the PROM 6.210 I/O monitor (gzip ELF at image offset `0x8cbb0`), Ghidra (flat load, decompile of
