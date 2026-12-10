@@ -1,0 +1,105 @@
+# IP35 graphics widgets: which crossbar port, the register base, the interrupt, and the InfiniteReality4 port on an Onyx 350
+
+Question. For a driver writer who reads only these pages: on a Tezro and a Fuel, how does the VPro (Odyssey) widget reach the Bedrock and what does IRIX compute when it attaches it; on an Onyx 350, which crossbar port, credit and interrupt setting does an InfiniteReality4 pipe get? This page adds to [tezro-widgets.md](tezro-widgets.md), [prom-host-xio-port.md](prom-host-xio-port.md), [prom-kona-widget-discovery.md](prom-kona-widget-discovery.md), [xio-graphics-dma.md](xio-graphics-dma.md) and [the crossbar family page](../../devices/xbow/family.md), and repeats none of them.
+
+Method. `objdump` of the IRIX 6.5.30 IP35 objects `kernel.o` (`hubio_init` 0x21f18, `hub_piomap_alloc` 0x22094, `hub_piotrans_addr` 0x22500, the shared interrupt allocator at 0x22800, `intr_heuristic` 0x1fc84, the level reservation routine at 0x1eea8, `hub_setup_prb` 0x22d5c, `io_brick_map_widget` 0xd780 and its table), `xbow.o` (`xbow_attach` 0x58, `xbow_widget_present` 0x818), `xtalk.o` (the interrupt accessors at 0x4ec to 0x500), `odyssey.a(odsy_init.o)` (`odsy_attach` 0x71c, `odsyInitIntr` 0x990, `odsyInitInterrupts` 0x3100) and `kona.a(kona_edtinit_hip2.o)` (`kona_attach` 0xed4, `kona_reset_adaptor` 0x13bc); the 6.210 IP35 PROM (payload SHA-256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`, address = 0x1fc00000 + offset); one published Fuel `hinv -vm` (a 2000s IRIX console post held in the Library). A literal in a relocatable object is addressed through the global pointer; the object's `.lit8` section starts at `gp - 0x7ff0` (its option record gives the global-pointer value 0x7ff0), and every literal below was resolved that way and cross-checked against a value the existing pages already hold (the node alias of the I/O interface block at `0x9200000001c00000`). Nothing was run. Grades are the six of the QEMU manual-page rules: **established**, **observed**, **software expectation**, **inferred**, **approximation**, **unknown**. "Established" here means read in full in a shipped binary; what the hardware does with a value is at best a software expectation.
+
+## Answer in four lines
+
+1. **Which chip, which port.** VPro is a crossbar widget, never behind a PCI bridge: IRIX attaches it by its own widget part (`0xc013`), at the crossbar port whose number is the widget number: **12 on a Tezro, 13 on a Fuel** (observed). The crossbar is the one at widget 0: on the Tezro it is inferred to be the PIC's crossbar face (part `0xd100`), on the Fuel the crossbar section of the Xbridge (part `0xd000`, inferred). No separate crossbar chip is read anywhere.
+2. **Register base.** `0x9200000000000000 + (nasid << 33) + (widget << 24)`, a 16 MiB window; the Odyssey driver maps the first `0x401000` bytes of it. Established.
+3. **Interrupt.** The target is the Bedrock's widget id (10 on a Tezro or Fuel); the packet is a write to the chosen processor's `PI_INT_PEND_MOD` carrying a kernel-chosen level (0 to 127). The address is `0x0000800001800090 + (nasid << 39)` for processor slice A and 0x200000 above that for slice B; the level is the first free one on the chosen CPU, so it is not a constant. Established as code, software expectation as hardware meaning.
+4. **InfiniteReality4 on an Onyx 350.** Port 10 (observed once, supported by the PROM's host-link rule), credit 4, the Bedrock's widget id (11 inferred) as the interrupt target, three interrupt vectors pinned to one CPU. Details in section 5.
+
+## 1. Which crossbar port a graphics widget uses
+
+| Fact | Grade | Where |
+|---|---|---|
+| The kernel's crossbar attach walks ports 8 to 15 of widget 0; for each port whose link-status word (`+0x114 + 0x40 * (port & 7)`) has bit 31 and whose presence test passes (`+0x13c + ...` bit 5, waived for port 15 on part `0xd100` with manufacturer 0) it marks the port usable and sets the link-control word at `+0x10c + ...` to `(old & 0xfffffe2f) \| 0x3002b`. The port number is what the rest of the kernel calls the widget number | established | `xbow_attach` 0x58 to 0x294, `xbow_widget_present` 0x818 |
+| The PROM's per-link walk reads the identity of link *n* at the window `n << 24` and dispatches on the part: `0xc013` goes to the Odyssey attach (`0x1fc4ab14`), `0xc102` to the XG handler (`0x1fc4adf4`). Neither path touches a bridge head | established | `0x1fc4b17c` to `0x1fc4b2f4` (`dsll a2,s1,0x18` at `0x1fc4b19c`) |
+| The Odyssey kernel driver registers against widget part `0xc013` and gets its window, interrupt objects and widget id from the generic widget routines; it contains no widget number | established | `odsy_attach` 0x71c, `xwidget_driver_register` use |
+| Tezro: V12 at crossbar widget 12, the two PICs at 11 and 15, the optional digital-video board at 13 | observed (13 of 13 published records for 12; two for 13) | [tezro-widgets.md](tezro-widgets.md) |
+| Fuel: the Odyssey board (printed `ASTODYB`, assembly `030-1725-001`, a V10) at `/hw/module/001c01/Ibrick/xtalk/13`; the two Xbridge heads (board `IP34`) at `xtalk/14` and `xtalk/15`; the hub is not listed. PROM 6.170 | observed (one `hinv -vm`) | Library `library/cache/boot-logs/tingo-sgi-fuel-irix-console.html`, lines 140 to 150 |
+| The Fuel brick class prints as `Ibrick`; the kernel's slot table for its brick letter (`A`) names only widgets 14 and 15 (slots 2 and 1), as for the I-brick and the Origin 300 (`4`). The graphics widget has no slot entry in any row | established (table), inferred (that this is why it is not a numbered slot) | `io_brick_map_widget` 0xd780 and its 16-row table in `.data` |
+| Which chip holds the crossbar on a Tezro. The PROM prints one crossbar ("XBOW Rev 3, on CBrick") and the PIC bridge revisions are also 3; the kernel and the PROM waive the link-15 presence check only for part `0xd100` (the bridge on link 15 is the chip's own face); nothing is read that is a third chip. A classic crossbar (part `0`, revision 3) is not excluded by any read, because the PROM prints only the revision | inferred (PIC's crossbar face); unknown between `0`, `0xd000` and `0xd100` as before | [tezro-widgets.md](tezro-widgets.md), [the crossbar family page](../../devices/xbow/family.md) |
+| Which chip holds the crossbar on a Fuel: widget 0 prints "XBOW Rev 2" beside "BRIDGE Rev 2", the part is `0xd000` by OpenBSD's own match, and the Xbridge is the node's only I/O chip | inferred | [the crossbar family page](../../devices/xbow/family.md) |
+
+So the answer to "PIC crossbar or separate crossbar, which port" is: the crossbar that the PROM prints at widget 0 (inside the PIC on a Tezro, inside the Xbridge on a Fuel, both inferred); port 12 on the Tezro, port 13 on the Fuel, **link number = widget number**. Which crossbar link letter of the IX-brick figure (C and D, links 12 and 13) a Tezro slot is wired to stays an inference from [tezro-widgets.md](tezro-widgets.md).
+
+### The Tezro rack riser against widget 12
+
+The rackmount guide draws VPro on the back of the PCI riser (007-4643-003 p. 32), and the Onyx 350 and Origin 350 guides put a graphics slot on the back of the same riser (007-4632-001 p. 59; 007-4566-001 p. 120). The tower guide puts the VPro in an XIO slot of the interface board. These do not conflict, because the riser carries the PIC and a separate XIO connector for the graphics board:
+
+- the Onyx 350 guide calls the riser slot "not the InfiniteReality connection" and separate from the four PCI-X slots, and a V12 in that slot is listed at `IXbrick/xtalk/12` (observed, one capture, [onyx350-fitment.md](../ip53/onyx350-fitment.md)); a V12 is a `0xc013` crossbar widget with no PCI function (established above);
+- the Onyx 350 module and the Tezro rack enclosure share the node board and a PIC riser (the rack guide's Figure 2-4 draws one PIC), so the riser's graphics connector is the XIO port 12 on both (**inferred**);
+- the kernel's slot table has one row for the rack workstation letter if it is `Q` (only widget 15, slot 1) and one for the tower (`9`: widget 11 slot 3, widget 15 slot 1). That the rack has no widget-11 PIC is consistent with the rack guide's one PIC; which letter the rack reports is **unknown** (the five letters `7`, `8`, `9`, `0`, `Q` map to chimera types 1 to 5; assigning the fifth to the rack workstation is by the order of the IRIX run-time names, inferred).
+
+No published `hinv` of a Tezro rackmount shows its VPro, so widget 12 for the rack is **inferred**, not observed. A second enclosure has its own node and crossbar; its graphics widget number is **unknown**.
+
+## 2. The widget register base the attach computes
+
+`hubio_init` builds one record per widget (0 to 15) of a node in a 48-byte table: the record holds the widget number, a kernel address and a flag. For widget *w* other than 0 the kernel address is
+
+`0x9200000000000000 + (nasid << 33) + (w << 24)`   (established; `dsll32 ...,0x1` gives the 33, `lui 0x100` the 16 MiB size limit tested in `hub_piomap_alloc`)
+
+For widget 0 the record holds `(nasid << 33) + 0x92000000e0000000` instead (the PROM reads widget 0 through `+0x9200000000000000` itself; what the `0xe0000000` alias is, is **unknown**). A request that fits in 16 MiB is served from this record (`hub_piomap_addr` returns the record's address plus the offset); a larger one takes one of six big windows, programmed through the I/O interface's translation entries at `0x9200000001c00000 + (nasid << 33) + 0x160 + 8 * i` (established) and placed at `0x9200000020000000 + (nasid << 33) + (i << 29)`. The caller's `0x8` flag ORs `7 << 59` into the result (an uncached-accelerated alias of the same window; the flag's name is not given by any shipped text, **inferred**).
+
+The Odyssey driver calls `xtalk_piomap_alloc` for 0x401000 bytes at widget offset 0 and `xtalk_piomap_addr` for the same range, so its board base is exactly the formula above. The InfiniteReality4 driver asks for the whole 16 MiB (`lui 0x100`). The nasid is the Bedrock's, not the widget's: a widget has no node number of its own.
+
+For the PROM the same widget window is `0x9200000000000000 + (nasid << 33) + (w << 24)` (the Tezro capture's "Found PIC at 0x920000000b000000" is widget 11 of node 0). Established.
+
+## 3. The interrupt target and vector the kernel gives a graphics widget
+
+`xtalk_intr_alloc` is the Bedrock allocator `hub_intr_alloc`; every Odyssey, InfiniteReality4 and digital-video driver reads the result with three accessors: target (byte at +4 of the interrupt object), vector (byte at +5), address (doubleword at +8). Established (`xtalk.o` 0x4ec to 0x500, allocator at 0x22800).
+
+| Field | Value | Grade |
+|---|---|---|
+| Target (what the widget calls the interrupt's destination widget) | the widget id of the master Bedrock of the widget's crossbar, from the widget record (`xwidget_info_masterid_get`): the same number the PROM reads from `II_WCR[3:0]`, 10 on a Tezro or a Fuel (observed), 11 on an Onyx 350 graphics blade (observed, one capture) | established (routine), observed (value) |
+| CPU | `intr_heuristic`: an explicit target in the driver's device descriptor first; else a processor on the node that owns the widget (the master node of its crossbar), the first one with a free level; else a processor on the nearest other node by distance; else the boot master | established (the order), the preference for the local node is the routine's first fall-through |
+| Vector (`xtalk_intr_vector_get`) | a level 0 to 127 on that CPU: bits 5:0 select a bit of one of the two interrupt-pending registers, bit 6 the register. The level is the first free one at allocation time (a scan from 0 over 64 entries per register), so the number depends on what already reserved levels; a default descriptor selects the first register. The second register is used when the descriptor's low flag bit is set (the crossbar's own error interrupt sets it in `xbow_attach`); whether the graphics descriptors carry it was not read | established (the scan), software expectation (the register meaning, which agrees with the `PI_INT_PEND_MOD` bit fields in [the Bedrock processor-interface header](../../generated/c/bedrock_pi.h): bit 8 value, bit 6 register, bits 5:0 bit) |
+| Address (`xtalk_intr_addr_get`) | `0x0000800001800090 + (nasid << 39)`, plus `0x200000` when the chosen CPU is slice B; here *nasid* is that of the **CPU's** node. It is the node-addressed alias of `PI_INT_PEND_MOD` (`+0x90`) with bit 47 set and the node at bit 39, where the processor's own alias puts the node at bit 33. Why the two differ, and how the I/O interface decodes a bit-47 request, is **unknown** | established (the arithmetic: `dsll32 ...,0x7`, literal `0x0000800001800000`), unknown (hardware decode) |
+
+What the drivers write into the widget (software expectation, same layout on Odyssey and the XG widget used by InfiniteReality4 and the DM3):
+
+| Driver | Widget word | Value |
+|---|---|---|
+| Odyssey | `+0x3c` | low 32 bits of the address of interrupt object 0 |
+| Odyssey | `+0x34` | `(vector 0 << 24) \| 0x00e00000 \| ((target & 0xf) << 16) \| address bits 47:32` |
+| Odyssey | `+0x1054` | vectors 4, 3, 2, 1 in bits 31:24, 23:16, 15:8, 7:0 |
+| Odyssey | `+0x104c` | low 32 bits of the address of interrupt object 1 |
+| InfiniteReality4 | `+0x3c`, `+0x34` | low 32 bits of the address; `((target & 0xf) << 16) \| address bits 47:32` (no vector in this word) |
+| InfiniteReality4 | `+0x5c` | `0x20000 \| (vector 0 << 18 & 0x3fc0000) \| (vector 1 << 9 & 0x1fe00) \| (vector 2 & 0xff)` |
+| InfiniteReality4 and DM3 | `+0x24` bits 25:22 | `target & 0xf` |
+
+The Odyssey driver allocates **five** interrupt objects from one descriptor and does not pin them, so they can land on different CPUs (it programs two destination addresses, objects 0 and 1); the InfiniteReality4 driver allocates three and pins objects 2 and 3 to the CPU of object 0 (`xtalk_intr_cpu_get` then `device_desc_intr_target_set`). A model must therefore accept a destination address per widget pair rather than a constant, and must deliver the write to whatever address the widget holds. Which of the five Odyssey vectors is which source is not read here.
+
+## 4. Fuel against Tezro for the VPro
+
+Both attach by the same driver object and the same generic routines. The differences a model sees are the crossbar part at widget 0 (`0xd000` on the Fuel, `0xd100` inferred on the Tezro; both accepted by every path read), the widget number (13 against 12), and the hub widget id (10 on both, observed). The only shipped asymmetry is that on a chimera-type host (Tezro) the driver takes the board's identity text from the node EEPROM instead of the board's one-wire port ([v12-nic.md](../../questions/v12-nic.md)); the Fuel is not a chimera type, so it reads the board. Inferred from the type test, not traced on a Fuel.
+
+## 5. InfiniteReality4 on an Onyx 350
+
+| Item | Value | Grade |
+|---|---|---|
+| Widget and link | **10**. In a module whose Bedrock reports widget id 11 the PROM flags link 11 as the host link (`0x1fc4d65c`, `0x1fc4dcd8`: the "other port" is 10 when the hub id is 11, so it is the one the walker probes) and the pipe answers part `0xc102` there. The published Onyx 350 IR4 `hinv` lists `KTOWN2` and `GE16-4` at `IXbrick/xtalk/10` | observed (one system) plus established code; widget 10 on any other Onyx 350 stays inferred, because the hub id of a stock module was read only once |
+| Which crossbar | the module's PIC crossbar (part `0xd100` inferred) | inferred |
+| Physical port | the Crosstown2 XIO connector on the module; of the two crossbar ports that face "hosts" (10 and 11) the Bedrock takes one and the connector the other. On a Tezro the same pair is the Bedrock (10) and the second PIC (11) | inferred |
+| Credit | 4: the PROM's per-part table has `0xc102` credit 4 at control bits 15:12; the kernel's `kona_reset_adaptor` writes `(credit << 12) & 0xf000` with credit 4 for a crossbar of part `0xd000` or `0xd100` (3 only for a classic crossbar below revision 3) | established (both writes), software expectation (field meaning) |
+| Hub-side request buffer | when the Ktown port is active the driver calls `hub_setup_prb(nasid, widget, 3, 2)`: the low byte of the I/O interface's `pio_request_buffer_w0` family entry for that widget (`+0x400198 + 8 * index`, index = widget for widgets below 8, widget - 7 for 8 to 15) gets 3, and bit 42 is set when the mode is not 1 | established (call and arithmetic), unknown (what the entry's fields mean beyond the register page) |
+| Interrupts | three vectors from one descriptor, objects 2 and 3 pinned to object 0's CPU; target 11 (inferred); words as in section 3 | established (code), inferred (target value) |
+| Window | the driver maps the full 16 MiB of widget 10 | established |
+
+## 6. N-brick pipe widget on an Onyx 3000
+
+The kernel's slot table has 16 rows (letters `I 4 A 7 8 Q 9 0 V E P # = % X Y`), none for `N`. The PROM knows the letter (its brick-letter routine returns 78 for the N-brick) and its N-brick branch at `0x1fc4d9c0` only prints "%s Nbrick. master is 0x%x" and sets bits 0 and 2 on the link named by the hub widget id; it enables no other link. The shipped graphics-topology script treats a pipe on an N-brick like one on an I-brick or X-brick: a hardware-graph path `<C-brick>/Nbrick/xtalk/<port>`. No shipped software and no published capture gives the port. **Unknown** (settled by an `hinv -vm` of an Onyx 3000 with an N-brick). By analogy with the I-brick and X-brick pipes at widget 11 on the one capture, 11 is the natural guess, and that guess is **inferred** at best.
+
+## What stays unknown
+
+| Item | Route |
+|---|---|
+| The silicon holding the Tezro and Fuel crossbar (PIC or Xbridge face against a separate chip); the part at widget 0 | a verbose PROM capture printing widget 0's identification word (`+4`) |
+| Whether a Tezro rack's VPro is at widget 12, and which letter its L1 reports | an `hinv -vm` of a rack Tezro with VPro; an L1 brick-type reply |
+| The hardware decode of the bit-47 interrupt address and the `0xe0000000` alias for widget 0 | a published I/O-interface specification; a PROM that programs it |
+| Which Odyssey interrupt vector is which source | read `odsy_intr.o` against the five objects |
+| The Onyx 350 hub widget id other than the one capture, so widget 10 for every module | a verbose PROM trace (`debug 0x10d`) |
+| The N-brick pipe widget | an `hinv -vm` of an Onyx 3000 with an N-brick |

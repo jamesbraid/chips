@@ -135,6 +135,7 @@
 |---|---|---|
 | [boot-flash.md](ip35/boot-flash.md) | IP35 boot flash: the address windows and the two PROM positions | The IP35 node controller (Bedrock) drives a boot flash that holds the CPU PROM code and the system configuration and... |
 | [dual-boot.md](ip35/dual-boot.md) | IP35 family: can one PROM carry a big-endian and a little-endian build, and what remembers the choice | Question answered: on the IP35 family node boards (Origin 300 and 350, Fuel, Tezro), can firmware choose the byte... |
+| [graphics-widget-attach.md](ip35/graphics-widget-attach.md) | IP35 graphics widgets: which crossbar port, the register base, the interrupt, and the InfiniteReality4 port on an Onyx 350 | Question. |
 | [ip34-prom-node-identity-and-module-number.md](ip35/ip34-prom-node-identity-and-module-number.md) | IP35 PROM 6.210: the node identity fallback, the LastModule lookup and the CPU count (read for the Fuel) | Three start-up paths of the shared IP35 PROM that decide what a single-node machine such as the Fuel prints and... |
 | [memory-population.md](ip35/memory-population.md) | IP35 node board: which DIMM pair is populated, and what the PROM and the kernel do when pair 0 is empty | Question. |
 | [metarouter-route-and-roles.md](ip35/metarouter-route-and-roles.md) | IP35 PROM on MetaRouter systems: route calculation, role values and size limits | Question. nasid-numbering.md and the router number walk stop at the numbers. |

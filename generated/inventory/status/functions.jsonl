@@ -451,7 +451,7 @@
 {"doc":"devices/hub/README.md#widget-slot-and-device-lookups","grade":"understood","row":727,"section":"Widget, slot and device lookups","state":"Done"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":728,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":729,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":730,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#5-infinitereality4-on-an-onyx-350","grade":"located","row":730,"section":"5. InfiniteReality4 on an Onyx 350","state":"Partial"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":731,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":732,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":733,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
@@ -796,7 +796,7 @@
 {"doc":"","grade":"named-only","row":1636,"section":"","state":"To do"}
 {"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"located","row":1637,"section":"The chain, in call order","state":"Partial"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1638,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
-{"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"named-only","row":1639,"section":"The chain, in call order","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#2-the-widget-register-base-the-attach-computes","grade":"named-only","row":1639,"section":"2. The widget register base the attach computes","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1640,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":1641,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":1642,"section":"Readings: `IP27/unix`","state":"To do"}
@@ -813,12 +813,12 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1653,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1654,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1655,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
-{"doc":"devices/dm2/README.md#3-interrupts-dm2","grade":"named-only","row":1656,"section":"3. Interrupts (DM2)","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"located","row":1656,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"Partial"}
 {"doc":"devices/bridge/README.md#against-the-public-drivers","grade":"named-only","row":1657,"section":"Against the public drivers","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1658,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":1659,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1660,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
-{"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1661,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":1661,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1662,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"named-only","row":1663,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1664,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
@@ -830,7 +830,7 @@
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":1670,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":1671,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":1672,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
-{"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":1673,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"located","row":1673,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":1674,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":1675,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":1676,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
@@ -2180,7 +2180,7 @@
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":4983,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":4984,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":4985,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":4986,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":4986,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":4988,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":4989,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"named-only","row":4990,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"To do"}
@@ -3232,7 +3232,7 @@
 {"doc":"devices/crosstown-ktown/README.md#widget-identity-and-where-the-pipe-appears","grade":"named-only","row":12373,"section":"Widget identity and where the pipe appears","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#the-one-wire-nic-identity-records","grade":"named-only","row":12376,"section":"The one-wire (NIC) identity records","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#the-one-wire-nic-identity-records","grade":"named-only","row":12378,"section":"The one-wire (NIC) identity records","state":"To do"}
-{"doc":"platforms/ip35/xio-graphics-dma.md#1-facts","grade":"named-only","row":12379,"section":"1. Facts","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#ip35-graphics-widgets-which-crossbar-port-the-register-base-the-interrupt-and-the-infinitereality4-port-on-an-onyx-350","grade":"named-only","row":12379,"section":"IP35 graphics widgets: which crossbar port, the register base, the interrupt, and the InfiniteReality4 port on an Onyx 350","state":"To do"}
 {"doc":"devices/xbow/family.md#link-reset-who-issues-it-what-the-widget-sees-what-software-expects","grade":"named-only","row":12380,"section":"Link reset: who issues it, what the widget sees, what software expects","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":12396,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":12397,"section":"Sources","state":"To do"}
@@ -4908,7 +4908,7 @@
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":17644,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":17645,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":17646,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":17647,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":17647,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":17649,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":17650,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"named-only","row":17651,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"To do"}
@@ -5710,7 +5710,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":19162,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":19163,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":19164,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19165,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#5-infinitereality4-on-an-onyx-350","grade":"located","row":19165,"section":"5. InfiniteReality4 on an Onyx 350","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19166,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19167,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":19168,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
@@ -7602,7 +7602,7 @@
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":31546,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":31547,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":31548,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
-{"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":31549,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"understood","row":31549,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"Done"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":31550,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":31551,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":31552,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
@@ -7619,7 +7619,7 @@
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":31563,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":31564,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":31565,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
-{"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":31566,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"located","row":31566,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":31567,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":31568,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":31569,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
@@ -7634,7 +7634,7 @@
 {"doc":"","grade":"named-only","row":31578,"section":"","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":31579,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":31580,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"named-only","row":31581,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":31581,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
 {"doc":"","grade":"named-only","row":31582,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":31583,"section":"","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":31584,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
@@ -7984,7 +7984,7 @@
 {"doc":"devices/bedrock/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"named-only","row":33204,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"To do"}
 {"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"located","row":33205,"section":"The chain, in call order","state":"Partial"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33206,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
-{"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"named-only","row":33207,"section":"The chain, in call order","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#2-the-widget-register-base-the-attach-computes","grade":"named-only","row":33207,"section":"2. The widget register base the attach computes","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33208,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":33209,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33210,"section":"Readings: `IP30/unix`","state":"To do"}
@@ -8001,12 +8001,12 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33221,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33222,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33223,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
-{"doc":"devices/dm2/README.md#3-interrupts-dm2","grade":"named-only","row":33224,"section":"3. Interrupts (DM2)","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"located","row":33224,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"Partial"}
 {"doc":"devices/bridge/README.md#against-the-public-drivers","grade":"named-only","row":33225,"section":"Against the public drivers","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33226,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":33227,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33228,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
-{"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33229,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":33229,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33230,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"named-only","row":33231,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33232,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
@@ -8018,7 +8018,7 @@
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":33238,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":33239,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":33240,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
-{"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":33241,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"located","row":33241,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":33242,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":33243,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":33244,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
@@ -8033,7 +8033,7 @@
 {"doc":"","grade":"named-only","row":33253,"section":"","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":33254,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33255,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"named-only","row":33256,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":33256,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
 {"doc":"","grade":"named-only","row":33257,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":33258,"section":"","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":33259,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
@@ -9333,7 +9333,7 @@
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":36587,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":36588,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":36589,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":36590,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":36590,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":36592,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":36593,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"named-only","row":36594,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"To do"}
@@ -10342,6 +10342,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":43970,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":43971,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":43973,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#ip35-graphics-widgets-which-crossbar-port-the-register-base-the-interrupt-and-the-infinitereality4-port-on-an-onyx-350","grade":"named-only","row":43974,"section":"IP35 graphics widgets: which crossbar port, the register base, the interrupt, and the InfiniteReality4 port on an Onyx 350","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":43977,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":43980,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"understood","row":43981,"section":"Odyssey graphics routines of the IP30 kernel","state":"Done"}
@@ -10350,7 +10351,7 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"understood","row":43985,"section":"Odyssey graphics routines of the IP30 kernel","state":"Done"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"understood","row":43986,"section":"Odyssey graphics routines of the IP30 kernel","state":"Done"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":43987,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
-{"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":43988,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#ip35-graphics-widgets-which-crossbar-port-the-register-base-the-interrupt-and-the-infinitereality4-port-on-an-onyx-350","grade":"named-only","row":43988,"section":"IP35 graphics widgets: which crossbar port, the register base, the interrupt, and the InfiniteReality4 port on an Onyx 350","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":43991,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":44002,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":44015,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
@@ -11811,7 +11812,7 @@
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":49220,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":49221,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":49222,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":49223,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":49223,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":49225,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":49226,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"named-only","row":49227,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"To do"}
@@ -13769,7 +13770,7 @@
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":60584,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":60585,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":60586,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
-{"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":60587,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"understood","row":60587,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"Done"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":60588,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":60589,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":60590,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
@@ -13786,7 +13787,7 @@
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":60601,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":60602,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":60603,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
-{"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":60604,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"located","row":60604,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":60605,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":60606,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":60607,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
@@ -13801,7 +13802,7 @@
 {"doc":"","grade":"named-only","row":60616,"section":"","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":60617,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":60618,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"named-only","row":60619,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":60619,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
 {"doc":"","grade":"named-only","row":60620,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":60621,"section":"","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":60622,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
@@ -15231,7 +15232,7 @@
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":65207,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":65208,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":65209,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":65210,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":65210,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":65212,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":65213,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"named-only","row":65214,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"To do"}
@@ -18281,7 +18282,7 @@
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":82428,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":82429,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":82430,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":82431,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":82431,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":82433,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":82434,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"named-only","row":82435,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"To do"}
@@ -18825,7 +18826,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":83631,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":83634,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83635,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
-{"doc":"devices/bridge/readings/IP35-pcibr.o.md#readings-ip35usrcpusysgenip35bootpcibro","grade":"named-only","row":83637,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pcibr.o`","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#ip35-graphics-widgets-which-crossbar-port-the-register-base-the-interrupt-and-the-infinitereality4-port-on-an-onyx-350","grade":"named-only","row":83637,"section":"IP35 graphics widgets: which crossbar port, the register base, the interrupt, and the InfiniteReality4 port on an Onyx 350","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83638,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83641,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":83643,"section":"Window and how it is reached","state":"To do"}
@@ -19100,7 +19101,7 @@
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":84005,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":84006,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":84007,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
-{"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"named-only","row":84008,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#ip35-graphics-widgets-which-crossbar-port-the-register-base-the-interrupt-and-the-infinitereality4-port-on-an-onyx-350","grade":"named-only","row":84008,"section":"IP35 graphics widgets: which crossbar port, the register base, the interrupt, and the InfiniteReality4 port on an Onyx 350","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":84009,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":84010,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":84011,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
@@ -19127,7 +19128,7 @@
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":84032,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":84033,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":84034,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
-{"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":84035,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#5-infinitereality4-on-an-onyx-350","grade":"located","row":84035,"section":"5. InfiniteReality4 on an Onyx 350","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":84036,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":84037,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":84038,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -21174,7 +21175,7 @@
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":96486,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":96487,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":96488,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
-{"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":96489,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"understood","row":96489,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"Done"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":96490,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":96491,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":96492,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
@@ -21191,7 +21192,7 @@
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":96503,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":96504,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":96505,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
-{"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":96506,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"located","row":96506,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":96507,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":96508,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":96509,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
@@ -21206,7 +21207,7 @@
 {"doc":"","grade":"named-only","row":96518,"section":"","state":"To do"}
 {"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":96519,"section":"Access sequences (established unless marked)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":96520,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"named-only","row":96521,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":96521,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
 {"doc":"","grade":"named-only","row":96522,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":96523,"section":"","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":96524,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
@@ -21403,6 +21404,7 @@
 {"doc":"platforms/ip30/prom-console-input.md#what-a-standalone-program-sees-after-the-fallback","grade":"named-only","row":106437,"section":"What a standalone program sees after the fallback","state":"To do"}
 {"doc":"platforms/ip35/prom-boot-waits-and-reply-parser.md#1-checkpoints-and-the-pollers","grade":"named-only","row":106440,"section":"1. Checkpoints and the pollers","state":"To do"}
 {"doc":"platforms/ip32/prom-firmware-console.md#console-input-ring-and-raw-output-inferred-not-re-read-in-review","grade":"named-only","row":106441,"section":"Console input ring and raw output (inferred: not re-read in review)","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":106446,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":106447,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":106449,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"devices/router_nl4/global-config.md#inputs-of-the-table-writer","grade":"named-only","row":106461,"section":"Inputs of the table writer","state":"To do"}
@@ -21576,6 +21578,7 @@
 {"doc":"","grade":"named-only","row":107292,"section":"","state":"To do"}
 {"doc":"platforms/ip35/prom-boot-waits-and-reply-parser.md#1-checkpoints-and-the-pollers","grade":"named-only","row":107296,"section":"1. Checkpoints and the pollers","state":"To do"}
 {"doc":"platforms/ip32/prom-firmware-console.md#console-input-ring-and-raw-output-inferred-not-re-read-in-review","grade":"named-only","row":107297,"section":"Console input ring and raw output (inferred: not re-read in review)","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":107304,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":107306,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":107309,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"devices/router_nl4/global-config.md#inputs-of-the-table-writer","grade":"named-only","row":107324,"section":"Inputs of the table writer","state":"To do"}
