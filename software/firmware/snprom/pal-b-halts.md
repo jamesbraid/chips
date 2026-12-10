@@ -94,6 +94,14 @@ returns `r8 != 0` (`cmp.eq p7,p6=r8,r0`, then `(p6) br 0xffeec280` in group 42).
 `0x100000003`; group 43: `0xffee1e56`, `0x200000003`). Only `r8 < 0` is fatal (below), so a positive nonzero `r8` from a sub-test is
 passed on as a failure code that the result routine does not act on.
 
+**What the control word is (established for the layout, from the architecture manual).** The word SAL returns in `r37` and PAL copies into `r13` is the
+self-test control word of the Itanium architecture manual (SDM rev 2.3 vol. 2, section 11.2.3, Figure 11-10, printed p. 2:295): 48 bits, `test_control` in
+bits 46:0 and the control-support bit `cs` in bit 47, ordered from the longest-running test at bit 0. A zero in an implemented bit runs the test, a one skips it,
+and PAL ignores unimplemented bits; PAL marks an implemented bit by returning it as zero. In 5.73 `cs` is set, bits 35:32 and 44:38 are implemented and
+every other `test_control` bit reads as one, so bit 42 is an implemented skip bit and guards entry 3 (`0xffeec200`) above. Whether the real SAL ever sets it is
+what the SAL-side OR on [the SHub 2 lookup page](../../../devices/shub/shub2-cpu-lookup.md) decides; this page's model needs it clear. Copying `r37` into
+`r13` happens only when msr[0] bit 17 is clear (step 3 above).
+
 **The result routine `0xffebf000`** (not a test; established). `p8 = (r8 < 0)`. On failure (`p8`) it clears the top half of `ar.k7`, sets
 bits 31:28 to 1 and ORs in the second argument shifted left 32, then stores that to the doubleword at `cr.iva + 0x100b0` if that word is
 non-zero. It reads `cr.iva + 0x100c0` (`r37`) and `cr.iva + 0x100d0` (`r38`). With `cr.iva = 0x80000000ffe78000` those are image addresses
@@ -532,6 +540,11 @@ Invalid Operation (V), Denormal/Unnormal Operand (D) and the Software Assist fau
 
 *Software expectation, not established.* On Madison, famax on an unnormal operand raises SWA, not D. No public Itanium 2 document states
 this. The evidence is the PAL_B 5.73 self-test table, entry 9 (`0xffee2b70`), which expects the SWA path for `famax` at `0xffee4490`.
+
+*What a model must present for that SWA fault (established from the vector definition above, applied to the `famax` in slot 2 of the bundle at `0xffee4490`).* ISR.code
+is `0x8` (bit 3 only); IIP is the bundle address `0xffee4490` (as relocated); ISR.ei is 2, the slot (IPSR.ri); IIM is not defined for this vector and nothing
+here reads it; the FPSR status flags are not updated. Whether the FPSR that PAL loads before entry 9 has the D trap (`sf.traps.dd`) clear, so that a D fault cannot
+be taken instead, was not checked here (**unknown**); a D fault would instead set ISR.code bit 1.
 
 ## 7. Group 10 error-injection sub-tests and group 11
 
