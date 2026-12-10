@@ -73,6 +73,10 @@ value. Its gzip cpio payload (read after skipping the RPM lead, signature header
 for the other packages, and [irix-files](../../../references/irix-files.md#sn2-firmware-and-kernels) says the container
 name of most images was not recorded when the files were copied.
 
+**Use terms.** The images are SGI's proprietary firmware. This repository records identities and hashes only; the files are kept in the ignored
+`root/` directory of a clone and are never committed, published or redistributed (the repository's rule, [README](../../../README.md) licence section). The
+package's own licence text, if it carries one, was not read for this page, so no terms beyond that rule are stated.
+
 **Why the SHub 2 builds are not for the Altix 350 (established).** `shub2snprom.bin` and `ip65prom.bin` are built for the CPU board
 `IP65` with SHub 2.0, carry the string `SHUB2 does not support XIO I/O.`, and SGI's `README.snprom` lists them for the
 Altix 4700 and 450 only. The Altix 350's PIC sits behind the SHub's XIO link (007-4660-001 p.105, section 2), and the
