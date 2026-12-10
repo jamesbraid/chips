@@ -174,6 +174,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "Per-FPGA programming control (register number 0x08), for the seven FPGAs behind the GIF. The select word is one-hot and bit 7 is a strobe level (idle high, pulsed low around each download); the code shows only the values and the pulse shape, so the names are inferred."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x424ca0 (unnamed, after xthd_program_xilinx)"
 fields = { fpga_select = { bits = [6, 0], grade = "inferred" }, prog_strobe = { bits = [7, 7], grade = "inferred" } }
 
 [registers.pipe_dma_control]
@@ -292,6 +293,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "Packer register number 0x800. The library's per-pipe init stores a constant (see PACK_INIT_R0800). Roles unknown."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO)"
 
 [registers.pack_r0808]
 offset = 0x80080c
@@ -299,6 +301,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "Packer register number 0x808. Init constant PACK_INIT_R0808. Roles unknown."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO)"
 
 [registers.pack_r0810]
 offset = 0x800814
@@ -306,6 +309,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "Packer register number 0x810. Init constant PACK_INIT_R0810. Roles unknown."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO)"
 
 [registers.pack_misc_sel]
 offset = 0x800824
@@ -313,7 +317,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "Packer miscellaneous select (register number 0x820, the diagnostic's PACK_MISC_SEL). Name and storage mask (bits 2 and 0) are established; the library stores 1 during init. Role unknown."
-from = "shipped diagnostic tables"
+from = "shipped diagnostic tables; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO)"
 fields = { storage_bit0 = { bits = [0, 0], grade = "established" }, storage_bit2 = { bits = [2, 2], grade = "established" } }
 
 [registers.pack_r0840]
@@ -322,6 +326,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "Packer register number 0x840. Init value is 0x1000 for pipe 1 (PACK_INIT_R0840). Roles unknown."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO)"
 
 [registers.pack_r0848]
 offset = 0x80084c
@@ -329,6 +334,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "Packer register number 0x848. Init constant PACK_INIT_R0848. Roles unknown."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO)"
 
 [registers.pack_r0850]
 offset = 0x800854
@@ -336,6 +342,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "Packer register number 0x850. Init constant PACK_INIT_R0850. Roles unknown."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO)"
 
 [registers.unpack_r1000]
 offset = 0x801004
@@ -343,6 +350,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "Unpacker register number 0x1000. Init constant UNPACK_INIT_R1000. Roles unknown."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO)"
 
 [registers.unpack_r1008]
 offset = 0x80100c
@@ -350,6 +358,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "Unpacker register number 0x1008. Init constant UNPACK_INIT_R1008. Roles unknown."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO)"
 
 [registers.unpack_version_sel]
 offset = 0x801014
@@ -365,6 +374,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "Unpacker MISC_SEL (register number 0x1018). The library stores 0x0fffe0f9 with a flag shifted into bit 28 (UNPACK_INIT_MISC_BASE); the diagnostic's storage mask is bits 11:2 and 0. Bits of the library constant outside that mask are either not storage or not tested. Roles unknown."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO)"
 fields = { diag_storage_hi = { bits = [11, 2], grade = "established", from = "shipped diagnostic tables" }, diag_storage_lo = { bits = [0, 0], grade = "established", from = "shipped diagnostic tables" }, flag28 = { bits = [28, 28], grade = "inferred", doc = "the library ORs the second output of its timing mapper here; inferred to mean standard-definition timing" } }
 
 [registers.unpack_idma_data_sel]
@@ -393,6 +403,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "Unpacker register number 0x1040. Init value is 0x1200 for pipe 0 (UNPACK_INIT_R1040). Roles unknown."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO)"
 
 [registers.unpack_r1048]
 offset = 0x80104c
@@ -400,6 +411,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "Unpacker register number 0x1048. Init constant UNPACK_INIT_R1048. Roles unknown."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO)"
 
 # ---------------------------------------------------------------------------
 # Video input formatter (VIF), block at register number 0x1800
@@ -411,6 +423,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "VIF control (register number 0x1800, the diagnostic's CONTROL_SEL). Formula and width (14 bits) are established, matching the diagnostic's storage mask; the meaning of any bit is unknown. Bit 0 is 0 on the path the library reads, bits 5:4 are one of two bits chosen by a standard-definition flag, bit 6 is that flag, bit 7 is 0 in the formula (the debug-build library pulses it high then low at the start of an input transfer, which is inferred to clear a sticky error flag in register 0x1810), bits 10:8 are always 7, bit 11 comes from a format-table word and bit 12 is a nonzero test."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls); L libdigvid .text 0x410fb8 (xhdDoTransfer)"
 fields = { bit0 = { bits = [0, 0], grade = "established" }, mode_sel = { bits = [5, 4], grade = "established" }, sd_flag = { bits = [6, 6], grade = "established" }, err_clear = { bits = [7, 7], grade = "inferred" }, const_7 = { bits = [10, 8], grade = "established" }, row_word1 = { bits = [11, 11], grade = "established" }, nonzero_test = { bits = [12, 12], grade = "established" } }
 
 [registers.vif_enable]
@@ -428,7 +441,7 @@ access = "rw"
 width = 32
 grade = "inferred"
 doc = "Register number 0x1810. The diagnostic writes it between every write and read-back of the other VIF registers, a bus-hold or clearing write. The release library never touches it; the debug build of the library reads it at the start of an input transfer and tests bit 5, pulsing bit 7 of the VIF control (register number 0x1800) high then low when it is set, and reads it again 27 ms later. That bit 5 is a sticky input-error flag cleared by that pulse is inferred."
-from = "shipped diagnostic tables"
+from = "shipped diagnostic tables; L libdigvid .text 0x410ecc (xhdDoTransfer)"
 fields = { err_flag = { bits = [5, 5], grade = "inferred" } }
 
 [registers.vif_dmux]
@@ -437,6 +450,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "VIF DMUX register (register number 0x1828, the diagnostic's DMUX_REG_SEL). Bits 2:0 are a small selector (0 on the path read), bits 4:3 a two-bit mode (2 or 3, from the format class), bit 5 is set when a path field equals 10 and bit 7 is set except in one special path case. Formula established; meaning unknown."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)"
 fields = { selector = { bits = [2, 0], grade = "established" }, mode = { bits = [4, 3], grade = "established" }, path_is_10 = { bits = [5, 5], grade = "established" }, bit7 = { bits = [7, 7], grade = "established" } }
 
 [registers.vif_f0_actvid]
@@ -445,6 +459,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "VIF field 0 active video (register number 0x1880): two 11-bit line numbers computed from the format row's line count and the path's start offsets. What each line is, is unknown."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)"
 fields = { line0 = { bits = [10, 0], grade = "established" }, line1 = { bits = [21, 11], grade = "established" } }
 
 [registers.vif_f1_actvid]
@@ -453,6 +468,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "VIF field 1 active video (register number 0x1888): same layout as field 0."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)"
 fields = { line0 = { bits = [10, 0], grade = "established" }, line1 = { bits = [21, 11], grade = "established" } }
 
 [registers.vif_lines_per_frame]
@@ -461,6 +477,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "VIF lines per frame (register number 0x1890): the format row's total line count minus 1 (1124 for the 1125-line HD rows)."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)"
 
 # ---------------------------------------------------------------------------
 # HDOC, block at register number 0x2000. Names and masks are the diagnostic's.
@@ -472,6 +489,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "HDOC status (register number 0x2000). The library sets bit 24 as a hold-off before writing the other HDOC registers and clears it after; the final value is built from pipe flags and ORs bit 17 last, except that on a board whose NIC part number is 1653 with revision 3 or later bit 17 is cleared instead (the inferred reading of which NIC fields hold part and revision comes from the GET_NIC ioctl result). The constant part is 0xc8008, or 0x2c8008 by a path flag. Formula established; field meanings unknown. 26 bits."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x409c94 (unnamed, after xhdSendPIO); L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)"
 fields = { sel_1_0 = { bits = [1, 0], grade = "established" }, sel_6_5 = { bits = [6, 5], grade = "established" }, sel_9_7 = { bits = [9, 7], grade = "established" }, flag10 = { bits = [10, 10], grade = "established" }, flag11 = { bits = [11, 11], grade = "established" }, flag12 = { bits = [12, 12], grade = "established" }, flag17 = { bits = [17, 17], grade = "established", doc = "set last; cleared instead on the one board-revision case above" }, hold_off = { bits = [24, 24], grade = "established" } }
 
 [registers.hdoc_enable]
@@ -489,6 +507,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "HDOC format (register number 0x2010): total lines minus 1 and samples per line minus 1, from format-row words (1125 lines and 2200 samples for 1080i at 59.94)."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x409e44 (unnamed, after xhdSendPIO)"
 fields = { samples_minus_1 = { bits = [11, 0], grade = "established" }, lines_minus_1 = { bits = [22, 12], grade = "established" } }
 
 [registers.hdoc_xcc_rden]
@@ -497,6 +516,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "HDOC xcc_rden (register number 0x2018): active width plus 41 in the low 12 bits, with constant bits 17, 15 and 12 (0x29000). Formula established; meaning unknown."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x40a118 (unnamed, after xhdSendPIO)"
 fields = { width_plus_41 = { bits = [11, 0], grade = "established" } }
 
 [registers.hdoc_trs_hblank]
@@ -505,6 +525,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "HDOC trs_hblank (register number 0x2020): two 12-bit fields; the high one is active width plus 4 (standard-definition timing) or 8, the low one is 2 or 4 by the same flag. Formula established; meaning unknown."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x40a440 (unnamed, after xhdSendPIO)"
 fields = { mode = { bits = [11, 0], grade = "established" }, hblank_end = { bits = [23, 12], grade = "established" } }
 
 [registers.hdoc_line_regs]
@@ -515,6 +536,7 @@ count = 5
 stride = 8
 grade = "established"
 doc = "Five HDOC registers with one layout, in order: actvid_fld0, trs_vblank_fld0, actvid_fld1, trs_vblank_fld1, field (register numbers 0x2028 to 0x2048). Two 11-bit line numbers computed from the format row and the path. The last register is forced to 0 when the first and second operands are equal. Formula established; meaning unknown. 22 bits each."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x40a600 (unnamed, after xhdSendPIO)"
 fields = { line0 = { bits = [10, 0], grade = "established" }, line1 = { bits = [21, 11], grade = "established" } }
 
 [registers.hdoc_xcc_rden2]
@@ -523,6 +545,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "HDOC xcc_rden2 (register number 0x2050): two 12-bit fields. Normally the first is active width plus 41 and the second is 41; when the path's geometry equals the full raster both are samples per line minus 41."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x40a2c4 (unnamed, after xhdSendPIO)"
 fields = { width_field = { bits = [11, 0], grade = "established" }, blank_field = { bits = [23, 12], grade = "established" } }
 
 [registers.hdoc_vitc_sel]
@@ -539,6 +562,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "HDOC resync (register number 0x2060). The library reads it at init and hands the two fields to the kernel as the resync value, and writes the pair back from the resync routine."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x4082d0-0x4093fb (xhdInit); L libdigvid .text 0x40b384 (xhdProgramHdocResyncRegs)"
 fields = { sample = { bits = [11, 0], grade = "established" }, line = { bits = [22, 12], grade = "established" } }
 
 [registers.hdoc_resync_wndw]
@@ -547,6 +571,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "HDOC resync window (register number 0x2068): the resync position moved by 7 samples with carry into the line count and a wrap at the line total. Window semantics are inferred from the name."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x40b608 (xhdProgramHdocResyncRegs)"
 fields = { sample = { bits = [11, 0], grade = "established" }, line = { bits = [22, 12], grade = "established" } }
 
 [registers.hdoc_data_rden]
@@ -555,6 +580,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "HDOC data_rden (register number 0x2070): active width plus 1 or 2 in the low 12 bits and 0x1000 or 0x2000 in bits 13:12, chosen by the standard-definition flag."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x409fb0 (unnamed, after xhdSendPIO)"
 fields = { end = { bits = [11, 0], grade = "established" }, mode = { bits = [13, 12], grade = "established" } }
 
 [registers.hdoc_fifo_wen_sel]
@@ -588,6 +614,7 @@ width = 32
 space = "dm3_xcc_prog"
 grade = "established"
 doc = "Input colour-converter LUT control (block base, register number 0x2800). Per component the library writes 8, then 2, 4 or 1 for component 0, 1 or 2, then 8192 data writes, then 0. The sequence is established; the meaning of the control values is unknown."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x407340-0x4076b3 (xhdLUTDownload)"
 
 [registers.ixcc_prog_lut_data]
 offset = 0x80280c
@@ -596,6 +623,7 @@ width = 32
 space = "dm3_xcc_prog"
 grade = "established"
 doc = "Input colour-converter LUT data (register number 0x2808). Each of the 8192 entries per component is one 32-bit store carrying no index; whether the entry index auto-increments is unknown."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x407340-0x4076b3 (xhdLUTDownload)"
 
 [registers.ixcc_prog_offset]
 offset = 0x802814
@@ -606,6 +634,7 @@ count = 4
 stride = 8
 grade = "established"
 doc = "Input colour-converter red, green, blue and alpha offsets (register numbers 0x2810, 0x2818, 0x2820, 0x2828): format-table row words 10 to 13, as unsplit 32-bit values."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)"
 
 [registers.ixcc_prog_misc]
 offset = 0x802834
@@ -614,6 +643,7 @@ width = 32
 space = "dm3_xcc_prog"
 grade = "established"
 doc = "Input colour converter misc (register number 0x2830): bit 0 is set when the path's conversion mode is zero and bit 8 is the mode's bit 0 shifted up. Formula established; meaning unknown."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)"
 fields = { mode_zero = { bits = [0, 0], grade = "established" }, mode_bit0 = { bits = [8, 8], grade = "established" } }
 
 [registers.ixcc_prog_alpha]
@@ -625,6 +655,7 @@ count = 2
 stride = 8
 grade = "established"
 doc = "Input colour converter alpha pair (register numbers 0x2838 and 0x2840, one failure message): the first is 4 when the standard-definition flag is set, else the path mode; the second is 0 when the table row index equals a path field, else 3 or the path mode. Offsets established; meaning unknown."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)"
 
 [registers.ixcc_prog_coeflo]
 offset = 0x80284c
@@ -633,6 +664,7 @@ width = 32
 space = "dm3_xcc_prog"
 grade = "established"
 doc = "Input colour converter coefficient, low 16 bits (register number 0x2848). Written before the high bit and the index."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)"
 fields = { value = { bits = [15, 0], grade = "established" } }
 
 [registers.ixcc_prog_coefhi]
@@ -642,6 +674,7 @@ width = 32
 space = "dm3_xcc_prog"
 grade = "established"
 doc = "Input colour converter coefficient, bit 16 (register number 0x2850)."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)"
 fields = { bit16 = { bits = [0, 0], grade = "established" } }
 
 [registers.ixcc_prog_coefind]
@@ -651,6 +684,7 @@ width = 32
 space = "dm3_xcc_prog"
 grade = "established"
 doc = "Input colour converter coefficient index (register number 0x2858), 5 bits, written after the low and high parts. That it latches the coefficient is inferred from the order. Ten coefficients come from a per-format table: words 0 to 8 go to indices 16, 20, 24, 17, 21, 25, 18, 22, 26 (a transposed 3 by 3 matrix, inferred) and word 9 to index 28; then seven filter taps go to indices 0 to 6."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)"
 fields = { index = { bits = [4, 0], grade = "established" } }
 
 [registers.oxcc_prog_lut_control]
@@ -660,6 +694,7 @@ width = 32
 space = "dm3_xcc_prog"
 grade = "established"
 doc = "Output colour-converter LUT control (block base, register number 0x3000); same sequence as the input block."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x407340-0x4076b3 (xhdLUTDownload)"
 
 [registers.oxcc_prog_lut_data]
 offset = 0x80300c
@@ -668,6 +703,7 @@ width = 32
 space = "dm3_xcc_prog"
 grade = "established"
 doc = "Output colour-converter LUT data (register number 0x3008); same behaviour as the input block."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x407340-0x4076b3 (xhdLUTDownload)"
 
 [registers.oxcc_prog_offset_lo]
 offset = 0x803014
@@ -678,6 +714,7 @@ count = 3
 stride = 16
 grade = "established"
 doc = "Output colour converter red, green and blue offsets, low 16 bits (register numbers 0x3010, 0x3020, 0x3030), from format-table row words 10 to 12. Each is followed by a register holding bit 16 of the same offset."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)"
 fields = { value = { bits = [15, 0], grade = "established" } }
 
 [registers.oxcc_prog_offset_bit16]
@@ -689,6 +726,7 @@ count = 3
 stride = 16
 grade = "established"
 doc = "Output colour converter red, green and blue offsets, bit 16 (register numbers 0x3018, 0x3028, 0x3038)."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)"
 fields = { bit16 = { bits = [0, 0], grade = "established" } }
 
 [registers.oxcc_prog_around]
@@ -698,6 +736,7 @@ width = 32
 space = "dm3_xcc_prog"
 grade = "established"
 doc = "Output colour converter around (register number 0x3040): format-table row word 13."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)"
 
 [registers.oxcc_prog_pack8]
 offset = 0x80304c
@@ -706,6 +745,7 @@ width = 32
 space = "dm3_xcc_prog"
 grade = "established"
 doc = "Output colour converter pack8 (register number 0x3048): 1 when the component size is 8 bits."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)"
 
 [registers.oxcc_prog_dec]
 offset = 0x803054
@@ -714,6 +754,7 @@ width = 32
 space = "dm3_xcc_prog"
 grade = "established"
 doc = "Output colour converter dec (register number 0x3050): 0, or 3 or the pipe mode, chosen by the path. Offset established; formula unknown."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)"
 
 [registers.oxcc_prog_coeflo]
 offset = 0x80305c
@@ -722,6 +763,7 @@ width = 32
 space = "dm3_xcc_prog"
 grade = "established"
 doc = "Output colour converter coefficient, low 16 bits (register number 0x3058)."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)"
 fields = { value = { bits = [15, 0], grade = "established" } }
 
 [registers.oxcc_prog_coefhi]
@@ -731,6 +773,7 @@ width = 32
 space = "dm3_xcc_prog"
 grade = "established"
 doc = "Output colour converter coefficient, bit 16 (register number 0x3060)."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)"
 fields = { bit16 = { bits = [0, 0], grade = "established" } }
 
 [registers.oxcc_prog_coefind]
@@ -740,6 +783,7 @@ width = 32
 space = "dm3_xcc_prog"
 grade = "established"
 doc = "Output colour converter coefficient index (register number 0x3068), 5 bits, written after the low and high parts."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)"
 fields = { index = { bits = [4, 0], grade = "established" } }
 
 # ---------------------------------------------------------------------------
@@ -845,6 +889,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "CLINK pattern-generator divider, low (register number 0x3860, the diagnostic's PGEN_LO_SEL). The library writes CLINK_PGEN_LO_INIT when configuring the on-board 50 MHz clock, but only when the environment variable _XTDIGVID_NO_VBOB_SUPPORT is set (the diagnostic build of the initialisation path); in normal operation it is never written. Role inferred."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x4082d0-0x4093fb (xhdInit)"
 fields = { divider_lo = { bits = [15, 0], grade = "inferred" } }
 
 [registers.clink_pgen_hi]
@@ -853,6 +898,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "CLINK pattern-generator divider, high (register number 0x3868, PGEN_HI_SEL). The library writes CLINK_PGEN_HI_INIT, under the same environment-variable condition as the low register. Role inferred."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x4082d0-0x4093fb (xhdInit)"
 fields = { divider_hi = { bits = [7, 0], grade = "inferred" } }
 
 [registers.clink_ksync_sel]
@@ -880,6 +926,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "CLINK UART reset (register number 0x38e0, UART_RESET_SEL): the library writes 1 then 0 at init and when an input path opens while the output pipe is idle. Name from the diagnostic, accesses from the library."
+from = "shipped kernel driver and media library readings; L libdigvid .text 0x4082d0-0x4093fb (xhdInit); L libdigvid .text 0x40bac8 (xhdOpenPath)"
 fields = { reset = { bits = [0, 0], grade = "established" } }
 
 [registers.clink_tx_doorbell]

@@ -2,7 +2,7 @@
 <!-- generated from devices/dm3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 efd67d0f667c5124a49bfde68cef5f3c630a7bca45bce677cc0ddb053e4767b1 -->
+<!-- input sha256 4a2a4feef646a6e9548967caa94e8f8ae2417cbc3e79d04a5b57953295f58ef6 -->
 <genxml unit="dm3" prefix="DM3" title="DMediaPro DM3 (XT-DIGVID on Tezro, Onyx 350 and Origin 3000 hosts) XIO video board: widget window, XG block, FPGA load, GIF register file and word layouts" from="shipped kernel driver and media library readings">
   <doc>Register and word contract of the DM3 board's 16 MiB widget window, as the shipped kernel driver (the build that runs on Tezro, Onyx 350 and Origin 3000 hosts), the user-space media module and the board's diagnostic use it. The register-touching routines of that driver carry the same hardware constants as the Octane2 build, so one map serves both boards; the differences are listed in the DM3 overview page. Every offset is a byte offset from the window base and every register is a 32-bit word. Grades follow the contract pages: established means the access was read in full from a shipped binary, inferred means the item is reasoned from names or shape, unknown means nothing shipped settles it. Where a position or formula is established and only the role is inferred, the item is graded established and its doc says what is inferred. The GIF register file (window base plus 0x800000) is a file of 64-bit slots at an 8-byte stride. Software only ever reaches the odd (low) 32-bit word of a slot, at slot base plus 4, so every GIF register here is listed as 0x800000 + R + 4, where R is the register number (the slot offset) that the library and the diagnostic use. The input and output colour-converter blocks have two register layouts, one per FPGA image, and the two are not unified: they live in separate address spaces, dm3_xcc_prog (the images the media module loads) and dm3_xcc_diag (the images only the diagnostic loads). No reset value of any register is known.</doc>
   <space name="dm3_xcc_prog" unit="byte"/>
@@ -150,7 +150,7 @@
   <struct name="GIF_RESET" size="4" grade="established" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x6f90" register="yes" offset="0x800004" access="rw" reset="unknown">
     <doc>GIF reset/enable word (register number 0x00). The init routine stores 0 when asked to reinitialise; the FPGA load path polls for a value of 0x80. The meaning of the bits is unknown.</doc>
   </struct>
-  <struct name="GIF_PROG_CONTROL" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80000c" access="rw" reset="unknown">
+  <struct name="GIF_PROG_CONTROL" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x424ca0 (unnamed, after xthd_program_xilinx)" register="yes" offset="0x80000c" access="rw" reset="unknown">
     <doc>Per-FPGA programming control (register number 0x08), for the seven FPGAs behind the GIF. The select word is one-hot and bit 7 is a strobe level (idle high, pulsed low around each download); the code shows only the values and the pulse shape, so the names are inferred.</doc>
     <field name="prog_strobe" start="7" size="1" type="uint" grade="inferred"/>
     <field name="fpga_select" start="0" size="7" type="uint" grade="inferred"/>
@@ -223,39 +223,39 @@
   <struct name="UST_MSC_COUNTER" size="4" grade="inferred" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x9f58" register="yes" offset="0x80008c" access="rw" reset="unknown">
     <doc>Register number 0x88, stored 0 by the UST initialisation just before the host UST is sampled. The Origin-family and Tezro driver builds do not scale the board's extended counter before turning it into a UST; the Octane2 build multiplies it by 12. On Onyx 350 and Origin 350 hosts the interrupt service ignores the board's counter and takes UST from the host clock. The store is established; that it is the board's own UST/MSC counter is inferred from the pattern and the driver's message.</doc>
   </struct>
-  <struct name="PACK_R0800" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x800804" access="rw" reset="unknown">
+  <struct name="PACK_R0800" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO)" register="yes" offset="0x800804" access="rw" reset="unknown">
     <doc>Packer register number 0x800. The library's per-pipe init stores a constant (see PACK_INIT_R0800). Roles unknown.</doc>
   </struct>
-  <struct name="PACK_R0808" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80080c" access="rw" reset="unknown">
+  <struct name="PACK_R0808" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO)" register="yes" offset="0x80080c" access="rw" reset="unknown">
     <doc>Packer register number 0x808. Init constant PACK_INIT_R0808. Roles unknown.</doc>
   </struct>
-  <struct name="PACK_R0810" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x800814" access="rw" reset="unknown">
+  <struct name="PACK_R0810" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO)" register="yes" offset="0x800814" access="rw" reset="unknown">
     <doc>Packer register number 0x810. Init constant PACK_INIT_R0810. Roles unknown.</doc>
   </struct>
-  <struct name="PACK_MISC_SEL" size="4" grade="established" from="shipped diagnostic tables" register="yes" offset="0x800824" access="rw" reset="unknown">
+  <struct name="PACK_MISC_SEL" size="4" grade="established" from="shipped diagnostic tables; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO)" register="yes" offset="0x800824" access="rw" reset="unknown">
     <doc>Packer miscellaneous select (register number 0x820, the diagnostic's PACK_MISC_SEL). Name and storage mask (bits 2 and 0) are established; the library stores 1 during init. Role unknown.</doc>
     <field name="storage_bit2" start="2" size="1" type="uint" grade="established"/>
     <field name="storage_bit0" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="PACK_R0840" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x800844" access="rw" reset="unknown">
+  <struct name="PACK_R0840" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO)" register="yes" offset="0x800844" access="rw" reset="unknown">
     <doc>Packer register number 0x840. Init value is 0x1000 for pipe 1 (PACK_INIT_R0840). Roles unknown.</doc>
   </struct>
-  <struct name="PACK_R0848" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80084c" access="rw" reset="unknown">
+  <struct name="PACK_R0848" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO)" register="yes" offset="0x80084c" access="rw" reset="unknown">
     <doc>Packer register number 0x848. Init constant PACK_INIT_R0848. Roles unknown.</doc>
   </struct>
-  <struct name="PACK_R0850" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x800854" access="rw" reset="unknown">
+  <struct name="PACK_R0850" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO)" register="yes" offset="0x800854" access="rw" reset="unknown">
     <doc>Packer register number 0x850. Init constant PACK_INIT_R0850. Roles unknown.</doc>
   </struct>
-  <struct name="UNPACK_R1000" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x801004" access="rw" reset="unknown">
+  <struct name="UNPACK_R1000" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO)" register="yes" offset="0x801004" access="rw" reset="unknown">
     <doc>Unpacker register number 0x1000. Init constant UNPACK_INIT_R1000. Roles unknown.</doc>
   </struct>
-  <struct name="UNPACK_R1008" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80100c" access="rw" reset="unknown">
+  <struct name="UNPACK_R1008" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO)" register="yes" offset="0x80100c" access="rw" reset="unknown">
     <doc>Unpacker register number 0x1008. Init constant UNPACK_INIT_R1008. Roles unknown.</doc>
   </struct>
   <struct name="UNPACK_VERSION_SEL" size="4" grade="established" from="shipped diagnostic tables" register="yes" offset="0x801014" access="rw" reset="unknown">
     <doc>Unpacker VERSION_SEL (register number 0x1010). Name only; the diagnostic's storage mask is 0, which means not tested rather than read-only. Role unknown.</doc>
   </struct>
-  <struct name="UNPACK_MISC_SEL" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80101c" access="rw" reset="unknown">
+  <struct name="UNPACK_MISC_SEL" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO)" register="yes" offset="0x80101c" access="rw" reset="unknown">
     <doc>Unpacker MISC_SEL (register number 0x1018). The library stores 0x0fffe0f9 with a flag shifted into bit 28 (UNPACK_INIT_MISC_BASE); the diagnostic's storage mask is bits 11:2 and 0. Bits of the library constant outside that mask are either not storage or not tested. Roles unknown.</doc>
     <field name="flag28" start="28" size="1" type="uint" grade="inferred"/>
     <field name="diag_storage_hi" start="2" size="10" type="uint" grade="established" from="shipped diagnostic tables"/>
@@ -267,13 +267,13 @@
   <struct name="UNPACK_OVFIFO_TEST_PATTERN_SEL" size="4" grade="established" from="shipped diagnostic tables" register="yes" offset="0x801034" access="rw" count="2" stride="8" reset="unknown">
     <doc>Unpacker OVFIFO_TEST_PATTERN0_SEL and OVFIFO_TEST_PATTERN1_SEL (register numbers 0x1030 and 0x1038). Names only; diagnostic mask 0. Roles unknown.</doc>
   </struct>
-  <struct name="UNPACK_R1040" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x801044" access="rw" reset="unknown">
+  <struct name="UNPACK_R1040" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO)" register="yes" offset="0x801044" access="rw" reset="unknown">
     <doc>Unpacker register number 0x1040. Init value is 0x1200 for pipe 0 (UNPACK_INIT_R1040). Roles unknown.</doc>
   </struct>
-  <struct name="UNPACK_R1048" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80104c" access="rw" reset="unknown">
+  <struct name="UNPACK_R1048" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO)" register="yes" offset="0x80104c" access="rw" reset="unknown">
     <doc>Unpacker register number 0x1048. Init constant UNPACK_INIT_R1048. Roles unknown.</doc>
   </struct>
-  <struct name="VIF_CONTROL" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x801804" access="rw" reset="unknown">
+  <struct name="VIF_CONTROL" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls); L libdigvid .text 0x410fb8 (xhdDoTransfer)" register="yes" offset="0x801804" access="rw" reset="unknown">
     <doc>VIF control (register number 0x1800, the diagnostic's CONTROL_SEL). Formula and width (14 bits) are established, matching the diagnostic's storage mask; the meaning of any bit is unknown. Bit 0 is 0 on the path the library reads, bits 5:4 are one of two bits chosen by a standard-definition flag, bit 6 is that flag, bit 7 is 0 in the formula (the debug-build library pulses it high then low at the start of an input transfer, which is inferred to clear a sticky error flag in register 0x1810), bits 10:8 are always 7, bit 11 comes from a format-table word and bit 12 is a nonzero test.</doc>
     <field name="nonzero_test" start="12" size="1" type="uint" grade="established"/>
     <field name="row_word1" start="11" size="1" type="uint" grade="established"/>
@@ -288,31 +288,31 @@
     <field name="bit1" start="1" size="1" type="uint" grade="unknown"/>
     <field name="enable" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
-  <struct name="VIF_SCRATCH" size="4" grade="inferred" from="shipped diagnostic tables" register="yes" offset="0x801814" access="rw" reset="unknown">
+  <struct name="VIF_SCRATCH" size="4" grade="inferred" from="shipped diagnostic tables; L libdigvid .text 0x410ecc (xhdDoTransfer)" register="yes" offset="0x801814" access="rw" reset="unknown">
     <doc>Register number 0x1810. The diagnostic writes it between every write and read-back of the other VIF registers, a bus-hold or clearing write. The release library never touches it; the debug build of the library reads it at the start of an input transfer and tests bit 5, pulsing bit 7 of the VIF control (register number 0x1800) high then low when it is set, and reads it again 27 ms later. That bit 5 is a sticky input-error flag cleared by that pulse is inferred.</doc>
     <field name="err_flag" start="5" size="1" type="uint" grade="inferred"/>
   </struct>
-  <struct name="VIF_DMUX" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80182c" access="rw" reset="unknown">
+  <struct name="VIF_DMUX" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)" register="yes" offset="0x80182c" access="rw" reset="unknown">
     <doc>VIF DMUX register (register number 0x1828, the diagnostic's DMUX_REG_SEL). Bits 2:0 are a small selector (0 on the path read), bits 4:3 a two-bit mode (2 or 3, from the format class), bit 5 is set when a path field equals 10 and bit 7 is set except in one special path case. Formula established; meaning unknown.</doc>
     <field name="bit7" start="7" size="1" type="uint" grade="established"/>
     <field name="path_is_10" start="5" size="1" type="uint" grade="established"/>
     <field name="mode" start="3" size="2" type="uint" grade="established"/>
     <field name="selector" start="0" size="3" type="uint" grade="established"/>
   </struct>
-  <struct name="VIF_F0_ACTVID" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x801884" access="rw" reset="unknown">
+  <struct name="VIF_F0_ACTVID" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)" register="yes" offset="0x801884" access="rw" reset="unknown">
     <doc>VIF field 0 active video (register number 0x1880): two 11-bit line numbers computed from the format row's line count and the path's start offsets. What each line is, is unknown.</doc>
     <field name="line1" start="11" size="11" type="uint" grade="established"/>
     <field name="line0" start="0" size="11" type="uint" grade="established"/>
   </struct>
-  <struct name="VIF_F1_ACTVID" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80188c" access="rw" reset="unknown">
+  <struct name="VIF_F1_ACTVID" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)" register="yes" offset="0x80188c" access="rw" reset="unknown">
     <doc>VIF field 1 active video (register number 0x1888): same layout as field 0.</doc>
     <field name="line1" start="11" size="11" type="uint" grade="established"/>
     <field name="line0" start="0" size="11" type="uint" grade="established"/>
   </struct>
-  <struct name="VIF_LINES_PER_FRAME" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x801894" access="rw" reset="unknown">
+  <struct name="VIF_LINES_PER_FRAME" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)" register="yes" offset="0x801894" access="rw" reset="unknown">
     <doc>VIF lines per frame (register number 0x1890): the format row's total line count minus 1 (1124 for the 1125-line HD rows).</doc>
   </struct>
-  <struct name="HDOC_STATUS" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x802004" access="rw" reset="unknown">
+  <struct name="HDOC_STATUS" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x409c94 (unnamed, after xhdSendPIO); L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)" register="yes" offset="0x802004" access="rw" reset="unknown">
     <doc>HDOC status (register number 0x2000). The library sets bit 24 as a hold-off before writing the other HDOC registers and clears it after; the final value is built from pipe flags and ORs bit 17 last, except that on a board whose NIC part number is 1653 with revision 3 or later bit 17 is cleared instead (the inferred reading of which NIC fields hold part and revision comes from the GET_NIC ioctl result). The constant part is 0xc8008, or 0x2c8008 by a path flag. Formula established; field meanings unknown. 26 bits.</doc>
     <field name="hold_off" start="24" size="1" type="uint" grade="established"/>
     <field name="flag17" start="17" size="1" type="uint" grade="established"/>
@@ -327,26 +327,26 @@
     <doc>HDOC enable (register number 0x2008, the diagnostic's ENABLE_SEL); the kernel stores the pipe's second shadow here and abort clears bit 0. The out-pipe (pipe 0) video enable; the pairing is inferred.</doc>
     <field name="enable" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
-  <struct name="HDOC_FORMAT" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x802014" access="rw" reset="unknown">
+  <struct name="HDOC_FORMAT" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x409e44 (unnamed, after xhdSendPIO)" register="yes" offset="0x802014" access="rw" reset="unknown">
     <doc>HDOC format (register number 0x2010): total lines minus 1 and samples per line minus 1, from format-row words (1125 lines and 2200 samples for 1080i at 59.94).</doc>
     <field name="lines_minus_1" start="12" size="11" type="uint" grade="established"/>
     <field name="samples_minus_1" start="0" size="12" type="uint" grade="established"/>
   </struct>
-  <struct name="HDOC_XCC_RDEN" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80201c" access="rw" reset="unknown">
+  <struct name="HDOC_XCC_RDEN" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40a118 (unnamed, after xhdSendPIO)" register="yes" offset="0x80201c" access="rw" reset="unknown">
     <doc>HDOC xcc_rden (register number 0x2018): active width plus 41 in the low 12 bits, with constant bits 17, 15 and 12 (0x29000). Formula established; meaning unknown.</doc>
     <field name="width_plus_41" start="0" size="12" type="uint" grade="established"/>
   </struct>
-  <struct name="HDOC_TRS_HBLANK" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x802024" access="rw" reset="unknown">
+  <struct name="HDOC_TRS_HBLANK" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40a440 (unnamed, after xhdSendPIO)" register="yes" offset="0x802024" access="rw" reset="unknown">
     <doc>HDOC trs_hblank (register number 0x2020): two 12-bit fields; the high one is active width plus 4 (standard-definition timing) or 8, the low one is 2 or 4 by the same flag. Formula established; meaning unknown.</doc>
     <field name="hblank_end" start="12" size="12" type="uint" grade="established"/>
     <field name="mode" start="0" size="12" type="uint" grade="established"/>
   </struct>
-  <struct name="HDOC_LINE_REGS" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80202c" access="rw" count="5" stride="8" reset="unknown">
+  <struct name="HDOC_LINE_REGS" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40a600 (unnamed, after xhdSendPIO)" register="yes" offset="0x80202c" access="rw" count="5" stride="8" reset="unknown">
     <doc>Five HDOC registers with one layout, in order: actvid_fld0, trs_vblank_fld0, actvid_fld1, trs_vblank_fld1, field (register numbers 0x2028 to 0x2048). Two 11-bit line numbers computed from the format row and the path. The last register is forced to 0 when the first and second operands are equal. Formula established; meaning unknown. 22 bits each.</doc>
     <field name="line1" start="11" size="11" type="uint" grade="established"/>
     <field name="line0" start="0" size="11" type="uint" grade="established"/>
   </struct>
-  <struct name="HDOC_XCC_RDEN2" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x802054" access="rw" reset="unknown">
+  <struct name="HDOC_XCC_RDEN2" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40a2c4 (unnamed, after xhdSendPIO)" register="yes" offset="0x802054" access="rw" reset="unknown">
     <doc>HDOC xcc_rden2 (register number 0x2050): two 12-bit fields. Normally the first is active width plus 41 and the second is 41; when the path's geometry equals the full raster both are samples per line minus 41.</doc>
     <field name="blank_field" start="12" size="12" type="uint" grade="established"/>
     <field name="width_field" start="0" size="12" type="uint" grade="established"/>
@@ -354,17 +354,17 @@
   <struct name="HDOC_VITC_SEL" size="4" grade="established" from="shipped diagnostic tables" register="yes" offset="0x80205c" access="rw" reset="unknown">
     <doc>HDOC VITC_SEL (register number 0x2058). Name and 23-bit mask only; not written by the library.</doc>
   </struct>
-  <struct name="HDOC_RESYNC" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x802064" access="rw" reset="unknown">
+  <struct name="HDOC_RESYNC" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x4082d0-0x4093fb (xhdInit); L libdigvid .text 0x40b384 (xhdProgramHdocResyncRegs)" register="yes" offset="0x802064" access="rw" reset="unknown">
     <doc>HDOC resync (register number 0x2060). The library reads it at init and hands the two fields to the kernel as the resync value, and writes the pair back from the resync routine.</doc>
     <field name="line" start="12" size="11" type="uint" grade="established"/>
     <field name="sample" start="0" size="12" type="uint" grade="established"/>
   </struct>
-  <struct name="HDOC_RESYNC_WNDW" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80206c" access="rw" reset="unknown">
+  <struct name="HDOC_RESYNC_WNDW" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40b608 (xhdProgramHdocResyncRegs)" register="yes" offset="0x80206c" access="rw" reset="unknown">
     <doc>HDOC resync window (register number 0x2068): the resync position moved by 7 samples with carry into the line count and a wrap at the line total. Window semantics are inferred from the name.</doc>
     <field name="line" start="12" size="11" type="uint" grade="established"/>
     <field name="sample" start="0" size="12" type="uint" grade="established"/>
   </struct>
-  <struct name="HDOC_DATA_RDEN" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x802074" access="rw" reset="unknown">
+  <struct name="HDOC_DATA_RDEN" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x409fb0 (unnamed, after xhdSendPIO)" register="yes" offset="0x802074" access="rw" reset="unknown">
     <doc>HDOC data_rden (register number 0x2070): active width plus 1 or 2 in the low 12 bits and 0x1000 or 0x2000 in bits 13:12, chosen by the standard-definition flag.</doc>
     <field name="mode" start="12" size="2" type="uint" grade="established"/>
     <field name="end" start="0" size="12" type="uint" grade="established"/>
@@ -379,11 +379,11 @@
     <doc>CLINK transmit message: twelve halfword registers (register numbers 0x3800 to 0x3858) that the send ioctl fills from the 24-byte VBOB message, byte 2k in the high half and byte 2k+1 in the low half, before ringing the doorbell. Stores established; that it is a transmit buffer is inferred from the next store.</doc>
     <field name="halfword" start="0" size="16" type="uint" grade="established"/>
   </struct>
-  <struct name="CLINK_PGEN_LO" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x803864" access="rw" reset="unknown">
+  <struct name="CLINK_PGEN_LO" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x4082d0-0x4093fb (xhdInit)" register="yes" offset="0x803864" access="rw" reset="unknown">
     <doc>CLINK pattern-generator divider, low (register number 0x3860, the diagnostic's PGEN_LO_SEL). The library writes CLINK_PGEN_LO_INIT when configuring the on-board 50 MHz clock, but only when the environment variable _XTDIGVID_NO_VBOB_SUPPORT is set (the diagnostic build of the initialisation path); in normal operation it is never written. Role inferred.</doc>
     <field name="divider_lo" start="0" size="16" type="uint" grade="inferred"/>
   </struct>
-  <struct name="CLINK_PGEN_HI" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80386c" access="rw" reset="unknown">
+  <struct name="CLINK_PGEN_HI" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x4082d0-0x4093fb (xhdInit)" register="yes" offset="0x80386c" access="rw" reset="unknown">
     <doc>CLINK pattern-generator divider, high (register number 0x3868, PGEN_HI_SEL). The library writes CLINK_PGEN_HI_INIT, under the same environment-variable condition as the low register. Role inferred.</doc>
     <field name="divider_hi" start="0" size="8" type="uint" grade="inferred"/>
   </struct>
@@ -395,7 +395,7 @@
     <doc>CLINK receive message: twelve halfword registers (register numbers 0x3880 to 0x38d8) the status-ring service routine reads when a message-received flag is set, keeping bits 15:0 of each as a high and a low byte.</doc>
     <field name="halfword" start="0" size="16" type="uint" grade="established"/>
   </struct>
-  <struct name="CLINK_UART_RESET" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x8038e4" access="rw" reset="unknown">
+  <struct name="CLINK_UART_RESET" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x4082d0-0x4093fb (xhdInit); L libdigvid .text 0x40bac8 (xhdOpenPath)" register="yes" offset="0x8038e4" access="rw" reset="unknown">
     <doc>CLINK UART reset (register number 0x38e0, UART_RESET_SEL): the library writes 1 then 0 at init and when an input path opens while the output pipe is idle. Name from the diagnostic, accesses from the library.</doc>
     <field name="reset" start="0" size="1" type="uint" grade="established"/>
   </struct>
@@ -437,67 +437,67 @@
   <struct name="OXCC_DIAG_LUT_DATA" size="4" grade="established" from="shipped diagnostic tables" register="yes" offset="0x80301c" access="rw" space="dm3_xcc_diag" reset="unknown">
     <doc>Diagnostic layout, output block register number 0x3018. Diagnostic mask 0: not tested rather than read-only.</doc>
   </struct>
-  <struct name="IXCC_PROG_LUT_CONTROL" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x802804" access="rw" space="dm3_xcc_prog" reset="unknown">
+  <struct name="IXCC_PROG_LUT_CONTROL" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x407340-0x4076b3 (xhdLUTDownload)" register="yes" offset="0x802804" access="rw" space="dm3_xcc_prog" reset="unknown">
     <doc>Input colour-converter LUT control (block base, register number 0x2800). Per component the library writes 8, then 2, 4 or 1 for component 0, 1 or 2, then 8192 data writes, then 0. The sequence is established; the meaning of the control values is unknown.</doc>
   </struct>
-  <struct name="IXCC_PROG_LUT_DATA" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80280c" access="rw" space="dm3_xcc_prog" reset="unknown">
+  <struct name="IXCC_PROG_LUT_DATA" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x407340-0x4076b3 (xhdLUTDownload)" register="yes" offset="0x80280c" access="rw" space="dm3_xcc_prog" reset="unknown">
     <doc>Input colour-converter LUT data (register number 0x2808). Each of the 8192 entries per component is one 32-bit store carrying no index; whether the entry index auto-increments is unknown.</doc>
   </struct>
-  <struct name="IXCC_PROG_OFFSET" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x802814" access="rw" count="4" stride="8" space="dm3_xcc_prog" reset="unknown">
+  <struct name="IXCC_PROG_OFFSET" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)" register="yes" offset="0x802814" access="rw" count="4" stride="8" space="dm3_xcc_prog" reset="unknown">
     <doc>Input colour-converter red, green, blue and alpha offsets (register numbers 0x2810, 0x2818, 0x2820, 0x2828): format-table row words 10 to 13, as unsplit 32-bit values.</doc>
   </struct>
-  <struct name="IXCC_PROG_MISC" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x802834" access="rw" space="dm3_xcc_prog" reset="unknown">
+  <struct name="IXCC_PROG_MISC" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)" register="yes" offset="0x802834" access="rw" space="dm3_xcc_prog" reset="unknown">
     <doc>Input colour converter misc (register number 0x2830): bit 0 is set when the path's conversion mode is zero and bit 8 is the mode's bit 0 shifted up. Formula established; meaning unknown.</doc>
     <field name="mode_bit0" start="8" size="1" type="uint" grade="established"/>
     <field name="mode_zero" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="IXCC_PROG_ALPHA" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80283c" access="rw" count="2" stride="8" space="dm3_xcc_prog" reset="unknown">
+  <struct name="IXCC_PROG_ALPHA" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)" register="yes" offset="0x80283c" access="rw" count="2" stride="8" space="dm3_xcc_prog" reset="unknown">
     <doc>Input colour converter alpha pair (register numbers 0x2838 and 0x2840, one failure message): the first is 4 when the standard-definition flag is set, else the path mode; the second is 0 when the table row index equals a path field, else 3 or the path mode. Offsets established; meaning unknown.</doc>
   </struct>
-  <struct name="IXCC_PROG_COEFLO" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80284c" access="rw" space="dm3_xcc_prog" reset="unknown">
+  <struct name="IXCC_PROG_COEFLO" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)" register="yes" offset="0x80284c" access="rw" space="dm3_xcc_prog" reset="unknown">
     <doc>Input colour converter coefficient, low 16 bits (register number 0x2848). Written before the high bit and the index.</doc>
     <field name="value" start="0" size="16" type="uint" grade="established"/>
   </struct>
-  <struct name="IXCC_PROG_COEFHI" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x802854" access="rw" space="dm3_xcc_prog" reset="unknown">
+  <struct name="IXCC_PROG_COEFHI" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)" register="yes" offset="0x802854" access="rw" space="dm3_xcc_prog" reset="unknown">
     <doc>Input colour converter coefficient, bit 16 (register number 0x2850).</doc>
     <field name="bit16" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="IXCC_PROG_COEFIND" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80285c" access="rw" space="dm3_xcc_prog" reset="unknown">
+  <struct name="IXCC_PROG_COEFIND" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)" register="yes" offset="0x80285c" access="rw" space="dm3_xcc_prog" reset="unknown">
     <doc>Input colour converter coefficient index (register number 0x2858), 5 bits, written after the low and high parts. That it latches the coefficient is inferred from the order. Ten coefficients come from a per-format table: words 0 to 8 go to indices 16, 20, 24, 17, 21, 25, 18, 22, 26 (a transposed 3 by 3 matrix, inferred) and word 9 to index 28; then seven filter taps go to indices 0 to 6.</doc>
     <field name="index" start="0" size="5" type="uint" grade="established"/>
   </struct>
-  <struct name="OXCC_PROG_LUT_CONTROL" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x803004" access="rw" space="dm3_xcc_prog" reset="unknown">
+  <struct name="OXCC_PROG_LUT_CONTROL" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x407340-0x4076b3 (xhdLUTDownload)" register="yes" offset="0x803004" access="rw" space="dm3_xcc_prog" reset="unknown">
     <doc>Output colour-converter LUT control (block base, register number 0x3000); same sequence as the input block.</doc>
   </struct>
-  <struct name="OXCC_PROG_LUT_DATA" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80300c" access="rw" space="dm3_xcc_prog" reset="unknown">
+  <struct name="OXCC_PROG_LUT_DATA" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x407340-0x4076b3 (xhdLUTDownload)" register="yes" offset="0x80300c" access="rw" space="dm3_xcc_prog" reset="unknown">
     <doc>Output colour-converter LUT data (register number 0x3008); same behaviour as the input block.</doc>
   </struct>
-  <struct name="OXCC_PROG_OFFSET_LO" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x803014" access="rw" count="3" stride="16" space="dm3_xcc_prog" reset="unknown">
+  <struct name="OXCC_PROG_OFFSET_LO" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)" register="yes" offset="0x803014" access="rw" count="3" stride="16" space="dm3_xcc_prog" reset="unknown">
     <doc>Output colour converter red, green and blue offsets, low 16 bits (register numbers 0x3010, 0x3020, 0x3030), from format-table row words 10 to 12. Each is followed by a register holding bit 16 of the same offset.</doc>
     <field name="value" start="0" size="16" type="uint" grade="established"/>
   </struct>
-  <struct name="OXCC_PROG_OFFSET_BIT16" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80301c" access="rw" count="3" stride="16" space="dm3_xcc_prog" reset="unknown">
+  <struct name="OXCC_PROG_OFFSET_BIT16" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)" register="yes" offset="0x80301c" access="rw" count="3" stride="16" space="dm3_xcc_prog" reset="unknown">
     <doc>Output colour converter red, green and blue offsets, bit 16 (register numbers 0x3018, 0x3028, 0x3038).</doc>
     <field name="bit16" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="OXCC_PROG_AROUND" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x803044" access="rw" space="dm3_xcc_prog" reset="unknown">
+  <struct name="OXCC_PROG_AROUND" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)" register="yes" offset="0x803044" access="rw" space="dm3_xcc_prog" reset="unknown">
     <doc>Output colour converter around (register number 0x3040): format-table row word 13.</doc>
   </struct>
-  <struct name="OXCC_PROG_PACK8" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80304c" access="rw" space="dm3_xcc_prog" reset="unknown">
+  <struct name="OXCC_PROG_PACK8" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)" register="yes" offset="0x80304c" access="rw" space="dm3_xcc_prog" reset="unknown">
     <doc>Output colour converter pack8 (register number 0x3048): 1 when the component size is 8 bits.</doc>
   </struct>
-  <struct name="OXCC_PROG_DEC" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x803054" access="rw" space="dm3_xcc_prog" reset="unknown">
+  <struct name="OXCC_PROG_DEC" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)" register="yes" offset="0x803054" access="rw" space="dm3_xcc_prog" reset="unknown">
     <doc>Output colour converter dec (register number 0x3050): 0, or 3 or the pipe mode, chosen by the path. Offset established; formula unknown.</doc>
   </struct>
-  <struct name="OXCC_PROG_COEFLO" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80305c" access="rw" space="dm3_xcc_prog" reset="unknown">
+  <struct name="OXCC_PROG_COEFLO" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)" register="yes" offset="0x80305c" access="rw" space="dm3_xcc_prog" reset="unknown">
     <doc>Output colour converter coefficient, low 16 bits (register number 0x3058).</doc>
     <field name="value" start="0" size="16" type="uint" grade="established"/>
   </struct>
-  <struct name="OXCC_PROG_COEFHI" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x803064" access="rw" space="dm3_xcc_prog" reset="unknown">
+  <struct name="OXCC_PROG_COEFHI" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)" register="yes" offset="0x803064" access="rw" space="dm3_xcc_prog" reset="unknown">
     <doc>Output colour converter coefficient, bit 16 (register number 0x3060).</doc>
     <field name="bit16" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="OXCC_PROG_COEFIND" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80306c" access="rw" space="dm3_xcc_prog" reset="unknown">
+  <struct name="OXCC_PROG_COEFIND" size="4" grade="established" from="shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls)" register="yes" offset="0x80306c" access="rw" space="dm3_xcc_prog" reset="unknown">
     <doc>Output colour converter coefficient index (register number 0x3068), 5 bits, written after the low and high parts.</doc>
     <field name="index" start="0" size="5" type="uint" grade="established"/>
   </struct>

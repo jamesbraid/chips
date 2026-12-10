@@ -17,6 +17,7 @@ owner's agreement could run it as a single read-only step. Software and document
 | A6 | Hub widget numbers on Onyx 350 and Origin 350 (inferred 0xb; 0xa on a Tezro, observed) | the test vectors for control word `0x24` | a verbose PROM trace of such a machine, or one read of the Bedrock I/O widget control word; no register of the DM3 is read |
 | A7 | Which chimera type (1, 2, 4, 5) an Onyx 350 module reports | decides whether the board's UST counter is used | an L1 brick-type query on that machine (read-only), or the PROM verbose line that names the brick letter |
 | A8 | `+0x0c` status bit 5: what it encodes | the "400MB/s XIO slot" warning | one read of `+0x0c` on a Tezro (800 MB/s port) and an Octane2 (400 MB/s port) |
+| A9 | Whether an Origin 350 can host a DM3, and if so in which XIO slot and widget number | the IP35 driver (K35) runs on Origin 350 hosts, so a model needs to know whether that topology exists; [placement.md](placement.md) section 9 lists it as unknown | document: the Origin 350 sales configuration list for that system; a published `hinv` of an Origin 350 with an `XT-DIGVID` board; software: none |
 
 ## B. Register contract
 

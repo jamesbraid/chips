@@ -1,7 +1,7 @@
 <!-- generated from devices/dm3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 efd67d0f667c5124a49bfde68cef5f3c630a7bca45bce677cc0ddb053e4767b1 -->
+<!-- input sha256 4a2a4feef646a6e9548967caa94e8f8ae2417cbc3e79d04a5b57953295f58ef6 -->
 
 # DMediaPro DM3 (XT-DIGVID on Tezro, Onyx 350 and Origin 3000 hosts) XIO video board: widget window, XG block, FPGA load, GIF register file and word layouts
 
@@ -37,7 +37,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `xg_nic` | 0x9c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
 | `fpga_prog` | 0x120000 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c |
 | `gif_reset` | 0x800004 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x6f90 |
-| `gif_prog_control` | 0x80000c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
+| `gif_prog_control` | 0x80000c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x424ca0 (unnamed, after xthd_program_xilinx) |
 | `pipe_dma_control` | 0x800014 | rw | 32 | 2 |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x2388 |
 | `pipe_start_addr1` | 0x80001c | rw | 32 | 2 |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x79f8 |
 | `pipe_start_addr2` | 0x800024 | rw | 32 | 2 |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x7a10 |
@@ -49,47 +49,47 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `pipe0_reset_word` | 0x80007c | w | 32 |  |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x16ba0 |
 | `gif_ident` | 0x800084 | r | 32 |  |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x5b40 |
 | `ust_msc_counter` | 0x80008c | rw | 32 |  |  | unknown | inferred | shipped kernel driver and media library readings; K35 xtdigvid .text 0x9f58 |
-| `pack_r0800` | 0x800804 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `pack_r0808` | 0x80080c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `pack_r0810` | 0x800814 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `pack_misc_sel` | 0x800824 | rw | 32 |  |  | unknown | established | shipped diagnostic tables |
-| `pack_r0840` | 0x800844 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `pack_r0848` | 0x80084c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `pack_r0850` | 0x800854 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `unpack_r1000` | 0x801004 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `unpack_r1008` | 0x80100c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
+| `pack_r0800` | 0x800804 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO) |
+| `pack_r0808` | 0x80080c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO) |
+| `pack_r0810` | 0x800814 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO) |
+| `pack_misc_sel` | 0x800824 | rw | 32 |  |  | unknown | established | shipped diagnostic tables; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO) |
+| `pack_r0840` | 0x800844 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO) |
+| `pack_r0848` | 0x80084c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO) |
+| `pack_r0850` | 0x800854 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO) |
+| `unpack_r1000` | 0x801004 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO) |
+| `unpack_r1008` | 0x80100c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO) |
 | `unpack_version_sel` | 0x801014 | rw | 32 |  |  | unknown | established | shipped diagnostic tables |
-| `unpack_misc_sel` | 0x80101c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
+| `unpack_misc_sel` | 0x80101c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO) |
 | `unpack_idma_data_sel` | 0x801024 | rw | 32 | 2 |  | unknown | established | shipped diagnostic tables |
 | `unpack_ovfifo_test_pattern_sel` | 0x801034 | rw | 32 | 2 |  | unknown | established | shipped diagnostic tables |
-| `unpack_r1040` | 0x801044 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `unpack_r1048` | 0x80104c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `vif_control` | 0x801804 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
+| `unpack_r1040` | 0x801044 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO) |
+| `unpack_r1048` | 0x80104c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO) |
+| `vif_control` | 0x801804 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls); L libdigvid .text 0x410fb8 (xhdDoTransfer) |
 | `vif_enable` | 0x80180c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x21fa8 |
-| `vif_scratch` | 0x801814 | rw | 32 |  |  | unknown | inferred | shipped diagnostic tables |
-| `vif_dmux` | 0x80182c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `vif_f0_actvid` | 0x801884 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `vif_f1_actvid` | 0x80188c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `vif_lines_per_frame` | 0x801894 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `hdoc_status` | 0x802004 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
+| `vif_scratch` | 0x801814 | rw | 32 |  |  | unknown | inferred | shipped diagnostic tables; L libdigvid .text 0x410ecc (xhdDoTransfer) |
+| `vif_dmux` | 0x80182c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |
+| `vif_f0_actvid` | 0x801884 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |
+| `vif_f1_actvid` | 0x80188c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |
+| `vif_lines_per_frame` | 0x801894 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |
+| `hdoc_status` | 0x802004 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x409c94 (unnamed, after xhdSendPIO); L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |
 | `hdoc_enable` | 0x80200c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x22454 |
-| `hdoc_format` | 0x802014 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `hdoc_xcc_rden` | 0x80201c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `hdoc_trs_hblank` | 0x802024 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `hdoc_line_regs` | 0x80202c | rw | 32 | 5 |  | unknown | established | shipped kernel driver and media library readings |
-| `hdoc_xcc_rden2` | 0x802054 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
+| `hdoc_format` | 0x802014 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x409e44 (unnamed, after xhdSendPIO) |
+| `hdoc_xcc_rden` | 0x80201c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40a118 (unnamed, after xhdSendPIO) |
+| `hdoc_trs_hblank` | 0x802024 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40a440 (unnamed, after xhdSendPIO) |
+| `hdoc_line_regs` | 0x80202c | rw | 32 | 5 |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40a600 (unnamed, after xhdSendPIO) |
+| `hdoc_xcc_rden2` | 0x802054 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40a2c4 (unnamed, after xhdSendPIO) |
 | `hdoc_vitc_sel` | 0x80205c | rw | 32 |  |  | unknown | established | shipped diagnostic tables |
-| `hdoc_resync` | 0x802064 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `hdoc_resync_wndw` | 0x80206c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `hdoc_data_rden` | 0x802074 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
+| `hdoc_resync` | 0x802064 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x4082d0-0x4093fb (xhdInit); L libdigvid .text 0x40b384 (xhdProgramHdocResyncRegs) |
+| `hdoc_resync_wndw` | 0x80206c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40b608 (xhdProgramHdocResyncRegs) |
+| `hdoc_data_rden` | 0x802074 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x409fb0 (unnamed, after xhdSendPIO) |
 | `hdoc_fifo_wen_sel` | 0x80207c | rw | 32 | 2 |  | unknown | established | shipped diagnostic tables |
 | `hdoc_diag_regs` | 0x8020b4 | rw | 32 | 8 |  | unknown | inferred | shipped diagnostic tables |
 | `clink_tx_message` | 0x803804 | w | 32 | 12 |  | unknown | established | shipped kernel driver and media library readings |
-| `clink_pgen_lo` | 0x803864 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `clink_pgen_hi` | 0x80386c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
+| `clink_pgen_lo` | 0x803864 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x4082d0-0x4093fb (xhdInit) |
+| `clink_pgen_hi` | 0x80386c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x4082d0-0x4093fb (xhdInit) |
 | `clink_ksync_sel` | 0x803874 | rw | 32 |  |  | unknown | established | shipped diagnostic tables |
 | `clink_rx_message` | 0x803884 | r | 32 | 12 |  | unknown | established | shipped kernel driver and media library readings |
-| `clink_uart_reset` | 0x8038e4 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
+| `clink_uart_reset` | 0x8038e4 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x4082d0-0x4093fb (xhdInit); L libdigvid .text 0x40bac8 (xhdOpenPath) |
 | `clink_tx_doorbell` | 0x8038ec | w | 32 |  |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0xbc90 |
 | `clink_rx_release` | 0x8038f4 | w | 32 |  |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x11680 |
 | `ixcc_diag_control0` | 0x802804 | rw | 32 |  | dm3_xcc_diag | unknown | established | shipped diagnostic tables |
@@ -100,24 +100,24 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `oxcc_diag_control1` | 0x80300c | rw | 32 |  | dm3_xcc_diag | unknown | established | shipped diagnostic tables |
 | `oxcc_diag_lut_control` | 0x803014 | rw | 32 |  | dm3_xcc_diag | unknown | established | shipped diagnostic tables |
 | `oxcc_diag_lut_data` | 0x80301c | rw | 32 |  | dm3_xcc_diag | unknown | established | shipped diagnostic tables |
-| `ixcc_prog_lut_control` | 0x802804 | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings |
-| `ixcc_prog_lut_data` | 0x80280c | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings |
-| `ixcc_prog_offset` | 0x802814 | rw | 32 | 4 | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings |
-| `ixcc_prog_misc` | 0x802834 | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings |
-| `ixcc_prog_alpha` | 0x80283c | rw | 32 | 2 | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings |
-| `ixcc_prog_coeflo` | 0x80284c | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings |
-| `ixcc_prog_coefhi` | 0x802854 | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings |
-| `ixcc_prog_coefind` | 0x80285c | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings |
-| `oxcc_prog_lut_control` | 0x803004 | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings |
-| `oxcc_prog_lut_data` | 0x80300c | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings |
-| `oxcc_prog_offset_lo` | 0x803014 | rw | 32 | 3 | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings |
-| `oxcc_prog_offset_bit16` | 0x80301c | rw | 32 | 3 | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings |
-| `oxcc_prog_around` | 0x803044 | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings |
-| `oxcc_prog_pack8` | 0x80304c | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings |
-| `oxcc_prog_dec` | 0x803054 | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings |
-| `oxcc_prog_coeflo` | 0x80305c | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings |
-| `oxcc_prog_coefhi` | 0x803064 | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings |
-| `oxcc_prog_coefind` | 0x80306c | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings |
+| `ixcc_prog_lut_control` | 0x802804 | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x407340-0x4076b3 (xhdLUTDownload) |
+| `ixcc_prog_lut_data` | 0x80280c | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x407340-0x4076b3 (xhdLUTDownload) |
+| `ixcc_prog_offset` | 0x802814 | rw | 32 | 4 | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |
+| `ixcc_prog_misc` | 0x802834 | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |
+| `ixcc_prog_alpha` | 0x80283c | rw | 32 | 2 | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |
+| `ixcc_prog_coeflo` | 0x80284c | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |
+| `ixcc_prog_coefhi` | 0x802854 | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |
+| `ixcc_prog_coefind` | 0x80285c | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |
+| `oxcc_prog_lut_control` | 0x803004 | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x407340-0x4076b3 (xhdLUTDownload) |
+| `oxcc_prog_lut_data` | 0x80300c | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x407340-0x4076b3 (xhdLUTDownload) |
+| `oxcc_prog_offset_lo` | 0x803014 | rw | 32 | 3 | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |
+| `oxcc_prog_offset_bit16` | 0x80301c | rw | 32 | 3 | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |
+| `oxcc_prog_around` | 0x803044 | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |
+| `oxcc_prog_pack8` | 0x80304c | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |
+| `oxcc_prog_dec` | 0x803054 | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |
+| `oxcc_prog_coeflo` | 0x80305c | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |
+| `oxcc_prog_coefhi` | 0x803064 | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |
+| `oxcc_prog_coefind` | 0x80306c | rw | 32 |  | dm3_xcc_prog | unknown | established | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |
 
 ### Register `widget_id`
 
@@ -292,8 +292,8 @@ Per-FPGA programming control (register number 0x08), for the seven FPGAs behind 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7 | `prog_strobe` | inferred |  | shipped kernel driver and media library readings |  |
-| 6:0 | `fpga_select` | inferred |  | shipped kernel driver and media library readings |  |
+| 7 | `prog_strobe` | inferred |  | shipped kernel driver and media library readings; L libdigvid .text 0x424ca0 (unnamed, after xthd_program_xilinx) |  |
+| 6:0 | `fpga_select` | inferred |  | shipped kernel driver and media library readings; L libdigvid .text 0x424ca0 (unnamed, after xthd_program_xilinx) |  |
 
 ### Register `pipe_dma_control`
 
@@ -400,8 +400,8 @@ Packer miscellaneous select (register number 0x820, the diagnostic's PACK_MISC_S
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 2 | `storage_bit2` | established |  | shipped diagnostic tables |  |
-| 0 | `storage_bit0` | established |  | shipped diagnostic tables |  |
+| 2 | `storage_bit2` | established |  | shipped diagnostic tables; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO) |  |
+| 0 | `storage_bit0` | established |  | shipped diagnostic tables; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO) |  |
 
 ### Register `pack_r0840`
 
@@ -433,7 +433,7 @@ Unpacker MISC_SEL (register number 0x1018). The library stores 0x0fffe0f9 with a
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 28 | `flag28` | inferred |  | shipped kernel driver and media library readings | the library ORs the second output of its timing mapper here; inferred to mean standard-definition timing |
+| 28 | `flag28` | inferred |  | shipped kernel driver and media library readings; L libdigvid .text 0x4096b0-0x409b4f (xhdSendPIO) | the library ORs the second output of its timing mapper here; inferred to mean standard-definition timing |
 | 11:2 | `diag_storage_hi` | established |  | shipped diagnostic tables |  |
 | 0 | `diag_storage_lo` | established |  | shipped diagnostic tables |  |
 
@@ -463,13 +463,13 @@ VIF control (register number 0x1800, the diagnostic's CONTROL_SEL). Formula and 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 12 | `nonzero_test` | established |  | shipped kernel driver and media library readings |  |
-| 11 | `row_word1` | established |  | shipped kernel driver and media library readings |  |
-| 10:8 | `const_7` | established |  | shipped kernel driver and media library readings |  |
-| 7 | `err_clear` | inferred |  | shipped kernel driver and media library readings |  |
-| 6 | `sd_flag` | established |  | shipped kernel driver and media library readings |  |
-| 5:4 | `mode_sel` | established |  | shipped kernel driver and media library readings |  |
-| 0 | `bit0` | established |  | shipped kernel driver and media library readings |  |
+| 12 | `nonzero_test` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls); L libdigvid .text 0x410fb8 (xhdDoTransfer) |  |
+| 11 | `row_word1` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls); L libdigvid .text 0x410fb8 (xhdDoTransfer) |  |
+| 10:8 | `const_7` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls); L libdigvid .text 0x410fb8 (xhdDoTransfer) |  |
+| 7 | `err_clear` | inferred |  | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls); L libdigvid .text 0x410fb8 (xhdDoTransfer) |  |
+| 6 | `sd_flag` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls); L libdigvid .text 0x410fb8 (xhdDoTransfer) |  |
+| 5:4 | `mode_sel` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls); L libdigvid .text 0x410fb8 (xhdDoTransfer) |  |
+| 0 | `bit0` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls); L libdigvid .text 0x410fb8 (xhdDoTransfer) |  |
 
 ### Register `vif_enable`
 
@@ -486,7 +486,7 @@ Register number 0x1810. The diagnostic writes it between every write and read-ba
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 5 | `err_flag` | inferred |  | shipped diagnostic tables |  |
+| 5 | `err_flag` | inferred |  | shipped diagnostic tables; L libdigvid .text 0x410ecc (xhdDoTransfer) |  |
 
 ### Register `vif_dmux`
 
@@ -494,10 +494,10 @@ VIF DMUX register (register number 0x1828, the diagnostic's DMUX_REG_SEL). Bits 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7 | `bit7` | established |  | shipped kernel driver and media library readings |  |
-| 5 | `path_is_10` | established |  | shipped kernel driver and media library readings |  |
-| 4:3 | `mode` | established |  | shipped kernel driver and media library readings |  |
-| 2:0 | `selector` | established |  | shipped kernel driver and media library readings |  |
+| 7 | `bit7` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |  |
+| 5 | `path_is_10` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |  |
+| 4:3 | `mode` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |  |
+| 2:0 | `selector` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |  |
 
 ### Register `vif_f0_actvid`
 
@@ -505,8 +505,8 @@ VIF field 0 active video (register number 0x1880): two 11-bit line numbers compu
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 21:11 | `line1` | established |  | shipped kernel driver and media library readings |  |
-| 10:0 | `line0` | established |  | shipped kernel driver and media library readings |  |
+| 21:11 | `line1` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |  |
+| 10:0 | `line0` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |  |
 
 ### Register `vif_f1_actvid`
 
@@ -514,8 +514,8 @@ VIF field 1 active video (register number 0x1888): same layout as field 0.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 21:11 | `line1` | established |  | shipped kernel driver and media library readings |  |
-| 10:0 | `line0` | established |  | shipped kernel driver and media library readings |  |
+| 21:11 | `line1` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |  |
+| 10:0 | `line0` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |  |
 
 ### Register `vif_lines_per_frame`
 
@@ -527,14 +527,14 @@ HDOC status (register number 0x2000). The library sets bit 24 as a hold-off befo
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 24 | `hold_off` | established |  | shipped kernel driver and media library readings |  |
-| 17 | `flag17` | established |  | shipped kernel driver and media library readings | set last; cleared instead on the one board-revision case above |
-| 12 | `flag12` | established |  | shipped kernel driver and media library readings |  |
-| 11 | `flag11` | established |  | shipped kernel driver and media library readings |  |
-| 10 | `flag10` | established |  | shipped kernel driver and media library readings |  |
-| 9:7 | `sel_9_7` | established |  | shipped kernel driver and media library readings |  |
-| 6:5 | `sel_6_5` | established |  | shipped kernel driver and media library readings |  |
-| 1:0 | `sel_1_0` | established |  | shipped kernel driver and media library readings |  |
+| 24 | `hold_off` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x409c94 (unnamed, after xhdSendPIO); L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |  |
+| 17 | `flag17` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x409c94 (unnamed, after xhdSendPIO); L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) | set last; cleared instead on the one board-revision case above |
+| 12 | `flag12` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x409c94 (unnamed, after xhdSendPIO); L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |  |
+| 11 | `flag11` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x409c94 (unnamed, after xhdSendPIO); L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |  |
+| 10 | `flag10` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x409c94 (unnamed, after xhdSendPIO); L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |  |
+| 9:7 | `sel_9_7` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x409c94 (unnamed, after xhdSendPIO); L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |  |
+| 6:5 | `sel_6_5` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x409c94 (unnamed, after xhdSendPIO); L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |  |
+| 1:0 | `sel_1_0` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x409c94 (unnamed, after xhdSendPIO); L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |  |
 
 ### Register `hdoc_enable`
 
@@ -550,8 +550,8 @@ HDOC format (register number 0x2010): total lines minus 1 and samples per line m
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 22:12 | `lines_minus_1` | established |  | shipped kernel driver and media library readings |  |
-| 11:0 | `samples_minus_1` | established |  | shipped kernel driver and media library readings |  |
+| 22:12 | `lines_minus_1` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x409e44 (unnamed, after xhdSendPIO) |  |
+| 11:0 | `samples_minus_1` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x409e44 (unnamed, after xhdSendPIO) |  |
 
 ### Register `hdoc_xcc_rden`
 
@@ -559,7 +559,7 @@ HDOC xcc_rden (register number 0x2018): active width plus 41 in the low 12 bits,
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 11:0 | `width_plus_41` | established |  | shipped kernel driver and media library readings |  |
+| 11:0 | `width_plus_41` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40a118 (unnamed, after xhdSendPIO) |  |
 
 ### Register `hdoc_trs_hblank`
 
@@ -567,8 +567,8 @@ HDOC trs_hblank (register number 0x2020): two 12-bit fields; the high one is act
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 23:12 | `hblank_end` | established |  | shipped kernel driver and media library readings |  |
-| 11:0 | `mode` | established |  | shipped kernel driver and media library readings |  |
+| 23:12 | `hblank_end` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40a440 (unnamed, after xhdSendPIO) |  |
+| 11:0 | `mode` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40a440 (unnamed, after xhdSendPIO) |  |
 
 ### Register `hdoc_line_regs`
 
@@ -578,8 +578,8 @@ Array of 5 registers, stride 8.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 21:11 | `line1` | established |  | shipped kernel driver and media library readings |  |
-| 10:0 | `line0` | established |  | shipped kernel driver and media library readings |  |
+| 21:11 | `line1` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40a600 (unnamed, after xhdSendPIO) |  |
+| 10:0 | `line0` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40a600 (unnamed, after xhdSendPIO) |  |
 
 ### Register `hdoc_xcc_rden2`
 
@@ -587,8 +587,8 @@ HDOC xcc_rden2 (register number 0x2050): two 12-bit fields. Normally the first i
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 23:12 | `blank_field` | established |  | shipped kernel driver and media library readings |  |
-| 11:0 | `width_field` | established |  | shipped kernel driver and media library readings |  |
+| 23:12 | `blank_field` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40a2c4 (unnamed, after xhdSendPIO) |  |
+| 11:0 | `width_field` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40a2c4 (unnamed, after xhdSendPIO) |  |
 
 ### Register `hdoc_vitc_sel`
 
@@ -600,8 +600,8 @@ HDOC resync (register number 0x2060). The library reads it at init and hands the
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 22:12 | `line` | established |  | shipped kernel driver and media library readings |  |
-| 11:0 | `sample` | established |  | shipped kernel driver and media library readings |  |
+| 22:12 | `line` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x4082d0-0x4093fb (xhdInit); L libdigvid .text 0x40b384 (xhdProgramHdocResyncRegs) |  |
+| 11:0 | `sample` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x4082d0-0x4093fb (xhdInit); L libdigvid .text 0x40b384 (xhdProgramHdocResyncRegs) |  |
 
 ### Register `hdoc_resync_wndw`
 
@@ -609,8 +609,8 @@ HDOC resync window (register number 0x2068): the resync position moved by 7 samp
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 22:12 | `line` | established |  | shipped kernel driver and media library readings |  |
-| 11:0 | `sample` | established |  | shipped kernel driver and media library readings |  |
+| 22:12 | `line` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40b608 (xhdProgramHdocResyncRegs) |  |
+| 11:0 | `sample` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40b608 (xhdProgramHdocResyncRegs) |  |
 
 ### Register `hdoc_data_rden`
 
@@ -618,8 +618,8 @@ HDOC data_rden (register number 0x2070): active width plus 1 or 2 in the low 12 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 13:12 | `mode` | established |  | shipped kernel driver and media library readings |  |
-| 11:0 | `end` | established |  | shipped kernel driver and media library readings |  |
+| 13:12 | `mode` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x409fb0 (unnamed, after xhdSendPIO) |  |
+| 11:0 | `end` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x409fb0 (unnamed, after xhdSendPIO) |  |
 
 ### Register `hdoc_fifo_wen_sel`
 
@@ -649,7 +649,7 @@ CLINK pattern-generator divider, low (register number 0x3860, the diagnostic's P
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 15:0 | `divider_lo` | inferred |  | shipped kernel driver and media library readings |  |
+| 15:0 | `divider_lo` | inferred |  | shipped kernel driver and media library readings; L libdigvid .text 0x4082d0-0x4093fb (xhdInit) |  |
 
 ### Register `clink_pgen_hi`
 
@@ -657,7 +657,7 @@ CLINK pattern-generator divider, high (register number 0x3868, PGEN_HI_SEL). The
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:0 | `divider_hi` | inferred |  | shipped kernel driver and media library readings |  |
+| 7:0 | `divider_hi` | inferred |  | shipped kernel driver and media library readings; L libdigvid .text 0x4082d0-0x4093fb (xhdInit) |  |
 
 ### Register `clink_ksync_sel`
 
@@ -683,7 +683,7 @@ CLINK UART reset (register number 0x38e0, UART_RESET_SEL): the library writes 1 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 0 | `reset` | established |  | shipped kernel driver and media library readings |  |
+| 0 | `reset` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x4082d0-0x4093fb (xhdInit); L libdigvid .text 0x40bac8 (xhdOpenPath) |  |
 
 ### Register `clink_tx_doorbell`
 
@@ -777,8 +777,8 @@ Input colour converter misc (register number 0x2830): bit 0 is set when the path
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 8 | `mode_bit0` | established |  | shipped kernel driver and media library readings |  |
-| 0 | `mode_zero` | established |  | shipped kernel driver and media library readings |  |
+| 8 | `mode_bit0` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |  |
+| 0 | `mode_zero` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |  |
 
 ### Register `ixcc_prog_alpha`
 
@@ -792,7 +792,7 @@ Input colour converter coefficient, low 16 bits (register number 0x2848). Writte
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 15:0 | `value` | established |  | shipped kernel driver and media library readings |  |
+| 15:0 | `value` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |  |
 
 ### Register `ixcc_prog_coefhi`
 
@@ -800,7 +800,7 @@ Input colour converter coefficient, bit 16 (register number 0x2850).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 0 | `bit16` | established |  | shipped kernel driver and media library readings |  |
+| 0 | `bit16` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |  |
 
 ### Register `ixcc_prog_coefind`
 
@@ -808,7 +808,7 @@ Input colour converter coefficient index (register number 0x2858), 5 bits, writt
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 4:0 | `index` | established |  | shipped kernel driver and media library readings |  |
+| 4:0 | `index` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |  |
 
 ### Register `oxcc_prog_lut_control`
 
@@ -826,7 +826,7 @@ Array of 3 registers, stride 16.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 15:0 | `value` | established |  | shipped kernel driver and media library readings |  |
+| 15:0 | `value` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |  |
 
 ### Register `oxcc_prog_offset_bit16`
 
@@ -836,7 +836,7 @@ Array of 3 registers, stride 16.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 0 | `bit16` | established |  | shipped kernel driver and media library readings |  |
+| 0 | `bit16` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |  |
 
 ### Register `oxcc_prog_around`
 
@@ -856,7 +856,7 @@ Output colour converter coefficient, low 16 bits (register number 0x3058).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 15:0 | `value` | established |  | shipped kernel driver and media library readings |  |
+| 15:0 | `value` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |  |
 
 ### Register `oxcc_prog_coefhi`
 
@@ -864,7 +864,7 @@ Output colour converter coefficient, bit 16 (register number 0x3060).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 0 | `bit16` | established |  | shipped kernel driver and media library readings |  |
+| 0 | `bit16` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |  |
 
 ### Register `oxcc_prog_coefind`
 
@@ -872,7 +872,7 @@ Output colour converter coefficient index (register number 0x3068), 5 bits, writ
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 4:0 | `index` | established |  | shipped kernel driver and media library readings |  |
+| 4:0 | `index` | established |  | shipped kernel driver and media library readings; L libdigvid .text 0x40c470-0x410c53 (xhdCommitPathControls) |  |
 
 ## Words
 
