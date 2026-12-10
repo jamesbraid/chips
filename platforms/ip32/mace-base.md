@@ -275,7 +275,7 @@ resetting the PCI bus.
   gives the 4.00 MHz MIDI base (established, [mace] 126).
 - Public Linux and OpenBSD code register the UART input clock as 1,843,200 Hz
   (inferred, a software expectation). That value is not what the 22 MHz path
-  above produces by itself. The PROM writes prescaler `0x18` (divide by 12, about 1.833 MHz), which is what makes Linux's 1,843,200 Hz
+  above produces by itself. The PROM stores `0x18` (divide by 12, about 1.833 MHz) there, inferred, which would make Linux's 1,843,200 Hz
   nearly right, and IRIX picks its own prescaler from 22 MHz; both are in the serial interrupts and clock section of [the MACE page](../../devices/mace/README.md).
 - Device interrupts reach peripheral status bit 20 (port 1) and bit 26 (port 2),
   then CRIME bit 4 and R10000 IP2 (established, [mace] 125 and 179, CRIME 1.5 specification Table 5-5; the IRIX driver and Linux use the same
