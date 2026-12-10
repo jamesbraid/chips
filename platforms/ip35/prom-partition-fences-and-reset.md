@@ -71,3 +71,27 @@ enable (neighbour ID 0 equals its own). Running-node behaviour when its scratch 
   "Checking partitioning information", and "Erecting partition fences ... DONE" (strings at `0x7cc28` and `0x7cc90`). The running partition's PROM prints nothing. Its kernel prints nothing from the error
   handler when it has a partition ID, and without one prints "Detected a link reset due to other partition reset NASID n" once per arriving link-reset error that finds reset enable 0
   ([the Bedrock page](../../devices/bedrock/README.md) gives the handler's tests).
+
+## Master election and its console lines (earlier reading unless marked)
+
+- **Selection.** Both elections run one routine, called once for the global master and once for the partition master. Candidates are CPU-bearing hubs inside the reset
+  space (flag bit 28 clear, tests at `0x1fc5ef34` and `0x1fc5ef3c`); for the partition master the hub's partition ID must also equal the caller's. A hub scores
+  (flag bit 20) + 2 x (flag bit 21): bit 20 is "has a base I/O", bit 21 "named by the master variable" (the `GlobalMaster` setting). The highest score wins and
+  ties go to the lower nonzero module number. The global master sets bit 0 of its own flag word and the partition master sets bit 9 (II scratch 0 bit 9 on that
+  hub), both including the one-node case. There is no partition filter in the global election or in the barriers, so one global master exists across partitions.
+  Inferred for the meaning of bits 20 and 21 (from the two warnings below).
+- **The lines.** `No other nodes present; becoming %s master` (image offset `0x6f0b0`) prints when the table holds fewer than two entries (`0x1fc5ee7c`); `%s master NIC is 0x%lx`
+  (`0x6f0f8`) and then `Global master is entry %d, NIC 0x%lx, %S` (`0x70bc0`) or `Partition master is %S` (`0x71058`) print otherwise, so with two or more objects the extra
+  "master NIC is" line appears. `Partition master is` prints only when the partition master's ID is nonzero. A choice made by flag bit 21 prints
+  `*** Partition master %S selected by GlobalMaster variable`, a choice without bit 20 `*** Partition master %S does not have a baseio`, and `*** Giving up global master status` exists at
+  `0x70690`. Strings re-read; the print conditions are from the earlier reading.
+- **The path text.** `%S` takes a hardware-graph path. The image holds the pieces `rack/` (`0x7df40`) and `/bay/` (`0x7df48`), and model runs print `/hw/rack/001/bay/04`; the module text `001c04`
+  is the separate `%M` form used by lines such as "Bedrock Rev: ... Module: %d (%M)". Which form a real console shows for `%S` has no capture here (inferred).
+- **The router number field.** The meta ID of a router is assigned only by the number walk of the elected master. A router the PROM has not numbered keeps -1 ("*** metaid(%d)==-1!" at
+  `0x6f2c0`), so a second PROM that is not the master leaves -1; both -1 and 0 are consistent with the code, and which one a router shows depends on whether it was already numbered when the PROM
+  read it (flag bit 2 above, which reads router scratch 0 bit 63). Inferred from those two sites; the number walk's own tests were not re-read here.
+- **The partition check** ("Checking partitioning information", string `0x7cc28`) returns "no partition information" when every hub has ID 0 and none is outside the reset space, "valid" when any hub has a nonzero ID
+  or any is outside, and "conflict" when an in-space, non-headless hub with ID above 0 shares its ID byte with an outside hub. A pass sets bit 25 of the boot-flag doubleword (kept in floating-point register 0),
+  runs the boundary pass, selects the partition master, and prints the table again after partitioning; only the partition master's lead processor erects fences (earlier reading, inferred beyond the quoted tests).
+  The router vote that fills each router's partition field: the lowest ID held by at least two distinct voters, so a router shared by two partitions with one hub each takes the lower ID (earlier reading; the timing of
+  when both IDs are published is inferred).
