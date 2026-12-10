@@ -23,6 +23,10 @@ passage, **inferred** is a reasoned reading, **unknown** means the sources do no
   REV.0, 1996. Register pages 28 to 50, the register summary on page 52, and the
   serial, reset and routing text. The codec facts were checked against the
   published REV.0 document, and the page numbers cited are its printed pages.
+- **[a3]** The IRIX 6.5.30 O2 audio driver object `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`, read from its
+  symbols and disassembly. It shows what software expects of the board and does not prove
+  the wiring. Its port table is in [software/kernel/audio-drivers.md](../../software/kernel/audio-drivers.md).
+- **[linux]** Linux `sound/mips/sgio2audio.c` and `sound/mips/ad1843.c` at `db2ddb87143`.
 - **[g711]** ITU-T G.711 (11/1988), tables 1a/1b (A-law) and 2a/2b (mu-law).
 
 ## Controller
@@ -67,6 +71,11 @@ passage, **inferred** is a reasoned reading, **unknown** means the sources do no
   table 33).
 - The codec-response cause is set when the masked bits of the last response
   are nonzero (established, [mace] 61, table 29).
+- Capture has its own error cause, bit 3 of the peripheral status register,
+  "Audio Stereo Input #1 DMA FIFO Overflow Error": the internal DMA FIFO
+  overflowed, DMA has stopped, fatal error (established, [mace] 125, slot 6
+  index 3; the bit is `audio_capture_overflow` in the ISA unit). Playback
+  channels 1 and 2 have the matching memory-error causes at bits 5 and 7.
 - The volume cause is latched on a rising edge of either push-button input.
   Software clears a latch by writing zero to its bit and keeps it by writing one.
   The table does not say which button drives which bit (established, [mace] 62).
@@ -93,6 +102,25 @@ passage, **inferred** is a reasoned reading, **unknown** means the sources do no
 - A playback underflow, where the ring is not empty and the outgoing FIFO was
   not refilled in time, is fatal. No pointer moves, DMA does not restart on
   late data, and only a channel reset clears it (established, [mace] 66).
+- A capture overflow stops the channel like a playback underflow does. The
+  spec text for it is the interrupt cause alone: "DMA has stopped, fatal
+  error" ([mace] 125). It gives no recovery step, and the channel reset bit
+  is the only documented way back to idle, flushing the FIFOs ([mace] 64,
+  table 33). The Linux driver registers an error handler for each of the three
+  channels, named `Capture Overflow` for capture, that disables the channel
+  and starts it again, and its start path pulses the channel reset first
+  (`snd_sgio2audio_error_isr`, `snd_sgio2audio_dma_start`; software
+  expectation, [linux]), which agrees with the reset-only recovery.
+- Unknown: what makes the capture FIFO overflow. A full ring stops the write
+  pointer from advancing ([mace] 66), the codec keeps delivering pairs, and
+  the cause then fits an overflow of the internal FIFO behind the stalled
+  ring (inferred). The FIFO depth, whether a late pair is dropped or
+  overwritten, and whether the sample counter keeps counting past the stop
+  are not in any source held. No shipped code reads the cause: the IRIX
+  driver `a3_dd.o` reads the status register only for the volume bit.
+  Smallest test: start capture and never advance the read pointer; poll
+  status bit 3, the depth register and the write pointer every few
+  milliseconds until the cause sets, then reset the channel.
 - Channel reset holds the control register at `0x400` and clears the registers,
   the FIFO and the MSC count. Disabling DMA freezes the channel state without
   changing it (established, [mace] 64, table 33).
@@ -257,6 +285,30 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
   which is right).
 - Headphone enable powers only the stereo headphone driver. Its mute is separate
   from the mono-output mute (established, [ad1843] register 27 and the routing text).
+- Which codec output serves which stream, as the IRIX driver expects it ([a3],
+  software expectation): the `Speaker`/"Speaker/Line Out" port sets DAC1's
+  analog gain (register 9) and mutes through register 8, bits 6:5, the mono
+  and headphone mutes; the "Line Out 2" port is DAC2's gain and mute
+  (register 10). The block diagram on [ad1843] page 53 draws the register 9
+  gain stage feeding the LOUT1, HPOUT and MOUT pins and the register 10 stage
+  feeding the differential LOUT2 pins (inferred: read from the figure's text,
+  the traces not checked against the picture). The two readings agree, which
+  makes DAC1 the stream behind the headphone and mono outputs and DAC2 the
+  stream behind the LOUT2 pair.
+- Inputs: the IRIX line-in port selects ADC source 2 (AUX1), the microphone
+  port source 1, and the camera microphone source 0 (the line pins), only on a
+  machine with the video board ([a3]; Linux's capture sources `Line`, `Mic`
+  and `Cam Mic` use the same codes). So the O2 line input is on the AUX1
+  pins (software expectation).
+- Unknown: which AD1843 output pin (LOUT1, HPOUT, MOUT, LOUT2) goes to which
+  of the O2 jacks (side headphone, side line out, rear line out), and whether
+  the rear and side line outputs share a DAC. No document held names a pin of
+  the AD1843 on the board (the hardware reference guide lists jacks only).
+  Smallest test (no register read can answer it; it needs sound on the
+  jacks): play a tone into DAC1 alone with
+  DAC2 muted, listen or scope each jack, then toggle register 8 bit 5 (HPOM)
+  and bit 6 (MNOM) one at a time and note which jacks fall silent; repeat with
+  DAC2 alone.
 - The PDMNFT input, when high with the analog mixer off, lets the MIN input feed
   through to the mono output. When low it mutes that feed-through
   (established, [ad1843] pin text). The board wiring of this input is not
@@ -331,3 +383,6 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
   revision. A fitted part has not been read.
 - Whether silicon applies the 24-to-16-bit clip rule as printed for every input.
 - The codec's sync pin labels (Sync[3] to Sync[1] or Sync[2:0]).
+- What makes the capture FIFO overflow, and whether it drops or overwrites
+  samples (see DMA rings).
+- Which codec output pin feeds which O2 jack (see Analog routing and levels).
