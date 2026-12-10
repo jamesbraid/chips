@@ -3,7 +3,7 @@
 Status: **first full pass, not independently reviewed.** Grades and sources are defined in the [README](README.md).
 This page answers, for each host: which XIO slot, which widget number, whether a bridge is in the path, what the
 PROM and the kernel read to recognise the board, and what the host programs into the widget. Where no source reaches,
-it says so and questions.md names the smallest read-only test.
+it says so and [questions.md](questions.md) names the smallest read-only test.
 
 ## Summary
 
@@ -144,17 +144,17 @@ because the target widget is): Tezro widget 13 and hub 0xa: `0x0280420d`; Onyx 3
 
 The interrupt address, the target and the vectors are chosen by the kernel's `xtalk_intr_alloc`, so a model needs
 no fixed values. It does need to deliver an interrupt packet to the address in `0x34`/`0x3c` carrying the vector
-from `0x5c` when the status-ring conditions of interrupts.md hold.
+from `0x5c` when the status-ring conditions of [interrupts.md](interrupts.md) hold.
 
 ## 6. DMA addressing on IP35
 
 The board addresses host memory with the address the kernel gives it, which on IP35 is the host physical address
 unchanged (the Bedrock does no translation for a graphics-class widget; [xio-graphics-dma](../../platforms/ip35/xio-graphics-dma.md),
 **established** for the kernel routine, **inferred** for the hardware). The driver builds the board's own 16 KiB-page
-table (the map RAM, dma.md) from those addresses. A map-RAM entry keeps address bits 39:14. The node number
+table (the map RAM, [dma.md](dma.md)) from those addresses. A map-RAM entry keeps address bits 39:14. The node number
 of a Bedrock starts at physical address bit 33, so pages below 2^40 (nodes 0 to 127) are reachable. Which widget the
 board's DMA requests target is held in widget control bits 25:22 or is implicit; the software cannot tell
-(dma.md section 1, **unknown**). On IP35 the Bedrock also checks a per-node inbound widget access mask
+([dma.md](dma.md) section 1, **unknown**). On IP35 the Bedrock also checks a per-node inbound widget access mask
 (`hub_dma_enabled` refuses DMA for a widget whose bit is clear), which the kernel sets up before the driver attaches.
 
 ## 7. Link speed
@@ -173,7 +173,7 @@ bit 5 encodes is **unknown**. The DM3 guide says the board is a "full-duplex, du
 2. No PCI bridge, no PCI configuration space, no PCI interrupt line.
 3. The PROM-visible words: `+0x04` identification, `+0x24` control (read-modify-write by the PROM), `+0x64` with bits
    2:0 equal to 1, and the one-wire reader at `+0x98` (the 64-bit slot) that the driver reaches at `+0x9c`.
-4. The NIC text with `Name:XT-DIGVID` and a `Part:` field (firmware-load.md).
+4. The NIC text with `Name:XT-DIGVID` and a `Part:` field ([firmware-load.md](firmware-load.md)).
 5. The interrupt destination, vectors and error enable of section 5, delivered to the Bedrock.
 6. For an IP35 guest, the chimera type the kernel derives from the L1 controller (a model of the L1 owns that, not the
    board). Type 3 (Tezro) means board-derived UST; types 1, 2, 4 and 5 mean host-derived UST; type 0 (Origin 3000

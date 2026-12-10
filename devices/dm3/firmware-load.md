@@ -180,7 +180,7 @@ K30; K35's case compared by structure and constants):
 | 2 | `a` bit 0 set | if the GIF is loaded (DONE), for both pipes: store 0 to the DMA control shadow and to the pipe's DMA control register (`0x800014` pipe 0, `0x80003c` pipe 1) |
 | 3 | `a` bit 0 set | zero the pipe counters (`pipe + 0x838`, `+0x834`, `+0xa08`) |
 | 4 | `a` bit 0 set | **non-SN12 node only** (chimera type 0, the Origin 3000 compute node): `xwidget_reset(widget)`, then `xtdigvid_init_xg` (control, both destination words, vectors, request-timeout store and cause check, error enable, water-mark read-modify-write). On the SN12 family (Tezro, Onyx 350, Origin 350, Onyx 4; README section 2) the whole step is skipped |
-| 5 | `a` bit 0 set | invalidate every map-RAM entry (`0x8000` entries, see dma.md) |
+| 5 | `a` bit 0 set | invalidate every map-RAM entry (`0x8000` entries, see [dma.md](dma.md)) |
 | 6 | `a` bit 1 clear | `xtdigvid_init_gif(board, (a & 4) != 0)`: checks the board-alive flag, `xtdigvid_verify_gif_loaded` (DONE in `0x120000`), loads `gif_ident` and requires its upper 24 bits to equal `0x474946` (`GIF`); then per pipe sets up the status ring and its map-RAM entries, stores the initial DMA control shadows (`0xea040` pipe 0, `0xa040` pipe 1), and calls the UST initialisation; with the re-initialise flag also stores 0 to `gif_reset` |
 
 The library calls it with argument 3 (bits 0 and 1: reset the XG and map RAM, skip the GIF initialisation) after the GIF load

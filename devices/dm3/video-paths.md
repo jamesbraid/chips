@@ -32,7 +32,7 @@ and the DMA engines is as drawn in G3 Figure 1-2 and G2 Figure 1-2; the stage or
   the other seven FPGAs: packer, unpacker, VIF, HDOC, input and output colour converters (IXCC, OXCC), and CLINK
   (G2 p. 7).
 - Two pipes, one per direction. The driver numbers them: **pipe 0 is the output (video-out) pipe, pipe 1 the input
-  pipe**; pipe 1's interrupt is "video 0", pipe 0's is "video 1" (interrupts.md).
+  pipe**; pipe 1's interrupt is "video 0", pipe 0's is "video 1" ([interrupts.md](interrupts.md)).
   Software expectation (K35 and K30 handler assignment, the library's `pipe` path parameter, the driver's "in" and
   "out" labels).
 
@@ -77,7 +77,7 @@ Established (G3 pp. 2, 6, 9 to 12; G2 p. 6):
 - Cabling note: the DM3 guide's section of precautions for rack systems says only to secure the cables to the rack
   sides and to keep doors closed (G3 p. 12).
 
-The control channel on these cables, a 24-byte message in each direction, is in vbob.md. With no VBOB at
+The control channel on these cables, a 24-byte message in each direction, is in [vbob.md](vbob.md). With no VBOB at
 all the library can run the CLINK pattern generator as an on-board clock: when the environment variable
 `_XTDIGVID_NO_VBOB_SUPPORT` is set it writes `clink_pgen_lo` = `0xc3f7` and `clink_pgen_hi` = 37 and prints
 `Configuring Clink to generate on-board 50Mhz clock` (software expectation, L `xhdInit`). The value is a divider
@@ -87,7 +87,7 @@ pair; its meaning is **inferred** from the message.
 
 G3 Table 1-1 lists the timings the DM3 supports, and the library carries one row per timing in a 30-row table of 88
 bytes (L `.data`; member names from the debug build). The library maps an ML timing number to a row by
-`mlToVlTiming`; a wire timing code from the VBOB maps back by `vbobToMLtiming` (vbob.md). Software
+`mlToVlTiming`; a wire timing code from the VBOB maps back by `vbobToMLtiming` ([vbob.md](vbob.md)). Software
 expectation for the rows; the period columns are arithmetic on them.
 
 | ML | Name (G3 Table 1-1) | i/p | Total samples per line | Active width | Lines per frame | Pixel clock MHz | Frame Hz | Field ms |
@@ -146,7 +146,7 @@ fields is **unknown**; a model that does not execute the video can accept the st
 
 There is no register that says "this is the pixel format". The format is the pair of FPGA images the host loads
 behind the GIF: one packer image (video in to memory) and one unpacker image (memory to video out), chosen by name
-(firmware-load.md section 5). Every packer and unpacker image has the same size, so the choice
+([firmware-load.md](firmware-load.md) section 5). Every packer and unpacker image has the same size, so the choice
 is not visible in size. The only registers the library writes that follow the format are `oxcc_prog_pack8` (1 when
 the component size is 8 bits) and the colour converter coefficients (section 6). Software expectation (L).
 
@@ -252,7 +252,7 @@ Established (G3 pp. 48 to 51):
 Software expectation, the host side (L, K35):
 
 - The **genlock sources** `XTDIGVID_GENLOCK_SRC_TYPE_` digital jack A, digital jack B, analog, internal map to a
-  VBOB nibble (vbob.md).
+  VBOB nibble ([vbob.md](vbob.md)).
 - **Output reference gate.** At the start of an output transfer, when the genlock source is not INTERNAL and the
   handle is not already marked locked, the VBOB sync-state reply decides; an unlocked result abandons the start with
   `Failed to genlock at start transfer`.
@@ -263,12 +263,12 @@ Software expectation, the host side (L, K35):
 - **Hardware sync flags.** The status ring carries two sync-related flags on the input pipe only: INPUT_OFF (bit 2)
   and IN_CHANGE (bit 5); there is no sync flag for the output pipe. `IN_CHANGE` with `INPUT_OFF` is "signal lost";
   `IN_CHANGE` alone "signal gained". While a transfer runs, signal lost counts as a transfer error
-  (interrupts.md section 5).
+  ([interrupts.md](interrupts.md) section 5).
 - **Software watchdog.** Each field interrupt on the input pipe re-arms a timer of `xtdigvid_siglost_timer` ticks
   (default 175). If it fires first the driver posts event 64 (named SYNC_LOST by its position among the driver's event-name strings, **inferred**) and stores error word 3.
 - **Start-of-transfer order.** Input: video enable (bit 0 of `vif_enable`) is set before the first slot's valid bit,
   then a 200-tick abort timer starts; output: the first slot's valid bit, then video enable (bit 0 of `hdoc_enable`).
-  See dma.md.
+  See [dma.md](dma.md).
 
 A model that reports no lock produced, about 3 s after the memory-to-video thread started, an
 `ML_EVENT_VIDEO_SYNC_LOST` and about 2 s later an `ML_EVENT_DEVICE_ERROR`; reporting a locked 525-line reference
@@ -305,7 +305,7 @@ no clock function).
 - The completion routine picks among three (MSC, UST source) pairs by the pipe's mode flags (progressive,
   frame-forcing, interleaved), the F flag against the counter's parity, and whether the last field interrupt was less
   than 1 ms ago. The full table, with the formulas `c`, `p`, `E`, `E_p`, `p - 1`, `c + 1`, `2E_p - E` and
-  `2E - E_p`, is in dma.md section 6. Consequence: two buffers completed in one service pass receive the same
+  `2E - E_p`, is in [dma.md](dma.md) section 6. Consequence: two buffers completed in one service pass receive the same
   MSC and UST.
 - The shipped confidence test expects, per buffer on the 525 timing in interleaved mode, an MSC step of exactly 2 and
   a UST step greater than 0 and at most 33,378,000 ns (the nominal frame is 33,366,667 ns).
@@ -341,7 +341,7 @@ Established (G3 p. 71) and software expectation (K35 `xtdigvid_configure_raster`
   `msc_increment`, `videodominance`. The driver refuses an odd `line_length`, `progressive` without `interleaved`,
   and any of `line_length`, `field_length1`, `field_length2` of 4096 or more (error 22). The start addresses it
   stores must be below `0x1000000` ("start_addr1 out of range").
-- Image buffers up to 16 MiB per slot; buffers are in practice 16 KiB aligned (dma.md section 2).
+- Image buffers up to 16 MiB per slot; buffers are in practice 16 KiB aligned ([dma.md](dma.md) section 2).
 
 ## 11. Unknown
 

@@ -10,7 +10,7 @@ stated below. Where an address is cited it is a K30 `.text` offset unless marked
 
 - The board **masters** reads (output pipe: host memory to video) and writes (input pipe: video to host memory) to host
   memory, and it writes a **status ring** into host memory. The host never reads a board register to learn that a
-  transfer progressed: it reads the ring (interrupts.md). Software expectation.
+  transfer progressed: it reads the ring ([interrupts.md](interrupts.md)). Software expectation.
 - The board does not use raw host addresses. It has its own flat 16 KiB-page address space, translated by the **map RAM**,
   which the driver fills with the host's DMA addresses. The driver writes no register that holds a buffer address or a
   descriptor; a slot is armed by a valid bit in the DMA control register and the buffer's offset comes from two start-address
@@ -138,7 +138,7 @@ a software event; (6) release resources, return the errno.
   write index so the next entry lands in entry 0.
 - **Entry.** Word 0 (offset 0): 32-bit; bits 23:0 are the board's 24-bit counter (the driver extends it to 64 bits, which works
   only if bits 31:24 read 0, **inferred**). Word 1 (offset 4): the flag word, bit 0 VALID; the flags are in
-  interrupts.md section 5. Offsets 0x08 to 0x7f are copied and never read by any shipped software
+  [interrupts.md](interrupts.md) section 5. Offsets 0x08 to 0x7f are copied and never read by any shipped software
   (**unknown**; "no software dependency" is a valid end state).
 - **Protocol.** The board writes an entry, sets VALID last, raises the pipe's video interrupt. The host clears VALID with an
   atomic and-with-`-2` on word 1 of the entry at its tail, copies the entry to a host mirror, decodes it, advances the tail

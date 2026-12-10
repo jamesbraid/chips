@@ -119,7 +119,7 @@ counter is replaced by the host clock sampled at service entry** ([video-paths.m
   each as a big-endian byte pair into a 24-byte buffer, store 1 to `clink_rx_release` (`0x8038f4`), `sync`, post event 512 with the
   buffer. A buffer whose byte 2 is `0xa7` only adds a trace record.
 - **CLINK_XMIT_DONE:** store 0 to the board's "ack outstanding" halfword and signal the sender sleeping in the VBOB send ioctl.
-  No window access. Which pipe's ring carries each flag is **unknown** (vbob.md).
+  No window access. Which pipe's ring carries each flag is **unknown** ([vbob.md](vbob.md)).
 
 ## 6. Sync loss and the watchdog
 
@@ -142,7 +142,7 @@ register from the shadow without a bit change. The unit of the tick is **unknown
 among the driver's name strings (**inferred**).
 
 The genlock lock state and the breakout box's sync detector are not reported through the ring; they come by the CLINK
-channel (vbob.md).
+channel ([vbob.md](vbob.md)).
 
 ## 7. Events the service posts
 

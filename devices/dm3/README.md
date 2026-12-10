@@ -3,7 +3,7 @@
 Status: **first full pass, not independently reviewed.** This unit is the specification of the DM3 digital video
 board as the IRIX 6.5 software for Tezro, Onyx 350 and Origin 3000 hosts sees it. It is written so that someone who
 has not seen a binary can model the board. Every fact carries a grade; every gap is listed in
-questions.md. No DM3 hardware was available; nothing here was read from a running board.
+[questions.md](questions.md). No DM3 hardware was available; nothing here was read from a running board.
 
 ## Grades
 
@@ -12,7 +12,7 @@ questions.md. No DM3 hardware was available; nothing here was read from a runnin
 | **established** | stated by a published document (title, number, revision, printed page), or by the PROM or kernel text read in full |
 | **software expectation** | read in full from a shipped IRIX binary: what that software requires or does. It does not say what the hardware does. The `registers.toml` file grades these `established`, because the repository's scale has no separate word; its `doc` strings say which kind each is |
 | **inferred** | reasoned; the reasoning is given |
-| **unknown** | not settled; the route that would settle it is in questions.md |
+| **unknown** | not settled; the route that would settle it is in [questions.md](questions.md) |
 | **observed** | printed by a published `hinv` or PROM-console capture from a real machine, for that machine only. Used only for captures |
 
 Reset values: no shipped software reads a reset value of any DM3 register, and none is known. A read taken after
@@ -24,12 +24,12 @@ firmware or driver initialisation is not a reset value.
 |---|---|
 | [placement.md](placement.md) | where the DM3 sits on a Tezro, an Onyx 350 and an Origin 3000: slot, widget number, bridge, identity words the PROM and kernel read, interrupt and DMA targets |
 | [video-paths.md](video-paths.md) | the video input and output paths: jacks, the LVDS links to the video breakout box, timings, packings, colour conversion, genlock, UST and MSC |
-| vbob.md | the control channel to the video breakout box |
-| dma.md | map RAM, the DMA pipes, the status ring, start, stop and abort |
-| interrupts.md | the three interrupts, the error cause word, the status-ring flags and what software does with each |
-| firmware-load.md | the eight FPGA configurations, how they are loaded, the identity text, the board-reset sequence |
+| [vbob.md](vbob.md) | the control channel to the video breakout box |
+| [dma.md](dma.md) | map RAM, the DMA pipes, the status ring, start, stop and abort |
+| [interrupts.md](interrupts.md) | the three interrupts, the error cause word, the status-ring flags and what software does with each |
+| [firmware-load.md](firmware-load.md) | the eight FPGA configurations, how they are loaded, the identity text, the board-reset sequence |
 | [registers.toml](registers.toml), [registers.md](registers.md) | the register map of the 16 MiB widget window; the generated C header is `generated/c/dm3.h` |
-| questions.md | every open item with the smallest read-only test that would settle it |
+| [questions.md](questions.md) | every open item with the smallest read-only test that would settle it |
 
 ## Sources
 
@@ -96,7 +96,7 @@ products: `'8'` is the Onyx 350 graphics blade, `'9'` the Tezro; `'7'` is expect
 character an Onyx 350 module with a DM3 reports is **inferred** `'7'` (the base and expansion modules); no
 capture prints it.
 
-NIC part number consequences are in firmware-load.md: the library's HDOC image and one status
+NIC part number consequences are in [firmware-load.md](firmware-load.md): the library's HDOC image and one status
 bit depend on the middle and last dash groups of the `Part` text; a part whose middle group is 1927 or 1928 takes the
 non-1653 branches (the `_fast` HDOC images, status bit 17 left set).
 
@@ -107,12 +107,12 @@ Every register is a 32-bit word; each window store is followed by `sync`. Full m
 
 | Offset | Block | Page |
 |---|---|---|
-| `0x04` to `0x3c` | standard Crosstalk widget words: identification (`0x04`), status (`0x0c`), control (`0x24`), request timeout (`0x2c`), interrupt destination (`0x34`, `0x3c`) | interrupts.md |
-| `0x5c` to `0x9c` | XG: interrupt vectors, configuration word, error cause, water mark, map-RAM error address, one-wire identity port | interrupts.md, firmware-load.md |
-| `0x100000` | map RAM, one word per 16 KiB page of the board's own DMA address space | dma.md |
-| `0x120000` | GIF FPGA programming and status | firmware-load.md |
-| `0x800000` to `0x803fff` | GIF register file: 64-bit slots at an 8-byte stride, software reaches the low word at slot base plus 4. Core file and DMA pipes, packer and unpacker (`0x800800`, `0x801000`), VIF (`0x801800`), HDOC (`0x802000`), input and output colour converters (`0x802800`, `0x803000`), CLINK (`0x803800`) | dma.md, [video-paths.md](video-paths.md), vbob.md |
-| `0x880004` | data port for the seven FPGAs behind the GIF | firmware-load.md |
+| `0x04` to `0x3c` | standard Crosstalk widget words: identification (`0x04`), status (`0x0c`), control (`0x24`), request timeout (`0x2c`), interrupt destination (`0x34`, `0x3c`) | [interrupts.md](interrupts.md) |
+| `0x5c` to `0x9c` | XG: interrupt vectors, configuration word, error cause, water mark, map-RAM error address, one-wire identity port | [interrupts.md](interrupts.md), [firmware-load.md](firmware-load.md) |
+| `0x100000` | map RAM, one word per 16 KiB page of the board's own DMA address space | [dma.md](dma.md) |
+| `0x120000` | GIF FPGA programming and status | [firmware-load.md](firmware-load.md) |
+| `0x800000` to `0x803fff` | GIF register file: 64-bit slots at an 8-byte stride, software reaches the low word at slot base plus 4. Core file and DMA pipes, packer and unpacker (`0x800800`, `0x801000`), VIF (`0x801800`), HDOC (`0x802000`), input and output colour converters (`0x802800`, `0x803000`), CLINK (`0x803800`) | [dma.md](dma.md), [video-paths.md](video-paths.md), [vbob.md](vbob.md) |
+| `0x880004` | data port for the seven FPGAs behind the GIF | [firmware-load.md](firmware-load.md) |
 
 ## 4. What software needs, minimally
 
@@ -124,7 +124,7 @@ implementation has to supply (all **software expectation** unless marked):
 2. A one-wire identity reader at window offset `0x9c` returning text containing `Name:XT-DIGVID` and a `Part:`
    field of the form `030-NNNN-00N`.
 3. The GIF configuration port, per-FPGA select, port and ready bits that make every poll of
-   firmware-load.md succeed, and the GIF identification `0x474946` at `0x800084`.
+   [firmware-load.md](firmware-load.md) succeed, and the GIF identification `0x474946` at `0x800084`.
 4. Three interrupts wired to the widget's destination: the XG error interrupt and one video interrupt per pipe.
 5. The status ring in host memory and the CLINK message words, so a transfer start can complete.
 6. A VBOB endpoint that answers the control channel, with a locked reference for the standard in use.
