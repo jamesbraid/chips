@@ -20,6 +20,32 @@ The processor manuals (NEC VR10000 and VR12000, MIPS R10000) are the usual owner
 
 Bits 31:16 of PRId are outside the fields these sources test, and this page says nothing about them.
 
+## How IRIX `hinv` turns the identity words into text (established, IRIX 6.5.30 `/sbin/hinv`)
+
+Read in full from the shipped 6.5.30 `hinv` program (n32, sha256 `4f430d6c4da73656...`). Every address below is in that file.
+
+- The lookup (`0x10008e94`) builds the key `implementation << 8 | major << 4 | minor` from PRId bits 15:0 and walks a table of `{name, lower bound}` records from the top, returning the first record whose bound the key reaches. The CPU table is at `0x100116d8`: bound `0x1000` (the name at `0x10010bf0` is R8000), `0x0f30` R16000, `0x0f00` R14000, `0x0e00` R12000, `0x0900` R10000, then the older parts. The FPU table is at `0x10011780` with the same bounds and the names R8010, R16010, R14010, R12010 and R10010. There is no entry for an "A" part.
+- The CPU printer (`0x10008f00`) prints the revision as `major.minor` straight from PRId bits 7:4 and 3:0, except under implementation `0x0f`, where a major of 3 or more prints as major minus 2 (`sltiu` against 3 at `0x10008fa8`, `addiu -2` at `0x10008fb0`). So a printed R16000 `3.0` is the raw revision byte `0x50`, and a printed R14000 can only be major 1 or 2.
+- The FPU printer (`0x10008fbc`): when the FPU word's implementation is `0x09` and the CPU's implementation is `0x0e` or `0x0f`, the lookup key takes the CPU's implementation and keeps the FPU's own revision byte (`0x10009038` to `0x10009098`). An R12000, R14000 or R16000 whose floating-point word still says `0x09` therefore prints as an R12010, R14010 or R16010, with the FPU's own revision (`0.0` for the raw word `0x0900`).
+
+Which kernel code hands `hinv` the words (see the notes after the table) was not re-read for this page.
+
+## PRId words by part, as the printed revisions imply them (inferred)
+
+The implementation byte and the printing rule above give the raw PRId low 16 bits of each part from the revision a `hinv` listing prints. This is **inferred** for every row: it applies the established print rule to a printed revision, and the kernels of the Indigo2 IMPACT (IP28) and O2 (IP32) were not read to confirm they hand `hinv` the raw word. Machine columns come from published `hinv` postings, collected secondhand for this section and not re-cited by message identifier here (settle by citing them; see Unknown below). Rows with a raw word printed by software are marked.
+
+| Part and printed revision | PRId low 16 bits | Seen printed on | Raw word printed by software |
+|---|---|---|---|
+| R10000 2.4, 2.5, 2.6, 2.7 | `0x0924`, `0x0925`, `0x0926`, `0x0927` | Indigo2 IMPACT, O2, Octane, Origin 200 | none |
+| R10000 3.1, 3.4 | `0x0931`, `0x0934` | Octane, Origin 200, Origin 2000, Onyx2, O2 (3.4) | none |
+| R12000 2.1, 2.3, 2.5 | `0x0e21`, `0x0e23`, `0x0e25` | O2, Octane, Origin 200, Origin 2000, Onyx2 | `0x0e23` on an O2 (NetBSD print, above) |
+| R12000 3.3, 3.5 | `0x0e33`, `0x0e35` | Octane, Octane2, Origin 2000, Onyx2, Origin 3000, O2 (3.5) | `0x0e35` on a 360 MHz Origin 200 (Linux print, below) |
+| R14000 1.4 | `0x0f14` | Origin 2000, Onyx2 (500 MHz) | none |
+| R14000 2.3, 2.4 | `0x0f23`, `0x0f24` | 2.3: Fuel (500 MHz), Octane (550 MHz); 2.4: Octane and Octane2 (500, 600 MHz), Origin 300 (500, 600 MHz) | none held |
+| R16000 2.1, 2.2, 3.0 | `0x0f41`, `0x0f42`, `0x0f50` | Origin 350, Onyx 350, Onyx4, Tezro | `f50` printed by the IP35 PROM on a 1.0 GHz Tezro ([R16000 page](../r16000/README.md)) |
+
+Notes. The Fuel PROM and the Origin 300 PROM carry the R14000 revisions as `f23` and `f24` in their own printed CPU records, which agrees with the rows above (inferred; those PROM images were not re-read for this page). The floating-point word is `0x0900` for the two raw prints (O2 R12000 2.3, Origin 200 R12000 3.5). For every other part it is **unknown**: the Octane inventory path is reported to read the floating-point implementation register directly and to print `0.0` for the revision, and the Origin, Fuel and Tezro path to copy the CPU word into the FPU line, so those prints say nothing about the raw register (inferred; the kernel inventory code was not read for this page). A model of any of these parts presents `0x0900` as a labelled choice, not as a measurement.
+
 ## Printed identity on one O2
 
 NYCBUG record 5290 prints, for an O2 with an R12000 booted from a NetBSD netboot:
@@ -42,7 +68,7 @@ The driver applies these fields to the R16000 with no separate case. That is a s
 
 ## Unknown, and what would settle it
 
-- **Which revision each part and clock prints.** The revision list per part comes from public `hinv` postings. For the O2 modules the postings are cited by message identifier in [the O2 section below](#r12000-and-r12000a-modules-in-the-o2); for the other machines this page did not collect them. Settled by citing the postings with their message identifiers.
+- **Which revision each part and clock prints.** The revision list per part comes from public `hinv` postings. For the O2 modules the postings are cited by message identifier in [the O2 section below](#r12000-and-r12000a-modules-in-the-o2); the machine columns of the table above were collected secondhand and have no message identifiers here. Settled by citing the postings with their message identifiers.
 - **Whether the R12000 revision 3 parts have a secondary-cache syndrome field in performance control 0, and whether any system software reads it.** Not checked. Settled by the processor manual section for those revisions and by reading the IRIX kernel's cache-error path.
 - **Floating-point word for the R16000 and for parts other than the one O2 print.** No raw R16000 FPU word was read. Printed FPU names and revisions for the 1.0 GHz R16000 are in [devices/r16000/README.md](../r16000/README.md); they come from firmware display data, and the two prints disagree. Settled by a Linux or BSD boot line that prints the FPU revision from a raw read on that part.
 - **Config fields other than SS and SB** (the clock-ratio fields, K0, and the mode bits). No Linux or BSD print of them was checked. Settled by a raw Config read or a boot line that prints it, per part.
