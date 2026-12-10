@@ -456,6 +456,8 @@
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":732,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":733,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":734,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
+{"doc":"devices/r10000_diagnostic/README.md#r14000-and-r16000","grade":"named-only","row":735,"section":"R14000 and R16000","state":"To do"}
+{"doc":"devices/r10000_diagnostic/README.md#r14000-and-r16000","grade":"named-only","row":736,"section":"R14000 and R16000","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":737,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":738,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":739,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -2477,6 +2479,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":5962,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":5965,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":5973,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
+{"doc":"devices/r10000_diagnostic/README.md#r14000-and-r16000","grade":"named-only","row":5990,"section":"R14000 and R16000","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":5994,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#173-every-way-the-ioctl-path-can-fail-and-what-the-driver-does","grade":"named-only","row":5995,"section":"17.3 Every way the ioctl path can fail, and what the driver does","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":6005,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
@@ -5710,6 +5713,8 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19167,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":19168,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":19169,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
+{"doc":"devices/r10000_diagnostic/README.md#r14000-and-r16000","grade":"named-only","row":19170,"section":"R14000 and R16000","state":"To do"}
+{"doc":"devices/r10000_diagnostic/README.md#r14000-and-r16000","grade":"named-only","row":19171,"section":"R14000 and R16000","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":19172,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":19173,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":19174,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -6579,6 +6584,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":24662,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":24682,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":24701,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
+{"doc":"devices/r10000_diagnostic/README.md#r14000-and-r16000","grade":"named-only","row":24718,"section":"R14000 and R16000","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":24722,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#173-every-way-the-ioctl-path-can-fail-and-what-the-driver-does","grade":"named-only","row":24723,"section":"17.3 Every way the ioctl path can fail, and what the driver does","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":24756,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
@@ -7816,6 +7822,8 @@
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":32588,"section":"Answer","state":"To do"}
 {"doc":"platforms/ip22/prom-software.md#images-and-differences-from-51-rev-b","grade":"named-only","row":32589,"section":"Images and differences from 5.1 Rev B","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":32591,"section":"Evidence and its limits","state":"To do"}
+{"doc":"devices/r10000_diagnostic/README.md#r14000-and-r16000","grade":"named-only","row":32593,"section":"R14000 and R16000","state":"To do"}
+{"doc":"devices/r10000_diagnostic/README.md#r14000-and-r16000","grade":"named-only","row":32594,"section":"R14000 and R16000","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":32595,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":32596,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":32597,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -9609,6 +9617,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":37518,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":37521,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":37529,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
+{"doc":"devices/r10000_diagnostic/README.md#r14000-and-r16000","grade":"named-only","row":37546,"section":"R14000 and R16000","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":37550,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#173-every-way-the-ioctl-path-can-fail-and-what-the-driver-does","grade":"named-only","row":37551,"section":"17.3 Every way the ioctl path can fail, and what the driver does","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":37559,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
@@ -12256,6 +12265,8 @@
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":50259,"section":"Answer","state":"To do"}
 {"doc":"platforms/ip22/prom-software.md#images-and-differences-from-51-rev-b","grade":"named-only","row":50260,"section":"Images and differences from 5.1 Rev B","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":50262,"section":"Evidence and its limits","state":"To do"}
+{"doc":"devices/r10000_diagnostic/README.md#r14000-and-r16000","grade":"named-only","row":50264,"section":"R14000 and R16000","state":"To do"}
+{"doc":"devices/r10000_diagnostic/README.md#r14000-and-r16000","grade":"named-only","row":50265,"section":"R14000 and R16000","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":50266,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":50267,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":50268,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -12907,6 +12918,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":54875,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":54895,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":54914,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
+{"doc":"devices/r10000_diagnostic/README.md#r14000-and-r16000","grade":"named-only","row":54931,"section":"R14000 and R16000","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":54935,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#173-every-way-the-ioctl-path-can-fail-and-what-the-driver-does","grade":"named-only","row":54936,"section":"17.3 Every way the ioctl path can fail, and what the driver does","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":54969,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
@@ -15749,6 +15761,8 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":66763,"section":"Graded register table","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":66767,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":66787,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/r10000_diagnostic/README.md#r14000-and-r16000","grade":"named-only","row":66813,"section":"R14000 and R16000","state":"To do"}
+{"doc":"devices/r10000_diagnostic/README.md#r14000-and-r16000","grade":"named-only","row":66814,"section":"R14000 and R16000","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":66815,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":66816,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":66817,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -16470,6 +16484,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":71432,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":71452,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":71471,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
+{"doc":"devices/r10000_diagnostic/README.md#r14000-and-r16000","grade":"named-only","row":71488,"section":"R14000 and R16000","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":71492,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#173-every-way-the-ioctl-path-can-fail-and-what-the-driver-does","grade":"named-only","row":71493,"section":"17.3 Every way the ioctl path can fail, and what the driver does","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":71526,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
@@ -19108,6 +19123,8 @@
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":84039,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":84040,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":84041,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
+{"doc":"devices/r10000_diagnostic/README.md#r14000-and-r16000","grade":"named-only","row":84042,"section":"R14000 and R16000","state":"To do"}
+{"doc":"devices/r10000_diagnostic/README.md#r14000-and-r16000","grade":"named-only","row":84043,"section":"R14000 and R16000","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":84044,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":84045,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":84046,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -20088,6 +20105,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":89453,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":89473,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":89492,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
+{"doc":"devices/r10000_diagnostic/README.md#r14000-and-r16000","grade":"named-only","row":89509,"section":"R14000 and R16000","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":89513,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#173-every-way-the-ioctl-path-can-fail-and-what-the-driver-does","grade":"named-only","row":89514,"section":"17.3 Every way the ioctl path can fail, and what the driver does","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":89547,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
