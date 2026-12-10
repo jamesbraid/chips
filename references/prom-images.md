@@ -75,6 +75,7 @@ The monitor labels come from the names of the segments cut from each bundle (the
 
 Notes:
 
+- **Publication dates.** The earliest public source, URL and date of the IP12 and IP20 images are not established. The held copies came from community firmware mirrors and ROM-set archives retrieved in 2026, and the mirror file dates are mirror times, not publication dates; no SGI ftp path and no dated Usenet post naming the files was found. A dated post or an archive listing that names the part number would settle it.
 - The `d7ffc8e1…` file is the 070-9101-011 image with every 16-bit pair swapped; swapping it back reproduces sha `333a0b2e…` byte for byte (checked 2026-11-22).
 - The IP22 5.1 Rev B image (`be6b22c3…`) circulates both as 070-8127-002 and, in one public ROM-set archive, under the file name `ip22prom.070-1367-002.bin`; the bytes are the same. The IP22 5.3 Rev E image (`7b3eb338…`, part 070-1367-012) is a 2005 community dump of the part, and the same bytes sit in the same ROM set.
 - IP32 rows with part `ip32prom.image` are the flash images shipped inside IRIX installation tools and patches (size is that of the shipped file, not the 512 KiB flash); the `rev4.18` row is a raw flash dump. Both 4.18 banners carry the same version number but are different files.
