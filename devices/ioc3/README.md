@@ -508,6 +508,9 @@ expect. Each row's grade is in [devices/ioc3/registers-extra.toml](registers-ext
   B's. Each is 16 KB. Inside a page the seven serial registers keep the main block's order and four-byte stride. Through
   the alias, the transmit consume index, the receive produce index and the 16550 shadow are read-only. **Unknown.**
   Neither the Linux header nor the OpenBSD header names these alias pages, and no held source does, so the alias layout is not established here. A read of the IOC3 specification or of the IRIX driver's use of the alias window would settle it.
+  The IRIX side is settled as far as the census reaches: across the IP27, IP30 and IP35 objects in the census (`ioc3`, `sio_ioc3`, `ioc3_pckm`, `ioc3ei`, `if_ef`, `ecpplp`) no access lies between `0x4000` and `0xffff`
+  (the census offsets run `0x1c` to `0x150`, then `0x20152` upward, plus five rows at `0x200004` to `0x200044`), so no shipped IRIX code depends on the alias pages. **Established** for that coverage (the scan follows direct window
+  pointers; an access through a register-held index is recorded at its family base). The alias layout itself stays unknown, and an emulator can leave the pages unmapped; a guest that does not touch them cannot tell.
 - **Byte-bus selects.** Four byte-wide device windows sit at `0x80000`, `0xa0000`, `0xc0000` and `0xe0000`. The
   strobe length is set in the control register. A clock window must be accessed at byte width. On the Origin 200,
   select 0 holds a 32 KB non-volatile RAM with a clock in its top bytes, which the published block diagram labels
@@ -517,6 +520,18 @@ expect. Each row's grade is in [devices/ioc3/registers-extra.toml](registers-ext
   are the parallel port: its pass-through at 18, two DMA contexts at 19 and 20, and a PCI error at 21. Bit 22 is the
   shared keyboard and mouse. Bit 27 is the real-time output pulse and bit 28 the real-time input pulse. The bit
   names are in `SIO_IR_SRC_*`. **Inferred.**
+- **Arming one UART alone (16550 mode).** The Linux multifunction driver does the following for each port, and the Linux 8250 driver then treats the port as a plain 16550A: clear the DMA-enable bit
+  (`0x10000000`, bit 28) in the port's serial control register (`0xb8` for A, `0xd4` for B), wait about 1 ms for the mode switch, drive the RS-232/RS-422 select pins 6 and 7 low (after setting them as outputs through the GPIO control-set register `0x34`; Linux's
+  comments give pin 6 to port A and pin 7 to port B, the opposite of the order in the GPIO bullet below, which follows IRIX's `ioc3_set_proto`), and enable the port's pass-through source with a write of its bit to the interrupt-enable-set register `0x20` (bit 6 for
+  port A, bit 15 for port B). The two bits are level sources that follow the 16550's interrupt output, so there is no acknowledge write; masking is a write of the bit to `0x24`. The interrupt handler reads the
+  pending word `0x1c` and the enable word `0x20` and takes their AND, which implies `0x20` reads back the enabled set. The UART registers are the byte-wide block at `0x20178` (A) and `0x20170` (B) with the
+  `^ 3` lane rule, and the clock is 22 MHz / 3. **Inferred**: Linux `drivers/mfd/ioc3.c`, `drivers/tty/serial/8250/8250_ioc3.c` and `arch/mips/include/asm/sn/ioc3.h` (db2ddb87), a driver's expectation and not a measurement.
+  The pair per UART is therefore (`0x1c` bit 6 or 15, `0x20`/`0x24` bit 6 or 15) plus the 16550's own interrupt-enable register; whether the 16550 output is also gated by a modem-control bit (OUT2) inside the
+  IOC3 block is **unknown** (the shadow register `0xd0` names bit `0x08000000` as OUT2 but no source says it gates the line).
+- **How IRIX arms the ports (IP27 `sio_ioc3.o`).** IRIX's base I/O serial driver programs the ring registers (`0xb0` to `0xd0`) rather than the 16550 pass-through, and calls the IOC3 interrupt-connect routine twice with one handler pointer (loaded from the object's small-data area; read as the serial interrupt routine, inferred), with the
+  mask `0x1ff` (all nine port A sources, call at `0xc2c`) and `0x3fe00` (all nine port B sources, call at `0xce8`), each only when subdevice-enable bit 4 (port A) or bit 5 (port B) is set
+  (`ioc3_subdev_enabled` calls with 4 and 5). The per-port enable shadow sits in the port record at +144, and `enable_intrs` (`0x8c`) and `disable_intrs` (`0xdc`) pass changes to `ioc3_write_ireg`. **Established**
+  (read). A guest that wants IRIX's way must therefore use the ring registers, not the pass-through bit.
 - **Acknowledge rules.** Latched sources clear when software writes a one to their status bit. The level-following
   bits do not: a port's 16550 pass-through (bits 6 and 15) and the parallel pass-through (bit 18) follow their
   sub-block, so a write to them does nothing. The transmit-ring-empty bits (0 and 9) are levels too. **Inferred.**
