@@ -574,7 +574,11 @@ small-data pointers hold `0x9000_0000_1800_0000` plus the offset).
 The offset alone does not name the block: `0x90` is BERR_MISC in the processor-interface block and WID_PIO_RTO_ADDR in the widget
 block, and `dobuserr_common` reads both. It also reads WID_ERR_CMDWORD, WID_ERR_UPPER and WID_ERR_LOWER as 32-bit words at `+0x44`,
 `+0x14` and `+0x1c` (`lw` at `0xa8000000200179d0`, `0xa8000000200179ec`and`0xa800000020017a08`), and MEM_ERR and BAD_MEM as `ld` at `0xa800000020017a54`
-and `0xa800000020017a68`. `badaddr` stores zero to WID_ERR_CMDWORD, reads WID_ERR_TYPE, does one `ld` from widget offset 0 into register zero,
+and `0xa800000020017a68`.
+The three 32-bit reads are all at slot offset +4 of an 8-byte register (`+0x44` of `+0x40`, `+0x14` of `+0x10`, `+0x1c` of `+0x18`), the low
+word of the big-endian doubleword; none reads an upper (+0) word. That matches the
+Bridge family's own access rule (32-bit word at slot +4, see [devices/bridge/README.md](../bridge/README.md)); whether a doubleword read of such a
+slot returns the same low-word data on silicon is not shown by this routine (**unknown**). `badaddr` stores zero to WID_ERR_CMDWORD, reads WID_ERR_TYPE, does one `ld` from widget offset 0 into register zero,
 writes the saved WID_ERR_TYPE back, reads and writes back CAUSE, does the probed access, issues a sync, and branches to `baerror`
 (`0xa80000002000f728`) if CP0 Cause bit 14 (IP6) is pending or CAUSE bit 16 is set.
 
