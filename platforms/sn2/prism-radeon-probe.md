@@ -6,7 +6,7 @@ What the DRM `radeon` driver reads and requires, in order, when it binds an AGP 
 
 ## 1. The ISO's kernel
 
-Version string in `vmlinux`: `Linux version 7.3.0-epic1-SN2-GPU-eb5ca12536d3-ia64`, built with GCC 14.2.0 for IA-64. **No kernel configuration ships**: there is no `/boot/config-*`, no embedded config in `vmlinux` (none of `IKCFG_ST`, `config.gz`, `kernel_config`), and the root has only the `proc_config.gz(5)` manual page. The values below are therefore read from what does ship, the module tree and the symbol table, and each is *inferred* from that evidence.
+Version string in `vmlinux`: `Linux version 7.3.0-epic1-SN2-GPU-eb5ca12536d3-ia64`, built with GCC 14.2.0 for IA-64. **No kernel configuration ships**: there is no `/boot/config-*`, no embedded config in `vmlinux` (none of `IKCFG_ST`, `config.gz`, `kernel_config`), and the root has only the `proc_config.gz(5)` manual page. The values below are therefore read from what does ship, the module tree and the symbol table, and each is *inferred* from that evidence, except the page size, which is *established* as software from the ELF symbol size.
 
 | Option | Value | Evidence |
 |---|---|---|
@@ -19,7 +19,21 @@ Version string in `vmlinux`: `Linux version 7.3.0-epic1-SN2-GPU-eb5ca12536d3-ia6
 | `CONFIG_VGA_CONSOLE` | `y` | `vgacon.ko` in `modules.builtin`; `vgacon_startup` and the VGA arbiter in `System.map` |
 | `CONFIG_DRM_FBDEV_EMULATION` | `y` | `drm_kms_helper.ko` has the `fbdev_emulation` parameter; `drm_client_lib.ko` starts the fbdev client by default; `radeon.ko` calls `drm_client_setup` |
 | `CONFIG_FB_RADEON` | `m`, blacklisted | `radeonfb.ko` exists; `modprobe.conf` blacklists it |
-| page size | 16 KiB | `empty_zero_page` is `0x4000` bytes in the symbol table |
+| page size | 16 KiB, *established* | `empty_zero_page` has ELF symbol size 16384 in `vmlinux` (`readelf -Ws`); the source declares it `[PAGE_SIZE]` (`include/linux/pgtable.h:2056`, `mm/mm_init.c:64`) |
+
+Retained extracts the table relies on, all from the ISO with sha256 `4fde2ed38816307ff1b33fbcb2a0cb4a97f80de13edfab0aabfa9f107d98d898`:
+
+| Extract | sha256 |
+|---|---|
+| `vmlinux-7.3.0-epic1-SN2-GPU-eb5ca12536d3-ia64` | `2ffaeef5697badfcbc7d79af4cac2593f7024d6bd6afa14dddf403d4aeb6c021` |
+| `modules.builtin` | `d30bdd4c894f7da2d8027cb414e4b29894f721425f8575faf6bbd534d2af2b68` |
+| `modules.dep` (the full file; the graphics lines are kept as `modules.dep.graphics`, sha256 `1a7a16a7d7b85001c26896233e680aa0ea9abda32fd97533961796229c7e6bc6`) | `151b5b4e2c46caeab6db03945f6f4c5de4539f91023fcb08dee4fcf554021104` |
+| `radeon.ko` | `92cd0808642a9c078f356f3664642ebcfd0aedeb0ea5f02b24522c3e2da4ecc0` |
+| `sgi-agp.ko` | `6401ee6982513ab41a249c7a05dcb32764d3ec5536338005a3d6bee28171e13c` |
+| `System.map-7.3.0-epic1-SN2-GPU-eb5ca12536d3-ia64` | `ce7bda075c986e3d3ed0654aa85be16b361b2c7e8fd131ad373df198c33dd8d0` |
+| `kernel-facts.txt` (version string, no embedded config, symbol facts) | `897bbc6f38550f1a537335f4398f4d8f47fa10cea231d1d1b8bfbc7f0ad7093b` |
+| `vmlinux-facts.txt` (second extraction: `vmlinux` hash, the config search) | `260d140bca5a51fd6e549b9c5fdf9170d7f4e3d0192084093cbf0b7e88510b6b` |
+| `empty_zero_page-readelf.txt` (the `readelf -Ws` line) | `06628e14ea6f2dd35adb51230e0c3ef49f1684a7af0331f96b8ea1ae985ed8c3` |
 
 **Firmware.** `radeon.ko` asks for `radeon/R300_cp.bin` (R300, R350, RV350, RV380 and the RS400/RS480) through `request_firmware` (`r100.c:1042-1049`, `:1085`); no microcode is built in (no `R300_cp` string in `vmlinux`). The root filesystem has `/lib/firmware/radeon/R300_cp.bin`, 2048 bytes, sha256 `c3e2184fe221a1ee872075fef7e4a1e71860a7f87823801339d5be010d524fe5`, and `R420_cp.bin`, 2048 bytes, `76ca2621fe624524e4c09f4b1e7f71ae84bce435abcb50cc8e52814f7b54ca14`. The initrd holds none of `radeon`, `agpgart`, `sgi-agp` or `radeon/` firmware, so it is read after the root is mounted.
 
