@@ -82,6 +82,7 @@
 |---|---|---|
 | [dual-processor.md](ip30/dual-processor.md) | IP30 dual-processor Octane: start-up, HEART and module facts | How a two-processor Octane (IP30 with two R10000 or R12000 parts) starts its second processor, what the HEART... |
 | [flash.md](ip30/flash.md) | IP30 boot flash | The IP30 boot PROM sits in flash that the Bridge chip drives. |
+| [prom-boot-tune.md](ip30/prom-boot-tune.md) | IP30 PROM 6.5 Rev 4.17: the boot tune and the one read that checks it | What the Octane PROM does to the RAD audio chip at power-on, in what order, and why a single read of one register... |
 | [prom-console-input.md](ip30/prom-console-input.md) | IP30 PROM: keyboard detection and the console choice with no keyboard | Question answered: on an Octane (IP30), how does the PROM find out that no PS/2 keyboard is attached to the IOC3... |
 | [prom-environment.md](ip30/prom-environment.md) | IP30 PROM environment: the DS1687 NVRAM and the flash PDS | Question answered: where does the Octane (IP30) PROM keep its environment variables, how is the store protected, and... |
 | [prom-keyboard-diagnostic.md](ip30/prom-keyboard-diagnostic.md) | IP30 PROM: the "IOC3 keyboard/mouse" power-on test and the "Diagnostics failed" stop | What the 6.5.30 Octane (IP30) PROM's "IOC3 keyboard/mouse" power-on test reads and writes, when it fails with no... |
@@ -154,6 +155,7 @@
 | [prom-md-config.md](ip35/prom-md-config.md) | IP35 PROM: every write to the memory controller's bank configuration during boot | Question. |
 | [prom-memory-bringup.md](ip35/prom-memory-bringup.md) | IP35 PROM 6.210: the order of everything written to the memory controller before bank 0 is used, with the waits | Question. |
 | [prom-module-ids.md](ip35/prom-module-ids.md) | IP35 PROM: how module ids are formed, and what the duplicate rack/bay check compares | Question. |
+| [prom-partition-fences-and-reset.md](ip35/prom-partition-fences-and-reset.md) | IP35 PROM 6.210: the router flag word, the partition fence step, and what a reset leaves behind | How the Origin 3000-family PROM marks routers it has already seen, which hubs it lets a network reset reach, what a... |
 | [prom-rack-bay-consistency.md](ip35/prom-rack-bay-consistency.md) | IP35 PROM: what "L1 provides an inconsistent rack and bay location" compares, and when it runs | This page reads the PROM routine that prints the message `peer_iobrick_type_get: L1 provides an inconsistent rack... |
 | [prom-router-role-flags.md](ip35/prom-router-role-flags.md) | IP35 PROM: how the router role bits are stored, read back and printed, and what the L1 `router` command reports | This page records where the Origin 3000 PROM keeps a router's repeater and MetaRouter flags after discovery, which... |
 | [prom-tod-clock.md](ip35/prom-tod-clock.md) | IP35 PROM 6.210: reading the time-of-day clock | Scope. |
