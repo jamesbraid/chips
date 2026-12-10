@@ -40,6 +40,19 @@ C-brick PIMM presents, and the `hinv` text a C-brick with that part prints, are 
 processors is held (the 500 MHz R14000 captures are an Origin 300 and a Fuel). Settled by a `hinv -v` or a PROM
 `cpuinfo` from such a C-brick, or a PIMM part list.
 
+**500 MHz cache size, from SGI documents (established).** The internal technical configuration manual `108-0266-001` (printed
+p. 28) and the 2000 data sheet `2774` (PDF p. 4) list two PIMM options for the C-brick, a 400 MHz R12000A and a 500 MHz R14000,
+and the configuration manual gives 8 MiB per processor for both. So 8 MiB is the documented size for a 500 MHz C-brick PIMM. The
+`Speed 250` and `Tap 0xa` that `hinv` prints for it are **inferred**: the same revision 1.4 part at 500 MHz with 8 MB prints exactly that on
+Onyx2-family boards, and no C-brick capture at 500 MHz is held.
+
+**600 MHz PIMM, one capture (established as a software report).** A published `hinv` of one Onyx 3000 lists three C-bricks
+(modules `001c07`, `001c10` and `001c13`, boards `030-1604-005` and `-006`) with six PIMMs, `030-1734-001` (one) and `-002` (five). All twelve
+processors print `600 MHz R14000`, revision 2.4 (ten) or 2.3 (two), and `Scache: Size 8 MB Speed 300 Mhz  Tap 0xa`. The size is IRIX's reading of
+the processor's Config0 field, so it reports what the part presented, not a printed label. The 4 MB `Speed 300` prints at 600 MHz come from
+Origin 300 and Fuel boards, never a C-brick board, so cache size follows the board, not the clock. No SGI document lists a 600 MHz C-brick PIMM
+with a size; the PROM's 600 MHz 8 MiB row (`0x549cab85`) agrees with the capture but is not independent evidence.
+
 ## L1 USB channel
 
 **Established as printed** (`007-4363-001` p. 21; `007-3938-005` pp. 96-97). A C-brick L1 has one
