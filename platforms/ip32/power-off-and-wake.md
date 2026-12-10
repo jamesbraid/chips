@@ -2,7 +2,7 @@
 
 Question answered: (1) what supplies the mode-PROM pad 8 on the O2 CPU module, and whether that supply stays up through a software power-off; (2) how a user sets the wake alarm from IRIX and from the PROM, and whether the stock PROM 4.18 holds an alarm-set or power-off routine. Pad 8 is covered in [cpu-module-connector.md](cpu-module-connector.md) section 1; the byte-order question this serves is in [reset-byte-order.md](reset-byte-order.md).
 
-Sources: the public IRIX 6.5.7 source tree, read from `refs/irix-source/irix-6.5.7` (paths below are relative to it); the PROM 4.18 image (sha256 `11230c35…`, read from the local cache, never committed); the Maxim DS1685/DS1687 datasheet as summarised in [devices/ds1685/README.md](../../devices/ds1685/README.md); and the Library, searched for an O2 standby or power-supply description. Labels: **established**, **software expectation** (code), **inferred**, **unknown**. Nothing was run on hardware. The 6.5.22 and 6.5.30 trees were not read.
+Sources: the IRIX 6.5.7 source tree (kernel and PROM code, described by role below); the PROM 4.18 image (sha256 `11230c35…`, read from the local cache, never committed); the Maxim DS1685/DS1687 datasheet as summarised in [devices/ds1685/README.md](../../devices/ds1685/README.md); and the Library, searched for an O2 standby or power-supply description. Labels: **established**, **software expectation** (code), **inferred**, **unknown**. Nothing was run on hardware. The 6.5.22 and 6.5.30 trees were not read.
 
 ## Short answers
 
