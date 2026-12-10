@@ -98,8 +98,8 @@ passed on as a failure code that the result routine does not act on.
 self-test control word of the Itanium architecture manual (SDM rev 2.3 vol. 2, section 11.2.3, Figure 11-10, printed p. 2:295): 48 bits, `test_control` in
 bits 46:0 and the control-support bit `cs` in bit 47, ordered from the longest-running test at bit 0. A zero in an implemented bit runs the test, a one skips it,
 and PAL ignores unimplemented bits; PAL marks an implemented bit by returning it as zero. In 5.73 `cs` is set, bits 35:32 and 44:38 are implemented and
-every other `test_control` bit reads as one, so bit 42 is an implemented skip bit and guards entry 3 (`0xffeec200`) above. Whether the real SAL ever sets it is
-what the SAL-side OR on [the SHub 2 lookup page](../../../devices/shub/shub2-cpu-lookup.md) decides; this page's model needs it clear. Copying `r37` into
+every other `test_control` bit reads as one, so bit 42 is an implemented skip bit and guards entry 3 (`0xffeec200`) above. The SAL's OR into the word is zero
+in every case (section 4 below), so bit 42 stays clear. Copying `r37` into
 `r13` happens only when msr[0] bit 17 is clear (step 3 above).
 
 **The result routine `0xffebf000`** (not a test; established). `p8 = (r8 < 0)`. On failure (`p8`) it clears the top half of `ar.k7`, sets
