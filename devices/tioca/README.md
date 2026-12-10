@@ -33,6 +33,8 @@ layouts and so grades **established** as software definitions, never as silicon 
 | `0x40000000` and up, to 48 bits | AGP 48-bit direct window: node id, chiplet id and node offset taken straight from the bus address |
 | 64-bit PCI | bits 63:60 packet type (1 coherent memory, 2 non-coherent PIO), bit 55 swap (the provider marks it currently unused), bits 53:0 coretalk address |
 
+The path a processor access takes to this bridge, the windows the PROM sets up and what Linux touches are on [the PIO windows page](pio-windows.md).
+
 PIO windows (offsets in the TIOCA's widget space, constants `PIO_*`): internal registers 64 KiB, graphics write buffer, AGP DMA write and read
 buffers (diagnostics), PCI type 0 and type 1 configuration windows of 16 MiB, PCI I/O, and two PCI memory windows (one at a programmable
 PCI offset held in control 1 bits 31:24, one fixed to PCI 0 to `0xbfffffff`).
