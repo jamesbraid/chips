@@ -652,6 +652,7 @@
 {"doc":"devices/hub/README.md#widget-slot-and-device-lookups","grade":"understood","row":1087,"section":"Widget, slot and device lookups","state":"Done"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":1088,"section":"Graded register table","state":"To do"}
 {"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":1090,"section":"What decides it (established)","state":"To do"}
+{"doc":"devices/pic1/reset-values.md#register-by-register-2026-12-09","grade":"named-only","row":1094,"section":"Register by register (2026-12-09)","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":1095,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":1096,"section":"Interrupts to the processor","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":1100,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
@@ -5905,6 +5906,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19522,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":19523,"section":"Graded register table","state":"To do"}
 {"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":19525,"section":"What decides it (established)","state":"To do"}
+{"doc":"devices/pic1/reset-values.md#register-by-register-2026-12-09","grade":"named-only","row":19529,"section":"Register by register (2026-12-09)","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":19530,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":19531,"section":"Interrupts to the processor","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":19535,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
@@ -7864,6 +7866,7 @@
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"understood","row":32750,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":32751,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/divo/README.md#1-identity","grade":"named-only","row":32754,"section":"1. Identity","state":"To do"}
+{"doc":"devices/pic1/reset-values.md#register-by-register-2026-12-09","grade":"named-only","row":32758,"section":"Register by register (2026-12-09)","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":32759,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":32760,"section":"Interrupts to the processor","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":32764,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
@@ -12303,6 +12306,7 @@
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"understood","row":50421,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":50422,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/divo/README.md#1-identity","grade":"named-only","row":50425,"section":"1. Identity","state":"To do"}
+{"doc":"devices/pic1/reset-values.md#register-by-register-2026-12-09","grade":"named-only","row":50429,"section":"Register by register (2026-12-09)","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":50430,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":50431,"section":"Interrupts to the processor","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":50435,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
@@ -15706,6 +15710,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"understood","row":66627,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"understood","row":66628,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}
 {"doc":"devices/divo/README.md#1-identity","grade":"named-only","row":66631,"section":"1. Identity","state":"To do"}
+{"doc":"devices/pic1/reset-values.md#register-by-register-2026-12-09","grade":"named-only","row":66633,"section":"Register by register (2026-12-09)","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":66634,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":66635,"section":"Interrupts to the processor","state":"To do"}
 {"doc":"","grade":"named-only","row":66679,"section":"","state":"To do"}
@@ -19210,6 +19215,7 @@
 {"doc":"devices/hub/README.md#widget-slot-and-device-lookups","grade":"named-only","row":84291,"section":"Widget, slot and device lookups","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":84292,"section":"Graded register table","state":"To do"}
 {"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":84294,"section":"What decides it (established)","state":"To do"}
+{"doc":"devices/pic1/reset-values.md#register-by-register-2026-12-09","grade":"named-only","row":84297,"section":"Register by register (2026-12-09)","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":84298,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":84299,"section":"Interrupts to the processor","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":84303,"section":"Routines in the IP30 `heart.o` build","state":"To do"}

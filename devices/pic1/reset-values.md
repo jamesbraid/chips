@@ -15,7 +15,7 @@ The reset vector jumps to `0xbfc00200`. The accesses to PIC1 before the first ca
 
 | Address | Access | Value used? |
 |---|---|---|
-| `0xbfc00214`, `0xbfc00218` | word store `0x0f`, then byte load, at physical `0x1faa0000` (outside the register file) | the byte must read 0 to continue; otherwise the code stores `0x200` to `cpuctrl` in a loop (a reset request) |
+| `0xbfc00214`, `0xbfc00218` | word store `0x0f`, then byte load, at physical `0x1faa0000` (`dabr`, offset `0xa0000`) | the byte must read 0 to continue; otherwise the code stores `0x200` to `cpuctrl` in a loop (a reset request) |
 | `0xbfc00234`, `0xbfc00240` (error path only) | `cpuctrl` load, then store `0x200`, looping at `0xbfc00244` | taken only when the byte at `0x1faa0000` reads non-zero |
 | `0xbfc00250` | `parity_clear` store of 0: the first PIC1 register store on the continuing path | no |
 | `0xbfc00258` | `cpuctrl` load | **no**: the loaded register is never used; the load flushes the `parity_clear` write |
@@ -48,11 +48,51 @@ So, on the continuing path, the first PIC1 register store is `parity_clear` at `
 - **The flush read.** The PROM follows its PIC1 stores with a `cpuctrl` load, and the first such load (`0xbfc00258`) comes before any store to `cpuctrl`. It must complete without a bus error from reset. **Inferred**: no document
   states it; a read that raised a bus error would enter the exception vector at that instruction.
 - **`sysid` and `mode`.** Read-only registers that report the board's straps. Their values are board constants, not reset defaults. The schematic's sheet 8 is not held in the Library (searched by number and title),
-  so which pins feed them is **unknown**.
+  so which pins feed them is **unknown**. (Sheet 8, the PIC1 sheet, is now readable in the Library's scan of the schematic: it shows `CPU.FPPRES-` entering PIC1 but no pin I could identify as a `mode` or revision strap.)
+
+## Register by register (2026-12-09)
+
+Re-scanned on 2026-12-09 for the whole `0x1fa00000` window in the three PROM images, the 5.3 `kernel.o` and the graphics drivers, following `lui` bases ten instructions ahead and keeping
+the enclosing function name. The first accesses agree with the table above, and no PROM image reads a writable register and uses the value before the PROM has written it. A "flush" is a load whose result is thrown
+away. Rev C addresses unless named; Rev D and 070-8086-002 repeat the order at shifted addresses. [binary, established for the access order; nothing was measured on a board]
+
+| Register | First access in the PROM | Value read before first write? | Reset value |
+|---|---|---|---|
+| `cpuctrl` | flush load `0xbfc00258` (070-8086-002: `0xbfc00218`), then the whole-word store `0x0c00` at `0xbfc00264` | read first, value discarded; every value-using read follows the store | unknown |
+| `mode` | one read, `0xbfc15a20`, for the start-up banner | read-only strap, no write exists | unknown (a board constant, not a reset default) |
+| `sysid` | read `0xbfc002a4` (070-8086-002: `0xbfc00250`) | read-only, no write exists | unknown (board constant; the PROM branches on `rev` being nonzero, 1 or 2) |
+| `memcfg0`, `memcfg1` | stores `0x0f000f10` and `0x0f200f30` (`0xbfc00740`, `0xbfc0075c`) | **written first**; every read is later | unknown, never seen |
+| `parity_clear` | store of 0 at `0xbfc00250`, the first PIC1 store | write-only | not applicable |
+| `parity_error`, `parity_addr_cpu`, `parity_addr_dma` | first read at `0xbfc02654`, `0xbfc026b4`, `0xbfc026d4` | **cleared first** by the `parity_clear` stores above; the kernel reads them only after an error | unknown, never seen |
+| `dabr` | word store `0xf` at `0xbfc00214`, then byte load at `0xbfc00218` (absent from 070-8086-002: its first access is the store at `0xbfc06ea4`) | **written first**; the byte read returns what was stored | unknown, never seen |
+| `gdma_start` | store of 0 at `0xbfc06e90` | write-only | not applicable |
+| `gio_burst`, `gio_delay` | stores 1 and `0xf2` (`0xbfc00f1c`, `0xbfc00f2c`) | **written first**; no PROM or kernel path reads them (the kernel stores them in `intrnorm` and `elocore_exl_1`) | unknown, never seen |
+| `gio_slot0`, `gio_slot1` | none in any PROM; the kernel's `setgioconfig` stores them (`kernel.o 0x2c08`, `0x2c0c`) | never read by the PROM or kernel; only the diagnostic reads `gio_slot1` | unknown; the PROM's probes work in the reset state |
+| `refresh_timer` | none anywhere | never accessed | unknown |
+| `tw_trig`, `tw_status`, `tw_start`, `tw_mask`, `tw_subs` | none in the PROM or kernel | never accessed (diagnostic only) | unknown |
+| `vme_rmw` | none in the PROM; the kernel's byte read-modify-write helpers read it | a read with a side effect, after the PROM | not applicable |
+| `gdma_bufadr` to `gdma_nextdesc` | none anywhere | never accessed | unknown |
+
+**Result.** No register has an established reset value, and none has an inferred one: the PROM never depends on a value before its first write. The registers the PROM writes (or clears) before any
+value-using read are `cpuctrl`, `memcfg0`, `memcfg1`, `parity_error` and the two address registers, `dabr`, `gio_burst` and `gio_delay`: a guest running the PROM never sees their reset values. The ones it can see are the
+read-only `mode` and `sysid` (board constants) and the group never written by held PROM or kernel code (`gio_slot0`, `gio_slot1`, `refresh_timer`, `tw_*`), which the PROM and kernel never read either. A model may start every
+register at zero; that is an **approximation**, and no held software distinguishes it from any other start value except in three places, each a **software expectation**:
+
+- the flush load of `cpuctrl` before its first store must complete without a bus error;
+- byte 0 of `dabr` after a word store of `0xf` must read 0 (a plain big-endian register does; otherwise the PROM loops storing `0x200` to `cpuctrl`);
+- `sysid.rev` must be nonzero for the PROM to set `cpuctrl.refresh`, and 1 or 2 selects the refresh-speed bit.
+
+**The `dabr` byte probe.** The probe runs before the PROM's first `cpuctrl` store, so before the `bigendian` bit is set (the PROM ORs `0x0e` in and stores it at `0xbfc002cc`). The test passes on a plain big-endian register, which fits a check that the
+CPU and PIC1 agree on byte lanes before anything else is done. That reading is **inferred**: no document says why the PROM does it. It would make the byte-lane behaviour at reset, rather than any register value, the only reset
+state the first instructions depend on.
+
+**Smallest hardware test, if one is ever approved.** Reset values are only observable for registers firmware never writes. From the PROM monitor after a power-on, with no boot, read (word loads, no stores)
+`0xbfa20000`, `0xbfa20004` (`gio_slot0`, `gio_slot1`), `0xbfa80008`, `0xbfa8000c` (`tw_mask`, `tw_subs`), `0xbfa00004` and `0xbfa00008` (`mode`, `sysid`). Do not touch `0xbfa90000` (`vme_rmw`, read-triggered),
+`0xbfa80000` and `0xbfa80004` (`tw_status`, `tw_start`, side effects unknown), `parity_clear` or `gdma_start`. The first four would be reset values by the repository's rule; the last two are board constants. No Indigo is owned, so the route is unavailable.
 
 ## Still unknown, and what would settle it
 
 - Every writable register's value at reset. Route: the `hinv`-style "reset configuration" text of a hardware manual for PIC1 (none held), or a physical read-only dump at power-on of a register the PROM provably writes
   late (needs the owner's approval and a plan that avoids `parity_clear`, `gdma_start` and `vme_rmw`).
-- What the byte at `0x1faa0000` is. Route: schematic sheet 8 pin reading, not available here.
+- Why the PROM reads byte 0 of `dabr` back before it has written `cpuctrl` (see the table below). Route: none in held software.
 - Whether `refresh_timer` and the GIO slot registers need any programming on hardware. Route: the GIO specification's arbiter section for an Indigo option card, not held beyond chapter 2.
