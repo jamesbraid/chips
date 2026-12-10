@@ -349,7 +349,7 @@
 "FORCE1":["id value and the global initialisation list now names id as the report mask"],
 "FPC":["with unknown fpc type # rev"],
 "FUNCTION1":["id id takes its write in bits # #"],
-"FUN_5ffe0390":["id id and id it tests bit # of the first then rewrites bits # to # of the second sets bits # and # or bit # alone depending on that test clears bit # with an opcode id byte write to id and flushes"],
+"FUN_5ffe0390":["id the per board start routine of id unnamed in the file and called from id at id after the flash check issues three opcode id reads per pipe and keeps the answers id id and id it tests bit # of the first then rewrites bits # to # of the second sets bits # and # or bit # alone depending on that test clears bit # with an opcode id byte write to id and flushes"],
 "F_INTR":["sample the host clock into id and extend the ring word # to # bits id or id when word # is smaller than the low # bits of the previous value"],
 "FireLink":["pci vendor id device id an openhci usb host controller that openbsd reports at pci device # of the fuel s second xbridge head in place of the lucent part that other fuel boards carry"],
 "FlushAllCaches":["flushallcaches id arcs vector entry # calls through id here id that routine runs a id on its own uncached alias id from id and jumps there then walks each cache from the top index down instruction id id id"],
