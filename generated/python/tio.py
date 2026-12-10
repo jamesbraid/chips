@@ -1,7 +1,7 @@
 """generated from devices/tio/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 be045310740e205a890a6db6d46318d843561249267e6edaf146d6fbc5697b13
+input sha256 33e263f1f52f751b9d10fdeec52637dba3b0111fb474181190709c377016d19f
 TIO (NUMAlink I/O node ASIC of the Altix generation), as SGI's Linux platform code names its registers"""
 
 UNIT = 'tio'

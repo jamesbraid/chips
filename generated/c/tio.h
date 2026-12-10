@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 be045310740e205a890a6db6d46318d843561249267e6edaf146d6fbc5697b13 */
+/* input sha256 33e263f1f52f751b9d10fdeec52637dba3b0111fb474181190709c377016d19f */
 /* TIO (NUMAlink I/O node ASIC of the Altix generation), as SGI's Linux platform
  * code names its registers */
 #ifndef TIO_GEN_H
@@ -68,11 +68,15 @@
 #define TIO_ICE_FRZ_CFG_DISABLE_CONVEYOR_INPLACE (TIO_ICE_FRZ_CFG_DISABLE_CONVEYOR_MASK << TIO_ICE_FRZ_CFG_DISABLE_CONVEYOR_SHIFT)
 
 /*
- * Big-window translation table entries (`TIO_ITTE_BASE`, one entry per big
- * window number 0 to 7). An entry maps one 1 GiB window of the TIO's address
- * space onto a widget. The kernel defines a store macro (`TIO_ITTE_PUT`) and
- * reads a firmware-held copy of the entries to find the widget for a window; no
- * code read writes the register itself. The field positions are the macro's.
+ * Big-window translation table entries (`TIO_ITTE_BASE`, eight entries). An
+ * entry maps one 1 GiB window of the TIO's address space onto a widget. The
+ * SHub 1 PROM's window allocator uses entry n for big window n + 1 (node-offset
+ * bits 32:30 = n + 1, n = 0 to 6) and entry 7 for the high window (node offsets
+ * from 8 GiB), and its dma-flush initialiser reads entry w - 1 for window w;
+ * the kernel's `TIO_ITTE(bigwin)` macro indexes from 0 and is never used. The
+ * kernel defines a store macro (`TIO_ITTE_PUT`) and reads a firmware-held copy
+ * of the entries to find the widget for a window; no code read writes the
+ * register itself, the PROM does. The field positions are the macro's.
  */
 /* itte: rw64, reset unknown */
 /* established */

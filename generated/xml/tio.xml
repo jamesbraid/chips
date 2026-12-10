@@ -2,7 +2,7 @@
 <!-- generated from devices/tio/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 be045310740e205a890a6db6d46318d843561249267e6edaf146d6fbc5697b13 -->
+<!-- input sha256 33e263f1f52f751b9d10fdeec52637dba3b0111fb474181190709c377016d19f -->
 <genxml unit="tio" prefix="TIO" title="TIO (NUMAlink I/O node ASIC of the Altix generation), as SGI's Linux platform code names its registers">
   <doc>Offsets, field positions and constants are software definitions from SGI's Linux Altix platform code (header and driver, v5.3); the TIO's own register specification is not held. Only five registers are named by that code; `ni_llp_reset_en` is named by the SHub 1 PROM's own register-name table instead. Reset values are unknown throughout. Offsets are node offsets inside the TIO's address space, not CPU addresses.</doc>
   <struct name="NODE_ID" size="8" grade="established" register="yes" offset="0x90060e80" access="rw" reset="unknown">
@@ -21,7 +21,7 @@
     <field name="disable_conveyor" start="61" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="ITTE" size="8" grade="established" register="yes" offset="0xb0008800" access="rw" count="8" stride="8" reset="unknown">
-    <doc>Big-window translation table entries (`TIO_ITTE_BASE`, one entry per big window number 0 to 7). An entry maps one 1 GiB window of the TIO's address space onto a widget. The kernel defines a store macro (`TIO_ITTE_PUT`) and reads a firmware-held copy of the entries to find the widget for a window; no code read writes the register itself. The field positions are the macro's.</doc>
+    <doc>Big-window translation table entries (`TIO_ITTE_BASE`, eight entries). An entry maps one 1 GiB window of the TIO's address space onto a widget. The SHub 1 PROM's window allocator uses entry n for big window n + 1 (node-offset bits 32:30 = n + 1, n = 0 to 6) and entry 7 for the high window (node offsets from 8 GiB), and its dma-flush initialiser reads entry w - 1 for window w; the kernel's `TIO_ITTE(bigwin)` macro indexes from 0 and is never used. The kernel defines a store macro (`TIO_ITTE_PUT`) and reads a firmware-held copy of the entries to find the widget for a window; no code read writes the register itself, the PROM does. The field positions are the macro's.</doc>
     <field name="valid" start="16" size="1" type="uint" grade="established"/>
     <field name="widget" start="12" size="2" type="uint" grade="established"/>
     <field name="offset" start="0" size="8" type="uint" grade="established"/>

@@ -1,7 +1,7 @@
 // @generated from devices/tio/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 be045310740e205a890a6db6d46318d843561249267e6edaf146d6fbc5697b13
+// input sha256 33e263f1f52f751b9d10fdeec52637dba3b0111fb474181190709c377016d19f
 // TIO (NUMAlink I/O node ASIC of the Altix generation), as SGI's Linux platform code names its registers
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -82,7 +82,7 @@ pub mod ice_frz_cfg {
         }
     }
 }
-/// Big-window translation table entries (`TIO_ITTE_BASE`, one entry per big window number 0 to 7). An entry maps one 1 GiB window of the TIO's address sp (established)
+/// Big-window translation table entries (`TIO_ITTE_BASE`, eight entries). An entry maps one 1 GiB window of the TIO's address space onto a widget. The SH (established)
 pub mod itte {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0xb0008800;
