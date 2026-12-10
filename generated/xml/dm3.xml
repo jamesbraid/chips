@@ -2,7 +2,7 @@
 <!-- generated from devices/dm3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1bb707b8ca7634e4dc79a71882e6c568ca78a558a8e2cf21847d9e8779373795 -->
+<!-- input sha256 efd67d0f667c5124a49bfde68cef5f3c630a7bca45bce677cc0ddb053e4767b1 -->
 <genxml unit="dm3" prefix="DM3" title="DMediaPro DM3 (XT-DIGVID on Tezro, Onyx 350 and Origin 3000 hosts) XIO video board: widget window, XG block, FPGA load, GIF register file and word layouts" from="shipped kernel driver and media library readings">
   <doc>Register and word contract of the DM3 board's 16 MiB widget window, as the shipped kernel driver (the build that runs on Tezro, Onyx 350 and Origin 3000 hosts), the user-space media module and the board's diagnostic use it. The register-touching routines of that driver carry the same hardware constants as the Octane2 build, so one map serves both boards; the differences are listed in the DM3 overview page. Every offset is a byte offset from the window base and every register is a 32-bit word. Grades follow the contract pages: established means the access was read in full from a shipped binary, inferred means the item is reasoned from names or shape, unknown means nothing shipped settles it. Where a position or formula is established and only the role is inferred, the item is graded established and its doc says what is inferred. The GIF register file (window base plus 0x800000) is a file of 64-bit slots at an 8-byte stride. Software only ever reaches the odd (low) 32-bit word of a slot, at slot base plus 4, so every GIF register here is listed as 0x800000 + R + 4, where R is the register number (the slot offset) that the library and the diagnostic use. The input and output colour-converter blocks have two register layouts, one per FPGA image, and the two are not unified: they live in separate address spaces, dm3_xcc_prog (the images the media module loads) and dm3_xcc_diag (the images only the diagnostic loads). No reset value of any register is known.</doc>
   <space name="dm3_xcc_prog" unit="byte"/>
@@ -28,11 +28,11 @@
     <field name="part" start="12" size="16" type="uint" grade="established"/>
     <field name="manufacturer" start="1" size="11" type="uint" grade="established"/>
   </struct>
-  <struct name="WIDGET_STATUS" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0xc" access="r" reset="unknown">
+  <struct name="WIDGET_STATUS" size="4" grade="established" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0xaf0" register="yes" offset="0xc" access="r" reset="unknown">
     <doc>Widget status. The kernel reads it once at attach and tests bit 5 only: when set it prints that the XIO slot is the slower 400 MB/s kind. The test is established; what the bit encodes is unknown (the message says link speed).</doc>
     <field name="link_slow" start="5" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="WIDGET_CONTROL" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x24" access="rw" reset="unknown">
+  <struct name="WIDGET_CONTROL" size="4" grade="established" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x23d8" register="yes" offset="0x24" access="rw" reset="unknown">
     <doc>Widget control (the diagnostic calls it the XG control register). The init routine stores widget id, interrupt target and a constant, then ORs the XG error interrupt enable; the error handler clears the enable first and nothing sets it again. The low nibble comes from the widget's own number and bits 25:22 from the target widget of the XG error interrupt object, both inferred from the helper names. The same target value is also stored in the interrupt destination upper word, bits 19:16. Because the map RAM entry carries no widget field and this is the only other place a target widget is stored, bits 25:22 are the inferred home of the target widget for the board's own DMA requests; nothing in the shipped software states it. Bits 14 and 9 are written as constants and are unexplained. On Tezro, Onyx 350 and Origin 350 hosts the board-reset ioctl skips the widget reset and the rewrite of this register (the SN12 node family). The only routine that sets bit 17 is the XG init routine, which runs at attach and again from the board-reset ioctl; the error handler and the detach routine clear it.</doc>
     <field name="int_target" start="22" size="4" type="uint" grade="inferred"/>
     <field name="xg_error_int_enable" start="17" size="1" type="uint" grade="established"/>
@@ -45,19 +45,19 @@
       <expect field="xg_error_int_enable" value="0"/>
     </test>
   </struct>
-  <struct name="XG_REQ_TIMEOUT" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x2c" access="w" reset="unknown">
+  <struct name="XG_REQ_TIMEOUT" size="4" grade="established" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x5454" register="yes" offset="0x2c" access="w" reset="unknown">
     <doc>Request timeout, the odd word of common-block slot 0x28. The only access in the shipped software is a store of 0 in the routine the XG init routine calls just before it enables the error interrupt (after reading the error cause word, printing a message if it is non-zero, and before writing the cause word back). Never read. The store is established; the role (the common block's request timeout, here left disabled or at its minimum) is inferred from the slot's role in the common widget block.</doc>
   </struct>
-  <struct name="INT_DEST_HI" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x34" access="w" reset="unknown">
+  <struct name="INT_DEST_HI" size="4" grade="established" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x56a4" register="yes" offset="0x34" access="w" reset="unknown">
     <doc>Interrupt destination, upper: address bits 47:32 in the low half and the target widget id above them, from the interrupt object the kernel allocated for the XG error interrupt. The driver asserts that the two video interrupt objects have the same address and target as the error interrupt, so one destination serves all three. Store established; field names inferred.</doc>
     <field name="target_id" start="16" size="4" type="uint" grade="inferred"/>
     <field name="addr_hi" start="0" size="16" type="uint" grade="inferred"/>
   </struct>
-  <struct name="INT_DEST_LO" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x3c" access="w" reset="unknown">
+  <struct name="INT_DEST_LO" size="4" grade="established" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x5680" register="yes" offset="0x3c" access="w" reset="unknown">
     <doc>Interrupt destination, lower: the low 32 bits of the interrupt address.</doc>
     <field name="addr_lo" start="0" size="32" type="uint" grade="established"/>
   </struct>
-  <struct name="XG_INT_VECTORS" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x5c" access="w" reset="unknown">
+  <struct name="XG_INT_VECTORS" size="4" grade="established" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x575c" register="yes" offset="0x5c" access="w" reset="unknown">
     <doc>XG interrupt vectors. In the common widget block this slot is an error command word; in the XG it holds interrupt vectors, so the common role does not apply (established for the XG use, inferred that the divergence is deliberate; no read exists). Bits 17 and 8 are ORed in as constants and are inferred to be per-source enables, which one is which is unknown.</doc>
     <field name="error_vector" start="18" size="8" type="uint" grade="established"/>
     <field name="const_bit17" start="17" size="1" type="uint" grade="inferred"/>
@@ -65,13 +65,13 @@
     <field name="const_bit8" start="8" size="1" type="uint" grade="inferred"/>
     <field name="gv0_vector" start="0" size="8" type="uint" grade="established"/>
   </struct>
-  <struct name="XG_CONFIG" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x64" access="r" reset="unknown">
+  <struct name="XG_CONFIG" size="4" grade="established" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x998" register="yes" offset="0x64" access="r" reset="unknown">
     <doc>XG configuration, read at attach and by the diagnostic; read-only from software. The subsystem field must read 1: the Origin-family and Tezro driver builds refuse to attach otherwise (message `xg not an xtalk video device`), the diagnostic reports a fault, and the Tezro PROM builds a video-board record only for the value 1 (0 is a graphics pipe). The map-RAM size code is printed by the kernel as the code times 32 kilobytes; the table from size code to real size is unknown. The type code indexes a three-string table (order established).</doc>
     <field name="mapram_type" start="6" size="2" type="xg_mapram_type" grade="established"/>
     <field name="mapram_size_code" start="3" size="3" type="uint" grade="established"/>
     <field name="subsystem" start="0" size="3" type="uint" grade="established"/>
   </struct>
-  <struct name="XG_ERROR_CAUSE" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x6c" access="rw" reset="unknown">
+  <struct name="XG_ERROR_CAUSE" size="4" grade="established" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4" register="yes" offset="0x6c" access="rw" reset="unknown">
     <doc>XG error cause, one bit per error. The error handler reads it, writes the same value back before decoding, and prints one message per set bit. That the write-back is write-one-to-clear is inferred. Bit 22 is tested twice in the shipped handler and prints both a cache-line and a double-word underflow message; bit 24 is never tested. The intended assignment of bit 24 (graphics double-word credit underflow) is inferred; the diagnostic writes 0 here. Bit 31 has no test in the handler's shift sequence.</doc>
     <field name="bit31_untested" start="31" size="1" type="uint" grade="unknown"/>
     <field name="xtalk_write_full_fifo" start="30" size="1" type="uint" grade="established"/>
@@ -106,7 +106,7 @@
     <field name="guava_pio_data_resp_overflow" start="1" size="1" type="uint" grade="established"/>
     <field name="guava_overlap" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="XG_WATER_MARK" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x74" access="rw" reset="unknown">
+  <struct name="XG_WATER_MARK" size="4" grade="established" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x5788" register="yes" offset="0x74" access="rw" reset="unknown">
     <doc>High/low water mark (the diagnostic's name). The init routine keeps the two 6-bit fields from the current value, forces bits 15:0 to a constant and bits 31:28 to 0. The diagnostic stores bits 27:0 as plain storage. What high and low mean (presumably graphics FIFO thresholds) is inferred. This is the XG register at window offset 0x74, not the pipe 0 per-pipe word whose window offset is 0x800074.</doc>
     <field name="forced_zero" start="28" size="4" type="uint" grade="established"/>
     <field name="mark_b" start="22" size="6" type="uint" grade="inferred"/>
@@ -119,7 +119,7 @@
       <expect field="forced_zero" value="0"/>
     </test>
   </struct>
-  <struct name="XG_MAPRAM_ERR_ADDR" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x94" access="r" reset="unknown">
+  <struct name="XG_MAPRAM_ERR_ADDR" size="4" grade="established" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x3e260" register="yes" offset="0x94" access="r" reset="unknown">
     <doc>Offending map-RAM entry address, read after a map-RAM parity or invalid error and printed as five hex digits. Read-only is inferred.</doc>
     <field name="entry_addr" start="0" size="20" type="uint" grade="established"/>
   </struct>
@@ -128,7 +128,7 @@
     <field name="storage" start="2" size="14" type="uint" grade="established" from="shipped diagnostic tables"/>
     <field name="onewire" start="0" size="2" type="uint" grade="inferred"/>
   </struct>
-  <struct name="FPGA_PROG" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x120000" access="rw" reset="unknown">
+  <struct name="FPGA_PROG" size="4" grade="established" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c" register="yes" offset="0x120000" access="rw" reset="unknown">
     <doc>GIF FPGA programming and status register. Read layout (this register): DONE and INIT for each FPGA in adjacent bit pairs. The message calls the GIF INIT bit INIT_L, active low, so it reads 1 when the pin is not asserted. The pairs run in the order GIF, packer, unpacker, input colour converter, output colour converter, VIF, HDOC, CLINK, which is not the order of the library's FPGA numbers. Names are inferred. The write layout is the word FPGA_PROG_WRITE.</doc>
     <field name="clink_init" start="15" size="1" type="uint" grade="established"/>
     <field name="clink_done" start="14" size="1" type="uint" grade="established"/>
@@ -147,7 +147,7 @@
     <field name="gif_init" start="1" size="1" type="uint" grade="established"/>
     <field name="gif_done" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="GIF_RESET" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x800004" access="rw" reset="unknown">
+  <struct name="GIF_RESET" size="4" grade="established" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x6f90" register="yes" offset="0x800004" access="rw" reset="unknown">
     <doc>GIF reset/enable word (register number 0x00). The init routine stores 0 when asked to reinitialise; the FPGA load path polls for a value of 0x80. The meaning of the bits is unknown.</doc>
   </struct>
   <struct name="GIF_PROG_CONTROL" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80000c" access="rw" reset="unknown">
@@ -155,7 +155,7 @@
     <field name="prog_strobe" start="7" size="1" type="uint" grade="inferred"/>
     <field name="fpga_select" start="0" size="7" type="uint" grade="inferred"/>
   </struct>
-  <struct name="PIPE_DMA_CONTROL" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x800014" access="rw" count="2" stride="40" reset="unknown">
+  <struct name="PIPE_DMA_CONTROL" size="4" grade="established" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x2388" register="yes" offset="0x800014" access="rw" count="2" stride="40" reset="unknown">
     <doc>Per-pipe DMA control word, indexed by pipe (pipe 0 at register number 0x10, pipe 1 at 0x38). The driver keeps a shadow and rewrites the whole word. Bits 3:0 are per-slot valid latches and bit 4 is abort; both are ORed into the written value and never kept in the shadow (established from the driver's own assertion). Bit 16 is the pipe interrupt enable (inferred from trace names). Bits 12, 10 and 9 are set and cleared by the raster configuration; their roles are inferred. The valid bits are inferred to be write-one-to-set latches. The initial shadow is 0xea040 for pipe 0 and 0xa040 for pipe 1. The diagnostic stores bits 14:5 (and 20:17 on pipe 0). The diagnostic calls pipe 0 the IDMA engine and pipe 1 the ODMA engine; the contract pages assign pipe 0 to video out (HDOC side) and pipe 1 to video in (VIF side), which is inferred.</doc>
     <field name="int_enable" start="16" size="1" type="uint" grade="inferred"/>
     <field name="cfg_bit12" start="12" size="1" type="uint" grade="inferred"/>
@@ -180,38 +180,38 @@
       <expect field="int_enable" value="0"/>
     </test>
   </struct>
-  <struct name="PIPE_START_ADDR1" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80001c" access="rw" count="2" stride="40" reset="unknown">
+  <struct name="PIPE_START_ADDR1" size="4" grade="established" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x79f8" register="yes" offset="0x80001c" access="rw" count="2" stride="40" reset="unknown">
     <doc>Per-pipe raster start address 1 (register numbers 0x18 and 0x40). The value must be below 16 MiB (the driver rejects larger ones). The diagnostic does not store the low 3 bits, so 8-byte alignment is inferred.</doc>
     <field name="start_addr" start="0" size="24" type="uint" grade="established"/>
   </struct>
-  <struct name="PIPE_START_ADDR2" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x800024" access="rw" count="2" stride="40" reset="unknown">
+  <struct name="PIPE_START_ADDR2" size="4" grade="established" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x7a10" register="yes" offset="0x800024" access="rw" count="2" stride="40" reset="unknown">
     <doc>Per-pipe raster start address 2 (register numbers 0x20 and 0x48), same range test as start address 1. Alignment is inferred.</doc>
     <field name="start_addr" start="0" size="24" type="uint" grade="established"/>
   </struct>
-  <struct name="PIPE_VID_CONTROL" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80002c" access="rw" count="2" stride="40" reset="unknown">
+  <struct name="PIPE_VID_CONTROL" size="4" grade="established" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x79c0" register="yes" offset="0x80002c" access="rw" count="2" stride="40" reset="unknown">
     <doc>Per-pipe video control (register numbers 0x28 and 0x50; the diagnostic's IDMA_OV and ODMA_IV). Formula and width are established, exactly the 26 bits the diagnostic stores; what the two counts and flags mean in the video path is unknown. Bits 11:0 come from a 16-bit field of the pipe record, bits 23:12 from a 12-bit argument of the raster configuration, bit 24 is set when one 16-bit pipe field is zero and bit 25 when another is nonzero.</doc>
     <field name="flag_nonzero" start="25" size="1" type="uint" grade="established"/>
     <field name="flag_zero" start="24" size="1" type="uint" grade="established"/>
     <field name="count_hi" start="12" size="12" type="uint" grade="established"/>
     <field name="count_lo" start="0" size="12" type="uint" grade="established"/>
   </struct>
-  <struct name="PIPE_VID_CONTROL2" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x800034" access="rw" count="2" stride="40" reset="unknown">
+  <struct name="PIPE_VID_CONTROL2" size="4" grade="established" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x79e0" register="yes" offset="0x800034" access="rw" count="2" stride="40" reset="unknown">
     <doc>Per-pipe video control 2 (register numbers 0x30 and 0x58): the low 12 bits of an argument. Meaning unknown.</doc>
     <field name="value" start="0" size="12" type="uint" grade="established"/>
   </struct>
-  <struct name="PIPE1_RING_PTR_RESET" size="4" grade="inferred" from="shipped kernel driver and media library readings" register="yes" offset="0x800064" access="w" reset="unknown">
+  <struct name="PIPE1_RING_PTR_RESET" size="4" grade="inferred" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x609c" register="yes" offset="0x800064" access="w" reset="unknown">
     <doc>Pipe 1 per-pipe word (register number 0x60), stored 0 when the pipe's status buffer is set up and by the clink-timeout path. The stores and the pipe assignment (pipe 1 owns this offset, pipe 0 owns 0x800074) are established; that it resets the board's status-ring write index is inferred. The host never reads it.</doc>
   </struct>
-  <struct name="PIPE1_RESET_WORD" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80006c" access="w" reset="unknown">
+  <struct name="PIPE1_RESET_WORD" size="4" grade="established" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x16ba0" register="yes" offset="0x80006c" access="w" reset="unknown">
     <doc>Pipe 1 per-pipe word (register number 0x68), stored 0 at DMA start. Meaning unknown.</doc>
   </struct>
-  <struct name="PIPE0_RING_PTR_RESET" size="4" grade="inferred" from="shipped kernel driver and media library readings" register="yes" offset="0x800074" access="w" reset="unknown">
+  <struct name="PIPE0_RING_PTR_RESET" size="4" grade="inferred" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x609c" register="yes" offset="0x800074" access="w" reset="unknown">
     <doc>Pipe 0 per-pipe word (register number 0x70), stored 0 when the pipe's status buffer is set up and by the clink-timeout path. The stores and the pipe assignment (pipe 0 owns this offset, pipe 1 owns 0x800064) are established; that it resets the board's status-ring write index is inferred. The host never reads it. Not to be confused with the XG water-mark register at window offset 0x74.</doc>
   </struct>
-  <struct name="PIPE0_RESET_WORD" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80007c" access="w" reset="unknown">
+  <struct name="PIPE0_RESET_WORD" size="4" grade="established" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x16ba0" register="yes" offset="0x80007c" access="w" reset="unknown">
     <doc>Pipe 0 per-pipe word (register number 0x78), stored 0 at DMA start. Meaning unknown.</doc>
   </struct>
-  <struct name="GIF_IDENT" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x800084" access="r" reset="unknown">
+  <struct name="GIF_IDENT" size="4" grade="established" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x5b40" register="yes" offset="0x800084" access="r" reset="unknown">
     <doc>GIF identification (register number 0x80). Read once, by the GIF initialisation routine, which runs only from the board-reset ioctl when its argument has bit 1 clear (the media library issues it after all eight FPGAs are loaded), not at attach; the routine first requires the board-alive flag and the GIF DONE bit in the programming register. The upper 24 bits must be the ASCII text GIF; the low byte is the GIF version, which the driver prints at debug level 3 or above. Any other value fails that ioctl with the message that the GIF version is invalid.</doc>
     <field name="magic" start="8" size="24" type="uint" grade="established"/>
     <field name="version" start="0" size="8" type="uint" grade="established"/>
@@ -220,7 +220,7 @@
       <expect field="version" value="0"/>
     </test>
   </struct>
-  <struct name="UST_MSC_COUNTER" size="4" grade="inferred" from="shipped kernel driver and media library readings" register="yes" offset="0x80008c" access="rw" reset="unknown">
+  <struct name="UST_MSC_COUNTER" size="4" grade="inferred" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x9f58" register="yes" offset="0x80008c" access="rw" reset="unknown">
     <doc>Register number 0x88, stored 0 by the UST initialisation just before the host UST is sampled. The Origin-family and Tezro driver builds do not scale the board's extended counter before turning it into a UST; the Octane2 build multiplies it by 12. On Onyx 350 and Origin 350 hosts the interrupt service ignores the board's counter and takes UST from the host clock. The store is established; that it is the board's own UST/MSC counter is inferred from the pattern and the driver's message.</doc>
   </struct>
   <struct name="PACK_R0800" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x800804" access="rw" reset="unknown">
@@ -283,7 +283,7 @@
     <field name="mode_sel" start="4" size="2" type="uint" grade="established"/>
     <field name="bit0" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="VIF_ENABLE" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80180c" access="rw" reset="unknown">
+  <struct name="VIF_ENABLE" size="4" grade="established" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x21fa8" register="yes" offset="0x80180c" access="rw" reset="unknown">
     <doc>VIF enable (register number 0x1808, the diagnostic's ENABLE_SEL); the kernel stores the pipe's second shadow word here and abort clears bit 0. The store is established; that bit 0 is the enable is inferred. This is the in-pipe (pipe 1) video enable; the pairing is inferred from trace names.</doc>
     <field name="bit1" start="1" size="1" type="uint" grade="unknown"/>
     <field name="enable" start="0" size="1" type="uint" grade="inferred"/>
@@ -323,7 +323,7 @@
     <field name="sel_6_5" start="5" size="2" type="uint" grade="established"/>
     <field name="sel_1_0" start="0" size="2" type="uint" grade="established"/>
   </struct>
-  <struct name="HDOC_ENABLE" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x80200c" access="rw" reset="unknown">
+  <struct name="HDOC_ENABLE" size="4" grade="established" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x22454" register="yes" offset="0x80200c" access="rw" reset="unknown">
     <doc>HDOC enable (register number 0x2008, the diagnostic's ENABLE_SEL); the kernel stores the pipe's second shadow here and abort clears bit 0. The out-pipe (pipe 0) video enable; the pairing is inferred.</doc>
     <field name="enable" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
@@ -399,11 +399,11 @@
     <doc>CLINK UART reset (register number 0x38e0, UART_RESET_SEL): the library writes 1 then 0 at init and when an input path opens while the output pipe is idle. Name from the diagnostic, accesses from the library.</doc>
     <field name="reset" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="CLINK_TX_DOORBELL" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x8038ec" access="w" reset="unknown">
+  <struct name="CLINK_TX_DOORBELL" size="4" grade="established" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0xbc90" register="yes" offset="0x8038ec" access="w" reset="unknown">
     <doc>CLINK transmit doorbell (register number 0x38e8): the send ioctl stores 1 after filling the transmit message and arms a 250-tick timeout; the board answers with the transmit-done status flag. The lock, the outstanding-ack halfword and the wait variable are board-wide (one send at a time for both pipes), so the flag may come on either pipe's ring.</doc>
     <field name="ring" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="CLINK_RX_RELEASE" size="4" grade="established" from="shipped kernel driver and media library readings" register="yes" offset="0x8038f4" access="w" reset="unknown">
+  <struct name="CLINK_RX_RELEASE" size="4" grade="established" from="shipped kernel driver and media library readings; K35 xtdigvid .text 0x11680" register="yes" offset="0x8038f4" access="w" reset="unknown">
     <doc>CLINK receive release (register number 0x38f0): the service routine stores 1 after copying a received frame; the event post routine stores a register value to the same word in two places whose value was not traced (unknown).</doc>
     <field name="release" start="0" size="1" type="uint" grade="established"/>
   </struct>

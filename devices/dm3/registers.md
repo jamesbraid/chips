@@ -1,7 +1,7 @@
 <!-- generated from devices/dm3/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1bb707b8ca7634e4dc79a71882e6c568ca78a558a8e2cf21847d9e8779373795 -->
+<!-- input sha256 efd67d0f667c5124a49bfde68cef5f3c630a7bca45bce677cc0ddb053e4767b1 -->
 
 # DMediaPro DM3 (XT-DIGVID on Tezro, Onyx 350 and Origin 3000 hosts) XIO video board: widget window, XG block, FPGA load, GIF register file and word layouts
 
@@ -24,31 +24,31 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
 | `widget_id` | 0x4 | r | 32 |  |  | unknown | established | shipped diagnostic tables |
-| `widget_status` | 0xc | r | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `widget_control` | 0x24 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `xg_req_timeout` | 0x2c | w | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `int_dest_hi` | 0x34 | w | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `int_dest_lo` | 0x3c | w | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `xg_int_vectors` | 0x5c | w | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `xg_config` | 0x64 | r | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `xg_error_cause` | 0x6c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `xg_water_mark` | 0x74 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `xg_mapram_err_addr` | 0x94 | r | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
+| `widget_status` | 0xc | r | 32 |  |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0xaf0 |
+| `widget_control` | 0x24 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x23d8 |
+| `xg_req_timeout` | 0x2c | w | 32 |  |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x5454 |
+| `int_dest_hi` | 0x34 | w | 32 |  |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x56a4 |
+| `int_dest_lo` | 0x3c | w | 32 |  |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x5680 |
+| `xg_int_vectors` | 0x5c | w | 32 |  |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x575c |
+| `xg_config` | 0x64 | r | 32 |  |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x998 |
+| `xg_error_cause` | 0x6c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |
+| `xg_water_mark` | 0x74 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x5788 |
+| `xg_mapram_err_addr` | 0x94 | r | 32 |  |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3e260 |
 | `xg_nic` | 0x9c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `fpga_prog` | 0x120000 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `gif_reset` | 0x800004 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
+| `fpga_prog` | 0x120000 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c |
+| `gif_reset` | 0x800004 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x6f90 |
 | `gif_prog_control` | 0x80000c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `pipe_dma_control` | 0x800014 | rw | 32 | 2 |  | unknown | established | shipped kernel driver and media library readings |
-| `pipe_start_addr1` | 0x80001c | rw | 32 | 2 |  | unknown | established | shipped kernel driver and media library readings |
-| `pipe_start_addr2` | 0x800024 | rw | 32 | 2 |  | unknown | established | shipped kernel driver and media library readings |
-| `pipe_vid_control` | 0x80002c | rw | 32 | 2 |  | unknown | established | shipped kernel driver and media library readings |
-| `pipe_vid_control2` | 0x800034 | rw | 32 | 2 |  | unknown | established | shipped kernel driver and media library readings |
-| `pipe1_ring_ptr_reset` | 0x800064 | w | 32 |  |  | unknown | inferred | shipped kernel driver and media library readings |
-| `pipe1_reset_word` | 0x80006c | w | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `pipe0_ring_ptr_reset` | 0x800074 | w | 32 |  |  | unknown | inferred | shipped kernel driver and media library readings |
-| `pipe0_reset_word` | 0x80007c | w | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `gif_ident` | 0x800084 | r | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `ust_msc_counter` | 0x80008c | rw | 32 |  |  | unknown | inferred | shipped kernel driver and media library readings |
+| `pipe_dma_control` | 0x800014 | rw | 32 | 2 |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x2388 |
+| `pipe_start_addr1` | 0x80001c | rw | 32 | 2 |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x79f8 |
+| `pipe_start_addr2` | 0x800024 | rw | 32 | 2 |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x7a10 |
+| `pipe_vid_control` | 0x80002c | rw | 32 | 2 |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x79c0 |
+| `pipe_vid_control2` | 0x800034 | rw | 32 | 2 |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x79e0 |
+| `pipe1_ring_ptr_reset` | 0x800064 | w | 32 |  |  | unknown | inferred | shipped kernel driver and media library readings; K35 xtdigvid .text 0x609c |
+| `pipe1_reset_word` | 0x80006c | w | 32 |  |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x16ba0 |
+| `pipe0_ring_ptr_reset` | 0x800074 | w | 32 |  |  | unknown | inferred | shipped kernel driver and media library readings; K35 xtdigvid .text 0x609c |
+| `pipe0_reset_word` | 0x80007c | w | 32 |  |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x16ba0 |
+| `gif_ident` | 0x800084 | r | 32 |  |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x5b40 |
+| `ust_msc_counter` | 0x80008c | rw | 32 |  |  | unknown | inferred | shipped kernel driver and media library readings; K35 xtdigvid .text 0x9f58 |
 | `pack_r0800` | 0x800804 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
 | `pack_r0808` | 0x80080c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
 | `pack_r0810` | 0x800814 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
@@ -65,14 +65,14 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `unpack_r1040` | 0x801044 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
 | `unpack_r1048` | 0x80104c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
 | `vif_control` | 0x801804 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `vif_enable` | 0x80180c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
+| `vif_enable` | 0x80180c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x21fa8 |
 | `vif_scratch` | 0x801814 | rw | 32 |  |  | unknown | inferred | shipped diagnostic tables |
 | `vif_dmux` | 0x80182c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
 | `vif_f0_actvid` | 0x801884 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
 | `vif_f1_actvid` | 0x80188c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
 | `vif_lines_per_frame` | 0x801894 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
 | `hdoc_status` | 0x802004 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `hdoc_enable` | 0x80200c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
+| `hdoc_enable` | 0x80200c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x22454 |
 | `hdoc_format` | 0x802014 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
 | `hdoc_xcc_rden` | 0x80201c | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
 | `hdoc_trs_hblank` | 0x802024 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
@@ -90,8 +90,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `clink_ksync_sel` | 0x803874 | rw | 32 |  |  | unknown | established | shipped diagnostic tables |
 | `clink_rx_message` | 0x803884 | r | 32 | 12 |  | unknown | established | shipped kernel driver and media library readings |
 | `clink_uart_reset` | 0x8038e4 | rw | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `clink_tx_doorbell` | 0x8038ec | w | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
-| `clink_rx_release` | 0x8038f4 | w | 32 |  |  | unknown | established | shipped kernel driver and media library readings |
+| `clink_tx_doorbell` | 0x8038ec | w | 32 |  |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0xbc90 |
+| `clink_rx_release` | 0x8038f4 | w | 32 |  |  | unknown | established | shipped kernel driver and media library readings; K35 xtdigvid .text 0x11680 |
 | `ixcc_diag_control0` | 0x802804 | rw | 32 |  | dm3_xcc_diag | unknown | established | shipped diagnostic tables |
 | `ixcc_diag_control1` | 0x80280c | rw | 32 |  | dm3_xcc_diag | unknown | established | shipped diagnostic tables |
 | `ixcc_diag_lut_control` | 0x802814 | rw | 32 |  | dm3_xcc_diag | unknown | established | shipped diagnostic tables |
@@ -135,7 +135,7 @@ Widget status. The kernel reads it once at attach and tests bit 5 only: when set
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 5 | `link_slow` | established |  | shipped kernel driver and media library readings |  |
+| 5 | `link_slow` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0xaf0 |  |
 
 ### Register `widget_control`
 
@@ -143,11 +143,11 @@ Widget control (the diagnostic calls it the XG control register). The init routi
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 25:22 | `int_target` | inferred |  | shipped kernel driver and media library readings | target widget of the interrupt object (established store); that it also selects the DMA target widget is inferred |
-| 17 | `xg_error_int_enable` | established |  | shipped kernel driver and media library readings | role established from the handler's own disable and the diagnostic's messages; that nothing else lives in the bit is inferred |
-| 14 | `const_bit14` | unknown |  | shipped kernel driver and media library readings |  |
-| 9 | `const_bit9` | unknown |  | shipped kernel driver and media library readings |  |
-| 3:0 | `widget_number` | inferred |  | shipped kernel driver and media library readings |  |
+| 25:22 | `int_target` | inferred |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x23d8 | target widget of the interrupt object (established store); that it also selects the DMA target widget is inferred |
+| 17 | `xg_error_int_enable` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x23d8 | role established from the handler's own disable and the diagnostic's messages; that nothing else lives in the bit is inferred |
+| 14 | `const_bit14` | unknown |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x23d8 |  |
+| 9 | `const_bit9` | unknown |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x23d8 |  |
+| 3:0 | `widget_number` | inferred |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x23d8 |  |
 
 ### Register `xg_req_timeout`
 
@@ -159,8 +159,8 @@ Interrupt destination, upper: address bits 47:32 in the low half and the target 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 19:16 | `target_id` | inferred |  | shipped kernel driver and media library readings |  |
-| 15:0 | `addr_hi` | inferred |  | shipped kernel driver and media library readings |  |
+| 19:16 | `target_id` | inferred |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x56a4 |  |
+| 15:0 | `addr_hi` | inferred |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x56a4 |  |
 
 ### Register `int_dest_lo`
 
@@ -168,7 +168,7 @@ Interrupt destination, lower: the low 32 bits of the interrupt address.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:0 | `addr_lo` | established |  | shipped kernel driver and media library readings |  |
+| 31:0 | `addr_lo` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x5680 |  |
 
 ### Register `xg_int_vectors`
 
@@ -176,11 +176,11 @@ XG interrupt vectors. In the common widget block this slot is an error command w
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 25:18 | `error_vector` | established |  | shipped kernel driver and media library readings |  |
-| 17 | `const_bit17` | inferred |  | shipped kernel driver and media library readings |  |
-| 16:9 | `gv1_vector` | established |  | shipped kernel driver and media library readings |  |
-| 8 | `const_bit8` | inferred |  | shipped kernel driver and media library readings |  |
-| 7:0 | `gv0_vector` | established |  | shipped kernel driver and media library readings |  |
+| 25:18 | `error_vector` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x575c |  |
+| 17 | `const_bit17` | inferred |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x575c |  |
+| 16:9 | `gv1_vector` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x575c |  |
+| 8 | `const_bit8` | inferred |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x575c |  |
+| 7:0 | `gv0_vector` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x575c |  |
 
 ### Register `xg_config`
 
@@ -188,9 +188,9 @@ XG configuration, read at attach and by the diagnostic; read-only from software.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7:6 | `mapram_type` | established | xg_mapram_type (k32x36=0, k64x18=1, k128x9=2, invalid=3) | shipped kernel driver and media library readings |  |
-| 5:3 | `mapram_size_code` | established |  | shipped kernel driver and media library readings |  |
-| 2:0 | `subsystem` | established |  | shipped kernel driver and media library readings |  |
+| 7:6 | `mapram_type` | established | xg_mapram_type (k32x36=0, k64x18=1, k128x9=2, invalid=3) | shipped kernel driver and media library readings; K35 xtdigvid .text 0x998 |  |
+| 5:3 | `mapram_size_code` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x998 |  |
+| 2:0 | `subsystem` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x998 |  |
 
 ### Register `xg_error_cause`
 
@@ -198,38 +198,38 @@ XG error cause, one bit per error. The error handler reads it, writes the same v
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31 | `bit31_untested` | unknown |  | shipped kernel driver and media library readings | no test seen in the handler's shift sequence; a direct sign test on the raw word was not looked for |
-| 30 | `xtalk_write_full_fifo` | established |  | shipped kernel driver and media library readings |  |
-| 29 | `guava_write_too_few` | established |  | shipped kernel driver and media library readings |  |
-| 28 | `idma_resp_invalid_tag` | established |  | shipped kernel driver and media library readings |  |
-| 27 | `idma_resp_size` | established |  | shipped kernel driver and media library readings |  |
-| 26 | `odma_fifo_overflow` | established |  | shipped kernel driver and media library readings |  |
-| 25 | `cmd_fifo_overflow` | established |  | shipped kernel driver and media library readings |  |
-| 24 | `gfx_dword_credit_underflow` | inferred |  | shipped kernel driver and media library readings | never tested by the shipped handler; the assignment comes from the sequence of messages |
-| 23 | `gfx_dword_credit_overflow` | established |  | shipped kernel driver and media library readings |  |
-| 22 | `gfx_cacheline_credit_underflow` | established |  | shipped kernel driver and media library readings | the handler also prints the double-word underflow message when this bit is set |
-| 21 | `gfx_cacheline_credit_overflow` | established |  | shipped kernel driver and media library readings |  |
-| 20 | `xtalk_resp_credit_underflow` | established |  | shipped kernel driver and media library readings |  |
-| 19 | `xtalk_resp_credit_overflow` | established |  | shipped kernel driver and media library readings |  |
-| 18 | `xtalk_req_credit_underflow` | established |  | shipped kernel driver and media library readings |  |
-| 17 | `xtalk_req_credit_overflow` | established |  | shipped kernel driver and media library readings |  |
-| 16 | `guava_bus_parity` | established |  | shipped kernel driver and media library readings |  |
-| 15 | `guava_bus_data_parity` | established |  | shipped kernel driver and media library readings |  |
-| 14 | `guava_bus_cmd_parity` | established |  | shipped kernel driver and media library readings |  |
-| 13 | `mapram_invalid` | established |  | shipped kernel driver and media library readings | the handler prints the address read from the map-RAM error address register |
-| 12 | `mapram_parity` | established |  | shipped kernel driver and media library readings | the handler prints the address read from the map-RAM error address register |
-| 11 | `gfx_fifo_overflow` | established |  | shipped kernel driver and media library readings |  |
-| 10 | `xtalk_request` | established |  | shipped kernel driver and media library readings |  |
-| 9 | `xtalk_response` | established |  | shipped kernel driver and media library readings |  |
-| 8 | `xtalk_read_req_timeout` | established |  | shipped kernel driver and media library readings |  |
-| 7 | `xtalk_bad_command` | established |  | shipped kernel driver and media library readings |  |
-| 6 | `xtalk_address` | established |  | shipped kernel driver and media library readings |  |
-| 5 | `guava_bad_interrupt` | established |  | shipped kernel driver and media library readings |  |
-| 4 | `guava_bad_command` | established |  | shipped kernel driver and media library readings |  |
-| 3 | `guava_valid_when_idle` | established |  | shipped kernel driver and media library readings |  |
-| 2 | `guava_pio_cmd_resp_overflow` | established |  | shipped kernel driver and media library readings |  |
-| 1 | `guava_pio_data_resp_overflow` | established |  | shipped kernel driver and media library readings |  |
-| 0 | `guava_overlap` | established |  | shipped kernel driver and media library readings |  |
+| 31 | `bit31_untested` | unknown |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 | no test seen in the handler's shift sequence; a direct sign test on the raw word was not looked for |
+| 30 | `xtalk_write_full_fifo` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |  |
+| 29 | `guava_write_too_few` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |  |
+| 28 | `idma_resp_invalid_tag` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |  |
+| 27 | `idma_resp_size` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |  |
+| 26 | `odma_fifo_overflow` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |  |
+| 25 | `cmd_fifo_overflow` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |  |
+| 24 | `gfx_dword_credit_underflow` | inferred |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 | never tested by the shipped handler; the assignment comes from the sequence of messages |
+| 23 | `gfx_dword_credit_overflow` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |  |
+| 22 | `gfx_cacheline_credit_underflow` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 | the handler also prints the double-word underflow message when this bit is set |
+| 21 | `gfx_cacheline_credit_overflow` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |  |
+| 20 | `xtalk_resp_credit_underflow` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |  |
+| 19 | `xtalk_resp_credit_overflow` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |  |
+| 18 | `xtalk_req_credit_underflow` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |  |
+| 17 | `xtalk_req_credit_overflow` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |  |
+| 16 | `guava_bus_parity` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |  |
+| 15 | `guava_bus_data_parity` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |  |
+| 14 | `guava_bus_cmd_parity` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |  |
+| 13 | `mapram_invalid` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 | the handler prints the address read from the map-RAM error address register |
+| 12 | `mapram_parity` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 | the handler prints the address read from the map-RAM error address register |
+| 11 | `gfx_fifo_overflow` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |  |
+| 10 | `xtalk_request` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |  |
+| 9 | `xtalk_response` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |  |
+| 8 | `xtalk_read_req_timeout` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |  |
+| 7 | `xtalk_bad_command` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |  |
+| 6 | `xtalk_address` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |  |
+| 5 | `guava_bad_interrupt` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |  |
+| 4 | `guava_bad_command` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |  |
+| 3 | `guava_valid_when_idle` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |  |
+| 2 | `guava_pio_cmd_resp_overflow` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |  |
+| 1 | `guava_pio_data_resp_overflow` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |  |
+| 0 | `guava_overlap` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4 |  |
 
 ### Register `xg_water_mark`
 
@@ -237,10 +237,10 @@ High/low water mark (the diagnostic's name). The init routine keeps the two 6-bi
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:28 | `forced_zero` | established |  | shipped kernel driver and media library readings |  |
-| 27:22 | `mark_b` | inferred |  | shipped kernel driver and media library readings |  |
-| 21:16 | `mark_a` | inferred |  | shipped kernel driver and media library readings |  |
-| 15:0 | `fixed_low` | established |  | shipped kernel driver and media library readings | forced to a constant by the init routine |
+| 31:28 | `forced_zero` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x5788 |  |
+| 27:22 | `mark_b` | inferred |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x5788 |  |
+| 21:16 | `mark_a` | inferred |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x5788 |  |
+| 15:0 | `fixed_low` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x5788 | forced to a constant by the init routine |
 
 ### Register `xg_mapram_err_addr`
 
@@ -248,7 +248,7 @@ Offending map-RAM entry address, read after a map-RAM parity or invalid error an
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 19:0 | `entry_addr` | established |  | shipped kernel driver and media library readings |  |
+| 19:0 | `entry_addr` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x3e260 |  |
 
 ### Register `xg_nic`
 
@@ -265,22 +265,22 @@ GIF FPGA programming and status register. Read layout (this register): DONE and 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 15 | `clink_init` | established |  | shipped kernel driver and media library readings |  |
-| 14 | `clink_done` | established |  | shipped kernel driver and media library readings |  |
-| 13 | `hdoc_init` | established |  | shipped kernel driver and media library readings |  |
-| 12 | `hdoc_done` | established |  | shipped kernel driver and media library readings |  |
-| 11 | `vif_init` | established |  | shipped kernel driver and media library readings |  |
-| 10 | `vif_done` | established |  | shipped kernel driver and media library readings |  |
-| 9 | `oxcc_init` | established |  | shipped kernel driver and media library readings |  |
-| 8 | `oxcc_done` | established |  | shipped kernel driver and media library readings |  |
-| 7 | `ixcc_init` | established |  | shipped kernel driver and media library readings |  |
-| 6 | `ixcc_done` | established |  | shipped kernel driver and media library readings |  |
-| 5 | `unpacker_init` | established |  | shipped kernel driver and media library readings |  |
-| 4 | `unpacker_done` | established |  | shipped kernel driver and media library readings |  |
-| 3 | `packer_init` | established |  | shipped kernel driver and media library readings |  |
-| 2 | `packer_done` | established |  | shipped kernel driver and media library readings |  |
-| 1 | `gif_init` | established |  | shipped kernel driver and media library readings |  |
-| 0 | `gif_done` | established |  | shipped kernel driver and media library readings |  |
+| 15 | `clink_init` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c |  |
+| 14 | `clink_done` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c |  |
+| 13 | `hdoc_init` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c |  |
+| 12 | `hdoc_done` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c |  |
+| 11 | `vif_init` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c |  |
+| 10 | `vif_done` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c |  |
+| 9 | `oxcc_init` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c |  |
+| 8 | `oxcc_done` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c |  |
+| 7 | `ixcc_init` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c |  |
+| 6 | `ixcc_done` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c |  |
+| 5 | `unpacker_init` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c |  |
+| 4 | `unpacker_done` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c |  |
+| 3 | `packer_init` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c |  |
+| 2 | `packer_done` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c |  |
+| 1 | `gif_init` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c |  |
+| 0 | `gif_done` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c |  |
 
 ### Register `gif_reset`
 
@@ -303,12 +303,12 @@ Array of 2 registers, stride 40.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 16 | `int_enable` | inferred |  | shipped kernel driver and media library readings |  |
-| 12 | `cfg_bit12` | inferred |  | shipped kernel driver and media library readings |  |
-| 10 | `cfg_bit10` | inferred |  | shipped kernel driver and media library readings |  |
-| 9 | `cfg_bit9` | inferred |  | shipped kernel driver and media library readings |  |
-| 4 | `abort` | established |  | shipped kernel driver and media library readings |  |
-| 3:0 | `slot_valid` | established |  | shipped kernel driver and media library readings |  |
+| 16 | `int_enable` | inferred |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x2388 |  |
+| 12 | `cfg_bit12` | inferred |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x2388 |  |
+| 10 | `cfg_bit10` | inferred |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x2388 |  |
+| 9 | `cfg_bit9` | inferred |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x2388 |  |
+| 4 | `abort` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x2388 |  |
+| 3:0 | `slot_valid` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x2388 |  |
 
 ### Register `pipe_start_addr1`
 
@@ -318,7 +318,7 @@ Array of 2 registers, stride 40.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 23:0 | `start_addr` | established |  | shipped kernel driver and media library readings |  |
+| 23:0 | `start_addr` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x79f8 |  |
 
 ### Register `pipe_start_addr2`
 
@@ -328,7 +328,7 @@ Array of 2 registers, stride 40.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 23:0 | `start_addr` | established |  | shipped kernel driver and media library readings |  |
+| 23:0 | `start_addr` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x7a10 |  |
 
 ### Register `pipe_vid_control`
 
@@ -338,10 +338,10 @@ Array of 2 registers, stride 40.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 25 | `flag_nonzero` | established |  | shipped kernel driver and media library readings |  |
-| 24 | `flag_zero` | established |  | shipped kernel driver and media library readings |  |
-| 23:12 | `count_hi` | established |  | shipped kernel driver and media library readings |  |
-| 11:0 | `count_lo` | established |  | shipped kernel driver and media library readings |  |
+| 25 | `flag_nonzero` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x79c0 |  |
+| 24 | `flag_zero` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x79c0 |  |
+| 23:12 | `count_hi` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x79c0 |  |
+| 11:0 | `count_lo` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x79c0 |  |
 
 ### Register `pipe_vid_control2`
 
@@ -351,7 +351,7 @@ Array of 2 registers, stride 40.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 11:0 | `value` | established |  | shipped kernel driver and media library readings |  |
+| 11:0 | `value` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x79e0 |  |
 
 ### Register `pipe1_ring_ptr_reset`
 
@@ -375,8 +375,8 @@ GIF identification (register number 0x80). Read once, by the GIF initialisation 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:8 | `magic` | established |  | shipped kernel driver and media library readings |  |
-| 7:0 | `version` | established |  | shipped kernel driver and media library readings |  |
+| 31:8 | `magic` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x5b40 |  |
+| 7:0 | `version` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x5b40 |  |
 
 ### Register `ust_msc_counter`
 
@@ -477,8 +477,8 @@ VIF enable (register number 0x1808, the diagnostic's ENABLE_SEL); the kernel sto
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 1 | `bit1` | unknown |  | shipped kernel driver and media library readings |  |
-| 0 | `enable` | inferred |  | shipped kernel driver and media library readings |  |
+| 1 | `bit1` | unknown |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x21fa8 |  |
+| 0 | `enable` | inferred |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x21fa8 |  |
 
 ### Register `vif_scratch`
 
@@ -542,7 +542,7 @@ HDOC enable (register number 0x2008, the diagnostic's ENABLE_SEL); the kernel st
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 0 | `enable` | inferred |  | shipped kernel driver and media library readings |  |
+| 0 | `enable` | inferred |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x22454 |  |
 
 ### Register `hdoc_format`
 
@@ -691,7 +691,7 @@ CLINK transmit doorbell (register number 0x38e8): the send ioctl stores 1 after 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 0 | `ring` | established |  | shipped kernel driver and media library readings |  |
+| 0 | `ring` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0xbc90 |  |
 
 ### Register `clink_rx_release`
 
@@ -699,7 +699,7 @@ CLINK receive release (register number 0x38f0): the service routine stores 1 aft
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 0 | `release` | established |  | shipped kernel driver and media library readings |  |
+| 0 | `release` | established |  | shipped kernel driver and media library readings; K35 xtdigvid .text 0x11680 |  |
 
 ### Register `ixcc_diag_control0`
 

@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 1bb707b8ca7634e4dc79a71882e6c568ca78a558a8e2cf21847d9e8779373795 */
+/* input sha256 efd67d0f667c5124a49bfde68cef5f3c630a7bca45bce677cc0ddb053e4767b1 */
 /* DMediaPro DM3 (XT-DIGVID on Tezro, Onyx 350 and Origin 3000 hosts) XIO video
  * board: widget window, XG block, FPGA load, GIF register file and word layouts
  */
@@ -52,7 +52,7 @@
  * established; what the bit encodes is unknown (the message says link speed).
  */
 /* widget_status: r32, reset unknown; shipped kernel driver and media library
- * readings */
+ * readings; K35 xtdigvid .text 0xaf0 */
 #define DM3_WIDGET_STATUS_OFFSET                     0xcu /* established */
 #define DM3_WIDGET_STATUS_LINK_SLOW_SHIFT            5 /* established */
 #define DM3_WIDGET_STATUS_LINK_SLOW_MASK             0x1u
@@ -76,7 +76,7 @@
  * error handler and the detach routine clear it.
  */
 /* widget_control: rw32, reset unknown; shipped kernel driver and media library
- * readings */
+ * readings; K35 xtdigvid .text 0x23d8 */
 #define DM3_WIDGET_CONTROL_OFFSET                    0x24u /* established */
 #define DM3_WIDGET_CONTROL_INT_TARGET_SHIFT          22 /* inferred */
 #define DM3_WIDGET_CONTROL_INT_TARGET_MASK           0xfu
@@ -104,7 +104,7 @@
  * slot's role in the common widget block.
  */
 /* xg_req_timeout: w32, reset unknown; shipped kernel driver and media library
- * readings */
+ * readings; K35 xtdigvid .text 0x5454 */
 #define DM3_XG_REQ_TIMEOUT_OFFSET                    0x2cu /* established */
 
 /*
@@ -115,7 +115,7 @@
  * destination serves all three. Store established; field names inferred.
  */
 /* int_dest_hi: w32, reset unknown; shipped kernel driver and media library
- * readings */
+ * readings; K35 xtdigvid .text 0x56a4 */
 #define DM3_INT_DEST_HI_OFFSET                       0x34u /* established */
 #define DM3_INT_DEST_HI_TARGET_ID_SHIFT              16 /* inferred */
 #define DM3_INT_DEST_HI_TARGET_ID_MASK               0xfu
@@ -128,7 +128,7 @@
  * Interrupt destination, lower: the low 32 bits of the interrupt address.
  */
 /* int_dest_lo: w32, reset unknown; shipped kernel driver and media library
- * readings */
+ * readings; K35 xtdigvid .text 0x5680 */
 #define DM3_INT_DEST_LO_OFFSET                       0x3cu /* established */
 #define DM3_INT_DEST_LO_ADDR_LO_SHIFT                0 /* established */
 #define DM3_INT_DEST_LO_ADDR_LO_MASK                 0xffffffffu
@@ -142,7 +142,7 @@
  * inferred to be per-source enables, which one is which is unknown.
  */
 /* xg_int_vectors: w32, reset unknown; shipped kernel driver and media library
- * readings */
+ * readings; K35 xtdigvid .text 0x575c */
 #define DM3_XG_INT_VECTORS_OFFSET                    0x5cu /* established */
 #define DM3_XG_INT_VECTORS_ERROR_VECTOR_SHIFT        18 /* established */
 #define DM3_XG_INT_VECTORS_ERROR_VECTOR_MASK         0xffu
@@ -171,7 +171,7 @@
  * (order established).
  */
 /* xg_config: r32, reset unknown; shipped kernel driver and media library
- * readings */
+ * readings; K35 xtdigvid .text 0x998 */
 #define DM3_XG_CONFIG_OFFSET                         0x64u /* established */
 #define DM3_XG_CONFIG_MAPRAM_TYPE_SHIFT              6 /* established */
 #define DM3_XG_CONFIG_MAPRAM_TYPE_MASK               0x3u
@@ -193,7 +193,7 @@
  * 31 has no test in the handler's shift sequence.
  */
 /* xg_error_cause: rw32, reset unknown; shipped kernel driver and media library
- * readings */
+ * readings; K35 xtdigvid .text 0x3dcb4 */
 #define DM3_XG_ERROR_CAUSE_OFFSET                    0x6cu /* established */
 #define DM3_XG_ERROR_CAUSE_BIT31_UNTESTED_SHIFT      31 /* unknown */
 #define DM3_XG_ERROR_CAUSE_BIT31_UNTESTED_MASK       0x1u
@@ -305,7 +305,7 @@
  * offset is 0x800074.
  */
 /* xg_water_mark: rw32, reset unknown; shipped kernel driver and media library
- * readings */
+ * readings; K35 xtdigvid .text 0x5788 */
 #define DM3_XG_WATER_MARK_OFFSET                     0x74u /* established */
 #define DM3_XG_WATER_MARK_FORCED_ZERO_SHIFT          28 /* established */
 #define DM3_XG_WATER_MARK_FORCED_ZERO_MASK           0xfu
@@ -325,7 +325,7 @@
  * and printed as five hex digits. Read-only is inferred.
  */
 /* xg_mapram_err_addr: r32, reset unknown; shipped kernel driver and media
- * library readings */
+ * library readings; K35 xtdigvid .text 0x3e260 */
 #define DM3_XG_MAPRAM_ERR_ADDR_OFFSET                0x94u /* established */
 #define DM3_XG_MAPRAM_ERR_ADDR_ENTRY_ADDR_SHIFT      0 /* established */
 #define DM3_XG_MAPRAM_ERR_ADDR_ENTRY_ADDR_MASK       0xfffffu
@@ -356,7 +356,7 @@
  * numbers. Names are inferred. The write layout is the word FPGA_PROG_WRITE.
  */
 /* fpga_prog: rw32, reset unknown; shipped kernel driver and media library
- * readings */
+ * readings; K35 xtdigvid .text 0x587c */
 #define DM3_FPGA_PROG_OFFSET                         0x120000u /* established */
 #define DM3_FPGA_PROG_CLINK_INIT_SHIFT               15 /* established */
 #define DM3_FPGA_PROG_CLINK_INIT_MASK                0x1u
@@ -413,7 +413,7 @@
  * meaning of the bits is unknown.
  */
 /* gif_reset: rw32, reset unknown; shipped kernel driver and media library
- * readings */
+ * readings; K35 xtdigvid .text 0x6f90 */
 #define DM3_GIF_RESET_OFFSET                         0x800004u /* established */
 
 /*
@@ -447,7 +447,7 @@
  * inferred.
  */
 /* pipe_dma_control: rw32, reset unknown; shipped kernel driver and media
- * library readings */
+ * library readings; K35 xtdigvid .text 0x2388 */
 #define DM3_PIPE_DMA_CONTROL_OFFSET                  0x800014u /* established */
 #define DM3_PIPE_DMA_CONTROL_COUNT                   2
 #define DM3_PIPE_DMA_CONTROL_STRIDE                  40
@@ -476,7 +476,7 @@
  * not store the low 3 bits, so 8-byte alignment is inferred.
  */
 /* pipe_start_addr1: rw32, reset unknown; shipped kernel driver and media
- * library readings */
+ * library readings; K35 xtdigvid .text 0x79f8 */
 #define DM3_PIPE_START_ADDR1_OFFSET                  0x80001cu /* established */
 #define DM3_PIPE_START_ADDR1_COUNT                   2
 #define DM3_PIPE_START_ADDR1_STRIDE                  40
@@ -489,7 +489,7 @@
  * test as start address 1. Alignment is inferred.
  */
 /* pipe_start_addr2: rw32, reset unknown; shipped kernel driver and media
- * library readings */
+ * library readings; K35 xtdigvid .text 0x7a10 */
 #define DM3_PIPE_START_ADDR2_OFFSET                  0x800024u /* established */
 #define DM3_PIPE_START_ADDR2_COUNT                   2
 #define DM3_PIPE_START_ADDR2_STRIDE                  40
@@ -506,7 +506,7 @@
  * 16-bit pipe field is zero and bit 25 when another is nonzero.
  */
 /* pipe_vid_control: rw32, reset unknown; shipped kernel driver and media
- * library readings */
+ * library readings; K35 xtdigvid .text 0x79c0 */
 #define DM3_PIPE_VID_CONTROL_OFFSET                  0x80002cu /* established */
 #define DM3_PIPE_VID_CONTROL_COUNT                   2
 #define DM3_PIPE_VID_CONTROL_STRIDE                  40
@@ -528,7 +528,7 @@
  * an argument. Meaning unknown.
  */
 /* pipe_vid_control2: rw32, reset unknown; shipped kernel driver and media
- * library readings */
+ * library readings; K35 xtdigvid .text 0x79e0 */
 #define DM3_PIPE_VID_CONTROL2_OFFSET                 0x800034u /* established */
 #define DM3_PIPE_VID_CONTROL2_COUNT                  2
 #define DM3_PIPE_VID_CONTROL2_STRIDE                 40
@@ -544,7 +544,7 @@
  * never reads it.
  */
 /* pipe1_ring_ptr_reset: w32, reset unknown; shipped kernel driver and media
- * library readings */
+ * library readings; K35 xtdigvid .text 0x609c */
 #define DM3_PIPE1_RING_PTR_RESET_OFFSET              0x800064u /* inferred */
 
 /*
@@ -552,7 +552,7 @@
  * unknown.
  */
 /* pipe1_reset_word: w32, reset unknown; shipped kernel driver and media library
- * readings */
+ * readings; K35 xtdigvid .text 0x16ba0 */
 #define DM3_PIPE1_RESET_WORD_OFFSET                  0x80006cu /* established */
 
 /*
@@ -564,7 +564,7 @@
  * offset 0x74.
  */
 /* pipe0_ring_ptr_reset: w32, reset unknown; shipped kernel driver and media
- * library readings */
+ * library readings; K35 xtdigvid .text 0x609c */
 #define DM3_PIPE0_RING_PTR_RESET_OFFSET              0x800074u /* inferred */
 
 /*
@@ -572,7 +572,7 @@
  * unknown.
  */
 /* pipe0_reset_word: w32, reset unknown; shipped kernel driver and media library
- * readings */
+ * readings; K35 xtdigvid .text 0x16ba0 */
 #define DM3_PIPE0_RESET_WORD_OFFSET                  0x80007cu /* established */
 
 /*
@@ -586,7 +586,7 @@
  * that the GIF version is invalid.
  */
 /* gif_ident: r32, reset unknown; shipped kernel driver and media library
- * readings */
+ * readings; K35 xtdigvid .text 0x5b40 */
 #define DM3_GIF_IDENT_OFFSET                         0x800084u /* established */
 #define DM3_GIF_IDENT_MAGIC_SHIFT                    8 /* established */
 #define DM3_GIF_IDENT_MAGIC_MASK                     0xffffffu
@@ -605,7 +605,7 @@
  * pattern and the driver's message.
  */
 /* ust_msc_counter: rw32, reset unknown; shipped kernel driver and media library
- * readings */
+ * readings; K35 xtdigvid .text 0x9f58 */
 #define DM3_UST_MSC_COUNTER_OFFSET                   0x80008cu /* inferred */
 
 /*
@@ -786,7 +786,7 @@
  * (pipe 1) video enable; the pairing is inferred from trace names.
  */
 /* vif_enable: rw32, reset unknown; shipped kernel driver and media library
- * readings */
+ * readings; K35 xtdigvid .text 0x21fa8 */
 #define DM3_VIF_ENABLE_OFFSET                        0x80180cu /* established */
 #define DM3_VIF_ENABLE_BIT1_SHIFT                    1 /* unknown */
 #define DM3_VIF_ENABLE_BIT1_MASK                     0x1u
@@ -912,7 +912,7 @@
  * (pipe 0) video enable; the pairing is inferred.
  */
 /* hdoc_enable: rw32, reset unknown; shipped kernel driver and media library
- * readings */
+ * readings; K35 xtdigvid .text 0x22454 */
 #define DM3_HDOC_ENABLE_OFFSET                       0x80200cu /* established */
 #define DM3_HDOC_ENABLE_ENABLE_SHIFT                 0 /* inferred */
 #define DM3_HDOC_ENABLE_ENABLE_MASK                  0x1u
@@ -1154,7 +1154,7 @@
  * pipes), so the flag may come on either pipe's ring.
  */
 /* clink_tx_doorbell: w32, reset unknown; shipped kernel driver and media
- * library readings */
+ * library readings; K35 xtdigvid .text 0xbc90 */
 #define DM3_CLINK_TX_DOORBELL_OFFSET                 0x8038ecu /* established */
 #define DM3_CLINK_TX_DOORBELL_RING_SHIFT             0 /* established */
 #define DM3_CLINK_TX_DOORBELL_RING_MASK              0x1u
@@ -1166,7 +1166,7 @@
  * value to the same word in two places whose value was not traced (unknown).
  */
 /* clink_rx_release: w32, reset unknown; shipped kernel driver and media library
- * readings */
+ * readings; K35 xtdigvid .text 0x11680 */
 #define DM3_CLINK_RX_RELEASE_OFFSET                  0x8038f4u /* established */
 #define DM3_CLINK_RX_RELEASE_RELEASE_SHIFT           0 /* established */
 #define DM3_CLINK_RX_RELEASE_RELEASE_MASK            0x1u

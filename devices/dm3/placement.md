@@ -11,7 +11,7 @@ it says so and [questions.md](questions.md) names the smallest read-only test.
 |---|---|---|---|---|
 | Tezro tower, 2 or 4 processors | the interface board's second XIO slot (the first is the VPro graphics board) | 13 | none: a direct XIO widget on the PIC crossbar's port 13 | slot established (GT pp. 29, 38, 42, checked against the PDF); widget 13 observed in one Library capture; "port 13" and "no bridge" inferred |
 | Tezro tower, 1 processor | none: the one-processor interface board has one XIO slot, taken by the VPro board | not applicable | not applicable | established (GT p. 29 note: one XIO slot; p. 42: "2-or 4-processor workstations only") |
-| Tezro rackmount | none named: the rackmount guide's option list has no XIO video board | not applicable | not applicable | unknown (absence from the list is established; that none can be fitted is inferred) |
+| Tezro rackmount | none named: the rackmount guide's option list has no XIO video board | unknown | unknown | host support established (G3 p. xiii, checked against the techpubs mirror PDF); the slot and widget are unknown |
 | Onyx 350 | the special slot on the back of the module's PCI riser, the slot that otherwise holds a graphics or "digital media" board | 12 | none: a direct XIO widget behind the module's PIC | slot established (GO, checked); widget 12 observed in four listings; "no bridge" inferred |
 | Origin 350 | not documented | not documented | not documented | unknown; no capture, no guide text |
 | Origin 3000 and Onyx 3000 | not documented; the DM2/DM3 guide says only that "an SGI field installer" installs it | candidates 8, 9, 12, 13 if it is in an X-brick | an X-brick's XBridge routes it; no PCI bridge | **unknown**; the X-brick candidate is inferred |
@@ -81,9 +81,11 @@ of {graphics board, DM3} per module.
   line. The widget's interrupts reach the Bedrock by the XG's own interrupt-destination words, not a PCI INTx.
 - **Hub widget number.** One verbose PROM trace of a Tezro prints `HUB attached as widget 0xa` ([prom-host-xio-port](../../platforms/ip35/prom-host-xio-port.md),
   observed). The driver stores the interrupt target widget in bits 25:22 of the widget control word.
-- **Rackmount.** The rackmount guide's option list (007-4643-003 p. 34, not checked against the PDF) lists DM6, DM8 and DM10 as PCI options and
-  has no XIO video board; the VPro board plugs into the PCI riser (p. 32). The DM3 is **unknown**
-  on the rackmount: the guide does not mention it, and the riser has no XIO slot drawn.
+- **Rackmount.** The DM3 guide says the board "can be installed and used with the SGI Onyx 350 dual-head graphics system and the
+  Silicon Graphics Tezro visual (deskside and rackmountable) workstations" (G3 p. xiii; the Important Information box on the same
+  page says the same). Host support is **established**. The rackmount guide's option list (007-4643-003 p. 34, not checked against
+  the PDF) lists DM6, DM8 and DM10 as PCI options and has no XIO video board; the VPro board plugs into the PCI riser (p. 32).
+  The slot and widget are **unknown**: the riser has no XIO slot drawn.
 
 ## 3. Onyx 350
 
@@ -110,7 +112,7 @@ of {graphics board, DM3} per module.
   Octane2 V10 and V12 workstations and SGI Onyx 3000/Origin 3000 systems respectively" and that on those systems "the
   DMediaPro Board must be installed by an SGI field installer" (G2 p. 9). It names no brick and no slot, and G2's
   precautions section speaks only of "bricks/modules" in a rack. The later DM3 guide (G3) lists only the Onyx 350 and
-  the Tezro and says "in the future" other systems. No published inventory of an Origin 3000 or Onyx 3000 lists an
+  the Tezro (deskside and rackmount) and says "in the future" other systems. No published inventory of an Origin 3000 or Onyx 3000 lists an
   `XT-DIGVID` board.
 - **What software shows.** The IP35 driver object (K35) is the one build for every IP35 host, and it contains a
   code path for chimera type 0, which is every node the kernel does not classify as SN12 family; the Origin 3000 compute node is **inferred** to be one (its L1 type is not one of the five characters the kernel tests). On such a node the
@@ -184,7 +186,8 @@ bit 5 encodes is **unknown**. The DM3 guide says the board is a "full-duplex, du
 | Item | Route |
 |---|---|
 | Which XIO slots of an Origin 3000 or Onyx 3000 X-brick take the board, and the widget numbers | a published `hinv` of such a system with an `XT-DIGVID` board, or the X-brick option list of a revision after 2002 |
-| Whether the Tezro rackmount or the Origin 350 can host a DM3 | the sales configuration list for those systems |
+| Whether the Origin 350 can host a DM3 | the sales configuration list for that system |
+| Which XIO slot and widget a DM3 uses in a Tezro rackmount | the rackmount guide's slot text, or a published `hinv` of a rackmount with an `XT-DIGVID` board |
 | Whether `+0x64` bits 2:0 are strapped, fused or from a configuration register | the XG specification; a read of the register on a board |
 | The widget identification word and revision | a PROM-console capture that prints it; no software reads it |
 | What the 030-1927 and 030-1928 assemblies differ in | a part list or a board photograph |

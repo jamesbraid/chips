@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "1bb707b8ca7634e4dc79a71882e6c568ca78a558a8e2cf21847d9e8779373795",
+ "input_sha256": "efd67d0f667c5124a49bfde68cef5f3c630a7bca45bce677cc0ddb053e4767b1",
  "schema": "defs-flat/1",
  "source": "devices/dm3/registers.toml",
  "profile": "public",
@@ -59,7 +59,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0xaf0"
   },
   {
    "unit": "dm3",
@@ -68,7 +68,7 @@
    "hi": 5,
    "lo": 5,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0xaf0"
   },
   {
    "unit": "dm3",
@@ -82,7 +82,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x23d8"
   },
   {
    "unit": "dm3",
@@ -91,7 +91,7 @@
    "hi": 25,
    "lo": 22,
    "grade": "inferred",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x23d8"
   },
   {
    "unit": "dm3",
@@ -100,7 +100,7 @@
    "hi": 17,
    "lo": 17,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x23d8"
   },
   {
    "unit": "dm3",
@@ -109,7 +109,7 @@
    "hi": 14,
    "lo": 14,
    "grade": "unknown",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x23d8"
   },
   {
    "unit": "dm3",
@@ -118,7 +118,7 @@
    "hi": 9,
    "lo": 9,
    "grade": "unknown",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x23d8"
   },
   {
    "unit": "dm3",
@@ -127,7 +127,7 @@
    "hi": 3,
    "lo": 0,
    "grade": "inferred",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x23d8"
   },
   {
    "unit": "dm3",
@@ -141,7 +141,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x5454"
   },
   {
    "unit": "dm3",
@@ -155,7 +155,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x56a4"
   },
   {
    "unit": "dm3",
@@ -164,7 +164,7 @@
    "hi": 19,
    "lo": 16,
    "grade": "inferred",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x56a4"
   },
   {
    "unit": "dm3",
@@ -173,7 +173,7 @@
    "hi": 15,
    "lo": 0,
    "grade": "inferred",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x56a4"
   },
   {
    "unit": "dm3",
@@ -187,7 +187,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x5680"
   },
   {
    "unit": "dm3",
@@ -196,7 +196,7 @@
    "hi": 31,
    "lo": 0,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x5680"
   },
   {
    "unit": "dm3",
@@ -210,7 +210,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x575c"
   },
   {
    "unit": "dm3",
@@ -219,7 +219,7 @@
    "hi": 25,
    "lo": 18,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x575c"
   },
   {
    "unit": "dm3",
@@ -228,7 +228,7 @@
    "hi": 17,
    "lo": 17,
    "grade": "inferred",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x575c"
   },
   {
    "unit": "dm3",
@@ -237,7 +237,7 @@
    "hi": 16,
    "lo": 9,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x575c"
   },
   {
    "unit": "dm3",
@@ -246,7 +246,7 @@
    "hi": 8,
    "lo": 8,
    "grade": "inferred",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x575c"
   },
   {
    "unit": "dm3",
@@ -255,7 +255,7 @@
    "hi": 7,
    "lo": 0,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x575c"
   },
   {
    "unit": "dm3",
@@ -269,7 +269,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x998"
   },
   {
    "unit": "dm3",
@@ -278,7 +278,7 @@
    "hi": 7,
    "lo": 6,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x998"
   },
   {
    "unit": "dm3",
@@ -319,7 +319,7 @@
    "hi": 5,
    "lo": 3,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x998"
   },
   {
    "unit": "dm3",
@@ -328,7 +328,7 @@
    "hi": 2,
    "lo": 0,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x998"
   },
   {
    "unit": "dm3",
@@ -342,7 +342,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -351,7 +351,7 @@
    "hi": 31,
    "lo": 31,
    "grade": "unknown",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -360,7 +360,7 @@
    "hi": 30,
    "lo": 30,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -369,7 +369,7 @@
    "hi": 29,
    "lo": 29,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -378,7 +378,7 @@
    "hi": 28,
    "lo": 28,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -387,7 +387,7 @@
    "hi": 27,
    "lo": 27,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -396,7 +396,7 @@
    "hi": 26,
    "lo": 26,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -405,7 +405,7 @@
    "hi": 25,
    "lo": 25,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -414,7 +414,7 @@
    "hi": 24,
    "lo": 24,
    "grade": "inferred",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -423,7 +423,7 @@
    "hi": 23,
    "lo": 23,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -432,7 +432,7 @@
    "hi": 22,
    "lo": 22,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -441,7 +441,7 @@
    "hi": 21,
    "lo": 21,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -450,7 +450,7 @@
    "hi": 20,
    "lo": 20,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -459,7 +459,7 @@
    "hi": 19,
    "lo": 19,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -468,7 +468,7 @@
    "hi": 18,
    "lo": 18,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -477,7 +477,7 @@
    "hi": 17,
    "lo": 17,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -486,7 +486,7 @@
    "hi": 16,
    "lo": 16,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -495,7 +495,7 @@
    "hi": 15,
    "lo": 15,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -504,7 +504,7 @@
    "hi": 14,
    "lo": 14,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -513,7 +513,7 @@
    "hi": 13,
    "lo": 13,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -522,7 +522,7 @@
    "hi": 12,
    "lo": 12,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -531,7 +531,7 @@
    "hi": 11,
    "lo": 11,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -540,7 +540,7 @@
    "hi": 10,
    "lo": 10,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -549,7 +549,7 @@
    "hi": 9,
    "lo": 9,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -558,7 +558,7 @@
    "hi": 8,
    "lo": 8,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -567,7 +567,7 @@
    "hi": 7,
    "lo": 7,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -576,7 +576,7 @@
    "hi": 6,
    "lo": 6,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -585,7 +585,7 @@
    "hi": 5,
    "lo": 5,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -594,7 +594,7 @@
    "hi": 4,
    "lo": 4,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -603,7 +603,7 @@
    "hi": 3,
    "lo": 3,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -612,7 +612,7 @@
    "hi": 2,
    "lo": 2,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -621,7 +621,7 @@
    "hi": 1,
    "lo": 1,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -630,7 +630,7 @@
    "hi": 0,
    "lo": 0,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
   },
   {
    "unit": "dm3",
@@ -644,7 +644,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x5788"
   },
   {
    "unit": "dm3",
@@ -653,7 +653,7 @@
    "hi": 31,
    "lo": 28,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x5788"
   },
   {
    "unit": "dm3",
@@ -662,7 +662,7 @@
    "hi": 27,
    "lo": 22,
    "grade": "inferred",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x5788"
   },
   {
    "unit": "dm3",
@@ -671,7 +671,7 @@
    "hi": 21,
    "lo": 16,
    "grade": "inferred",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x5788"
   },
   {
    "unit": "dm3",
@@ -680,7 +680,7 @@
    "hi": 15,
    "lo": 0,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x5788"
   },
   {
    "unit": "dm3",
@@ -694,7 +694,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3e260"
   },
   {
    "unit": "dm3",
@@ -703,7 +703,7 @@
    "hi": 19,
    "lo": 0,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3e260"
   },
   {
    "unit": "dm3",
@@ -749,7 +749,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c"
   },
   {
    "unit": "dm3",
@@ -758,7 +758,7 @@
    "hi": 15,
    "lo": 15,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c"
   },
   {
    "unit": "dm3",
@@ -767,7 +767,7 @@
    "hi": 14,
    "lo": 14,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c"
   },
   {
    "unit": "dm3",
@@ -776,7 +776,7 @@
    "hi": 13,
    "lo": 13,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c"
   },
   {
    "unit": "dm3",
@@ -785,7 +785,7 @@
    "hi": 12,
    "lo": 12,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c"
   },
   {
    "unit": "dm3",
@@ -794,7 +794,7 @@
    "hi": 11,
    "lo": 11,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c"
   },
   {
    "unit": "dm3",
@@ -803,7 +803,7 @@
    "hi": 10,
    "lo": 10,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c"
   },
   {
    "unit": "dm3",
@@ -812,7 +812,7 @@
    "hi": 9,
    "lo": 9,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c"
   },
   {
    "unit": "dm3",
@@ -821,7 +821,7 @@
    "hi": 8,
    "lo": 8,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c"
   },
   {
    "unit": "dm3",
@@ -830,7 +830,7 @@
    "hi": 7,
    "lo": 7,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c"
   },
   {
    "unit": "dm3",
@@ -839,7 +839,7 @@
    "hi": 6,
    "lo": 6,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c"
   },
   {
    "unit": "dm3",
@@ -848,7 +848,7 @@
    "hi": 5,
    "lo": 5,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c"
   },
   {
    "unit": "dm3",
@@ -857,7 +857,7 @@
    "hi": 4,
    "lo": 4,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c"
   },
   {
    "unit": "dm3",
@@ -866,7 +866,7 @@
    "hi": 3,
    "lo": 3,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c"
   },
   {
    "unit": "dm3",
@@ -875,7 +875,7 @@
    "hi": 2,
    "lo": 2,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c"
   },
   {
    "unit": "dm3",
@@ -884,7 +884,7 @@
    "hi": 1,
    "lo": 1,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c"
   },
   {
    "unit": "dm3",
@@ -893,7 +893,7 @@
    "hi": 0,
    "lo": 0,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c"
   },
   {
    "unit": "dm3",
@@ -907,7 +907,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x6f90"
   },
   {
    "unit": "dm3",
@@ -953,7 +953,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x2388"
   },
   {
    "unit": "dm3",
@@ -962,7 +962,7 @@
    "hi": 16,
    "lo": 16,
    "grade": "inferred",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x2388"
   },
   {
    "unit": "dm3",
@@ -971,7 +971,7 @@
    "hi": 12,
    "lo": 12,
    "grade": "inferred",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x2388"
   },
   {
    "unit": "dm3",
@@ -980,7 +980,7 @@
    "hi": 10,
    "lo": 10,
    "grade": "inferred",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x2388"
   },
   {
    "unit": "dm3",
@@ -989,7 +989,7 @@
    "hi": 9,
    "lo": 9,
    "grade": "inferred",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x2388"
   },
   {
    "unit": "dm3",
@@ -998,7 +998,7 @@
    "hi": 4,
    "lo": 4,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x2388"
   },
   {
    "unit": "dm3",
@@ -1007,7 +1007,7 @@
    "hi": 3,
    "lo": 0,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x2388"
   },
   {
    "unit": "dm3",
@@ -1021,7 +1021,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x79f8"
   },
   {
    "unit": "dm3",
@@ -1030,7 +1030,7 @@
    "hi": 23,
    "lo": 0,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x79f8"
   },
   {
    "unit": "dm3",
@@ -1044,7 +1044,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x7a10"
   },
   {
    "unit": "dm3",
@@ -1053,7 +1053,7 @@
    "hi": 23,
    "lo": 0,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x7a10"
   },
   {
    "unit": "dm3",
@@ -1067,7 +1067,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x79c0"
   },
   {
    "unit": "dm3",
@@ -1076,7 +1076,7 @@
    "hi": 25,
    "lo": 25,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x79c0"
   },
   {
    "unit": "dm3",
@@ -1085,7 +1085,7 @@
    "hi": 24,
    "lo": 24,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x79c0"
   },
   {
    "unit": "dm3",
@@ -1094,7 +1094,7 @@
    "hi": 23,
    "lo": 12,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x79c0"
   },
   {
    "unit": "dm3",
@@ -1103,7 +1103,7 @@
    "hi": 11,
    "lo": 0,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x79c0"
   },
   {
    "unit": "dm3",
@@ -1117,7 +1117,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x79e0"
   },
   {
    "unit": "dm3",
@@ -1126,7 +1126,7 @@
    "hi": 11,
    "lo": 0,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x79e0"
   },
   {
    "unit": "dm3",
@@ -1140,7 +1140,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "inferred",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x609c"
   },
   {
    "unit": "dm3",
@@ -1154,7 +1154,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x16ba0"
   },
   {
    "unit": "dm3",
@@ -1168,7 +1168,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "inferred",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x609c"
   },
   {
    "unit": "dm3",
@@ -1182,7 +1182,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x16ba0"
   },
   {
    "unit": "dm3",
@@ -1196,7 +1196,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x5b40"
   },
   {
    "unit": "dm3",
@@ -1205,7 +1205,7 @@
    "hi": 31,
    "lo": 8,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x5b40"
   },
   {
    "unit": "dm3",
@@ -1214,7 +1214,7 @@
    "hi": 7,
    "lo": 0,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x5b40"
   },
   {
    "unit": "dm3",
@@ -1228,7 +1228,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "inferred",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x9f58"
   },
   {
    "unit": "dm3",
@@ -1574,7 +1574,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x21fa8"
   },
   {
    "unit": "dm3",
@@ -1583,7 +1583,7 @@
    "hi": 1,
    "lo": 1,
    "grade": "unknown",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x21fa8"
   },
   {
    "unit": "dm3",
@@ -1592,7 +1592,7 @@
    "hi": 0,
    "lo": 0,
    "grade": "inferred",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x21fa8"
   },
   {
    "unit": "dm3",
@@ -1843,7 +1843,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x22454"
   },
   {
    "unit": "dm3",
@@ -1852,7 +1852,7 @@
    "hi": 0,
    "lo": 0,
    "grade": "inferred",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x22454"
   },
   {
    "unit": "dm3",
@@ -2293,7 +2293,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0xbc90"
   },
   {
    "unit": "dm3",
@@ -2302,7 +2302,7 @@
    "hi": 0,
    "lo": 0,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0xbc90"
   },
   {
    "unit": "dm3",
@@ -2316,7 +2316,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x11680"
   },
   {
    "unit": "dm3",
@@ -2325,7 +2325,7 @@
    "hi": 0,
    "lo": 0,
    "grade": "established",
-   "from": "shipped kernel driver and media library readings"
+   "from": "shipped kernel driver and media library readings; K35 xtdigvid .text 0x11680"
   },
   {
    "unit": "dm3",

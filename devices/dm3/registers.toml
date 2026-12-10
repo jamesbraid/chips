@@ -54,6 +54,7 @@ access = "r"
 width = 32
 grade = "established"
 doc = "Widget status. The kernel reads it once at attach and tests bit 5 only: when set it prints that the XIO slot is the slower 400 MB/s kind. The test is established; what the bit encodes is unknown (the message says link speed)."
+from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0xaf0"
 fields = { link_slow = { bits = [5, 5], grade = "established" } }
 
 [registers.widget_control]
@@ -62,6 +63,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "Widget control (the diagnostic calls it the XG control register). The init routine stores widget id, interrupt target and a constant, then ORs the XG error interrupt enable; the error handler clears the enable first and nothing sets it again. The low nibble comes from the widget's own number and bits 25:22 from the target widget of the XG error interrupt object, both inferred from the helper names. The same target value is also stored in the interrupt destination upper word, bits 19:16. Because the map RAM entry carries no widget field and this is the only other place a target widget is stored, bits 25:22 are the inferred home of the target widget for the board's own DMA requests; nothing in the shipped software states it. Bits 14 and 9 are written as constants and are unexplained. On Tezro, Onyx 350 and Origin 350 hosts the board-reset ioctl skips the widget reset and the rewrite of this register (the SN12 node family). The only routine that sets bit 17 is the XG init routine, which runs at attach and again from the board-reset ioctl; the error handler and the detach routine clear it."
+from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0x23d8"
 fields = { widget_number = { bits = [3, 0], grade = "inferred" }, const_bit9 = { bits = [9, 9], grade = "unknown" }, const_bit14 = { bits = [14, 14], grade = "unknown" }, xg_error_int_enable = { bits = [17, 17], grade = "established", doc = "role established from the handler's own disable and the diagnostic's messages; that nothing else lives in the bit is inferred" }, int_target = { bits = [25, 22], grade = "inferred", doc = "target widget of the interrupt object (established store); that it also selects the DMA target widget is inferred" } }
 tests = [{ value = 0x4200, kind = "vector", expect = { const_bit9 = 1, const_bit14 = 1, xg_error_int_enable = 0 } }]
 
@@ -71,6 +73,7 @@ access = "w"
 width = 32
 grade = "established"
 doc = "Interrupt destination, upper: address bits 47:32 in the low half and the target widget id above them, from the interrupt object the kernel allocated for the XG error interrupt. The driver asserts that the two video interrupt objects have the same address and target as the error interrupt, so one destination serves all three. Store established; field names inferred."
+from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0x56a4"
 fields = { addr_hi = { bits = [15, 0], grade = "inferred" }, target_id = { bits = [19, 16], grade = "inferred" } }
 
 [registers.int_dest_lo]
@@ -79,6 +82,7 @@ access = "w"
 width = 32
 grade = "established"
 doc = "Interrupt destination, lower: the low 32 bits of the interrupt address."
+from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0x5680"
 fields = { addr_lo = { bits = [31, 0], grade = "established" } }
 
 [registers.xg_req_timeout]
@@ -87,6 +91,7 @@ access = "w"
 width = 32
 grade = "established"
 doc = "Request timeout, the odd word of common-block slot 0x28. The only access in the shipped software is a store of 0 in the routine the XG init routine calls just before it enables the error interrupt (after reading the error cause word, printing a message if it is non-zero, and before writing the cause word back). Never read. The store is established; the role (the common block's request timeout, here left disabled or at its minimum) is inferred from the slot's role in the common widget block."
+from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0x5454"
 
 [registers.xg_int_vectors]
 offset = 0x5c
@@ -94,6 +99,7 @@ access = "w"
 width = 32
 grade = "established"
 doc = "XG interrupt vectors. In the common widget block this slot is an error command word; in the XG it holds interrupt vectors, so the common role does not apply (established for the XG use, inferred that the divergence is deliberate; no read exists). Bits 17 and 8 are ORed in as constants and are inferred to be per-source enables, which one is which is unknown."
+from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0x575c"
 fields = { gv0_vector = { bits = [7, 0], grade = "established" }, const_bit8 = { bits = [8, 8], grade = "inferred" }, gv1_vector = { bits = [16, 9], grade = "established" }, const_bit17 = { bits = [17, 17], grade = "inferred" }, error_vector = { bits = [25, 18], grade = "established" } }
 
 [registers.xg_config]
@@ -102,6 +108,7 @@ access = "r"
 width = 32
 grade = "established"
 doc = "XG configuration, read at attach and by the diagnostic; read-only from software. The subsystem field must read 1: the Origin-family and Tezro driver builds refuse to attach otherwise (message `xg not an xtalk video device`), the diagnostic reports a fault, and the Tezro PROM builds a video-board record only for the value 1 (0 is a graphics pipe). The map-RAM size code is printed by the kernel as the code times 32 kilobytes; the table from size code to real size is unknown. The type code indexes a three-string table (order established)."
+from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0x998"
 fields = { subsystem = { bits = [2, 0], grade = "established" }, mapram_size_code = { bits = [5, 3], grade = "established" }, mapram_type = { bits = [7, 6], grade = "established", enum = "xg_mapram_type" } }
 
 [registers.xg_error_cause]
@@ -110,6 +117,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "XG error cause, one bit per error. The error handler reads it, writes the same value back before decoding, and prints one message per set bit. That the write-back is write-one-to-clear is inferred. Bit 22 is tested twice in the shipped handler and prints both a cache-line and a double-word underflow message; bit 24 is never tested. The intended assignment of bit 24 (graphics double-word credit underflow) is inferred; the diagnostic writes 0 here. Bit 31 has no test in the handler's shift sequence."
+from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3dcb4"
 fields = { guava_overlap = { bits = [0, 0], grade = "established" }, guava_pio_data_resp_overflow = { bits = [1, 1], grade = "established" }, guava_pio_cmd_resp_overflow = { bits = [2, 2], grade = "established" }, guava_valid_when_idle = { bits = [3, 3], grade = "established" }, guava_bad_command = { bits = [4, 4], grade = "established" }, guava_bad_interrupt = { bits = [5, 5], grade = "established" }, xtalk_address = { bits = [6, 6], grade = "established" }, xtalk_bad_command = { bits = [7, 7], grade = "established" }, xtalk_read_req_timeout = { bits = [8, 8], grade = "established" }, xtalk_response = { bits = [9, 9], grade = "established" }, xtalk_request = { bits = [10, 10], grade = "established" }, gfx_fifo_overflow = { bits = [11, 11], grade = "established" }, mapram_parity = { bits = [12, 12], grade = "established", doc = "the handler prints the address read from the map-RAM error address register" }, mapram_invalid = { bits = [13, 13], grade = "established", doc = "the handler prints the address read from the map-RAM error address register" }, guava_bus_cmd_parity = { bits = [14, 14], grade = "established" }, guava_bus_data_parity = { bits = [15, 15], grade = "established" }, guava_bus_parity = { bits = [16, 16], grade = "established" }, xtalk_req_credit_overflow = { bits = [17, 17], grade = "established" }, xtalk_req_credit_underflow = { bits = [18, 18], grade = "established" }, xtalk_resp_credit_overflow = { bits = [19, 19], grade = "established" }, xtalk_resp_credit_underflow = { bits = [20, 20], grade = "established" }, gfx_cacheline_credit_overflow = { bits = [21, 21], grade = "established" }, gfx_cacheline_credit_underflow = { bits = [22, 22], grade = "established", doc = "the handler also prints the double-word underflow message when this bit is set" }, gfx_dword_credit_overflow = { bits = [23, 23], grade = "established" }, gfx_dword_credit_underflow = { bits = [24, 24], grade = "inferred", doc = "never tested by the shipped handler; the assignment comes from the sequence of messages" }, cmd_fifo_overflow = { bits = [25, 25], grade = "established" }, odma_fifo_overflow = { bits = [26, 26], grade = "established" }, idma_resp_size = { bits = [27, 27], grade = "established" }, idma_resp_invalid_tag = { bits = [28, 28], grade = "established" }, guava_write_too_few = { bits = [29, 29], grade = "established" }, xtalk_write_full_fifo = { bits = [30, 30], grade = "established" }, bit31_untested = { bits = [31, 31], grade = "unknown", doc = "no test seen in the handler's shift sequence; a direct sign test on the raw word was not looked for" } }
 
 [registers.xg_water_mark]
@@ -118,6 +126,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "High/low water mark (the diagnostic's name). The init routine keeps the two 6-bit fields from the current value, forces bits 15:0 to a constant and bits 31:28 to 0. The diagnostic stores bits 27:0 as plain storage. What high and low mean (presumably graphics FIFO thresholds) is inferred. This is the XG register at window offset 0x74, not the pipe 0 per-pipe word whose window offset is 0x800074."
+from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0x5788"
 fields = { fixed_low = { bits = [15, 0], grade = "established", doc = "forced to a constant by the init routine" }, mark_a = { bits = [21, 16], grade = "inferred" }, mark_b = { bits = [27, 22], grade = "inferred" }, forced_zero = { bits = [31, 28], grade = "established" } }
 tests = [{ value = 0x3f40, kind = "vector", expect = { fixed_low = 0x3f40, mark_a = 0, mark_b = 0, forced_zero = 0 } }]
 
@@ -127,6 +136,7 @@ access = "r"
 width = 32
 grade = "established"
 doc = "Offending map-RAM entry address, read after a map-RAM parity or invalid error and printed as five hex digits. Read-only is inferred."
+from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0x3e260"
 fields = { entry_addr = { bits = [19, 0], grade = "established" } }
 
 [registers.xg_nic]
@@ -143,6 +153,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "GIF FPGA programming and status register. Read layout (this register): DONE and INIT for each FPGA in adjacent bit pairs. The message calls the GIF INIT bit INIT_L, active low, so it reads 1 when the pin is not asserted. The pairs run in the order GIF, packer, unpacker, input colour converter, output colour converter, VIF, HDOC, CLINK, which is not the order of the library's FPGA numbers. Names are inferred. The write layout is the word FPGA_PROG_WRITE."
+from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0x587c"
 fields = { gif_done = { bits = [0, 0], grade = "established" }, gif_init = { bits = [1, 1], grade = "established" }, packer_done = { bits = [2, 2], grade = "established" }, packer_init = { bits = [3, 3], grade = "established" }, unpacker_done = { bits = [4, 4], grade = "established" }, unpacker_init = { bits = [5, 5], grade = "established" }, ixcc_done = { bits = [6, 6], grade = "established" }, ixcc_init = { bits = [7, 7], grade = "established" }, oxcc_done = { bits = [8, 8], grade = "established" }, oxcc_init = { bits = [9, 9], grade = "established" }, vif_done = { bits = [10, 10], grade = "established" }, vif_init = { bits = [11, 11], grade = "established" }, hdoc_done = { bits = [12, 12], grade = "established" }, hdoc_init = { bits = [13, 13], grade = "established" }, clink_done = { bits = [14, 14], grade = "established" }, clink_init = { bits = [15, 15], grade = "established" } }
 
 # ---------------------------------------------------------------------------
@@ -155,6 +166,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "GIF reset/enable word (register number 0x00). The init routine stores 0 when asked to reinitialise; the FPGA load path polls for a value of 0x80. The meaning of the bits is unknown."
+from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0x6f90"
 
 [registers.gif_prog_control]
 offset = 0x80000c
@@ -172,6 +184,7 @@ count = 2
 stride = 0x28
 grade = "established"
 doc = "Per-pipe DMA control word, indexed by pipe (pipe 0 at register number 0x10, pipe 1 at 0x38). The driver keeps a shadow and rewrites the whole word. Bits 3:0 are per-slot valid latches and bit 4 is abort; both are ORed into the written value and never kept in the shadow (established from the driver's own assertion). Bit 16 is the pipe interrupt enable (inferred from trace names). Bits 12, 10 and 9 are set and cleared by the raster configuration; their roles are inferred. The valid bits are inferred to be write-one-to-set latches. The initial shadow is 0xea040 for pipe 0 and 0xa040 for pipe 1. The diagnostic stores bits 14:5 (and 20:17 on pipe 0). The diagnostic calls pipe 0 the IDMA engine and pipe 1 the ODMA engine; the contract pages assign pipe 0 to video out (HDOC side) and pipe 1 to video in (VIF side), which is inferred."
+from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0x2388"
 fields = { slot_valid = { bits = [3, 0], grade = "established" }, abort = { bits = [4, 4], grade = "established" }, cfg_bit9 = { bits = [9, 9], grade = "inferred" }, cfg_bit10 = { bits = [10, 10], grade = "inferred" }, cfg_bit12 = { bits = [12, 12], grade = "inferred" }, int_enable = { bits = [16, 16], grade = "inferred" } }
 tests = [{ value = 0xea040, kind = "vector", expect = { slot_valid = 0, abort = 0, cfg_bit9 = 0, cfg_bit10 = 0, cfg_bit12 = 0, int_enable = 0 } }, { value = 0xa040, kind = "vector", expect = { slot_valid = 0, abort = 0, cfg_bit9 = 0, cfg_bit10 = 0, cfg_bit12 = 0, int_enable = 0 } }]
 
@@ -183,6 +196,7 @@ count = 2
 stride = 0x28
 grade = "established"
 doc = "Per-pipe raster start address 1 (register numbers 0x18 and 0x40). The value must be below 16 MiB (the driver rejects larger ones). The diagnostic does not store the low 3 bits, so 8-byte alignment is inferred."
+from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0x79f8"
 fields = { start_addr = { bits = [23, 0], grade = "established" } }
 
 [registers.pipe_start_addr2]
@@ -193,6 +207,7 @@ count = 2
 stride = 0x28
 grade = "established"
 doc = "Per-pipe raster start address 2 (register numbers 0x20 and 0x48), same range test as start address 1. Alignment is inferred."
+from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0x7a10"
 fields = { start_addr = { bits = [23, 0], grade = "established" } }
 
 [registers.pipe_vid_control]
@@ -203,6 +218,7 @@ count = 2
 stride = 0x28
 grade = "established"
 doc = "Per-pipe video control (register numbers 0x28 and 0x50; the diagnostic's IDMA_OV and ODMA_IV). Formula and width are established, exactly the 26 bits the diagnostic stores; what the two counts and flags mean in the video path is unknown. Bits 11:0 come from a 16-bit field of the pipe record, bits 23:12 from a 12-bit argument of the raster configuration, bit 24 is set when one 16-bit pipe field is zero and bit 25 when another is nonzero."
+from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0x79c0"
 fields = { count_lo = { bits = [11, 0], grade = "established" }, count_hi = { bits = [23, 12], grade = "established" }, flag_zero = { bits = [24, 24], grade = "established" }, flag_nonzero = { bits = [25, 25], grade = "established" } }
 
 [registers.pipe_vid_control2]
@@ -213,6 +229,7 @@ count = 2
 stride = 0x28
 grade = "established"
 doc = "Per-pipe video control 2 (register numbers 0x30 and 0x58): the low 12 bits of an argument. Meaning unknown."
+from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0x79e0"
 fields = { value = { bits = [11, 0], grade = "established" } }
 
 [registers.pipe1_ring_ptr_reset]
@@ -221,6 +238,7 @@ access = "w"
 width = 32
 grade = "inferred"
 doc = "Pipe 1 per-pipe word (register number 0x60), stored 0 when the pipe's status buffer is set up and by the clink-timeout path. The stores and the pipe assignment (pipe 1 owns this offset, pipe 0 owns 0x800074) are established; that it resets the board's status-ring write index is inferred. The host never reads it."
+from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0x609c"
 
 [registers.pipe1_reset_word]
 offset = 0x80006c
@@ -228,6 +246,7 @@ access = "w"
 width = 32
 grade = "established"
 doc = "Pipe 1 per-pipe word (register number 0x68), stored 0 at DMA start. Meaning unknown."
+from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0x16ba0"
 
 [registers.pipe0_ring_ptr_reset]
 offset = 0x800074
@@ -235,6 +254,7 @@ access = "w"
 width = 32
 grade = "inferred"
 doc = "Pipe 0 per-pipe word (register number 0x70), stored 0 when the pipe's status buffer is set up and by the clink-timeout path. The stores and the pipe assignment (pipe 0 owns this offset, pipe 1 owns 0x800064) are established; that it resets the board's status-ring write index is inferred. The host never reads it. Not to be confused with the XG water-mark register at window offset 0x74."
+from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0x609c"
 
 [registers.pipe0_reset_word]
 offset = 0x80007c
@@ -242,6 +262,7 @@ access = "w"
 width = 32
 grade = "established"
 doc = "Pipe 0 per-pipe word (register number 0x78), stored 0 at DMA start. Meaning unknown."
+from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0x16ba0"
 
 [registers.gif_ident]
 offset = 0x800084
@@ -249,6 +270,7 @@ access = "r"
 width = 32
 grade = "established"
 doc = "GIF identification (register number 0x80). Read once, by the GIF initialisation routine, which runs only from the board-reset ioctl when its argument has bit 1 clear (the media library issues it after all eight FPGAs are loaded), not at attach; the routine first requires the board-alive flag and the GIF DONE bit in the programming register. The upper 24 bits must be the ASCII text GIF; the low byte is the GIF version, which the driver prints at debug level 3 or above. Any other value fails that ioctl with the message that the GIF version is invalid."
+from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0x5b40"
 fields = { magic = { bits = [31, 8], grade = "established" }, version = { bits = [7, 0], grade = "established" } }
 tests = [{ value = 0x47494600, kind = "example", expect = { magic = 0x474946, version = 0 } }]
 
@@ -258,6 +280,7 @@ access = "rw"
 width = 32
 grade = "inferred"
 doc = "Register number 0x88, stored 0 by the UST initialisation just before the host UST is sampled. The Origin-family and Tezro driver builds do not scale the board's extended counter before turning it into a UST; the Octane2 build multiplies it by 12. On Onyx 350 and Origin 350 hosts the interrupt service ignores the board's counter and takes UST from the host clock. The store is established; that it is the board's own UST/MSC counter is inferred from the pattern and the driver's message."
+from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0x9f58"
 
 # ---------------------------------------------------------------------------
 # Packer (block at register number 0x800) and unpacker (0x1000)
@@ -396,6 +419,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "VIF enable (register number 0x1808, the diagnostic's ENABLE_SEL); the kernel stores the pipe's second shadow word here and abort clears bit 0. The store is established; that bit 0 is the enable is inferred. This is the in-pipe (pipe 1) video enable; the pairing is inferred from trace names."
+from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0x21fa8"
 fields = { enable = { bits = [0, 0], grade = "inferred" }, bit1 = { bits = [1, 1], grade = "unknown" } }
 
 [registers.vif_scratch]
@@ -456,6 +480,7 @@ access = "rw"
 width = 32
 grade = "established"
 doc = "HDOC enable (register number 0x2008, the diagnostic's ENABLE_SEL); the kernel stores the pipe's second shadow here and abort clears bit 0. The out-pipe (pipe 0) video enable; the pairing is inferred."
+from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0x22454"
 fields = { enable = { bits = [0, 0], grade = "inferred" } }
 
 [registers.hdoc_format]
@@ -863,6 +888,7 @@ access = "w"
 width = 32
 grade = "established"
 doc = "CLINK transmit doorbell (register number 0x38e8): the send ioctl stores 1 after filling the transmit message and arms a 250-tick timeout; the board answers with the transmit-done status flag. The lock, the outstanding-ack halfword and the wait variable are board-wide (one send at a time for both pipes), so the flag may come on either pipe's ring."
+from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0xbc90"
 fields = { ring = { bits = [0, 0], grade = "established" } }
 
 [registers.clink_rx_release]
@@ -871,6 +897,7 @@ access = "w"
 width = 32
 grade = "established"
 doc = "CLINK receive release (register number 0x38f0): the service routine stores 1 after copying a received frame; the event post routine stores a register value to the same word in two places whose value was not traced (unknown)."
+from = "shipped kernel driver and media library readings; K35 xtdigvid .text 0x11680"
 fields = { release = { bits = [0, 0], grade = "established" } }
 
 # ---------------------------------------------------------------------------

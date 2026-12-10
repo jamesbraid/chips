@@ -10,7 +10,7 @@ owner's agreement could run it as a single read-only step. Software and document
 | # | Question | Why it matters | Route |
 |---|---|---|---|
 | A1 | Which brick and slot of an Origin 3000 or Onyx 3000 takes a DM3, and its widget number | placement of the model on those hosts | document: an Origin 3000 option list after 2002; published `hinv` of such a system listing an `XT-DIGVID` board; software: none (the shipped driver is placement-agnostic) |
-| A2 | Can the Tezro rackmount or the Origin 350 take a DM3 | which machines expose the board | document: the sales configuration lists; the rackmount and Origin 350 guides name no XIO video board |
+| A2 | Which XIO slot and widget does the DM3 use in a Tezro rackmount | placement and widget number on that host | document: the rackmount guide's slot and option text (007-4643-003); a published `hinv` of a rackmount with an `XT-DIGVID` board |
 | A3 | The widget identification word (`+0x04`): revision, and that part and manufacturer read `0xc102` and 682 | the PROM and kernel dispatch on it | hardware, read-only, one 32-bit read of the widget's `+0x04` through the PROM monitor on a machine with a DM3 (a standard identification register, no side effect) |
 | A4 | What `+0x64` bits 2:0 are (strap, fuse or register) and the map-RAM size and type codes | a model needs a value for each | hardware, one read of `+0x64`; software: the diagnostic's size branches in `hdtv_xgid` and `hdtv_xgram` (not decoded) |
 | A5 | What assemblies `030-1927-003`, `-004` and `030-1928-004` differ in, and which is "the DM3" | whether a model needs variants | document or board photograph; published `xtdigvid_hinv` output giving name, part and serial |
@@ -119,8 +119,9 @@ Each is derived in this unit and none is confirmed by a second reader. Addresses
 7. K35 has no Xbow arbitration write and no `xtdigvid_xbow_arb_reg_enable`, and K35's register-touching routines have the same
    constants as K30's (the method of README section 2; a second reader should re-run it, and read the K35 bodies of the five routines
    of section G). Both negatives come from constant and pattern search, not a full trace.
-8. Withdrawn. The self-abort store `shadow | 0x10` is in K27, K30 and K35 alike: one `ori a6,a6,0x10` site per build, inside
-   `xtdigvid_dma_abort` (README section 2).
+8. Withdrawn. The self-abort store `shadow | 0x10` is in K27, K30 and K35 alike. In K35 it is `ori a6,a6,0x10` at 0x14b50 inside
+   `xtdigvid_dma_abort`, and the same store is again at 0x21de0 in `xtdigvid_dma`; K27 and K30 were not checked for a second site
+   (README section 2).
 9. Placement: widget 13 on one Tezro inventory in the Library cache (`030-1927-003` rev B); widget 12 on four Onyx 350 listings of
    `030-1927-004` rev A. The `030-1928-004` rev A boards have no capture in the Library, so they are unsourced. The board is a direct
    widget with no bridge (inferred). See [placement.md](placement.md) section 1.2.

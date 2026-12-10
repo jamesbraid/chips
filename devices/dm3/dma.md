@@ -122,7 +122,7 @@ arrives, write one control word for each, `(1 << this) | ...` then `(1 << pendin
 **Stop.** (1) drain: wait on every slot semaphore, retrying an interrupted wait every 200000 microseconds; unpin buffers;
 (2) read and clear the error word: bit 0 set returns errno 5; a word equal to 3 sets a "signal lost" flag; (3) **self-abort when
 leaving with an errno and no board-reported cause** (store `shadow | 0x10` to the control register): **present in K27, K30 and
-K35**, one store per build in `xtdigvid_dma_abort` (README section 2); (4) clear bit 0 of the video-control shadow and store it (input: when no error bit was seen or a signal
+K35**. In K35 the `ori` is at 0x14b50 in `xtdigvid_dma_abort` (README section 2) and again at 0x21de0 in `xtdigvid_dma`, on a path not traced; (4) clear bit 0 of the video-control shadow and store it (input: when no error bit was seen or a signal
 loss was; output: only when no error bit was seen); (5) interrupts off: `pipe + 0xa74 = 0`, control = bare shadow, post
 a software event; (6) release resources, return the errno.
 
@@ -187,13 +187,13 @@ interrupt's state, and two slots completed in one service pass get identical sta
 | allocation or mapping failures | errno 5, 12 or 22 per site |
 | board error word bit 0 at the end | errno 5 |
 | error word equal to 3 | "signal lost": no self-abort; on the input pipe the video-off store is kept |
-| leaving with an errno and no board cause | self-abort store (K35, K27 only) |
+| leaving with an errno and no board cause | self-abort store (all three builds) |
 
 The error word (`pipe + 0xa00`) is written only by compare-and-swap from zero, so the first cause wins: the signal-loss
 watchdog stores 3, the error-bit decoder stores a value derived from the status. The routine cannot tell hardware causes
 apart.
 
-**Abort write.** `shadow | 0x10` to the pipe's control register (`xtdigvid_dma_abort`; each build has one such store).
+**Abort write.** `shadow | 0x10` to the pipe's control register (`xtdigvid_dma_abort`; K35 has the same store again inside `xtdigvid_dma`, at 0x21de0).
 After it the driver expects the board to post **ABORTED_n** for each armed, incomplete slot in arming order instead of DONE_n
 (the end of the routine drains every slot with no timeout and only DONE_n and ABORTED_n release a slot): **inferred**. Whether
 the board posts one entry per armed slot or only per started slot, and whether an already-posted DONE is replaced, are
@@ -205,7 +205,7 @@ both pipes' error words and posts no event; the application learns after the fac
 
 ## 8. Differences from the Octane2 build
 
-Only the self-abort store of section 4 (and, in the stamps, the missing multiplication of section 6). The board's UST register
+The self-abort store of section 4 is in all three builds, so it is not a difference. The stamps differ by the missing multiplication of section 6. The board's UST register
 (`ust_msc_counter`) is zeroed at every transfer start in all builds.
 
 ## 9. Unknown
