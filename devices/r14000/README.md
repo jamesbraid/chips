@@ -59,6 +59,18 @@ The IP35 PROM 6.210 speed table ([the table](../../questions/ip35-prom-cpu-confi
 
 These are firmware table values, not values read from a part.
 
+## What the R14000 and R16000 inherit from the R10000 and R12000 (inferred)
+
+No manual for the R14000 or R16000 is held, so two behaviours rest on lineage alone and are **inferred**, not established:
+
+- **Uncached stores to an unanswered address.** The R12000 manual (p. 73) places uncached stores in the outgoing buffer, and its system-interface
+  chapter (p. 316) lets the external agent complete a read or an upgrade with an error but names no error completion for the write request. So a store to an address
+  that answers nothing completes at the processor, and a load from it takes a data bus error. The same reading is carried to the R14000 and R16000 because no
+  document held states a change; it is shared lineage, not a measurement.
+- **CACHE operations and the primary-tag clear.** The cache instruction set, the secondary tag mask and the primary-tag clear sequence that IRIX and the PROM use are the
+  R10000 family's. They are carried to the R14000 and R16000 on the same footing: the shipped IP35 software runs the same sequence on every part and no source
+  names a difference. Settled by an R14000 or R16000 manual, or a tag read after a clear on hardware.
+
 ## Unknown, and what would settle it
 
 - **R14000 Config write mask.** The VR10000 manual gives the read-only bit and the hardwired fields, and no full write mask. Settled by an R14000 processor manual, or by a write test on a part that writes each field and reads it back after a cold reset.
