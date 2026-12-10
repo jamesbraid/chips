@@ -87,8 +87,9 @@ Word layout (bit 63 is the top). The opcode is the top six bits:
 | `0x0b` | kernel, after each interrupt pass | low 32 bits: index of the last packet consumed | SE (shape), I (meaning) |
 | `0x0c` | kernel, reset sequence | a DMA address: the start of the packet buffer | SE (shape), I (meaning) |
 | `0x0d` | kernel, reset sequence | bits 57:26: nanosecond offset between the host clock and UST at that moment | SE (shape), I (meaning) |
-| `0x10` | video library, read word | bits 25:0 board address; the answer is a reply packet (section 6) | SE |
-| `0x12` | video library, read half-word (`0x4800...`) | bits 25:0 board address; answer as above | SE (shape), I (width) |
+| `0x10` | video library, read byte | bits 25:0 board address; the answer is a reply packet (section 6) | SE (use), established (width: the firmware's handler does a byte load) |
+| `0x11` | read halfword | as above, address must be even or the reply code is 14; no host caller shown | established (F), from the firmware's handler only |
+| `0x12` | read word (`0x4800...`) | as above, address must be 4-byte aligned or the reply code is 14 | established (F width, alignment), SE (shape) |
 | `0x20` | block send (private ioctl `0x64767320`) | bits 57:51 word count (at most 127), bits 50:49 scratch slot, bits 40:0 and 47:41 DMA address of a block of command words | SE |
 | `0x23`, `0x25`, `0x27`, `0x28` | micro-store load (ioctl `0x64767321`) | DMA address of a block of packer or FPGA data, byte count up to 2 KiB; no other opcode is accepted | SE |
 
