@@ -28,14 +28,14 @@ The widget through which the pipe attaches is the Ktown2, not the TVO: the TVO h
 - **Established** (007-4636-001 steps 10 and 3): the VBOB is connected to the DG5-2/TVO board set with **TMDS cables** (plural in the guide; no count is given).
 - **Established** (007-4243-003 p. 8, p. 9): the VBOB takes an optional dual-link TMDS input, outputs dual-link serial digital SD and HD on BNC connectors, and has HD and SD genlock BNCs; the DVI option is "sometimes included" when bought with HD GVO or DM5.
 - **Established** (007-4636-001): a VBOB shipped from manufacturing, or spares for the DMediaPro DM5, carry firmware for the DM5; a spare for HD GVO must be flashed. VBOB 013-2746-004 or later when shipped as an HD GVO spare. The flash runs through the DM3's LVDS link (the XT-DIGVID) or through the TMDS cables alone, 15 to 20 minutes.
-- **Inferred:** the serial control channel to the box (display-bus 0xa000, slaves 0xee and 0xef) travels in the TMDS cables' DDC wires, because the same bus carries the monitor's DDC channel on the base board and the published procedure flashes the box through the TMDS cables with no other control cable. Not shown by any held source.
+- **Inferred:** the serial control channel to the box (display-bus 0xa000, slave 0xee for writes, 0xef for reads) travels in the TMDS cables' DDC wires, because the same bus carries the monitor's DDC channel on the base board and the published procedure flashes the box through the TMDS cables with no other control cable. Not shown by any held source.
 
 ## 4. Identity records
 
 | Record | Value | Grade |
 |---|---|---|
 | Identity word, bits 21-19 | 3 | software expectation; observed (`f9191002` on an IR4 Onyx 350) |
-| Option mask | 0x40 | software expectation |
+| Option mask (as reported to the X module) | 0x40; the firmware's id table has a separate board-type mask, 0x7e | software expectation |
 | One-wire name and part | TVO; 030-1511-XXX (rev C, dash 004 seen) | software expectation; observed |
 | `gfxinfo` | "TVO option detected" (also in the published flashing note) | established (007-4636-001 p. 1) |
 | Hardware inventory (`hinv`) | no line | software expectation |

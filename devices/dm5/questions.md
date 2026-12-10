@@ -10,7 +10,7 @@ Every unknown of the [DM5 unit](README.md) with the smallest test. No hardware w
 | 4 | The mapping from `dmconf`'s twelve formats to the block word that selects standard or high definition | read `dmconf`'s format table | software now |
 | 5 | What the option card's clock part registers 0 and 5 select, and whether it is the identity device at 0x1f | the card's schematic or a port capture | missing document |
 | 6 | Which Tezro, Fuel and Onyx 350 systems accept the DM5 | the DM5 compatibility list the guide refers to; not published in the guide | missing document |
-| 7 | Which Discreet release's `dm5` preview needs which `dmconf` state, and what it does with no box | read Flame 9.x's video classes; the program binary is not in the held roots | missing binary |
+| 7 | Which Discreet release's `dm5` preview needs which `dmconf` state, and what it does with no box | read Flame 9.x's video classes; the program binary is not among the media examined | missing binary |
 | 8 | The probe's expected reply length rule (5 read as 10) | the box's firmware | missing source |
 | 9 | Whether the VBOB reports lock or error through the reply read | no held software reads a reply for the DM5; the reader exists in the kernel | none needed |
 

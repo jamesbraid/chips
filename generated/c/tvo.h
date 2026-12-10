@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 4596e8e581c37ef9e0f9293757fa8f4417098babdc84a96ef18aa3bc0a018a3d */
+/* input sha256 de4e120c2d1b5f7a89f6fb0ca081cc6af5fd2a5bf9117035e834bf66e4aa80a2 */
 /* TVO option board (HD GVO) of the InfiniteReality DG5-2: the display-bus words
  * and the serial controller the shipped firmware uses for it */
 #ifndef TVO_GEN_H

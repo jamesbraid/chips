@@ -17,7 +17,7 @@ shipped binary read in full, cited in the owning page), **software expectation**
 
 ## Coverage
 
-"Held" means the RE roots this work reads. The last column is the state after this pass.
+"Held" means the IRIX releases and software sets examined. The last column is the state after this pass.
 
 | Board | Host and slot | Shipped driver held? | Discreet use | Earlier coverage | State now |
 |---|---|---|---|---|---|
@@ -28,7 +28,7 @@ shipped binary read in full, cited in the owning page), **software expectation**
 
 ## Order of work
 
-Per the stonewire pages, Inferno 5.x and 6.x HD drives: the HD I/O board on Onyx2 (`Video XTHD`), the DM3 on Onyx 3200 and 350
+Per the Discreet application notes, Inferno 5.x and 6.x HD drives: the HD I/O board on Onyx2 (`Video XTHD`), the DM3 on Onyx 3200 and 350
 (`Video XT-DIGVID`, already covered), and the HD GVO preview (`VideoPreviewDevice hdgvo`). Flame 9.x on Octane2 drives the DM2
 (covered) and the DM5 preview. That fixes the order: HD I/O, then TVO, then DM5. The Inferno 5.x and 6.x programs themselves are not
-in the held roots, so the Discreet side of every row is carried from the stonewire repository's readings and is inferred here.
+among the media examined, so the Discreet side of every row is carried from the Discreet application notes and is inferred here.

@@ -14,10 +14,10 @@ owner's agreement first, and none is proposed because the first four have a docu
 | 7 | Who sends the reply request and what the reply bytes mean | the X module's callers of the VBOB reply request | software now |
 | 8 | The serial controller part and its register set | a datasheet match against the control values; none held | missing document |
 | 9 | Whether the serial channel rides in the TMDS cables | the cable pinout of the TVO output, or the board's schematic | missing document |
-| 10 | Which Discreet release's `hdgvo` preview opens which channel, and what it does with no option | read the Inferno 6.2.5 video classes; the program binary is not in the held roots | missing binary |
+| 10 | Which Discreet release's `hdgvo` preview opens which channel, and what it does with no option | read the Inferno 6.2.5 video classes; the program binary is not among the media examined | missing binary |
 | 11 | The `TOI` option's role inside the box (TMDS to SDI conversion is inferred from the guide) | the box's service guide or the TOI part's documentation | missing document |
 | 12 | Whether the HD GVO output locks to anything the host can read | no shipped software reads lock or error bits for the TVO; the X server lock handler reads video chip 1 only | none needed |
 
-Tried and empty: a string search of the shipped IRIX 6.5.30 trees (kernel, X modules, tools, firmware and format files, kona, odsy and kudzu RE roots) for
+Tried and empty: a string search of the shipped IRIX 6.5.30 trees (kernel, X modules, tools, firmware and format files) for
 `TVO` and `HDGVO` finds the board only in `gfxinfo`, `gfxinit`, `setmon`, `ircombine`, `irsaudit`, the four X modules, the microcode and the format files, never in the
 kernel or `hinv`. The Library search for TVO and HD GVO documents found only 007-4264-002, 007-4636-001 and 007-4243-003.

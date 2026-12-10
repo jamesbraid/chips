@@ -19,7 +19,7 @@
 
 ## 3. How Discreet selects it
 
-Carried from the stonewire repository's notes; the Discreet programs were not re-read, so every row is **inferred**.
+Carried from the Discreet application notes; the Discreet programs were not re-read, so every row is **inferred**.
 
 | Item | What the notes say |
 |---|---|

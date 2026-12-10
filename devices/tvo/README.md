@@ -43,9 +43,9 @@ No reset value of any TVO register is known; a read after firmware initialisatio
 | G | SGI *Onyx 3000 Series Graphics System Hardware Owner's Guide*, 007-4264-002, Table 2-1 on printed p. 43 (PDF page 61, read) | the DG5-2 option list, the name "TVO (HD-GVO)" |
 | F | SGI *Flashing the VBOB for Use with HD GVO (DG5-2/TVO)*, 007-4636-001, pp. 1-2 (read) | the board set, TOI, TMDS cabling, the `gfxinfo` line, the VBOB part number and firmware |
 | V | SGI *Video Breakout Box Owner's Guide*, 007-4243-003, printed pp. xi, 8, 9 (read) | the breakout box inputs, genlock, DVI option |
-| FW | the display-generator firmware (`arm1.u`, IRIX 6.5.30m), the X module `konal.so`, and the tools `setmon`, `gfxinfo`, `ircombine`, `irsaudit` of the same install (kona RE root) | detection, mode and pixel-mux writes, serial packets, rules |
+| FW | the display-generator firmware (`arm1.u`, IRIX 6.5.30m), the X module `konal.so`, and the tools `setmon`, `gfxinfo`, `ircombine`, `irsaudit` of the same install | detection, mode and pixel-mux writes, serial packets, rules |
 | C | published captures: an Onyx 350 IR4 system (`gfxinfo -vv`, 2021) and an Onyx 3000 two-pipe IR3 system (`hinv -vm`, 2008), described generically in the platform pages | identity word, part number, slot |
-| S | stonewire repository pages on Discreet's hardware map and Inferno's video set-up | Discreet's use (carried; inferred here) |
+| S | Discreet application notes on the hardware map and Inferno's video set-up | Discreet's use (carried; inferred here) |
 
 The Library was searched for the TVO's board documentation; the guides above are the only published text found. No IRIX source was read.
 
@@ -56,7 +56,7 @@ The Library was searched for the TVO's board documentation; the guides above are
 | Role | an output-only daughterboard on the DG5-2 that adds two high-definition graphics TMDS video outputs to the DG5-2's two high-resolution outputs | established (G p. 43) |
 | Host | the DG5-2 of an InfiniteReality3 or 4 pipe in a G-brick of an Onyx 3000 series system, or the pipe behind an Onyx 350 | established (G p. 43); observed (C) |
 | Video | TMDS (DVI-style) dual-link output cabled to a VBOB, whose optional dual-link TMDS input and `TOI` daughtercard turn it into HD-SDI. The VBOB needs its HD GVO firmware, version 013-2746-004 or later when shipped as a spare | established (F, V) |
-| Identity | option type 3 in bits 21-19 of the display board's identity word, option mask 0x40, video-output chip ids 0x5e, 0x5f, 0x60 | software expectation (FW); observed (C: `f9191002`, IR4) |
+| Identity | option type 3 in bits 21-19 of the display board's identity word, option mask 0x40 as the X module sees it (the firmware's option table has a separate board-type mask, 0x7e, for the ids), video-output chip ids 0x5e, 0x5f, 0x60 | software expectation (FW); observed (C: `f9191002`, IR4) |
 | One-wire record | name TVO, part 030-1511-004 rev C (one capture); a diagnostic checks name "TVO" and part "030-1511" | observed; software expectation |
 | `hinv` | no line; `gfxinfo` prints "TVO option detected" | software expectation (FW) |
 | Constraints | two-channel DG5-2 only (not the eight-channel DG5-8); not first-generation Onyx | software expectation (FW) |

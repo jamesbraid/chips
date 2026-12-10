@@ -69,7 +69,7 @@ Sysgen wiring (E, the shipped text): `master.d` flags `ocsn`, prefix `xtdigvid_`
 base; a guest without the product has no driver and no `/hw/video/xt-digvid`.
 
 Discreet's own 7.6 OCT2 media ships an older build of the same driver and module (module stamp 2001-12-14 against SGI's 2003-10-15,
-dmSDK names instead of OpenML names); the comparison lives in the stonewire repository's DM2 note and is not repeated here. Which
+dmSDK names instead of OpenML names); the comparison lives in the Discreet application notes and is not repeated here. Which
 Discreet releases use the older module and which use SGI's `ml` stack is section 6.
 
 ## 3. Probe: what the driver reads at attach

@@ -43,9 +43,9 @@ No reset value of any DM5 register is known.
 | G | SGI *DMediaPro DM5 Graphics-to-Video-Out User's Guide*, 007-4515-001, printed pp. 1-2, 4-7, 9-10 (read) | product, hosts, cabling, `dmconf`, `gfxinfo`, troubleshooting |
 | V | SGI *Video Breakout Box Owner's Guide*, 007-4243-003, printed pp. xi, 8, 9 (read) | the box, its DVI option, genlock |
 | F | SGI *Flashing the VBOB for Use with HD GVO (DG5-2/TVO)*, 007-4636-001, p. 1 (read) | the box firmware difference between DM5 and HD GVO |
-| X | the VPro X module (`odyssey.so`), kernel driver (`odyssey.a`, member `odsy_ddc.o`), and the tools `dmconf` and `gfxinfo` of the IRIX 6.5.30 install (odsy RE root) | the message framing, the ten loader requests, the strings |
+| X | the VPro X module (`odyssey.so`), kernel driver (`odyssey.a`, member `odsy_ddc.o`), and the tools `dmconf` and `gfxinfo` of the IRIX 6.5.30 install | the message framing, the ten loader requests, the strings |
 | P | the VPro repository's notes on the published sources, for the DCD hosts | which hosts take the DCD |
-| S | stonewire repository pages on Discreet's hardware map | Discreet's use (carried; inferred here) |
+| S | Discreet application notes on the hardware map | Discreet's use (carried; inferred here) |
 
 No IRIX source was read.
 

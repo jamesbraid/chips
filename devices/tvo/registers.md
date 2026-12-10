@@ -1,7 +1,7 @@
 <!-- generated from devices/tvo/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 4596e8e581c37ef9e0f9293757fa8f4417098babdc84a96ef18aa3bc0a018a3d -->
+<!-- input sha256 de4e120c2d1b5f7a89f6fb0ca081cc6af5fd2a5bf9117035e834bf66e4aa80a2 -->
 
 # TVO option board (HD GVO) of the InfiniteReality DG5-2: the display-bus words and the serial controller the shipped firmware uses for it
 
@@ -56,7 +56,7 @@ Serial-bus controller control and status word. Written with 0x80 (reset), 0xc1 (
 
 | Constant | Value | Grade | Source | Description |
 |---|---|---|---|---|
-| `BOARD_TYPE` | 0x3 | established | display-generator firmware, read as a listing | Board type (option type of the display board's identity word, bits 21-19) the firmware's option table and the X module give the TVO. The option mask the firmware reports for it is 0x40. |
+| `BOARD_TYPE` | 0x3 | established | display-generator firmware, read as a listing | Board type (option type of the display board's identity word, bits 21-19) the firmware's option table and the X module give the TVO. The option mask the firmware reports to the X module for it is 0x40; the firmware's own option table lists the ids with a separate board-type mask, 0x7e. |
 | `I2C_CTRL_ENABLE` | 0xc1 | established | display-generator firmware, read as a listing | Value 0xc1 written to the control word before the slave address. |
 | `I2C_CTRL_RESET` | 0x80 | established | display-generator firmware, read as a listing | Value 0x80 written to the controller's control word by the controller reset. |
 | `I2C_CTRL_START` | 0xc5 | established | display-generator firmware, read as a listing | Value 0xc5 written to the control word to send the start condition and the slave address. |

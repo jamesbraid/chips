@@ -18,7 +18,7 @@ doc = "Display-bus words, one 32-bit word per address."
 VOC_ID_0 = { value = 94, grade = "established", doc = "First video-output chip id of the TVO (0x5e), the id the X module gives the TVO channel. Firmware option table entry, board type 3." }
 VOC_ID_1 = { value = 95, grade = "established", doc = "Second video-output chip id of the TVO (0x5f)." }
 VOC_ID_2 = { value = 96, grade = "established", doc = "Third video-output chip id of the TVO (0x60)." }
-BOARD_TYPE = { value = 3, grade = "established", doc = "Board type (option type of the display board's identity word, bits 21-19) the firmware's option table and the X module give the TVO. The option mask the firmware reports for it is 0x40." }
+BOARD_TYPE = { value = 3, grade = "established", doc = "Board type (option type of the display board's identity word, bits 21-19) the firmware's option table and the X module give the TVO. The option mask the firmware reports to the X module for it is 0x40; the firmware's own option table lists the ids with a separate board-type mask, 0x7e." }
 SLAVE_WRITE = { value = 238, grade = "established", doc = "Serial-bus slave address (0xee) every TVO command packet is written to, by the HD GVO configurator, the data-format request, the phase and blank handlers and the command request." }
 SLAVE_READ = { value = 239, grade = "established", doc = "Serial-bus slave address (0xef) the reply request reads from." }
 I2C_CTRL_RESET = { value = 128, grade = "established", doc = "Value 0x80 written to the controller's control word by the controller reset." }

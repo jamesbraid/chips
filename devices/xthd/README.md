@@ -32,13 +32,13 @@ describe under the name "XT-HD", is now [xt-digvid-startup.md](xt-digvid-startup
 | G2 | SGI *HD I/O Option Owner's Guide*, 007-3968-002 (release 1.1), by printed page; Library techpubs mirror | features, block diagram, connectors, VL interface, UST and MSC |
 | G3 | the same guide, revision 007-3968-003 (release 1.2), by printed page | host list, format table, the sample `hinv` and `hinv -m` listings |
 | X3 | SGI *Origin 3000 Series Owner's Guide*, 007-4240-002, Table 7-1 on printed page 154 (PDF page 186, read) | the marketing code `XT-HD` |
-| HV | `sbin/hinv` of the IRIX 6.5.30 tree in the kudzu RE root, sha256 `4f430d6c4da7365641ded906428ba4fa6ad9ee52f420025c9c75043f3841d7e7` (N32, stripped), disassembled with the MIPS64 `objdump` from the re-toolchain image | the inventory line and the inventory type |
-| XD | `usr/cpu/sysgen/IP27boot/xtdigvid.o` of the SGI DMediaPro DM2 and DM3 software 1.1.3ml set (kudzu RE root) | strings that show the DM2 driver's lineage |
-| SW | the stonewire repository's pages `software/discreet-hardware-map.md`, `software/discreet-release-hardware.md`, `software/video/video-board-usage.md` and `software/video/inferno-video-setup.md` | which Discreet releases name the board and how. Carried from those pages; the Discreet programs were not re-read for this unit, so every such row is **inferred** here |
+| HV | `sbin/hinv` of the IRIX 6.5.30 release examined, sha256 `4f430d6c4da7365641ded906428ba4fa6ad9ee52f420025c9c75043f3841d7e7` (N32, stripped), disassembled with the MIPS64 `objdump` from the re-toolchain image | the inventory line and the inventory type |
+| XD | `usr/cpu/sysgen/IP27boot/xtdigvid.o` of the SGI DMediaPro DM2 and DM3 software 1.1.3ml set | strings that show the DM2 driver's lineage |
+| SW | Discreet application notes: the hardware map, the release hardware list, the video board usage note and the note on Inferno's video set-up | which Discreet releases name the board and how. Carried from those notes; the Discreet programs were not re-read for this unit, so every such row is **inferred** here |
 | S | sibling pages in this repository | the DM2 and DM3 reading of the family of blocks the guide draws |
 
 Not held, and therefore not read: any kernel object, widget driver, firmware or FPGA file, `libvl` module or utility (`vcp`) for
-this board. The kudzu RE root holds exactly one Video Library module, the DIVO one (`DIVO.so`), and the only HD I/O traces in
+this board. The IRIX releases examined hold exactly one Video Library module, the DIVO one (`DIVO.so`), and the only HD I/O traces in
 any held binary are the two named in sections 2 and 5. Nothing of IRIX source was opened.
 
 ## 1. What the board is
@@ -63,7 +63,7 @@ any held binary are the two named in sections 2 and 5. Nothing of IRIX source wa
 | Fact | Value | Grade |
 |---|---|---|
 | `hinv` line | `XT-HDIO Video: controller %d, unit %d, version 0x%x`. The string is at file offset `0xd0a8` (virtual address `0x1000d0a8`) of HV; it is a separate line from `XT-DIGVID Multi-standard Digital Video: controller %d, unit %d, version 0x%x` (offset `0xd058`) | software expectation (HV) |
-| Inventory class and type | the inventory display routine of HV, `display_item` (`.text` 0x100030e4), switches on the class word at +4 of the record through a jump table at `0x1000c274`; class 12 (video, entry at table index 12, code 0x100034ac) switches on the type word at +8 through a table at `0x1000cd48`. Entry 13 reaches the code at `0x10004c88`, whose `printf` format is the XT-HDIO line; entry 14 reaches `0x10004c64`, whose format is the XT-DIGVID line. The DM2 package's own `ioconfig` line independently gives class 12, type 14 for XT-DIGVID, which anchors the table. So XT-HDIO is class 12 (video), **type 13** | software expectation (HV, read as disassembly; entry 14 cross-checked against the DM2 package) |
+| Inventory class and type | the inventory display routine of HV, `display_item` (`.text` 0x100030e4), switches on the class word at +4 of the record through the class dispatch table at `0x1000c274`; class 12 (video, entry at table index 12, code 0x100034ac) enters a separate type sub-table at `0x1000cd48`, indexed by the type word at +8. Entry 13 reaches the code at `0x10004c88`, whose `printf` format is the XT-HDIO line; entry 14 reaches `0x10004c64`, whose format is the XT-DIGVID line. The DM2 package's own `ioconfig` line independently gives class 12, type 14 for XT-DIGVID, which anchors the table. So XT-HDIO is class 12 (video), **type 13** | software expectation (HV, read as disassembly; entry 14 cross-checked against the DM2 package) |
 | Fields printed | the record's words at +12, +16 and +20 as controller, unit and version | software expectation (HV `0x10004c88` to `0x10004ca0`) |
 | Sample listing | `XT-HDIO Video: controller 2, unit 0, version 0x0` after the Origin BASEIO line, from an IP27 system with two 180 MHz processors and 256 MB | established as a published sample (G3 pp. 95, 96) |
 | Part numbers | `HDTV1` `030-1282-001` rev A (the board) and `HDTV_GENLOCK` `030-1382-003` rev A (the genlock daughtercard). That `HDTV1` is the I/O board and `HDTV_GENLOCK` the daughtercard is read from the names and the guide's block diagram | established as printed (G3 p. 96); inferred (which is which) |
@@ -101,7 +101,7 @@ reset behaviour, and no driver is held. The following are the only contract fact
 | Step | What | Grade |
 |---|---|---|
 | Install | an inst product from the HD I/O software CDs, with IRIX 6.5.4 or later from the same set; its name and file list are not held. After installation and a reboot `hinv` must print the XT-HDIO line | established (G3 p. 95); unknown (product and file names) |
-| Kernel driver | not held. The base kernel trees (6.5.22, 6.5.30 IP27 and IP35) carry no HD I/O object: a search of their strings finds the line in section 2 in `hinv` only | software expectation (absence from the trees listed in the kudzu RE root) |
+| Kernel driver | not held. The base kernel trees (6.5.22, 6.5.30 IP27 and IP35) carry no HD I/O object: a search of their strings finds the line in section 2 in `hinv` only | software expectation (absence from the IRIX releases examined) |
 | User API | Video Library. A program includes `dmedia/vl.h` and `dmedia/vl_xthd.h`, links `-lvl`, needs `dmedia_dev` and `dmedia_eoe`, and uses DMbuffers | established (G2 p. 7, 9) |
 | Nodes | one video source (the video input), one video drain (the video output), one memory source and one memory drain; each transfer path has exactly one video node and one memory node | established (G2 p. 9) |
 | Device controls | device-dependent controls have the prefix `VL_XTHD_`: `EE_MODE`, `INTERFACE_PRECISION`, `LOOPBACK`, `OUTPUT_REPEAT` appear in the index, and the guide's examples set the sync source to `VL_XTHD_SYNC_HOUSE` | established (G2 index, pp. 33, 34) |
@@ -111,8 +111,8 @@ reset behaviour, and no driver is held. The following are the only contract fact
 
 ## 6. How Discreet selects the board
 
-Everything in this section is carried from the stonewire pages and is **inferred** here. The Discreet programs of Inferno 5.x and 6.x were
-not read for this unit and are not in the held RE roots (the stonewire root holds the Stone+Wire kernel pieces only).
+Everything in this section is carried from the Discreet application notes and is **inferred** here. The Discreet programs of Inferno 5.x and 6.x were
+not read for this unit and are not among the media examined (which hold the Stone+Wire kernel pieces only).
 
 | Release | What the sources say | Grade |
 |---|---|---|

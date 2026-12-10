@@ -2,7 +2,7 @@
 <!-- generated from devices/tvo/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 4596e8e581c37ef9e0f9293757fa8f4417098babdc84a96ef18aa3bc0a018a3d -->
+<!-- input sha256 de4e120c2d1b5f7a89f6fb0ca081cc6af5fd2a5bf9117035e834bf66e4aa80a2 -->
 <genxml unit="tvo" prefix="TVO" title="TVO option board (HD GVO) of the InfiniteReality DG5-2: the display-bus words and the serial controller the shipped firmware uses for it" from="display-generator firmware, read as a listing">
   <doc>The TVO has no register window of its own and no host driver: the display-generator firmware reaches it through the display bus, a space of 32-bit words addressed by word number (the firmware reaches it through a window of its own address space, one word per address). The video-output chips of the board are three instances of the common video-output register file, described in the voc unit of the InfiniteReality repository, at word 0x200 + 0x100 x id for ids 0x5e, 0x5f and 0x60. This unit lists the words that only the TVO paths touch: the option mode word, the pixel mux word, and the two words of the serial-bus controller that carries the breakout-box command packets. Every item is a software expectation read from the firmware image (the display-generator microcode); the repository's grade scale has no separate word for that, so such items are graded established and the TVO page lists the firmware address of each access. No reset value is known. No hardware was read.</doc>
   <space name="dg_bus" unit="reg"/>

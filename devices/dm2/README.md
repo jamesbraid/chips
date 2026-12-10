@@ -251,4 +251,4 @@ mailbox protocol and the board bus map.
 - [Video interrupts and the status ring](interrupts-status.md)
 - ioctl dispatch: every command, argument block and return code (the kudzu repository, `docs/dm2-ioctl.md`)
 - [GIF FPGA registers, XG register block and the widget block](gif-registers.md)
-- Discreet's DM2 module against SGI's 1.1.3ml build (the stonewire repository, `docs/dm2-flame-libdigvid.md`)
+- Discreet's DM2 module against SGI's 1.1.3ml build (the Discreet application notes)
