@@ -6,7 +6,7 @@ enumerate devices behind it? This page extends [tezro-io-topology.md](tezro-io-t
 
 Method: static reading of the IP35 CPU PROM 6.210 (built Aug 26 2004; payload SHA-256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`)
 with the Capstone-based routine reader plus a plain disassembly, including the compressed monitor image nested in it
-(gzip stream at payload offset `0x8bbb0`; file offsets below are in the decompressed ELF); static reading of the IRIX
+(gzip stream at payload offset `0x8bbb0`, file offset `0x8cbb0` in `ip35prom.img`, whose payload starts at file offset `0x1000`; file offsets below are in the decompressed ELF); static reading of the IRIX
 6.5.30 IP35 object `pciio_ppb.o` (SHA-256 `aadca7cfd050b4f2f8cfc5df59c408bd5cd376e748bb2e191eecce29b7591632`), plus
 `pciio.o` and `pcibr.o`; the published inventory captures (five Tezro postings that print widget 15, one Onyx 4,
 seven Origin 350 and Onyx 350 postings with an IO9 board line); the Tezro guides 007-4564-001 (tower) and 007-4643-003
@@ -170,7 +170,8 @@ run. Grades: established (read in full or re-derived in this pass), inferred, un
 - **Dispatch for the bridge's ID word `0xac28104c`. Established.** The scan loop (`0x1fc47fe8`) compares the ID against
   a binary-search ladder (`0x1fc482c0` to `0x1fc48318`). `0xac28104c` falls through every compare to `0x1fc481d4`,
   where the base class (config byte `0xb`, read by `0x1fc47c98`) is 6, not 3. It then goes to the generic component
-  creator `0x1fc49e48` (call at `0x1fc4820c`). That routine, read in full, builds a component record from the ID and
+  creator `0x1fc49e48` (call at `0x1fc4820c`). When a flag held in `$20` is set, the console print routine `0x1fc680cc` runs first
+  (call at `0x1fc481f4`); its callees were not decoded, so that this print path stores nothing to the bridge is **inferred**. That routine, read in full, builds a component record from the ID and
   the config address and stores nothing to config space; its optional config read is switched off by the argument
   this call passes (zero).
 - **Config accesses the scan makes on the bridge. Established, all reads:** the ID (`0x1fc47d44`), the dword at offset 8
@@ -214,11 +215,11 @@ address-space set-up (`pcibr_slot_addr_space_init` `0xd5b4`), the PIC device reg
    PIC's own per-slot register, not the bridge's; field names are in [PIC](../devices/pic/README.md).
 4. **Bridge driver, `pciio_ppb_attach` (`pciio_ppb.o` `0x1b40`).** Attaches when the slot is not `0xff`, config byte
    `0xb` is 6 and byte `0xa` is 0 or 4. Then:
-   - *Bus numbers* (`ppb_scan` `0x0`, `do_ppb_scan` `0x2d8`). `ppb_bus_alloc` (`0x1968`) takes the lowest free number of a
+   - *Bus numbers* (written in `do_ppb_scan` `0x2d8`, called from `ppb_scan` `0x0`; not in `ppb_addr_space_assign`). `ppb_bus_alloc` (`0x1968`) takes the lowest free number of a
      256-bit map; `pciio_ppb_init` pre-reserves 0 to 15 and 255 (`0x1af0` to `0x1b14`), so the first bridge gets 16
-     (inferred: static read). Writes config `0x18` (primary) = the parent bus number (`0x330` to `0x334`), `0x19`
-     (secondary) = the new number (`0x34c` to `0x350`), then `0x1a` (subordinate) = the new number into this
-     bridge and every ancestor bridge (`0x414` to `0x43c`). The parent bus number comes from `pcibr_widget_to_bus`
+     (inferred: static read). Writes config `0x18` (primary) = the parent bus number (store `0x330`, call `0x334`), `0x19`
+     (secondary) = the new number (store `0x34c`), then `0x1a` (subordinate) = the new number into this
+     bridge and every ancestor bridge (loop `0x414` to `0x43c`, `pciio_config_set` call at `0x42c`). The parent bus number comes from `pcibr_widget_to_bus`
      (`pcibr.o` `0xeed4`: `io_brick_map_widget` plus a soft-state offset); its value for head 0 is **unknown**.
    - *Slot presence.* Type 1 reads of the ID of devices 0 to 31 on the new bus (`0x45c` to `0x490`); `0xffff` means
      absent. Each responder gets `ppb_device_init` (`0x530`) and `ppb_function_init` (`0x6c0`): header type at `0xe`, BARs
@@ -230,7 +231,7 @@ address-space set-up (`pcibr_slot_addr_space_init` `0xd5b4`), the PIC device reg
      address bits 15:12 (`0xd84`, `0xd9c`); because the PCI2050's I/O base reads back with low nibble 1 (32-bit I/O,
      TI DS p. 4-9), also the upper 16 bits to `0x30` and `0x32` (`0xde0`, `0xdf4`); memory base `0x20` and limit `0x22`
      (`0xe28`, `0xe40`); prefetchable base `0x24` and limit `0x26` (`0xe74`, `0xe8c`). The upper halves `0x28`, `0x2c`
-     are written only if the prefetchable base reads back with a nonzero low nibble (`0xea4` to `0xee8`); the
+     are written, conditionally (`0xed4`, `0xee8`), only if the prefetchable base reads back with a nonzero low nibble (test from `0xea4`); the
      PCI2050's reads zero there (TI DS p. 4-11), so they are skipped. A window with no demand is written with base 0
      and limit 0 (`0xd54` to `0xd9c`, `0xe00` to `0xe8c`). By the part's decoding (the limit's low bits count as ones,
      TI DS pp. 4-9 to 4-11) that is 4 KiB of I/O or 1 MiB of memory at address 0, not a disabled window. Whether
