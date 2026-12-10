@@ -4,7 +4,7 @@ Where the R3000 Indigo's audio hardware sits, how the PROM finds it and where th
 [R4000 Indigo](../ip20/audio.md) has, so this page records only what was read on this board.
 
 Labels are **established**, **inferred** and **unknown** per [AGENTS.md](../../AGENTS.md). Tags: **[public]** the HP-1 CPU board schematic 032-8044-003 revision C (sheets 29 to 36);
-**[binary]** PROM 4.0.1 Rev C (070-8088-xxx, sha256 `00b95651...54c01`; addresses are its own) and the IRIX 5.3 R3000-board kernel (identified in [ip12-binaries.md](../../references/ip12-binaries.md)).
+**[binary]** PROM 4.0.1 Rev C (070-8088-003: its 16-bit byte sum 0x8653 matches the service parts list's checksum for that part, see [prom-images.md](../../references/prom-images.md); sha256 `00b95651...54c01`; addresses are its own) and the IRIX 5.3 R3000-board kernel (identified in [ip12-binaries.md](../../references/ip12-binaries.md)).
 Nothing was measured on a board.
 
 ## Which board
@@ -74,7 +74,7 @@ Compared word by word on 2026-12-04, with the 396 program words decoded by the s
 
 | Image | Program table | Pairs | Result against the Rev C table |
 |---|---|---|---|
-| PROM 070-8088-xxx, "SGI Version 4.0.1 Rev C LG1/GR2, Jul 9 1992" (this board) | `0xbfc31140`, 396 words | `0xbfc31770`, 80 pairs | the reference |
+| PROM 070-8088-003, "SGI Version 4.0.1 Rev C LG1/GR2, Jul 9 1992" (this board) | `0xbfc31140`, 396 words | `0xbfc31770`, 80 pairs | the reference |
 | PROM 4.0.1 Rev D, 070-8088-002 | `0xbfc31cf0` | `0xbfc32320` | 0 of 396 words and 0 of 160 pair words differ |
 | PROM 4.0.5D, 070-8116-004 (IP20) | `0xbfc43360` | `0xbfc43990` | 0 of 396 and 0 of 160 differ |
 | PROM 070-8086-002, "Rev C GR1/GR2/LG1, Feb 14 1992" (4D/35) | `0xbfc33930`, 390 words | `0xbfc33f48` | pairs equal; table differs as below |
