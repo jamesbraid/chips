@@ -94,6 +94,36 @@ Consequences for a selector:
 - **The marker register does not survive a power cycle**, and the PROM replaces its contents after reading it. A request in it has to be consumed in
   the first PROM pass.
 
+## 3a. Rewriting sector 0 on the way back: what the 6.156 payload shows
+
+The return to big-endian sets mode-word bit 15, which a program-only write cannot do, so sector 0 (flash `0x0` to `0xffff`, which holds the record at `0x60`) is erased and
+rewritten from a RAM copy of the whole 64 KiB. Facts read from the unpacked 6.156 payload (908,752 bytes, `0xdddd0`; the payload begins at flash offset 0):
+
+| Fact | Value | Rating |
+|---|---|---|
+| Payload end | flash `0xdddd0`, inside sector 13; `0x2230` (8,752) bytes remain free before the sector 14 and 15 log area at `0xe0000` | established (arithmetic on the file size) |
+| Byte sum | the sum of all payload bytes is `0` modulo 256; the sum of sector 0 alone is `160` and the per-sector sums are not zero, so the zero is a property of the whole payload, not of a sector | established (computed) |
+| Record at `0x60` | words `0xb`, mode word `0x1211a785`, `ip27`, `conf`, 0, `0x0aba9500` (CPU clock), 0, `0x055d4a80` (Hub clock), 0, `0x001312d0`, 1, 8, 0, adjust word at `0x94`, counter, `0x1`, `0x6`, `0x9c` | established (read), field names from [reset mode bits](../ip35/reset-mode-bits.md) |
+| Adjust word at `0x94` | `0` in the stock image (bytes `0x90` to `0x9b` are all zero) | established (read) |
+| Zero runs of 16 bytes or more in sector 0 | `0xa8` (88 bytes), `0x3fc` (1,028), `0x55c0` (17), `0x56d0` (16); no run of `0xff` | established (read); whether any is data the PROM reads is not checked |
+| Bit 15 of the mode word | bit 7 of the byte at `0x66` (`0xa7`, which becomes `0x27` when cleared; the word's bytes at `0x64` to `0x67` are `12 11 a7 85`) | established (read) |
+
+A single toggle of mode-word bit 15 changes the byte sum by `0x80` (modulo 256), clear or set alike. With the adjust word at zero, a program-only edit (bits may only go from 1 to 0) cannot
+re-balance the sum by editing it: the compensation has to be another byte whose bit 7 is set and is cleared in the same pass. No byte of the stock image is documented as spare for this, so a build that
+switches by programming has to choose or add a credit byte itself. If that byte lies outside sector 0, restoring it on the way back needs its own sector erased and rewritten as well, with its own 64 KiB RAM copy
+(inferred from the 64 KiB erase unit). A credit byte inside sector 0 is covered by the one erase. *Inferred* from the arithmetic and the erase rule.
+
+Whether the PROM verifies the byte sum at start-up is not known. The payload carries the messages "PROM checksum is incorrect." (`0x1fc63680`) and "Checksum in PROM is bad." (`0x1fc71700`, pool word at
+`0x1fcd7b80`); the routine that tests the sum, the range it covers and what it does on a mismatch were not read. *Unknown*; the route is to read the callers of those strings.
+
+**Where the RAM copy can live.** No fixed address is stated anywhere held, and the address is not a hardware property: any 64 KiB of node 0 memory that the PROM no longer needs and the next program
+does not yet use will do. The PROM publishes the memory it keeps in a directory at node offset `0x2000` (64-byte entries; magic `0x434d5f53505f5357`, offset at `+0x08`, pointer at `+0x10`, size at `+0x18`,
+count at `+0x20`, stride at `+0x28`; index 4 is the free-memory entry, index 5 the symmon stack, index 7 the kernel variables; public Linux `kldir.h` and `addrs.h`; *software expectation*). The PROM's own build of the
+directory is at "Initializing kldir" (`0x1fc515cc`, [node numbering](prom-node-numbering.md)); the payload holds the magic as a literal once, at `0xddb00`. Which entries the 6.156 PROM fills, and what the free-memory entry
+holds on a given machine, were not read. *Unknown*. Smallest test: a read-only dump of node 0 physical `0x2100` to `0x213f` from the PROM monitor or the kernel debugger. It needs a running machine and no write.
+
+**Lane a little-endian processor sees on real flash.** *Unknown*, no read-only test exists: the read has to come from a little-endian processor, and that needs a flash write (the mode word) with a recovery plan.
+
 ## 4. Blockers and unknowns
 
 "HW" marks what only a hardware run settles. No run is proposed here. The IP27 entries repeat or sharpen the ones in
@@ -108,7 +138,7 @@ Consequences for a selector:
 | Whether Config bit 15 can be written by software on R10000 and R12000 | the NEC VR10000 and VR12000 manuals (held) for a write mask; otherwise a write test | the manual: no |
 | Flash part, command set and the sector holding the record | the part's data sheet from a board; the PROM's flasher routine | no |
 | What the 6.156 `powerflash` command does beyond the raw prompt (grammar action not decoded) | read the command grammar tables | no |
-| Whether IRIX or the PROM reads the NVRAM endian byte on these boards | the IRIX nvram code (no reader found by name search) | no |
+| Whether IRIX or the PROM reads the NVRAM endian byte on these boards | the IO6 PROM's variable table has no row for it (offset `0x467` is `nogui`, [boot loader](prom-boot-loader.md)); the IRIX nvram code is not read (no reader found by name search) | no |
 | The R12000 board's source of the mode word (table row or flash record) | read `ip31_get_config` against the flash record path | no |
 | Reset value and writability of the kernel-restart marker register | the Hub specification, or the PROM's first read on a cold path | no for the PROM read; yes for the reset value |
 | Whether the module controller's NVRAM can hold a request byte | its command handlers (not read) | no |
