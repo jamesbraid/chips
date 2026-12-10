@@ -9,13 +9,13 @@ it says so and [questions.md](questions.md) names the smallest read-only test.
 
 | Host | Slot | Widget number | Bridge | Grade |
 |---|---|---|---|---|
-| Tezro tower, 2 or 4 processors | the interface board's second XIO slot (the first is the VPro graphics board) | 13 | none: a direct XIO widget on the PIC crossbar's port 13 | slot established (GT); widget 13 observed in two captures; "port 13" and "no bridge" inferred |
-| Tezro tower, 1 processor | none: the one-processor interface board has one XIO slot, taken by the VPro board | not applicable | not applicable | established (GT: "DM3-to-VBOB board (2- or 4-processor workstations only)") |
+| Tezro tower, 2 or 4 processors | the interface board's second XIO slot (the first is the VPro graphics board) | 13 | none: a direct XIO widget on the PIC crossbar's port 13 | slot cited from GT, not checked against the PDF; widget 13 observed in one Library capture; "port 13" and "no bridge" inferred |
+| Tezro tower, 1 processor | none: the one-processor interface board has one XIO slot, taken by the VPro board | not applicable | not applicable | cited from GT, not checked against the PDF (quoted as "DM3-to-VBOB board (2- or 4-processor workstations only)") |
 | Tezro rackmount | none named: the rackmount guide's option list has no XIO video board | not applicable | not applicable | unknown (absence from the list is established; that none can be fitted is inferred) |
-| Onyx 350 | the special slot on the back of the module's PCI riser, the slot that otherwise holds a graphics or "digital media" board | 12 | none: a direct XIO widget behind the module's PIC | slot established (GO); widget 12 observed in four captures; "no bridge" inferred |
+| Onyx 350 | the special slot on the back of the module's PCI riser, the slot that otherwise holds a graphics or "digital media" board | 12 | none: a direct XIO widget behind the module's PIC | slot established (GO, checked); widget 12 observed in four listings; "no bridge" inferred |
 | Origin 350 | not documented | not documented | not documented | unknown; no capture, no guide text |
 | Origin 3000 and Onyx 3000 | not documented; the DM2/DM3 guide says only that "an SGI field installer" installs it | candidates 8, 9, 12, 13 if it is in an X-brick | an X-brick's XBridge routes it; no PCI bridge | **unknown**; the X-brick candidate is inferred |
-| Octane2 (the DM2, for comparison) | XIO slot C or D of the tri-module | 9 or 10 (observed) | none | established (G2), observed |
+| Octane2 (the DM2, for comparison) | XIO slot C or D of the tri-module | 9 or 10 (observed) | none | observed for rev G and rev H; G2 not checked |
 
 ## 1. How the board is recognised
 
@@ -50,48 +50,50 @@ therefore shows the board at `/hw/module/<m>/IXbrick/xtalk/<widget>` and, once `
 
 ### 1.2 What `hinv` printed on real machines
 
-Published `hinv -mv` listings, reduced to the board lines. Barcodes are left out. All **observed**, each for that
-machine only.
+Published `hinv -mv` listings, reduced to the board lines. Barcodes are left out. Each row with a source is **observed**,
+for that machine only. A row marked unsourced is **unknown** until a capture is found.
 
-| Machine and module | Path | Board line |
-|---|---|---|
-| Tezro tower, 4 processors, module `001c01` (two listings, two boards) | `/hw/module/001c01/IXbrick/xtalk/13` | `XT-DIGVID Board: ... part 030-1927-003 rev B`; the same listing has the V12 (`ODY128B1_2`, `030-1884-002`) at `xtalk/12` and the interface board (`WS_INT_53`, `030-1881-007`) at `xtalk/11` and `xtalk/15` |
-| Onyx 350, module `001c02` (the second module of a multi-module system) | `/hw/module/001c02/IXbrick/xtalk/12` | `XT-DIGVID Board: ... part 030-1927-004 rev A`, with the NIC lines `Group ff Capability ffffffff Variety ff Laser 0000009846c9`. Module `001c01` of the same system carries a V12 at `xtalk/12`; both modules have `2U_INT_53` at `xtalk/15` |
-| Onyx 350, modules `001c24` and `001c30` of a larger system with an InfiniteReality4 pipe on module `001c22` (`xtalk/10`) | `/hw/module/001c24/IXbrick/xtalk/12`, `/hw/module/001c30/IXbrick/xtalk/12` | `XT-DIGVID Board: ... part 030-1928-004 rev A` (three boards across the listings) |
-| Octane2 (the DM2) | `/hw/node/xtalk/9` or `/hw/node/xtalk/10` | `part 030-1653-002 rev G` or `H`, `030-1653-003 rev C`; a rev H board prints `Group 11 Capability ffffffff Variety ff Laser 00000059a1a5` |
+| Machine and module | Path | Board line | Source (Library cache paths are under the cache root) |
+|---|---|---|---|
+| Tezro tower, 4 processors, module `001c01` (one listing found; a second 030-1927-003 capture was not found) | `/hw/module/001c01/IXbrick/xtalk/13` | `XT-DIGVID Board: ... part 030-1927-003 rev B`; the same listing has the V12 (`ODY128B1_2`, `030-1884-002`) at `xtalk/12` and the interface board (`WS_INT_53`, `030-1881-007`) at `xtalk/11` and `xtalk/15` | `graphics/odyssey-kona-service-search-20260815/graphica-hinv.html`, line 269, Tezro listing (barcode NDJ045) in the article "What is inside that box? - SGI hinv" (https://just.graphica.com.au/tips/what-is-inside-that-box-sgi-hinv/). Path, part and the other boards confirmed. No post ID (article). The "two listings" claim is unsourced |
+| Onyx 350, module `001c02` (the second module of a multi-module system) | `/hw/module/001c02/IXbrick/xtalk/12` | `XT-DIGVID Board: ... part 030-1927-004 rev A`, with the NIC lines `Group ff Capability ffffffff Variety ff Laser 0000009846c9`. Module `001c01` of the same system carries a V12 at `xtalk/12`; both modules have `2U_INT_53` at `xtalk/15` | `forum/irixnet-thread-3009.html` (irixnet forum thread 3009, "What to do with some lonely O350's?"), post 21255 (07-22-2021), lines 325 to 341; the same board, barcode NSY227, is repeated in post 21319 (line 1206). Also in the graphica article at lines 447 and 886. Path, part, NIC line and the neighbouring boards confirmed |
+| Onyx 350, modules `001c24` and `001c30` of a larger system with an InfiniteReality4 pipe on module `001c22` (`xtalk/10`) | `/hw/module/001c24/IXbrick/xtalk/12`, `/hw/module/001c30/IXbrick/xtalk/12` | `XT-DIGVID Board: ... part 030-1928-004 rev A` | **Unsourced; not verified.** No `XT-DIGVID` or `030-1928-004` line in the Library cache. The only `030-1928` hit is a parts reference (`reference/sgi-pca-numbers.html`, line 6838) that gives `030-1928-003` for XT-DIGVID. Grade: unknown |
+| Octane2 (the DM2) | `/hw/node/xtalk/9` or `/hw/node/xtalk/10` | `part 030-1653-002 rev G` (`xtalk/9`) or `rev H` (`xtalk/10`). `030-1653-003 rev C` and the rev H NIC line `Laser 00000059a1a5` are **unsourced** (no cache hit) | Rev G: `graphics/odyssey-kona-service-search-20260815/graphica-hinv.html`, Octane2 listing (barcode MHC189). Rev H: `hinv/okqubit-birthday.txt`, line 11 (barcode MJC585; that file has no NIC line) |
 
 Every listing that has the board also prints `XT-DIGVID Multi-standard Digital Video: controller 0, unit 0, version 0x0`.
 In every Onyx 350 listing the expansion module that holds the DM3 has no graphics pipe on its own XIO side: the
 board takes the place a V12 or an InfinitePerformance board would, which fits the guide's statement that "digital
-media options ... may substitute for individual graphics pipes" (GO p. 6, the NUMAlink configuration list). Inferred: only one
+media options ... may substitute for individual graphics pipes" (GO p. 6, PDF page 28, the NUMAlink configuration list; checked against the PDF text). Inferred: only one
 of {graphics board, DM3} per module.
 
 ## 2. Tezro
 
-- **Established (GT, 007-4564-001 pp. 29, 38, 42, 43).** The tower's interface board has two XIO slots on two- and
+- **Cited, not verified (GT, 007-4564-001 pp. 29, 38, 42, 43).** The guide is in the Library techpubs index, but its PDF is not
+  on the mirror this pass could reach, and the cache copy is chapter 1 only (installation; no XIO text). The text below is as first
+  written, not checked. Grade is unknown until the PDF pages are read. The tower's interface board has two XIO slots on two- and
   four-processor workstations: "one for the VPro graphics board, and one for the DMediaPro DM3-to-VBOB board" (p. 29).
   A one-processor workstation has one XIO slot. The option list says "DMedia DM3-to-VBOB board (2-or 4-processor
   workstations only)" (p. 42). PCI bus 4 slot 2 shares a chassis opening with the second XIO slot, so a DM3 and a PCI
   board in that PCI slot exclude each other (p. 38). The graphics options list "DMediaPro DM3 HD & SD Graphics Video
   I/O XIO" and say the VBOB is included with it (p. 43).
-- **Observed.** Widget 13, with the V12 at 12 and the two PICs at 11 and 15 ([tezro-widgets](../../platforms/ip35/tezro-widgets.md)
-  reads the same two listings).
+- **Observed** in one Library capture (section 1.2): widget 13, with the V12 at 12 and the two PICs at 11 and 15. The
+  [tezro-widgets](../../platforms/ip35/tezro-widgets.md) page was not checked.
 - **Inferred.** Widget numbers equal crossbar port numbers; the Tezro's port 13 is the PIC's port D, the second XIO
   slot. The board is therefore a direct widget on the crossbar: no PCI bridge, no PCI device, no PCI interrupt
   line. The widget's interrupts reach the Bedrock by the XG's own interrupt-destination words, not a PCI INTx.
 - **Hub widget number.** One verbose PROM trace of a Tezro prints `HUB attached as widget 0xa` ([prom-host-xio-port](../../platforms/ip35/prom-host-xio-port.md),
   observed). The driver stores the interrupt target widget in bits 25:22 of the widget control word.
-- **Rackmount.** The rackmount guide's option list (007-4643-003 p. 34) lists DM6, DM8 and DM10 as PCI options and
+- **Rackmount.** The rackmount guide's option list (007-4643-003 p. 34, not checked against the PDF) lists DM6, DM8 and DM10 as PCI options and
   has no XIO video board; the VPro board plugs into the PCI riser (p. 32). The DM3 is **unknown**
   on the rackmount: the guide does not mention it, and the riser has no XIO slot drawn.
 
 ## 3. Onyx 350
 
-- **Established (GO, 007-4632-001 pp. xvii, 59).** Each compute module has "4 PCI/PCI-X card slots ... and a slot for
+- **Established (GO, 007-4632-001, printed pp. xvii and 59; PDF pages 17 and 81; checked against the PDF text).** Each compute module has "4 PCI/PCI-X card slots ... and a slot for
   an InfinitePerformance graphics board or optional digital media boards ... located on the backside of the PCI riser
   card" (p. 59). Digital media options are available with InfiniteReality and InfinitePerformance systems (p. xvii). The DM3 guide names
   the Onyx 350 "dual-head" system as a host (G3 p. xiii).
-- **Observed.** Widget 12 of the module's `IXbrick` for four boards in the listings; the module's interface board is `2U_INT_53`
+- **Observed.** Widget 12 of the module's `IXbrick` in four listings (section 1.2); the module's interface board is `2U_INT_53`
   at widget 15. The `IXbrick` name is the kernel's generic name for the PIC-based I/O side of the module.
 - **Inferred.** As for the Tezro, a direct widget on the PIC crossbar (port 12), no bridge. The PIC in this module
   presents two bridge heads at widget 15 ([pic-xio-attachment-and-identity](../../platforms/ip53/pic-xio-attachment-and-identity.md)).

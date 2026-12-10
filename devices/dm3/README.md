@@ -39,15 +39,27 @@ firmware or driver initialisation is not a reset value.
 | G3 | SGI *DMediaPro DM3 Board User's Guide*, 007-4647-001 (August 2003), cited by printed page | hosts, IRIX release, block diagram, timings, packings, controls, genlock, restrictions |
 | G2 | SGI *DMediaPro DM2/DM3 Board Owner's Guide*, 007-4317-001, cited by printed page | the same architecture described for both boards; Onyx 3000 and Origin 3000 wording |
 | GV | SGI *Video Breakout Box Owner's Guide*, 007-4243-003 and *Flashing the VBOB for Use with HD GVO*, 007-4636-001 | the breakout box side |
-| GT | SGI *Tezro Visual Workstation Hardware User's Guide* (tower), 007-4564-001; (rackmount), 007-4643-003 | slots |
-| GO | SGI *Onyx 350 Visualization System User's Guide*, 007-4632-001 | the riser slot for digital media boards |
+| GT | SGI *Tezro Visual Workstation Hardware User's Guide* (tower), 007-4564-001; (rackmount), 007-4643-003 | slots. Not checked against the PDF in this pass; see [placement.md](placement.md) section 2 |
+| GO | SGI *Onyx 350 Visualization System User's Guide*, 007-4632-001 | the riser slot for digital media boards; pages xvii, 6 and 59 checked against the PDF text |
 | K35 | `usr/cpu/sysgen/IP35boot/xtdigvid.o`, sha256 `64c024a59b6b1dd7962af6d7857e83ff93ef29e498816b91c524a4d00fab1976`, of the SGI "DMediaPro DM2 and DM3 Software 1.1.3ml" set. The build used on every IP35 host | the driver that runs on the DM3 |
 | K30, K27 | the same set's `IP30boot` (sha256 `952c3d9ecca0864360619236b807e38c58f5025a90e85745b956ee7a275d772b`) and `IP27boot` (sha256 `138ab5488ed6263b14582c61cf324a79929459ba62f29f92113fed36630f38ae`) objects | what is identical and what differs |
 | L | the set's `usr/lib32/mlmodule/libdigvid.so`, sha256 `aacf8d4a64dcd34b523c4b2b7bc66153104b710171d42f7e65a588bcb95bc2ca`, and its debug build (sha256 `a6bcd5d2da2531c9191c5bec8e4c76bea8816d42f109ba4841b46fe6524fbc24`, which names structure members) | the user-space module that programs the board |
 | IK | IRIX 6.5.30 `IP35boot/kernel.o` (sha256 `2e847fdcadfdb958f84acf54ac91325980a0bfcce282f89b6df70da1043b47c4`) | `get_nasid`, `get_chimera_type`, `set_sn12_type` |
 | PR | the IP35 PROM image, SGI Version 6.210 (sha256 `d74b4b7ef9c11c66692019db9af698104595be7a0573a86feae8a83441921318`) | how the PROM recognises the widget |
-| H | published `hinv` captures: inventories of Tezro and Onyx 350 systems listing six distinct `XT-DIGVID` boards with their hardware-graph paths, and Octane2 inventories for comparison | identity, part numbers, widget numbers |
+| H | published `hinv` captures: inventories of Tezro and Onyx 350 systems with `XT-DIGVID` boards and their hardware-graph paths, and Octane2 inventories for comparison. Each row's source is in [placement.md](placement.md) section 1.2 | identity, part numbers, widget numbers |
 | S | the sibling pages in this repository: the DM2 pages in `devices/dm2`, the platform pages in `platforms/ip35`, `platforms/ip53` and `platforms/bricks` | the register-level reading of the same driver, and the host topology |
+
+Where the objects are, by RE-root role (no host paths):
+
+| Tag | Location |
+|---|---|
+| K35, K30, K27 | kudzu RE root, the `dmediapro-dm2-1.1.3ml` set: `usr/cpu/sysgen/IP35boot/xtdigvid.o`, `IP30boot/xtdigvid.o`, `IP27boot/xtdigvid.o` |
+| L | kudzu RE root, the same set: `usr/lib32/mlmodule/libdigvid.so` and its debug build |
+| IK | kudzu RE root, the IRIX 6.5.30 tree: `usr/cpu/sysgen/IP35boot/kernel.o`. The 6.5.22 copy has another hash and is not used |
+| PR | not located in this pass |
+| G3, G2, GO, GV, GT | Library techpubs index. The Onyx 350 guide is in the Library cache; the Tezro guide is not reachable (see [placement.md](placement.md) section 2) |
+| H | Library cache: the irixnet forum thread 3009 and a hinv article (paths in [placement.md](placement.md) section 1.2) |
+| S | this repository |
 
 The Ghidra decompiler was run over K35 and K30 for navigation only. No function body was graded from decompiled
 text. `xtdigvid_ioctl`, `xtdigvid_dma` and the unnamed interrupt service routine do not decompile; they were read
@@ -83,15 +95,16 @@ touch the hardware identically. Result, all **software expectation**:
 | Function | K35 against K30 | Hardware consequence |
 |---|---|---|
 | `xtdigvid_init_xg`, `xtdigvid_init_gif`, `xtdigvid_init_ust`, `xtdigvid_write_mapram`, `xtdigvid_invalidate_mapram`, `xtdigvid_verify_gif_loaded`, `xtdigvid_configure_raster`, both video interrupt handlers, the error handler | same hardware constants and the same register offsets and widths. Only structure offsets and string addresses move | the register contract of [registers.toml](registers.toml) is the one both builds expect |
-| `xtdigvid_init_board` (attach) | **adds** a test of the XG configuration word at window `0x64`: bits 2:0 must read 1, else the message `xg not an xtalk video device` and the attach fails (K35 0x998 to 0x9e0). K30 reads the word and prints it only. **Removes** the Xbow arbitration write (the two stores at the Xbow addresses `0x...11c` and `0x...124` and the tunable `xtdigvid_xbow_arb_reg_enable`). K27 carries the same message as K35 and, in addition, a Hub workaround (tunables `xtdigvid_hub_io_crb_enable` and `xtdigvid_hub_io_crb_cnt`, an interrupt-acknowledge workaround message) that K35 lacks | a DM3 must return 1 in `0x64` bits 2:0; there is no crossbar arbitration programming on IP35 |
+| `xtdigvid_init_board` (attach) | **adds** a test of the XG configuration word at window `0x64`: bits 2:0 must read 1, else the message `xg not an xtalk video device` and the attach fails (K35 0x998 to 0x9e0). K30 reads the word and prints it only. **Removes** the Xbow arbitration write (the two stores at the Xbow addresses `0x...11c` and `0x...124` and the tunable `xtdigvid_xbow_arb_reg_enable`). K27 carries the same message as K35 and, in addition, a Hub workaround (tunables `xtdigvid_hub_io_crb_enable` and `xtdigvid_hub_io_crb_cnt`, an interrupt-acknowledge workaround message) that K35 lacks | a DM3 must return 1 in `0x64` bits 2:0; there is no crossbar arbitration programming on IP35 (found by constant and pattern search, not a full trace) |
 | `xtdigvid_ioctl` board-reset case | calls `get_chimera_type(get_nasid())` and, when the result is non-zero, **skips** `xwidget_reset` and `xtdigvid_init_xg` (K35 0xd56c to 0xd5ac, 0xec54 to 0xedd4). Zero for any node whose L1 brick-type character is not one of five (below), which is **inferred** to include the Origin 3000 compute node; non-zero for the SN12 family, which is the Tezro, Origin 350, Onyx 350 and Onyx 4 nodes | on Tezro and Onyx 350 the reset leaves the XG control word, interrupt vectors and error enable as attach left them |
-| UST handling | for chimera types other than 0 and 3 the interrupt service samples the host clock (`update_ust`, `get_ust_nano`) at entry, and `xtdigvid_post_event` reports the pipe's stored UST word directly, with no `ust_to_nano` scale or board offset. For type 0 and type 3 it applies `ust_to_nano` to the stored word plus the board offset (K35 0x10c78 to 0x10d84, 0x11cb4, 0x12a64, 0x34f28 to 0x34fdc, 0x35a70 to 0x35b50). The trace strings `Use sw_ust_at_intr` and `Use sw_ust_at_status_dma` name the two sites. **K35 and K27 do not multiply the board counter by 12 where K30 does** (K30 0x316e0 and 0x3559c) | on a type-3 host (Tezro) the board's counter is expected to run at the host UST rate, not at one twelfth of it; on Onyx 350 and Origin 350 the board's counter is not used for UST. See [video-paths.md](video-paths.md) section 8 |
-| `xtdigvid_dma` | the "video abort" block stores `shadow \| 0x10` to the pipe's DMA control register, as K27 does and K30 does not | unchanged hardware contract; the abort bit is written |
+| UST handling | for chimera types other than 0 and 3 the interrupt service samples the host clock (`update_ust`, `get_ust_nano` into `sp+16`) only after two type tests, not at entry: the first `get_chimera_type` result of 3 skips it, and the second result of 0 skips it. The sample is loaded at `0x3bc80` and stored to `2736(s7)` by the delay-slot store at `0x3bc88`. The link from that store to the event is **inferred**; `xtdigvid_post_event` is expected to report the stored word with no `ust_to_nano` scale or board offset. For type 0 and type 3 it applies `ust_to_nano` to the stored word plus the board offset (K35 0x10c78 to 0x10d84, 0x11cb4, 0x12a64, 0x34f28 to 0x34fdc, 0x35a70 to 0x35b50). The trace strings `Use sw_ust_at_intr` and `Use sw_ust_at_status_dma` name the two sites. **K35 and K27 do not multiply the board counter by 12 where K30 does** (K30 0x316e0 and 0x3559c); found by constant and pattern search, not a full trace | on a type-3 host (Tezro) the board's counter is expected to run at the host UST rate, not at one twelfth of it; on Onyx 350 and Origin 350 the board's counter is not used for UST. See [video-paths.md](video-paths.md) section 8 |
+| `xtdigvid_dma` | the "video abort" block stores `shadow \| 0x10` to the pipe's DMA control register. The store is in all three builds: K27 at 0x150b8, K30 at 0x14bcc, K35 at 0x14b50, each inside `xtdigvid_dma_abort` with the same `lw`, `ori`, `sw`, `sync` sequence. It is not an IP35 difference | unchanged hardware contract; the abort bit is written |
 
-The values of `get_chimera_type`: the kernel fills a per-node byte table at start-up with `set_sn12_type`. A node
-whose local-block word (`0x34000000` in the node's address space, masked `0xf000`) is `0x8000`, `0x4000` or
-`0xc000` is type 0. Otherwise the L1 controller's C-brick type character decides: `'7'` gives 1, `'8'` 2, `'9'` 3,
-`'0'` 4, `'Q'` 5, anything else 0 (IK `set_sn12_type` 0x13d0 to 0x14f8, `get_chimera_type` 0x14fc). The PROM page
+The values of `get_chimera_type`: the kernel fills a per-node byte table at start-up with `set_sn12_type` (IK 0x13d0 to
+0x14f8). A node whose local-block word (`0x34000000` in the node's address space, masked `0xf000`) is `0x8000`, `0x4000`
+or `0xc000` gets no store. Otherwise the L1 controller's C-brick type character decides: `'7'` gives 1, `'8'` 2, `'9'` 3,
+`'0'` 4, `'Q'` 5. For any other character the function makes no store, so the byte keeps its initial value; this function
+does not set that value, and it is zero only if the table starts zeroed (not checked). `get_chimera_type` is at 0x14fc. The PROM page
 [prom-kona-widget-discovery](../../platforms/ip35/prom-kona-widget-discovery.md) maps the same characters to
 products: `'8'` is the Onyx 350 graphics blade, `'9'` the Tezro; `'7'` is expected for the Origin 350. Which
 character an Onyx 350 module with a DM3 reports is **unknown**; both `'7'` and `'8'` select the host-derived UST, and no

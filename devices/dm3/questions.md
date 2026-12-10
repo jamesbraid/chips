@@ -83,10 +83,10 @@ fingerprints for `xtdigvid_init_xg`, `xtdigvid_init_gif`, `xtdigvid_init_ust`, `
 that they touch the hardware identically, but are not a proof of identical behaviour. The following were read in full in K30 and
 carried to K35 on that basis, and should be re-read in K35 by a second reader:
 
-1. The body of `xtdigvid_dma` (start order, valid-bit writes, timers). Compared: differs by one store (the self-abort) and
-   one trace region.
-2. The unnamed video interrupt service routine (flag decode order). Differs in UST sampling at entry and in the extended-counter
-   store, both read; the rest was compared by constants only.
+1. The body of `xtdigvid_dma` (start order, valid-bit writes, timers). The self-abort store is in K27, K30 and K35 alike, so it is
+   not a difference (README section 2). Whether the body differs elsewhere was not re-traced.
+2. The unnamed video interrupt service routine (flag decode order). Differs in UST sampling, which happens after two type tests
+   rather than at entry, and in the store of that sample to `2736(s7)`, both read in K35; the link from that store to the event is inferred.
 3. `xtdigvid_ioctl` (command dispatch, the CLINK send and receive cases, the reset case). The reset case and the CLINK send were
    read in K35; the rest by constants only.
 4. `xtdigvid_post_event`: differs in the UST branch, read in K35; the remainder carried.
@@ -105,17 +105,25 @@ Each is derived in this unit and none is confirmed by a second reader. Addresses
 2. The PROM's board type byte for that record is `0x69` and its component structure type is 31 (PROM 0x1fc4af24 to 0x1fc4af38).
 3. K35's board-reset case skips `xwidget_reset` and `xtdigvid_init_xg` when `get_chimera_type(get_nasid())` is non-zero (K35 0xd56c
    to 0xd5ac, 0xec54 to 0xedd4).
-4. `get_chimera_type` is a per-node byte filled at start-up by `set_sn12_type`: 0 for I/O-class nodes, else from the L1 brick-type
-   character `'7'` 1, `'8'` 2, `'9'` 3, `'0'` 4, `'Q'` 5 (kernel 0x13d0 to 0x14fc).
-5. K35 and K27 contain no multiply by 12 of the extended counter where K30 has two (K30 0x316e0 and 0x3559c).
-6. For chimera types other than 0 and 3 the interrupt service samples the host clock at entry and uses it as the extended counter,
-   and `xtdigvid_post_event` passes it unscaled (K35 0x34f28 to 0x34fe0, 0x3bc80, 0x10d68 to 0x11cec).
+4. `get_chimera_type` is a per-node byte filled once by `set_sn12_type`. No store is made when the local-block word is `0x8000`,
+   `0x4000` or `0xc000`. Otherwise the L1 brick-type character gives `'7'` 1, `'8'` 2, `'9'` 3, `'0'` 4, `'Q'` 5, and any other
+   character gets no store, so the byte keeps its initial value (kernel 0x13d0 to 0x14fc). The initial value is not shown here.
+5. K35 and K27 contain no multiply by 12 of the extended counter where K30 has two (K30 0x316e0 and 0x3559c). Found by constant and
+   pattern search, not a full trace.
+6. For chimera types other than 0 and 3 the service samples the host clock (`update_ust`, `get_ust_nano` into `sp+16`) after two type
+   tests, not at entry (K35 0x34f28 to 0x34fdc). The first test is on `get_chimera_type` of the value `get_nasid` returns, for 3; the second
+   is `get_chimera_type` again, for 0. The `jalr t9` at 0x34f28 is `get_nasid`: `t9` is built at 0x34e84 to 0x34e9c from relocations that
+   name it. The sample is loaded at 0x3bc80 and stored to `2736(s7)` by the delay-slot store at 0x3bc88, reached from the branches at
+   0x3bb3c and 0x3bb44. The link from that store to the event posted by `xtdigvid_post_event` (0x10d68 to 0x11cec) is **inferred**; the
+   loads of `2736(s7)` at 0x353e8, 0x35b24, 0x3982c and 0x3baf0 were not traced to it.
 7. K35 has no Xbow arbitration write and no `xtdigvid_xbow_arb_reg_enable`, and K35's register-touching routines have the same
    constants as K30's (the method of README section 2; a second reader should re-run it, and read the K35 bodies of the five routines
-   of section G).
-8. K35's `xtdigvid_dma` stores `shadow | 0x10` in its self-abort path and K30's does not.
-9. Placement: widget 13 on two Tezro inventories (`030-1927-003` rev B); widget 12 on four Onyx 350 boards (`030-1927-004` rev A and
-   `030-1928-004` rev A); the board is a direct widget with no bridge.
+   of section G). Both negatives come from constant and pattern search, not a full trace.
+8. Withdrawn. The self-abort store `shadow | 0x10` is in K27, K30 and K35 alike: one `ori a6,a6,0x10` site per build, inside
+   `xtdigvid_dma_abort` (README section 2).
+9. Placement: widget 13 on one Tezro inventory in the Library cache (`030-1927-003` rev B); widget 12 on four Onyx 350 listings of
+   `030-1927-004` rev A. The `030-1928-004` rev A boards have no capture in the Library, so they are unsourced. The board is a direct
+   widget with no bridge (inferred). See [placement.md](placement.md) section 1.2.
 10. A DM3 whose part middle group is 1927 or 1928 loads the `_fast` HDOC image and leaves HDOC status bit 17 set (L `xhdInit`,
     `xhdCommitPathControls`).
 11. The 24-byte VBOB message layout, the send path's 250-tick acknowledge and the register ids of [vbob.md](vbob.md) section 3

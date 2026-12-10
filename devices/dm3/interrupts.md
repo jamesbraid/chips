@@ -110,8 +110,8 @@ is 0, compare the counter's low bit with FIF and add one more (logging `Resyncin
 control shadow has bit 16 set, post event `0x100` with the field counter and a UST: K30 converts `12 * E` with `ust_to_nano` plus the
 board's host-UST offset; K35 converts `E` the same way without the multiplication, and on a node whose type is neither 0 nor 3
 passes the stored word raw. For pipe 1 while a transfer
-runs, the signal-loss watchdog is cancelled and re-armed first. **On a host whose node type is neither 0 nor 3 the extended
-counter is replaced by the host clock sampled at service entry** ([video-paths.md](video-paths.md) section 8).
+runs, the signal-loss watchdog is cancelled and re-armed first. **On a host whose node type is neither 0 nor 3 the service
+samples the host clock after two type tests and stores it in the pipe record**; the link to the event is inferred ([video-paths.md](video-paths.md) section 8).
 
 ### 5.2 CLINK events
 
