@@ -3,8 +3,8 @@
 Status: **scoping draft, not independently reviewed.** It records what the shipped IRIX 6.5 software for the DIVO and
 DIVO-DVC XIO boards reveals, and what a "board present, enumerates, opens, passes product start-up" model must supply so
 that unmodified guest software accepts it. It is not a register manual. No published specification of the board's ASICs
-is held, and nothing here depends on a physical board. Companion page:
-[linc-register-map.md](linc-register-map.md) (the per-LINC window, mailbox, packet and ioctl tables). Modelled on
+is held, and nothing here depends on a physical board. Companion pages:
+[linc-register-map.md](linc-register-map.md) (the per-LINC window, mailbox, packet and ioctl tables) and [video-in.md](video-in.md) (the capture path: pipe and direction, descriptor, completion packet, input events; read from the board firmware as well). Modelled on
 [devices/octane-digital-video](../octane-digital-video/README.md), the sibling Octane board.
 
 Ratings: **established** (a published document states it), **observed** (seen in a guest disk or run), **software
@@ -233,8 +233,8 @@ The list also holds two compressed-video entries, `DV` and `SDTI_DV`, which have
 
 ## Not done in this pass
 
-* `divofw`, `lincprom`, the FPGA and packer images, `divo_dma.o` in detail, `divo_idbg.o`, `divo_al.o` and the
-  `mdivo.o` diagnostic module were not read; `divotest` and `divo_confidence` were not run.
+* `lincprom`, the FPGA and packer images, `divo_idbg.o`, `divo_al.o` and the
+  `mdivo.o` diagnostic module were not read, and `divofw` and `divo_dma.o` only along the capture path ([video-in.md](video-in.md)); `divotest` and `divo_confidence` were not run.
 * Inferno 5.5 and Flame 9.x video libraries were not unpacked; only 6.2.5's `DLviodso19` was read.
 * The IP30 (Octane) and IP35 builds of `divo.a` were not compared with IP27 beyond sizes.
 * No model was built and no guest was run: everything here is software reading, so the "stand-in is enough" claims in

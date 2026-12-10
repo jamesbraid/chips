@@ -3252,15 +3252,15 @@
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":12442,"section":"IP30 boot set","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":12445,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":12447,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":12455,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
+{"doc":"devices/divo/video-in.md#3-what-the-host-sends-for-one-capture","grade":"named-only","row":12455,"section":"3. What the host sends for one capture","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_tiles.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_tileso","grade":"named-only","row":12456,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_tiles.o)`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":12459,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":12460,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
-{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":12462,"section":"IP30 boot set","state":"To do"}
+{"doc":"devices/divo/video-in.md#4-the-completion-packet","grade":"named-only","row":12462,"section":"4. The completion packet","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":12467,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":12469,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#193-descriptors-and-cache-handling","grade":"named-only","row":12470,"section":"19.3 Descriptors and cache handling","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":12471,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
+{"doc":"devices/divo/video-in.md#3-what-the-host-sends-for-one-capture","grade":"named-only","row":12471,"section":"3. What the host sends for one capture","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":12483,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":12491,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_tiles.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_tileso","grade":"named-only","row":12495,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_tiles.o)`","state":"To do"}
@@ -4178,15 +4178,15 @@
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":15513,"section":"IP30 boot set","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":15516,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":15518,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":15526,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
+{"doc":"devices/divo/video-in.md#3-what-the-host-sends-for-one-capture","grade":"named-only","row":15526,"section":"3. What the host sends for one capture","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_tiles.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_tileso","grade":"named-only","row":15527,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_tiles.o)`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":15530,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":15531,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
-{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":15533,"section":"IP30 boot set","state":"To do"}
+{"doc":"devices/divo/video-in.md#4-the-completion-packet","grade":"named-only","row":15533,"section":"4. The completion packet","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":15538,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":15540,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#193-descriptors-and-cache-handling","grade":"named-only","row":15541,"section":"19.3 Descriptors and cache handling","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":15542,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
+{"doc":"devices/divo/video-in.md#3-what-the-host-sends-for-one-capture","grade":"named-only","row":15542,"section":"3. What the host sends for one capture","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":15554,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":15562,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_tiles.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_tileso","grade":"named-only","row":15566,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_tiles.o)`","state":"To do"}
@@ -10412,15 +10412,15 @@
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":44358,"section":"IP30 boot set","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":44361,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":44363,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":44371,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
+{"doc":"devices/divo/video-in.md#3-what-the-host-sends-for-one-capture","grade":"named-only","row":44371,"section":"3. What the host sends for one capture","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_tiles.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_tileso","grade":"named-only","row":44372,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_tiles.o)`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":44375,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":44376,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
-{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":44378,"section":"IP30 boot set","state":"To do"}
+{"doc":"devices/divo/video-in.md#4-the-completion-packet","grade":"named-only","row":44378,"section":"4. The completion packet","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":44383,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":44385,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#193-descriptors-and-cache-handling","grade":"named-only","row":44386,"section":"19.3 Descriptors and cache handling","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":44387,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
+{"doc":"devices/divo/video-in.md#3-what-the-host-sends-for-one-capture","grade":"named-only","row":44387,"section":"3. What the host sends for one capture","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":44399,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":44407,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_tiles.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_tileso","grade":"named-only","row":44410,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_tiles.o)`","state":"To do"}
@@ -11190,15 +11190,15 @@
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":47159,"section":"IP30 boot set","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":47162,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":47164,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":47172,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
+{"doc":"devices/divo/video-in.md#3-what-the-host-sends-for-one-capture","grade":"named-only","row":47172,"section":"3. What the host sends for one capture","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_tiles.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_tileso","grade":"named-only","row":47173,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_tiles.o)`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":47176,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":47177,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
-{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":47179,"section":"IP30 boot set","state":"To do"}
+{"doc":"devices/divo/video-in.md#4-the-completion-packet","grade":"named-only","row":47179,"section":"4. The completion packet","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":47184,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":47186,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#193-descriptors-and-cache-handling","grade":"named-only","row":47187,"section":"19.3 Descriptors and cache handling","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":47188,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
+{"doc":"devices/divo/video-in.md#3-what-the-host-sends-for-one-capture","grade":"named-only","row":47188,"section":"3. What the host sends for one capture","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":47200,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":47208,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_tiles.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_tileso","grade":"named-only","row":47211,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_tiles.o)`","state":"To do"}
@@ -14744,15 +14744,15 @@
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":63491,"section":"IP30 boot set","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":63494,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":63496,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":63505,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
+{"doc":"devices/divo/video-in.md#3-what-the-host-sends-for-one-capture","grade":"named-only","row":63505,"section":"3. What the host sends for one capture","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_tiles.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_tileso","grade":"named-only","row":63506,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_tiles.o)`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":63509,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":63510,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
-{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":63512,"section":"IP30 boot set","state":"To do"}
+{"doc":"devices/divo/video-in.md#4-the-completion-packet","grade":"named-only","row":63512,"section":"4. The completion packet","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":63517,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":63519,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#193-descriptors-and-cache-handling","grade":"named-only","row":63520,"section":"19.3 Descriptors and cache handling","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":63521,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
+{"doc":"devices/divo/video-in.md#3-what-the-host-sends-for-one-capture","grade":"named-only","row":63521,"section":"3. What the host sends for one capture","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":63533,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":63541,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_tiles.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_tileso","grade":"named-only","row":63544,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_tiles.o)`","state":"To do"}
@@ -15528,7 +15528,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":66110,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/crime/README.md#pixel-transfer-stipple-and-colour","grade":"named-only","row":66112,"section":"Pixel transfer, stipple and colour","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66113,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
-{"doc":"platforms/ip12/ethernet.md#the-checksum-around-it","grade":"named-only","row":66122,"section":"The checksum around it","state":"To do"}
+{"doc":"devices/divo/video-in.md#3-what-the-host-sends-for-one-capture","grade":"named-only","row":66122,"section":"3. What the host sends for one capture","state":"To do"}
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":66131,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66133,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66134,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
@@ -17646,15 +17646,15 @@
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":79636,"section":"IP30 boot set","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":79639,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":79641,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":79649,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
+{"doc":"devices/divo/video-in.md#3-what-the-host-sends-for-one-capture","grade":"named-only","row":79649,"section":"3. What the host sends for one capture","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_tiles.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_tileso","grade":"named-only","row":79650,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_tiles.o)`","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":79653,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":79654,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
-{"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":79656,"section":"IP30 boot set","state":"To do"}
+{"doc":"devices/divo/video-in.md#4-the-completion-packet","grade":"named-only","row":79656,"section":"4. The completion packet","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":79661,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":79663,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#193-descriptors-and-cache-handling","grade":"named-only","row":79664,"section":"19.3 Descriptors and cache handling","state":"To do"}
-{"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":79665,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
+{"doc":"devices/divo/video-in.md#3-what-the-host-sends-for-one-capture","grade":"named-only","row":79665,"section":"3. What the host sends for one capture","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":79677,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":79685,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
 {"doc":"devices/crime/readings/IP32-crime.a-crime_tiles.o.md#readings-ip32usrcpusysgenip32bootcrimeacrime_tileso","grade":"named-only","row":79688,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/crime.a(crime_tiles.o)`","state":"To do"}
