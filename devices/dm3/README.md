@@ -23,7 +23,7 @@ firmware or driver initialisation is not a reset value.
 | Page | Contents |
 |---|---|
 | [placement.md](placement.md) | where the DM3 sits on a Tezro, an Onyx 350 and an Origin 3000: slot, widget number, bridge, identity words the PROM and kernel read, interrupt and DMA targets |
-| video-paths.md | the video input and output paths: jacks, the LVDS links to the video breakout box, timings, packings, colour conversion, genlock, UST and MSC |
+| [video-paths.md](video-paths.md) | the video input and output paths: jacks, the LVDS links to the video breakout box, timings, packings, colour conversion, genlock, UST and MSC |
 | vbob.md | the control channel to the video breakout box |
 | dma.md | map RAM, the DMA pipes, the status ring, start, stop and abort |
 | interrupts.md | the three interrupts, the error cause word, the status-ring flags and what software does with each |
@@ -84,7 +84,7 @@ touch the hardware identically. Result, all **software expectation**:
 | `xtdigvid_init_xg`, `xtdigvid_init_gif`, `xtdigvid_init_ust`, `xtdigvid_write_mapram`, `xtdigvid_invalidate_mapram`, `xtdigvid_verify_gif_loaded`, `xtdigvid_configure_raster`, both video interrupt handlers, the error handler | same hardware constants and the same register offsets and widths. Only structure offsets and string addresses move | the register contract of registers.toml is the one both builds expect |
 | `xtdigvid_init_board` (attach) | **adds** a test of the XG configuration word at window `0x64`: bits 2:0 must read 1, else the message `xg not an xtalk video device` and the attach fails (K35 0x998 to 0x9e0). K30 reads the word and prints it only. **Removes** the Xbow arbitration write (the two stores at the Xbow addresses `0x...11c` and `0x...124` and the tunable `xtdigvid_xbow_arb_reg_enable`). K27 carries the same message as K35 and, in addition, a Hub workaround (tunables `xtdigvid_hub_io_crb_enable` and `xtdigvid_hub_io_crb_cnt`, an interrupt-acknowledge workaround message) that K35 lacks | a DM3 must return 1 in `0x64` bits 2:0; there is no crossbar arbitration programming on IP35 |
 | `xtdigvid_ioctl` board-reset case | calls `get_chimera_type(get_nasid())` and, when the result is non-zero, **skips** `xwidget_reset` and `xtdigvid_init_xg` (K35 0xd56c to 0xd5ac, 0xec54 to 0xedd4). Zero on Origin 3000 compute nodes; non-zero on the SN12 family, which is the Tezro, Origin 350, Onyx 350 and Onyx 4 nodes | on Tezro and Onyx 350 the reset leaves the XG control word, interrupt vectors and error enable as attach left them |
-| UST handling | for chimera types other than 0 and 3 the interrupt service samples the host clock (`update_ust`, `get_ust_nano`) at entry, and `xtdigvid_post_event` reports the pipe's stored UST word directly, with no `ust_to_nano` scale or board offset. For type 0 and type 3 it applies `ust_to_nano` to the stored word plus the board offset, as K30 does (K35 0x10c78 to 0x10d84, 0x11cb4, 0x12a64, 0x34f28 to 0x34fdc, 0x35a70 to 0x35b50). The trace strings `Use sw_ust_at_intr` and `Use sw_ust_at_status_dma` name the two sites | on a type-3 host (Tezro) the board's UST word is used; on Onyx 350 and Origin 350 the model's UST word is not read for UST. See video-paths.md |
+| UST handling | for chimera types other than 0 and 3 the interrupt service samples the host clock (`update_ust`, `get_ust_nano`) at entry, and `xtdigvid_post_event` reports the pipe's stored UST word directly, with no `ust_to_nano` scale or board offset. For type 0 and type 3 it applies `ust_to_nano` to the stored word plus the board offset (K35 0x10c78 to 0x10d84, 0x11cb4, 0x12a64, 0x34f28 to 0x34fdc, 0x35a70 to 0x35b50). The trace strings `Use sw_ust_at_intr` and `Use sw_ust_at_status_dma` name the two sites. **K35 and K27 do not multiply the board counter by 12 where K30 does** (K30 0x316e0 and 0x3559c) | on a type-3 host (Tezro) the board's counter is expected to run at the host UST rate, not at one twelfth of it; on Onyx 350 and Origin 350 the board's counter is not used for UST. See [video-paths.md](video-paths.md) section 8 |
 | `xtdigvid_dma` | the "video abort" block stores `shadow \| 0x10` to the pipe's DMA control register, as K27 does and K30 does not | unchanged hardware contract; the abort bit is written |
 
 The values of `get_chimera_type`: the kernel fills a per-node byte table at start-up with `set_sn12_type`. A node
@@ -111,7 +111,7 @@ Every register is a 32-bit word; each window store is followed by `sync`. Full m
 | `0x5c` to `0x9c` | XG: interrupt vectors, configuration word, error cause, water mark, map-RAM error address, one-wire identity port | interrupts.md, firmware-load.md |
 | `0x100000` | map RAM, one word per 16 KiB page of the board's own DMA address space | dma.md |
 | `0x120000` | GIF FPGA programming and status | firmware-load.md |
-| `0x800000` to `0x803fff` | GIF register file: 64-bit slots at an 8-byte stride, software reaches the low word at slot base plus 4. Core file and DMA pipes, packer and unpacker (`0x800800`, `0x801000`), VIF (`0x801800`), HDOC (`0x802000`), input and output colour converters (`0x802800`, `0x803000`), CLINK (`0x803800`) | dma.md, video-paths.md, vbob.md |
+| `0x800000` to `0x803fff` | GIF register file: 64-bit slots at an 8-byte stride, software reaches the low word at slot base plus 4. Core file and DMA pipes, packer and unpacker (`0x800800`, `0x801000`), VIF (`0x801800`), HDOC (`0x802000`), input and output colour converters (`0x802800`, `0x803000`), CLINK (`0x803800`) | dma.md, [video-paths.md](video-paths.md), vbob.md |
 | `0x880004` | data port for the seven FPGAs behind the GIF | firmware-load.md |
 
 ## 4. What software needs, minimally
@@ -131,7 +131,7 @@ implementation has to supply (all **software expectation** unless marked):
 
 Pixel processing, the FPGA behaviour beyond the handshakes, and the colour-converter arithmetic are not needed to
 attach, enumerate or open the board, and no shipped code reads pictures back; the video data path is
-**unknown** at the level of hardware behaviour and is described in video-paths.md only as far as
+**unknown** at the level of hardware behaviour and is described in [video-paths.md](video-paths.md) only as far as
 software constrains it.
 
 ## 5. Coverage summary

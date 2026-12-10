@@ -2599,7 +2599,7 @@
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":7244,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":7247,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":7252,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
-{"doc":"devices/scan/README.md#reading-one-register-read_rr_reg-established","grade":"named-only","row":7253,"section":"Reading one register: `read_rr_reg` (established)","state":"To do"}
+{"doc":"devices/dm3/video-paths.md#1-block-structure-and-data-flow","grade":"named-only","row":7253,"section":"1. Block structure and data flow","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-printf.o.md#readings-ip27usrcpusysgenip27bootosaprintfo","grade":"named-only","row":7265,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(printf.o)`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":7268,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":7270,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
@@ -6560,7 +6560,7 @@
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":24442,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":24445,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":24450,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
-{"doc":"devices/scan/README.md#reading-one-register-read_rr_reg-established","grade":"named-only","row":24451,"section":"Reading one register: `read_rr_reg` (established)","state":"To do"}
+{"doc":"devices/dm3/video-paths.md#1-block-structure-and-data-flow","grade":"named-only","row":24451,"section":"1. Block structure and data flow","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-printf.o.md#readings-ip27usrcpusysgenip27bootosaprintfo","grade":"named-only","row":24463,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(printf.o)`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":24466,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":24468,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
@@ -9731,7 +9731,7 @@
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":38896,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":38899,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":38904,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
-{"doc":"devices/scan/README.md#reading-one-register-read_rr_reg-established","grade":"named-only","row":38905,"section":"Reading one register: `read_rr_reg` (established)","state":"To do"}
+{"doc":"devices/dm3/video-paths.md#1-block-structure-and-data-flow","grade":"named-only","row":38905,"section":"1. Block structure and data flow","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-printf.o.md#readings-ip27usrcpusysgenip27bootosaprintfo","grade":"named-only","row":38915,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(printf.o)`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":38917,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":38919,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
@@ -12894,7 +12894,7 @@
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":54659,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":54662,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":54667,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
-{"doc":"devices/scan/README.md#reading-one-register-read_rr_reg-established","grade":"named-only","row":54668,"section":"Reading one register: `read_rr_reg` (established)","state":"To do"}
+{"doc":"devices/dm3/video-paths.md#1-block-structure-and-data-flow","grade":"named-only","row":54668,"section":"1. Block structure and data flow","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-printf.o.md#readings-ip27usrcpusysgenip27bootosaprintfo","grade":"named-only","row":54678,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(printf.o)`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":54680,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":54682,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
@@ -16460,7 +16460,7 @@
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":71233,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":71236,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":71241,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
-{"doc":"devices/scan/README.md#reading-one-register-read_rr_reg-established","grade":"named-only","row":71242,"section":"Reading one register: `read_rr_reg` (established)","state":"To do"}
+{"doc":"devices/dm3/video-paths.md#1-block-structure-and-data-flow","grade":"named-only","row":71242,"section":"1. Block structure and data flow","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-printf.o.md#readings-ip27usrcpusysgenip27bootosaprintfo","grade":"named-only","row":71252,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(printf.o)`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":71254,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":71256,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
@@ -20082,7 +20082,7 @@
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":89234,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":89237,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":89242,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
-{"doc":"devices/scan/README.md#reading-one-register-read_rr_reg-established","grade":"named-only","row":89243,"section":"Reading one register: `read_rr_reg` (established)","state":"To do"}
+{"doc":"devices/dm3/video-paths.md#1-block-structure-and-data-flow","grade":"named-only","row":89243,"section":"1. Block structure and data flow","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-printf.o.md#readings-ip27usrcpusysgenip27bootosaprintfo","grade":"named-only","row":89254,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(printf.o)`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":89257,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":89259,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}

@@ -98,7 +98,7 @@ of {graphics board, DM3} per module.
 - **Hub widget number.** Unknown for a stock Onyx 350 module; inferred 0xb (the PROM anticipates 10 or 11 and a
   graphics widget sits at 10 on the Onyx 350 / Onyx 4 captures; see [prom-host-xio-port](../../platforms/ip35/prom-host-xio-port.md) section 4).
 - **Software difference on this host.** For a node whose chimera type (README section 2) is 1 or 2, the interrupt
-  service takes the UST from the host clock instead of from the board (see video-paths.md
+  service takes the UST from the host clock instead of from the board (see [video-paths.md](video-paths.md)
   section 8). Which type an Onyx 350 module reports is **inferred** 1 (`'7'`); a graphics blade reports 2.
 
 ## 4. Origin 350, Origin 3000 and Onyx 3000
