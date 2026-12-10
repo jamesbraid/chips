@@ -4,7 +4,7 @@ Status: **scoping draft, not independently reviewed.** It records what the shipp
 DIVO-DVC XIO boards reveals, and what a "board present, enumerates, opens, passes product start-up" model must supply so
 that unmodified guest software accepts it. It is not a register manual. No published specification of the board's ASICs
 is held, and nothing here depends on a physical board. Companion pages:
-[linc-register-map.md](linc-register-map.md) (the per-LINC window, mailbox, packet and ioctl tables) and [video-in.md](video-in.md) (the capture path: pipe and direction, descriptor, completion packet, input events; read from the board firmware as well). Modelled on
+[linc-register-map.md](linc-register-map.md) (the per-LINC window, mailbox, packet and ioctl tables), [video-in.md](video-in.md) (the capture path: pipe and direction, descriptor, completion packet, input events; read from the board firmware as well) and [capture-data.md](capture-data.md) (the captured data: packings, byte tables, packer files, fields and rows). Modelled on
 [devices/octane-digital-video](../octane-digital-video/README.md), the sibling Octane board.
 
 Ratings: **established** (a published document states it), **observed** (seen in a guest disk or run), **software
