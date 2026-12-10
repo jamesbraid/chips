@@ -458,6 +458,13 @@ describes what software expects. None of it is a measurement of the chip.
 - **Protection.** Each link has a reset-permit bit, the low bits of the protection configuration word. A clear bit
   blocks a reset that arrives on that link. Each link also has a reset mask, which the firmware writes at the link's
   address.
+- **Mask layout.** Protection configuration is at router offset `0x10` and the per-link mask at `P(L) + 0x18` for link *L*
+  (1 to 8), so link 1 is `0x10018`, link 2 `0x10818`, link 3 `0x20018` and so on. Bits 7:0 of both are per-link permits, bit
+  *L*-1 for link *L*; all eight set is `0xff`. Layout from the public SN1 router header (Linux history v2.5.0, `RR_PROT_CONF`,
+  `RR_RESET_MASK`, `RRM_RESETOK`); established for the names and bit positions. The reset value and bits 63:8 are **unknown**:
+  the firmware reads and writes only bits 7:0 and nothing reads the rest. After a fence of `0xe1` followed by a clear, bits 7:0
+  read `0x1e` (the complement of the fenced set), the PROM relying on a read returning the last value written (inferred
+  from the write sequence; no real router was read).
 - **Link addresses.** The eight reset masks sit at the addresses listed in `devices/router_origin3000_rbrick/registers.toml`. Each
   link's error status word sits 16 bytes below its reset mask. The addresses are not linear in the link number.
 - **Fence operation.** The firmware fences a router in two calls. A fence clears the bits of a port mask in the protection
