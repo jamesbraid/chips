@@ -465,7 +465,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":745,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":746,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":748,"section":"Readings: `IP27/unix`","state":"To do"}
-{"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":749,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/hub/README.md#md-memory-and-directory","grade":"named-only","row":749,"section":"MD: memory and directory","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":750,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/hub/README.md#widget-slot-and-device-lookups","grade":"understood","row":751,"section":"Widget, slot and device lookups","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":752,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
