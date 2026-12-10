@@ -120,8 +120,8 @@ of {graphics board, DM3} per module.
   That shows the driver was built to run on Origin 3000 hosts; it does not show where the board sat.
 - **Candidate placement, inferred.** The only XIO option brick on those systems is the X-brick: one XBridge, two
   Crosstown2 host ports, four XIO slots ([xbrick](../../platforms/bricks/xbrick.md)). Its XIO slots are on XBridge
-  ports 8, 9, C and D, and the shipped IP35 kernel's X-brick table maps widgets 8, 9, 12 and 13 to slots 1, 3, 2 and
-  4. An Onyx 3000 capture shows an XIO card at `/hw/module/001c10/Xbrick/xtalk/12`. So an Origin 3000 DM3 would
+  ports 8, 9, C and D, and the widget-to-slot table of IRIX 6.5.30 IP35 `kernel.o` (sha256 `2e847fdcadfdb958f84acf54ac91325980a0bfcce282f89b6df70da1043b47c4`; table at `.data+0x1c0`, pointer at `.srdata+0x148`; 16 rows of 17 words, a brick letter then 16 widget slots; letters `I 4 A 7 8 Q 9 0 V E P # = % X Y`) maps widgets 8, 9, 12 and 13 to slots 1, 3, 2 and
+  4. Only its X and Y rows name free XIO positions. An Onyx 3000 capture shows an XIO card at `/hw/module/001c10/Xbrick/xtalk/12`. So an Origin 3000 DM3 would
   appear at `.../Xbrick/xtalk/<8|9|12|13>`, routed by the XBridge, with no PCI bridge. The Dec 2001 X-brick lists
   (007-4240-002 Table 7-1, 007-4311-002 Table 4-6) predate the DM2 and name `XT-HD` (the HD I/O option) and
   `XT-DIVO`, not `XT-DIGVID`. Whether a DM3 occupies one slot or two, and whether the X-brick's 50 W per-slot limit
