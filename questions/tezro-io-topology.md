@@ -21,7 +21,9 @@ diagnostic only (item 7). Nothing was run.
 
 1. **Established** (three of three PROM `hinv -v` captures of a Tezro). The PROM inventory lists one node with a
    Bedrock of revision 2 at 200 MHz, then four bridge entries printed as "ASIC BRIDGE Rev 3": two for widget 11 and two
-   for widget 15 (one entry per PIC head, so each PIC prints twice), then one "ASIC XBOW Rev 3, on CBrick" entry
+   for widget 15 (one entry per PIC head, so each PIC prints twice; each entry is two lines, the board name `IXBRICK Bridge, Module
+   001c01` and then `ASIC BRIDGE Rev 3, (widget 11)`, the same board text at widget 15, read in a public PROM capture of a
+   four-processor 700 MHz Tezro posted in 2022), then one "ASIC XBOW Rev 3, on CBrick" entry
    with no widget number, then one graphics-board entry with no revision and no widget number. The crossbar's widget part
    is not printed. The revision-3 figure is the printed revision field of widget 0, and the bridge revision is the
    printed field of each head. No capture prints a widget at 8, 9, 13 or 14 in the PROM inventory.

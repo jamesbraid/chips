@@ -80,3 +80,21 @@ Bridge-family names are from the public OpenBSD xbridge header and are hints for
 - Unknown: the processor-side error record for a read to a widget that does not exist at all, and whether a
   read of an empty slot returns all ones instead of faulting. A configuration read of an empty slot followed by
   reads of the same head's `+0x104` and `+0x174` settles both.
+
+### The PROM's configuration-record budget (read from PROM 6.210; nothing was run)
+
+A model cannot enlarge the space the PROM has for component records. Its only lever is how many components the PROM is asked to
+record, which is why an empty-slot read that returns data instead of faulting is costly (each empty device would be recorded).
+
+- Established: the PROM stores the node's configuration-area directory entry from two constants, `0x30000` and `0x10000`
+  (`0x1fc60710` to `0x1fc60718`, `lui 3`). That they are an offset and a size is inferred; the limit test uses only their sum.
+- Established: the area is split into three heaps of fixed sizes `0x2100`, `0x6c00` and `0x5fa0` bytes (size table at
+  `0x1fc54b54` to `0x1fc54ba4`). The second heap is halved (`0x1fc54d80` to `0x1fc54dd8`), leaving `0x3600` bytes for components.
+- Established: a component costs `0xc0` bytes (`li 192` at `0x1fc5449c`) plus a 16-byte header. Inferred, by arithmetic only:
+  `0x3600 / 0xd0` is 66.5, so a node holds at most 66 components. The allocator's exact bound test and any other draw on the same heap
+  were not traced, so 66 is an upper bound.
+- Consequence for a model (inferred): a configuration read of an empty slot that returns all ones, with status bit 11 clear, makes the
+  PROM record two phantom components per empty device on every head, which can exhaust the budget on a four-processor Tezro with a
+  second PIC. A fault on the read, which the PROM's guard takes as "absent", records none.
+- Unknown: which status or error-view bit hardware sets for such a read. A model that sets error-view bit 11 always and status bit 11 only
+  when its enable is set is an approximation taken from the register names, not evidence (see the paragraphs above).
