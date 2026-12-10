@@ -18,7 +18,11 @@ The processor manuals (NEC VR10000 and VR12000, MIPS R10000) are the usual owner
 - Under implementation `0x0f`, a revision whose major nibble is 3 or more is an R16000. A major of 2 or less is an R14000. Established (Linux `cpu-probe.c`). So a revision `3.0` word reads as an R16000, and `2.4` reads as an R14000. These are raw words. OpenBSD prints an R16000 revision with two subtracted from the major nibble, so a printed R16000 revision is not a raw word; see [devices/r16000/README.md](../r16000/README.md).
 - The driver's name table uses only the implementation byte and this revision rule. It has no separate name for any "A" part. Established for Linux. Whether IRIX or the system firmware prints a different name was not checked here.
 
-Bits 31:16 of PRId are outside the fields these sources test, and this page says nothing about them.
+Bits 31:16 of PRId are outside the fields these sources test. Raw full words are known from published Linux boot captures, which print
+the register unmodified (`PrId  : %08x` and `CPU revision is: %08x`): an R14000 revision 1.4 on an Origin-class machine printed
+`00000f14` in two postings of 2017 on the linux-mips list, and an Octane R14000 revision 2.4 printed `00000f24` in a 2019 posting that also
+printed the floating-point word as `00000900`. So bits 31:16 read zero on both. Established for those prints (the words as printed on those two
+machines); a generalisation to other R14000 revisions or to the R16000 is inferred, and no raw read exists from a C-brick or a Tezro.
 
 ## How IRIX `hinv` turns the identity words into text (established, IRIX 6.5.30 `/sbin/hinv`)
 

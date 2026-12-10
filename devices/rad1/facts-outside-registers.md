@@ -19,6 +19,11 @@ audio board (revision `0xd0`, board 13).
   printed pages 3-3 to 3-5 and 3-10 to 3-11). **Established** as to what the
   report says. The report gives neither the tick period nor any register
   behaviour.
+- The same report's audio figure (PDF page 62, printed page 3-7) labels the Octane output converter **AD1859**, the input
+  converter **320AD58** and two on-board oscillators, 98.3040 and 90.3168 MHz. **Established** as to what the figure says; it is the
+  published baseline design, not a measured board-12 sample, and it differs from the MediaIO board's codec set
+  ([BaseIO page](../baseio/README.md)). How the RAD drives either converter (control path, registers, wiring) is **unknown**: no held
+  source shows it, and the MediaIO's serial volume and mux wiring must not be carried over on this evidence.
 - The PCI audio board is the same ASIC family on an add-in card. Where it sits
   is in the [board 13 section](#pci-digital-audio-board-revision-0xd0-board-13).
 

@@ -117,6 +117,10 @@ comments, which describe behaviour and so are graded inferred:
   when the credit counter rises above the bias. It counts one per clock while the credit counter is at or below zero.
   The clock rate is not given.
 - The header does not say which pending bit carries the flow-control interrupt, or how long write-ready stays withheld.
+- **No read hold (inferred, from absence).** Neither the header's comments nor any shipped code read says that a processor load of
+  a credit counter is held or delayed; the comments describe only write-ready being withheld for stores. What a load returns while stores
+  are in flight is **unknown**. A model that stalls such a load is a model mechanism, not a hardware fact: label it an approximation
+  and give it a test that fails without it.
 
 ## Error capture
 

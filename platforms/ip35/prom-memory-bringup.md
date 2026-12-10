@@ -57,6 +57,17 @@ header's, as in [devices/bedrock_md/registers.md](../../devices/bedrock_md/regis
 | 18 | quick bank test: data ECC ignore `+0x7e0000` set to 1 and directory ECC ignore `+0x7c0000` bit 1 set, both saved and restored (`0x1fc56f50`, `0x1fc56f6c`) | around the first test of each bank | writes to RAM with ECC checking off | established for the stores; "first data access" is inferred |
 | 19 | bank-swap (bits 33:32), failed-bank disables | see [prom-md-config.md](prom-md-config.md); none on a clean boot with bank 0 good | | established |
 
+   **Which SPD bytes the PROM reads (established, PROM 6.210; re-read for this page).** A socket's 256-byte record counts as a DIMM
+   when its read succeeds, byte `0x40` is not `0xff` and byte `0x3f` equals the sum of bytes 0 to 62 modulo 256 (`0x1fc2d89c` to
+   `0x1fc2d8c8`); a reply of 3 from the client call makes the PROM store `0xff` to byte `0x40` (`0x1fc2d90c` to `0x1fc2d91c`). Byte 13
+   (`0x1fc66358`) is compared with 4, 8 and 16: 4 marks the pair as four-bit-wide devices and 8 or 16 as not, other values are ignored, and
+   the marks are kept per pair in a four-entry array (`0x1fc6635c` to `0x1fc663b8`; the disagreement case, which leaves the pair
+   undecided, was followed only in outline). Byte 31 (`0x1fc2d13c` to `0x1fc2d188`) maps `0x10`, `0x20`, `0x40`, `0x80` and `0x01` to size
+   codes 1, 2, 3, 4 and 5 and anything else to 0; it is read only when the address-pattern probe of rows 11 to 14 finds nothing for the bank
+   (that conditional use is from the caller's shape, **inferred**). No other SPD byte was seen to be tested: not the memory type in byte 2, the
+   timing bytes or bytes 65 to 127. A model's SPD image therefore needs bytes 0 to 62 to sum to byte 63, byte `0x40` anything but `0xff`,
+   byte 13 equal to 4, 8 or 16, and byte 31 one of the five size values for a bank the probe cannot size.
+
    Other Bedrock blocks the PROM writes before this step, for completeness (none is the memory controller): the hub
    initialisation routine (`0x1fc676c8`) zeroes the local block's revision and scratch words and the network interface's reset and
    timeout registers and writes the crossbar's and I/O interface's reset-time values; the processor interface's cached-alias

@@ -77,6 +77,9 @@ software expectation of the hardware, not a measurement of it.
   assigned input 2 ("irq 2") and carries an NFS mount and interactive use in the published OpenBSD story (message
   dated 2009-05-03). That supports the device 2 INTA wire on that board's riser. It does not transfer to the
   Origin 300 riser: topology does not carry between boards.
+  So on a Fuel the first free add-in position is head E (widget 14) device 2, where that observed card sat; head E device 1 is the
+  second position (inferred by elimination: widget 15 already holds the onboard ISP12160 at device 1, IOC3 at device 4 and USB at device
+  5). Head F devices 2 and 3 are free but which slot label each is stays **unknown**.
 - **What is not covered.** INTB to INTD of an option connector. The cards in the Origin 300 log are single-function and
   use INTA. The IRIX Broadcom driver takes INTB only for a second function
   ([ip35-io9-pci-wiring.md](../../questions/ip35-io9-pci-wiring.md)), and the one published inventory with dual-port
