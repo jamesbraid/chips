@@ -1,7 +1,7 @@
 // @generated from devices/z85c30/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 e00496e3c118b6ac977b873365852d977ef1ba8d6cc602ed4f3367966c3f96a4
+// input sha256 9aeb1de1d85417eac9b588f176435b8672506a164f5e9ba0f08b200b2c448d28
 // Zilog Z85C30 serial communications controller (one dual-channel chip), as wired on the Indigo
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -762,7 +762,7 @@ pub mod wr13 {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0xd;
 }
-/// Miscellaneous control. Both programs write 0 while changing the time constant, then 1 (generator enabled, source bit clear). The source bit is never s (established)
+/// Miscellaneous control. The IRIX driver writes 0 while changing the time constant, then 1 (generator enabled, source bit clear); the PROM writes only 1 (established)
 pub mod wr14 {
     pub const WIDTH: u32 = 8;
     pub const OFFSET: u64 = 0xe;

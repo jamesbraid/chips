@@ -297,7 +297,7 @@ width = 8
 reset = "unknown"
 grade = "established"
 from = "data sheet figure 18; PROM 4.0.5D 0xbfc023e0 and 0xbfc183c0; IRIX serial driver mips_du_config, du_init"
-doc = "Miscellaneous control. Both programs write 0 while changing the time constant, then 1 (generator enabled, source bit clear). The source bit is never set. Which clock pin carries the 3.672 MHz that bit 1 clear selects is not stated by the data sheet text; a model needs only the frequency."
+doc = "Miscellaneous control. The IRIX driver writes 0 while changing the time constant, then 1 (generator enabled, source bit clear); the PROM writes only 1, after the time constant (the 0 in its sequence is write register 13). The source bit is never set. Which clock pin carries the 3.672 MHz that bit 1 clear selects is not stated by the data sheet text; a model needs only the frequency."
 
 [registers.wr14.fields]
 brg_enable = { bits = [0, 0], grade = "established" }

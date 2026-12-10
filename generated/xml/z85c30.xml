@@ -2,7 +2,7 @@
 <!-- generated from devices/z85c30/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 e00496e3c118b6ac977b873365852d977ef1ba8d6cc602ed4f3367966c3f96a4 -->
+<!-- input sha256 9aeb1de1d85417eac9b588f176435b8672506a164f5e9ba0f08b200b2c448d28 -->
 <genxml unit="z85c30" prefix="Z85C30" title="Zilog Z85C30 serial communications controller (one dual-channel chip), as wired on the Indigo">
   <doc>One Z85C30: two serial channels, A and B, behind four byte-wide bus ports. The CPU addresses a channel's control port and data port directly. Every other register is reached by writing its number into the low three bits of write register 0 through the control port, then reading or writing the control port once more; the pointer clears after that second access. The window space is bytes from the start of one chip's 16-byte block on the Indigo's peripheral controller (big-endian CPU view); the register spaces are the register numbers. Names and bit layouts are the Zilog product specification's. Grades: established means stated by the Zilog product specification or read in full from the Indigo PROM or IRIX serial driver; inferred means a reasoned reading; unknown means nothing held settles it. The specification gives no register reset-value table, so reset values stay unknown unless shipped code depends on one. Nothing was measured on a board. The prose is in devices/z85c30/README.md.</doc>
   <space name="z85c30_window" unit="byte"/>
@@ -158,7 +158,7 @@
     <doc>Baud rate generator time constant, high byte. Zero for every rate at or above 300 baud.</doc>
   </struct>
   <struct name="WR14" size="1" grade="established" register="yes" offset="0xe" access="w" space="z85c30_wr" reset="unknown">
-    <doc>Miscellaneous control. Both programs write 0 while changing the time constant, then 1 (generator enabled, source bit clear). The source bit is never set. Which clock pin carries the 3.672 MHz that bit 1 clear selects is not stated by the data sheet text; a model needs only the frequency.</doc>
+    <doc>Miscellaneous control. The IRIX driver writes 0 while changing the time constant, then 1 (generator enabled, source bit clear); the PROM writes only 1, after the time constant (the 0 in its sequence is write register 13). The source bit is never set. Which clock pin carries the 3.672 MHz that bit 1 clear selects is not stated by the data sheet text; a model needs only the frequency.</doc>
     <field name="dpll_command" start="5" size="3" type="uint" grade="established"/>
     <field name="local_loopback" start="4" size="1" type="uint" grade="established"/>
     <field name="auto_echo" start="3" size="1" type="uint" grade="established"/>

@@ -45,7 +45,9 @@ byte in the least significant lane (Linux `struct sgioc_uart_regs`, with `CHANNE
 **Baud generator input: 3.672 MHz (software expectation).** IRIX and the PROM compute the time constant as `(3672000 + 16 x baud) / (32 x baud) - 2` with the
 x16 clock (WR4 `0x44` in the PROM): the literal `0x3807c0` is at `zduart.o` `mips_du_config` `0x40b8`..`0x40d8` (6.5.22 IP22 `sduart.a`) and in PROM 5.3 Rev E
 `0xbfc242b0`..`0xbfc242f0`; 9600 baud is time constant 10 (WR12), actual 9562.5. Both write WR11 `0x50` (receive and transmit clocks from the generator),
-WR12/WR13 time constant, then WR14 `0x01` (generator enabled, source bit clear; `zduart.o` `0x42f8`..`0x431c`, PROM `0xbfc03f6c`..`0xbfc03f88`). Linux
+WR12/WR13 time constant, then WR14 `0x01` (generator enabled, source bit clear; `zduart.o` `0x42f8`..`0x431c`, PROM `0xbfc03f6c`..`0xbfc03f88`). The PROM's early
+console routine (`0xbfc03e00`..`0xbfc03fec`) writes `9 <- 0xc0`, `4 <- 0x44`, `3 <- 0xc0`, `5 <- 0xe2`, `11 <- 0x50`, `12 <- 0x0a`, `13 <- 0`, `14 <- 1`, `3 <- 0xc1`,
+`5 <- 0xea` and never writes 0 to WR14; IRIX writes WR14 `0` before the time constant (`zduart.o` `0x406c`..`0x4080`). Linux
 `ip22zilog.c` (`ZS_CLOCK 3672000`, divisor 16, `R14 = BRENAB`) and NetBSD `sgimips/dev/zs.c` (`PCLK 3672000`, "PCLK pin input clock rate") agree. The
 frequency is therefore established as what every program assumes. Which pin carries it (PCLK or RTxC) stays **unknown**: every shipped write leaves the source
 bit clear and the held data sheet does not fix its polarity, as on the Indigo ([questions/ip20-serial.md](../../questions/ip20-serial.md)). Nothing was measured.
@@ -64,7 +66,7 @@ in the order the PROM and IRIX exercise them:
 |---|---|
 | Pointer clears after each second access | write 5 then a value, then a third write lands in register 0 (programming text, page 32) |
 | WR9 `0xc0` (hardware reset) then `0x08` (master enable) | both channels return to reset state; no interrupt output until bit 3 is set (IRIX start-up; PROM writes `0xc0` only) |
-| WR4 `0x44`, WR3 `0xc0` then `0xc1`, WR5 `0x60` then `0x68`, WR11 `0x50`, WR12/13, WR14 `0` then `1` | the PROM's per-port bring-up; afterwards RR0 bit 2 (transmit buffer empty) reads 1 and the PROM's putchar loop proceeds |
+| WR9 `0xc0`, WR4 `0x44`, WR3 `0xc0` then `0xc1`, WR5 `0x60` then `0x68`, WR11 `0x50`, WR12 `0x0a`, WR13 `0`, WR14 `1` | the Indigo PROM's console bring-up (`0xbfc023e0`, [IP20 serial page](../../platforms/ip20/serial.md#console-bring-up-in-the-prom-established); the 0 is write register 13's, the PROM never writes 0 to WR14); afterwards RR0 bit 2 (transmit buffer empty) reads 1 and the PROM's putchar loop proceeds |
 | WR12 time constant 10 | about 9562 baud with a 3.672 MHz generator source and x16 clock |
 | WR15 `0x01`, WR7 prime `0x60`, then RR14 | reads `0x60` (IRIX 85C30 detection, **inferred** path) |
 | WR15 `0x81` (`0x09` on the mouse channel), WR7 prime `0x40`, WR5 written, then a pointer-5 read | reads back the WR5 value (PROM lamp helper, **inferred**; the data sheet does not name the read register) |
