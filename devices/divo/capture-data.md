@@ -696,6 +696,8 @@ SDTI modes 1 and 2 (control `0x4d`, node offset `0x68`) move the window starts a
 
 ## 7. What one completion packet covers
 
+Word 6 is the number of bytes this transfer wrote: one field's bytes in field mode (capture type 4), the whole frame buffer in frame mode (capture type 1).
+
 - **Field mode:** one packet per field. Word 6 is the field's bytes (lines x row bytes). The stream count (words 4 and 5) advances by one per field. SE.
 - **Frame mode:** one packet per frame buffer. Word 6 is the whole buffer, both fields (the firmware's transfer size doubles for type 1, F `recompute_vparams`). The count advances by two per frame (F `rpc_msc_thread`: one per field time plus one more for type 1). The packet is built when the buffer's last descriptor completes. I did not retrace which of the two field interrupts raises it; the existing reading of "one per buffer" ([video-in.md](video-in.md) section 4) stands. SE, inferred for the timing.
 - **Order of the count steps:** the count is read from the firmware's own words at packet time, then the firmware advances `field_count`. `video_in_linc_eof` (F `0x80010d2c`) stores the old value plus 1 at `0x80011008`; in states 2 and 4 it may then add one more at `0x80011050`, `0x8001108c`, `0x800110cc` or `0x8001110c`, depending on dominance and its field-bit word, to bring the parity into line. The other completion path, the code at `0x80011700` inside the `video_in_linc2_eof` symbol range, stores the old value plus 1 at `0x80011920` and makes no parity correction. In frame mode the buffer for the next frame is taken at the next even `field_count`. SE.

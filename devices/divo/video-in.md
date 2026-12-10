@@ -63,10 +63,10 @@ One 128-byte ring entry per captured buffer, the same entry shape as every packe
 | 1 | slot | 0 or 1: the buffer word's slot, taken from the descriptor's record (`index`, set to 0 for `0x21`, 1 for `0x24`) | established |
 | 2, 3 | board clock, high then low | the clock latched at the field interrupt (window `0x05000600`/`0x05000604`) | established (source), inferred (unit: nanoseconds after the host's offset, from the library's conversion) |
 | 4, 5 | media stream count, high then low | counts fields (F `rpc_msc_thread`, `0x800089f0`): a frame transfer advances it by 2, a field transfer by 1, and its low bit is kept equal to the firmware's field-bit word (record offset `0x3c`) for input and opposite to it for output | established |
-| 6 | size | the transfer size in bytes (section 3 item 4), not the host's buffer size | established |
+| 6 | size | Word 6 is the number of bytes this transfer wrote: one field's bytes in field mode (capture type 4), the whole frame buffer in frame mode (capture type 1). Not the host's buffer size (section 3 item 4) | established |
 | 7 | VITC valid, field 0 | 1 if a VITC line passed its CRC (the first line is tried, then the second) and bit 2 of window offset `0x05000400` is clear | established (code), unknown (that bit's meaning) |
 | 8 | VITC valid, field 1 | always 0 in the capture path read | established |
-| 9..15 | VITC block 0 | 28 bytes: hour, minute, second, frame, time-code type, even-field flag, user type, drop-frame flag, colour-lock flag, 4 user bytes (F `video_in_pack_vitc`, `0x8000e354`) | established for the fields, inferred for their byte offsets (taken from the debug table's 28-byte record) |
+| 9..15 | VITC block 0 | 28 bytes: words 9 to 12 hours, minutes, seconds and frames as decimal numbers; word 13 the tag word (0x100 for 525 or 0x200 for 625, with low flag bits: 525 gives `0x10101` when the drop-frame bit is set and `0x102` otherwise, 625 gives `0x204`); byte 0x14 the drop-frame, colour-frame and field flags; byte 0x15 the binary-group flags; bytes 0x16 to 0x19 the 32 user bits. Layout and decoding in [capture-data.md](capture-data.md) section 7 (F `video_in_pack_vitc`, `0x8000e354`) | software expectation for the decoding; the flag names inferred from the standard's group layout |
 | 16..22 | VITC block 1 | present in the layout, never filled by the capture path | established |
 | 23 | SDTI valid | 1 when the SDTI mode word is non-zero | established |
 | 24 | SDTI word | the SDTI status word | established |
