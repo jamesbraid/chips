@@ -113,8 +113,35 @@ check and the state; "any class-compliant device is enough" is **inferred** (one
 **`a3_dd.o` (IP32).** `a3_probe` touches `0xffffffffbf300000` (the K1 alias of physical `0x1f300000`) with 64-bit PIO: reads `+0x0`, writes 1,
 delays 1 us, writes 0, writes `0x10000` to `+0x8`, delays 168 us, reads `+0x18`; allocates `0x1728` bytes; `add_to_inventory(10, 4, 0, 0,
 ...)`; strings show a CRIME vector hookup (`setcrimevector`), codec register accessors (`do_read_codec_reg`, `write_codec_reg`), an MVP
-(video) I2C probe and A/V timing tables. **Established** (code). That the codec is an Analog Devices AD1843 is **inferred** from the public Linux
-O2 audio driver (`sound/mips/sgio2audio.c`, includes `ad1843.h`, Linux master read 2026-11-02); the IRIX object names the codec only by register routine.
+(video) I2C probe and A/V timing tables. **Established** (code). The codec is an Analog Devices AD1843, **established** by the object's own register-dump text, `AD1843 codec registers:`
+(`.rodata` `0x2b0`, printed by `a3_idbg_dump_codec_regs` at `0x3040`), and agrees with the public Linux O2 audio driver
+(`sound/mips/sgio2audio.c`, includes `ad1843.h`, Linux master read 2026-11-02).
+
+The driver builds its ports in `a3_create_ifs` (`0x448`), read in full from the 6.5.30 object (it keeps its symbols and debug sections). The port-to-codec
+mapping is what the driver expects, so the QEMU rating is **software expectation**, not a statement about the board wiring:
+
+| Port name (long name) | Direction | Codec field the driver drives | Where read |
+|---|---|---|---|
+| `Speaker` ("Speaker/Line Out") | out | DAC1 analog gain, register 9 (`a3_write_output_gain` call at `0x5a4`); its mute parameter (`0x1000001d`) writes register 8 bits 6:5 (MNOM, HPOM) and no mute bit of register 9 | `a3_set_analog_out_if_params` `0x1a28`, `0x1a7c` to `0x1a98` |
+| `LineOut2` ("Line Out 2") | out | DAC2 analog gain and mute, register 10 (call at `0x4f4`); its mute parameter sets register 10 bits 15 and 7 | same routine, `0x1aa8` to `0x1ac4` |
+| `LineIn` ("Line In") | in | ADC source code 2 (AUX1) on both channels: the source word written to register 2 when the port is made the active input (`0x179c`) | `a3_set_analog_in_if_params` `0x1630`, mask `0x4040` loaded at `0x16d8` |
+| `Microphone` | in | ADC source code 1 (microphone) on both channels, mask `0x2020` (`0x17e4`) | same routine |
+| `CameraMic` ("Camera Mic") | in | ADC source code 0 (the line pins); created only when the video-board probe (`a3_mvp_probe` `0x3878`, `a3_check_for_video` `0x38e0`) found one | same routine, `0x17f0` to `0x1808`; creation at `0x5c0` |
+| `DAC1In`, `DAC2In` | in (loop-back) | ADC source codes 6 and 7 (masks `0xc0c0`, `0xe0e0`) | same routine, `0x1814` to `0x1828` |
+
+The public Linux driver names its three capture sources `Cam Mic`, `Mic` and `Line` and writes 0, 1 and 2 into both source fields of register 2
+(`sound/mips/sgio2audio.c` `sgio2audio_source_info`; `sound/mips/ad1843.c` `ad1843_set_recsrc`, Linux `db2ddb87143`), the same three codes, so the O2 line input is on
+the AD1843 AUX1 pins in both drivers.
+
+`a3_init_codec` (`0xef4`) resets the MACE audio block, then reads codec register 0 and waits up to 500 us and then 300 us for the INIT bit (`0x8000`) to clear (else it prints `audio codec failed to init`), ORs `0x595` into register 26 (formats), clears bit 15 of register 28 (PDNI), waits 480 ms, waits up to 100 ms for register 0 bit 14 (PDNO) to clear (else `failed power-up to standby`), ORs `0x3d3` into register 27 (both DACs, the analog section, the headphone driver,
+the analog mixer and both ADCs on), ORs `0x3800` into register 28 (the three clock generators on), writes register 15 with `0xd0a` (DAC1 clock 1, DAC2 clock 3, both ADC channels clock 2; Linux gives DAC2 clock 2 and the ADC clock 3), clears the two DAC mute bits of registers 9 and 10 (`and 0x7f7f` on the saved word)
+and writes register 8 with zero, so the headphone and mono-output mutes are off and the headphone swing bit is 0 (2 V peak to peak). The Linux driver sets the swing bit instead
+(4 V; `sound/mips/ad1843.c` `ad1843_init`). **Established** for the IRIX writes (whole function read); the register meanings are the [codec page](../../devices/ad1843/registers.md).
+
+The only audio interrupt `a3_dd.o` takes is CRIME vector 6 (`setcrimevector` at `0x378`), whose handler `a3_err_intr` (`0x2618`) reads the MACE peripheral interrupt status
+(`0x1f310010`), tests bit 1 alone (the volume button) and defers `a3_do_volume` through a timeout. No other read of that status register exists in the object (the lui `0xbf31` sites are `0x390`,
+`0x21a0`, `0x261c` to `0x2664` and `0x26e4` to `0x2708`; only `0x261c` reads offset `0x10`). Capture overflow and playback errors are therefore not consumed by `a3_dd.o`; whether the
+generic ring layer it calls (`kdsp_*`) consumes them was not read.
 
 **A2.** `a2_dd.o` is held for the IRIX 6.5 base set (June 1998): `usr/cpu/sysgen/IP22boot/a2_dd.o` (32-bit, SHA-256 `fec2b34d5e93b0565412c16f9ddb466c8628606e156382c853c6e73e97fea516`),
 and 64-bit `IP26boot` and `IP28boot` objects. The 6.5.22 and 6.5.30 trees hold only `kdsp.a` members for IP22 (`kdsp_di.o`, `kdsp_events.o`, `audutil.o`). The IP22 object is read for the chip contract in
@@ -207,5 +234,5 @@ and `audio.sm` of any 6.5.23 to 6.5.30 IP35 install; a `hinv -vm` of a factory-b
 
 - IP22 family configuration trees, and the indigo and hdsp objects (the A2 object is held, see above); IP32 `audio.sm`; every 6.5.30 `var/sysgen` tree.
 - IP35 object directories for 6.5.23 to 6.5.29 (when `emu_dd` appeared).
-- Register contract of `emu_dd`, `usbaudio_dd` (descriptor use), `a3_dd`, and `rad_dd` (the register file is in devices/rad1/registers.md).
+- Register contract of `emu_dd`, `usbaudio_dd` (descriptor use), `a3_dd` beyond its port table and codec set-up above, and `rad_dd` (the register file is in devices/rad1/registers.md).
 - SGI product names and part numbers for the "basic" audio card and the Fuel and Tezro option boards other than those in survey.md.
