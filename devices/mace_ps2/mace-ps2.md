@@ -86,6 +86,42 @@ hardware evidence.
   This is what the driver expects. The specification's reset table prints the
   transmit-empty bit as zero (see below).
 
+## Send and reply sequence in the IRIX and NetBSD drivers
+
+Software expectation, not hardware contract. Two independent drivers send a byte the same way, and the IRIX one also shows
+how it waits for the device's reply. Sources: **[irix]** the 6.5.30 O2 keyboard and mouse object
+`IP32/usr/cpu/sysgen/IP32boot/mhpckm.o` (`outb` `0x1154`, `pckm_sendok` `0x13d0`, `_pckm_pollcmd` `0x11e4`, `pckm_intr` `0xef4`,
+`pckm_flushinp` `0x1430`, `pckm_enable_interrupt` `0x1710`), read from the disassembly; **[netbsd]** `sys/arch/sgimips/mace/macekbc.c`
+(`macekbc_send_devcmd`, `macekbc_intr`, `macekbc_poll_data1`), NetBSD `07004b2a9dac`.
+
+- Send (established for both drivers' code): wait for the port to be idle, write Control `0`, wait 100 us, write the byte to the Transmit
+  Buffer, then write Control back as the saved value with bits 1 (transmit enable) and 4 (clock enable) set. IRIX idles by polling Status every 2 us until
+  bit 2 (transmission in progress) and bit 5 (reception in progress) are both clear, giving up after 20 834 polls; NetBSD waits for bit 3
+  (transmit buffer empty) for up to 1 000 polls of 10 us, as Linux does. The 100 us matches the specification's statement that the
+  device polls the clock at 100 us intervals. NetBSD's comment calls the Control write of `0` "disable TX/RX, inhibit clock", so bit 4
+  clear is the inhibit and the device starts clocking once it is set again; this is the sequence a PS/2 host uses to request a send
+  (inferred: the specification's procedure sections are placeholders).
+- Reply (established for the IRIX code): after a command the driver polls Status for bit 4 (receive buffer full) up to 400 times at 250 us
+  intervals, then reads the Receive Buffer. A reply of `0xfe` (resend), or no reply in 400 polls, makes it send the command again, at most two more times. A reply of `0xff` is
+  ignored and polling goes on. When a global `mace_rev` is non-zero and resends remain, a set Status bit 6 on the reply
+  makes it discard the byte (one more read of the Receive Buffer) and resend. The `mace_rev` is the revision flag questioned in
+  [questions/mace-register-conflicts.md](../../questions/mace-register-conflicts.md); on revision 0 the driver instead uses the
+  buffer value shifted right by one with bit 7 taken from Status bit 6, which is how it reads that revision's receive word (inferred, reasoning
+  from the shift alone).
+- Receive-full clears on the read (software expectation): the IRIX interrupt handler loops on Status bit 4, reading the Receive Buffer
+  each time, and `pckm_flushinp` drains stale input the same way (up to 25 000 reads); both would never end if the read did not
+  clear the bit. NetBSD's interrupt handler reads once per interrupt.
+- Errors: the IRIX interrupt handler tests Status bits 7:6 (`& 0xc0`) before each read, counts them (`pckm_parity`) and, by
+  two global flags (`mhkm_reset`, `mhkm_print`), either re-initialises both ports (`pckm_reinit`) or prints
+  `<port> error - status 0x..`. It never clears the bits itself, so whether the flags clear on the read is still unknown.
+- Enable: `pckm_enable_interrupt` sets Control bit 3 (receive interrupt enable) on both ports and ORs `0xa00` (bits 9 and 11, the keyboard and mouse
+  requests) into the MACE ISA interrupt mask. The transmit-interrupt enable (bit 2) is never set by IRIX.
+- Both drivers wait for the port to go idle before they write the Transmit Buffer. When IRIX's poll budget runs out it sends anyway,
+  and no other source says what the port does with a write into a busy buffer. No driver read here depends on a byte arriving
+  while one is already waiting.
+- Both drivers leave Control bit 1 set after a send and then expect the reply to arrive; neither clears it. Either reception works with
+  transmit enabled and idle, or the part clears the bit itself after the frame; no source says which.
+
 ## Reset
 
 - Control resets to `0x10` (established, [mace] 141).
@@ -105,7 +141,8 @@ hardware evidence.
 ## Unknown
 
 - The clock frequency and the bit-level timing of the serial stream.
-- The length of the transmit-enable timeout.
+- The length of the transmit-enable timeout. The IRIX 20 834-poll idle wait is
+  the driver's patience, not the part's timeout.
 - What a narrower access than 64 bits does, and what a read or write in the
   wrong direction does.
 - When the parity and framing error flags are cleared.
@@ -114,11 +151,16 @@ hardware evidence.
 - How an interrupt is acknowledged. The specification folds the transmit-empty
   and receive-full causes into one request bit per device and does not say how
   software tells them apart or clears them.
-- When the receive-full condition clears, what happens to a byte that arrives
-  while one is waiting, and what a transmit write does while the buffer is
-  busy. The specification's procedure sections do not give these.
+- What happens to a byte that arrives while one is waiting, and what a transmit
+  write does while the buffer is busy. The specification's procedure sections do
+  not give these and no driver read here depends on either. Smallest test: with the
+  keyboard attached, leave the receive buffer full (type a key, do not read), then
+  type a second key, read the buffer and Status twice, and write the Transmit
+  Buffer twice in a row with a status read between; record what each read returns.
+  Receive-full clearing on the read is a software expectation above.
 - What happens when reset is asserted during a frame in flight.
 - Whether a register or width the specification does not define causes a bus
   error. The specification defines no fault for these accesses.
-- The host's inhibit and resume sequence on the clock line. Settling it needs
-  an IBM PS/2 electrical or protocol source that is not in the repository yet.
+- The host's inhibit and resume sequence on the clock line, as a hardware
+  contract. The send sequence of two drivers is above; the IBM PS/2 electrical
+  or protocol source that would confirm it is not in the repository.
