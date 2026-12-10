@@ -23,7 +23,7 @@ settled, with what would settle it. Nothing here says what a processor does in h
   Intel Itanium Architecture Software Developer's Manual rev 2.3, vol 1 (245317), vol 2 (245318), vol 3 (323207);
   SDM specification update 248699-008; Itanium 2 Processor Reference Manual 251110 revisions -001, -002, -003;
   Itanium 2 Processor Hardware Developer's Manual 251109-001; Itanium Processor Hardware Developer's Manual 248701-002;
-  Itanium 2 Processor Specification Update 251141-001 (the only revision of 251141 held; revision -028 was **not** read);
+  Itanium Processor Specification Update 251141 revisions -001, -040 and -063 (held; only -001 was searched for this page, and revision -028 was **not** read);
   SAL Specification rev 3.4 (245359-009).
 - Public software read: GNU binutils 2.44 `opcodes/ia64-opc-m.c` (tag `binutils-2_44`, sourceware.org git) and the
   `src/encodings/encoding.decode` table of the ski simulator (github.com/trofi/ski, master as fetched in November 2026,
@@ -65,7 +65,7 @@ A 41-bit slot in an M position with major opcode 0 (bits 40:37), x3 = 0 (35:33),
   encodings here is in a white cell.
 - Spec updates: SDM update 248699-008 mentions only the `nop.m`/`hint.m` naming (its lines on "hint.m"); Itanium 2 update 251141-001 and
   reference manuals 251110-001, -002 and -003 list `break.m` and `nop.m` (format M37/M48) and no other M-unit encoding.
-  None names an implementation-specific or PAL-only instruction (established for the revisions read; 251141 beyond -001 unread).
+  None names an implementation-specific or PAL-only instruction (established for the revisions read; 251141 -040 and -063 are held but were not searched for this point).
 - Side finding, not about this slot: Itanium 2 Reference Manual 251110-002 Table 4-4 "Latencies for OS Related Instructions"
   (printed page 4-4) lists `mov from msr[r0]` and `mov to msr[r0]` rows (latency 36 for the read, 35 and 46 for write
   serialisation). Revisions -001 and -003 do not have the msr rows. So Intel's reference manual acknowledged `msr[]` as a register
@@ -737,7 +737,7 @@ Independent review of this subsection has not been done.
 1. What the reserved encodings do on Itanium 2 and Madison (item 1). The code-side dependence is settled in section 6: the M-word performs the pending cache-array command, the B-unit word is an `rfi`-like transfer, and `0x36`-class opcode-1 words are write-back-by-index.
 2. Which of the vectors at `0xffffff90` and `0xffffffa0` is MCA and which INIT, which predicates and registers each event leaves, where PMI is (item 2).
 3. The consumer of the 142-record tables and the full callee contract of `br.ia` (item 3).
-4. Whether a Madison document (or revision -028 of 251141) defines PAL-only opcodes: not in the revisions read.
+4. Whether a Madison document (or revisions -040 and -063 of 251141, held but not searched for this point) defines PAL-only opcodes: not in the revisions read.
 5. Whether the reserved slot or the msr[1546] write causes the response that the msr[1212] poll (3 sites) and the msr[1552] polls (60 sites) wait for, and what msr[1212], msr[1226] and the msr[1730] fields are (section 5).
 
 ## Review
