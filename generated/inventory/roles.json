@@ -2531,6 +2531,7 @@
 "Z85C30_WR7_OFFSET":["w space z c wr reset unknown established"],
 "Z85C30_WR8_OFFSET":["w space z c wr reset unknown established"],
 "Z85C30_WR9_OFFSET":["w space z c wr reset unknown established"],
+"_10_in_16_R":["pixels per group # dwords per group # sampling # # # # depth # # # # three non zero microcode records"],
 "_64bitlockdebug":["it has the same calls as id with id at # and # in place of id id at # an indirect call at # and a id report at #", "this is the # bit counterpart of bitlockdebug by name"],
 "_64bitunlockdebug":["it compares the halfword at a # with the processor number at # branch at # and on a mismatch goes to #", "it releases the lock in a"],
 "__meta__AddDevice":["can t open dev mgv error id meta loaddso id deviceinit fails id xdevinit fails and skips that sub device"],
