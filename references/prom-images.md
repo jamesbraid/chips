@@ -45,6 +45,34 @@ whether a boot capture is held.
 | IP32 | O2 | ip32prom.image | 4.18, Tue Oct 22 10:58:00 PDT 2002 | 431872 | `11230c353cb14fcc50ede286df228e169e32fc9e5a2206276ae29c259fafb23c` | unknown |
 | IP32 | O2 | rev4.18 | 4.18 (no date in banner) | 524288 | `a60e19b6d0a1bd807a75383f90d088a2a0b73cf892a72f19f2e897d9c31979f0` | no |
 
+## Held images not in the table above
+
+A reconciliation of the firmware directories we hold against the table (2026-12-09, by sha256). The first group is in `root/firmware/` (the files the platform pages read); the second is in the document library's Challenge firmware directory, copied from SGI's IO4 PROM patch files. None is redistributed.
+
+| Image | Size (bytes) | Version or banner | sha256 |
+|---|---|---|---|
+| `IP30prom.bin` (Octane) | 879312 | banners "SGI Version 6.5 Rev 4.9 IP30 Jan 20, 2004" and "6.5 Rev 4.17 IP30 Jan 20, 2004" in one file; not the 6.5 Rev 4.9 May 22 2003 image of the table | `ee4722ca6f9b821ffadf156346c4d69bf5be71fc4b911cee75e36a1f51a49972` |
+| `ip27prom.img` (Origin 200 and 2000, IP27) | 912848 | SGI Version 6.156, built 11:27:56 AM Nov 18, 2003 | `0dbd5d5f7027e380383ce81523e1f614d58343ca82e07ec48bb4740b287eba0e` |
+| `ip35prom.img` (Origin 300 and 350, Fuel, Tezro, IP35) | 1480360 | SGI Version 6.210, built 02:33:51 PM Aug 26, 2004 | `d74b4b7ef9c11c66692019db9af698104595be7a0573a86feae8a83441921318` |
+| `io6prom.img` (Origin 2000 base I/O board) | 365328 | version not read; the name string `io6prom` only | `024d2f28b526933e8f00d964fefdfcd9b0e873d504a43d9307099579e2b59ae9` |
+| `mmscfw.bin` | 1023075 | strings "MMSC:" and "MMSC election"; version not read | `6c3db7ffd7fb4cc43ed02146f0c5bea0e85338def2530689c9990f877f2ddedc` |
+| `io4prom-1.09reva.bin` (Challenge, Onyx and Power Challenge IO4 bundle) | 369752 | CPU monitor 1.09 (IP19) | `248cfc68422fbd9b41d41e10c1ce6e3f0b4dae941f2ba0d26fac13c484654490` |
+| `io4prom-1.11reva.bin` | 381048 | monitor 1.11 (IP19) | `53f19c35205b7b1b81df2bc4e12b81da2c77f4232800ddbf18b170b328ca502b` |
+| `io4prom-1.15reva.bin` | 386152 | monitor 1.15 (IP19) | `e07b482e3324b6f4b2f8effbe14f88806629a42f93a4f55aa99de19b6b0d13a2` |
+| `io4prom-1.17reva.bin` | 386488 | monitor 1.17 (IP19) | `4b068858800d102cb5ab39dd676733fd1222ef513fb6c6796ef1eb7d628a46ea` |
+| `io4prom-1.17reva-19940328.bin` | 386488 | monitor 1.17, March 1994 build (IP19) | `037b11747d9dca557c9e2cd1c4df2f13e3fac62d54e65713aa9eb58e57aa4247` |
+| `io4prom-1.18reva.bin` | 386488 | monitor 1.18 (IP19) | `1d5986809203bab17b97ee8968789112b3dd5ff721d612b4a2cd554e744b34db` |
+| `io4prom-1.0reva.bin` | 696768 | monitor 3.11 (IP19 and IP21) | `10d24938b7fcd7f62c4b1fa413781719fc6b4694aacc30653235024bb0d8ef27` |
+| `io4prom-1.0reva-19940927.bin` | 697424 | monitor 3.13 (IP19 and IP21) | `cf61738815e8ca2a6ab4774250b0b6fd586fc276f93a734e5927ed5f6019bcd5` |
+| `io4prom-1.0reva-19941029.bin` | 697410 | monitor 3.14 (IP19 and IP21) | `a639d23e2e1744edb054646c890a63b92965b1204ffb60bc1e2b68344ed895db` |
+| `io4prom-1.0reva-19950412.bin` | 702958 | monitor 3.17 (IP19 and IP21) | `31c657b40aa15e3f684d38a3b56307e51907cf7f265a666a6bcf4d01ae0d1aca` |
+| `io4prom-2.1reva-19960221.bin` | 1029914 | monitor 4.19 (IP19, IP21 and IP25) | `935cda249801d3668b6910a526b94d4c50987a51298d5f31c5416365b62e02cf` |
+| `io4prom-2.1reva-19981125.bin` | 1012308 | monitor 4.21n98 (IP19, IP21 and IP25) | `bc9e654a8c05351d44e0ddb38aa35d42a4de5748c5627137213c5c49ad09254f` |
+| `io4prom-4.21-SG0001591.bin` (with its flash tool `flashio-SG0001591`, 25364 bytes, sha256 `771eeab0e87ae1d58678285238dba05a7500c178f529f045860b0989123910be`) | 1035936 | monitor 4.21 (IP19, IP21 and IP25) | `7019deaeacfe5476ffb5e80c50181bb4590c39793de2fc722994ccca83d5a4f1` |
+| `io4prom-1.0-graphics-re2-prom.bin` | 211936 | a graphics-related image inside the IO4 patch; not read | `f94b68cfec6731444ce900794e1a732931c062d05c789f3b0a3c09170abea164` |
+
+The monitor labels come from the names of the segments cut from each bundle (the library keeps them beside the bundle), not from a banner read for this table. These are the second-stage monitors that [the Everest PROM page](../platforms/everest/prom-software.md) reads; the CPU boards' own reset PROMs (IP19, IP21, IP25) are not held. No IP19, IP21 or IP25 reset PROM and no graphics-board PROM beyond the last row was found in the directories reconciled here, and the Mips Jazz NT boot ROM files in the library (`NTPROM.RAW` and a patched copy, 262144 bytes each) are not SGI images.
+
 Notes:
 
 - The `d7ffc8e1…` file is the 070-9101-011 image with every 16-bit pair swapped; swapping it back reproduces sha `333a0b2e…` byte for byte (checked 2026-11-22).
