@@ -1,0 +1,17 @@
+# DM5 open questions
+
+Every unknown of the [DM5 unit](README.md) with the smallest test. No hardware was contacted; each physical read needs the repository owner's agreement first.
+
+| # | Unknown | Smallest test | Route class |
+|---|---|---|---|
+| 1 | What each command byte (0x98, 0x99, 0x9b, 0x9d, 0xa0, 0xa1, 0xa2, 0xa4, 0xa9) does inside the box, and the meaning of the combination block words in the payloads | the box's operating firmware, not in any held package; or a capture of the option port | missing source |
+| 2 | Whether the control chip behind the DVI cables is the same device the HD GVO packets reach | the box's service documentation | missing document |
+| 3 | The DM5 assembly part number and revision | a published `hinv -m` or box photograph with the label | missing capture |
+| 4 | The mapping from `dmconf`'s twelve formats to the block word that selects standard or high definition | read `dmconf`'s format table | software now |
+| 5 | What the option card's clock part registers 0 and 5 select, and whether it is the identity device at 0x1f | the card's schematic or a port capture | missing document |
+| 6 | Which Tezro, Fuel and Onyx 350 systems accept the DM5 | the DM5 compatibility list the guide refers to; not published in the guide | missing document |
+| 7 | Which Discreet release's `dm5` preview needs which `dmconf` state, and what it does with no box | read Flame 9.x's video classes; the program binary is not in the held roots | missing binary |
+| 8 | The probe's expected reply length rule (5 read as 10) | the box's firmware | missing source |
+| 9 | Whether the VBOB reports lock or error through the reply read | no held software reads a reply for the DM5; the reader exists in the kernel | none needed |
+
+Tried and empty: a string search of the shipped IRIX 6.5.22 and 6.5.30 trees for `DM5` and `Denali` finds them only in the VPro kernel driver (`odyssey.a` and the IP30 kernel that links it), the VPro X module, and the tools `gfxinfo`, `gfxinit`, `sgcombine` and `dmconf`; no Video Library module and no `hinv` line.

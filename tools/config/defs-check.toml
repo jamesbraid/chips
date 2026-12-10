@@ -561,3 +561,7 @@ prose_offsets = false
 [units.tvo]
 group = "tvo.h"
 prose_offsets = false
+
+[units.dm5]
+group = "dm5.h"
+prose_offsets = false

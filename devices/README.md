@@ -32,6 +32,7 @@
 | [divo/](divo/README.md) | Scoping datasheet: DIVO and DIVO-DVC digital video options (Onyx2 and Origin XIO boards; IRIX driver `divo`, VL module `DIVO.so`) | Status: scoping draft, not independently reviewed. |
 | [dm2/](dm2/README.md) | Scoping datasheet: SGI DMediaPro DM2 (XT-DIGVID) XIO video board, with DIVO as the fallback | Status: scoping draft, not independently reviewed. |
 | [dm3/](dm3/README.md) | DMediaPro DM3 (XT-DIGVID on IP35 hosts): overview, identity and how it differs from the DM2 | Status: first full pass, not independently reviewed. |
+| [dm5/](dm5/README.md) | DMediaPro DM5 (graphics to video out for VPro): overview, identity, interfaces and sources | Status: first pass, not independently reviewed. |
 | [dm8/](dm8/README.md) | DMediaPro DM8 PCI audio option | The DM8 is a commercial off-the-shelf audio design, not an SGI ASIC board. |
 | [dp83843/](dp83843/README.md) | DP83840A and DP83843 Ethernet transceivers | The Ethernet controller on the Origin 200 and Origin 300 base I/O boards reaches its 10/100 Mb/s transceiver only... |
 | [dp8573a/](dp8573a/README.md) | DP8573A: the Indigo's real-time clock and battery-backed RAM | The Indigo keeps its time of day in a National Semiconductor DP8573A-family real-time clock: BCD counters from... |
