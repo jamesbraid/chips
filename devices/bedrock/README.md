@@ -751,9 +751,19 @@ Bedrock hardware reference, or a read on a running Origin 300; neither is held.
 
 ## Reset expectations
 
-Unknown for every register; `per_hub_init` and `hub_error_init` write fixed values (above) without reading
-first, which is the only reset-related evidence, and states what the driver sets, not what the chip powers up with.
-Settling test: in the IP35 PROM image (unpack it with `retools/tools/prom/promkit unpack`), list each routine that loads a Bedrock
+**Where reset values come from.** The shipped Origin 350 PROM 6.210 carries a table of every Bedrock register's fields with a system reset
+initial value per field (its entries start at image offset `0x15ede8`; the `reset_from` of each register names its entry). A register gets a
+reset in the units only when every non-reserved field has a value in that table, it is readable and no placeholder mode stands in for a real
+one; reserved fields read as zero. That gives 262 Bedrock registers an **established** reset: 46 in the shared unit, 63 in the processor
+interface, 40 in the memory/directory unit, 36 in the I/O interface, 35 in the crossbar interface, 31 in the local block and 11 in the network
+interface (the values live in `tools/configs/bedrock-resets.json`). The table's layout is the vendor's register-description format, which has no
+public counterpart for the Bedrock, so no second source confirms the values; the Hub's table, which the public IRIX tree does state, matches the
+Origin 2000 PROM image. The registers that stay **unknown** are write-only triggers (NMI, inter-processor interrupt and pending-set registers),
+the error status and spool registers whose fields lack a value in the table, the performance and debug-select registers, and the spurious
+message and test registers; the `per_hub_init` and `hub_error_init` stores (above) state what the driver sets, not what the chip powers up with.
+Whether the table's value is what the silicon holds after a real reset is **inferred**, not measured.
+
+**What would settle the rest.** Settling test: in the IP35 PROM image (unpack it with `retools/tools/prom/promkit unpack`), list each routine that loads a Bedrock
 register before any store to the same register in the same routine, using `hostfacts.py` on the unpacked segments; a first load
 before a write is the only software-visible trace of a reset value. A register with no such load ends as unknown with no software
 dependency. A hardware reference or a read on a node controller before the PROM runs would settle the rest.
