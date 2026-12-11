@@ -107,8 +107,12 @@ century.
   - Write (`0xbfc0dba8`): `year - 1940` (`addiu` at `0xbfc0dbc4`), then BCD. A year of 2040 or later gives a value of 100 or more and an invalid byte.
   - Reset of an invalid clock ("Warning: time invalid, resetting clock to epoch.", routine `0xbfc0df90`): writes 12 July 1993 10:00:00 with year byte `0x53`
     (53 + 1940 = 1993). This is the PROM's evidence that its base is 1940.
-  - The `date [mmddhhmm[ccyy|yy][.ss]]` command (parser `0xbfc12260`, caller `0xbfc12600`): a two-digit year below 70 becomes 20yy and 70 or above becomes
-    19yy (`li` 2000 and 1900 at `0xbfc125c0` and `0xbfc125b8`); a four-digit year is used as typed. IP24 `0xbfc11ca8` and `0xbfc11cb0` match.
+  - The `date [mmddhhmm[ccyy|yy][.ss]]` command (handler `0xbfc125f8`; it calls the parser `0xbfc12260` at `0xbfc12688`, then the write routine `0xbfc0dba8`).
+    **Established** (whole parser read). A four-digit year is used as typed (`cc * 100 + yy`, no base added). A two-digit year `yy` is compared with 70 by `slti at,a0,70`
+    (`0xbfc12538`, in the delay slot of the `beqz` at `0xbfc12534`). The `beqz at` at `0xbfc125b4` carries `li v0,1900` in its delay slot (`0xbfc125b8`), which runs
+    whether or not the branch is taken. At 70 or above the branch goes to `0xbfc125c4` with v0 = 1900. Below 70 it falls through to the `b` at `0xbfc125bc`, whose delay slot
+    (`li v0,2000`, `0xbfc125c0`) overwrites 1900. The code then adds v0 to `yy`: 00 to 69 become 2000 to 2069 and 70 to 99 become 1970 to 1999. IP24 has the same layout
+    (`slti` at `0xbfc11c28`, `li` 1900 in the `beqz` delay slot at `0xbfc11ca8`, `li` 2000 in the `b` delay slot at `0xbfc11cb0`).
 - **Naming.** Other pages call the part a DS1386. The clock registers above are the DS1286's; no datasheet was used for this pass.
 
 ## Leap years and the epoch
