@@ -1455,7 +1455,7 @@
 {"doc":"devices/l1/README.md#request-codes-sent-to-the-brick-controller-ip35-l1_commando","grade":"named-only","row":2441,"section":"Request codes sent to the brick controller (IP35, `l1_command.o`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":2450,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":2452,"section":"IP27 build","state":"To do"}
-{"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":2454,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
+{"doc":"platforms/ip35/panic-text-on-l1-display.md#what-the-kernel-sends-established-for-the-code-inferred-for-the-strings-decode","grade":"named-only","row":2454,"section":"What the kernel sends (established for the code, inferred for the strings' decode)","state":"To do"}
 {"doc":"","grade":"named-only","row":2455,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":2456,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":2457,"section":"","state":"To do"}
@@ -4337,7 +4337,7 @@
 {"doc":"devices/l1/README.md#request-codes-sent-to-the-brick-controller-ip35-l1_commando","grade":"named-only","row":15817,"section":"Request codes sent to the brick controller (IP35, `l1_command.o`)","state":"To do"}
 {"doc":"devices/l1/readings/IP27-elsc.o.md#readings-ip27usrcpusysgenip27bootelsco","grade":"located","row":15826,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/elsc.o`","state":"Partial"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":15828,"section":"IP27 build","state":"To do"}
-{"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":15830,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
+{"doc":"platforms/ip35/panic-text-on-l1-display.md#what-the-kernel-sends-established-for-the-code-inferred-for-the-strings-decode","grade":"named-only","row":15830,"section":"What the kernel sends (established for the code, inferred for the strings' decode)","state":"To do"}
 {"doc":"","grade":"named-only","row":15831,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":15832,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":15833,"section":"","state":"To do"}
@@ -18856,6 +18856,15 @@
 {"doc":"","grade":"named-only","row":83530,"section":"","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":83531,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":83532,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
+{"doc":"platforms/ip35/boot-flash.md#what-the-proms-flasher-says-about-the-fitted-part","grade":"named-only","row":83571,"section":"What the PROM's flasher says about the fitted part","state":"To do"}
+{"doc":"platforms/ip35/boot-flash.md#what-the-proms-flasher-says-about-the-fitted-part","grade":"named-only","row":83573,"section":"What the PROM's flasher says about the fitted part","state":"To do"}
+{"doc":"platforms/ip35/boot-flash.md#what-the-proms-flasher-says-about-the-fitted-part","grade":"named-only","row":83576,"section":"What the PROM's flasher says about the fitted part","state":"To do"}
+{"doc":"platforms/ip35/boot-flash.md#what-the-proms-flasher-says-about-the-fitted-part","grade":"named-only","row":83581,"section":"What the PROM's flasher says about the fitted part","state":"To do"}
+{"doc":"platforms/ip35/boot-flash.md#what-the-proms-flasher-says-about-the-fitted-part","grade":"named-only","row":83582,"section":"What the PROM's flasher says about the fitted part","state":"To do"}
+{"doc":"platforms/ip35/boot-flash.md#what-the-proms-flasher-says-about-the-fitted-part","grade":"named-only","row":83583,"section":"What the PROM's flasher says about the fitted part","state":"To do"}
+{"doc":"platforms/ip35/boot-flash.md#what-the-proms-flasher-says-about-the-fitted-part","grade":"named-only","row":83585,"section":"What the PROM's flasher says about the fitted part","state":"To do"}
+{"doc":"platforms/ip35/boot-flash.md#what-the-proms-flasher-says-about-the-fitted-part","grade":"named-only","row":83586,"section":"What the PROM's flasher says about the fitted part","state":"To do"}
+{"doc":"platforms/ip35/boot-flash.md#what-the-proms-flasher-says-about-the-fitted-part","grade":"named-only","row":83588,"section":"What the PROM's flasher says about the fitted part","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":83591,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":83592,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83596,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
