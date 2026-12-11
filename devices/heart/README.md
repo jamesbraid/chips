@@ -172,6 +172,26 @@ Linux's header at the same commit names the level-4 vectors `HEART_L4_INT_XWID_E
 `HEART_EXCP` for 63. `HEART_L4_INT_MASK` is 0xfff8000000000000 (bits 63 to 51) on processor pin IP6. Names: established
 from the Linux header; the vector-57 name conflict is open in questions/heart-vector-57-name.md.
 
+### Which vector IRIX gives a device interrupt (6.5.30 kernel, read in the listing)
+
+Established for the algorithm; nothing here is a measurement of HEART.
+
+- `do_heart_intr_alloc` (K@0xa80000002003f890) has two cases. When the request carries the error flag (bit 0 of the device descriptor's flags) the vector is the widget
+  error vector `51 + ((widget + 7) & 7)` (K@0xa80000002003f9a8 to 0xa80000002003f9bc); the bit is removed from the free map. Otherwise the vector is not fixed by
+  the widget: it is allocated.
+- Allocation: `heart_intr_swlevel_to_hwlevel` (K@0xa80000002003ea74) maps the request's software level to a hardware level, 2 when the software level is at or above
+  one kernel threshold, 0 when it is below a second, else 1 (the two thresholds are kernel words at gp-28804 and gp-28800; their values were not read). The routine at
+  K@0xa80000002003eac8 then takes the lowest set bit of the free-vector word (gp-28824) inside that level's group, clears it with a load-linked/store-conditional loop
+  (K@0xa80000002003e9cc) and returns its number, or -1 when the group is full. The groups are level 0 bits 15:0, level 1 bits 31:16, level 3 bit 50 and level 4
+  bits 63:51; level 2 uses a mask held in a kernel word (not read; the header's range is 49:32).
+- So IRIX's choice for a Bridge-routed device (the Bridge's interrupt address register carries the vector) is "lowest free ISR bit of the level group", first come
+  first served in attach order. No fixed bit per slot or per widget exists, and a model or HAL may use any free bit in the right level. OpenBSD allocates bits 3 to 15 for Bridge
+  sources and Linux chooses its own, so the hardware accepts more than one assignment (inferred from three software choices working).
+- Dispatch (`heart_intr`, K@0xa80000002003fe98): reads `0x10038` (masked status), ANDs it only with the argument mask for the pin that fired, takes the highest set bit
+  (`ffintr64`), clears it with a write to CLR_ISR `0x10028` for vectors 3 to 58 (vectors 0 to 2 are not cleared by the dispatcher), sends vectors 59 and up to the bus-error
+  routine, then re-reads `0x10038` until nothing is left. It never ANDs with the processor's own mask, which is why the per-reader meaning of `0x10038` matters
+  ([dual-processor.md](../../platforms/ip30/dual-processor.md) G6).
+
 ## Access sequences (established unless marked)
 
 - **Soft reset.** The PROM routine at `0xffffffffbfc30b6c` loads MODE, ORs bit 22, stores it, and loops

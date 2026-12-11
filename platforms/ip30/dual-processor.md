@@ -331,6 +331,8 @@ Inferred, with high confidence: it reads `ISR & IMR[reader]`, the mask of the pr
   vector bit, SRC, but I did not trace its registration), the value must be per reader. That is the basis of the
   inference; it is not proven.
 - Linux and the PROM read ISR directly and AND IMR themselves; neither reads `0x10038`.
+- Re-read in the 6.5.30 kernel listing: `heart_intr` ANDs `0x10038` only with the pin-level mask it was called with, never with its own processor's mask, so IRIX relies on the
+  register already being filtered per reader (K@0xa80000002003fe98; [HEART page](../../devices/heart/README.md#which-vector-irix-gives-a-device-interrupt-6530-kernel-read-in-the-listing)). The grade stays inferred: relying on it is not proof of it.
 - Unknown: whether the value depends on the same source as PRID (the reading processor) by hardware identification, or
   something else.
 - What would settle it: a HEART specification or a capture on a dual machine with processor 0 and 1 masks different.

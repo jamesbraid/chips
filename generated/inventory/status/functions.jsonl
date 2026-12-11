@@ -7708,7 +7708,7 @@
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"understood","row":32328,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"Done"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":32329,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":32330,"section":"What the IRIX kernel does with it","state":"Partial"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":32331,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/heart/README.md#which-vector-irix-gives-a-device-interrupt-6530-kernel-read-in-the-listing","grade":"named-only","row":32331,"section":"Which vector IRIX gives a device interrupt (6.5.30 kernel, read in the listing)","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"understood","row":32332,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Done"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":32333,"section":"Window and how it is reached","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":32334,"section":"Readings: `IP30/unix`","state":"To do"}
@@ -8129,7 +8129,7 @@
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33338,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33339,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"named-only","row":33340,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"To do"}
-{"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"named-only","row":33341,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"To do"}
+{"doc":"devices/heart/README.md#which-vector-irix-gives-a-device-interrupt-6530-kernel-read-in-the-listing","grade":"named-only","row":33341,"section":"Which vector IRIX gives a device interrupt (6.5.30 kernel, read in the listing)","state":"To do"}
 {"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"named-only","row":33342,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33343,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"understood","row":33344,"section":"Readings: `IP30/unix`","state":"Done"}
@@ -12159,7 +12159,7 @@
 {"doc":"platforms/ip30/dual-processor.md#g8-nmi","grade":"named-only","row":49999,"section":"G8. NMI","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":50000,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":50001,"section":"What the IRIX kernel does with it","state":"Partial"}
-{"doc":"devices/heart/README.md#access-sequences-established-unless-marked","grade":"named-only","row":50002,"section":"Access sequences (established unless marked)","state":"To do"}
+{"doc":"devices/heart/README.md#which-vector-irix-gives-a-device-interrupt-6530-kernel-read-in-the-listing","grade":"named-only","row":50002,"section":"Which vector IRIX gives a device interrupt (6.5.30 kernel, read in the listing)","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"understood","row":50003,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Done"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":50004,"section":"Window and how it is reached","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":50005,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
