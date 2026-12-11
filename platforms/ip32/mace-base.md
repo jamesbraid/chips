@@ -88,9 +88,18 @@ use.
 
 Read from the stock 4.18 PROM (the 431872-byte image, SHA-256 `11230c35...fb23c`): the bridge install and slot scan
 (`0x81011f28` to `0x81012218`), the configuration accessors (read `0x81011c74`, write `0x81011d88`, whole bodies) and the
-Adaptec driver's chip set-up (`0x8101a268`, called from `0x8101a0d4`). The image has nine calls to the write
-accessor: three in the scan, four in the chip set-up and one status clear each in the driver's attach and error paths
-(`0x8101a1b0`, `0x81019d84`); all were read. Other PROM revisions were not compared.
+Adaptec driver's chip set-up (`0x8101a268`, called at `0x8101a110` from the attach routine at `0x8101a0d4`). The image has
+nine calls to the write accessor: three in the scan, four in the chip set-up and one status clear each in the driver's
+attach and error paths (`0x8101a1b0`, `0x81019d84`); all were read.
+
+**Image and mapping.** Every address on this page is a PROM virtual address in the firmware segment of that image. The
+file is a flash container: a segment header with the name `firmware` and version `4.18` sits at file offset `0x9300`, and
+the segment is loaded at `0x81000000`, so file offset = `0x9300` + (address - `0x81000000`). A disassembly that maps the
+whole file at `0x81000000` shifts every address by `0x9300` and puts unrelated code at the ones given here. The mapping
+checks out: of 4987 `jal` targets in the segment, 2987 land on an `addiu sp,sp,-N` prologue at this mapping and 148 if
+the file is shifted by `0x48`. The 4.8 image (SHA-256 `820585be...`, 428800 bytes, same layout) has the same scan and chip set-up
+at lower addresses: allocator start `0x8100ff3c`, BAR skip `0x81010078`, BAR write `0x810100a0`, chip set-up `0x810197c8`
+with command `0x46` at `0x810197f0`. Both revisions give the same values below.
 
 - **Access.** A configuration cycle is a 32-bit address word written to `0x1f080cf8` (through the uncached window) and
   the data word at `0x1f080cfc`: `0x80000000 | device << 11 | offset`. Byte and halfword accesses are
