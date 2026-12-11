@@ -105,8 +105,15 @@ and the controller's clock and DMA rules. Applied to this board:
   valid converter data, although the controller runs every stream at one rate.
 - **Inferred.** The DM8 has no S/PDIF output connector, so the transmitter is probably not fitted, though the IRIX driver exposes a digital
   output stream. The datasheet's presence bit in CCS07 would settle it on a real board.
-- **Unknown.** The crystal values. The datasheet allows 24.576 or 49.152 MHz on XIN1 and 22.5792 MHz on XIN2. The rate tables depend on
-  which is fitted.
+- **Unknown.** The XIN1 crystal. The datasheet allows 24.576 or 49.152 MHz on XIN1 (CCS04 bits 7:6) and 22.5792 MHz on XIN2. The IRIX driver copies the system
+  configuration byte (CCS04) from EEPROM byte 6, so the board's EEPROM decides it; the driver's no-EEPROM default writes `0x40` (`mad_create_subsys` `0x34c`), which selects
+  49.152 MHz. That the driver sets the 128x bit for 120 kHz and above (`0x22f4`) is the use the datasheet gives to the 24.576 MHz crystal at 192 kHz, so a 24.576 MHz XIN1 is
+  the likelier fit on a board with an EEPROM (**inferred**; a 49.152 MHz part would not need the bit).
+- **Inferred.** XIN2 (22.5792 MHz) is fitted: the driver's 44.1 kHz family uses rate codes 8 to 12 (`mad_set_rate`, table in [devices/ice1724](../ice1724/README.md)), and the datasheet
+  routes codes `1000` to `1011` to XIN2 (the table's code 12, 176.4 kHz, is outside that range; its source clock is not stated).
+- **Subsystem id, summary.** The device half (config `0x2e`) is tested for `0x3630` and nothing else of the subsystem is read (software expectation); the vendor half, the EEPROM image
+  (bytes 0 to 3 are the subsystem ids in the public driver, bytes 6 to 18 feed CCS04 to CCS1F) and the subsystem vendor are **unknown**: no published capture or document of a DM8's
+  EEPROM exists in the retained sources, and the public Revolution 7.1 driver carries no EEPROM image of its own to borrow (`sound/pci/ice1712/revo.c` reads the card's EEPROM).
 
 ## Unknowns and what would settle them
 
