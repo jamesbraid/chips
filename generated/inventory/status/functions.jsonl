@@ -4822,6 +4822,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":17248,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17254,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17258,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":17263,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17267,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17277,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17281,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -4847,6 +4848,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"named-only","row":17411,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"located","row":17412,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"Partial"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17417,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":17420,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17422,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17430,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17432,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -6301,6 +6303,7 @@
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":21199,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":21200,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#the-ac97-variant-inferred-to-be-unused-by-the-dm8","grade":"named-only","row":21201,"section":"The AC'97 variant (inferred to be unused by the DM8)","state":"To do"}
+{"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":21210,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":21256,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":21288,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":21289,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -7240,6 +7243,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":27100,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":27103,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":27111,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":27142,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":27195,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":27230,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":27233,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -11744,6 +11748,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":48846,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":48852,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":48856,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":48861,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":48865,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":48875,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":48879,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -11769,6 +11774,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"named-only","row":49009,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":49010,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":49015,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":49018,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":49020,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":49028,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":49030,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -12701,6 +12707,7 @@
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":51911,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":51912,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#the-ac97-variant-inferred-to-be-unused-by-the-dm8","grade":"named-only","row":51913,"section":"The AC'97 variant (inferred to be unused by the DM8)","state":"To do"}
+{"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":51922,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":51945,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":51977,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":51978,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -13510,6 +13517,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":57150,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":57153,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":57161,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":57192,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":57293,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":57296,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":57297,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
@@ -15184,6 +15192,7 @@
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64913,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64914,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"located","row":64915,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"Partial"}
+{"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":64917,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":64921,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":64931,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":64935,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -15209,6 +15218,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"named-only","row":65066,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":65067,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":65072,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":65075,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":65077,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":65085,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":65087,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -16094,6 +16104,7 @@
 {"doc":"devices/mace/README.md#routines-in-the-ip32-build","grade":"understood","row":68140,"section":"Routines in the IP32 build","state":"Done"}
 {"doc":"devices/mace/README.md#routines-in-the-ip32-build","grade":"understood","row":68141,"section":"Routines in the IP32 build","state":"Done"}
 {"doc":"devices/mace/README.md#routines-in-the-ip32-build","grade":"understood","row":68142,"section":"Routines in the IP32 build","state":"Done"}
+{"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":68149,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
 {"doc":"","grade":"named-only","row":68171,"section":"","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"located","row":68172,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"Partial"}
 {"doc":"devices/ioc3/README.md#what-identifies-the-chip-established","grade":"named-only","row":68173,"section":"What identifies the chip (established)","state":"To do"}
@@ -16852,6 +16863,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":73442,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":73445,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":73453,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":73484,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":73623,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":73658,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":73661,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -18226,6 +18238,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":81900,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":81906,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":81910,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":81915,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":81919,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":81929,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":81933,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -18251,6 +18264,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"named-only","row":82063,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"located","row":82064,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"Partial"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82069,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":82072,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82074,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82082,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82084,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -19882,6 +19896,7 @@
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":86222,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":86223,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#the-ac97-variant-inferred-to-be-unused-by-the-dm8","grade":"named-only","row":86224,"section":"The AC'97 variant (inferred to be unused by the DM8)","state":"To do"}
+{"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":86233,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":86279,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":86311,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":86312,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -20813,6 +20828,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":91838,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":91841,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":91849,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":91880,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":91981,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":91984,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":91985,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
@@ -21276,6 +21292,7 @@
 {"doc":"platforms/ip30/prom-keyboard-diagnostic.md#routines","grade":"named-only","row":98879,"section":"Routines","state":"To do"}
 {"doc":"platforms/ip12/README.md#prom-delay-calibration-and-the-divisor-at-0x3809d4","grade":"understood","row":100596,"section":"PROM delay calibration and the divisor at `0x3809d4`","state":"Done"}
 {"doc":"platforms/ip12/README.md#load-delay-slots","grade":"named-only","row":100604,"section":"Load delay slots","state":"To do"}
+{"doc":"platforms/ip22/beeper.md#what-the-prom-does-established-unless-marked","grade":"located","row":101141,"section":"What the PROM does (established unless marked)","state":"Partial"}
 {"doc":"platforms/ip22/prom-software.md#reset-path-and-the-configbe-test-established","grade":"named-only","row":101306,"section":"Reset path and the Config.BE test (established)","state":"To do"}
 {"doc":"devices/mc/README.md#what-the-indigo-prom-writes-to-the-mc-405d","grade":"named-only","row":101308,"section":"What the Indigo PROM writes to the MC (4.0.5D)","state":"To do"}
 {"doc":"platforms/ip20/prom-software.md#reset-path-and-the-configbe-test-established","grade":"named-only","row":101982,"section":"Reset path and the Config.BE test (established)","state":"To do"}

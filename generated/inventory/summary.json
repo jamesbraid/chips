@@ -67064,24 +67064,24 @@
       "address_unknown": 0,
       "done": 1,
       "grades": {
-        "located": 0,
+        "located": 1,
         "named-only": 1,
         "no-software-dependency": 0,
         "understood": 1,
-        "undocumented": 715
+        "undocumented": 714
       },
       "multi_unit": 0,
       "out_of_scope": 0,
-      "partial": 0,
+      "partial": 1,
       "pct_done": "0.1",
-      "pct_mentioned": "0.3",
-      "pct_partial_or_done": "0.1",
+      "pct_mentioned": "0.4",
+      "pct_partial_or_done": "0.3",
       "reused": 0,
       "rows": 717,
       "shared_address": 0,
       "table": "functions in firmware/ip12prom.070-8086-002.bin()",
       "templated": 0,
-      "to_do": 716,
+      "to_do": 715,
       "understood_distinct": 1,
       "understood_with_open": 0
     },
@@ -67348,15 +67348,15 @@
       "copies_done": 1221,
       "done": 948,
       "grades": {
-        "located": 2802,
+        "located": 2803,
         "named-only": 1680,
         "no-software-dependency": 0,
         "understood": 948,
-        "undocumented": 9067
+        "undocumented": 9066
       },
       "multi_unit": 0,
       "out_of_scope": 91457,
-      "partial": 2802,
+      "partial": 2803,
       "pct_done": "6.5",
       "pct_done_copies": "7.7",
       "pct_mentioned": "37.5",
@@ -67366,21 +67366,21 @@
       "shared_address": 18,
       "table": "functions",
       "templated": 3659,
-      "to_do": 10747,
+      "to_do": 10746,
       "understood_distinct": 938,
       "understood_with_open": 187
     },
     {
       "done": 666,
       "grades": {
-        "located": 1858,
+        "located": 1859,
         "named-only": 138,
         "no-software-dependency": 0,
         "understood": 666,
-        "undocumented": 8970
+        "undocumented": 8969
       },
       "out_of_scope": 21681,
-      "partial": 1858,
+      "partial": 1859,
       "pct_done": "5.7",
       "pct_mentioned": "22.9",
       "pct_partial_or_done": "21.7",
@@ -67388,7 +67388,7 @@
       "rows": 11632,
       "table": "functions (distinct names)",
       "templated": 1818,
-      "to_do": 9108,
+      "to_do": 9107,
       "understood_distinct": 661,
       "understood_with_open": 154
     },

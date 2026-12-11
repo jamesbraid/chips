@@ -57,7 +57,7 @@
 
 | Page | Title | Summary |
 |---|---|---|
-| [beeper.md](ip22/beeper.md) | IP22 beeper: a PC-style speaker on the Indigo2's EISA I/O space | What rings the keyboard bell on the Indigo2 (Full House) and why the Indy has no equivalent register. |
+| [beeper.md](ip22/beeper.md) | IP22 beeper: a PC-style speaker on the Indigo2's EISA I/O space | What rings the console bell on the Indigo2 (Full House), and what the Indy does instead. |
 | [cache-error.md](ip22/cache-error.md) | IP22 and IP24 cache errors: CacheErr by processor, and what the stock PROM does with it | The Indigo2 (IP22) and Indy (IP24) take an R4000 or R4400, an R4600 or R4700, or an R5000. |
 | [dual-boot.md](ip22/dual-boot.md) | Indy and Indigo2: can one PROM carry a big-endian and a little-endian build, and what remembers the choice | Question answered: can firmware on an Indy (IP24) or Indigo2 (IP22) choose the byte order of the next reset, can one... |
 | [gio-graphics-slots.md](ip22/gio-graphics-slots.md) | Indigo2 (IP22, IP28) GIO graphics slots: address window, interrupts, arbitration | What the host side of the Indigo2 does differently for a graphics board in the second GIO slot than for one in the... |
