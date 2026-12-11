@@ -199,6 +199,21 @@ passage, **inferred** is a reasoned reading, **unknown** means the sources do no
 
 - Selector 0 is a fixed 48 kHz clock. Selectors 1 to 3 are generators 1 to 3
   (established, [ad1843] register 15, pages 28 to 50).
+- Clock generator per converter in the IRIX driver ([a3], software expectation; every `write_codec_reg` call site of
+  the object was listed and only the one in `a3_init_codec`, at `0x1094` to `0x1098`, names register 15). That one
+  write is `0x0d0a`: DAC1 selects generator 1 (registers 16 to 18), both ADC channels select generator 2 (registers 19 to
+  21) and DAC2 selects generator 3 (registers 22 to 24); the data sheet's selector table is on page 37. `a3_start_subsys`
+  (`0x138`) creates one clock generator per converter device and gives each its mode register: the playback device
+  "AnalogOut" (DAC1) gets register 16, the capture device "AnalogIn" gets 19 and "AnalogOut2" (DAC2) gets 22
+  (`a3_create_clockgen` calls at `0x2a0`, `0x2b8` and `0x2d0`; the three `a3_create_device` calls at `0x1a4`, `0x220`
+  and `0x260` pass those device names, and `a3_create_ifs` puts the "Speaker" port on the second and "LineOut2" on
+  the third, which is what ties "AnalogOut" to DAC1 and "AnalogOut2" to DAC2). So the selection and the rate programming agree, and no later code
+  moves a converter to another generator. A rate change goes through `a3_set_clockgen` (`0x2b1c`): with the crystal
+  as the reference it writes only that generator's hz register (17, 20 or 23), and for a video reference it writes the
+  mode register (16, 19 or 22) with the SYNC-reference and video-lock bits instead (`a3_set_video_rate`, `0x2cd8`). The
+  right-ADC selector is the one whose table entry the data sheet misprints (code 1 listed twice), so its generator 2 is
+  **inferred** from the left channel and the other selectors. Linux selects differently (DAC2 on generator 2, the ADC
+  on generator 3; [linux]).
 - Normal rates run from 4 to 49 kHz with all resources on. Rates up to 54 kHz
   need the resource-free mode and either one DAC pair or both ADCs off
   (established, [ad1843] register 27 and the rate text).
