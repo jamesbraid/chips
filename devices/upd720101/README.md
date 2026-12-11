@@ -158,9 +158,7 @@ This is for the IO9 and the Onyx 350 USB card; no PROM code was read for either.
 
 ### The user's manual: EHCI BAR size, `HCCPARAMS`, `HCSPARAMS`, `CONFIGFLAG` (established)
 
-The Library holds no copy of the user's manual, so it was fetched from the public location that the QEMU manual-page reference list names; the file's SHA-256 is
-`e905a4342aa303d16e5231f1192147fcc83c542ba149f716cea42f7ac27ee17b`, the same value that list records. *uPD720101 USB2.0 Host Controller User's Manual*,
-S16336EJ4V0UM, fourth edition, September 2004. Page numbers are the printed ones. Nothing was run.
+*uPD720101 USB2.0 Host Controller User's Manual*, S16336EJ4V0UM, fourth edition, September 2004. Page numbers are the printed ones. Nothing was run.
 
 | Item | Value | Page |
 |---|---|---|
