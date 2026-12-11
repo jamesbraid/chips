@@ -100,7 +100,7 @@
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":252,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"","grade":"named-only","row":256,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":257,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":258,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":258,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":260,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":261,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":264,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -1021,7 +1021,7 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1858,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":1859,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":1860,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
-{"doc":"platforms/ip35/origin300-head-e-option-slots.md#2-the-interrupt-input-rule","grade":"named-only","row":1861,"section":"2. The interrupt-input rule","state":"To do"}
+{"doc":"devices/octane-pci-module/README.md#not-yet-in-this-repository","grade":"named-only","row":1861,"section":"Not yet in this repository","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":1862,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":1863,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":1864,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
@@ -1032,7 +1032,7 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1869,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1870,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1871,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
-{"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":1872,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
+{"doc":"platforms/ip27/pci-discovery.md#interrupt-levels-on-a-carrier-bridge-what-is-fixed-and-what-depends-on-probe-order","grade":"located","row":1872,"section":"Interrupt levels on a carrier Bridge: what is fixed and what depends on probe order","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":1873,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":1874,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":1875,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
@@ -2183,7 +2183,7 @@
 {"doc":"platforms/ip35/graphics-widget-attach.md#how-the-bedrock-level-for-each-object-is-chosen","grade":"named-only","row":4981,"section":"How the Bedrock level for each object is chosen","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":4983,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":4984,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":4985,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
+{"doc":"platforms/ip27/pci-discovery.md#interrupt-levels-on-a-carrier-bridge-what-is-fixed-and-what-depends-on-probe-order","grade":"named-only","row":4985,"section":"Interrupt levels on a carrier Bridge: what is fixed and what depends on probe order","state":"To do"}
 {"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":4986,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":4988,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":4989,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
@@ -4836,7 +4836,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17313,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17332,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17335,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/visws/boards-320-540.md#board-generations-the-hal-selects","grade":"named-only","row":17352,"section":"Board generations the HAL selects","state":"To do"}
+{"doc":"platforms/ip22/eisa-slots.md#byte-lanes-from-the-cpu","grade":"named-only","row":17352,"section":"Byte lanes from the CPU","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":17354,"section":"Other rows","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"named-only","row":17359,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"named-only","row":17360,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"To do"}
@@ -4916,7 +4916,7 @@
 {"doc":"platforms/ip35/graphics-widget-attach.md#how-the-bedrock-level-for-each-object-is-chosen","grade":"named-only","row":17642,"section":"How the Bedrock level for each object is chosen","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":17644,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":17645,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":17646,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
+{"doc":"platforms/ip27/pci-discovery.md#interrupt-levels-on-a-carrier-bridge-what-is-fixed-and-what-depends-on-probe-order","grade":"named-only","row":17646,"section":"Interrupt levels on a carrier Bridge: what is fixed and what depends on probe order","state":"To do"}
 {"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":17647,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":17649,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":17650,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
@@ -5368,7 +5368,7 @@
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":18687,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"","grade":"named-only","row":18691,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":18692,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
-{"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":18693,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":18693,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18695,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18696,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18699,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -6840,7 +6840,7 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":25551,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":25552,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":25553,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
-{"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":25554,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
+{"doc":"platforms/ip27/pci-discovery.md#interrupt-levels-on-a-carrier-bridge-what-is-fixed-and-what-depends-on-probe-order","grade":"located","row":25554,"section":"Interrupt levels on a carrier Bridge: what is fixed and what depends on probe order","state":"Partial"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":25555,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":25556,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":25557,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
@@ -7858,7 +7858,7 @@
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":32616,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"","grade":"named-only","row":32620,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":32621,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":32622,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":32622,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":32628,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":32631,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":32635,"section":"1. The mode word and HEART","state":"To do"}
@@ -8306,7 +8306,7 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33544,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":33545,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":33546,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
-{"doc":"platforms/ip35/origin300-head-e-option-slots.md#2-the-interrupt-input-rule","grade":"named-only","row":33547,"section":"2. The interrupt-input rule","state":"To do"}
+{"doc":"devices/octane-pci-module/README.md#not-yet-in-this-repository","grade":"named-only","row":33547,"section":"Not yet in this repository","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":33548,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33549,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":33550,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
@@ -8317,7 +8317,7 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33555,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33556,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33557,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
-{"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":33558,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
+{"doc":"platforms/ip27/pci-discovery.md#interrupt-levels-on-a-carrier-bridge-what-is-fixed-and-what-depends-on-probe-order","grade":"located","row":33558,"section":"Interrupt levels on a carrier Bridge: what is fixed and what depends on probe order","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":33559,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":33560,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
 {"doc":"devices/bridge/README.md#bridge-block-offsets-0x80-to-0x298","grade":"named-only","row":33561,"section":"Bridge block (offsets 0x80 to 0x298)","state":"To do"}
@@ -9353,7 +9353,7 @@
 {"doc":"platforms/ip35/graphics-widget-attach.md#how-the-bedrock-level-for-each-object-is-chosen","grade":"named-only","row":36585,"section":"How the Bedrock level for each object is chosen","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":36587,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":36588,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":36589,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
+{"doc":"platforms/ip27/pci-discovery.md#interrupt-levels-on-a-carrier-bridge-what-is-fixed-and-what-depends-on-probe-order","grade":"named-only","row":36589,"section":"Interrupt levels on a carrier Bridge: what is fixed and what depends on probe order","state":"To do"}
 {"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":36590,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":36592,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":36593,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
@@ -11769,7 +11769,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":48911,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":48930,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":48933,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/visws/boards-320-540.md#board-generations-the-hal-selects","grade":"named-only","row":48950,"section":"Board generations the HAL selects","state":"To do"}
+{"doc":"platforms/ip22/eisa-slots.md#byte-lanes-from-the-cpu","grade":"named-only","row":48950,"section":"Byte lanes from the CPU","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":48952,"section":"Other rows","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"named-only","row":48957,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"named-only","row":48958,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"To do"}
@@ -11840,7 +11840,7 @@
 {"doc":"platforms/ip35/graphics-widget-attach.md#how-the-bedrock-level-for-each-object-is-chosen","grade":"named-only","row":49218,"section":"How the Bedrock level for each object is chosen","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":49220,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":49221,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":49222,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
+{"doc":"platforms/ip27/pci-discovery.md#interrupt-levels-on-a-carrier-bridge-what-is-fixed-and-what-depends-on-probe-order","grade":"named-only","row":49222,"section":"Interrupt levels on a carrier Bridge: what is fixed and what depends on probe order","state":"To do"}
 {"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":49223,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":49225,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":49226,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
@@ -12318,7 +12318,7 @@
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":50287,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"","grade":"named-only","row":50291,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":50292,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":50293,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":50293,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":50299,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":50302,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":50306,"section":"1. The mode word and HEART","state":"To do"}
@@ -13124,7 +13124,7 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":55670,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP30-pcibr.o.md#readings-ip30usrcpusysgenip30bootpcibro","grade":"located","row":55671,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP30-pcibr.o.md#readings-ip30usrcpusysgenip30bootpcibro","grade":"located","row":55672,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/pcibr.o`","state":"Partial"}
-{"doc":"devices/bridge/readings/IP30-pcibr.o.md#readings-ip30usrcpusysgenip30bootpcibro","grade":"located","row":55673,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/pcibr.o`","state":"Partial"}
+{"doc":"platforms/ip27/pci-discovery.md#interrupt-levels-on-a-carrier-bridge-what-is-fixed-and-what-depends-on-probe-order","grade":"located","row":55673,"section":"Interrupt levels on a carrier Bridge: what is fixed and what depends on probe order","state":"Partial"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":55674,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP30-pcibr.o.md#readings-ip30usrcpusysgenip30bootpcibro","grade":"located","row":55675,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":55676,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
@@ -15214,7 +15214,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":64967,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":64986,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":64989,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/visws/boards-320-540.md#board-generations-the-hal-selects","grade":"named-only","row":65006,"section":"Board generations the HAL selects","state":"To do"}
+{"doc":"platforms/ip22/eisa-slots.md#byte-lanes-from-the-cpu","grade":"named-only","row":65006,"section":"Byte lanes from the CPU","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":65008,"section":"Other rows","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"named-only","row":65014,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"named-only","row":65015,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"To do"}
@@ -15269,7 +15269,7 @@
 {"doc":"platforms/ip35/graphics-widget-attach.md#how-the-bedrock-level-for-each-object-is-chosen","grade":"named-only","row":65205,"section":"How the Bedrock level for each object is chosen","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":65207,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":65208,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":65209,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
+{"doc":"platforms/ip27/pci-discovery.md#interrupt-levels-on-a-carrier-bridge-what-is-fixed-and-what-depends-on-probe-order","grade":"named-only","row":65209,"section":"Interrupt levels on a carrier Bridge: what is fixed and what depends on probe order","state":"To do"}
 {"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":65210,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":65212,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":65213,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
@@ -15478,7 +15478,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":65573,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":65574,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":65575,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/visws/boards-320-540.md#board-generations-the-hal-selects","grade":"named-only","row":65605,"section":"Board generations the HAL selects","state":"To do"}
+{"doc":"platforms/ip22/eisa-slots.md#byte-lanes-from-the-cpu","grade":"named-only","row":65605,"section":"Byte lanes from the CPU","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":65606,"section":"Other rows","state":"To do"}
 {"doc":"devices/bridge/family.md#xbridge","grade":"named-only","row":65643,"section":"Xbridge","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":65697,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -15590,7 +15590,7 @@
 {"doc":"","grade":"named-only","row":66205,"section":"","state":"To do"}
 {"doc":"devices/mace_video_out/mace-video.md#timer-block","grade":"named-only","row":66206,"section":"Timer block","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66207,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
-{"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":66208,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":66208,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":66211,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"questions/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":66215,"section":"9. Directory mode and ECC mode","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66216,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
@@ -15776,6 +15776,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":66598,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#eisaprobe-eisao-0x6f0-to-0x890-the-only-per-slot-read","grade":"named-only","row":66602,"section":"`eisaprobe` (`eisa.o` `0x6f0` to `0x890`): the only per-slot read","state":"To do"}
 {"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":66607,"section":"Review (2026-11-23)","state":"To do"}
+{"doc":"platforms/ip22/eisa-slots.md#byte-lanes-from-the-cpu","grade":"named-only","row":66609,"section":"Byte lanes from the CPU","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":66611,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":66612,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"platforms/ip20/README.md#processor","grade":"named-only","row":66615,"section":"Processor","state":"To do"}
@@ -18263,7 +18264,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":81965,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":81984,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":81987,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/visws/boards-320-540.md#board-generations-the-hal-selects","grade":"named-only","row":82004,"section":"Board generations the HAL selects","state":"To do"}
+{"doc":"platforms/ip22/eisa-slots.md#byte-lanes-from-the-cpu","grade":"named-only","row":82004,"section":"Byte lanes from the CPU","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":82006,"section":"Other rows","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"named-only","row":82011,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"named-only","row":82012,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"To do"}
@@ -18336,7 +18337,7 @@
 {"doc":"platforms/ip35/graphics-widget-attach.md#how-the-bedrock-level-for-each-object-is-chosen","grade":"named-only","row":82426,"section":"How the Bedrock level for each object is chosen","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":82428,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":82429,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":82430,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
+{"doc":"platforms/ip27/pci-discovery.md#interrupt-levels-on-a-carrier-bridge-what-is-fixed-and-what-depends-on-probe-order","grade":"named-only","row":82430,"section":"Interrupt levels on a carrier Bridge: what is fixed and what depends on probe order","state":"To do"}
 {"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":82431,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":82433,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":82434,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
@@ -18859,7 +18860,7 @@
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":83592,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83596,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":83597,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
-{"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":83598,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":83598,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83600,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83601,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83604,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -20417,7 +20418,7 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":90330,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP35-pcibr.o.md#readings-ip35usrcpusysgenip35bootpcibro","grade":"located","row":90331,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":90332,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
-{"doc":"devices/bridge/readings/IP35-pcibr.o.md#readings-ip35usrcpusysgenip35bootpcibro","grade":"located","row":90333,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pcibr.o`","state":"Partial"}
+{"doc":"platforms/ip27/pci-discovery.md#interrupt-levels-on-a-carrier-bridge-what-is-fixed-and-what-depends-on-probe-order","grade":"located","row":90333,"section":"Interrupt levels on a carrier Bridge: what is fixed and what depends on probe order","state":"Partial"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":90334,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP35-pcibr.o.md#readings-ip35usrcpusysgenip35bootpcibro","grade":"located","row":90335,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":90336,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
@@ -21129,7 +21130,7 @@
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":94489,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP35-ioc3_pckm.o.md#readings-ip35usrcpusysgenip35bootioc3_pckmo","grade":"named-only","row":94490,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":95120,"section":"Other rows","state":"To do"}
-{"doc":"platforms/visws/boards-320-540.md#board-generations-the-hal-selects","grade":"named-only","row":95123,"section":"Board generations the HAL selects","state":"To do"}
+{"doc":"platforms/ip22/eisa-slots.md#byte-lanes-from-the-cpu","grade":"named-only","row":95123,"section":"Byte lanes from the CPU","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":95187,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":95213,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":95231,"section":"IP27 build","state":"To do"}
