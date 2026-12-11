@@ -30,8 +30,10 @@ marking on an Indy board photograph would settle it. Unknown until then.
 - **NetBSD** `sys/dev/ic/seeq8003reg.h` and `sys/arch/sgimips/hpc/if_sq.c` at the `references/code/netbsd` pin (`0747dc050541`).
 - **OpenBSD** `sys/arch/sgi/hpc/if_sq.c` at the `references/code/openbsd` pin (`7011342f6a72`).
 The commits named in earlier versions of this page were not submodules here and were not checked.
-- **IRIX 6.5 base release**, IP22 Ethernet driver object, as in the HPC3 sheet. The IRIX 6.5.22 driver was not
-  read.
+- **IRIX 6.5 base release**, IP22 Ethernet driver object, as in the HPC3 sheet.
+- **IRIX 6.5.22**, IP22 Ethernet driver object `if_ec2.o` (the `IP22boot` set): `seeq_init` (0x358), the probe in
+  `if_ecedtinit` (0x2a60) and the collision read in `if_ecintr` (0x1478), read as disassembly. Read for the gap, bank and
+  control items below only; the interrupt handler was not compared with the base release.
 
 ## On the Indigo
 
@@ -63,12 +65,12 @@ On the plain 8003 every write to registers 0 to 5 goes to the station address, b
 OpenBSD driver and the IRIX driver's use.
 
 Transmit command bits 6:5 select the bank for writes to registers 0 to 5: bank 0 is the station address, bank 1
-the multicast hash bytes 0 to 5, and bank 2 the registers below. Value 3 is not described. IRIX and Linux read registers 0 to 5 with bank 2 selected, so driver use does not depend on the bank; whether the bank changes those reads is unknown.
+the multicast hash bytes 0 to 5, and bank 2 the registers below. Value 3 is not described. IRIX and Linux read the collision counters with bank 2 selected. Both also read register 0 as the part probe right after an HPC3 reset, when the transmit command is clear (8003 data sheet p. 4-8) and so bank 0 is selected: IRIX in `if_ecedtinit` (0x2a60, the reset sequence ends at 0x2a44), Linux in `sgiseeq_probe` (the `collision_tx[0]` read after `hpc3_eth_reset`). NetBSD and OpenBSD do the same after writing `0xa5` to register 0 in bank 0 and expect zero back, not `0xa5`. So on an 80C03 a read of registers 0 to 5 returns the counter and flag registers with bank 0 as well as with bank 2 selected, and a read does not return the station address that a bank 0 write loads (**inferred**, rating software expectation: it rests on three drivers' probe logic, not on a data sheet). NetBSD's header also labels banks 1 and 2 "(Writes)". No driver reads with bank 1 selected, so that case is **unknown**.
 
 Reads of registers 0 to 5:
 
 - 0 and 1: transmit collision counter. Low byte in 0; bits 2:0 of 1 are bits 10:8. 11 bits in all.
-- 2 and 3: total collision counter, low byte and high bits. The width is not stated.
+- 2 and 3: total collision counter, low byte and high bits. The width is not stated: NetBSD's header calls the two bytes LSB and MSB, but it calls the transmit counter's pair LSB and MSB too and IRIX masks that MSB to 3 bits (`if_ecintr` 0x1480), so the names do not give a width. IRIX never reads registers 2 and 3.
 - 4: test register; do not use.
 - 5: bit 0 SQE flag, bit 1 no-carrier flag.
 
@@ -76,12 +78,23 @@ Writes in bank 2:
 
 - 0 and 1: multicast hash bytes 6 and 7.
 - 2: inter-packet gap. HPC3 writes each frame's gap here when its write-control bit is set (HPC3 spec p. 14). The
-  byte encoding is unknown. IRIX computes it from a tunable, Linux writes zero and NetBSD calls it reserved.
+  chip's encoding is unknown. NetBSD calls the register reserved and Linux writes zero. IRIX 6.5.22 `seeq_init` (0x358,
+  stores at 0x420 to 0x480) writes `0x4f` to the transmit command (bank 2), then register 2 = `(-g << 4) & 0xff`, where
+  `g = (10 * ec_ipg_delay + 8) / 16` limited to 15 (and 0 when the tunable is 0 or negative). The tunable is in
+  microseconds, in addition to the 802.3 gap; its master file gives default 0 and range 0 to 24, so by default IRIX writes 0
+  and the largest value (24) gives g = 15, exactly the clamp. The high nibble is therefore a negated count of 1.6 microsecond
+  steps (16 bit times at 10 Mb/s). Established as what IRIX writes; the unit is **inferred** from the tunable's range and
+  the clamp (software expectation).
 - 3: control. Bit 0 enables and clears the transmit collision counter, bit 1 the total counter, bit 2 the SQE
   flag, bit 3 the multicast hash filter, bit 4 receives short frames, bit 5 enables and clears the no-carrier
   flag. Linux and NetBSD agree on every bit. Writing 0 and then 1 to an enable bit clears the counter or flag.
-- 4: configuration: auto-pad, no preamble, do not receive own frames, no CRC, AutoDUPLEX, CRC to FIFO and fast
-  discard, as NetBSD's header names them. No bit positions are given, and no Indy driver writes it.
+  The IRIX driver loads `0x37` (bits 0, 1, 2, 4, 5: `if_ecedtinit` 0x2b38 to 0x2b3c, the same byte as Linux), adds bit 3
+  (`0x08`) when the multicast hash is used (`seeq_init` 0x504), and toggles bit 0 around each counter read and bit 5 in
+  `check_carrier` (0xca8), all by clearing then restoring the stored byte. Established as what IRIX writes.
+- 4: configuration. NetBSD's header gives the positions: bit 0 ignore the last four address bits, 1 auto-pad to 60 bytes,
+  2 no preamble, 3 do not receive own frames, 4 no CRC, 5 AutoDUPLEX (ignore carrier), 6 write the CRC to the FIFO, 7 fast
+  receive discard (**inferred**: one public header that says it follows the 80C03 data sheet; this page's earlier
+  statement that no positions are given was wrong). No Indy driver writes it, so no running software confirms them.
 
 ## Identification
 
@@ -159,8 +172,8 @@ these rows say what the drivers do and the register table above says what the ch
 | Station address | TX command 0 (bank 0), registers 0 to 5 | same | TX command 0 (OpenBSD writes `0xf0` first), registers 0 to 5 |
 | Multicast | bank 1 registers 0 to 5, bank 2 registers 0 and 1, control bit 3 | not used | not used |
 | TX command | `0x4f` on 80C03, `0x0f` on 8003 | same | `0x0f` |
-| Control (bank 2 register 3) | IRIX's own byte (not decoded) | `0x37` | OpenBSD `0x24` after a zero write; NetBSD none |
-| Gap (bank 2 register 2) | computed from a tunable | 0 | none |
+| Control (bank 2 register 3) | `0x37`, plus `0x08` with multicast | `0x37` | OpenBSD `0x24` after a zero write; NetBSD none |
+| Gap (bank 2 register 2) | `(-g << 4)`, g from a tunable (default 0, so 0) | 0 | none |
 | RX command | mode, `0x3e`, start HPC3 receive, then mode `0x3f` | mode, `0x3e`, then start | mode, `0x3e`, then start |
 
 Mode is `0x80` normally, `0xc0` with multicast and `0x40` promiscuous, in all drivers. `0x4f` selects bank 2 and
@@ -177,13 +190,17 @@ bits 5 to 1, transmit bits 3 to 0; HPC3 spec p. 15), by enabling the overflow in
 These are also listed in [open questions](../../questions/README.md).
 
 - **The 80C03 data sheet.** It is not held. Route: a copy of the data sheet, or a board's part marking.
-- **Bank 2 register 2 encoding.** Route: a capture of the IRIX driver writing it with a known gap tunable, read
-  against the frame spacing on a wire.
+- **Bank 2 register 2 encoding in the chip.** What IRIX writes is decoded above. Which unit the high nibble counts is
+  inferred from the tunable's range. Routes tried: the 80C03 data sheet (not held), the three public drivers, the IRIX
+  driver and its master and tuning files. Software-only end state unless the data sheet turns up.
 - **Whether `0xf0` in the transmit command is needed for any feature.** The OpenBSD driver writes it, and its
   next write overwrites it, so its sequence does not need it. Route: a board test of a feature that a driver
   enables only after writing `0xf0`.
-- **Bank selection and reads of registers 0 to 5.** Route: a read of registers 0 to 5 with bank 0 and with bank 2
-  selected, after frames with collisions.
+- **Bank 1 and bank 3 reads of registers 0 to 5.** Reads with bank 0 and bank 2 return the counters (above, inferred
+  from the drivers' probes). No driver reads with bank 1 selected and none writes bank 3, so no shipped or public
+  software depends on them.
 - **Reset values** of the control register and the station address registers.
-- **Width of the total collision counter**, and the bits of its high register above bit 0.
-- **Bit positions of the configuration register.** Route: a copy of the 80C03 data sheet.
+- **Width of the total collision counter**, and the bits of its high register above bit 0. Routes tried: the three
+  drivers (none reads it), the IRIX driver (reads only registers 0 and 1), NetBSD's header (names LSB and MSB, no width).
+- **Whether NetBSD's configuration bit positions match the part.** They are inferred from that one header, and no
+  driver for an Indy writes the register. Route: a copy of the 80C03 data sheet.

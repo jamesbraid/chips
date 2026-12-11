@@ -1,7 +1,7 @@
 <!-- generated from devices/seeq_8003/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 46e4c83c2a7f9205b932e74d0bfe059d566640f9dd13045c1daa4fdc6db8b16f -->
+<!-- input sha256 a6b4d07edafa510e35a457527cc216a8bea016104c5149f630850e1d318d6b43 -->
 
 # SEEQ 8003 and 80C03 Ethernet data link controller (Indy)
 
@@ -19,7 +19,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | bank1 | byte | Writes to registers 0 to 5 while transmit command bits 6:5 select bank 1 (80C03). |
 | bank2 | byte | Writes to registers 0 to 4 while transmit command bits 6:5 select bank 2 (80C03). |
 | cmd | byte | Writes to registers 6 and 7: the receive and transmit command bytes. These are not banked. |
-| rd | byte | Reads. Registers 6 and 7 are the receive and transmit status. Registers 0 to 5 read back the 80C03 counters and flags; the plain 8003 has no read there. Whether bank selection changes these reads is unknown. |
+| rd | byte | Reads. Registers 6 and 7 are the receive and transmit status. Registers 0 to 5 read back the 80C03 counters and flags; the plain 8003 has no read there. With bank 0 selected (the state after reset) and with bank 2 selected, the drivers read the 80C03 counters, so the bank bits do not change which register a read returns; bank 1 reads are used by no driver and are unknown. |
 
 ## Registers
 
@@ -62,7 +62,7 @@ Array of 2 registers, stride 1.
 
 ### Register `inter_packet_gap`
 
-Inter-packet gap byte. HPC3 writes each transmit descriptor's gap here when its write-control bit is set. The sources read it as the gap, but the encoding of the byte is unknown. The IRIX driver computes it from a tunable, Linux writes zero, and NetBSD's header calls the register reserved and writes zero.
+Inter-packet gap byte. HPC3 writes each transmit descriptor's gap here when its write-control bit is set. The sources read it as the gap, but the chip's own encoding of the byte is unknown. The shipped IRIX driver writes the two's complement of a 4-bit count g in bits 7:4 with bits 3:0 clear (g = 0 gives 0x00, g = 1 gives 0xf0, g = 15 gives 0x10), where g = (10 * ipg_delay + 8) / 16 limited to 15 and ipg_delay is a tunable in microseconds with default 0 and maximum 24. Linux writes zero and NetBSD's header calls the register reserved and writes zero.
 
 ### Register `control`
 
@@ -79,7 +79,18 @@ Counter, flag and filter control. Writing a zero and then a one to a counter or 
 
 ### Register `configuration`
 
-80C03 configuration: auto-pad, no preamble, do not receive own frames, no CRC, AutoDUPLEX, CRC to FIFO and fast discard, as NetBSD's header names them. The bit positions are not stated in the sources. No Indy driver writes it; OpenBSD's write is compiled out.
+80C03 configuration. NetBSD's header gives the bit positions below (it names no others); the IRIX, Linux and OpenBSD Indy drivers never write the register (OpenBSD's write is compiled out), so no running software confirms them.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7 | `rx_fast_discard` | inferred |  | NetBSD SEEQ register header only | Fast receive discard mode. |
+| 6 | `rx_crc_to_fifo` | inferred |  | NetBSD SEEQ register header only | Write the received CRC to the FIFO. |
+| 5 | `tx_auto_duplex` | inferred |  | NetBSD SEEQ register header only | AutoDUPLEX: ignore carrier. |
+| 4 | `tx_no_crc` | inferred |  | NetBSD SEEQ register header only | Do not append the CRC. |
+| 3 | `rx_no_own` | inferred |  | NetBSD SEEQ register header only | Do not receive the station's own frames. |
+| 2 | `tx_no_preamble` | inferred |  | NetBSD SEEQ register header only | Do not add the preamble pattern. |
+| 1 | `tx_auto_pad` | inferred |  | NetBSD SEEQ register header only | Pad transmitted frames to 60 bytes. |
+| 0 | `group_address` | inferred |  | NetBSD SEEQ register header only | Ignore the last four bits of the destination address. |
 
 ### Register `rx_command`
 

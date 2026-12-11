@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "46e4c83c2a7f9205b932e74d0bfe059d566640f9dd13045c1daa4fdc6db8b16f",
+ "input_sha256": "a6b4d07edafa510e35a457527cc216a8bea016104c5149f630850e1d318d6b43",
  "schema": "defs-flat/1",
  "source": "devices/seeq_8003/registers.toml",
  "profile": "public",
@@ -141,6 +141,78 @@
    "stride": 1,
    "space": "bank2",
    "reset": "unknown",
+   "grade": "inferred",
+   "from": "NetBSD SEEQ register header only"
+  },
+  {
+   "unit": "seeq_8003",
+   "kind": "field",
+   "name": "configuration.rx_fast_discard",
+   "hi": 7,
+   "lo": 7,
+   "grade": "inferred",
+   "from": "NetBSD SEEQ register header only"
+  },
+  {
+   "unit": "seeq_8003",
+   "kind": "field",
+   "name": "configuration.rx_crc_to_fifo",
+   "hi": 6,
+   "lo": 6,
+   "grade": "inferred",
+   "from": "NetBSD SEEQ register header only"
+  },
+  {
+   "unit": "seeq_8003",
+   "kind": "field",
+   "name": "configuration.tx_auto_duplex",
+   "hi": 5,
+   "lo": 5,
+   "grade": "inferred",
+   "from": "NetBSD SEEQ register header only"
+  },
+  {
+   "unit": "seeq_8003",
+   "kind": "field",
+   "name": "configuration.tx_no_crc",
+   "hi": 4,
+   "lo": 4,
+   "grade": "inferred",
+   "from": "NetBSD SEEQ register header only"
+  },
+  {
+   "unit": "seeq_8003",
+   "kind": "field",
+   "name": "configuration.rx_no_own",
+   "hi": 3,
+   "lo": 3,
+   "grade": "inferred",
+   "from": "NetBSD SEEQ register header only"
+  },
+  {
+   "unit": "seeq_8003",
+   "kind": "field",
+   "name": "configuration.tx_no_preamble",
+   "hi": 2,
+   "lo": 2,
+   "grade": "inferred",
+   "from": "NetBSD SEEQ register header only"
+  },
+  {
+   "unit": "seeq_8003",
+   "kind": "field",
+   "name": "configuration.tx_auto_pad",
+   "hi": 1,
+   "lo": 1,
+   "grade": "inferred",
+   "from": "NetBSD SEEQ register header only"
+  },
+  {
+   "unit": "seeq_8003",
+   "kind": "field",
+   "name": "configuration.group_address",
+   "hi": 0,
+   "lo": 0,
    "grade": "inferred",
    "from": "NetBSD SEEQ register header only"
   },

@@ -23,7 +23,7 @@ doc = "Writes to registers 6 and 7: the receive and transmit command bytes. Thes
 
 [spaces.rd]
 unit = "byte"
-doc = "Reads. Registers 6 and 7 are the receive and transmit status. Registers 0 to 5 read back the 80C03 counters and flags; the plain 8003 has no read there. Whether bank selection changes these reads is unknown."
+doc = "Reads. Registers 6 and 7 are the receive and transmit status. Registers 0 to 5 read back the 80C03 counters and flags; the plain 8003 has no read there. With bank 0 selected (the state after reset) and with bank 2 selected, the drivers read the 80C03 counters, so the bank bits do not change which register a read returns; bank 1 reads are used by no driver and are unknown."
 
 [enums.receive_match]
 values = { receiver_off = { value = 0, grade = "established" }, all_frames = { value = 1, grade = "established" }, station_and_broadcast = { value = 2, grade = "established" }, station_broadcast_and_multicast = { value = 3, grade = "established" } }
@@ -72,7 +72,7 @@ width = 8
 reset = "unknown"
 grade = "inferred"
 from = "HPC3 Chip Specification, revision 1.4, p. 14 (SEEQ extended register x02); IRIX driver use; Linux SEEQ driver header; NetBSD SEEQ register header"
-doc = "Inter-packet gap byte. HPC3 writes each transmit descriptor's gap here when its write-control bit is set. The sources read it as the gap, but the encoding of the byte is unknown. The IRIX driver computes it from a tunable, Linux writes zero, and NetBSD's header calls the register reserved and writes zero."
+doc = "Inter-packet gap byte. HPC3 writes each transmit descriptor's gap here when its write-control bit is set. The sources read it as the gap, but the chip's own encoding of the byte is unknown. The shipped IRIX driver writes the two's complement of a 4-bit count g in bits 7:4 with bits 3:0 clear (g = 0 gives 0x00, g = 1 gives 0xf0, g = 15 gives 0x10), where g = (10 * ipg_delay + 8) / 16 limited to 15 and ipg_delay is a tunable in microseconds with default 0 and maximum 24. Linux writes zero and NetBSD's header calls the register reserved and writes zero."
 
 [registers.control]
 offset = 0x03
@@ -100,7 +100,17 @@ width = 8
 reset = "unknown"
 grade = "inferred"
 from = "NetBSD SEEQ register header only"
-doc = "80C03 configuration: auto-pad, no preamble, do not receive own frames, no CRC, AutoDUPLEX, CRC to FIFO and fast discard, as NetBSD's header names them. The bit positions are not stated in the sources. No Indy driver writes it; OpenBSD's write is compiled out."
+doc = "80C03 configuration. NetBSD's header gives the bit positions below (it names no others); the IRIX, Linux and OpenBSD Indy drivers never write the register (OpenBSD's write is compiled out), so no running software confirms them."
+
+[registers.configuration.fields]
+group_address = { bits = [0, 0], grade = "inferred", doc = "Ignore the last four bits of the destination address." }
+tx_auto_pad = { bits = [1, 1], grade = "inferred", doc = "Pad transmitted frames to 60 bytes." }
+tx_no_preamble = { bits = [2, 2], grade = "inferred", doc = "Do not add the preamble pattern." }
+rx_no_own = { bits = [3, 3], grade = "inferred", doc = "Do not receive the station's own frames." }
+tx_no_crc = { bits = [4, 4], grade = "inferred", doc = "Do not append the CRC." }
+tx_auto_duplex = { bits = [5, 5], grade = "inferred", doc = "AutoDUPLEX: ignore carrier." }
+rx_crc_to_fifo = { bits = [6, 6], grade = "inferred", doc = "Write the received CRC to the FIFO." }
+rx_fast_discard = { bits = [7, 7], grade = "inferred", doc = "Fast receive discard mode." }
 
 [registers.tx_collisions_low]
 offset = 0x00

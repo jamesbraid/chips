@@ -203,8 +203,15 @@ HPC3 spec pp. 13-14, 16. Established unless marked.
   the active bit (p. 13).
 - **Inferred:** the done bit is written before the interrupt for the same frame, because every driver's
   interrupt handler reads it to decide what completed.
-- **Inferred:** bits 31 to 16 of word 1 survive that write. Linux relies on it, and the specification says only
-  bits 14 to 0 are cleared. Whether the write is a 16-bit store or a read-modify-write is unknown.
+- **Inferred:** bits 31 to 16 of word 1 survive that write. The specification says the field written is bit 15 set and
+  bits 14 to 0 cleared, which is exactly the low half-word, and calls it "a gio64 bus operation" (p. 13). Linux relies on
+  the upper bits surviving: it sets its own in-use flag in bit 24 (`HPCDMA_XIU`, `hpc3.h`) when it queues a frame and
+  treats a descriptor as sent only when XIU and `ETXD` are both set (`sgiseeq_tx` and `kick_tx` in `sgiseeq.c`), so
+  HPC3's write must leave bit 24 alone (rating: software expectation). Whether the write is a 16-bit store or a
+  read-modify-write is **unknown**: both leave the upper bits as the CPU last wrote them, and the two differ only if the CPU
+  changes the upper half of word 1 while the frame is in flight. Linux does that (it clears `EOX` on the previous
+  descriptor of an active chain in `sgiseeq_start_xmit`), so a read-modify-write would be racy, but no source says
+  whether it is.
 - A collision before the first 80 bytes leave the FIFO is retried from the FIFO. A later collision, sixteen
   failed attempts, or an underflow stops the channel, sets the status bits and raises the interrupt (pp. 14, 16).
 - The end-of-chain sample bit in the transmit count register shows whether HPC3 has already sampled end of chain
@@ -256,7 +263,9 @@ Each item says what would settle it. Also listed in [open questions](../../quest
 - **Receive buffer overflow clearing.** The specification says it is cleared by writing one (p. 16) and by a read of
   the control register (p. 41). NetBSD names reset bit 3 for it with a question mark, and no driver clears it. Route:
   a hardware test of each method on a frame longer than its buffer.
-- **Width of the transmit done-bit write.** Whether the write is a 16-bit store or a read-modify-write. Route: a
-  hardware read of bits 31 to 16 after a transmit completes.
-- **IRIX 6.5.22 driver.** Only the base 6.5 driver was read. Route: extract the Ethernet driver object from the 6.5.22
-  overlays and compare its interrupt handler with the base release.
+- **Width of the transmit done-bit write.** Whether the write is a 16-bit store or a read-modify-write. Routes tried:
+  the HPC3 specification (p. 13), Linux and the two BSD drivers, the IRIX 6.5.22 driver's descriptor handling; none
+  distinguishes the two (above).
+- **IRIX 6.5.22 driver.** The 6.5.22 IP22 object `if_ec2.o` is now held and its SEEQ programming is read (see the
+  [SEEQ sheet](../seeq_8003/README.md)); its transmit and receive descriptor code has not been compared with the base
+  release. Route: read `if_ecintr` and the descriptor routines against the base release.

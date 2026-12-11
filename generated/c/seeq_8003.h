@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 46e4c83c2a7f9205b932e74d0bfe059d566640f9dd13045c1daa4fdc6db8b16f */
+/* input sha256 a6b4d07edafa510e35a457527cc216a8bea016104c5149f630850e1d318d6b43 */
 /* SEEQ 8003 and 80C03 Ethernet data link controller (Indy) */
 #ifndef SEEQ_8003_GEN_H
 #define SEEQ_8003_GEN_H
@@ -54,10 +54,13 @@
 
 /*
  * Inter-packet gap byte. HPC3 writes each transmit descriptor's gap here when
- * its write-control bit is set. The sources read it as the gap, but the
- * encoding of the byte is unknown. The IRIX driver computes it from a tunable,
- * Linux writes zero, and NetBSD's header calls the register reserved and writes
- * zero.
+ * its write-control bit is set. The sources read it as the gap, but the chip's
+ * own encoding of the byte is unknown. The shipped IRIX driver writes the two's
+ * complement of a 4-bit count g in bits 7:4 with bits 3:0 clear (g = 0 gives
+ * 0x00, g = 1 gives 0xf0, g = 15 gives 0x10), where g = (10 * ipg_delay + 8) /
+ * 16 limited to 15 and ipg_delay is a tunable in microseconds with default 0
+ * and maximum 24. Linux writes zero and NetBSD's header calls the register
+ * reserved and writes zero.
  */
 /* inter_packet_gap: w8, space bank2, reset unknown; HPC3 Chip Specification,
  * revision 1.4, p. 14 (SEEQ extended register x02); IRIX driver use; Linux SEEQ
@@ -92,14 +95,37 @@
 #define SEEQ_8003_CONTROL_TX_COLLISION_COUNT_ENABLE_INPLACE (SEEQ_8003_CONTROL_TX_COLLISION_COUNT_ENABLE_MASK << SEEQ_8003_CONTROL_TX_COLLISION_COUNT_ENABLE_SHIFT)
 
 /*
- * 80C03 configuration: auto-pad, no preamble, do not receive own frames, no
- * CRC, AutoDUPLEX, CRC to FIFO and fast discard, as NetBSD's header names them.
- * The bit positions are not stated in the sources. No Indy driver writes it;
- * OpenBSD's write is compiled out.
+ * 80C03 configuration. NetBSD's header gives the bit positions below (it names
+ * no others); the IRIX, Linux and OpenBSD Indy drivers never write the register
+ * (OpenBSD's write is compiled out), so no running software confirms them.
  */
 /* configuration: w8, space bank2, reset unknown; NetBSD SEEQ register header
  * only */
 #define SEEQ_8003_CONFIGURATION_OFFSET               0x4u /* inferred */
+#define SEEQ_8003_CONFIGURATION_RX_FAST_DISCARD_SHIFT 7 /* inferred */
+#define SEEQ_8003_CONFIGURATION_RX_FAST_DISCARD_MASK 0x1u
+#define SEEQ_8003_CONFIGURATION_RX_FAST_DISCARD_INPLACE (SEEQ_8003_CONFIGURATION_RX_FAST_DISCARD_MASK << SEEQ_8003_CONFIGURATION_RX_FAST_DISCARD_SHIFT)
+#define SEEQ_8003_CONFIGURATION_RX_CRC_TO_FIFO_SHIFT 6 /* inferred */
+#define SEEQ_8003_CONFIGURATION_RX_CRC_TO_FIFO_MASK  0x1u
+#define SEEQ_8003_CONFIGURATION_RX_CRC_TO_FIFO_INPLACE (SEEQ_8003_CONFIGURATION_RX_CRC_TO_FIFO_MASK << SEEQ_8003_CONFIGURATION_RX_CRC_TO_FIFO_SHIFT)
+#define SEEQ_8003_CONFIGURATION_TX_AUTO_DUPLEX_SHIFT 5 /* inferred */
+#define SEEQ_8003_CONFIGURATION_TX_AUTO_DUPLEX_MASK  0x1u
+#define SEEQ_8003_CONFIGURATION_TX_AUTO_DUPLEX_INPLACE (SEEQ_8003_CONFIGURATION_TX_AUTO_DUPLEX_MASK << SEEQ_8003_CONFIGURATION_TX_AUTO_DUPLEX_SHIFT)
+#define SEEQ_8003_CONFIGURATION_TX_NO_CRC_SHIFT      4 /* inferred */
+#define SEEQ_8003_CONFIGURATION_TX_NO_CRC_MASK       0x1u
+#define SEEQ_8003_CONFIGURATION_TX_NO_CRC_INPLACE (SEEQ_8003_CONFIGURATION_TX_NO_CRC_MASK << SEEQ_8003_CONFIGURATION_TX_NO_CRC_SHIFT)
+#define SEEQ_8003_CONFIGURATION_RX_NO_OWN_SHIFT      3 /* inferred */
+#define SEEQ_8003_CONFIGURATION_RX_NO_OWN_MASK       0x1u
+#define SEEQ_8003_CONFIGURATION_RX_NO_OWN_INPLACE (SEEQ_8003_CONFIGURATION_RX_NO_OWN_MASK << SEEQ_8003_CONFIGURATION_RX_NO_OWN_SHIFT)
+#define SEEQ_8003_CONFIGURATION_TX_NO_PREAMBLE_SHIFT 2 /* inferred */
+#define SEEQ_8003_CONFIGURATION_TX_NO_PREAMBLE_MASK  0x1u
+#define SEEQ_8003_CONFIGURATION_TX_NO_PREAMBLE_INPLACE (SEEQ_8003_CONFIGURATION_TX_NO_PREAMBLE_MASK << SEEQ_8003_CONFIGURATION_TX_NO_PREAMBLE_SHIFT)
+#define SEEQ_8003_CONFIGURATION_TX_AUTO_PAD_SHIFT    1 /* inferred */
+#define SEEQ_8003_CONFIGURATION_TX_AUTO_PAD_MASK     0x1u
+#define SEEQ_8003_CONFIGURATION_TX_AUTO_PAD_INPLACE (SEEQ_8003_CONFIGURATION_TX_AUTO_PAD_MASK << SEEQ_8003_CONFIGURATION_TX_AUTO_PAD_SHIFT)
+#define SEEQ_8003_CONFIGURATION_GROUP_ADDRESS_SHIFT  0 /* inferred */
+#define SEEQ_8003_CONFIGURATION_GROUP_ADDRESS_MASK   0x1u
+#define SEEQ_8003_CONFIGURATION_GROUP_ADDRESS_INPLACE (SEEQ_8003_CONFIGURATION_GROUP_ADDRESS_MASK << SEEQ_8003_CONFIGURATION_GROUP_ADDRESS_SHIFT)
 
 /*
  * Receive command. Reset clears it. Bits 5 to 0 enable interrupts for each
