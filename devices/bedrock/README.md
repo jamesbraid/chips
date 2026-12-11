@@ -11,6 +11,8 @@ The board-identification register at `+0x4000000`, the PROM's processor table an
 
 Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as the PROMs and IRIX use them: [platforms/decode-reset-and-kseg1.md](../../platforms/decode-reset-and-kseg1.md).
 
+How each processor slice sees low node memory (the per-slice exception vectors and cache-error area, the cached and uncached aliases): [platforms/ip35/slice-low-memory.md](../../platforms/ip35/slice-low-memory.md).
+
 ## Window and how it is reached
 
 The kernel object keeps 64-bit literals in its literal pool. The census reads them (`.lit8`, gp 0x7ff0 for

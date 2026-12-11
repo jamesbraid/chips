@@ -62,6 +62,9 @@ Mapped uncached accesses, the region-present register and the Hub memory configu
   register only in its cached bus-error handler, to say that a faulting address lay in an absent region ([platforms/decode-mapped-uncached-and-region.md](../../platforms/decode-mapped-uncached-and-region.md)).
 - The cached-alias size is a four-bit code. The header says every cached-alias space in a system must use the same size,
   and it does not say what each code means.
+  IRIX's range check decodes code `c` (nonzero) as `0x1000 << (c - 1)` bytes and stores 2 (8 KiB) on both interfaces of every node;
+  the PROM stores 1. The uncached alias, which gives each slice its own low memory, is described in
+  [platforms/ip35/slice-low-memory.md](../../platforms/ip35/slice-low-memory.md).
 
 ## Interrupt banks and masks
 

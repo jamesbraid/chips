@@ -176,6 +176,7 @@
 | [prom-router-role-flags.md](ip35/prom-router-role-flags.md) | IP35 PROM: how the router role bits are stored, read back and printed, and what the L1 `router` command reports | This page records where the Origin 3000 PROM keeps a router's repeater and MetaRouter flags after discovery, which... |
 | [prom-tod-clock.md](ip35/prom-tod-clock.md) | IP35 PROM 6.210: reading the time-of-day clock | Scope. |
 | [reset-mode-bits.md](ip35/reset-mode-bits.md) | Reset mode bits on IP27 and IP35: what sets the processor's byte order, and whether firmware can change it | This page answers four questions about the Origin 200/2000 node board (IP27, Hub) and the Origin 300/3000, Onyx 300... |
+| [slice-low-memory.md](ip35/slice-low-memory.md) | IP35 processor slices: how each slice sees low node memory (exception vectors, cache-error area, cached alias) | Question. |
 | [tezro-widgets.md](ip35/tezro-widgets.md) | Tezro widgets: what sits at widget 0, 11, 12, 13 and 15, how many PICs a board has, and what the TI bridge carries | Question. |
 | [usb-ohci.md](ip35/usb-ohci.md) | IP35: the USB OHCI controller on the Origin 300, Onyx 300, Fuel, Origin 350 and Tezro | Question. |
 | [xio-graphics-dma.md](ip35/xio-graphics-dma.md) | IP35: the address a graphics widget presents for host memory, and how it differs from the Bridge's mapped DMA | Question. |

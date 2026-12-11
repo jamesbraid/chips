@@ -127,6 +127,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":296,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":299,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":301,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":302,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"named-only","row":304,"section":"Clock, timer and processor identity","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":305,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"named-only","row":306,"section":"Clock, timer and processor identity","state":"To do"}
@@ -662,8 +663,10 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":1095,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":1096,"section":"Interrupts to the processor","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":1100,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":1140,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
-{"doc":"","grade":"named-only","row":1141,"section":"","state":"To do"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":1103,"section":"1. What the shipped kernel does (established code)","state":"To do"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":1105,"section":"1. What the shipped kernel does (established code)","state":"To do"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":1140,"section":"1. What the shipped kernel does (established code)","state":"To do"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":1141,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":1144,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/int2/README.md#which-cpu-interrupt-each-output-drives","grade":"named-only","row":1147,"section":"Which CPU interrupt each output drives","state":"To do"}
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":1177,"section":"Interrupts","state":"To do"}
@@ -692,6 +695,7 @@
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":1248,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"understood","row":1249,"section":"Readings: `IP27/unix`","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":1251,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":1252,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":1256,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":1268,"section":"Graded register table","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":1269,"section":"Graded register table","state":"To do"}
@@ -5397,6 +5401,7 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":18731,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18734,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":18736,"section":"Window and how it is reached","state":"To do"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":18737,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"named-only","row":18739,"section":"Clock, timer and processor identity","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":18740,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"named-only","row":18741,"section":"Clock, timer and processor identity","state":"To do"}
@@ -5932,8 +5937,10 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":19530,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":19531,"section":"Interrupts to the processor","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":19535,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":19575,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
-{"doc":"","grade":"named-only","row":19576,"section":"","state":"To do"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":19538,"section":"1. What the shipped kernel does (established code)","state":"To do"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":19540,"section":"1. What the shipped kernel does (established code)","state":"To do"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":19575,"section":"1. What the shipped kernel does (established code)","state":"To do"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":19576,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":19579,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/int2/README.md#which-cpu-interrupt-each-output-drives","grade":"named-only","row":19582,"section":"Which CPU interrupt each output drives","state":"To do"}
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":19612,"section":"Interrupts","state":"To do"}
@@ -5962,6 +5969,7 @@
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":19683,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19684,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":19686,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":19687,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":19691,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":19703,"section":"Graded register table","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":19704,"section":"Graded register table","state":"To do"}
@@ -7914,7 +7922,9 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":32759,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":32760,"section":"Interrupts to the processor","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":32764,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":32804,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":32767,"section":"1. What the shipped kernel does (established code)","state":"To do"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":32769,"section":"1. What the shipped kernel does (established code)","state":"To do"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":32804,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"understood","row":32805,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"Done"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"understood","row":32806,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"Done"}
 {"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-established","grade":"named-only","row":32807,"section":"Memory sizing and the bank registers (`established`)","state":"To do"}
@@ -7950,6 +7960,7 @@
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":32910,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"understood","row":32911,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":32913,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":32914,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":32918,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":32922,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":32927,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -12374,6 +12385,8 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":50430,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":50431,"section":"Interrupts to the processor","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":50435,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":50438,"section":"1. What the shipped kernel does (established code)","state":"To do"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":50440,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"understood","row":50475,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Done"}
 {"doc":"","grade":"named-only","row":50476,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":50477,"section":"","state":"To do"}
@@ -12410,6 +12423,7 @@
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":50581,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":50582,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":50584,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":50585,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":50589,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":50593,"section":"Small wrappers and one-register routines","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":50598,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -15601,6 +15615,7 @@
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":66217,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":66218,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":66221,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":66222,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":66226,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":66247,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":66248,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
@@ -15800,6 +15815,8 @@
 {"doc":"devices/pic1/reset-values.md#register-by-register-2026-12-09","grade":"named-only","row":66633,"section":"Register by register (2026-12-09)","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":66634,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":66635,"section":"Interrupts to the processor","state":"To do"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":66637,"section":"1. What the shipped kernel does (established code)","state":"To do"}
+{"doc":"","grade":"named-only","row":66673,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":66679,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":66681,"section":"","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":66686,"section":"Caches and Status.IsC, SwC","state":"To do"}
@@ -18901,6 +18918,7 @@
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83638,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83641,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":83643,"section":"Window and how it is reached","state":"To do"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":83644,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"named-only","row":83646,"section":"Clock, timer and processor identity","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":83647,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"named-only","row":83648,"section":"Clock, timer and processor identity","state":"To do"}
@@ -19349,7 +19367,9 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":84298,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#interrupts-to-the-processor","grade":"named-only","row":84299,"section":"Interrupts to the processor","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":84303,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":84342,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":84306,"section":"1. What the shipped kernel does (established code)","state":"To do"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":84307,"section":"1. What the shipped kernel does (established code)","state":"To do"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":84342,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"","grade":"named-only","row":84343,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":84344,"section":"","state":"To do"}
 {"doc":"platforms/ip27/prom-environment.md#the-leap-cycle-cell-at-0x3883","grade":"named-only","row":84345,"section":"The leap-cycle cell at `0x3883`","state":"To do"}
@@ -19423,6 +19443,7 @@
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":84512,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":84513,"section":"Graded register table","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":84515,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":84516,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":84520,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":84528,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"","grade":"named-only","row":84529,"section":"","state":"To do"}
@@ -21522,6 +21543,7 @@
 {"doc":"platforms/everest/prom-software.md#arc-question-4","grade":"named-only","row":106654,"section":"ARC (question 4)","state":"To do"}
 {"doc":"devices/crime/README.md#pixel-transfer-stipple-and-colour","grade":"named-only","row":106655,"section":"Pixel transfer, stipple and colour","state":"To do"}
 {"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":106665,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":106672,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":106678,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
 {"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":106679,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":106716,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -21632,6 +21654,7 @@
 {"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":107169,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
 {"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":107170,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
 {"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":107171,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":107174,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":107181,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
 {"doc":"devices/ioc4/bytebus-clock.md#year-base","grade":"named-only","row":107183,"section":"Year base","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":107185,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
