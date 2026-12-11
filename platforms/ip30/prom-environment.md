@@ -71,6 +71,26 @@ revision 7. Established (source, with every offset and length in the table below
 
 `eaddr` has no NVRAM field: the PROM reads the Ethernet address from the IOC3's serial ID part and treats `eaddr` as read-only. Established.
 
+### How the PROM produces `eaddr` (6.5.30 image, read in the listing)
+
+- **Hook.** The variable table row for `eaddr` (`0xd5238`) carries the pseudo store offset `0xb210` with length 5. The whole-store reader (`0x6b280`) takes that
+  pair as a request for the station address, not an NVRAM read: it calls the one-wire routine at `0x6d774` with the IOC3 register addresses `0x1f600030` and
+  `0x1f600034` (uncached window) and writes a NUL after the six bytes returned. Established.
+- **Text form.** `0x6c11c` formats those six bytes as `%02x:` five times and then `%02x`: lower-case hex, colon separated, 17 characters, no trailing colon. The
+  environment loops at `0x6bc7c` and `0x6c45c` store that text as the value of `eaddr`. Established.
+- **Which ROM command selects the part.** The walk (`nic_eaddr`, `0x6d498`) resets the bus, then enumerates parts with the Search ROM command `0xf0`
+  (`0x6cb68`, `0x6c95c`). It does not send Skip ROM (`0xcc`) and, in this path, does not send Match ROM (`0x55`); the Match ROM routine (`0x6ccd8`) is called only
+  from the page-read and manufacturing-record routines (`0x6ce8c`, `0x6d080`). After a family byte is accepted it sends Read Memory `0xf0` with two zero address
+  bytes, so the part left selected by the completed search is addressed directly. Established.
+- **Parts accepted.** Family byte `0x04`, `0x06`, `0x08`, `0x09`, `0x0a`, `0x0c`, `0x89` or `0x91` (decoded by hand from the compare chain at `0x6d568` to
+  `0x6d5a0` and `0x6d6c4` to `0x6d70c`); any other family is skipped and the search continues. The kernel's reader on the same part accepts only `0x91`
+  ([ds2502 readings](../../devices/ds2502/readings/IP30-nic.o.md)). Established for the branch decode; a second reading of the chain is worth doing.
+- **What it reads and checks.** After the three command bytes it reads 14 bytes. Byte 0 must be `0x8d` (the part's own check byte for the command, consistent with
+  the DS2502 read-memory reply; inferred), byte 1 must be `0x0a`, and the CRC-16 residue must be `0xb001` (compares at `0x6d650` and `0x6d694`). The station address
+  is bytes 11 down to 6 of the 14, which is page bytes 10 down to 5: the reversed order the public Linux and OpenBSD readers use. Established.
+- **Failure.** No presence pulse prints "nic_eaddr: No presence pulse from NIC" and "(check for an empty NIC socket)"; no readable part prints "nic_eaddr: Failed to find
+  readable MAC NIC, rc %d". Established (strings at `0x9d6f0`, `0x9d718`, `0x9d778`).
+
 A string variable is "unset" when its first byte is NUL. The reader tests only that byte, so everything after the first NUL is invisible to
 software but is covered by the checksum. Established.
 
@@ -128,7 +148,7 @@ Established (source; the byte writer at `0x6b45c` matches).
   copy, no wear levelling (the part is battery RAM) and no erase step.
 - An interrupted write therefore leaves new data with the old checksum: the next boot fails validation and reinitialises everything (above).
   Inferred from the ordering; nothing records a real interruption.
-- `AutoLoad` keeps only the upper-cased first letter. `dbaud` is checked against the list of valid serial rates (an invalid value is replaced). The
+- `AutoLoad` keeps only the upper-cased first letter. `dbaud` is checked against the eight rates 110, 300, 1200, 2400, 4800, 9600, 19200 and 38400 (table at `0xc73e8`, compare routine at `0x5e4f8`, called from `0x5de44`, `0x5df08` and `0x6c04c`); any other value is replaced by the string `9600` and the PROM prints "Invalid baud rate, setting dbaud to %s" (established, listing). 57600 and 115200 are not accepted. The
   values `rbaud`, `monitor` and the others are stored as typed, truncated to the field.
 - `resetenv` resets the CPU-disable word, invalidates every flash PDS variable, writes the table default to every field except `passwd_key` (kept)
   and `eaddr`, then writes revision 7 and the checksum (each field write also rewrites the checksum). The flash counters and uptime are not touched.
