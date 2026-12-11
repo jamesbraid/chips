@@ -537,6 +537,15 @@ Two registers carry an interrupt's destination, and the target widget is in only
 
 **Not settled.** Bits 63:56 of the pin word (no writer, no reader); the data word the PIC sends (inferred); the level range IRIX draws on; the interrupt behaviour on an IP53 node specifically (no IP53 kernel is held).
 
+**Smallest read-only test for the bit-47 address and the second processor interface.** The hardware decode of a store to
+`0x0000800001800090 + (nasid << 39)` and of its `+0x200000` form, and whether the second form lands in the second interface's own pending
+bank, are unknown: no shipped software states them and no Bedrock specification is held. The register file is replicated 0x200000 higher
+(`PI1_BASE`), so the pending banks of the second interface are at `0x200098` and `0x2000a0` from the first interface's base. A test that
+writes nothing: on a running IRIX with a processor on the second slice, take one PIC pin whose allocated level targets that processor,
+read both interfaces' pending banks (`+0x98`, `+0xa0`, and the same plus `0x200000`) while the pin's device is quiet and again
+while it is asserted and masked, and see which bank gains the level's bit. A pending-register read is not documented to clear
+anything; that, too, is unknown, so the first read should be of the interface that is not the one IRIX services.
+
 ## Source widget id of a PIC DMA request
 
 Question: for a DMA request from a PIC, which source widget id does the node controller see: the widget number in the head's Control register, or the PIC's port number on the crossbar?

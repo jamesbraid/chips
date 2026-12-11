@@ -68,6 +68,11 @@ database snapshot of 2026-10-01.
 - **Where it attaches.** The Tezro rack guide notes that serial ports 2, 3 and 4 and the keyboard and mouse reside on
   a daughtercard (007-4643-003, footnote to the I/O table). That is established for the Tezro. Applying it to the
   Onyx 350 is inferred. Which IO9 device, if any, drives the daughtercard's ports is unknown.
+- **Which IOC4 UART drives which connector.** The IOC4's four UARTs are identical (same block stride, [ioc4 page](../../devices/ioc4/README.md)), and the
+  guides name only the connector split (one DB-9 on the IO9, three on the daughtercard; serial 2, 3 and 4 on the daughtercard). No
+  held document or binary maps a UART number to a connector: unknown. Grade: unknown. Smallest read-only test: connect a transmitting
+  serial source to one DB-9 at a time and read, on a running IRIX, which `/dev/ttyd*` or IOC4 UART (by its line status register,
+  BAR0 + 0x380 + 8n + 5) shows received data; no write to the machine is needed.
 
 ## F. VPro V6, V8, V10 and V12
 
@@ -140,7 +145,7 @@ pin does the chip report for each function. "Device 2" is the configuration devi
   PIC bus 0: the configuration accessors add one on PIC bus 0 (lines 1034 to 1037 and 1116 to 1119), so the logical
   device is the configuration device minus one, and `xbridge_intr_map` (lines 1280 to 1283) uses the logical device
   for an odd pin and the logical device xor 4 for an even pin.
-- The board wiring of INTA and INTC is inferred. The wiring of INTB and INTD is unknown.
+- The board wiring of INTA and INTC is inferred. The wiring of INTB and INTD is unknown. Smallest read-only test for INTB: with the card in the slot, read the PIC's interrupt status register (that the read does not clear anything is not established here) while only the card's OHCI #2 function is generating interrupts, and see whether input 5 or input 1 shows. A board net list or photograph also settles it.
 - The XBridge rule on [the head E page](../ip35/origin300-head-e-option-slots.md) (input `d`, not `d - 1`) is for XBridge,
   not the PIC. Linux's `bridge_map_irq` (`arch/mips/pci/pci-xtalk-bridge.c`, commit `bf4afc53`, lines 435 to 464 and
   the defaults at lines 700 to 704) is also the Bridge rule: input `slot` for pins A and C and `slot ^ 4` for B and D.
