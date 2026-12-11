@@ -7,21 +7,22 @@ types, does the processor interface or the processor core do it, and how does th
 
 Grades: **established** (read in the named bytes, or a published source states it), **software expectation** (shipped
 code relies on it; the code is established, the hardware behaviour is not), **inferred** (reasoned, reasoning given),
-**unknown** (route to settle it given). No Bedrock specification is held and no hardware read is recorded, so no hardware
-statement on this page is better than inferred.
+**unknown** (route to settle it given). No Bedrock specification is held and no hardware read is recorded, so a statement
+about Bedrock hardware on this page is a software expectation at best (shipped code or a public header for the register relies on
+it), and most are inferred.
 
 ## Answer in one table
 
 | Part | Statement | Grade |
 |---|---|---|
-| Slice number | `slice = PI_CPU_NUM`: bit 0 is the processor slot (A or B), bit 1 the interface (PI0 or PI1), so slices 0 to 3. IRIX keeps it in a per-processor byte at offset 1320 | established (code); the register meaning is established from the public header ([Bedrock PI](../../devices/bedrock_pi/README.md)) |
+| Slice number | `slice = PI_CPU_NUM`: bit 0 is the processor slot (A or B), bit 1 the interface (PI0 or PI1), so slices 0 to 3. IRIX keeps it in a per-processor byte at offset 1320 | established (code); the register meaning is a software expectation (public header, [Bedrock PI](../../devices/bedrock_pi/README.md)) |
 | Where slice `s` keeps its low-memory state | node offset `s << 15` (0x8000 apart): the cache-error frame of slice `s` is at node offset `(s << 15) + 0x568`, read by the kernel through an explicit node address | software expectation |
-| Cached alias | cached accesses to node offset below `0x1000 << (code - 1)` bytes (code 0 = off) go to the reader's own node memory; every IRIX node runs code 2, 8 KiB | software expectation (code read in full); the hardware effect is the public header's statement |
+| Cached alias | cached accesses to node offset below `0x1000 << (code - 1)` bytes (code 0 = off) go to the reader's own node memory; IRIX's boot processor stores code 2, 8 KiB, on every node (section 1) | software expectation (the store is established code; the hardware effect is the public header's statement) |
 | Is the cached alias per slice | **no**: the slices of a node share one cached view, so vector fetches (kseg0 `0x80000000`, `0x80` and so on) read node offset 0, 0x80, 0x180 for every slice | inferred |
 | Per-slice view | **uncached** accesses to the low alias space (the part of the uncached alias that reaches the reader's own memory, UALIAS) have address bits 16:15 exclusive-ORed with the slice number, over at least the first 0x20000 bytes (128 KiB). It covers instruction fetch and data, not explicit node-addressed accesses | inferred |
 | Who applies it | the node controller's processor interface; the R12000/R14000 core has no slice-dependent addressing | inferred |
 | DMA and other requesters | unknown (no slice exists for them) | unknown |
-| Reset and PROM state of `PI_CALIAS_SIZE` | PROM 6.210 stores 1 (4 KiB) on every processor's reset path; IRIX `mlreset` stores 2 on both interfaces of every node; reset value unknown | established (stores), unknown (reset) |
+| Reset and PROM state of `PI_CALIAS_SIZE` | PROM 6.210 stores 1 (4 KiB) on every processor's reset path; the boot processor's `mlreset(0)` then stores 2 on both interfaces of every node; reset value unknown | established (stores and call path), software expectation (what the register then holds), unknown (reset) |
 
 What an implementer needs, if these inferences are taken as the rule. For a processor of slice `s`:
 
@@ -38,6 +39,8 @@ slice's cached vector fetch finds it, and slice 1's cache-error code at `0xa0000
 | Item | Identity |
 |---|---|
 | IRIX 6.5.30 IP35 `kernel.o` | sha256 `2e847fdcadfdb958f84acf54ac91325980a0bfcce282f89b6df70da1043b47c4`; offsets are `.text` offsets, relocations read with `objdump -dr`. The linked 6.5.30 address is the offset plus `0x40180` (the existing sites `0x2dbcc` and `0x2dd8c` link at `0x6dd4c` and `0x6df0c` in [decode-reset-and-kseg1.md](../decode-reset-and-kseg1.md)) |
+| IRIX 6.5.30 IP35 `os.a` | sha256 `d6ad87d7d844455cde58e43cfbafe4b6415e6e27ac141e70727800090a9e3cf0`; member `startup.o`, which holds `mlsetup` |
+| IRIX 6.5.30 IP35 linked `unix` | sha256 `412a1aae553a348376bc30cacbaf65044de1745d30222f02ec5f88297dcb1dfa`; read for the callers of `mlreset` and `mlsetup` and for other writers of `PI_CALIAS_SIZE` |
 | IRIX 6.5.30 IP27 `kernel.o` | sha256 `0e5875e8ed602411d59a77be27057dbb54f12da19393015e101afdc158b74212`; the Origin 2000 counterpart, read for the same routines |
 | IP35 CPU PROM 6.210 | unpacked segment sha256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`, load `0xc00000001fc00000`; addresses are `0x1fc...` load addresses |
 | Public Linux | tag v2.6.12 `include/asm-mips/sn/addrs.h`, `kldir.h`, `sn0/addrs.h`; v2.5.40 `include/asm-ia64/sn/sn1/hubmd.h` and `sn1/addrs.h`; the out-of-tree IP35 port's `arch/mips/include/asm/sn/sn1/addrs.h`; mainline `arch/mips/sgi-ip27/ip27-init.c`, `ip27-memory.c` |
@@ -73,23 +76,41 @@ processor of every node runs the same code, so the hardware must show each proce
 the node comes from the halfword at offset 1068). So slice `s`'s frame is at node offset `(s << 15) + 0x568` for the writer
 that stored it at `0x568`: whatever the hardware does to a low uncached address, it adds the slice term `s << 15` to an offset
 below 0x8000. **Software expectation**, both ends read. In `kernel.o` these are the only two routines that shift the slice by 15
-(checked at all 82 loads of the byte, the next 14 instructions after each).
+(checked at all 81 byte loads at offset 1320, the next 14 instructions after each).
 
 **Cached alias.** `memory_iscalias` (0x100c4) reads `PI_CALIAS_SIZE` through `0x9200000001000028`, masks the argument to 33
 bits (node offset) and returns true when the size code `c` is nonzero and the offset is below `0x1000 << (c - 1)`.
 `page_local_calias` (0x10124) does the same for a page number. Code 1 is 4 KiB, 2 is 8 KiB, doubling to 15 (64 MiB), the same table the
-Origin 2000 header gives. `mlreset(0)` of the boot processor (0xd7cc, store at 0xdb08, linked 0x4dc88) stores 2 to
-`PI_CALIAS_SIZE` of **both** interfaces of every node (node-indexed aliases `+0x1800028` and `+0x1a00028`), next to the
-region-present stores (0xdb00). `protect_hub_calias` (0xe11c) on IP35 stores nothing (the Origin 2000 version clears the
+Origin 2000 header gives. `mlreset` (0xd7cc, linked 0x4d94c) takes a flag. At 0xd83c `beqz s3` takes the store path only when the flag is 0; with a
+nonzero flag it flushes the TLB and caches (0xd844, 0xd84c) and returns. The flag-0 path stores 2 to
+`PI_CALIAS_SIZE` of **both** interfaces of every node (store at 0xdb08, linked 0x4dc88; node-indexed aliases `+0x1800028` and
+`+0x1a00028`), next to the region-present stores (0xdb00), looping over `maxnodes`.
+
+Who calls it with which flag. The only call in `kernel.o` is in `cboot` (0x263c0, `li a0,1` at 0x263bc), reached from
+`bootstrap` (0x252e8, `j cboot` at 0x253b0), so that call takes the nonzero path and stores nothing.
+The flag-0 call is in `mlsetup`, an undefined symbol in `kernel.o` that `os.a` member `startup.o` defines: `start` (`kernel.o`
+0x1990, linked 0x41b10) calls `mlsetup` at 0x1b80 (linked 0x41d00) just before `main`, and `mlsetup` calls `mlreset` at
+`startup.o` 0x114 (linked 0x2a239c) with `move a0,zero` in the delay slot. Both arms of the test at linked 0x2a2388 reach that call. The linked
+6.5.30 `unix` has no other call of `mlreset`. That the boot processor is the one that enters `start`, and the others `bootstrap`,
+is **inferred** from what each goes on to call (`main` after `start`, `cboot` after `bootstrap`).
+
+What is left in the register. No other store to `PI_CALIAS_SIZE` turned up in the linked kernel: its address constant (the
+`.lit8` word read at `gp+2440`) is loaded only by `memory_iscalias` and `page_local_calias`, both reads, and the one place that builds the
+node-indexed `0x28` and `0x200028` offsets is the `mlreset` loop. That is a search for immediate forms, so a store through a
+computed address would not show (**inferred**). So IRIX leaves code 2 (8 KiB) in both interfaces of every node the boot
+processor enumerated: established as the stored value and its call path, a **software expectation** as the register's content, since no hardware read
+exists.
+
+`protect_hub_calias` (0xe11c) on IP35 stores nothing (the Origin 2000 version clears the
 protection of the two alias pages; [runtime-address-decode-changes.md](../../questions/runtime-address-decode-changes.md) section 5).
 
 ## 2. What public sources say
 
-- **Cached alias, both chips (established, header text).** The Origin 2000 and the IP35 port's headers define CALIAS as a
+- **Cached alias, both chips (software expectation, header text).** The Origin 2000 and the IP35 port's headers define CALIAS as a
   space of varying size that points to the first n bytes of memory *on the reader's node*. The Bedrock register header (Linux
   2.5.40 `hubpi.h`) says every node's alias size must be the same and that region-present does not affect alias accesses
   ([Bedrock PI](../../devices/bedrock_pi/README.md)).
-- **Uncached alias, per-processor flip (established for the Origin 2000, header text).** The Linux v2.6.12 `addrs.h` (an SGI header) defines
+- **Uncached alias, per-processor flip (software expectation for the Origin 2000, header text).** The Linux v2.6.12 `addrs.h` (an SGI header) defines
   UALIAS as a 256 MiB space at the start of the special space (the `0x9000000000000000` attribute-0 space) whose reads become
   uncached references to the reader's node memory, and says the bottom 128 KiB of it is **flipped depending on which processor
   accesses it, to give every processor unique uncached memory at low addresses**. The flip is bit 0x10000 (`UALIAS_FLIP_BIT`),
@@ -97,14 +118,14 @@ protection of the two alias pages; [runtime-address-decode-changes.md](../../que
   puts "Exception handlers (UALIAS copy)" at 0x10000 and a second cache-error frame at 0x10400, the same layout as the first
   processor's at 0x0 and 0x400 (so the page at 0x10000 is processor B's flipped view). The IP35 port's copy of the header keeps
   the flip macros under an Origin-2000-only condition and leaves them out for IP35, so Bedrock's flip is not stated in a public header.
-- **Bedrock has the uncached alias (established, header text).** The Linux 2.5.40 SN1 `hubmd.h` says the region bit-vector covers
+- **Bedrock has the uncached alias (software expectation, header text).** The Linux 2.5.40 SN1 `hubmd.h` says the region bit-vector covers
   the Bedrock's boot, register and directory special spaces and leaves out UALIAS and the ECC-bank space, which the
   directory's own protection covers. The SN1 `sn1/addrs.h` comment on the cache-error area says that the alias holds the
   cache-error frame and related data at 0x400 to 0x1000, so it is the alias the cache-error handler uses.
 - **Linux shares the cached alias between slots (software expectation).** Mainline `per_hub_init` in `ip27-init.c` copies the
   first 0x200 bytes of node 0's vectors into each other node's memory once per node, by one processor, and then sets that node's alias
-  size to 8 KiB. Both processors of every Origin 2000 node then fetch their vectors through the cached alias, so slots A and B read
-  the same memory there. This is the only held evidence that the cached alias is not flipped, and it is for the Hub.
+  size to 8 KiB. Both processors of every Origin 2000 node then fetch their vectors through the cached alias; that slots A and B read
+  the same memory there is **inferred** (Linux does not say the slots are not flipped). This is the only held evidence that the cached alias is not flipped, and it is for the Hub.
 - **IA-64 SN1.** The Itanium-based SN1 port writes size 0 to `PI_CALIAS_SIZE` ([sn1-ia64/fake-prom.md](../sn1-ia64/fake-prom.md)); it uses
   neither the cached alias nor the processor-dependent low memory.
 - The patents held (Bedrock family) and the Origin 3000 system architecture document have no word on either alias.
@@ -140,8 +161,9 @@ reached through the same segment in the same special space.
   processor sets its own interface's size to 4 KiB before memory is configured. No other store of `PI_CALIAS_SIZE` was found in the image
   (the constants `0x28` and `0x200028` are built only for unrelated network registers at 0x1fc0ce88, 0x1fc0cf28, 0x1fc0f1a4 and 0x1fc16a44).
   **Established** for the store; the meaning "4 KiB" is the kernel's code table above.
-- IRIX replaces it with 2 (8 KiB) on both interfaces of every node in `mlreset(0)` on the boot processor, before any other slice
-  runs `cboot`. A published OpenBSD boot log shows size 2 on a Fuel read after firmware; the writer of that 2 is not in PROM 6.210's
+- IRIX replaces it with 2 (8 KiB) on both interfaces of every node in `mlreset(0)`, called from `mlsetup` on the boot
+  processor (section 1); the other slices run `mlreset(1)`, which does not touch `PI_CALIAS_SIZE`, so what the kernel leaves is 2 and not the PROM's 1.
+  That the store precedes the other slices' `cboot` is **inferred** from `start` calling `mlsetup` before `main`. A published OpenBSD boot log shows size 2 on a Fuel read after firmware; the writer of that 2 is not in PROM 6.210's
   stores (the value could be from a different PROM, **unknown**).
 - The PROM does not use the flipped region: its per-processor stack is a mapped address, `0xc00000001fde8000 + (slice << 15)`
   (0x1fc6ad08 to 0x1fc6ad10), four 32 KiB stacks ending at the top of its 2 MiB window; it takes the slice from the whole
@@ -150,6 +172,10 @@ reached through the same segment in the same special space.
   node, not `PI_CALIAS_SIZE`: that resolves the open item in [IP27 node numbering](../ip27/prom-node-numbering.md) that no alias
   register explains the PROM's node-0-numbered uncached RAM (**inferred**: the same fixed decode). The PROM contains no load or store through the
   compatibility segment ([decode-reset-and-kseg1.md](../decode-reset-and-kseg1.md)), so it never writes the vectors itself.
+- Had `mlreset(0)` never run, the PROM's 1 (4 KiB) would stay, and the vector area would still fit: everything `_hook_exceptions`
+  writes into the shared cached copy ends below 0x200, so the cached fetches at 0x000, 0x080 and 0x180 are inside 4 KiB, and so is the 0x100 cache-error
+  vector (fetched uncached, not through the cached alias). Code 2 only adds the 0x1000 to 0x2000 range, whose use is not
+  determined here (**inferred**).
 - Reset value of `PI_CALIAS_SIZE`: **unknown**. The header says it is not cleared by a soft reset and gives no value; the chips
   register file records none for it.
 

@@ -3884,7 +3884,7 @@
 "prominfo_add":["id id at # # bytes takes the controller vertex in id and the device vertex in id it allocates a # byte record with id flags # stores id at # and id at # that store sits in the delay slot of the id call on id links the old list head at # and makes the new record the head then releases the lock with id the head store is in its delay slot"],
 "prominfo_del":["id id at # # bytes takes a device vertex in id under id it walks the list from the head comparing the word at # of each record and on a match stores that record s # into the link that pointed at it the head or the previous record s #"],
 "prominfo_nodeget":["id id at # # bytes takes a device vertex in id and returns the word at # of the first record whose # equals it or # when none does"],
-"protect_hub_calias":["id called by id for every node # # # call at id routine id"],
+"protect_hub_calias":["id # on ip stores nothing the origin # version clears the protection of the two alias pages", "id called by id for every node # # # call at id routine id"],
 "protocol.md":["the kernel s sal calls and event parser"],
 "psched.o":["the posix scheduling calls six routines in a # byte member", "the posix scheduling calls six routines in a # byte member id id id and id read and set a thread s policy and id and id complete the set"],
 "ptc":["id makes the shub purge a translation range on all processors of a node inferred from the name purge translation cache"],
