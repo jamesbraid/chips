@@ -90,7 +90,7 @@ Both attach by the same driver object and the same generic routines. The differe
 | Window | the driver maps the full 16 MiB of widget 10 | established |
 
 Notes on the request-buffer row. `hub_setup_prb` (`kernel.o` 0x22d5c) was read in full. It clears bits 21:8 and 37:24 (two 14-bit counters),
-clears bits 47:43 and sets them to 1, clears bit 42 and sets it when the mode argument is not 1, replaces the low byte with the credit
+clears bits 47:43 and sets them to 1, clears bit 42 and sets it when the mode argument, after the `force_fire_and_forget` adjustment (1 becomes 2 unless `ignore_conveyor_override`), is not 1, replaces the low byte with the credit
 argument, and keeps bits 41:40 and 63:48 (masks `0xffff07ffffffffff` and `0xfffffbc000c000ff`). With the kernel variable
 `force_fire_and_forget` set, mode 1 becomes 2 unless `ignore_conveyor_override` is set. The kernel's PIO-mode routine (0x22df0) calls it
 with credit 1 for widget 0 and credit 3 for widgets 8 to 15 and the same mode. Established for the arithmetic. The public SHub layout of the
