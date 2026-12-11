@@ -39,9 +39,21 @@ reserved: the part has no secondary-cache error), 29 ED, 28 ET, 27 zero, 26 EE, 
 module follows the NEC part is **inferred** from the shared lineage; no SGI document says so. The VR5000 page [devices/r5000](../../devices/r5000/README.md)
 holds the part's other CP0 registers.
 
-## R4600 and R4700 (unknown)
+## R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)
 
-No R4600 or R4700 manual is held. See [questions/ip22-r4600-cacheerr.md](../../questions/ip22-r4600-cacheerr.md). Linux's `cache_parity_error`
+No R4600 or R4700 manual is held. See [questions/ip22-r4600-cacheerr.md](../../questions/ip22-r4600-cacheerr.md).
+
+The IRIX 6.5.22 IP22 `kernel.o` (`IP22boot`, sha256 `f41fddca9da2e0888aeef95383ec785fd7c4b4feb63df00a684b2f9ce61e7c80`) has one cache-error path and no processor-specific decode of CacheErr.
+**Established** (read in full):
+
+- The exception stub `ecc_exception` (`0x2664`) reads CacheErr (`0x267c`, `0x2780`), and a first test `CacheErr & 0xb4000000 == 0xa4000000` (bits 31, 29, 28, 26: ER, ED, ET, EE) picks out a data
+  reference with a data-field error on SysAD and no tag error, which it treats as a no-fault memory-parity probe when the probe flag is set (`0x2680` to `0x26d4`). Everything else goes to `ecc_handler` (`0x0ec20`).
+- `ecc_handler` takes PIdx as `CacheErr & 7` (`0xec24`), SIdx as `CacheErr & 0x003ffff8` (`0xec54`, `0xec60`) and tests EE as bit 26 (`dsll32 ...,5` at `0xed80`, mask `0x04000000` at `0xed84`), passing the inverse of that bit to `perr_save_info` (`sltiu` at `0xedf4`). `ecc_find_pidx` (`0x15840`) turns PIdx back into virtual address bits 14:12 (`srl 12`, `andi 7`, `0x158fc`). These are the R4000/R4400 positions above.
+- The panic printer's field table `cache_err_desc` (`.data` `0xdd8`) names bits 31 to 24 `ER`, `EC`, `ED`, `ET`, `ES`, `EE`, `EB`, `EI`, then `SIDX` (mask `0x003ffff8`) and `PIDX` (mask 7). It has no entry for bit 23 (the R4400's EW)
+  or bit 22 and no second table for another processor. No object of the 6.5.22 `IP22boot` set references the table by symbol (it may be reached by name from another object or the debugger).
+- Processor-specific code exists elsewhere in the same path (`two_set_pcaches`, `_r4600sc_disable_scache_erl` near `0xec48` to `0xec7c`), but it concerns cache geometry and the R4600 secondary cache, not CacheErr fields.
+
+So IRIX expects the R4000 layout from an R4600 or R4700 (**software expectation**); that the chips lay the register out that way is **unknown**: no shipped binary or held manual states the R4600 or R4700 register, and the routes below are closed. Linux's `cache_parity_error`
 (`arch/mips/kernel/traps.c`, `db2ddb871435`) prints bits 31 and 30 as the reference type and cache level, then, for every processor that is not a
 MIPS Technologies release-2 or later core (an R4600 falls here), bits 29, 28, 26, 25, 24, 23 and 22 by position and the low 22 bits as one
 index. It does not decode ES (bit 27) for those processors and names bits 23 and 22 "E1" and "E0", so it is a position cross-check on the R4000
