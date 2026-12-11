@@ -300,15 +300,40 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
   machine with the video board ([a3]; Linux's capture sources `Line`, `Mic`
   and `Cam Mic` use the same codes). So the O2 line input is on the AUX1
   pins (software expectation).
-- Unknown: which AD1843 output pin (LOUT1, HPOUT, MOUT, LOUT2) goes to which
-  of the O2 jacks (side headphone, side line out, rear line out), and whether
-  the rear and side line outputs share a DAC. No document held names a pin of
-  the AD1843 on the board (the hardware reference guide lists jacks only).
-  Smallest test (no register read can answer it; it needs sound on the
-  jacks): play a tone into DAC1 alone with
-  DAC2 muted, listen or scope each jack, then toggle register 8 bit 5 (HPOM)
-  and bit 6 (MNOM) one at a time and note which jacks fall silent; repeat with
-  DAC2 alone.
+- Start-up register writes the IRIX driver makes ([a3], `a3_init_codec`, `0xef4` to `0x1128`, whole body read;
+  software expectation). It resets the codec, copies a 32-halfword default image into its shadow of the
+  registers (in the object's `.data`: mixer registers 3 to 7 and the DAC gain registers 9 and 10 muted,
+  mono control `0x8868`, ADC-to-DAC mixes muted), waits for the init flag (register 0 bit 15) to clear, then writes,
+  in this order: register 26 ORed with `0x595` (format fields set to code 1, serial clock select and ADC transmit lock on),
+  register 28 with bit 15 cleared, a 480 ms pause, a wait for register 0 bit 14 to clear,
+  register 27 ORed with `0x3d3` (DAC1, DAC2, analog section, **headphone driver**, analog mix and both ADC channels
+  enabled), register 4 = `0x0808` only when the `audiopass` boot argument is nonzero (AUX1, the line input, mixed into the
+  DAC1 analog path at gain code 8, unmuted), register 28 ORed with `0x3800` (all three clock generators on), register 15 =
+  `0x0d0a` (select codes 3 for DAC2, 1 for DAC1, 2 for each ADC channel), registers 9 and 10 with both mute bits cleared
+  (gain codes from the default image) and register 8 = 0 (mono-output mute, headphone mute, all-mix mute and mono-input mute
+  cleared). So both DACs and the headphone and mono output drivers are live from the first sound; only the mixer
+  inputs and the ADC-to-DAC mixes stay muted.
+- Port-to-register map in the driver ([a3], `a3_set_analog_out_if_params` `0x1a28`, `a3_write_output_gain` `0x1320`,
+  software expectation): the first analog output interface writes its gain to register 9 and its mute parameter to register 8
+  bits 6:5 together (mono-output mute and headphone mute), leaving the DAC1 gain mute bits alone; the second writes
+  register 10 and its mute sets or clears that register's two mute bits (`0x8080`). A gain write keeps the shadow's mute and reserved bits
+  (`& 0xc0c0`), puts the left code in bits 13:8 and the right in 5:0, and sends the framework's minimum-gain sentinel as code 63.
+  Nothing else in the object writes an output register: the DAC digital attenuations (11, 12) and the ADC-to-DAC mixes keep the
+  default image.
+- Published names of the codec outputs and the connectors (O2 Technical Report v1.0, section 5.2.2 and the analog A/V module block
+  diagram, printed pages 26 and 31; O2 Workstation Hardware Reference Guide 007-3275-003, printed page 99 and the audio pinout
+  figure A-1): the module's codec has four named outputs, Headphone, Speaker, Line Out 1 and Line Out 2, and inputs Line In and
+  Microphone. The connectors are a side 3.5 mm stereo headphone jack, side stereo RCA line outputs and a rear 3.5 mm stereo line
+  out (the rear jack is absent on the Digital Video Option module, where the report calls it the "rear speaker output jack"), an
+  internal speaker output on the rear of the module, side stereo RCA line inputs and a side 3.5 mm mono microphone input. The four
+  output names match the four AD1843 output groups by count (LOUT1, LOUT2, HPOUT, MOUT), and the driver's mute pair (mono output and
+  headphone together, under the first interface) fits "Speaker" and "Headphone" being the two outputs behind DAC1's pair
+  (inferred; the report prints no pin names).
+- Unknown (closed as such): which AD1843 output pin (LOUT1, HPOUT, MOUT, LOUT2) goes to which
+  of the O2 jacks (side headphone, side RCA line out, rear line out), and whether the rear and side line outputs share a DAC. No document
+  held names a pin of the AD1843 on the board. Routes tried: the AD1843 data sheet, the technical report and hardware
+  reference guide above, the IRIX driver (`a3_dd.o`, whole init and output paths), and the Linux driver's port names. The wiring is not
+  in any software read.
 - The PDMNFT input, when high with the analog mixer off, lets the MIN input feed
   through to the mono output. When low it mutes that feed-through
   (established, [ad1843] pin text). The board wiring of this input is not
