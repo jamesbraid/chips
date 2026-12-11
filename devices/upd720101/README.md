@@ -146,6 +146,22 @@ configuration records, `11c1:5801` and `11c1:5802` (Lucent), and none of NEC's
 The Lucent OHCI on the Origin 300 IO-8 board is a different vendor and a single OHCI core
 ([lucent_ohci](../lucent_ohci/README.md)).
 
+## What the IP35 boot firmware does with the EHCI function
+
+Read from the I/O PROM image inside IP35 PROM 6.210 (the gzip image at container offset 0x8cbb0, load address
+`0xc000000013000000`, strings only; no code was read): its USB stack is OHCI-only. It carries `usb_ohci_*` and `ohci_bus_attach`
+routines, the message "USB (OHCI interface)" and a keyboard and mouse class driver, and no string naming EHCI, a companion
+controller or a configuration flag (the same scan finds the OHCI strings, so the scan works). **Inferred:** the PROM never writes
+the EHCI CONFIGFLAG register, so a NEC part reaches IRIX with CONFIGFLAG at its reset value. The reset value is 0 by the EHCI
+specification (not held here: software expectation; the Linux EHCI driver writes `FLAG_CF` itself when it starts, `ehci-hcd.c`
+in Linux `db2ddb87143519e20a95aa36c60b36107b736a58`), which routes every port to the companion OHCI cores until a driver sets it.
+This is for the IO9 and the Onyx 350 USB card; no PROM code was read for either.
+
+The EHCI function's BAR size and `HCCPARAMS` value stay unknown. No Library document holds them (`S16336E` and the EHCI
+specification are not held). Smallest read-only test: a published `lspci -vv` of any machine with a 1033:00e0 function, or on an
+Onyx 350 a read of the function's capability registers after the kernel has mapped it (`HCCPARAMS` is at BAR + 0x08; reading
+a BAR's size needs a configuration write, so it is not a read-only test).
+
 ## Not known
 
 | What | What would settle it |

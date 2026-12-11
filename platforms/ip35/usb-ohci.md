@@ -69,7 +69,7 @@ The full account, with addresses, is in [the driver page](../../software/kernel/
 | Item | What would settle it |
 |---|---|
 | Which Fuel board revisions carry the Lucent and which the OPTi part | more Fuel `hinv` listings with ids and board part numbers |
-| The PROM's own OHCI set-up (its USB driver is inside the I/O PROM image) | read that driver's attach and root hub routines, software only |
+| The PROM's own OHCI set-up (its USB driver is inside the I/O PROM image; its strings show an OHCI-only stack with no EHCI code, see [the NEC page](../../devices/upd720101/README.md)) | read that driver's attach and root hub routines, software only |
 | What configuration byte `0x52` of the OPTi part does; the OPTi part's `NDP` and reset words | an OPTi data sheet |
 | What the `ixtt` field and the retry hold change do for the Lucent part | a Hub II and bridge timeout specification, or a controlled capture |
 | The vendor and device of the IO9's USB functions, their revision and the connector they feed | a listing that prints `PCI Adapter ID` for an Origin 350's pci id 2, or a board photograph |
