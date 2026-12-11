@@ -77,6 +77,24 @@ routines above read.
 A route is a 64-bit vector of 4-bit router exit ports, first hop in the low nibble, at most 15 hops (message "Max vector length 15
 exceeded", `0x1fc64320`; hop count by `0x1fc238dc`).
 
+### Vector route words (how the PROM reaches a router or a Hub that has no number yet)
+
+**Established** from the PROM (read in full: `0x1fc23884`, `0x1fc238a4`, `0x1fc238dc`, `0x1fc1d984` to `0x1fc1dbe4`, `0x1fc46b84`, `0x1fc46f2c`, `0x1fc14ed0`) and the kernel's
+`vector_write_node`, which stores the same word; the hardware's reading of the word is **inferred** (no Hub or router document).
+
+- **Format.** The word is stored whole to NI_VECTOR (`+0x600208` of the target's own Hub, `sd` at `0x1fc14fdc`) before the register address and command go to NI_VECTOR_PARMS. It is up to 15 nibbles. Nibble `k` (bits `4k+3:4k`, first hop in
+  bits 3:0) is the exit port, 1 to 6, that the `k`-th router on the path sends the message out of. A zero nibble ends the path: the hop count is the number of nonzero nibbles from the bottom (`0x1fc238dc`). A word of 0
+  is valid and means the router the sending Hub hangs on.
+- **What a nibble names.** The path starts at the router attached to the sending Hub, so the Hub's own link contributes no nibble (`0x1fc1dbc4`: a Hub source is replaced by its neighbour router). The last nibble is the port of the last router that faces the target.
+  The target can be a router (the sender's own router is word 0) or a Hub (the last nibble is that router's port to the Hub, 1 or 2).
+- **How it is built.** `0x1fc1dad4` searches by iterative deepening from depth 1 to 15, trying a router's ports 6 down to 1 at each level (`0x1fc1d9ac`), so it finds a shortest path and breaks ties toward the higher port. Each level
+  prepends its port (`0x1fc46f2c` computes `port | (path << 4 * hops(port))`, which leaves the last hop lowest), and the finished word is nibble-reversed (`0x1fc1d984`) so the first hop is lowest. The result is cached in a 1024-entry table
+  indexed by destination (`0x1fc46b84`). Failure returns -1.
+- **Worked words for a four-node deskside** (inferred for a real machine: they follow the numbering rule above and one assumed link port `p`, 3 to 6, used on both routers). From the master Hub on router 0: the router itself is `0`;
+  the partner Hub on router 0 is the other Hub port (`1` or `2`); the far router is `p`; node 2 (router 1's port 2) is `p | 2 << 4` and node 3 (port 1) is `p | 1 << 4`. With `p` = 6 these are `0x26` and `0x16`.
+- **What the wrappers pass.** The remote read and write wrappers (`0x1fc5a7a0`, `0x1fc5a854`) take a topology index, not a node number, and look the word up with the master as source (`0x1fc46b84` with source 0). The access runs through the same
+  store sequence as the kernel's `vector_write_node` in [the Hub page](../../devices/hub/README.md) (data, vector, age, parameters).
+
 ## Numbering (`0x1fc4def0`)
 
 - It checks that the master record is a Hub. For a Hub whose neighbour is another Hub: with neither numbered, the master gets 0 and
