@@ -57,6 +57,16 @@ in Linux, and the parallel-port control and status registers come in the opposit
   PCI side with the byte lanes already mirrored, so the `^ 3` is Linux compensating for something its own probe changed.
   Test: on a running IRIX system read the IOC3 slot's device register (bit 13) and the bridge control register
   (bits 23:22); on a stock PROM read both before IRIX loads.
+- **The PROM does not leave the control swap bits on: established for the stores, inferred for the register.** IP35 PROM 6.210's
+  widget attach routine (0x1fc4d20c) writes the 32-bit control word at widget offset 0x24 as `(value & ~0xf) | widget` and has three
+  callers, passing `0x0f003200` (0x1fc4bdb4, every crossbar-port widget), `0x7f0033ff` (0x1fc4c808) and `0x04003200` (0x1fc4dc1c). All three
+  have bits 23 and 22 clear, and the store replaces the whole word. If those bits are the swap bits the Linux probe clears (they
+  are by the Bridge and XBridge specifications' Control register, inferred from this page's earlier reading), the PROM leaves them
+  clear, and IRIX never sets them (no `pcibr_endian_set` call, above). OpenBSD does not touch the widget control register either, and
+  it too sees the mirrored order. So the natural order IRIX reads is not produced by bit 13 or bits 23:22 on this evidence, and the
+  remaining candidate is fixed lane mirroring in the Bridge-family hardware, which no software source states. Grade: unknown. Settling
+  it still needs the hardware read named in the test above (control word at widget +0x20 and device register 4's bit 13, read from a
+  running IRIX through its kernel debugger or from the PROM monitor before the kernel loads); no further software route was found.
 
 **Consequence for a model.** The hardware presents the 16550 and PC parallel-port registers at natural PCI byte
 addresses base + *n*. A model that wants both guests to work must either swap bytes within each word for the large
@@ -127,7 +137,7 @@ for the polling. Route: a published hardware note. Valid end state otherwise.
 
 | item | route | discriminating test |
 |---|---|---|
-| Why the device swap bit is clear for the IOC3 window yet IRIX and Linux offsets mirror each other | the routine is identified (above); the remaining path is the widget control swap bits, set by the PROM or by the large-window state | read the device register bit 13 and the control register bits 23:22 on running IRIX and before it loads |
+| Why the device swap bit is clear for the IOC3 window yet IRIX and Linux offsets mirror each other | the routine is identified (above); the PROM's control stores leave bits 23:22 clear (above), so the remaining path is the large-window state or fixed lane mirroring | read the device register bit 13 and the control register bits 23:22 on running IRIX and before it loads |
 | `0x8c` bit 29 and the exact meaning of bit 30 | silicon, or a published IOC3 data sheet | set bit 29 alone and observe the transfer |
 | Reset values | no routine reads one | read everything after a PCI reset |
 | Requester numbers 5 to 7 and 13 to 15 | silicon only | provoke each master's error and read config `0x40` |
