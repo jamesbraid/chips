@@ -51,17 +51,44 @@ boundaries agree with two selections; the patent does not say which part sits at
 ## Unknown
 
 - How the 16 MB splits between the two PROM positions, and each part's capacity and part number.
-  The patent gives "two 8 MB parts" but no mapping of parts to positions.
+  The patent gives "two 8 MB parts" but no mapping of parts to positions. The PROM's flasher probes only the part
+  at the start of the remote boot window and reads no manufacturer or device id.
 - Whether ordinary reads wrap or mask an address that runs past the selected window.
 - The write width the flash accepts: byte writes (memory directory unit text) or 16-bit writes
   (junk-bus text).
 - What the 8-byte HSPEC stride for writes means in hardware, beyond the patent's description.
-- The command set the flash answers to, and the board's wiring from the flash to the memory
-  directory unit.
+- The board's wiring from the flash to the memory directory unit. (The command set is no longer
+  unknown: the PROM's flasher uses the AMD/Fujitsu command set and a CFI query, see above.)
 
 Routes that would settle these: a published Bedrock or memory directory unit specification with
 the boot-flash pages, or a read of the flash's own identification data from a board. Neither is
 in this repository.
+
+## What the PROM's flasher says about the fitted part
+
+The `flash` routine of IP35 PROM 6.210 (0x1fc1ef10; payload `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`,
+address = 0x1fc00000 + offset) identifies the part by its Common Flash Interface query, not by a manufacturer and device id table.
+Read in full: the probe 0x1fc1edec, the query worker 0x1fc132f0, the command writer 0x1fc132b8, the erase routines 0x1fc12fc8
+and 0x1fc13034. Method: `objdump` of the payload, nothing run.
+
+| Fact | Grade | Where |
+| --- | --- | --- |
+| The target is the node's flash through the remote boot window, `0x9000000038000000 + (nasid << 33)`. | established | 0x1fc1ef20 to 0x1fc1ef84 |
+| Writes go to window base + 8 x (word address): the flash command writer stores a doubleword at `base + (a1 << 3)`. This is the patent's eight-to-one write mapping, seen from software. | established | 0x1fc132b8 |
+| Query entry is the write of `0x98` to word address `0x55`; return to array mode is `0xf0` to word address 0. Both are AMD-style commands. | established | 0x1fc132d0, 0x1fc134b8 |
+| The query data is read as halfwords at window offset 2 x index: indexes 0x10 to 0x12 must read 'Q', 'R', 'Y'; indexes 0x13 and 0x14 (primary command set) must read 2 and 0, which is the AMD/Fujitsu standard command set; index 0x28 (interface code) plus one must have bit 1 set (x16, or x8/x16); index 0x27 gives the device size as `1 << n`; index 0x2c gives the erase-region count (at most 4) and indexes 0x2d on give four words per region (block count - 1, block size / 256). Any other answer returns -6, the "Unknown manufacture/device code" warning. A size below 2 MiB (0x200000) also returns -6. | established | 0x1fc13310 to 0x1fc13490, 0x1fc1ee1c |
+| The erase sequence is the AMD unlock sequence: `0xaa` to word 0x555, `0x55` to word 0x2aa, `0x80` to 0x555, `0xaa` to 0x555, `0x55` to 0x2aa, then `0x30` to the sector's word address. The 0x555/0x2aa pair is the word-mode (x16) unlock address pair. The programming command write was not located. | established (erase) | 0x1fc12fc8 to 0x1fc130c8 |
+| The flasher never writes the autoselect command (`0x90`), so it never reads a manufacturer or device id. The message "Manufacturer: 0x%02x, Device: 0x%02x" prints the two words the probe cleared to zero at entry; nothing stores into them, so it prints 0x00 and 0x00 on every machine. | established | 0x1fc1edec to 0x1fc1edf0, 0x1fc1eff4 |
+| The probe routines read have no board-class branch, so the same probe runs on Fuel, Origin 350, Tezro and Onyx 350. A machine whose part answers the query as above is accepted; that the part on each of the four is a CFI part is therefore **inferred** for any machine whose `flash` run has printed no "Unknown manufacture/device code" warning. | inferred | no capture of that run is held |
+| Before the query the flasher merges the flash configuration block's two timing words (offsets 0x2c and 0x3c, read from `0x900000001800008c` and `0x900000001800009c`) into the node register at `0x9200000001fa0008 + (nasid << 33)`: low 48 bits become `timing_2c | timing_3c << 8 | 0xffff0c020000`. That the register is the flash timing register is inferred from the two sources. | established (stores); inferred (role) | 0x1fc1ef20 to 0x1fc1ef70 |
+
+What this leaves unknown: the part number, the manufacturer and the capacity split between the two 8 MB positions. The query
+answers "AMD command set, x16, at least 2 MiB per device"; it does not name the part, and the PROM reads no id.
+
+Smallest test to settle the part: a photograph of the flash markings (read-only, no software). Software alternative: perform the
+query the PROM itself performs (write `0x98` to word 0x55, read halfwords 0x10 to 0x30, write `0xf0` to word 0). That is a
+command write, so it is not a read-only test and needs explicit approval; it does not change the array. The id (autoselect,
+`0x90`) is a second command write of the same kind.
 
 ## CPU configuration block at 0x60
 
@@ -141,10 +168,7 @@ policy, not hardware.
 
 ## Not imported
 
-- The PROM's own probe of the flash and the way the PROM erases and programs the flash. These
-  need the PROM image itself to re-derive (the CPU PROM payload
-  `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`, described in
-  [ip35-prom-md-config.md](prom-md-config.md)). The configuration block and the environment
-  records are covered above.
+- The way the PROM programs the flash (the erase path and the probe are covered above; the programming command write
+  is not located). The configuration block and the environment records are covered above.
 - The per-position command state. It does not appear in the patent text. The write stride is
   eight HSPEC bytes per PROM byte (see the table above).

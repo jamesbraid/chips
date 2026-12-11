@@ -102,6 +102,14 @@ Established: neither PROM nor the BaseIO image holds a 1 GHz row, clock or text.
 and SCSize 5; SysClkDiv 9 follows the 27-of-29 rule (clock = hub x (SysClkDiv + 1) / 2), inferred. The word 0x4aedb385 satisfies all of these and no
 more is known (unknown fields: DDR, Kseg0CA, PrcReqMax, block size, ECC, drive, CTM; route: a raw `flash + 0x64` or EEPROM dump).
 
+### 7. The smallest read-only test for the Onyx 350 and Tezro raw words
+
+Unknown, and no retained image or capture holds the answer: the Onyx 350 mode word at flash +0x64, its machine type at +0x30 and the board
+word. The reads are plain loads with no side effect that this repository can name: the 80-byte block at `0x9000000018000060` (local boot
+window, array-mode reads, which the PROM itself does at outer 0x1fc006a8) and the board word at `0x9000000014000000` (the register the
+PROM reads for the class, section 1). Do not run the flasher: its probe writes command bytes. Which PROM monitor command prints a
+doubleword at a given address was not checked here. Grade for the raw words: unknown until such a read is published.
+
 ## Not covered
 
 No hardware was read. The PLL environment handling in outer 0x1fc66d8c, what the kernel's "Selecting SN" message derives from, and the R16000's
