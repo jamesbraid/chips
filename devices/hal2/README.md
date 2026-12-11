@@ -149,6 +149,39 @@ What the sources establish:
 5. What would settle it: a play of a known asymmetric 16-bit pattern (for example a full-scale ramp, where a byte swap shows as noise) from a little-endian CPU on an Indy or Indigo2, in each of the
    two arrangements; or the HAL2 specification. A run on iris would only show iris's model.
 
+## Recording, stopping and the volume ranges
+
+Added from the public HPC3 specification and the Linux and NetBSD drivers. Labels as above; the rating is the manual-page one
+(software expectation unless stated).
+
+- **Stop and flush on a receive channel (established, HPC3 specification section 2.2, printed pp. 7 and 8).** Clearing
+  `ch_act` makes the channel inactive and "effectively aborts" the operation: nothing is flushed. The `flush` bit is the
+  graceful stop for a receive channel: HPC3 stops taking data from the device, writes the bytes still in the channel's FIFO to
+  memory through the descriptor chain (continuing to following descriptors if the current buffer fills and `eox` is clear), and
+  then deactivates the channel; descriptor interrupts still fire. Linux's `hal2_stop_adc` writes only `ch_act_ld` with
+  `ch_act` clear, which is the abort form, so nothing is flushed on Linux's stop. What the IRIX driver's `hal2_stop_dma` does with the
+  flush bit is not recorded on this page.
+- **When the buffer pointer moves (unknown for PBUS).** The specification gives the GIO64 trigger rule (a receive channel
+  asks for the bus when the FIFO holds at least `highwater` bytes, or when the space left in the current buffer is below the
+  FIFO's byte count) and says the Ethernet receive count is written back only after a packet's last byte is in memory. It does
+  not say when the current buffer pointer of a PBUS channel advances relative to the stores. Reading it needs an idle
+  HPC3 (section 5.3 of the specification). Routes tried: the specification, Linux and NetBSD (neither reads the pointer
+  back; both use the interrupt).
+- **Channel endian semantics (established, specification section 1.4).** A channel's `little` bit changes "the GIO64 DMA
+  data transfer and the packing or unpacking of data between the device and the fifo", using the 64-bit byte numbering of
+  the section (big endian: byte 0 on bits 63:56; little endian: byte 0 on bits 7:0). It does not describe a 16-bit
+  PBUS device's lane order beyond that, so what HAL2 sees for `little` = 1 is still the open point above.
+- **Input select (inferred).** Bits 8 and 9 of codec B control 2 (`R_SEL`, `L_SEL`) choose the input per channel. Linux
+  never sets them: it writes the control word as zero in `hal2_mixer_create` and names the gain control "Mic Capture
+  Volume", so select 0 is the microphone input in Linux's expectation. No source names the jacks behind select 1. A
+  labelled-by-one-driver reading, so inferred.
+- **Gain and attenuation ranges (established for Linux's use).** The ADC gain fields are 4 bits (0 to 15, Linux's
+  `hal2_gain_info` maximum 15); the DAC attenuation fields are 5 bits in indirect register 0x1408 (right in bits 22:18, left in bits 27:23; 0 to 31, and
+  Linux presents 31 minus the field). Linux mutes by setting both fields to 31 and the mute bit, 0x400, and writes the ADC
+  control (0x1508) as zero at start (gain 0, both selects clear). The
+  headphone volume window (PBUS window 2, right at +0 and left at +4, 8-bit) is written only by NetBSD, once, with 0 ("master
+  volume to zero" in its comment): its range and the meaning of 0 are **unknown**. No source gives any HAL2 register's reset value.
+
 ## Not settled
 
 - The reset value of every register, and the state of `dma_end`, `dma_drv` and the generators before any software runs.
@@ -156,6 +189,9 @@ What the sources establish:
 - The converter parts behind the codec, the AES chips' register bits, the synth block (`synth` and `synth_c` are untouched by every shipped binary read here) and the unix timer.
 - The channel assignment of the AES receiver (inferred channel 2) and whether the audio module on the Indigo2 differs from the Indy's beyond the revision.
 - The byte order for a little-endian CPU (above).
+- Which jack input select 1 is, the headphone volume window's range, and when a PBUS channel's buffer pointer advances (see
+  "Recording, stopping and the volume ranges"). Routes tried: the HPC3 specification, Linux `hal2.c` and `hal2.h`, NetBSD
+  `haltwo.c` and `haltworeg.h`; no HAL2 specification is held.
 - The IP26 and IP28 `a2_dd.o` objects, which differ from the IP22 one in word size, were not compared.
 
 ## Sources
