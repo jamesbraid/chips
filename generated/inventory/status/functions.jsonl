@@ -21265,11 +21265,13 @@
 {"doc":"platforms/ip30/prom-keyboard-diagnostic.md#routines","grade":"named-only","row":97696,"section":"Routines","state":"To do"}
 {"doc":"platforms/ip30/prom-keyboard-diagnostic.md#routines","grade":"named-only","row":97704,"section":"Routines","state":"To do"}
 {"doc":"platforms/ip30/prom-keyboard-diagnostic.md#routines","grade":"named-only","row":97705,"section":"Routines","state":"To do"}
+{"doc":"platforms/ip30/prom-arcs-tree.md#node-records","grade":"named-only","row":98146,"section":"Node records","state":"To do"}
 {"doc":"platforms/ip30/prom-keyboard-diagnostic.md#routines","grade":"named-only","row":98365,"section":"Routines","state":"To do"}
 {"doc":"platforms/ip30/prom-keyboard-diagnostic.md#routines","grade":"named-only","row":98366,"section":"Routines","state":"To do"}
 {"doc":"platforms/ip30/prom-keyboard-diagnostic.md#routines","grade":"named-only","row":98367,"section":"Routines","state":"To do"}
 {"doc":"platforms/ip30/prom-keyboard-diagnostic.md#routines","grade":"named-only","row":98369,"section":"Routines","state":"To do"}
 {"doc":"platforms/ip30/prom-keyboard-diagnostic.md#routines","grade":"named-only","row":98415,"section":"Routines","state":"To do"}
+{"doc":"platforms/ip30/xio-slots.md#how-the-prom-probes-widgets","grade":"understood","row":98471,"section":"How the PROM probes widgets","state":"Done"}
 {"doc":"platforms/ip30/prom-keyboard-diagnostic.md#routines","grade":"understood","row":98748,"section":"Routines","state":"Done"}
 {"doc":"platforms/ip30/prom-keyboard-diagnostic.md#routines","grade":"named-only","row":98879,"section":"Routines","state":"To do"}
 {"doc":"platforms/ip12/README.md#prom-delay-calibration-and-the-divisor-at-0x3809d4","grade":"understood","row":100596,"section":"PROM delay calibration and the divisor at `0x3809d4`","state":"Done"}

@@ -67012,27 +67012,27 @@
     },
     {
       "address_unknown": 0,
-      "done": 3,
+      "done": 4,
       "grades": {
         "located": 0,
-        "named-only": 10,
+        "named-only": 11,
         "no-software-dependency": 0,
-        "understood": 3,
-        "undocumented": 1721
+        "understood": 4,
+        "undocumented": 1719
       },
       "multi_unit": 0,
       "out_of_scope": 0,
       "partial": 0,
       "pct_done": "0.2",
-      "pct_mentioned": "0.7",
+      "pct_mentioned": "0.9",
       "pct_partial_or_done": "0.2",
       "reused": 0,
       "rows": 1734,
       "shared_address": 0,
       "table": "functions in firmware/IP30prom.bin()",
       "templated": 0,
-      "to_do": 1731,
-      "understood_distinct": 3,
+      "to_do": 1730,
+      "understood_distinct": 4,
       "understood_with_open": 0
     },
     {
@@ -67345,39 +67345,39 @@
       "audited_real_pct": "85.0",
       "audited_sample": 20,
       "copies": 15953,
-      "copies_done": 1220,
-      "done": 947,
+      "copies_done": 1221,
+      "done": 948,
       "grades": {
         "located": 2802,
-        "named-only": 1679,
+        "named-only": 1680,
         "no-software-dependency": 0,
-        "understood": 947,
-        "undocumented": 9069
+        "understood": 948,
+        "undocumented": 9067
       },
       "multi_unit": 0,
       "out_of_scope": 91457,
       "partial": 2802,
       "pct_done": "6.5",
-      "pct_done_copies": "7.6",
-      "pct_mentioned": "37.4",
+      "pct_done_copies": "7.7",
+      "pct_mentioned": "37.5",
       "pct_partial_or_done": "25.9",
       "reused": 0,
       "rows": 14497,
       "shared_address": 18,
       "table": "functions",
       "templated": 3659,
-      "to_do": 10748,
-      "understood_distinct": 937,
+      "to_do": 10747,
+      "understood_distinct": 938,
       "understood_with_open": 187
     },
     {
-      "done": 665,
+      "done": 666,
       "grades": {
         "located": 1858,
-        "named-only": 137,
+        "named-only": 138,
         "no-software-dependency": 0,
-        "understood": 665,
-        "undocumented": 8972
+        "understood": 666,
+        "undocumented": 8970
       },
       "out_of_scope": 21681,
       "partial": 1858,
@@ -67388,8 +67388,8 @@
       "rows": 11632,
       "table": "functions (distinct names)",
       "templated": 1818,
-      "to_do": 9109,
-      "understood_distinct": 660,
+      "to_do": 9108,
+      "understood_distinct": 661,
       "understood_with_open": 154
     },
     {

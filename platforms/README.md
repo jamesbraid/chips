@@ -88,6 +88,7 @@
 |---|---|---|
 | [dual-processor.md](ip30/dual-processor.md) | IP30 dual-processor Octane: start-up, HEART and module facts | How a two-processor Octane (IP30 with two R10000 or R12000 parts) starts its second processor, what the HEART... |
 | [flash.md](ip30/flash.md) | IP30 boot flash | The IP30 boot PROM sits in flash that the Bridge chip drives. |
+| [prom-arcs-tree.md](ip30/prom-arcs-tree.md) | IP30 PROM: the ARCS component tree and its identifier strings | Question answered: which class, type, flags and identifier string does the Octane (IP30) 6.5.30 PROM give each node... |
 | [prom-boot-tune.md](ip30/prom-boot-tune.md) | IP30 PROM 6.5 Rev 4.17: the boot tune and the one read that checks it | What the Octane PROM does to the RAD audio chip at power-on, in what order, and why a single read of one register... |
 | [prom-console-input.md](ip30/prom-console-input.md) | IP30 PROM: keyboard detection and the console choice with no keyboard | Question answered: on an Octane (IP30), how does the PROM find out that no PS/2 keyboard is attached to the IOC3... |
 | [prom-environment.md](ip30/prom-environment.md) | IP30 PROM environment: the DS1687 NVRAM and the flash PDS | Question answered: where does the Octane (IP30) PROM keep its environment variables, how is the store protected, and... |
