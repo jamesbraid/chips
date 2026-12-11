@@ -661,6 +661,7 @@ Items an audit of peer questions found partly answered. Each is also stated, wit
 - **The 25-word PROM patch for an unidentified chip.** *[route: missing source]* The claim has no citation in this repository and no 25-word copy or patch loop is in the Rev E image. The processor-id patch is the only patch-like code found. Next: the origin of the claim.
 - **Indy bell.** *[route: software now: the IRIX X server and audio library, if their binaries are held]* The IP22 kernel's bell path is off on an Indy and the PROM's tone code is gated by the Full House test; the only Indy PROM sound is the HAL2 startup tune ([platforms/ip22/beeper.md](../platforms/ip22/beeper.md)). What rings an Indy's bell under IRIX, and which PROM event selects which of the three tunes, are not in the objects read.
 - **HAL2: little-endian recording byte order, jack select 1, headphone volume range and reset values.** *[route: hardware only; no software has run HAL2 from a little-endian CPU]* See [devices/hal2/README.md](../devices/hal2/README.md) ("Recording, stopping and the volume ranges" and "Not settled").
+- **IP22 EISA slots.** *[route: missing source for the EISA interface unit; hardware residue, read-only, for an empty slot]* The kernel reads only the four-byte ID of each EISA slot and no PROM reads any. Open: the interface unit's fields, the second I/O window, the connector count and an empty slot's read. See [questions/ip22-eisa-slots.md](ip22-eisa-slots.md).
 
 
 ## Octane PCI module and HEART (added with platforms/ip30/prom-arcs-tree.md and the xio-slots probe order)

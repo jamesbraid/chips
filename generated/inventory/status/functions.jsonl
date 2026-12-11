@@ -7949,6 +7949,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":32947,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/dm3/guest-software.md#3-nodes-the-unit-number-and-the-hardware-graph","grade":"named-only","row":32975,"section":"3. Nodes, the unit number and the hardware graph","state":"To do"}
 {"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":32977,"section":"What decides it (established)","state":"To do"}
+{"doc":"platforms/ip22/eisa-slots.md#eisaprobe-eisao-0x6f0-to-0x890-the-only-per-slot-read","grade":"named-only","row":32978,"section":"`eisaprobe` (`eisa.o` `0x6f0` to `0x890`): the only per-slot read","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":32981,"section":"Graded register table","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":32993,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":33013,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -12402,6 +12403,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":50618,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/dm3/guest-software.md#3-nodes-the-unit-number-and-the-hardware-graph","grade":"named-only","row":50646,"section":"3. Nodes, the unit number and the hardware graph","state":"To do"}
 {"doc":"platforms/ip20/vme.md#what-decides-it-established","grade":"named-only","row":50648,"section":"What decides it (established)","state":"To do"}
+{"doc":"platforms/ip22/eisa-slots.md#eisaprobe-eisao-0x6f0-to-0x890-the-only-per-slot-read","grade":"named-only","row":50649,"section":"`eisaprobe` (`eisa.o` `0x6f0` to `0x890`): the only per-slot read","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"understood","row":50652,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Done"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":50658,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":50659,"section":"Sources","state":"To do"}
@@ -15763,6 +15765,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":66592,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":66593,"section":"Sources","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":66598,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"platforms/ip22/eisa-slots.md#eisaprobe-eisao-0x6f0-to-0x890-the-only-per-slot-read","grade":"named-only","row":66602,"section":"`eisaprobe` (`eisa.o` `0x6f0` to `0x890`): the only per-slot read","state":"To do"}
 {"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":66607,"section":"Review (2026-11-23)","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":66611,"section":"Window and how it is reached","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":66612,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
