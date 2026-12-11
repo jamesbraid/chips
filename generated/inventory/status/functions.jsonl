@@ -61,7 +61,7 @@
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":102,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"understood","row":103,"section":"Small wrappers and one-register routines","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":107,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":108,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":108,"section":"Answer","state":"To do"}
 {"doc":"platforms/sn2/klconfig.md#the-structures-established-v53-and-v2612","grade":"named-only","row":110,"section":"The structures (established, `v5.3` and `v2.6.12`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":111,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":115,"section":"Readings: `IP27/unix`","state":"To do"}
@@ -3198,7 +3198,7 @@
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":11893,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":11895,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":11896,"section":"What the kernel does (established)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":11919,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":11919,"section":"Answer","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":11924,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/xbow/family.md#link-reset-who-issues-it-what-the-widget-sees-what-software-expects","grade":"named-only","row":11928,"section":"Link reset: who issues it, what the widget sees, what software expects","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#132-where-the-kernel-gets-the-reply","grade":"named-only","row":11930,"section":"13.2 Where the kernel gets the reply","state":"To do"}
@@ -3230,14 +3230,16 @@
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"located","row":12201,"section":"Readings: `IP27/unix`","state":"Partial"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":12202,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":12203,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
+{"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"understood","row":12207,"section":"Answer","state":"Done"}
 {"doc":"platforms/ip35/xio-graphics-dma.md#1-facts","grade":"named-only","row":12243,"section":"1. Facts","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":12270,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
+{"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":12272,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":12276,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":12277,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#widget-identity-and-where-the-pipe-appears","grade":"named-only","row":12373,"section":"Widget identity and where the pipe appears","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#the-one-wire-nic-identity-records","grade":"named-only","row":12376,"section":"The one-wire (NIC) identity records","state":"To do"}
 {"doc":"devices/crosstown-ktown/README.md#the-one-wire-nic-identity-records","grade":"named-only","row":12378,"section":"The one-wire (NIC) identity records","state":"To do"}
-{"doc":"platforms/ip35/graphics-widget-attach.md#ip35-graphics-widgets-which-crossbar-port-the-register-base-the-interrupt-and-the-infinitereality4-port-on-an-onyx-350","grade":"named-only","row":12379,"section":"IP35 graphics widgets: which crossbar port, the register base, the interrupt, and the InfiniteReality4 port on an Onyx 350","state":"To do"}
+{"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":12379,"section":"Answer","state":"To do"}
 {"doc":"devices/xbow/family.md#link-reset-who-issues-it-what-the-widget-sees-what-software-expects","grade":"named-only","row":12380,"section":"Link reset: who issues it, what the widget sees, what software expects","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":12396,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":12397,"section":"Sources","state":"To do"}
@@ -5327,7 +5329,7 @@
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18537,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":18538,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18542,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":18543,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":18543,"section":"Answer","state":"To do"}
 {"doc":"platforms/sn2/klconfig.md#the-structures-established-v53-and-v2612","grade":"named-only","row":18545,"section":"The structures (established, `v5.3` and `v2.6.12`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18546,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":18550,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
@@ -10352,7 +10354,7 @@
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":43909,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":43911,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":43912,"section":"What the kernel does (established)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":43935,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":43935,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"understood","row":43943,"section":"Odyssey graphics routines of the IP30 kernel","state":"Done"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":43947,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":43949,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
@@ -18803,7 +18805,7 @@
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83413,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":83414,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83417,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":83418,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"platforms/ip27/graphics-pipe-in-the-kernel.md#answer","grade":"named-only","row":83418,"section":"Answer","state":"To do"}
 {"doc":"platforms/sn2/klconfig.md#the-structures-established-v53-and-v2612","grade":"named-only","row":83420,"section":"The structures (established, `v5.3` and `v2.6.12`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83421,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83425,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
