@@ -329,11 +329,31 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
   output names match the four AD1843 output groups by count (LOUT1, LOUT2, HPOUT, MOUT), and the driver's mute pair (mono output and
   headphone together, under the first interface) fits "Speaker" and "Headphone" being the two outputs behind DAC1's pair
   (inferred; the report prints no pin names).
-- Unknown (closed as such): which AD1843 output pin (LOUT1, HPOUT, MOUT, LOUT2) goes to which
-  of the O2 jacks (side headphone, side RCA line out, rear line out), and whether the rear and side line outputs share a DAC. No document
-  held names a pin of the AD1843 on the board. Routes tried: the AD1843 data sheet, the technical report and hardware
-  reference guide above, the IRIX driver (`a3_dd.o`, whole init and output paths), and the Linux driver's port names. The wiring is not
-  in any software read.
+- Output pin to connector. No document held names an AD1843 pin on the board, so the wiring is **unknown** at the
+  level of the circuit. The sources point to one reading, **inferred** from four independent clues:
+  1. The data sheet's pin list (printed page 9) calls the outputs "Line Output #1" (LOUT1), "Line Output #2" (LOUT2,
+     differential), "Headphone Output" (HPOUT) and "Monaural Line Output" (MOUT). The report's codec box lists four
+     outputs, Headphone, Speaker, Line Out 1 and Line Out 2 (p. 31, figure 5-3), and the two line-out numbers match the
+     data sheet's.
+  2. The IRIX driver pairs them with converters. The first output port ("Speaker", "Speaker/Line Out", on the device
+     "AnalogOut") drives DAC1's gain and the mono and headphone mutes. The second ("LineOut2", "Line Out 2", on
+     "AnalogOut2") drives DAC2's gain only ([a3], `a3_start_subsys` and `a3_create_ifs`). The data sheet's routing
+     diagram (page 53) feeds DAC1's stage to LOUT1, HPOUT and MOUT and DAC2's to LOUT2, so Headphone, Speaker and Line
+     Out 1 share DAC1 and Line Out 2 is DAC2.
+  3. The Digital Video Option module's codec box lists one Line Out (report p. 34, figure 5-5) and the report says it
+     lacks the rear speaker output jack (p. 26). The analog modules list Line Out 1 and Line Out 2 and have that jack
+     (pp. 26 and 31). The extra output is therefore the rear jack.
+  4. The hardware reference guide gives the connectors: side RCA stereo line in and out, a side 3.5 mm headphone jack, and
+     a rear 3.5 mm stereo line out (007-3275-003, pp. 99 and 100, figure A-1). The report's specification list also calls
+     the internal speaker mono (p. 60), which fits MOUT.
+
+  Reading: side headphone jack on HPOUT, internal speaker on MOUT, side RCA line out on LOUT1, rear 3.5 mm stereo jack on
+  LOUT2 (a differential pair, so the board converts it). Not decided by any source: the circuit between pin and
+  connector, whether the speaker amplifier takes MOUT or a stereo pair (the report's block text says "stereo" on
+  p. 26 and "mono" on p. 60), and whether the side and rear line outs share a DAC (the driver's two ports say they do not).
+  Routes tried: the data sheet, the technical report, the hardware reference guide, `a3_dd.o` (whole init, port and
+  output paths), the Linux driver's port names, and `libaudio.so` (no jack names in its strings). The audio panel
+  binaries (`apanel` and kin) are not in any held install, so their labels could not be read.
 - The PDMNFT input, when high with the analog mixer off, lets the MIN input feed
   through to the mono output. When low it mutes that feed-through
   (established, [ad1843] pin text). The board wiring of this input is not
@@ -410,4 +430,4 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
 - The codec's sync pin labels (Sync[3] to Sync[1] or Sync[2:0]).
 - What makes the capture FIFO overflow, and whether it drops or overwrites
   samples (see DMA rings).
-- Which codec output pin feeds which O2 jack (see Analog routing and levels).
+- Which codec output pin feeds which O2 connector: a reading exists but no source confirms the wiring (see Analog routing and levels).
