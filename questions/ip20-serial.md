@@ -8,7 +8,7 @@ Status: **unknown** for everything below.
 
 - **Which pin carries the 3.672 MHz.** Every shipped program writes the baud rate generator source bit clear. The Zilog text does not give
   the bit's polarity. Route: the part's user manual (not held) or the Indigo schematic. NetBSD's `zs.c` names the constant the PCLK pin input rate but programs the same source bit clear, so its label does not settle the polarity.
-  Irrelevant to a model that takes the frequency. The Indy and Indigo2 programs (IRIX `zduart.o`, PROM 5.3 Rev E, Linux, NetBSD) use the same 3.672 MHz and also leave the bit clear; see [the Z85C30 page](../devices/z85c30/README.md#indy-and-indigo2-ip22-and-ip24).
+  Irrelevant to a model that takes the frequency. By the public NetBSD and Linux names for WR14 bit 1 (set is PCLK, clear is the RTxC pin), the clear bit selects RTxC (inferred; see the Z85C30 page). The Indy and Indigo2 programs (IRIX `zduart.o`, PROM 5.3 Rev E, Linux, NetBSD) use the same 3.672 MHz and also leave the bit clear; see [the Z85C30 page](../devices/z85c30/README.md#indy-and-indigo2-ip22-and-ip24).
 - **The third controller at `+0xd20`.** The PROM resets it and writes write register 5 zero; IRIX never initialises or services it. Both PROMs
   size their port loop from a routine that always returns 1, which selects four ports, and nothing reads the chip, so it is inferred absent.
   Whether the R4000 board fits it is not shown. Route: a hardware read, or the R3000 board's use of it.

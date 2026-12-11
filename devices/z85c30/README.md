@@ -49,8 +49,14 @@ WR12/WR13 time constant, then WR14 `0x01` (generator enabled, source bit clear; 
 console routine (`0xbfc03e00`..`0xbfc03fec`) writes `9 <- 0xc0`, `4 <- 0x44`, `3 <- 0xc0`, `5 <- 0xe2`, `11 <- 0x50`, `12 <- 0x0a`, `13 <- 0`, `14 <- 1`, `3 <- 0xc1`,
 `5 <- 0xea` and never writes 0 to WR14; IRIX writes WR14 `0` before the time constant (`zduart.o` `0x406c`..`0x4080`). Linux
 `ip22zilog.c` (`ZS_CLOCK 3672000`, divisor 16, `R14 = BRENAB`) and NetBSD `sgimips/dev/zs.c` (`PCLK 3672000`, "PCLK pin input clock rate") agree. The
-frequency is therefore established as what every program assumes. Which pin carries it (PCLK or RTxC) stays **unknown**: every shipped write leaves the source
-bit clear and the held data sheet does not fix its polarity, as on the Indigo ([questions/ip20-serial.md](../../questions/ip20-serial.md)). Nothing was measured.
+frequency is therefore established as what every program assumes. Which pin carries it: every shipped write leaves WR14 bit 1 clear and WR11 bit 7 clear, and the
+held data sheet text does not fix the polarity ([questions/ip20-serial.md](../../questions/ip20-serial.md)). The public NetBSD `sys/dev/ic/z8530reg.h`
+names that bit "BRG clock taken from PCLK" when set and "from RTxC* pin or xtal osc" when clear (WR11 bit 7 chooses between a crystal and a TTL oscillator on RTxC), and
+Linux `drivers/net/hamradio/scc.c` sets the same bit with the comment "BRG source = PCLK". By those names the shipped code selects the **RTxC pin, with a TTL
+oscillator** (WR11 bit 7 clear) as the generator input, so the 3.672 MHz arrives on RTxC and not on PCLK. That is **inferred**: it rests on public driver names for the bit,
+and NetBSD `sgimips/dev/zs.c` calls 3.672 MHz "PCLK" while programming the bit clear, so that label disagrees with the bit's own name. A model that takes the frequency
+is unaffected. Nothing was measured. Read again for this pass: PROM 5.3 Rev E `0xbfc03f6c` to `0xbfc03f88` (WR14 `1`) and `0xbfc242b0` to `0xbfc242f0`
+(time constant from `0x3807c0` = 3672000).
 
 IRIX `du_init` also stores `0x30` ORed into its shadow of the IOC write register (`0x1fbd9878`) before touching the chip (`zduart.o` `0x92c`..`0x93c`); Linux
 names bits 5 and 4 there "UART mode, 1 = PC, 0 = Mac" for the two ports (`SGIOC_WRITE_U0AMODE`, `U1AMODE`; established for the store, the meaning is
