@@ -72,8 +72,10 @@ in Linux, and the parallel-port control and status registers come in the opposit
 both keyed on the identification dword `0x000310a9` (`0x1fc45f7c`, from `0x1fc45fe0` to `0x1fc45fe8`, and `0x1fc4662c`, whose ladder ends with the same id at `0x1fc467a4`). Each
 reads the head's Device(n) low word at `+0x204 + 8n` (n is the device number, less one on a PIC), clears its low bits with an `and` and ORs in the window offset: in
 `0x1fc4662c` the mask is `0xffffe000` and the OR is `0x1000 | (BAR0 >> 20)`, stored at `0x1fc46724`; in `0x1fc45f7c` the mask is `0xfffff000` and the OR is
-`(BAR0 >> 20) | (widget << 4)`, stored at `0x1fc460d8` and `0x1fc46144`. Bits 31:13 (and bit 12 in the second routine, before its OR) therefore keep whatever the
-head held, including bit 13 (device swap) and bits 19 and 20 (the two DMA swap bits); the PROM writes none of them. The PROM's own diagnostic (`0x1fc4ca98`, `0x1fc4d0e4` to
+`(BAR0 >> 20) | (widget << 4)`: the masked store is at `0x1fc460d8`, and the OR is stored at `0x1fc46144` as a plain `or` with no mask of its own, into the word read back
+after the masked store (so bits 11:0 are already zero). Bits 31:13 (and bit 12 in the second routine, before its OR) therefore keep whatever the
+head held, provided the OR operand has nothing above bit 11. It has none for a device number of 0 to 7: the window code is at most `0x10` on any branch and the widget byte, shifted by 4, at most `0xff0`.
+The device number is the routine's third argument; it indexes the eight-register Device array and the 4 KiB configuration windows, which is the basis for that range (inferred; the six callers' values were not traced). The kept bits include bit 13 (device swap) and bits 19 and 20 (the two DMA swap bits); the PROM writes none of them. The PROM's own diagnostic (`0x1fc4ca98`, `0x1fc4d0e4` to
 `0x1fc4d180`) compares Device(0) to Device(3) low words with `0x18001000` ORed with the device's offset code, which sets bits 28, 27 and 12 only: so the swap bits are expected
 clear at reset (inferred: the routine only reads, and a read after firmware set-up is not a reset value). No other store to a Device register exists in the CPU PROM
 (scan of every non-stack store with displacement `0x40` to `0x7c` and `0x200` to `0x23c`, each base traced; see [the PROM interrupt-register page](../../platforms/ip35/prom-bridge-interrupt-stores.md)).
