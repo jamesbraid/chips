@@ -1,9 +1,8 @@
 # IP30 boot flash
 
 The IP30 boot PROM sits in flash that the Bridge chip drives. This page records what the published
-Bridge specification settles about that interface and what it leaves open. The register bits are in
-`devices/bridge/registers-extra.toml`. The fitted flash part is not identified in this repository, and the PROM's
-own flash code has not been read here, so nothing below says how software uses the flash.
+Bridge specification settles about that interface, what the PROM's own flash code does (last section), and what is left open.
+The register bits are in `devices/bridge/registers-extra.toml`.
 
 Sources: Bridge ASIC specification rev 4.0 (3/27/97), `references/documents/specs/bridge-asic-specification-rev4.0.pdf`.
 The file is a scan with no text layer; the pages cited were read as images.
@@ -55,17 +54,38 @@ comment saying a damaged flash may have to be recovered from the second address.
 
 ## Unknown
 
-- The fitted flash part and its size.
+- The fitted flash part's marking and size. The PROM accepts only one identifier pair (next section), which is the LH28F800SU's; that the fitted chip is one is inferred.
 - The board wiring of `FLASH_SELECT`, the upper address lines and the chip-select routing.
 - The Crosstalk response to a refused flash write.
 
 ## Not imported
 
-- The Sharp LH28F800SU command interface. The part is not identified on any SGI board here, and a
-  manufacturer's command table would describe the wrong chip if the board carries another.
-- The flash identification and programming sequences the IP30 PROM issues. The IP30 PROM image is not
-  held in this clone, and repository facts come from the binaries and published sources.
 - Board wiring of the alternate flash window at `0xe00000` (the probe is described above; the wiring is not in any source held).
 - Crosstalk read and write size rules for the flash window. The passages read (printed pages 6, 12,
   13, 20, 21, 55, 88) do not state them. Chapter 6 (error cases, printed pages 77 to 84) and section
   8.3 (PCI operations, printed pages 98 to 100) are the next place to look.
+
+## What the PROM does to the flash (PROM 4.17, `IP30prom.bin`; program addresses; read in full unless noted)
+
+The PDS layout and append rules are on [the PROM environment page](prom-environment.md#flash-pds-variables). This section is the bus-level sequence under them.
+The first-stage copy of the same code sits near `0x9fc0eedc`; the main-stage addresses are given.
+
+- **The part is identified by the Sharp LH28F800SU's identifier pair (established; part inferred).** The probe (`0x9fc61938`) sends `0x9090` (read identifier) through the command routine and
+  accepts the part only when halfword 0 is `0x00b0` and halfword 1 is `0x66a8` (`0x9fc61954` to `0x9fc61968`). The Sharp data sheet (SMT96107, printed p. 9) lists those two values for the
+  LH28F800SU in x16 mode. It tries the flash base and then base `+ 0x200000` ("flash part not found at 0x%x or 0x%x"), as the Bridge section above says.
+- **Command set.** Every command is a 16-bit store with the command byte repeated in both halves, at the block or word address (Sharp data sheet printed p. 10, command table): `0xffff` read array,
+  `0x9090` identifier, `0x7070` read status, `0x5050` clear status, `0x2020` then `0xd0d0` block erase and confirm, `0x4040` then the data halfword at the target address word write. (`0x7171` is also
+  written once in the status branch, purpose not decoded.) The ready test is bit 7 of the low status byte, and the routine accepts only a status byte of exactly `0x80`; anything else clears the
+  status register (`0x5050`) and returns an error (`-2` for erase, `-3` for program). The erase and program waits poll a free-running counter against a limit (`0x02faf080` for erase). The routine ends every
+  operation with `0xffff`, so the array is readable between operations.
+- **Write enable and side bits (established; meaning inferred).** The routine at `0x9fc60e14` first reads the Bridge control word at physical `0x1f000024` (widget 15) and ORs in bit 31, `FLASH_WR_EN`,
+  with a read back, and stores the saved copy back on exit (`0x9fc60ea8`). It also drives IOC3 general-purpose pins 0 and 1 (IOC3 base `0x1f600000`, registers `+0x40` and `+0x44`): erase entry writes 0 to pin 0 and 1 to
+  pin 1, program entry writes 0 to both, and exit leaves pin 0 = 1 and pin 1 = 0 on success or pin 0 = 0 and pin 1 = 1 on failure. What the pins gate (a program-voltage or write-protect control) is **unknown**.
+- **The routine runs from RAM.** Its code, `0x9fc60e14` to `0x9fc6137c`, is described by a relocation record at `0x9fc9bae4` and copied to a RAM area on first use (`0x9fc616f4`, body not read; the PROM prints
+  "flash_io is too big for bss_flash_io, reloc_size" if it does not fit). The wrapper at `0x9fc6137c` calls it through a pointer and brackets the call with a flag word at `+0x85c` in the same state block
+  (set by `0x9fc50dfc`, cleared by `0x9fc50d48`; what they do is not decoded, so that they mask interrupts is inferred). The flash base comes from `+0x848` of the block, which also supplies `0xf0000` below.
+- **A fresh PDS header (`0x9fc622b4`, first-stage copy `0x9fc0eedc`).** The PDS block is the 64 KiB block at flash base `+ 0xf0000`. To start a fresh PDS the PROM builds the 24-byte header in RAM: magic
+  `0x46504453` at `+0`; the erase count plus one at `+4` (the count is read and written back through the NVRAM counter routines `0x9fc61ed8` and `0x9fc61f84`); 14 timestamp bytes at `+8`; and at `+22` the
+  complement of a 16-bit sum over the 24 bytes taken with that field zero (`0x9fc88100`). It then programs the 24 bytes with one `0x4040` pass at `+0xf0000` (the halfword count is inferred from the 24-byte length). This matches the layout on the environment page.
+  The append of an entry (word 0, then the data) and the compress pass were not re-read in the binary; the environment page's description rests on source.
+- **Unknown here:** the erase and program time-outs in time units, the meaning of the pins, and what the PROM does on a verify failure beyond printing "verify failure at flash address 0x%x".

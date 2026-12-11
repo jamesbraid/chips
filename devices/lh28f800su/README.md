@@ -2,8 +2,8 @@
 
 Status: transcribed from the published Sharp datasheet, *LH28F800SU 8M Flash Memory*, SMT96107
 (May 1996), printed pages 1 to 14. Page numbers are printed pages, which match the PDF pages. Every claim below
-was re-read against the published PDF. No source examined here ties this part to any SGI board, so the board that carries it and its
-pin wiring are unknown. The constants, command opcodes and status fields are in `devices/lh28f800su/registers.toml`, and the
+was re-read against the published PDF. The one tie to an SGI board is the Octane (IP30) PROM, which accepts only this part's identifier pair `0x00b0` and `0x66a8` and issues this command set
+([IP30 flash](../../platforms/ip30/flash.md#what-the-prom-does-to-the-flash-prom-417-ip30prombin-program-addresses-read-in-full-unless-noted)); the pin wiring is unknown. The constants, command opcodes and status fields are in `devices/lh28f800su/registers.toml`, and the
 generated reference is `devices/lh28f800su/registers.md`. The 512 KiB part that O2 boards carry is on the
 [AT29C040A page](../at29c040a/README.md), and the AMD AM29LV800B named in the base board note is in [baseio.md](../baseio/README.md).
 
