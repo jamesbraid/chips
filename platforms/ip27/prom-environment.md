@@ -81,6 +81,16 @@ Read in the IRIX 6.5.30 `unix.IP27` (`rtodc` `0xc0000000000487b0`, `wtodc` `0xc0
   There is no pivot: two-digit years 0 to 99 give 1970 to 2069. A field out of range (seconds or minutes 60 or more, hours 24 or more, date 32 or more, month 13 or more) prints a warning and the kernel sets 1998. The IP35 kernel
   uses 1968 and the IP35 monitor 1970 ([IOC4 byte bus](../../devices/ioc4/bytebus-clock.md)); do not reuse that kernel's base here.
 
+### The leap-cycle cell at `0x3883`
+
+**Established** for what IRIX does with it, **unknown** for the PROMs: neither the IO6 PROM nor the node PROM names `0x3883` (no load or store of that offset in either image; the IO6 clock routine at `0x11c20468` does not touch it).
+
+- IRIX reads it in `rtodc` (`get_nvreg(0x3883)`, `0xc00000000004897c`) after the clock bytes. The values it accepts are 1 and 2. Any other value prints a warning (`cmn_err`, `0xc000000000048df0`) with the value and makes `rtodc` call `wtodc` to repair it (`0xc000000000048b5c`).
+- IRIX writes it in `wtodc` (`set_nvreg(0x3883, f + 1)`, `0xc000000000048f90`), then updates the NVRAM checksum (`update_checksum`, `0xc000000000048fa0`). `f` is 0 or 1, so the cell holds 1 or 2. It is chosen from the year modulo 4, the leap-year
+  flag of the year written, and whether the month is before March (the branch tree at `0xc000000000048f58` to `0xc000000000049334`; the full truth table was not derived, so which years give 2 is **inferred**).
+- Because it lies inside the checksummed area (`0x0e` to `0x7fd0`), a HAL that writes the cell must also redo the checksum, or the IO6 PROM reinitialises the variables on the next boot. A HAL that does not write it leaves the value the last IRIX or the factory put there; the IRIX read tolerates that.
+- Why IRIX keeps it is not stated by any held source: the chip's two-digit year runs on its own leap rule (every year divisible by 4) while the 1970 base shifts the leap years by two, so a cell tied to year modulo 4 and to March is consistent with a correction for that, but that is a reading, not a statement.
+
 ## The checksum
 
 One byte at `0x04bc`. It is a rotating XOR over the area from `0x0e` up to, not including, `0x7fd1`:
