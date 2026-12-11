@@ -16,13 +16,12 @@ not settle it, with the route that would.
   `0x7e80` and `wtodc` at `0x8104`.
 - **IRIX 6.5-base, `usr/cpu/sysgen/IP28boot/kernel.o`** (ELF64), routines `rtodc` at `0x6eb0` and
   `wtodc` at `0x7078`.
-- **Linux, `drivers/rtc/rtc-ds1286.c`** (public driver, Library root `linux`, revision not recorded by
-  the Library). Its `ds1286_read_time` and `ds1286_set_time` are the cross-check below.
+- **Linux, `drivers/rtc/rtc-ds1286.c`** (public driver, Linux 5.3, commit `4d856f72c10e`). Its `ds1286_read_time` and `ds1286_set_time` are the cross-check below.
 - The IRIX 6.5.30 IP22 and IP28 sysgen trees do not carry these objects (6.5.30 has a one-file
   `IP22boot`, and no `IP28boot`). The 6.5-base objects and the 6.5.22 IP22 object are the ones read, and the three stock PROMs.
 - The DS1286 datasheet is not in the Library, so no register-level fact here comes from it.
 
-Disassembly was made with the MIPS objdump in the toolchain container (`retools/tools/re-run`).
+Disassembly was made with a MIPS objdump.
 
 ## Access window (established from the code)
 

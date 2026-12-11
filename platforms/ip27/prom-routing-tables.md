@@ -202,10 +202,11 @@ registers `0x10`, `0x18` and `0x20` in the global block. Inferred.
 
 ## How to repeat
 
+Unpack the payload of `root/firmware/ip27prom.img` (SGI Version 6.156) from the PROM image, then point `IP27_PAYLOAD` at it:
+
 ```
-retools/tools/re-run python3 retools/tools/prom/promkit unpack root/firmware/ip27prom.img --out .cache/o --label p156
-retools/tools/re-run sh -c 'IP27_PAYLOAD=.cache/o/p156.ip27prom.bin python3 platforms/ip27/replay/ip27_route_replay.py \
-    2node-null-router 3node 4node 8node-square 16node-cube 32node-cube'
+IP27_PAYLOAD=<unpacked ip27prom payload> python3 platforms/ip27/replay/ip27_route_replay.py \
+    2node-null-router 3node 4node 8node-square 16node-cube 32node-cube
 ```
 
 `ip27_route_replay.py --check` asserts the Hub numbers and the forwarding result recorded above for the small topologies.
