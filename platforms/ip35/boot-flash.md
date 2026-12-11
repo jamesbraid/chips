@@ -82,7 +82,17 @@ and 0x1fc13034. Method: `objdump` of the payload, nothing run.
 | The probe routines read have no board-class branch, so the same probe runs on Fuel, Origin 350, Tezro and Onyx 350. A machine whose part answers the query as above is accepted; that the part on each of the four is a CFI part is therefore **inferred** for any machine whose `flash` run has printed no "Unknown manufacture/device code" warning. | inferred | no capture of that run is held |
 | Before the query the flasher merges the flash configuration block's two timing words (offsets 0x2c and 0x3c, read from `0x900000001800008c` and `0x900000001800009c`) into the node register at `0x9200000001fa0008 + (nasid << 33)`: low 48 bits become `timing_2c | timing_3c << 8 | 0xffff0c020000`. That the register is the flash timing register is inferred from the two sources. | established (stores); inferred (role) | 0x1fc1ef20 to 0x1fc1ef70 |
 
-What this leaves unknown: the part number, the manufacturer and the capacity split between the two 8 MB positions. The query
+The IRIX 6.5.30 IP35 kernel has the same probe and does not read an id either: `cfi_probe` (`kernel.o` `0xa0b8`, 448 bytes, read in full) resets the part (write `0xf0`,
+`cfi_reset` `0xa098`), then requires the query bytes at halfword indexes `0x10` to `0x12` to be `Q`, `R`, `Y`, the primary command set (indexes `0x13`/`0x14`) to be 2 and 0, interface code
+(index `0x28`) bit 1, takes the device size from index `0x27` (`1 << n`, stored at record +8) and up to four erase regions from indexes `0x2c` on, and returns -6 for any other answer.
+The same object's other routines (`cfi_erase_sector` `0xa278`, `cfi_write` `0xa3b8`, `cfi_read`, `cfi_validate`, and the static helpers named by strings `cfi_x16.c`, `cfi_enter_cfiquery`, `cfi_enter_program`,
+`cfi_perform_op`) were located but not read; no id string or autoselect use was seen in the probe, which is the only routine that identifies the part. So no shipped binary (PROM 6.210 flasher, IRIX kernel probe) reads a manufacturer or device id, and no string in either
+names a flash part (searched: `Am29`, `29LV`, `28F`, `M29`, `AT49`, `SST` as part names, none).
+
+What this leaves unknown: the part number, the manufacturer and the capacity split between the two 8 MB positions, **on the Fuel, Origin 350, Tezro and Onyx 350 alike**. The answer
+for each of the four is: unknown, no shipped binary or published specification decides it. What the binaries do fix is the common contract: a CFI-query AMD-command-set part, 16-bit
+capable, at least 2 MiB, at most four erase regions. The raw mode word at flash `+0x64` of an Onyx 350 (and of a Tezro) is likewise unknown
+([the board-class page](../../questions/ip35-board-class-and-flash-record.md), section 7); the table in the PROM gives no row for an IP53 board. The query
 answers "AMD command set, x16, at least 2 MiB per device"; it does not name the part, and the PROM reads no id.
 
 Smallest test to settle the part: a photograph of the flash markings (read-only, no software). Software alternative: perform the
