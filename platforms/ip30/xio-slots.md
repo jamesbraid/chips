@@ -104,10 +104,26 @@ inferred (the listing marks no board as primary or secondary; the slot follows f
   walking widgets from 15 down, so the highest widget is head 0. Inferred.
 - Neither driver knows the slot letters.
 
+## How the PROM probes widgets
+
+Read in the 6.5.30 PROM listing (`platforms/ip30/prom.bin`, program addresses; established). The tree builder for the `heart` adapter (`0x9fc5b9e4`) calls the
+per-widget routine `0x9fc5b938` for widgets 15 down to 9 in that order, stopping before 8 (the loop at `0x9fc5ba1c` to `0x9fc5ba3c`); widget 14 is therefore tried
+although nothing answers there. For each widget the routine calls the link test `0x9fc6b0d4` first, which:
+
+1. reads the Crossbow link registers for that port: the low word of the auxiliary status at `+0x13c + 0x40 * (widget & 7)` must have bit 5 (`0x20`) set and the low
+   word of the link status at `+0x114 + 0x40 * (widget & 7)` must have bit 31 (alive) set (`0x9fc6b098`); if either is clear the widget is skipped and nothing is
+   read from it;
+2. otherwise does three guarded 4-byte reads (`0x9fc71414`, whose zero-on-success convention is inferred from how the caller branches) at widget offsets `0x04`, `0x4c`
+   and `0x24` of its 16 MiB window (`0x9000000010000000 + widget * 0x1000000`). All three must succeed for the widget to be reported present (`0x9fc6b190`). If any
+   one fails, the routine reads the Crossbow link status read-and-clear alias (`+0x12c`), ANDs the link control word (`+0x10c`) with `0xfffcfe1d` and reports the widget
+   absent (`0x9fc6b120` to `0x9fc6b148`).
+
+So a widget is read only after the Crossbow reports its link alive, and the guarded read exists as a second line of defence; which of the two failure signals a
+guarded read of an empty window produces is the open HEART question ([HEART refused-access errors](../../questions/README.md)). A present widget's id word is then passed to the install routine `0x9fc4c3f8`.
+
 ## Unknown
 
 - SSI, SSE and ESSI: which widget they report. No capture with locations. An `hinv -m` from such a board would settle it.
 - PCI-XTALK adapter in a slot other than D, or on an original Octane: no capture. An `hinv -m` with the adapter in A, B or C would settle it.
 - A board at widget 12 on a VPro Octane2: inferred unused; an Octane2 `hinv -m` showing one would settle it.
 - A second head in D on an Octane: the two-ESI capture above shows one at 10, which the flier forbids. A second capture would show whether it is a one-off.
-- The order in which the IP30 PROM probes widgets 9 to 15 was not examined. A trace or disassembly of the PROM scan would settle it.
