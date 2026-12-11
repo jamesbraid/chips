@@ -52603,7 +52603,7 @@
       "rows": 42,
       "shared_address": 0,
       "table": "functions in IP35/usr/cpu/sysgen/IP35boot/eeprom.o",
-      "templated": 42,
+      "templated": 41,
       "to_do": 0,
       "understood_distinct": 0,
       "understood_with_open": 0
@@ -67365,7 +67365,7 @@
       "rows": 14497,
       "shared_address": 18,
       "table": "functions",
-      "templated": 3660,
+      "templated": 3659,
       "to_do": 10748,
       "understood_distinct": 937,
       "understood_with_open": 187
@@ -67387,7 +67387,7 @@
       "reused": 0,
       "rows": 11632,
       "table": "functions (distinct names)",
-      "templated": 1819,
+      "templated": 1818,
       "to_do": 9109,
       "understood_distinct": 660,
       "understood_with_open": 154

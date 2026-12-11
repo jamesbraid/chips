@@ -1717,6 +1717,7 @@
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":3668,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":3669,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":3670,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
+{"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":3671,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":3672,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":3673,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":3674,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
@@ -6291,6 +6292,7 @@
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":21193,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":21194,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":21195,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
+{"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":21196,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":21197,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":21198,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":21199,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
@@ -8903,6 +8905,7 @@
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":35369,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":35370,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":35371,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
+{"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":35372,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":35373,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":35374,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":35375,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
@@ -12683,6 +12686,7 @@
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":51905,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":51906,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":51907,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
+{"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":51908,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":51909,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":51910,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":51911,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
@@ -17734,7 +17738,7 @@
 {"doc":"devices/bedrock/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"located","row":79802,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"Partial"}
 {"doc":"devices/bedrock/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"located","row":79803,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"Partial"}
 {"doc":"devices/bedrock/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"located","row":79804,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"Partial"}
-{"doc":"devices/bedrock/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"located","row":79805,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"Partial"}
+{"doc":"platforms/ip35/ioc3-ethernet-address-source.md#2-what-ibrick_mac_addr_get-reads-eepromo-0x1444","grade":"located","row":79805,"section":"2. What `ibrick_mac_addr_get` reads (`eeprom.o` 0x1444)","state":"Partial"}
 {"doc":"devices/bedrock/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"located","row":79806,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"Partial"}
 {"doc":"devices/bedrock/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"located","row":79807,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"Partial"}
 {"doc":"devices/bedrock/readings/IP35-eeprom.o.md#readings-ip35usrcpusysgenip35booteepromo","grade":"located","row":79808,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/eeprom.o`","state":"Partial"}
@@ -19860,6 +19864,7 @@
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":86216,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":86217,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":86218,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
+{"doc":"devices/ice1724/README.md#converters-on-the-gpio-port-revolution-path","grade":"named-only","row":86219,"section":"Converters on the GPIO port (Revolution path)","state":"To do"}
 {"doc":"devices/ak4355/README.md#akm-ak4355-six-channel-dac-dmediapro-dm8-inferred","grade":"named-only","row":86220,"section":"AKM AK4355 six-channel DAC (DMediaPro DM8, inferred)","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":86221,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":86222,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
