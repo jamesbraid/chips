@@ -84,6 +84,38 @@ use.
 - The onboard AIC functions use vendor and device ID `9004:8078` (inferred:
   public AIC drivers). Their revision and subsystem IDs are unknown.
 
+### What the PROM leaves in the onboard SCSI functions' configuration space
+
+Read from the stock 4.18 PROM (the 431872-byte image, SHA-256 `11230c35...fb23c`): the bridge install and slot scan
+(`0x81011f28` to `0x81012218`), the configuration accessors (read `0x81011c74`, write `0x81011d88`, whole bodies) and the
+Adaptec driver's chip set-up (`0x8101a268`, called from `0x8101a0d4`). The image has nine calls to the write
+accessor: three in the scan, four in the chip set-up and one status clear each in the driver's attach and error paths
+(`0x8101a1b0`, `0x81019d84`); all were read. Other PROM revisions were not compared.
+
+- **Access.** A configuration cycle is a 32-bit address word written to `0x1f080cf8` (through the uncached window) and
+  the data word at `0x1f080cfc`: `0x80000000 | device << 11 | offset`. Byte and halfword accesses are
+  read-modify-write of the containing word. Established.
+- **Scan.** Devices 1, 2 and 3 on bus 0, in that order. For each device whose vendor halfword is neither 0 nor `0xffff`
+  the scan first writes the command register as 0 (`0x8101207c`), then probes the six base address registers at `0x10`
+  to `0x24`: write all ones, read back, **skip the register if bit 0 of the read-back is set (an I/O register) or its
+  size mask is empty, and otherwise write `0x80000000 | next` and add the size rounded up to 4 KiB (at least 4 KiB) to
+  `next`**. `next` starts at `0x1000` and is shared by all devices (`0x81011fac`, `0x81012110` to `0x81012124`).
+  Established. The ROM base register (`0x30`) is not touched.
+- **Result for the two `9004:8078` functions.** The chip's first base register is an I/O register and its second a 4 KiB
+  memory register (inferred: the AIC-7870 data book's register description; see [aic7880](../../devices/aic7880/README.md)).
+  So **BAR0 is never assigned**: the PROM writes it all ones and leaves it there; its read-back would be `0xffffff01`
+  by that description (inferred). **BAR1 is `0x80001000` on device 1 and `0x80002000` on device 2.** The driver's
+  register base is `0xa0000000 | (0x1a000000 + next)`, i.e. CPU `0x1a001000` and `0x1a002000`, through the memory
+  window in the aperture section below (`0x810193bc` to `0x810193cc`). Established for the arithmetic, inferred for which register is which.
+- **Command register.** 0 after the scan, then `0x0046` from the chip set-up (`0x8101a28c`, `0x8101a290`): memory
+  decode, bus master and parity-error response; I/O decode is not enabled. Established. The set-up also writes
+  `0xe900` to the status register to clear the error bits it names, byte `0x0c` (cache line size) = `0x20` and byte
+  `0x0d` (latency timer) = `0x10`. Established. The interrupt line register (`0x3c`) is never written.
+- **Not the expected values.** Nothing in this image produces I/O addresses `0x1000` and `0x1100`: `0x1000` is only the
+  allocator's start and the offset of device 1's memory window. A driver for this machine should read the base
+  registers, not assume them, and must either use the memory register or assign an I/O address and set command bit 0
+  itself. What IRIX does after the PROM, and whether a different PROM revision assigns I/O registers, is unknown.
+
 ### Interrupt routing
 
 The chip's external interrupt table (printed page 166) and its CRIME bit
