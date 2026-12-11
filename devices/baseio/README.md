@@ -179,6 +179,17 @@ lookup fails is skipped. The clock-write routine also updates a leap-cycle marke
 inferred (IRIX kernel disassembly [8]). The reads use a base address saved at boot and do not depend on the lookup.
 A board whose slot name is not `baseio` would therefore skip NVRAM writes, but no real board has been tested this way.
 
+## The Ethernet address on the IOC3 one-wire bus (Origin 200, Origin 2000)
+
+Read in the IRIX 6.5.30 `unix.IP27` (`nic_eaddr` `0xc000000000069ab0`) and the IO6 PROM (`io6prom.img`, load `0x11c00000`, the same routine around `0x11c32a44`). **Established** for the sequence; the part behind family `0x91` is **unknown**.
+
+- The routine enumerates the bus with Search ROM (`nic_next` `0xc000000000069128`) and takes the first part whose family byte is `0x04`, `0x06`, `0x08`, `0x09`, `0x0a`, `0x0c`, `0x89` or `0x91` (the compare chain at `0xc000000000069b4c` to `0xc000000000069b74`; PROM `0x11c32a44` to `0x11c32a70`).
+  The IP30 PROM accepts the same set ([IP30 PROM environment](../../platforms/ip30/prom-environment.md)). For family `0x91` the path sets the serial pointer and goes to the common read.
+- **The read command is `0xf0` with address bytes `0x00` and `0x00`** (three byte writes, `0xc000000000069ba4`, `0xc000000000069bb4`, `0xc000000000069bc4`; PROM `0x11c32aa0`, `0x11c32ab0`, `0x11c32ac0`), the same for every accepted family,
+  then 14 byte reads. The routine does not send Skip ROM (`0xcc`) or Match ROM (`0x55`) here; the part selected by the search is read directly. On the DS2502 `0xf0` is Read Memory ([DS2502](../ds2502/README.md)); that family `0x91` follows the same command is an assumption from the code, because no datasheet for family `0x91` is held.
+- Checks: byte 0 must be `0x8d` (`0xc000000000069c28`), byte 1 must be `0x0a` (`0xc000000000069c44`), and a CRC-16 over bytes 1 to 13 must come out `0xb001` (`0xc000000000069c38`, `0xc000000000069c78`).
+  The six address bytes are bytes 11 down to 6 of the 14, in that order (`lbu 11(buf - i)` for i = 0 to 5, `0xc000000000069c88` to `0xc000000000069ca8`).
+
 ## Panel connectors
 
 These are the connectors of the BaseIO-G panel, as the Onyx2 Deskside owner's guide [2] and the theory manual [1] list them.
