@@ -1,7 +1,7 @@
 # IP22 beeper: a PC-style speaker on the Indigo2's EISA I/O space
 
 What rings the keyboard bell on the Indigo2 (Full House) and why the Indy has no equivalent register. Read from the IRIX 6.5.22 IP22 kernel
-object `kernel.o` (the `IP22boot` set) as disassembly, and from the published MC and IOC2 specifications. Labels as in
+object `kernel.o` (the `IP22boot` set; sha256 `f41fddca9da2e0888aeef95383ec785fd7c4b4feb63df00a684b2f9ce61e7c80`), the keyboard objects `pckbd.o` (member of `keyboard.a`, sha256 `cac7dc3ad691b6c754139671dd5ef093b295fb914ee14a7d7ed677ecb5f34cc7`) and `pckeyboard.o` (member of `tportpckbd.a`, `237c3bf4c5191201da16791d372a7a91d3536a2f3024c41c27d0acc0db4f6d8c`) as disassembly, and from the published MC and IOC2 specifications. Labels as in
 [AGENTS.md](../../AGENTS.md); the second rating is the manual-page one (*software expectation* for what IRIX does, *established* for the
 address map).
 
@@ -12,7 +12,9 @@ address map).
   KSEG1 addresses `0xa0080000 + port`, so port `p` is the byte at physical `0x00080000 + p`. *Established.*
 - **The ports are the PC-AT numbers (inferred).** The kernel uses ports `0x42`, `0x43` and `0x61`, the numbers of the PC-AT timer's counter 2 data,
   timer control, and the speaker-control byte. No held document lists the Indigo2's EISA system board registers, so the identification with the
-  AT's 8254 and port 0x61 rests on the numbers and on how the code uses them. *Inferred.*
+  AT's 8254 and port 0x61 rests on the numbers and on how the code uses them. *Inferred.* On the PC layout port `0x61` bit 0 gates counter 2 and
+  bit 1 (`0x02`) is the speaker-enable (data) bit, not the gate. The kernel sets bit 0 once at initialisation and sets and clears bit 1 around each
+  tone; reading bit 0 as the counter-2 gate is **inferred** from that layout, and so is bit 1 as speaker enable.
 
 ## What the kernel does (established)
 

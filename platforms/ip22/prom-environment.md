@@ -166,7 +166,7 @@ Independent review on 2026-11-18 by a reviewer who did not write this page. Revi
 
 ## DS1386 path in the IP24 image
 
-Read in the IP24 5.3 Rev B10 image (`333a0b2e…`, loaded at `0xbfc00000`), disassembled with the toolchain container's objdump. Labels as above; rating
+Read in the IP24 5.3 Rev B10 image (sha256 `333a0b2e39bb828a28a758b6f633ae7290030129dc747297a1be68dc317b86ae`, 524288 bytes, loaded at `0xbfc00000`), disassembled with the toolchain container's objdump. Labels as above; rating
 *software expectation* for what the stock PROM does.
 
 - **Write: one 32-bit store per byte (established).** The routine at `0xbfc11144` takes the battery-RAM offset in `a0`, a count in `a1` and a

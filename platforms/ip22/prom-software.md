@@ -316,11 +316,17 @@ added for `-p`. Unknown: the meaning of `-b` beyond that it selects a different 
 
 Read in the IP22 5.3 Rev E image from the disassembly. Labels as above; the second rating is the manual-page one.
 
-- **The cache-error vector reports and stops; it decodes nothing (established).** With Status.BEV set (the reset value the PROM writes,
-  `0x30410000`), a cache error enters at `0xbfc00200 + 0x100 = 0xbfc00300`, which is `j 0xbfc00f1c`. That code is `b 0xbfc00f34` with
-  `li a0,2` in its delay slot. At `0xbfc00f34`, if `s8` is non-zero the PROM clears it and jumps to the address it held (a recovery hook that
-  the memory and bus probes set); otherwise it spins in a one-instruction loop (`0xbfc00f48`). The TLB-refill vector
-  `0xbfc00200` enters the same code with `a0` = 3 and the XTLB-refill vector `0xbfc00280` with 4; the general vector `0xbfc00380` goes to a
+- **The PROM's slot at `0xbfc00300` reports and stops; it decodes nothing (established for the code).** The image has a table of
+  8-byte jump slots from `0xbfc00000`. The slot at `0xbfc00300` is `j 0xbfc00f1c`, which is `b 0xbfc00f34` with `li a0,2` in its delay
+  slot. At `0xbfc00f34`, if `s8` is non-zero the PROM clears it and jumps to the address it held (probably a recovery hook that the
+  memory and bus probes set; inferred); otherwise it spins in a one-instruction loop (`0xbfc00f48`). How the slot is reached: the R4000/R4400
+  manual's cache-error exception process (printed p. 120, Figure 5-15, PDF page 150) sets PC to `0xBFC00200 + 0x100` when Status.BEV (SR bit 22) is 1,
+  which is `0xbfc00300`, so the slot is the processor's own BEV cache-error vector for those parts (established for the R4000 family; R4600 and
+  R5000 not checked). Nothing in the image reaches the slot by software: a search of both PROM images for a `j` to `0xbfc00300` and for the word
+  `0x9fc00300`, `0xbfc00300` or `0x1fc00300` found none. The slots at `0xbfc00100` and `0xbfc00180` are not that vector; both go to the catch-all at
+  `0xbfc007d8` (IP24 image: `0xbfc007c4`). (An independent check proposed `0xbfc00100` as the BEV cache-error
+  vector; the manual page above says otherwise for the R4000 family, so this page keeps `0xbfc00300`.) The TLB-refill slot
+  `0xbfc00200` enters the same code with `a0` = 3 and the XTLB-refill slot `0xbfc00280` with 4; the general slot `0xbfc00380` goes to a
   longer handler at `0xbfc00e0c` (not read), and a stub at `0xbfc00f14` loads 1. The report routine at
   `0xbfc03a80` prints "Exception: <vector=Normal>", "<vector=ECC>" (a0 = 2, the cache-error vector), "<vector=UTLB Miss>" (3) or "<vector=XUT>" (4)
   (the strings at `0xbfc03d70`), then EPC, ErrEPC, BadVaddr, RA, Cause, Status, and CacheErr, CpuParityErr (MC register at `0xbfa000ec`) and

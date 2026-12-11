@@ -31,7 +31,7 @@ marking on an Indy board photograph would settle it. Unknown until then.
 - **OpenBSD** `sys/arch/sgi/hpc/if_sq.c` at the `references/code/openbsd` pin (`7011342f6a72`).
 The commits named in earlier versions of this page were not submodules here and were not checked.
 - **IRIX 6.5 base release**, IP22 Ethernet driver object, as in the HPC3 sheet.
-- **IRIX 6.5.22**, IP22 Ethernet driver object `if_ec2.o` (the `IP22boot` set): `seeq_init` (0x358), the probe in
+- **IRIX 6.5.22**, IP22 Ethernet driver object `if_ec2.o` (the `IP22boot` set; sha256 `83bafab865f7c61ea68d302781cbc95f1394cbe284c233cd291335eb959e42b0`): `seeq_init` (0x358), the probe in
   `if_ecedtinit` (0x2a60) and the collision read in `if_ecintr` (0x1478), read as disassembly. Read for the gap, bank and
   control items below only; the interrupt handler was not compared with the base release.
 
@@ -89,7 +89,7 @@ Writes in bank 2:
   flag, bit 3 the multicast hash filter, bit 4 receives short frames, bit 5 enables and clears the no-carrier
   flag. Linux and NetBSD agree on every bit. Writing 0 and then 1 to an enable bit clears the counter or flag.
   The IRIX driver loads `0x37` (bits 0, 1, 2, 4, 5: `if_ecedtinit` 0x2b38 to 0x2b3c, the same byte as Linux), adds bit 3
-  (`0x08`) when the multicast hash is used (`seeq_init` 0x504), and toggles bit 0 around each counter read and bit 5 in
+  (`0x08`) when the multicast hash is used (`ori` at `seeq_init` 0x500, stored at 0x504), and toggles bit 0 around each counter read and bit 5 in
   `check_carrier` (0xca8), all by clearing then restoring the stored byte. Established as what IRIX writes.
 - 4: configuration. NetBSD's header gives the positions: bit 0 ignore the last four address bits, 1 auto-pad to 60 bytes,
   2 no preamble, 3 do not receive own frames, 4 no CRC, 5 AutoDUPLEX (ignore carrier), 6 write the CRC to the FIFO, 7 fast

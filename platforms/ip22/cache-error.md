@@ -6,8 +6,10 @@ manual-page one. The stock PROM's own handling is in [the PROM page](prom-softwa
 
 ## Where the exception goes
 
-With Status.BEV set the cache-error exception vector is `0xbfc00200 + 0x100 = 0xbfc00300`; with BEV clear it is `0xa0000000 + 0x100`
-(MIPS R4000/R4400 User's Manual, doc. 007-2489-001, printed p. 120). The R4000 manual's register is read-only and "loaded when a Cache Error
+With Status.BEV set the cache-error exception vector of the R4000 and R4400 is `0xbfc00200 + 0x100 = 0xbfc00300`; with BEV clear it is
+`0xa0000000 + 0x100` (MIPS R4000/R4400 User's Manual, doc. 007-2489-001, printed p. 120, Figure 5-15; the Library PDF page is 150). The IP22 PROM's
+slot at `0xbfc00300` is a jump into its exception report; nothing in the image jumps to the slot, so only the processor reaches it. The slots at
+`0xbfc00100` and `0xbfc00180` go to the PROM's catch-all handler and are not that vector. The R4000 manual's register is read-only and "loaded when a Cache Error
 exception is asserted" (printed p. 116). *Established* for the R4000 family.
 
 ## R4000 and R4400 (established, MIPS R4000/R4400 User's Manual, printed pp. 116 and 117, Figure 5-12 and Table 5-10)
