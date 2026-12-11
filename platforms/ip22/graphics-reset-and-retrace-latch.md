@@ -7,7 +7,7 @@ Labels follow [AGENTS.md](../../AGENTS.md). Nothing here was measured on hardwar
 ## Sources
 
 - IRIX 6.5.22 `IP22boot/gr2.a` (sha256 `6e4dde1c...0aa2`), `gr2.o` functions `Gr2Reset` (`0x0`), `gr2_retr_intr` (`0x130`) and `Gr2RetraceInterrupt` (`0x218`), each read to its return. The 6.5 base-set `gr2.a` (sha256 `19ef07c2...f228`) has the same three stores to `0xbfbd984c` and the same `0xbfbd901f` read-modify-write pairs (found by search, not re-read in full).
-- `IP22boot/ng1.a` of the 6.5 base set (sha256 `2cab6999...962b`), `newport.o` functions `ip22_newportRetrace` (`0x15b8`), `ip24_newportRetrace` (`0x165c`), `ip22_newportInterrupt` (`0x1754`), `ip24_newportInterrupt` (`0x1830`), `ng1_init` (`0x1cbc`) and `newportRetraceHandler` in `newport_retrace.o` (`0x40`), read to their returns. `ng1.a` has no store to the memory controller.
+- `IP22boot/ng1.a` of the 6.5 base set (sha256 `2cab6999...962b`), `newport.o` functions `ip22_newportRetrace` (`0x15b8`), `ip24_newportRetrace` (`0x165c`), `ip22_newportInterrupt` (`0x1754`), `ip24_newportInterrupt` (`0x1830`), `ng1_init` (`0x1cbc`) and `newportRetraceHandler` in `newport_retrace.o` (`0x40`), read to their returns; also `ng1_dma_intr` (`0x1684`) and `ng1_error` (`0x1eb8`) in `newport.o`, `ng1dmatimeout` in `newport_dma.o` (`0x530`) and the GIO64 arbitration store in `newport_init.o` (`0x188`). The retrace and interrupt-acknowledge paths store nothing to the memory controller; the DMA, error and probe paths do (table below).
 - IRIX 6.5.22 `IP22boot/kernel.o` `getsysid` (`0x34f0`) for the flags the drivers branch on.
 - IP22 PROM 5.3 Rev E (sha256 `7b3eb338...cd8a`): the reset routine at `0xbfc1b18c`, the memory-controller pulse at `0xbfc04634` and the graphics probe at `0xbfc1a7a0`.
 - Published: IOC2 chip specification (Alessi, 28 May 1993), printed pp. 7, 16 to 17 and 22.
@@ -22,14 +22,15 @@ Labels follow [AGENTS.md](../../AGENTS.md). Nothing here was measured on hardwar
 
 | Who | Sequence | Where |
 |---|---|---|
-| PROM | clear bit 10, delay 5 microseconds, set bit 10, delay 30000 microseconds | `0xbfc04634`, called at `0xbfc006f4` and `0xbfc046a0` |
-| PROM, graphics board init | on an Indy (sysid bit 0 clear): clear bit 10, delay 5, set bit 10, then the board probe | `0xbfc1b20c` to `0xbfc1b254`; the Indigo2 branch before it pulses `PORT_CONFIG` bit 1 or 2 |
+| PROM | clear bit 10, delay 5 (inferred: microseconds), set bit 10, delay 30000 (inferred: microseconds) | `0xbfc04634`, called at `0xbfc006f4` and `0xbfc046a0` |
+| PROM, graphics board init | on an Indy (sysid bit 0 clear): clear bit 10, delay 5 (inferred: microseconds), set bit 10, then the board probe | `0xbfc1b20c` to `0xbfc1b254`; the Indigo2 branch before it pulses `PORT_CONFIG` bit 1 or 2 |
 | Kernel, `Gr2Reset` | on an Indy Elan: clear bit 10, delay 10 microseconds, set bit 10 | `gr2.o 0x7c` to `0xc4` |
-| Kernel, Newport | none: `ng1.a` never stores to the memory controller | search of all five members |
+| Kernel, Newport, retrace path | none: the retrace handlers only read REX3 `STATUS` | `ip22_newportRetrace`, `ip24_newportRetrace`, `ip22_newportInterrupt`, `ip24_newportInterrupt`, `newportRetraceHandler` |
+| Kernel, Newport, `ng1_error` | on an Indy (not Full House): clear bit 10, `us_delay(10)`, set bit 10, the same pulse as `Gr2Reset`. On either machine, when a driver flag bit 1 is set it then masks the slot out of the GIO64 arbitration word at `0xbfa00084` and writes the saved word back | `newport.o 0x20a8` to `0x20dc`, `0x1fb4` to `0x1ff4` |
 
-Each store is a read-modify-write of the whole word with a bus flush (`flushbus`) after the first store. **Established** for the sequences; that bit 10 low is the reset state rests on the memory-controller specification, section 5.1, cited on the memory-controller page.
+Each store is a read-modify-write of the whole word with a bus flush (`flushbus`) after the first store. The Newport kernel's other memory-controller stores are not resets: `ng1_dma_intr` writes 0 to the DMA cause register (`0xbfa00164`, at `0x16ec` and `0x172c`) and 1 to the DMA restart register (`0xbfa02044`, at `0x16f8`), `ng1dmatimeout` writes 0 to both (`newport_dma.o 0x54c`, `0x550`), and the probe stores the GIO64 arbitration word (`newport_init.o 0x194`). **Established** for the sequences, where the delays are in the unit the called routine's name gives (`us_delay`, kernel) and, for the PROM, in the unit its delay routine's arithmetic suggests: the routine at `0xbfc0f118` scales its argument by 1000 and divides by a per-iteration cost taken from a calibration (`0xbfc0f0a0`) whose source was not read, so microseconds for the PROM's 5 and 30000 is inferred; that bit 10 low is the reset state rests on the memory-controller specification, section 5.1, cited on the memory-controller page.
 
-On an Indigo2 the same two drivers pulse `PORT_CONFIG` (byte `0x1fbd901f`, INT2 base `0x1fbd9000`): `Gr2Reset` clears the slot's reset bit (`0x02` for the graphics slot, `0x04` for the second slot), delays 10 microseconds and sets it again (`gr2.o 0x0` to `0x78`); the PROM does the same with a 5 microsecond delay (`0xbfc1b1a4` to `0xbfc1b204`). **Established.**
+On an Indigo2 the same two drivers pulse `PORT_CONFIG` (byte `0x1fbd901f`, INT2 base `0x1fbd9000`): `Gr2Reset` clears the slot's reset bit (`0x02` for the graphics slot, `0x04` for the second slot), delays 10 microseconds and sets it again (`gr2.o 0x0` to `0x78`); the PROM does the same with a delay argument of 5 (`0xbfc1b1a4` to `0xbfc1b204`; microseconds inferred, as above). **Established** for the sequence.
 
 ## The retrace latch
 
