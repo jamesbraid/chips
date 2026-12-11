@@ -86,14 +86,80 @@ exceeded", `0x1fc64320`; hop count by `0x1fc238dc`).
   bits 3:0) is the exit port, 1 to 6, that the `k`-th router on the path sends the message out of. A zero nibble ends the path: the hop count is the number of nonzero nibbles from the bottom (`0x1fc238dc`). A word of 0
   is valid and means the router the sending Hub hangs on.
 - **What a nibble names.** The path starts at the router attached to the sending Hub, so the Hub's own link contributes no nibble (`0x1fc1dbc4`: a Hub source is replaced by its neighbour router). The last nibble is the port of the last router that faces the target.
-  The target can be a router (the sender's own router is word 0) or a Hub (the last nibble is that router's port to the Hub, 1 or 2).
-- **How it is built.** `0x1fc1dad4` searches by iterative deepening from depth 1 to 15, trying a router's ports 6 down to 1 at each level (`0x1fc1d9ac`), so it finds a shortest path and breaks ties toward the higher port. Each level
+  The target can be a router (the sender's own router is word 0) or a Hub (the last nibble is that router's port to the Hub: 5 or 4 on the module wiring below, 1 or 2 in the replay's synthetic topologies).
+- **How it is built.** `0x1fc1dad4` searches by iterative deepening from depth 1 to 14 (the loop leaves when the depth counter reaches 15, `0x1fc1db80`), trying a router's ports 6 down to 1 at each level (`0x1fc1d9ac`), so it finds a shortest path and breaks ties toward the higher port. Each level
   prepends its port (`0x1fc46f2c` computes `port | (path << 4 * hops(port))`, which leaves the last hop lowest), and the finished word is nibble-reversed (`0x1fc1d984`) so the first hop is lowest. The result is cached in a 1024-entry table
   indexed by destination (`0x1fc46b84`). Failure returns -1.
-- **Worked words for a four-node deskside** (inferred for a real machine: they follow the numbering rule above and one assumed link port `p`, 3 to 6, used on both routers). From the master Hub on router 0: the router itself is `0`;
-  the partner Hub on router 0 is the other Hub port (`1` or `2`); the far router is `p`; node 2 (router 1's port 2) is `p | 2 << 4` and node 3 (port 1) is `p | 1 << 4`. With `p` = 6 these are `0x26` and `0x16`.
+- **Worked words for a four-node deskside, first version** (inferred: the same rule on a wiring assumed here, not read). The assumed wiring put the Hubs on ports 1 and 2 of each router and one link port `p`, 3 to 6, on both routers.
+  From the master Hub on router 0: the router itself is `0`; the partner Hub on router 0 is the other Hub port (`1` or `2`); the far router is `p`; node 2 (the far router's port 2) is `p | 2 << 4` and node 3 (port 1) is `p | 1 << 4`. With
+  `p` = 6 these are `0x26` and `0x16`. The rule is right; the wiring is not the module's. The next subsection redoes the words on the ports the PROM itself expects (Hubs on 5 and 4, link 6), where they are `0x56` and `0x46`.
 - **What the wrappers pass.** The remote read and write wrappers (`0x1fc5a7a0`, `0x1fc5a854`) take a topology index, not a node number, and look the word up with the master as source (`0x1fc46b84` with source 0). The access runs through the same
   store sequence as the kernel's `vector_write_node` in [the Hub page](../../devices/hub/README.md) (data, vector, age, parameters).
+
+### Route words for the Origin 2000 module wiring, and the two statements of the rule
+
+Two statements of the vector word disagreed on the numbers: the first version of the worked example above (`0x26`, `0x16`) and the vector table in QEMU's manual page for the SN0 router
+(commit `e92e24c418d6` of its maintained branch, `docs/system/mips/sgi/hardware/router.rst`, "Table 6-1" of *Origin200/2000 IP27 PROM Technical Reference Manual*, 108-0170-001, p. 6-3, as that page
+restates it; that manual was not opened here). QEMU's table lists, from N1 or N2: N1 `5`, N2 `4`, N3 `0x56`, N4 `0x46`, R1 `0`, R2 `6`; from N3 or N4 the node words swap and R1 is `6`, R2 `0`.
+
+**Verdict: one rule, two wirings. Neither statement has the nibble order or the hop count wrong.**
+
+| Point | PROM | QEMU's table | Same? |
+|---|---|---|---|
+| Nibble order | first hop lowest, last hop highest | "one per nybble, in reverse order", `0x512` leaves port 2 first | yes |
+| What a nibble is | exit port, 1 to 6, of the next router on the path | output port number | yes |
+| Hop count | nonzero nibbles from the bottom (`0x1fc238dc`) | 2 nibbles for a node on the other router | yes |
+| Sender's own link | no nibble: a Hub source is replaced by its router (`0x1fc1dbc4`) | none: `0x4` is one hop | yes |
+| Hub ports and link port | assumed 1 and 2, link `p` | 5 and 4, link 6 | no, wiring only |
+
+*Derivation of the order (established, `0x1fc1d9ac`, `0x1fc1dad4`, `0x1fc46f2c`, `0x1fc238dc`, `0x1fc1d984`).* The search is recursive. At each router it takes an exit port `e` and calls `0x1fc46f2c(e, path)`, which returns
+`e | path << 4 * hops(e)`; `hops` of one nonzero nibble is 1, so the new port goes in the lowest nibble and everything found earlier moves up. After the target is found the top-level routine
+calls `0x1fc1d984` (`0x1fc1dbb4`), which rebuilds the word by taking the lowest nibble first and shifting the result up: it reverses the nibbles. So the search builds last hop lowest and the stored
+word is first hop lowest. For N1 to N3: the first router (R1) exits on 6, giving `0x6`; the second (R2) exits on 5, giving `5 | 0x6 << 4` = `0x65`; the reversal gives `0x56`.
+The sender's Hub is not a nibble: the routine swaps a Hub source for its neighbour router (`0x1fc1dbc4`) before it searches, and a target equal to that router is word 0 (`0x1fc1dbe0`).
+
+*An independent constant (established for the bytes; the reading of the word is inferred).* The routine at `0x1fc470a0`, which probes the partner Hub on the same Crossbow, builds its route not by searching but as
+`0x1fc46f2c(6, 4 or 5)` (`0x1fc470e0` to `0x1fc470f4`), that is `0x46` or `0x56`, with bit 0 of a per-node value (`0x1fc5485c`) choosing 5 over 4, and passes it unreversed with register offset `0x600100` to
+`0x1fc53954`. The one-hop branch (`0x1fc4712c` to `0x1fc47160`) uses the bare `4` or `5`, the opposite choice for the same bit (the other board on the same router). So the shipped PROM puts node boards on router ports 4 and 5 and the inter-router link on port 6, the wiring QEMU's table
+and machine use, and writes a first hop of 6. Read with the last hop lowest, `0x56` would have the first router leave on 5, straight into a Hub that cannot forward the second nibble; only first hop lowest reaches the partner (inferred).
+
+*Where the first version came from.* It assumed Hub ports 1 and 2, because the replay's synthetic topologies hang the Hubs there. With node ports `n` and link `p` the word for a Hub on the far router is `p | n << 4`:
+`6 | 2 << 4` = `0x26` for the old assumption, `6 | 5 << 4` = `0x56` for the module. This probe never uses ports 1 and 2 for a Hub; the replay's port 1 and 2 topologies remain valid as tests of the numbering and table code, not as the module's wiring.
+
+*One real difference.* QEMU's table lists a vector for a node to itself (N1 `5` from N1, N2 `4` from N2). The PROM's search returns none when source and target are the same Hub (`0x1fc1db00`; the cache front end `0x1fc46b84` also returns -1 when source and target are both record 0),
+so those cells are not something it computes. They are what the rule gives if the packet turns round in the sender's own router. This is a gap in what the PROM asks, not a disagreement.
+
+**Wiring QEMU's machine builds** (its catalogue entry `origin2000-deskside`, three and four nodes; port numbers in the topology file and the generated machine list agree): router R1 port 5 to N1, port 4 to N2, port 6 to R2 port 6; R2 port 5 to N3, port 4 to N4. Three nodes have no N4.
+With this wiring the PROM's own numbering code (replay) gives R1 number 0, R2 number 2, and N1 to N4 the Hub numbers 0, 1, 2, 3: the Hub on the higher port takes the lower number, as it does for ports 2 and 1 in the first version.
+
+**Words from the PROM's rule on that wiring** (inferred, as a computation: N1's row was derived by hand above, and the PROM's own search, `0x1fc1dad4` with skip count 0, run unchanged in the replay on this wiring returns every word in the table).
+Rows are the sender; `-` is a self cell the PROM does not compute, with QEMU's value in brackets.
+
+| From \ to | N1 | N2 | N3 | N4 | R1 | R2 |
+|---|---|---|---|---|---|---|
+| N1 | `-` [`5`] | `0x4` | `0x56` | `0x46` | `0x0` | `0x6` |
+| N2 | `0x5` | `-` [`4`] | `0x56` | `0x46` | `0x0` | `0x6` |
+| N3 | `0x56` | `0x46` | `-` [`5`] | `0x4` | `0x6` | `0x0` |
+| N4 | `0x56` | `0x46` | `0x5` | `-` [`4`] | `0x6` | `0x0` |
+
+With three nodes drop the N4 column and row; every remaining cell is unchanged. What each word says (low nibble first):
+
+| Word | Nibble 0 | Nibble 1 | Reaches |
+|---|---|---|---|
+| `0x0` | none | none | the router the sender hangs on |
+| `0x4`, `0x5` | the sender's router exits on 4 or 5 | none | the partner Hub on the same router (N2 or N1 from the other; N4 or N3 on the far router) |
+| `0x6` | the sender's router exits on 6, the link | none | the other router |
+| `0x56` | exit 6 to the other router | that router exits on 5 | the Hub on its port 5 (N3 from N1 or N2; N1 from N3 or N4) |
+| `0x46` | exit 6 | exit 4 | the Hub on its port 4 (N4 from N1 or N2; N2 from N3 or N4) |
+
+**Who asks.** Every caller of the cache front end passes source record 0, the master Hub, and skip count 0 (`0x1fc49078`, `0x1fc4ac80`, `0x1fc4b114`, `0x1fc4c92c`, `0x1fc4db50`, `0x1fc4e9d0`, `0x1fc4f068`, and the
+wrappers at `0x1fc5a7c8` and `0x1fc5a87c`). So the PROM computes only the master's row: N1's when N1 is the boot node. The other rows are the same routine given another source, which the PROM never does.
+
+**Ratings.**
+
+- The rule, including nibble order, hop count and the missing nibble for the sender's link: **established** from the PROM addresses above.
+- The words for this wiring: **inferred** (a computation from the rule and QEMU's port assignment, checked by running the PROM's search; the hardware's own reading of the word, and the module's real port wiring beyond what `0x1fc470a0` expects, are not established).
+- QEMU's table, `5 4 0x56 0x46 0 6` and its swap: **as stated on QEMU's page**, which rates it established from the printed table. It agrees with the rule in every cell the PROM can compute, so no correction is needed; the self cells are outside what the PROM computes.
 
 ## Numbering (`0x1fc4def0`)
 
@@ -116,8 +182,8 @@ exceeded", `0x1fc64320`; hop count by `0x1fc238dc`).
 - Afterwards the main routine adds the `NASIDOffset` environment value to every Hub number and switches the machine to coarse
   regions when a number reaches 64 (`0x1fc51dc4` to `0x1fc51df0`; [prom-node-numbering.md](prom-node-numbering.md) step 6).
   Established.
-- Not settled: Hubs on router ports other than 1 and 2 (the published router has two node ports,
-  *Theory of Operations* p. 58, so a real machine has none), meta routers (flag bit 0) and more than 64 Hubs: four link
+- Replay with the Hubs on ports 5 and 4 and the link on 6 (the module wiring above, which `0x1fc470a0` expects) numbers and forwards correctly, and gives the higher port the lower Hub number.
+- Not settled: Hubs on router ports other than 1, 2, 4 and 5, meta routers (flag bit 0) and more than 64 Hubs: four link
   ports allow at most 32 Hubs in a replayed cube, so the replay cannot exercise the coarse path.
 
 ## Routes and table values (`0x1fc4dd10`, `0x1fc1e3ec`)
@@ -209,4 +275,5 @@ IP27_PAYLOAD=<unpacked ip27prom payload> python3 platforms/ip27/replay/ip27_rout
     2node-null-router 3node 4node 8node-square 16node-cube 32node-cube
 ```
 
-`ip27_route_replay.py --check` asserts the Hub numbers and the forwarding result recorded above for the small topologies.
+`ip27_route_replay.py --check` asserts the Hub numbers and the forwarding result recorded above for the small topologies, and the vector words for the Origin 2000 module wiring.
+`ip27_route_replay.py --vectors origin2000-4node origin2000-3node` prints the PROM's vector word for every source and target pair.

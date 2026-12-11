@@ -301,6 +301,11 @@ def topo_cube(dim):
 def topo_16node_cube(): return topo_cube(3)
 def topo_32node_cube(): return topo_cube(4)
 
+def topo_origin2000_deskside(nodes):
+    # the wiring QEMU builds: node ports 5 and 4 on each router, the routers joined on port 6 at both ends
+    h = [("R1", 5), ("R1", 4), ("R2", 5), ("R2", 4)]
+    return {"R1": 0, "R2": 0}, [("R1", 6, "R2", 6)], h[:nodes]
+
 def topo_3node():
     r, l, h = topo_4node()
     return r, l, h[:3]
@@ -323,6 +328,8 @@ TOPOLOGIES = {
     "4node-master-port2": topo_4node_master_port2,
     "4node-link-ports-5-6": topo_4node_link_ports_5_6,
     "4node-master-on-far-router": topo_4node_from_far_router,
+    "origin2000-3node": lambda: topo_origin2000_deskside(3),
+    "origin2000-4node": lambda: topo_origin2000_deskside(4),
     "8node-square": topo_8node_square,
     "16node-cube": topo_16node_cube,
     "32node-cube": topo_32node_cube,
@@ -339,8 +346,39 @@ EXPECT = {   # hub numbers in discovery order, as recorded in prom-routing-table
 }
 
 
-def check():
+def vectors(rp, t, ridx, hubs):
+    """The word the PROM's path search (0x1fc1dad4, skip count 0) returns for every source and target record,
+    -1 for none. The PROM itself only asks with source record 0, the master Hub."""
+    names = {}
+    for h, rn, p in hubs:
+        names[h] = "%s.p%d" % (rn, p)
+    for n, i in ridx.items():
+        names[i] = n
+    return names, {(a, b): rp.call(0x1fc1dad4, [K0 | TAB, a, b, 0]) for a in names for b in names}
+
+
+# Words for the master on router R1 port 5 (N1), then every other source, from the PROM's search.
+VECTORS = {
+    "origin2000-3node": {("R1.p5", "R1.p4"): 0x4, ("R1.p5", "R2.p5"): 0x56, ("R1.p5", "R1"): 0x0, ("R1.p5", "R2"): 0x6},
+    "origin2000-4node": {("R1.p5", "R1.p4"): 0x4, ("R1.p5", "R2.p5"): 0x56, ("R1.p5", "R2.p4"): 0x46,
+                         ("R1.p5", "R1"): 0x0, ("R1.p5", "R2"): 0x6, ("R2.p5", "R1.p5"): 0x56},
+}
+
+
+def check_vectors():
     bad = 0
+    for name, want in VECTORS.items():
+        rp, t, ridx, hubs, links = run(name, quiet=True)
+        names, words = vectors(rp, t, ridx, hubs)
+        inv = {v: k for k, v in names.items()}
+        ok = all(words[(inv[a], inv[b])] == w for (a, b), w in want.items())
+        print("%-28s vectors %s" % (name, "ok" if ok else "FAIL"))
+        bad += not ok
+    return bad
+
+
+def check():
+    bad = check_vectors()
     for name, want in EXPECT.items():
         rp, t, ridx, hubs, links = run(name, quiet=True)
         got = [t.id(h) for h, _, _ in hubs]
@@ -383,5 +421,12 @@ if __name__ == "__main__":
         sys.exit(__doc__ + "\nTOPOLOGY: " + ", ".join(TOPOLOGIES))
     if sys.argv[1] == "--check":
         sys.exit(1 if check() else 0)
+    if sys.argv[1] == "--vectors":
+        for a in sys.argv[2:]:
+            rp, t, ridx, hubs, links = run(a, quiet=True)
+            names, words = vectors(rp, t, ridx, hubs)
+            for (a_, b_), w in sorted(words.items(), key=lambda kv: (names[kv[0][0]], names[kv[0][1]])):
+                print("%-7s -> %-7s %s" % (names[a_], names[b_], "none" if w == -1 else "%#x" % w))
+        sys.exit(0)
     for a in sys.argv[1:]:
         run(a)
