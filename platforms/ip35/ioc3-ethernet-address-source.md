@@ -1,7 +1,8 @@
 # IP35 IOC3 Ethernet address: which source IRIX 6.5.30 uses and the IO8 board-record layout
 
 On the Origin 300 and the Fuel the IOC3's Ethernet address does not come from the IOC3. IRIX asks the I/O brick's controller: the Origin 300
-reads a text field of the IO8 board information area, the Fuel reads the controller's system serial number. This page records the route
+reads a text field of the IO8 board information area, the Fuel sends the controller's system-serial request, which its controller answers with the address
+(section 3). This page records the route
 selection, the byte layout of the board information area, and what stays unknown.
 
 Grades: **established** (read in full in a shipped binary or a published page), **observed** (a published capture), **inferred**,
@@ -25,7 +26,10 @@ not, the Fuel would take the one-wire route 2a. The IO9 machines (Origin 350, On
 reads its own address (the kudzu repository's IP35 `tg` driver page).
 
 On the Origin 300 and the Fuel the one-wire part of the IOC3 is therefore not read by IRIX on the normal path. Whether an IO8 or a Fuel
-IO carries a one-wire part is **unknown**, and no shipped software depends on it.
+IO carries a one-wire part is **unknown**: no shipped software depends on it. Routes tried: the IRIX route selection above (one-wire only for a path
+without `Ibrick`), the PROM (`nic_get_eaddr` and `nic_eaddr` exist in the PROM only as the Ethernet NIC test messages near `0x1fc88dc0`; the boot path does not read an
+address, and the BaseIO monitor only checks the 08:00:69 prefix, see [the BaseIO page](prom-baseio-io9-init.md)), and the L1 firmware, which
+holds the address in an I2C EEPROM on both machines (section 2 and section 3), so a one-wire part is not needed to produce it.
 
 ## 2. What `ibrick_mac_addr_get` reads (`eeprom.o` 0x1444)
 
@@ -68,10 +72,26 @@ area at EEPROM 0x18, 0x58 bytes). The guide's older record has the area at EEPRO
 layouts and are not reconciled: **unknown** which layout a given board carries. A reader should parse by structure as IRIX does, not
 by fixed offset.
 
-## 3. What stays unknown, and the smallest test
+## 3. What the Fuel's controller answers to request 8 (established, L1 1.44.0 package 1)
+
+The earlier reading that the Fuel asks for "the system serial number" is correct as a request code but the reply is not a serial: the Fuel's controller
+(board type `A`, the type the PROM maps `IP34` to) installs a hook that answers request 8 with the Ethernet address text from a dedicated I2C EEPROM
+named `MAC` (the controller's record 1: bus selector 2, wire address `0xa0`, 512 bytes). The twelve hex digits (no separators) are returned for the
+zero argument the handler passes; the colon form `xx:xx:xx:xx:xx:xx` sits in a second buffer and is not returned to this request. The text is loaded once per
+controller start and the EEPROM wins over the controller's stored copy (setting `0x68`). The Origin 300's controller (type `4`) installs no such hook, so
+its request 8 returns the stored system serial and IRIX takes the board-area route of section 2. Addresses, strings, the default image and the error
+paths: the sysco repository's `software/firmware/l1/serial-number-requests.md`, section "Request 8 on a Fuel returns the Ethernet address".
+
+Consequences for the IRIX code of section 1: route 2c always gets the twelve-digit form from this controller, so the colon branch (byte 2 equal to `:`) and the
+"first 12 characters" fallback for a longer string are not reached with L1 1.44.0 (inferred: the 1.48.1 package differs in 42 bytes of the whole body, which was
+not compared at this hook). An unprogrammed or invalid EEPROM leaves the text empty, request 8 answers -104, and IRIX falls to `OSLoadOptions` (step 3).
+The EEPROM's own area layout is the sequential type/length layout of section 2 (the controller's default image has the placeholder at area offset `0x41`
+of a board area at EEPROM `0x18`, 0x58 bytes, checksum at EEPROM `0x6f`), so a host that reads it structurally gets the same digits.
+
+## 4. What stays unknown, and the smallest test
 
 | Question | Grade | Smallest read-only test |
 | --- | --- | --- |
 | Which EEPROM component and record layout a real Origin 300 IO8 returns | unknown | the L1 console `eeprom` command (documented as a read of the EEPROM data) on one Origin 300, saved verbatim |
-| Whether a Fuel's system serial number string is the 12 hex digits or the colon form | unknown | an L1 system-serial-number read (request 8) on a Fuel, saved verbatim |
+| What a shipped Fuel's MAC EEPROM and request 8 hold (the form is settled in section 3: twelve digits) | unknown (value) | an L1 system-serial-number read (request 8) on a Fuel, saved verbatim |
 | Whether the IO8 or a Fuel IO carries an IOC3 one-wire part | unknown | a board photograph of the IOC3 neighbourhood; a read of the IOC3 one-wire port is a write sequence and is not a read-only test |
