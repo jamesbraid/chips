@@ -2,7 +2,7 @@
 
 The PROM keeps its environment (`setenv`, `printenv`, the variables that boot reads) in a 93CS56 serial EEPROM on the HPC3. This page covers the layout, the checksum, the defaults and the write order, for the IP22 image `SGI Version 5.1 Rev B IP22 Sep 16, 1993 (BE)`, part 070-8127-002, sha256 `be6b22c3b90adf6eebc18da11ce49e59292eeab35b694c6e8bd75ef485a40241`. Byte offsets are from the start of the store.
 
-Grades: **established** (read in the image or a published source, the claim follows), **observed** (a boot capture), **software expectation**, **inferred**, **unknown**. The part is the 93CS56, not the DS1286 or DS1386 RAM. The checksum and init routines take the serial path when bit 0 of the system ID register (physical byte `0x1fbd985b`; the public Linux header says these IOC registers must not be word-accessed) is set. This image reads that bit as its machine test and so runs the serial path on IP22. Established: the PROM read in the routine, and the public Linux header that names the bit `SGIOC_SYSID_FULLHOUSE`. The same image also holds the DS1386 path (base `0x1fbe0100`, one byte per 32-bit word), which the Indy PROM takes. The Indy image `070-9101-011` has the same record table: the same offsets, lengths and defaults. Its write path is not decoded here. IP28 is not covered.
+Grades: **established** (read in the image or a published source, the claim follows), **observed** (a boot capture), **software expectation**, **inferred**, **unknown**. The part is the 93CS56, not the DS1286 or DS1386 RAM. The checksum and init routines take the serial path when bit 0 of the system ID register (physical byte `0x1fbd985b`; the public Linux header says these IOC registers must not be word-accessed) is set. This image reads that bit as its machine test and so runs the serial path on IP22. Established: the PROM read in the routine, and the public Linux header that names the bit `SGIOC_SYSID_FULLHOUSE`. The same image also holds the DS1386 path (base `0x1fbe0100`, one byte per 32-bit word), which the Indy PROM takes. The Indy image's accessors are decoded in the section "DS1386 path in the IP24 image" below (the IP22 image shows no routine of that shape in a scan for a `0xbfbe` base with offset `0x100`). The Indy image `070-9101-011` has the same record table: the same offsets, lengths and defaults. Its write path is not decoded here. IP28 is not covered.
 
 ## Layout
 
@@ -163,3 +163,26 @@ Independent review on 2026-11-18 by a reviewer who did not write this page. Revi
 **Cleared scope.** Claims 1, 2, 4 (for Linux), 6, 8, 23 and 24. The arithmetic in claims 2, 5 and 26 was checked by hand. Not cleared: claim 5 as written, claim 16, claim 21, and every PROM-derived claim.
 
 **Not verified.** The IP22 PROM image and any disassembly of it. The IRIX software the page cites (source not cited) was not read. The Indy image. A 93CS56 datasheet, none of which is held. The printenv capture. `resetenv`. No restricted source was opened, and no restricted search result was opened or shown.
+
+## DS1386 path in the IP24 image
+
+Read in the IP24 5.3 Rev B10 image (`333a0b2e…`, loaded at `0xbfc00000`), disassembled with the toolchain container's objdump. Labels as above; rating
+*software expectation* for what the stock PROM does.
+
+- **Write: one 32-bit store per byte (established).** The routine at `0xbfc11144` takes the battery-RAM offset in `a0`, a count in `a1` and a
+  buffer in `a2`. It builds the base `0xbfbe0100` (`lui`/`ori` at `0xbfc11144` to `0xbfc1114c`), adds `a0 << 2`, then for each byte loads it
+  zero-extended (`lbu` at `0xbfc11168`) and stores it with `sw` at `0xbfc11180`, advancing 4 bytes per data byte. So the write width on the bus is a
+  32-bit word with the byte in bits 7:0; no byte or half-word store is used.
+- **Read: one 32-bit load per byte (established).** The routine at `0xbfc110b0` uses the same base and stride, loading each word with `lw`
+  (`0xbfc110d0`) and storing the low byte with `sb`. It ends the buffer with a zero byte. A trailing loop reads one more word per byte count
+  into `zero` (`0xbfc11100`), a dummy read.
+- **Checksum rewrite (established).** After a write at a non-zero offset (`beqz a0` at `0xbfc11184` skips it for offset 0) the routine calls the
+  routine at `0xbfc11050` (taken to be the checksum; not read in full) and writes its one-byte result at offset 0 by calling itself with a count of 1
+  (`0xbfc1118c` to `0xbfc111a8`), through the same word-per-byte path.
+- A separate path test of the same window (the RTC path test at `0xbfc04368` in the IP22 image) uses byte accesses at `0xbfbe00fb`: that is a
+  presence test, not the environment store.
+
+Consistent with Linux `ip22-nvram.c` reading `bbram[reg] & 0xff` from a `u32` array. The chip behind the window sees a word write with the data
+byte on bits 7:0 of a PBUS word; how the DS1386's 8-bit bus takes the other lanes is not stated by any source (HPC3 specification section 2.6.3.4
+only says the part's 16 address bits are valid when its special chip select is used).
+

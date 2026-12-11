@@ -13,6 +13,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":39,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":41,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"","grade":"named-only","row":42,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":45,"section":"","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":48,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":52,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":54,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -3195,6 +3196,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":11890,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":11893,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":11895,"section":"Sources","state":"To do"}
+{"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":11896,"section":"What the kernel does (established)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":11919,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":11924,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/xbow/family.md#link-reset-who-issues-it-what-the-widget-sees-what-software-expects","grade":"named-only","row":11928,"section":"Link reset: who issues it, what the widget sees, what software expects","state":"To do"}
@@ -5274,6 +5276,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":18474,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":18476,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"","grade":"named-only","row":18477,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":18480,"section":"","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18483,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":18487,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18489,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -7387,6 +7390,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":28782,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":28874,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":28876,"section":"Sources","state":"To do"}
+{"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":28877,"section":"What the kernel does (established)","state":"To do"}
 {"doc":"devices/tpu/README.md#31-identity","grade":"named-only","row":28968,"section":"3.1 Identity","state":"To do"}
 {"doc":"devices/tpu/README.md#9-the-three-builds-compared-and-657-against-6530","grade":"named-only","row":29006,"section":"9. The three builds compared, and 6.5.7 against 6.5.30","state":"To do"}
 {"doc":"devices/tpu/README.md#1-what-it-is","grade":"named-only","row":29007,"section":"1. What it is","state":"To do"}
@@ -7716,6 +7720,7 @@
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":32344,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/crime/README.md#pixel-transfer-stipple-and-colour","grade":"named-only","row":32345,"section":"Pixel transfer, stipple and colour","state":"To do"}
 {"doc":"","grade":"named-only","row":32346,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":32349,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":32352,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":32355,"section":"Answer","state":"To do"}
 {"doc":"devices/int2/README.md#serial-controller-interrupt-on-the-indy-and-indigo2-ip22-ip24","grade":"named-only","row":32356,"section":"Serial controller interrupt on the Indy and Indigo2 (IP22, IP24)","state":"To do"}
@@ -7746,6 +7751,7 @@
 {"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"named-only","row":32391,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":32392,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":32394,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
+{"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":32398,"section":"What the kernel does (established)","state":"To do"}
 {"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":32399,"section":"8254 timer block (established)","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"understood","row":32400,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"Done"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"understood","row":32401,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"Done"}
@@ -10338,6 +10344,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":43742,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":43909,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":43911,"section":"Sources","state":"To do"}
+{"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":43912,"section":"What the kernel does (established)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":43935,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"understood","row":43943,"section":"Odyssey graphics routines of the IP30 kernel","state":"Done"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":43947,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
@@ -12164,6 +12171,7 @@
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":50015,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/crime/README.md#pixel-transfer-stipple-and-colour","grade":"named-only","row":50016,"section":"Pixel transfer, stipple and colour","state":"To do"}
 {"doc":"","grade":"named-only","row":50017,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":50020,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":50023,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":50026,"section":"Answer","state":"To do"}
 {"doc":"devices/int2/README.md#serial-controller-interrupt-on-the-indy-and-indigo2-ip22-ip24","grade":"named-only","row":50027,"section":"Serial controller interrupt on the Indy and Indigo2 (IP22, IP24)","state":"To do"}
@@ -12194,6 +12202,7 @@
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":50062,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":50063,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":50065,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
+{"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":50069,"section":"What the kernel does (established)","state":"To do"}
 {"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":50070,"section":"8254 timer block (established)","state":"To do"}
 {"doc":"devices/bedrock/README.md#groups-by-routine-names-inferred","grade":"named-only","row":50071,"section":"Groups by routine names (inferred)","state":"To do"}
 {"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":50072,"section":"8254 timer block (established)","state":"To do"}
@@ -15537,6 +15546,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":66110,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/crime/README.md#pixel-transfer-stipple-and-colour","grade":"named-only","row":66112,"section":"Pixel transfer, stipple and colour","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66113,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
+{"doc":"","grade":"named-only","row":66116,"section":"","state":"To do"}
 {"doc":"devices/divo/video-in.md#3-what-the-host-sends-for-one-capture","grade":"named-only","row":66122,"section":"3. What the host sends for one capture","state":"To do"}
 {"doc":"platforms/ip12/ethernet.md#answer","grade":"named-only","row":66131,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66133,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
@@ -16949,6 +16959,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":74793,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":74885,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":74887,"section":"Sources","state":"To do"}
+{"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":74888,"section":"What the kernel does (established)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":75101,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"","grade":"named-only","row":75102,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":75142,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -18742,6 +18753,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":83374,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/crime/README.md#pixel-transfer-stipple-and-colour","grade":"named-only","row":83376,"section":"Pixel transfer, stipple and colour","state":"To do"}
 {"doc":"","grade":"named-only","row":83377,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":83380,"section":"","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83383,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83387,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":83388,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}

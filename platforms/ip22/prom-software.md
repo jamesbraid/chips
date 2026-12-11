@@ -311,3 +311,35 @@ added for `-p`. Unknown: the meaning of `-b` beyond that it selects a different 
 - Descriptors for memory above `0x20000000`: a trace of `0xbfc1145c` callers on a machine with a second window, or the bank-size routine `0xbfc0b5b4`.
 - Private-vector slot names and the other six Halt/Restart variants: read their callers in the PROM's later stages.
 - Whether `0xbfc0b738` distinguishes IP22 from IP24 board types and whether a DS1386 path is present: read `0xbfc0b738`.
+
+## Cache-error vector, exception report and PROM writes (IP22 5.3 Rev E)
+
+Read in the IP22 5.3 Rev E image from the disassembly. Labels as above; the second rating is the manual-page one.
+
+- **The cache-error vector reports and stops; it decodes nothing (established).** With Status.BEV set (the reset value the PROM writes,
+  `0x30410000`), a cache error enters at `0xbfc00200 + 0x100 = 0xbfc00300`, which is `j 0xbfc00f1c`. That code is `b 0xbfc00f34` with
+  `li a0,2` in its delay slot. At `0xbfc00f34`, if `s8` is non-zero the PROM clears it and jumps to the address it held (a recovery hook that
+  the memory and bus probes set); otherwise it spins in a one-instruction loop (`0xbfc00f48`). The TLB-refill vector
+  `0xbfc00200` enters the same code with `a0` = 3 and the XTLB-refill vector `0xbfc00280` with 4; the general vector `0xbfc00380` goes to a
+  longer handler at `0xbfc00e0c` (not read), and a stub at `0xbfc00f14` loads 1. The report routine at
+  `0xbfc03a80` prints "Exception: <vector=Normal>", "<vector=ECC>" (a0 = 2, the cache-error vector), "<vector=UTLB Miss>" (3) or "<vector=XUT>" (4)
+  (the strings at `0xbfc03d70`), then EPC, ErrEPC, BadVaddr, RA, Cause, Status, and CacheErr, CpuParityErr (MC register at `0xbfa000ec`) and
+  GioParityErr (MC `0xbfa000fc`), each as a plain hex number through the routine at `0xbfc03ff0`. CacheErr is read with a single
+  `mfc0` (`0xbfc03b90`) and printed whole: no field of it is tested. So the stock IP22 PROM has no CacheErr decode to learn from, for any
+  processor. Rating: software expectation.
+- **`R4600_PARITY` is a name, not a decode (established).** The string at image offset `0x548ec` sits in a table of short names beside
+  `PWR_INT` and `PWR_INHIBIT` (the interrupt-source name table the PROM keeps for the console), and the three messages "CPU Bus Error
+  Interrupt", "CPU Parity Error Interrupt" and "GIO Parity Error Interrupt" follow at `0x549d0` to `0x54a10`. The one code reference is at
+  `0xbfc0b368`; it was not read further. Nothing in the image splits CacheErr into fields.
+- **No flash programming code (established for what was searched, inferred as a conclusion).** The only PROM-write text in either the IP22
+  Rev E or the IP24 Rev B10 image is the message "PROM Write Interrupt" (`0x54a3c`, `0x4c818`), the report for a store to the PROM window
+  (MC `CPUCTRL0` bit 15, `PROM_WR_EN`: 0 raises a bus-error interrupt on a PROM write, 1 does not, and neither stops the write; MC specification section 5.1, printed page 26; HPC3 has the true write enable). Neither image contains a
+  flash command sequence (a pair of stores of `0xaa` and `0x55` to the part's key addresses followed by an identify command). So the
+  PROM's own part type cannot be read from the stock code. The IOC2 specification says only that "Guinness has Flash located at
+  `0x1FE00000` through `0x1FFFFFFF`" (printed page 22), without a part number. Part type: **unknown** for both boards.
+- **No 25-word patch (unknown).** A search of the Rev E image for a copy or patch loop of 25 words (or 100 bytes) found nothing of that shape:
+  the 25 and 100 immediates in the image are message lengths and delays (for example `li a1,25` at `0xbfc02b4c` selects a print length). The
+  processor-id patch (R4600 and "revision above 3" digits) found earlier is the only patch-like code. Routes tried: the immediates, the copy
+  routines near the exception-vector installation, the strings. **Unknown**; the claim of a 25-word patch for an unidentified chip has no
+  source in this repository to search for.
+
