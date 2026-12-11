@@ -2177,10 +2177,10 @@
 {"doc":"devices/dm2/README.md#4-dma-dm2","grade":"named-only","row":4970,"section":"4. DMA (DM2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":4974,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":4977,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
-{"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":4978,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#how-the-bedrock-level-for-each-object-is-chosen","grade":"named-only","row":4978,"section":"How the Bedrock level for each object is chosen","state":"To do"}
 {"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"named-only","row":4979,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":4980,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
-{"doc":"devices/bridge/readings/IP30-pcibr.o.md#readings-ip30usrcpusysgenip30bootpcibro","grade":"named-only","row":4981,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/pcibr.o`","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#how-the-bedrock-level-for-each-object-is-chosen","grade":"named-only","row":4981,"section":"How the Bedrock level for each object is chosen","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":4983,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":4984,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":4985,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
@@ -4910,10 +4910,10 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":17632,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":17633,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":17638,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
-{"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":17639,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#how-the-bedrock-level-for-each-object-is-chosen","grade":"named-only","row":17639,"section":"How the Bedrock level for each object is chosen","state":"To do"}
 {"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"named-only","row":17640,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":17641,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
-{"doc":"devices/bridge/readings/IP30-pcibr.o.md#readings-ip30usrcpusysgenip30bootpcibro","grade":"named-only","row":17642,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/pcibr.o`","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#how-the-bedrock-level-for-each-object-is-chosen","grade":"named-only","row":17642,"section":"How the Bedrock level for each object is chosen","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":17644,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":17645,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":17646,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
@@ -8139,7 +8139,7 @@
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33339,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"named-only","row":33340,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"To do"}
 {"doc":"devices/heart/README.md#which-vector-irix-gives-a-device-interrupt-6530-kernel-read-in-the-listing","grade":"named-only","row":33341,"section":"Which vector IRIX gives a device interrupt (6.5.30 kernel, read in the listing)","state":"To do"}
-{"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"named-only","row":33342,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"To do"}
+{"doc":"devices/heart/README.md#which-vector-irix-gives-a-device-interrupt-6530-kernel-read-in-the-listing","grade":"named-only","row":33342,"section":"Which vector IRIX gives a device interrupt (6.5.30 kernel, read in the listing)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33343,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"understood","row":33344,"section":"Readings: `IP30/unix`","state":"Done"}
 {"doc":"","grade":"named-only","row":33345,"section":"","state":"To do"}
@@ -9347,10 +9347,10 @@
 {"doc":"devices/dm2/README.md#4-dma-dm2","grade":"named-only","row":36574,"section":"4. DMA (DM2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":36578,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":36581,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
-{"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":36582,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#how-the-bedrock-level-for-each-object-is-chosen","grade":"named-only","row":36582,"section":"How the Bedrock level for each object is chosen","state":"To do"}
 {"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"named-only","row":36583,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":36584,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
-{"doc":"devices/bridge/readings/IP30-pcibr.o.md#readings-ip30usrcpusysgenip30bootpcibro","grade":"named-only","row":36585,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/pcibr.o`","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#how-the-bedrock-level-for-each-object-is-chosen","grade":"named-only","row":36585,"section":"How the Bedrock level for each object is chosen","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":36587,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":36588,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":36589,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
@@ -10381,6 +10381,7 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"understood","row":44020,"section":"Odyssey graphics routines of the IP30 kernel","state":"Done"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":44022,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":44024,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":44029,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":44035,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":44036,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":44041,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
@@ -10399,6 +10400,10 @@
 {"doc":"references/sgi-codenames-sources.md#chip-or-asic","grade":"named-only","row":44218,"section":"Chip or ASIC","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":44227,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":44244,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":44253,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":44254,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":44255,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":44256,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"understood","row":44260,"section":"Odyssey graphics routines of the IP30 kernel","state":"Done"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"understood","row":44278,"section":"Odyssey graphics routines of the IP30 kernel","state":"Done"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":44281,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
@@ -11829,10 +11834,10 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":49208,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":49209,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":49214,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
-{"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":49215,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#how-the-bedrock-level-for-each-object-is-chosen","grade":"named-only","row":49215,"section":"How the Bedrock level for each object is chosen","state":"To do"}
 {"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"named-only","row":49216,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":49217,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
-{"doc":"devices/bridge/readings/IP30-pcibr.o.md#readings-ip30usrcpusysgenip30bootpcibro","grade":"named-only","row":49218,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/pcibr.o`","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#how-the-bedrock-level-for-each-object-is-chosen","grade":"named-only","row":49218,"section":"How the Bedrock level for each object is chosen","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":49220,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":49221,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":49222,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
@@ -15258,10 +15263,10 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":65195,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":65196,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":65201,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
-{"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":65202,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#how-the-bedrock-level-for-each-object-is-chosen","grade":"named-only","row":65202,"section":"How the Bedrock level for each object is chosen","state":"To do"}
 {"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"named-only","row":65203,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":65204,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
-{"doc":"devices/bridge/readings/IP30-pcibr.o.md#readings-ip30usrcpusysgenip30bootpcibro","grade":"named-only","row":65205,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/pcibr.o`","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#how-the-bedrock-level-for-each-object-is-chosen","grade":"named-only","row":65205,"section":"How the Bedrock level for each object is chosen","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":65207,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":65208,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":65209,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
@@ -18325,10 +18330,10 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":82416,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":82417,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":82422,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
-{"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":82423,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#how-the-bedrock-level-for-each-object-is-chosen","grade":"named-only","row":82423,"section":"How the Bedrock level for each object is chosen","state":"To do"}
 {"doc":"devices/heart/readings/IP30-heart.o.md#readings-ip30usrcpusysgenip30boothearto","grade":"named-only","row":82424,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/heart.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":82425,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
-{"doc":"devices/bridge/readings/IP30-pcibr.o.md#readings-ip30usrcpusysgenip30bootpcibro","grade":"named-only","row":82426,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/pcibr.o`","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#how-the-bedrock-level-for-each-object-is-chosen","grade":"named-only","row":82426,"section":"How the Bedrock level for each object is chosen","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":82428,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":82429,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":82430,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
@@ -19169,7 +19174,7 @@
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":84021,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"devices/pic/README.md#interrupt-packets-edge-only-delivery-recovery-by-software","grade":"named-only","row":84022,"section":"Interrupt packets: edge-only delivery, recovery by software","state":"To do"}
 {"doc":"devices/hub/README.md#small-wrappers-and-one-register-routines","grade":"named-only","row":84023,"section":"Small wrappers and one-register routines","state":"To do"}
-{"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"named-only","row":84024,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"To do"}
+{"doc":"platforms/ip35/graphics-widget-attach.md#how-the-bedrock-level-for-each-object-is-chosen","grade":"named-only","row":84024,"section":"How the Bedrock level for each object is chosen","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":84025,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":84026,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":84027,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
