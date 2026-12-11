@@ -19,7 +19,7 @@
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":250,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip20/keyboard-mouse.md#sources","grade":"named-only","row":251,"section":"Sources","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":256,"section":"Evidence and its limits","state":"To do"}
-{"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":259,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}
+{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":259,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":260,"section":"How the tree is filled","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":261,"section":"File-system objects in the kernel builds","state":"Done"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"understood","row":262,"section":"File-system objects in the kernel builds","state":"Done"}

@@ -85,18 +85,20 @@ Both attach by the same driver object and the same generic routines. The differe
 | Which crossbar | the module's PIC crossbar (part `0xd100` inferred) | inferred |
 | Physical port | the Crosstown2 XIO connector on the module; of the two crossbar ports that face "hosts" (10 and 11) the Bedrock takes one and the connector the other. On a Tezro the same pair is the Bedrock (10) and the second PIC (11) | inferred |
 | Credit | 3 or 4. The kernel's `kona_reset_adaptor` writes `(credit << 12) & 0xf000`, and the credit is 3 when bits 27:12 of the per-nasid table word are zero and its top nibble is below 3, else 4. The PROM's per-part table has `0xc102` credit 4 at control bits 15:12. That the word is the crossbar part and revision is inferred | established (both writes and the test), inferred (that the word is the crossbar part and revision), software expectation (field meaning) |
-| Hub-side request buffer | when the Ktown port is active the driver calls `hub_setup_prb(nasid, widget, 3, 2)`: the low byte of the I/O interface's `pio_request_buffer_w0` family entry for that widget (`+0x400198 + 8 * index`, index = widget for widgets below 8, widget - 7 for 8 to 15) gets 3, and bit 42 is set when the mode is not 1 | established (call and arithmetic; the masks are in the notes after this table), unknown (what the flag and the overflow field do on a Bedrock) |
+| Hub-side request buffer | when the Ktown port is active the driver calls `hub_setup_prb(nasid, widget, 3, 2)`: the low byte of the I/O interface's `pio_request_buffer_w0` family entry for that widget (`0x9200000001c00198 + (nasid << 33) + 8 * index`, index = widget for widgets below 8, widget - 7 for 8 to 15) gets 3, and bit 42 is set when the mode is not 1 | established (call, address and arithmetic; the masks are in the notes after this table), unknown (what the flag and the overflow field do on a Bedrock) |
 | Interrupts | three vectors from one descriptor, objects 2 and 3 pinned to object 0's CPU; target 11 (inferred); words as in section 3 | established (code), inferred (target value) |
 | Window | the driver maps the full 16 MiB of widget 10 | established |
 
 Notes on the request-buffer row. `hub_setup_prb` (`kernel.o` 0x22d5c) was read in full. It clears bits 21:8 and 37:24 (two 14-bit counters),
 clears bits 47:43 and sets them to 1, clears bit 42 and sets it when the mode argument, after the `force_fire_and_forget` adjustment (1 becomes 2 unless `ignore_conveyor_override`), is not 1, replaces the low byte with the credit
-argument, and keeps bits 41:40 and 63:48 (masks `0xffff07ffffffffff` and `0xfffffbc000c000ff`). With the kernel variable
-`force_fire_and_forget` set, mode 1 becomes 2 unless `ignore_conveyor_override` is set. The kernel's PIO-mode routine (0x22df0) calls it
-with credit 1 for widget 0 and credit 3 for widgets 8 to 15 and the same mode. Established for the arithmetic. The public SHub layout of the
-same entry (C 7:0, NA 21:8, NB 37:24, M 41:40, F 42, OF_CNT 47:43, ERROR 48, RD_TO 49, SPUR_WR 50, SPUR_RD 51) matches every mask, so bit 42
-would be the fire-and-forget flag, mode 2 fire-and-forget and mode 1 conveyor (the last from the two variable names): inferred, a sibling chip is a
-hypothesis. What the flag and the overflow field do on a Bedrock is unknown.
+argument, and keeps bits 41:40 and 63:48 (masks `0xffff07ffffffffff` and `0xfffffbc000c000ff`). The kernel's PIO-mode routine (0x22df0) calls it
+with credit 1 for widget 0 (3 when the direct-connect bit is set) and credit 3 for widgets 8 to 15, and the caller's mode for every widget. Its start-up caller `hubio_init` passes mode 1 (0x22034) and `io_xswitch_widget_init` passes mode 2 (0xbfcc, 0xc0c4). Established for the arithmetic and the calls.
+
+The entry address is `0x9200000001c00000 + (nasid << 33) + 0x198 + 8 * index`. The constant is a `.lit8` pool literal at gp-32720 in this object (the IP27 objects hold the same value, with a node shift of 32), not a relocation or a value set at run time; it is the node-addressed Hub alias plus the I/O block offset
+`0x400000`. The local-alias form of the same entry is `0x9200000001400198 + 8 * index`. Established (literal read from the object). Bit 42 is named `F` in the Origin 350 PROM's register table (6.210, whose bits 7:0 are named `C` and reset to 0xf) and
+`fire_and_forget` in the public SN0 and SN1 Hub headers; the kernel variable names agree. So bit 42 is the fire-and-forget flag (established as a name in several sources) and mode 1 is the conveyor mode (inferred from `ignore_conveyor_override`). The IP27 kernel initialises `force_fire_and_forget` to 1, so there every programmed entry ends with bit 42 set; the held IP35 objects leave the two variables undefined
+(link-time configuration), so their IP35 defaults are unknown. With `hubio_init`'s mode 1, bit 42 at start-up depends on `force_fire_and_forget`; a call with mode 2 (this attach, `io_xswitch_widget_init`) sets it whatever the variables hold. What the Bedrock does differently with the flag, and with the overflow field, is unknown. The full account, the reset value and the credit field are in
+[the Hub page](../../devices/hub/README.md) (`hub_setup_prb`).
 
 ## 6. N-brick pipe widget on an Onyx 3000
 

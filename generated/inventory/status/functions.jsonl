@@ -111,7 +111,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":272,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":276,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":277,"section":"","state":"To do"}
-{"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"named-only","row":278,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"To do"}
+{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":278,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":279,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":280,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":281,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -5377,7 +5377,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18707,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":18711,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":18712,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
-{"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"named-only","row":18713,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"To do"}
+{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18713,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":18714,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":18715,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":18716,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -7662,7 +7662,7 @@
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"named-only","row":31593,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":31594,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":31595,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/xbow/family.md#link-reset-who-issues-it-what-the-widget-sees-what-software-expects","grade":"named-only","row":31596,"section":"Link reset: who issues it, what the widget sees, what software expects","state":"To do"}
+{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":31596,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"named-only","row":31597,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"To do"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":31598,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":31599,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
@@ -8066,7 +8066,7 @@
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"named-only","row":33268,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":33269,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":33270,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/xbow/family.md#link-reset-who-issues-it-what-the-widget-sees-what-software-expects","grade":"named-only","row":33271,"section":"Link reset: who issues it, what the widget sees, what software expects","state":"To do"}
+{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":33271,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"named-only","row":33272,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"To do"}
 {"doc":"devices/crosstalk/readings/IP30-xtalk.o.md#readings-ip30usrcpusysgenip30bootxtalko","grade":"located","row":33273,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/xtalk.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33274,"section":"Readings: `IP30/unix`","state":"To do"}
@@ -13846,7 +13846,7 @@
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"named-only","row":60631,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":60632,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":60633,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/xbow/family.md#link-reset-who-issues-it-what-the-widget-sees-what-software-expects","grade":"named-only","row":60634,"section":"Link reset: who issues it, what the widget sees, what software expects","state":"To do"}
+{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":60634,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"named-only","row":60635,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"To do"}
 {"doc":"devices/crosstalk/readings/IP30-xtalk.o.md#readings-ip30usrcpusysgenip30bootxtalko","grade":"located","row":60636,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":60637,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
@@ -18865,7 +18865,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83616,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83620,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83621,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
-{"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"named-only","row":83622,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"To do"}
+{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83622,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":83623,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":83624,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83625,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
@@ -20909,7 +20909,7 @@
 {"doc":"devices/ioc4/readings/IP35-sduart.a-sio_ioc4.o.md#readings-ip35usrcpusysgenip35bootsduartasio_ioc4o","grade":"located","row":92101,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc4.o)`","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-sduart.a-sio_ioc4.o.md#readings-ip35usrcpusysgenip35bootsduartasio_ioc4o","grade":"located","row":92102,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc4.o)`","state":"Partial"}
 {"doc":"devices/ioc4/README.md#serial-ports-established-hardware_init-ioc4_serial_attach-ioc4_enable_tx","grade":"understood","row":92103,"section":"Serial ports (established: `hardware_init`, `ioc4_serial_attach`, `ioc4_enable_tx`)","state":"Done"}
-{"doc":"devices/ioc4/uart-clock.md#irix-6530-ip35-kernel","grade":"understood","row":92104,"section":"IRIX 6.5.30 IP35 kernel","state":"Done"}
+{"doc":"devices/ioc4/uart-clock.md#irix-6530-ip35-kernel","grade":"located","row":92104,"section":"IRIX 6.5.30 IP35 kernel","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-sduart.a-sio_ioc4.o.md#readings-ip35usrcpusysgenip35bootsduartasio_ioc4o","grade":"located","row":92105,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc4.o)`","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-sduart.a-sio_ioc4.o.md#readings-ip35usrcpusysgenip35bootsduartasio_ioc4o","grade":"located","row":92106,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc4.o)`","state":"Partial"}
 {"doc":"devices/ioc4/readings/IP35-sduart.a-sio_ioc4.o.md#readings-ip35usrcpusysgenip35bootsduartasio_ioc4o","grade":"located","row":92107,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/sduart.a(sio_ioc4.o)`","state":"Partial"}
@@ -21275,7 +21275,7 @@
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"named-only","row":96533,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":96534,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":96535,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/xbow/family.md#link-reset-who-issues-it-what-the-widget-sees-what-software-expects","grade":"named-only","row":96536,"section":"Link reset: who issues it, what the widget sees, what software expects","state":"To do"}
+{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":96536,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/xbow/readings/IP27-xbow.o.md#readings-ip27usrcpusysgenip27bootxbowo","grade":"named-only","row":96537,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xbow.o`","state":"To do"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":96538,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
 {"doc":"devices/crosstalk/readings/IP27-xtalk.o.md#readings-ip27usrcpusysgenip27bootxtalko","grade":"located","row":96539,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/xtalk.o`","state":"Partial"}
