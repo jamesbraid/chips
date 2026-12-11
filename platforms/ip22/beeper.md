@@ -70,8 +70,8 @@ at the addresses in the table.
   parallel port, a keyboard and mouse controller, an 8254 timer, the INT3 interrupt controller and miscellaneous registers (general control and select, front panel
   and volume buttons, system ID, read, DMA select, reset, write). Its 8254 timer feeds only the two timer interrupts and counter 2 clocks the others; no
   output drives a speaker. The words "speaker", "beep", "bell" and "tone" do not occur in the held text. The Indy has no EISA ("Guinness has no EISA capability", printed p. 22).
-- **IRIX's kernel bell is off on an Indy (established).** `kbdbell_init` returns on the Full House test; `kb_ringbell` in the PS/2 keyboard object is an empty
-  routine (`pckeyboard.o` `0x30c`: `jr ra`, `nop`), so it sends the keyboard nothing. A symbol search of every `IP22boot` object finds bell
+- **IRIX's kernel bell path is off on an Indy (established for these two routines).** `kbdbell_init` returns on the Full House test; `kb_ringbell` in the PS/2 keyboard object is an empty
+  routine (`pckeyboard.o` `0x30c`: `jr ra`, `nop`), so it sends the keyboard nothing. `htport.o` and `pckm.o` also import these symbols, and which keyboard object an IP22 kernel links is not established. A symbol search of every `IP22boot` object finds bell
   routines only in the keyboard objects, `kernel.o`, and by name (not read) `sm_ring_bell` and `sb_ring_bell` in the Magellan and Spaceball input drivers and `ppp_beep` and `sl_beep` in the PPP and SLIP line drivers.
   So the kernel's console bell is silent on an Indy. What the X server or the audio library do for an Indy bell is outside the objects held: **unknown**.
 - **The PROM's tone code is skipped on an Indy (established, above).** The one sound the Indy PROM makes is the **startup tune**. IP24 5.3 Rev B10

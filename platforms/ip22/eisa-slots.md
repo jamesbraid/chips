@@ -25,8 +25,8 @@ OpenBSD `sys/arch/sgi/sgi/eisa_machdep.c`, and the published MC specification (r
   leaving EISA off. **Established.** The MC `SYSID` bit 4 ("EISA bus present") is not what gates it: `mlreset` calls `eisa_init` on the Full House test alone. Linux tests that bit instead
   (`SGIMC_SYSID_EPRESENT`), and the [MC page](../../devices/mc/README.md) records that no PROM code tests it. So a model must make the read of `0xa009ffc0` answer on an Indigo2 that has EISA.
 - **No PROM image reads a slot or sets EISA up.** In the three images no `lui` loads `0xa009` (the uncached alias window), and every `lui` of `0xa008` (the uncached EISA I/O window) sits in the bell
-  code: IP22 `0xbfc0b3e4` to `0xbfc0b4f8` and `0xbfc0ca74`, IP24 `0xbfc0ad64` to `0xbfc0adf0` and `0xbfc0c44c`, IP28 `0xbfc0e498` to `0xbfc0e5ec` and `0xbfc0f538`. Their only EISA I/O accesses are ports
-  `0x42`, `0x43` and `0x61` ([beeper.md](beeper.md)). The strings "EISA" and "eisa" in the PROM are ARCS component type names, not probes. **Established** for the constants searched; **inferred** that nothing builds those
+  code: IP22 `0xbfc0b3e4` to `0xbfc0b4f8` and `0xbfc0ca74`, IP24 `0xbfc0ad64` to `0xbfc0adf0` and `0xbfc0c44c`, IP28 `0xbfc0e498` to `0xbfc0e5ec` and `0xbfc0f538`. Their only EISA I/O accesses are timer and
+  speaker ports: `0x42`, `0x43` and `0x61` in the bell code ([beeper.md](beeper.md)), and in the IP28 image a routine at `0xbfc0e5bc` (called from `0xbfc0e418`) that probes port `0x43`, then writes `0x76` to port `0x43` and 0 to port `0x41` twice, setting up timer counter 1 as the kernel's refresh code does. The strings "EISA" and "eisa" in the PROM are ARCS component type names, not probes. **Established** for the constants searched; **inferred** that nothing builds those
   addresses another way.
 
 ## The EISA interface unit and bus set-up (`eisa_init`, `eisa.o` `0x0`; established, register names from Linux and OpenBSD)
