@@ -19,7 +19,7 @@ not settle it, with the route that would.
 - **Linux, `drivers/rtc/rtc-ds1286.c`** (public driver, Library root `linux`, revision not recorded by
   the Library). Its `ds1286_read_time` and `ds1286_set_time` are the cross-check below.
 - The IRIX 6.5.30 IP22 and IP28 sysgen trees do not carry these objects (6.5.30 has a one-file
-  `IP22boot`, and no `IP28boot`). The 6.5-base objects are the only ones read.
+  `IP22boot`, and no `IP28boot`). The 6.5-base objects and the 6.5.22 IP22 object are the ones read, and the three stock PROMs.
 - The DS1286 datasheet is not in the Library, so no register-level fact here comes from it.
 
 Disassembly was made with the MIPS objdump in the toolchain container (`retools/tools/re-run`).
@@ -83,13 +83,33 @@ century.
   relocation, where it holds a clock-interrupt pointer. Whether those are the same word depends on
   the link, which this object does not show.
 - **Inferred.** In normal operation the chip holds `year - 1940`, because a read rewrites years before
-  2015 into that form and Linux writes `year - 1940` too. The value of `g` that `wtodc` uses in normal
-  operation is **unknown**. The kernel object does not set it, so it must come from its initial data or
-  from another object.
-- **Unknown.** Whether the kernel as shipped writes a correct year for 2015 and later. With `g = 0`
-  the BCD conversion takes a four-digit value and produces an invalid byte, so the answer depends on `g`.
-  Route: the writer of the gp word in the other IP22 objects, or a boot with the clock set to a
-  known date and the register read back.
+  2015 into that form and Linux writes `year - 1940` too. The 6.5.22 object settles the value of `g`
+  (next section): it is 1940 outside the miniroot.
+
+## IRIX 6.5.22 and the stock PROMs
+
+- **IRIX 6.5.22 IP22 `kernel.o`** (`IP22boot`, sha256 `f41fddca9da2e0888aeef95383ec785fd7c4b4feb63df00a684b2f9ce61e7c80`), `rtodc` at `0x7b4c`,
+  `wtodc` at `0x7da4`. **Established.** The code matches the 6.5-base reading: `yy < 45` (`sltiu` at `0x7c08`) gets `+30`, the
+  year is `yy' + 1940` (`addiu` at `0x7c5c`), and with the miniroot flag clear a `yy < 45` read writes `yy + 30` back as BCD (`0x7d64` to `0x7d88`).
+  With the flag set it stores 1970 into the gp word instead (`0x7c40`).
+- **`g` is 1940 outside the miniroot.** The word `wtodc` subtracts (`0x7f94`, then `subu` at `0x7f98`) is `.sdata` offset `0x64`: the gp-relative
+  displacement `-32652` plus the object's gp value `0x7ff0` (`.reginfo`). The initialised `.sdata` image holds `0x00000794` there. So
+  `wtodc` writes `year - 1940` as BCD in normal operation and `year - 1970` in the miniroot, and a year of 2015 or later writes a valid byte
+  (2015 to 2039 give 75 to 99). **Established** for 6.5.22. The clock-interrupt pointer that shares the displacement
+  is in `.sbss`, so it is a different word. This closes the first open question and the 2015 question above for 6.5.22.
+- **The two bases agree after the first read.** A chip byte below `0x45` that IRIX reads as `1970 + yy` is rewritten to `yy + 30`, which the
+  PROM reads as `1940 + (yy + 30)`: the same year. A clock set by the PROM or by Linux (`year - 1940`) reads the same under IRIX for 1985 to 2039.
+  A chip last written by the miniroot holds `year - 1970`; the PROM reads a byte below `0x45` of that kind 30 years early.
+- **PROMs (IP22 5.3 Rev E, IP24 5.3 Rev B10, IP28 6.2 Rev A).** **Established** for IP22 and IP24; IP28 has the matching `1940` constant at `0xbfc2ab70`
+  and was not read further. The clock window is `0xbfbe0000`, a 32-bit store or load per register, the same word offsets as above.
+  - Read (IP22 `0xbfc0dfe8`, caller `0xbfc0d980`): the year register is read whole, decoded as BCD and added to **1940** (`addiu` at `0xbfc0db00`).
+    There is no pivot and no rewrite. IP24 has the same code (`0xbfc0d4e0`).
+  - Write (`0xbfc0dba8`): `year - 1940` (`addiu` at `0xbfc0dbc4`), then BCD. A year of 2040 or later gives a value of 100 or more and an invalid byte.
+  - Reset of an invalid clock ("Warning: time invalid, resetting clock to epoch.", routine `0xbfc0df90`): writes 12 July 1993 10:00:00 with year byte `0x53`
+    (53 + 1940 = 1993). This is the PROM's evidence that its base is 1940.
+  - The `date [mmddhhmm[ccyy|yy][.ss]]` command (parser `0xbfc12260`, caller `0xbfc12600`): a two-digit year below 70 becomes 20yy and 70 or above becomes
+    19yy (`li` 2000 and 1900 at `0xbfc125c0` and `0xbfc125b8`); a four-digit year is used as typed. IP24 `0xbfc11ca8` and `0xbfc11cb0` match.
+- **Naming.** Other pages call the part a DS1386. The clock registers above are the DS1286's; no datasheet was used for this pass.
 
 ## Leap years and the epoch
 
@@ -113,9 +133,8 @@ century.
 
 ## Open questions
 
-1. **The gp word that IP22 `wtodc` subtracts.** Its initial value and the other writers are unknown.
-   Route: find the word's definition in the other IP22 sysgen objects, or run a read of the year byte
-   after a `wtodc` on a known date.
+1. **The gp word that IP22 `wtodc` subtracts.** Settled for the 6.5.22 object (next section). The 6.5-base
+   object was not re-read, so that it agrees is inferred.
 2. **Register names.** The address-to-name mapping above is the order the routines use, not a datasheet
    fact. Route: the DS1286 datasheet, which the Library does not hold.
 3. **Control bit 7 at `0x2c`.** The routines use it as a transfer or write-enable. Its exact function
