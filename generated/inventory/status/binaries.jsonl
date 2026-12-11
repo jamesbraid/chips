@@ -816,7 +816,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"understood","row":3300,"section":"IP35 build","state":"Done"}
 {"doc":"references/irix-files.md#how-the-tree-is-filled","grade":"named-only","row":3301,"section":"How the tree is filled","state":"To do"}
 {"doc":"platforms/ip30/prom-keyboard-diagnostic.md#the-image-and-where-code-and-strings-sit","grade":"understood","row":3339,"section":"The image and where code and strings sit","state":"Done"}
-{"doc":"devices/bridge/README.md#what-the-census-does-not-reach","grade":"named-only","row":3340,"section":"What the census does not reach","state":"To do"}
+{"doc":"devices/baseio/README.md#the-ethernet-address-on-the-ioc3-one-wire-bus-origin-200-origin-2000","grade":"named-only","row":3340,"section":"The Ethernet address on the IOC3 one-wire bus (Origin 200, Origin 2000)","state":"To do"}
 {"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":3341,"section":"IRIX files this repository reads","state":"To do"}
 {"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":3342,"section":"IRIX files this repository reads","state":"To do"}
 {"doc":"references/irix-files.md#irix-files-this-repository-reads","grade":"named-only","row":3343,"section":"IRIX files this repository reads","state":"To do"}

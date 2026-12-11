@@ -644,6 +644,8 @@
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":1050,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":1052,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":1053,"section":"Evidence and its limits","state":"To do"}
+{"doc":"platforms/ip27/prom-environment.md#the-leap-cycle-cell-at-0x3883","grade":"named-only","row":1054,"section":"The leap-cycle cell at `0x3883`","state":"To do"}
+{"doc":"platforms/ip27/prom-environment.md#the-leap-cycle-cell-at-0x3883","grade":"named-only","row":1056,"section":"The leap-cycle cell at `0x3883`","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":1058,"section":"Evidence and its limits","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":1059,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":1068,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -750,14 +752,14 @@
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":1587,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":1588,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":1589,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
-{"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":1590,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
+{"doc":"devices/baseio/README.md#the-ethernet-address-on-the-ioc3-one-wire-bus-origin-200-origin-2000","grade":"named-only","row":1590,"section":"The Ethernet address on the IOC3 one-wire bus (Origin 200, Origin 2000)","state":"To do"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":1591,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":1592,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":1593,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":1594,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":1595,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":1596,"section":"","state":"To do"}
-{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":1597,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
+{"doc":"devices/baseio/README.md#the-ethernet-address-on-the-ioc3-one-wire-bus-origin-200-origin-2000","grade":"named-only","row":1597,"section":"The Ethernet address on the IOC3 one-wire bus (Origin 200, Origin 2000)","state":"To do"}
 {"doc":"devices/dm3/firmware-load.md#7-the-identity-text","grade":"named-only","row":1598,"section":"7. The identity text","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":1599,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":1600,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
@@ -5912,6 +5914,8 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19485,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":19487,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":19488,"section":"Evidence and its limits","state":"To do"}
+{"doc":"platforms/ip27/prom-environment.md#the-leap-cycle-cell-at-0x3883","grade":"named-only","row":19489,"section":"The leap-cycle cell at `0x3883`","state":"To do"}
+{"doc":"platforms/ip27/prom-environment.md#the-leap-cycle-cell-at-0x3883","grade":"named-only","row":19491,"section":"The leap-cycle cell at `0x3883`","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":19493,"section":"Evidence and its limits","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":19494,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":19503,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -7981,14 +7985,14 @@
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":33181,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":33182,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":33183,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
-{"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":33184,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
+{"doc":"devices/baseio/README.md#the-ethernet-address-on-the-ioc3-one-wire-bus-origin-200-origin-2000","grade":"named-only","row":33184,"section":"The Ethernet address on the IOC3 one-wire bus (Origin 200, Origin 2000)","state":"To do"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":33185,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":33186,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33187,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":33188,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":33189,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":33190,"section":"","state":"To do"}
-{"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"named-only","row":33191,"section":"Unresolved window-pointer sites (triaged)","state":"To do"}
+{"doc":"devices/baseio/README.md#the-ethernet-address-on-the-ioc3-one-wire-bus-origin-200-origin-2000","grade":"named-only","row":33191,"section":"The Ethernet address on the IOC3 one-wire bus (Origin 200, Origin 2000)","state":"To do"}
 {"doc":"devices/dm3/firmware-load.md#7-the-identity-text","grade":"named-only","row":33192,"section":"7. The identity text","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":33193,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":33194,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
@@ -19348,6 +19352,8 @@
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":84342,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":84343,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":84344,"section":"","state":"To do"}
+{"doc":"platforms/ip27/prom-environment.md#the-leap-cycle-cell-at-0x3883","grade":"named-only","row":84345,"section":"The leap-cycle cell at `0x3883`","state":"To do"}
+{"doc":"platforms/ip27/prom-environment.md#the-leap-cycle-cell-at-0x3883","grade":"named-only","row":84347,"section":"The leap-cycle cell at `0x3883`","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":84349,"section":"Evidence and its limits","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":84350,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":84359,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
