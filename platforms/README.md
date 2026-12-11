@@ -151,10 +151,12 @@
 | [metarouter-route-and-roles.md](ip35/metarouter-route-and-roles.md) | IP35 PROM on MetaRouter systems: route calculation, role values and size limits | Question. nasid-numbering.md and the router number walk stop at the numbers. |
 | [nasid-numbering.md](ip35/nasid-numbering.md) | Origin 3000 NASID numbering | This page covers how the IP35 (Bedrock) PROM numbers the hubs of a Bedrock system (their NASIDs), what it does with... |
 | [origin300-head-e-option-slots.md](ip35/origin300-head-e-option-slots.md) | Origin 300 option slots on XBridge head E: which interrupt input each INTx reaches | Question. |
+| [panic-text-on-l1-display.md](ip35/panic-text-on-l1-display.md) | Where IRIX and the IP35 PROM put fatal-error text: the console and the L1 front-panel display | Question. |
 | [pic-alias-big-window.md](ip35/pic-alias-big-window.md) | IP35 kernel: how a Bedrock processor reaches a PIC's memory aliases at 0x4000_0000 and 0xc000_0000 | Question. |
 | [pic-option-connector-map.md](ip35/pic-option-connector-map.md) | IP53 machines: which PIC head and which PCI device number each option connector uses | Question. |
 | [prom-baseio-io9-init.md](ip35/prom-baseio-io9-init.md) | IP35 PROM and the base I/O: how the board record is built, how the BaseIO monitor finds its devices, and its Ethernet and SCSI start-up checks | The CPU PROM builds a linked list of board records in each node's KLCONFIG area, and the BaseIO monitor inside the... |
 | [prom-boot-waits-and-reply-parser.md](ip35/prom-boot-waits-and-reply-parser.md) | IP35 PROM 6.210: the waits behind the stall, the L1 reply parser and the UART inputs | Question. |
+| [prom-bridge-interrupt-stores.md](ip35/prom-bridge-interrupt-stores.md) | IP35 PROM 6.210: every store to a bridge's interrupt registers, its Device registers and PCI configuration offset 0x3c | Question. |
 | [prom-console-input.md](ip35/prom-console-input.md) | IP35 PROM 6.210: what the boot PROM does when no PS/2 keyboard or mouse answers | Question. |
 | [prom-cpu-config-validator.md](ip35/prom-cpu-config-validator.md) | IP35 BaseIO monitor: how it validates each node's CPU configuration record | After the CPU PROM has started the machine, the BaseIO monitor inside the IP35 PROM image builds an expected 80-byte... |
 | [prom-environment.md](ip35/prom-environment.md) | IP35 PROM environment: the base I/O NVRAM and the CPU PROM log in node flash | Question answered: on a Fuel, a Tezro or Origin 350, or an Origin 3200 or Onyx 3000, where do the PROMs keep their... |
