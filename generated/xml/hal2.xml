@@ -2,7 +2,7 @@
 <!-- generated from devices/hal2/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 07520904da71e8b9733fa020477443763e4def859afacb7696d14f6f5893cd9d -->
+<!-- input sha256 41f085a2fbc5b00591227460f833ecfa797a70961c23cc95ef5b1ab14f2e82eb -->
 <genxml unit="hal2" prefix="HAL2" title="HAL2 audio chip (Indy and Indigo2): direct window and indirect registers">
   <doc>The audio ASIC of the Indy and Indigo2 (hinv 'A2'). It sits on the HPC3 peripheral bus: four PIO windows (control, AES chips, headphone volume, synth) and a small set of indirect registers reached through an address register and four 16-bit data registers. Sample data moves by HPC3 peripheral-bus DMA, whose registers are in registers-extra.toml (unit hal2_hpc3). Offsets of the direct registers are bytes from the first PIO window; indirect registers are listed at their write address, and the read address is the write address with bit 7 set. No HAL2 specification is held, so every grade comes from shipped software (the IRIX kernel driver, the Indigo2 PROM, the public IRIX diagnostics and header) and from the public Linux and NetBSD drivers; none comes from a measurement. Reset values are unknown: every shipped sequence writes the state it wants instead of relying on one.</doc>
   <space name="pio" unit="byte"/>

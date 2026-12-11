@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 07520904da71e8b9733fa020477443763e4def859afacb7696d14f6f5893cd9d */
+/* input sha256 41f085a2fbc5b00591227460f833ecfa797a70961c23cc95ef5b1ab14f2e82eb */
 /* HAL2 audio chip (Indy and Indigo2): direct window and indirect registers */
 #ifndef HAL2_GEN_H
 #define HAL2_GEN_H

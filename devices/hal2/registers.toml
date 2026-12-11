@@ -224,7 +224,7 @@ space = "indirect"
 access = "rw"
 width = 16
 grade = "established"
-from = "IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xa30-0xa34 (writes 0x1e), hal2_write_dma_config; IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 DMA-enable test) (writes and reads back all 32 values of five bits); public Linux hal2.h H2I_DMA_PORT_EN"
+from = "IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xa24-0xa34 (writes 0x1e: the data store at 0xa24-0xa28, then the address 0x9104 at 0xa30-0xa34), hal2_write_dma_config; IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 DMA-enable test) (writes and reads back all 32 values of five bits); public Linux hal2.h H2I_DMA_PORT_EN"
 doc = "Global DMA port enable, one bit per port. The kernel driver writes 0x1e at start (everything but the synth input) and Linux and NetBSD set and clear single bits around a transfer. Reads back what was written (five bits). The read address is 0x9184."
 
 [registers.dma_port_en.fields]
@@ -240,7 +240,7 @@ space = "indirect"
 access = "rw"
 width = 16
 grade = "established"
-from = "IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xa64-0xa68 (writes 0); IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 endian loopback test) (writes 0x18 for the 'little' choice, 0 for big, with the HPC3 channel bit left at big); public NetBSD haltwo_set_format (sets bit 3 for a little-endian encoding); public Linux setup (clears bits 3 and 4)"
+from = "IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xa48-0xa68 (writes 0: the address 0x9108 is loaded at 0xa48, the data store is at 0xa5c-0xa60, the address store at 0xa64-0xa68); IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 endian loopback test) (writes 0x18 for the 'little' choice, 0 for big, with the HPC3 channel bit left at big); public NetBSD haltwo_set_format (sets bit 3 for a little-endian encoding); public Linux setup (clears bits 3 and 4)"
 doc = "Global DMA endian select, one bit per port with the same bit numbers as dma_port_en. 0 is big endian and 1 little endian. Every shipped sequence runs on a big-endian CPU and leaves the HPC3 channel and descriptor bits big, so this register is the only place a shipped program asks for little-endian samples (NetBSD, for a little-endian encoding; the IRIX loopback diagnostic, for its 'little' choice). What it does to the bytes of each 16-bit sample is not documented: see the byte-order section of the chip page. The read address is 0x9188."
 
 [registers.dma_end.fields]
@@ -256,7 +256,7 @@ space = "indirect"
 access = "rw"
 width = 16
 grade = "established"
-from = "IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xa7c-0xa98 (writes 0xf); IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 endian loopback test) (writes 3 for channels 0 and 1); public Linux hal2_setup_dac and hal2_setup_adc (set bit n for PBUS channel n)"
+from = "IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xa7c-0xaa0 (writes 0xf: the address 0x910c is loaded at 0xa7c, the data store is at 0xa94-0xa98, the address store at 0xa9c-0xaa0); IRIX 6.5.7 source: the IP22 audio diagnostic source (HAL2 endian loopback test) (writes 3 for channels 0 and 1); public Linux hal2_setup_dac and hal2_setup_adc (set bit n for PBUS channel n)"
 doc = "Global PBUS DMA enable: one bit per HPC3 peripheral-bus channel, bit n lets the chip drive its request line for channel n. The kernel driver writes 0xf (channels 0 to 3); Linux sets the bit of each channel it uses. The read address is 0x918c."
 
 # ------------------------------------------------------------------ DMA port control (indirect block 1)
@@ -275,7 +275,7 @@ space = "indirect"
 access = "rw"
 width = 16
 grade = "established"
-from = "IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xaec-0xaf8 (writes 2 at start, store to 0x1204 = 4612); public Linux hal2.h H2I_AESRX_C"
+from = "IRIX 6.5 IP22 a2_dd.o hal2_init .text 0xae0-0xaf8 (writes 2 at start: the data store at 0xae4-0xae8, then the address 0x1204 = 4612 at 0xaec-0xaf8); public Linux hal2.h H2I_AESRX_C"
 doc = "AES receiver DMA control. Bits 5, 6 and 7 are timestamp enable, timestamp format and sign extension (Linux); the diagnostics write 0x28 plus the channel number to enable timestamping. The kernel driver writes 2 at start. The read address is 0x1284."
 
 [registers.aestx_c]
