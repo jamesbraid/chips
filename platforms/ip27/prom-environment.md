@@ -65,6 +65,22 @@ from the shipped IO6 PROM's table and agrees with IRIX software (source not cite
 Between the named fields sit the inventory table, name table and error area (4 KiB each, each behind a valid-marker byte) and free space. The part
 has no `eaddr` row: the Ethernet address is not kept here. Established for the rows above; the free-space contents are unknown.
 
+## The clock bytes (Origin 200, 2000 and Onyx2 base I/O)
+
+Read in the IRIX 6.5.30 `unix.IP27` (`rtodc` `0xc0000000000487b0`, `wtodc` `0xc000000000048e20`) and the IO6 PROM (`io6prom.img`, load `0x11c00000`, the read routine around `0x11c20468`). **Established** unless marked.
+
+- **Lanes.** Every access is a single byte (`lbu` and `sb`) at a natural address from the IOC3 byte-bus base plus `0x80000`; the processors are big-endian and no lane swap is applied. The registers are
+  contiguous bytes, not words on a stride. A little-endian processor's lanes through the IOC3 byte bus are not read and are **unknown**.
+- **Map (layout 1, the Timekeeper's).** Control `0x7ff8`, BCD seconds `0x7ff9`, minutes `0x7ffa`, hours `0x7ffb`, weekday `0x7ffc`, date `0x7ffd`, month `0x7ffe`, year `0x7fff`.
+  Read: write `0x40` to `0x7ff8`, read the six bytes (the weekday is not read), write 0 to `0x7ff8` (kernel `0xc000000000048c60` to `0xc000000000048d24`; PROM `0x11c204c4` to `0x11c20588`).
+  Write (kernel `wtodc`, `0xc0000000000492a0` to `0xc0000000000492d8` and on): `0x80` to `0x7ff8`, the fields, 0 to the weekday byte `0x7ffc`, then 0 to `0x7ff8`. No century byte is read or written.
+- **Layout choice.** For an IOC3 (identification word `0x000310a9`) the kernel first probes the byte bus: writes 0 to byte `0xb`, `0xff` to byte 6, `0x80` to byte `0xb` and reads byte 6
+  (`0xc000000000048c2c` to `0xc000000000048c3c`). A part with RAM at byte 6 answers `0xff` and selects layout 1; otherwise a Dallas DS1286-style map is used (seconds, minutes, hours, date, month, year at bytes 1, 2, 4, 8, 9, `0xa`, as in the 6.5.30 IP35 kernel).
+  The branch targets after the probe were matched to the IP35 reading, not traced separately: **inferred**. The base I/O board's part is RAM-backed, so layout 1 applies (inferred; the part marking is on the baseio page).
+- **Year base: 1970.** The BCD year is added to 1970 on read (kernel `addiu ...,1970` at `0xc0000000000489ac`; PROM `addiu ...,1970` at `0x11c20490`) and 1970 is subtracted on write (`0xc000000000048ed8`).
+  There is no pivot: two-digit years 0 to 99 give 1970 to 2069. A field out of range (seconds or minutes 60 or more, hours 24 or more, date 32 or more, month 13 or more) prints a warning and the kernel sets 1998. The IP35 kernel
+  uses 1968 and the IP35 monitor 1970 ([IOC4 byte bus](../../devices/ioc4/bytebus-clock.md)); do not reuse that kernel's base here.
+
 ## The checksum
 
 One byte at `0x04bc`. It is a rotating XOR over the area from `0x0e` up to, not including, `0x7fd1`:
