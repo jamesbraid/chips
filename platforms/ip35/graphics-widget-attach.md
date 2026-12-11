@@ -85,9 +85,18 @@ Both attach by the same driver object and the same generic routines. The differe
 | Which crossbar | the module's PIC crossbar (part `0xd100` inferred) | inferred |
 | Physical port | the Crosstown2 XIO connector on the module; of the two crossbar ports that face "hosts" (10 and 11) the Bedrock takes one and the connector the other. On a Tezro the same pair is the Bedrock (10) and the second PIC (11) | inferred |
 | Credit | 3 or 4. The kernel's `kona_reset_adaptor` writes `(credit << 12) & 0xf000`, and the credit is 3 when bits 27:12 of the per-nasid table word are zero and its top nibble is below 3, else 4. The PROM's per-part table has `0xc102` credit 4 at control bits 15:12. That the word is the crossbar part and revision is inferred | established (both writes and the test), inferred (that the word is the crossbar part and revision), software expectation (field meaning) |
-| Hub-side request buffer | when the Ktown port is active the driver calls `hub_setup_prb(nasid, widget, 3, 2)`: the low byte of the I/O interface's `pio_request_buffer_w0` family entry for that widget (`+0x400198 + 8 * index`, index = widget for widgets below 8, widget - 7 for 8 to 15) gets 3, and bit 42 is set when the mode is not 1 | established (call and arithmetic), unknown (what the entry's fields mean beyond the register page) |
+| Hub-side request buffer | when the Ktown port is active the driver calls `hub_setup_prb(nasid, widget, 3, 2)`: the low byte of the I/O interface's `pio_request_buffer_w0` family entry for that widget (`+0x400198 + 8 * index`, index = widget for widgets below 8, widget - 7 for 8 to 15) gets 3, and bit 42 is set when the mode is not 1 | established (call and arithmetic; the masks are in the notes after this table), unknown (what the flag and the overflow field do on a Bedrock) |
 | Interrupts | three vectors from one descriptor, objects 2 and 3 pinned to object 0's CPU; target 11 (inferred); words as in section 3 | established (code), inferred (target value) |
 | Window | the driver maps the full 16 MiB of widget 10 | established |
+
+Notes on the request-buffer row. `hub_setup_prb` (`kernel.o` 0x22d5c) was read in full. It clears bits 21:8 and 37:24 (two 14-bit counters),
+clears bits 47:43 and sets them to 1, clears bit 42 and sets it when the mode argument is not 1, replaces the low byte with the credit
+argument, and keeps bits 41:40 and 63:48 (masks `0xffff07ffffffffff` and `0xfffffbc000c000ff`). With the kernel variable
+`force_fire_and_forget` set, mode 1 becomes 2 unless `ignore_conveyor_override` is set. The kernel's PIO-mode routine (0x22df0) calls it
+with credit 1 for widget 0 and credit 3 for widgets 8 to 15 and the same mode. Established for the arithmetic. The public SHub layout of the
+same entry (C 7:0, NA 21:8, NB 37:24, M 41:40, F 42, OF_CNT 47:43, ERROR 48, RD_TO 49, SPUR_WR 50, SPUR_RD 51) matches every mask, so bit 42
+would be the fire-and-forget flag, mode 2 fire-and-forget and mode 1 conveyor (the last from the two variable names): inferred, a sibling chip is a
+hypothesis. What the flag and the overflow field do on a Bedrock is unknown.
 
 ## 6. N-brick pipe widget on an Onyx 3000
 
