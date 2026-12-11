@@ -146,7 +146,8 @@ What the sources establish:
    halfword value either by setting `pbus_ctrl.little` for the channel with `dma_end` clear, or by leaving the channel big and setting `dma_end` for the port, and the two are the same swap if neither
    reorders anything beyond bytes within a halfword. Evidence for the framing: the memory byte stream is the same whichever CPU wrote it, and the held GIO64, MC and MUX specifications show no lane swap in the DMA path
    ([HPC3 byte order](../hpc3/byte-order.md), unknown list).
-5. What would settle it: a play of a known asymmetric 16-bit pattern (for example a full-scale ramp, where a byte swap shows as noise) from a little-endian CPU on an Indy or Indigo2, in each of the
+5. Routes tried again 2026-12-10 for the receive (record) direction: the IP22 `a2_dd.o` object is absent from the binary mirror read on 2026-12-10 although this page cites it (the mirror's chips and crime roots hold IP12, IP27, IP30, IP32 and IP35 object directories, no IP22), the IP22 PROM 5.3 Rev E only plays the start-up tune (output) per the readings above, the Library holds no HAL2 specification, and Linux and NetBSD only ever record on a big-endian CPU. So no shipped binary available here or published document decides the receive byte order for a little-endian CPU. Next route: read `hal2_start_dma` and `hal2_configure_dma` in `a2_dd.o` once an IP22 root is mirrored, for the receive-channel `pbus_ctrl` and `dma_end` bits.
+6. What would settle it: a play of a known asymmetric 16-bit pattern (for example a full-scale ramp, where a byte swap shows as noise) from a little-endian CPU on an Indy or Indigo2, in each of the
    two arrangements; or the HAL2 specification. A run on iris would only show iris's model.
 
 ## Recording, stopping and the volume ranges
