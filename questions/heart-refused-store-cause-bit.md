@@ -16,3 +16,6 @@ Routes tried: the kernel probe routines (`badaddr`, `wbadaddr`), the IRIX the HE
 Also tried (2026-12): the PROM's widget probe. It reads the Crossbow link registers first and does three guarded reads of the widget only when the link is alive
 ([platforms/ip30/xio-slots.md](../platforms/ip30/xio-slots.md#how-the-prom-probes-widgets)), so it never reads an empty window on a dead link. A failed guarded read
 makes it read the link status clear alias and mask the link control word; the PROM does not look at HEART's cause bits there. This does not settle the question.
+
+Guarded read of an empty widget (2026-12-10): the PROM's guarded read is exception-based and reads no HEART register; the kernel's `badaddr` fails on CP0 Cause IP6 or CAUSE bit 16, and its error handler expects
+WID_ERR_TYPE bit 3 (PIO read time-out) for a read nothing answered. Which of these the hardware produces stays unknown; see [xio-slots](../platforms/ip30/xio-slots.md#how-the-prom-probes-widgets).

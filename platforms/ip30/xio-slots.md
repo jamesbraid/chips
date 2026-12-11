@@ -118,8 +118,18 @@ although nothing answers there. For each widget the routine calls the link test 
    one fails, the routine reads the Crossbow link status read-and-clear alias (`+0x12c`), ANDs the link control word (`+0x10c`) with `0xfffcfe1d` and reports the widget
    absent (`0x9fc6b120` to `0x9fc6b148`).
 
-So a widget is read only after the Crossbow reports its link alive, and the guarded read exists as a second line of defence; which of the two failure signals a
-guarded read of an empty window produces is the open HEART question ([HEART refused-access errors](../../questions/README.md)). A present widget's id word is then passed to the install routine `0x9fc4c3f8`.
+So a widget is read only after the Crossbow reports its link alive, and the guarded read exists as a second line of defence. What the PROM and the kernel expect when a guarded read of an empty window (widgets 9 to 13 with no board) does fail:
+
+- **The PROM expects a processor exception, not a polled bit (established for the structure).** The guarded read (`0x9fc71414` calling `0x9fc71270`) saves a context in a per-processor slot at `+0x98 + (cpu << 9)`
+  of the PROM's state block (`0x9fc71338` to `0x9fc71358`), does the 1, 2, 4 or 8 byte access (`0x9fc713c4` to `0x9fc71410`), waits 10 units (`0x9fc6c574`) and restores the slot. A fault during the access returns
+  through the saved context with the failure result (`0x9fc712e0` to `0x9fc71310`, return value 1); success returns 0. It reads no HEART register. Which exception the hardware raises is **unknown**.
+- **The kernel's probe tests two things (established, [HEART page](../../devices/heart/README.md#open)).** After a guarded access `badaddr` fails the probe if CP0 Cause bit 14 (IP6) is pending or HEART CAUSE bit 16 (widget error) is set.
+  It clears WID_ERR_CMDWORD, WID_ERR_TYPE and CAUSE before the access and writes the old values back, so only the probe's own error is seen.
+- **The widget error the kernel expects from a read that nothing answers is WID_ERR_TYPE bit 3, a PIO read time-out.** In `dobuserr_common`, when the faulting address decodes to a widget and bit 3 is set, CAUSE is treated as having bit 16 set too; the record then goes to the "Heart PIO Read
+  Timeout Error" path, which latches WID_PIO_RTO_ADDR (processor in bits 19:18, widget port in bits 15:12, address bits 23:12). Bits 2:0 are the PIO write-error path. **Software expectation.**
+- **No interrupt is expected for the probe.** The widget interrupt vectors (ISR bits 51 to 57) are the widgets' own; the error side is CAUSE bit 16 and IP6. The time-out itself is set by WID_REQ_TIMEOUT, which `heart_startup` writes as 40000 (128 when the debug flag `kdebug` is non-zero); its unit is unknown.
+- **What a real HEART does for an empty window is not decided by any shipped binary or held specification: unknown.** The answer would need a HEART specification or a read of CAUSE, WID_ERR_TYPE and the processor's Cause after a guarded read of an empty widget.
+  Any model that sets WID_ERR_TYPE bit 3 and CAUSE bit 16 and raises a bus error (IP6) on the read satisfies both shipped programs. A present widget's id word is then passed to the install routine `0x9fc4c3f8`.
 
 ## Unknown
 
