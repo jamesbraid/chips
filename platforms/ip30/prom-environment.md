@@ -84,7 +84,7 @@ revision 7. Established (source, with every offset and length in the table below
   bytes, so the part left selected by the completed search is addressed directly. Established.
 - **Parts accepted.** Family byte `0x04`, `0x06`, `0x08`, `0x09`, `0x0a`, `0x0c`, `0x89` or `0x91` (decoded by hand from the compare chain at `0x6d568` to
   `0x6d5a0` and `0x6d6c4` to `0x6d70c`); any other family is skipped and the search continues. The kernel's reader on the same part accepts only `0x91`
-  ([ds2502 readings](../../devices/ds2502/readings/IP30-nic.o.md)). Established for the branch decode; a second reading of the chain is worth doing.
+  ([ds2502 readings](../../devices/ds2502/readings/IP30-nic.o.md)). Established for the branch decode, re-derived independently with the branch delay slots: 0x0b is rejected at `0x9fc6d6e0` (the slot at `0x9fc6d588` sets `t0` to v < 12), 0x8a at `0x9fc6d598` (compare against 145), and 0x04 is accepted through the delay slot at `0x9fc6d6c8`.
 - **What it reads and checks.** After the three command bytes it reads 14 bytes. Byte 0 must be `0x8d` (the part's own check byte for the command, consistent with
   the DS2502 read-memory reply; inferred), byte 1 must be `0x0a`, and the CRC-16 residue must be `0xb001` (compares at `0x6d650` and `0x6d694`). The station address
   is bytes 11 down to 6 of the 14, which is page bytes 10 down to 5: the reversed order the public Linux and OpenBSD readers use. Established.
@@ -148,7 +148,7 @@ Established (source; the byte writer at `0x6b45c` matches).
   copy, no wear levelling (the part is battery RAM) and no erase step.
 - An interrupted write therefore leaves new data with the old checksum: the next boot fails validation and reinitialises everything (above).
   Inferred from the ordering; nothing records a real interruption.
-- `AutoLoad` keeps only the upper-cased first letter. `dbaud` is checked against the eight rates 110, 300, 1200, 2400, 4800, 9600, 19200 and 38400 (table at `0xc73e8`, compare routine at `0x5e4f8`, called from `0x5de44`, `0x5df08` and `0x6c04c`); any other value is replaced by the string `9600` and the PROM prints "Invalid baud rate, setting dbaud to %s" (established, listing). 57600 and 115200 are not accepted. The
+- `AutoLoad` keeps only the upper-cased first letter. `dbaud` is checked against the eight rates 110, 300, 1200, 2400, 4800, 9600, 19200 and 38400 (table at `0xc73e8`, compare routine at `0x5e4f8`, called from `0x5de44`, `0x5df08` and `0x6c04c`); any other parsed value is replaced by the string `9600` and the PROM prints "Invalid baud rate, setting dbaud to %s" (established, listing). A parse result of 0 returns 0 at `0x9fc5e578` without the fallback, and what the parser at `0x9fc8eb20` returns for malformed text is unknown. 57600 and 115200 are not accepted. The
   values `rbaud`, `monitor` and the others are stored as typed, truncated to the field.
 - `resetenv` resets the CPU-disable word, invalidates every flash PDS variable, writes the table default to every field except `passwd_key` (kept)
   and `eaddr`, then writes revision 7 and the checksum (each field write also rewrites the checksum). The flash counters and uptime are not touched.

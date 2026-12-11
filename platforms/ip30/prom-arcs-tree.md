@@ -53,7 +53,7 @@ Established for the numbers; the enumeration names are the ARCS ones.
 Notes, all established unless said otherwise:
 
 - Processor and floating-point identifiers: the builder reads the processor revision register (`mfc0 $15` at `0x9fc54034`) twice, tests bits 15:8 against `0x0e` and
-  `0x0f`, and overwrites byte 7 of the identifier with `'2'` (`0x32`) or `'4'` (`0x34`) at `0x9fc516b8` to `0x9fc516fc`. Both tests use the processor revision
+  `0x0f`, and overwrites byte 7 of the identifier with `'2'` (`0x32`) or `'4'` (`0x34`) at `0x9fc516b8` to `0x9fc51704`. Both tests use the processor revision
   register (the second call is to the same routine, not the floating-point revision routine at `0x9fc54048`). A part with another implementation code keeps the
   `R10000` strings.
 - The caches have no identifier; their key word packs three small fields computed from cache-size words held in RAM (`0x9fc51510` to `0x9fc5165c`); not decoded further.
