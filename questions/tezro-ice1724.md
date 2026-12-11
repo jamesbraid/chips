@@ -114,3 +114,13 @@ SCPS053B ("TI DS", the PCI2050B manual agrees on these registers); the public Li
 Codec parts, subsystem IDs, EEPROM image, whether anything else sits behind the bridge, the primary bus number
 written to `0x18` (`pciio_info_bus_get` of the bridge), the bridge variant. Audio libraries are not held in any
 local root (searched the chips and kudzu trees, depth 6).
+
+The converter reset and mute polarities and the chip 2 initial values are no longer open: see the converters section of
+[the ICE1724 page](../devices/ice1724/README.md). What stays unknown, with the smallest read-only test:
+
+| Item | Grade | Smallest read-only test |
+|---|---|---|
+| Subsystem id fitted, EEPROM image | unknown | the 19 EEPROM bytes the driver reads (I2C 0xa0, word addresses 0 to 0x12), or configuration word 0x2c on a running IRIX or OpenBSD (`pcidump`), published verbatim |
+| Crystal values on XIN1 and XIN2 | unknown | a board photograph of the crystal markings; the driver's rate table assumes a 256x master clock only |
+| Whether the board wires MT05 bit 7 to the converters' reset and GPIO 22 to the mute line the way the Revolution 7.1 does | inferred from the identical driver values | a board photograph or a held net list |
+| What the AC'97 codec is, if the AC'97 variant is ever taken | unknown | the same configuration word 0x2c read; the driver takes that path only when it is not `0x3630` |

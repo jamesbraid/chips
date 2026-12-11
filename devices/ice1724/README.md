@@ -142,6 +142,21 @@ the same as the public `revo.h`; the **bit-banging itself is established from th
   register 0). Chip 2 takes registers 0 to 10. The rate-dependent registers are chip 1 register 1 (`3`, `11` or `19` for rates
   below 60000, below 120000 and above) and chip 2 register 2 (`14`, `30` or `46`). The attenuation registers are chip 1 registers
   3 and 4 and chip 2 registers 4 to 9, loaded from the shadow table (`mad_set_rate`, `0x23c0`..`0x24d0`). **Established**.
+- **Initial register values (established, `mad_init_revolution` 0x2b2c read in full; each call is `mad_gpio_write_spi_register(ctx,
+  chip, register, value)` and the value is the call's delay-slot load).** Chip 1: register 0 `0x0c`, 1 `0x03`, 2 `0x00`, 3 `0xff`,
+  4 `0xff`, then register 0 again `0x0f`. Chip 2, in order: register 1 `0x02`, 0 `0x06`, 2 `0x0e`, 3 `0x01`,
+  4 to 9 `0xff` each, 10 `0x00`, then register 1 again `0x03`. The function ends with `mad_i2s_mute(ctx, 0)` and
+  `mad_gpio_mute(ctx, 0)`.
+- **Mute line polarity (established for the driver, software expectation for the board).** `mad_gpio_mute(ctx, m)` writes GPIO 22 as
+  `m == 0` (`0x2a64`, `sltiu a2,a1,1`): 1 when unmuting, 0 when muting. The public Linux `revo.h` (commit
+  `db2ddb87143519e20a95aa36c60b36107b736a58`) says the same: bit 22 `0 = all mute, 1 = normal operation`. `mad_i2s_mute` (0x2a88)
+  sets bit 0 of chip 1 register 1 and bit 1 of chip 2 register 1 to mute and clears them to unmute (the shadow bytes at 5498 and
+  5503 are read and written back).
+- **Converter reset polarity (software expectation).** The reset pulse sets MT 0x05 bit 7, waits 10 microseconds and clears it
+  (`mad_set_rate`, 0x2324 to 0x236c). Linux's `revo_i2s_mclk_changed` does the same and its comment calls the set state "assert PRST# to
+  converters", so bit 7 set asserts the active-low reset (`revo.c`, same commit). Whether the DM8's board wires it so is **inferred**.
+  The converters' own reset bit (bit 0 of register 0, AKM's RSTN, inferred from the AK4381 and AK4355 pages) is written `0x0c` and `0x06` first (bit 0 clear) and `0x0f` to chip
+  1 at the end: chip 1 is released from reset by the last write; chip 2 register 0 is never written with bit 0 set in this function.
 - Which parts these are is **inferred**: chip 1 matches the AKM AK4381 (stereo, two attenuation registers, double and quad speed
   bits in register 1) and chip 2 the AKM AK4355 (six attenuation registers, speed bits in register 2), which is exactly
   the pair the public driver programs on the 1412:3630 card with chip addresses 1 and 3. See [../ak4381](../ak4381/README.md)
