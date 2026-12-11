@@ -21,6 +21,9 @@ means a reading of one. **Unknown** means no source here settles it.
   No source here states the IDSEL wiring. What would settle it: a configuration read at Crossbow port 13 that
   returns a card's vendor and device identity from a known slot, or a published board document that ties the
   slot labels to IDSEL lines.
+  Routes tried and closed: the PROM's slot walk visits all eight device numbers, so it does not show which are wired ([prom-pci-assignment](../../platforms/ip30/prom-pci-assignment.md)); the
+  PROM's widget probe never reads the module's window unless the Crossbow link is alive ([xio-slots](../../platforms/ip30/xio-slots.md#how-the-prom-probes-widgets)).
+  Open question entry: [questions/README.md](../../questions/README.md) "Octane PCI module and HEART".
 
 ## Power and environment
 

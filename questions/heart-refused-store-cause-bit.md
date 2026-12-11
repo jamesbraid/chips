@@ -12,3 +12,7 @@ Linux's header (db2ddb87143519e20a95aa36c60b36107b736a58) gives bit 41 a name bu
 Routes tried: the kernel probe routines (`badaddr`, `wbadaddr`), the IRIX the HEART error code trigger comment for bit 41
 (which covers non-word stores to PIU space, not unclaimed addresses). Next: the PROM error dump at
 `0xffffffffbfc16680`, read in full, which the README already lists.
+
+Also tried (2026-12): the PROM's widget probe. It reads the Crossbow link registers first and does three guarded reads of the widget only when the link is alive
+([platforms/ip30/xio-slots.md](../platforms/ip30/xio-slots.md#how-the-prom-probes-widgets)), so it never reads an empty window on a dead link. A failed guarded read
+makes it read the link status clear alias and mask the link control word; the PROM does not look at HEART's cause bits there. This does not settle the question.
