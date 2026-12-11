@@ -127,6 +127,7 @@ read-modify-write:
 - **Bit 3, vertical-retrace latch (established).** The graphics retrace handlers (`gr2.o gr2_retr_intr` at `0xa0`, `Gr2RetraceInterrupt` at `0xf4`)
   clear bit 3, flush the bus, and set it again. The pulse acknowledges the retrace interrupt on local 1 bit 7. Between retraces the bit is
   left set, and the header names it "disable/enable vert. retrace intr." A qtest should check that the pulse drops local 1 bit 7.
+  On the Indy the Express driver does the same pulse on bit 0 of the IOC2 general-control word at `0x1fbd984c`; the sequences, the per-slot masks and the Newport case are on [the graphics reset and retrace latch page](../../platforms/ip22/graphics-reset-and-retrace-latch.md).
 - **Bits 1 and 2, serial port select (established).** `zduart.o du_rs422` sets or clears them per port when the port mode changes. The header
   calls them RTS and TX+ of the two ports (HP1) and also LED_HEART and LED_IDLE (IP20); the kernel's LED routine does not use this register (it
   drives the console LED through the HPC1 aux register at `0x1fb801bf` bit 0, which is not INT2).

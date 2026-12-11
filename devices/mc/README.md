@@ -73,6 +73,8 @@ Open: a direct `SYSID` read on an Indy and an Indigo2 would settle bit 4 (a read
 
 ## CPUCTRL0 byte-order and reset bits
 
+Bit 10 is the graphics reset (low holds the board in reset). The shipped Indy PROM and Express driver pulse it; the sequences are on [the graphics reset and retrace latch page](../../platforms/ip22/graphics-reset-and-retrace-latch.md#the-mc-graphics-reset-cpuctrl0-bit-10).
+
 Bit 16 `wr_st` (warm restart, starts an R4000 reset sequence), bit 17 reserved, bit 18 `little` (MC little-endian mode), bit 19 `wrst` (R4000 warm reset that does not re-read the EEROM). `established`; the Linux header is wrong. Cross-checks:
 
 - Specification section 5.1, page 27, states all four. IRIX `sys/mc.h` has `CPUCTRL0_WR_ST` `0x10000`, `CPUCTRL0_LITTLE` `0x40000`, `CPUCTRL0_WRST` `0x80000`; NetBSD `imcreg.h` agrees. Linux v5.3 `mc.h` puts `LENDIAN` at `0x20000` (bit 17) and a memory-destroying warm reset at `0x40000` (bit 18).
