@@ -133,6 +133,8 @@ The entry address is `0x9200000001c00000 + (nasid << 33) + 0x198 + 8 * index`. T
 ## 6. N-brick pipe widget on an Onyx 3000
 
 The kernel's slot table has 16 rows (letters `I 4 A 7 8 Q 9 0 V E P # = % X Y`), none for `N`. The PROM knows the letter (its brick-letter routine returns 78 for the N-brick) and its N-brick branch at `0x1fc4d9c0` only prints "%s Nbrick. master is 0x%x" and sets bits 0 and 2 on the link named by the hub widget id; it enables no other link. The shipped graphics-topology script treats a pipe on an N-brick like one on an I-brick or X-brick: a hardware-graph path `<C-brick>/Nbrick/xtalk/<port>`. No shipped software and no published capture gives the port. **Unknown** (settled by an `hinv -vm` of an Onyx 3000 with an N-brick). By analogy with the I-brick and X-brick pipes at widget 11 on the one capture, 11 is the natural guess, and that guess is **inferred** at best.
+Routes tried for the closure (nothing decides it): the string `Nbrick` occurs in only two of the IRIX 6.5.30 IP35 boot objects, `kernel.o` (the brick-type name table) and `l1_command.o`, so no graphics,
+crossbar or widget driver object has an N-brick case; the PROM image's only N-brick strings are "Nbrick" at `0x1fc7dc10` and `0x1fc880a8` and "%s Nbrick. master is 0x%x" at `0x1fc88810`. **Unknown: no shipped binary or published specification states the N-brick's pipe widget number.**
 
 ## What stays unknown
 
@@ -145,3 +147,4 @@ The kernel's slot table has 16 rows (letters `I 4 A 7 8 Q 9 0 V E P # = % X Y`),
 | The wire format of the board's interrupt packet (set bit, vector width) | a published I/O-interface or widget interrupt description; a capture at the host chip |
 | The Onyx 350 hub widget id other than the one capture, so widget 10 for every module | a verbose PROM trace (`debug 0x10d`) |
 | The N-brick pipe widget | an `hinv -vm` of an Onyx 3000 with an N-brick |
+| What the stock PROM prints on its console for a V12 (widget `0xc013`) on a Tezro or an Onyx 350 riser | unknown: the code path is read (`0x1fc4ab14` builds the board record named `odsy`, type byte `0x54`, from section 2 of [the widget discovery page](prom-kona-widget-discovery.md)) but no published PROM console capture with a V12 fitted is held, and the strings that path prints were not enumerated; a verbose PROM capture of a V12 system would settle it |
