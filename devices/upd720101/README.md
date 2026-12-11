@@ -76,7 +76,7 @@ The driver messages for these functions were not in the capture, so no revision,
   with the clock already running is the same thing to the guest. Software expectation for the absence of Linux code;
   unknown how the 330 does it.
 - The data sheet gives no PCI configuration space, no BARs and no device ids; those are in the user's manual `S16336E`
-  (named on `p.1`, not held).
+  (named on `p.1`; read, see "The user's manual" below).
 
 ## PCI identity
 
@@ -90,8 +90,7 @@ The driver messages for these functions were not in the capture, so no revision,
   `ehci-pci.c` matches `PCI_CLASS_SERIAL_USB_EHCI` (`0x0c0320`) (`ohci-pci.c` line 298; `ehci-pci.c` line 397). A model
   must present those class codes.
 - Each function has one memory BAR with the operational registers directly mapped ("operational registers direct-mapped
-  to PCI memory space", `p.1`); the size is not in the data sheet. The OHCI register block is 4 KB by OpenHCI; the EHCI
-  block's size is unknown here.
+  to PCI memory space", `p.1`); the sizes are in the user's manual (see below): 4 KB for each OHCI core, 256 bytes for the EHCI core.
 - Two OHCI functions and an EHCI function in one PCI device means two companion controllers: the EHCI `HCSPARAMS` has
   `N_CC` = 2 (inferred from the data sheet's two OHCI cores) and `N_PORTS` equal to the enabled port count.
   `N_PCC`, the ports per companion controller, is a function of the routing above: for two enabled ports, 1 each
@@ -157,10 +156,27 @@ specification (not held here: software expectation; the Linux EHCI driver writes
 in Linux `db2ddb87143519e20a95aa36c60b36107b736a58`), which routes every port to the companion OHCI cores until a driver sets it.
 This is for the IO9 and the Onyx 350 USB card; no PROM code was read for either.
 
-The EHCI function's BAR size and `HCCPARAMS` value stay unknown. No Library document holds them (`S16336E` and the EHCI
-specification are not held). Smallest read-only test: a published `lspci -vv` of any machine with a 1033:00e0 function, or on an
-Onyx 350 a read of the function's capability registers after the kernel has mapped it (`HCCPARAMS` is at BAR + 0x08; reading
-a BAR's size needs a configuration write, so it is not a read-only test).
+### The user's manual: EHCI BAR size, `HCCPARAMS`, `HCSPARAMS`, `CONFIGFLAG` (established)
+
+The Library holds no copy of the user's manual, so it was fetched from the public location that the QEMU manual-page reference list names; the file's SHA-256 is
+`e905a4342aa303d16e5231f1192147fcc83c542ba149f716cea42f7ac27ee17b`, the same value that list records. *uPD720101 USB2.0 Host Controller User's Manual*,
+S16336EJ4V0UM, fourth edition, September 2004. Page numbers are the printed ones. Nothing was run.
+
+| Item | Value | Page |
+|---|---|---|
+| EHCI memory BAR (config offset `0x10`) | memory space, 32-bit type, not prefetchable; bits 7:4 read as zero, so the window is **256 bytes** (the OHCI functions' BAR has bits 11:4 zero: 4 KB) | Table 4-23, p. 52 (OHCI: Table 4-6, p. 36) |
+| `CAPLENGTH`, `HCIVERSION` | `0x20`; the manual prints `10h` for the version field and "Complies with Enhanced HCI R1.0" | p. 76 |
+| `HCSPARAMS` | `N_PORTS` 5, `PPC` 1, port routing rules 1, `N_PCC` 3, `N_CC` 2, no indicators, no debug port; the port count follows the `Port No` field of the PCI `EXT1` register (5, 4, 3 or 2 ports), and `PPC` follows `EXT1` bit 21. Value for the five-port default: `0x00002395` | p. 76; `EXT1` p. 52 on |
+| `HCCPARAMS` (BAR + `0x08`) | **`0x0000e806`**: 64-bit addressing 0, programmable frame list 1, asynchronous park 1, isochronous scheduling threshold 0, `EECP` `0xe8` | p. 77 |
+| `HCSP_PORTROUTE` | `0x01010`: ports 1, 3 and 5 to OHCI 1; ports 2 and 4 to OHCI 2 | p. 77 |
+| `CONFIGFLAG` (BAR + `0x20 + 0x40` = `0x60`) | `CF` bit 0, reset **0**; reset by hardware only on auxiliary power-on or a host controller reset; 0 routes each port to its companion OHCI, 1 routes all ports to the EHCI | p. 84 |
+| EHCI configuration space | vendor `0x1033`, device `0x00e0`, revision `0x04` ("Version 1.0"), class `0x0c0320`, subsystem vendor `0x1033` and subsystem id `0x00e0` (both loadable from a serial ROM, writable while `ID_Write_Enable` is set), `Cap_ptr` `0x40` (power management), interrupt pin **3 (INTC)**, `Min_Gnt` `0x10`, `Max_Lat` `0x22`, `SBRN` `0x20`, `FLADJ` `0x20`, `USBLEGSUP` at `0xe8` reset `0x00000001` | pp. 48 to 50 |
+| OHCI configuration space | device `0x0035`, revision `0x43`, class `0x0c0310`, subsystem `1033:0035`; interrupt pin 1 (INTA) for OHCI 1 and 2 (INTB) for OHCI 2 | pp. 33 to 47 |
+
+The interrupt pins settle the earlier statement that INTA, INTB and INTC belong to OHCI 1, OHCI 2 and the EHCI in that order: it is now read from the manual's
+configuration tables, not only the data sheet. The IRIX 6.5.30 IP35 objects hold no EHCI driver (no `ehci` string in any `IP35boot` object, and `usb.a` is OHCI-only), so IRIX
+makes no `HCCPARAMS` or `CONFIGFLAG` access of its own on these machines. What a fitted part's power-on `EXT1`, serial-ROM contents and the subsystem id read on an
+Origin 350, Onyx 350 or Tezro IO9 stay **unknown**: the defaults above are the part's own, and a board's serial ROM may differ.
 
 ## Not known
 
