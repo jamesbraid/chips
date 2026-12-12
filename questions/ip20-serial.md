@@ -29,3 +29,8 @@ Status: **unknown** for everything below.
 - **Reset values.** The Zilog text states only that the SDLC FIFO enable (write register 15 bit 2) is zero after reset; no program reads a
   register before writing it. Route: a hardware read, or the part's user manual (not held).
 - **Connector order.** Which of ports 2 and 3 is the connector labelled 1. Route: the Owner's Guide wiring text (007-9065-050).
+- **Write register 14 local loopback and auto echo.** The specification text (page 28) leaves open what TxD drives in local loopback with nothing on
+  RxD, whether the transmit and receive enables and the generator must be running, what the transmit-buffer-empty bit reads in auto echo, what
+  happens with both bits set, and which read register returns write register 14 under extended read. No IP22, IP24 or Indigo driver or PROM sets
+  either bit; only the Indigo stand-alone diagnostic sets local loopback ([the page](../devices/z85c30/README.md#wr14-local-loopback-and-auto-echo-indy-indigo2-and-indigo)).
+  Route: the part's user manual, or a hardware test.

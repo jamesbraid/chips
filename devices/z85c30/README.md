@@ -63,6 +63,85 @@ names bits 5 and 4 there "UART mode, 1 = PC, 0 = Mac" for the two ports (`SGIOC_
 *software expectation* from the Linux name). The interrupt line is mappable interrupt 0 bit 5 of INT3, on
 [the INT2 page](../int2/README.md#serial-controller-interrupt-on-the-indy-and-indigo2-ip22-ip24).
 
+## WR14: local loopback and auto echo (Indy, Indigo2 and Indigo)
+
+Ratings here use six levels (established, observed, software expectation, inferred, approximation, unknown); *established*,
+*inferred* and *unknown* mean what [AGENTS.md](../../AGENTS.md) says. Page numbers are printed pages of the Zilog specification. A Windows NT
+serial driver is reported to run a loopback test when it loads; that was not examined here.
+
+**Bit layout (Figure 18, page 37; established).** Write register 14 is reached by pointer 14 and is write-only here (the extended-read feature is
+named on page 2, but the held text does not say which read register returns it: unknown).
+
+| Bit | Function |
+|---|---|
+| D0 | baud rate generator enable |
+| D1 | baud rate generator source (RTxC pin or PCLK; see above for the shipped value) |
+| D2 | DTR/REQ pin function |
+| D3 | auto echo |
+| D4 | local loopback |
+| D7:D5 | DPLL command: `000` null, `001` enter search mode, `010` reset missing clock, `011` disable DPLL, `100` set source = baud rate generator, `101` set source = RTxC, `110` set FM mode, `111` set NRZI mode |
+
+WR10 bit 1 ("loop mode") is the SDLC loop feature and is unrelated.
+
+**Auto echo (page 28).**
+- Everything received is echoed on TxD; the data stream is not decoded first, so NRZI and FM streams repeat with no added delay. Works in asynchronous,
+  synchronous and SDLC modes. Established.
+- CTS is ignored as a transmitter enable; CTS transitions can still interrupt if enabled. Established.
+- The transmitter is bypassed, and the programmer must disable transmit interrupts and WAIT/REQUEST on transmit. Established. What RR0's transmit-buffer-empty
+  bit reads, and what a write to the transmit buffer does, while the bit is set: unknown (the text is silent).
+- Whether the receiver still delivers characters to the CPU: inferred yes (the text says it "echoes everything it receives" and bypasses only the transmitter).
+
+**Local loopback (page 28).**
+- The internal transmit data is tied to the internal receive data; RxD is ignored except to be echoed out through TxD. Established as wording. One sentence
+  is garbled in the held text ("TxD or RxD is similar to Auto Echo Mode"); the reading that TxD carries the RxD pin and not the transmitter's own output is
+  **inferred**.
+- What TxD drives when nothing is connected to RxD (marking, or the transmitted data): unknown. WR7 prime bit 3 ("force TxD high", page 36, 85C30
+  only) exists; how it interacts with loopback is not stated: unknown.
+- CTS and DCD are ignored as transmit and receive enables (auto enables); transitions on them can still interrupt. Established.
+- Works in asynchronous, synchronous and SDLC modes with NRZ, NRZI or FM coding. Established.
+- The transmitter is not described as bypassed, so transmit-buffer-empty, transmit interrupts and all-sent behave as in normal operation: **inferred**.
+  The Indigo diagnostic below is consistent with that (software expectation).
+- Whether the transmit enable (WR5 bit 3), receive enable (WR3 bit 0) and a running baud rate generator are still required: the text does not say
+  (unknown). Every program found sets all three.
+
+**Both bits set.** The text does not describe it: unknown. The pin level would not differ (both echo RxD on TxD), but which source feeds the receiver
+(RxD or the internal transmitter) and whether the transmitter is bypassed cannot be taken from the text.
+
+**Reset state of D3 and D4:** unknown (see the reset section).
+
+### Who uses it
+
+Searched for pointer-14 stores (`li 14` and the control-port byte store that follows) and for every WR14 value written, then read each hit.
+
+- **IRIX 6.5.22 IP22 `zduart.o` (the Indy and Indigo2 serial driver): no user.** Every control-port byte store in the object was listed. Pointer 14 is
+  written at `0x4070` (value `0` at `0x4080`), `0x42f8` (value `1` at `0x431c`), `0x487c` (`0` at `0x4890`) and `0x4920` (`1` at `0x4938`); the other
+  `li 14` hits are a message-type compare in the output routines and the read of RR14 in `du_init` (`0xb9c`). No WR14 value has bit 3 or 4 set.
+- **Stock PROMs: no user.** Each image has exactly three control-port stores of pointer 14 in the whole image: IP22 5.3 Rev E `0xbfc03f70`
+  (early console, followed by WR14 `1` at `0xbfc03f88`), `0xbfc2493c` (followed by `0`, `0xbfc24948`) and `0xbfc2499c` (followed by `1`, `0xbfc249ac`);
+  IP24 5.3 Rev B10 `0xbfc03b50` (early console, `1` at `0xbfc03b68`), `0xbfc2061c` (`0`) and `0xbfc2067c` (`1`). The other `li 14` hits in Rev E are
+  vector-install calls, message-type compares and two stores to other devices (a data array and a peripheral-bus device). Both images'
+  SCC accesses go through the port pointers stored at `0xbfc23b94` (Rev E) and `0xbfc1f874` (Rev B10); no reader of those slots other than the routines
+  above was found by its RAM offsets. The PROM's `DUART` string is an entry in a bus-error source name table, not a test.
+- **A stand-alone IP22 diagnostic and IP22 field diagnostics: not held**, so no answer for them. The field diagnostic directories in the held IRIX 6.5 roots were
+  listed only (graphics and bridge programs), not read.
+- **Search control.** The same method finds the known baud-rate-generator write (WR14 `1`) in all three binaries above and, in `ide.IP20`, a write
+  with bit 4 set, so a negative result is meaningful for what was searched. The 6.5.30 IP22 driver (not held), the IP28 PROM and IRIX user programs were not searched.
+
+**One user, on the Indigo (IP20), the same SCC family:** the `ide.IP20` stand-alone diagnostic (ECOFF, text at `0xa8500000`) has a `duart` command
+with `-i` (internal loopback) and `-e` (external loopback) for channels 0 to 5. The port set-up routine at `0xa85550f8` takes (port, baud, mode) and
+computes the time constant with the same 3.672 MHz formula as the driver. For mode 1 (internal loopback) it writes, in order: WR9 `0x80` then `0x40`,
+WR4 `0x44`, WR3 `0xc0`, WR5 `0x60` (WR4 `0x45` and WR5 `0x62` only in the Apple-compatibility mode 4), WR10 `0`, WR11 `0x50`, WR14 `0`, WR12 and WR13 (time constant), **WR14 `0x11`** (generator enabled, local loopback;
+store at `0xa8555554`), WR3 `0xc1`, WR5 `0x68`, then reset external/status `0x10` and drains the receiver. Mode 2 (external) writes WR14 `0x01`
+instead (store at `0xa855551c`). The test body (around `0xa85547a8` to `0xa8554ec0`) runs nine baud rates (38400, 19200, 9600, 7200, 4800, 2400, 1200, 300, 600)
+by nine bytes (`ff 55 33 0f f0 cc aa 00 01`): it sends a byte, waits for the transmit buffer to empty, reads RR1 (`0xa8554be4`), and requires
+`RR1 & 0x70 == 0` and the received byte to equal the sent one. A mismatch prints the baud rate, the expected byte and the actual byte. Auto enables (WR3
+bit 5) are off, so the test does not depend on CTS and DCD being ignored. This is a *software expectation* for an Indigo and not a check of IP22 or
+IP24 wiring; the polling order of the two paths (interrupt and polled) was not traced in full.
+
+**Guest check.** No IP22 or IP24 firmware or IRIX program exercises these bits, so none can be run on an IP22 or IP24 machine. The reproducible check is the
+`ide.IP20` register sequence above, driven from a bare-metal program on any model of the chip: pass is every byte returned unchanged with `RR1 & 0x70 == 0`
+at every baud rate. On an Indigo, `duart -i<channel>` in the stand-alone diagnostic should do the same (inferred from the command's help text; not run).
+
 ## Registers and what a qtest can discriminate
 
 The one-line discriminators are in each register's `doc` in [`registers.toml`](registers.toml); the ones that matter most for the Indigo,
