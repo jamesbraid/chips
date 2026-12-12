@@ -77,7 +77,7 @@ A model does not need to emit a `_PRT` for the kernel to work, and adding one on
 
 ### 3.3 What the PROM programs when it allocates the card's INTA
 
-Allocator at `0xffb7cf30`, the bridge-type routine for a TIOCA interrupt line (*established* by reading the listing in full; its caller and the moment it runs were not traced, so *inferred* to run during the device scan, which is when the PROM writes the irq into config byte `0x3c`). With the line's interrupt record, it:
+Allocator at `0xffb7cf30`, the bridge-type routine for a TIOCA interrupt line (*established* for the stores and masks read; the address operand's source was not traced; its caller and the moment it runs were not traced, so *inferred* to run during the device scan, which is when the PROM writes the irq into config byte `0x3c`). With the line's interrupt record, it:
 
 | Step | Store or call | Grade |
 |---|---|---|
