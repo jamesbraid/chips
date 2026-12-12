@@ -146,6 +146,8 @@ Cache mode switching: `0xbfc04c88` sets `Config.K0` to `3` (cached), `0xbfc04cc8
 write-back-invalidate sweep (`cache 0x3`, 64-byte steps) over `0x88000000..0x88400000`, zeroes the cached alias `0x88740000..0x887ffffc`, then sweeps again. The cache op
 numbers are the `rt` field of the `cache` instruction; their names come from the public MIPS R4000 manual (inferred).
 
+The order of every MC write on the way to usable RAM, the bank probe and placement, the DMA clear and the differences between the IP22 and IP24 images are read from the listing, instruction by instruction, on [prom-memory-bringup.md](prom-memory-bringup.md); the DMA clear above is established there.
+
 ## Memory descriptors (established)
 
 Nodes are 20 bytes: `type`, `base page`, `page count`, magic `0x4b45565e` at `+0xc`, `next` at `+0x10`, kept in order of base page, head

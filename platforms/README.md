@@ -66,6 +66,7 @@
 | [graphics-reset-and-retrace-latch.md](ip22/graphics-reset-and-retrace-latch.md) | Indy and Indigo2 graphics: the MC graphics reset and the retrace latch | What a driver has to touch outside the graphics board itself to reset a GIO graphics board and to acknowledge its... |
 | [prom-console-input.md](ip22/prom-console-input.md) | Indy, Indigo2 and Power Indigo2 PROM: what it does when no PS/2 keyboard or mouse answers | Question. |
 | [prom-environment.md](ip22/prom-environment.md) | Indigo2 (IP22) PROM environment store | The PROM keeps its environment (`setenv`, `printenv`, the variables that boot reads) in a 93CS56 serial EEPROM on... |
+| [prom-memory-bringup.md](ip22/prom-memory-bringup.md) | Indy (IP24) PROM 5.3 Rev B10: memory-controller bring-up from reset to usable RAM | Question answered: in what order does the Indy boot PROM write the MC and what does it do to find, size, place and... |
 | [prom-software.md](ip22/prom-software.md) | Indigo2 (IP22) PROM 5.3 Rev E: what its own software does | This page records what the shipped IP22 PROM image `SGI Version 5.3 Rev E IP22 Jan 29, 1996 (BE)` does: part... |
 | [reset-byte-order.md](ip22/reset-byte-order.md) | Indy and Indigo2: what sets the CPU's byte order at reset, and whether firmware can change it | Question answered: where the R4000, R4400 and R4600 in the Indy (IP24) and Indigo2 (IP22) get their byte order and... |
 

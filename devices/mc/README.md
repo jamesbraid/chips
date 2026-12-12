@@ -497,6 +497,8 @@ other source says what it is for.
 
 The Indigo2's per-slot `gio64_arb` bits for graphics boards, the IMPACT probe's additions and the slot map are on [the Indigo2 GIO graphics slots page](../../platforms/ip22/gio-graphics-slots.md).
 
+The Indy and Indigo2 PROM's order of MC writes from reset to usable RAM, the bank-sizing algorithm for the rev 3 chip and a worked example are on [the Indy memory bring-up page](../../platforms/ip22/prom-memory-bringup.md).
+
 The same chip family, but the board around it differs. Established unless marked; sources are the public Indigo and Indigo2 PROM
 start-up sources (the IP20 PROM source (start-up code), the IP22 PROM source (start-up code)) and kernels (the IP20 and IP22 kernel board code), and the
 specification notes.
