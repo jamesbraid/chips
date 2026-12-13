@@ -25,7 +25,9 @@ Sources: the IRIX 6.5.7 source tree (kernel and PROM code, described by role bel
 
 **Settling this.** The O2 power-supply schematic or service description, showing which rail feeds the module connector and whether PWR switches it. Or a physical measurement of pad 8 across a software power-off, which is a physical test and is not requested here.
 
-**Library search.** An origami-library search for O2 standby, power-supply and module power-off text returned only unrelated mirror files. No O2 power-supply description was found. This does not prove none exists.
+**Library search.** An origami-library search for O2 standby, power-supply and module power-off text returned only unrelated mirror files. Also read for a standby rail, with no result: the O2 Workstation Hardware Reference Guide (007-3275-003) and the O2+ guide (007-4486-001), whose power-supply sections cover only replacing the supply and the connector pinouts of external ports; the O2 CPU upgrade instructions (007-3998-003); the CRIME 1.5 and MACE specifications, whose pin tables list only core and I/O 3.3 V supplies for the chips and no standby or always-on net; and the IRIX source, where a search for "standby" in the IP32 kernel and PROM code finds only an audio codec state, and the clock code that sets the power-off bit names no rail. No O2 power-supply description was found. This does not prove none exists.
+
+**Unknown: which supply feeds the mode-PROM pad on the module, and whether it stays up through a software power-off.** It would be settled by the O2 power-supply or motherboard schematic (which rail reaches the module connector's pad-8 net, and whether the clock's PWR output switches it), or by measuring pad 8 across a software power-off. Nothing in the processor documents requires it to stay up: the stream is read only after `VccOk` rises (see [cpu-module-connector.md](cpu-module-connector.md) section 2), so a switched rail is sufficient for a power cycle to re-read it.
 
 ## 2. How a user sets the wake alarm
 
