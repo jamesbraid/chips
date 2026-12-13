@@ -266,7 +266,7 @@ count is 255 (`+0x134c`). Then it reads `+0x34` (`+0x1418`):
 - Status copy in `+0x34` is only counted (bits 16, 18, 19) and the 80C03 carrier flag handled; it does not drive reclaim.
 
 **What the driver reads back from descriptors on completion: only w0 bit 30 and bit 31 (and `+12`), both as it left them. It never reads
-the count, and tests no done flag.** The driver owns bit 30: it sets it when posting and clears it itself at reclaim.
+the count, and tests no done flag.** So the interrupt-on-completion bit (w0 bit 15, set on the last descriptor of a frame, `0xc000803c` for a 60-byte frame) is an input to the chip only: nothing in the completion path reads it back, and the model need leave nothing in the descriptors or in `+0x34` beyond clearing bit 22 when the chain stops for the driver to treat the ring as drained (the free count, not a descriptor flag, decides that). The driver owns bit 30: it sets it when posting and clears it itself at reclaim.
 
 ### Consequence for the model (inferred from the software expectation, discriminating)
 
