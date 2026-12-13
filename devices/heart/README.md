@@ -704,12 +704,12 @@ Octane2, the capture in the table above). A word read at slot + 4 is what the ke
 | `+0x40` | WID_ERR_CMDWORD | read-only; a write clears it | bits 31:0 |
 | `+0x48` | WID_LLP | read-only (a write may give a data bus error) | bits 25:0 |
 | `+0x50` | WID_TARG_FLUSH | no access: only other widgets can read it | bits 31:0 |
-| `+0x58` | not in the header | untested | none |
+| `+0x58` | not in the header | untested | none; read value and valid widths unknown |
 | `+0x60` | WID_ERR_TYPE | write ones to clear | `0x3ff7fc0f` |
 | `+0x68` | WID_ERR_MASK | read/write | bits 31:0 |
 | `+0x70`, `+0x78` | WID_PIO_ERR_UPPER, LOWER | read-only | `0xfff7ffff`, bits 31:0 |
 | `+0x80` | interrupt packet target (`HEART_XTALK_ISR`) | the address widgets write interrupt vectors to | |
-| `+0x88` | not in the header | untested | none |
+| `+0x88` | not in the header | untested | none; read value and valid widths unknown |
 | `+0x90` | WID_PIO_RTO_ADDR | read-only | bits 19:0 |
 
 The widget status bits in the table follow the shared widget header: bits 31:24 receive LLP count, 23:16 transmit LLP
@@ -717,35 +717,56 @@ count, 4:0 pending requests. The widget control word (bits: bad-packet force 16,
 transmit LLP counter clears 11 and 10, system endian 9, maximum transactions 8:4, widget id 3:0) and the error command
 word layout (destination, source, packet type, transaction number, coherent, data size, GBR, VBPM, error, barrier;
 header names) are the same for HEART as for any Crossbow widget. Whether HEART implements every control bit is
-**unknown**. Slots `+0x58` and `+0x88` have no name in any source read; their read value is **unknown**.
+**unknown**. Slots `+0x58` and `+0x88` have no name in any source read (the widget header stops at `+0x54`, the HEART header lists `+0x60` next and `+0x80` after `+0x78`, and no diagnostic or kernel routine reads either), so a 32-bit or 64-bit read there has no recorded result: **unknown**. It would be settled by reads of physical `0x18000058` and `0x18000088` at 4 and 8 bytes on a real HEART from the PROM monitor, recording the returned value or a data bus error.
 
 ### Physical address decode width and aliasing
 
 HEART carries 40-bit physical addresses on the processor bus: BERR_ADDR holds bits 39:0, the PIO error latch holds
 39:32 in its upper word, and the kernel's reverse mapping from physical address to widget port treats bits 39:36 as the
 widget port of the 64 GiB window ([section above](#how-the-kernel-turns-a-widget-offset-into-a-processor-physical-address)).
-The memory-map diagnostic (software expectation, per HEART revision) probes cached accesses and expects a data bus
-error, not an alias, for: physical 0x4000 up to the PROM window at 0x1fc00000 (so the PIU block at 0x0ff00000 is not
-reachable by a cached access); the first 16 KiB of RAM at 0x20000000 (revision B and later); the range from the end of
-installed memory up to 16 GiB; and 2^35 up to 2^40. It expects no fault in the first 16 KiB of physical memory (revision B
-and later), the PROM window, and RAM above its first 16 KiB. The entries between 16 GiB and 2^35 mix fault and no-fault
-ranges by revision and were not decoded here. Which RAM mappings with physical bits 36:32 set
-(as the PROM and IRIX program into EntryLo) HEART ignores is **unknown**; it would be settled by reading a RAM
-location through a mapping with bit 36 set and comparing it with the plain alias.
+The memory-map diagnostic (software expectation, per HEART revision) probes cached accesses one byte at a time and expects, with
+*memsize* the installed RAM and cached physical addresses written as phys:
+
+| Physical range | Expected | Revisions |
+|---|---|---|
+| `0` to `0x4000` | answers (the first 16 KiB of RAM is aliased here) | B and later |
+| `0x20000000` to `0x20004000` | bus error (the aliased 16 KiB is not at its normal address) | B and later |
+| `0x4000` to `0x1fc00000`, including the PIU at `0x0ff00000` | bus error | all |
+| `0x1fc00000` to `0x20000000` (PROM window, cached alias) | answers | all |
+| `0x20004000` to `0x20000000 + memsize` | answers | all |
+| `0x20000000 + memsize` to `0x4_0000_0000` (16 GiB) | bus error | all |
+| `0x4_0000_0000` to `0x4_0000_0000 + memsize`, and `0x4_2000_0000` to `0x4_2000_0000 + memsize` | answers: RAM repeats at 16 GiB and again at 16.5 GiB | **revision B only** |
+| the rest of `0x4_0000_0000` to `0x8_0000_0000` (32 GiB) | bus error | B (outside the two repeats); all of it on C and later |
+| `0x8_0000_0000` (2^35) to 2^40 | bus error as a cached access (the widget windows are reached uncached) | all |
+
+So on revision B, HEART ignores the high decode bits for RAM; on C and later, it decodes bit 34 (established for what the diagnostic
+expects, not measured). Physical addresses are 40 bits wide: BERR_ADDR holds bits 39:0, the PIO error latch holds address bits 39:32,
+and the kernel decodes bits 39:36 as the widget port of a 64 GiB window. The uncached attribute is not part of the address: the
+PIO error upper latch keeps a separate two-bit field (bits 21:20) and an 11-bit SysCmd field (bits 18:8, bit 15 the write command)
+copied from the request, so the processor sends the uncached attribute and the system command with the address on SysAD and HEART
+latches them (established from the header; what HEART does with the attribute on a successful access is unknown).
+Whether HEART decodes physical bits 39:35 for RAM on C and later is shown only by the diagnostic's expectation above; reading a RAM
+location through a cached mapping with bit 35 or 36 set on a revision D or F machine and comparing it with the plain alias settles it.
 
 ### Memory bank wrap
 
-The PROM's memory sizing shows how a bank wraps. It writes a pattern at the start of a bank and the complement at an
-address with one candidate address bit set (bit 8 selects the second chip-select, bits 25 and 27 select row-address
-bits 12 and 14, one more bit selects a column bit), and a read-back that returns the other pattern means the
-address bit is unconnected, so the bank wraps at that size: an address with the bit set aliases the address with it clear.
-On HEART revisions before 6, a bank of 64 Mbit parts with four internal banks aliases in this way and the PROM
-invalidates the bank ("unsupported DIMM"). On revision 6 and later, when the bank is first set to the maximum
-configuration, the column and row-address signals CA9 and RA13 are tied together, so the PROM sees twice the real size; it
-checks half-way through the bank, and if the half-way address aliases the start it halves the RAM size field in the
-bank's MEMCFG register. Bank size is `((MEMCFG bits 21:16) + 1)` units of 32 MiB; the base is MEMCFG bits 8:0 in the same
-32 MiB units. Wrap behaviour of a correctly configured bank (an access past its size) is
-**unknown**: the sizing code only creates the alias deliberately while the bank is over-configured.
+A bank that is configured to its real size does not wrap. The memory-map diagnostic (table above) expects a bus error for
+the first byte past the installed memory (`0x20000000 + memsize`) and for every address up to 16 GiB, so an access past the end of
+the last bank is an error, not an alias of the start (software expectation; HEART revision B alone repeats RAM at 16 GiB and
+16.5 GiB).
+
+Aliasing inside a bank appears only while the PROM sizes it. The PROM first sets a bank to a large configuration, writes a
+pattern at the start and the complement at an address with one candidate address bit set (bit 8 selects the second chip select,
+bits 25 and 27 the row-address bits 12 and 14, one more bit a column bit), and a read-back that returns the other pattern means
+the address bit is unconnected, so the bank wraps at that size: an address with the bit set aliases the address with it clear. It
+then writes the real size into the bank's MEMCFG register (size field bits 21:16, in 32 MiB units, minus one; base bits 8:0 in
+32 MiB units; valid bit 31; configuration bits 24:22). On HEART revisions before 6, a bank of 64 Mbit parts with four internal banks
+aliases and the PROM invalidates the bank ("unsupported DIMM"). On revision 6 and later, with the bank at the maximum
+configuration, the column and row-address signals CA9 and RA13 are tied together, so the PROM sees twice the real size: it checks
+half-way through the bank, and if that address aliases the start it halves the size field. The size and configuration words the probe can produce are a sixteen-entry table in the PROM's sizing routine, indexed by which
+address bits alias. What a revision D or F HEART does for an access past a bank's size when the next bank starts there is **unknown**
+(banks are laid out back to back by their base fields); a read across a bank boundary with two differently sized DIMM pairs fitted
+would settle it.
 
 ## Open
 
