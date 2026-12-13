@@ -2,7 +2,8 @@
 
 The Alteon Tigon/PCI is the Ethernet controller on SGI's IRIS Gigabit Ethernet board. This page holds
 its PCI data-width rules, the bus-width flag in its PCI State register, the byte-swap rules of its
-host DMA channels, the board's bus capability, and what is unknown. The register offsets and bit
+host DMA channels, the board's bus capability, what the IRIX 6.5 `eg` driver does with the card (segmentation offload,
+the jumbo receive ring, when it fills in the general information block) and what is unknown. The register offsets and bit
 fields are in the generated contract, [devices/tigon/registers.md](registers.md), from `devices/tigon/registers.toml`.
 
 Each fact carries a label as in the rest of this repository. **Established** means a published
@@ -117,6 +118,46 @@ Whether an installed Origin 300 expansion slot supplies the host indication for 
 **unknown**. The bus-level evidence for the expansion module, and the open question of which slots
 wire REQ64# and ACK64#, are on
 [origin300-pci-expansion-module.md](../../platforms/bricks/origin300-pci-expansion-module.md#pci-data-width).
+
+## What the IRIX 6.5 `eg` driver asks of the card
+
+Read from the IRIX 6.5.7 `eg` driver source and its Tigon interface header, restated in our words. **Established** for what the
+driver does; whether the firmware accepts it is a different question that no document here settles.
+
+- **No TCP segmentation offload.** The driver never asks the card to cut a large send into segments. A transmit is one frame
+  per mbuf chain: one send descriptor per mbuf, `MORE` on all but the last and `END` on the last, plus the TCP/UDP checksum
+  flag when the stack marked the packet as checksummed. The send descriptor has no MSS or segment-size field (host address,
+  length and flags, plus a VLAN tag word), the driver issues no firmware command for it, and its only interface flag is the
+  checksum one. The card's mode word is written once with `WARN`, `FATAL` and `WORD_SWAP_BD` and nothing else. So an `eg`
+  guest never sends more than interface MTU plus the Ethernet header in one frame, and a model needs no large-send path for
+  this driver.
+- **The jumbo ring uses standard receive descriptors, not extended ones.** The flag that selects the 64-byte extended form
+  (`0x100` in the ring control block's flags) is never set on any ring: the jumbo control block gets only the TCP/UDP checksum
+  flag (`0x0001`) and a maximum length of 9018, the standard ring the same flag and 1518. Each jumbo descriptor is the plain
+  32-byte form with one buffer: host address, length `mdsize + 14` and an index equal to its slot, flags zero. The buffer is a
+  16 KiB mbuf; the card must put the whole frame in it.
+- **The return ring uses the standard entry with the total length.** Return entries are the same 32-byte shape. The driver reads
+  the entry's length (the whole frame including the 14-byte Ethernet header), its flags and its index, and finds the matching
+  receive slot by comparing the entry's host address with the jumbo ring's slot at that index, falling back to the standard ring
+  if it differs. So a return entry must carry the posted slot index and the posted host address; the driver does not use the
+  jumbo-ring flag in the entry. A frame that arrives split over several entries (no `END` flag) is discarded as a "giant"
+  and the rest of its parts with it.
+- **The MTU tunable decides whether a jumbo frame is accepted.** The driver's `eg_mtu` tunable defaults to 1500 for every unit;
+  its own header comment says to use 9000 for jumbo frames. It writes MTU plus 18 to the card's interface-MTU word and, on
+  receive, treats any frame longer than MTU plus 18 as an error and hands it up as an error packet only, which the stack never
+  answers. A guest left at the default MTU therefore stays silent to 9000-byte frames even though the jumbo ring is posted and
+  the frames arrive in it.
+- **Both receive rings' control blocks are written before the firmware is released.** In the interface bring-up routine the
+  driver zeroes the general information block, then calls the initialisation routine, which stores the block's address in the
+  card's general-information pointer register and fills in every ring's host address (event, standard, jumbo, return, send, and the
+  mini ring disabled), then back in the bring-up routine it stores the checksum flags and maximum lengths of the standard,
+  jumbo and return rings and the send ring's flags. Only after all of that does it load and start the firmware and wait for the
+  firmware-operational event. Buffers are posted afterwards (`eg_fill`): the standard ring first, then the jumbo ring, each followed
+  by the producer-index command (set standard producer, set jumbo producer). The block is written once per bring-up and is not
+  rewritten while the interface runs. Ring-fill and the producer commands change only the host ring contents and the producer
+  index, never the control blocks. The driver does not ring or post the jumbo ring before the firmware has started. So a model
+  that captures the block once, at firmware release, sees the jumbo ring address, max length and flags already filled in. A
+  zero jumbo address there means the guest did not run this path; the producer push is a command, not a block update.
 
 ## Unknown
 
