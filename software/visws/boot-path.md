@@ -9,6 +9,29 @@ its 1.1005 counterpart was compared, as [firmware.md](firmware.md#from-10006-to-
 software assumes it. Reading was done with objdump over the whole boot block and in Ghidra (x86, 32-bit; base `0xf00000` for the 1.0002 to 1.0006 modules, `0x1100000` for 1.1005)
 for the main-module routines quoted below.
 
+## Short answers on the processor table, the hand-off and the legacy BIOS
+
+Also searched as: processor table at `0x1e00`, PIIX4 power-management block at `0xf80`, loader hand-off, memory descriptors, `SHDR`, boot-video carve-out, V86 BIOS, `Vx86DoNotRunBIOS`, `DosBoot`, PROM 1.1005 (all established unless marked, details in the sections named).
+
+- **How does the PROM set up the processor table at `0x1e00` and the PIIX4 power-management block at `0xf80`?** The boot processor's wake-up routine (`1.1005@0x1103c80`)
+  writes the count `1` to the 16-bit word at `0x1e00`, then starts the other processors with a start-up IPI; each woken processor increments the count and writes its own
+  20-byte entry at `0x1e02 + 20 * index` ([wake-up](#processor-wake-up-110050x1103c80) and [the table](#the-processor-table)). The power-management block is enabled by the boot block's
+  PIIX4 set-up step, which writes the base `0xf80` through PCI function 3 register `0x40` (PMBA) and sets the I/O enable bit, so the main module only ever uses the constant
+  `0xf80` ([boot devices and drivers](#boot-devices-and-drivers-11005), item on PMBA).
+- **How does PROM 1.1005 hand off to an NT or Linux loader, and what memory map does it pass?** Nothing in the firmware is specific to either: it loads the file named by the
+  ARC variables with its PE loader and calls its entry with `(argc, argv, envp)` in flat 32-bit protected mode on its own GDT, IDT and page tables ([from the menu to the loader](#from-the-menu-to-the-loader), [processor state](#processor-state-at-the-loader-call)).
+  The memory map is not a table passed in registers: the loader asks for the firmware's `0x14`-byte memory descriptors one at a time through the ARC vector
+  ([memory descriptors in the loader block](#memory-descriptors-in-the-loader-block): nine static descriptors, then RAM as one type 2 range for the first 32 MiB and type 5 ranges beyond,
+  then graphics banks as type `0x16`).
+- **What does the PROM pass the NT loader: descriptors, `SHDR`, a boot-video carve-out?** The descriptors above and the ARC tree and vector. `SHDR` is only the section tag the boot
+  block checks while expanding the PROM's own flash sections; it is never given to the loader. The boot-video memory is the type `0x16` graphics descriptors the firmware carves out
+  of RAM (not below 64 MiB total, then in 4 MiB-rounded banks). What the HAL does for reboot and power-off: write `6` to port `0xcf9` to restart; power off by clearing the
+  power-button status at `0xf80`, writing `0x2000` to `0xf84`, then the stop-grant special cycle ([reboot and power off](../../platforms/visws/boot-and-detection.md#5-reboot-and-power-off), written for the Linux kernel; the NT HAL restarts the same way, except that the earliest boards set bit 0 of the Cobalt CPU register `+0x18`, and its suspend path writes `0x2000` to `0xf84`, see [the NT HAL page](nt-hal.md#the-ns87307-super-io-and-the-piix4)).
+- **Did the real 320 or 540 PROM run the legacy V86 BIOS by default?** Inferred no: it runs only when a PCI function with a valid x86 option ROM is found (or `DosBoot` begins with `y`),
+  `console` does not begin with `d`, `Vx86DoNotRunBIOS` does not begin with `y`, and the board test passes (not an original-board-type 320 below revision `0xc`, unless `ignorehughid` is set),
+  so a stock board with no add-in card skips it ([legacy BIOS](#legacy-bios-and-the-acpi-tables), [embedded legacy BIOS](prom-console-path.md#embedded-legacy-bios)). No real boot was observed; the
+  claim comes from the code's conditions. Where the V86 BIOS does not run, page 0 is not mapped, which is why a loader that reads a NULL pointer faults.
+
 ## Start-up sequence
 
 | Step | What | Grade |

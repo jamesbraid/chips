@@ -9,6 +9,22 @@ specification, NetBSD); **[source]** public IRIX source: none for this board (th
 read as a software expectation, as the R4000 pages read `sys/IP20.h`. Grades follow [AGENTS.md](../../AGENTS.md). Where a statement rests on NetBSD alone it is **inferred**, because no IRIX source confirms it. Nothing was
 measured on a board. Sources are identified (with hashes) on the PIC1 page.
 
+## Short answers on the PROM images and the Rev C power-on checks
+
+Also searched as: 070-8086-002, 070-8088, 4D/35 PROM, "LG1/GR2, Feb 14 1992", "GR1/GR2/LG1", LG1 board scan against interrupt diagnostic, stale-line cache test.
+
+- **Is 070-8086-002 the 4D/35 workstation PROM or an Indigo PROM, and should both be catalogued as board IP12?** It is the 4D/30 and 4D/35 workstation PROM (its checksum
+  `0x049af412` is the one on the Personal IRIS assemblies, see [board-revisions.md](board-revisions.md)); the Indigo PROMs are the 070-8088 images. Both run on the same
+  board family, IP12, which tells the products apart by bit 15 of the word at `0x1fbd0000` (below). Catalogue both as board IP12, as products "4D/35" and "Indigo"
+  (as [references/prom-images.md](../../references/prom-images.md) does). Established for the identity, from the checksum and the image text.
+- **Does any held image carry the build "LG1/GR2, Feb 14 1992"?** No. The only held image dated Feb 14 1992 is 070-8086-002, whose banner reads "GR1/GR2/LG1, Feb 14, 1992";
+  the "LG1/GR2" banners held are the 070-8088 images (Rev C Jul 9 1992, Rev D Mar 24 1992). The Feb 14 text with "LG1/GR2" appears only in a 2004 Usenet post (details in the images paragraph below).
+- **On Rev C, does the LG1 board scan run before or after the interrupt diagnostic?** Before. The power-on diagnostics run the graphics diagnostic (its head 1 then head 0 probe,
+  and the `console` = `g` board scans with LG1 head 0 then head 1), then the memory check, then the interrupt-controller diagnostic at `0xbfc03b50` ([the order](#graphics-probes-in-prom-rev-c-and-the-interrupt-diagnostic)).
+- **What must a stale-line cache show for the Rev C cache diagnostic at `0xbfc03f70` to pass?** Four steps on one stack word: an uncached store of 0 then a cached store of -1 reads -1
+  uncached (write-through); after another uncached 0, a cached read still returns -1 (the stale line); after cleaning the line, a cached read returns 0; after an uncached -1, a cached read
+  still returns 0 (stale again). A model whose cached window is plain RAM fails the second step ([what the PROM's own cache test needs](#caches-and-statusisc-swc)).
+
 ## Which board
 
 The PROM and kernel read one word at physical `0x1fbd0000` [binary]: bit 15 set means the Indigo (called `HP1` in the kernel's own function names, `is_hp1`), clear means a Personal IRIS; bits 14:12 are the board revision,

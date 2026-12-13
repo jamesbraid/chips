@@ -9,6 +9,20 @@ Grades: **established** (read in full in a shipped binary or a published page), 
 **unknown**. Method: `objdump` of the IRIX 6.5.30 IP35 objects `if_ef.o`, `eeprom.o`, `l1_command.o` and `kernel.o`; the Origin 300
 guide `007-4498-002` printed pp. 181-182 (PDF pp. 207-208); sysco's L1 pages. Nothing was run. No source file names are used.
 
+## Does any PROM or IRIX check the SGI prefix (08:00:69)?
+
+Also searched as: OUI check, MAC prefix, "bad ethernet address", "non-sgi ethernet address", `eaddr_ok`, IP30, IP27, IP35, IP53, Octane, Origin 200, Tezro.
+
+- **IP27 base I/O PROM and IP30 PROM (IOC3 `ef` driver):** the open routine of the PROM's network driver compares only the **first byte** with `0x08` and otherwise
+  prints "ef0: bad ethernet address %s" and fails the open. Established for the 6.5.7 source; the same string is present in the shipped IO6 image and in the IP30 image
+  (the compare in those binaries was not re-read, so for them it is a software expectation).
+- **IP35 and IP53 base I/O monitor, BCM5701 (`tg`) driver:** compares all three bytes with `08:00:69` and refuses the interface with "Base I/O interface has a
+  non-sgi ethernet address" ([prom-baseio-io9-init.md](prom-baseio-io9-init.md)). The IOC3 `ef` string is also present in that image; its compare was not read (unknown).
+- **IRIX kernels:** the IOC3 Ethernet driver (`ef`) checks nothing beyond the NIC's own CRC-8 and CRC-16, which the NIC read (`nic_get_eaddr`) verifies, in the kernel and
+  in the PROM library alike. The three-byte test (`08:00:69` or Cabletron `00:00:1d`) is in the older SEEQ-based driver of the IP12, IP20 and IP22 boards
+  ([ip20 Ethernet](../ip20/ethernet.md)). Searched for OUI constants in the whole 6.5.7 tree (positive control: it finds that test and the PROM's `0x08` compare).
+  Established for the source; kernels of 6.5.30 not re-read for this.
+
 ## 1. Route selection in `ef_ioc3eaddr` (`if_ef.o` 0x738)
 
 | Step | What the code does | Grade |

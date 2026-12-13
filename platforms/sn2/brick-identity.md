@@ -87,6 +87,8 @@ memory. Linux gets its address with one SAL call, `SN_SAL_GET_KLCONFIG_ADDR` (0x
   `ROUTER` 0x31, `META_ROUTER` 0x33, `REPEATER_ROUTER` 0x34; I/O bricks `IOBRICK` 0x70, `NBRICK` 0x74, `PXBRICK` 0x76,
   `IXBRICK` 0x77, `CGBRICK` 0x78, `OPUSBRICK` 0x79, `SABRICK` 0x7a, `IABRICK` 0x7b, `PABRICK` 0x7c, `GABRICK` 0x7d;
   and the midplane `IOBRICK_XBOW` 0x42.
+- **PX-brick and IX-brick board types in the PROM's board record:** `0x76` (`PXBRICK`) and `0x77` (`IXBRICK`). The PROM derives them from the L1's type character, `#` (`0x23`) for the PX-brick and
+  `=` (`0x3d`) for the IX-brick (established, SAL 5.04; detail on [the PX-brick page](../bricks/pxbrick.md) and [the klconfig page](klconfig.md)). What `hinv -v` prints for either is **unknown**; a `hinv -v` from a machine with one attached would settle it.
 
 What Linux does with the list: `build_cnode_tables` (`v5.3:arch/ia64/sn/kernel/setup.c`) walks each online node's
 board list and gives a compact node number to every board of kind `SNIA` or `TIO` whose NASID it has not seen, which

@@ -2,6 +2,8 @@
 
 During hub I/O initialisation the CPU PROM asks the system controller (L1) for the link speed to the node's I/O module, compares it with a rate it expects for that module type, and prints a warning when they differ; this page records the request, the 400-or-600 decision, the expected-rate table and what is not known.
 
+Also searched as: request `0x000a`, L1 link-speed request, IP59, Cx-brick, "set to 400Mhz", the firmware source of `0x000a`.
+
 Grades follow [AGENTS.md](../../AGENTS.md). Method: IP35 CPU PROM 6.210, sha256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b` (load `0xc00000001fc00000`), disassembled with objdump; the routines named were read in full. Only 6.210 was read. No hardware was read and no real L1 reply was seen.
 
 ## What the code does (established)
@@ -26,6 +28,7 @@ Grades follow [AGENTS.md](../../AGENTS.md). Method: IP35 CPU PROM 6.210, sha256 
 |---|---|
 | What the real L1 returns for request `0xa` on an Origin 350, and the rate the link runs at | a raw frame capture on a real system, or a published L1 request table naming the two integers |
 | Meaning of the letters (`#`, `%`, `=`, `P`, `V`, `I`, `N`, `X`) as brick types, and which an Origin 350's I/O module reports | the L1 side (the controller decides the character from its board names; see [platforms/ip35/ip35-prom-l1-brick-class.md](ip35-prom-l1-brick-class.md)) |
+| Where in the L1 firmware the first integer of the `0xa` reply is computed (the value `0x000a` itself is established: it is the immediate the PROM stores as the request code, `0x1fc4e0ac`; the PROM treats only zero versus non-zero as meaningful) | the L1 side's request handler for code `0xa`, read in the controller firmware pages kept with the L1 work; unknown here |
 | Whether 6.211 differs | reading it |
 | What `0x1fc4eb50` does | reading it |
 

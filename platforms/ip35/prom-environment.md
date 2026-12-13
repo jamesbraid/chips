@@ -89,6 +89,13 @@ Fuel, and a Tezro or Origin 350 if its I/O product character is `9`, reset to `g
 (the same branch of the defaults loop) also makes the `AutoLoad` default `Yes` (stored `Y`) instead of `No` (stored `N`), so `g` machines reset to
 `AutoLoad` `Y`. Established for the branches; which product each character names is inferred.
 
+**Is `console=d` on a fresh NVRAM real hardware or a model gap?** On an Onyx2 or Origin 2000 base I/O PROM it is real: the reset default is the table string `d` with no
+product test ([the IP27 environment page](../ip27/prom-environment.md)). On an Onyx 350 or Origin 350 it is the PROM's own decision from the I/O board's product
+character: `d` for a character that gives a result of 0, 1 or 4, `g` for `8`, `9` or `Q`. A model that shows `d` therefore either presents a board whose
+character is `7`, `0` or unset (which would match an I-brick) or has the identity word wrong; the character the real Onyx 350 base I/O board reports is **unknown**, to be
+settled by reading its identity word (a read-only, plan-first measurement) or a captured fresh-NVRAM boot of a real machine. The decision is in the shipped
+code, not in a model quirk.
+
 ## The checksum
 
 One byte at `0x04bc`, a rotating XOR over `0x0e` to `0x7fd0`:

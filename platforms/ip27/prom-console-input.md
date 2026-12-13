@@ -85,6 +85,19 @@ the command register and the latency timer to `0xff00`. The kernel's early IOC3 
 registers from memory-space offsets, which are other registers. Rating: established (source). Nothing in a booted guest has been observed
 reading it.
 
+## How the base I/O PROM finds a graphics board's init code for a KLCONFIG board type
+
+Also searched as: graphics console installer, `KLTYPE_GFX_KONA`, `KLTYPE_GFX_MGRA`, prom driver table, board PROM, option ROM, `gfxinit`.
+
+The PROM does **not** load code from the graphics board's own PROM. The init code is linked into the base I/O PROM image and found by a table lookup. After
+discovery has built the board records, the PROM walks each KLCONFIG board; for a board of class graphics it makes a key from the board type byte: the Kona type
+gives the Kona widget part number, the MGRAS type the HQ4 widget part number; any other graphics type gives no key, and a board with no key gets no driver. The key
+is matched against a driver table built at start-up: five entries in every build (QLogic SCSI, IOC3, the IOC3 Ethernet, tty, PS/2 keyboard-mouse) and, in the IP27
+build, two graphics entries (Kona, MGRAS) whose first key is the widget part number and second key 0. The matching entry supplies the board's probe, install and
+console functions; the console's open routine then comes from that driver (the Kona console template is a console-out device). The shipped IO6 image contains the Kona
+and MGRAS strings (for example "mgras_install: Bad news, too many MGRAS Boards!"), consistent with the drivers being linked in. Established (6.5.7 standalone library, own
+words; the IO6 image was checked only for the strings, not traced).
+
 ## What an emulator has to model
 
 For the PROM to take the headless branch it needs only the following from each IOC3 port:
