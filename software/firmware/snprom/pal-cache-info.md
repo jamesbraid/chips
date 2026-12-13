@@ -1,5 +1,7 @@
 # PAL_CACHE_SUMMARY and PAL_CACHE_INFO in PAL_B 5.73
 
+Itanium 2 (Madison 3M and 6M, PAL_A 5.37 with PAL_B 5.73; Madison 9M, PAL_B 2.25) cache geometry and the `msr[1536]` way-present mask.
+
 What the SN2 PROM `shub1snprom.bin` (SAL 5.04, flat load at `0xffa00000`) reports for the cache hierarchy, and which inputs the L3 numbers
 depend on. Read in the IA-64 Ghidra module (linear listing of the whole image, flow followed by hand). Addresses are image addresses
 (for PAL_B 5.73 also run addresses; link address = image address + `0x88000`). Nothing was run.
@@ -86,6 +88,15 @@ Corroboration: PAL_BRAND_INFO (index 274, handler `0xffea0800`) reads the same b
 `size >> 20` as one ASCII digit into the string "Intel(r) Itanium(r) 2 Processor with NM L3 Cache" (lower-case `r`, no space before `M`; stores at `0xffea0b96` to `0xffea0c80`), so a
 three-megabyte configuration prints `3M` (established for the code). A size that is not a whole number of megabytes is truncated (5 clear bits give `2`).
 
+## msr[1536] bits 59:48 and 63:46: the way-present mask
+
+Short answers (code in sections 4 and 6 below, the group 11 users in [pal-b-halts.md](pal-b-halts.md#msr1536)). Names the questions used: L3 size word, way mask, `msr[1536]` = `0x600`.
+
+- **Meaning of bits 59:48 (established as code, inferred as hardware).** Twelve bits in PAL_B 5.73 (Madison, `cpuid[3]` model 1); the other PAL_B images were not read for this. A clear bit stands for two L3 ways of 256 KB each (512 KB per bit) that the PAL treats as present and usable; a set bit stands for two ways it skips. PAL_CACHE_INFO, PAL_CACHE_FLUSH, PAL_CACHE_INIT, PAL_BRAND_INFO and the cache self-tests all count or walk the clear bits (section 6). The bit position does not matter for the size, only the count; 12 bits give at most 24 ways, 6 MB. Which physical way each bit stands for, and whether a set bit means absent or disabled, is unknown.
+- **The 0x8080 write (established).** `0x8080` is bits 15 and 7, not bits in 59:48. Every PAL write of msr[1536] is a read-modify-write of low bits (bit 15 set in the PAL_A entry, bits 0, 3 and 7, bits 2:1, bit 0 for the array tests, bit 19 in PAL_B 2.25); no site compares the value it wrote; no site writes bits 59:48 or 63:46 (constant-index sites; computed-index accesses not searched). So the field is hardware-supplied status that the PAL only reads.
+- **Madison 9M (model 2, PAL_A 1.27 with PAL_B 2.25; established as code, the model-to-part mapping inferred from the vendor readmes in [cross-vendor.md](../pal/cross-vendor.md)).** The PAL_CACHE_INFO L3 path of PAL_B 2.25 (`0xfff52230` to `0xfff526f0`) reads msr[1536] once (`0xfff522c0`), takes `~msr & 0xffffc00000000000` shifted down by 46, so the mask is **bits 63:46, 18 bits, one way per bit**: it counts the clear bits (up to 18) as the associativity and adds 512 KB (`0x80000`) per clear bit to the size, with the tag LS bit reported as 19 (base word `0x31130c00000000`, against 18 in 5.73). Eighteen clear bits give 18 ways and 9 MB. The firmware never writes msr[1536] bits 63:46, so a 9M model must hold the way-present field there as hardware status: all 18 bits clear for the full 9 MB part, and the 12-bit field of the 5.73 image (bits 59:48) is a different encoding for a different image, not the same register layout. The two encodings differ in width (12 against 18 bits) and in ways per bit (2 against 1).
+- **Read-back (established).** No PAL code reads back and compares a value it wrote to msr[1536]; it only needs the register to hold what is written and to return the hardware field on reads.
+
 ## 6. Other users of `msr[1536]` bits 59:48 (established unless marked)
 
 - **PAL_CACHE_FLUSH** (`0xffe9ff30`): reads them at `0xffe9ffb0` and rebuilds the way count; `progress_indicator` (`r31`) above that count
@@ -102,7 +113,7 @@ three-megabyte configuration prints `3M` (established for the code). A size that
 
 - Which bits of `msr[1536]` a real 3 MB part sets (the count is settled, the positions are not).
 - Why the L1I attribute field is 3 and the L2/L3 store-hint vectors set a reserved bit (bit 1); the values are reported as read. The L3 load hint (bit 1, non-temporal level 1) is a defined bit.
-- Whether PAL_B 7.79 and 1.27/2.25 (other images in the same PROM) report different L3 values: not read.
+- Whether PAL_B 7.79 reports different L3 values: not read. PAL_B 2.25 does (previous section).
 
 ## Review
 
