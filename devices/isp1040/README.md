@@ -245,8 +245,10 @@ compensates for data, not for descriptors, whose structure is declared in the ho
   two drivers, and the conditions that set it are not stated.
 - A command to an absent target completes incomplete with got-bus set and got-target clear. Linux then
   reports `DID_BAD_TARGET` and NetBSD reports a selection timeout. Status flag `0x0040` is named only by
-  the NetBSD header, and that driver reads it for a transport error, not for a missing target. Whether
-  the firmware sets it for an absent target is not established.
+  the NetBSD header, and that driver reads it for a transport error, not for a missing target. IRIX's
+  `ql` driver treats flag `0x0040` as the absent-target test. Whether the firmware sets it for an absent
+  target is not established (inferred, no capture); the detail, the init mailbox sequence and the
+  residual rules are in [completions.md](completions.md).
 - Asynchronous event `0x8001` reports a bus reset. Linux reads the bus number from bit 0 of mailbox 6.
   Whether the firmware posts this event for a reset the host requested is unknown.
 
