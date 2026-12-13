@@ -77,11 +77,11 @@
 {"doc":"devices/hub/README.md#md-memory-and-directory","grade":"understood","row":76,"section":"MD: memory and directory","state":"Done"}
 {"doc":"devices/hub/README.md#md-memory-and-directory","grade":"understood","row":77,"section":"MD: memory and directory","state":"Done"}
 {"doc":"devices/hub/README.md#md-memory-and-directory","grade":"understood","row":78,"section":"MD: memory and directory","state":"Done"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":79,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":80,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
+{"doc":"devices/hub/README.md#ii-io-interface","grade":"understood","row":79,"section":"II: I/O interface","state":"Done"}
+{"doc":"devices/hub/README.md#ii-io-interface","grade":"understood","row":80,"section":"II: I/O interface","state":"Done"}
 {"doc":"devices/bedrock/README.md#groups-by-routine-names-inferred","grade":"understood","row":81,"section":"Groups by routine names (inferred)","state":"Done"}
-{"doc":"devices/hub/README.md#ni-network-interface","grade":"named-only","row":82,"section":"NI: network interface","state":"To do"}
-{"doc":"devices/hub/README.md#ni-network-interface","grade":"named-only","row":83,"section":"NI: network interface","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":84,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/hub/README.md#ni-network-interface","grade":"named-only","row":85,"section":"NI: network interface","state":"To do"}
-{"doc":"devices/hub/README.md#ni-network-interface","grade":"named-only","row":86,"section":"NI: network interface","state":"To do"}
+{"doc":"devices/hub/README.md#ni-network-interface","grade":"understood","row":82,"section":"NI: network interface","state":"Done"}
+{"doc":"devices/hub/README.md#ni-network-interface","grade":"understood","row":83,"section":"NI: network interface","state":"Done"}
+{"doc":"devices/hub/README.md#ni-network-interface","grade":"understood","row":84,"section":"NI: network interface","state":"Done"}
+{"doc":"devices/hub/README.md#ni-network-interface","grade":"understood","row":85,"section":"NI: network interface","state":"Done"}
+{"doc":"devices/hub/README.md#ni-network-interface","grade":"understood","row":86,"section":"NI: network interface","state":"Done"}
