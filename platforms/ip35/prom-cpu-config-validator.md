@@ -20,6 +20,26 @@ Also searched as: IP35 CPU speed table, R16000 1 GHz, CpuCfg0Reg, flash `0x60`, 
 | How is POD mode entered and what does its Config report print, including the tap? | debug switches (L1 `debug 0x8`, `0x10`, `0x18`), any unexpected exception, or a console prompt; the `cfg` command prints the flash record with the tap and the live Config decoded only to the cache clock divisor and DDR bit, never a tap | established | [POD mode](ip35-prom-pod-mode-and-live-config.md) |
 | Where do the records that disable absent processors A to D live? | in the environment store at flash `0x9e0100`, one 64-byte slot per absent position: byte 0 is 0x10, `Disable` at +1, the position letter at +8, the text `32: CPU failed early init.` at +0x10; slot 0 at `0x9e0100`, slot 1 at `0x9e0140` | observed for the first two slots, inferred for the stride | [boot flash](boot-flash.md#environment-records-that-disable-absent-cpus) |
 
+## The configuration editor's tap rules
+
+Also searched as: "invalid tap setting for this CPU type", "undefined tap setting", "WARNING : invalid tap %d for R10K/R12K/R14K", SCClk tap, tap accept list, R16000 tap.
+
+The same BaseIO monitor holds an interactive editor that builds a processor Config0 word by prompting for each field ("CPU  R10K/R12K R14K R16K R18K", "Scache size in MB", "PClk/SysClk Divisor code", "SCClk Tap" and so on). Its prompt and error strings are at file offsets `0xed8a0` to `0xedaa8` of the decompressed monitor; the code that uses them is the routine at `0x130c4e20` to `0x130c5d50`, which builds the string pointers as a base plus a constant (so a search for the strings' own addresses finds nothing). The routine keeps the processor type in a register (0, 1 and 2 are accepted and any other value prints "Unsupported CPU type %d"; that 0, 1 and 2 are R10K/R12K, R14K and R16K is inferred from the order of the prompt).
+
+The tap rule is read from the code at `0x130c52e8` to `0x130c5340` and `0x130c5800` to `0x130c593c`, and from a 26-entry jump table at `0x130eab80` (virtual `0xc0000000130eab80`):
+
+| CPU type | Entered tap | Result |
+|---|---|---|
+| R10K/R12K, R14K | 0 to 5, 8 to 13 | accepted; the low four bits go to Config0 bits 28:25 |
+| R10K/R12K, R14K | 6, 7, 14, 15 | "undefined tap setting 0x%x" |
+| R10K/R12K, R14K | 17 and above | "invalid tap setting for this CPU type" |
+| R10K/R12K, R14K | 16 or negative | not applied; the current value is shown again |
+| R16K | 0 to 5, 8 to 13, 16 to 21, 24 to 29 | accepted; bits 3:0 go to Config0 bits 28:25 and bit 4 goes to bit 22 |
+| R16K | 6, 7, 14, 15, 22, 23, 30, 31 | "undefined tap setting 0x%x" (the table sends each of these to one handler) |
+| R16K | 32 and above | not applied; the current value is shown again |
+
+Established (code and table read). So the printed tap `0x15` (21) of a 1 GHz R16000 is accepted by the editor, and only the R16K path ever writes bit 22; the earlier note that the flash updater never writes bit 22 fits this. The warning "invalid tap %d for R10K/R12K/R14K" has its own reference at `0x130c5c10`, reached from the check at `0x130c5aec` (value 32 or more); the path into that check was not traced, so when it fires is **unknown**, settled by tracing the callers of `0x130c5aec`. Nothing in this editor tests PRId. No check of Config0 against the processor's own PRId was found in the CPU PROM either; the CPU PROM's early check only compares the flashed word with the read-back word (above).
+
 ## The scan and the warning (established)
 
 - The scan loop is in the routine around `0x130e1fb0` to `0x130e2080`. It requires the node-descriptor table's first word to be `0x58464552`, then walks 128 halfword entries starting at descriptor `+0x80`; an entry of `0xffff` is skipped. For each node number it calls the validator `0x130d6808`. A zero return counts a mismatch: the first one prints a leading blank line, every one prints `*** Module %M CPU configuration values mismatch.` (string `0x130ed480`, output helper `0x130e46a4`), and after the last node a summary prints "The CPU configuration values from board EEPROM/PSC did not match on %d module(s). Please reflash the PROM image on the above listed module(s)." (string `0x130ed4b8`).
