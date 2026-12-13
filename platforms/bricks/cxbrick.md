@@ -163,6 +163,10 @@ memory-only Cx-brick, under a read plan that names each register's side effects.
 
 ## Router board and NUMAlink
 
+**Router port numbers, in short.** External connectors A, F, G and H are router ports 1, 6, 7 and 8 (the labels read "NUMAlink 1 Port A", "6 Port F", "7 Port G", "8 Port H"; the R-brick's B, C, D and E are ports 2, 3, 4 and 5).
+The four node boards, which are the "NUMAlink to C" links, sit on the internal ports 2 to 5. A goes to A and F to F of the partner Cx-brick; G and H go to R-bricks. Grades and sources are in
+[the cabling page](origin3900-cabling.md#1-connector-numbers-are-router-port-numbers): the label-to-port equivalence is established for the R-brick and inferred for the Cx-brick; the internal ports 2 to 5 are inferred from where the PROM looks for hubs; which node board uses which of them is unknown.
+
 **Established** (`007-4572-001` pp. 4 to 5, 11). The router board has one router ASIC, which the
 addendum calls "same ASIC as used in the R-brick". It has four internal NUMAlink 3 links, one to
 each node board through its MegArray connector, with internal link LEDs numbered 0 to 3.
