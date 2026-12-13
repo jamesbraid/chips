@@ -12,6 +12,13 @@ same container carries (gzip stream at container offset 0x8cbb0, linked at 0xc00
 is in [prom-md-config.md](prom-md-config.md); the word's fields and the probe are in
 [ip35-prom-memory-bank-config.md](../../questions/ip35-prom-memory-bank-config.md).
 
+## Short answer (Origin 300 and Origin 350, one pair fitted)
+
+Which pair a factory one-pair Origin 300 ships with is **unknown**: no source read states it. Every printed rule puts a single
+pair in banks 0 and 1 (pair 0), slots 1 and 3 first; the one printed counter-example (an `eeprom` listing with DIMM 0 and 1
+absent) depends on an unfound DIMM-number-to-bank mapping, so it is inferred not to contradict that. The PROM and IRIX run
+with either. Details in the numbered answer below.
+
 ## Answer
 
 1. **Manuals: one pair means banks 0 and 1. Established (text read).** SGI Origin 300 User's Guide, 007-4365-001, printed

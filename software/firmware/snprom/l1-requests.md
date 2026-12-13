@@ -17,6 +17,14 @@ reviewed names from the boot-sequence page where they exist; otherwise the addre
 **Grades.** *established*: the whole function and its callers read, values checked. *inferred*: a reading from a call list, a name or a
 sibling image, or a path whose gating condition was not evaluated. *unknown*: not settled.
 
+**Where the Altix 350 model's L1 answers are.** Reply headers and status grammar: [Conventions](#conventions-used-below) ("Reply")
+and [the order table](#order-and-replies-at-a-glance). First requests: the table and sections 1 to 11 (`0x100b` first, then
+`0x1005`, `0x0003`, `0x000e`, `0x0013`, `0x0009`, `0x0001`, `0x0010`, the sixteen `0x0006` DIMM reads). Board EEPROM payload:
+step 13 of [after the jump](#after-the-jump-to-ram-main_two-0xffa1ade0) (an IPMI-style board area read in 64-byte chunks) and
+[request `0x0006` in I/O discovery](#request-0x0006-in-io-discovery). The node-ID election registers (`0x81_101d_0088`,
+`0x81_101d_0080`) and what a model must return from them: [the election in boot-sequence.md](boot-sequence.md#the-first-three-register-accesses-in-sal_a-in-detail)
+(paragraph "The election"); whether the write to `0x88` latches the winner is **unknown** there.
+
 ## Conventions used below
 
 - **Frame.** The PROM builds a request with `sysctl_cmd_construct_req` (`0xffa81f40`; 23 call sites, all accounted for in the table
