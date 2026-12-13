@@ -14,6 +14,12 @@ Question. What does the SHub 2 PROM (`shub2snprom.bin`, snprom 10.54 build 70399
 4. **No processor count is checked in the lookup** (confirmed). Processor counts come from PAL procedure 42 in other code and from the node's slice data. Section 4.
 5. **What a model must present:** section 5.
 
+### The SHub 1 image, for comparison (established)
+
+Read in `shub1snprom.bin` (snprom 10.54 SHub 1 image): the first table at `0xffc51648` has three rows only (`0x1f000404` 7.31/7.79, `0x1f010504` 5.37/5.73, `0x1f020104` 1.27/2.25) and no family `0x20` row, so a Montecito gets both versions -1. The second table at `0xffc51000` has 15 records, including `0x1f020204` with window 2.10 to 9.99, so a Madison 9M (1.27/2.25) is rejected the same way as on SHub 2. The search routine (`0xffc4eb60` to `0xffc4ec90`) has no failure exit: a miss returns the terminator record. The SHub 1 FIT carries PAL_A 7.31, 5.37, 1.27 and PAL_B 7.79, 5.73, 2.25 only, so no PAL pair exists there for a family `0x20` part. See also [the image page](../../software/firmware/snprom/images.md).
+
+**Which Itanium parts SGI documents for the Altix 4700.** The 4700 user guides (007-4823-001, -002, -003) name no processor model ("Intel 64-bit processor cores"). An SGI conference slide deck in the Library (`docs/library/cache/sn1sn2/stanford-ee380-woodacre-sgi-multi-paradigm.pdf`, pdf pages 25 and 26; the file's embedded title, "Altix 330 Self-paced Training", does not match its content) says the 4700 takes Madison 9M with Montecito and Montvale "as available", and lists the bandwidth blade as 667 MHz front-side bus with 1.66 GHz in 9 MB or 6 MB, and the density blade as 533 MHz with 1.6 GHz in 9 MB or 6 MB. A vendor statement, observed in that deck; no firmware or hardware evidence.
+
 ## 1. The FIT (established)
 
 The pointer words at the top of flash are `0xffffffe0` = `0x80000000ff400000` (the FIT, at file offset 0) and `0xffffffe8` = `0x80000000ff674000` (SAL_A's entry, the same address as FIT entry 9). The top FIT entry for the generic PAL_A is at `0xffffffd0`: address `0xffff8000`, size `0x7fc0`, version 7.31, type `0x0f`, checksum `0x6e`. The generic PAL_A body (`0xffff8000` to `0xffffffbf`) is byte-identical to the one in `shub1snprom.bin` (compared), so the search described in [the boot-sequence page](../../software/firmware/snprom/boot-sequence.md#the-generic-pal_a-search-and-the-hand-off-established) applies unchanged; it was not re-read here (software expectation).

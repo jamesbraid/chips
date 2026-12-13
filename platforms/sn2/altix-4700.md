@@ -57,6 +57,12 @@ ship identical blades is still inferred (the shared graphics option guide `007-4
 | TIO PCI-X and PCIe bridges on the expansion blades | inferred (README) |
 | PIC, IOC4 on the IA blade | unknown: the guide lists connectors, not chips |
 
+## Short answers
+
+- **Processor and L3 sizes.** The 4700 guides (007-4823-001, -002, -003) name no processor model or cache size. An SGI slide deck gives Madison 9M, with Montecito and Montvale "as available", at 1.6 or 1.66 GHz with 6 or 9 MB; details and the source on [the CPU lookup page](../../devices/shub/shub2-cpu-lookup.md#the-shub-1-image-for-comparison-established). Vendor statement.
+- **DIMMs.** The guides name no DIMM part or DDR generation; the PROM's DIMM probe and the SPD bytes it reads are on [the memory-controller page](../../devices/shub/shub2-memctl-init.md#short-answers).
+- **Address and node-number questions** (NASID width, election, flash byte) are answered on [the SHub 2 page](../../devices/shub/shub2.md#short-answers-shub-2-altix-4700-and-450-shub2snprom-1054).
+
 ## Open
 
 - The IA blade's chips and the way its SAS/SATA and Ethernet attach (guide prints connectors only).

@@ -67,6 +67,8 @@ The Itanium 2 caches are one 32 KB level-1 data and one instruction cache, 256 K
 6 MB by clock speed (p.101 Table 3-1). The FSB peak is 6.4 GB/s and main memory up to 10.8 GB/s (p.112 Table 3-2).
 Established.
 
+The two guide revisions print different L3 examples (established, both read). 007-4660-001 Table 3-1 (p.101; repeated as Table 4-1 on p.120 for the expansion module) lists 1.5 GHz with 6 MB, 1.4 GHz with 1.5 MB, 1.3 GHz with 3 MB and 1.0 GHz with 1.5 MB, over a clock range of 1.0 to 1.5 GHz. 007-4660-002 Table 3-1 "L3 Cache Size Examples" (p.109, clock "1.5 GHz and up") lists 1.5 GHz with 4 MB, 1.6 GHz with 6 MB and 1.6 GHz with 9 MB. Only the first revision lists a 3 MB part.
+
 The guide text on page 101 says the board protects "commands sent between the Bedrock ASIC and a processor". The
 manual's own block list names no Bedrock; the sentence is carried over from an Origin guide, so it is **not** evidence
 for a Bedrock on the 350.
