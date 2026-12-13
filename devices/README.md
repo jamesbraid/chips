@@ -11,7 +11,7 @@
 | [ak5380/](ak5380/README.md) | AKM AK5380 stereo ADC (DMediaPro DM8, unverified) | Mode: no-spec. |
 | [at29c040a/](at29c040a/README.md) | AT29C040A: byte-load program cycle, polling and block locks | Status: transcribed from the published Atmel datasheet and checked against the PDF (SHA-256... |
 | [baseio/](baseio/README.md) | BaseIO and BaseIO-G: the XIO I/O board of the Origin 2000 and Onyx2 | Status: research draft, not independently reviewed. |
-| [bcm5701/](bcm5701/README.md) | Broadcom BCM5701 gigabit Ethernet controller on the IO9 | The BCM5701 is the single-port 10/100/1000 Ethernet MAC with an integrated PHY that sits on the Origin 350, Onyx 350... |
+| [bcm5701/](bcm5701/README.md) | Broadcom BCM5701 gigabit Ethernet controller on the IO9 | Also searched as: bcm570x, BCM5700 family, Tigon3 (the "tg" or "bge" driver in IRIX), if_tg. |
 | [bcm5704/](bcm5704/README.md) | Broadcom BCM5704 dual-MAC gigabit Ethernet controller (candidate for the Altix 330's "Broadcom Dual GigE"), under tg3 | The Altix 330's two Gigabit Ethernet ports are one dual-function Broadcom part whose number no source read prints... |
 | [bedrock/](bedrock/README.md) | Bedrock | Mode: no-spec (no specification is held for Bedrock; the system-architecture document that was reviewed has no... |
 | [bedrock_ii/](bedrock_ii/README.md) | Bedrock I/O interface (II) | The I/O interface is the Bedrock's crosstalk port: the unit a crossbar or XBridge talks to, and the unit that... |
@@ -70,7 +70,7 @@
 | [l3/](l3/README.md) | L3 system controller (a console host, not a controller) | Mode: no-spec. |
 | [lh28f800su/](lh28f800su/README.md) | LH28F800SU: x16 flash command set, status and pins | Status: transcribed from the published Sharp datasheet, *LH28F800SU 8M Flash Memory*, SMT96107 (May 1996), printed... |
 | [lithium/](lithium/README.md) | Lithium: the Visual Workstation I/O ASIC (two PCI bridges and the audio engine) | Mode: no-spec. |
-| [lsisas1064/](lsisas1064/README.md) | LSI Logic LSISAS1064 PCI-X SAS controller (Altix 330 system disks), under mptbase, mptsas and mptscsih | The LSISAS1064 is LSI Logic's four-phy PCI-X SAS/SATA controller, the Altix 330's disk controller. |
+| [lsisas1064/](lsisas1064/README.md) | LSI Logic LSISAS1064 PCI-X SAS controller (Altix 330 system disks), under mptbase, mptsas and mptscsih | Also searched as: SAS1064, LSI SAS1064, Fusion-MPT SAS, MPI, `mptbase`, `mptscsih`, `mptsas`. |
 | [lucent_ohci/](lucent_ohci/README.md) | AT&T/Lucent 11C1:5802 two-port OHCI USB host controller | The part is a two-port USB host controller with an OpenHCI register interface, PCI vendor `0x11c1`, device `0x5802`. |
 | [mace/](mace/README.md) | MACE | Mode: spec-backed (see references/documents/specs.md: MACE I/O ASIC Specification, chip revision 2.0, 31 May 1996... |
 | [mace_audio/](mace_audio/README.md) | mace_audio | MACE audio block: the codec reset, presence and command registers, and the three stereo DMA channels (one input, two... |
@@ -89,7 +89,7 @@
 | [mc/](mc/README.md) | MC memory controller (Indigo R4000, Indy, Indigo2) | Mode: spec-backed. |
 | [menet/](menet/README.md) | MENET: the four-port Fast Ethernet and asynchronous serial XIO board | The MENET (part 030-0873) is an XIO board for the Origin 2000 and Onyx2. |
 | [mscsi/](mscsi/README.md) | MSCSI: the four-channel SCSI XIO board | The MSCSI is an XIO board for the Origin 2000 and Onyx2, and for the GIGAchannel of the Origin 200. |
-| [ns-pc87307/](ns-pc87307/README.md) | National Semiconductor PC87307 Super I/O (marked NS87307) as wired in the Visual Workstation 320 and 540 | Mode: spec-backed. |
+| [ns-pc87307/](ns-pc87307/README.md) | National Semiconductor PC87307 Super I/O (marked NS87307, also PC97307, SIOC1, SIOC2, PMC2) as wired in the Visual Workstation 320 and 540 | Mode: spec-backed. |
 | [octane-digital-video/](octane-digital-video/README.md) | Scoping datasheet: OCTANE Digital Video option (Galileo 1.5 board on the XIO module; IRIX driver `srv`, VL module `mgv`) | Also known as: Octane Digital Video, Galileo, Galileo 1.5, VGI1, VideoOctane (the Discreet video layer's name for it). |
 | [octane-pci-module/](octane-pci-module/README.md) | OCTANE PCI module (the Octane PCI card cage) | The OCTANE PCI module is the optional three-slot PCI card cage of the Octane and Octane2. |
 | [opti_82c861/](opti_82c861/README.md) | OPTi FireLink 82C861 OHCI USB host controller (some Fuel system boards) | PCI vendor `0x1045`, device `0xc861`. |
@@ -125,7 +125,7 @@
 | [saa7111/](saa7111/README.md) | Philips SAA7111A video decoder (analogue video input of the SGI Visual Workstation 320 and 540) | The analogue video input of the Visual Workstation is an I2C-controlled video decoder. |
 | [saa7121/](saa7121/README.md) | Philips SAA7121-class digital video encoder (analogue video output of the SGI Visual Workstation 320 and 540) | The analogue video output is an I2C-controlled digital video encoder. |
 | [scan/](scan/README.md) | Router scan-chain tunnel through the L1 (IP35) | Mode: no-spec (see references/documents/specs.md: no specification is held). |
-| [seeq_8003/](seeq_8003/README.md) | SEEQ 8003 and 80C03 Ethernet controller | The SEEQ 8003 is an 8-bit Ethernet data link controller. |
+| [seeq_8003/](seeq_8003/README.md) | SEEQ 8003 and 80C03 Ethernet controller | Also searched as: Seeq 8003, 80C03, EDLC, SGI EDLC, IRIX `ec` / `if_ec2` driver, `sgiseeq`, HPC1 and HPC3 Ethernet. |
 | [shub/](shub/README.md) | SHub (SN2 node controller), SHub 1 and SHub 2 | SHub is the node controller of the Altix 3000 family and its successors (SGI's SN2 platform): one chip per node that... |
 | [shub_ii/](shub_ii/README.md) | SHub 1 I/O interface (II) | The II is the part of SHub 1 that talks to Crosstalk: the unit that processor loads and stores to widgets leave... |
 | [sii680/](sii680/README.md) | Silicon Image SiI680 (PCI0680) ATA/133 controller (Altix 330 DVD-ROM), under pata_sil680 and the old siimage driver | The SiI680 is Silicon Image's PCI to ATA/133 bridge, the Altix 330's DVD-ROM controller. |
@@ -140,7 +140,7 @@
 | [tpu/](tpu/README.md) | TPU: the SGI Tensor Processing Unit XIO board | The SGI Tensor Processing Unit (TPU) is a signal and image processing coprocessor on a Crosstalk I/O (XIO) option... |
 | [tsb12lv22/](tsb12lv22/README.md) | TI TSB12LV22 PCI-to-IEEE 1394 link controller | The TSB12LV22 is Texas Instruments' PCI-to-1394 link controller. |
 | [tvo/](tvo/README.md) | TVO option board (HD GVO) of the InfiniteReality DG5-2: overview, identity, interfaces and sources | Status: first pass, not independently reviewed. |
-| [upd720101/](upd720101/README.md) | NEC µPD720101 USB 2.0 host controller (the Altix 330's "NEC USB Host Controller"), under ohci-pci and ehci-pci | The µPD720101 is NEC's three-function USB 2.0 host controller (two OHCI cores and one EHCI core), and the working... |
+| [upd720101/](upd720101/README.md) | NEC µPD720101 USB 2.0 host controller (the Altix 330's "NEC USB Host Controller"), under ohci-pci and ehci-pci | Also searched as: NEC USB OHCI/EHCI, NEC USB Host Controller, uPD72010x, `ohci-pci`, `ehci-pci`. |
 | [uv1/](uv1/README.md) | UV1 (UV 1000 generation) hub registers | Per-generation hub MMR map: part number 0x88a5. |
 | [uv2/](uv2/README.md) | UV2 (UV 2000 and 3000 generation) hub registers | Per-generation hub MMR map: part numbers 0x8eb8 and 0x1111. |
 | [uv3/](uv3/README.md) | UV3 (UV 300 generation) hub registers | Per-generation hub MMR map: part numbers 0x9578 and 0x4321. |

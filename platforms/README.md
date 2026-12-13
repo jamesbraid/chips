@@ -76,7 +76,7 @@
 | Page | Title | Summary |
 |---|---|---|
 | [address-decode-nodeless-and-aliases.md](ip27/address-decode-nodeless-and-aliases.md) | IP27 Hub address decode: node-less addresses, the local aliases, nonexistent nodes and the reset fetch | Origin 200, Origin 2000 and Onyx2 node controller (Hub, SN0, IP27, IP29 board class). |
-| [boot-flash.md](ip27/boot-flash.md) | IP27 boot flash: how the Hub presents the flash, command addresses, and whether anyone runs from the remote window | Command writes are doubleword stores at 8 times the flash address (unlock at `0x2aaa8` and `0x15550`), reads are one to one, and no processor executes through the remote window. |
+| [boot-flash.md](ip27/boot-flash.md) | IP27 boot flash: how the Hub presents the flash, command addresses, and whether anyone runs from the remote window | Origin 200, Origin 2000, Onyx2 node board (IP27, Hub). |
 | [cross-node-boot-checks.md](ip27/cross-node-boot-checks.md) | IP27 PROM across nodes: advertisement word, discovery, barrier, number distribution and launch | Also searched as: NI_SCRATCH_REG1, `ADVERT_*`, advertisement, mailbox, check-in, barrier word, barrier warning... |
 | [dual-boot.md](ip27/dual-boot.md) | Origin 200 and 2000: can one PROM carry a big-endian and a little-endian build, and what remembers the choice | Question answered: on the Origin 200, Origin 2000 and Onyx2 node board (IP27, Hub), can firmware choose the byte... |
 | [graphics-pipe-in-the-kernel.md](ip27/graphics-pipe-in-the-kernel.md) | IP27 kernel: what is specific to a graphics pipe, and what an Onyx2 changes | Question answered: for a driver writer who targets an InfiniteReality pipe on an Onyx2 and has read the Origin 2000... |
