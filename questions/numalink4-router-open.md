@@ -51,14 +51,11 @@ Open items, each with the route that settles it:
   Route: the SHub 2 image's vector-status decoder, or a hardware capture (owner approval).
 - The vector write path. **Settled** for SHub 1: type bit 1, `PIO_ID` `0x7b`, the same software lock (number 9), the same
   error-summary poll; the SHub 2 write is `0xff41ad30`, not compared line by line.
-- Whether the router decodes address bit 32 (the SHub 1 PROM reads register 0 with address `0x1_0000_0000`), the
-  framing of the router's system-controller mailbox (`0x30` to `0x48`) and the PROM's wait per request. Route: the
-  `sysctl_vec_*` request builders in the SHub 1 image (`0xffa8f900` and its callers) and the sysco repository.
+- Whether the router decodes address bit 32 (the SHub 1 PROM reads register 0 with address `0x1_0000_0000`). Route: the
+  `sysctl_vec_*` request builders in the SHub 1 image (`0xffa8f900` and its callers). The mailbox framing is answered in
+  [the NL4 router page](../devices/router_nl4/README.md).
 - The router serial number ("NIC") read the PROM console exposes as `rnic`: which register or channel. Route: the
   console command's handler and the L1 mailbox registers `ASIC_TO_L1_*` and `L1_TO_ASIC_*`.
-- The L1 mailbox protocol (`ASIC_TO_L1_STATUS`, `_DATA`, `L1_TO_ASIC_STATUS`, `_DATA`): the PROM's `sc_nl4r_*` routines
-  carry the system controller conversation over it. Route: read those routines; the sysco repository holds the
-  controller side.
 - Link-layer state encodings (`LINK_SEND_FSM_STATE`, `LINK_RCV_FSM_STATE`, `LINK_RESET_STATE` values), units of the
   deadlock, tail and retry timeouts and the credit and debit parameters. Route: the chip-error and link-retrain code
   ("Link retrained after %d ms", `intcon_chklink`) and the Linux `sn_hwperf` heap contents; may have no software route.

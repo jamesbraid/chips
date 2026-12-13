@@ -54,6 +54,8 @@ reads the dimm-select field only for a debug print), so the two disagree when th
 
 ## Worked case: 320 MiB on a 256 MiB machine
 
+The advertised ranges total 256 MiB (four 64 MB pieces); 320 MB is only the top address of slot 2, not an amount of usable memory. The "320 MiB usable" premise is wrong: the guest is told about 256 MiB spread over a 320 MB span.
+
 A model that declares its whole 256 MiB as bank 0 (size 256) has declared four 64 MB pieces. The guest registers 0 to 64 MB,
 128 to 192 MB, 256 to 320 MB and 384 to 448 MB. If the machine backs only 0 to 256 MB contiguously, the second half of
 slot 1 and all of slots 2 and 3 are advertised but not backed: slot 2 ends at 320 MB (0x14000000), so the highest registered

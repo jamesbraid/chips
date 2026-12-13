@@ -784,7 +784,7 @@ initial value per field (its entries start at image offset `0x15ede8`; the `rese
 reset in the units only when every non-reserved field has a value in that table, it is readable and no placeholder mode stands in for a real
 one; reserved fields read as zero. That gives 262 Bedrock registers an **established** reset: 46 in the shared unit, 63 in the processor
 interface, 40 in the memory/directory unit, 36 in the I/O interface, 35 in the crossbar interface, 31 in the local block and 11 in the network
-interface (the values live in `tools/configs/bedrock-resets.json`). The table's layout is the vendor's register-description format, which has no
+interface (the extracted values are kept in the repository's Bedrock reset-value table). The table's layout is the vendor's register-description format, which has no
 public counterpart for the Bedrock, so no second source confirms the values; the Hub's table, which the public IRIX tree does state, matches the
 Origin 2000 PROM image. The registers that stay **unknown** are write-only triggers (NMI, inter-processor interrupt and pending-set registers),
 the error status and spool registers whose fields lack a value in the table, the performance and debug-select registers, and the spurious
