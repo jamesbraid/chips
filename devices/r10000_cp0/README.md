@@ -28,6 +28,11 @@ No R14000 or R16000 manual is held, so each item below is inferred for those two
 - Cause.IP7 is the Count/Compare match; IP2 to IP6 are the external interrupt pins as wired, IP0 and IP1 software. Whether a pending IP7 is taken is decided by Status.IM[7] and IE and EXL together. Established.
 - The interrupt handling a particular IRIX build does with the Hub's re-posted interrupt level, and what a particular model run does between an LL and its SC, are questions about the model or one run, not about the CPU contract; this page does not answer them.
 
+## LL/SC and interrupts
+
+- LL, LLD, SC and SCD do not imply a SYNC on the R10000. Any of these between the load-linked and the store-conditional makes the store-conditional fail: an exception (an interrupt is one), ERET, a load, a store, SYNC, a CACHE operation, a prefetch, or an external intervention or invalidation of the block holding the linked address. Instruction-cache misses do not. Established (R10000 manual, instruction-latency notes in chapter 3 and the ERET description, section 14.30).
+- So an enabled interrupt can be taken between an LL and its SC; the handler's ERET and the exception itself guarantee the SC then fails and the guest retries. A model that delivers an interrupt in that window and fails the SC is correct. Whether a given interrupt does land there in a given run depends on the run.
+
 ## Partial-word load LWR in 64-bit mode
 
 - For a 64-bit LWR (or LWL) that does not fill the register, the MIPS IV architecture lets an implementation either preserve or sign-extend bits 63:32. The NEC instruction manual says so (Table 1-36). Linux's R2-to-R6 emulation preserves them. IRIX's trap code only lists the instruction as a load and does not specify the result.

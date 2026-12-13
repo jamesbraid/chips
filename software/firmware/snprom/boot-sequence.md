@@ -1460,6 +1460,18 @@ Checked against the SDM PDF: Figure 11-9 (SDM rev 2.3 vol 2, document 245318, se
 
 ## The print routine's per-CPU object (`0xffa1bdd0`)
 
+Also searched as: the load at `0xffa1be80`, `ld8 r42=[r14]`, `0x7f` at `0xffac4290`, `0x01001800` at `0xffac4280`, Data Nested TLB fault storm at `0xffa1bec0`, SAL_B per-CPU record.
+
+Short answers (each is established below unless marked):
+
+- **What `[r14]` at `0xffa1be80` reads.** Word `+0xd8` (216) of the calling processor's own record, whose pointer the routine first loaded from the pointer table at physical `0x1000000` (`ld8 r14=[r14]` at `0xffa1be40`, then `adds r14=216,r14`). Read with `psr.dt` and `psr.i` cleared. Checked by disassembling the shipped SAL 5.04 image at `0xffa1be30` to `0xffa1bed0`.
+- **Who fills it.** Only the layout carver `0xffac4230`, run over each slot record by `0xffac42d0`. It is not read from flash, the SHub or the L1: the value is written by the PROM into its own early table in RAM.
+- **Is `0x7f` a PROM marker or an L1 reply field.** A PROM-written marker: the carver stores `0x7f` for a zero entry in its size list, meaning "no region". No L1 reply is consumed here.
+- **Does the model return something a healthy processor would not.** On this evidence no: a healthy processor never prints before the node-window rebuild at `0xffac7a50` replaces the field with a pointer to a `0x80`-byte object, so the value `0x7f` is correct for the early layout and the defect is whatever caused an interruption or print that early.
+- **Are the `0x01001800` store (`0xffac4280`) and the `0x7f` store (`0xffac4290`) in the same iteration.** Yes, one instruction group at one register `r33`; the later slot (`0x7f`) wins (described below).
+- **What made the first print or interruption happen before the rebuild.** **Unknown** from the image alone: several callers print on the reset path (listed below). It would be settled by the first delivered vector, ip and `cr.isr`/`ifa` in a bounded trace from the carver call to the first `0x1400` entry.
+
+
 `0xffa1bdd0(level, format, flag)` is the PROM's generic message printer. It first reads the per-CPU record pointer from `[0x1000000 + 8 * (2 + cr.lid[26:23])]` (physical, `psr.i` and `psr.dt` cleared around the read), loads the word at record `+0xd8`, passes it through the translation helper `0xffa1c2e0` and clears the 4-byte word at the result `+16` (`st4.rel` at `0xffa1bec0`). Everything after that formats and prints. Established (Ghidra and objdump, whole function).
 
 **Where `+0xd8` comes from (established).** Nothing stores to it except the layout carver `0xffac4230`, which `0xffac42d0` runs over the per-CPU record. The carver treats a zero size-table word as "no region": it stores `0x7f` and consumes no space. The early table (`0xffbe6c48`) has a zero at word 27 (record `+0xd8`); the node-window table (`0xffbe6e48`) has `0x80` there, so after the rebuild at `0xffac7a50` the field points to a `0x80`-byte object. In the early layout the slot 2 record is the `0xa000` bytes at `0x1000100`, so for NASID 0, slice 0 the read is at `0x10001d8` and returns `0x7f`. Slots 3 to 5 are the marker `0xfe` early, so only slice 0 has a record.
