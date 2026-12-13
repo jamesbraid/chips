@@ -636,6 +636,10 @@ Hub is the previous node controller, a sibling, so agreement is a hypothesis che
 
 ## Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)
 
+**Short answers.** *Hub register `0x1840200` on the Origin 300 (IP35)* is node window base `0x1800000` plus `+0x40200`, which is `PI_PERF_CNTL_A`, the control register of the two performance counters of processor A, in the processor interface block (an 8-byte read through the node-named register window); its B twin is `+0x50200`. The offset is established from the code, the name from the public SN1 header (inferred).
+*What real hardware returns after a normal boot:* unknown, no capture of it is held, and the PROM's reset table gives this control register no initial value (the counter registers `+0x40208` and `+0x40210` reset to 0), so a model that returns any 64-bit value, with 0 the natural choice, lets the dump proceed; the kernel checks no value.
+*Whether other registers on the walk hit the same gap:* yes, any of the 521 registers in the table below. Every read is an unguarded 64-bit load, the walk goes in ascending order and the first access that raises a bus error ends in the panic described under the table, so each register of the 67 ranges must at least complete an 8-byte read.
+
 Image: `6.5.30/unix.IP35` (13,104,040 bytes, sha256 `412a1aae553a348376bc30cacbaf65044de1745d30222f02ec5f88297dcb1dfa`). The
 other linked 6.5.30 IP35 kernel in the workspace (14,238,624 bytes, sha256 `8404e226a649c622ebefe452a234566d74cbb81e802d793f22acdcbab518b9a8`)
 carries the same table byte for byte, with the routine at `0xc0000000002e70dc`.
