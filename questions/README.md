@@ -1,8 +1,8 @@
 # Open questions
 <!-- keep -->
 
-Each entry: the question, the routes already tried, the next route. Open questions are listed above; answered
-questions go below, each with a link to the page that holds the answer. The ranked list of what is left, with file and line, is in [worklist.md](worklist.md) (2026-11-26); entries marked settled-unknown name the hardware or document that would settle them and are not worked.
+Each entry: the question, the routes already tried, the next route. When answered, the fact moves into its
+chip page and the entry is deleted. The ranked list of what is left, with file and line, is in [worklist.md](worklist.md) (2026-11-26); entries marked settled-unknown name the hardware or document that would settle them and are not worked.
 
 **Triage (2026-11-01).**
 
@@ -673,7 +673,3 @@ Items an audit of peer questions found partly answered. Each is also stated, wit
 ## IP35 slice low memory (added with platforms/ip35/slice-low-memory.md)
 
 - **Bedrock: how each processor slice sees low node memory.** *[route: hardware residue, read-only; no source held for the Bedrock]* IRIX writes each slice's refill and general vectors at the vector exclusive-ORed with `slice << 15` and the cache-error vector with no slice term; the rule that makes this work (the uncached low alias flipped per slice, the cached alias shared) is inferred from the Origin 2000 header and kernel, not stated for the Bedrock. Open: whether the compatibility segment and kuseg-under-ERL are flipped, whether the cached alias is, the flipped range, DMA, the reset value of `PI_CALIAS_SIZE` and who stores 2 on a Fuel after the PROM. Would settle it: the three-read test at the end of [platforms/ip35/slice-low-memory.md](../platforms/ip35/slice-low-memory.md), run from slice 1 of one node.
-
-## Answered
-
-None moved in this pass. The partly answered entries above link the part that is settled and name what remains open.
