@@ -102,6 +102,8 @@ IP12 (R3000 board), **established** from the IRIX 5.3 IP12 kernel's dispatch tab
 INT3 8254 counter 0 (`clock`), INT4 counter 1 (`ackkgclock`) and INT5 (bit 15) the PIC1's error line (`buserror_intr`). NetBSD's `int.c` agrees. The R4000 FPU raises its exception internally, so IP20 has no FPU line. The wiring behind
 these (the FPU's `FPINT` and PIC1's `CPU.PIC.INT` are INT2 inputs) is on [the IP12 platform page](../../platforms/ip12/README.md#interrupts). The FPU line is a pure pass-through as far as software goes: the kernel never reads or writes an INT2 register for it, `fp_intr` is reached only from Cause bit 10, and INT2 has no status or mask bit for it (the FPU line reaches CPU INT0 through a PAL beside INT2, which the schematic shows; the PAL's equation is inferred, see that page). The dispatch table is at `.data+0x60` with the first record at `+0x70`.
 
+**Local 1 bit 1, the case interlock (IP12) or GR1 mode (IP20).** The PROM sets `cpuctrl` bit 8 (GR2 GIO mode) when this bit reads 0, so a clear bit means GR2 mode and a set bit means GR1 mode or, on the Indigo, the case-interlock switch open; no other IRIX 5.3 code tests it (established for the PROM's use, [IP12 page](../../platforms/ip12/README.md#interrupts)). Unknown: which board pin or line produces the bit (no INT2 input on the HP-1 schematic carries a case switch or GR1-mode signal, only an option-resistor bank on the INT2 data lines looks strap-like), its level on a shipped Indigo and whether INT2 inverts it; it would be settled by a parts list or a read of the bit on a real R3000 Indigo.
+
 ## Vector registration in the IP20 kernel (established)
 
 `setlclvector(vector, handler, arg)` (`kernel.o 0x23a0`) takes a vector 0 to 15 (the header's `VECTOR_*` numbers): vector `n` is

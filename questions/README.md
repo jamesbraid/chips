@@ -543,7 +543,7 @@ Checked the "Madison L3 cache-as-RAM: what PAL 520's commands do in silicon" ent
 
 ## Indigo INT2 (added with devices/int2)
 
-- **Indigo INT2 interrupt controller.** *[route: software now for the power-off path and the 4.0.5G PROM; the HP-1 schematic for the LED bits and the timer clock]* Unknown: the polarity and use of port register bit 4, the LED bits, what the PROM's writes to the lane-0 timer address do, the 8254 clock crystal, edge or level latching of the timer interrupts, the case-interlock strap level on the R3000 board. See [questions/int2.md](int2.md).
+- **Indigo INT2 interrupt controller.** *[route: software now for the power-off path and the 4.0.5G PROM; the HP-1 schematic for the LED bits and the timer clock]* Unknown: the polarity and use of port register bit 4, the LED bits, what the PROM's writes to the lane-0 timer address do, the 8254 clock crystal, edge or level latching of the timer interrupts. See [questions/int2.md](int2.md).
 
 ## Indigo WD33C93 SCSI controller (added with devices/wd33c93)
 

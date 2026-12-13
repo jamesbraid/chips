@@ -70,7 +70,3 @@ larger than the constants say, port 2 maps differently, or the allocation is wro
 ## TIOCA reset values and register access
 
 [missing source] No TIOCA register has a known reset value, and the direction of every register the provider does not touch (all but eight) is unknown. The header, provider and AGP driver (Linux v5.3, and the header at v2.6.12, v2.6.18 and v2.6.26, which differs from v5.3 only in integer type names at v2.6.12) state neither. Routes tried: the three source files and `sgi-agp.c`. Next: the SNPROM images' TIOCA setup code in Ghidra for registers firmware relies on before its first write, or the TIO AEGIS Programmers' Reference.
-
-## IX-brick Port F and the XIO 10 cable
-
-[missing source] The IX-brick drawings label each PIC's PCI-X side `Port F` and do not say what the letter means. The drawing gives Port F one line per bus, which makes it the PCI-X side that carries both of a PIC's buses; the reading is inferred. Which crosstown box on the drawing is XIO 10 is also inferred from the label match (the upper box to Port A). Routes tried: the 3000 guide's IX chapter (figures 6-2, 6-5, 6-6), the IX addendum (figure 2), the PX addendum's PIC drawing (p.3) and the driver guide's figures 2-3 and 5-1. Next: a hardware graph or `hinv` capture from an IX-brick with one C-brick cabled to XIO 11 alone (it would show which widget answers under each slab), or a published PIC specification for the letter.

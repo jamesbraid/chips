@@ -1269,8 +1269,9 @@ The roughly fifty "bus error on uncached read32" lines in a Tezro boot at physic
 device slots inside the two PICs (widgets `0xb` and `0xf`: head 0 at `0x20000` plus the device number times `0x1000`,
 head 1 `0x800000` higher). Whether a real Tezro faults on such a read is **inferred** (an unclaimed configuration cycle
 ends in a master timeout, and both the PROM and the kernel accept a fault as "absent"); no capture of the processor or PIC
-state exists. Unknown: whether an empty slot returns all ones instead of faulting. A configuration read of an empty slot
-followed by reads of the same head's `+0x104` and `+0x174` would settle it. The code reading is in
+state exists. Unknown: whether an empty slot returns all ones instead of faulting. It would be settled by the PIC
+specification's master-timeout section (not held), or, as a last resort, a configuration read of an empty slot on a real
+Origin 350 or Tezro followed by reads of the same head's `+0x104` and `+0x174` (needs the owner's approval). The code reading is in
 [the boot-probe question](../../platforms/ip35/ip35-boot-probe-registers.md#5-failed-configuration-reads-at-a-pic).
 
 ### What the PROM needs from the model

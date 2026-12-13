@@ -9,6 +9,10 @@ facts.
 Sources: SGI, *SGI Altix 3700 Bx2 User's Guide*, `007-4377-002` (November 2004), printed pages; Linux v5.3. Grades:
 see [the SN2 README](README.md). Read: contents, pp.24, 49, 50, 65, 67, 68, 71, 72, 74, 97, 101 to 103. The first revision (`007-4377-001`) was not.
 
+## Short answer: CR-brick wiring and the rear connectors
+
+Asked as "rear XIO connectors A/F/G/H": the four letters are **NUMAlink-4 router ports**, not XIO. The XIO channels are separate, one from node 1 and one from node 3 (the two Xtown2 channels, "Node 1 XIO" at the upper right and "Node 3 XIO" at the lower left of the rear panel). Wiring as drawn (rows of the table below): each of the four nodes has two network pins, one to router A and one to router B (node 0 to A port D and B port B, node 1 to A port C and B port E, node 2 to A port B and B port D, node 3 to B port C and A port E; the node 2 and node 3 pin sides are unknown); routers A and B are not linked to each other; each router's ports A, F, G and H go to four rear NUMAlink connectors (eight in all, upper row F, G, H, A, lower row A, H, G, F). Established for the node-to-router links and the router-port-to-midplane-box links; the line from each midplane box to a named rear connector is not drawn, so which rear connector belongs to which router is **unknown**. It would be settled by the guide's cabling chapter or a `cfg` listing from an L2 controller of a populated CR-brick.
+
 ## Established (007-4377-002)
 
 - The architecture is "fourth-generation NUMAflex DSM ... NUMAlink-4"; the CR-brick holds up to four processor nodes,

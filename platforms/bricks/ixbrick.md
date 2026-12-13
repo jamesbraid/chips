@@ -25,7 +25,7 @@ Also covers the PX-brick and the IO9 base I/O card; wiring detail is in [the Alt
   IX-brick. Which of XIO 10 or XIO 11 an IP35 or IP53 compute brick cables to: unknown, settled by a capture from an IX-brick
   with one C-brick cabled to XIO 11 alone. The upper Crosstown2 box is XIO 10 (inferred).
 - **"Port F".** Inferred to be each PIC's own PCI-X side (the middle PIC's is widget 15), carrying both of its buses.
-  No held text defines the letter.
+  No held text defines the letter. The drawing gives Port F one line per bus; routes tried: the 3000 guide's IX chapter (figures 6-2, 6-5, 6-6), the IX addendum (figure 2), the PX addendum's PIC drawing (page 3) and the driver guide's figures 2-3 and 5-1. A hardware graph or `hinv` capture from an IX-brick with one C-brick on XIO 11 alone, or a published PIC specification, would settle both this and which box is XIO 10.
 - **IO9 functions.** Bus 1 slot 1 behind widget 12: IOC4 (serial, PS/2, DVD) at device 1, the ISP12160 SCSI controller at
   device 3 (both channels print as "pci id 3"), BCM5701 Ethernet at device 4; established by an Altix 3300 IX-brick capture,
   transferred to Origin and Onyx 3000 IX-bricks by inference. Device 2 (bus 1 slot 2) is the serial daughtercard slot with no PCI
