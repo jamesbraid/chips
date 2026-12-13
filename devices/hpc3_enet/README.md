@@ -186,6 +186,16 @@ and after a SEEQ overflow stop settles it.
    the reset register set to 3, about 10 microseconds, cleared, every descriptor re-armed, the SEEQ
    reprogrammed, and both chains restarted.
 
+The comparison is not with the last descriptor the pass reaped. The driver compares the stopped channel's
+current descriptor with the descriptor it recorded as the end of the chain, taken before the refill in step 3
+or, when the stop is only seen after the refill, the new last descriptor from step 4. A match means the ring
+ran out of descriptors: the driver restarts from that descriptor's next pointer and loses nothing. Any other
+stop resets the interface, which re-arms the whole ring and discards frames still waiting in it (established,
+IRIX source, the Ethernet interrupt routine). The public source also restarts, without a reset, when a stop
+carries the receive buffer overflow status (a frame longer than its buffer); the steps above, read from the
+shipped driver, do not show that branch, so whether the shipped build has it is unknown, and a binary read of
+that test would settle it.
+
 Linux and the BSDs recover differently. They do not read the current descriptor pointer. They restart at their
 next unreaped descriptor whenever the active bit is clear after a reap (established, from their drivers). Both
 styles recover from a channel that stops at end of chain. Only the IRIX style also needs the current descriptor
