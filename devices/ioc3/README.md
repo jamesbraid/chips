@@ -117,8 +117,8 @@ driver source or the shipped objects and PROM diagnostic source; **software expe
 - The driver keeps a per-slot software mask of enabled subdevices, default `0xff` (`ioc3_subdev_enabled`, `ioc3.o`
   `0x12e4`). Bit 3 is tested by `pckm_attach`, bits 4 and 5 by `ioc3_serial_attach` (ports A and B) and bit 6 by
   `plpattach` (`ecpplp.o`). `ioc3_attach` (returns 0 or -1) sets the mask to `0x91` when the PCI path name contains a string it compares
-  against (the string is not extracted). `ioc3_intb_needed` (`0x13e4`) returns 0 when `mask & 0xfa` is zero and 1 otherwise (and 1 when no mask exists). Which board each
-  mask belongs to is unknown.
+  against: `Ibrick/xtalk/15/pci/4` (read in the shipped 6.5.30 object; see [boards.md](boards.md#which-functions-a-board-enables-and-which-bridge-input-its-superio-interrupt-uses)). `ioc3_intb_needed` (`0x13e4`) returns 0 when `mask & 0xfa` is zero and 1 otherwise (and 1 when no mask exists). The mask for each board is in
+  [boards.md](boards.md).
 
 ## Register inventory
 
@@ -609,7 +609,7 @@ expect. Each row's grade is in [devices/ioc3/registers-extra.toml](registers-ext
 **Register `0xd0` (port A's shadow) and `0xec` (port B's): resolved.** It mirrors the 16550's line status (bits 7:0) and modem lines (carrier, CTS and their change flags at bits 23:16), and the driver and the firmware's diagnostic also write it to echo the modem-control value into bits 31:24 (DTR 24, RTS 25, OUT1 26, OUT2 27, loop 28); the IRIX driver reads carrier and CTS from it, not from the byte-wide modem status register (see the short answers above). So the register is read-write for software: **established** (driver and diagnostic source). What a write does inside the chip is unknown.
 
 Not imported: the reset values (they come from a manufacturing register table this repository does not hold), the
-ring-entry layout and the receive timer tick (no citation given), and the Ethernet block (already covered above in more
+ring-entry layout and the receive timer tick (no citation given; both are now read from IRIX in [ethernet.md](ethernet.md) and [ports.md](ports.md)), and the Ethernet block (already covered above in more
 detail).
 
 ## Against the public drivers (reported after the reading above)
@@ -645,11 +645,19 @@ control, enables and status); the rest are unknown.
 Items settled by the coverage pass are in [devices/ioc3/coverage.md](coverage.md): the byte lane, the inter-frame
 gap values, the parallel-port DMA registers `0x80` to `0x98` and the error address decode.
 
+Bit fields and layouts added later are on three pages: [ethernet.md](ethernet.md) (transmit descriptor, receive buffer header and
+status, MAC control and interrupt bits, multicast hash, bring-up order), [boards.md](boards.md) (subdevice masks,
+SuperIO interrupt input, PCI revision and PHY by board, configuration space) and [ports.md](ports.md) (serial receive timer, PS/2
+bits, one-wire station-address layout, parallel status values). The census table in `registers.md` stays field-free because it
+is generated from the binaries alone; the field tables are the words in [registers-extra.md](registers-extra.md).
+
 - **Why interrupts are polled while the top interrupt bits are enabled** (`ioc3_write_ireg`): the mechanism is read in full; the
   reason is in no string or comment the binary carries. Route: a hardware note.
 - **`0x8c` bit 29** (parallel-port DMA control). The device swap bit question is answered in devices/ioc3/coverage.md: IRIX clears it for the IOC3 window; the remaining question there is why the byte lanes mirror Linux's.
-- **Keyboard and mouse bit meanings** in `0x9c` and `0xa0` to `0xac`: from the routines' masks only.
-- **Per-slot subdevice masks**: which board string selects `0x91`.
+- **Keyboard and mouse:** the bit meanings are now in [ports.md](ports.md); the reset values and the three clamp settings stay
+  unknown there.
+- **Subdevice masks:** `0x91` is `Ibrick/xtalk/15/pci/4`. Which string selects each other board is on [boards.md](boards.md);
+  the unknowns left there are the real Bridge interrupt wiring and the Origin 2000 BaseIO PHY address.
 - **How a non-console IOC3's serial ports get their numbers.** `ioc3_serial_attach` sets numbers only on the console IOC3, and the
   published captures show contiguous numbering across boards (`tty1` to `tty14` on one system). The assigning routine is in the user-space
   device configuration tool (`ioconfig` reports finding a serial controller and keeps persistent numbers), not read. Route: read its serial

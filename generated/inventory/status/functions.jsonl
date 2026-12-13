@@ -1688,7 +1688,7 @@
 {"doc":"","grade":"named-only","row":3384,"section":"","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"located","row":3385,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"Partial"}
 {"doc":"devices/ioc3/README.md#ethernet-established-ef_ioc3init-ef_ioc3reset-ef_phyget-ef_phyput-ssram_discovery","grade":"named-only","row":3386,"section":"Ethernet (established: `ef_ioc3init`, `ef_ioc3reset`, `ef_phyget`, `ef_phyput`, `ssram_discovery`)","state":"To do"}
-{"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":3387,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"devices/ioc3/ethernet.md#sources","grade":"named-only","row":3387,"section":"Sources","state":"To do"}
 {"doc":"devices/ioc3/README.md#ethernet-established-ef_ioc3init-ef_ioc3reset-ef_phyget-ef_phyput-ssram_discovery","grade":"named-only","row":3388,"section":"Ethernet (established: `ef_ioc3init`, `ef_ioc3reset`, `ef_phyget`, `ef_phyput`, `ssram_discovery`)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":3389,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":3390,"section":"","state":"To do"}
@@ -8982,7 +8982,7 @@
 {"doc":"","grade":"named-only","row":35084,"section":"","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"located","row":35085,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"Partial"}
 {"doc":"devices/ioc3/README.md#ethernet-established-ef_ioc3init-ef_ioc3reset-ef_phyget-ef_phyput-ssram_discovery","grade":"named-only","row":35086,"section":"Ethernet (established: `ef_ioc3init`, `ef_ioc3reset`, `ef_phyget`, `ef_phyput`, `ssram_discovery`)","state":"To do"}
-{"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":35087,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"devices/ioc3/ethernet.md#sources","grade":"named-only","row":35087,"section":"Sources","state":"To do"}
 {"doc":"devices/ioc3/README.md#ethernet-established-ef_ioc3init-ef_ioc3reset-ef_phyget-ef_phyput-ssram_discovery","grade":"named-only","row":35088,"section":"Ethernet (established: `ef_ioc3init`, `ef_ioc3reset`, `ef_phyget`, `ef_phyput`, `ssram_discovery`)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":35089,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":35090,"section":"","state":"To do"}

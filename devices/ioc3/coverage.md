@@ -158,4 +158,4 @@ for the polling. Route: a published hardware note. Valid end state otherwise.
 | `0x8c` bit 29 and the exact meaning of bit 30 | silicon, or a published IOC3 data sheet | set bit 29 alone and observe the transfer |
 | Reset values | no routine reads one | read everything after a PCI reset |
 | Requester numbers 5 to 7 and 13 to 15 | silicon only | provoke each master's error and read config `0x40` |
-| Per-slot subdevice masks (which board string selects `0x91`) | extract the string table | none |
+| Per-slot subdevice masks | settled: `0x91` is `Ibrick/xtalk/15/pci/4`, the rest in [boards.md](boards.md) | none |
