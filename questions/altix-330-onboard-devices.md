@@ -16,9 +16,9 @@ chip); SUSE hardware bulletins (none for the 330). Narrowed to a dual-MAC Broadc
 
 [missing source] Three functions on INTA, INTB and INTC match the µPD720101's two OHCI cores and one EHCI core exactly, but the
 µPD720100A has the same structure and the ids in `pci.ids` do not separate them. The data sheet says the system clock must be
-set by BIOS or EEPROM; Linux does not. Tried: the data sheet (`S16265EJ4V0DS`, no ids, no configuration space); `pci.ids`; the
-Linux drivers. Next: `lspci -nnvv` of a 330 (revisions, EHCI `HCIVERSION`); the user's manual `S16336E`; the PROM's PCI
-set-up of that device. See [the µPD720101 page](../devices/upd720101/README.md).
+set by BIOS or EEPROM; Linux does not. Tried: the data sheet (`S16265EJ4V0DS`, no ids, no configuration space); the user's manual (chip ids, revisions, BAR sizes and
+EHCI capability words, now on the page); `pci.ids`; the Linux drivers. Next: `lspci -nnvv` of a 330 (which part, subsystem
+ids, `HCIVERSION`); the PROM's PCI set-up of that device. See [the µPD720101 page](../devices/upd720101/README.md).
 
 ## The LSI part's identity values and phy wiring
 
@@ -32,10 +32,13 @@ LSISAS1064 data sheet and the PCI-X host adapter guide `DB15-000333-02` if they 
 
 ## The Silicon Image part's class code, BARs and clocking
 
-[missing source] The 330 console gives the revision (2), the base clock (133) and native mode, and shows the old driver using
-BAR 5 as memory. Not known: the prog-if value, BAR sizes, whether the PROM assigns I/O BARs 0 to 4 (current `pata_sil680`
-needs them on ia64), the DVD-ROM's DMA mode, the subsystem ids. Tried: the console; both Linux drivers. Next:
-`lspci -nnvv`, `/proc/ioports` and the rest of the boot log from a 330. See [the SiI680 page](../devices/sii680/README.md).
+[missing source] The 330 console gives the revision (2), the base clock (133) and native-mode interrupt use, and shows the
+old driver using BAR 5 as memory. The "100% native mode" line fixes only that the class was not "IDE with a
+compatibility-mode bit" when the kernel enumerated it. Not known: the real prog-if byte and class code, BAR sizes,
+whether the PROM assigns I/O BARs 0 to 4 (current `pata_sil680` needs them on ia64), the DVD-ROM's DMA mode, the
+subsystem ids, and whether the chip drops bus-master status bit 2 when the task file status is read. Tried: the console;
+both Linux drivers; the Library (no Silicon Image data sheet). Next: `lspci -nnvv`, `/proc/ioports` and the rest of the
+boot log from a 330, or the data sheet. See [the SiI680 page](../devices/sii680/README.md).
 
 ## The two PCI bridges on the 66 MHz bus
 

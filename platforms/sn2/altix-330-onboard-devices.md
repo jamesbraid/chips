@@ -84,10 +84,11 @@ In the order the kernel meets them. Each line is the minimum; the detail is on t
    `NumberOfPorts = 1`, a non-zero request frame size and credits; PortFacts reporting initiator protocol and a non-zero
    `PortSCSIID`; request and reply FIFOs; config pages: SAS IO Unit 0 and 1, SAS PHY 0, SAS Device 0; one SATA disk. No
    firmware file is ever loaded.
-2. **Silicon Image SiI680** ([sii680](../../devices/sii680/README.md)): vendor `1095` device `0680` revision 2, IDE class in
-   native mode on both channels, BAR 0 to 5 (I/O for 0 to 4 and memory for 5), the config registers `0x80` to `0xbf`
-   readable and writable, `0x8a` with the clock field, `0xa0` and `0xb0` bit 0 for the cable, `0xa1` and `0xb1` bit 3 for
-   channel interrupt pending, bus-master DMA, one ATAPI DVD-ROM as primary master.
+2. **Silicon Image SiI680** ([sii680](../../devices/sii680/README.md)): vendor `1095` device `0680` revision 2, IDE class
+   `0x0101` with prog-if bits 0 and 2 set (native mode on both channels; the real byte is unknown), BAR 0 to 5 (I/O for
+   0 to 4 and memory for 5), the config registers `0x80` to `0xbf` readable and writable, `0x8a` with the clock field,
+   `0xa0` and `0xb0` bit 0 for the cable, `0xa1` and `0xb1` bit 3 for channel interrupt pending, bus-master DMA with
+   status bit 2 set on completion and cleared by writing 1, one ATAPI DVD-ROM as primary master.
 3. **Broadcom** ([bcm5704](../../devices/bcm5704/README.md)): the BCM5704C ids if that is the part, two functions in one
    device each with a PCI-X capability, config `0x68` chip revision, `0x70` PCISTATE, `0xb8` dual-MAC control, the NIC
    SRAM firmware handshake and signature, an NVRAM interface with the arbitration lock, and an MII PHY at address 1
