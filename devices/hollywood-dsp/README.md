@@ -8,6 +8,25 @@ its own. This page records where the block sits, which registers the host uses, 
 The software that drives it, its ioctl surface and ring-buffer protocol are in kudzu (`docs/hollywood-dsp-driver.md` there). Labels as in
 [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**.
 
+## Short answers (IRIX hdsp driver and the boot)
+
+Also called: HDSP (Indigo), the HPC1 DSP block, the audio processor of the IP12 and IP20 Indigo. Details and instruction addresses: [the IP20
+audio page](../../platforms/ip20/audio.md#irix-hdsp-driver-and-dsploader).
+
+- **What the driver waits for after loading microcode.** The audio loader's first control call stores 9 to `+0x1b0` (reset), waits 50 microseconds, fills the first six
+  SRAM words (command-ring address and size, reply-ring address and size) and word `0x18`, stores 8 to `+0x1b0` (run) and then sleeps in the
+  kernel until the DSP interrupt arrives. It reads no SRAM word and polls no register while it waits. The interrupt handler reads `+0x198`: a value of 30 or more is the "DSP is
+  up" word that wakes the sleeper; a smaller value is a ring id. **Established** (5.3 and 6.5 driver objects).
+- **Timeout.** None. The wait is an untimed sleep at a priority a signal does not break, so a model cannot let it expire: without the interrupt the loader, and with it the
+  boot at the audio start-up script, wait forever. **Established.**
+- **Smallest DSP-side response that lets it proceed.** After the run store, set DSP-to-host handshake word `+0x198` to a value of 30 or more (the shipped microcode writes `0xffff`
+  as its first act) and raise host interrupt status bit 1 at `+0x1a0` with the DSP interrupt unmasked (the driver stores 6 to the mask at `+0x1a4`). The driver then clears bit 1 itself. The interrupt is INT2 local 1 bit 4. This is the microcode's first act, decoded but not run, so it is a stand-in (an approximation), not DSP behaviour: the command ring is never answered, so any client that sets an audio parameter then blocks.
+- **Does a normal boot need it?** No, if the PROM presents no audio node: the driver refuses to open (`ENODEV`), the loader prints one console line and exits, the boot continues and `hinv` shows no audio. If the PROM presents the node but the DSP never
+  answers, the boot hangs at the audio start-up script. **Established** (5.3 objects).
+- **A second reader of the revision word (SRAM word 1)?** None: the PROM probe is the only reader; the kernel takes the revision from the PROM's saved inventory node. **Established** for the objects read.
+- **Pre-1.5 HPC1 and IP12.** The IP12 headers and `hdsp` object touch the same registers as the IP20's; whether the first-generation part has the `+0x198`/`+0x1a0` pair and the DSP interrupt is
+  **unknown** (no board is known with such a part and a DSP). See [IP12 audio](../../platforms/ip12/audio.md#the-hpc1-dsp-block-against-the-r4000-boards).
+
 ## Evidence and its limits
 
 - The driver object for this block **is held**, which an earlier revision of this page denied: IRIX 5.3 `usr/cpu/sysgen/IP20boot/hdsp.o` and `IP12boot/hdsp.o`, and in IRIX 6.5 the IP20 `indigo_dd.o` (no `hdsp` object exists in the 6.5 IP20 or IP22 directories).

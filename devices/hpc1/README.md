@@ -10,6 +10,48 @@ map is in [registers.md](registers.md) and [registers.toml](registers.toml). Lab
 Not in this page: the internals of the Ethernet chip ([seeq_8003](../seeq_8003/README.md)), the WD33C93, the Z85C30, the real-time
 clock, the interrupt controller and the DSP firmware interface. This page records only what the HPC1 wires to them.
 
+## Short answers (HPC1 and HPC1.5, Indigo IP12 and IP20)
+
+- **Receive descriptor, what the chip writes back.** On a completed frame the HPC clears word 0 bit 31 (the "receive owned" flag the
+  driver set when it armed the descriptor) and replaces bits 12:0 with the count of buffer bytes left unused; the next frame
+  uses the next descriptor, whose count the driver has already re-armed, so the chip never reloads a count itself. The driver's frame
+  length is the armed count minus the remaining count minus 3. Bit 31 of word 1 is end-of-ring. Detail:
+  [receive descriptor lifecycle](../../platforms/ip20/ethernet.md#receive-descriptor-lifecycle). **Established**
+  (IRIX Ethernet driver's receive loop and re-arm, read in 6.5.7 source and the 5.3 and 6.5 objects); the chip-side write is the
+  software expectation, never seen on hardware.
+- **Receive count `0x5ed` against the armed `0x632`.** They are two different driver constants, not one number minus another. Each is the
+  most bytes the receive DMA may write into one armed buffer. The boot PROM arms 1514 + 3 = 1517 (`0x5ed`) bytes; the IRIX kernel arms 1514 + 8 + 64 = 1586 (`0x632`), with 8 and 64 bytes of
+  extra room beyond the 1514-byte frame. Under IRIX a received frame's length is `0x62f` minus the remaining count. **Established.**
+- **Transmit descriptors are never written by the chip.** The driver sets word 0 bit 30 (its own "posted" flag) when it queues a
+  frame and clears it when it reclaims; word 0 bit 31 is end-of-packet, bit 15 interrupt-when-done, and word 1 bit 31 end-of-chain,
+  which the driver leaves set on the last queued descriptor and clears on the old tail when it chains a new frame. After a chain
+  ended at an end-of-chain descriptor the channel stops; software restarts it by writing the first new descriptor's physical address to
+  `+0x10`, `+0x20` and `+0x24` and then `0x400000` to `+0x34` (only when `+0x34` bit 22 reads clear). The channel does not restart by
+  itself. Descriptors after the end of chain are ordinary unposted ring members: the driver never relies on the chip prefetching
+  them. Detail: [transmit descriptor lifecycle](../../platforms/ip20/ethernet.md#transmit-descriptor-lifecycle-and-ring-wrap). **Established** for what the driver
+  does; that the chip does not prefetch or write them is **inferred** from the driver never depending on either.
+- **Which bit completes a descriptor.** The IRIX driver tests receive word 0 bit 31 to see whether the chip has finished with a
+  descriptor (the public NetBSD driver tests bit 30; the IRIX header, the 6.5.7 receive loop and the re-arm sequence all use bit 31).
+  **Established** for IRIX.
+- **Serial controller registers (IP20, IP12).** Z85C30 chips at `+0xd00`, `+0xd10`, `+0xd20`: channel B control at byte `+3`, B data
+  `+7`, A control `+0xb`, A data `+0xf` of each block, one byte per 32-bit word in the least significant lane. Interrupts of all
+  of them are OR-ed into INT2 local 0 bit 5. The baud-rate generator input is 3.672 MHz on the RTxC pin, not PCLK. See
+  [serial windows](#serial-windows-keyboard-and-mouse-clock) and the [Z85C30 page](../z85c30/README.md). **Established.**
+- **DSP side of the DMA registers (`+0x180` to `+0x1b4`).** Count in 32-bit DSP words (16 bits wide), memory address 28 bits
+  of byte address split over `+0x184` (15:0) and `+0x188` (27:16), start word in the DSP's SRAM view at `+0x18c`, `1` or `3` at
+  `+0x190` to start host-to-DSP or DSP-to-host. Folded mode (bit 2) is never used by shipped code: **unknown**. The counter at `+0x194` is a read-only 24-bit
+  free-running counter whose rate no source states (**unknown**; the diagnostics' comment calls it the GIO bus clock, which would be the board's 33.33 MHz or 40 MHz, **inferred**).
+  `+0x1b4` is written `0x4100` by the DSP programs, fields **unknown**. Detail:
+  [the DSP-side register table](../../platforms/ip20/audio-microcode.md#the-hpc1-interface-as-the-dsp-programs-use-it). Grades as there.
+- **IP12 (R3000 Indigo) against IP20.** The DSP register block, the handshake pair `+0x198` and `+0x1a0` and the DSP interrupt (INT2 local 1 bit 4) are the
+  same in both boards' headers and both `hdsp` driver objects. Differences are the endian byte (`+0xc3`: the R3000 kernel
+  probes for it with a bus-error watch and sets only bits 4:1, never bit 0) and the interrupt controller's port register at `+0x1df`.
+  The counter `+0x194` is read by the kernel only as a cycle counter; its rate and whether a pre-1.5 part has the handshake pair are
+  **unknown**. See [IP12 differences](../../platforms/ip12/README.md#differences-by-device) and
+  [IP12 audio](../../platforms/ip12/audio.md#the-hpc1-dsp-block-against-the-r4000-boards).
+- **Another reader of the DSP revision word (SRAM word 1)?** None among the held PROMs, kernels and drivers: the PROM's audio probe reads it,
+  and so does the kernel's hardware-inventory path from the PROM's saved node, not from the SRAM. **Established** (absence in the objects read).
+
 ## Evidence and its limits
 
 - **No HPC1 specification is held.** The HPC3 specification is a different part; the HPC1 differs in descriptor word order,
