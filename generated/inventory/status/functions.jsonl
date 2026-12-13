@@ -767,7 +767,7 @@
 {"doc":"devices/baseio/README.md#the-ethernet-address-on-the-ioc3-one-wire-bus-origin-200-origin-2000","grade":"named-only","row":1597,"section":"The Ethernet address on the IOC3 one-wire bus (Origin 200, Origin 2000)","state":"To do"}
 {"doc":"devices/dm3/firmware-load.md#7-the-identity-text","grade":"named-only","row":1598,"section":"7. The identity text","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":1599,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
-{"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":1600,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
+{"doc":"devices/hub_md/README.md#the-part-on-the-hubs-one-wire-line-md_mlan_ctl-0x2000a8","grade":"named-only","row":1600,"section":"The part on the Hub's one-wire line (MD_MLAN_CTL, `0x2000a8`)","state":"To do"}
 {"doc":"devices/dm3/firmware-load.md#7-the-identity-text","grade":"named-only","row":1601,"section":"7. The identity text","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":1602,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
 {"doc":"devices/dm3/firmware-load.md#7-the-identity-text","grade":"named-only","row":1603,"section":"7. The identity text","state":"To do"}
@@ -1481,7 +1481,7 @@
 {"doc":"devices/l1/readings/IP35-l1_command.o.md#readings-ip35usrcpusysgenip35bootl1_commando","grade":"named-only","row":2471,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1_command.o`","state":"To do"}
 {"doc":"devices/l1/readings/IP35-l1_command.o.md#readings-ip35usrcpusysgenip35bootl1_commando","grade":"named-only","row":2472,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1_command.o`","state":"To do"}
 {"doc":"devices/l1/README.md#ip27-elsc-command-packets-over-the-i2c-master-elsco","grade":"named-only","row":2474,"section":"IP27 ELSC: command packets over the I2C master (`elsc.o`)","state":"To do"}
-{"doc":"","grade":"named-only","row":2475,"section":"","state":"To do"}
+{"doc":"platforms/ip27/prom-console-selection.md#choosing-the-console-pod_console-6156-0x1fc57894-611-0x1fc0e868","grade":"named-only","row":2475,"section":"Choosing the console (`pod_console`, 6.156 `0x1fc57894`, 6.11 `0x1fc0e868`)","state":"To do"}
 {"doc":"","grade":"named-only","row":2476,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":2477,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":2478,"section":"","state":"To do"}
@@ -1609,6 +1609,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":3295,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":3304,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":3307,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/tigon/README.md#what-the-irix-65-eg-driver-asks-of-the-card","grade":"named-only","row":3313,"section":"What the IRIX 6.5 `eg` driver asks of the card","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":3315,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":3316,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"","grade":"named-only","row":3317,"section":"","state":"To do"}
@@ -4820,6 +4821,7 @@
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"located","row":17206,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":17214,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17217,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/tigon/README.md#what-the-irix-65-eg-driver-asks-of-the-card","grade":"named-only","row":17223,"section":"What the IRIX 6.5 `eg` driver asks of the card","state":"To do"}
 {"doc":"","grade":"named-only","row":17225,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17226,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"understood","row":17227,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"Done"}
@@ -8008,7 +8010,7 @@
 {"doc":"devices/baseio/README.md#the-ethernet-address-on-the-ioc3-one-wire-bus-origin-200-origin-2000","grade":"named-only","row":33191,"section":"The Ethernet address on the IOC3 one-wire bus (Origin 200, Origin 2000)","state":"To do"}
 {"doc":"devices/dm3/firmware-load.md#7-the-identity-text","grade":"named-only","row":33192,"section":"7. The identity text","state":"To do"}
 {"doc":"devices/ioc3/README.md#unresolved-window-pointer-sites-triaged","grade":"located","row":33193,"section":"Unresolved window-pointer sites (triaged)","state":"Partial"}
-{"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":33194,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
+{"doc":"devices/hub_md/README.md#the-part-on-the-hubs-one-wire-line-md_mlan_ctl-0x2000a8","grade":"named-only","row":33194,"section":"The part on the Hub's one-wire line (MD_MLAN_CTL, `0x2000a8`)","state":"To do"}
 {"doc":"devices/dm3/firmware-load.md#7-the-identity-text","grade":"named-only","row":33195,"section":"7. The identity text","state":"To do"}
 {"doc":"devices/ioc3/README.md#routines-in-the-ip27-ioc3o-build","grade":"named-only","row":33196,"section":"Routines in the IP27 `ioc3.o` build","state":"To do"}
 {"doc":"devices/dm3/firmware-load.md#7-the-identity-text","grade":"named-only","row":33197,"section":"7. The identity text","state":"To do"}
@@ -8819,6 +8821,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":34995,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":35004,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":35007,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/tigon/README.md#what-the-irix-65-eg-driver-asks-of-the-card","grade":"named-only","row":35013,"section":"What the IRIX 6.5 `eg` driver asks of the card","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":35015,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":35016,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"","grade":"named-only","row":35017,"section":"","state":"To do"}
@@ -11763,6 +11766,7 @@
 {"doc":"devices/ioc3/readings/IP30-if_ef.o.md#readings-ip30usrcpusysgenip30bootif_efo","grade":"located","row":48804,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/if_ef.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":48812,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":48815,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/tigon/README.md#what-the-irix-65-eg-driver-asks-of-the-card","grade":"named-only","row":48821,"section":"What the IRIX 6.5 `eg` driver asks of the card","state":"To do"}
 {"doc":"","grade":"named-only","row":48823,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":48824,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"","grade":"named-only","row":48825,"section":"","state":"To do"}
@@ -18264,6 +18268,7 @@
 {"doc":"devices/ioc3/readings/IP35-if_ef.o.md#readings-ip35usrcpusysgenip35bootif_efo","grade":"located","row":81858,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/if_ef.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":81866,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":81869,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/tigon/README.md#what-the-irix-65-eg-driver-asks-of-the-card","grade":"named-only","row":81875,"section":"What the IRIX 6.5 `eg` driver asks of the card","state":"To do"}
 {"doc":"","grade":"named-only","row":81877,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":81878,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"understood","row":81879,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"Done"}
@@ -18334,6 +18339,12 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82176,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":82178,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-pcimh.o.md#readings-ip32usrcpusysgenip32bootpcimho","grade":"located","row":82179,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/pcimh.o`","state":"Partial"}
+{"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":82180,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
+{"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":82185,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
+{"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":82186,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
+{"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":82288,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
+{"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":82289,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
+{"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":82308,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#scope-questions","grade":"named-only","row":82382,"section":"Scope questions","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#scope-questions","grade":"named-only","row":82387,"section":"Scope questions","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":82391,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
