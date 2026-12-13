@@ -1,5 +1,8 @@
 # SGI RAD audio controller, PCI 10a9:0005
 
+Also known as: RAD1, Octane and Octane2 audio (the base board's audio ASIC), PCI Digital Audio Board (revision 0xd0, board 13),
+Visual Workstation DA1100, MediaIO, hinv "Iris Audio Processor: version RAD".
+
 Mode: **no-spec**. This page records the probe, window sizes and board dispatch of the driver `rad_dd.o`; the registers and the rest are on the pages named below. The
 driver is present in the IP27, IP30, IP32 and IP35 builds. It drives the SGI PCI Digital Audio Board (hinv
 `Iris Audio Processor: version RAD revision 12.0, number 1`, board installation guide 007-3502-003, p. 11, **established** as the

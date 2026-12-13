@@ -89,6 +89,29 @@ audio board (revision `0xd0`, board 13).
   same function shapes, compared by structure and not instruction by instruction). What any of these registers does
   on the PCI board is **unknown**.
 
+### Register names and board 13 (answer for registers `0xa4` and `0xac`)
+
+The IRIX 6.5.7 audio header names the clock block `0xa0` clock generator interrupt control, `0xa4` clock generator
+remainder, `0xa8`, `0xac`, `0xb0` and `0xb4` the frequency synthesiser 3, 2, 1 and 0 master-select registers, and
+`0xb8`, `0xbc` the two master PLL lock controls (established, header). The driver reads that way: `0xa4` carries the
+fraction word and is written on the board-mode 13 (PCI digital audio board) and the analog-board paths alike, at the
+same three store sites; `0xac` (synthesiser 2 select) is stored only for a generator with id 2, and board mode 13 never
+creates one, so the PCI digital board's driver writes `0xb4` and `0xb0` and never `0xac` or `0xa8`. So the driver
+treats `0xa4` as present on every board and `0xac` as used on the other board modes (software expectation). Whether the
+PCI board's silicon implements `0xac`, and whether the analog boards respond at `0xa4`, is **unknown**; a read of both
+on each board type after reset settles it.
+
+### A software write to a descriptor RAM entry while its channel runs
+
+**Unknown: whether the entry accepts the write, ignores it or is not shared with the running engine; settled by
+writing a live entry on a board and checking the ring.** Evidence: the IRIX drivers and the diagnostic read and write
+the sixteen entries only with the channels idle, and the diagnostic puts the chip in a RAM-test mode (a bit of the
+misc-control register at `0x70`) before it walks the RAM with test patterns and reads it back, so entries are plain
+read/write storage while idle (software expectation). The driver writes each channel's working registers
+(`0x4c0` up) and the entry for the next lap with the same value, and no shipped code writes an entry of a running
+channel, nor builds the analog-output link into a digital entry the question describes. A model that refuses the write,
+accepts it or ignores it is making a choice, not copying hardware.
+
 ## Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)
 
 The kdsp framework member `kdsp_di.o` of the 6.5.30 IP27 `kdsp.a` (SHA-256 `ebd554d7`, 160,516 bytes) runs the periodic service for the started stream devices. Offsets here are `.text` offsets in that object. A listing of it numbers the same code 0x34c8 higher.

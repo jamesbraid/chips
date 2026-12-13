@@ -1,5 +1,7 @@
 # Scoping datasheet: OCTANE Digital Video option (Galileo 1.5 board on the XIO module; IRIX driver `srv`, VL module `mgv`)
 
+Also known as: Octane Digital Video, Galileo, Galileo 1.5, VGI1, VideoOctane (the Discreet video layer's name for it).
+
 Status: **scoping draft, not independently reviewed.** It records what the shipped IRIX 6.5 software for the
 Octane (IP30) Digital Video option reveals about its hardware and what a "board present, enumerates, opens" model
 needs. It is not a register manual. Labels follow [AGENTS.md](../../AGENTS.md): **E** established, **I** inferred,
@@ -1227,6 +1229,10 @@ So for a two-vertical (frame) request: `0x21` (C = 1), `0x01` (F = 1), then a **
 | When the next request is programmed | in the handler for status **bit 1** (descriptor boundary: `srv_dma_next_dma` at the `status & 2` test, before the EOD test) and in the first-vertical flag path above. The **end-of-DMA handler does not call it**: it counts the end, completes the request and moves the list head (+152) to the next one | E |
 | Depth | at most **two in flight**: the request running in hardware and the next one, whose `dataaddr`/`descaddr` are written when the board reports the running request's descriptor consumed (bit 1, normally together with the start vertical: `0x23`) and which the board then chains into at the next request boundary with no driver action | E (writes), I (chaining; the hardware side is not read) |
 | Capture caveat | for capture `srv_dma_setup` enables only bits 0, 4 and 9 (`0x211`, section 19.1), so bit 1 and bit 3 raise no interrupt of their own. The handler still tests them in every status it reads. A model should therefore latch bit 1 into the status read at the start vertical and bit 3 into a separate end interrupt (or at least a separate status read before the next vertical); what the board really does is U | E (enable mask), U (hardware) |
+
+### 22.2b VideoOctane capture wait and the tenth-iteration stop check
+
+**Unknown: whether the VideoOctane capture path (Smoke 5.0 on the Octane with Galileo, not DIVO) calls the same wait routine, uses its own wait with the same 1.1-period timeout and first-miss abort, and which stop-check callback runs every tenth iteration at `0x10f2f580`.** Only the DIVO wait routine, `DivoVideoCaptureSubSystemWait` (section 22.3), has been read. The address `0x10f2f580` lies just after that routine's last timeout site (`0x10f2f57c`), which is why it looks like part of it; the callback there was not identified. It would be settled by disassembling the Smoke 5.0 product binary from the install disk around `0x10f2f580` and from the `VideoOctane` capture entry points to their wait, which this pass did not do.
 
 ### 22.3 What Smoke counts as a dropped frame
 
