@@ -5,7 +5,7 @@
 | Page | Title | Summary |
 |---|---|---|
 | [ad1843/](ad1843/README.md) | ad1843 | The AD1843 serial-port codec used by the O2 MACE audio interface. |
-| [aic7880/](aic7880/README.md) | Adaptec AIC-7880 on the O2: host DMA, COMMAND-phase transfer and SCB storage | The O2's onboard SCSI controller is an Adaptec AIC-7880. |
+| [aic7880/](aic7880/README.md) | Adaptec AIC-7880 on the O2: host DMA, COMMAND-phase transfer and SCB storage | The O2's onboard SCSI controller is an Adaptec AIC-7880, a member of the AIC-7xxx and AIC-78xx family (the IRIX... |
 | [ak4355/](ak4355/README.md) | AKM AK4355 six-channel DAC (DMediaPro DM8, inferred) | Mode: no-spec. |
 | [ak4381/](ak4381/README.md) | AKM AK4381 stereo DAC (DMediaPro DM8, inferred) | Mode: no-spec. |
 | [ak5380/](ak5380/README.md) | AKM AK5380 stereo ADC (DMediaPro DM8, unverified) | Mode: no-spec. |
@@ -48,7 +48,7 @@
 | [hal1/](hal1/README.md) | HAL1: the Indigo's audio converter and digital-audio logic | The audio hardware of the SGI Indigo (R3000 board IP12 and R4000 board IP20) is a Motorola DSP56001 with 32K words... |
 | [hal2/](hal2/README.md) | HAL2: the Indy and Indigo2 audio chip | HAL2 is the audio ASIC of the Indy (IP24) and Indigo2 (IP22); `hinv` calls it "A2" (`version A2 revision 4.1.0` on... |
 | [heart/](heart/README.md) | HEART | Also known as: the IP30 system controller (Octane, Octane2 and the dual-processor Octane), XIO widget 8, part number... |
-| [hollywood-dsp/](hollywood-dsp/README.md) | SGI Hollywood DSP audio block (HPC-attached 56000-family DSP) | Not the Sonic Solutions HDSP PCI audio card, which is a different product. |
+| [hollywood-dsp/](hollywood-dsp/README.md) | SGI Hollywood DSP audio block (HPC-attached 56000-family DSP) | Not the Sonic Solutions HDSP PCI audio card (PCI 1263:05DC), which is a different product; its driver interface is... |
 | [hpc1/](hpc1/README.md) | HPC1: the Indigo's peripheral controller | The first-generation peripheral controller (HPC1, and the HPC1.5 revision) of the SGI Indigo, on both the R3000... |
 | [hpc3_enet/](hpc3_enet/README.md) | HPC3 Ethernet DMA channels | The HPC3 is the peripheral controller on the Indy's GIO64 bus. |
 | [hub/](hub/README.md) | Hub | Mode: no-spec (see references/documents/specs.md: no Hub specification is held). |
@@ -56,13 +56,14 @@
 | [hub_ni/](hub_ni/README.md) | Hub network interface | The Hub network interface is the port onto CrayLink, the fabric that joins nodes. |
 | [hub_pi/](hub_pi/README.md) | Hub processor interface | The processor interface (PI) is the Hub block that faces the node's two processors. |
 | [hub_windows/](hub_windows/registers.md) | Hub register arrays whose extent is a fact of its own | Runs of consecutive Hub registers seen as one array each, so that the end of the run is data. |
+| [i8255x/](i8255x/README.md) | Intel 8255x Ethernet controllers (82557, 82558, 82559, 82551; "eepro100", "e100", PRO/100) | The 8255x family is Intel's PCI 10/100 Ethernet controller line. |
 | [ice1724/](ice1724/README.md) | VIA/IC Ensemble ICE1724 (Envy24HT) PCI audio controller | Mode: no-spec (the driver-derived facts below come from the binary; the vendor datasheet in the section after them... |
 | [ics1890/](ics1890/README.md) | ICS1890 Ethernet PHY (Octane base I/O) | The ICS1890 is Integrated Circuit Systems' 10Base-T/100Base-TX PHYceiver, the Ethernet transceiver on the Octane and... |
 | [int2/](int2/README.md) | INT2: the Indigo interrupt controller and 8254 timer block | INT2 gathers the Indigo's local interrupt sources into two CPU interrupt lines, holds a five-bit control port and... |
 | [ioc3/](ioc3/README.md) | IOC3 | Mode: no-spec (see references/documents/specs.md: no specification is held). |
 | [ioc4/](ioc4/README.md) | IOC4 | Mode: no-spec (see references/documents/specs.md: no specification is held). |
 | [isp1040/](isp1040/README.md) | QLogic ISP1040 SCSI host adapter | The ISP1040 (also QL1040B, the Octane and Octane2 internal and external SCSI controllers) is the single-channel... |
-| [isp12160/](isp12160/README.md) | QLogic ISP12160 SCSI host adapter | The ISP12160 is QLogic's dual-channel Ultra3 (Ultra160) SCSI host adapter. |
+| [isp12160/](isp12160/README.md) | QLogic ISP12160 SCSI host adapter | Also searched as QLA12160, ISP1216 (the banner of its firmware), QL12160 and `ql`; the controller on the Origin 300... |
 | [isp2200/](isp2200/README.md) | QLogic ISP2200 Fibre Channel host adapter | The ISP2200 is QLogic's single-chip Fibre Channel host adapter, PCI vendor `0x1077`, device `0x2200`. |
 | [itanium2/](itanium2/README.md) | Itanium 2 (McKinley, Madison): CPUID register 4 and the 16-byte atomic instructions | This page records what the held Intel manuals say about the optional 16-byte atomic instructions and the CPUID bit... |
 | [l1/](l1/README.md) | L1 and ELSC system controllers (host-visible side) | Mode: no-spec (see references/documents/specs.md: no specification is held). |
@@ -125,12 +126,13 @@
 | [saa7111/](saa7111/README.md) | Philips SAA7111A video decoder (analogue video input of the SGI Visual Workstation 320 and 540) | The analogue video input of the Visual Workstation is an I2C-controlled video decoder. |
 | [saa7121/](saa7121/README.md) | Philips SAA7121-class digital video encoder (analogue video output of the SGI Visual Workstation 320 and 540) | The analogue video output is an I2C-controlled digital video encoder. |
 | [scan/](scan/README.md) | Router scan-chain tunnel through the L1 (IP35) | Mode: no-spec (see references/documents/specs.md: no specification is held). |
+| [scsi-disks/](scsi-disks/README.md) | SGI-branded SCSI disk drives: write-cache default (IBM, Seagate, Quantum OEM parts in Octane, Origin 300, Fuel, O2) | Question answered here: what write-cache setting (the write-cache-enable bit, WCE, in SCSI mode page `0x08`) did the... |
 | [seeq_8003/](seeq_8003/README.md) | SEEQ 8003 and 80C03 Ethernet controller | Also searched as: Seeq 8003, 80C03, EDLC, SGI EDLC, IRIX `ec` / `if_ec2` driver, `sgiseeq`, HPC1 and HPC3 Ethernet. |
 | [shub/](shub/README.md) | SHub (SN2 node controller), SHub 1 and SHub 2 | SHub is the node controller of the Altix 3000 family and its successors (SGI's SN2 platform): one chip per node that... |
 | [shub_ii/](shub_ii/README.md) | SHub 1 I/O interface (II) | The II is the part of SHub 1 that talks to Crosstalk: the unit that processor loads and stores to widgets leave... |
 | [sii680/](sii680/README.md) | Silicon Image SiI680 (PCI0680) ATA/133 controller (Altix 330 DVD-ROM), under pata_sil680 and the old siimage driver | The SiI680 is Silicon Image's PCI to ATA/133 bridge, the Altix 330's DVD-ROM controller. |
 | [synergy/](synergy/README.md) | Synergy (Itanium processor-bus ASIC, SN1 IA-64 node) | Mode: no-spec. |
-| [tigon/](tigon/README.md) | Tigon Ethernet controller: PCI data width | The Alteon Tigon/PCI is the Ethernet controller on SGI's IRIS Gigabit Ethernet board. |
+| [tigon/](tigon/README.md) | Tigon Ethernet controller: PCI width and the IRIX eg driver contract | The Tigon and Tigon II are Alteon Networks Gigabit Ethernet controllers, sold as the AceNIC and fitted to SGI's IRIS... |
 | [tio/](tio/README.md) | TIO | Mode: no-spec. |
 | [tioca/](tioca/README.md) | TIOCA | Mode: no-spec. |
 | [tioce/](tioce/README.md) | TIOCE | Mode: no-spec. |
@@ -152,7 +154,7 @@
 | [vsc7174/](vsc7174/README.md) | Vitesse VSC 7174 four-port SATA controller | Mode: no-spec. |
 | [wd33c93/](wd33c93/README.md) | WD33C93 / WD33C93A SCSI controller on the Indigo | The SCSI controller of the Indigo, both the R3000 board (IP12) and the R4000 board (IP20), is a Western Digital... |
 | [xbow/](xbow/README.md) | Xbow (Crossbow) | Mode: spec-backed (see references/documents/specs.md: Crossbow ASIC Specification, revision 12.0; its register map... |
-| [xframe/](xframe/README.md) | Neterion Xframe 10-Gigabit Ethernet controller | The Neterion Xframe, formerly S2io, is a 10-gigabit Ethernet controller on PCI and PCI-X add-in cards. |
+| [xframe/](xframe/README.md) | Neterion Xframe 10-Gigabit Ethernet controller | The Neterion Xframe (the Xframe I, formerly S2io) is a 10-gigabit Ethernet controller on PCI and PCI-X add-in cards. |
 | [xio_fc/](xio_fc/README.md) | Datasheet: SGI XIO Fibre Channel board (XT-FC-2P / X9-FC-2P family, Adaptec AIC-1160) | Also known as: XT-FC-2P (030-0927-00x, Origin 2000, Origin 200 and Onyx2), X9-FC-2P (013-2119-00x, Octane and... |
 | [xthd/](xthd/README.md) | XT-HD (XT-HDIO): the HD I/O option board for Onyx2 and Origin | Status: first pass, not independently reviewed. |
 | [z85c30/](z85c30/README.md) | Z85C30 serial communications controller | The Zilog Z85C30 is a two-channel serial controller (an SCC: two independent full-duplex channels, A and B, each... |
