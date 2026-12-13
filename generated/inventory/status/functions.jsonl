@@ -1004,7 +1004,7 @@
 {"doc":"","grade":"named-only","row":1833,"section":"","state":"To do"}
 {"doc":"devices/bridge/README.md#arrays","grade":"named-only","row":1834,"section":"Arrays","state":"To do"}
 {"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer","grade":"named-only","row":1835,"section":"What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)","state":"To do"}
-{"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":1836,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
+{"doc":"platforms/ip35/ip35-board-word-and-config-block.md#4-other-node-set-up-reads","grade":"named-only","row":1836,"section":"4. Other node set-up reads","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":1837,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1838,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":1839,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}
@@ -8328,7 +8328,7 @@
 {"doc":"","grade":"named-only","row":33519,"section":"","state":"To do"}
 {"doc":"devices/bridge/README.md#arrays","grade":"named-only","row":33520,"section":"Arrays","state":"To do"}
 {"doc":"devices/pic/README.md#what-an-opbrick-pic-must-answer-at-the-end-of-the-attach-read-2026-11-27-the-accesses-a-prism-model-run-could-not-answer","grade":"named-only","row":33521,"section":"What an OPbrick PIC must answer at the end of the attach (read 2026-11-27, the accesses a Prism model run could not answer)","state":"To do"}
-{"doc":"software/kernel/ip27/bridge-routines.md#routines-of-the-ip27-kernel-that-serve-the-bridge-family","grade":"named-only","row":33522,"section":"Routines of the IP27 kernel that serve the Bridge family","state":"To do"}
+{"doc":"platforms/ip35/ip35-board-word-and-config-block.md#4-other-node-set-up-reads","grade":"named-only","row":33522,"section":"4. Other node set-up reads","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"located","row":33523,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"Partial"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33524,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/README.md#how-irix-6523-picks-a-dma-translation","grade":"named-only","row":33525,"section":"How IRIX 6.5.23 picks a DMA translation","state":"To do"}
