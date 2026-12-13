@@ -118,6 +118,10 @@ Begin (level `0x1f`, vector `0xfd`), `KeProfileInterrupt` only if profiling is o
 
 Every `HalpSetCoApicRedirEntry` (`0x80016310`) writes the low word, then the high word, then reads the high word back, as an 8-bit access (`0x80016364`, a `test byte` of the byte at `+4`): a write-then-read ordering access. `HalpGetCoApicRedirEntry` reads low, then high. On an NMI set-up the high word's bits 23:0 are uninitialised stack contents (only bits 31:24 are set). `HalHandleNMI` calls `HalpHandleCoNMI` after the debugger break, not before.
 
+## How often the HAL writes the task-priority register, and whether a lazy path exists
+
+NT 4.0 `halborg.dll` 1.3 (established, read in full): every `KfRaiseIrql`, `KfLowerIrql`, interrupt entry and exit writes the task-priority register (`+0x80`) with the level's table value; there is no software-only level that skips the write. The cost per operation is one write, plus a read before it on raise and a read-back after it on lower, so a guest with N raises and lowers makes at least N writes. **Unknown**: whether the Windows 2000 Service Pack 4 HAL keeps the same behaviour or delays the write (its raise and lower routines were not read for this). It would be settled by reading `KfRaiseIrql` and `KfLowerIrql` in that image and checking for a compare against a software copy of the level before the write.
+
 ## What a hypervisor can serve in the kernel, and what leaves it (inferred)
 
 | Access | Frequency | Needs user space? |
