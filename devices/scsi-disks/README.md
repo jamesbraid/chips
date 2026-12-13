@@ -21,6 +21,12 @@ show, and the shipped default.
   pages (`0x3f`) at open. Established (IRIX source, the disk driver's request templates and its pass-through sense and select
   cases; shipped-binary confirmation on the kernel page above).
 
+## How the drive shows up
+
+A published Origin 200 `hinv -mvvv` lists the system disk as `SGI IBM  DCHS04Y`: INQUIRY vendor `SGI`, product the OEM's own name. It is the
+same IBM model as the O2 drive in the listing above, so that one listing speaks for the Origin 200's stock disk too (inferred: same model name,
+possibly different firmware).
+
 ## What `fx` does with the bit
 
 IRIX source, the `fx` disk utility's SCSI parameter code:
