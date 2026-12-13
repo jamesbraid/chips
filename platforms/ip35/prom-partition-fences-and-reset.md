@@ -95,3 +95,65 @@ enable (neighbour ID 0 equals its own). Running-node behaviour when its scratch 
   runs the boundary pass, selects the partition master, and prints the table again after partitioning; only the partition master's lead processor erects fences (earlier reading, inferred beyond the quoted tests).
   The router vote that fills each router's partition field: the lowest ID held by at least two distinct voters, so a router shared by two partitions with one hub each takes the lower ID (earlier reading; the timing of
   when both IDs are published is inferred).
+
+## A router shared by two partitions: who fences it, and with what mask
+
+Answers: which partition fences a router that two partitions both reach, what the router's protection and reset-mask registers end up holding, and where the
+"outside the reset space" mark comes from. PROM 6.210, re-read in the image unless marked.
+
+- **The router's partition field (entry `+0xc1`)** is filled by the vote routine `0x1fc52e98` before the fence step. It lists the router's neighbours sorted by partition ID, one
+  entry per distinct neighbour (equal ID and equal 8-byte identity count once; the insert helper is `0x1fc52e08`, the compare `0x1fc52784`). An ordinary router counts only its hub neighbours
+  (their ID at entry `+0x28`); which neighbours count for a meta router, a repeater or a levelled tree depends on the role flags and a tree-level word (`0x1fc52f38` to `0x1fc52f88`) and was not worked through. The result:
+  1. an ID held by two or more entries wins, even when a lower ID is held once (the scan at `0x1fc52fc8` stops at the first adjacent equal pair);
+  2. with no ID held twice, the lowest ID in the list wins (`0x1fc53044` returns the head of the sorted list);
+  3. if a second, different ID is also held twice, an ordinary router keeps the lower of the two, and a meta router (flag bit 0) gets `0xff`, "owned by nobody" (`0x1fc5304c`).
+
+  So a router with one hub of partition 1 and one hub of partition 2 takes ID 1; a router with two hubs of partition 2 and one of partition 1 takes ID 2. Established.
+- **Only the partition that owns the router fences it.** The fence step (`0x1fc5ab38`) compares each router's field with the partition ID of the master that is running it (`0x1fc5ac50`
+  to `0x1fc5ac54`) and skips every other router, so the other partition's PROM writes nothing to a shared router. A router whose field is `0xff` is fenced by nobody. Established. The other
+  partition's hubs behind that router are protected only by their own reset enable (above).
+- **The mask.** For an owned router the step builds a port mask F: bit k is 1 when the link mark (bit 1 of byte `+0x43 + 16k` of the router entry) is set. The mark routine for routers
+  is `0x1fc52c74`: an empty port is marked; a hub neighbour is marked when its partition ID differs from the router's field; a router neighbour is marked when its field differs, unless the
+  shared-router helper `0x1fc52b58` finds a hub outside the reset space with the router's ID (then it is not marked); anything else is not marked. Established. The step then calls the router
+  fence helper `0x1fc528dc` twice with route set 0 (the master's own route to that router), mask select `0xff` and both register groups (argument 3): once to fence F
+  (clear bits F in the router's protection configuration, register `0x10`, and in each of the eight per-port reset masks at port block `+0x18`), then to un-fence the rest (set bits `~F & 0xff` in the same registers). The helper takes the router's lock
+  first (vector read of register `0x518` until it reads free, then write 0 to `0x118` to release) and works on bits 7:0 only. The end state is therefore **`~F & 0xff` in the protection configuration and in all eight reset masks**: bit k set
+  means the port keeps accepting a reset from the far end. Established for the code; that bit k is router port k+1 (reset-ok bit L-1 for port L) is inferred from the helper's port-block formula `((p & 0xe) << 15) | ((p & 1) << 11) | 0x18` with p = k + 2.
+- **Example** (two C-bricks sharing one router, one hub on router port 2 for each partition, as in a two-partition Origin 3200-style rig): the owner of the router, partition 1 (the lower ID by rule 2),
+  has F = `0xfd` (every port marked except port 2, the bit-1 position of its own hub), so the router ends with `0x02` in the protection configuration and all eight reset masks. Partition 2 writes nothing to the router. Inferred
+  (rules applied to the topology, not run).
+- **Flag bit 28 (outside the reset space)** comes from the hub's local-block scratch 1: bit 38 set at discovery time means a PROM already ran on that hub since its last reset, so the hub is
+  outside this boot's reset space; the router counterpart is bit 63 of the router's scratch register 0 (flag bit 2 above). The scratch-1 mapping rests on an earlier independent decode of the table builder and was not re-read here: **inferred**. The router half is re-read (`0x1fc2674c`).
+- **Where a hub outside the reset space gets its partition ID:** from its own scratch 0 bits 55:48, which its PROM filled from the system controller's reply to request `0x0009` (the partition number), and which the discovering PROM reads back by vector read of scratch 0 (`0x608000`).
+  Inferred from the earlier decode; the vote and the fence step use that byte (entry `+0x28`) and nothing else.
+- **IRIX 6.5.7, SN0 (Origin 2000), for comparison.** The Origin 2000 PROM source fences with the same primitive (clear the reset-ok bit in the router's protection configuration, then the reset mask of each port, under the router scratch
+  lock), but it picks a router's partition differently: meta routers get partition 0, any other router the partition of its first non-headless hub neighbour in port order. Software expectation for the SN0 generation only; do not apply to the IP35 PROM.
+
+## II scratch 0 bit 9, and what IRIX writes for cross-partition pages
+
+- **Bit 9 of II scratch 0 (`+0x400150` in the I/O interface, reached at `+0x1400150` through the local alias) marks the partition master; bit 0 marks the global master.** The election routine ORs `0x1` (`0x1fc5f044`) into the
+  winning hub's own doubleword for the global master and `0x200` (`0x1fc5f0b4`) for the partition master, once per election, including the one-node case. Established for the two stores; that the doubleword is the I/O interface scratch register is established by the lead-test page.
+  The Origin 2000 firmware used bit 7 for the partition master, not bit 9 (the SN0 header lists global master 0, I/O disable 1, IOC3 present 2, ELSC present 3, processor A alive 4, B alive 5, display taken 6, partition master 7): a different PROM generation, so the two layouts must not be mixed.
+- **Whether anything clears it later:** not checked (only the two ORs were located). Unknown; a search of the PROM for stores to `+0x1400150` would settle it.
+- **The PROM writes no cell firewall.** Another project's search of the 6.210 image's address constants found no store to the processor-interface CPU-protect, I/O-protect or region-present registers, the local-block permission registers or the memory/directory current-cell register; this page did not repeat that search, so it is **inferred**. Access then follows each register's reset value ([Bedrock local block](../../devices/bedrock_lb/README.md), [memory/directory](../../devices/bedrock_md/README.md)).
+- **What the shipped IRIX kernels do.** The IP27 and IP35 6.5.30 kernels link stubs for every cross-partition entry point (`part_*`, `xpc_init`); the 8-byte ones just return and the 0x20-byte ones panic with their own name, and no kernel store to a firewall register exists in them
+  ([census](../../questions/runtime-address-decode-changes.md)). Established for the stubs. Real objects exist in the optional partitioning product's boot set; that product's kernel objects are not held here.
+- **What IRIX 6.5.7 does on SN0 (the source covers only that generation; software expectation for IP35).** For each node it writes the processor interface CPU-protect and I/O-protect registers and the memory/directory I/O-protect and hub-special-protect registers with a region mask of its own partition; marks every page's permission in
+  the directory (premium directory: read-write in both the processor and I/O fields for permitted regions, none otherwise; standard directory: the same in the single field); and turns on I/O protection in the memory configuration on premium nodes. To withdraw a page it reads each cache line exclusive, removes the permission, reads the line again and then looks at the
+  directory state: shared, exclusive, poisoned and unowned are accepted; the busy-shared, busy-exclusive and wait states are re-read every microsecond up to 100 times and then the line is set poisoned; any other state is a panic. Established for the SN0 source. Another project's datasheet records the same sequence for the IP35 partitioning objects (register offsets `0x780000` current-cell, `0x604000/10/20` local block, PI `+0x00/0x10/0x18` and `+0xe8`);
+  it was not re-verified here, so for IP35 it stays a **software expectation** from another project's reading.
+
+## Short answers: what a reset reaches, the reset-enable values, and a CPU hub outside the reset space
+
+- **Which nodes a local reset plus port reset reaches.** The PROM's `reset` and the kernel's restart write only their own hub: reset enable `0x680010` = 1, then port reset `0x680008` = 6 (above). What else resets is decided in hardware by three gates in
+  series: the issuer's own port-reset bits, each router's protection configuration and per-port reset mask (a cleared bit stops a reset arriving on that port), and the far hub's reset enable. The fence step above sets the router bits so that only the
+  fenced partition's links stop it, and sets each hub's enable to 0 when its link mark is set. No IP35 capture shows a remote hub resetting from another hub's port reset, so the reach itself is **unknown**; the Origin 2000 generation shows the model
+  the PROM relies on. There, a port reset sends a warm reset out of the link (`NPR_PORTRESET`, bit 7), a local reset resets the whole hub (`NPR_LOCALRESET`, bit 0), a link reset is bit 1, the far hub accepts the warm reset only if its `NI_PROTECTION` reset-ok bit (bit 0) is set, and
+  the IRIX 6.5.7 partition tools reach each other node of a partition by writing that node's own port reset (port reset and local reset together) through the remote hub window, not by one broadcast. Software expectation for IP35; established for the SN0 source.
+- **Reset enable after node-number assignment.** After the fence step, in an unpartitioned two-node system with both links up at discovery, both hubs hold 1 (each hub also wrote 1 to itself at start-up, `0x1fc67724`). In a two-partition system the master of each partition
+  writes only hubs of its own partition ID that are inside its reset space: a hub whose link mark is set (its router neighbour carries another partition's field, or its link was down) gets 0, an unmarked hub gets 1. Two single-hub partitions on one shared router: the hub whose ID
+  equals the router's field (the lower ID) ends at 1 and the other at 0; with boot order reversed the later partition can rewrite its own hub only, so the result depends on boot order. Inferred by applying the code (not run).
+- **A CPU hub outside its reset space with partition ID 0** (one C-brick of an unpartitioned Origin 3200 restarted while the other runs): discovery keeps it in the table with flag bit 28 set and ID 0, treats it as valid for the partition check, skips it for both master elections, both global barriers, the wait for peers, the headless pass and the reset-enable write,
+  and still visits it for node numbers (section above). The restarting C-brick elects itself global and partition master and prints no "No other nodes present" line. Inferred beyond the quoted tests (earlier reading).
+- **Whether the far hub's link drops when the near end resets, and whether network-interface port-error bit 52 latches on a reset the router refuses:** **unknown**. The kernel's handler for bit 52 (link reset received) is known ([Bedrock page](../../devices/bedrock/README.md)), but nothing held shows when the bit sets, whether a reset blocked at a router
+  still reaches the far port's error register, or what the far hub's link status reads while the other end resets. Settled by a capture of the far hub's error and status registers (network interface offsets near `0x680000`) across a refused reset on a real Origin 3000 pair, or by the router's own manual for its reset-mask behaviour. On the Origin 2000 generation the error bit for a received link reset is bit 37 of the port error register, not 52.
