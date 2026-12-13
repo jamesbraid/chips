@@ -304,6 +304,17 @@ Family Memory Map 007-3410-001:
   (007-3410-001 p32). Widget 0 short-window access is unreliable on early Hub silicon: the PROM
   remaps widget 0 through the last Big Window (entry 6, window 7) and OpenBSD does the same
   (Linux `SWIN0_BIGWIN`). **Established** (OpenBSD comment and code, Linux).
+- **Addresses the IRIX kernel builds** (IRIX source, the SN0 address macros). Little
+  ("small") Window: node I/O base plus widget number times `0x0100_0000` (24-bit window,
+  widget number 4 bits). Big Window n (table entry n, 0..6): node I/O base plus
+  (n+1) times the big-window size (`0x2000_0000` in M mode, `0x1000_0000` in N mode); the
+  offset within the window is the offset within the 512 MB (or 256 MB) slice the entry
+  names. Node I/O base is `0x9200_0000_0000_0000` plus node number shifted by 32 (M mode)
+  or 31 (N mode). For widget 0 the kernel does not use the Little Window: it returns the
+  address in the last Big Window (index 6). The kernel reads a widget's identification
+  word as the 32-bit load at widget base plus `0x04`. **Established.** The per-widget
+  register block those reads reach is in [the widget register block](README.md).
+
 - Widget accesses are qualified by two 16-bit masks (outbound `0x400110`, inbound `0x400118`;
   bit 0 widget 0, bits 15:8 widgets 8..F) and a 64-bit local-access-protection register
   (`0x400100`, reset unknown). The stock PROM writes `0xff01` to both

@@ -359,6 +359,28 @@ between the Bridge and Crossbow register tables (*spec*), Linux `xwidget.h`, Ope
 | `0x50` | Target flush (the read is the operation) | on the Crossbow this slot is the read-and-clear alias of widget-0 status |
 | `0x58` | Auxiliary error command word | on the Crossbow this slot is the arbitration reload |
 
+**Field layout of the shared registers.** The IRIX widget header (IRIX source, the generic
+Crosstalk widget register definitions) names each slot by its 32-bit half, so its
+offsets are the slot offsets above plus 4 (identification `0x04`, status `0x0c`, error
+address upper `0x14`, lower `0x1c`, control `0x24`, request timeout `0x2c`, interrupt
+destination upper `0x34`, lower `0x3c`, error command word `0x44`, LLP configuration
+`0x4c`, target flush `0x54`). Fields it defines, all **established** (IRIX source) as the
+generic layout, with chip-specific differences noted in the owning chip page:
+
+| Register | Fields |
+|---|---|
+| Identification | revision 31:28, part number 27:12, manufacturer 11:1 |
+| Status | LLP receive count 31:24, LLP transmit count 23:16, pending-transaction count 4:0 |
+| Error address upper | address bits 47:32 in 15:0 |
+| Control | force-bad-packet bit 16, crossbar credit 15:12, clear receive-LLP count bit 11, clear transmit-LLP count bit 10, system endianness bit 9, maximum outstanding transactions 8:4, own widget number 3:0 |
+| Interrupt destination upper | interrupt vector 31:24, target widget 19:16, destination address bits 47:32 in 15:0 |
+| Error command word | destination ID 31:28, source ID 27:24, packet type 23:20, transaction number 19:15, coherent bit 14, data-size field 13:12, guaranteed-bandwidth bit 11, virtual-bandwidth-priority bit 10, error bit 9, barrier bit 8 |
+| LLP configuration | maximum retry 25:16, null timeout 15:10, maximum burst 9:0 |
+
+The Hub and Bedrock pages give the credit field as 15:13 from their own specification; the
+generic header's four-bit field is the Bridge-class reading. A given chip implements a
+subset (the Hub and Bedrock have no `0x28` register, the Crossbow reuses `0x20`).
+
 The one-wire board-identity part ("number in a can", NIC) is **not** at a common
 offset: Bridge `0xb0` (inert on Xbridge, which moves it to widget 0 slot `0x70`; PIC `0xb0`
 may instead be an ATE parity-error register: unknown), Crossbow `0x70` (non-functional per
