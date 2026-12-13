@@ -37,7 +37,7 @@ keeps them in this doubleword, and whether the L1 mirrors them is not shown by a
 | 0x21, 0x22 | POD loop, POD prompt | 0x1fc43d94, 0x1fc44064 | the POD (diagnostic prompt) loop is running, then waiting for a line | established |
 | 0x23 | POD mode | 0x1fc05678, just before the call to 0x1fc6b600 | a processor enters POD mode; the store is made in the same path that restarts the real-time timer routine | established (store, one site); that the name is "POD mode" follows the ancestor's list |
 | 0x28, 0x38 | barrier, barrier ok | 0x1fc69a38, 0x1fc69a48 | entry and exit of the post-publication barrier in the main routine (the 2.0 ms wait of [the presence poll](ip35-prom-mp-presence-poll.md)) | established |
-| 0x2a, 0x2b | make stack, main | 0x1fc01114, 0x1fc011d0 | a stack is built in node memory; control passes to the main routine | established |
+| 0x2a, 0x2b | make stack, main | 0x1fc01114, 0x1fc011d0 | the stack is built in a 32 KiB window held only in the primary data cache (see the section below); control passes to the main routine | established |
 | 0x35, 0x36 | RTC init, RTC init done | 0x1fc00a24, 0x1fc00aa8 | bracket the real-time clock and timer start-up | established |
 | 0x45 | launch loop | 0x1fc044f8 and 0x1fc04538 | the slave launch loop at 0x1fc04474: it clears the processor's own launch-pending bit (pending bank 1, bits 10 + slot, through `PI+0x90`), rewrites the launch block's signature `0xaddbead2addbead3`, reads the pending bit 20,000 times per round and checks the go flag between rounds, alternating 0x45 and 0 in the progress doubleword; `0x46`, `0x47` and `0x48` are the interrupt, call and done steps of the same loop | established |
 | 0x4a, 0x4b | memory directory init, config | 0x1fc660ec, 0x1fc66234 | memory directory initialisation and the memory configuration word ([memory configuration](prom-md-config.md)) | established |
@@ -55,6 +55,14 @@ keeps them in this doubleword, and whether the L1 mirrors them is not shown by a
 0x45 is therefore the value of a processor sitting in the slave launch loop, waiting to be launched (inferred: that the processors other than the
 lead rest there until IRIX starts them; the launch handshake is in [the restart blocks page](prom-restart-blocks.md)). 0x23 is stored on the way into POD mode
 (the diagnostic prompt, [POD mode](ip35-prom-pod-mode-and-live-config.md)).
+
+### The cache-only window behind progress 0x2a (established)
+
+Also searched as: cache-as-RAM, 32 KiB window, physical 0x100000, `0xa800000000100000`, early stack, no memory yet.
+
+Before it writes progress `0x2a`, the PROM calls its tag builder at `0x1fc030e8` with the virtual address `0xa800000000100000` (xkphys, cache algorithm 5), the physical address `0x100000` and a length of `0x8000` (call at `0x1fc01134`, arguments built at `0x1fc0111c` to `0x1fc01130`). The builder writes a primary-data-cache tag for every 32-byte line of those 32 KiB, once for each of the two ways, with Index Store Tag (data) at `0x1fc03170` and `0x1fc031e0`, and clears each line's data with Index Store Data (data) loops at `0x1fc03180` and `0x1fc031f0`. Each tag word carries the physical line address, a parity bit the routine computes per line with the parity helper at `0x1fc038a0` (`0x1fc03150`), and the constant `0xc0` plus a parity bit for the state value 3 that it builds once (`0x1fc030f4` to `0x1fc03110`). Nothing reads or writes main memory. After the call the PROM sets `sp` to `0xa800000000104000`, the window base plus `0x4000` (`0x1fc01148` to `0x1fc01158`), writes progress `0x2b` and calls the main routine.
+
+So the per-processor 32 KiB window at physical `0x100000` is a real part of the early PROM phase on the IP35 PROM 6.210, as it is on the IP27 PROM ([the IP27 page](../ip27/prom-boot-status-and-cache-as-ram.md)). That the tag's state bits mean valid, dirty and exclusive is **inferred** from the IP27 PROM's description of the same step; the hardware definition of the tag state field is in the R10000 manual. What would settle the state-bit meaning: the TagLo layout for the primary data cache in the R10000 manual (section 14.23) against the value `0xc0`.
 
 ### The heartbeat of the generic wait (0x80 and 0xbc)
 

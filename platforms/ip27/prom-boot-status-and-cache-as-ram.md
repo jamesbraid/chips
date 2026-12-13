@@ -147,6 +147,19 @@ node's window. After the phase, node barriers are `hub_barrier()` (the pair) and
 `0x40`/`0x41` stack in RAM, `0x3e`/`0x3f` jump to cached RAM, `0x45` launch loop. Code 0x5c is posted regardless of the diagnostic level;
 the interrupt diagnostic after it runs only when diagnostics are on (local master first, then the slave, with a barrier after each).
 
+## Why PROM 6.156 loads from `0xffffffffffff8740` where 6.11 does not
+
+Also searched as: TLB load fault at `0xffffffffbfc38fe0`, bad address `0xffffffffffff8740`, progress `0xa6`, "waiting for a reset to complete", POD mode `0x23`, IRIX 6.5.30 versus 6.5-base firmware.
+
+Read from the shipped IP27 PROM payloads of IRIX 6.5.30 (version 6.156, built 18 November 2003) and IRIX 6.5-base (version 6.11, built 29 April 1998), disassembled at base `0xffffffffbfc00000`.
+
+- **The load.** The faulting instruction is the first one of a small routine at payload offset `0x38fe0` in 6.156: `ld a1,-30912(gp)`. The address is `gp - 0x78c0`, so `0xffffffffffff8740` means `gp` held zero. It is not a computed pointer; it is a `gp`-relative load of a pointer-table slot. Established.
+- **What the routine does.** It reads two pointer-table words (`-30912(gp)` and `-30920(gp)`), reads the doubleword at the first pointer, picks the mask `0x800000` if that value is zero and `0x400000` otherwise, and clears that bit in the register the second pointer names. With `gp = 0xc00000001fce5028` (the value the PROM sets later) the slots hold `0x9200000001000020` and `0x9200000001400150`, so the routine tests a word at local register `0x1000020` and clears a bit of the local register `0x1400150`. Established (the table slots read from the flash image).
+- **The 6.11 routine.** The 6.11 payload has the same routine at `0x37644` but with those two addresses built inline (`lui` and `dsll32` of `0x9200`, `0x0100`, `0x0140`), so it does not use `gp` at all. Established.
+- **Where it is called.** The reset-path code at `0xbfc00800` writes the progress value `0xa6` ("waiting for a reset to complete") to the per-slice progress register and then calls this routine (`0xbfc00f98` in 6.156, `0xbfc00fbc` in 6.11); the progress value `0xb4` failure arm calls it too (`0xbfc00d88`). No instruction on the reset path from `0xbfc00800` to that call writes `gp`: the only writes are at `0xbfc02154` (a helper that loads `0xc00000001fce5028`, entered later) and at `0xbfc05340`. So the 6.156 reset path uses whatever `gp` holds when the processor leaves reset, and the 6.11 path does not depend on it. Established for the code.
+- **What a TLB miss does there.** The refill vectors at `0xbfc00200` and `0xbfc00280` jump to handlers that record Cause, EPC and BadVAddr and then call a fatal-error routine with the code `0xf4` (`0xbfc02c3c` to `0xbfc02c40`). Where that routine leads (the POD mode of progress `0x23` is written at `0xbfc053ec`) was not traced. Established for the handler, unknown for the rest.
+- **Unknown, and what would settle it.** What `gp` holds on a real processor when it leaves reset, since the 6.156 reset path would fault the same way if it were zero and the PROM runs on silicon. It is not settled by any source held; a model that leaves `gp` at zero reaches the fault, and one that matches the silicon reset state of the general registers would not. A register dump at the first instruction after a real cold reset, or the R10000 manual's statement of GPR reset contents (the manual lists none), would settle it.
+
 ## Unknown
 
 - Whether PROM 6.156 clears bit 1 at the same point as the 6.5.7 source. Settled by reading the 6.156 node-numbering step for the
