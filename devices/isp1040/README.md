@@ -1,6 +1,6 @@
 # QLogic ISP1040 SCSI host adapter
 
-The ISP1040 is the single-channel QLogic SCSI adapter on the BaseIO and BaseIO-G boards, PCI vendor
+The ISP1040 (also QL1040B, the Octane and Octane2 internal and external SCSI controllers) is the single-channel QLogic SCSI adapter on the BaseIO and BaseIO-G boards, PCI vendor
 `0x1077`, device `0x1020`. The `hinv` listing calls it QL1040B. Its register offsets, bit fields,
 mailbox opcodes and status-entry offsets are in [devices/isp1040/registers.md](registers.md),
 generated from [devices/isp1040/registers.toml](registers.toml). Each item there carries its grade and its
@@ -94,6 +94,17 @@ selection. Its selection time-out delay is also 250 ms: a device should wait tha
 response before it starts the time-out procedure. The selection abort time is 200 microseconds. These
 are recommendations for targets and initiators. The ISP1040's selection timeout and bus-reset delay are
 the driver's requests, and this page does not treat them as measured chip behaviour.
+
+## Which targets IRIX probes on an Octane (software expectation)
+
+The IRIX 6.5.7 QLogic driver, built for IP30, limits the bus scan of the **first** QLogic chip it attaches to four targets (0 to 3),
+and every later chip to sixteen. The driver counts attached chips from zero and uses that counter, not a bus name, to choose the limit, and it
+skips its own initiator ID during the scan (0 by default in this build). With the default host ID the first controller (the Octane's internal bus with three
+drive bays) is therefore probed at IDs 1 to 3 only, and the second controller (the external connector) at IDs 1 to 15 apart from the
+host ID 0. This is the reason IDs 4 to 15 are never tried on controller 0; no NVRAM variable or tuning parameter changes it. The same
+IP30 driver source serves the Octane2, so the Octane2's internal controller 0 follows the same rule (the source is shared; no Octane2 trace is held,
+only IRIX 6.5.13f on an Octane was traced). A disk placed at an ID of 4 or higher on controller 0 appears only after a
+manual rescan of that controller, which is what an administrator sees.
 
 ## Not known
 
