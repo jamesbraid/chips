@@ -80,6 +80,7 @@ Linux caller names are from v5.3 unless a 2.6.12 difference is stated. "Single n
   - **2:** looks up the POD environment variable `NoACPIIO` for the local NASID. If the lookup fails, or the value it returns parses to zero (the parser at `0xffa154a0` was not read), sets bit 2 of block B `+0xc8` and issues the internal physical call with id `0x0200005c` (the I/O dispatcher's "build the ACPI namespace" case, which hands block B `+0xc0` to a builder). Otherwise prints "SAL ACPI: ACPI IO disabled via NoACPIIO POD env variable" and does not set the bit. Status 0 either way.
   - **3:** calls a segment-enable routine (`0xffb20230`); if it returns 0 sets bit 3 of block B `+0xc8`. Status is the routine's result.
   - **0 and 1 (and any other value):** status -1 (not implemented), r9..r11 = 0.
+- **Short answer.** Features 2 and 3 work and return 0; features 0 and 1 return -1 and do nothing, and no later SAL path reads a flag they would have set, so a model that returns -1 for them does not stop the PCI walk. The kernel ignores all four statuses. What does select the ACPI and PCI-segment path is features 2 and 3 (they set bits 2 and 3 of block B `+0xc8`).
 - **Single node.** Status 0 for 2 and 3, assuming `NoACPIIO` unset and the segment routine succeeds (unknown on hardware).
 
 ### GET_KLCONFIG_ADDR (`0x02000005`)
