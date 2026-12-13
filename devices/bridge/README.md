@@ -441,7 +441,7 @@ relative to the 32-bit rule**, and keeps lane positions. With swap set the two a
 as the 32-bit tables give. The tables are titled for the Crosstalk-to-PCI direction; the swap bits' text ("exchanges data per Appendix A", for `SWAP_DIRECT`, `SWAP_PMU` and `DEV_SWAP`) applies
 the same lane rules to DMA, which is inferred for the direction. The consequence is that one swap rule cannot serve both widths: a model must treat a 64-bit
 data phase as lane-preserving (halves exchanged against the 32-bit rule when swap is clear) and a 32-bit phase as a per-word reversal. Whether a given card issues 64-bit
-phases is its own (REQ64) behaviour and not settled here.
+phases is its own (REQ64) behaviour and not settled here. The permutation for every width and swap setting, and the programming each driver uses, is in [byte-order.md](byte-order.md).
 
 **One-shot translation, `pcibr_dmatrans_addr` (0xc000000000073e6c), established:**
 

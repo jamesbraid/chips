@@ -760,7 +760,7 @@
 {"doc":"devices/baseio/README.md#the-ethernet-address-on-the-ioc3-one-wire-bus-origin-200-origin-2000","grade":"named-only","row":1590,"section":"The Ethernet address on the IOC3 one-wire bus (Origin 200, Origin 2000)","state":"To do"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":1591,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":1592,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":1593,"section":"Readings: `IP27/unix`","state":"To do"}
+{"doc":"devices/bridge/routing-and-diagnostics.md#one-wire-nic-pin-offset-0xb0","grade":"named-only","row":1593,"section":"One-wire NIC pin (offset `0xb0`)","state":"To do"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":1594,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":1595,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":1596,"section":"","state":"To do"}
@@ -1083,7 +1083,7 @@
 {"doc":"devices/tiocp/prom-attach.md#tiocp_attach-0xff569f40-established","grade":"named-only","row":1913,"section":"`tiocp_attach`, `0xff569f40` (established)","state":"To do"}
 {"doc":"devices/pic/README.md#sal-runtime-pic-attach-and-pci-scan-pic_attach2-0xffb6d9c0","grade":"named-only","row":1914,"section":"SAL runtime PIC attach and PCI scan (`pic_attach2`, `0xffb6d9c0`)","state":"To do"}
 {"doc":"platforms/ip27/pci-discovery.md#pci-discovery-and-the-origin-200-device-number-map","grade":"named-only","row":1915,"section":"PCI discovery and the Origin 200 device-number map","state":"To do"}
-{"doc":"software/kernel/ip30/bridge-routines.md#bridge-family-accessors-and-attach-routines-of-the-ip30-kernel","grade":"named-only","row":1916,"section":"Bridge-family accessors and attach routines of the IP30 kernel","state":"To do"}
+{"doc":"platforms/ip35/tezro-ti-bridge.md#what-irix-writes-established-as-driver-code-not-observed-on-hardware","grade":"named-only","row":1916,"section":"What IRIX writes (established as driver code; not observed on hardware)","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1917,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1918,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":1919,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
@@ -1240,20 +1240,20 @@
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":2211,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":2214,"section":"IP27 build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":2215,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":2217,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":2218,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":2219,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":2220,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":2221,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":2222,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
+{"doc":"platforms/ip35/tezro-ti-bridge.md#answer","grade":"named-only","row":2217,"section":"Answer","state":"To do"}
+{"doc":"platforms/ip35/tezro-ti-bridge.md#answer","grade":"named-only","row":2218,"section":"Answer","state":"To do"}
+{"doc":"platforms/ip35/tezro-ti-bridge.md#answer","grade":"named-only","row":2219,"section":"Answer","state":"To do"}
+{"doc":"platforms/ip35/tezro-ti-bridge.md#what-irix-writes-established-as-driver-code-not-observed-on-hardware","grade":"named-only","row":2220,"section":"What IRIX writes (established as driver code; not observed on hardware)","state":"To do"}
+{"doc":"platforms/ip35/tezro-ti-bridge.md#what-irix-writes-established-as-driver-code-not-observed-on-hardware","grade":"named-only","row":2221,"section":"What IRIX writes (established as driver code; not observed on hardware)","state":"To do"}
+{"doc":"platforms/ip35/tezro-ti-bridge.md#what-the-ti-manual-fixes-and-two-driver-steps-not-yet-recorded","grade":"named-only","row":2222,"section":"What the TI manual fixes, and two driver steps not yet recorded","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":2223,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"located","row":2224,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"Partial"}
 {"doc":"devices/pic/README.md#which-pic-pin-an-inta-to-intd-lands-on-and-what-sal-call-0x02000057-returns-snprom-1054-and-443-shub-1","grade":"named-only","row":2225,"section":"Which PIC pin an INTA to INTD lands on, and what SAL call `0x02000057` returns (snprom 10.54 and 4.43, SHub 1)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":2226,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
+{"doc":"platforms/ip35/tezro-ti-bridge.md#answer","grade":"named-only","row":2226,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":2227,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":2228,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":2229,"section":"Readings: `IP27/unix`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":2230,"section":"Readings: `IP27/unix`","state":"To do"}
+{"doc":"platforms/ip35/tezro-ti-bridge.md#answer","grade":"named-only","row":2229,"section":"Answer","state":"To do"}
+{"doc":"platforms/ip35/tezro-ti-bridge.md#answer","grade":"named-only","row":2230,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":2231,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":2232,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"located","row":2233,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"Partial"}
@@ -1296,7 +1296,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":2270,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/ioc4/README.md#what-identifies-the-chip-established","grade":"named-only","row":2271,"section":"What identifies the chip (established)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":2272,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":2273,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"platforms/ip35/tezro-ti-bridge.md#what-irix-writes-established-as-driver-code-not-observed-on-hardware","grade":"named-only","row":2273,"section":"What IRIX writes (established as driver code; not observed on hardware)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":2274,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":2275,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":2276,"section":"Readings: `IP27/unix`","state":"To do"}
@@ -1579,6 +1579,7 @@
 {"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"named-only","row":3124,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":3139,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":3162,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#the-five-controls","grade":"named-only","row":3163,"section":"The five controls","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":3171,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":3172,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":3187,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
@@ -7151,6 +7152,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":25886,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":26167,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":26190,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#the-five-controls","grade":"named-only","row":26191,"section":"The five controls","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":26199,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":26200,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":26216,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
@@ -8003,7 +8005,7 @@
 {"doc":"devices/baseio/README.md#the-ethernet-address-on-the-ioc3-one-wire-bus-origin-200-origin-2000","grade":"named-only","row":33184,"section":"The Ethernet address on the IOC3 one-wire bus (Origin 200, Origin 2000)","state":"To do"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":33185,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":33186,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
-{"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33187,"section":"Readings: `IP30/unix`","state":"To do"}
+{"doc":"devices/bridge/routing-and-diagnostics.md#one-wire-nic-pin-offset-0xb0","grade":"named-only","row":33187,"section":"One-wire NIC pin (offset `0xb0`)","state":"To do"}
 {"doc":"devices/ds2502/readings/IP27-nic.o.md#readings-ip27usrcpusysgenip27bootnico","grade":"named-only","row":33188,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/nic.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":33189,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":33190,"section":"","state":"To do"}
@@ -8236,6 +8238,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":33444,"section":"IP30 build","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#21-probe-and-attach-order","grade":"named-only","row":33452,"section":"2.1 Probe and attach order","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#84-hardware-accesses-the-model-must-serve-every-one-on-the-attach-and-init-path","grade":"named-only","row":33453,"section":"8.4 Hardware accesses the model must serve (every one on the attach and init path)","state":"To do"}
+{"doc":"devices/bridge/routing-and-diagnostics.md#control-register-reset-pins-bits-2724","grade":"named-only","row":33454,"section":"Control register: reset pins (bits 27:24)","state":"To do"}
 {"doc":"software/kernel/bridge-pci-driver-windows.md#the-revision-word-and-what-each-threshold-changes","grade":"named-only","row":33458,"section":"The revision word and what each threshold changes","state":"To do"}
 {"doc":"software/kernel/ip30/bridge-routines.md#bridge-family-accessors-and-attach-routines-of-the-ip30-kernel","grade":"understood","row":33459,"section":"Bridge-family accessors and attach routines of the IP30 kernel","state":"Done"}
 {"doc":"devices/pci-shoebox/README.md#composition-and-identity","grade":"named-only","row":33460,"section":"Composition and identity","state":"To do"}
@@ -8380,7 +8383,7 @@
 {"doc":"devices/tiocp/prom-attach.md#tiocp_attach-0xff569f40-established","grade":"named-only","row":33599,"section":"`tiocp_attach`, `0xff569f40` (established)","state":"To do"}
 {"doc":"devices/pic/README.md#sal-runtime-pic-attach-and-pci-scan-pic_attach2-0xffb6d9c0","grade":"named-only","row":33600,"section":"SAL runtime PIC attach and PCI scan (`pic_attach2`, `0xffb6d9c0`)","state":"To do"}
 {"doc":"platforms/ip27/pci-discovery.md#pci-discovery-and-the-origin-200-device-number-map","grade":"named-only","row":33601,"section":"PCI discovery and the Origin 200 device-number map","state":"To do"}
-{"doc":"software/kernel/ip30/bridge-routines.md#bridge-family-accessors-and-attach-routines-of-the-ip30-kernel","grade":"named-only","row":33602,"section":"Bridge-family accessors and attach routines of the IP30 kernel","state":"To do"}
+{"doc":"platforms/ip35/tezro-ti-bridge.md#what-irix-writes-established-as-driver-code-not-observed-on-hardware","grade":"named-only","row":33602,"section":"What IRIX writes (established as driver code; not observed on hardware)","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33603,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33604,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":33605,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
@@ -8526,20 +8529,20 @@
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":33800,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":33803,"section":"IP27 build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio.o.md#readings-ip27usrcpusysgenip27bootpciioo","grade":"named-only","row":33804,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":33806,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":33807,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":33808,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":33809,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":33810,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":33811,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
+{"doc":"platforms/ip35/tezro-ti-bridge.md#answer","grade":"named-only","row":33806,"section":"Answer","state":"To do"}
+{"doc":"platforms/ip35/tezro-ti-bridge.md#answer","grade":"named-only","row":33807,"section":"Answer","state":"To do"}
+{"doc":"platforms/ip35/tezro-ti-bridge.md#answer","grade":"named-only","row":33808,"section":"Answer","state":"To do"}
+{"doc":"platforms/ip35/tezro-ti-bridge.md#what-irix-writes-established-as-driver-code-not-observed-on-hardware","grade":"named-only","row":33809,"section":"What IRIX writes (established as driver code; not observed on hardware)","state":"To do"}
+{"doc":"platforms/ip35/tezro-ti-bridge.md#what-irix-writes-established-as-driver-code-not-observed-on-hardware","grade":"named-only","row":33810,"section":"What IRIX writes (established as driver code; not observed on hardware)","state":"To do"}
+{"doc":"platforms/ip35/tezro-ti-bridge.md#what-the-ti-manual-fixes-and-two-driver-steps-not-yet-recorded","grade":"named-only","row":33811,"section":"What the TI manual fixes, and two driver steps not yet recorded","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":33812,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"located","row":33813,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"Partial"}
 {"doc":"devices/pic/README.md#which-pic-pin-an-inta-to-intd-lands-on-and-what-sal-call-0x02000057-returns-snprom-1054-and-443-shub-1","grade":"named-only","row":33814,"section":"Which PIC pin an INTA to INTD lands on, and what SAL call `0x02000057` returns (snprom 10.54 and 4.43, SHub 1)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":33815,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
+{"doc":"platforms/ip35/tezro-ti-bridge.md#answer","grade":"named-only","row":33815,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":33816,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":33817,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
-{"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33818,"section":"Readings: `IP30/unix`","state":"To do"}
-{"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33819,"section":"Readings: `IP30/unix`","state":"To do"}
+{"doc":"platforms/ip35/tezro-ti-bridge.md#answer","grade":"named-only","row":33818,"section":"Answer","state":"To do"}
+{"doc":"platforms/ip35/tezro-ti-bridge.md#answer","grade":"named-only","row":33819,"section":"Answer","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":33820,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33821,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"located","row":33822,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"Partial"}
@@ -8582,7 +8585,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":33859,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/ioc4/README.md#what-identifies-the-chip-established","grade":"named-only","row":33860,"section":"What identifies the chip (established)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-pciio_ppb.o.md#readings-ip27usrcpusysgenip27bootpciio_ppbo","grade":"named-only","row":33861,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pciio_ppb.o`","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":33862,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"platforms/ip35/tezro-ti-bridge.md#what-irix-writes-established-as-driver-code-not-observed-on-hardware","grade":"named-only","row":33862,"section":"What IRIX writes (established as driver code; not observed on hardware)","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33863,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33864,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":33865,"section":"Readings: `IP30/unix`","state":"To do"}
@@ -8791,6 +8794,7 @@
 {"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"named-only","row":34735,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":34750,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":34774,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#the-five-controls","grade":"named-only","row":34775,"section":"The five controls","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":34783,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":34784,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/xio_fc/README.md#the-same-board-on-an-octane-ip30-irix-6521","grade":"named-only","row":34895,"section":"The same board on an Octane (IP30, IRIX 6.5.21)","state":"To do"}
@@ -11448,6 +11452,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":47817,"section":"IP30 build","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#21-probe-and-attach-order","grade":"named-only","row":47825,"section":"2.1 Probe and attach order","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#84-hardware-accesses-the-model-must-serve-every-one-on-the-attach-and-init-path","grade":"named-only","row":47826,"section":"8.4 Hardware accesses the model must serve (every one on the attach and init path)","state":"To do"}
+{"doc":"devices/bridge/routing-and-diagnostics.md#control-register-reset-pins-bits-2724","grade":"named-only","row":47827,"section":"Control register: reset pins (bits 27:24)","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":47831,"section":"IP30 build","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#21-probe-and-attach-order","grade":"named-only","row":47835,"section":"2.1 Probe and attach order","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":47836,"section":"IP30 build","state":"To do"}
@@ -13443,6 +13448,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":56005,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":56273,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":56297,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#the-five-controls","grade":"named-only","row":56298,"section":"The five controls","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":56306,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":56307,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#17-the-csc-vlsetcontrol-failure-traced-end-to-end","grade":"named-only","row":56345,"section":"17. The CSC `vlSetControl` failure, traced end to end","state":"To do"}
@@ -15504,7 +15510,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":65575,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#byte-lanes-from-the-cpu","grade":"named-only","row":65605,"section":"Byte lanes from the CPU","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":65606,"section":"Other rows","state":"To do"}
-{"doc":"devices/bridge/family.md#xbridge","grade":"named-only","row":65643,"section":"Xbridge","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#where-dma-bytes-land-the-part-appendix-a-does-not-state","grade":"named-only","row":65643,"section":"Where DMA bytes land (the part Appendix A does not state)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":65697,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":65702,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":65703,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -20784,6 +20790,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":90689,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":90957,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":90980,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#the-five-controls","grade":"named-only","row":90981,"section":"The five controls","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":90989,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":90990,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#17-the-csc-vlsetcontrol-failure-traced-end-to-end","grade":"named-only","row":91028,"section":"17. The CSC `vlSetControl` failure, traced end to end","state":"To do"}
