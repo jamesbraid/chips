@@ -74,10 +74,12 @@
 
 | Page | Title | Summary |
 |---|---|---|
+| [address-decode-nodeless-and-aliases.md](ip27/address-decode-nodeless-and-aliases.md) | IP27 Hub address decode: node-less addresses, the local aliases, nonexistent nodes and the reset fetch | Origin 200, Origin 2000 and Onyx2 node controller (Hub, SN0, IP27, IP29 board class). |
 | [cross-node-boot-checks.md](ip27/cross-node-boot-checks.md) | IP27 PROM across nodes: advertisement word, discovery, barrier, number distribution and launch | Also searched as: NI_SCRATCH_REG1, `ADVERT_*`, advertisement, mailbox, check-in, barrier word, barrier warning... |
 | [dual-boot.md](ip27/dual-boot.md) | Origin 200 and 2000: can one PROM carry a big-endian and a little-endian build, and what remembers the choice | Question answered: on the Origin 200, Origin 2000 and Onyx2 node board (IP27, Hub), can firmware choose the byte... |
 | [graphics-pipe-in-the-kernel.md](ip27/graphics-pipe-in-the-kernel.md) | IP27 kernel: what is specific to a graphics pipe, and what an Onyx2 changes | Question answered: for a driver writer who targets an InfiniteReality pipe on an Onyx2 and has read the Origin 2000... |
 | [klconfig-diagnostic-values.md](ip27/klconfig-diagnostic-values.md) | KLCONFIG diagnostic values (`diagval`) on a Hub component | Also searched as: diagval, `brd_diagval`, `klinfo` diagnostic value, KLDIAG codes, "ALL DIAGS PASSED", `0x9b`, 155... |
+| [klconfig-memory-banks.md](ip27/klconfig-memory-banks.md) | IP27 KLCONFIG memory banks: how a guest turns bank sizes into memory ranges | Origin 200, Origin 2000, Onyx2 (Hub, IP27) node board. |
 | [netboot-and-standalone-shell.md](ip27/netboot-and-standalone-shell.md) | IP27 netboot and the standalone shell (sash) | Also called: sash, sash64, standalone shell, `bootp()`, `bootp()host:file`, BOOTP, TFTP, `netaddr`, `srvaddr`... |
 | [node-configuration.md](ip27/node-configuration.md) | Origin 2000 node board: processor, Hub and secondary-cache configuration | Each Origin 2000 node board takes its processor clock, Hub clock, machine type and secondary-cache size from... |
 | [node-ids-and-assignment.md](ip27/node-ids-and-assignment.md) | IP27 node numbers: where they live, who assigns them, and the KLCONFIG hub record | Also searched as: NASID, node id, node number, software node-id, Change Node ID, `nasid_assign`, NI_STATUS_REV_ID... |
@@ -85,6 +87,7 @@
 | [power-and-reset-domains.md](ip27/power-and-reset-domains.md) | SN0 power domains and reset reach | Status: draft. |
 | [prom-boot-loader.md](ip27/prom-boot-loader.md) | IP27 base I/O PROM: how it picks, loads and refuses a program, and why it has no os_type | Question answered: on an Origin 200, Origin 2000 or Onyx2, does the stock PROM carry an operating-system type (an... |
 | [prom-boot-status-and-cache-as-ram.md](ip27/prom-boot-status-and-cache-as-ram.md) | IP27 PROM boot-status register (FPR0) and the cache-as-RAM phase | Also called: boot status register, BSR, FPR0, floating-point register 0, `$f0`, dirty-exclusive mode, DEX, Dex mode... |
+| [prom-change-node-id.md](ip27/prom-change-node-id.md) | IP27 PROM Change-Node-ID: what is re-based, what protects the window, and what still uses low addresses | Origin 200 / Origin 2000 (Hub, IP27 board) boot PROM, the step that prints "Changing node ID to N". |
 | [prom-console-input.md](ip27/prom-console-input.md) | IP27 PROMs: keyboard detection and the console choice with no keyboard | Question answered: on an Origin 200, Origin 2000 or Onyx2, which PROM probes the PS/2 keyboard and mouse on the base... |
 | [prom-environment.md](ip27/prom-environment.md) | IP27 PROM environment: the base I/O Timekeeper NVRAM and the node flash log | Question answered: on an Origin 200, Origin 2000 or Onyx2, where do the PROMs keep their environment variables, how... |
 | [prom-module-controller-and-stored-state.md](ip27/prom-module-controller-and-stored-state.md) | IP27 PROM 6.156 on a one-processor Origin 200: what it asks the module controller, and what stored state it needs | Question. |

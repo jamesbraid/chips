@@ -9,11 +9,15 @@ comes from two shipped files: the IRIX 6.5.30 IP27 kernel (`unix`, linked, with 
 compared afterwards (see the last section). Census: [census/](census/census.md) (`census.tsv`, `fields.tsv`, `context.tsv`,
 `census-sites.tsv`), config [`tools/configs/hub.json`](../../tools/configs/hub.json), header [`generated/c/hub.h`](../../generated/c/hub.h).
 
+Also searched for as: SN0 node controller, Origin 200/2000/Onyx2 Hub, IP27 Hub, NASID and node field, Calias/Ualias/LBoot/IAlias, widget 1.
+
 Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as the PROMs and IRIX use them: [platforms/decode-reset-and-kseg1.md](../../platforms/decode-reset-and-kseg1.md).
 
 Mapped uncached accesses, the region-present register and the Hub memory configuration word, as the PROMs and IRIX use them: [platforms/decode-mapped-uncached-and-region.md](../../platforms/decode-mapped-uncached-and-region.md).
 
 Interrupt pending, mask and modify registers, what the dispatcher writes on a take, Bridge pin behaviour and carrier levels: [interrupt-delivery.md](interrupt-delivery.md). Real-time counter, rate, compare, pending, global clock and cross-node synchronisation: [real-time-counter.md](real-time-counter.md).
+
+Which addresses mean "my own node" (node field zero, Calias, Ualias, LBoot, IAlias), nonexistent nodes, and the reset fetch rule: [platforms/ip27/address-decode-nodeless-and-aliases.md](../../platforms/ip27/address-decode-nodeless-and-aliases.md). The PROM's node-number change and what protects it: [platforms/ip27/prom-change-node-id.md](../../platforms/ip27/prom-change-node-id.md). How guests turn the KLCONFIG bank sizes into memory ranges: [platforms/ip27/klconfig-memory-banks.md](../../platforms/ip27/klconfig-memory-banks.md). Widget numbers on a direct Hub-to-Bridge link, the IAlias widget, absent-widget loads and incoming DMA addresses: [io-interface.md](io-interface.md).
 
 ## Addresses (established)
 

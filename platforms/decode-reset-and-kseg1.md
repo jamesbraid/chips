@@ -21,6 +21,13 @@ settle it given). Companion pages: [IP27 node numbering](ip27/prom-node-numberin
 [Hub](../devices/hub/README.md), [Bedrock](../devices/bedrock/README.md),
 [Bedrock local block](../devices/bedrock_lb/README.md).
 
+**Update.** The Hub manual and the IRIX source settle the two open decode rules below for the Hub (IP27): the reset fetch
+is a fixed decode of the local boot space (Hub-special space, attribute 0, 256 MB at physical 0x10000000, flash repeating every
+1 MB), compatibility KSEG1 carries attribute 0 and so reaches only Hub-special offsets below 512 MB (Ualias and the boot space),
+never a widget or a Hub register, and a node-number or memory-configuration write cannot change what answers because memory is
+in other address spaces. Where this page says the rule is unknown, or infers attribute 3 for ckseg1, read
+[the address decode page](ip27/address-decode-nodeless-and-aliases.md) instead; the Bedrock case is not covered by those sources.
+
 ## What was read
 
 | Item | Identity |
@@ -227,9 +234,8 @@ built `lui 0x9200`, `dsll`, `ori 0x100`, `dsll`; **E** in the PROM, not re-scann
 | Unknown | Route |
 |---|---|
 | Hardware value of node and region size out of reset on Bedrock; and on the Hub (no PROM read before main settles it either) | read before the PROM runs |
-| Whether the flash window wraps or the top of the window is remapped to its base | read the window at offsets beyond the image (section 1) |
-| Whether a ckseg1 data reference can reach a widget or a node-controller register | a ckseg1 load against attribute-1 and attribute-3 xkphys loads of one physical address (section 3) |
-| Why node-bits-zero references mean the local node after the node number changes | read of a node-zero-numbered address from a node with a nonzero number |
+| Whether the Bedrock (IP35) flash window wraps and whether ckseg1 can reach a Bedrock widget | read the window beyond the image on a Bedrock; for the Hub both are settled by the update above |
+| Whether a node-field-zero Uncac or Cac access from a node with a nonzero number is rejected | read of a node-zero-numbered address from such a node; the PROM's working mapping is Ualias, see the update above |
 | The same facts for PROM 6.211 and the base-media IP27 PROM | unpack the images and repeat the scans |
 
 ## How to repeat

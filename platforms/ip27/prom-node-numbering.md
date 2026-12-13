@@ -12,6 +12,8 @@ node's memory" reading right?
 
 What the region-present register does to the decode, how mapped uncached pages reach the Hub and what the memory configuration word decodes: [decode-mapped-uncached-and-region.md](../decode-mapped-uncached-and-region.md).
 
+Why the PROM may keep running through the node-number change, and which pointers it re-bases afterwards: [prom-change-node-id.md](prom-change-node-id.md). What a node-less address means to the Hub: [address-decode-nodeless-and-aliases.md](address-decode-nodeless-and-aliases.md).
+
 Short answer. The node number is written once per node, by that node's first processor, after the whole
 machine has agreed on a numbering; the second processor of the node is held in a software delay while it
 happens. Every processor in the machine runs PROM code, and keeps its stack, in a RAM copy of the PROM that sits in its
@@ -291,7 +293,7 @@ other processor's wait both run from that RAM copy while the node number changes
 - Whether the monitor ELF writes PI_REGION_PRESENT or node numbers (route: inflate the ELF and read it). The polarity of
   region-size bit 17 is settled: set is fine, see [decode-mapped-uncached-and-region.md](../decode-mapped-uncached-and-region.md).
   Bit 51 of the mailbox is the booted bit; the other bits are in [cross-node-boot-checks.md](cross-node-boot-checks.md).
-- What the Hub does with node-0-numbered physical addresses after the node number changes.
+- What the Hub does with node-0-numbered physical addresses after the node number changes: the working mapping is Ualias (Hub-special space), which is per node whatever the number, and the node-less cached and Uncac pointers are re-based; see [prom-change-node-id.md](prom-change-node-id.md). Whether a node-field-zero access from a node with a nonzero number is rejected is still unknown (see the open table in [address-decode-nodeless-and-aliases.md](address-decode-nodeless-and-aliases.md)).
 - PROM 6.11 behaviour of the node-number write itself: the base-media image was read only for the memory-test and barrier
   routines named in [cross-node-boot-checks.md](cross-node-boot-checks.md).
 

@@ -168,7 +168,7 @@
 {"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":352,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-os.a-vmdump.o.md#readings-ip35usrcpusysgenip35bootosavmdumpo","grade":"named-only","row":353,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/os.a(vmdump.o)`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":357,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"platforms/ip53/tezro-fitment.md#observed-populations","grade":"named-only","row":358,"section":"Observed populations","state":"To do"}
+{"doc":"platforms/ip27/klconfig-memory-banks.md#ip27-klconfig-memory-banks-how-a-guest-turns-bank-sizes-into-memory-ranges","grade":"named-only","row":358,"section":"IP27 KLCONFIG memory banks: how a guest turns bank sizes into memory ranges","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":359,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":360,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":361,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
@@ -5443,7 +5443,7 @@
 {"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":18787,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-os.a-vmdump.o.md#readings-ip35usrcpusysgenip35bootosavmdumpo","grade":"named-only","row":18788,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/os.a(vmdump.o)`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18792,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"platforms/ip53/tezro-fitment.md#observed-populations","grade":"named-only","row":18793,"section":"Observed populations","state":"To do"}
+{"doc":"platforms/ip27/klconfig-memory-banks.md#ip27-klconfig-memory-banks-how-a-guest-turns-bank-sizes-into-memory-ranges","grade":"named-only","row":18793,"section":"IP27 KLCONFIG memory banks: how a guest turns bank sizes into memory ranges","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18794,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#groups-by-routine-names-inferred","grade":"named-only","row":18795,"section":"Groups by routine names (inferred)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":18796,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
@@ -18940,7 +18940,7 @@
 {"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":83673,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-os.a-vmdump.o.md#readings-ip35usrcpusysgenip35bootosavmdumpo","grade":"named-only","row":83674,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/os.a(vmdump.o)`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83678,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"platforms/ip53/tezro-fitment.md#observed-populations","grade":"named-only","row":83679,"section":"Observed populations","state":"To do"}
+{"doc":"platforms/ip27/klconfig-memory-banks.md#ip27-klconfig-memory-banks-how-a-guest-turns-bank-sizes-into-memory-ranges","grade":"named-only","row":83679,"section":"IP27 KLCONFIG memory banks: how a guest turns bank sizes into memory ranges","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83680,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#groups-by-routine-names-inferred","grade":"named-only","row":83681,"section":"Groups by routine names (inferred)","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83682,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
@@ -21453,7 +21453,7 @@
 {"doc":"platforms/ip32/prom-assets.md#glyph-and-font-format","grade":"named-only","row":104962,"section":"Glyph and font format","state":"To do"}
 {"doc":"platforms/ip32/prom-assets.md#background-gradient","grade":"named-only","row":104980,"section":"Background gradient","state":"To do"}
 {"doc":"platforms/ip32/prom-assets.md#glyph-and-font-format","grade":"named-only","row":104981,"section":"Glyph and font format","state":"To do"}
-{"doc":"platforms/ip27/prom-node-numbering.md#where-the-code-and-the-data-live-the-mappings","grade":"named-only","row":105040,"section":"Where the code and the data live: the mappings","state":"To do"}
+{"doc":"platforms/ip27/prom-change-node-id.md#the-mappings-that-make-the-window-safe-established","grade":"named-only","row":105040,"section":"The mappings that make the window safe (established)","state":"To do"}
 {"doc":"devices/pic/README.md#reset-expectations","grade":"understood","row":105800,"section":"Reset expectations","state":"Done"}
 {"doc":"devices/shub/prom-reset.md#slot-5-after-the-permission-set-up-slot-by-slot","grade":"located","row":106311,"section":"Slot 5 after the permission set-up, slot by slot","state":"Partial"}
 {"doc":"platforms/ip32/prom-software.md#boot-menu-and-monitor-commands","grade":"named-only","row":106319,"section":"Boot menu and monitor commands","state":"To do"}
