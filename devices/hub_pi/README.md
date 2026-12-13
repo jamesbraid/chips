@@ -59,17 +59,17 @@ The layouts the header gives for registers the census names are these:
 
 ## The real-time counter rate
 
-The counter rate is **inferred** at 1,250,000 Hz. The OpenBSD IP27 kernel registers the Hub
-real-time counter as a timecounter at that frequency, truncated to 32 bits. It uses one value for every
-board, and it reads the counter only as a reference. That is a software expectation, not a hardware
-measurement.
+The counter rate is **established** at 1,250,000 Hz (one count per 800 ns) by the public IRIX source: its clock header fixes
+the 800 ns cycle for every Hub clock frequency, the PROM configuration constant is 1250 kHz, and the PROM derives the
+divisor as Hub clock over counter rate. The OpenBSD IP27 kernel registers the counter at the same frequency. This is source
+evidence, not a hardware measurement. Details and the other clock facts: [real-time counter](../hub/real-time-counter.md).
 
 The census gives a consistent but not independent check. The IP27 kernel stores the counter plus 1250 as the
 profiling compare (devices/hub/README.md). At 1.25 MHz that is one millisecond.
 
-What is **unknown** is whether the counter's rate comes from the clock control register on this chip. The
-Bedrock layout, a later chip, describes that relation, and a sibling chip is a hypothesis only. On the
-Hub, no specification is held. Nothing here fills a field from that layout.
+That the rate comes from the clock control register on this chip is established for the divisor field (the PROM's set-up
+routine computes it from the Hub clock) and the use-internal and enable bits; see the real-time counter page. The Bedrock
+layout is not used for any field.
 
 ## Graphics credit block
 
@@ -84,8 +84,8 @@ behaviour on a live pipe.
 ## Interrupt delivery
 
 The census in devices/hub/README.md has the bank-to-level table, the levels the kernel connects and the
-dispatcher. This import adds only the Cause bit positions above. How a line behaves when its pending bits
-change is not given by the header and is not stated here.
+dispatcher. This import adds the Cause bit positions above. How a line behaves when its pending bits change, and what the
+kernel writes while it services one, is on [interrupt-delivery.md](../hub/interrupt-delivery.md).
 
 ## Not imported
 
@@ -102,12 +102,9 @@ change is not given by the header and is not stated here.
 
 - **Reset values** of every processor interface register: unknown. A read of each register on a live
   Hub before firmware writes it would settle them, or a Hub specification.
-- **Whether the maximum count sets the counter rate.** Observe the firmware's write to the clock control
-  register on two machine configurations whose Hub clocks differ. The firmware should write a different
-  maximum count on each, if the rate follows the clock.
 - **Graphics credit semantics** and the page address field: see the graphics section.
-- **Sense of the interrupt-modify write.** Bit 8 of the value written to offset `0x90` is the set or clear
-  choice in the shipped firmware's posting code. The census in devices/hub/README.md says the sense is not
-  read. Reading that store in the firmware image would settle it.
+- **Sense of the interrupt-modify write.** Settled: bit 8 set posts the level and bit 8 clear removes it, from the public IRIX
+  source (send is `0x100 | level`, clear is the bare level) and the PROM's paired set and clear stores. See
+  [interrupt-delivery.md](../hub/interrupt-delivery.md).
 - **Access types** of every register in [devices/hub_pi/registers-extra.toml](registers-extra.toml): assumed in
   each entry, unknown until a live read or a specification.

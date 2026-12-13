@@ -13,6 +13,8 @@ Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as 
 
 Mapped uncached accesses, the region-present register and the Hub memory configuration word, as the PROMs and IRIX use them: [platforms/decode-mapped-uncached-and-region.md](../../platforms/decode-mapped-uncached-and-region.md).
 
+Interrupt pending, mask and modify registers, what the dispatcher writes on a take, Bridge pin behaviour and carrier levels: [interrupt-delivery.md](interrupt-delivery.md). Real-time counter, rate, compare, pending, global clock and cross-node synchronisation: [real-time-counter.md](real-time-counter.md).
+
 ## Addresses (established)
 
 - The kernel and the PROM reach the Hub's own register file through two aliases of the same offsets:
@@ -67,14 +69,14 @@ reset value, except where a section says otherwise).
 | `0x50` | `PI_CPU_ENABLE_A` | 8 | r | local | established | CPU A enabled. `hub_error_init` (at 0xc0000000000324f4) tests it to choose the error interrupt masks; `save_hub_pi_error` (at 0xc00000000002fa8c) tests it before saving the A error latches. |
 | `0x58` | `PI_CPU_ENABLE_B` | 8 | r | local | established | CPU B enabled. `hub_error_init` (at 0xc0000000000324f4) tests it to choose the error interrupt masks for the B side. |
 | `0x70` | `PI_NMI_A` | 8 | w | node | inferred | Non-maskable interrupt to CPU A (node alias). Written by the NMI dump and tick paths with a constant; the CPU B register is the next slot, 0x78, which no code reaches. |
-| `0x90` | `PI_INT_PEND_MOD` | 8 | w | local/node | inferred | Interrupt pending modify. `intr_connect_level` (at 0xc0000000000383ec) stores `level + (group << 6)` here through the node alias; the PROM stores through the local alias at four places. Level numbers run 0 to 127, so the register takes a 7-bit number (group = bit 6). Sense of the set or clear is not read. |
+| `0x90` | `PI_INT_PEND_MOD` | 8 | w | local/node | established | Interrupt pending modify. `intr_connect_level` (at 0xc0000000000383ec) stores `level + (group << 6)` here through the node alias; the PROM stores through the local alias at four places. Level numbers run 0 to 127: bits 5:0 the bit, bit 6 the pending register, **bit 8 set (1) or clear (0)**: IRIX sends `0x100 | level` and clears with the bare level, and its dispatcher clears each level before calling its handler ([interrupt-delivery.md](interrupt-delivery.md); IRIX source, macros and `intpend0`/`intpend1`). |
 | `0x98` | `PI_INT_PEND0` | 8 | r | local/node | inferred | Interrupt pending, levels 0 to 63. Read by the interrupt dispatch and by `intr_connect_level` (at 0xc0000000000383ec) after the modify store; also by `gfx_flow_detach_me` (at 0xc0000000003966c8) and the PROM. |
 | `0xa0` | `PI_INT_PEND1` | 8 | r | local/node | inferred | Interrupt pending, levels 64 to 127. Read by `check_ni_errors` (at 0xc000000000032f40) and the PROM. The NI error interrupt (level 126) lives here. |
-| `0xa8` | `PI_INT_MASK0_A` | 8 | rw | node | inferred | Interrupt mask, group 0, CPU A. `intr_connect_level` and `intr_disconnect_level` read-modify-write it with `1 << level`; `intr_clear_all` clears it. |
+| `0xa8` | `PI_INT_MASK0_A` | 8 | rw | node | inferred | Interrupt mask, group 0, CPU A. Set at connect and left set during a handler; the dispatcher never writes it ([interrupt-delivery.md](interrupt-delivery.md)). `intr_connect_level` and `intr_disconnect_level` read-modify-write it with `1 << level`; `intr_clear_all` clears it. |
 | `0xb0` | `PI_INT_MASK1_A` | 8 | rw | node | inferred | Interrupt mask, group 1, CPU A. As 0xa8 for levels 64 to 127. |
 | `0xb8` | `PI_INT_MASK0_B` | 8 | rw | node | inferred | Interrupt mask, group 0, CPU B. Reached by `intr_clear_all` and `intr_dumpvec` only (the A and B registers are 0x10 apart, which the connect routine uses). |
 | `0xc0` | `PI_INT_MASK1_B` | 8 | rw | node | inferred | Interrupt mask, group 1, CPU B. `do_intr_block_bit` stores an in-memory copy of the mask here after changing one bit, and when blocking reads it back until it matches the copy. |
-| `0x108` | `PI_RT_COMPARE_A` | 8 | w | node | established | Real-time compare, CPU A. `set_timer_intr` (read in full, `IP27/unix` at 0xc000000000046648) stores the absolute counter value at which the timer interrupt is wanted, through the node alias, then reads the counter back to see whether the time has already passed; slice 0 writes this register, slice 1 writes 0x110. |
+| `0x108` | `PI_RT_COMPARE_A` | 8 | w | node | established | Real-time compare, CPU A. `set_timer_intr` (read in full, `IP27/unix` at 0xc000000000046648) stores the absolute counter value at which the timer interrupt is wanted, through the node alias, then reads the counter back to see whether the time has already passed; slice 0 writes this register, slice 1 writes 0x110. Software writes zero to disarm the timer; a value at or behind the counter is handled in software and is not expected to fire (inferred); see [real-time-counter.md](real-time-counter.md). |
 | `0x110` | `PI_RT_COMPARE_B` | 8 | w | node | established | Real-time compare, CPU B. As 0x108, selected when the slice is nonzero. |
 | `0x118` | `PI_PROFILE_COMPARE` | 8 | w | local | established | Profile compare. `startkgclock` (at 0xc0000000000485c0) stores the counter plus `1250` here, after setting the per-slice profile enable; `prof_intr` rewrites it. The profiling clock period is 1250 counter ticks. |
 | `0x120` | `PI_RT_PEND_A` | 8 | w | local | established | Real-time interrupt pending, CPU A. `acktmoclock` (at 0xc000000000048550) stores zero to acknowledge the timer interrupt. |
@@ -85,7 +87,7 @@ reset value, except where a section says otherwise).
 | `0x148` | `PI_RT_EN_B` | 8 | w | node | established | Real-time interrupt enable, CPU B. `hub_rtc_init` stores 1. |
 | `0x150` | `PI_PROF_EN_A` | 8 | w | local/node | established | Profile interrupt enable, CPU A. `startkgclock` (at 0xc0000000000485c0) stores 1 for slice 0; `hub_rtc_init` (at 0xc0000000000484f8) stores 0 at init. |
 | `0x158` | `PI_PROF_EN_B` | 8 | w | local/node | established | Profile interrupt enable, CPU B. `startkgclock` (at 0xc0000000000485c0) stores 1 here for slice 1. |
-| `0x160` | `PI_RT_LOCAL_CTRL` | 8 | rw | local | inferred | Real-time local control. Read and written only by one PROM routine (`0x1fc5ac50`, six sites), which also writes the counter at 0x30100; the field layout is not read. |
+| `0x160` | `PI_RT_LOCAL_CTRL` | 8 | rw | local | established | Real-time local control: bit 16 use the internal clock, bits 7:1 divisor (Hub clock over counter rate, halved, minus one), bit 0 clock enable and, on the master, drive the global clock. The PROM routine `0x1fc5ac50` (six sites) also writes the counter at 0x30100. Fields, rate and global-clock distribution: [real-time-counter.md](real-time-counter.md). Bits 15 and 14:8 are named only. |
 | `0x320` | `PI_GFX_INT_CMP_A` | 8 | w | node | inferred | Graphics interrupt compare, CPU A. Written by the graphics flow-control routine at 0x395efc (no symbol), together with 0x348, 0x20068 and register 0x400140 in the I/O interface. |
 | `0x348` | `PI_GFX_INT_CMP_B` | 8 | w | node | inferred | Graphics interrupt compare, CPU B. See 0x320. |
 | `0x400` | `PI_ERR_INT_PEND` | 8 | rw | local/node | established | Error interrupt pending. Read in full in `hubpi_eint_handler`, `hub_error_init`, `save_hub_pi_error`; see the error section for every bit. Each serviced bit is cleared by storing that bit mask back (write-one-to-clear is inferred from the stores, `hubpi_eint_handler` stores the bit it just handled). `handle_uncac_buserr` clears the uncached-load bits the same way. |
@@ -106,7 +108,7 @@ reset value, except where a section says otherwise).
 | Offset | Name | Width | Access | Alias | Grade | What the held code shows |
 |---|---|---|---|---|---|---|
 | `0x20068` | `PI_HARDRESET_BIT` | 8 | w | node | inferred | Written once by the graphics flow-control routine at 0x395efc (no symbol). Name from the offset match only; role not read. |
-| `0x30100` | `PI_RT_COUNT` | 8 | rw | local | established | Real-time counter. Read as a doubleword by `set_timer_intr` (at 0xc000000000046648) and `startkgclock` (at 0xc0000000000485c0), and by the time-of-day code (161 sites): a free-running count used as the time base, compared as an unsigned difference. The PROM routine at 0x1fc5ac50 stores to it twice (initialisation, not read in full). The counter period is not read. |
+| `0x30100` | `PI_RT_COUNT` | 8 | rw | local | established | Real-time counter. Read as a doubleword by `set_timer_intr` (at 0xc000000000046648) and `startkgclock` (at 0xc0000000000485c0), and by the time-of-day code (161 sites): a free-running count used as the time base, compared as an unsigned difference. The PROM routine at 0x1fc5ac50 stores to it twice (initialisation, not read in full). Rate 1.25 MHz (800 ns per count), established from the PROM and the kernel's clock constants: [real-time-counter.md](real-time-counter.md). |
 
 ### MD: memory and directory
 
@@ -306,6 +308,8 @@ bit number is **inferred** (the table is indexed by it; the dispatcher was not r
   the hardware's write pointers (the software read pointer is compared with them and refreshed from them when the ring looks empty).
 
 ### Interrupts to the processor
+
+How a take works (pending cleared by the dispatcher before the handler, mask untouched, Bridge pin sends one set per assertion) and which levels PCI pins get: [interrupt-delivery.md](interrupt-delivery.md).
 
 | Source | Level | Programmed by |
 |---|---|---|

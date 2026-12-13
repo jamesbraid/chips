@@ -1,7 +1,7 @@
 <!-- generated from devices/hub_pi/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 6bd43d1a2beced09685294a1651d96ebd8187133f5b5a5408a19ea14d79ea62b -->
+<!-- input sha256 cb4de6063bc690d8fe37df97f30ea9109917cfdf23941706611106a8c2987baf -->
 
 # Hub processor interface registers, bit layouts and constants outside the census
 
@@ -102,8 +102,8 @@ Layout of the interrupt pending modify register, pi_int_pend_mod, as Linux write
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 8 | `set` | inferred |  |  | set the level (1) or clear it (0); the role is read from how Linux builds the word |
-| 6:0 | `level` | inferred |  |  | interrupt level number; Linux ORs the level into the word unmasked. The 0 to 127 range is inferred from the width of the sibling Bedrock layout |
+| 8 | `set` | established |  |  | set the level (1) or clear it (0); IRIX sends 0x100 \| level and clears with the bare level, and the Origin 200 and 2000 PROM pairs a set and a clear store for each pending level it posts |
+| 6:0 | `level` | established |  |  | interrupt level number 0 to 127: bits 5:0 the bit, bit 6 selects pending register 0 or 1 (IRIX adds 64 for a level in the second register) |
 
 ### Register `pi_cc_pend_set_a`
 
@@ -131,11 +131,11 @@ Layout of the real-time counter local control register, the register the census 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 16 | `use_internal` | established |  | public Linux SN0 Hub processor-interface header: PI_RT_LOCAL_CTRL mask and shift definitions | Use internal clock, bit 16, named PRLC_USE_INT in the header. The header gives no behaviour beyond the name. |
+| 16 | `use_internal` | established |  |  | Use internal clock, bit 16, named PRLC_USE_INT. 1: the counter runs from this Hub's own divided clock; 0: from the global clock arriving through the network. The PROM sets it at reset; the second-stage PROM leaves it set on the clock master and clears it on every other node. |
 | 15 | `gclk` | established |  | public Linux SN0 Hub processor-interface header: PI_RT_LOCAL_CTRL mask and shift definitions | Global clock flag, bit 15, named PRLC_GCLK in the header. The header gives no behaviour beyond the name. |
 | 14:8 | `gclk_count` | established |  | public Linux SN0 Hub processor-interface header: PI_RT_LOCAL_CTRL mask and shift definitions | Global clock count, seven bits at 14:8, named PRLC_GCLK_COUNT in the header. |
-| 7:1 | `max_count` | established |  | public Linux SN0 Hub processor-interface header: PI_RT_LOCAL_CTRL mask and shift definitions | Maximum count, seven bits at 7:1, named PRLC_MAX_COUNT in the header. The header gives no statement of what it sets. |
-| 0 | `gclk_en` | established |  | public Linux SN0 Hub processor-interface header: PI_RT_LOCAL_CTRL mask and shift definitions | Global clock enable, bit 0, named PRLC_GCLK_EN in the header. |
+| 7:1 | `max_count` | established |  |  | Maximum count, seven bits at 7:1, named PRLC_MAX_COUNT. The divisor of the counter clock: the PROM writes (Hub clock / counter rate) halved, minus one; 35 for a 90 MHz Hub and the 1.25 MHz counter. |
+| 0 | `gclk_en` | established |  |  | Global clock enable, bit 0, named PRLC_GCLK_EN. Starts the counter; set on the clock master it also drives the global clock. The PROM stop and start routines clear and set it. |
 
 ### Register `pi_rt_filter_ctrl`
 

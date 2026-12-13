@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 6bd43d1a2beced09685294a1651d96ebd8187133f5b5a5408a19ea14d79ea62b */
+/* input sha256 cb4de6063bc690d8fe37df97f30ea9109917cfdf23941706611106a8c2987baf */
 /* Hub processor interface registers, bit layouts and constants outside the
  * census */
 #ifndef HUB_GEN_H
@@ -90,10 +90,10 @@
 /* pi_int_pend_mod: w64, reset unknown; census: 9 sites, 8 routines (w); census:
  * 8 sites, 8 routines (w, indexed) */
 #define HUB_PI_INT_PEND_MOD_OFFSET                   0x90u /* established */
-#define HUB_PI_INT_PEND_MOD_SET_SHIFT                8 /* inferred */
+#define HUB_PI_INT_PEND_MOD_SET_SHIFT                8 /* established */
 #define HUB_PI_INT_PEND_MOD_SET_MASK                 0x1ull
 #define HUB_PI_INT_PEND_MOD_SET_INPLACE (HUB_PI_INT_PEND_MOD_SET_MASK << HUB_PI_INT_PEND_MOD_SET_SHIFT)
-#define HUB_PI_INT_PEND_MOD_LEVEL_SHIFT              0 /* inferred */
+#define HUB_PI_INT_PEND_MOD_LEVEL_SHIFT              0 /* established */
 #define HUB_PI_INT_PEND_MOD_LEVEL_MASK               0x7full
 #define HUB_PI_INT_PEND_MOD_LEVEL_INPLACE (HUB_PI_INT_PEND_MOD_LEVEL_MASK << HUB_PI_INT_PEND_MOD_LEVEL_SHIFT)
 

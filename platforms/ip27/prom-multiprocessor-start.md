@@ -27,8 +27,8 @@ in one Linux tree; they are not in current mainline, where they live in `include
   in the module and nothing about relative timing.
 - **Both slices keep their early stack at the same physical addresses, each in its own cache.** Established for the addresses,
   software expectation (the manual) for "the data cache is used as memory".
-- **Real-time counters are set by software, one Hub at a time.** Established for the PROM. Whether the hardware can slave a
-  counter to a global clock is **unknown**; the PROM selects the internal source.
+- **Real-time counters are set by software, one Hub at a time.** Established for this PROM. The hardware can slave a
+  counter to a global clock (the second-stage PROM does so, see below); this PROM selects the internal source.
 
 ## The pair liveness check (0x1fc5878c)
 
@@ -146,10 +146,15 @@ Printed once by the network discovery routine at `0x1fc4fe4c` (one caller, `0x1f
   `0x1fc5ad20` also write that register or the counter, but nothing in the payload calls them. It is the only writer found, and no PROM write reaches another node's counter. **Established**; the absence of a remote write is
   **inferred** from the call sites of the remote-write routine.
 - The public Linux header names PI_RT_LOCAL_CTRL fields USE_INT (bit 16), GCLK (bit 15), GCLK_COUNT, MAX_COUNT and GCLK_EN
-  (bit 0), and a GCLK filter register. The PROM sets USE_INT, so it does not select a global clock. Whether a global clock pin
-  exists and what the GCLK bits do is **unknown**: only the names are held. Linux zeroes each node's own counter
+  (bit 0), and a GCLK filter register. This CPU PROM sets USE_INT, so it does not select a global clock. **A global clock does
+  exist** (established, public IRIX source for the second-stage PROM): the master node's Hub runs from its internal clock and
+  drives the clock into the network (USE_INT and GCLK_EN set), every other Hub clears both bits and takes the clock from the
+  network, and the second-stage PROM then copies the master's counter into every other node's counter with remote writes. That
+  is a later stage than this image; the remote write this section did not find is the one in that stage. See
+  [the real-time counter page](../../devices/hub/real-time-counter.md#are-the-counters-synchronised-across-nodes). Linux zeroes each node's own counter
   and reads node 0's counter remotely as its clock source, so it treats the counters as independent (software expectation).
-- IRIX side (inferred): the IP27 kernel's `hub_rtc_init` (`kernel.o` at `0x2f378`, [readings](../../software/kernel/ip27/readings/IP27-kernel.o.md)) takes a node number, compares it with the running node's compact id and, only on a match, stores four doublewords into that node's own register block (`0x2f3b4` to `0x2f3c0`). So IRIX, like the PROM, sets up each node's clock registers from a processor on that node, and nothing read has one node write another's counter; what the four stores hold is not resolved, so whether IRIX relies on a global clock is **unknown**.
+- IRIX side (established, public source and 6.5.30 kernel stores): the IP27 kernel's `hub_rtc_init` (`kernel.o` at `0x2f378`, [readings](../../software/kernel/ip27/readings/IP27-kernel.o.md)) takes a node number, compares it with the running node's compact id and, only on a match, stores four doublewords into that node's own register block (`0x2f3b4` to `0x2f3c0`). So IRIX, like the PROM, sets up each node's clock registers from a processor on that node, and nothing read has one node write another's counter; the four stores are real-time enable A and B = 1 and profile enable A and B = 0 (`0x140`, `0x148`, `0x150`, `0x158`), so
+IRIX writes no counter and no clock-control register and depends on the PROM's clock set-up (the global-clock distribution above).
 
 ## Source reading of the pair check (IRIX 6.5.7 PROM source)
 

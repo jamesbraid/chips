@@ -320,7 +320,8 @@ Family Memory Map 007-3410-001:
 - Data: bits 6:0 interrupt number, bit 8 set (1) or clear (0). Numbers 0-63 address pending
   bank 0 (`0x98`), 64-127 bank 1 (`0xa0`). **Established** (Linux `PI_INT_PEND_MOD`, OpenBSD
   `PI_IR_SET 0x100`, Census `intr_connect_level`). The *sense*
-  (set versus clear on bit 8) is **inferred**: no held code reads it back.
+  (set versus clear on bit 8) is **established**: the IRIX send macro writes `0x100 | level` and the clear macro the bare
+  level, and the IP27 PROM pairs the two ([Hub interrupt delivery](../hub/interrupt-delivery.md)).
 - Where the vector in the packet comes from: the bridge's per-pin register holds the
   interrupt number in its low 8 bits and the high address bits above (OpenBSD
   `xbridge.c`: `((xbow_intr_address >> 30) & 0x3ff00) | intrsrc`), and the bridge's widget-wide

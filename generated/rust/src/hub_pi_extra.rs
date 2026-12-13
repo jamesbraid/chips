@@ -1,7 +1,7 @@
 // @generated from devices/hub_pi/registers-extra.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 6bd43d1a2beced09685294a1651d96ebd8187133f5b5a5408a19ea14d79ea62b
+// input sha256 cb4de6063bc690d8fe37df97f30ea9109917cfdf23941706611106a8c2987baf
 // Hub processor interface registers, bit layouts and constants outside the census
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -143,7 +143,7 @@ pub mod pi_softreset {
 pub mod pi_int_pend_mod {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x90;
-    pub mod set { // bits 8:8, inferred
+    pub mod set { // bits 8:8, established
         pub const SHIFT: u32 = 8;
         pub const MASK: u64 = 0x1;
         pub const fn get(v: u64) -> u64 {
@@ -153,7 +153,7 @@ pub mod pi_int_pend_mod {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
-    pub mod level { // bits 6:0, inferred
+    pub mod level { // bits 6:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u64 = 0x7f;
         pub const fn get(v: u64) -> u64 {
