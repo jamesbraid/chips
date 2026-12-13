@@ -2,7 +2,7 @@
 <!-- generated from devices/ioc3/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 c59900e6424ca5a2f7eb294332632d0801a78dc80e6e82309d0f37c86c0b0889 -->
+<!-- input sha256 6bad26ddfbd52e6c7e453ef5568c5550d6392009d7b5e4897b19fad69981b245 -->
 <genxml unit="ioc3_extra" prefix="IOC3" title="IOC3 registers outside the census">
   <struct name="ONE_WIRE_CTL" size="4" grade="established" register="yes" offset="0x30" access="rw" reset="unknown">
     <doc>The 32-bit microlan control register the shipped IRIX one-wire access routine drives: it writes the pulse width shifted left 10 ORed with the sample time shifted left 2, polls bit 1 (done) with no limit, and returns bit 0 (the sampled line level). Only the lowest bit of the pulse and sample fields is recorded as a position.</doc>
@@ -33,9 +33,172 @@
   </struct>
   <struct name="KM_TX_MOUSE" size="4" grade="established" register="yes" offset="0xac" access="w" reset="unknown">
   </struct>
+  <struct name="EBIR_FORMAT" size="4" grade="inferred">
+    <doc>Buffer RAM index ebir (0x124): internal produce and consume positions of the transmit and receive buffers.</doc>
+    <field name="rxbufcons" start="23" size="9" type="uint" grade="inferred"/>
+    <field name="rxbufprod" start="14" size="9" type="uint" grade="inferred"/>
+    <field name="txbufcons" start="8" size="5" type="uint" grade="inferred"/>
+    <field name="txbufprod" start="0" size="5" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="EISR_FORMAT" size="4" grade="established" from="shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register">
+    <doc>Bit assignment shared by the Ethernet interrupt status register eisr (0xf4, acknowledged by writing a one back) and the enable register eier (0xf8). Bit 16 is the only named source the driver leaves disabled. The hardware condition behind each source is inferred from its name.</doc>
+    <field name="tx_par_err" start="26" size="1" type="uint" grade="established"/>
+    <field name="tx_mem_err" start="25" size="1" type="uint" grade="established"/>
+    <field name="tx_defer_wrap" start="24" size="1" type="uint" grade="established"/>
+    <field name="tx_coll_wrap" start="23" size="1" type="uint" grade="established"/>
+    <field name="tx_explicit" start="22" size="1" type="uint" grade="established"/>
+    <field name="tx_buf_uflo" start="21" size="1" type="uint" grade="established"/>
+    <field name="tx_giant" start="20" size="1" type="uint" grade="established"/>
+    <field name="tx_lcol" start="19" size="1" type="uint" grade="established"/>
+    <field name="tx_ex_def" start="18" size="1" type="uint" grade="established"/>
+    <field name="tx_rtry" start="17" size="1" type="uint" grade="established"/>
+    <field name="tx_empty" start="16" size="1" type="uint" grade="established"/>
+    <field name="rx_par_err" start="5" size="1" type="uint" grade="established"/>
+    <field name="rx_mem_err" start="4" size="1" type="uint" grade="established"/>
+    <field name="rx_buf_oflo" start="3" size="1" type="uint" grade="established"/>
+    <field name="rx_oflo" start="2" size="1" type="uint" grade="established"/>
+    <field name="rx_thresh" start="1" size="1" type="uint" grade="established"/>
+    <field name="rx_timer" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="EMCR_FORMAT" size="4" grade="established" from="shipped IRIX public source: the IOC3 header and the Ethernet driver's init and reset routines; the shipped object stores the same 0xac start value">
+    <doc>Layout of the Ethernet MAC control register emcr (0xf0). Bit meanings beyond the names are inferred from the names; the write order that enables the MAC is in the Ethernet page.</doc>
+    <field name="rst" start="31" size="1" type="uint" grade="established"/>
+    <field name="arb_diag_idle" start="21" size="1" type="uint" grade="established"/>
+    <field name="arb_diag" start="18" size="3" type="uint" grade="inferred"/>
+    <field name="loopback" start="17" size="1" type="uint" grade="inferred"/>
+    <field name="rxen" start="16" size="1" type="uint" grade="established"/>
+    <field name="rxdmaen" start="15" size="1" type="uint" grade="established"/>
+    <field name="txen" start="14" size="1" type="uint" grade="established"/>
+    <field name="txdmaen" start="13" size="1" type="uint" grade="established"/>
+    <field name="bufsiz" start="12" size="1" type="uint" grade="inferred"/>
+    <field name="badpar" start="11" size="1" type="uint" grade="inferred"/>
+    <field name="rampar" start="9" size="1" type="uint" grade="inferred"/>
+    <field name="rxoff" start="3" size="6" type="uint" grade="established"/>
+    <field name="paden" start="2" size="1" type="uint" grade="established"/>
+    <field name="promisc" start="1" size="1" type="uint" grade="established"/>
+    <field name="duplex" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="ERCSR_FORMAT" size="4" grade="established" from="shipped IRIX public source: the IOC3 header and the Ethernet init routine">
+    <doc>Receive control and status ercsr (0xfc). The driver writes the receive threshold only.</doc>
+    <field name="diag_oflo" start="31" size="1" type="uint" grade="established"/>
+    <field name="rx_tmr" start="30" size="1" type="uint" grade="established"/>
+    <field name="thresh" start="0" size="9" type="uint" grade="established"/>
+  </struct>
+  <struct name="ERPIR_FORMAT" size="4" grade="established" from="shipped IRIX public source: the IOC3 header and the receive-refill and interrupt routines">
+    <doc>Receive produce index erpir (0x110). The index is a byte offset into the receive ring in steps of 8 (ring entry size). The consume index ercir (0x10c) has the same 12-bit position and is advanced by hardware.</doc>
+    <field name="arm" start="31" size="1" type="uint" grade="established"/>
+    <field name="produce" start="0" size="12" type="uint" grade="established"/>
+  </struct>
+  <struct name="ERX_ERR_FORMAT" size="4" grade="established" from="shipped IRIX public source: the IOC3 header and the receive routine">
+    <doc>Second word of a receive buffer: the MAC's receive status vector. The IRIX header gives each bit's vector name in its comment; only goodpkt, crcerr and codeerr are tested by the driver.</doc>
+    <field name="carrier" start="31" size="1" type="uint" grade="established"/>
+    <field name="goodpkt" start="30" size="1" type="uint" grade="established"/>
+    <field name="badpkt" start="29" size="1" type="uint" grade="established"/>
+    <field name="longevent" start="28" size="1" type="uint" grade="established"/>
+    <field name="broadcast" start="27" size="1" type="uint" grade="established"/>
+    <field name="multicast" start="26" size="1" type="uint" grade="established"/>
+    <field name="hilen" start="16" size="10" type="uint" grade="established"/>
+    <field name="lolen" start="12" size="3" type="uint" grade="established"/>
+    <field name="invpreamb" start="3" size="1" type="uint" grade="established"/>
+    <field name="coderr" start="2" size="1" type="uint" grade="established"/>
+    <field name="framerr" start="1" size="1" type="uint" grade="established"/>
+    <field name="crcerr" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="ERX_W0_FORMAT" size="4" grade="established" from="shipped IRIX public source: the IOC3 header and the receive routine">
+    <doc>First word of a receive buffer, written by hardware, big-endian in memory. Software zeroes it when it posts the buffer and tests valid first.</doc>
+    <field name="valid" start="31" size="1" type="uint" grade="established"/>
+    <field name="bytecnt" start="16" size="11" type="uint" grade="established"/>
+    <field name="ipcksum" start="0" size="16" type="uint" grade="established"/>
+  </struct>
+  <struct name="ETBR_L_FORMAT" size="4" grade="established" from="shipped IRIX public source: the IOC3 header and the Ethernet init routine">
+    <doc>Transmit ring base low etbr_l (0x12c). The ring is aligned to its own size.</doc>
+    <field name="base" start="14" size="18" type="uint" grade="established"/>
+    <field name="ringsz" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="ETCDC_FORMAT" size="4" grade="established" from="shipped IRIX public source: the IOC3 header and the counter-read routine">
+    <doc>Transmit collision and deferral counters etcdc (0x120). The driver reads it when a wrap interrupt fires and at reset.</doc>
+    <field name="defers" start="16" size="16" type="uint" grade="established"/>
+    <field name="collisions" start="0" size="16" type="uint" grade="established"/>
+  </struct>
+  <struct name="ETCIR_FORMAT" size="4" grade="established" from="shipped IRIX public source: the IOC3 header and the transmit-reclaim routine">
+    <doc>Transmit consume index etcir (0x130). The transmit produce index etpir (0x134) has the same 16-bit position. Both count bytes in steps of the 128-byte descriptor.</doc>
+    <field name="idle" start="31" size="1" type="uint" grade="established"/>
+    <field name="consume" start="0" size="16" type="uint" grade="established"/>
+  </struct>
+  <struct name="ETCSR_FORMAT" size="4" grade="established" from="shipped IRIX public source: the IOC3 header and the Ethernet init routine">
+    <doc>Transmit control and status etcsr (0x118): three 7-bit inter-frame gap fields.</doc>
+    <field name="notxclk" start="31" size="1" type="uint" grade="inferred"/>
+    <field name="ipgr2" start="16" size="7" type="uint" grade="established"/>
+    <field name="ipgr1" start="8" size="7" type="uint" grade="established"/>
+    <field name="ipgt" start="0" size="7" type="uint" grade="established"/>
+  </struct>
+  <struct name="ETX_BUFCNT_FORMAT" size="4" grade="established" from="shipped IRIX public source: the IOC3 header and the Ethernet transmit routine">
+    <doc>Second word of a transmit descriptor: how many bytes each of the three data sources supplies, in frame order inline, buffer 1, buffer 2.</doc>
+    <field name="b2cnt" start="20" size="11" type="uint" grade="established"/>
+    <field name="b1cnt" start="8" size="11" type="uint" grade="established"/>
+    <field name="d0cnt" start="0" size="7" type="uint" grade="established"/>
+  </struct>
+  <struct name="ETX_CMD_FORMAT" size="4" grade="established" from="shipped IRIX public source: the IOC3 header and the Ethernet transmit routine">
+    <doc>First word of a 128-byte transmit descriptor, big-endian in memory.</doc>
+    <field name="chkoff" start="20" size="7" type="uint" grade="established"/>
+    <field name="dochecksum" start="19" size="1" type="uint" grade="established"/>
+    <field name="b2v" start="18" size="1" type="uint" grade="established"/>
+    <field name="b1v" start="17" size="1" type="uint" grade="established"/>
+    <field name="d0v" start="16" size="1" type="uint" grade="established"/>
+    <field name="intwhendone" start="12" size="1" type="uint" grade="established"/>
+    <field name="bytecnt" start="0" size="11" type="uint" grade="established"/>
+  </struct>
   <struct name="GPCR_S_FORMAT" size="4" grade="inferred" from="shipped IRIX kernel binaries, per kudzu docs/nic.md">
     <doc>Layout of the general-purpose control set alias, gpcr_s (offset 0x34), as the shipped IRIX one-wire routine writes it. Before reading the address part the routine stores 0x200000 to the register address its caller passes, when that address is not null; with a null address it prints that it is bypassing the enable and goes on. The word is written whole, so bit 21 is the only bit the routine sets. That the store enables the one-wire path to the part is read from the routine's own message, and that a set alias leaves other bits alone is inferred from its name.</doc>
     <field name="nic_enable" start="21" size="1" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="KM_CSR_FORMAT" size="4" grade="established" from="shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the shipped object stores 0xc00000 at attach and sets bit 18 or 19 per port">
+    <doc>Keyboard and mouse control and status km_csr (0x9c). Where a bit's role is only its name, the name is the only evidence.</doc>
+    <field name="m_clamp_three" start="23" size="1" type="uint" grade="established"/>
+    <field name="k_clamp_three" start="22" size="1" type="uint" grade="established"/>
+    <field name="m_clamp_one" start="21" size="1" type="uint" grade="inferred"/>
+    <field name="k_clamp_one" start="20" size="1" type="uint" grade="inferred"/>
+    <field name="m_to_en" start="19" size="1" type="uint" grade="established"/>
+    <field name="k_to_en" start="18" size="1" type="uint" grade="established"/>
+    <field name="m_to" start="17" size="1" type="uint" grade="established"/>
+    <field name="k_to" start="16" size="1" type="uint" grade="established"/>
+    <field name="m_sm_idle" start="15" size="1" type="uint" grade="inferred"/>
+    <field name="k_sm_idle" start="14" size="1" type="uint" grade="inferred"/>
+    <field name="sim_mode" start="13" size="1" type="uint" grade="inferred"/>
+    <field name="emm_mode" start="12" size="1" type="uint" grade="inferred"/>
+    <field name="m_pull_clk" start="11" size="1" type="uint" grade="established"/>
+    <field name="m_pull_data" start="10" size="1" type="uint" grade="inferred"/>
+    <field name="m_clk" start="9" size="1" type="uint" grade="inferred"/>
+    <field name="m_data" start="8" size="1" type="uint" grade="inferred"/>
+    <field name="k_pull_clk" start="7" size="1" type="uint" grade="established"/>
+    <field name="k_pull_data" start="6" size="1" type="uint" grade="inferred"/>
+    <field name="k_clk" start="5" size="1" type="uint" grade="inferred"/>
+    <field name="k_data" start="4" size="1" type="uint" grade="inferred"/>
+    <field name="m_lcb" start="3" size="1" type="uint" grade="inferred"/>
+    <field name="k_lcb" start="2" size="1" type="uint" grade="inferred"/>
+    <field name="m_wrt_pend" start="1" size="1" type="uint" grade="established"/>
+    <field name="k_wrt_pend" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="KM_RD_FORMAT" size="4" grade="established" from="shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the public Linux keyboard driver at db2ddb871435 agrees">
+    <doc>Keyboard receive km_rx_kbd (0xa0) and mouse receive km_rx_mouse (0xa4). Up to three characters received since the last read; slot 0 is the oldest. A write goes to 0xa8 (keyboard) or 0xac (mouse) and carries the byte in bits 7:0. That a read empties the register is the drivers' expectation (inferred): both read it repeatedly until no valid bit is set.</doc>
+    <field name="valid0" start="31" size="1" type="uint" grade="established"/>
+    <field name="valid1" start="30" size="1" type="uint" grade="established"/>
+    <field name="valid2" start="29" size="1" type="uint" grade="established"/>
+    <field name="oflo" start="28" size="1" type="uint" grade="established"/>
+    <field name="mouse" start="27" size="1" type="uint" grade="inferred"/>
+    <field name="frame_err0" start="26" size="1" type="uint" grade="established"/>
+    <field name="frame_err1" start="25" size="1" type="uint" grade="established"/>
+    <field name="frame_err2" start="24" size="1" type="uint" grade="established"/>
+    <field name="data0" start="16" size="8" type="uint" grade="established"/>
+    <field name="data1" start="8" size="8" type="uint" grade="established"/>
+    <field name="data2" start="0" size="8" type="uint" grade="established"/>
+  </struct>
+  <struct name="MICR_FORMAT" size="4" grade="established" from="shipped IRIX public source: the IOC3 header and the MII read and write routines">
+    <doc>MII management control micr (0x148). Read data is in midr_r (0x14c) and write data in midr_w (0x150), 16 bits each.</doc>
+    <field name="busy" start="11" size="1" type="uint" grade="established"/>
+    <field name="readtrig" start="10" size="1" type="uint" grade="established"/>
+    <field name="phyaddr" start="5" size="5" type="uint" grade="established"/>
+    <field name="regaddr" start="0" size="5" type="uint" grade="established"/>
   </struct>
   <constant name="GPCR_S_MICROLAN_ROUTE_BIT" value="0x200000" grade="inferred"/>
   <constant name="GPCR_S_NIC_ENABLE_WORD" value="0x200000" grade="inferred"/>

@@ -161,3 +161,249 @@ doc = "Layout of the general-purpose control set alias, gpcr_s (offset 0x34), as
 
 [words.GPCR_S_FORMAT.fields]
 nic_enable = { bits = [21, 21], grade = "inferred" }
+
+# Ethernet MAC register layouts and DMA formats. Each word describes the register or memory structure
+# its doc names; the register itself is a census row in registers.toml.
+[words.EMCR_FORMAT]
+width = 32
+grade = "established"
+from = "shipped IRIX public source: the IOC3 header and the Ethernet driver's init and reset routines; the shipped object stores the same 0xac start value"
+doc = "Layout of the Ethernet MAC control register emcr (0xf0). Bit meanings beyond the names are inferred from the names; the write order that enables the MAC is in the Ethernet page."
+
+[words.EMCR_FORMAT.fields]
+duplex = { bits = [0, 0], grade = "established", doc = "full duplex" }
+promisc = { bits = [1, 1], grade = "established", doc = "receive every frame" }
+paden = { bits = [2, 2], grade = "established", doc = "pad short transmitted frames" }
+rxoff = { bits = [8, 3], grade = "established", doc = "offset of the frame inside the receive buffer, in halfwords, counted from the buffer start" }
+rampar = { bits = [9, 9], grade = "inferred", from = "bit name in the IRIX header and its use in the buffer-RAM probe", doc = "buffer RAM parity enable" }
+badpar = { bits = [11, 11], grade = "inferred", from = "bit name in the IRIX header; no routine reads it", doc = "bad parity seen" }
+bufsiz = { bits = [12, 12], grade = "inferred", from = "bit name in the IRIX header and its use in the buffer-RAM probe", doc = "selects the larger buffer RAM size" }
+txdmaen = { bits = [13, 13], grade = "established", doc = "transmit DMA enable" }
+txen = { bits = [14, 14], grade = "established", doc = "transmitter enable" }
+rxdmaen = { bits = [15, 15], grade = "established", doc = "receive DMA enable" }
+rxen = { bits = [16, 16], grade = "established", doc = "receiver enable" }
+loopback = { bits = [17, 17], grade = "inferred", from = "bit name in the IRIX header; no shipped routine sets it", doc = "internal loopback" }
+arb_diag = { bits = [20, 18], grade = "inferred", from = "bit name in the IRIX header", doc = "arbiter diagnostic field" }
+arb_diag_idle = { bits = [21, 21], grade = "established", doc = "reads 1 when the Ethernet engine is idle; the reset routine polls it after setting rst" }
+rst = { bits = [31, 31], grade = "established", doc = "reset the Ethernet block; software writes it alone, waits for arb_diag_idle, then writes 0" }
+
+[words.EISR_FORMAT]
+width = 32
+grade = "established"
+from = "shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register"
+doc = "Bit assignment shared by the Ethernet interrupt status register eisr (0xf4, acknowledged by writing a one back) and the enable register eier (0xf8). Bit 16 is the only named source the driver leaves disabled. The hardware condition behind each source is inferred from its name."
+
+[words.EISR_FORMAT.fields]
+rx_timer = { bits = [0, 0], grade = "established", doc = "receive timer expired" }
+rx_thresh = { bits = [1, 1], grade = "established", doc = "receive threshold reached" }
+rx_oflo = { bits = [2, 2], grade = "established", doc = "receive overflow; the driver reinitialises the interface" }
+rx_buf_oflo = { bits = [3, 3], grade = "established", doc = "receive buffer RAM overflow; the driver reinitialises" }
+rx_mem_err = { bits = [4, 4], grade = "established", doc = "receive PCI error; the driver reinitialises" }
+rx_par_err = { bits = [5, 5], grade = "established", doc = "receive buffer RAM parity error; the driver reinitialises" }
+tx_empty = { bits = [16, 16], grade = "established", doc = "transmit ring empty; the driver never enables it" }
+tx_rtry = { bits = [17, 17], grade = "established", doc = "transmit retry limit exceeded (excessive collisions); counted only" }
+tx_ex_def = { bits = [18, 18], grade = "established", doc = "excessive deferral; counted only" }
+tx_lcol = { bits = [19, 19], grade = "established", doc = "late collision; counted only" }
+tx_giant = { bits = [20, 20], grade = "established", doc = "oversized transmit frame; counted only" }
+tx_buf_uflo = { bits = [21, 21], grade = "established", doc = "transmit buffer RAM underflow; the driver reinitialises" }
+tx_explicit = { bits = [22, 22], grade = "established", doc = "a descriptor that asked for an interrupt when done has completed" }
+tx_coll_wrap = { bits = [23, 23], grade = "established", doc = "collision counter wrapped; the driver reads the counter" }
+tx_defer_wrap = { bits = [24, 24], grade = "established", doc = "deferral counter wrapped; the driver reads the counter" }
+tx_mem_err = { bits = [25, 25], grade = "established", doc = "transmit PCI error; the driver reinitialises" }
+tx_par_err = { bits = [26, 26], grade = "established", doc = "transmit buffer RAM parity error; the driver reinitialises" }
+
+[words.ERCSR_FORMAT]
+width = 32
+grade = "established"
+from = "shipped IRIX public source: the IOC3 header and the Ethernet init routine"
+doc = "Receive control and status ercsr (0xfc). The driver writes the receive threshold only."
+
+[words.ERCSR_FORMAT.fields]
+thresh = { bits = [8, 0], grade = "established", doc = "receive interrupt threshold, in buffers; the driver writes the buffer count divided by a tunable" }
+rx_tmr = { bits = [30, 30], grade = "established", from = "the IRIX header names it as a simulation aid", doc = "simulation only" }
+diag_oflo = { bits = [31, 31], grade = "established", from = "the IRIX header names it as a simulation aid", doc = "simulation only" }
+
+[words.ERPIR_FORMAT]
+width = 32
+grade = "established"
+from = "shipped IRIX public source: the IOC3 header and the receive-refill and interrupt routines"
+doc = "Receive produce index erpir (0x110). The index is a byte offset into the receive ring in steps of 8 (ring entry size). The consume index ercir (0x10c) has the same 12-bit position and is advanced by hardware."
+
+[words.ERPIR_FORMAT.fields]
+produce = { bits = [11, 0], grade = "established", doc = "byte offset of the next ring slot software will fill" }
+arm = { bits = [31, 31], grade = "established", doc = "arms the receive timer; the interrupt path writes it on every re-arm and the refill path writes the index without it" }
+
+[words.ETCSR_FORMAT]
+width = 32
+grade = "established"
+from = "shipped IRIX public source: the IOC3 header and the Ethernet init routine"
+doc = "Transmit control and status etcsr (0x118): three 7-bit inter-frame gap fields."
+
+[words.ETCSR_FORMAT.fields]
+ipgt = { bits = [6, 0], grade = "established", doc = "back-to-back inter-frame gap" }
+ipgr1 = { bits = [14, 8], grade = "established", doc = "first part of the receive-to-transmit gap" }
+ipgr2 = { bits = [22, 16], grade = "established", doc = "second part of the receive-to-transmit gap" }
+notxclk = { bits = [31, 31], grade = "inferred", from = "bit name in the IRIX header; no routine reads it", doc = "no transmit clock from the PHY" }
+
+[words.ETBR_L_FORMAT]
+width = 32
+grade = "established"
+from = "shipped IRIX public source: the IOC3 header and the Ethernet init routine"
+doc = "Transmit ring base low etbr_l (0x12c). The ring is aligned to its own size."
+
+[words.ETBR_L_FORMAT.fields]
+ringsz = { bits = [0, 0], grade = "established", doc = "0 for 128 descriptors, 1 for 512; the IRIX driver sets 1" }
+base = { bits = [31, 14], grade = "established", doc = "ring base bits 31:14" }
+
+[words.ETCIR_FORMAT]
+width = 32
+grade = "established"
+from = "shipped IRIX public source: the IOC3 header and the transmit-reclaim routine"
+doc = "Transmit consume index etcir (0x130). The transmit produce index etpir (0x134) has the same 16-bit position. Both count bytes in steps of the 128-byte descriptor."
+
+[words.ETCIR_FORMAT.fields]
+consume = { bits = [15, 0], grade = "established", doc = "byte offset of the next descriptor hardware will send" }
+idle = { bits = [31, 31], grade = "established", from = "the IRIX header names the bit; its use as a transmit-idle flag is the name's meaning", doc = "transmitter idle" }
+
+[words.ETCDC_FORMAT]
+width = 32
+grade = "established"
+from = "shipped IRIX public source: the IOC3 header and the counter-read routine"
+doc = "Transmit collision and deferral counters etcdc (0x120). The driver reads it when a wrap interrupt fires and at reset."
+
+[words.ETCDC_FORMAT.fields]
+collisions = { bits = [15, 0], grade = "established", doc = "collision count" }
+defers = { bits = [31, 16], grade = "established", doc = "deferral count" }
+
+[words.EBIR_FORMAT]
+width = 32
+grade = "inferred"
+from = "bit positions from the IRIX header; no shipped routine reads the register except a debug dump"
+doc = "Buffer RAM index ebir (0x124): internal produce and consume positions of the transmit and receive buffers."
+
+[words.EBIR_FORMAT.fields]
+txbufprod = { bits = [4, 0], grade = "inferred" }
+txbufcons = { bits = [12, 8], grade = "inferred" }
+rxbufprod = { bits = [22, 14], grade = "inferred" }
+rxbufcons = { bits = [31, 23], grade = "inferred" }
+
+[words.MICR_FORMAT]
+width = 32
+grade = "established"
+from = "shipped IRIX public source: the IOC3 header and the MII read and write routines"
+doc = "MII management control micr (0x148). Read data is in midr_r (0x14c) and write data in midr_w (0x150), 16 bits each."
+
+[words.MICR_FORMAT.fields]
+regaddr = { bits = [4, 0], grade = "established", doc = "PHY register number" }
+phyaddr = { bits = [9, 5], grade = "established", doc = "PHY address" }
+readtrig = { bits = [10, 10], grade = "established", doc = "start a read" }
+busy = { bits = [11, 11], grade = "established", doc = "transaction in progress" }
+
+[words.ETX_CMD_FORMAT]
+width = 32
+grade = "established"
+from = "shipped IRIX public source: the IOC3 header and the Ethernet transmit routine"
+doc = "First word of a 128-byte transmit descriptor, big-endian in memory."
+
+[words.ETX_CMD_FORMAT.fields]
+bytecnt = { bits = [10, 0], grade = "established", doc = "total frame length the driver supplies: payload plus the 14-byte Ethernet header, CRC not counted (that the MAC appends it is inferred)" }
+intwhendone = { bits = [12, 12], grade = "established", doc = "raise the explicit-completion interrupt when this descriptor is done" }
+d0v = { bits = [16, 16], grade = "established", doc = "inline data area holds frame bytes" }
+b1v = { bits = [17, 17], grade = "established", doc = "buffer 1 pointer is valid" }
+b2v = { bits = [18, 18], grade = "established", doc = "buffer 2 pointer is valid" }
+dochecksum = { bits = [19, 19], grade = "established", doc = "insert a TCP or UDP checksum" }
+chkoff = { bits = [26, 20], grade = "established", doc = "byte offset of the checksum field in the frame" }
+
+[words.ETX_BUFCNT_FORMAT]
+width = 32
+grade = "established"
+from = "shipped IRIX public source: the IOC3 header and the Ethernet transmit routine"
+doc = "Second word of a transmit descriptor: how many bytes each of the three data sources supplies, in frame order inline, buffer 1, buffer 2."
+
+[words.ETX_BUFCNT_FORMAT.fields]
+d0cnt = { bits = [6, 0], grade = "established", doc = "bytes taken from the inline area" }
+b1cnt = { bits = [18, 8], grade = "established", doc = "bytes taken from buffer 1" }
+b2cnt = { bits = [30, 20], grade = "established", doc = "bytes taken from buffer 2" }
+
+[words.ERX_W0_FORMAT]
+width = 32
+grade = "established"
+from = "shipped IRIX public source: the IOC3 header and the receive routine"
+doc = "First word of a receive buffer, written by hardware, big-endian in memory. Software zeroes it when it posts the buffer and tests valid first."
+
+[words.ERX_W0_FORMAT.fields]
+ipcksum = { bits = [15, 0], grade = "established", doc = "partial IP checksum the driver finishes for TCP and UDP" }
+bytecnt = { bits = [26, 16], grade = "established", doc = "frame length including the 4-byte CRC" }
+valid = { bits = [31, 31], grade = "established", doc = "hardware has completed this buffer" }
+
+[words.ERX_ERR_FORMAT]
+width = 32
+grade = "established"
+from = "shipped IRIX public source: the IOC3 header and the receive routine"
+doc = "Second word of a receive buffer: the MAC's receive status vector. The IRIX header gives each bit's vector name in its comment; only goodpkt, crcerr and codeerr are tested by the driver."
+
+[words.ERX_ERR_FORMAT.fields]
+crcerr = { bits = [0, 0], grade = "established", doc = "CRC error" }
+framerr = { bits = [1, 1], grade = "established", doc = "framing error" }
+coderr = { bits = [2, 2], grade = "established", doc = "coding error" }
+invpreamb = { bits = [3, 3], grade = "established", doc = "invalid preamble" }
+lolen = { bits = [14, 12], grade = "established", doc = "low three bits of the frame length" }
+hilen = { bits = [25, 16], grade = "established", doc = "high ten bits of the frame length" }
+multicast = { bits = [26, 26], grade = "established", doc = "multicast frame" }
+broadcast = { bits = [27, 27], grade = "established", doc = "broadcast frame" }
+longevent = { bits = [28, 28], grade = "established", doc = "long event" }
+badpkt = { bits = [29, 29], grade = "established", doc = "frame had an error" }
+goodpkt = { bits = [30, 30], grade = "established", doc = "frame is good; the driver drops any frame without it" }
+carrier = { bits = [31, 31], grade = "established", doc = "carrier event" }
+
+# Keyboard and mouse port.
+[words.KM_CSR_FORMAT]
+width = 32
+grade = "established"
+from = "shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the shipped object stores 0xc00000 at attach and sets bit 18 or 19 per port"
+doc = "Keyboard and mouse control and status km_csr (0x9c). Where a bit's role is only its name, the name is the only evidence."
+
+[words.KM_CSR_FORMAT.fields]
+k_wrt_pend = { bits = [0, 0], grade = "established", doc = "keyboard port is transmitting or resetting; the driver polls it before a write" }
+m_wrt_pend = { bits = [1, 1], grade = "established", doc = "mouse port is transmitting or resetting" }
+k_lcb = { bits = [2, 2], grade = "inferred", from = "bit name in the IRIX header; no routine reads it", doc = "line control bit of the last keyboard write" }
+m_lcb = { bits = [3, 3], grade = "inferred", from = "bit name in the IRIX header; no routine reads it", doc = "line control bit of the last mouse write" }
+k_data = { bits = [4, 4], grade = "inferred", from = "bit name in the IRIX header", doc = "state of the keyboard data line" }
+k_clk = { bits = [5, 5], grade = "inferred", from = "bit name in the IRIX header", doc = "state of the keyboard clock line" }
+k_pull_data = { bits = [6, 6], grade = "inferred", from = "bit name in the IRIX header", doc = "pull the keyboard data line low" }
+k_pull_clk = { bits = [7, 7], grade = "established", doc = "pull the keyboard clock line low; the interrupt routine sets it for 1.6 ms to unstick a port, then clears it" }
+m_data = { bits = [8, 8], grade = "inferred", from = "bit name in the IRIX header", doc = "state of the mouse data line" }
+m_clk = { bits = [9, 9], grade = "inferred", from = "bit name in the IRIX header", doc = "state of the mouse clock line" }
+m_pull_data = { bits = [10, 10], grade = "inferred", from = "bit name in the IRIX header", doc = "pull the mouse data line low" }
+m_pull_clk = { bits = [11, 11], grade = "established", doc = "pull the mouse clock line low; same use as the keyboard bit" }
+emm_mode = { bits = [12, 12], grade = "inferred", from = "bit name in the IRIX header; no routine sets it", doc = "emulation mode" }
+sim_mode = { bits = [13, 13], grade = "inferred", from = "bit name in the IRIX header; no routine sets it", doc = "clock times eight, for simulation" }
+k_sm_idle = { bits = [14, 14], grade = "inferred", from = "bit name in the IRIX header", doc = "keyboard state machine idle" }
+m_sm_idle = { bits = [15, 15], grade = "inferred", from = "bit name in the IRIX header", doc = "mouse state machine idle" }
+k_to = { bits = [16, 16], grade = "established", doc = "keyboard port has been trying to send or receive too long; with k_to_en it raises the keyboard and mouse interrupt" }
+m_to = { bits = [17, 17], grade = "established", doc = "same for the mouse port" }
+k_to_en = { bits = [18, 18], grade = "established", doc = "enable k_to as an interrupt cause; the driver sets it once a keyboard is found and clears it after a stuck-port recovery" }
+m_to_en = { bits = [19, 19], grade = "established", doc = "enable m_to as an interrupt cause" }
+k_clamp_one = { bits = [20, 20], grade = "inferred", from = "bit name in the IRIX header; no routine sets it", doc = "hold the keyboard clock low after one received character" }
+m_clamp_one = { bits = [21, 21], grade = "inferred", from = "bit name in the IRIX header; no routine sets it", doc = "hold the mouse clock low after one received character" }
+k_clamp_three = { bits = [22, 22], grade = "established", doc = "hold the keyboard clock low after three received characters; the driver sets it at attach" }
+m_clamp_three = { bits = [23, 23], grade = "established", doc = "hold the mouse clock low after three received characters; the driver sets it at attach" }
+
+[words.KM_RD_FORMAT]
+width = 32
+grade = "established"
+from = "shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the public Linux keyboard driver at db2ddb871435 agrees"
+doc = "Keyboard receive km_rx_kbd (0xa0) and mouse receive km_rx_mouse (0xa4). Up to three characters received since the last read; slot 0 is the oldest. A write goes to 0xa8 (keyboard) or 0xac (mouse) and carries the byte in bits 7:0. That a read empties the register is the drivers' expectation (inferred): both read it repeatedly until no valid bit is set."
+
+[words.KM_RD_FORMAT.fields]
+data2 = { bits = [7, 0], grade = "established", doc = "third character" }
+data1 = { bits = [15, 8], grade = "established", doc = "second character" }
+data0 = { bits = [23, 16], grade = "established", doc = "first (oldest) character" }
+frame_err2 = { bits = [24, 24], grade = "established", doc = "framing or parity error in the third character" }
+frame_err1 = { bits = [25, 25], grade = "established", doc = "framing or parity error in the second character" }
+frame_err0 = { bits = [26, 26], grade = "established", doc = "framing or parity error in the first character" }
+mouse = { bits = [27, 27], grade = "inferred", from = "bit name in the IRIX header; the drivers pick the port by register, not by this bit", doc = "0 if from the keyboard, 1 if from the mouse" }
+oflo = { bits = [28, 28], grade = "established", doc = "a fourth character arrived before the read" }
+valid2 = { bits = [29, 29], grade = "established", doc = "third character valid" }
+valid1 = { bits = [30, 30], grade = "established", doc = "second character valid" }
+valid0 = { bits = [31, 31], grade = "established", doc = "first character valid" }

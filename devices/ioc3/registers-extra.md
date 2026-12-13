@@ -1,7 +1,7 @@
 <!-- generated from devices/ioc3/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 c59900e6424ca5a2f7eb294332632d0801a78dc80e6e82309d0f37c86c0b0889 -->
+<!-- input sha256 6bad26ddfbd52e6c7e453ef5568c5550d6392009d7b5e4897b19fad69981b245 -->
 
 # IOC3 registers outside the census
 
@@ -63,7 +63,190 @@ The 32-bit microlan control register the shipped IRIX one-wire access routine dr
 
 | Word | Width | Grade | Source |
 |---|---|---|---|
+| `EBIR_FORMAT` | 32 | inferred |  |
+| `EISR_FORMAT` | 32 | established | shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register |
+| `EMCR_FORMAT` | 32 | established | shipped IRIX public source: the IOC3 header and the Ethernet driver's init and reset routines; the shipped object stores the same 0xac start value |
+| `ERCSR_FORMAT` | 32 | established | shipped IRIX public source: the IOC3 header and the Ethernet init routine |
+| `ERPIR_FORMAT` | 32 | established | shipped IRIX public source: the IOC3 header and the receive-refill and interrupt routines |
+| `ERX_ERR_FORMAT` | 32 | established | shipped IRIX public source: the IOC3 header and the receive routine |
+| `ERX_W0_FORMAT` | 32 | established | shipped IRIX public source: the IOC3 header and the receive routine |
+| `ETBR_L_FORMAT` | 32 | established | shipped IRIX public source: the IOC3 header and the Ethernet init routine |
+| `ETCDC_FORMAT` | 32 | established | shipped IRIX public source: the IOC3 header and the counter-read routine |
+| `ETCIR_FORMAT` | 32 | established | shipped IRIX public source: the IOC3 header and the transmit-reclaim routine |
+| `ETCSR_FORMAT` | 32 | established | shipped IRIX public source: the IOC3 header and the Ethernet init routine |
+| `ETX_BUFCNT_FORMAT` | 32 | established | shipped IRIX public source: the IOC3 header and the Ethernet transmit routine |
+| `ETX_CMD_FORMAT` | 32 | established | shipped IRIX public source: the IOC3 header and the Ethernet transmit routine |
 | `GPCR_S_FORMAT` | 32 | inferred | shipped IRIX kernel binaries, per kudzu docs/nic.md |
+| `KM_CSR_FORMAT` | 32 | established | shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the shipped object stores 0xc00000 at attach and sets bit 18 or 19 per port |
+| `KM_RD_FORMAT` | 32 | established | shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the public Linux keyboard driver at db2ddb871435 agrees |
+| `MICR_FORMAT` | 32 | established | shipped IRIX public source: the IOC3 header and the MII read and write routines |
+
+### Word `EBIR_FORMAT`
+
+Buffer RAM index ebir (0x124): internal produce and consume positions of the transmit and receive buffers.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:23 | `rxbufcons` | inferred |  |  |  |
+| 22:14 | `rxbufprod` | inferred |  |  |  |
+| 12:8 | `txbufcons` | inferred |  |  |  |
+| 4:0 | `txbufprod` | inferred |  |  |  |
+
+### Word `EISR_FORMAT`
+
+Bit assignment shared by the Ethernet interrupt status register eisr (0xf4, acknowledged by writing a one back) and the enable register eier (0xf8). Bit 16 is the only named source the driver leaves disabled. The hardware condition behind each source is inferred from its name.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 26 | `tx_par_err` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register | transmit buffer RAM parity error; the driver reinitialises |
+| 25 | `tx_mem_err` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register | transmit PCI error; the driver reinitialises |
+| 24 | `tx_defer_wrap` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register | deferral counter wrapped; the driver reads the counter |
+| 23 | `tx_coll_wrap` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register | collision counter wrapped; the driver reads the counter |
+| 22 | `tx_explicit` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register | a descriptor that asked for an interrupt when done has completed |
+| 21 | `tx_buf_uflo` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register | transmit buffer RAM underflow; the driver reinitialises |
+| 20 | `tx_giant` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register | oversized transmit frame; counted only |
+| 19 | `tx_lcol` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register | late collision; counted only |
+| 18 | `tx_ex_def` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register | excessive deferral; counted only |
+| 17 | `tx_rtry` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register | transmit retry limit exceeded (excessive collisions); counted only |
+| 16 | `tx_empty` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register | transmit ring empty; the driver never enables it |
+| 5 | `rx_par_err` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register | receive buffer RAM parity error; the driver reinitialises |
+| 4 | `rx_mem_err` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register | receive PCI error; the driver reinitialises |
+| 3 | `rx_buf_oflo` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register | receive buffer RAM overflow; the driver reinitialises |
+| 2 | `rx_oflo` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register | receive overflow; the driver reinitialises the interface |
+| 1 | `rx_thresh` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register | receive threshold reached |
+| 0 | `rx_timer` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register | receive timer expired |
+
+### Word `EMCR_FORMAT`
+
+Layout of the Ethernet MAC control register emcr (0xf0). Bit meanings beyond the names are inferred from the names; the write order that enables the MAC is in the Ethernet page.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `rst` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet driver's init and reset routines; the shipped object stores the same 0xac start value | reset the Ethernet block; software writes it alone, waits for arb_diag_idle, then writes 0 |
+| 21 | `arb_diag_idle` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet driver's init and reset routines; the shipped object stores the same 0xac start value | reads 1 when the Ethernet engine is idle; the reset routine polls it after setting rst |
+| 20:18 | `arb_diag` | inferred |  |  | arbiter diagnostic field |
+| 17 | `loopback` | inferred |  |  | internal loopback |
+| 16 | `rxen` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet driver's init and reset routines; the shipped object stores the same 0xac start value | receiver enable |
+| 15 | `rxdmaen` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet driver's init and reset routines; the shipped object stores the same 0xac start value | receive DMA enable |
+| 14 | `txen` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet driver's init and reset routines; the shipped object stores the same 0xac start value | transmitter enable |
+| 13 | `txdmaen` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet driver's init and reset routines; the shipped object stores the same 0xac start value | transmit DMA enable |
+| 12 | `bufsiz` | inferred |  |  | selects the larger buffer RAM size |
+| 11 | `badpar` | inferred |  |  | bad parity seen |
+| 9 | `rampar` | inferred |  |  | buffer RAM parity enable |
+| 8:3 | `rxoff` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet driver's init and reset routines; the shipped object stores the same 0xac start value | offset of the frame inside the receive buffer, in halfwords, counted from the buffer start |
+| 2 | `paden` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet driver's init and reset routines; the shipped object stores the same 0xac start value | pad short transmitted frames |
+| 1 | `promisc` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet driver's init and reset routines; the shipped object stores the same 0xac start value | receive every frame |
+| 0 | `duplex` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet driver's init and reset routines; the shipped object stores the same 0xac start value | full duplex |
+
+### Word `ERCSR_FORMAT`
+
+Receive control and status ercsr (0xfc). The driver writes the receive threshold only.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `diag_oflo` | established |  |  | simulation only |
+| 30 | `rx_tmr` | established |  |  | simulation only |
+| 8:0 | `thresh` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet init routine | receive interrupt threshold, in buffers; the driver writes the buffer count divided by a tunable |
+
+### Word `ERPIR_FORMAT`
+
+Receive produce index erpir (0x110). The index is a byte offset into the receive ring in steps of 8 (ring entry size). The consume index ercir (0x10c) has the same 12-bit position and is advanced by hardware.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `arm` | established |  | shipped IRIX public source: the IOC3 header and the receive-refill and interrupt routines | arms the receive timer; the interrupt path writes it on every re-arm and the refill path writes the index without it |
+| 11:0 | `produce` | established |  | shipped IRIX public source: the IOC3 header and the receive-refill and interrupt routines | byte offset of the next ring slot software will fill |
+
+### Word `ERX_ERR_FORMAT`
+
+Second word of a receive buffer: the MAC's receive status vector. The IRIX header gives each bit's vector name in its comment; only goodpkt, crcerr and codeerr are tested by the driver.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `carrier` | established |  | shipped IRIX public source: the IOC3 header and the receive routine | carrier event |
+| 30 | `goodpkt` | established |  | shipped IRIX public source: the IOC3 header and the receive routine | frame is good; the driver drops any frame without it |
+| 29 | `badpkt` | established |  | shipped IRIX public source: the IOC3 header and the receive routine | frame had an error |
+| 28 | `longevent` | established |  | shipped IRIX public source: the IOC3 header and the receive routine | long event |
+| 27 | `broadcast` | established |  | shipped IRIX public source: the IOC3 header and the receive routine | broadcast frame |
+| 26 | `multicast` | established |  | shipped IRIX public source: the IOC3 header and the receive routine | multicast frame |
+| 25:16 | `hilen` | established |  | shipped IRIX public source: the IOC3 header and the receive routine | high ten bits of the frame length |
+| 14:12 | `lolen` | established |  | shipped IRIX public source: the IOC3 header and the receive routine | low three bits of the frame length |
+| 3 | `invpreamb` | established |  | shipped IRIX public source: the IOC3 header and the receive routine | invalid preamble |
+| 2 | `coderr` | established |  | shipped IRIX public source: the IOC3 header and the receive routine | coding error |
+| 1 | `framerr` | established |  | shipped IRIX public source: the IOC3 header and the receive routine | framing error |
+| 0 | `crcerr` | established |  | shipped IRIX public source: the IOC3 header and the receive routine | CRC error |
+
+### Word `ERX_W0_FORMAT`
+
+First word of a receive buffer, written by hardware, big-endian in memory. Software zeroes it when it posts the buffer and tests valid first.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `valid` | established |  | shipped IRIX public source: the IOC3 header and the receive routine | hardware has completed this buffer |
+| 26:16 | `bytecnt` | established |  | shipped IRIX public source: the IOC3 header and the receive routine | frame length including the 4-byte CRC |
+| 15:0 | `ipcksum` | established |  | shipped IRIX public source: the IOC3 header and the receive routine | partial IP checksum the driver finishes for TCP and UDP |
+
+### Word `ETBR_L_FORMAT`
+
+Transmit ring base low etbr_l (0x12c). The ring is aligned to its own size.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:14 | `base` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet init routine | ring base bits 31:14 |
+| 0 | `ringsz` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet init routine | 0 for 128 descriptors, 1 for 512; the IRIX driver sets 1 |
+
+### Word `ETCDC_FORMAT`
+
+Transmit collision and deferral counters etcdc (0x120). The driver reads it when a wrap interrupt fires and at reset.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:16 | `defers` | established |  | shipped IRIX public source: the IOC3 header and the counter-read routine | deferral count |
+| 15:0 | `collisions` | established |  | shipped IRIX public source: the IOC3 header and the counter-read routine | collision count |
+
+### Word `ETCIR_FORMAT`
+
+Transmit consume index etcir (0x130). The transmit produce index etpir (0x134) has the same 16-bit position. Both count bytes in steps of the 128-byte descriptor.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `idle` | established |  |  | transmitter idle |
+| 15:0 | `consume` | established |  | shipped IRIX public source: the IOC3 header and the transmit-reclaim routine | byte offset of the next descriptor hardware will send |
+
+### Word `ETCSR_FORMAT`
+
+Transmit control and status etcsr (0x118): three 7-bit inter-frame gap fields.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `notxclk` | inferred |  |  | no transmit clock from the PHY |
+| 22:16 | `ipgr2` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet init routine | second part of the receive-to-transmit gap |
+| 14:8 | `ipgr1` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet init routine | first part of the receive-to-transmit gap |
+| 6:0 | `ipgt` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet init routine | back-to-back inter-frame gap |
+
+### Word `ETX_BUFCNT_FORMAT`
+
+Second word of a transmit descriptor: how many bytes each of the three data sources supplies, in frame order inline, buffer 1, buffer 2.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 30:20 | `b2cnt` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet transmit routine | bytes taken from buffer 2 |
+| 18:8 | `b1cnt` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet transmit routine | bytes taken from buffer 1 |
+| 6:0 | `d0cnt` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet transmit routine | bytes taken from the inline area |
+
+### Word `ETX_CMD_FORMAT`
+
+First word of a 128-byte transmit descriptor, big-endian in memory.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 26:20 | `chkoff` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet transmit routine | byte offset of the checksum field in the frame |
+| 19 | `dochecksum` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet transmit routine | insert a TCP or UDP checksum |
+| 18 | `b2v` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet transmit routine | buffer 2 pointer is valid |
+| 17 | `b1v` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet transmit routine | buffer 1 pointer is valid |
+| 16 | `d0v` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet transmit routine | inline data area holds frame bytes |
+| 12 | `intwhendone` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet transmit routine | raise the explicit-completion interrupt when this descriptor is done |
+| 10:0 | `bytecnt` | established |  | shipped IRIX public source: the IOC3 header and the Ethernet transmit routine | total frame length the driver supplies: payload plus the 14-byte Ethernet header, CRC not counted (that the MAC appends it is inferred) |
 
 ### Word `GPCR_S_FORMAT`
 
@@ -72,6 +255,66 @@ Layout of the general-purpose control set alias, gpcr_s (offset 0x34), as the sh
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 21 | `nic_enable` | inferred |  | shipped IRIX kernel binaries, per kudzu docs/nic.md |  |
+
+### Word `KM_CSR_FORMAT`
+
+Keyboard and mouse control and status km_csr (0x9c). Where a bit's role is only its name, the name is the only evidence.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 23 | `m_clamp_three` | established |  | shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the shipped object stores 0xc00000 at attach and sets bit 18 or 19 per port | hold the mouse clock low after three received characters; the driver sets it at attach |
+| 22 | `k_clamp_three` | established |  | shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the shipped object stores 0xc00000 at attach and sets bit 18 or 19 per port | hold the keyboard clock low after three received characters; the driver sets it at attach |
+| 21 | `m_clamp_one` | inferred |  |  | hold the mouse clock low after one received character |
+| 20 | `k_clamp_one` | inferred |  |  | hold the keyboard clock low after one received character |
+| 19 | `m_to_en` | established |  | shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the shipped object stores 0xc00000 at attach and sets bit 18 or 19 per port | enable m_to as an interrupt cause |
+| 18 | `k_to_en` | established |  | shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the shipped object stores 0xc00000 at attach and sets bit 18 or 19 per port | enable k_to as an interrupt cause; the driver sets it once a keyboard is found and clears it after a stuck-port recovery |
+| 17 | `m_to` | established |  | shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the shipped object stores 0xc00000 at attach and sets bit 18 or 19 per port | same for the mouse port |
+| 16 | `k_to` | established |  | shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the shipped object stores 0xc00000 at attach and sets bit 18 or 19 per port | keyboard port has been trying to send or receive too long; with k_to_en it raises the keyboard and mouse interrupt |
+| 15 | `m_sm_idle` | inferred |  |  | mouse state machine idle |
+| 14 | `k_sm_idle` | inferred |  |  | keyboard state machine idle |
+| 13 | `sim_mode` | inferred |  |  | clock times eight, for simulation |
+| 12 | `emm_mode` | inferred |  |  | emulation mode |
+| 11 | `m_pull_clk` | established |  | shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the shipped object stores 0xc00000 at attach and sets bit 18 or 19 per port | pull the mouse clock line low; same use as the keyboard bit |
+| 10 | `m_pull_data` | inferred |  |  | pull the mouse data line low |
+| 9 | `m_clk` | inferred |  |  | state of the mouse clock line |
+| 8 | `m_data` | inferred |  |  | state of the mouse data line |
+| 7 | `k_pull_clk` | established |  | shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the shipped object stores 0xc00000 at attach and sets bit 18 or 19 per port | pull the keyboard clock line low; the interrupt routine sets it for 1.6 ms to unstick a port, then clears it |
+| 6 | `k_pull_data` | inferred |  |  | pull the keyboard data line low |
+| 5 | `k_clk` | inferred |  |  | state of the keyboard clock line |
+| 4 | `k_data` | inferred |  |  | state of the keyboard data line |
+| 3 | `m_lcb` | inferred |  |  | line control bit of the last mouse write |
+| 2 | `k_lcb` | inferred |  |  | line control bit of the last keyboard write |
+| 1 | `m_wrt_pend` | established |  | shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the shipped object stores 0xc00000 at attach and sets bit 18 or 19 per port | mouse port is transmitting or resetting |
+| 0 | `k_wrt_pend` | established |  | shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the shipped object stores 0xc00000 at attach and sets bit 18 or 19 per port | keyboard port is transmitting or resetting; the driver polls it before a write |
+
+### Word `KM_RD_FORMAT`
+
+Keyboard receive km_rx_kbd (0xa0) and mouse receive km_rx_mouse (0xa4). Up to three characters received since the last read; slot 0 is the oldest. A write goes to 0xa8 (keyboard) or 0xac (mouse) and carries the byte in bits 7:0. That a read empties the register is the drivers' expectation (inferred): both read it repeatedly until no valid bit is set.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `valid0` | established |  | shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the public Linux keyboard driver at db2ddb871435 agrees | first character valid |
+| 30 | `valid1` | established |  | shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the public Linux keyboard driver at db2ddb871435 agrees | second character valid |
+| 29 | `valid2` | established |  | shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the public Linux keyboard driver at db2ddb871435 agrees | third character valid |
+| 28 | `oflo` | established |  | shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the public Linux keyboard driver at db2ddb871435 agrees | a fourth character arrived before the read |
+| 27 | `mouse` | inferred |  |  | 0 if from the keyboard, 1 if from the mouse |
+| 26 | `frame_err0` | established |  | shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the public Linux keyboard driver at db2ddb871435 agrees | framing or parity error in the first character |
+| 25 | `frame_err1` | established |  | shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the public Linux keyboard driver at db2ddb871435 agrees | framing or parity error in the second character |
+| 24 | `frame_err2` | established |  | shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the public Linux keyboard driver at db2ddb871435 agrees | framing or parity error in the third character |
+| 23:16 | `data0` | established |  | shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the public Linux keyboard driver at db2ddb871435 agrees | first (oldest) character |
+| 15:8 | `data1` | established |  | shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the public Linux keyboard driver at db2ddb871435 agrees | second character |
+| 7:0 | `data2` | established |  | shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the public Linux keyboard driver at db2ddb871435 agrees | third character |
+
+### Word `MICR_FORMAT`
+
+MII management control micr (0x148). Read data is in midr_r (0x14c) and write data in midr_w (0x150), 16 bits each.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 11 | `busy` | established |  | shipped IRIX public source: the IOC3 header and the MII read and write routines | transaction in progress |
+| 10 | `readtrig` | established |  | shipped IRIX public source: the IOC3 header and the MII read and write routines | start a read |
+| 9:5 | `phyaddr` | established |  | shipped IRIX public source: the IOC3 header and the MII read and write routines | PHY address |
+| 4:0 | `regaddr` | established |  | shipped IRIX public source: the IOC3 header and the MII read and write routines | PHY register number |
 
 ## Constants
 

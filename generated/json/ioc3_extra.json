@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "c59900e6424ca5a2f7eb294332632d0801a78dc80e6e82309d0f37c86c0b0889",
+ "input_sha256": "6bad26ddfbd52e6c7e453ef5568c5550d6392009d7b5e4897b19fad69981b245",
  "schema": "defs-flat/1",
  "source": "devices/ioc3/registers-extra.toml",
  "profile": "public",
@@ -201,6 +201,780 @@
   {
    "unit": "ioc3_extra",
    "kind": "word",
+   "name": "EBIR_FORMAT",
+   "width": 32,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EBIR_FORMAT.rxbufcons",
+   "hi": 31,
+   "lo": 23,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EBIR_FORMAT.rxbufprod",
+   "hi": 22,
+   "lo": 14,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EBIR_FORMAT.txbufcons",
+   "hi": 12,
+   "lo": 8,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EBIR_FORMAT.txbufprod",
+   "hi": 4,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "word",
+   "name": "EISR_FORMAT",
+   "width": 32,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EISR_FORMAT.tx_par_err",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EISR_FORMAT.tx_mem_err",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EISR_FORMAT.tx_defer_wrap",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EISR_FORMAT.tx_coll_wrap",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EISR_FORMAT.tx_explicit",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EISR_FORMAT.tx_buf_uflo",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EISR_FORMAT.tx_giant",
+   "hi": 20,
+   "lo": 20,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EISR_FORMAT.tx_lcol",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EISR_FORMAT.tx_ex_def",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EISR_FORMAT.tx_rtry",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EISR_FORMAT.tx_empty",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EISR_FORMAT.rx_par_err",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EISR_FORMAT.rx_mem_err",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EISR_FORMAT.rx_buf_oflo",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EISR_FORMAT.rx_oflo",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EISR_FORMAT.rx_thresh",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EISR_FORMAT.rx_timer",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet interrupt routine; the shipped object stores 0x7fe003f to the enable register"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "word",
+   "name": "EMCR_FORMAT",
+   "width": 32,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet driver's init and reset routines; the shipped object stores the same 0xac start value"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EMCR_FORMAT.rst",
+   "hi": 31,
+   "lo": 31,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet driver's init and reset routines; the shipped object stores the same 0xac start value"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EMCR_FORMAT.arb_diag_idle",
+   "hi": 21,
+   "lo": 21,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet driver's init and reset routines; the shipped object stores the same 0xac start value"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EMCR_FORMAT.arb_diag",
+   "hi": 20,
+   "lo": 18,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EMCR_FORMAT.loopback",
+   "hi": 17,
+   "lo": 17,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EMCR_FORMAT.rxen",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet driver's init and reset routines; the shipped object stores the same 0xac start value"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EMCR_FORMAT.rxdmaen",
+   "hi": 15,
+   "lo": 15,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet driver's init and reset routines; the shipped object stores the same 0xac start value"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EMCR_FORMAT.txen",
+   "hi": 14,
+   "lo": 14,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet driver's init and reset routines; the shipped object stores the same 0xac start value"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EMCR_FORMAT.txdmaen",
+   "hi": 13,
+   "lo": 13,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet driver's init and reset routines; the shipped object stores the same 0xac start value"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EMCR_FORMAT.bufsiz",
+   "hi": 12,
+   "lo": 12,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EMCR_FORMAT.badpar",
+   "hi": 11,
+   "lo": 11,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EMCR_FORMAT.rampar",
+   "hi": 9,
+   "lo": 9,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EMCR_FORMAT.rxoff",
+   "hi": 8,
+   "lo": 3,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet driver's init and reset routines; the shipped object stores the same 0xac start value"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EMCR_FORMAT.paden",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet driver's init and reset routines; the shipped object stores the same 0xac start value"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EMCR_FORMAT.promisc",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet driver's init and reset routines; the shipped object stores the same 0xac start value"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "EMCR_FORMAT.duplex",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet driver's init and reset routines; the shipped object stores the same 0xac start value"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "word",
+   "name": "ERCSR_FORMAT",
+   "width": 32,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet init routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ERCSR_FORMAT.diag_oflo",
+   "hi": 31,
+   "lo": 31,
+   "grade": "established"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ERCSR_FORMAT.rx_tmr",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ERCSR_FORMAT.thresh",
+   "hi": 8,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet init routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "word",
+   "name": "ERPIR_FORMAT",
+   "width": 32,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the receive-refill and interrupt routines"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ERPIR_FORMAT.arm",
+   "hi": 31,
+   "lo": 31,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the receive-refill and interrupt routines"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ERPIR_FORMAT.produce",
+   "hi": 11,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the receive-refill and interrupt routines"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "word",
+   "name": "ERX_ERR_FORMAT",
+   "width": 32,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the receive routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ERX_ERR_FORMAT.carrier",
+   "hi": 31,
+   "lo": 31,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the receive routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ERX_ERR_FORMAT.goodpkt",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the receive routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ERX_ERR_FORMAT.badpkt",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the receive routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ERX_ERR_FORMAT.longevent",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the receive routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ERX_ERR_FORMAT.broadcast",
+   "hi": 27,
+   "lo": 27,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the receive routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ERX_ERR_FORMAT.multicast",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the receive routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ERX_ERR_FORMAT.hilen",
+   "hi": 25,
+   "lo": 16,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the receive routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ERX_ERR_FORMAT.lolen",
+   "hi": 14,
+   "lo": 12,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the receive routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ERX_ERR_FORMAT.invpreamb",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the receive routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ERX_ERR_FORMAT.coderr",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the receive routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ERX_ERR_FORMAT.framerr",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the receive routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ERX_ERR_FORMAT.crcerr",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the receive routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "word",
+   "name": "ERX_W0_FORMAT",
+   "width": 32,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the receive routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ERX_W0_FORMAT.valid",
+   "hi": 31,
+   "lo": 31,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the receive routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ERX_W0_FORMAT.bytecnt",
+   "hi": 26,
+   "lo": 16,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the receive routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ERX_W0_FORMAT.ipcksum",
+   "hi": 15,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the receive routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "word",
+   "name": "ETBR_L_FORMAT",
+   "width": 32,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet init routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ETBR_L_FORMAT.base",
+   "hi": 31,
+   "lo": 14,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet init routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ETBR_L_FORMAT.ringsz",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet init routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "word",
+   "name": "ETCDC_FORMAT",
+   "width": 32,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the counter-read routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ETCDC_FORMAT.defers",
+   "hi": 31,
+   "lo": 16,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the counter-read routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ETCDC_FORMAT.collisions",
+   "hi": 15,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the counter-read routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "word",
+   "name": "ETCIR_FORMAT",
+   "width": 32,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the transmit-reclaim routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ETCIR_FORMAT.idle",
+   "hi": 31,
+   "lo": 31,
+   "grade": "established"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ETCIR_FORMAT.consume",
+   "hi": 15,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the transmit-reclaim routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "word",
+   "name": "ETCSR_FORMAT",
+   "width": 32,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet init routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ETCSR_FORMAT.notxclk",
+   "hi": 31,
+   "lo": 31,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ETCSR_FORMAT.ipgr2",
+   "hi": 22,
+   "lo": 16,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet init routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ETCSR_FORMAT.ipgr1",
+   "hi": 14,
+   "lo": 8,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet init routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ETCSR_FORMAT.ipgt",
+   "hi": 6,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet init routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "word",
+   "name": "ETX_BUFCNT_FORMAT",
+   "width": 32,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet transmit routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ETX_BUFCNT_FORMAT.b2cnt",
+   "hi": 30,
+   "lo": 20,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet transmit routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ETX_BUFCNT_FORMAT.b1cnt",
+   "hi": 18,
+   "lo": 8,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet transmit routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ETX_BUFCNT_FORMAT.d0cnt",
+   "hi": 6,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet transmit routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "word",
+   "name": "ETX_CMD_FORMAT",
+   "width": 32,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet transmit routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ETX_CMD_FORMAT.chkoff",
+   "hi": 26,
+   "lo": 20,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet transmit routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ETX_CMD_FORMAT.dochecksum",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet transmit routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ETX_CMD_FORMAT.b2v",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet transmit routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ETX_CMD_FORMAT.b1v",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet transmit routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ETX_CMD_FORMAT.d0v",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet transmit routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ETX_CMD_FORMAT.intwhendone",
+   "hi": 12,
+   "lo": 12,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet transmit routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "ETX_CMD_FORMAT.bytecnt",
+   "hi": 10,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the Ethernet transmit routine"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "word",
    "name": "GPCR_S_FORMAT",
    "width": 32,
    "grade": "inferred",
@@ -214,6 +988,366 @@
    "lo": 21,
    "grade": "inferred",
    "from": "shipped IRIX kernel binaries, per kudzu docs/nic.md"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "word",
+   "name": "KM_CSR_FORMAT",
+   "width": 32,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the shipped object stores 0xc00000 at attach and sets bit 18 or 19 per port"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_CSR_FORMAT.m_clamp_three",
+   "hi": 23,
+   "lo": 23,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the shipped object stores 0xc00000 at attach and sets bit 18 or 19 per port"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_CSR_FORMAT.k_clamp_three",
+   "hi": 22,
+   "lo": 22,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the shipped object stores 0xc00000 at attach and sets bit 18 or 19 per port"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_CSR_FORMAT.m_clamp_one",
+   "hi": 21,
+   "lo": 21,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_CSR_FORMAT.k_clamp_one",
+   "hi": 20,
+   "lo": 20,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_CSR_FORMAT.m_to_en",
+   "hi": 19,
+   "lo": 19,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the shipped object stores 0xc00000 at attach and sets bit 18 or 19 per port"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_CSR_FORMAT.k_to_en",
+   "hi": 18,
+   "lo": 18,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the shipped object stores 0xc00000 at attach and sets bit 18 or 19 per port"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_CSR_FORMAT.m_to",
+   "hi": 17,
+   "lo": 17,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the shipped object stores 0xc00000 at attach and sets bit 18 or 19 per port"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_CSR_FORMAT.k_to",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the shipped object stores 0xc00000 at attach and sets bit 18 or 19 per port"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_CSR_FORMAT.m_sm_idle",
+   "hi": 15,
+   "lo": 15,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_CSR_FORMAT.k_sm_idle",
+   "hi": 14,
+   "lo": 14,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_CSR_FORMAT.sim_mode",
+   "hi": 13,
+   "lo": 13,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_CSR_FORMAT.emm_mode",
+   "hi": 12,
+   "lo": 12,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_CSR_FORMAT.m_pull_clk",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the shipped object stores 0xc00000 at attach and sets bit 18 or 19 per port"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_CSR_FORMAT.m_pull_data",
+   "hi": 10,
+   "lo": 10,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_CSR_FORMAT.m_clk",
+   "hi": 9,
+   "lo": 9,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_CSR_FORMAT.m_data",
+   "hi": 8,
+   "lo": 8,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_CSR_FORMAT.k_pull_clk",
+   "hi": 7,
+   "lo": 7,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the shipped object stores 0xc00000 at attach and sets bit 18 or 19 per port"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_CSR_FORMAT.k_pull_data",
+   "hi": 6,
+   "lo": 6,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_CSR_FORMAT.k_clk",
+   "hi": 5,
+   "lo": 5,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_CSR_FORMAT.k_data",
+   "hi": 4,
+   "lo": 4,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_CSR_FORMAT.m_lcb",
+   "hi": 3,
+   "lo": 3,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_CSR_FORMAT.k_lcb",
+   "hi": 2,
+   "lo": 2,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_CSR_FORMAT.m_wrt_pend",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the shipped object stores 0xc00000 at attach and sets bit 18 or 19 per port"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_CSR_FORMAT.k_wrt_pend",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the shipped object stores 0xc00000 at attach and sets bit 18 or 19 per port"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "word",
+   "name": "KM_RD_FORMAT",
+   "width": 32,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the public Linux keyboard driver at db2ddb871435 agrees"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_RD_FORMAT.valid0",
+   "hi": 31,
+   "lo": 31,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the public Linux keyboard driver at db2ddb871435 agrees"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_RD_FORMAT.valid1",
+   "hi": 30,
+   "lo": 30,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the public Linux keyboard driver at db2ddb871435 agrees"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_RD_FORMAT.valid2",
+   "hi": 29,
+   "lo": 29,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the public Linux keyboard driver at db2ddb871435 agrees"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_RD_FORMAT.oflo",
+   "hi": 28,
+   "lo": 28,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the public Linux keyboard driver at db2ddb871435 agrees"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_RD_FORMAT.mouse",
+   "hi": 27,
+   "lo": 27,
+   "grade": "inferred"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_RD_FORMAT.frame_err0",
+   "hi": 26,
+   "lo": 26,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the public Linux keyboard driver at db2ddb871435 agrees"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_RD_FORMAT.frame_err1",
+   "hi": 25,
+   "lo": 25,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the public Linux keyboard driver at db2ddb871435 agrees"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_RD_FORMAT.frame_err2",
+   "hi": 24,
+   "lo": 24,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the public Linux keyboard driver at db2ddb871435 agrees"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_RD_FORMAT.data0",
+   "hi": 23,
+   "lo": 16,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the public Linux keyboard driver at db2ddb871435 agrees"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_RD_FORMAT.data1",
+   "hi": 15,
+   "lo": 8,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the public Linux keyboard driver at db2ddb871435 agrees"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "KM_RD_FORMAT.data2",
+   "hi": 7,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the keyboard and mouse driver; the public Linux keyboard driver at db2ddb871435 agrees"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "word",
+   "name": "MICR_FORMAT",
+   "width": 32,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the MII read and write routines"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "MICR_FORMAT.busy",
+   "hi": 11,
+   "lo": 11,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the MII read and write routines"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "MICR_FORMAT.readtrig",
+   "hi": 10,
+   "lo": 10,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the MII read and write routines"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "MICR_FORMAT.phyaddr",
+   "hi": 9,
+   "lo": 5,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the MII read and write routines"
+  },
+  {
+   "unit": "ioc3_extra",
+   "kind": "field",
+   "name": "MICR_FORMAT.regaddr",
+   "hi": 4,
+   "lo": 0,
+   "grade": "established",
+   "from": "shipped IRIX public source: the IOC3 header and the MII read and write routines"
   },
   {
    "unit": "ioc3_extra",
