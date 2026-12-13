@@ -508,6 +508,18 @@ section 8.1, pp. 2:198 to 2:199):
   `rfi`. If IPSR.tb is set, it sets ISR.code's tb bit (and ss if IPSR.ss is set), clears the rest and branches to the taken-branch
   vector 0x5f00. If only IPSR.ss is set, it sets ISR.code's ss bit and branches to the single-step vector 0x6000.
 
+*Established.* The `chk` Operation in words (SDM rev 2.3 vol 3, pp. 3:35 to 3:36; this covers `chk.s.i`, `chk.s.m` and `chk.s`, which differ only
+in the slot type). The check fails when its register's NaT bit is set (a floating-point register: holds NaTVal). For a failed check the
+Operation asks `check_branch_implemented(check_type)`. If that is TRUE the instruction branches: IP becomes IP plus the sign-extended
+imm21 shifted left by 4, the Unimplemented Instruction Address trap applies to the target, and a Taken Branch trap follows when PSR.tb is
+set. If it is FALSE no branch happens and `speculation_fault(check_type, zero_ext(imm21, 21))` raises the Speculative Operation fault at the
+check itself, so IIP and IPSR.ri name the `chk`, ISR.ei equals IPSR.ri and IIM holds imm21. A passing check does nothing (for the
+data forms with the clear completer it invalidates the ALAT entry). The Operation does not read PSR or DCR bits to choose between branch
+and fault, only `check_branch_implemented`, which the manual leaves to the implementation. What the PAL self-test expects of the part
+(fault, not branch, for a NaT register at `0xffeeb980`) is therefore a property of the Itanium 2 part with translation off, **inferred**
+from the reference manual's resteer conditions above, not a rule of the architecture. ISR.sp is not defined for this vector (only code, ei
+and ni are).
+
 *Established.* ISR.ei (SDM rev 2.3 vol 2 Table 3-7, p. 2:37, and Table 8-2 note a, p. 2:170). For faults and external interrupts ei
 equals IPSR.ri, which is 1 for a fault on the L+X slot of an MLX. For traps, ei names the slot of the excepting instruction, and a trap
 on the L+X slot sets ei to 2. The Speculation vector is a fault, so its ei is IPSR.ri.
