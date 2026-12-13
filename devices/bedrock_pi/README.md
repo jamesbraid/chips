@@ -15,12 +15,32 @@ interface; PI1 repeats the same layout 2 MiB higher in the node window. The neig
 No Bedrock specification is held, and no read of the interface on hardware is recorded. The sources are the public Linux
 2.5.40 SN1 processor-interface register header, read from the history tree at tag `v2.5.40`, and that header's own
 comments. The header gives names, offsets, widths and field positions, and it gives behaviour only in comments. It states
-no reset value for any register. So every field position is graded established from the header, every behaviour a comment
-describes is graded inferred, and every reset is unknown.
+no reset value for any register. So every field position is graded established from the header and every behaviour a comment
+describes is graded inferred. The only reset values on record come from the IP35 PROM's own register table (they are in
+[registers.toml](registers.toml) as `reset_from`, for example the CPU number 0, both CPU enables 1, the CRB scale factor 0x64); they are
+software expectations, not hardware reads, and every other reset is unknown.
 
 Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as the PROMs and IRIX use them: [platforms/decode-reset-and-kseg1.md](../../platforms/decode-reset-and-kseg1.md).
 
 Mapped uncached accesses, the region-present register and the Hub memory configuration word, as the PROMs and IRIX use them: [platforms/decode-mapped-uncached-and-region.md](../../platforms/decode-mapped-uncached-and-region.md).
+
+Names a search may use: Bedrock PI, PI0, PI1, IP35 processor interface, `PI_CPU_NUM`, `PI_CPU_ENABLE_A`, `PI_INT_PEND_MOD`, `PI_CALIAS_SIZE`, Origin 3000,
+Origin 350, Tezro, Fuel, Onyx 350, SN1 node.
+
+## Answers at a glance
+
+| Question | Answer | Grade |
+|---|---|---|
+| Per-processor registers: enable, NMI, IPI, RT compare, processor ID, with offsets and visibility | table in [multiprocessor start](../../platforms/ip35/prom-multiprocessor-start.md#2-the-per-processor-registers): CPU number `0x20`, present `0x40`/`0x48`, enable `0x50`/`0x58`, NMI `0x70`/`0x78`, pending modify `0x90`, pending `0x98`/`0xa0`, RT compare `0x108`/`0x110`; the processor ID is the processor's CP0 register, not a PI register | established offsets and widths; resets software expectation |
+| Does CPU number answer the slot plus the interface shifted by one? | yes: bit 0 slot (A=0, B=1), bit 1 interface; slice = interface << 1 or slot. Each processor reads its own interface's value through the local view (`0x1000000`) | established (header, PROM election, per-slice launch block) |
+| What starts another processor | no PI register: a launch block in memory plus a pending bank 0 bit (10 for slot A, 11 for B) raised through `PI+0x90`; see [restart blocks](../../platforms/ip35/prom-restart-blocks.md). IRIX also writes 1 to the enable and NMI registers | established |
+| What sets CPU enable | the PROM only clears it. Reset value 1 in the PROM register table; whether strapped, reset-driven or set by the module controller is unknown | software expectation, unknown |
+| Offset `0x20` writes | no effect inferred (the PROM writes it from its exception stubs and keeps reading the slice number); whether silicon flags the write is unknown | inferred, unknown |
+| Does a load of a graphics credit counter stall or return late | nothing read says so; treat any stall as a model mechanism. What a load returns while stores are in flight is unknown | inferred from absence |
+| Interface 1 head and widget interrupts | each interface has its own pending banks. A pending bit set by hardware stays until software clears it with a modify write of the bit number (bit 8 clear) to that interface's `PI+0x90`; the PROM's bridge test clears interface 1's through the `+0x200000` alias ([bridge interrupt stores](../../platforms/ip35/prom-bridge-interrupt-stores.md)) | established for the clearing store, inferred that the bit stays latched |
+| What clears a VPro graphics interrupt at the Bedrock | the same modify write clears bank 0 bit 1 (processor A) or 2 (B), which hardware sets; which register the VPro driver writes at the board side to drop its request is not read here | established (generic), unknown (board side) |
+| What the Bedrock keeps after a failed widget read | the PI error status records and spool, read timeouts in status 0 (inferred); see [Bedrock errors](../bedrock/README.md). No shipped code depends on which register latches | inferred, unknown |
+| Per-page migration interrupt | bank 0 bit 3 (`ip_page_migration`) is the migration pending bit; counters live in the memory controller: [Bedrock MD](../bedrock_md/README.md#page-migration) | established (shipped IRIX 6.5.30 header) |
 
 ## Access and reset
 

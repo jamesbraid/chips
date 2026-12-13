@@ -170,6 +170,7 @@
 | [prom-baseio-io9-init.md](ip35/prom-baseio-io9-init.md) | IP35 PROM and the base I/O: how the board record is built, how the BaseIO monitor finds its devices, and its Ethernet and SCSI start-up checks | The CPU PROM builds a linked list of board records in each node's KLCONFIG area, and the BaseIO monitor inside the... |
 | [prom-boot-waits-and-reply-parser.md](ip35/prom-boot-waits-and-reply-parser.md) | IP35 PROM 6.210: the waits behind the stall, the L1 reply parser and the UART inputs | Question. |
 | [prom-bridge-interrupt-stores.md](ip35/prom-bridge-interrupt-stores.md) | IP35 PROM 6.210: every store to a bridge's interrupt registers, its Device registers and PCI configuration offset 0x3c | Question. |
+| [prom-console-and-progress-codes.md](ip35/prom-console-and-progress-codes.md) | IP35 PROM 6.210: progress codes, the console selection routine and the node-to-node console words | Question. |
 | [prom-console-input.md](ip35/prom-console-input.md) | IP35 PROM 6.210: what the boot PROM does when no PS/2 keyboard or mouse answers | Question. |
 | [prom-cpu-config-validator.md](ip35/prom-cpu-config-validator.md) | IP35 BaseIO monitor: how it validates each node's CPU configuration record | After the CPU PROM has started the machine, the BaseIO monitor inside the IP35 PROM image builds an expected 80-byte... |
 | [prom-environment.md](ip35/prom-environment.md) | IP35 PROM environment: the base I/O NVRAM and the CPU PROM log in node flash | Question answered: on a Fuel, a Tezro or Origin 350, or an Origin 3200 or Onyx 3000, where do the PROMs keep their... |
@@ -183,6 +184,7 @@
 | [prom-md-config.md](ip35/prom-md-config.md) | IP35 PROM: every write to the memory controller's bank configuration during boot | Question. |
 | [prom-memory-bringup.md](ip35/prom-memory-bringup.md) | IP35 PROM 6.210: the order of everything written to the memory controller before bank 0 is used, with the waits | Question. |
 | [prom-module-ids.md](ip35/prom-module-ids.md) | IP35 PROM: how module ids are formed, and what the duplicate rack/bay check compares | Question. |
+| [prom-multiprocessor-start.md](ip35/prom-multiprocessor-start.md) | IP35 multiprocessor start: who starts the other processors, the per-processor registers, the waits and the Tezro topology | Question. |
 | [prom-partition-fences-and-reset.md](ip35/prom-partition-fences-and-reset.md) | IP35 PROM 6.210: the router flag word, the partition fence step, and what a reset leaves behind | How the Origin 3000-family PROM marks routers it has already seen, which hubs it lets a network reset reach, what a... |
 | [prom-rack-bay-consistency.md](ip35/prom-rack-bay-consistency.md) | IP35 PROM: what "L1 provides an inconsistent rack and bay location" compares, and when it runs | This page reads the PROM routine that prints the message `peer_iobrick_type_get: L1 provides an inconsistent rack... |
 | [prom-restart-blocks.md](ip35/prom-restart-blocks.md) | IP35 PROM 6.210: the per-processor launch blocks the PROM leaves for the OS | Question answered: before IRIX starts the other processors of an Origin 300, Tezro or Onyx 350 (IP35 board, Bedrock... |

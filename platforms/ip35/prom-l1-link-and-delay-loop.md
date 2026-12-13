@@ -58,7 +58,7 @@ requests of section 2.
   "*** System Controller DIP switches unavailable" and waits up to 6 s for a line at the menu (`0x1fc6b2d8`). That print needs a console.
 - There are three console back ends: the ELSC (L1 request) UART, the junk-bus UART, and the base-I/O IOC3 or IOC4 serial port
   ("ELSC not responding.", "Junk UART not responding.", "IOC3 found, but is not the console."; menu `Console Selection`, variable
-  `ConsoleDevice` and `ForceConsole`). Which one carries the first output, and whether the L1 must name it first, was **not traced**.
+  `ConsoleDevice` and `ForceConsole`). Which one carries the first output, and whether the L1 must name it first, is on [the console page](prom-console-and-progress-codes.md#3-the-console-selection-routine-0x1fc6813c): the default list is `ejn`, so the ELSC (L1 frames) is first and needs no L1 reply.
   The retained observation fits "the PROM has not printed yet" (no text on IOC3 serial A in several minutes), which is what a blink loop or an
   early long wait produces; it does not show that the PROM needs the L1 to name the console.
 - The L1's `select` line `---c-- CPU0` is the controller's own routing and says nothing about the PROM's choice.
@@ -115,7 +115,7 @@ reply is **unknown**; the barrier itself uses no L1 traffic.
 | --- | --- |
 | The caller of the delay in this run | `ra` and the checkpoint doubleword at the stop |
 | Whether the stop is a blink loop (codes 0x82 or 0x8f) and what condition leads there | the same two values; then the code before `0x1fc013d0` and `0x1fc01fec` |
-| The default console and whether the L1 must name it | read the console selection from `ConsoleDevice` to the first print |
+| The default console and whether the L1 must name it | settled: the selection routine and its device lists are on [the console page](prom-console-and-progress-codes.md#3-the-console-selection-routine-0x1fc6813c); the L1 does not name it |
 | The coverage of the L1's FCS check and what the 25 frames contained | one captured frame |
 | The routine behind the XBridge 0x7c reads | the guest-error log with pc |
 | The reply frame parse (`0x1fc63b24`) | read it |
