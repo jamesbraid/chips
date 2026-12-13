@@ -379,6 +379,13 @@ response-buffer registers at `0x280` and `0x288` (see "Bridge block") if that po
 
 ## How IRIX 6.5.23 picks a DMA translation
 
+In short (details and addresses below; also searched as: `pciio_dmatrans_addr`, `pcibr_dmatrans_addr`, A32 direct, A64, ATE, direct map, 2 GiB window,
+DMA above 2 GiB, direct-map register `0x80`). A call with the 64-bit flag (`0x40`) always gets the A64 form, whatever the page's address. Only without that flag is the A32
+window tried, and it covers the 2 GiB of the master node starting at the node's address 0 (PCI `0x80000000` to `0xffffffff`), so a physical page at or above 2 GiB
+(node offset) has no A32 address and the call fails (no fallback to ATE). ATE is used only by mapped requests (`pcibr_dmamap_alloc`) that are not marked fixed. The range
+comes from the master node's number alone, through the direct-map register (offset `0x80`: widget field, 17-bit offset field, add-512-MB bit); neither KLCONFIG's
+memory size nor a kernel variable feeds it.
+
 Which of the three views in [family.md](family.md#dma-windows) a DMA address comes from: the 2 GiB direct window (A32),
 the 64-bit direct form (A64) or the page map (ATE). Read from the shipped kernel objects by objdump, branch conditions
 checked in the MIPS disassembly. The IRIX 6.5.23 objects are read: product `eoe_6523m` (`eoe_6523m.sw` sha256
@@ -402,6 +409,32 @@ if anywhere, is not settled. The public names (`PCIIO_DMA_A64` and the others) w
 address argument unchanged (established; [devices/hub/README.md](../hub/README.md)). On the IP30 it is `heart_dmatrans_addr`.
 So the 48-bit "Crosstalk address" the Bridge code works with is the CPU physical address, node number included
 (nasid << 32 on the IP27).
+
+**Worked 64-bit addresses, and whether translation is one rule (established, IRIX 6.5.7m source and the 6.5.23 objects).** An A64 address is
+`widget << 60 | attribute bits | crosstalk address`, with prefetch at bit 59, precise at 58, virtual channel 1 at 57 and barrier at 56 (`pcibr_flags_to_d64`;
+data mappings set prefetch, command mappings set barrier and clear prefetch), and the low 48 bits are the crosstalk address. On the IP27 the crosstalk address is
+the CPU physical address, `nasid << 32 | offset`, because `hub_dmatrans_addr` returns its argument. So:
+
+| PCI address | widget (63:60) | attributes (59:56) | crosstalk address | physical on node 0 |
+|---|---|---|---|---|
+| `0xa300000000f18000` | `0xa` (the Origin 200's master Hub widget) | `0x3`: virtual channel 1 and barrier | `0xf18000` | `0xf18000` (about 15.1 MiB) |
+| `0xaa00000003009536` | `0xa` | `0xa`: prefetch and virtual channel 1 | `0x3009536` | `0x3009536` (about 48.2 MiB) |
+
+The two addresses fall in the same window with the same widget; they differ only in attributes (a command mapping against a prefetched data mapping), and
+there is no range or 16-to-50-MB boundary in the rule. An offset of 48.2 MiB is ordinary RAM in a guest of 64 MiB or more. The rule is one fixed transform for every buffer:
+no per-buffer table and no hardware state beyond the device register's A64 attribute bits (`pcibr_try_set_device`, mask `0x898000`); the only
+per-attach input is the master widget number, and the Hub side is the identity. A32 and ATE are the two views that do carry per-map state (the direct-map register and the page
+map entries).
+
+**Byte order of a 64-bit data phase (Bridge ASIC specification rev 4.0, Appendix A, tables 72, 76 and 80, pages 136, 138 and 140; established for the tables).** With swap clear, a
+64-bit data phase keeps byte lanes: a doubleword `ABCDEFGH` on the Crosstalk side (A at bits 63:56) sits on PCI lanes 63:56 to 7:0 in the same order (table 80). The
+same doubleword over a 32-bit bus is two phases, `ABCD` at PCI address 0 and `EFGH` at address 4 (table 76). So the half that a little-endian device sees
+as the low dword (lanes 31:0, PCI address 0) is `EFGH` in a 64-bit phase and `ABCD` in a 32-bit phase pair: with swap clear, a 64-bit phase **exchanges the two 32-bit halves
+relative to the 32-bit rule**, and keeps lane positions. With swap set the two agree: table 72 reverses all eight bytes (`HGFEDCBA`), so the dword at PCI address 0 is `DCBA`, the same
+as the 32-bit tables give. The tables are titled for the Crosstalk-to-PCI direction; the swap bits' text ("exchanges data per Appendix A", for `SWAP_DIRECT`, `SWAP_PMU` and `DEV_SWAP`) applies
+the same lane rules to DMA, which is inferred for the direction. The consequence is that one swap rule cannot serve both widths: a model must treat a 64-bit
+data phase as lane-preserving (halves exchanged against the 32-bit rule when swap is clear) and a 32-bit phase as a per-word reversal. Whether a given card issues 64-bit
+phases is its own (REQ64) behaviour and not settled here.
 
 **One-shot translation, `pcibr_dmatrans_addr` (0xc000000000073e6c), established:**
 
