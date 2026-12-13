@@ -67,7 +67,7 @@ optional audio card drawn in bus 2 slot 1 (007-4643-003 p. 32; Figure 2-4 on p. 
 enclosure). **Established** (guide). The second enclosure of a dual-enclosure system is a second node ("four buses and seven available
 slots", the feature list on p. 21), so its buses are a second PIC's, not extra heads on one Bedrock. **Inferred**: the guide does not draw
 the second enclosure's PIC. The device numbers are the Origin 350 table's (the same riser layout,
-**inferred**); the public rackmount PROM captures print no TI bridge (see [tezro-ti-bridge.md](../../questions/tezro-ti-bridge.md)).
+**inferred**); the public rackmount PROM captures print no TI bridge (see [tezro-ti-bridge.md](tezro-ti-bridge.md)).
 
 ### Tezro tower (IP53, 1, 2 or 4 processors)
 

@@ -1,8 +1,8 @@
 # Tezro: the TI PCI-to-PCI bridge (104c:ac28) on widget 15, head 0, device 2
 
 Question. What is the bridge, what is behind it, does the PROM configure its secondary bus, and does IRIX ever
-enumerate devices behind it? This page extends [tezro-io-topology.md](tezro-io-topology.md) and
-[ip35-io9-pci-wiring.md](ip35-io9-pci-wiring.md) and repeats nothing they settled.
+enumerate devices behind it? This page extends [tezro-io-topology.md](../../questions/tezro-io-topology.md) and
+[ip35-io9-pci-wiring.md](../../questions/ip35-io9-pci-wiring.md) and repeats nothing they settled.
 
 Method: static reading of the IP35 CPU PROM 6.210 (built Aug 26 2004; payload SHA-256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`)
 with the Capstone-based routine reader plus a plain disassembly, including the compressed monitor image nested in it
@@ -34,7 +34,7 @@ seven Origin 350 and Onyx 350 postings with an IO9 board line); the Tezro guides
    - Every one of the 14 callers of the config-address builder (`0x1fc47b04`) goes through a builder that has
      fields for widget, head, device and function only. It forms the type-0 window (`+0x20000`, or `+0x820000` for head
      1, plus device << 12 plus function << 8) and has no bus-number field. No `lui 2`/`lui 0x82` plus `0x8000` pair (the
-     type-1 window at `+0x28000`, see [bridge](../devices/bridge/README.md)) exists in the text of either the outer
+     type-1 window at `+0x28000`, see [bridge](../../devices/bridge/README.md)) exists in the text of either the outer
      image or the nested monitor.
    - The PROM does know the part by ID in one place only: the configuration-space diagnostic (`0x1fc424d4` to
      `0x1fc42d90`, name table at `0x84ad0` to `0x84bb0`) lists it as a bridge by name and checks only its command/status
@@ -60,7 +60,7 @@ seven Origin 350 and Onyx 350 postings with an IO9 board line); the Tezro guides
      next one 17. **Inferred** (static read, not executed; the primary-bus input comes from the PCI host's own info).
    - Gate: `ppb_scan` refuses to initialise anything behind a bridge whose host bus is not multi-master (it prints a
      warning naming the host slot and the tunable `pciio_multimaster_override`; `0x23c` to `0x28c`). The PIC bus-info
-     routine in `pcibr.o` reports multi-master only for PCI-X mode (see [ioc4](../devices/ioc4/README.md)). So any
+     routine in `pcibr.o` reports multi-master only for PCI-X mode (see [ioc4](../../devices/ioc4/README.md)). So any
      device found behind the bridge implies head 0 of the IO9 PIC runs in PCI-X mode or the tunable is set.
      **Inferred**; the head's mode is not in any capture.
    - The pcibr object has the matching support: type-1 address and counter accessors (`pcireg_type1_cfg_addr`,
@@ -106,7 +106,7 @@ seven Origin 350 and Onyx 350 postings with an IO9 board line); the Tezro guides
    buses (a NEC OHCI function appears on head 1 slot 3). **Unknown** whether any of this changes the answer.
 
 The owner's-guide slot counts that narrow the bridge's position (the tower's bus 1 has no second slot) are in
-[tezro-widgets.md](../platforms/ip35/tezro-widgets.md) and [pic-option-connector-map.md](../platforms/ip35/pic-option-connector-map.md).
+[tezro-widgets.md](tezro-widgets.md) and [pic-option-connector-map.md](pic-option-connector-map.md).
 
 ## Grades in one place
 
@@ -152,6 +152,16 @@ Page numbers are the PCI2050 data manual's printed pages (SCPS053B, 2003 edition
   `0x4dc`) and `function_addr_space_assign` (`0x1210` to `0x1250`) round the I/O size up to 64 KiB (add `0xffff`, shift
   right and left by 16) and the memory and prefetchable sizes to 1 MiB (add `0xfffff`, shift by 20). The part itself
   resolves 4 KiB for I/O and 1 MiB for memory (TI DS pp. 4-9, 4-11); the larger I/O step is the driver's.
+- **Prefetchable upper registers. Established for the register shape.** Configuration `0x28` (prefetchable base, upper 32
+  bits, TI DS p. 4-12) and `0x2c` (limit, upper 32 bits, TI DS p. 4-13) are full 32-bit read/write registers with reset
+  value `00000000`, so both read 0 until written and read back what was written; the manual says to program them to zero
+  when 32-bit addressing is used. The prefetchable base and limit at `0x24` and `0x26` (pp. 4-11, 4-12) have their low four
+  bits read-only and defined as reading 0; in the PCI-to-PCI bridge specification a 64-bit capability is advertised as `1h`
+  in those bits, so 0 means 32-bit only (inferred; that specification is not held). The manual never claims dual-address
+  cycles for the part (its command table lists code `1101b`, Table 3-1, p. 3-2, and says the remaining commands address
+  memory, I/O or configuration), so a 64-bit prefetchable window is not supported on the evidence held (inferred); whether
+  the bridge forwards above 4 GiB is unknown. The IRIX bridge driver reads `0x24` back to test 64-bit support, so bits
+  reading 0 steer it to the 32-bit path. Would settle it: a read of the real bridge's registers or a TI errata sheet.
 - **Function probing in the IRIX bridge driver. Established as driver code.** For each responding device the driver
   reads the header-type byte at offset `0x0e`. Bit 7 set means probe functions 0 to 7 (each read of the vendor ID at
   `function << 8`); bit 7 clear means function 0 only. Header types other than 0 and 1 print an error and are skipped.
@@ -212,7 +222,7 @@ address-space set-up (`pcibr_slot_addr_space_init` `0xd5b4`), the PIC device reg
    cycles (TI DS p. 4-3). A function whose ID word is `0x9004` (info `+20`) takes another path; not this part.
 3. **PIC Device(2) register (`pcibr_slot_device_init`).** On a PIC it clears bit 27 and sets bits 25 and 16, or bit 16
    alone when a soft-state field at `+120` equals 1 (`0xdc78` to `0xdd04`; the field was not decoded). That is the
-   PIC's own per-slot register, not the bridge's; field names are in [PIC](../devices/pic/README.md).
+   PIC's own per-slot register, not the bridge's; field names are in [PIC](../../devices/pic/README.md).
 4. **Bridge driver, `pciio_ppb_attach` (`pciio_ppb.o` `0x1b40`).** Attaches when the slot is not `0xff`, config byte
    `0xb` is 6 and byte `0xa` is 0 or 4. Then:
    - *Bus numbers* (written in `do_ppb_scan` `0x2d8`, called from `ppb_scan` `0x0`; not in `ppb_addr_space_assign`). `ppb_bus_alloc` (`0x1968`) takes the lowest free number of a

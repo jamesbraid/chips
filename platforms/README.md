@@ -190,6 +190,8 @@
 | [prom-tod-clock.md](ip35/prom-tod-clock.md) | IP35 PROM 6.210: reading the time-of-day clock | Scope. |
 | [reset-mode-bits.md](ip35/reset-mode-bits.md) | Reset mode bits on IP27 and IP35: what sets the processor's byte order, and whether firmware can change it | This page answers four questions about the Origin 200/2000 node board (IP27, Hub) and the Origin 300/3000, Onyx 300... |
 | [slice-low-memory.md](ip35/slice-low-memory.md) | IP35 processor slices: how each slice sees low node memory (exception vectors, cache-error area, cached alias) | Question. |
+| [tezro-ti-bridge.md](ip35/tezro-ti-bridge.md) | Tezro: the TI PCI-to-PCI bridge (104c:ac28) on widget 15, head 0, device 2 | Question. |
+| [tezro-widget-11.md](ip35/tezro-widget-11.md) | Tezro: how the PROM discovers the second PIC at widget 0xb | Question. |
 | [tezro-widgets.md](ip35/tezro-widgets.md) | Tezro widgets: what sits at widget 0, 11, 12, 13 and 15, how many PICs a board has, and what the TI bridge carries | Question. |
 | [usb-ohci.md](ip35/usb-ohci.md) | IP35: the USB OHCI controller on the Origin 300, Onyx 300, Fuel, Origin 350 and Tezro | Question. |
 | [xio-graphics-dma.md](ip35/xio-graphics-dma.md) | IP35: the address a graphics widget presents for host memory, and how it differs from the Bridge's mapped DMA | Question. |

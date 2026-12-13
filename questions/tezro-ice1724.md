@@ -1,6 +1,6 @@
 # Tezro: the ICE1724 behind the TI bridge, and how IRIX attaches it
 
-Extends [tezro-ti-bridge.md](tezro-ti-bridge.md) and [devices/ice1724](../devices/ice1724/README.md).
+Extends [tezro-ti-bridge.md](../platforms/ip35/tezro-ti-bridge.md) and [devices/ice1724](../devices/ice1724/README.md).
 Sources: IRIX 6.5.30 IP35 objects `mad_dd.o` (SHA-256 `905a72a7...1518`), `pciio_ppb.o` (`aadca7cf...1632`),
 `pcibr.o` and `pciio.o`, read as instruction listings (nothing run); published `hinv` captures; the TI PCI2050
 data manual SCPS053B.
@@ -9,7 +9,7 @@ data manual SCPS053B.
 
 Two Tezro captures list the bridge and `1412:1724` (both at "PCI slot 2"): one `hinv -mv` with a PCI serial board at
 `xtalk/15/pci-x/1/2` (so bus 1 device 2 is taken and bus 0 device 2 is the bridge), one `hinv -vm`. A third bus
-must hold the controller; the only bridge is the PCI2050. The PCI2050 is single-function, so it occupies device 2 of IO9 bus 0 alone, and device 2 on its secondary bus is selected by `S_AD18` (see [tezro-ti-bridge.md](tezro-ti-bridge.md)). `ppb_device_init` (`0x530`) passes the secondary-bus device
+must hold the controller; the only bridge is the PCI2050. The PCI2050 is single-function, so it occupies device 2 of IO9 bus 0 alone, and device 2 on its secondary bus is selected by `S_AD18` (see [tezro-ti-bridge.md](../platforms/ip35/tezro-ti-bridge.md)). `ppb_device_init` (`0x530`) passes the secondary-bus device
 number as the slot of each function it registers, which is why the listing prints 2. Confirming captures:
 `ls /hw/module/*/IXbrick/xtalk/15/pci-x/0/2/`, `hinv -mvv`, a config dump of the bridge (`0x00`..`0x4f`).
 
@@ -33,7 +33,7 @@ number as the slot of each function it registers, which is why the listing print
 - **Multi-master check** (`ppb_scan` `0x84`..`0x2b4`): if `[record+0x6a] < 2` proceed. Otherwise
   `pciio_businfo_multi_master_get` on the bus above the bridge; zero and `pciio_multimaster_override` zero prints the
   three-line warning (strings at `.rodata` `0x0`, `0x20`, `0x60`, `0xa8`) and returns -1. This corrects
-  [tezro-ti-bridge.md](tezro-ti-bridge.md) item 3, which stated the check unconditionally. `pcibr_businfo_get`
+  [tezro-ti-bridge.md](../platforms/ip35/tezro-ti-bridge.md) item 3, which stated the check unconditionally. `pcibr_businfo_get`
   (`pcibr.o` `0x44ec`): multi-master is 1 only when the record halfword at `+0x72` is 2 and the halfword at `+0x74`
   has bit 0 set; 0 for `+0x72` == 1.
 - `pciio_ppb_intr_map` `0x1888`: table in `.data` `{1,2,4,8, 2,4,8,1, 4,8,1,2, 8,1,2,4}` indexed
@@ -96,18 +96,6 @@ SCPS053B ("TI DS", the PCI2050B manual agrees on these registers); the public Li
    the strapped fields (CCS04 to CCS07 and the subsystem IDs) in that reset, whether the EEPROM is read again, or whether
    the power state bits read back as D0 afterwards. The IRIX driver never writes the PM control register, so none of this
    is exercised by it.
-5. **TI PCI2050 prefetchable-upper registers.** **Established** for the register shape: config `0x28` (prefetchable base
-   upper 32 bits, TI DS p. 4-12) and `0x2c` (limit upper 32 bits, TI DS p. 4-13) are full 32-bit read/write registers
-   with reset value `00000000`, so both read 0 until written and read back what was written. The manual says to program
-   them to zero when 32-bit addressing is used. The prefetchable base and limit at `0x24` and `0x26` (pp. 4-11, 4-12) have
-   their low four bits read-only and defined as reading 0. In the PCI-to-PCI bridge specification the 64-bit
-   capability is advertised as `1h` in those bits, so a 0 there means 32-bit-only (**inferred**; the specification is not
-   held here). The manual never says the bridge accepts dual-address cycles: its command table lists code `1101b`
-   (Table 3-1, p. 3-2) and then says the remaining commands address memory, I/O or configuration, without
-   claiming it for the part. So a 64-bit prefetchable window is **not supported on the evidence held (inferred)**; the
-   registers store a value, and whether the bridge forwards above 4 GiB is **unknown**. The IRIX bridge driver reads `0x24`
-   back to test 64-bit support (see above), so bits read as 0 steer it to the 32-bit path. Would settle it:
-   a read of real bridge registers, or an errata sheet.
 
 ## Unknown
 

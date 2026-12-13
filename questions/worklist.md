@@ -184,9 +184,7 @@ Same ranking rules; each file states its own open items.
 | [hub-bedrock-config-write-timing.md](hub-bedrock-config-write-timing.md) | Hub and Bedrock: when a configuration write takes effect | binary reading (PROM or kernel) |
 | [runtime-address-decode-changes.md](runtime-address-decode-changes.md) | Hub and Bedrock: what changes address meaning after boot | binary reading (PROM or kernel) |
 | [ip27-prom-pair-timing-and-peer-flags.md](ip27-prom-pair-timing-and-peer-flags.md) | IP27 PROM: pair timing, port-reset restart, peer exception flag | binary reading (PROM or kernel) |
-| [tezro-ti-bridge.md](tezro-ti-bridge.md) | Tezro: the TI PCI-to-PCI bridge | see the file |
 | [tezro-v12-placement.md](tezro-v12-placement.md) | Tezro: where the V12 sits | see the file |
-| [tezro-widget-11.md](tezro-widget-11.md) | Tezro: second PIC at widget 0xb | binary reading (PROM or kernel) |
 | [v12-nic.md](v12-nic.md) | Odyssey V10/V12 board NIC | see the file |
 | [cobalt-graphics-open.md](cobalt-graphics-open.md) | Cobalt graphics (open points) | see the file |
 

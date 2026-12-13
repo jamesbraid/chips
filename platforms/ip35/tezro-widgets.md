@@ -2,8 +2,8 @@
 
 Question. On the Tezro (and the Origin 350 and Onyx 350 that share its node board), what part is widget 0, what are the
 second PIC's part and crossbar, how many PICs does a one-processor board have, and what is behind the TI PCI-to-PCI bridge?
-This page extends [tezro-widget-11.md](../../questions/tezro-widget-11.md), [tezro-io-topology.md](../../questions/tezro-io-topology.md)
-and [tezro-ti-bridge.md](../../questions/tezro-ti-bridge.md), and adds what the owner's guides and the IX-brick guide say about a
+This page extends [tezro-widget-11.md](tezro-widget-11.md), [tezro-io-topology.md](../../questions/tezro-io-topology.md)
+and [tezro-ti-bridge.md](tezro-ti-bridge.md), and adds what the owner's guides and the IX-brick guide say about a
 PIC's own structure. It repeats nothing those pages settled. Slot and device numbers are in
 [pic-option-connector-map.md](pic-option-connector-map.md).
 
@@ -65,7 +65,7 @@ link-15 presence check for exactly that part. Both are consistent with the readi
    (p. 32), carrying the audio jacks, serial ports and PS/2 ports, and the rackmount guide shows audio as an optional card in bus 2
    instead. Together this places a bridge on the interface board's bus 1 where the second slot would be, feeding the daughtercard's
    audio. That the audio chip is the only thing behind it, and the chip's secondary-bus device numbers, stay **unknown**
-   ([tezro-ti-bridge.md](../../questions/tezro-ti-bridge.md) has the IRIX enumeration path and what to look for).
+   ([tezro-ti-bridge.md](tezro-ti-bridge.md) has the IRIX enumeration path and what to look for).
 6. **The other widgets. Established.** Widget 12 is the graphics board in all thirteen inventory records and the Origin 350 riser has a
    V12 slot (007-4566-001 p. 120; that this slot is widget 12 is **inferred**: the guide numbers no widgets); widget 13 appears in two records as a video board; widgets 8, 9, 10 (the Bedrock), and
    14 are never listed.

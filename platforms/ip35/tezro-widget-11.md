@@ -53,12 +53,20 @@ xtalk/11 and xtalk/15.
    elsewhere: a hub error collector at 0x1fc631a4 to 0x1fc631ac loads the crossbar first-error register
    (offset 0x700090), reached from 0x1fc0b7b0 and 0x1fc67b5c. Scan method: linear disassembly of the payload,
    lui immediates 0x70..0x7f, 0x1f0..0x1f7 and 0x40..0x4f, each hit read by hand.
-6. **Unknown** (see also [tezro-widgets.md](../platforms/ip35/tezro-widgets.md), which adds the owner's-guide evidence on what a PIC
+6. **Unknown** (see also [tezro-widgets.md](tezro-widgets.md), which adds the owner's-guide evidence on what a PIC
    contains). Widget 0's part on a Tezro; the exact part at widget 0xb; whether the second PIC has its own
    crossbar in front of it; link 0xb auxiliary bits other than bit 5; whether the PROM's explicit link 0xa/0xb handling (0x1fc4d65c, called
    from 0x1fc4def0, which writes the register value or'ed with 5 or 9 into arbitration-upper registers in some
    topologies) runs on a Tezro; which register the inventory reader uses
    to name the board at widget 0xb. The PROM's discovery does not depend on the last three.
+
+7. **Which board the PROM names for widget 11. Established that it names a PIC; the board name is unknown.** The PROM
+   prints "Found PIC at 0x920000000b000000" for widget 11 (item 3), so as a bridge it is a PIC (part `0xd102` or `0xd112`,
+   manufacturer `0x24`). Published inventories print the same interface-board name at widgets 11 and 15, so the board
+   record is per-widget but carries one board name (observed in captures; the tower's interface board with two PICs, see
+   [tezro-widgets.md](tezro-widgets.md)). Which register or klconfig field the inventory printer reads to get that name
+   is not read: unknown. A read of the board-name field in the node's configuration record, or a verbose PROM transcript
+   that prints it for widget 11 alone, would settle it.
 
 What would settle the unknowns: one 32-bit read each of 0x9200000000000004 (widget 0 identity) and
 0x920000000b000004 (widget 0xb identity) from the PROM monitor on a Tezro, plus reads of link 0xb's status,
