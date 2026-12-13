@@ -74,11 +74,13 @@
 
 | Page | Title | Summary |
 |---|---|---|
+| [cross-node-boot-checks.md](ip27/cross-node-boot-checks.md) | IP27 PROM across nodes: advertisement word, discovery, barrier, number distribution and launch | Also searched as: NI_SCRATCH_REG1, `ADVERT_*`, advertisement, mailbox, check-in, barrier word, barrier warning... |
 | [dual-boot.md](ip27/dual-boot.md) | Origin 200 and 2000: can one PROM carry a big-endian and a little-endian build, and what remembers the choice | Question answered: on the Origin 200, Origin 2000 and Onyx2 node board (IP27, Hub), can firmware choose the byte... |
 | [graphics-pipe-in-the-kernel.md](ip27/graphics-pipe-in-the-kernel.md) | IP27 kernel: what is specific to a graphics pipe, and what an Onyx2 changes | Question answered: for a driver writer who targets an InfiniteReality pipe on an Onyx2 and has read the Origin 2000... |
 | [klconfig-diagnostic-values.md](ip27/klconfig-diagnostic-values.md) | KLCONFIG diagnostic values (`diagval`) on a Hub component | Also searched as: diagval, `brd_diagval`, `klinfo` diagnostic value, KLDIAG codes, "ALL DIAGS PASSED", `0x9b`, 155... |
 | [netboot-and-standalone-shell.md](ip27/netboot-and-standalone-shell.md) | IP27 netboot and the standalone shell (sash) | Also called: sash, sash64, standalone shell, `bootp()`, `bootp()host:file`, BOOTP, TFTP, `netaddr`, `srvaddr`... |
 | [node-configuration.md](ip27/node-configuration.md) | Origin 2000 node board: processor, Hub and secondary-cache configuration | Each Origin 2000 node board takes its processor clock, Hub clock, machine type and secondary-cache size from... |
+| [node-ids-and-assignment.md](ip27/node-ids-and-assignment.md) | IP27 node numbers: where they live, who assigns them, and the KLCONFIG hub record | Also searched as: NASID, node id, node number, software node-id, Change Node ID, `nasid_assign`, NI_STATUS_REV_ID... |
 | [pci-discovery.md](ip27/pci-discovery.md) | PCI discovery and the Origin 200 device-number map | Status: imported from published sources, not independently reviewed. |
 | [power-and-reset-domains.md](ip27/power-and-reset-domains.md) | SN0 power domains and reset reach | Status: draft. |
 | [prom-boot-loader.md](ip27/prom-boot-loader.md) | IP27 base I/O PROM: how it picks, loads and refuses a program, and why it has no os_type | Question answered: on an Origin 200, Origin 2000 or Onyx2, does the stock PROM carry an operating-system type (an... |
@@ -86,8 +88,8 @@
 | [prom-console-input.md](ip27/prom-console-input.md) | IP27 PROMs: keyboard detection and the console choice with no keyboard | Question answered: on an Origin 200, Origin 2000 or Onyx2, which PROM probes the PS/2 keyboard and mouse on the base... |
 | [prom-environment.md](ip27/prom-environment.md) | IP27 PROM environment: the base I/O Timekeeper NVRAM and the node flash log | Question answered: on an Origin 200, Origin 2000 or Onyx2, where do the PROMs keep their environment variables, how... |
 | [prom-module-controller-and-stored-state.md](ip27/prom-module-controller-and-stored-state.md) | IP27 PROM 6.156 on a one-processor Origin 200: what it asks the module controller, and what stored state it needs | Question. |
-| [prom-multiprocessor-start.md](ip27/prom-multiprocessor-start.md) | IP27 PROM multiprocessor start-up: the pair liveness check, the early stack and the peer wait | Question answered: on an Origin 200, Origin 2000 or Onyx2 node board with both processor slots filled, how do slices... |
-| [prom-node-numbering.md](ip27/prom-node-numbering.md) | IP27 PROM node numbering: the order of the Hub writes, and what the other processors do meanwhile | Question answered: in what order does the IP27 boot PROM write the Hub's node number, cached-alias size... |
+| [prom-multiprocessor-start.md](ip27/prom-multiprocessor-start.md) | IP27 PROM multiprocessor start-up: the pair liveness check, the early stack and the peer wait | Also searched as: peer wait, check-in, discovery deadline, advertisement bits 22/51/53, handshake word at 0x1a20000. |
+| [prom-node-numbering.md](ip27/prom-node-numbering.md) | IP27 PROM node numbering: the order of the Hub writes, and what the other processors do meanwhile | Also searched as: Change Node ID, `net_node_set`, flip routine, NASID write, NI_STATUS_REV_ID node field... |
 | [prom-routing-tables.md](ip27/prom-routing-tables.md) | IP27 PROM 6.156: node numbers, routing tables and reaching nodes beyond the partner | Question answered: on an Origin 2000 or Onyx2 with more than two nodes, how does the boot PROM number the nodes and... |
 | [prom-soft-reset-and-node-number.md](ip27/prom-soft-reset-and-node-number.md) | IP27 PROM: soft reset, kernel restart options, port reset scope and node-number survival | Also called: soft reset, warm reset, `SR`, restart vector, `bevSr`, `PROMOP_REG`, `PROMOP_SKIP_DIAGS`... |
 

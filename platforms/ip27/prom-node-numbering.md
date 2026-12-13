@@ -1,5 +1,10 @@
 # IP27 PROM node numbering: the order of the Hub writes, and what the other processors do meanwhile
 
+Also searched as: Change Node ID, `net_node_set`, flip routine, NASID write, NI_STATUS_REV_ID node field, PI_CALIAS_SIZE,
+region size. Which structures carry the number, how it is chosen and the KLCONFIG hub record:
+[node-ids-and-assignment.md](node-ids-and-assignment.md). Advertisement word, barrier and launch:
+[cross-node-boot-checks.md](cross-node-boot-checks.md).
+
 Question answered: in what order does the IP27 boot PROM write the Hub's node number, cached-alias size,
 region-present and region-size fields, and where are the other processors (the second processor of the
 node, and the processors of the other nodes) at each of those writes? Is the "other processor waits in its own
@@ -207,6 +212,10 @@ changes. The PROM relies on that being safe by (**I**) leaving only uncached acc
 (ASID 2), flushing before, and not caching it again until the new number is in the address (ASID 4). What the
 Hub does with a node-0-numbered access after the number changes is **U** (the PROM contains no read that checks).
 
+The 6.5.7 source comment above the node-number routine states why the PROM brackets it with delays: changing a node's number is
+dangerous while processor-interface or memory transactions are outstanding, since they lose their acknowledgements, whereas
+network-interface, uncached-alias, boot-time and I/O-alias transactions are safe. Source only.
+
 ## The slave loop and the launch handshake
 
 After the PROM main routine has finished with a processor that is not the global master (the global master takes a different branch at 0x1fc52864; **I**, that branch was not read), it prints "Local %s
@@ -273,16 +282,18 @@ other processor's wait both run from that RAM copy while the node number changes
 
 ## Unknowns
 
-- Reset value of NI_STATUS_REV_ID's node field and region-size bit, and whether the first node-number write
+- Power-on value of NI_STATUS_REV_ID's node field (the PROM zeroes it early in every pass, see [prom-soft-reset-and-node-number.md](prom-soft-reset-and-node-number.md); the silicon value is unknown) and region-size bit, and whether the first node-number write
   matters to the PROM's node-0 address mapping. Route: an early-boot read. The PROM's exception path reads the node field (nine bits, 0x1fc02560) to address its save
   area at 0x9600000000003000 + (node << 32), plus 64 for processor B; the slave loop reads eight bits (0x1fc04858).
 - Whether processor B leaves reset together with A. Route: PI enable registers, not touched by the PROM before main.
 - The node numbers for a real multi-node machine: the calculation is read and run, but its input (wiring, discovery order) is not captured
   ([prom-routing-tables.md](prom-routing-tables.md)).
-- The meaning of bit 51 of the mailbox (the polarity of region-size bit 17 is settled: set is fine, see [decode-mapped-uncached-and-region.md](../decode-mapped-uncached-and-region.md)), and whether the monitor ELF writes
-  PI_REGION_PRESENT or node numbers (route: inflate the ELF and read it).
+- Whether the monitor ELF writes PI_REGION_PRESENT or node numbers (route: inflate the ELF and read it). The polarity of
+  region-size bit 17 is settled: set is fine, see [decode-mapped-uncached-and-region.md](../decode-mapped-uncached-and-region.md).
+  Bit 51 of the mailbox is the booted bit; the other bits are in [cross-node-boot-checks.md](cross-node-boot-checks.md).
 - What the Hub does with node-0-numbered physical addresses after the node number changes.
-- PROM 6.11 behaviour.
+- PROM 6.11 behaviour of the node-number write itself: the base-media image was read only for the memory-test and barrier
+  routines named in [cross-node-boot-checks.md](cross-node-boot-checks.md).
 
 ## How to repeat
 

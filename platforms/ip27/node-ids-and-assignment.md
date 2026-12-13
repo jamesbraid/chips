@@ -1,0 +1,154 @@
+# IP27 node numbers: where they live, who assigns them, and the KLCONFIG hub record
+
+Also searched as: NASID, node id, node number, software node-id, Change Node ID, `nasid_assign`, NI_STATUS_REV_ID node
+field, NSRI_NODEID, port descriptor, hub port index, PCFG record, pcfg_ent, KLCONFIG hub component, `klhub_t`, `klport_t`,
+single-node Origin 200 NASID, populate site, populate gate.
+
+This page says which structures carry a node number on an IP27 (Origin 200, Origin 2000, Onyx2) boot, who writes each one
+and when, how the PROM chooses the values (including a lone node and a back-to-back pair), and the byte layout of the
+KLCONFIG hub record that the kernel reads afterwards. The order of the writes to the Hub registers and what the other
+processors do meanwhile is in [prom-node-numbering.md](prom-node-numbering.md). The advertisement word, barrier,
+discovery deadlines and launch are in [cross-node-boot-checks.md](cross-node-boot-checks.md).
+
+Sources and ratings. **Established** means read in the 6.156 image's code (addresses given, payload load addresses, low 32
+bits) or in the IRIX 6.5.7 IP27 PROM sources and cross-checked against the same code in the 6.156 image. The 6.5.7 sources
+are older than PROM 6.156, so a point read only there is marked "source only". **Inferred**, **unknown** as in
+[AGENTS.md](../../AGENTS.md). KLCONFIG layouts are from the 6.5.7 kernel headers; the 64-bit offsets were computed from
+them, and the SN2 page [platforms/sn2/klconfig.md](../sn2/klconfig.md) uses the same common header, whose 56-byte size
+agrees with the computation here.
+
+## The places a node number lives
+
+| Where | Width and position | Written by | Read by | Notes |
+|---|---|---|---|---|
+| Hub NI_STATUS_REV_ID (`0x600000`) node field | 9 bits, 16:8 (mask NSRI_NODEID) | PROM only: `net_node_set` (0x1fc4d37c), and a vector read-modify-write from the global master for a hub with no processors | PROM `get_nasid`, kernel `get_nasid`; the slave loop at 0x1fc04858 takes 8 bits (15:8) | **Established** that firmware writes it: the same routine takes the new number, rewrites the register twice and then writes the new value, each time keeping the other bits. The kernel only reads it. Reset value **inferred** 0 (see below) |
+| Hub NI_STATUS_REV_ID bit 17 | 1 = fine region size, 0 = coarse | PROM, cleared by `set_coarse_mode` when the numbering needs it | PROM, kernel | See [decode-mapped-uncached-and-region.md](../decode-mapped-uncached-and-region.md) |
+| Hub NI_SCRATCH_REG1 (`0x600108`) advertisement | 16 bits, 15:0, `ADVERT_NASID`; `0xffff` means none yet | PROM: the global master's distribution step, or a node for itself | PROM node waiting for its number | Before assignment the same 16 bits count objects found in discovery. Layout in [cross-node-boot-checks.md](cross-node-boot-checks.md) |
+| PROM configuration table (`pcfg_t`) hub entry | signed 16 bits at entry offset 2 | PROM discovery (default `0xffff`), `nasid_assign` (global master only), then copied to the other masters | PROM routing, partitioning, KLCONFIG build | Memory-resident table at physical `0x1b00000` of the node whose number is used to form the address |
+| KLCONFIG common header (`klinfo_t`) | signed 16 bits at byte 34 of every component | PROM KLCONFIG build | kernel, tools | `-1` (`0xffff`) is the invalid value |
+| KLCONFIG hub component, port record | signed 16 bits at byte `0x3c` | PROM, `setup_hub_port` | kernel | Node number of the board across the link, not this node's own number |
+
+## Where the PROM reads its own node number
+
+Every PROM routine that needs it calls `get_nasid`, which reads bits 16:8 of the local NI_STATUS_REV_ID through the local
+Hub alias (**established**; the 6.156 routines at 0x1fc02560 and 0x1fc04858 do the same read with different widths). It
+does not read KLCONFIG or the PROM configuration table. The table is addressed with the number, not the other way round:
+the PROM builds `PCFG(get_nasid())`, and builds the address again after the number changes (source only: the 6.5.7 code
+prints a note when the address moved; the 6.156 image has no such string). So a node whose NI_STATUS node field has never been written computes every per-node address with
+node 0, which is what the kernel hand-off sees on a one-node machine.
+
+## What number a node gets
+
+`nasid_assign` is called only on the global master, after discovery and after the global-master election (**established**,
+6.5.7 source, matches 6.156 at 0x1fc4dfe4, 0x1fc4e694, 0x1fc4e808, 0x1fc4e848 and 0x1fc4e864). It looks at the master's own hub entry first.
+
+1. **Link down, or only one hub found.** Discovery returns early with a count of one and the hub's port index left at its
+   default of `-1` (`PCFG_INDEX_INVALID`). The branch stores node 0 into the hub entry (6.156: `sh $0,34($4)` at
+   0x1fc4e808, entry offset 34 = table offset 0x20 + 2). So **a real single-node Origin 200 carries node number 0**, and
+   the node-numbering step does run on it: the global master stamps 0, publishes 0 in its own advertisement word,
+   and the Change-Node-ID code writes 0 again with the same delays as any other node. The port index is `-1`, not a peer.
+2. **Hub on the other end of the link (two nodes back to back, no router).** If the master's hub already has a valid number
+   the peer gets its complement (0 becomes 1, 1 becomes 0). Else if the peer already has a valid number the master gets the
+   complement of that. Else the master gets 0 and the peer 1 (6.156: the gate that tests "peer number still invalid" is at
+   0x1fc4e848 and the constant 1 is stored into the peer's entry at 0x1fc4e868). Both gates test numbers already in the table
+   (default `-1`, or what an earlier step wrote); neither tests an advertisement bit, the identity-validation result or any
+   byte of the one-wire record. The value comes from the constants and the complement rule only.
+3. **Router in the path.** Numbers follow from the router's meta-id arithmetic; not read here.
+
+The global master gets node 0, which is not necessarily the node in the lowest slot: the master is the election winner
+(priority order in [cross-node-boot-checks.md](cross-node-boot-checks.md)).
+
+After the assignment the master adds the `NASIDOffset` environment value to every number and sets coarse mode if any number
+exceeds 63 (source only for the threshold). A node that does not hold the master role learns its number from the
+advertisement word, and only then does `net_node_set` write it into the Hub.
+
+### Is the node field firmware-writable?
+
+Yes. **Established**: `net_node_set` is a read-modify-write of the field, the global master vector-writes it for headless
+hubs, `set_coarse_mode` writes the same register's bit 17 on every hub, and the partition code writes it for hubs in
+another partition. The kernel has no writer. Nothing held says whether the silicon makes any bit of the register read-only
+(the chip-id and revision bits in 7:0 plainly are); the PROM's source comments say changing the number under traffic is
+unsafe because outstanding processor-interface and memory transactions lose their acknowledgements, while network-interface
+(NI), uncached-alias, boot-time and I/O-alias transactions are safe, which is why the PROM runs the write from the
+uncached alias with the other processors held in a delay. **Reset value: unknown.** The PROM's network
+initialisation writes the field to 0 on every pass ([prom-soft-reset-and-node-number.md](prom-soft-reset-and-node-number.md)), and
+a source comment says the field "may be non-zero on reset", so the PROM never relies on the power-on value; by the time it
+addresses its own table the field is 0. No read of the field before that write is held. A read-only access on a node board
+straight after reset would settle it (needs the owner's agreement first).
+
+### What each node's field holds at the launch wait
+
+Everything that changes the numbers comes before the slave loop, so by the time a node's second processor waits for launch,
+its NI_STATUS_REV_ID node field holds its assigned number: 0 on the global master, 1 on the peer of a back-to-back pair
+(**established** from the order of the main routine; see the table of steps in
+[prom-node-numbering.md](prom-node-numbering.md)). A node that never got that far, for example one still in the
+pre-assignment barrier, still reads 0 and would look for its launch block in node 0's memory image, the same address it
+used for the PROM table.
+
+A node-number field that reads `0xc0` is a value the nine-bit field can hold, as can the 16-bit KLCONFIG and advertisement
+fields; no PROM path produces it on a one-node machine (the only constants are 0 and 1, plus `NASIDOffset`).
+
+## PROM configuration table layout
+
+(**Established**, 6.5.7 header; 6.156 offsets 0x30 and 0x22 relative to an entry and 0x20 for the header are consistent
+with the loads at 0x1fc4e808 and 0x1fc4dfe4 above.)
+
+Header, 0x20 bytes: magic, allocation, entry count, a three-entry count by type, global-master index, partition-master
+index. Each entry is 512 bytes (the type is padded to the union size); entry `n` starts at `0x20 + 0x200 * n`.
+
+Hub entry:
+
+| Entry offset | Field |
+|---|---|
+| 0 | type (1 = hub) |
+| 1 | version |
+| 2 | node number, signed 16 bits; default `0xffff` (`PCFG_METAID_INVALID`) |
+| 4 | flags, 32 bits (below) |
+| 8 | partition, 9 PROM version, 10 PROM revision, 11 slot, 12 module |
+| 16 | port: index, signed 16 bits (`-1` if no connection); 18 port number; 19 port flags; 24 port error, 64 bits |
+| 32 | hub NIC (the hub's identifier number) |
+
+A router entry has its meta-id at offset 2 and an array of seven ports. Flags: bits 0..3 CPU n present; 16 headless; 17 I2C;
+18 XBOW; 19 BRIDGE; 20 BASEIO; 21 GMASTER; 22 POWERON; 23 LOCALPOD; 24 GLOBALPOD; 25 and 26 port status; 27 PREMDIR; 28
+REMOTE_SPACE (hub is in the reset space of this partition, "already programmed"); 29 PARTPROM; 30 EXCP; 31 MEMLESS.
+Slot, module and the flags in the table come from the hub's own advertisement word (`set_hub_data`), not from the one-wire
+record. The one-wire read of `0x2000a8` seen in traces during discovery is the memory-controller MLAN control register the PROM uses to read the
+hub's NIC and the board record; it supplies identity, not the node number. A hub already in another partition's reset space
+takes its node number from its own NI_STATUS_REV_ID.
+
+In the master's table the node fields are valid as soon as `nasid_assign` finishes, long before the other nodes sync. A
+non-master local master has `0xffff` in every node field until the Change-Node-ID step is over; then `pttn_pcfg_nasid_update`
+copies the numbers from the global master's table (found at `PCFG(master_node)`, matched by hub NIC; a headless hub's own
+NI_STATUS_REV_ID is read by vector). So when node 1 syncs and copies, node 0's record is already stamped; node 1 does not
+copy the sentinel (**established**, source; 6.156 not traced for this copy).
+
+## KLCONFIG hub component
+
+`klinfo_t`, common to every component (56 bytes): byte 0 struct type, 1 version, 2 flags, 3 revision, 4 diagnostic value
+(16 bits), 6 diagnostic parameter, 8 inventory, 16 NIC (64 bits), 24 physical id, 28 virtual id (32 bits), 32 widget id, 34
+node number (signed 16 bits), 36..37 pad, 40 pointer to the ARCS component, 48 error info (32 bits), 52 and 54 pad.
+
+The hub component (`klhub_t`) follows: 56 hub flags (32 bits), then the **port record `klport_t`** at **0x3c**: `0x3c`
+node number of the board across the link (signed 16 bits, `-1` / `INVALID_NASID` if nothing), `0x3e` port flags (one byte;
+the fence bit is `SN0_PORT_FENCE`), `0x3f` pad, `0x40` offset of that board's KLCONFIG record (32 bits). Then box NIC,
+manufacturing NIC and speed. Assignment: the PROM's `setup_hub_port` fills the node number from the connected board's own
+record and the fence bit from the discovery port flags.
+
+So "the hub port descriptor that starts at 0x3c" is this KLCONFIG record, and it has no `index` field. The `index` that
+`nasid_assign` reads is a different structure: the **PROM configuration table's** hub port, at entry offset 16 (absolute
+`0x30` for entry 0, `lh 48($4)` in the 6.156 code). Its neighbours are the port number (offset 18), flags (19) and the 64-bit
+error word (24). It is built by discovery and is not read back from KLCONFIG. Both layouts are **established** from the
+header definitions; the 6.156 table offsets by the loads cited above.
+
+## The flip routine
+
+The routine the traces call the flip routine is `net_node_set` (6.156 at about 0x1fc4d37c, epilogue restores at 0x1fc4d39c
+through 0x1fc4d3b4). Every processor runs it from the uncached node-bits-zero mapping (UALIAS), where a read of the
+routine's stack lands in the reader's own node's RAM copy. Both nodes run the same code at the same depth, so the values a
+node-0 processor restores equal what a node-1 processor would read from its own copy: the stacks are separate per node and
+identical by construction (**established** for the mapping, **inferred** for equality, which needs no hardware help).
+
+## Unknown
+
+- Power-on value of the NI_STATUS_REV_ID node field on silicon (the PROM zeroes it early in every pass); would be settled by a read-only access before the PROM runs.
+- Whether any bit of NI_STATUS_REV_ID above bit 7 is read-only in the silicon (the PROM writes only 16:8, 17).

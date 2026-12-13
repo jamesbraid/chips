@@ -1,5 +1,8 @@
 # IP27 PROM multiprocessor start-up: the pair liveness check, the early stack and the peer wait
 
+Also searched as: peer wait, check-in, discovery deadline, advertisement bits 22/51/53, handshake word at 0x1a20000. The advertisement
+bit layout, the barrier and the launch of other nodes' processors: [cross-node-boot-checks.md](cross-node-boot-checks.md).
+
 Question answered: on an Origin 200, Origin 2000 or Onyx2 node board with both processor slots filled, how do slices A and B
 come up together, what does the PROM do when it thinks the other slice is dead, where does each slice keep its early stack,
 and what does the "Waiting for peers to complete discovery" phase touch. Ratings follow [AGENTS.md](../../AGENTS.md):
@@ -127,14 +130,15 @@ Printed once by the network discovery routine at `0x1fc4fe4c` (one caller, `0x1f
   120 s deadline; at 3 it prints "Repeatedly inconsistent discovery results; timing out" and returns 2.
 - Expiry of the deadline or an abort from `0x1fc4d61c` goes to `0x1fc5009c` and returns 2. Any nonzero return makes the caller
   raise failure code 0xab with flags 2 (see "Failure codes").
-- The global master ORs bit 51 into every peer's REG1 beforehand (`0x1fc51efc`). The meaning of REG1 bits 22, 51 and 53 is
-  **inferred**.
+- The global master ORs bit 51 into the REG1 of every headless peer in its reset space beforehand (loop at `0x1fc51e78` to `0x1fc51efc`: table flags bit 16 set, bit 28 clear; **established**); each node sets its own. Bit 22 is discovery-done, 51 booted and 53 the
+  exception flag (**established**, see [cross-node-boot-checks.md](cross-node-boot-checks.md)).
 - The message "Hub ... with NIC ... took an exception! Disabling and continuing" belongs to this routine's peer table: the master
-  prints it for a peer entry whose flags have bits 16 and 30 set. What sets bit 30 was not traced (**unknown**).
+  prints it for a peer entry whose flags have bits 16 and 30 set. Bit 30 of the table flags is the exception flag; it is copied from REG1 bit 53, which the PROM's exception entry code sets
+  in the faulting node's own REG1 (**established**, 6.5.7 source; the 6.156 discovery routines at `0x1fc47174` and `0x1fc470a0` match).
 - Registers and memory the phase and its neighbours touch: the flag word at I/O block +0x150 (slice-alive bits 22, 23; global
   master bit 35), NI_SCRATCH_REG0 and REG1, NI_STATUS_REV_ID, the routed vector-access registers, PI_INT_PEND levels 112 and
-  113 (barrier) and 10 and 11 (slave loop), the real-time counter, the node LED registers, and a node-addressed junk-bus UART
-  window at +0x1a20000 whose receive routine (`0x1fc3978c`, polling a status byte at +8 and reading data at +0) has three callers.
+  113 (barrier) and 10 and 11 (slave loop), the real-time counter, the node LED registers, and a node-addressed junk-bus window at +0x1a20000 (the system-controller serial block; receive routine `0x1fc3978c`, polling a
+  status byte at +8 and reading data at +0, three callers; not a cross-node handshake, see [cross-node-boot-checks.md](cross-node-boot-checks.md)).
 - No code in this phase reads the Dex lines at 0x100000.
 
 ## Real-time counters across nodes
