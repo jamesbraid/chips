@@ -16,7 +16,7 @@ IOC3 is on [the chip page](../../devices/ioc3/README.md).
 - **The class source.** `ioc3_attach` (`ioc3.o` `0x38c`) loads the 64-bit board word through the first doubleword of its literal
   pool, `0x9000000034000000`, plus the node number shifted left 33 (the node is bits 39:33 of a saved address, **inferred** to be the chip's window address,
   `0x588` to `0x59c`), and masks bits 15:12 (`0x5a4` to `0x5a8`). The pool's second doubleword is `0x9000000014000000`, used
-  for the local-node tests below. Both are the words of [the board-word page](../../questions/ip35-board-word-and-config-block.md).
+  for the local-node tests below. Both are the words of [the board-word page](../ip35/ip35-board-word-and-config-block.md).
 - **The three masks** (each stored with `ioc3_subdev_enables`):
 
   | Class (bits 15:12 of the word) | Mask | Bits set | Read at |

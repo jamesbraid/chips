@@ -43,7 +43,7 @@ Tezro with 1.0 GHz R16000 processors under PROM 6.210, posted to a public IRIX f
    processor-element class never ask; class `0x2000` and class 0 do. It then loads the 64-bit register at
    `0x9200000001608008` and returns 0 without asking only when bit 61 is set and bit 62 is clear (the tests at
    `0x1fc68c24` and `0x1fc68c38`); every other combination asks. **Established (6.210 image):** the register is local-block
-   scratch 1 (+0x608008; see [ip35-prom-poll-timing.md](../platforms/ip35/ip35-prom-poll-timing.md) item 6 for the public header's description of it as plain,
+   scratch 1 (+0x608008; see [ip35-prom-poll-timing.md](ip35-prom-poll-timing.md) item 6 for the public header's description of it as plain,
    not-reset storage). The PROM zeroes it on the cold path (`0x1fc007ec`; the all-ones store beside it at `0x1fc007d4` goes to scratch 0), so
    the test starts from zero. Every PROM store to it that was resolved by constant address leaves bits 63:61 alone: the boot-master release
    stores `0x07f80000` (`0x1fc01278`); seven copies of one short sequence OR in bit 40 (`0x1fc02170` to `0x1fc02734`); `0x1fc65764` to `0x1fc65794` ORs in
@@ -51,7 +51,7 @@ Tezro with 1.0 GHz R16000 processors under PROM 6.210, posted to a public IRIX f
    15 (set when a small value read from the routine's frame is 1 or 2), bit 16, bit 18, byte fields at 26:19 and 34:27, bit 36, a boolean at 42,
    a 16-bit field at 58:43 and two bits at 60:59 (the tests that choose bits 12, 16, 18 and 36 were not traced). The 16-bit field is printed as the node number in "CPU %d on node n%d could not receive L2 interrupt." (`0x1fc65e0c`,
    `0x1fc65eac`); that reading of the field as a node number is inferred from the text. Remote-node accesses to the same offset through
-   the PROM's node-register helpers (`0x1fc5cf3c` read; the write at `0x1fc5ce4c` is the node-number hand-over: it replaces the low 12 bits of the old value with the target's NASID, clears bits 60:59 with the mask `0xe7ffffffffffffff` from the global-pointer table and ORs in bit 59 when the PROM's region-size flag is set; read in full, see [the NASID page](../platforms/ip35/nasid-numbering.md)). That path leaves bits 62:61 as the target had them (**established**). **Inferred:** with those stores and the cold-path zero, bit 61 is clear when the
+   the PROM's node-register helpers (`0x1fc5cf3c` read; the write at `0x1fc5ce4c` is the node-number hand-over: it replaces the low 12 bits of the old value with the target's NASID, clears bits 60:59 with the mask `0xe7ffffffffffffff` from the global-pointer table and ORs in bit 59 when the PROM's region-size flag is set; read in full, see [the NASID page](nasid-numbering.md)). That path leaves bits 62:61 as the target had them (**established**). **Inferred:** with those stores and the cold-path zero, bit 61 is clear when the
    classifier runs unless a remote write or an agent outside the PROM sets it, so the PROM asks the L1 for the classes that reach this
    test. **Unknown:** what bits 62:61 mean and who sets them. The mask behind `0x1fc5ce4c` is resolved and does not touch them, so no store in the PROM that was read sets them. Route: a read of the register on a running system, or a store of the value from the L1 or another agent.
 3. **Established: the banners.** The PROM holds four start-up texts, in this order at 6.210 offsets 0x70318, 0x70330,

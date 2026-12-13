@@ -39,7 +39,7 @@ interface of the reading processor, the node view at `0x1800000` reaches interfa
 | inter-processor interrupt A and B | `0x80`, `0x88` | write | none | Itanium nodes only; MIPS IP35 uses pending bits |
 | pending modify | `0x90` | write | none | modify write of a pending bit: bit 8 set, bit 6 bank, bits 5:0 number; this is how IRIX and the PROM raise a software interrupt on another processor |
 | pending bank 0 and 1 | `0x98`, `0xa0` | read | 0 | one register per interface; each processor has its own masks |
-| real-time compare A and B | `0x108`, `0x110` | read and write | not recorded | per processor; the PROM also uses them as scratch for progress values and the pair marker |
+| real-time compare A and B | `0x108`, `0x110` | read and write | 0 (PROM register table lists no nonzero initial value: software expectation; the PROM's own first store is the marker 0x24 or a progress value) | per processor; the PROM also uses them as scratch for progress values and the pair marker |
 | real-time counter | `0x30100` | read | counts | one per interface; 1.25 MHz as the PROM programs it |
 
 The processor ID register is not a Bedrock register: it is the CP0 PRId register of the R14000 or R16000 itself. The interface-side

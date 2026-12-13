@@ -63,7 +63,7 @@ Bridge-family names are from the public OpenBSD xbridge header and are hints for
 ## 5. Failed configuration reads at a PIC
 
 - Established: widgets `0xb` and `0xf` of a four-processor Tezro are the two PICs (see
-  [tezro-io-topology.md](../../questions/tezro-io-topology.md)). The failing reads are PCI configuration windows inside them: head 0
+  [tezro-io-topology.md](tezro-io-topology.md)). The failing reads are PCI configuration windows inside them: head 0
   at `0x20000 + (device + 1) * 0x1000` (`0x20000` is the reserved device 0), head 1 at `+0x800000`. They are
   empty-slot probes, not probes of empty widgets.
 - Established: the PROM probe routine is at `0x1fc47d44` and the read is the load at `0x1fc47e58`. It writes `0x41` to

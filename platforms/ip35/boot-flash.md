@@ -105,7 +105,7 @@ command write, so it is not a read-only test and needs explicit approval; it doe
 The block is 80 bytes at flash offset 0x60. The PROM reads it through the boot-space window.
 The layout is graded observed because the iris emulator maintainer reported the PROM's
 behaviour; the disassembly of the shipped 6.210 PROM, in
-[ip35-board-word-and-config-block.md](../../questions/ip35-board-word-and-config-block.md#2-the-80-byte-configuration-block-and-its-machine-type-field),
+[ip35-board-word-and-config-block.md](ip35-board-word-and-config-block.md#2-the-80-byte-configuration-block-and-its-machine-type-field),
 grades the same offsets established.
 
 | Offset | Content | Grade |

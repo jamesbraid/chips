@@ -37,7 +37,7 @@ Nothing here is a statement about silicon: the headers and tables are driver cla
 OpenBSD Origin 350 boot report (OpenBSD on SGI, part 5, 2009; carried from a prior note, not re-read here) shows the
 software bus `xbow0` attaching a Bedrock of revision 3, then one PIC (`xbridge0`) at widget 15, revision 3, with two PCI
 buses under it, both printed as bus 0. It reports no crossbar widget separate from the PIC. Tezro inventories print PICs at widgets 11 and 15
-([Tezro topology](../../questions/tezro-io-topology.md)).
+([Tezro topology](../ip35/tezro-io-topology.md)).
 
 ## Not settled
 

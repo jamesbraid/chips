@@ -162,8 +162,10 @@
 | [graphics-widget-attach.md](ip35/graphics-widget-attach.md) | IP35 graphics widgets: which crossbar port, the register base, the interrupt, and the InfiniteReality4 port on an Onyx 350 | Question. |
 | [ioc3-ethernet-address-source.md](ip35/ioc3-ethernet-address-source.md) | IP35 IOC3 Ethernet address: which source IRIX 6.5.30 uses and the IO8 board-record layout | On the Origin 300 and the Fuel the IOC3's Ethernet address does not come from the IOC3. |
 | [ip34-prom-node-identity-and-module-number.md](ip35/ip34-prom-node-identity-and-module-number.md) | IP35 PROM 6.210: the node identity fallback, the LastModule lookup and the CPU count (read for the Fuel) | Three start-up paths of the shared IP35 PROM that decide what a single-node machine such as the Fuel prints and... |
+| [ip35-board-word-and-config-block.md](ip35/ip35-board-word-and-config-block.md) | IP35 PROM: the board-identification word, the processor configuration table and the flash configuration block | Question. |
 | [ip35-boot-probe-registers.md](ip35/ip35-boot-probe-registers.md) | IP35 boot: five register accesses that read like noise | Question. |
 | [ip35-prom-cpu-config-table.md](ip35/ip35-prom-cpu-config-table.md) | IP35 PROM: the processor speed table, what feeds it, and what it cannot describe | Question. |
+| [ip35-prom-l1-brick-class.md](ip35/ip35-prom-l1-brick-class.md) | IP35 PROM: what it does with the system controller's brick type, and which board names it knows | Question. |
 | [ip35-prom-memory-bank-config.md](ip35/ip35-prom-memory-bank-config.md) | IP35 PROM: how the memory-controller bank configuration word is read, written and sized | Question. |
 | [ip35-prom-mp-presence-poll.md](ip35/ip35-prom-mp-presence-poll.md) | IP35 PROM: how the processors publish presence and what ends their waits | Question. |
 | [ip35-prom-pod-mode-and-live-config.md](ip35/ip35-prom-pod-mode-and-live-config.md) | IP35 PROM: entering POD mode, and what its configuration report shows for the processor | Question. |
@@ -201,7 +203,9 @@
 | [prom-tod-clock.md](ip35/prom-tod-clock.md) | IP35 PROM 6.210: reading the time-of-day clock | Scope. |
 | [reset-mode-bits.md](ip35/reset-mode-bits.md) | Reset mode bits on IP27 and IP35: what sets the processor's byte order, and whether firmware can change it | This page answers four questions about the Origin 200/2000 node board (IP27, Hub) and the Origin 300/3000, Onyx 300... |
 | [slice-low-memory.md](ip35/slice-low-memory.md) | IP35 processor slices: how each slice sees low node memory (exception vectors, cache-error area, cached alias) | Question. |
+| [tezro-io-topology.md](ip35/tezro-io-topology.md) | Tezro: the widget population, per-head PCI devices, the second PROM build, and the graphics board's identity | Question. |
 | [tezro-ti-bridge.md](ip35/tezro-ti-bridge.md) | Tezro: the TI PCI-to-PCI bridge (104c:ac28) on widget 15, head 0, device 2 | Question. |
+| [tezro-v12-placement.md](ip35/tezro-v12-placement.md) | Tezro: where the V12 sits, and what differs on the one-processor board | Question. |
 | [tezro-widget-11.md](ip35/tezro-widget-11.md) | Tezro: how the PROM discovers the second PIC at widget 0xb | Question. |
 | [tezro-widgets.md](ip35/tezro-widgets.md) | Tezro widgets: what sits at widget 0, 11, 12, 13 and 15, how many PICs a board has, and what the TI bridge carries | Question. |
 | [usb-ohci.md](ip35/usb-ohci.md) | IP35: the USB OHCI controller on the Origin 300, Onyx 300, Fuel, Origin 350 and Tezro | Question. |

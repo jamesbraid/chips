@@ -75,7 +75,7 @@ initialisation.
   revision `0x4f` on that host; inferred for the IO9 IOC4.
 - The public OpenBSD Origin 350 report (OpenBSD on SGI, part 5, 2009) prints the IOC4 as revision `0x53` and does not
   print its Command/Status dword. Published PROM captures print the IOC4 as `0x53` (an Origin 350, one Tezro) and `0x4f` (another Tezro)
-  ([IO9 wiring](../../../questions/ip35-io9-pci-wiring.md), [Tezro topology](../../../questions/tezro-io-topology.md)). Carried from a prior note.
+  ([IO9 wiring](../../../questions/ip35-io9-pci-wiring.md), [Tezro topology](../../../platforms/ip35/tezro-io-topology.md)). Carried from a prior note.
 - No public source states the IOC4's Command/Status reset value, or whether it differs between revisions `0x4f` and
   `0x53`. The PROM expectation above is the only source for revision `0x53`. Whether anything wrote the device's
   Command before the check (the PROM's own PCI-function setup, `0x1fc45f7c` and `0x1fc45d10`, works on the same bus)

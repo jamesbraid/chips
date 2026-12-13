@@ -314,7 +314,7 @@ Route: read the kernel's module and slab naming code in full.
 **Established** (IP35 PROM 6.210, in the brick-class question page). The letter `6` is not one of
 the five letters `7`, `8`, `9`, `0` and `Q`. Those set a nonzero board class in the PROM's
 classifier, so IP53 boards that answer `6` take the IP35 path. The classifier table is in
-[the IP35 PROM brick-class question](../../questions/ip35-prom-l1-brick-class.md).
+[the IP35 PROM brick-class question](../ip35/ip35-prom-l1-brick-class.md).
 
 **Inferred** (controller side from the sysco repository, marked unverified there; the PROM's sum
 is established). The controller answers positions 0 to 3 for the four node boards and 4 for the

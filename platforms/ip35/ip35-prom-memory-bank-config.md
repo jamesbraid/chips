@@ -141,7 +141,7 @@ were not consulted for any fact here.
    value with 180 or 195: the only immediate 180 that is compared is at 0x1fc543e4, where it is the progress byte 0xb4
    (the last entry of the mapping table below), not a clock. The size probe (item 5) gives a 256 MB bank the count 3 like
    any other size, and the same PROM boots the 256 MB-bank Fuel node board (see
-   [ip35-board-word-and-config-block.md](../../questions/ip35-board-word-and-config-block.md)). Codes reach the lookup in three ways, and
+   [ip35-board-word-and-config-block.md](ip35-board-word-and-config-block.md)). Codes reach the lookup in three ways, and
    none yields 0x2f: (a) a mapping table at 0x1fd614c8 (read by 0x1fc54130; a byte it does not list gives 0x20) of eight
    progress-byte to code pairs: 0xa6 to 0xa2, 0x83 to 0x1b, 0x84 to 0x1a, 0x81 to 0x22, 0x91 to 0x23, **0x98 to 0x2e**,
    0x9b to 0x29, 0xb4 to 0x24; (b) immediates at the call sites (0x2b, 0x2d, 0x21, 0x9c, 0x20, 0x1e, 0xa1, 0x2a and 0xff); (c) the memory

@@ -82,7 +82,7 @@ Beside the IP27 table this one adds `netmask`, `dlserver`, `dlgate`, `srvaddr`, 
 contents are written by other code, and the free space between the fields is unknown at power-on.
 
 **`console` default.** The table says `d`. The defaults loop (`0x130e3208`) writes `g` instead when the board-class word at `0x9000000014000000` has
-class `0x4000` (Fuel, per [ip35-board-word-and-config-block.md](../../questions/ip35-board-word-and-config-block.md)). Otherwise it asks the product test
+class `0x4000` (Fuel, per [ip35-board-word-and-config-block.md](ip35-board-word-and-config-block.md)). Otherwise it asks the product test
 `0x130e24a4`, which reads a product character from the node's I/O board identity and returns 1 to 5 for `7`, `8`, `9`, `0` and `Q`, or 0 when the node's
 class word at `0x9000000034000000` is `0x8000`, `0x4000` or `0xc000`; a result of 2, 3 or 5 (`8`, `9`, `Q`) writes `g`, anything else keeps `d`. So a
 Fuel, and a Tezro or Origin 350 if its I/O product character is `9`, reset to `g`, and an I-brick whose character is `7` resets to `d`. The same test

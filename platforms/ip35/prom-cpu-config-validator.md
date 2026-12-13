@@ -79,7 +79,7 @@ If the area reader fails or the context's validity byte stays clear, the formatt
 
 ## Where this sits
 
-- The selector read at `0x9000000034000000` and the flash block at `0x9000000038000060` use the remote (node-shifted) boot-window forms; the machine-class read at `0x9000000014000000` is the local form. Both are the Bedrock local-block view described on [ip35-board-word-and-config-block.md](../../questions/ip35-board-word-and-config-block.md).
+- The selector read at `0x9000000034000000` and the flash block at `0x9000000038000060` use the remote (node-shifted) boot-window forms; the machine-class read at `0x9000000014000000` is the local form. Both are the Bedrock local-block view described on [ip35-board-word-and-config-block.md](ip35-board-word-and-config-block.md).
 - On an update path, IRIX 6.5.30 `flash(1M)` has its own two sources for the same record (a driver request that returns the board EEPROM text, and its own embedded table); see [origin350-board.md](../ip53/origin350-board.md).
 
 ## Unknown

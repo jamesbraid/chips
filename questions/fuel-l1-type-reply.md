@@ -22,4 +22,4 @@ Routes: a captured request-3 exchange on a Fuel (or an L1 `brick` output), the c
 or a read of the node board's EEPROM text. The 1.48.1 package is byte-identical to 1.44.0 in the routines read, so a Fuel
 running either gives the same answer from the same stored data.
 
-Related: [PROM brick-class page](ip35-prom-l1-brick-class.md), [board class and flash record](ip35-board-class-and-flash-record.md).
+Related: [PROM brick-class page](../platforms/ip35/ip35-prom-l1-brick-class.md), [board class and flash record](ip35-board-class-and-flash-record.md).

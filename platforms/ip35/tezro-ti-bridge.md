@@ -1,7 +1,7 @@
 # Tezro: the TI PCI-to-PCI bridge (104c:ac28) on widget 15, head 0, device 2
 
 Question. What is the bridge, what is behind it, does the PROM configure its secondary bus, and does IRIX ever
-enumerate devices behind it? This page extends [tezro-io-topology.md](../../questions/tezro-io-topology.md) and
+enumerate devices behind it? This page extends [tezro-io-topology.md](tezro-io-topology.md) and
 [ip35-io9-pci-wiring.md](../../questions/ip35-io9-pci-wiring.md) and repeats nothing they settled.
 
 Method: static reading of the IP35 CPU PROM 6.210 (built Aug 26 2004; payload SHA-256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`)

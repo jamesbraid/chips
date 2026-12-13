@@ -25,7 +25,7 @@ Grades follow [AGENTS.md](../../AGENTS.md). Method: IP35 CPU PROM 6.210, sha256 
 | What | Route |
 |---|---|
 | What the real L1 returns for request `0xa` on an Origin 350, and the rate the link runs at | a raw frame capture on a real system, or a published L1 request table naming the two integers |
-| Meaning of the letters (`#`, `%`, `=`, `P`, `V`, `I`, `N`, `X`) as brick types, and which an Origin 350's I/O module reports | the L1 side (the controller decides the character from its board names; see [questions/ip35-prom-l1-brick-class.md](../../questions/ip35-prom-l1-brick-class.md)) |
+| Meaning of the letters (`#`, `%`, `=`, `P`, `V`, `I`, `N`, `X`) as brick types, and which an Origin 350's I/O module reports | the L1 side (the controller decides the character from its board names; see [platforms/ip35/ip35-prom-l1-brick-class.md](ip35-prom-l1-brick-class.md)) |
 | Whether 6.211 differs | reading it |
 | What `0x1fc4eb50` does | reading it |
 

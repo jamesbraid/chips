@@ -7,7 +7,7 @@ Method: Capstone disassembly of the IP35 CPU PROM, SGI Version 6.210 built Aug 2
 `d74b4b7ef9c11c66692019db9af698104595be7a0573a86feae8a83441921318`, unpacked segment sha256
 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`; address = `0x1fc00000` plus the segment offset). Every
 routine below was read in the range given; where a callee was not read the text says so. Nothing was run. The
-board-identification word is the one on [the board-word page](../../questions/ip35-board-word-and-config-block.md); the
+board-identification word is the one on [the board-word page](../ip35/ip35-board-word-and-config-block.md); the
 class values are on [the class page](../../questions/ip35-board-class-and-flash-record.md).
 
 ## 1. Which PROM image a Fuel runs
@@ -53,8 +53,8 @@ The Fuel has no separate I/O brick, so the PROM's check of "the I/O brick" runs 
    classes reach the same tail through the classifier `0x1fc68ba0`, and the address they use depends on its result and
    on the selector argument (`0x4ffff000`, the attached I/O brick, appears at `0x1fc4e564` and `0x1fc4e57c`); that
    selection was read only as far as those branches. The classifier itself does not ask for class `0x4000` (it returns 0 first,
-   per [the brick-class page](../../questions/ip35-prom-l1-brick-class.md)); this helper is a different routine that does. **Inferred:** the type output receives the second integer of the reply,
-   the same field [the brick-class page](../../questions/ip35-prom-l1-brick-class.md) reads in the classifier. So on a Fuel
+   per [the brick-class page](../ip35/ip35-prom-l1-brick-class.md)); this helper is a different routine that does. **Inferred:** the type output receives the second integer of the reply,
+   the same field [the brick-class page](../ip35/ip35-prom-l1-brick-class.md) reads in the classifier. So on a Fuel
    the PROM's I/O type is the type letter that the Fuel's own controller returns for request 3
    ([what that controller sends](../../devices/l1/fuel-l1-brick-type.md)).
 3. **Established: the letter conversion `0x1fc4ec80`** (also tabulated on [the request 3 page](../../devices/l1/brick-type-reply.md)). A letter outside `0x26` to `0x59` is returned unchanged.

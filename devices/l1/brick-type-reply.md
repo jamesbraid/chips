@@ -1,6 +1,6 @@
 # L1 request 3: rack, slot and brick type, and where the type byte comes from
 
-What the L1 answers to request code 3 (rack, bay and brick type) on the local general task, how the firmware decides the type byte from board-record names, what the IP35 PROM does with the answer, and the routing and port-speed requests that sit beside it. The PROM's classifier, banners and node-board names are already on [the PROM brick-class question page](../../questions/ip35-prom-l1-brick-class.md); this page adds the controller side and the parts that page does not cover.
+What the L1 answers to request code 3 (rack, bay and brick type) on the local general task, how the firmware decides the type byte from board-record names, what the IP35 PROM does with the answer, and the routing and port-speed requests that sit beside it. The PROM's classifier, banners and node-board names are already on [the PROM brick-class question page](../../platforms/ip35/ip35-prom-l1-brick-class.md); this page adds the controller side and the parts that page does not cover.
 
 Evidence. L1 firmware from patch SG0007149 `l1.bin` (1.48.1, sha256 prefix `536bfa4c6d02`): the first ("Base 1MB") EST image read with Capstone's M68K 040 mode (file offset = address - `0xffdfff98`), and the "MIPS 2MB" image (file offset `0x1dfb5c`, address = file offset - `0x1dfb88` + `0xffe00000`), spot-read at the sites named below. The PROM is IP35 PROM 6.210 (unpacked segment sha256 `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`, load address `0x1fc00000`), read with the MIPS objdump. Grades follow [AGENTS.md](../../AGENTS.md). Nothing was run.
 
@@ -42,7 +42,7 @@ Public Linux and OpenBSD supply only partial agreement, from prior notes and not
 
 ## What the PROM does with the type
 
-The classifier at `0x1fc68ba0` (maps `0x37 0x38 0x39 0x30 0x51` to classes 1 to 5) is on [the question page](../../questions/ip35-prom-l1-brick-class.md). Further PROM facts, established by reading 6.210:
+The classifier at `0x1fc68ba0` (maps `0x37 0x38 0x39 0x30 0x51` to classes 1 to 5) is on [the question page](../../platforms/ip35/ip35-prom-l1-brick-class.md). Further PROM facts, established by reading 6.210:
 
 - **The type byte is also normalised before use as a brick letter.** `0x1fc4ecf8(nasid, ...)` returns the type read by request 3 (it returns the second output of `0x1fc4e494`), and five callers pass it straight to `0x1fc4ec80` (`0x1fc43444`/`0x1fc4344c`, `0x1fc48ae8`/`0x1fc48af0`, `0x1fc4b654`/`0x1fc4b65c`, `0x1fc4d828`/`0x1fc4d830`, `0x1fc672d8`/`0x1fc672e0`). A sixth call, at `0x1fc5e4cc`, passes the type output of `0x1fc4e494` directly (`lw 8(sp)`), not through `0x1fc4ecf8`. The full caller list for `0x1fc4ec80` is `0x1fc4344c`, `0x1fc48af0`, `0x1fc4b65c`, `0x1fc4d830`, `0x1fc5e4cc` and `0x1fc672e0`. `0x1fc4ec80` subtracts `0x26` and, for results below 52, jumps through the table of 64-bit code addresses at `0x1fc6e868`; other inputs return unchanged. The table is one row per input from `0x26` (`&`) to `0x59` (`Y`); every other row returns the input:
 

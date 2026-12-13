@@ -28,7 +28,7 @@ read beyond those string offsets. Register names for the Ethernet controller are
   `movn` at 0x9348), so a single-port 5701 uses INTA alone.
 - Inferred: the Tezro's IO9 is the same board family as the Origin 350's, so the three placements and inputs carry over.
   No public capture of a Tezro's interrupt numbers was found.
-- Established (captures, [tezro-io-topology.md](tezro-io-topology.md) item 3): a Tezro's widget 15 head 0 lists the
+- Established (captures, [tezro-io-topology.md](../platforms/ip35/tezro-io-topology.md) item 3): a Tezro's widget 15 head 0 lists the
   IOC4 at pci id 1, a TI PCI-to-PCI bridge (vendor `0x104c`, device `0xac28`) at pci id 2, the SCSI controller at 3 and
   the gigabit Ethernet at 4. The bridge is on all five Tezro postings that print that head and on none of the seven
   Origin 350 and Onyx 350 IO9 captures. If the printed pci id is one more than the logical device number used above,

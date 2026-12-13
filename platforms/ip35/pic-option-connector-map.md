@@ -3,7 +3,7 @@
 Question. On the PIC-based Bedrock machines (Origin 350, Onyx 350, Tezro, all IP53 node boards), which PIC widget, head
 and configuration device number does each option connector reach, on each board including the riser and the interface
 board? This page extends [ip35-io9-pci-wiring.md](../../questions/ip35-io9-pci-wiring.md) and
-[tezro-io-topology.md](../../questions/tezro-io-topology.md) and repeats what they settled.
+[tezro-io-topology.md](tezro-io-topology.md) and repeats what they settled.
 
 Method: the owner's guides for the Origin 350 (007-4566-001, printed pp. 86 to 87, 111, 113, 119 to 120, 138), the Tezro tower (007-4564-001,
 printed pp. 25 to 38) and the Tezro rackmount (007-4643-003, printed pp. 21, 27 and 32), plus the IX-brick guide
