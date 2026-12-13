@@ -97,6 +97,12 @@ sections; see [questions/ip20-mc.md](../../questions/ip20-mc.md).
 
 See [questions/ip20-mc.md](../../questions/ip20-mc.md) and [questions/ip20-prom-software.md](../../questions/ip20-prom-software.md).
 
+- **Unknown: the Entry graphics board's configuration byte (the board-information read, selector 4).** Asked by the Indigo model:
+  bits 2:0 are taken as a revision and bits 5:3 as a monitor type, and what bit 6 means, who reads it and what a stock Entry board
+  reports are not recorded anywhere in this repository; the Entry board's registers have no datasheet here. It would be settled by
+  reading the IP20 PROM's and the IRIX Entry driver's uses of that byte (the PROM probe at `0x1f3f0000`, and the kernel's per-board
+  record) and, for the value a stock board gives, a read from a real Entry board, which the project does not have.
+
 ## Review (2026-11-23)
 
 Independent evidence review of `f2d9873e` (this page and the questions page), with the MC page commits `d6723f08` and `b6b9bf88`. Outcome in brief; the full table is on the [MC page](../../devices/mc/README.md#review-2026-11-23).
