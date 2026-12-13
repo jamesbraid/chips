@@ -288,7 +288,7 @@ or the module-and-slot path. Route: a Cx-brick inventory with the `slab` paths.
   IP59 name.
 - **IP59 against IP53.** In the six-row node-board name table (names `IP53_4CPU`, `IP53_2CPU`, `IP53_1CPU`, then
   `IP59_*`, socket masks `0x0f`, `0x05`, `0x01`) the IP59 rows differ from the IP53 rows only by the name string
-  ([the name-table question](../../questions/ip35-prom-cpu-config-table.md)). The users of the table were not traced.
+  ([the name-table question](../../platforms/ip35/ip35-prom-cpu-config-table.md)). The users of the table were not traced.
 - **Does anything tie IP59 to a Cx-brick?** The Cx-brick addendum and the kernel's fallback name for an unreadable board
   EEPROM both say `IP53`, never `IP59`. The only thing found that does tie them is the IRIX `topology` script, which reads
   the node board names `IP53` and `IP59` alike and calls a node whose only board is one of those, with no interface board,

@@ -1271,7 +1271,7 @@ head 1 `0x800000` higher). Whether a real Tezro faults on such a read is **infer
 ends in a master timeout, and both the PROM and the kernel accept a fault as "absent"); no capture of the processor or PIC
 state exists. Unknown: whether an empty slot returns all ones instead of faulting. A configuration read of an empty slot
 followed by reads of the same head's `+0x104` and `+0x174` would settle it. The code reading is in
-[the boot-probe question](../../questions/ip35-boot-probe-registers.md#5-failed-configuration-reads-at-a-pic).
+[the boot-probe question](../../platforms/ip35/ip35-boot-probe-registers.md#5-failed-configuration-reads-at-a-pic).
 
 ### What the PROM needs from the model
 
