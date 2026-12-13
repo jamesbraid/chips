@@ -1,12 +1,11 @@
 # Hub and Bedrock: what changes the meaning of an address after boot, under IRIX 6.5.22 and 6.5.30
 
-Question. Besides the node-number, cached-alias, region-present and memory-configuration writes that
-[hub-bedrock-config-write-timing.md](hub-bedrock-config-write-timing.md) covers, does anything in the Hub, Bedrock,
-network interface, processor interface or memory controller change what an address shows at run time, after boot or
-under IRIX 6.5.22 or 6.5.30? Candidates: memory hot-plug, partitioning (region, partition, protection and firewall
-registers), error-driven bank disable, directory or ECC mode changes, processor-interface or memory-controller
-remapping, and any kernel routine that writes these registers after `mlreset`. For each: register, routine, address,
-and whether it runs by default.
+This page covers the Hub and Bedrock (with their network interface, processor interface and memory controller):
+besides the node-number, cached-alias, region-present and memory-configuration writes in
+[config-write-timing.md](config-write-timing.md), what changes the meaning of an address after boot under IRIX 6.5.22
+and 6.5.30. It covers memory hot-plug, partitioning (region, partition, protection and firewall registers),
+error-driven bank disable, directory and ECC mode changes, processor-interface and memory-controller remapping, and any
+kernel routine that writes these registers after `mlreset`: register, routine, address, and whether it runs by default.
 
 Grades: **E** established (routine read in full, or every store site and caller enumerated), **I** inferred (reasoning
 given), **U** unknown. Builds and the method are in the first sections of the companion page; addresses below are link
@@ -50,7 +49,7 @@ zero resolved stores outside the routine named in the second.
 
 | Register | Routine | Address 6.5.30 / 6.5.22 | What | Default? | Grade |
 |---|---|---|---|---|---|
-| Hub I/O offset 0x400160 + 8 per window slot (big-window entries; Bedrock alias 0xc00160, I/O 0x400160) | `hub_piomap_alloc` | Hub `0x3b7f0` / `0x3b4b4`; Bedrock `0x62464` / `0x62c98` | writes `((widget & 0xf) << 8) \| (address >> 29 & 0x1f)` into entry `slot` (`sd ...,352(base)`, 352 = 0x160) after building the base from the node's number shifted left 32 (Hub) or 33 (Bedrock); the same form in both | yes, whenever a driver allocates a large PIO map (every Crosstalk widget with big-window mappings) | E for the store form on both chips; the entry layout is E for the Hub ([devices/hub/README.md](../devices/hub/README.md) `0x400160`), I for Bedrock (same code, layout not otherwise read) |
+| Hub I/O offset 0x400160 + 8 per window slot (big-window entries; Bedrock alias 0xc00160, I/O 0x400160) | `hub_piomap_alloc` | Hub `0x3b7f0` / `0x3b4b4`; Bedrock `0x62464` / `0x62c98` | writes `((widget & 0xf) << 8) \| (address >> 29 & 0x1f)` into entry `slot` (`sd ...,352(base)`, 352 = 0x160) after building the base from the node's number shifted left 32 (Hub) or 33 (Bedrock); the same form in both | yes, whenever a driver allocates a large PIO map (every Crosstalk widget with big-window mappings) | E for the store form on both chips; the entry layout is E for the Hub ([devices/hub/README.md](README.md) `0x400160`), I for Bedrock (same code, layout not otherwise read) |
 | same | `hub_piomap_free` | Hub `0x3b950` / `0x3b640`; Bedrock `0x625c4` / `0x62e24` | stores 0x300 (Hub, read in full); Bedrock store at that address not value-checked | yes, on unmap | E (Hub), I (Bedrock) |
 | same | `hubio_init` (Hub, unnamed in 6.5.22: `0x3b21c`) | Hub `0x3b538` | initial entry store; Bedrock: unnamed routine at `0x621ac` / `0x62a00` | yes, at boot | E for site, I for value |
 | I/O 0x400190 (entry 6) | `mlreset` | see companion page | zeroed per node | yes, boot | E |
@@ -66,7 +65,7 @@ changes the node's own memory decode. No `sync` lies in any of the routines (E, 
 | Chip | Routine | Address 6.5.30 / 6.5.22 | What | Default? | Grade |
 |---|---|---|---|---|---|
 | Hub | `cpuprom_map` (device map entry of the node-board special space, `hubspc_map`) | `ld` `0x6bb28`, `sd` `0x6bb3c` / `0x6d484` | read-modify-write of `MD_MEMORY_CONFIG` of the target node (base `0x9200000001a00000` plus node shifted left 32): clears bits 53:44 (mask `0xffc00fffffffffff`) and ors in `121 << 46` or `257 << 44` depending on a byte at `0xffffffffffffc423` (nonzero: write field 4, cycle field 15; zero: write 1, cycle 8). Those are the boot-flash write and cycle timing fields (bits 48:44 and 53:49). The bank size bits 23:0 and the directory-format bit 28 are preserved | no: reached only from `hubspc_map` (`0x6bd0c`), the map entry of the hub special-space device, so when a program maps a node's PROM space (**I**: flash and diagnostic tools) | E for the stores and masks; I for the meaning of the byte at `0xffffffffffffc423` |
-| Bedrock | `cpuprom_map` | `sd` `0x96dd8` / `0x990e0` | read-modify-write of word `+8` of a base held in the kernel's data (`ld ...,2360($28)`) plus the node number shifted left 33: low halfword replaced by `0x1010` (`lui 0xffff` mask, `ori 0x1010`) | no, same condition | E for the stores; I for the register, from the PROM's own `+0x7a0008` flash timing word whose low half is `0x1010` ([ip35-prom-poll-timing.md](../platforms/ip35/ip35-prom-poll-timing.md)) and the census name `+0xfa0008` of the alias; U for the base value (a data slot, not a literal) |
+| Bedrock | `cpuprom_map` | `sd` `0x96dd8` / `0x990e0` | read-modify-write of word `+8` of a base held in the kernel's data (`ld ...,2360($28)`) plus the node number shifted left 33: low halfword replaced by `0x1010` (`lui 0xffff` mask, `ori 0x1010`) | no, same condition | E for the stores; I for the register, from the PROM's own `+0x7a0008` flash timing word whose low half is `0x1010` ([ip35-prom-poll-timing.md](../../platforms/ip35/ip35-prom-poll-timing.md)) and the census name `+0xfa0008` of the alias; U for the base value (a data slot, not a literal) |
 
 Neither changes what an address decodes to; both change how fast the flash answers.
 

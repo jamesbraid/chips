@@ -181,8 +181,6 @@ Same ranking rules; each file states its own open items.
 | [altix-io-sn2-cross-check.md](altix-io-sn2-cross-check.md) | Altix I/O cross-check | re-triage first: other pages now hold PROM readings for these |
 | [ip35-io9-pci-wiring.md](ip35-io9-pci-wiring.md) | IP35 base I/O board: PCI devices and interrupt routing | binary reading (PROM or kernel) |
 | [ip35-prom-mp-presence-poll.md](../platforms/ip35/ip35-prom-mp-presence-poll.md) | IP35 PROM: processor presence and waits | binary reading (PROM or kernel) |
-| [hub-bedrock-config-write-timing.md](hub-bedrock-config-write-timing.md) | Hub and Bedrock: when a configuration write takes effect | binary reading (PROM or kernel) |
-| [runtime-address-decode-changes.md](runtime-address-decode-changes.md) | Hub and Bedrock: what changes address meaning after boot | binary reading (PROM or kernel) |
 | [ip27-prom-pair-timing-and-peer-flags.md](ip27-prom-pair-timing-and-peer-flags.md) | IP27 PROM: pair timing, port-reset restart, peer exception flag | binary reading (PROM or kernel) |
 | [tezro-v12-placement.md](../platforms/ip35/tezro-v12-placement.md) | Tezro: where the V12 sits | see the file |
 | [v12-nic.md](v12-nic.md) | Odyssey V10/V12 board NIC | see the file |

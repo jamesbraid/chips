@@ -104,7 +104,7 @@ processor enumerated: established as the stored value and its call path, a **sof
 exists.
 
 `protect_hub_calias` (0xe11c) on IP35 stores nothing (the Origin 2000 version clears the
-protection of the two alias pages; [runtime-address-decode-changes.md](../../questions/runtime-address-decode-changes.md) section 5).
+protection of the two alias pages; [runtime-address-decode-changes.md](../../devices/hub/runtime-address-decode-changes.md) section 5).
 
 ## 2. What public sources say
 

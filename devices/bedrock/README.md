@@ -802,6 +802,31 @@ address-derived index. Established; the meaning of bit 0 is unknown here.
 *Open:* the reset value and fields of `PI_PERF_CNTL_A`, `PI_PERF_CNTR0_A`, `PI_PERF_CNTR1_A` and the B set. Route: a
 Bedrock hardware reference, or a read on a running Origin 300; neither is held.
 
+## When a configuration write takes effect, and what changes an address after boot
+
+Asked as: do a Bedrock node-number (local-block `rev_id`), cached-alias size (`calias_size`), region-present or memory
+configuration (`memory_config`) write apply to accesses already in flight, and does the chip or the PROM serialise it?
+
+- **The chip is silent (unknown).** No Bedrock document held states a latency, ordering or in-flight rule; the public header's
+  register comments say only that cached-alias size must be equal in all nodes, region present and cached-alias size are not reset by a
+  soft reset, memory configuration survives one, and the local block samples its region-present register when an invalidate
+  arrives. What it samples against a store in progress is unknown. A Bedrock specification, or a read-after-write test, would settle it.
+- **The PROM serialises a node-number change (established for the sequence).** All processors rendezvous, move to an uncached
+  mapping of node-number-zero RAM, flush and invalidate caches, then one elected processor calls the setter (PROM 6.210
+  `0x1fc5c328`), which writes `rev_id` three times (old, old, new), each between `sync` instructions and followed by a 20-count delay,
+  with a 4240-count delay either side. Every processor rendezvouses again, rebuilds pointers that embed the number (reading it back
+  through the getter) and the 64 MB directory is reinitialised. The reasons are inferred.
+- **The PROM writes memory configuration as the last instruction of its routine (established).** The read-modify-write at
+  `0x1fc54f14` and the bank-select write at `0x1fc56e28` sit in a jump's delay slot with the node's other processors parked in
+  rendezvous polls, so effectively one processor is issuing accesses. No `sync` or read-back follows.
+- **IRIX never writes `rev_id` or the memory configuration (established).** `mlreset` on the boot processor writes region present
+  and cached-alias size (code 2) to both processor interfaces per node with plain stores, no `sync`, no read-back, no polling.
+- **After `mlreset` no IRIX store reaches these registers, the permission registers or the bank sizes (established for the
+  resolved store sites).** Partitioning is stubs, there is no hot-plug, and bank disable is Hub-only.
+
+Evidence and the PROM routines in full: [config-write-timing.md](../hub/config-write-timing.md) (section 3) and
+[devices/hub/runtime-address-decode-changes.md](../hub/runtime-address-decode-changes.md).
+
 ## Reset expectations
 
 **Where reset values come from.** The shipped Origin 350 PROM 6.210 carries a table of every Bedrock register's fields with a system reset

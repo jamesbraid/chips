@@ -424,6 +424,31 @@ The shipped decode text, with field positions:
 - **Junk bus.** The PROM stores progress codes to `0x220050` and `0x220080` together; the I2C master bit-bangs through
   `0x220000` and `0x220008`.
 
+## When a configuration write takes effect, and what changes an address after boot
+
+Asked as: do node-number, cached-alias size (`PI_CALIAS_SIZE`), region-present (`PI_REGION_PRESENT`) and memory-configuration
+(`MD_MEMORY_CONFIG`) writes apply to accesses already in flight, and does the chip or the PROM serialise the change?
+
+- **The chip is silent (unknown).** No Hub document held gives a latency, ordering or in-flight rule for these registers; the
+  only chip statements are the public header's one-line register comments, none about timing. A Hub specification, or a
+  read-after-write test on a physical node, would settle it.
+- **The PROM serialises a node-number change (established for the sequence).** Every processor of the node rendezvouses, switches to
+  an uncached mapping of node-number-zero RAM and flushes and invalidates its caches; one processor then writes
+  `NI_STATUS_REV_ID` three times (old value, old value, new value), each store between `sync` instructions and followed by a
+  20-count delay, with a 4240-count delay either side and a barrier after, before pointers that embed the number are rebuilt and
+  the directory is reinitialised. Why each step is needed is inferred.
+- **IRIX never changes a node number (established).** It reads it and checks the PROM-assigned number against its own table. It
+  writes `PI_REGION_PRESENT` (bit 0 forced on) and `PI_CALIAS_SIZE` (code 2) once per node from `mlreset` on the boot
+  processor with plain doubleword stores, no `sync`, no read-back and no polling. That nothing is in flight to the affected
+  windows then is inferred from the routine's position in boot.
+- **After `mlreset` nothing stores to these registers (established for every store site the census resolves).** IRIX changes only
+  the I/O block's big-window entries and widget masks (each PIO map), per-page directory state, and the protection of the first two
+  pages of each node. Partitioning calls are stubs, there is no memory hot-plug, and the one bank-disable routine records a PROM
+  environment variable for the next boot, so nothing changes an address's meaning at run time.
+
+Evidence, store sites in the 6.5.22 and 6.5.30 kernels, and the register-by-register tables:
+[config-write-timing.md](config-write-timing.md) and [runtime-address-decode-changes.md](runtime-address-decode-changes.md).
+
 ## Reset expectations
 
 Established: `hub_error_init` and `hubii_eint_init` re-arm the error system from scratch (they do not read a register to compare

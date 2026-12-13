@@ -12,8 +12,6 @@
    "software/*/readings/*.md",
    "software/*/*/readings/*.md",
    "references/*.md",
-   "questions/hub-bedrock-config-write-timing.md",
-   "questions/runtime-address-decode-changes.md",
    "questions/README.md",
    "references/documents/specs.md",
    "references/documents/published-sources.md",

@@ -5,7 +5,7 @@ boot PROM write around the memory configuration word (`+0x780008`) before it use
 This page orders and completes what [prom-md-config.md](prom-md-config.md) (every store to the word),
 [ip35-prom-memory-bank-config.md](ip35-prom-memory-bank-config.md) (decode, probe, sizes),
 [ip35-boot-probe-registers.md](ip35-boot-probe-registers.md) (the SDRAM command window) and
-[hub-bedrock-config-write-timing.md](../../questions/hub-bedrock-config-write-timing.md) (ordering around the word) record
+[hub-bedrock-config-write-timing.md](../../devices/hub/config-write-timing.md) (ordering around the word) record
 separately. It repeats their facts only to place them in the sequence.
 
 Method: Capstone disassembly of the shipped IP35 CPU PROM, SGI Version 6.210 built Aug 26 2004 (unpacked segment
@@ -82,7 +82,7 @@ header's, as in [devices/bedrock_md/registers.md](../../devices/bedrock_md/regis
    - Between the DLL-reset command (row 6) and the first access to a bank there are at least the 78 units, the second command
      batch, and the whole DIMM scan. Whether JEDEC's 200-clock DLL lock time is what this guards is **inferred** by pattern only.
    - Stores to `+0x780008` in rows 11, 12 and 15 are plain uncached doubleword stores with no `sync`, no read-back and no delay
-     after them, as the [timing page](../../questions/hub-bedrock-config-write-timing.md) already records; the other node processors
+     after them, as the [timing page](../../devices/hub/config-write-timing.md) already records; the other node processors
      are parked at a rendezvous while the elected one runs this routine.
 4. **The shortest sequence. Unknown for hardware; the PROM's order is the shortest known-good one.** For hardware with a real PROM
    nothing needs doing: the PROM has completed rows 0 to 19 before any loader runs. For a start without the PROM, a

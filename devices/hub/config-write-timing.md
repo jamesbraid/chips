@@ -1,18 +1,19 @@
 # Hub and Bedrock: when a node-number, cached-alias, region-present or memory-configuration write takes effect
 
-Question. When software writes a Hub or Bedrock node-number, cached-alias size, region-present or memory
-configuration register, from which point does the new value apply to accesses that are already in flight? Does the
-chip document a guarantee, or does software serialise the change (barriers, read-back, polling, a single processor
-running)? What do the shipped PROMs and the IRIX 6.5.22 and 6.5.30 kernels do around each such write?
+This page covers the Hub (SN0, Origin 200/2000, IP27) and the Bedrock (SN1, Origin 300/3000, IP35): from which point a
+write to the node-number, cached-alias size, region-present or memory-configuration register applies to accesses
+already in flight, whether the chip guarantees anything, and what the shipped PROMs and the IRIX 6.5.22 and 6.5.30
+kernels do around each write. Names used by askers: NI_STATUS_REV_ID, PI_REGION_PRESENT, PI_CALIAS_SIZE,
+MD_MEMORY_CONFIG, local-block `rev_id`, `region_present`, `calias_size`, `memory_config`, NASID.
 
 Grades: **E** established (read in full from a shipped binary or a published page), **I** inferred (a reasoned
 reading, reasoning given), **U** unknown (route to settle given). Addresses are link addresses in the named build;
 "IP27" is the Origin 2000/Onyx2 Hub platform, "IP35" the Bedrock platform (Origin 300/3000).
 
-## Answer in six lines
+## Short answer
 
 1. No held document states any latency, ordering or in-flight rule for these registers. **U** (no Hub or Bedrock
-   specification is held, [specs.md](../references/documents/specs.md); the only statements are the public header's one-line register comments
+   specification is held, [specs.md](../../references/documents/specs.md); the only statements are the public header's one-line register comments
    quoted in the register table below, and none of them is about timing).
 2. IRIX never changes a node number. It reads it, and it checks the PROM-assigned number against its own table before
    it writes the registers below. **E** (Hub `get_nasid` and the check in `mlreset`; Bedrock `get_nasid`).
@@ -24,14 +25,14 @@ reading, reasoning given), **U** unknown (route to settle given). Addresses are 
    processor writes the register three times between `sync` instructions and delay loops, delays again, and all
    rendezvous again before pointers that embed the node number are rebuilt and the node's directory is reinitialised.
    **E** for the sequence, **I** for the reasons. The Hub sequence is read in
-   [ip27-prom-node-numbering.md](../platforms/ip27/prom-node-numbering.md); the Bedrock one is below.
+   [ip27-prom-node-numbering.md](../../platforms/ip27/prom-node-numbering.md); the Bedrock one is below.
 5. The PROM writes the Bedrock memory-configuration word as a read-modify-write that is the last instruction of its
    routine, with the node's other processors parked in rendezvous polls, so in effect one processor is issuing
    accesses. **E**
-   ([ip35-prom-mp-presence-poll.md](../platforms/ip35/ip35-prom-mp-presence-poll.md) item 3, re-read here).
+   ([ip35-prom-mp-presence-poll.md](../../platforms/ip35/ip35-prom-mp-presence-poll.md) item 3, re-read here).
 6. The Hub PROM's node-number write has the same shape as the Bedrock one (three stores, each between `sync`
    instructions and followed by a 20-count loop, with a 4240-count loop on each side), per
-   [ip27-prom-node-numbering.md](../platforms/ip27/prom-node-numbering.md), which this page does not repeat. **E** there.
+   [ip27-prom-node-numbering.md](../../platforms/ip27/prom-node-numbering.md), which this page does not repeat. **E** there.
 
 ## Sources and builds
 
@@ -42,7 +43,7 @@ reading, reasoning given), **U** unknown (route to settle given). Addresses are 
 | IRIX 6.5.30 `unix.IP27` | sha256 `567474674eaa83d36431e70f079a35819d0bc3ce1d4b4a2758b8e891b5acc463` |
 | IRIX 6.5.30 `unix.IP35` | sha256 `412a1aae553a348376bc30cacbaf65044de1745d30222f02ec5f88297dcb1dfa` |
 | IP27 PROM | segment `ip27prom`, banner "SGI Version 6.156 built 11:27:56 AM Nov 18, 2003", load 0xc00000001fc00000, sha256 of the unpacked segment `c2c69bf33c375b43ec7ac511fab41ddf595be1b6838ae717e58a9a1273437fdd` |
-| IP35 PROM | "SGI Version 6.210 built 02:33:51 PM Aug 26, 2004", sha256 of the unpacked segment `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`; addresses are 6.210 addresses, the style of [ip35-reset-window.md](ip35-reset-window.md) |
+| IP35 PROM | "SGI Version 6.210 built 02:33:51 PM Aug 26, 2004", sha256 of the unpacked segment `554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b`; addresses are 6.210 addresses, the style of [ip35-reset-window.md](../../questions/ip35-reset-window.md) |
 
 All four kernels are linked, with symbols. Instruction text was read from `objdump` output (n64 MIPS-IV, numeric
 register names). Literal pool words were read from the images at `gp` plus the displacement. Store sites in the kernels
@@ -50,7 +51,7 @@ were enumerated with the census scanner over the linked images, so every "no oth
 scanner could resolve to that offset, in either kernel. A store whose base and offset are both computed at run time is
 not covered (**I** wherever that matters).
 
-Published manuals: none held for either chip ([specs.md](../references/documents/specs.md)). A title and document-number search of the
+Published manuals: none held for either chip ([specs.md](../../references/documents/specs.md)). A title and document-number search of the
 reference library for Hub and Bedrock register-level material found none, so what the chips document rests on the
 public header's register comments that the register maps already import. **U** whether any 3000-family reference text states a
 timing rule; none of the pages the existing PROM question pages cite does.
@@ -74,7 +75,7 @@ imported in the register maps and are **E** as statements of the header, not of 
 | Bedrock | local-block `region_present` | 0x604020 | regions that can receive an invalidate; sampled when an invalidate arrives (header) | `devices/bedrock_lb/registers.toml` |
 | Bedrock | local-block `nodes_absent` | 0x604028 | four 16-bit entries: node in 7:0, valid bit 15 | `devices/bedrock_lb/registers.toml` |
 | Bedrock | memory `memory_config` | 0x780008 | per-DIMM bytes (enables 1:0, width 3, size 7:4); bank select 33:32; survives a soft reset (header) | `devices/bedrock_md/registers.toml` |
-| Bedrock | memory `junk_bus_timing` | 0x7a0008 | flash setup-hold 7:0 and enable 15:8 | `devices/bedrock_md/registers.toml`, [ip35-prom-poll-timing.md](../platforms/ip35/ip35-prom-poll-timing.md) |
+| Bedrock | memory `junk_bus_timing` | 0x7a0008 | flash setup-hold 7:0 and enable 15:8 | `devices/bedrock_md/registers.toml`, [ip35-prom-poll-timing.md](../../platforms/ip35/ip35-prom-poll-timing.md) |
 
 ## 1. What the chip documents (U)
 
@@ -108,7 +109,7 @@ immediately after a cache flush) and that path does the hardware work:
 4. The loop `0x26370` to `0x263ac`, once per compact node, with the base `0x9200000001800000` plus the node's number
    shifted left 32 (node alias): `sd` of `region_mask | 1` to offset 0x18 (`0x2638c`), `sd` of 2 to offset 0x28
    (`0x26394`), `sd` of 0 to `0x1c00000 + 0x190`, which is I/O offset 0x400190, entry 6 of the big-window table
-   ([devices/hub/README.md](../devices/hub/README.md), `0x400190`) (`0x26398`). The three stores are consecutive; no
+   ([devices/hub/README.md](README.md), `0x400190`) (`0x26398`). The three stores are consecutive; no
    instruction in the loop other than table loads reads anything from the node. 6.5.22 has the same loop at `0x26138`,
    `0x26140`, `0x26144`.
 5. After the loop: `spinlock_init`, `iograph_early_init`, `mem_init`, `hubdev_init` (`0x263cc` to `0x26404`); no
@@ -126,7 +127,7 @@ hold a probed node, with bit 0 forced on (**E**: `ori $13,$13,0x1` at `0x26388`)
 Not found: any read-back of `PI_REGION_PRESENT`, `PI_CALIAS_SIZE` or the I/O entry after the stores, in `mlreset` or
 in the routines it calls before it returns. The only readers of the registers in the
 kernel are `memory_iscalias` and `page_local_calias` (read 0x28), `handle_cac_buserr` (read 0x18), and the directory
-routines (read 0x200018) (census, [devices/hub/README.md](../devices/hub/README.md)); none of them is a verify of a
+routines (read 0x200018) (census, [devices/hub/README.md](README.md)); none of them is a verify of a
 store. **E.**
 
 Single processor? **I.** `mlsetup` is the boot processor's early setup. I did not trace when the kernel releases the
@@ -146,11 +147,11 @@ a few other readers. A store with a computed offset would not be covered.
 `0x1fc01140`: `sd` of 1 to `0x9200000001000028`, `PI_CALIAS_SIZE` of the local Hub, after the first
 progress-register stores and before the next ones (`0x1fc01144` onward). **E.** No `sync` follows it in the next 40
 instructions, and the only loads in that span read PI offset 0x20 (the processor number), not the register just
-written. This is the only PROM store to 0x18 or 0x28 the census resolves; [ip27-prom-node-numbering.md](../platforms/ip27/prom-node-numbering.md)
+written. This is the only PROM store to 0x18 or 0x28 the census resolves; [ip27-prom-node-numbering.md](../../platforms/ip27/prom-node-numbering.md)
 reaches the same conclusion by a wider search and finds no PROM store to `PI_REGION_PRESENT` at all.
 
 The PROM's node-number write, its processor roles, rendezvous and the mappings it switches between are read in full
-in [ip27-prom-node-numbering.md](../platforms/ip27/prom-node-numbering.md), for the PROM 6.156 image (the segment used here, banner
+in [ip27-prom-node-numbering.md](../../platforms/ip27/prom-node-numbering.md), for the PROM 6.156 image (the segment used here, banner
 "SGI Version 6.156 built 11:27:56 AM Nov 18, 2003"). The facts that matter for this page, all **E** there: the
 number is written once per node by the node's first processor, as three stores to `NI_STATUS_REV_ID` (the old value,
 the old value, the new value; loop `0x1fc4d370` to `0x1fc4d398`, store `0x1fc4d37c`), each between a `sync` before
@@ -202,7 +203,7 @@ The code is one routine around `0x1fc60f40` to `0x1fc61400`. In order:
 | all processors rendezvous | `0x1fc61178` | `0x1fc68fe0` |
 | each processor prints "CPU %C switching to UALIAS" | `0x1fc61180` | |
 | each processor clears bit 4 of a flag word held in FP register `$f6` | `0x1fc61188` to `0x1fc61198` | the PROM keeps its flags and base pointers in floating-point registers (`dmtc1`/`dmfc1`) |
-| each processor switches to an uncached mapping of node-number-zero RAM | `0x1fc6119c` to `0x1fc611a4`; routine `0x1fc05ce0` | the routine runs from the KSEG1 flash window and calls `0x1fc05b30` with index 61, ASID 2, the virtual base `0xc00000001fc00000` and two entry words `0x68016`, `0x6c016`, which decode as 4 KB-granule entries for physical `0x1a00000` and `0x1b00000`, uncached (**I**: `0x1fc05b30` not read; the decode follows the IP27 setter of the same ASID, **E** in [ip27-prom-node-numbering.md](../platforms/ip27/prom-node-numbering.md)); it then returns to `0xc000000000000000 \| (return address & 0x1fffffff)`, the same address through the new mapping |
+| each processor switches to an uncached mapping of node-number-zero RAM | `0x1fc6119c` to `0x1fc611a4`; routine `0x1fc05ce0` | the routine runs from the KSEG1 flash window and calls `0x1fc05b30` with index 61, ASID 2, the virtual base `0xc00000001fc00000` and two entry words `0x68016`, `0x6c016`, which decode as 4 KB-granule entries for physical `0x1a00000` and `0x1b00000`, uncached (**I**: `0x1fc05b30` not read; the decode follows the IP27 setter of the same ASID, **E** in [ip27-prom-node-numbering.md](../../platforms/ip27/prom-node-numbering.md)); it then returns to `0xc000000000000000 \| (return address & 0x1fffffff)`, the same address through the new mapping |
 | each processor prints "CPU %C running in UALIAS" | `0x1fc611b4` | |
 | master prints "Changing node ID to %d" | `0x1fc611c8` | election `0x1fc611bc`; then a hook call (`0x1fc64f48`) |
 | master zeroes the network interface's local routing table entry 0 (`0x9200000001681000`, table word gp-31672) around a "HW Global barrier (line 4823)" (routine `0x1fc5ea08`) and restores it | `0x1fc611dc` to `0x1fc611f0` | the zero store is the delay slot of the `jal` to the barrier; **E** for the sequence, **U** for the reason |
@@ -218,13 +219,13 @@ The code is one routine around `0x1fc60f40` to `0x1fc61400`. In order:
 What this shows (**E** for the sequence, **I** for the readings):
 
 - Every processor is held at a rendezvous (`0x1fc68fe0`, loops read local-block scratch registers with no
-  timeout, per [ip35-prom-reset-barrier.md](../platforms/ip35/ip35-prom-reset-barrier.md) and
-  [ip35-prom-mp-presence-poll.md](../platforms/ip35/ip35-prom-mp-presence-poll.md)) around the change. Only the elected processor
+  timeout, per [ip35-prom-reset-barrier.md](../../platforms/ip35/ip35-prom-reset-barrier.md) and
+  [ip35-prom-mp-presence-poll.md](../../platforms/ip35/ip35-prom-mp-presence-poll.md)) around the change. Only the elected processor
   stores.
 - Instruction fetch and data access move onto an uncached mapping of the node's own RAM at node-number-zero addresses
   before the change (UALIAS), so the PROM keeps running from its RAM copy through the change. That is what a design
   would do if an access addressed with the old number could go astray. **I** (the code names the step; no text states why;
-  the Hub's version of this reading is in [ip27-prom-node-numbering.md](../platforms/ip27/prom-node-numbering.md)).
+  the Hub's version of this reading is in [ip27-prom-node-numbering.md](../../platforms/ip27/prom-node-numbering.md)).
 - Caches are flushed and invalidated before the change, so no line tagged with an address that embeds the old number
   is held. **I.**
 - After the change the PROM waits (4240 passes), re-synchronises, re-bases its own node-relative pointers and
@@ -270,21 +271,21 @@ No `sync` and no read-back in the sequence. Each pass calls the node-number gett
 ### 3.5 Memory configuration (E, from the existing page, re-read)
 
 The memory-controller configuration word (+0x780008, reached as `0x9200000001f80000 + (node << 33) + 8`) is rewritten at
-three sites (all stores to the word, with their purposes, are tabulated in [ip35-prom-md-config.md](../platforms/ip35/prom-md-config.md)): `0x1fc54f14` (read-modify-write clearing per-bank fields, setting bits 58:56 to 7), `0x1fc56e28`
+three sites (all stores to the word, with their purposes, are tabulated in [ip35-prom-md-config.md](../../platforms/ip35/prom-md-config.md)): `0x1fc54f14` (read-modify-write clearing per-bank fields, setting bits 58:56 to 7), `0x1fc56e28`
 (bank-select field at 33:32, called from `0x1fc65aa4`, `0x1fc65b38`, `0x1fc65b4c`) and `0x1fc57c20` (the sizing code's
 store, not re-read here). At `0x1fc54f14` and
 `0x1fc56e28` the store is the delay slot of the routine's `jr ra`, so nothing, not even a `sync`, follows it inside
 the routine. **E** (read here in 0x1fc54ee0 to 0x1fc54f18 and 0x1fc56d94 to 0x1fc56e28). The surrounding
 condition: the memory step is master-only, and the node's other processors are inside the rendezvous polls (they
 execute register reads and flag stores only) while it runs, per
-[ip35-prom-mp-presence-poll.md](../platforms/ip35/ip35-prom-mp-presence-poll.md) item 3. **E** there. Whether a later routine
+[ip35-prom-mp-presence-poll.md](../../platforms/ip35/ip35-prom-mp-presence-poll.md) item 3. **E** there. Whether a later routine
 rewrites the word after release is **U** (same page).
 
 ### 3.6 Cached-alias size (E)
 
 PROM: `sd` of 1 to `0x9200000001000028` at `0x1fc009ac`, just after the first TLB install and after the first
 barrier stores (`0x1fc007d4` to `0x1fc00828`), before the flash-timing store (`0x1fc00b98`); the next loads read PI
-offset 0x20, not 0x28 (census and [ip35-reset-window.md](ip35-reset-window.md)). Only PI0's register is
+offset 0x20, not 0x28 (census and [ip35-reset-window.md](../../questions/ip35-reset-window.md)). Only PI0's register is
 written. **E.** Whether every processor of the node executes it or only one is **U** (not traced).
 
 IRIX: `mlreset(0)`, 6.5.30 `0xc00000000004d94c` (0x480 bytes), 6.5.22 `0xc00000000004e270` (0x4b4). Per compact node,
