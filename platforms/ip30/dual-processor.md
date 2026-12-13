@@ -5,6 +5,19 @@ processor-disable and status bits do, and how interrupts fan out to two CPUs. Th
 dual machine; each fact says where it comes from so a reviewer can re-check it. The single-processor facts are in
 [devices/heart/README.md](../../devices/heart/README.md) and [reset-byte-order.md](reset-byte-order.md).
 
+Also known as: the dual Octane and dual Octane2 (module part names PM20, PM20250MHZ, PM20300MHZ, PM20360MHZ,
+PM20400MHZ, PM20600MHZ; single-processor PM10400MHZ), HEART processor interface, MPCONF, IPI, second-CPU start.
+
+Short answers to questions people ask about the dual machine (details in the numbered sections):
+
+| Question | Answer | Where |
+|---|---|---|
+| How does the PROM start CPU 1, where does it park, what does it write to MPCONF? | Both CPUs run the reset vector. CPU 1 polls ISR bit 46+1 (no timeout), is woken by a SET_ISR write, clears the bit, runs its cache diagnostics, then parks polling its own MPCONF record's launch word every millisecond. | G3 |
+| Does it read PRID at `0x50000`? | Yes, every processor, first instruction after reset, to choose master or slave and to index its mask and MPCONF record. | G3, G10 |
+| Which IPI bits? | ISR bit 46+n through SET_ISR and CLR_ISR; the debugger stop is 42+n; the bus error is 59+n. | G5 |
+| Does CPU 1 run in the same byte order as CPU 0? | Each R10000 takes its mode word at reset on its own SysAD; the PROM and IRIX are one big-endian build for both. Whether a dual module could mix is not shown. | [reset-byte-order](reset-byte-order.md#dual-processor-modules-and-the-mode-word) |
+| What do the NT-side questions about starting CPU 1 ask? | They ask what a Windows NT port expects, which is a design choice and not a hardware fact. The facts an IRIX-style start-up relies on are the rows above. | G3 |
+
 Already settled elsewhere and not repeated: four HEART interrupt masks at `0x10000 + 8n`; processor id at `0x50000`;
 IPI vectors 46+n through SET_ISR and CLR_ISR (`0x10020`, `0x10028`); debugger-stop vectors 42+n; bus-error vector 59+n;
 128-byte MPCONF records at physical `0x600` indexed by processor number; per-processor Count and Compare.
@@ -350,10 +363,15 @@ Unknown. No held program arms vector 50 in any mask or writes COMPARE.
   (K@0xa80000002001823c, `li 1; dsll32 0x12` then a store to `0xaff10028`). It is the only code that mentions the
   bit. The IRIX header's pin comment calls the R10000 count/compare pin the CPU clock and this pin a "software profiling
   clock" (SRC); how IRIX uses it was not traced.
+- IRIX 6.5.7 source: the clock tick on this platform comes from each processor's own CP0 Count and Compare
+  registers (the interval set-up routines write CP0 Compare), and HEART's COMPARE is only named in an assembler-symbol
+  table; nothing writes it. The routine installed for the level-3 pin only acknowledges bit 50 through CLR_ISR. So IRIX
+  expects no HEART timer interrupt in normal running (software expectation, established for the source read).
 - COMPARE is a 24-bit register by the Linux comment and the OpenBSD name `HEART_CTR_LIMIT` ("24-bit limit value"), and
   by the diagnostic program's mask `0xffffff` (HEART page). COUNT is a 52-bit counter at 12.5 MHz.
 - Which processor would receive the interrupt follows from the mask it is enabled in (G5): ISR bit 50 is global, so
   a processor whose mask has bit 50 set sees IP5. Inferred, no held code exercises it.
+- Which processor receives bit 50 is **unknown** for hardware; by the mask rule it is any processor whose IMR has the bit set.
 - What would settle it: a HEART specification, or a PROM-monitor test on a dual Octane that arms bit 50 in one mask,
   writes COMPARE and watches both processors' Cause IP5. None is held; this task does no hardware test.
 
@@ -383,7 +401,8 @@ Unknown. No held program arms vector 50 in any mask or writes COMPARE.
   for a cache error), then EPC (or ErrorEPC): the routine at PROM@0xbfc00d40 loads them with `mfc0 c0_cause`,
   `dmfc0 c0_epc` (PROM@0xbfc00d5c, PROM@0xbfc00d60; PROM@0xbfc00d6c, PROM@0xbfc00d70 for cache errors) and stores them to
   `0xaff40000` at PROM@0xbfc00da0 and PROM@0xbfc00da8. The source's matching handler does the same (SRC). This settles
-  the open item on the HEART page: the values are exception state, not a processor command. MODE bits 50:48 select the
+  the open item on the HEART page (the IRIX diagnostics also show the source select field and that SYNC reads 0,
+  see [the HEART page](../../devices/heart/README.md#sync-and-trigger)): the values are exception state, not a processor command. MODE bits 50:48 select the
   trigger source (power-up default "HEART exception", value 1 "register bit" among others; SRC header names), so the
   register is a test-instrumentation output, not an inter-processor primitive. Unknown: what a write does inside HEART.
   The test of bit 6 of the word at `0xbf000104` before that routine runs is not explained.
@@ -423,7 +442,7 @@ Unknown. No held program arms vector 50 in any mask or writes COMPARE.
 - The PROM's `system` command lists NIC records for HEART, the base-I/O board, the Bridge and other widgets; it
   prints no per-CPU record; it prints HEART's record under "heart(rev X)" (SRC). The PROM's dump splits the record text at `Part:` and `NIC:` markers; the kernel parses `Part:`,
   `Revision:` and `Group:` fields out of the Bridge's record (SRC). No capture of that text
-  from a dual machine is held, so that text is unknown. The printed board names are below.
+  from a dual machine is held, so the Name and Part fields are unknown; a PROM `system` listing or a one-wire dump of a dual module would settle them. The printed board names are below.
 - The processor-module NIC is therefore the record on the one-wire bus behind HEART's MicroLAN register (the PROM's
   and kernel's `0xb8` reads; the OpenBSD driver's command timings are in the HEART page). Whether HEART's bus is
   shared with the HEART package's own record, which holds the part number of the HEART board: unknown. The record

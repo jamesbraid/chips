@@ -76,6 +76,16 @@ Can firmware set the next reset's byte order? **Unknown, with no path found.** N
 | What STATUS bit 8 reports and whether it is writable | A HEART specification. A physical read would show only the current value and is not proposed |
 | Whether HEART can serve a little-endian R10000 | A HEART specification or SGI documentation of a little-endian Octane. None is held |
 
+## Dual-processor modules and the mode word
+
+Each R10000 loads its own mode word at reset from the external agent on its own SysAD (R10000 manual 8.2 and 8.3); there
+is no shared mode register. HEART serves both processors of a dual module with per-processor request and grant signals
+([dual-processor.md](dual-processor.md), G1). HEART STATUS bit 8 and the PROM do not distinguish processors. The PROM and
+the IRIX kernel are one big-endian build that both processors run, so CPU 1 is big-endian whenever CPU 0 is on the stock
+firmware (established for the software). Whether a dual module could give the two processors different mode words, or
+whether a little-endian CPU 0 implies a little-endian CPU 1, is not shown: unknown; the single mode-word source is itself
+unknown (section 1), and a measurement on a little-endian-capable module would settle it.
+
 ## 5. What a little-endian processor would see through HEART, Xbow and Bridge
 
 No document held describes a little-endian Octane. This section sets what the published documents say about each layer next to each other, and marks what only follows from combining them.
