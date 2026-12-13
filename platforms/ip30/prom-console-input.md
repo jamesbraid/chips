@@ -1,5 +1,7 @@
 # IP30 PROM: keyboard detection and the console choice with no keyboard
 
+Short answer: yes. On an Octane (IP30) or Octane2 with a graphics board fitted but no PS/2 keyboard, the PROM falls back to the serial port for `ConsoleIn` and `ConsoleOut` whenever `console` starts with anything but `d` and `nogfxkbd` is not `1`; the fallback does not alter NVRAM. The IRIX 6.5.7 source for the console setup confirms the sequence ([prom-keyboard-diagnostic.md](prom-keyboard-diagnostic.md), "Confirmation from the IRIX 6.5.7 source"). Whether the PROM stops at the diagnostics prompt depends on `console` and `nogfxkbd`, not on the graphics board: see that page's verdict table.
+
 Question answered: on an Octane (IP30), how does the PROM find out that no PS/2 keyboard is attached to the IOC3, what does it do with the answer,
 and what does it leave in `ConsoleIn` and `ConsoleOut`. Ratings follow [AGENTS.md](../../AGENTS.md): **established**, **software expectation**,
 **inferred**, **unknown**. Only the power-on keyboard test, the failure stop and the console-open and keyboard-install routines were read in the IP30 binary ([prom-keyboard-diagnostic.md](prom-keyboard-diagnostic.md)); the rest of this page rests on IRIX software (source not cited), on the shipped image
@@ -19,7 +21,7 @@ The kernel side is in kudzu `software/kernel/ip27-ip30-ioc3-pckm-absent-device.m
   `0x97330`), "keyboard()" (`0x97798`), "pckbd_install: Keyboard/mouse not attached to an IOC3 or IOC4" (`0x9cc78`), `nogfxkbd` (`0x94608`, `0x9ccf6`,
   `0xd5028`), "ConsoleWarning" (`0x9d510`), "Select Keyboard Layout" (`0x987a0`). Established (the strings exist); the code that uses them is the
   library code below by inference from the identical IO6 PROM.
-- IRIX software (source not cited) used for the structure: the standalone I/O library driver, its console setup, the machine layer and the IP30 power-on keyboard test.
+- IRIX 6.5.7 source (standalone I/O library and the IP30 PROM and diagnostic sources) used for the structure: the standalone I/O library driver, its console setup, the machine layer and the IP30 power-on keyboard test.
 
 ## Probe
 

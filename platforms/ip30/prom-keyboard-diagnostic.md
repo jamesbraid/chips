@@ -1,5 +1,7 @@
 # IP30 PROM: the "IOC3 keyboard/mouse" power-on test and the "Diagnostics failed" stop
 
+Also answers: does the Octane (IP30, Octane2) PROM fall back to the serial console when no PS/2 keyboard is present even with a graphics board fitted; whether `console=g` or `console=d` and the NVRAM `nogfxkbd` variable decide if the PROM stops at the "Diagnostics failed" prompt; whether the keyboard or mouse diagnostic needs a keyboard to answer and what counts as a pass; whether an absent keyboard fails or skips the diagnostic; and whether the "Press any key" prompt times out and which console it reads.
+
 What the 6.5.30 Octane (IP30) PROM's "IOC3 keyboard/mouse" power-on test reads and writes, when it fails with no keyboard attached, and what the PROM does after it prints "Diagnostics failed. [Press any key to continue.]". Every fact below comes from a full read of the PROM binary's disassembly (big-endian MIPS64 `objdump` of the flat image at `0x9fc00000`, run through `retools/tools/re-run`; decompiler output was not used as evidence); no IRIX source and no emulator code was used. Ratings follow [AGENTS.md](../../AGENTS.md): **established** (read in full in the listing, address cited), **inferred** (reasoned from the listing, reasoning given), **unknown**.
 
 The console-choice side (what `ConsoleIn` becomes when no keyboard component exists) is in [prom-console-input.md](prom-console-input.md); the same probe in the Origin I/O PROM is in [../ip27/prom-console-input.md](../ip27/prom-console-input.md).
@@ -10,6 +12,28 @@ The console-choice side (what `ConsoleIn` becomes when no keyboard component exi
 2. With no keyboard attached the test fails, it does not skip. A skip does not exist in the code. It passes only if `console` starts with something other than `g`/`G`, or `nogfxkbd` starts with `1`. The graphics board is not an input. Blank NVRAM gives `console=g` and an empty `nogfxkbd`, so it fails. Established.
 3. The "Press any key" wait has no timeout in the code that issues it. It reads one byte from standard input (`ConsoleIn` as the console setup left it), ignores the value, then continues into the PROM's normal main routine. With no keyboard the console setup falls back to the serial port, so the byte comes from serial. Established for the diagnostic code and the fallback; the no-timeout behaviour of the serial read is inferred.
 4. The emulator list is at the end. On a real Octane with no keyboard the same stop is expected; inferred, because the register image of an unplugged port is not known.
+
+## Confirmation from the IRIX 6.5.7 source (established)
+
+The public IRIX 6.5.7 source for the IP30 PROM, its standalone I/O library and the IP30 diagnostic program states the same logic the 6.5.30 binary
+implements, so the readings below are established twice over (binary and source), apart from the items marked inferred:
+
+- Keyboard test: after writing the clamp value to the keyboard/mouse control register it fails the controller check if either of the two
+  pull-clock bits stays set. It then probes both ports. Two keyboards (or two mice, or a keyboard that reports a failed self-test) is a failure. With no
+  keyboard on either port it fails only when `console` starts with `g` or `G`, and then `nogfxkbd` starting with `1` clears the failure. The graphics
+  board is never consulted. So an absent keyboard is a failure, not a skip, with graphics selected as the console.
+- Failure stop: when the power-on diagnostics failed, the PROM looks at `diagmode`. If it contains `dc` it prints that it is continuing and starts
+  normally. Otherwise it prints "Diagnostics failed." and "[Press any key to continue.]" and calls one blocking character read on standard input, with no
+  timeout and no retry, then enters its main routine. Standard input is whatever the console setup opened.
+- Console setup: the standard-I/O setup opens `ConsoleIn` and `ConsoleOut`. If opening the input fails with the no-such-device code it prints
+  "Cannot connect to keyboard -- check the cable.", rebuilds the console variables once from `console`, and if that fails again and `console` does not
+  start with `d` it sets `NoAutoLoad` to "CONSOLE OPEN FAILED." and rebuilds with `console=d` (the serial port). A third failure panics. NVRAM
+  `console` is not changed. With no keyboard component created, the open of `keyboard()` returns that code; this last step is the part of the chain that remains inferred in the binary.
+- Password jumper: the library's NVRAM-to-environment routine forces `console` to `g` with the warning "PASSWD JUMPER MISSING--forced to g." when the jumper
+  is pulled, built for IP22, IP26, IP28 and IP30. The 6.5.30 binary has no such string, so this rule is not present in the shipped image, and the
+  jumper is not an input to the keyboard test.
+
+The "Press any key" read is the same blocking standard-input read after the fallback, so it reads the serial port; that it never times out on serial is inferred (the library's serial read loop was read in the binary, below).
 
 ## The image and where code and strings sit
 
