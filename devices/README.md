@@ -104,6 +104,7 @@
 | [r10000_fpu/](r10000_fpu/README.md) | R10000 family floating-point denormal inputs | This page covers the R10000 family floating-point unit's rule for an arithmetic instruction with a denormalized... |
 | [r10000_identity/](r10000_identity/README.md) | R10000 family processor identity | This page covers the identity word the MIPS R10000 family reports, the revision rule that tells an R14000 from an... |
 | [r10000_secondary_cache_ecc/](r10000_secondary_cache_ecc/README.md) | R10000 family secondary-cache error detection and delivery | This page covers how the R10000 detects errors in its secondary cache and what it does when one is found: the check... |
+| [r10000_tlb/](r10000_tlb/README.md) | R10000 family TLB: EntryHi, EntryLo, FrameMask, TLB writes and invalidation | This page covers the translation lookaside buffer of the MIPS R10000 family (R10000, R12000, R12000A, R14000... |
 | [r12000a_variant/](r12000a_variant/README.md) | R12000A variant: mode fields and the secondary-error syndrome | This page covers what the NEC VR12000A user's manual says differs from the R12000: three boot-mode fields, the HSTL... |
 | [r14000/](r14000/README.md) | R14000 | This page covers the MIPS R14000 processor as the public sources describe it: the identity word, the Config... |
 | [r14000_perf_counters/](r14000_perf_counters/README.md) | R14000 performance counters | This page covers the CP0 register 25 performance counters that the MIPS R12000, R14000 and R16000 expose: the four... |
