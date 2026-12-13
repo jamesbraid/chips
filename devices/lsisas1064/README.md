@@ -1,5 +1,7 @@
 # LSI Logic LSISAS1064 PCI-X SAS controller (Altix 330 system disks), under mptbase, mptsas and mptscsih
 
+Also searched as: SAS1064, LSI SAS1064, Fusion-MPT SAS, MPI, `mptbase`, `mptscsih`, `mptsas`.
+
 The LSISAS1064 is LSI Logic's four-phy PCI-X SAS/SATA controller, the Altix 330's disk controller. Mode: **no-spec**. No LSI data sheet or MPI specification is held. Everything below is what Linux's Fusion-MPT drivers
 and LSI's own header files (shipped with those drivers) say, plus one boot console captured on a real Altix 330. The
 drivers are not a hardware reference: a register is only as good as the driver's use of it.
@@ -309,6 +311,8 @@ What a real SAS1064 reports for the two config-page fields, and where its PCI-X 
 | Product string | `LSISAS1064` plus A1 to A4 by revision | `LSISAS1068` plus A0, B0, B1 | software expectation |
 | IOCFacts, PortFacts | nothing the driver reads depends on the part | same | inferred |
 | Firmware family | `MPI_FW_HEADER_PID_FAMILY_1064_SAS` (`0x0001`) | `..._1068_SAS` (`0x0002`) | software expectation; used for firmware image files, not read at probe |
+| SAS IO Unit page 0 | `NumPhys` 4: 16-byte header and counts, then four 16-byte phy records, `0x50` bytes, `ExtPageLength` `0x14` dwords | `NumPhys` 8: `0x90` bytes, `ExtPageLength` `0x24` | inferred from the page layout in `lsi/mpi_cnfg.h@c339f4010dea` (line 2517 on); the driver takes `NumPhys` from the page and reads one PHY page 0 per phy, so it needs no part-specific number. Whether the 330 reports 4 or fewer is unknown |
+| PCI Express resume | not applicable (PCI-X part) | not applicable | the only other device-id branch is the resume path for the PCI Express 1064E and 1068E, which forces a diagnostic reset (`mptbase.c`, line 2226); neither PCI-X part takes it |
 
 The Altix 350 does not use a Fusion-MPT part: its IO9 has a QLogic ISP12160 ([isp12160](../isp12160/README.md)) and its
 IO10 a Vitesse VSC 7174 ([vsc7174](../vsc7174/README.md)). Nothing in those registers applies here.
