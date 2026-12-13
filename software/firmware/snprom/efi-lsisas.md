@@ -138,6 +138,33 @@ Nothing else is issued: no MODE SENSE, REPORT LUNS, READ CAPACITY(16), further V
 field is read after VPD 0x83. A check condition is retried through `0x41e120`, which handles unit attention (message `8` "Spinning up the device!"); sense-key mapping is not decoded
 here. Software expectation.
 
+## The request path: doorbell or request queue, and which MPI functions the driver sends
+
+Read in the same driver image (software expectation: the code of the driver, not the behaviour of a real part). The driver reaches the controller's registers
+through the PCI I/O protocol (32-bit memory accesses at the register offsets of an MPI controller).
+
+- **CONFIG requests go through the request queue, not the doorbell.** The single send routine (`0x40b200`) first reads the doorbell register (offset `0x00`).
+  If the IOC state in bits 31:28 is operational (`0x2`) and the request's function code (byte 3 of the frame) is neither `0x02` (IOC init) nor `0x03` (IOC facts),
+  it writes the frame's address to the request post FIFO (offset `0x40`) and then polls the reply post FIFO (offset `0x44`, waiting for a value other than
+  `0xffffffff`; a context reply is acknowledged by writing the value back to `0x44`). A CONFIG request (function `0x04`, built at `0x415880` and its sibling
+  at `0x41b9a0`) therefore always travels in the request queue once the IOC is operational.
+- **The doorbell handshake carries IOC init and IOC facts**, and anything sent while the IOC is not operational (the routine `0x4097e0` first tries to bring it
+  to ready). The handshake (`0x409460`): write 0 to the host interrupt status (offset `0x30`), write the doorbell with the handshake function `0x42` and the
+  dword count in bits 23:16, wait for the interrupt bit, check the handshake-in-use bit (bit 27 of the doorbell), then write the request one dword at a time to the
+  doorbell, waiting for each acknowledge; the reply is read back dword by dword from the doorbell (`0x409620`). So **both paths are used, split by function**.
+- **MPI functions the driver sends**: `0x02` IOC init (`0x40a0e0`), `0x03` IOC facts (`0x40bb20`), `0x05` port facts (`0x40bc20`), `0x06` port enable (`0x40bd20`),
+  `0x04` CONFIG, `0x00` SCSI I/O request (`0x40b5c0`, the path for INQUIRY, TEST UNIT READY and READ CAPACITY), `0x16` RAID SCSI I/O pass-through (the same routine,
+  when the target is flagged as a physical RAID member, and a protocol call at `0x413420` that forwards a caller's frame of that function), and one request with function
+  `0x09` (firmware download, the name inferred from the number; routine `0x40be20`, which maps a caller's buffer for DMA). The TEST UNIT READY and READ CAPACITY
+  commands are the SCSI I/O requests, not CONFIG frames.
+- **Does a function other than CONFIG fault the IOC?** The driver expects the IOC to accept every function above. It has no handling that expects a fault: when a
+  request gets no reply or the IOC leaves operational state, `0x40a840` re-initialises the IOC (reset, IOC init, port facts, port enable) and the send returns
+  failure. A model that rejects SCSI I/O requests, port facts or port enable therefore stops the disk from appearing; what a real part does with a malformed
+  frame is **unknown**.
+- **Three disks.** The driver walks every target other than the initiator's own id and publishes a child for each target that passes the checks above, so three
+  attached disks are listed provided each answers its own INQUIRY, TEST UNIT READY and READ CAPACITY and BIOS Page 1's *NumberOfDevices* is at least 3
+  (the cap counts all children of the controller). Predicted from the code; not observed in any run (**inferred**).
+
 ## 4. For a model of the controller
 
 The smallest change the reading predicts to work (not run): IOC Page 0 *TotalNVStore* non-zero, and BIOS Page 1 (page type 2,

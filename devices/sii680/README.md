@@ -201,6 +201,23 @@ register has a BAR 5 alias is not known; only the ones listed above are used. So
   through the LSI part ([lsisas1064](../lsisas1064/README.md)), and has no Vitesse part.
 - Nothing in the SiI680's registers matches the IOC4's IDE block, so the IOC4 page does not apply here.
 
+## What the Altix PROM's driver uses
+
+Read in the SAL 5.04 PROM's EFI driver `Sil0680ScsiPassThru` (software expectation: the PROM's code, not the part's behaviour). Binding reads the first 64
+bytes of configuration space (sixteen 32-bit reads) and accepts the controller when the vendor id is `0x1095` and the device id `0x0680`; it then enables I/O
+decode, memory decode and bus mastering together (attribute value `0x700`). It never touches BAR 4 (bus master), BAR 5 (memory) or any DMA register: all data
+moves by programmed I/O through the legacy task-file registers.
+
+The driver keeps two register tables of ATA ports (`0x1f0` to `0x1f7`, `0x3f6`, `0x3f7` for the first channel and `0x170` to `0x177`, `0x376`, `0x377` for
+the second) and converts a port into a BAR index and an offset: the offset is the port's low four bits, and the BAR index comes from a small mask test that
+returns BAR 0 for `0x1f0` to `0x1f7` **and also for `0x3f6` and `0x3f7`**, and BAR 2 for `0x170` to `0x177` and `0x376` and `0x377` (no port in these tables reaches the
+BAR 1 and BAR 3 answers). So the driver reads and writes only I/O BAR 0 and BAR 2, byte-wide except the 16-bit data register at offset 0, and the
+device-control writes it intends for the control block (`0x0a` before a packet command; `0x06` then `0x02` in its channel reset) land on offset 6 of BAR 0 or 2,
+which is the device/head register of the command block. Whether the PROM's PCI layer places BARs 0 to 4 as I/O is the PCI root bridge's business and is not
+in this driver (still unknown). A packet command writes device select (`unit * 0x10 | 0xa0`), features 0, byte count `0xfe`/`0xff`, command `0xa0`, then
+waits for DRQ and sends six 16-bit words of the 12-byte packet. The wait loops poll the status register until BSY clears and DRQ sets, with a 30 microsecond step,
+and give up with a timeout. Only target 0 of each channel is used (the device path builder accepts target 0 only).
+
 ## Not known
 
 | What | What would settle it |
