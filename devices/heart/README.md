@@ -190,7 +190,7 @@ Established for the algorithm; nothing here is a measurement of HEART.
   first served in attach order. No fixed bit per slot or per widget exists, and a model or HAL may use any free bit in the right level. OpenBSD allocates bits 3 to 15 for Bridge
   sources and Linux chooses its own, so the hardware accepts more than one assignment (inferred from three software choices working).
 - Dispatch (`heart_intr`, K@0xa80000002003fe98): reads `0x10038` (masked status), ANDs it only with the argument mask for the pin that fired, takes the highest set bit
-  (`ffintr64`), clears it with a write to CLR_ISR `0x10028` for vectors 3 to 58 (vectors 0 to 2 are not cleared by the dispatcher), sends vectors 59 and up to the bus-error
+  (`ffintr64`), clears it with a write to CLR_ISR `0x10028` before the handler for vectors 3 to 58 and after it for vectors 0 to 2 (stores at 0xa80000002003ff4c and 0xa80000002003ff0c), sends vectors 59 and up to the bus-error
   routine, then re-reads `0x10038` until nothing is left. It never ANDs with the processor's own mask, which is why the per-reader meaning of `0x10038` matters
   ([dual-processor.md](../../platforms/ip30/dual-processor.md) G6).
 
