@@ -4,7 +4,7 @@ Mode: **spec-backed**. The chip is Intel's PCI-to-ISA, IDE, USB, power managemen
 and specification update are held (see [documents](../../platforms/visws/documents.md)): *82371AB (PIIX4)* order number
 290562-001, April 1997 (preliminary, 284 pages), and *82371AB, 82371EB, 82371MB PIIX4 Specification Update* 297738-017,
 January 2002. Page numbers below are printed pages, which equal file pages. The update corrects the datasheet and wins
-where they differ. Registers: [registers.md](registers.md) (120 registers). The board is in
+where they differ. Registers: [registers.md](registers.md) (120 registers). Search names: F3 / function 3 INTPN and PIRQA#, RTC extended index (RTCEI) bit 7 and the NMI enable alias. The board is in
 [platforms/visws](../../platforms/visws/README.md).
 
 **Grades.** *Established*: a datasheet or update page states it (cited), or the shipped firmware or Windows NT HAL does it in
@@ -76,9 +76,12 @@ code on [boot-and-detection](../../platforms/visws/boot-and-detection.md).
   "the INTPN register indicates the PCI interrupt pin PIRQA# is used for routing Serial Interrupts. However, Serial Interrupts
   are hardwired to IRQ9. This register is not implemented." Its default is 00h, so this unit resets it to 0 and treats pin A as
   superseded. The update's words are "Serial Interrupts"; reading them as the power management and SMBus interrupts is ours
-  (inferred). Spec change 9 (p.15) likewise makes INTLN not implemented and reserved.
+  (inferred). Spec change 9 (p.15) likewise makes INTLN not implemented and reserved. Answer: pin A (value 1) is the
+  1997 datasheet's reading and matches a model that reports 1; the 2002 update says a real part reads 0 (established).
 - **Extended clock index bit 7 (`rtcei`).** The datasheet calls it reserved. Spec change 2 (p.13) makes it an aliased copy of
-  the NMI enable bit of port 0x70.
+  the NMI enable bit of port 0x70 (NMIEN bit 7): the bit always reads the current NMI enable state, it is not separate storage
+  (established, update p.13; the datasheet's
+  Table 5 calls the register read/write).
 - **The firmware writes the SMBus base.** The main module's function 3 attach, read in full, writes `f3_smbba` = 0x0fd0 and
   `f3_smbhstcfg` = 0x09 and runs one block transaction (see the table above). Neither HAL build touches them.
 - **XBCS clears two chip selects.** The firmware's 0xf4 write sets bits 7, 6 and 2 and the coprocessor and mouse functions

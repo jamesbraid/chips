@@ -1,4 +1,4 @@
-# National Semiconductor PC87307 Super I/O (marked NS87307) as wired in the Visual Workstation 320 and 540
+# National Semiconductor PC87307 Super I/O (marked NS87307, also PC97307, SIOC1, SIOC2, PMC2) as wired in the Visual Workstation 320 and 540
 
 Mode: **spec-backed**. The datasheet is held (see [documents](../../platforms/visws/documents.md)): *PC87307/PC97307 Plug and
 Play Compatible PC97 SuperI/O*, National Semiconductor, Preliminary, March 1998, 218 pages; page numbers below are printed
@@ -95,9 +95,22 @@ the software touches. Valid end state for software: no dependency. The strap lev
 
 ## Where sources disagree or say more than the datasheet
 
-- **Parallel port base.** The reset base is 0x278, but the PROM's ARC configuration tree names the port at 0x378, so the PROM's
-  configuration step must write the base (inferred, since the 26 writes are not decoded). The floppy controller's 0x3f2 and the
-  UARTs' 0x3f8 and 0x2f8 match the reset values.
+- **Parallel port base.** The reset base is 0x278 (base high byte 0x02, low byte 0x78, datasheet Table 2-16, p.32). The boot
+  block's table writes the base high byte (index 0x60) = 0x03 and leaves the low byte, so the base becomes 0x378, which
+  matches the PROM's ARC configuration tree (established, from the decoded 26 writes in
+  [Clock and straps](#clock-and-straps)). The floppy controller's 0x3f2 and the UARTs' 0x3f8 and 0x2f8 match the reset values.
+- **Strap-dependent reset values (`sioc1`, `sioc2`, `pmc2`).** The datasheet gives these as ranges tied to the strap pins
+  (pp.25, 34-35, 174), not as one value; the board's strap levels are unknown, so the table is the answer. Established:
+  `sioc1` (index 0x21) resets to 0x04, 0x06, 0x14 or 0x16: bit 2 (PC-AT drive) always 1, bit 1 = the SELCS strap, bit 4
+  (X-bus data buffer, read only) = the CFG1 strap. `sioc2` (index 0x22) resets to 0x00 to 0x03: bits 1:0 are the BADDR1,0
+  straps (11 = index 0x2e, data 0x2f; 10 = 0x15c and 0x15d; 0x and 01 = Plug and Play ISA). `pmc2` (index 3 of the power
+  management block) has bits 2:0 from the CFG3,2 straps (CFG2 sets bits 0 and 2, CFG3 sets bit 1) and bit 7 read only, set
+  once the multiplier clock is stable; the datasheet prints no value table, so the values follow from its strap table
+  (inferred): CFG3,2 = 00 (24 MHz on X1) reads 0x00, 10 (48 MHz on X1) reads 0x02, 11 (32.768 kHz into the multiplier) reads
+  0x07 plus bit 7 when stable, 01 is reserved. The board uses motherboard mode at 0x2e (software expectation), so its
+  `sioc2` is 0x03; the other straps are unknown. A soft reset leaves `sioc1` and `sioc2` unchanged. Unknown: the board's
+  SELCS, CFG1 and CFG3,2 levels, would be settled by a read of 0x21, 0x22 and the `pmc2` register on a real board (last-resort
+  read, see below).
 - **The second UART is used.** The PROM's second serial port is the device 5 UART at 0x2f8, IRQ 3 (software expectation).
 - **Identification split (`sid`).** Chip identification in bits 7:5 and revision in 4:0 holds for the PC87307 (Figure 2-1,
   p.34); for the PC97307 the whole byte, 0xcf, is the identification (Figure 2-2).
