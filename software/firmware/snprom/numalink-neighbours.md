@@ -9,6 +9,17 @@ mechanisms are read in [boot-sequence.md](boot-sequence.md#numalink-discovery-wi
 [router access](../../../devices/router_nl4/global-config.md#router-access-from-a-shub-1-node-sal-504); this page only
 collects them by register.
 
+**Order of a multi-node boot in one list** (SHub 1, SAL 5.04; established, each step read in the image; the execution-order table with the bit-by-bit detail is [in the boot sequence page](boot-sequence.md#when-each-node-publishes-bits-5455-and-22-execution-order)):
+
+1. `main`: first publication of the node's advertisement word (`0xffa46530`), after the DIMM probe.
+2. `main_two`, progress 28: the neighbour crawl (`0xffa47290`; per neighbour the step `0xffa45780`, link check `0xffa46a50`, claim test `0xffa5d2a0`, vector read `0xffa0bd20` and write `0xffa0c560`).
+3. Count publication and the wait for peers (`0xffa47870`), which sets bit 22.
+4. The two master elections (global `0xffa445b0`, partition `0xffa44660`), `0xffa44ba0`, then the first global barrier (`0xffa1b14c`).
+5. Progress 29: node numbering (`0xffa4d390`), route calculation (`0xffa5a670`), table distribution (`0xffa5b5d0`), the second barrier (`0xffa1b1ac`) and the node-number install (`0xffacd2b0`).
+6. `main_three`: bit 40 ("node number final") set, then the later barriers.
+
+Router and TIO behaviour at step 2 is under S2 and the TIO class slots below.
+
 Method: Ghidra (the whole-image decompile with this repository's IA-64 processor) for every function, an
 `ia64-linux-gnu-objdump` listing for the branch tests and constants. Nothing was run, no hardware was read. Independently reviewed: see [Review](#review); the corrections it made are in the text.
 
