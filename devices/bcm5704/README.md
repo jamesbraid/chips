@@ -165,6 +165,10 @@ a known id. For the BCM5704 that is `0x60008190`, which a model produces with `P
 read fails or the id is unknown the driver falls back to the id in NIC SRAM (word `0x0b74`) and then to a table keyed by
 PCI subsystem id; a 5704 whose id fails all three makes the probe fail with `-ENODEV`. Software expectation.
 
+## Byte swapping under IRIX (device ids `0x1648` and `0x16a8`)
+
+The IRIX 6.5.30 IP35 `if_tg.o` reset routine treats these two ids differently from the BCM5701. It reads the PCI state register (config `0x70`); when bit 2 is set (conventional PCI) it sets all four swap bits `0x36` in the mode control register `0x6800` (byte and word swap of frame data and of non-frame data such as descriptors, together), and when bit 2 is clear (PCI-X) it clears them, as it does for every other part. The BCM5701 never gets them. The same two ids also set bit 23 (`0x800000`, assert all byte enables) in the DMA read/write control word. Established (routines `tg_reset_card` and `tg_init_card`; the PCI-X choice of the 5704 DMA control word was not read). Descriptor layout and the station-address route are the same as for the BCM5701: see [the BCM5701 page](../bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix).
+
 ## What the model for a 330 should not assume
 
 - That it is the same device as the Altix 350's BCM5701: different family code, two functions, NVRAM, an integrated PHY.
