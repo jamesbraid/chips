@@ -100,6 +100,7 @@
 | [prom-pod-monitor.md](ip27/prom-pod-monitor.md) | IP27 CPU PROM: the POD monitor prompt, its commands and how to switch its console | Also searched as: POD, POD mode, `pod_loop`, power-on diagnostics monitor, POD prompt, "Press ENTER to continue."... |
 | [prom-routing-tables.md](ip27/prom-routing-tables.md) | IP27 PROM 6.156: node numbers, routing tables and reaching nodes beyond the partner | Question answered: on an Origin 2000 or Onyx2 with more than two nodes, how does the boot PROM number the nodes and... |
 | [prom-soft-reset-and-node-number.md](ip27/prom-soft-reset-and-node-number.md) | IP27 PROM: soft reset, kernel restart options, port reset scope and node-number survival | Also called: soft reset, warm reset, `SR`, restart vector, `bevSr`, `PROMOP_REG`, `PROMOP_SKIP_DIAGS`... |
+| [scsi-tape-identity.md](ip27/scsi-tape-identity.md) | Origin 200: the ARCHIVE Python tape drive and what IRIX does with each product string | Question answered: is the tape product string `Python 25601` (ARCHIVE Python DDS-1, a 4 mm DAT) a real Origin 200... |
 
 ## ip30
 
