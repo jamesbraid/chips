@@ -6,9 +6,10 @@ and [devices/l3/README.md](../devices/l3/README.md).
 1. **Where the UART sits on SHub 2.** *[route: missing source]* The SHub 1 PROM reaches it at junk-bus offset
    `0x7_fed4_0000`. The Linux headers name only the SHub 2 LED registers (`0xf000_0000`). Next: a SHub 2 PROM
    (`shub2snprom`, held by no archive here) or the SHub 2 junk-bus map in an SGI manual.
-2. **Hardware FIFO depth of the junk-bus UART.** *[route: hardware residue]* Linux assumes 240 characters of budget, the
-   IRIX object seems to assume 16, neither measured. Next: the part's datasheet (the 16550 variant is not named in
-   any source read) or a read of the UART's identification registers.
+2. **Hardware FIFO depth of the junk-bus UART.** *[route: hardware residue]* Settled as software expectation: the SHub 1
+   PROM enables the FIFO (FCR `0xc7`) and writes 16-byte bursts, and Linux sets `SN_SAL_UART_FIFO_DEPTH` to 16
+   ([UART page](../software/firmware/snprom/l1-requests.md#node-console-uart-part-and-link)). Open: the part's own depth,
+   since the part is unnamed. Next: the board marking, or a read of the UART's identification registers.
 3. **No-argument requests.** *[route: software now]* Linux v2.5.0's builder omits the argument-count byte when a request
    has no arguments, and so does the SN2 PROM builder (`0xffa81f40`, read in Ghidra); the open part is the receivers. The sysco ColdFire parser reads the count only for frames of 8 bytes or more.
    Next: the SN1 PROM request builder for a no-argument code (for example `0x0003`) and the ARM L1's length check.

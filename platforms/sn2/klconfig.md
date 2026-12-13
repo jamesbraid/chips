@@ -281,6 +281,12 @@ Sources, per field: NASID, SHub part and revision from the SHub registers; modul
 
 Traced in the IA-64 Ghidra module (`--sn2-prom --no-analysis`, address ranges) with a flat objdump cross-check on `shub1snprom.bin` (snprom 10.54). Linux is the `nsafran1217/linux-sn2` tree (SGI platform code, same files as v5.3).
 
+**Short answers.**
+- *Which SAL call returns the geoid for the node (q1552).* `IOIF_GET_HUBDEV_INFO` (`0x55`) on the direct path, or the hub's `_CRS` pointer on the ACPI path; both hand over the same per-node record, whose first 12 bytes are the geoid. `GET_SN_INFO` does not carry it, and klconfig does not hold it. The PROM copies it from its configuration table entry for the node (the node builder's result), not from the L1 at call time.
+- *When a source is missing.* The builder always writes type 2 (node) and takes module, slot and slab from whatever the L1 gave, masking a failed slot or slab (`0xff`) to 15. A type-0 geoid comes from the record's all-zero initial state, or from `shub_discover` failing on a neighbour's descriptor; it is what makes the kernel print `?35?255^255#255`. Why the kernel sees type 0 for the local node is still an open item (below).
+- *Which field comes from which source (q1553).* Module (rack, bay) and type letter: L1 `0x0003`; slab: L1 `0x000e`; slot: first integer of L1 `0x0013`; type byte: always 2 for the node. Nothing is read from SHub registers or the node board area, except the extra board-information-area reads that only a type `o` L1 triggers. See the table below.
+- *L1 type `O` with replies `0x0003` = (0, `O`), `0x000e` = (0), `0x0013` = (0, `O`) (q1554).* Type letter `c`, module `0x00006300` (rack 0, bay 0), type 2, slot 0, slab 0, printed as `000c00^0#0`; no `0x000e` lookup is made for `O`. The traced path is below.
+
 ### The kernel's path (established)
 
 - `scdrv_init` (`drivers/char/snsc.c`) names each system-controller node `format_module_id(geo_module(g), BRIEF)` plus `^slot#slab`, with `g = cnodeid_get_geoid(cnode)`. That function returns `hubdev_info.hdi_geoid`, the first member of the per-node structure. The structure comes from SAL `IOIF_GET_HUBDEV_INFO` (`0x55`, direct path) or from the pointer in the node's ACPI `_CRS` (ACPI path).

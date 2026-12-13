@@ -248,6 +248,11 @@ listing for the byte-lane arithmetic and the probe sequence. `shub1snprom.bin` 1
 independently reviewed (see [the review below](#review-gettime-and-the-tod-chip-commits-d26fa73-and-50487ce)). The call chain above the chip (`RtSNGetTime`, SAL `0x0200000b`, the per-node time record) is in
 [the runtime services page](../../sal/runtime-services.md#64-the-time-of-day) and is not repeated.
 
+**Short answers.**
+- *Where does `GetTime` get the time (SHub RTC, L1 time-of-day request, or a battery clock on the node)?* From the base I/O card's clock chip when the PCI scan found an IOC4, else from the L1 (request `0x200e`), else the fixed date 1998-01-01. The SHub's own RTC only counts elapsed time (it is never the calendar source) and the chip is not on the SHub junk bus (established, below).
+- *What discovery step takes the BCD chip path (component type `0x70`), and what makes the PROM think a chip exists?* The PCI scan finds an IOC4 (PCI `10a9:100a`, function 0) under an I/O board whose type class is `0x7`, and sets a flag bit (`0x10`) in that board's klconfig flags; the chip object exists exactly when that flag is set. No register has to read a given value at discovery, and no junk-bus device or offset is involved: the clock is a byte device at the IOC4's BAR 0 + `0x80000`, read at `reg ^ 3`. Register 6 only chooses the layout afterwards (section 2).
+- *Epoch and format.* `GetTime` returns year, month, day, hour, minute, second from BCD registers; the year is the year register plus a base of 1970 (or a base the chip holds behind an `NBY` signature), clamped to 1998 when the result is below 1998. The L1 path returns the six integers `0x200e` gives, unchanged. To start the clock at host time a model presents the chip with host UTC in BCD (below) or answers `0x200e` with host UTC when it presents no chip.
+
 **What the model must present (the answer).** An IOC4 (PCI `10a9:100a`) on a PIC bus whose BAR 0 + `0x80000` is a byte-wide clock
 chip. Reads of `0xff` at logical register 6 select the M48T35-style map; anything else selects the DS1286-style map. Every access is one
 byte at `BAR0 + 0x80000 + (reg ^ 3)`. Return host UTC as BCD in the map below. Nothing on the L1 link or in the SHub decides this.
