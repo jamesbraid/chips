@@ -186,12 +186,23 @@ It has not been checked on hardware.
 
 ## Page migration
 
-The IRIX 6.5.10 to 6.5.16 IP35 kernel reads the migration candidate through its clear alias and arms the
-thresholds with bit 63 set. Software stores a down-counted difference threshold, `0x7fff` minus the desired
-difference, and inferred from that the hardware compares against a down-counted value. Which reading is right is
-unknown. The candidate's page field, initiator and valid bit are established as header facts. The clear alias
-removes the candidate only by inference. The [chip page](../bedrock/README.md) covers the IRIX side of the
-same sequence.
+Does the Bedrock count references per page and interrupt on migration? **Yes, as far as the shipped software and its
+header say; what the silicon does has not been measured.** Also searched as: page counters, migration candidate,
+`MD_MIG_*`, reference count, IP35 NUMA migration, Origin 3000, Origin 350, Tezro, Fuel.
+
+| Part | Statement | Grade |
+|---|---|---|
+| Counters | the memory controller keeps a reference count per page for each node in the page's protection entry. The shipped IRIX 6.5.30 header defines it as bits 23:5 of a premium-DIMM entry (width `0x7ffff`) and bits 15:5 of a standard-DIMM entry (width `0x7ff`); bits 4:3 are the per-page migration mode (0 off, 1 previous-relative, 2 initial-absolute, 3 initial-relative). The header's protection-field mask (`0xff`) overlaps bits 7:5, so which bits are protection and which are count is unresolved | established (header constants); layout overlap unknown |
+| Configuration | `MD_MIG_CONFIG` at `+0x780018`: enable (bit 32), node mask (bits 23:16), interval (bits 9:0, units not given); the software that uses the migration interface never writes it, so who sets the enable is unknown | established ([registers.toml](registers.toml)) |
+| Thresholds | `MD_MIG_DIFF_THRESH` `+0x7c0040` and `MD_MIG_VALUE_THRESH` `+0x7c0048`: valid bit 63, value bits 14:0 | established |
+| Candidate | `MD_MIG_CANDIDATE` `+0x7c0030`, read through the clear alias `+0x7c0038`: valid (63), type (33), overrun (32), node id (bits 31:24 in the header's node macro), initiator 11 bits at 31:21 (the header lists both fields; they overlap), page address bits 20:0 | established (header) |
+| Interrupt | pending bank 0 bit 3 of the processor interface (`ip_page_migration`) in [Bedrock PI](../bedrock_pi/README.md); the header says only one processor per Bedrock should enable it; the remap register can forward it to the I/O interface | established (header) |
+| Threshold sense | software stores a down-counted difference threshold (`0x7fff` minus the wanted difference) in the IRIX 6.5.10 to 6.5.16 IP35 kernel; the Origin 2000's kernel source says a Hub 2.1 and later compares against the mask minus the register value. So the IP35 compare is probably down-counted too | inferred |
+| Does silicon increment the count on a remote access and raise the interrupt | nothing independent of the headers and kernels was found: no hardware read, no manual page. A backdoor page-counter address block exists (counters interleaved at four addresses 0x10 apart, per the header) | unknown; settled by a Bedrock reference or a measurement on an Origin 350 with migration enabled |
+
+The IRIX 6.5.10 to 6.5.16 IP35 kernel reads the candidate through its clear alias and arms the thresholds with bit 63 set. The clear
+alias removes the candidate only by inference. The [chip page](../bedrock/README.md) covers the IRIX side of the same sequence.
+Whether our emulation model implements the counters is a statement about the model, not the chip, and is not recorded here.
 
 ## Refresh
 
