@@ -480,6 +480,17 @@ address auto-advances on both reads and writes in the driver's load and save loo
 | XIO widget ID and address decode | A property of the host machine's XIO→PCI bridge, supplied by IRIX's generic bridge layer; `fcadp` never touches XIO or the widget directly | unknown — a host hardware-graph / widget-ID capture settles it |
 | SGI bridge revision | Likewise a host-board property, not readable from `fcadp` | unknown — host bridge identification settles it |
 
+### What the Octane PROM assigns to the XT-FC-2P (X9-FC-2P)
+
+The board presents its two ports as PCI devices 0 and 1 behind the XIO Bridge, so the PROM treats them as slots 0 and 1. The chip
+is the same AIC-1160, revision 1 or 2, as on the public card whose BARs were measured (BAR 0 I/O 256 bytes, BAR 1 and 2 a 64-bit
+4 KiB memory region, BAR 3 I/O 256 bytes, 64 KiB ROM), so the PROM's arithmetic gives **inferred** placements: port 0 BAR 0 I/O
+`0x200000`, BAR 1 memory `0x200000`, BAR 3 I/O `0x204000`, ROM `0x210000`; port 1 the same plus `0x200000` (BAR 0 `0x400000`,
+BAR 3 `0x404000`, ROM `0x410000`); each command word gets 7. BAR 3 is left unassigned only if BAR 1 reads back zero (the walk
+stops at the first absent BAR). Whether the XIO board's BAR 1 is present is unknown: the model's runs assume it reads zero, and
+the driver clears BARs 1 and 2 itself, which fits either. A config-space dump of a real XT-FC-2P before the kernel runs would
+settle it. The full routine is in [the PROM assignment page](../../platforms/ip30/prom-pci-assignment.md).
+
 ### The same board on an Octane (IP30, IRIX 6.5.21)
 
 Checked against the 6.5.21 IP30 kernel and `fcadp` archive (kernel SHA-256 `c5cb4521…`;
@@ -509,8 +520,14 @@ allocator functions).
 With command word 0x7 and BAR 0 reading 0x200001 / 0x400001, the 6.5.21 IP30 kernel's slot set-up masks the
 type bit off, takes the lowest set bit of the address as the size (2 MB / 4 MB) and asks the I/O pool to
 reserve that range; the range fits the pool, so the type bit is not what defeats the reserve (established). All slots
-do this before any slot allocates its unassigned BARs (established). Which pool the reserve targets comes from a stack
-value that static reading does not resolve (unknown), and a failed reserve is silent. Whether a real board plus the
+do this before any slot allocates its unassigned BARs (established). The reserve is made in the pool selected by the BAR's
+recorded space code, passed as an argument: code 2 for an I/O BAR (the I/O pool, `0x200000` to about `0x10000000` in 1 MiB
+units, first fit, size from the lowest set bit after the type bit is masked off, so `0x200001` reserves 2 MiB at `0x200000`) and
+code 5 for 32-bit memory (established from the call arguments and the breakpoint run; space codes from the IRIX 6.5.7 PCI
+header: 2 I/O, 4 memory, 5 32-bit memory, 6 64-bit memory). The 6.5.21 kernel passes the I/O reserve a stack value that nothing
+sets on that path (`0xa8000000` in the traced run), so no pool matches and the failure is silent; the on-board Bridge's reserves,
+which take the recorded-code path, got 5. The alignment is the pool unit (1 MiB for I/O); a range that already lies inside the
+pool is not what defeats it. Whether a real board plus the
 real PROM ends with the same BAR 0 / BAR 3 overlap is therefore not settled (unknown); a config-space dump of a
 real board, or the pool and result of the reserve call in a run, settles it.
 
@@ -1191,8 +1208,20 @@ at 0x62, and the RAM test exercises pages 0–2 while **page 3 is reserved** (le
 firmware/BIOS expansion). Page 0 holds the queue-control variables (the ring bases,
 done-queue pass byte and size described in the queue-setup section, all in its lower
 half); **page 1 holds the valid-AL_PA list** the host loads for loop initialisation (the LIP
-TCB points the sequencer at page 1 for it). The exact contents of the upper half of
-page 0 and of page 2 are not all enumerated (**partly unknown**) (established, B1).
+TCB points the sequencer at page 1 for it). The IRIX 6.5.7 driver source names the
+sequencer-variable offsets in page 0 (established; the mainline sequencer image's table, each a byte or 16-bit pair): `0x00` the
+address of the primitive TCB, `0x08` done-queue base, `0x1c` new-TCB pointer, `0x24`/`0x26` execute-queue head and tail,
+`0x28`/`0x2a` send-queue head and tail, `0x2c`/`0x2e` empty-queue head and tail, `0x30` done-queue head, `0x34` scatter/gather
+request head, `0x38` header-transfer head, `0x3c` start-send head, `0x40` start-receive head, `0x45` done-queue pass byte, `0x46`
+primitive request, `0x47` link-error status (cleared to 0 at setup and read by the link-failure check), `0x48` queue size,
+`0x4a` arbitration request, `0x4b` LIP primitive, `0x4c` destination primitive, `0x4e` residual-queue head, and `0x62` the TCB
+checksum enable (written 0). So the **upper half** of page 0 (`0x40` to `0x7f`) holds the receive head, the pass byte,
+primitive and link-error flags, queue size and primitive requests, with `0x50` to `0x61` and `0x63` to `0x7f` unnamed. The
+loop-initialisation sequencer image uses a different table (`0x43` pass byte, `0x44` primitive request, `0x45` link-error status),
+so the offsets move when that image is loaded. The driver saves and restores page 0 as one 128-byte block around a sequencer
+image swap. Page 2 is exercised by the RAM test only; its contents are unknown (the sequencer program may use it) and a
+sequencer RAM read of page 2 on a running board would settle it. Beyond the pages the driver also names offsets `0xa3`
+(scatter/gather cache pointer) and `0xd7` (run status).
 
 ### What a loop target must present (general FC-AL target contract)
 
