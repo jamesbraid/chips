@@ -1,7 +1,9 @@
 # QLogic ISP1040 SCSI host adapter
 
 The ISP1040 (also QL1040B, the Octane and Octane2 internal and external SCSI controllers) is the single-channel QLogic SCSI adapter on the BaseIO and BaseIO-G boards, PCI vendor
-`0x1077`, device `0x1020`. The `hinv` listing calls it QL1040B. Its register offsets, bit fields,
+`0x1077`, device `0x1020`. The `hinv` listing calls it QL1040B, the PROM's device tree calls it `QLISP1040`,
+and IRIX's driver is `ql`. The ISP1020 and ISP1040 share the device ID and the same mailbox interface, so
+"ISP1020 firmware" in a PROM or driver banner is this part's microcode too. Its register offsets, bit fields,
 mailbox opcodes and status-entry offsets are in [devices/isp1040/registers.md](registers.md),
 generated from [devices/isp1040/registers.toml](registers.toml). Each item there carries its grade and its
 driver or standard source.
@@ -9,8 +11,11 @@ driver or standard source.
 ## What the contract rests on
 
 No QLogic programming manual for this part is held in this repository, so the register and mailbox
-contract comes from the public drivers. Two drivers agreeing is the strongest evidence available.
-Where only one driver names a value, the entry is inferred. The sources are pinned in
+contract comes from the IRIX `ql` driver sources (the kernel driver and the standalone PROM driver, release
+6.5.7, which drive this part) and the public drivers. A value the IRIX source states is established. Where
+only one public driver names a value, the entry is inferred. What the shipped PROM images do beyond the
+strings and routines already read in [the ISP12160 page](../isp12160/README.md) is read from the source and
+was not traced instruction by instruction. The sources are pinned in
 [sources/INDEX.md](../../references/documents/INDEX.md): the Linux `qla1280` driver, the OpenBSD `qlw` driver and the
 NetBSD `isp` driver. The SCSI-2 timing values come from the public copy of ANSI X3.131-1994.
 
@@ -48,27 +53,185 @@ select bits. The flash bits are named by Linux alone.
 Operands are per opcode. Grades are in the generated page.
 
 - `0x31` sets the selection timeout. Mailbox 1 carries bus 0's value and mailbox 2 bus 1's. A one-bus
-  part needs mailbox 1 only.
+  part needs mailbox 1 only. The value is in milliseconds, 250 by default: IRIX's driver header defines the
+  default as "250 ms" and its debug message prints the value with an `mS` unit (IRIX source, `ql_set_defaults`
+  and `ql_init_isp`, established). The PROM driver sends it once per adapter with mailbox 1 only
+  (`ql_init_isp`), and its "short selection timeout" hook is a no-op, so it never programs anything else.
 - `0x32` sets the retry count and delay. Mailbox 1 and 2 carry bus 0's pair and mailboxes 6 and 7 bus
-  1's. NetBSD sets the count to zero so that selection failures reach the driver at once, which
+  1's. The PROM driver sends a count of zero and a delay of zero (IRIX source, `ql_set_defaults`: no
+  retries). NetBSD also sets the count to zero so that selection failures reach the driver at once, which
   implies that a non-zero count makes the firmware retry on its own. How many attempts a count gives is
   unknown.
-- `0x18` resets a bus. Mailbox 1 carries a delay and mailbox 2 the bus. Linux and OpenBSD sleep for the
-  delay after the reset completes, so the unit is taken as seconds. NetBSD raises any delay below two to
-  two. Whether the firmware holds bus activity for that time is inferred from the drivers waiting it out
-  before they issue commands. No firmware document states it.
+- `0x18` resets a bus. Mailbox 1 carries a delay in seconds and, in the kernel driver, mailbox 2 the bus.
+  IRIX's header names the value "1 second" for the PROM driver and its kernel tunable `ql_bus_reset_delay`
+  is documented in seconds, default 1 (IRIX source, `qlreset`, `ql_set_bus_reset`; established for what
+  the driver asks). The PROM driver loads mailbox 1 only. Linux and OpenBSD sleep for the delay after the
+  reset completes. NetBSD raises any delay below two to two. Whether the firmware holds bus activity for
+  that time is inferred from the drivers waiting it out before they issue commands. No firmware document
+  for this part states it.
 - `0x28` reads a target's negotiated parameters. Linux packs the target into the high byte of mailbox 1
   and sets bit 7 for bus 1. NetBSD's output mask names mailboxes 0 to 3 and 6 as results. The meaning of
   each result mailbox is inferred from the set-target layout.
-- `0x38` sets target parameters. `0x3a` sets the reset-delay parameters; no source here states its
-  operands.
+- `0x38` sets target parameters. `0x3a` sets the reset-delay parameters: mailbox 1 is bus 0's delay and
+  mailbox 2 bus 1's, in seconds (IRIX source, `ql_set_reset_delay_parameters`: the per-bus bus-reset delay,
+  default 1 from the tunable above; the kernel driver sends it in its common reset path with no test of
+  the part). The PROM driver does not send it. Established for the kernel driver's request; what the
+  firmware does with it is unknown.
 - `0x09` and `0x0a` load and dump RAM with 64-bit DMA addresses. Linux selects them in builds that use
-  64-bit DMA addresses.
+  64-bit DMA addresses. IRIX's header names different 64-bit load and dump opcodes, `0x50` and `0x51`, and
+  never sends them (the PROM source's one use is behind a misspelt switch that is never defined). IRIX
+  uses `0x52` and `0x53` for the 64-bit request and response queue set-up.
 
-The selection-timeout unit is inferred to be milliseconds. No driver states it. All three drivers default
-the value to 250, which is the SCSI-2 recommended selection time-out delay, and the SCSI-2 timing is in
-milliseconds. The drivers use 250 when the NVRAM is not valid. Every driver programs the value, so no
-source shows what the chip does when it is never programmed.
+The selection-timeout unit is milliseconds by IRIX's header comment and message, which settles what the
+drivers ask for. The chip's behaviour when the value is never programmed is unknown. All three public
+drivers default the value to 250, the SCSI-2 recommended selection time-out delay, which the SCSI-2 timing
+gives in milliseconds. The drivers use 250 when the NVRAM is not valid.
+
+### Bring-up order of the PROM driver
+
+The standalone driver (`ql_init_isp`, then `qlconfigure`) runs this for each adapter, one adapter after
+the other. Established from the source; the order inside a shipped image is inferred.
+
+1. Soft reset through bus interface control, RISC reset, release, BIOS-enable write. Wait for mailbox 0 to
+   leave busy (`0x0004`).
+2. Mailbox register test, command `0x06`, mailboxes 1 to 7 loaded with `0x1111` to `0x7777` and 1 to 6
+   compared. Bus configuration 1 (burst, 128-byte threshold) and semaphore cleared.
+3. Firmware: word-by-word load, execute (`0x02`), about-firmware (`0x08`), a second register test, verify
+   checksum (`0x07`; it runs after execute).
+4. Bus control parameters (`0x37`), clock rate (`0x34`), response queue (`0x53`) then request queue (`0x52`),
+   initiator ID (`0x30`), selection timeout (`0x31`), retry count (`0x32`), tag age (`0x33`), active
+   negation (`0x35`), async data setup (`0x36`).
+5. A bus reset (`qlreset`: command `0x18`, mailbox 1 = 1, one second), then a 1000-microsecond pause, then
+   an INQUIRY to each target in turn, polled to completion.
+
+The driver sends no reset-delay command (`0x3a`) and does not read the NVRAM.
+
+### Does the PROM wait per controller, and what holds off the bus
+
+The adapters are configured strictly one after the other: each adapter's bring-up, reset and target walk
+finish before the next adapter's start (IRIX source, `qlconfigure`; established). The only wait the driver
+puts after the bus reset is a 1000-microsecond delay. The one-second figure is a request to the chip, not a delay in the PROM:
+the driver issues INQUIRY commands right away and waits for each to finish, so any hold-off is spent by the
+firmware inside those commands, and the PROM does not start the next adapter's reset until the walk ends.
+Whether the firmware holds or queues a command during the delay, and whether the waits of two adapters
+could overlap, depends on the firmware and is unknown here: "Unknown: whether the ISP1040 firmware delays a
+command issued during the reset delay, would be settled by a mailbox-and-completion timing capture of the
+PROM's first INQUIRY after the reset."
+
+## Firmware download, checksum and RAM commands
+
+All from the IRIX standalone driver (`ql_init_isp`, `diag_scsi_dma`, `diag_scsi_mem`), established for the
+source.
+
+- **Download.** The PROM driver for this part on IP27 loads the image one word at a time with command
+  `0x04` (`WRITE_RAM_WORD`: mailbox 1 RISC address, mailbox 2 the 16-bit word). That command moves no data
+  by DMA: the word is in a mailbox. The one-transfer DMA load (`0x01`) is compiled into the IP30 build only
+  (`LOAD_VIA_DMA`). The kernel driver also loads word by word on the IP27 and IP30 machines.
+- **Checksum.** After the load the driver sends `0x07` with mailbox 1 = `0x1000` and reads mailboxes 0 to 2
+  back. Mailbox 0 holds the status (`0x4000` when it worked; the PROM's mailbox routine treats any value other
+  than busy, invalid command, system error or bus reset as completion). Mailbox 2 is the 16-bit sum of the words
+  the driver loaded, taken modulo 65536; the driver sums the array it loaded, compares mailbox 2 with the
+  sum and prints "ISP Firmware Checksum mismatch: theirs, mine" when they differ. The IRIX image's 11,190
+  words sum to zero, so a model that holds the whole image must report `0x0000` in mailbox 2. Mailbox 2 is
+  an output: a model that leaves the register-test value in it reproduces the mismatch message. The
+  NetBSD mailbox table gives mask `0x07` for outputs of this command (mailboxes 0 to 2); mailbox 1's value
+  is not used by any driver read here.
+- **After a mismatch** the driver reads the RAM back one word at a time with `0x05` (mailbox 1 address in,
+  mailbox 2 data out) and prints "Firmware Data Mismatch" at the first difference.
+- **LOAD_RAM and DUMP_RAM.** The PROM issues them only in the scsi-DMA power-on diagnostic, not in normal
+  bring-up. `0x01` loads 0x7000 words (the 28K-word SRAM above the 4K-word internal ROM) at RISC address
+  `0x1000` from a host buffer; `0x03` dumps 64 words from RISC address `0x7f00` into the same buffer; the
+  diagnostic compares the dump with the 6-word test pattern. Mailbox layout: 1 RISC address, 2 host
+  address bits 31:16, 3 bits 15:0, 4 word count. The diagnostic sets burst size to 128 bytes first, a
+  workaround for a dump-RAM bug in the ISP1040B. Established for the source (`diag_scsi_dma`).
+- **Mailbox register test** (`0x06`). Before any queue is set up, mailboxes behave as plain storage the
+  firmware copies back: the diagnostic writes `0x1111`, `0x2222`, `0x3333`, `0x4444`, `0x5555` to mailboxes
+  1 to 5 and expects exactly those values back in mailboxes 1 to 5, with `0x4000` in mailbox 0 (`diag_mbox_test`).
+  Mailbox 5 (offset `0x7a`) is the response-queue pointer only after a queue exists. The driver's
+  interrupt routine reads it as the chip's in-pointer and writes its own out-pointer to the same register
+  (`ql_service_interrupt`). So the PROM expects `0x5555` back from mailbox 5 before queue set-up and the
+  producer count afterwards: a model must keep both behaviours on that one register. Software
+  expectation; hardware reset behaviour of the register is unknown.
+
+## DMA addresses and byte order
+
+All from the IRIX standalone driver and the PROM's disk layer, for the IP27 (SN0) build, established
+for the source. The IP30 (Octane) build differs; it is listed at the end.
+
+### Address width
+
+- **Queues.** The IP27 driver is built with 64-bit operation (`A64_BIT_OPERATION`, `SN0_PCI_64`). It
+  sets the response queue up with command `0x53` and the request queue with `0x52`, each with a 64-bit
+  address: mailbox 2 bits 31:16, mailbox 3 bits 15:0, mailbox 7 bits 47:32, mailbox 6 bits 63:48
+  (the high mailboxes are not zero). Queue depth is 8 entries each in the PROM.
+- **Data segments.** The command entry is the 64-bit type `9` (continuation `0xa`); each segment is a low
+  address word, a high address word and a length, two to a command entry and five to a continuation.
+  The address comes from `get_pci64_dma_addr`: the physical address, the node's offset, the hub's
+  crosstalk widget number in bits 63:60, and attribute bits `0x04` precise and `0x01` barrier in bits 59:56
+  (`0x05` together). That makes every ring base and data segment `0xN5…` with `N` the widget; `0xa5000000`
+  followed by the low word for node 0 is the pattern seen when a PROM runs on a model. Disk payload uses
+  64-bit segments too.
+- **Never below `0x4000_0000`.** The 32-bit forms the PROM sends are the diagnostic's `LOAD_RAM` and
+  `DUMP_RAM` addresses, which are the buffer address with bit 31 set (`0x8000_0000 + offset`, the Bridge
+  direct window; `diag_scsi_dma` first points the Bridge direct-map register at the buffer's node). No transfer address of the PROM, 32- or 64-bit, lies below `0x4000_0000`, the local
+  space the Bridge leaves unswapped. The 32-bit mapped window (`0x4000_0000` and up) is not used by the
+  PROM on IP27.
+- The PROM sets the Bridge Device register only for window offset and I/O-versus-memory (`kl_init_pci`); the
+  swap bits (13, 19 and 20) stay at their reset value, clear.
+
+### Byte order in host memory
+
+The model that fits the source: the DMA path presents each 32-bit word to the chip with its bytes reversed
+relative to memory byte order, so the chip sees the same 32-bit value the big-endian CPU stored. Software
+compensates for data, not for descriptors, whose structure is declared in the host's view.
+
+- **Descriptors.** The structures are declared as a big-endian host sees them. The command header is
+  four bytes in memory order flags, system byte, entry count, entry type; the chip's own layout has entry
+  type in byte 0 (`ql_standalone.h` `entry_header`, `command_entry`). The driver never reverses an entry on
+  IP27 (the per-entry `munge` calls are IP30 only). So memory holds the chip's little-endian layout with
+  each aligned 32-bit word byte-reversed, and a model reads or writes whole 32-bit words as values.
+- **Flags byte.** Memory offset 0 of the entry is the flags byte (chip byte 3), then the system byte, entry count
+  and type. Request entries carry flags 0. The PROM prints `flags=` and `sys_def_1=` in "Invalid driver
+  command issued" from the entry it just took from the **response** ring, when the type is not 3 or when
+  the flags include bad header, bad payload or busy (`0x04`, `0x08`, `0x02`: `ql_service_interrupt`).
+  So a printed `flags=0x3` is a flags byte in the response entry, not the request's; a good completion is
+  type `3` with flags 0. Why a model's response entry carried `0x3` is not a hardware fact; none of
+  the sources say what real firmware sets in a good completion beyond the type and zero flags.
+- **64-bit segment address.** The low word is at entry offset 40 and the high word at 44 for the first
+  segment (the second segment starts at 52, the length word follows the high word), each a 32-bit value
+  stored big-endian by the CPU. A whole-word reversal per 32-bit word gives the right address; no 8-byte reversal
+  or half swap is needed (`ql_start_scsi`: `base_low_32 = address`, `base_high_32 = address >> 32`).
+  Worked decode of a captured request entry from a model run (not a hardware capture): the 8 bytes at 40
+  are `01 cd f0 00 | a5 00 00 00`, so low `0x01cdf000`, high `0xa5000000`, address
+  `0xa5000000_01cdf000`. Reading the same bytes as little-endian words (`0x00f0cd01`, `0x000000a5`) is
+  the wrong direction.
+- **Status entry.** The PROM copies the response entry as a structure: completion status at 8 and SCSI
+  status at 10; status flags at 12 and state flags at 14; sense length at 16 and time at 18; residual at
+  20; sense data at 32 (`status_entry`). The chip's layout (completion status at `0x0a`, state flags at
+  `0x0c`, status flags at `0x0e`) is that with each 32-bit word's two halves exchanged. The PROM therefore reads
+  the status ring as whole 32-bit words, and a model must store each word as a unit (the paired halves
+  swapped within the word) rather than writing two 16-bit fields independently by byte offset.
+- **Data buffers.** Payload follows the same per-word reversal, and the software undoes it. For every
+  command except READ(10) and WRITE(10) the SCSI layer reverses each 32-bit word of the buffer after the
+  transfer, and before it for a host-to-device buffer (`ql_service_interrupt`, `ql_start_scsi`:
+  `munge`); sense data is reversed likewise. For disk blocks the disk layer does it (`dkscstart`, `dk_rw` and
+  `dk_intrend`, IP27 only): a write buffer is reversed in place before the command is queued, so the
+  host bytes at DMA time are the medium's bytes with each aligned 32-bit word reversed; a read buffer is
+  reversed after the transfer. A label written by the fx utility takes this path if fx writes through the
+  standalone disk layer (inferred: fx itself was not read). This holds for the A64 segments the driver uses. So an INQUIRY response in an
+  A64 buffer is word-value in memory at DMA time, and the PROM restores byte order itself; disk blocks
+  are word-reversed in memory at DMA time as well. This is the expectation of the source (established
+  for the source, software expectation for a shipped image); what a given Bridge swap setting does to the
+  data is on [the Bridge page](../bridge/README.md) and the swap-control table in
+  [the Bridge PCI driver notes](../../software/kernel/bridge-pci-driver-windows.md).
+- **Firmware image.** Loaded by word writes, so no byte-order choice applies to the IP27 path. The IP30
+  build instead copies the image with each 16-bit word stored low byte first and loads it by DMA.
+- **Kernel driver.** The IRIX kernel driver instead maps its queues in the Bridge 32-bit page-map window
+  and asks for word values there, and maps data segments as 64-bit with a byte-stream request
+  (`ql_reset_interface`, `fill_sg_elem`). That is a different byte-order choice from the PROM's.
+- **IP30 build.** 32-bit entries (types 1 and 2), segment addresses in the Bridge direct window with bit 31
+  set, entries reversed in software with `munge`, firmware loaded by one DMA transfer; the Octane power-on
+  SCSI test's Device register attributes include the direct-swap bit. Not covered further here.
 
 ## Completions and events
 
@@ -111,8 +274,14 @@ manual rescan of that controller, which is what an administrator sees.
 - The reset value of every register.
 - Whether the firmware retries a selection by itself under a non-zero retry count, and how many attempts
   a count gives.
-- The unit of the bus-reset delay (inferred seconds) and whether the firmware holds bus activity for it.
+- Whether the firmware holds bus activity, or delays a command issued meanwhile, for the bus-reset delay
+  (the unit, seconds, is what the drivers request, established for IRIX).
 - The chip's selection timeout when it is never programmed.
-- The operands of the reset-delay opcode `0x3a`.
-- The chip's own bus order for DMA. The byte-lane rules for the host side belong with the Bridge pages.
-- Interrupt sources and status bits, and the request and response queue layout.
+- What the firmware does with the reset-delay opcode `0x3a` (the operand layout is from IRIX's kernel
+  driver).
+- What header flags real firmware puts in a good response entry besides zero, and why a model's response
+  carried `0x3`: the sources give only the error mask the PROM tests.
+- The chip's own bus order for DMA. The byte-lane rules for the host side belong with the Bridge pages;
+  the PROM-side expectation is in "DMA addresses and byte order" above, from source, not from a shipped
+  image's trace.
+- Interrupt sources and status bits.

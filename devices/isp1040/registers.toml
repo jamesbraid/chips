@@ -118,8 +118,8 @@ doc = "Eight 16-bit mailbox registers, mailboxes 0 to 7 at 0x70 to 0x7e. Mailbox
 [constants.OP_BUS_RESET]
 value = 0x18
 grade = "established"
-from = "Linux qla1280 driver header MBC_BUS_RESET; NetBSD isp driver header MBOX_BUS_RESET; OpenBSD qlw driver header QLW_MBOX_BUS_RESET"
-doc = "Reset one SCSI bus. Mailbox 1 carries a delay and mailbox 2 the bus number. The delay's unit is inferred to be seconds: Linux sleeps for that many seconds after the command completes, and OpenBSD delays for the same count. NetBSD raises any value below 2 to 2. Whether the firmware starts no SCSI activity on that bus for the delay is inferred from the Linux and OpenBSD drivers waiting it out before they issue commands; no firmware document states it."
+from = "Linux qla1280 driver header MBC_BUS_RESET; NetBSD isp driver header MBOX_BUS_RESET; OpenBSD qlw driver header QLW_MBOX_BUS_RESET; IRIX source, qlreset and ql_set_bus_reset"
+doc = "Reset one SCSI bus. Mailbox 1 carries a delay and mailbox 2 the bus number. The delay's unit, seconds, is what IRIX asks for: its standalone driver header gives 1 second and its kernel tunable is documented in seconds (default 1); the PROM driver loads mailbox 1 only. Linux sleeps for that many seconds after the command completes, and OpenBSD delays for the same count. NetBSD raises any value below 2 to 2. Whether the firmware starts no SCSI activity on that bus for the delay is inferred from the drivers waiting it out before they issue commands; no firmware document states it."
 
 [constants.OP_SET_RETRY_COUNT]
 value = 0x32
@@ -130,8 +130,8 @@ doc = "Set the selection retry count and delay. Mailbox 1 is the count and mailb
 [constants.OP_SET_SELECTION_TIMEOUT]
 value = 0x31
 grade = "established"
-from = "Linux qla1280 driver header MBC_SET_SELECTION_TIMEOUT and qla1280 driver; NetBSD mailbox table mask 0x07; OpenBSD qlw driver"
-doc = "Set the selection timeout. Mailbox 1 carries bus 0's value and mailbox 2 bus 1's value. A one-bus part uses only mailbox 1; the drivers leave mailbox 2 unspecified then, so a guest must not read it back as a bus-1 value. The unit is not stated by any driver. Inferred milliseconds: the drivers' default, 250, is the SCSI-2 recommended selection time-out, and the SCSI-2 row below uses the same unit."
+from = "Linux qla1280 driver header MBC_SET_SELECTION_TIMEOUT and qla1280 driver; NetBSD mailbox table mask 0x07; OpenBSD qlw driver; IRIX source, ql_init_isp, ql_set_defaults and ql_set_selection_timeout"
+doc = "Set the selection timeout. Mailbox 1 carries bus 0's value and mailbox 2 bus 1's value. A one-bus part uses only mailbox 1; the drivers leave mailbox 2 unspecified then, so a guest must not read it back as a bus-1 value. The unit is milliseconds: IRIX's driver header defines the default as 250 ms and its debug message prints the value in mS. The PROM driver sends mailbox 1 only, once per adapter, with the default; the kernel driver sends one value per bus. The default is also the SCSI-2 recommended selection time-out, in the same unit."
 
 [constants.OP_GET_TARGET_PARAMS]
 value = 0x28
@@ -148,14 +148,14 @@ doc = "Set a target's transfer parameters. Named here because the read-back opco
 [constants.OP_SET_RESET_DELAY_PARAMS]
 value = 0x3a
 grade = "established"
-from = "Linux qla1280 driver header MBC_SET_RESET_DELAY_PARAMETERS; NetBSD isp driver header MBOX_SET_RESET_DELAY_PARAMS; NetBSD mailbox table mask 0x07"
-doc = "Set the SCSI bus-reset delay parameters as a configuration write. Its operand layout is not stated by any source here; the entry is named so that a host sending it is recognised."
+from = "Linux qla1280 driver header MBC_SET_RESET_DELAY_PARAMETERS; NetBSD isp driver header MBOX_SET_RESET_DELAY_PARAMS; NetBSD mailbox table mask 0x07; IRIX source, ql_set_reset_delay_parameters"
+doc = "Set the SCSI bus-reset delay parameters as a configuration write. Mailbox 1 is bus 0's delay and mailbox 2 bus 1's, in seconds (IRIX kernel driver, ql_set_reset_delay_parameters, default 1 from its tunable; sent in the common reset path with no test of the part). The PROM driver never sends it. What the firmware does with the value is unknown."
 
 [constants.OP_LOAD_RAM_64]
 value = 0x09
 grade = "inferred"
 from = "Linux qla1280 driver header MBC_LOAD_RAM_A64_ROM; qla1280 driver selects it for 64-bit DMA builds"
-doc = "Load RAM with 64-bit DMA addresses. Linux picks this opcode, not the 32-bit load, when its build uses 64-bit DMA addresses."
+doc = "Load RAM with 64-bit DMA addresses. Linux picks this opcode, not the 32-bit load, when its build uses 64-bit DMA addresses. IRIX names a different pair, 0x50 and 0x51, and does not send either."
 
 [constants.OP_DUMP_RAM_64]
 value = 0x0a
@@ -276,3 +276,75 @@ value = 250
 grade = "inferred"
 from = "Linux qla1280 driver nvram defaults; NetBSD isp driver defaults; OpenBSD qlw driver defaults"
 doc = "The value every driver uses when the NVRAM is not valid, and programs with the selection-timeout command. It is the driver's own default, not a chip default: no source states what the chip uses when it is never programmed."
+
+[constants.OP_LOAD_RAM]
+value = 0x01
+grade = "established"
+from = "IRIX source, diag_scsi_dma (standalone driver)"
+doc = "Load RISC RAM from host memory with a 32-bit address: mailbox 1 RISC address, mailbox 2 host address bits 31:16, mailbox 3 bits 15:0, mailbox 4 word count. The PROM sends it only in its SCSI DMA diagnostic (0x7000 words starting at RISC address 0x1000, from the Bridge direct window with host address bit 31 set) and, in the Octane PROM, to download the firmware."
+
+[constants.OP_EXEC_FIRMWARE]
+value = 0x02
+grade = "established"
+from = "IRIX source, ql_init_isp"
+doc = "Start the loaded firmware at the address in mailbox 1 (0x1000)."
+
+[constants.OP_DUMP_RAM]
+value = 0x03
+grade = "established"
+from = "IRIX source, diag_scsi_dma"
+doc = "Dump RISC RAM to host memory with a 32-bit address; same mailbox layout as the load. The PROM's SCSI DMA diagnostic dumps 64 words from RISC address 0x7f00."
+
+[constants.OP_WRITE_RAM_WORD]
+value = 0x04
+grade = "established"
+from = "IRIX source, ql_init_isp and diag_scsi_mem"
+doc = "Write one RISC RAM word: mailbox 1 address, mailbox 2 data. No DMA is involved. The Origin 2000-family PROM and the IRIX kernel driver download the whole image this way, one command per word."
+
+[constants.OP_READ_RAM_WORD]
+value = 0x05
+grade = "established"
+from = "IRIX source, ql_init_isp and diag_scsi_mem"
+doc = "Read one RISC RAM word: mailbox 1 address in, mailbox 2 data out."
+
+[constants.OP_MAILBOX_REG_TEST]
+value = 0x06
+grade = "established"
+from = "IRIX source, ql_init_isp and diag_mbox_test"
+doc = "Mailbox register test. The PROM loads mailboxes 1 to 5 (or 1 to 6) with 0x1111, 0x2222 and so on, and requires them back unchanged with 0x4000 in mailbox 0. Mailbox 5 at 0x7a is plain storage here because no queue exists yet."
+
+[constants.OP_VERIFY_CHECKSUM]
+value = 0x07
+grade = "established"
+from = "IRIX source, ql_init_isp; NetBSD mailbox table output mask 0x07"
+doc = "Verify the loaded image. Mailbox 1 is the start address (0x1000). Outputs are mailboxes 0 to 2; mailbox 0 is the status (0x4000 on success) and mailbox 2 the 16-bit sum of the words loaded, which the PROM compares with its own sum. The IRIX 11,190-word image sums to zero, so mailbox 2 reads 0x0000 after a complete load."
+
+[constants.OP_ABOUT_FIRMWARE]
+value = 0x08
+grade = "established"
+from = "IRIX source, ql_init_isp"
+doc = "Report the firmware version in mailboxes 1 and 2. The PROM sends it after starting the firmware and only prints the result."
+
+[constants.OP_INIT_REQUEST_QUEUE_64]
+value = 0x52
+grade = "established"
+from = "IRIX source, ql_init_isp (standalone driver)"
+doc = "Set up the request queue with a 64-bit address: mailbox 1 entry count, mailbox 2 address bits 31:16, mailbox 3 bits 15:0, mailbox 4 in-pointer, mailbox 6 bits 63:48, mailbox 7 bits 47:32. The Origin 2000-family PROM sends it with a non-zero high address."
+
+[constants.OP_INIT_RESPONSE_QUEUE_64]
+value = 0x53
+grade = "established"
+from = "IRIX source, ql_init_isp (standalone driver)"
+doc = "Set up the response queue with a 64-bit address, same layout as the request form but mailbox 5 is the out-pointer. The Origin 2000-family PROM sends it before the request queue."
+
+[constants.ENTRY_TYPE_COMMAND_A64]
+value = 9
+grade = "established"
+from = "IRIX source, ql_standalone header ET_COMMAND under 64-bit operation"
+doc = "Entry type of a command with 64-bit data segments: two segments of low address, high address and length from entry offset 40 in the chip's layout (the PROM's memory image has each 32-bit word byte-reversed). The continuation type is 0x0a with five segments."
+
+[constants.ENTRY_TYPE_STATUS]
+value = 3
+grade = "established"
+from = "IRIX source, ql_service_interrupt"
+doc = "Entry type of a response (status) entry. The PROM reports an error and drops the entry when the type differs or the header flags carry busy (0x02), bad header (0x04) or bad payload (0x08)."
