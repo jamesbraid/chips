@@ -2,14 +2,33 @@
 
 This page covers the identity word the MIPS R10000 family reports, the revision rule that tells an R14000 from an R16000, and the Config fields that set the secondary cache size and line. It is the processor's own register contract as far as public software describes it, not a chip in the SGI system. The constants are in [devices/r10000_identity/registers.toml](registers.toml), generated to [devices/r10000_identity/registers.md](registers.md).
 
+Also searched as: R10000, R12000, R12000A, R14000, R14000A, R16000, R16000A, PRId, processor revision, FIR, FCR0, floating-point implementation register, R10010/R12010/R14010/R16010, Config0, hinv CPU line.
+
 The family covers the R10000, R12000, R14000 and R16000. Nothing here was read from silicon or from a running machine except the one printed capture named below.
+
+## Short answers
+
+| Question | Answer | Rating |
+|---|---|---|
+| PRId implementation byte per part | R10000 `0x09`, R12000 `0x0e`, R14000 and R16000 `0x0f` | established (Linux `cpu.h`; NEC UM4 for the R12000) |
+| Which `0x0f` revisions are R16000 | major nibble 3 or more (raw `0x0f30` and up); printed IRIX major is raw minus 2 | established (Linux; `hinv` read) |
+| PRId low 16 bits per part and machine | [the table below](#prid-words-by-part-as-the-printed-revisions-imply-them-inferred); raw prints exist only for R12000 2.3 (O2), R12000 3.5 (Origin 200), R14000 1.4 and 2.4 (Linux posts) and the IP35 PROM's `f50` on a 1.0 GHz Tezro | inferred except those prints |
+| R14000 revision 1.4 | raw `0x0f14` (Linux posts, 2017); `hinv` prints it as 1.4 because the major-minus-2 rule applies only to major 3 and up | established for the post, inferred for other 1.4 parts |
+| FIR (floating-point implementation word) | the implementation byte stays `0x09` on the R12000 (NEC UM4); `0x0900` raw on an O2 R12000 2.3 and an Origin 200 R12000 3.5. No raw FIR is held for the R10000, R14000 or R16000 | established for those two prints, otherwise unknown |
+| FIR for the R14000 500 MHz part | unknown; settled by a raw CP1 read on that part | unknown |
+| Is an "A" part a separate revision | The R12000A differs by the three mode fields and the 9-bit syndrome register ([R12000A page](../r12000a_variant/README.md)). No shipped `hinv`, kernel or PROM names an A part and no revision byte is reserved to it. The 400 MHz O2+ module is the one SGI calls R12000A and prints R12000 3.5. Which revisions of the R12000, R14000 and R16000 are A parts is unknown | established for the manual, unknown for the mapping |
+| Did some machines ship only A parts | The O2+ data sheet lists only the R12000A at 400 MHz (and the RM7000A); no other machine's documents separate them | established for the O2+ data sheets, unknown otherwise |
+| Config fields per part | SS (bits 18:16) sets the secondary size, SB (bit 13) the line, SysClkDiv bits 12:9, SCClkDiv bits 21:19, and on the R12000 and later DSD at bit 24 | SS and SB established (Linux, NEC UM4); the rest established for the R12000 and R12000A by NEC UM4 appendices B and C, inferred for later parts |
+| O2 R12000 cache sizing | 32 KB primaries, 1 MB secondary at 270 and 300 MHz (revisions 2.1 to 2.5), 2 MB at 400 MHz (3.5); firmware names the L2 line 64 bytes; see [the O2 section](#r12000-and-r12000a-modules-in-the-o2) | observed |
+| O2 module identity words, straps, sizes, part numbers | [O2 CPU modules](../../platforms/ip32/cpu-modules.md) | see that page |
+| O2+ never shipped with an R5000 at 200 MHz or an R10000 at 195 MHz | Neither the O2+ guide 007-4486-001 nor the 2001-08-14 announcement says so. The guide mentions only RM7000-class and R12000-class workstations, and the announcement names only the 350 MHz RM7000A and 400 MHz R12000A; the 3104a data sheet also lists a 300 MHz RM5200 | established for what the documents say, inferred for "never shipped" |
 
 ## Sources and grades
 
 - Linux 6.6 (tag `v6.6`) `arch/mips/include/asm/cpu.h`, `arch/mips/include/asm/mipsregs.h`, `arch/mips/kernel/cpu-probe.c` and `arch/mips/mm/c-r4k.c`. Read for this page at the tag. A later verification pass re-read the same code at the pinned `linux` submodule commit (`c339f4010dea`): `cpu.h` lines 60 to 77 and 229, `cpu-probe.c` lines 1236 to 1251, `c-r4k.c` lines 1069 to 1083 and 1509 to 1517, and `mipsregs.h` lines 670 to 673. They match. A public driver file is established for what the driver does. A driver shows what software expects, so a driver fact is a statement about software, not a measurement of the chip.
 - NYCBUG dmesgd record 5290, a NetBSD boot log of an O2 with an R12000, from the public archive at `dmesgd.nycbug.org` (re-read in the retained copy of the page). A printed boot line is established for the text it prints.
 
-The processor manuals (NEC VR10000 and VR12000, MIPS R10000) are the usual owner of these fields. They were not read for this page, so every claim below rests on the two sources above.
+The MIPS R10000 manual and the NEC VR10000/VR12000 manual are the usual owner of the Config fields. Where this page cites them (the NEC fourth edition, "NEC UM4", appendices B and C), it says so; otherwise a claim rests on the two sources above. No manual for the R14000 or R16000 is held.
 
 ## Identity word (CP0 PRId)
 

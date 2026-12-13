@@ -2,6 +2,8 @@
 
 This page covers the MIPS R16000 as the public sources describe it: the identity word, how printed revisions relate to the raw identity word, the printed FPU and cache lines of the 1.0 GHz and 700 MHz parts, what public software expects of the part, and what is unknown. The identity constants are in [devices/r10000_identity/registers.toml](../r10000_identity/registers.toml), generated to [devices/r10000_identity/registers.md](../r10000_identity/registers.md). The register layouts of the R10000 family are on the other pages linked from [README.md](../../README.md).
 
+Also searched as: R16000, R16K, R16000A, 700 MHz, 800 MHz, 1 GHz, IP53, IP59, Origin 350, Tezro, C-brick, PIMM, Config0, tap, processor tap, cache clock, `f50`, `f41`, `f42`.
+
 Nothing here was read from silicon or from a running machine. No R16000 processor manual is cited, so each claim is either inferred, or a printed line whose meaning for the part is inferred.
 
 ## Sources and grades
@@ -10,6 +12,19 @@ Nothing here was read from silicon or from a running machine. No R16000 processo
 - OpenBSD at the `references/code/openbsd` pin (`7011342f6a72`): `sys/arch/sgi/sgi/sginode.c` (lines 262-274, the KLCONFIG CPU record) and `sys/arch/mips64/mips64/cpu.c` (lines 140-142, 195-201 and 312-318, the revision print). The earlier line ranges for commit `9117996` could not be reproduced and are dropped. `sys/arch/mips64/mips64/cache_r10k.c` (lines 19-28 and 60-80) was re-read for the cache claim below. Inferred.
 - Printed boot output. The 1.0 GHz Tezro captures are already cited in [questions/ip35-prom-cpu-config-table.md](../../questions/ip35-prom-cpu-config-table.md). A 2009 OpenBSD boot log of a 1 GHz Origin 350 (Miod Vallat's "Origin 350 support" post to sgi@openbsd.org, 11 October 2009, as reproduced in his OpenBSD/sgi story, part 5), and a 700 MHz Origin 350 forum post in nekonomicon thread 16729141, are the other two. All three were read in their retained copies and match the table below, except where noted. A printed line is established as text. What it says about the part is inferred, because firmware may print data that it did not read from the processor.
 - SGI, *Origin 350 Server System User's Guide*, 007-4566-001, printed pages 75 and 114-118, lists processor and memory populations for the IP53 compute module. The populations were not extracted here.
+
+## Short answers
+
+| Question | Answer | Rating |
+|---|---|---|
+| How is the printed tap formed (including bit 22) | Config0 bits 28:25 give the low four bits and bit 22 gives bit 4. A 1 GHz Tezro prints `Tap 0x15`: bits 28:25 = 5, bit 22 set | established (the PROM's own printers and a Tezro capture); see [the speed table](../../questions/ip35-prom-cpu-config-table.md) |
+| Which tap values does the PROM accept for an R16000 | The CPU PROM checks no tap value; it compares the flashed Config word with the processor's own after writing it. The BaseIO monitor's interactive configuration editor carries tap error strings ("invalid tap setting for this CPU type", "undefined tap setting"), but the code that uses them and the accept list were not read. | unknown; settled by reading the code that references those strings in the BaseIO monitor ([validator page](../../platforms/ip35/prom-cpu-config-validator.md)) |
+| Does the PROM test PRId or Config0 for an R16000 | Neither as an expectation: the early check writes the flashed word to Config, reads it back and compares bits 15:0 and then bits 24:16 of the two words; a mismatch stores `0xb4` to two per-slice registers and disables the processor | established for the code at `0x1fc006ac` to `0x1fc006fc` of PROM 6.210 |
+| What marks CPUs 1 to 3 "failed early init" | the early flash check above, applied per processor: a processor whose read-back Config differs from the flashed word in those bits is disabled | established for the check; that it is the check behind the "CPU failed early init" message is inferred; which field differed on a given machine is unknown |
+| Which systems carried an 800 MHz R16000 C-brick | SGI documents name "R16KA 700 MHz and 800 MHz" for the C-brick (007-4576-006 p. 17); no document held lists the systems, the PIMM part, the tap or the cache size | unknown; settled by a `hinv` of an 800 MHz C-brick or its PIMM part list |
+| PIMM part number, processor and FPU revision of an 800 MHz C-brick PIMM | the only R16000 C-brick part number held is `030-1823-001` (600 MHz, built as an R14000A per 007-4364-008 p. 8) | unknown for 800 MHz |
+| Tap and cache size of an 800 MHz C-brick PIMM | the speed table has 800 MHz rows with tap `0xa` (4 MiB and 8 MiB) and with tap `0xb`; which a C-brick PIMM presents is not recorded | unknown |
+| What the PROM does with the class-0 row | The table lookup (`0x1fc1f3a0` in the CPU PROM, `0x130d6550` in the BaseIO monitor) picks its row index from bits 15:12 of the board word: `0x2000` gives `0x30` plus the low nibble, `0x4000` gives `0x20` plus the low nibble, `0x8000` gives `0x10` plus the low byte, and any other value (class 0 included) takes the first low nibble from the bottom that is not `0xf`. Which of the 29 rows a C-brick's class-0 word selects is not recorded | established for the selection rule ([validator page](../../platforms/ip35/prom-cpu-config-validator.md)); the C-brick board word is unknown |
 
 ## Identity word and printed revisions
 
