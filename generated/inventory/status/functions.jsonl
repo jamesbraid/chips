@@ -1607,7 +1607,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":3258,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":3259,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":3261,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
-{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":3264,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#short-answer","grade":"named-only","row":3264,"section":"Short answer","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":3265,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":3270,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"","grade":"named-only","row":3271,"section":"","state":"To do"}
@@ -2382,7 +2382,7 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":5447,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":5448,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":5456,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#106-are-plain-write-through-ram-arrays-enough","grade":"named-only","row":5457,"section":"10.6 Are plain write-through RAM arrays enough?","state":"To do"}
+{"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":5457,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":5466,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":5467,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":5476,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
@@ -4901,7 +4901,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":17487,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":17488,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":17490,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
-{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":17493,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#short-answer","grade":"named-only","row":17493,"section":"Short answer","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":17494,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"","grade":"named-only","row":17499,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"understood","row":17500,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"Done"}
@@ -6123,7 +6123,7 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":20122,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":20123,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":20131,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#106-are-plain-write-through-ram-arrays-enough","grade":"named-only","row":20132,"section":"10.6 Are plain write-through RAM arrays enough?","state":"To do"}
+{"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":20132,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":20141,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":20142,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":20151,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
@@ -6170,7 +6170,7 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":20290,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":20291,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":20300,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#106-are-plain-write-through-ram-arrays-enough","grade":"named-only","row":20301,"section":"10.6 Are plain write-through RAM arrays enough?","state":"To do"}
+{"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":20301,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":20310,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":20311,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":20320,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
@@ -6221,7 +6221,7 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":20467,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":20468,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":20476,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#106-are-plain-write-through-ram-arrays-enough","grade":"named-only","row":20477,"section":"10.6 Are plain write-through RAM arrays enough?","state":"To do"}
+{"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":20477,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":20486,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":20487,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":20496,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
@@ -6267,7 +6267,7 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":20634,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":20635,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":20643,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#106-are-plain-write-through-ram-arrays-enough","grade":"named-only","row":20644,"section":"10.6 Are plain write-through RAM arrays enough?","state":"To do"}
+{"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":20644,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":20653,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":20654,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":20663,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
@@ -8846,7 +8846,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":34958,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":34959,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":34961,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
-{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":34964,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#short-answer","grade":"named-only","row":34964,"section":"Short answer","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":34965,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":34970,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"","grade":"named-only","row":34971,"section":"","state":"To do"}
@@ -9591,7 +9591,7 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":37040,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":37041,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":37049,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#106-are-plain-write-through-ram-arrays-enough","grade":"named-only","row":37050,"section":"10.6 Are plain write-through RAM arrays enough?","state":"To do"}
+{"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":37050,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":37059,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":37060,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":37069,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
@@ -11874,7 +11874,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":49085,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":49086,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":49088,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
-{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":49091,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#short-answer","grade":"named-only","row":49091,"section":"Short answer","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":49092,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"","grade":"named-only","row":49097,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":49098,"section":"","state":"To do"}
@@ -12584,7 +12584,7 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":50951,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":50952,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":50960,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#106-are-plain-write-through-ram-arrays-enough","grade":"named-only","row":50961,"section":"10.6 Are plain write-through RAM arrays enough?","state":"To do"}
+{"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":50961,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":50970,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":50971,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":50980,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
@@ -12631,7 +12631,7 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":51119,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":51120,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":51129,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#106-are-plain-write-through-ram-arrays-enough","grade":"named-only","row":51130,"section":"10.6 Are plain write-through RAM arrays enough?","state":"To do"}
+{"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":51130,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":51139,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":51140,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":51149,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
@@ -12682,7 +12682,7 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":51296,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":51297,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":51305,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#106-are-plain-write-through-ram-arrays-enough","grade":"named-only","row":51306,"section":"10.6 Are plain write-through RAM arrays enough?","state":"To do"}
+{"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":51306,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":51315,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":51316,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":51325,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
@@ -12728,7 +12728,7 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":51463,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":51464,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":51472,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#106-are-plain-write-through-ram-arrays-enough","grade":"named-only","row":51473,"section":"10.6 Are plain write-through RAM arrays enough?","state":"To do"}
+{"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":51473,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":51482,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":51483,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":51492,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
@@ -15998,7 +15998,7 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":67122,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":67123,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":67131,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#106-are-plain-write-through-ram-arrays-enough","grade":"named-only","row":67132,"section":"10.6 Are plain write-through RAM arrays enough?","state":"To do"}
+{"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":67132,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":67140,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":67141,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":67150,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
@@ -16043,7 +16043,7 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":67287,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":67288,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":67297,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#106-are-plain-write-through-ram-arrays-enough","grade":"named-only","row":67298,"section":"10.6 Are plain write-through RAM arrays enough?","state":"To do"}
+{"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":67298,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":67306,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":67307,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":67316,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
@@ -16092,7 +16092,7 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":67461,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":67462,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":67470,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#106-are-plain-write-through-ram-arrays-enough","grade":"named-only","row":67471,"section":"10.6 Are plain write-through RAM arrays enough?","state":"To do"}
+{"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":67471,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":67479,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":67480,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":67489,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
@@ -16136,7 +16136,7 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":67625,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":67626,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":67634,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#106-are-plain-write-through-ram-arrays-enough","grade":"named-only","row":67635,"section":"10.6 Are plain write-through RAM arrays enough?","state":"To do"}
+{"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":67635,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":67643,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":67644,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":67653,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
@@ -18393,7 +18393,7 @@
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":82139,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":82140,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":82142,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
-{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":82145,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#short-answer","grade":"named-only","row":82145,"section":"Short answer","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":82146,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"","grade":"named-only","row":82151,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":82152,"section":"","state":"To do"}
@@ -19672,7 +19672,7 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":84968,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":84969,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":84977,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#106-are-plain-write-through-ram-arrays-enough","grade":"named-only","row":84978,"section":"10.6 Are plain write-through RAM arrays enough?","state":"To do"}
+{"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":84978,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":84987,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":84988,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":84997,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
@@ -19719,7 +19719,7 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":85136,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":85137,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":85146,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#106-are-plain-write-through-ram-arrays-enough","grade":"named-only","row":85147,"section":"10.6 Are plain write-through RAM arrays enough?","state":"To do"}
+{"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":85147,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":85156,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":85157,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":85166,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
@@ -19770,7 +19770,7 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":85313,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":85314,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":85322,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#106-are-plain-write-through-ram-arrays-enough","grade":"named-only","row":85323,"section":"10.6 Are plain write-through RAM arrays enough?","state":"To do"}
+{"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":85323,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":85332,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":85333,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":85342,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
@@ -19816,7 +19816,7 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":85480,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":85481,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":85489,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/octane-digital-video/README.md#106-are-plain-write-through-ram-arrays-enough","grade":"named-only","row":85490,"section":"10.6 Are plain write-through RAM arrays enough?","state":"To do"}
+{"doc":"devices/divo/README.md#5a-firmware-crash-code-0x35-and-the-start-up-stalls","grade":"named-only","row":85490,"section":"5a. Firmware-crash code 0x35 and the start-up stalls","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":85499,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":85500,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":85509,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
