@@ -65,6 +65,26 @@ longest transfer is 65535 lines. Addresses are cache-line aligned.
 Unknown: how fast an engine moves data; whether busy is visible after the control write; what the interrupt address
 register (never used by the kernel) is for beyond the header's text.
 
+### Why a stalled copy ends in a read of `IIO_IMEM` (the 2.6.5 fetchop module)
+
+`IIO_IMEM` (II offset `0x4001e8`, local MMR `0x1c001e8`, node-0 global form `0x8_01c0_01e8`) is the miscellaneous error mask:
+bit 0 widget 0 shut down, bit 4 BTE 0, bit 8 BTE 1, bit 12 clear-precise. The kernel does not read it in normal operation. Its
+BTE error handler reads it, sets bits 4 and 8 and writes it back with no test of the value, then writes `IIO_IECLR` and sets
+the soft-reset bit in `IIO_IBCR` (SGI Linux 2.4 and v5.3 `bte_error` code, established). The handler runs when a copy never
+completes: `bte_copy` polls the notification word for 40 s of cycle counter, then calls the error handler, which reaches that read.
+
+The SLES 9 SP3 ProPack guest (kernel 2.6.5-7.244-sn2, `vmlinuz-sn2` of the ProPack 4 SP3 installer disk, sha256 of the
+unpacked ELF `fa56fc37...`) hit it as the first access at `ip 0xa00000010008a290`. Disassembled (established): that is
+`shub1_bte_error_handler+0x670` (function at `0xa000000100089c20`), an `ld8.acq` of `0xc0000000004001e8`; the value is ORed
+with 256 and 16 and written back (bits 8 and 4), with no compare of the read. Call chain: `bte_error_handler`
+(`0xa00000010008af00`, call at +0x1fc, conditional on a flag byte it loads), called from `bte_copy`
+(`0xa000000100088d60`, +0xb6c) or `hub_eint_handler` (`0xa00000010008faa0`, +0x2ac). Loading `fetchop`
+alone reproduced it, and the emulator team reads the copy as the module zero-filling uncached pages with `BTE_ZERO_FILL` (their reading,
+not a disassembly fact; the 2.4 `fetchop.c` has no BTE call). The model had not written the completion word, so the 40 s wait expired. **What the module needs from `IIO_IMEM` is
+nothing on a copy that completes**: the fix is a completion write (a word that is not all ones, bit 16 clear) after the zero fill. If a copy does
+fail, the handler needs `IIO_IMEM` to read back and accept its write, which plain storage satisfies (inferred from the chain; the SHub 1 PROM touches the
+register only in its own BTE error clean-up).
+
 ## CRBs and error capture
 
 Fifteen CRB entries track outstanding Crosstalk and BTE operations. Each entry is five doublewords, A to E, at a
@@ -303,7 +323,16 @@ so names and meanings are unknown; offsets, widths and values are what the code 
 ### D. Block transfer for PI-to-memory credits (conditional)
 
 `main_three` calls `0xffa73b00` at `0xffad760c`. On the master it runs `0xffa736d0`: it writes `0x88c` to `0x81_2005_0d80`
-(a processor interface register, not II; local-form address), reads `0x81_2006_0980` and takes bits 5:0. If that is below 8 it
+(a processor interface register, not II; local-form address), reads `0x81_2006_0980` and takes bits 5:0.
+
+The two registers, by the 2.4 header's names (offsets `0x1_2005_0d80` and `0x1_2006_0980`): `SH_PI_MD2PI_REQUEST_VC_CONFIG`
+("MD-to-PI Request Virtual Channel Configuration", mask `0xc000000000003fff`, INIT `0x88c`) and `SH_PI_PI2MD_REQUEST_VC_STATUS`
+("PI-to-MD Request Virtual Channel Status", mask `0x3f`, INIT 0, one field `OUTPUT_CRD_STAT`, "Status of output credits"). The
+config fields are `HDR_DEPTH` 3:0, `DATA_DEPTH` 7:4, `MAX_CREDITS` 13:8, `FORCE_CREDIT` 62 ("send an extra credit to sender") and
+`CAPTURE_CREDIT_STATUS` 63. So `0x88c` is the header's own INIT value: header depth 12, data depth 8, maximum credits 8, which
+matches the 8 the PROM waits for in the status (inferred; the header says nothing of power-on state and the PROM write may be
+a rewrite of that default). The status counts the credits the PI holds towards memory; below 8 the PROM runs the BTE zero fill
+described next, which is the traffic that returns credits (inferred from the retry loop and the messages). If that is below 8 it
 zero-fills a 1 KiB buffer with the BTE (`0xffa952f0`: engine 0 or 1 by cr.lid bit 23, local alias
 `0x80_0141_0000` or `0x80_0142_0000`; writes IBLS = length in lines with bit 20 set, IBSA, IBDA, IBNA, then IBCT = `0x11`,
 notify and zero fill; polls the notify word for up to 10,000,000 timer units, microseconds by inference, see the BTE section) and re-reads the credits until they reach 8 or 1,000,000
