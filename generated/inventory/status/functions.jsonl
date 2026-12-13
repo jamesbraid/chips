@@ -1584,21 +1584,30 @@
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":3171,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":3172,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":3187,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":3206,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":3207,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":3210,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":3211,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":3212,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":3213,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":3217,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":3213,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":3217,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":3220,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":3223,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":3221,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":3222,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":3223,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":3224,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":3226,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":3237,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":3239,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":3240,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":3240,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":3245,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":3250,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":3251,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":3256,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
-{"doc":"platforms/ip35/prom-baseio-io9-init.md#ethernet-start-up-baseios-tg-driver-established","grade":"named-only","row":3258,"section":"Ethernet start-up (BaseIO's `tg` driver; established)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":3258,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":3259,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":3261,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
-{"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":3264,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":3264,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":3265,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":3270,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"","grade":"named-only","row":3271,"section":"","state":"To do"}
@@ -2600,7 +2609,7 @@
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":7126,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"devices/dm3/guest-software.md#4-enumeration-and-open-in-the-library","grade":"named-only","row":7138,"section":"4. Enumeration and open, in the library","state":"To do"}
 {"doc":"devices/xthd/xt-digvid-startup.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":7142,"section":"5. Enumerate and open: the ML module","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":7145,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":7145,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":7147,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/family.md#common-to-all-three-a-crosstalk-widget","grade":"named-only","row":7148,"section":"Common to all three: a Crosstalk widget","state":"To do"}
 {"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":7160,"section":"4. The switch parts","state":"To do"}
@@ -4869,21 +4878,30 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17430,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17432,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17433,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":17435,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":17436,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":17439,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":17440,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":17441,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":17442,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":17446,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":17442,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":17446,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17449,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17452,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":17450,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":17451,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":17452,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":17453,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":17455,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17466,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17468,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":17469,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":17469,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":17474,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":17479,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":17480,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":17485,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
-{"doc":"platforms/ip35/prom-baseio-io9-init.md#ethernet-start-up-baseios-tg-driver-established","grade":"named-only","row":17487,"section":"Ethernet start-up (BaseIO's `tg` driver; established)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":17487,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":17488,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":17490,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
-{"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":17493,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":17493,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":17494,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"","grade":"named-only","row":17499,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"understood","row":17500,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"Done"}
@@ -6669,7 +6687,7 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":25128,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/dm3/guest-software.md#4-enumeration-and-open-in-the-library","grade":"named-only","row":25129,"section":"4. Enumeration and open, in the library","state":"To do"}
 {"doc":"devices/xthd/xt-digvid-startup.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":25133,"section":"5. Enumerate and open: the ML module","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":25136,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":25136,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":25138,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/family.md#common-to-all-three-a-crosstalk-widget","grade":"named-only","row":25139,"section":"Common to all three: a Crosstalk widget","state":"To do"}
 {"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":25151,"section":"4. The switch parts","state":"To do"}
@@ -8805,21 +8823,30 @@
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":34783,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":34784,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/xio_fc/README.md#the-same-board-on-an-octane-ip30-irix-6521","grade":"named-only","row":34895,"section":"The same board on an Octane (IP30, IRIX 6.5.21)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":34906,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":34907,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":34910,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":34911,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":34912,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":34913,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":34917,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":34913,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":34917,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":34920,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":34923,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":34921,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":34922,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":34923,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":34924,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":34926,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":34937,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":34939,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":34940,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":34940,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":34945,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":34950,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":34951,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":34956,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
-{"doc":"platforms/ip35/prom-baseio-io9-init.md#ethernet-start-up-baseios-tg-driver-established","grade":"named-only","row":34958,"section":"Ethernet start-up (BaseIO's `tg` driver; established)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":34958,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":34959,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":34961,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
-{"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":34964,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":34964,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":34965,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":34970,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"","grade":"named-only","row":34971,"section":"","state":"To do"}
@@ -9770,7 +9797,7 @@
 {"doc":"devices/l1/readings/IP35-l1.o.md#readings-ip35usrcpusysgenip35bootl1o","grade":"named-only","row":38666,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/l1.o`","state":"To do"}
 {"doc":"devices/dm3/guest-software.md#4-enumeration-and-open-in-the-library","grade":"named-only","row":38678,"section":"4. Enumeration and open, in the library","state":"To do"}
 {"doc":"devices/xthd/xt-digvid-startup.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":38682,"section":"5. Enumerate and open: the ML module","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":38685,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":38685,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":38687,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/family.md#common-to-all-three-a-crosstalk-widget","grade":"named-only","row":38688,"section":"Common to all three: a Crosstalk widget","state":"To do"}
 {"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":38700,"section":"4. The switch parts","state":"To do"}
@@ -11824,21 +11851,30 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":49028,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":49030,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":49031,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":49033,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":49034,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":49037,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":49038,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":49039,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":49040,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":49044,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":49040,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":49044,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":49047,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":49050,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":49048,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":49049,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":49050,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":49051,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":49053,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":49064,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":49066,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":49067,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":49067,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":49072,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":49077,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":49078,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":49083,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
-{"doc":"platforms/ip35/prom-baseio-io9-init.md#ethernet-start-up-baseios-tg-driver-established","grade":"named-only","row":49085,"section":"Ethernet start-up (BaseIO's `tg` driver; established)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":49085,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":49086,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":49088,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
-{"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":49091,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":49091,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":49092,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"","grade":"named-only","row":49097,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":49098,"section":"","state":"To do"}
@@ -13041,7 +13077,7 @@
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":55314,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"devices/dm3/guest-software.md#4-enumeration-and-open-in-the-library","grade":"named-only","row":55318,"section":"4. Enumeration and open, in the library","state":"To do"}
 {"doc":"devices/xthd/xt-digvid-startup.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":55322,"section":"5. Enumerate and open: the ML module","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":55325,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":55325,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":55327,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/family.md#common-to-all-three-a-crosstalk-widget","grade":"named-only","row":55328,"section":"Common to all three: a Crosstalk widget","state":"To do"}
 {"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":55340,"section":"4. The switch parts","state":"To do"}
@@ -16623,7 +16659,7 @@
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":71868,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"devices/dm3/guest-software.md#4-enumeration-and-open-in-the-library","grade":"named-only","row":71872,"section":"4. Enumeration and open, in the library","state":"To do"}
 {"doc":"devices/xthd/xt-digvid-startup.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":71876,"section":"5. Enumerate and open: the ML module","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":71879,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":71879,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":71881,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/family.md#common-to-all-three-a-crosstalk-widget","grade":"named-only","row":71882,"section":"Common to all three: a Crosstalk widget","state":"To do"}
 {"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":71894,"section":"4. The switch parts","state":"To do"}
@@ -18334,21 +18370,30 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82082,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82084,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82085,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":82087,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":82088,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":82091,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":82092,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":82093,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":82094,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":82098,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":82094,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":82098,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82101,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82104,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":82102,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":82103,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":82104,"section":"What the IRIX driver needs from the PHY","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":82105,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":82107,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82118,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82120,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":82121,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":82121,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":82126,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":82131,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":82132,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":82137,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
-{"doc":"platforms/ip35/prom-baseio-io9-init.md#ethernet-start-up-baseios-tg-driver-established","grade":"named-only","row":82139,"section":"Ethernet start-up (BaseIO's `tg` driver; established)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":82139,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":82140,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":82142,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
-{"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":82145,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":82145,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":82146,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"","grade":"named-only","row":82151,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":82152,"section":"","state":"To do"}
@@ -20299,7 +20344,7 @@
 {"doc":"software/kernel/ip35/readings/IP35-os.a-vmdump.o.md#readings-ip35usrcpusysgenip35bootosavmdumpo","grade":"located","row":89907,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/os.a(vmdump.o)`","state":"Partial"}
 {"doc":"devices/dm3/guest-software.md#4-enumeration-and-open-in-the-library","grade":"named-only","row":89908,"section":"4. Enumeration and open, in the library","state":"To do"}
 {"doc":"devices/xthd/xt-digvid-startup.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":89912,"section":"5. Enumerate and open: the ML module","state":"To do"}
-{"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":89915,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":89915,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":89917,"section":"1. The test, and what +0x1400150 is","state":"To do"}
 {"doc":"devices/bridge/family.md#common-to-all-three-a-crosstalk-widget","grade":"named-only","row":89918,"section":"Common to all three: a Crosstalk widget","state":"To do"}
 {"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":89930,"section":"4. The switch parts","state":"To do"}
