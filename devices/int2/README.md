@@ -71,6 +71,8 @@ bit 4. Whether a status read has side effects is also unknown; the shipped code 
 and `0x55` to each. Power-on value: inferred zero; IRIX zeroes all of them in `mlreset` (`0x2258..0x22fc`) and the PROM's
 INT2 initialiser at `0xbfc008f8` also zeroes all four before anything enables a source, so nothing depends on a reset value.
 
+**The MC's interrupt enable.** On the R4000 boards INT2's six outputs go to the MC, which writes them to the CPU only while `cpuctrl0` `int_en` is set ([MC short answers](../mc/README.md#short-answers-indigo-indy-and-indigo2)). The enable gates delivery, not INT2's registers: status keeps showing masked sources either way (**inferred**, as above).
+
 **Output lines.** Local 0 asserts its CPU interrupt while any bit of `status & mask` (local 0) is set; local 1 likewise. The outputs
 follow the sources: the CPU line falls when the device drops its request (inferred: every driver acknowledges in its own device, the PROM's
 polled-serial loop sees the bit fall without touching INT2, and the one shipped write to a local status register, which clears bit 4 in the Entry

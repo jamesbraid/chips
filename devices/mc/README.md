@@ -6,6 +6,35 @@ error-reporting, semaphore and graphics-DMA registers. Registers: [registers.md]
 is the Indigo R4000 board ([address map](../../platforms/ip20/address-map.md), [PROM reading](../../platforms/ip20/prom-software.md));
 the Indy and Indigo2 carry the same chip, so differences are stated per item.
 
+## Short answers (Indigo, Indy and Indigo2)
+
+- **Interrupt enable (`cpuctrl0` bit 13, `int_en`, Indigo R4000 board).** It gates every interrupt the MC writes to the processor. INT2 collects the
+  device interrupts and sends six level signals to the MC, and the MC turns each into an interrupt write on the processor bus; with the bit
+  clear none of the six reaches the CPU ("or the R4000 will never get an interrupt", specification section 5). The R4000's own count/compare
+  interrupt is internal and is not gated. Both PROM start-up values (`0x3c002010`, `0x3c042010`) include the bit, and `mlreset` changes only the
+  parity and command-parity bits, so the kernel leaves it set. **Established** (specification and IRIX header). The Indigo graphics drivers' DMA self-test routines read
+  and clear MC and INT2 status; they live in a board library whose source is not held and none touches this bit in the objects read. INT2's own status registers
+  keep showing a masked source because they hold the raw level; only the output line to the MC is masked ([INT2](../int2/README.md#status-and-mask-behaviour), **inferred**).
+- **Empty GIO slot and the graphics window.** With `abort_en` (`cpuctrl1` bit 4) set, a GIO cycle that gets no answer ends with `time` set in `gio_err_stat` and the
+  address in `gio_err_addr`; with it clear the bus hangs. The specification has no exception for the graphics window, and no source says a graphics-window read
+  latches nothing. IRIX's bus-error handler treats `time` or `prom` as fatal (a signal for a user process, a panic in the kernel) unless the access was marked as a
+  probe, and a probe returns without reading these registers. **Established** for the register behaviour and the handler; the graphics-window exemption is **unknown**
+  (it would be settled by a read of an empty graphics window on a board with `abort_en` set).
+- **Which Indy or Indigo2 `SYSID`?** `0x13` for the Indy and the R4x00 Indigo2 alike (revision nibble 3, bit 4 EISA-present set), `0x15` for the R8000 Indigo2; the
+  two boards are told apart by the HPC3 system-ID register, not by `SYSID`. `0x10` (revision 0) has no source for any of them and the IP22 PROM refuses revision 0.
+  See [SYSID on the Indy and Indigo2](#sysid-on-the-indy-and-indigo2).
+- **Byte order and the wrong-endian view.** A register access at the other endian view's address sets `addr` (bit 10) of `cpu_err_stat` and records the address; the access
+  is not performed. Whether it also raises a bus-error exception, what data a faulting read returns, whether a write through the little-endian address from a
+  big-endian CPU is accepted, whether `wr_st` reloads `little` from the EEROM and whether the byte-order EEROM bits apply to R4600 and R5000 modules are covered, with
+  grades, in [reset and byte order on the Indy and Indigo2](../../platforms/ip22/reset-byte-order.md#short-answers). IRIX's own PROM flip routine writes the EEROM and then sets `wr_st` "so
+  the new EEROM bits take effect", the same intent the page records (**software expectation**; the hardware reload is **unknown** until a run on a little-endian EEROM).
+  Memory is doubleword-invariant, not word-invariant (byte address xor 7, halfword xor 6, word xor 4; section 7.2 there, **established** at specification level, never observed).
+- **What prints "VDMA error", and what is no error.** The kernel's wait routine polls `dma_run` (`0x204c`) until the running bit (6) clears, then needs the `complete`
+  bit (3) set. If complete is clear it asks the fault routine to repair; it prints the line with the MC revision and the `dma_run` value when the memory address register reads zero or when the repair cannot be done
+  (any of cause bits 1, 2, 4, 5), and it prints again if a repaired transfer stops at the same address. **Established.** Cause bits (header names): 0 page fault (repairable: the handler sets the valid bit
+  of a resident page), 1 micro-TLB miss, 2 write to a read-only page, 3 complete (last transfer finished), 4 invalid memory address, 5 invalid page-table-entry address, 6 running (`dma_run` only). `complete` set means
+  no error even if an error bit is also set. The GR2 path also polls the board's own status register (base plus `0x6a040`, bit 1), which is separate from these MC bits ([graphics DMA page](../../platforms/ip20/graphics-dma.md)).
+
 Sources, in the repository's evidence order:
 
 1. The public IRIX source tree: the MC header, the Indigo R4000 PROM start-up and memory-configuration code, the Indigo kernel's
@@ -380,8 +409,7 @@ The IRIX release is not known from these objects.
   higher table indexes) and returns 0. It makes no call to `vdma_set_tlb`; the driver programs the TLB before `MCdma` (`Gr2MCPixDma`,
   `gr2_dma.o` 0xdb0).
 - Bit meanings (inferred): `dma_mode` bit 1 is graphics-to-host, because the driver's two modes 0x54 and 0x56 differ only in
-  that bit and the fault path tests it against entry bit 2. The cause bit positions are not given by any held source (the header
-  defines no bit names, and this page's cause names have no numbers); bit 0x08 is `complete`, which `vdma_wait` treats as done.
+  that bit and the fault path tests it against entry bit 2. The cause bit positions are named in the public VDMA header: 0 page fault, 1 micro-TLB miss, 2 clean (write to a read-only page), 3 complete, 4 invalid memory address, 5 invalid page-table-entry address, 6 running (`dma_run` only); `complete` is what `vdma_wait` treats as done (established).
 
 **Defaults registers (inferred).** `dma_memadrd` writes the memory address and loads defaults (the diagnostic's own comment says snooping
 turns on); from how the diagnostics use it the defaults are one line of 12 bytes, zoom 1, stride 0, increment, host to graphics.
