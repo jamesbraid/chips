@@ -152,7 +152,7 @@ for what the drawing prints; the role of a net inferred from its name is marked]
   **`DSP.IRQB-`** (pin 74, the part's `PRA`), the line that interrupts the DSP. Whether each net is a register bit or a pass-through is not drawn.
 - **The CPU interrupt.** `DSP.IRQA-` and `DSP.RST-` come from the HPC1, and the HPC1's CPU interrupt output (`HPC.CPU.INT-`) goes to INT2's `DSPINT\` input (U53 pin 13, sheet 21). So the line the kernel
   takes as vector 12 enters INT2 on its own named input, active low; the pin-to-bit order of INT2 is not printed, and "local 1 bit 4" is the software's expectation ([below](#the-dsp-interrupt)).
-- **Revision key.** The drawing has nothing for it beyond the gate array being a programmable Actel part. Which programming reads 3 and which 10 is still unknown.
+- **Revision key.** The drawing has nothing for it beyond the gate array being a programmable Actel part. Which programming reads 3 and which 10 is unknown (final): no shipped binary, published specification or capture decides it, and no hardware measurement is planned.
 - **Not read.** The drawing of assembly -006 (032-8044-004) is not held; the R4000 board's audio sheets are not held, so that its port B is wired like this one is **unknown**, though both PROMs load the same DSP program.
 
 ## The HPC1 DSP block against the R4000 board's
@@ -166,7 +166,7 @@ for what the drawing prints; the role of a net inferred from its name is marked]
 
 [binary, established] The kernel's `setlclvector` (`kernel.o 0x28d8`) takes a vector below 8 to the local 0 mask at `0x1fb801c7` and 8 to 15 to the local 1 mask at `0x1fb801cf`, bit (vector - 8); it enables by ORing the bit and
 disables by clearing it, and `hdspinit` registers vector 12. That is bit 4 of local 1 (`LIO_DSP`, `0x10`, the header's `VECTOR_DSP` is 12), with a set mask bit enabling it: the same decode and the same polarity as the R4000 kernel's
-`setlclvector` (read in the IP20 5.3 object: local 1 mask at `0x1fb801cf`, `sllv`/`or`). The source of the line (the HPC1's `+0x1a0` and `+0x1a4` block) is the header's statement; the drawing puts the HPC1's CPU interrupt output on INT2's `DSPINT\` input ([above](#the-audio-sheets-read-from-the-drawing-2026-12-09)); the pin-to-bit order is not printed.
+`setlclvector` (read in the IP20 5.3 object: local 1 mask at `0x1fb801cf`, `sllv`/`or`). The source of the line (the HPC1's `+0x1a0` and `+0x1a4` block) is the header's statement; the drawing puts the HPC1's CPU interrupt output on INT2's `DSPINT\` input ([above](#the-audio-sheets-read-from-the-drawing-2026-12-09)); the pin-to-bit order is not printed. *[settled-unknown 2026-12-12 (final); route was: the drawing's sheet 21 pin list, the kernel's `setlclvector` and `hdspinit`, the IP20 object's local 1 mask decode, and the header]* Unknown (final): no shipped binary, published specification or capture decides which INT2 status bit `DSPINT\` lands on. No INT2 specification is held, and the bit is visible only in a board's status read with the DSP interrupt raised. No hardware measurement is planned.
 
 ## A board with no audio part, and the Personal IRIS
 
@@ -178,9 +178,9 @@ disables by clearing it, and `hdspinit` registers vector 12. That is bit 4 of lo
 
 ## Still unknown, and what would settle it
 
-- What the genuine gate arrays return as revision 3 and 10, and which assembly gives which. Route: a `hinv` capture with the assembly label and board id word, or a catalogue naming the programming of 070-8053-003 and 9700847.
+- What the genuine gate arrays return as revision 3 and 10, and which assembly gives which. *[settled-unknown 2026-12-12 (final)]* Unknown (final): no shipped binary, published specification or capture decides it, and no hardware measurement is planned. Not run: a catalogue naming the programming of 070-8053-003 and 9700847.
 - Register 6 (`sim`): what it does and why the February PROM did not write it. Route: a HAL1 or AUD1 data sheet or a trace of a board.
 - Whether the first-generation HPC1 has the DSP block. Route: the HPC1 specification, or a board with a pre-1.5 part.
-- Which INT2 status bit `DSPINT\` is. Route: the INT2 specification, or a trace of a board.
+- Which INT2 status bit `DSPINT\` is. *[settled-unknown 2026-12-12 (final)]* Unknown (final): no INT2 specification is held, and no hardware measurement is planned.
 - Whether the Personal IRIS reports audio and what its word 1 holds. Route: a 4D/35 start-up capture.
 - Whether the IP12 5.3 microcode matches the IP20 one. Route: read it from the 5.3 digital-media packages.
