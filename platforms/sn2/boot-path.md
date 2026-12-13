@@ -35,6 +35,8 @@ for the best processor-specific PAL_A by `cpuid[3]` family and model, calls the 
 address and size in `r2` and `r3`, and reads `r1` back as accept or reject. It then branches to image offset `0x300`.
 The processor-specific PAL_A and PAL_B are entered by SAL_A's reason-3 call, then PAL enters SAL_A with reason 0.
 
+**Does the PROM rely on a processor reset?** It is written to start from one and nothing in it tolerates anything else: SAL_A is entered only by PAL, with the reason code in `r20` and the processor-position word in `r33` that PAL builds from `msr[1559]`, and it then sets `cr.lid` itself and runs the election on the SHub registers (reset path in [boot sequence](../../software/firmware/snprom/boot-sequence.md#pal-boundary)). It reads no state that would show whether a reset happened and has no warm-start branch for a processor that is already running with translation, caches and MSRs configured. That the PROM runs correctly on CPUs that were not reset is **unknown**: no source or run shows it, and nothing was tried. What it takes from the entry state is the PAL-built registers above and, later, a private copy of the early RAM at `0x1000000` per processor ([per-slice table](../../software/firmware/snprom/smp-and-timers.md#6-multi-cpu-entry-and-the-per-slice-table)). It would be settled by starting the image from a deliberately dirty processor state and watching the first progress codes.
+
 **Hardware touched.** None of the SHub. The PAL code writes processor model-specific registers only
 ([pal-msrs](../../software/firmware/snprom/pal-msrs.md)): the generic PAL_A has 52 `msr` sites; the reset and hand-off path writes
 `msr[212]`, `msr[1225]`, `msr[0]` and `msr[1641]` to `msr[1643]` and tests `msr[1640]` bit 56.

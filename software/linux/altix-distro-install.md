@@ -40,6 +40,18 @@ Firmware prerequisite: ProPack 3 notes that a too-old PROM makes the kernel fail
 
 The CD appears as `Pci(2|1)/Ata(Primary,Master)/CDROM(Entry1)` (IOC4 ATAPI). Disks appear as `Pci(1|1)/Scsi(Pun0/Lun1)` (ISP12160). The NIC appears as `Pci(4|0)/Mac(..)/NicName(tg0)`, with `tg0: ASIC|Revision|MAC : 5701|B5|..`. The 007-4660-002 block diagram of IO9 shows SCSI, IOC4, NVRAM and gigabit Ethernet on one card. IO10 swaps SCSI for SATA and has a serial port.
 
+### Media and guides held, boot-media format and El Torito
+
+**Guides.** The SGI Start Here guides and ProPack guides listed in "Sources" above are held in the SGI printed manuals; the release map names the guide per ProPack.
+
+**Media found in the Library's mirrors (names only, searched 2026-12-13).** The SLES 9 SP3 ia64 GM CD1 image (the ProPack 4 base, 2.6.5), the SLES 9 ia64 RC5 CD1 image, SGI ProPack 6 SP3 for ia64 and for x86_64 (ISO and tar), and the SGI Advanced Linux Environment 3 "Altix 330 Support" CDs (ProPack 3, kernel 2.4.21; their installer has no `mpt` driver). Whether each ISO boots as-is on the PROM is unknown; see the last item below.
+
+**What the media must look like to the PROM.** The PROM sees a CD or DVD only through its El Torito partition driver, which installs one child block device per bootable catalogue entry; the `Fat` driver then mounts that child. There is **no ISO 9660 driver**, so only the FAT boot image named by the catalogue is visible to the EFI shell (as the `fsN:` the guides tell the reader to `cd efi\boot` in), never the ISO file tree. That image holds `efi\boot\bootia64.efi` (ELILO) and `elilo.conf`, and the boot line carries `console=ttySG0,38400n8` (older guides say `ttyS0`). Established from the PROM's driver code ([EFI boot path](../firmware/snprom/efi-boot.md#3-what-the-shell-needs-to-run-elilo-from-a-cd-or-a-disk)); an ISO whose catalogue has no FAT image cannot be booted by it.
+
+**Does the Altix 330 PROM boot an El Torito DVD?** It should, if the DVD's catalogue carries the FAT image (inferred: the driver was read in the 350's PROM 10.54, and the 330's PROM is assumed to carry the same code). The driver accepts 2048-byte blocks, finds the record at LBA 16, reads the catalogue and accepts media types 0 to 4. Not tried on hardware. In an emulator run, the El Torito FAT image taken from the SLES 9 SP3 CD1 (sha256 `bb6d5e3167ffd089ebafe6831afb544070bab528516bb4a0609699290f6bc0fe` for the ISO) and presented as a raw disk was published by the stock 330 PROM as an `fs` volume whose `efi\boot` held `bootia64.efi`, `elilo.conf`, `linux`, `initrd` and `textmenu` (model behaviour, not hardware). The whole ISO presented as a CD was not run. Unknown: which entry the PROM takes when a catalogue also has an x86 entry; settled by booting the real ISO as a CD in the model.
+
+**SAL services beyond what linux-sn2 7.0 needs.** The table under "SN_SAL calls beyond the console" lists the calls; the installers for the older kernels (2.4.21, 2.6.5) use the direct I/O calls `0x55`, `0x56`, `0x57` and the flush-list call, not `IOIF_INIT`.
+
 ## 2. Kernel features ProPack adds, and what they need
 
 From the linux-sn2 tree (7.3-rc3 fork) and Linux history tree.
@@ -76,6 +88,8 @@ Not present in the linux-sn2 7.3 tree: mmtimer.c, sgi-xp, sgi_hotplug. They were
 | SYSTEM_POWER_DOWN (SYSTEM_RESET exists but no caller found in the grep) | `halt -p`, reboot | shutdown/reboot |
 
 ## 3. What a full installer needs from the hardware
+
+**Short answer (what a full installer needs beyond the ISP12160 SCSI disk and CD, the PIC bridge, the IOC4's PCI identity and the L1 console).** The IO9's disk controller is the ISP12160 (driver `qla1280` in every installer initrd); the BCM5701 `tg3` NIC is needed only for the network installs; the IOC4 serial and ATA parts are optional unless the CD sits on the IOC4; the SAL console (`ttySG0`) carries the console and the RTC must run for every kernel. The card contents are on [the base I/O page](../../platforms/sn2/altix-350-base-io.md); severities are in the table below.
 
 Severity key: B = boot-blocking (kernel or installer will not start), I = install-blocking (cannot complete an install), O = optional. "Inferred" means derived from driver code and docs, not observed on hardware or an emulator.
 
@@ -138,7 +152,7 @@ Directory listings only; nothing downloaded. Kernel-config rows say what was rea
 
 Pages read: cdimage.debian.org 7.11.0 ia64 iso-cd listing; sources.debian.org linux 3.2.78-1 debian/config/ia64 (config, config.itanium); www.debian.org wheezy ia64 release notes; vault.centos.org 3.9, 4.9, 5.11 listings; archive.kernel.org/centos-vault; mirrors.ircam.fr 4.6 ia64 listing; mirror1.hs-esslingen.de Fedora secondary 9, 11, 12, 13 listings; fedoraproject.org wiki Architectures/IA64/F9Relnotes; ftp.fau.de Gentoo ia64 autobuilds; support.novell.com SLES 9 ia64 RC5 page; mirror.clientvps.com OpenVZ RHEL5 ia64 config (via search summary only). dl.fedoraproject.org and archives.fedoraproject.org returned an Anubis block page.
 
-Uncertain items: the machine-type choice in the Debian, CentOS 4 and Fedora 9 kernels; whether Debian's installer writes `console=ttySG0`; whether the ISOs' El Torito catalogues work in PROM 10.54 as-is.
+Uncertain items: the machine-type choice in the Debian, CentOS 4 and Fedora 9 kernels; whether Debian's installer writes `console=ttySG0`; whether the ISOs' El Torito catalogues work in PROM 10.54 as-is (the driver path is read, [above](#media-and-guides-held-boot-media-format-and-el-torito); no real ISO has been run as a CD).
 
 
 ## Review
