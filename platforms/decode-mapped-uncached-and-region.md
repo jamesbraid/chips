@@ -81,6 +81,17 @@ DIMM size probe (section 3, not found).
   node-number field (bit 32 and up on the Hub in M mode, bit 33 and up on Bedrock: the node-alias loops in `mlreset` shift by
   32 and 33). At the reset address the attribute is not the selector: the PROMs reach the same flash with attributes 0 and 3
   and the same RAM with attributes 0 and 3 ([decode-reset-and-kseg1.md](decode-reset-and-kseg1.md)). **I.**
+- **Can a node-1 processor run code through the attribute-3 window at another node's memory (`0x9600000000000000` plus the
+  physical address, node field 0)?** Asked by a two-node, four-processor test that wanted to start node 1's processors at code
+  held only in node 0's RAM. Processors do execute out of uncached xkphys and mapped uncached pages: the PROM runs from the
+  uncached flash window and from its uncached RAM copy at `0x9600000001a00000` (section 1.3 and
+  [decode-reset-and-kseg1.md](decode-reset-and-kseg1.md)), and nothing on SysAD tells the node controller whether an uncached
+  read is an instruction fetch or a load (section 1.1). The node controller routes it by the node field alone, so the same read
+  aimed at node 0 from node 1 is a remote uncached read of node 0 memory. **Inferred** that it works and is the window to use
+  (an uncached remote read is what the PROM's cross-node mailbox polls are, [prom-node-numbering.md](ip27/prom-node-numbering.md));
+  no PROM or kernel sequence was found that fetches instructions from a remote node, so that exact case is **unknown** as a
+  hardware observation. It would be settled by starting a node-1 processor at such an address on a machine and seeing whether it
+  runs. Cached fetch (kseg0 or attribute 4 to 7) at a remote node's memory is a separate case this page did not read.
 - Whether a chip treats a mapped uncached page differently from an unmapped one: no source says so and the bus gives it no way
   to. **I** that it does not; **U** as a chip statement (route: a Hub or Bedrock specification, or a load through a mapped
   page and through the xkphys form of the same address compared on a machine).
