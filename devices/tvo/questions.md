@@ -9,7 +9,7 @@ owner's agreement first, and none is proposed because the first four have a docu
 | 2 | How the board configures itself with no logic download, and its clock programming | a netlist, board photograph or configuration-device dump of part 030-1511 | missing source |
 | 3 | Whether a TVO fits an Onyx2 IR2 pipe | an Onyx2 or DG5-2 hardware guide table of option boards, or a capture with option type 3 on an IR2 pipe | missing document |
 | 4 | Which Onyx 3000 pipe of the published two-pipe capture carries the option | the full `hinv -vm` of that post (the held lines omit the option record) | missing capture |
-| 5 | What the pixel mux low bits select, and the meaning of data format codes 3 to 9 | the X module's data-format request caller and the format table it reads | software now |
+| 5 | The meaning of data format codes 3 to 9. The values the format loader writes to the pixel mux low bits are recorded in [registers.md](registers.md); what they select is inferred | the X module's data-format request caller and the format table it reads | software now |
 | 6 | Whether the 625-line load fails because the X module names a file that is not on the media | a trace of a 625-line `hdgvo` load, or the media of a release that ships the file | software now |
 | 7 | Who sends the reply request and what the reply bytes mean | the X module's callers of the VBOB reply request | software now |
 | 8 | The serial controller part and its register set | a datasheet match against the control values; none held | missing document |
