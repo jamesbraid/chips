@@ -1,7 +1,7 @@
 # IP27 KLCONFIG memory banks: how a guest turns bank sizes into memory ranges
 
 Origin 200, Origin 2000, Onyx2 (Hub, IP27) node board. Names: KLCONFIG memory bank component (`KLSTRUCT_MEMBNK`, `klmembnk`),
-`membnk_bnksz`, `membnk_memsz`, memory map, memory descriptors, "slot", 128 MB slot, `slot_psize_compute`,
+`membnk_bnksz` index and bank numbers versus the Origin 200 maintenance guide, `membnk_memsz`, memory map, memory descriptors, "slot", 128 MB slot, `slot_psize_compute`,
 `kl_add_memory_ip27`, `MD_MEMORY_CONFIG` bank size codes.
 
 Questions answered:
@@ -31,6 +31,20 @@ The node board's entry in KLCONFIG (the board list reached from the per-node dir
 Bank b is the 512 MB window at node offset b << 29 (`MD_BANK_SHFT`). The size codes of the Hub memory configuration word are
 4 MB shifted left by the code: 64 MB, 128 MB and 512 MB are the valid codes; the IP27 PROM refuses 256 MB banks
 ([decode page](../decode-mapped-uncached-and-region.md), "Size"). A real IP27 node therefore never reports a 256 MB bank.
+
+## Which bank number: the maintenance guide, the hinv listing and the array index
+
+The index of `membnk_bnksz` is the *locational* bank: bank 0 is the DIMM position in slot 0 of the node board, and the PROM's and
+hinv's "Bank n" is that index (**established**, IRIX 6.5.7 `sn0hinv`, which loops over the array and prints the index). When the
+PROM's swap setting is on, the same listing adds "Software Bank" = index XOR (dimm-select / 2); the swap exists so that bank 0 or
+its partner can hold physical address 0 (`translate_hub_mcreg`, `swap_memory_banks`). The word "first fitted bank" is therefore not
+the rule: an empty bank is skipped in the listing, but the PROM requires memory in bank 0 or, if swapped, bank 1.
+
+Origin 200 maintenance guide (007-3709-002, printed pages 46 to 53) numbers four socket pairs bank 0 to bank 3, outermost pair
+first, and says to fill from bank 0 inwards without skipping. Four banks agrees in count with the four-entry array of N mode (`MD_MEM_BANKS`; the node board has eight sockets), and a real Origin 200 hinv capture shows "Bank 0, 64 MBytes" on a machine whose minimum fitted pair is 2 x 32 MB
+(the guide's minimum module size). That makes the guide's bank 0 the array's index 0 on a one-pair machine (**inferred**: two
+vendor statements chained). Which socket pair corresponds to each higher index is a board-wiring fact no held manual states
+(**unknown**, would be settled by an hinv listing from a machine with known DIMM positions, one pair moved at a time).
 
 ## How a guest turns it into ranges (established for IRIX and OpenBSD)
 

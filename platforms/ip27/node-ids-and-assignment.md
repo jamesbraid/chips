@@ -2,7 +2,7 @@
 
 Also searched as: NASID, node id, node number, software node-id, Change Node ID, `nasid_assign`, NI_STATUS_REV_ID node
 field, NSRI_NODEID, port descriptor, hub port index, PCFG record, pcfg_ent, KLCONFIG hub component, `klhub_t`, `klport_t`,
-single-node Origin 200 NASID, populate site, populate gate.
+single-node Origin 200 NASID, populate site, populate gate, PCFG entry addresses (`0x1b00220`, `0x1b00420`), self record and peer slot node-number halfword (`+0x22`, `+0x222`), who writes it.
 
 This page says which structures carry a node number on an IP27 (Origin 200, Origin 2000, Onyx2) boot, who writes each one
 and when, how the PROM chooses the values (including a lone node and a back-to-back pair), and the byte layout of the
@@ -146,6 +146,46 @@ non-master local master has `0xffff` in every node field until the Change-Node-I
 copies the numbers from the global master's table (found at `PCFG(master_node)`, matched by hub NIC; a headless hub's own
 NI_STATUS_REV_ID is read by vector). So when node 1 syncs and copies, node 0's record is already stamped; node 1 does not
 copy the sentinel (**established**, source; 6.156 not traced for this copy).
+
+### Entry addresses, and who writes each entry's node number
+
+The table sits at physical `0x1b00000` of each node's own memory (`PCFG(nasid)` forms the address from the node's number), so
+every node that runs the PROM builds and keeps its own copy; one node writing its copy does not change another's. The header
+takes the first `0x20` bytes, so entry `n` begins at `0x1b00020 + 0x200 * n` and its node-number halfword is at
+`0x1b00022 + 0x200 * n` (**established**, 6.5.7 header). Counting records from `0x1b00000` is off by `0x20`:
+
+| Address | What it is |
+|---|---|
+| `0x1b00020` / `0x1b00022` | entry 0, the node's own hub (type, version / node number) |
+| `0x1b00220` / `0x1b00222` | entry 1, the first object discovery found (a hub or a router; a revision 3 hub reads type and version as `0x0103`) |
+| `0x1b00420` / `0x1b00422` | entry 2 |
+
+So a peer entry at "rec0 + 0x20" is entry 0, the node itself, and the first peer is at `0x1b00220`. Header offset 24 holds the
+index of the global master, which is how code finds the global master's entry.
+
+Every store to a hub entry's node number in the 6.5.7 PROM (**established**, source; the 6.156 image is not traced for these
+sites). Entries start at `0xffff` when the hub is added to the table (`add_hub`).
+
+| Writer | Runs on | Stores |
+|---|---|---|
+| `discover_hub`, for a hub that is not in the booting partition's reset space (its advertisement says it is already booted) | the node discovering | that hub's NI_STATUS_REV_ID node field |
+| `nasid_assign` (back-to-back pair and router cases) | global master only | 0, or the complement of the peer, or meta-id plus hub number |
+| the NASIDOffset step | global master only | adds the environment offset to every hub entry; over 63 selects coarse mode |
+| `touch_pcfg_nasids` | global master only | entry 0 from its own register, the others from each hub's NI_STATUS_REV_ID by vector read |
+| `pttn_pcfg_nasid_update`, after Change-Node-ID | every local master that is not the global master | every hub entry, itself included: copied from the global master's table by matching hub NIC, or read from the hub's NI_STATUS_REV_ID by vector for a headless hub |
+| the simple-assignment build option | global master | 0, 1, 2 ... in table order; compiled out in the shipped build |
+
+Consequences, all from that source order. A node that is not the global master has `0xffff` in its own entry 0 (`+0x22`) and in
+every peer entry (`+0x222` and later) until it runs `pttn_pcfg_nasid_update`; the global master's table is stamped by
+`nasid_assign` before anyone else syncs, and node 0's table being filled does not touch node 1's copy. The update finds the
+global master's number by reading that hub's NI_STATUS_REV_ID through the network, not by reading its own entry, because its own
+copy is still `0xffff`; if that read fails the PROM prints "Can't find global master nasid" and the table stays at `0xffff`.
+`read_midplane_mfgnic` is the PROM code that does read it from its own table: it takes the global master's entry's node number,
+forms `PCFG(that number)` and reads the entry count. It runs in program order after the update, with barriers between, on each
+local master, so the field is always written first on real hardware unless that vector read failed. A processor that walks the
+table earlier than the update, or whose update was skipped, loads `0xffff`, sign-extends it into the high bits of the table
+pointer and takes an address error (the instruction pattern of the 6.156 faulting walk matches this routine; inferred).
+Whether a particular model run reads `0xffff` at a given moment is a model measurement, not a hardware fact.
 
 ## KLCONFIG hub component
 
