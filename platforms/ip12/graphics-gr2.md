@@ -7,6 +7,11 @@ Labels are **established**, **inferred** and **unknown** per [AGENTS.md](../../A
 (070-8088-xxx, sha256 `00b95651...54c01`; addresses are its own), the IRIX 5.3 R3000-board objects `gr2.a`, `lg1.a`, `gr1.a`, `kernel.o` and the field diagnostic `hw_field.ide` (hashes in
 [ip12-binaries.md](../../references/ip12-binaries.md)), and the header `IP12.h`. Nothing was measured on a board.
 
+## Short answers
+
+- Does the probe at the slot base (`0x1f000000` physical, `0xbf000000` in kseg1) depend on `cpuctrl` bit 8? The PROM sets bit 8 at reset from the board's GR1-mode input and its GR2 and LG1 paths run with it set; no code read clears it, so a GR2 works while the bit is set. Whether the probe itself reads the bit, and what the bit changes inside PIC1, are **unknown** (see "The GR2-mode bit" below). Inferred.
+- Should a model of the R3000 Indigo accept a GR2? Yes: the PROM probes for one, the IRIX 5.3 R3000 boot set carries its driver, and the field diagnostic's package tag names the Express board (established as software support; no held document states a shipped configuration).
+
 ## An IP12 Indigo allows the GR2 board
 
 **Yes** [binary, public, established as software and board support; no held document states a shipped configuration]:

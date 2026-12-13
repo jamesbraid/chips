@@ -102,6 +102,8 @@ Open: a direct `SYSID` read on an Indy and an Indigo2 would settle bit 4 (a read
 
 ## CPUCTRL0 byte-order and reset bits
 
+Also searched as: CPUCTRL0 `WR_ST`, `WRST`, `LITTLE`, bit 16, bit 18, Indy and Indigo2 warm reset, EEROM re-read, little-endian after restart. Short answers: `LITTLE` is bit 18 and the Linux header's bit 17 is wrong (below); `WR_ST` starts an R4000 reset sequence and whether it reloads `LITTLE` or MEMCFG is unknown, with the reading that fits the evidence in [the reset-bit table](../../platforms/ip22/reset-byte-order.md#the-mc-reset-bits); memory is doubleword-invariant ([section 7.2 of the same page](../../platforms/ip22/reset-byte-order.md#72-is-memory-doubleword-invariant-or-word-invariant), established at specification level only).
+
 Bit 10 is the graphics reset (low holds the board in reset). The shipped Indy PROM and Express driver pulse it; the sequences are on [the graphics reset and retrace latch page](../../platforms/ip22/graphics-reset-and-retrace-latch.md#the-mc-graphics-reset-cpuctrl0-bit-10).
 
 Bit 16 `wr_st` (warm restart, starts an R4000 reset sequence), bit 17 reserved, bit 18 `little` (MC little-endian mode), bit 19 `wrst` (R4000 warm reset that does not re-read the EEROM). `established`; the Linux header is wrong. Cross-checks:
