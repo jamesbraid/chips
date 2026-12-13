@@ -115,6 +115,17 @@ a closed ring and keep end of chain on the last descriptor they have re-armed, m
 re-arm it. The specification's sentence that the end-of-chain flag "should never be encountered" (p. 14)
 describes a ring that software keeps ahead of the wire, not a wrap.
 
+### When the descriptor is read, and what a late EOX clear does (established from the text; timing inferred)
+
+The HPC3 reads a receive descriptor (count, flags, buffer address, next pointer) once when the channel is set active and once more each time it
+moves on, which for Ethernet is after the frame in the current descriptor has been written back (spec pp. 13-16; the general channel text says it
+fetches the next descriptor when the current byte count reaches zero "unless the eox flag is set"). It then works from what it fetched: an
+end-of-chain flag that software clears in memory after that fetch does not reach the chip's copy. The clear takes effect only if it lands before the fetch of
+that descriptor, so a driver that clears end-of-chain on the old tail after setting it on a new tail (as IRIX does) can lose the race and find the channel stopped; its
+stopped-channel recovery below is built for exactly that. The specification describes no fetch of a descriptor earlier than the one that follows the
+previous frame, so how far ahead of the wire the chip reads is **unknown**; a hardware test would arm a two-descriptor ring, clear end-of-chain at
+different delays before the first frame ends and note which frame the channel stops after.
+
 ### Order of write-back and active clear (inferred)
 
 For the end-of-chain descriptor, the frame and status byte are written, then word 1 is written back, then the
