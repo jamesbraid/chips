@@ -1,5 +1,7 @@
 # QLogic ISP12160 SCSI host adapter
 
+Also searched as QLA12160, ISP1216 (the banner of its firmware), QL12160 and `ql`; the controller on the Origin 300 IO-8 and Origin 350 IO9 boards.
+
 The ISP12160 is QLogic's dual-channel Ultra3 (Ultra160) SCSI host adapter. The ISP12160A data sheet calls it Ultra3 and the Linux driver header says QLA12160 (Ultra3). It sits on the Origin 300 IO-8 board and on the
 Origin 350 IO9 board, PCI vendor `0x1077`, device `0x1216`. On a captured Origin 350 the OpenBSD boot output
 lists it at device 2 of the IO9's PIC, revision `0x06` ([the IO9 PCI wiring question](../../questions/ip35-io9-pci-wiring.md)).
@@ -128,7 +130,11 @@ seconds, is inferred from the ISP1040 drivers. Whether the chip refuses, holds o
 whether it posts an asynchronous reset event for a reset the host asked for, and whether one channel's reset quiets
 the other channel, are all unknown.
 
-The selection-timeout unit is inferred to be milliseconds, as for the ISP1040, and the Linux qla1280 driver (`qla1280.c` line 2046) uses 250 as the default. What the chip does when that command is never sent is unknown.
+The selection-timeout unit is milliseconds. IRIX's SCSI driver header (source release 6.5.7, which predates this part but whose kernel driver is the multi-channel ancestor of the shipped 6.5.30 object) defines the default as 250 ms and the kernel driver sends command `0x31` with bus 0's value in mailbox 1 and bus 1's in mailbox 2 (IRIX source, `ql_set_selection_timeout`; established for what the driver asks, inferred that the shipped object does the same). The Linux qla1280 driver (`qla1280.c` line 2046) uses 250 too. What the chip does when that command is never sent is unknown.
+
+The bus-reset mailbox 1 byte that the shipped controller object reads from the channel's state is the channel's bus-reset delay in seconds: in the IRIX kernel driver source, `ql_set_bus_reset` sends the channel's `Bus_Reset_Delay` in mailbox 1 and the channel number in mailbox 2, and that field comes from the kernel tunable `ql_bus_reset_delay`, whose master file gives 1 and says seconds. The same value goes to the reset-delay parameters command `0x3a` as bus 0's delay in mailbox 1 and bus 1's in mailbox 2, once at start-up. Established for the source, inferred that the 6.5.30 object matches it. Whether the firmware holds bus activity for the period is unknown (see above).
+
+Whether the stock PROM overlaps the waits of several controllers, or what it programs for this part's selection timeout, was not read for the ISP12160: the standalone PROM driver in the source tree drives the ISP1040 only (device `0x1020`). For the ISP1040 the PROM walks adapters strictly one after the other with no overlap, see [the ISP1040 page](../isp1040/README.md).
 
 ## NVRAM
 
@@ -140,6 +146,18 @@ The Octane PROM does not drive this part. Its SCSI attach routine accepts PCI ve
 only, and device `0x1216` does not appear in its image. Resets and selection timeouts in that PROM therefore carry
 no channel word. The IP30 kernel's SCSI driver does handle device `0x1216`. It compares the device ID with both
 `0x1020` and `0x1216` when it sets a controller's defaults.
+
+## SCSI CD-ROM behind this part
+
+A guest that boots a Linux 2.6.18 kernel (RHEL 5.11) or 2.6.5 (SLES 9) from a CD on this adapter and prints "Unable to identify CD-ROM format" is not reporting a failed READ TOC. The words come from the ISO 9660 filesystem mount (`isofs_fill_super`, label `out_unknown_format`, public Linux 2.6.18 and 2.6.5): the mount read sectors `start+16` to `start+99` and found no ISO primary volume descriptor, where `start` is the session start the CD driver reports. `cdrom.c` itself prints nothing like it. Software expectation, from the public tree.
+
+Where `start` comes from, and the READ TOC fields tested (`sr_cd_check` in the SCSI CD driver, `sr_get_last_session`, public 2.6.18; the same command layout in 2.6.5): when the media-change check sees a new disc the driver sends READ TOC (opcode `0x43`) with a 12-byte allocation length and the value `0x40` in CDB byte 9, that is the older SCSI-2 position for "format 1, multisession information" (the MMC position, byte 2 low bits, is left zero). It then tests, in the 12 returned bytes:
+
+- the TOC data length in bytes 0 and 1: below `0x0a` means "drive does not support multisession" and the offset is forced to 0;
+- byte 6, the first track number of the last session: `1` or less discards the start address and uses 0;
+- bytes 8 to 11, big-endian, the start address of the last session: otherwise this is the sector offset added to 16 for the volume-descriptor search.
+
+The disc-type tests in `cdrom.c` read per-track entries with READ TOC format 0: bit `0x04` of the control nibble (low half of byte 5 of the track descriptor) says "data track"; a disc with no such track is classed audio, a different failure from this one. A target that ignores the byte-9 format field and returns the plain TOC (format 0) gives byte 6 = track number 1 and a first-track address of 0, which also ends in offset 0. Unknown: which of these a given guest's failing run hit. It would be settled by capturing the first READ TOC command's CDB and its 12 returned bytes and comparing bytes 0 to 1, 6 and 8 to 11 against a plain SCSI CD on another adapter.
 
 ## Semaphore
 

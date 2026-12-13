@@ -51,13 +51,13 @@ doc = "Abort device: abort the outstanding requests for one LUN on one target of
 value = 0x0018
 grade = "inferred"
 from = "IRIX 6.5 Bedrock-class controller object (the request it builds); mailbox placement matches Linux qla1280's bus reset (driver header and bus-reset routine) (see the ISP1040 unit's OP_BUS_RESET)"
-doc = "Reset one SCSI channel. Mailbox 1 carries a byte the request builder reads from that channel's state, which the object does not name or give units for. Mailbox 2 carries the channel number. The delay's meaning is inferred from the ISP1040 unit's reading (seconds, starting a hold-off on the bus), and the 6.5 Octane driver object sends the same command once per bus with the delay in mailbox 1 and the bus number in mailbox 2. Whether the firmware refuses or holds commands for that hold-off, and whether it posts an asynchronous reset event for a reset the host requested, are unknown."
+doc = "Reset one SCSI channel. Mailbox 1 carries a byte the request builder reads from that channel's state; the IRIX kernel driver source sends the channel's bus-reset delay in seconds there (default 1 from a tunable), so seconds is the inferred unit. Mailbox 2 carries the channel number. The delay's meaning is inferred from the ISP1040 unit's reading (seconds, starting a hold-off on the bus), and the 6.5 Octane driver object sends the same command once per bus with the delay in mailbox 1 and the bus number in mailbox 2. Whether the firmware refuses or holds commands for that hold-off, and whether it posts an asynchronous reset event for a reset the host requested, are unknown."
 
 [constants.OP_SET_SELECTION_TIMEOUT]
 value = 0x0031
 grade = "inferred"
 from = "Linux qla1280 (its driver header and controller set-up code, a driver for the QLA12160 as well), and the NetBSD isp and OpenBSD qlw drivers; IRIX 6.5 Octane SCSI driver object for device 0x1216"
-doc = "Set the selection timeout. Mailbox 1 is bus 0's value and mailbox 2 is bus 1's, as the three public drivers write them and the Octane driver writes them for this device. Unit inferred to be milliseconds, as for the ISP1040, with a driver default of 250. The chip's own default when never programmed is unknown."
+doc = "Set the selection timeout. Mailbox 1 is bus 0's value and mailbox 2 is bus 1's, as the three public drivers write them and the Octane driver writes them for this device. Unit milliseconds with a driver default of 250: IRIX's driver header states this for the family and its kernel driver sends one value per bus (the source predates this part, so for the 12160 itself it is inferred). The chip's own default when never programmed is unknown."
 
 [constants.CONTROLLER_PROGRAM_WORDS]
 value = 0x361d
