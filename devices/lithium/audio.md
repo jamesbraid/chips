@@ -20,6 +20,12 @@ Sources, each read in Ghidra with the vendor's symbol file applied, whole functi
 
 Grades: established, inferred, unknown, as in the [rules](../../AGENTS.md).
 
+## Summary: what is established for an NT or XP driver
+
+- **Established (from the shipped driver):** the engine's three register pages and the offsets the driver uses (host control, codec command and data words, per-channel ring registers, time counters); the codec access sequence and busy wait (section 2); the codec start-up register writes in order, including register 15 = `0x0205` (ADC left and right on clock generator 1, DAC1 on generator 2, DAC2 on the fixed 48 kHz); the ring format (flat 8 KiB ring, 32-byte steps, base register address shifted right 8 with bit 29) (section 3); that the shipped NT driver uses no interrupt and no PCI configuration, only a 4 ms timer (section 4); and the kernel exports it needs (section 6).
+- **Inferred:** that the engine consumes the ring at the selected generator's sample rate; that the three odd words behave as plain storage; the interrupt bit roles and line 22 (from the Linux driver); that the 32-bit-x86 driver loads on 32-bit XP.
+- **Unknown:** the serial-slot field's role, the trigger and underflow behaviour at pointer meet, the codec busy time and link failure, the six unused channel rows, DMA above 4 GiB and the time counter's unit and reset value. Each is a numbered open point in [the open-questions list](../../questions/visws-audio-open.md) with what would settle it. No Lithium specification is held.
+
 ## 1. Where the engine sits
 
 | Fact | Grade | Source |
