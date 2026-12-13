@@ -1,6 +1,6 @@
 # IP27 PROM node numbering: the order of the Hub writes, and what the other processors do meanwhile
 
-Also searched as: Change Node ID, `net_node_set`, flip routine, NASID write, NI_STATUS_REV_ID node field, PI_CALIAS_SIZE,
+Also searched as: PROM copy to RAM, who copies the PROM, slave CPU spin, `net_node_set` BFS, Change Node ID, `net_node_set`, flip routine, NASID write, NI_STATUS_REV_ID node field, PI_CALIAS_SIZE,
 region size. Which structures carry the number, how it is chosen and the KLCONFIG hub record:
 [node-ids-and-assignment.md](node-ids-and-assignment.md). Advertisement word, barrier and launch:
 [cross-node-boot-checks.md](cross-node-boot-checks.md).
@@ -21,6 +21,20 @@ happens. Every processor in the machine runs PROM code, and keeps its stack, in 
 mapping first (the PROM calls it UALIAS) that is addressed with node-number bits zero. So the reading is right for the PROM's main phase and wrong for the
 PROM's final wait loop, which runs from the boot flash and holds only a small launch block in node memory. Details,
 with addresses, follow.
+
+Direct answers (each backed by the sections named):
+
+- **Who copies the PROM into each node, and where does it land?** Each node's local master copies the PROM from its own boot flash into its own node's RAM at
+  `0x1a00000` (node-number bits zero until the number is written, the node's cached address afterwards); the global master does not push it anywhere. The copy
+  is made at "Copying PROM code to memory" (6.156 `0x1fc599ec`, copy routine called at `0x1fc59a18`) while the local second processor waits in the local barrier.
+  Established. See "What the other processors do at each step".
+- **What do slave CPUs do between their PROM phase and the kernel taking them, and where do they spin?** They print "Local ... entering slave loop", jump to the
+  flash reset-vector slot, and spin in the flash-resident slave loop at `0x1fc04884` (uncached, no stack, no RAM data but a launch block). They poll the node's
+  `PI_INT_PEND0` slice bit and the launch block at `0x9600000000002000 + (node << 32) + 8` (processor B adds the doubleword at `+0x28`) for the go flag and the
+  magic `0xaddbead2addbead3`. Established. See "The slave loop and the launch handshake".
+- **Which input does the node-id assignment read?** See [node-ids-and-assignment.md](node-ids-and-assignment.md#short-answers-to-questions-about-node-id-inputs-prom-globals-and-table-addresses):
+  the discovery results already in the table (one hub or two, existing numbers), not a widget id or a crosstalk status. The `net_node_set` writer only stores the
+  number the master decided. Established.
 
 Kernel-side writers of the same registers are not repeated here: see the kudzu repository's
 `docs/numa-text-replication.md` (commit f003531), which reads the IRIX 6.5.22 and 6.5.30 kernels for

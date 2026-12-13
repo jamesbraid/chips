@@ -88,6 +88,31 @@ used for the PROM table.
 A node-number field that reads `0xc0` is a value the nine-bit field can hold, as can the 16-bit KLCONFIG and advertisement
 fields; no PROM path produces it on a one-node machine (the only constants are 0 and 1, plus `NASIDOffset`).
 
+## Short answers to questions about node-id inputs, PROM globals and table addresses
+
+- **What does the node-id assignment read?** Only the tables the PROM has already filled: the hub entries of its own configuration table (default `0xffff`,
+  or a number an earlier step stored), whether discovery found one hub or two, and (with a router) the router meta-id arithmetic. It reads no widget id, no
+  crosstalk or Bridge register and does not use the NUMAlink status beyond what discovery already recorded by probing neighbours. The neighbour probe is the
+  discovery's vector reads of the peer's scratch registers ([cross-node-boot-checks.md](cross-node-boot-checks.md)). Established (see "What number a node gets").
+- **What do the words at gp-26536 and gp+8504 hold?** They are not PROM 6.156 globals: no PROM routine in the unpacked 6.156 image uses either offset. Both
+  belong to the kernel's own global-pointer area, where the node-id routine derives the number as bits 16:8 of `NI_STATUS_REV_ID` read through the Hub alias; these
+  words are indirections used to reach code or the Hub, not a stored node number. A value of `0xc0` in the node field has no source in the PROM (above), so a
+  model that shows it is returning the wrong word for the Hub alias read (for example a Bridge identification word such as `0xc002`, whose bits 16:8 are
+  `0xc0`; see [the Hub I/O page](../../devices/hub/io-interface.md#ialias-widget-1-and-what-answers-it)). Inferred from the code and the arithmetic; not observed on hardware.
+- **How is the PROM's per-node runtime data filled at handoff?** The node number is always computed by reading `NI_STATUS_REV_ID`; per-node addresses are
+  built from it (`PCFG(n)` and the KLCONFIG addresses), not read back from KLCONFIG or the group data area. Input that would store `0xc0` for a single node: none
+  in the PROM (see above). Established.
+- **What sets the PROM global at gp-29696 to a widget-2 pointer?** It is a constant, not a discovered device: gp-29696 holds the address the PROM's Hub
+  error-status workaround reads, the Hub alias base plus `0x1400208` (`IIO_IIBUSERR`, whose read is documented to cause a bus error), `0x9200000002400208` in the
+  PROM's 64-bit form; the "widget 2" is only how that offset reads under the 16 MB widget split, and no widget 2 exists on an Origin 200. gp-29712 holds the
+  PI error-status register (`0x9200000001000458`, B read-and-clear) that the routine clears before the load and checks afterwards. The routine is at `0x1fc56548`
+  in 6.156 (loads the pointer at `0x1fc565e8`) and returns 1 after catching the fault. Established (6.5.7 source for the constants; the 6.156 routine read). The
+  fault is meant: [the Hub I/O page](../../devices/hub/io-interface.md#a-load-to-an-absent-widget).
+- **Where is node 1's table, and is its base `0xffffffff01b00000`?** No. The configuration table of node *n* is at the cached-coherent base `0xa800000000000000`,
+  or-ed with the physical offset `0x01b00000` and the node number shifted left 32: node 1's table is at `0xa800000101b00000` (6.156: `0x1fc496b8` to `0x1fc496cc`
+  build exactly that). No `0x80000000` or K0-sign-extended form is used for another node's table, because or-ing node bits into a sign-extended address would
+  lose them. Kernel code reaches the KLCONFIG through the uncached base, `0x9600000000000000 | (nasid << 32) | offset`. Established.
+
 ## PROM configuration table layout
 
 (**Established**, 6.5.7 header; 6.156 offsets 0x30 and 0x22 relative to an entry and 0x20 for the header are consistent

@@ -1,5 +1,7 @@
 # IP27 PROM environment: the base I/O Timekeeper NVRAM and the node flash log
 
+Also searched as: PROM log, `ip27log`, `LastModule`, `Origin200Module`, module id storage, `initlog`, inventory records, `NVOFF_PNT`, "Updated new configuration", M48T35 offset `0x14ff`.
+
 Question answered: on an Origin 200, Origin 2000 or Onyx2, where do the PROMs keep their environment variables, how is the store protected, and what
 bytes does `setenv` leave behind (the case that matters is `setenv console d`). Ratings follow [AGENTS.md](../../AGENTS.md): **established**,
 **inferred**, **unknown**.
@@ -175,6 +177,32 @@ multiple of four. Entry size is `(2 + key_len + value_len + 3) & ~3`.
   can leave a header and a partly erased key or value; nothing in the code detects it. Established for the order; the append case is inferred.
 - **Blank flash.** No magic in either header reads as an uninitialised log: reads return the caller's default and writes fail until the `initlog`
   command erases both sectors and writes a header with sequence `1` (or the larger old sequence plus one). Established.
+
+## Where the PROM keeps the module id, and where its log lives
+
+- **The log is in flash, not RAM.** "The PROM log" is the flash log above: it lives in each node's own boot flash (sectors 14 and 15 of its 1 MiB part, flash
+  offsets `0xe0000` to `0xfffff`) and survives resets and power loss. It is not part of a POD session and not held in RAM; POD only reads and writes it through
+  `printenv`, `setenv`, `unsetenv`, `initlog` and `clearlog`. A blank flash prints "PROM log appears uninitialized (see initlog command)". Established.
+- **The module id after a warm reset** is the log variable whose key is `Origin200Module` on an Origin 200 and `LastModule` on the bigger machines; a missing variable reads as `0`. Each PROM pass reads it back, and when no module controller supplies
+  one it stores the value again. A RAM copy of the id (the module field of the node's scratch register 1, which the other nodes read) is rebuilt from it each
+  pass. **Why the id differs between the first and second pass:** the first pass reads a blank log (default `0`); the partition-master arbitration then stores
+  `1`, so the second pass, after the reset, reads `1`. Established (source); the exact store sites in the shipped 6.156 image were not re-read.
+- **Inventory records in the Timekeeper NVRAM.** The base I/O PROM writes a table of boards into the NVRAM's partition-and-node area. Established (source; strings "Updated new configuration. Wrote %d records." present in the shipped IO6 image):
+
+| NVRAM offset | Content |
+|---|---|
+| `0x04bc` | checksum byte; `0x04bd` the inventory-valid byte (`0x4a` when valid) |
+| `0x04be` to `0x14bd` | the older 4,096-byte inventory area |
+| `0x14be` | valid byte of the partition-and-node area (`0xaa`) |
+| `0x14bf` | table header, 64 bytes reserved; the first 24 hold: magic `0x39`, valid (1), version (2), 32-bit record count at `+4`, 64-bit NIC at `+8`, 64-bit module bit map at `+0x10` |
+| `0x14ff` | record 0; record N is at `0x14ff + 32 * N`, so record 1 is at `0x151f`; 126 records fit before the overflow area |
+| `0x24bf` | valid byte of the error area (`0xba`); the error data follows at `0x24c0`, the console-input area at `0x34c0` |
+
+  One 32-byte record: flag at `+0` (bit 0 valid, bit 1 daughter board, bit 2 component), board type at `+1`, module number at `+2`, slot at `+3`, diagnostic
+  value at `+4`, diagnostic parameter at `+5`, physical id at `+6`, pad at `+7`, 64-bit NIC at `+8`, 32-bit component map at `+0x10` (bit 0 first CPU, bit 1
+  second CPU, bits 2 to 9 the memory banks, bits 10 and up the PCI devices), and a 12-byte barcode at `+0x14`. Routers, midplanes, graphics boards and the
+  other bricks that carry no node are not recorded. So "two records near `0x14f0`" are the table header (up to `0x14fe`) and then records 0 and 1 at `0x14ff` and `0x151f`.
+  The PROM's `zap` command reinitialises the table. Byte order inside the records was not read from a captured NVRAM: unknown, settled by one dump of a real part.
 
 ## Worked examples
 

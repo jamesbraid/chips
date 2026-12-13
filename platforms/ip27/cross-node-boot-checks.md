@@ -3,7 +3,7 @@
 Also searched as: NI_SCRATCH_REG1, `ADVERT_*`, advertisement, mailbox, check-in, barrier word, barrier warning, "Barrier
 sync warning", "promrev mismatch", barrier line number, `global_barrier`, 5108, 5355, generations behind, `discover`, peer
 count, discovery deadline, late join, `distribute_nasids`, ADVERT_NASID, node_vec_write, signal2, launch block, launch
-mailbox, "Processor #n did not start", slave launch, junk-bus handshake word.
+mailbox, "Processor #n did not start", slave launch, junk-bus handshake word, `wait_for_node`, routine `0xbfc39124` (`0x1fc39124`), barrier retries and time-out, "waiting for node with nic", "Global barrier failed at line", PCFG walk bracket.
 
 What the nodes of an Origin 2000 or Origin 200 pair tell each other in the PROM before the kernel runs: the per-node
 status word in NI_SCRATCH_REG1 (and the hub identity in NI_SCRATCH_REG0), how the global master finds and counts the nodes,
@@ -101,13 +101,44 @@ takes part; local slaves skip it. Its argument is the **source line number of th
    the master's bit to clear, and clears its own.
 3. When the wait for a peer's set bit ends, the waiter compares the line it was given with the line the peer published. If they
    differ it prints "Barrier sync warning: local=%d, NIC=%d (promrev mismatch?)" (at most ten times) and carries on; the
-   barrier does not block on a mismatch. A peer whose exception bit (53) is set is marked headless and skipped; a peer that
-   never answers prints "Global barrier failed at line %d". "promrev mismatch" is the author's guess at the cause: the
+   barrier does not block on a mismatch. A peer whose exception bit (53) is set is marked headless and skipped; a failed
+   vector read, or an exception or headless state in the global master itself, prints "Global barrier failed at line %d". There is no time-out: a peer
+   that is merely slow or silent is waited for until the console abort key (Ctrl-C) is pressed. "promrev mismatch" is the author's guess at the cause: the
    printed numbers are line numbers.
 
 The six calls in the 6.156 image pass constants 4418 (0x1fc519bc), 4446 (0x1fc51a30), 4908 (0x1fc520b4), 4981 (0x1fc521c4),
 5108 (0x1fc523d0, after the headless-hub set-up, the "pre-partition" barrier) and 5355 (0x1fc527e0). The 6.5.7 sources have the
 last two at 5090 and 5337, 18 lines lower. **Established**.
+
+### The wait routine at 0x1fc39124 (6.156)
+
+All barrier waits go through one routine, `wait_for_node(pcfg, index, set_or_clear, line)` in the source, at `0x1fc39124` in 6.156 (the call site is inside
+`global_barrier`; the failure string and the warning at `0x1fc3923c` are its own). What it does, in order, per pass of a loop (**established**: source and the
+6.156 disassembly agree; the instruction-level read was of the 6.156 image only):
+
+1. Read the peer's `NI_SCRATCH_REG1` (offset `0x600108`) with a routed vector read (`0x1fc5a7a0`).
+2. Finish when bit 17 (the barrier bit) equals the wanted state (`set_or_clear`).
+3. Finish early, with the peer marked exception and headless, when the peer's exception bit 53 is set or its CPU-mask field (bits 47:44) is `0xc`. If that peer
+   is the global master the routine instead fails (step 6).
+4. Poll the console for Ctrl-C (`0x1fc4d61c`, once per 250,000 microseconds); a Ctrl-C ends the wait with success. This is an abort key, not a time-out.
+5. Sleep 100,000 microseconds (`0x1fc5ad88`). Every 100 passes (10 s) print "waiting for node with nic %x at module %d slot %d at global barrier..." and then
+   a dot line.
+6. **Negative return.** It returns -1 only when the vector read fails, or when the peer is the global master and has the exception bit set or CPU mask `0xc`
+   (it prints "Global barrier failed at line %d node %d"). Every other exit, including a line-number mismatch (warning only), returns 0.
+
+So the routine neither retries a fixed count nor proceeds on a time-out: **once the retries "expire" nothing happens, because there are none; it waits
+indefinitely** unless the peer's exception bit, headless mask or the abort key ends it. A log line "local=5355, NIC 0x...=5108" together with "has taken an
+exception!" therefore means the peer took an exception after barrier 5108 and the waiter left through the exception bit; the line-number warning is a
+consequence of that exception and not its cause.
+
+### What brackets the PCFG walk and the writer
+
+In 6.156 `main` runs, in order: global barrier 5108 (`0x1fc523d0`), node-local barrier (`0x1fc52614`), a role test (`0x1fc585a8`, which tests the node's CPU count and enable bits to pick the processor that does the step),
+the writer that fills the node's entry in the PROM configuration table (`0x1fc4a008`, call at `0x1fc5262c`), another node-local barrier (`0x1fc52634`), the role
+test again, the table walk (`0x1fc49bc4`, call at `0x1fc5264c`, the load that faults when an entry's node field holds the `0xffff` sentinel, which sign-extends to a bad address, is at `0x1fc49c20`),
+a node-local barrier (`0x1fc52658`), and global barrier 5355 (`0x1fc527e0`). So the writer and the walk run on the same lead processor, separated only by a
+node-local barrier (`0x1fc5862c`), and both lie between the global barriers 5108 and 5355: no other node is waited for between writing an entry and walking it.
+Established (disassembly of 6.156).
 
 Consequences for traces:
 
