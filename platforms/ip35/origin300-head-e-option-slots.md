@@ -23,6 +23,7 @@ software expectation of the hardware, not a measurement of it.
 | 5 | The wire from each option connector's INTA to input 1 or 2 is what the software expects. No capture shows an interrupt delivered from an Origin 300 option card. | inferred |
 | 6 | How the riser wires INTB, INTC and INTD from each connector to the XBridge inputs. | unknown |
 | 7 | The PROM scans every PCI window of every XBridge head it finds, including head E, and the stock IRIX inventory lists an I/O-8 board record at both widget 14 and widget 15 of a base module. The PROM assigns no interrupt input: no store whose base is a bridge writes the bridge's INT_MODE, INT_DEVICE or INT_ADDR registers or PCI configuration offset `0x3c` or `0x3d` anywhere in the CPU PROM image. Stores at those displacements exist; each is a Bedrock, crossbar, RAM or device-window access ([the store survey](prom-bridge-interrupt-stores.md)). What it does write on an XBridge head: at head reset INT_ENABLE low word 0, INT_RST_STAT low word `0xffff` and INT_HOST_ERR low word 0; and INT_RST_STAT low word `0x41` around each guarded configuration read | scan: established (code); runs for head E on this product: inferred; no interrupt routing in the CPU PROM: established ([the store survey](prom-bridge-interrupt-stores.md)); BaseIO monitor: a PIC-only diagnostic enable and nothing that assigns inputs (same page; not re-traced base by base) |
+| 7a | Fuel (Origin 300 sibling on the same XBridge): INTA of head E device 2 reaches input 2, from one OpenBSD boot with an Intel 82550 there. INTB to INTD and the slot labels of the Fuel: no source, no third published source beyond IRIX, OpenBSD and Linux (which agree on the rule). | INTA device 2: observed; rest: unknown |
 
 ## 1. Option cards on head E
 
@@ -67,7 +68,8 @@ software expectation of the hardware, not a measurement of it.
   set-up) gives the same rule for the Bridge and XBridge host: INTA and INTC use input `slot`, INTB and INTD input `slot ^ 4`
   (established as public driver behaviour). The `d - 1` rule seen in Linux's IA-64 SN2 code is the PIC's pin rule ([PIC page](../../devices/pic/README.md#which-pic-pin-an-inta-to-intd-lands-on-and-what-sal-call-0x02000057-returns-snprom-1054-and-443-shub-1)), so
   there is no IRIX against Linux disagreement for an XBridge machine such as the Fuel: all three sources agree. Which physical
-  slot sits at which device number on a Fuel is **unknown** here.
+  slot sits at which device number on a Fuel, and which input each slot's INTA to INTD pin reaches on the board, is
+  **unknown**: no published source holds the Fuel wiring, and this is settled by a Fuel schematic or an IRIX `hinv -v` that names each slot's device and pin.
 - **What the captures add.** The Origin 300 log prints interrupt 1 for the BCM5701 at device 1 and 2 for the one at
   device 2, and 1, 4 and 5 for the head F ISP12160, IOC3 Ethernet and OHCI. The IOC3 SuperIO prints 0, which is
   device 4 xor 4 as well as OpenBSD's first-empty-slot choice. The numbers are the XBridge input, not the device number

@@ -9,6 +9,34 @@ or **unknown**. Printed page numbers are the guide's own; PDF page numbers are n
 Captures are described by their public thread or page, not by any local path. Pci.ids names are from the public PCI ID
 database snapshot of 2026-10-01.
 
+## Short answers
+
+- **Onyx 350 USB card.** Four USB type A ports on the base module (007-4632-001, Table 3-1, printed p. 51); a
+  factory "4-port USB card" (printed p. 47). established. Hinv shows NEC functions `1033:0035` x2 (OHCI) and `1033:00e0`
+  at "PCI slot 2" (observed); part, chip and bus slot beyond that are **unknown**, settled by an Onyx 350 `hinv -v` with bus
+  and slot or the service parts list. Rear-panel figure puts the card in "PCI 4" (bus 2 slot 2, inferred).
+- **Generic OHCI or EHCI on a PIC bus.** The IRIX 6.5.30 USB driver attaches to any PCI function of class 0x0c, subclass
+  0x03, programming interface 0x10 (OHCI), whatever the vendor and device IDs. An OHCI function on a PIC bus is
+  therefore usable; an EHCI function (interface 0x20) is not attached by that driver. established (driver read, see
+  [USB OHCI](../ip35/usb-ohci.md)).
+- **Tezro USB.** An optional PCI card on the rack (Table A-3); no onboard OHCI on the IO9 head. Card chip unknown.
+- **Fuel INTA to XBridge input (head E).** Software rule established: INTA and INTC of device d drive input d, INTB and
+  INTD drive d xor 4 (IRIX, OpenBSD and Linux agree, section H). One boot observed device 2 on input 2. Slot-to-device
+  and slot-to-pin board wiring: **unknown**, settled by a Fuel schematic or a `hinv -v` that names a slot's device and
+  pin. No third published source gives it. The Linux `d - 1` rule is the PIC branch only (section H).
+- **Tezro TI PCI2050 and ICE1724.** Both observed at widget 15 "PCI slot 2" on 4-processor IP53 inventories (700 and
+  800 MHz) and the PCI2050 on a deskside PROM boot; VPro V12 on the same records. One-processor, two-processor, IP59 and
+  rack placement: **unknown**, settled by an inventory from that form (section D).
+- **Onyx 350 disk.** Factory SCSI through the IO9 QLogic `1077:1216` (ISP12160) at IO9 device 3, bus 1 slot 1 (section E).
+- **Onyx 350 serial daughtercard.** Carries two PS/2 and three DB-9 ports. It plugs into the IO9 expansion connector on
+  the interface board (p. 58), and the IO9's IOC4 supplies those ports (four serial and two PS/2 pins, p. 58), so the
+  daughtercard has no PCI function of its own (inferred). Attachment established as stated and drawn (p. 53 figure); part number and any
+  buffer chip on the card: **unknown**, settled by a service photograph or parts list.
+- **IP53 processor tuples.** Distinct assemblies, not one board at three speeds: one part number maps to one clock
+  and cache tuple over counted records ([tezro-fitment](tezro-fitment.md), [R16000 populations](../../devices/r16000/product-populations.md)).
+- **Tezro processor identity.** R16000 revision 2.1 at 700 MHz (PRId 0x0f41) and 2.2 at 800 MHz (0x0f42), 4 MB L2 on the
+  700 MHz board; printed revision established, raw low 16 bits inferred ([R16000](../../devices/r16000/README.md)).
+
 ## A. USB on the IP53 machines
 
 | Product | Answer | Grade and source |
@@ -65,9 +93,12 @@ database snapshot of 2026-10-01.
   (007-4632-001, printed p. 50). established.
 - **Daughtercard part and chip.** Part number, serial chip and the bus it hangs from: unknown. The printed diagram
   (p. 53) shows it on the interface board beside the PS/2 and serial ports.
-- **Where it attaches.** The Tezro rack guide notes that serial ports 2, 3 and 4 and the keyboard and mouse reside on
-  a daughtercard (007-4643-003, footnote to the I/O table). That is established for the Tezro. Applying it to the
-  Onyx 350 is inferred. Which IO9 device, if any, drives the daughtercard's ports is unknown.
+- **Where it attaches.** The Onyx 350 guide says the interface board has IO9 expansion connectors that join the serial
+  daughtercard (p. 58), and that the IOC4 supplies four serial and two PS/2 ports of which three serial and the PS/2
+  ports sit on the daughtercard (p. 58): the card hangs off the IO9's IOC4, established as stated. 
+  The Tezro rack guide notes that serial ports 2, 3 and 4 and the keyboard and mouse reside on
+  a daughtercard (007-4643-003, footnote to the I/O table). That is established for the Tezro. The Onyx 350 case is the
+  guide statement above. The IOC4 is IO9 device 1.
 - **Which IOC4 UART drives which connector.** The IOC4's four UARTs are identical (same block stride, [ioc4 page](../../devices/ioc4/README.md)), and the
   guides name only the connector split (one DB-9 on the IO9, three on the daughtercard; serial 2, 3 and 4 on the daughtercard). No
   held document or binary maps a UART number to a connector: unknown. Grade: unknown. Smallest read-only test: connect a transmitting
@@ -89,7 +120,7 @@ database snapshot of 2026-10-01.
 
 Status: physical wiring unknown; the software rule is resolved in section H.
 
-- **Physical wiring.** unknown. The Fuel guide (007-4480-001) has no interrupt routing table. No schematic is held.
+- **Physical wiring.** unknown, would be settled by a Fuel schematic or an IRIX `hinv -v` naming each slot's device and pin. The Fuel guide (007-4480-001) has no interrupt routing table. No schematic is held.
 - **Software expectation, Linux.** The Linux IP35 PCI layer (`arch/mips/pci/pci-sgipic.c` in the Library's linux-ip35
   tree) maps each PCI interrupt pin to a bridge input through the slot index. The IP53 manual page reads that as INTA
   of device d going to input d minus one, but that branch runs only for a PIC; section H has the XBridge rule.
