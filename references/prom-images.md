@@ -71,6 +71,11 @@ A reconciliation of the firmware directories we hold against the table (2026-12-
 | `io4prom-4.21-SG0001591.bin` (with its flash tool `flashio-SG0001591`, 25364 bytes, sha256 `771eeab0e87ae1d58678285238dba05a7500c178f529f045860b0989123910be`) | 1035936 | monitor 4.21 (IP19, IP21 and IP25) | `7019deaeacfe5476ffb5e80c50181bb4590c39793de2fc722994ccca83d5a4f1` |
 | `io4prom-1.0-graphics-re2-prom.bin` | 211936 | a graphics-related image inside the IO4 patch; not read | `f94b68cfec6731444ce900794e1a732931c062d05c789f3b0a3c09170abea164` |
 
+Boot banner on an Origin 200 run from the 6.5.30 media image: the CPU PROM's version string is "SGI Version 6.156  built 11:27:56 AM Nov 18, 2003" (two spaces
+before "built"), at payload offset `0x6ae58` (`0x1fc6ae58`); the IRIX 6.5-base image's CPU PROM reads "SGI Version 6.11  built 03:19:48 PM Apr 29, 1998" (offset `0xcd2f8`, `0x1fccd2f8`). Both strings
+were read from the images (established). Whether the banner is printed before a console is found, and so reaches a given serial port, depends on console
+selection ([prom-console-selection.md](../platforms/ip27/prom-console-selection.md)).
+
 The monitor labels come from the names of the segments cut from each bundle (the library keeps them beside the bundle), not from a banner read for this table. These are the second-stage monitors that [the Everest PROM page](../platforms/everest/prom-software.md) reads; the CPU boards' own reset PROMs (IP19, IP21, IP25) are not held. No IP19, IP21 or IP25 reset PROM and no graphics-board PROM beyond the last row was found in the directories reconciled here, and the Mips Jazz NT boot ROM files in the library (`NTPROM.RAW` and a patched copy, 262144 bytes each) are not SGI images.
 
 Notes:

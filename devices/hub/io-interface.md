@@ -81,6 +81,14 @@ identification read, `IIO_WCR` low four bits, direct connect, base widget number
   routine read on [the Hub page](README.md)). So the answer to "which Hub register reports the connected widget" is none:
   read the Bridge's widget control through widget 0.
 - Link up is bit 13 of `0x400128` (`IIO_LLP_CSR_IS_UP`); the kernel checks it before reading the widget identification.
+- **What the PROM's I/O discovery reads and chooses.** The PROM (CPU PROM and base I/O PROM share the routine) reads the identification word of widget 0 on
+  the local Hub (offset 4, 32-bit load, with an exception handler: a fault prints "Exception while reading WIDGETID register" and discovery returns
+  without finding any I/O). If the part number is a Bridge it does **not** read a number from anywhere: it picks widget number **8** (the source comment says
+  any number but 0 would do, because 0 has trouble with error handling, and 8 must match what the console discovery uses), reads the identification word again
+  at widget 8's window and runs the Bridge discovery there. The Bridge initialisation then **writes** that number into the Bridge's widget control register
+  (the widget-id field, together with crossbar credit 3), which is where the kernel's later read of the low four bits finds it. A Crossbow instead goes to the
+  crossbar discovery, and a Hub, graphics or other part number has its own arm. Established (6.5.7 source, own words); the 6.156 image was not re-read for this.
+  So on a direct Hub-to-Bridge link the widget a device pointer carries is 8 by PROM choice, and nothing in the Hub reports it.
 
 ## IAlias (widget 1) and what answers it
 

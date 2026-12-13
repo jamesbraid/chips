@@ -147,17 +147,18 @@ this pass. Route: read the master setup loop and the probe in the nested image i
 (nested offset `0xf2591`), `ALL DIAGS PASSED.` (`0xf27c8`) and `WARNING: Could not find brd_ptr
 for nasid = %d` (`0xf2428`) are present.
 
-**Inferred** (not re-read in the verification pass). The boot summary routine prints `ALL DIAGS
-PASSED.` only when nothing was reported. A hub with a nonzero diagnostic result sets a flag that
-prints nothing, so the summary reads `DIAG RESULTS:` and then the end line with no body. A node with
-no processors counts as a node, finds no processor component and sets no flag. A node whose board
+**Source rule (established for the shared library, inferred for 6.210).** The summary routine prints a "HUB IO down" line for any Hub whose diagnostic value is not 0, enabled or not, and
+"ALL DIAGS PASSED." only when no line was printed; it does not produce a bare header. See [the summary rule](../ip27/klconfig-diagnostic-values.md#the-boot-time-diag-results-summary-when-it-prints-a-line-and-when-it-prints-all-diags-passed).
+
+**Inferred** (not re-read in the verification pass). A node with no processors counts as a node, finds
+no processor component and sets no flag of its own; its Hub still gets the "HUB IO down" line if its value is not 0. A node whose board
 record is missing prints the `brd_ptr` warning, so an empty body cannot mean a missing record. The
 earlier citation of a routine "near `0xc0000000130d6af0`" is dropped: that address is a function
 entry, but this pass could not tie it to the three strings, so it was not confirmed as the summary
 routine. Route: find the code that loads the three strings and read it in full.
 
 **Unknown.** The real value of bit 13 on a memory-only Cx node with no I/O brick cabled, and so
-whether its boot summary is empty on real hardware. Also unknown: which PROM test skips the probe
+which summary line it prints on real hardware. Also unknown: which PROM test skips the probe
 for a node that has processors. Route: a real boot summary or a read of the link status word on a
 memory-only Cx-brick, under a read plan that names each register's side effects.
 

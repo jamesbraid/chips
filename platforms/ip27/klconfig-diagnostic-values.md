@@ -53,5 +53,22 @@ code a Hub component with `0x9b` and no other fault has found its **I/O link dow
 For the Origin 3000's headless-node initializer (PROM 6.210) no source is public. The code is shared with the IRIX
 header, so `0x9b` there is the same "LLP down" code. Whether it is a constant for a node that never ran the link test,
 or comes from the same register read, is **unknown**; a trace of the register reads in that initializer, or the same
-read on a real Origin 3900 with a memory-only C-brick, would settle it. The question of why the diagnostic summary
-prints neither "ALL DIAGS PASSED" nor a failing line for such a hub rests on the BASEIO PROM, also unread; unknown.
+read on a real Origin 3900 with a memory-only C-brick, would settle it. The summary rule itself is now read (next section).
+
+## The boot-time "DIAG RESULTS" summary: when it prints a line and when it prints "ALL DIAGS PASSED."
+
+**Established** (the shared summary routine of the 6.5.7 standalone library, used by the CPU PROM and the base I/O PROM; own words). After a header, the routine
+counts nodes, CPUs, memory and routers (enabled and disabled), then prints "DIAG RESULTS:". Then:
+
+1. If the diagnostic level in force is "none", it prints "NO DIAGS WERE RUN!" and skips the per-component lines.
+2. Otherwise each node that collected any fault gets a line per fault. For the Hub the rule is: **the Hub component's diagnostic value is anything other than
+   passed (0)**, whatever the board's enabled and failed flags say. It then prints "/hw/module/M/slot/nS: HUB IO down" and a "Reason:" line with the text for
+   that value. So an enabled, not-failed Hub carrying `0x9b` (155, the LLP-down text) prints the line, because the test is the value, not the flags.
+3. The same pass reports a disabled node board, a disabled CPU A or B, a disabled router, a disabled base I/O board (and its IOC3, Ethernet, SCSI parts).
+4. "ALL DIAGS PASSED." is printed only if none of those set the "bad" flag.
+
+**Zero-CPU (headless) node.** The Hub test runs before the code that looks for a CPU, so a headless Hub with a non-zero diagnostic value still gets its "HUB IO
+down" line; the missing CPU then only adds "WARNING: Could not find a single CPU on nasid = N" and the node is skipped for the CPU counts. A headless Hub with value 0
+adds nothing, so the summary can say "ALL DIAGS PASSED." with no mention of it. A summary with a header and nothing after it is not a path of this source.
+**Inferred** for the Origin 3000 base I/O PROM (6.210), which carries the same strings in the same order (nested offsets `0xf2591` "DIAG RESULTS:", `0xf25a0`
+"NO DIAGS WERE RUN!", `0xf27c8` "ALL DIAGS PASSED.") but whose routine was not located in the image; the source above is for the earlier machines.
