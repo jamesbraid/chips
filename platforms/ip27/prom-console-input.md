@@ -60,6 +60,31 @@ device is opened.
 | Keyboard only | nothing changes: the mouse is always installed, so `ConsoleIn` opens | established |
 | Keyboard on the mouse connector, or the reverse | `check_port` is by identity, not by port, so the ports are assigned by answer; the PROM re-probes if the first byte of a stream looks like the other device (`reinit_kbd`, `reinit_pcms` in the source) | established (source) |
 
+## The console record in the configuration block (uart, config and memory bases)
+
+Also known as the console descriptor, `console_t`, or the console information in the KLCONFIG header (`ch_cons_info`). It holds three
+pointers into the console IOC3's Bridge slot, a baud rate, a flag, a type, the node number, the widget number and the PCI device number.
+The PROM fills it when it finds the console IOC3 (`get_ioc3_console`); the kernel's early start-up reads it.
+
+| Field | Value the PROM stores | Rating |
+|---|---|---|
+| `memory_base` | the IOC3's device window: node window of the widget, plus the Bridge device window for the device number (`0x200000`, `0x400000`, then `0x600000` plus `0x100000` per step from device 2) | established (IRIX 6.5.7m source) |
+| `uart_base` | `memory_base + 0x20178` (IOC3 serial-A block, non-IP22 build) | established (source) |
+| `config_base` | the node window of the widget plus PCI type 0 configuration space for the device number: `0x20000 + device * 0x1000` | established (source) |
+| `type` | the IOC3 type code (`SGI_IOC3`); `baud` 9600 for the first-console record, otherwise the stored `dbaud`; `flag` 1 | established (source) |
+
+The node window of widget `w` on node `n` in the PROM is `0x9200000000000000 + (n << 32) + (w << 24)` (M mode; shift 31 in N mode). The
+kernel form of the same macro routes widget 0 through the node's big window instead. So `config_base` is derivable from the address map with
+no capture: it is the Bridge's type 0 configuration alias for the slot, not the memory window. Worked for an Origin 200 (node 0, Bridge at
+widget 8, IOC3 at device 2): `memory_base = 0x9200000008600000`, `config_base = 0x9200000008022000`. Moving the console to another node
+rewrites all three pointers' node bits and nothing else (`set_console_node`).
+
+Who reads it. The PROM's `ioc3_chip_init` takes `config_base` as a PCI configuration register block and sets bus master and memory space in
+the command register and the latency timer to `0xff00`. The kernel's early IOC3 reset for the master node takes both `config_base` and
+`memory_base`, as two different arguments, so a descriptor with the memory window in `config_base` makes it read PCI identity and command
+registers from memory-space offsets, which are other registers. Rating: established (source). Nothing in a booted guest has been observed
+reading it.
+
 ## What an emulator has to model
 
 For the PROM to take the headless branch it needs only the following from each IOC3 port:

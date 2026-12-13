@@ -62,6 +62,9 @@ serve it, so its rows appear in the census under their own variant and are not d
   RAM at `0x80000`, device windows from `0x200000` (the driver's own buckets: 2 MB at `0x200000` and `0x400000`, 1 MB at
   `0x600000` and at each 1 MB step above). Nothing resolved touches `0x30000` (interrupt acknowledge) or `0xc00000`
   (external flash window).
+- **Console record's configuration base.** On IP27 the console record in the configuration block stores the type 0
+  configuration alias of the console IOC3's slot (`0x20000 + 0x1000 * device` in the widget window), not its device window:
+  [prom-console-input.md](../../platforms/ip27/prom-console-input.md#the-console-record-in-the-configuration-block-uart-config-and-memory-bases).
 
 ## Register inventory
 
