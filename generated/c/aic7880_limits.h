@@ -2,7 +2,7 @@
  * edit, change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 9aba5c9828877637d1ac2506f37913f981c38b7612f553b391e6130568822e3b */
+/* input sha256 210d849abbd0c7690d023da448e589ceebd93c7fe8cda9d61ef7ed5447f0a394 */
 /* Adaptec AIC-7880 SCSI controller on the O2: identity and storage sizes */
 #ifndef AIC7880_LIMIT_GEN_H
 #define AIC7880_LIMIT_GEN_H
@@ -15,7 +15,10 @@
 #define AIC7880_LIMIT_PCI_VENDOR_ID                  0x9004u /* established */
 #define AIC7880_LIMIT_QUEUE_ENTRIES_EXTERNAL         0xffu /* inferred */
 #define AIC7880_LIMIT_QUEUE_ENTRIES_INTERNAL         0x10u /* inferred */
+#define AIC7880_LIMIT_QUEUE_IN_EMPTY_FILL            0xffu /* established */
 #define AIC7880_LIMIT_REGISTER_BLOCK_BYTES           0x100u /* inferred */
+#define AIC7880_LIMIT_RESET_DELAY_ROUNDS             0xfa0u /* established */
+#define AIC7880_LIMIT_SCB_DOORBELL_SCRATCH_OFFSET    0x41u /* established */
 #define AIC7880_LIMIT_SCB_PAGES_EXTERNAL_MAX         0x100u /* inferred */
 #define AIC7880_LIMIT_SCB_PAGES_INTERNAL             0x10u /* inferred */
 #define AIC7880_LIMIT_SCB_PAGE_BYTES                 0x20u /* inferred */

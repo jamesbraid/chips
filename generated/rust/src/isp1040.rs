@@ -1,7 +1,7 @@
 // @generated from devices/isp1040/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 c6f60bd0ad553be96496d3d404604374c4fbab53c331492226b573abf3d0d9b4
+// input sha256 1b573af87aec5375e13412d70123e4e5aad187e4652f5d0e940f5b665d7d0412
 // QLogic ISP1040 family SCSI host adapter (PCI 1077:1020), register and mailbox contract
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -127,14 +127,26 @@ pub mod mailbox {
 pub const ASYNC_BUS_RESET: u32 = 0x8001; // established
 pub const BUSES: u32 = 0x1; // inferred
 pub const DRIVER_SELECTION_TIMEOUT_DEFAULT: u32 = 0xfa; // inferred
+pub const ENTRY_TYPE_COMMAND_A64: u32 = 0x9; // established
+pub const ENTRY_TYPE_STATUS: u32 = 0x3; // established
+pub const OP_ABOUT_FIRMWARE: u32 = 0x8; // established
 pub const OP_BUS_RESET: u32 = 0x18; // established
+pub const OP_DUMP_RAM: u32 = 0x3; // established
 pub const OP_DUMP_RAM_64: u32 = 0xa; // inferred
+pub const OP_EXEC_FIRMWARE: u32 = 0x2; // established
 pub const OP_GET_TARGET_PARAMS: u32 = 0x28; // established
+pub const OP_INIT_REQUEST_QUEUE_64: u32 = 0x52; // established
+pub const OP_INIT_RESPONSE_QUEUE_64: u32 = 0x53; // established
+pub const OP_LOAD_RAM: u32 = 0x1; // established
 pub const OP_LOAD_RAM_64: u32 = 0x9; // inferred
+pub const OP_MAILBOX_REG_TEST: u32 = 0x6; // established
+pub const OP_READ_RAM_WORD: u32 = 0x5; // established
 pub const OP_SET_RESET_DELAY_PARAMS: u32 = 0x3a; // established
 pub const OP_SET_RETRY_COUNT: u32 = 0x32; // established
 pub const OP_SET_SELECTION_TIMEOUT: u32 = 0x31; // established
 pub const OP_SET_TARGET_PARAMS: u32 = 0x38; // established
+pub const OP_VERIFY_CHECKSUM: u32 = 0x7; // established
+pub const OP_WRITE_RAM_WORD: u32 = 0x4; // established
 pub const PCI_REV_1040: u32 = 0x2; // inferred
 pub const PCI_REV_1040A: u32 = 0x3; // inferred
 pub const PCI_REV_1040B: u32 = 0x4; // inferred

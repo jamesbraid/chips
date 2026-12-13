@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "c6f60bd0ad553be96496d3d404604374c4fbab53c331492226b573abf3d0d9b4",
+ "input_sha256": "1b573af87aec5375e13412d70123e4e5aad187e4652f5d0e940f5b665d7d0412",
  "schema": "defs-flat/1",
  "source": "devices/isp1040/registers.toml",
  "profile": "public",
@@ -244,11 +244,43 @@
   {
    "unit": "isp1040",
    "kind": "constant",
+   "name": "ENTRY_TYPE_COMMAND_A64",
+   "value": 9,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "isp1040",
+   "kind": "constant",
+   "name": "ENTRY_TYPE_STATUS",
+   "value": 3,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "isp1040",
+   "kind": "constant",
+   "name": "OP_ABOUT_FIRMWARE",
+   "value": 8,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "isp1040",
+   "kind": "constant",
    "name": "OP_BUS_RESET",
    "value": 24,
    "count": 1,
    "grade": "established",
-   "from": "Linux qla1280 driver header MBC_BUS_RESET; NetBSD isp driver header MBOX_BUS_RESET; OpenBSD qlw driver header QLW_MBOX_BUS_RESET"
+   "from": "Linux qla1280 driver header MBC_BUS_RESET; NetBSD isp driver header MBOX_BUS_RESET; OpenBSD qlw driver header QLW_MBOX_BUS_RESET; IRIX source, qlreset and ql_set_bus_reset"
+  },
+  {
+   "unit": "isp1040",
+   "kind": "constant",
+   "name": "OP_DUMP_RAM",
+   "value": 3,
+   "count": 1,
+   "grade": "established"
   },
   {
    "unit": "isp1040",
@@ -262,11 +294,43 @@
   {
    "unit": "isp1040",
    "kind": "constant",
+   "name": "OP_EXEC_FIRMWARE",
+   "value": 2,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "isp1040",
+   "kind": "constant",
    "name": "OP_GET_TARGET_PARAMS",
    "value": 40,
    "count": 1,
    "grade": "established",
    "from": "Linux qla1280 driver header MBC_GET_TARGET_PARAMETERS and qla1280 driver; NetBSD mailbox table mask 0x03 in and 0x4f out; OpenBSD qlw driver"
+  },
+  {
+   "unit": "isp1040",
+   "kind": "constant",
+   "name": "OP_INIT_REQUEST_QUEUE_64",
+   "value": 82,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "isp1040",
+   "kind": "constant",
+   "name": "OP_INIT_RESPONSE_QUEUE_64",
+   "value": 83,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "isp1040",
+   "kind": "constant",
+   "name": "OP_LOAD_RAM",
+   "value": 1,
+   "count": 1,
+   "grade": "established"
   },
   {
    "unit": "isp1040",
@@ -280,11 +344,27 @@
   {
    "unit": "isp1040",
    "kind": "constant",
+   "name": "OP_MAILBOX_REG_TEST",
+   "value": 6,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "isp1040",
+   "kind": "constant",
+   "name": "OP_READ_RAM_WORD",
+   "value": 5,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "isp1040",
+   "kind": "constant",
    "name": "OP_SET_RESET_DELAY_PARAMS",
    "value": 58,
    "count": 1,
    "grade": "established",
-   "from": "Linux qla1280 driver header MBC_SET_RESET_DELAY_PARAMETERS; NetBSD isp driver header MBOX_SET_RESET_DELAY_PARAMS; NetBSD mailbox table mask 0x07"
+   "from": "Linux qla1280 driver header MBC_SET_RESET_DELAY_PARAMETERS; NetBSD isp driver header MBOX_SET_RESET_DELAY_PARAMS; NetBSD mailbox table mask 0x07; IRIX source, ql_set_reset_delay_parameters"
   },
   {
    "unit": "isp1040",
@@ -302,7 +382,7 @@
    "value": 49,
    "count": 1,
    "grade": "established",
-   "from": "Linux qla1280 driver header MBC_SET_SELECTION_TIMEOUT and qla1280 driver; NetBSD mailbox table mask 0x07; OpenBSD qlw driver"
+   "from": "Linux qla1280 driver header MBC_SET_SELECTION_TIMEOUT and qla1280 driver; NetBSD mailbox table mask 0x07; OpenBSD qlw driver; IRIX source, ql_init_isp, ql_set_defaults and ql_set_selection_timeout"
   },
   {
    "unit": "isp1040",
@@ -312,6 +392,22 @@
    "count": 1,
    "grade": "established",
    "from": "Linux qla1280 driver header MBC_SET_TARGET_PARAMETERS; NetBSD isp driver header MBOX_SET_TARGET_PARAMS; NetBSD mailbox table mask 0x4f"
+  },
+  {
+   "unit": "isp1040",
+   "kind": "constant",
+   "name": "OP_VERIFY_CHECKSUM",
+   "value": 7,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "isp1040",
+   "kind": "constant",
+   "name": "OP_WRITE_RAM_WORD",
+   "value": 4,
+   "count": 1,
+   "grade": "established"
   },
   {
    "unit": "isp1040",

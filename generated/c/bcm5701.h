@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 b5e566b6764828de2a6a84d011da9ac203600b9408a51e1e3144d9e9bdc71c19 */
+/* input sha256 b505277bf91da98c3b5174e924accd9c4234842e5e3da184120556696c330f6d */
 /* Broadcom BCM5701 gigabit Ethernet controller (PCI 14e4:1645), identity and
  * the values IRIX's driver programs */
 #ifndef BCM5701_GEN_H
@@ -20,10 +20,18 @@
 /* established */
 #define BCM5701_FIRMWARE_MAILBOX_MAGIC               0x4b657654u
 #define BCM5701_FIRMWARE_MAILBOX_NIC_ADDRESS         0xb50u /* established */
+#define BCM5701_FIRMWARE_PROGRESS_REGISTER           0x5034u /* established */
+#define BCM5701_INTERRUPT_MAILBOX_0_LOW              0x204u /* established */
+#define BCM5701_IRIX_DMA_FLAG_BYTE_STREAM            0x1000u /* established */
+/* established */
+#define BCM5701_IRIX_DMA_RW_CTRL_5704_PCI            0x769b0480u
+/* established */
+#define BCM5701_IRIX_DMA_RW_CTRL_5704_PCIX           0x769b1280u
 /* established */
 #define BCM5701_IRIX_DMA_RW_CTRL_PCI                 0x765b0480u
 /* established */
 #define BCM5701_IRIX_DMA_RW_CTRL_PCIX                0x764b0080u
+#define BCM5701_IRIX_FIRMWARE_POLL_PASSES            0x2eeu /* established */
 #define BCM5701_IRIX_GRC_MODE_CLEAR                  0x36u /* established */
 /* established */
 #define BCM5701_IRIX_GRC_MODE_SET                    0x10030000u
@@ -43,6 +51,7 @@
 #define BCM5701_IRIX_TX_COAL_TICKS                   0x1194u /* established */
 #define BCM5701_IRIX_TX_MAX_FRAMES                   0x40u /* established */
 #define BCM5701_MAC_ADDRESS_0_OFFSET                 0x410u /* established */
+#define BCM5701_PCISTATE_CONV_PCI_MODE               0x4u /* established */
 #define BCM5701_PCI_DEVICE_ID                        0x1645u /* established */
 #define BCM5701_PCI_VENDOR_ID                        0x14e4u /* established */
 #define BCM5701_PHY_MII_ADDRESS                      0x1u /* established */

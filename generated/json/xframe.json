@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "3f1ba58411bf364f6941e22e5f572e709f77f3c0d7ce1256a016fceffaeb02e0",
+ "input_sha256": "0f5a559c9c14d597da816ced57aefaa892664834893d2c8e7a74c1a1ad745a73",
  "schema": "defs-flat/1",
  "source": "devices/xframe/registers.toml",
  "profile": "public",
@@ -44,11 +44,56 @@
   {
    "unit": "xframe",
    "kind": "constant",
+   "name": "DTX_CONTROL_OFFSET",
+   "value": 2536,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX xg driver object (card initialisation, disassembly); Linux s2io driver"
+  },
+  {
+   "unit": "xframe",
+   "kind": "constant",
    "name": "GENERAL_INT_MASK_ENABLE",
    "value": 0,
    "count": 1,
    "grade": "inferred",
    "from": "Linux s2io driver (general interrupt mask enable value)"
+  },
+  {
+   "unit": "xframe",
+   "kind": "constant",
+   "name": "GENERAL_INT_MASK_OFFSET",
+   "value": 8,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX xg driver object (interrupt routine, disassembly); Linux s2io driver"
+  },
+  {
+   "unit": "xframe",
+   "kind": "constant",
+   "name": "GENERAL_INT_STATUS_OFFSET",
+   "value": 0,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX xg driver object (interrupt routine, disassembly); Linux s2io driver"
+  },
+  {
+   "unit": "xframe",
+   "kind": "constant",
+   "name": "GPIO_CONTROL_OFFSET",
+   "value": 2552,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX xg driver object (card initialisation, disassembly); Linux s2io driver"
+  },
+  {
+   "unit": "xframe",
+   "kind": "constant",
+   "name": "MAC_LINK_UTIL_OFFSET",
+   "value": 8560,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX xg driver object (card initialisation and utilisation setup, disassembly)"
   },
   {
    "unit": "xframe",
@@ -67,6 +112,15 @@
    "count": 1,
    "grade": "inferred",
    "from": "OpenBSD xge driver (MAC error register and its acknowledgement)"
+  },
+  {
+   "unit": "xframe",
+   "kind": "constant",
+   "name": "MDIO_CONTROL_OFFSET",
+   "value": 2528,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX xg driver object (card initialisation, disassembly); Linux s2io driver"
   },
   {
    "unit": "xframe",
@@ -116,6 +170,33 @@
   {
    "unit": "xframe",
    "kind": "constant",
+   "name": "RTI_COMMAND_MEM_OFFSET",
+   "value": 6584,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX xg driver object (receive coalescing table load, disassembly)"
+  },
+  {
+   "unit": "xframe",
+   "kind": "constant",
+   "name": "RTI_DATA1_MEM_OFFSET",
+   "value": 6592,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX xg driver object (receive coalescing table load, disassembly)"
+  },
+  {
+   "unit": "xframe",
+   "kind": "constant",
+   "name": "RTI_DATA2_MEM_OFFSET",
+   "value": 6600,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX xg driver object (receive coalescing table load, disassembly)"
+  },
+  {
+   "unit": "xframe",
+   "kind": "constant",
    "name": "RXD_FIVE_BUFFER_BYTES",
    "value": 64,
    "count": 1,
@@ -139,6 +220,42 @@
    "count": 1,
    "grade": "inferred",
    "from": "Linux s2io driver (receive descriptor layout)"
+  },
+  {
+   "unit": "xframe",
+   "kind": "constant",
+   "name": "RX_COALESCE_COUNT_A_MAX",
+   "value": 16,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX xg driver object (interrupt routine, disassembly)"
+  },
+  {
+   "unit": "xframe",
+   "kind": "constant",
+   "name": "RX_COALESCE_RANGE_A_DEFAULT",
+   "value": 1,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX xg driver object (parameter table in the data section)"
+  },
+  {
+   "unit": "xframe",
+   "kind": "constant",
+   "name": "RX_COALESCE_TIMER_DEFAULT",
+   "value": 330,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX xg driver object (parameter table in the data section)"
+  },
+  {
+   "unit": "xframe",
+   "kind": "constant",
+   "name": "RX_TRAFFIC_INT_OFFSET",
+   "value": 2288,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX xg driver object (interrupt routine, disassembly)"
   },
   {
    "unit": "xframe",
@@ -220,6 +337,15 @@
    "count": 1,
    "grade": "inferred",
    "from": "Linux s2io driver; OpenBSD xge driver; IRIX xg driver object (disassembly)"
+  },
+  {
+   "unit": "xframe",
+   "kind": "constant",
+   "name": "TX_TRAFFIC_INT_OFFSET",
+   "value": 2272,
+   "count": 1,
+   "grade": "established",
+   "from": "IRIX xg driver object (interrupt routine, disassembly)"
   },
   {
    "unit": "xframe",

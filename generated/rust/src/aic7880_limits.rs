@@ -1,7 +1,7 @@
 // @generated from devices/aic7880/registers-extra.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 9aba5c9828877637d1ac2506f37913f981c38b7612f553b391e6130568822e3b
+// input sha256 210d849abbd0c7690d023da448e589ceebd93c7fe8cda9d61ef7ed5447f0a394
 // Adaptec AIC-7880 SCSI controller on the O2: identity and storage sizes
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -12,7 +12,10 @@ pub const PCI_DEVICE_ID: u32 = 0x8078; // established
 pub const PCI_VENDOR_ID: u32 = 0x9004; // established
 pub const QUEUE_ENTRIES_EXTERNAL: u32 = 0xff; // inferred
 pub const QUEUE_ENTRIES_INTERNAL: u32 = 0x10; // inferred
+pub const QUEUE_IN_EMPTY_FILL: u32 = 0xff; // established
 pub const REGISTER_BLOCK_BYTES: u32 = 0x100; // inferred
+pub const RESET_DELAY_ROUNDS: u32 = 0xfa0; // established
+pub const SCB_DOORBELL_SCRATCH_OFFSET: u32 = 0x41; // established
 pub const SCB_PAGES_EXTERNAL_MAX: u32 = 0x100; // inferred
 pub const SCB_PAGES_INTERNAL: u32 = 0x10; // inferred
 pub const SCB_PAGE_BYTES: u32 = 0x20; // inferred

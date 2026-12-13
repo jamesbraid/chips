@@ -2,7 +2,7 @@
 <!-- generated from devices/isp1040/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 c6f60bd0ad553be96496d3d404604374c4fbab53c331492226b573abf3d0d9b4 -->
+<!-- input sha256 1b573af87aec5375e13412d70123e4e5aad187e4652f5d0e940f5b665d7d0412 -->
 <genxml unit="isp1040" prefix="ISP1040" title="QLogic ISP1040 family SCSI host adapter (PCI 1077:1020), register and mailbox contract">
   <doc>The single-channel QLogic SCSI host adapter on the BaseIO and BaseIO-G boards (PCI 1077:1020), as the public drivers use it. Grades say how each item was derived: established means the public driver file or the published standard states it, and inferred means agreeing driver code, a driver's own default, or a reading of the drivers' use of a value. No QLogic programming manual for this part is held here, so the register contract rests on driver agreement, and the reset state of every register is unknown unless a row says otherwise. The bus-reset and selection timing values are the driver's requests, not measured chip behaviour.</doc>
   <struct name="ID_L" size="2" grade="established" from="Linux qla1280 driver header device register layout" register="yes" offset="0x0" access="r" reset="unknown">
@@ -47,14 +47,26 @@
   <constant name="ASYNC_BUS_RESET" value="0x8001" grade="established" from="Linux qla1280 driver header MBA_BUS_RESET and qla1280 driver; NetBSD isp driver header ASYNC_BUS_RESET"/>
   <constant name="BUSES" value="0x1" grade="inferred" from="OpenBSD qlw PCI attach sets one bus for each ISP1040 revision"/>
   <constant name="DRIVER_SELECTION_TIMEOUT_DEFAULT" value="0xfa" grade="inferred" from="Linux qla1280 driver nvram defaults; NetBSD isp driver defaults; OpenBSD qlw driver defaults"/>
-  <constant name="OP_BUS_RESET" value="0x18" grade="established" from="Linux qla1280 driver header MBC_BUS_RESET; NetBSD isp driver header MBOX_BUS_RESET; OpenBSD qlw driver header QLW_MBOX_BUS_RESET"/>
+  <constant name="ENTRY_TYPE_COMMAND_A64" value="0x9" grade="established"/>
+  <constant name="ENTRY_TYPE_STATUS" value="0x3" grade="established"/>
+  <constant name="OP_ABOUT_FIRMWARE" value="0x8" grade="established"/>
+  <constant name="OP_BUS_RESET" value="0x18" grade="established" from="Linux qla1280 driver header MBC_BUS_RESET; NetBSD isp driver header MBOX_BUS_RESET; OpenBSD qlw driver header QLW_MBOX_BUS_RESET; IRIX source, qlreset and ql_set_bus_reset"/>
+  <constant name="OP_DUMP_RAM" value="0x3" grade="established"/>
   <constant name="OP_DUMP_RAM_64" value="0xa" grade="inferred" from="Linux qla1280 driver header MBC_DUMP_RAM_A64_ROM; qla1280 driver selects it for 64-bit DMA builds"/>
+  <constant name="OP_EXEC_FIRMWARE" value="0x2" grade="established"/>
   <constant name="OP_GET_TARGET_PARAMS" value="0x28" grade="established" from="Linux qla1280 driver header MBC_GET_TARGET_PARAMETERS and qla1280 driver; NetBSD mailbox table mask 0x03 in and 0x4f out; OpenBSD qlw driver"/>
+  <constant name="OP_INIT_REQUEST_QUEUE_64" value="0x52" grade="established"/>
+  <constant name="OP_INIT_RESPONSE_QUEUE_64" value="0x53" grade="established"/>
+  <constant name="OP_LOAD_RAM" value="0x1" grade="established"/>
   <constant name="OP_LOAD_RAM_64" value="0x9" grade="inferred" from="Linux qla1280 driver header MBC_LOAD_RAM_A64_ROM; qla1280 driver selects it for 64-bit DMA builds"/>
-  <constant name="OP_SET_RESET_DELAY_PARAMS" value="0x3a" grade="established" from="Linux qla1280 driver header MBC_SET_RESET_DELAY_PARAMETERS; NetBSD isp driver header MBOX_SET_RESET_DELAY_PARAMS; NetBSD mailbox table mask 0x07"/>
+  <constant name="OP_MAILBOX_REG_TEST" value="0x6" grade="established"/>
+  <constant name="OP_READ_RAM_WORD" value="0x5" grade="established"/>
+  <constant name="OP_SET_RESET_DELAY_PARAMS" value="0x3a" grade="established" from="Linux qla1280 driver header MBC_SET_RESET_DELAY_PARAMETERS; NetBSD isp driver header MBOX_SET_RESET_DELAY_PARAMS; NetBSD mailbox table mask 0x07; IRIX source, ql_set_reset_delay_parameters"/>
   <constant name="OP_SET_RETRY_COUNT" value="0x32" grade="established" from="Linux qla1280 driver header MBC_SET_RETRY_COUNT and qla1280 driver; NetBSD mailbox table mask 0xc7"/>
-  <constant name="OP_SET_SELECTION_TIMEOUT" value="0x31" grade="established" from="Linux qla1280 driver header MBC_SET_SELECTION_TIMEOUT and qla1280 driver; NetBSD mailbox table mask 0x07; OpenBSD qlw driver"/>
+  <constant name="OP_SET_SELECTION_TIMEOUT" value="0x31" grade="established" from="Linux qla1280 driver header MBC_SET_SELECTION_TIMEOUT and qla1280 driver; NetBSD mailbox table mask 0x07; OpenBSD qlw driver; IRIX source, ql_init_isp, ql_set_defaults and ql_set_selection_timeout"/>
   <constant name="OP_SET_TARGET_PARAMS" value="0x38" grade="established" from="Linux qla1280 driver header MBC_SET_TARGET_PARAMETERS; NetBSD isp driver header MBOX_SET_TARGET_PARAMS; NetBSD mailbox table mask 0x4f"/>
+  <constant name="OP_VERIFY_CHECKSUM" value="0x7" grade="established"/>
+  <constant name="OP_WRITE_RAM_WORD" value="0x4" grade="established"/>
   <constant name="PCI_REV_1040" value="0x2" grade="inferred" from="OpenBSD qlw PCI attach revision table"/>
   <constant name="PCI_REV_1040A" value="0x3" grade="inferred" from="OpenBSD qlw PCI attach revision table"/>
   <constant name="PCI_REV_1040B" value="0x4" grade="inferred" from="OpenBSD qlw PCI attach revision table"/>

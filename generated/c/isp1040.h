@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 c6f60bd0ad553be96496d3d404604374c4fbab53c331492226b573abf3d0d9b4 */
+/* input sha256 1b573af87aec5375e13412d70123e4e5aad187e4652f5d0e940f5b665d7d0412 */
 /* QLogic ISP1040 family SCSI host adapter (PCI 1077:1020), register and mailbox
  * contract */
 #ifndef ISP1040_GEN_H
@@ -123,14 +123,26 @@
 #define ISP1040_ASYNC_BUS_RESET                      0x8001u /* established */
 #define ISP1040_BUSES                                0x1u /* inferred */
 #define ISP1040_DRIVER_SELECTION_TIMEOUT_DEFAULT     0xfau /* inferred */
+#define ISP1040_ENTRY_TYPE_COMMAND_A64               0x9u /* established */
+#define ISP1040_ENTRY_TYPE_STATUS                    0x3u /* established */
+#define ISP1040_OP_ABOUT_FIRMWARE                    0x8u /* established */
 #define ISP1040_OP_BUS_RESET                         0x18u /* established */
+#define ISP1040_OP_DUMP_RAM                          0x3u /* established */
 #define ISP1040_OP_DUMP_RAM_64                       0xau /* inferred */
+#define ISP1040_OP_EXEC_FIRMWARE                     0x2u /* established */
 #define ISP1040_OP_GET_TARGET_PARAMS                 0x28u /* established */
+#define ISP1040_OP_INIT_REQUEST_QUEUE_64             0x52u /* established */
+#define ISP1040_OP_INIT_RESPONSE_QUEUE_64            0x53u /* established */
+#define ISP1040_OP_LOAD_RAM                          0x1u /* established */
 #define ISP1040_OP_LOAD_RAM_64                       0x9u /* inferred */
+#define ISP1040_OP_MAILBOX_REG_TEST                  0x6u /* established */
+#define ISP1040_OP_READ_RAM_WORD                     0x5u /* established */
 #define ISP1040_OP_SET_RESET_DELAY_PARAMS            0x3au /* established */
 #define ISP1040_OP_SET_RETRY_COUNT                   0x32u /* established */
 #define ISP1040_OP_SET_SELECTION_TIMEOUT             0x31u /* established */
 #define ISP1040_OP_SET_TARGET_PARAMS                 0x38u /* established */
+#define ISP1040_OP_VERIFY_CHECKSUM                   0x7u /* established */
+#define ISP1040_OP_WRITE_RAM_WORD                    0x4u /* established */
 #define ISP1040_PCI_REV_1040                         0x2u /* inferred */
 #define ISP1040_PCI_REV_1040A                        0x3u /* inferred */
 #define ISP1040_PCI_REV_1040B                        0x4u /* inferred */

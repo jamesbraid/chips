@@ -1,7 +1,7 @@
 """generated from devices/aic7880/registers-extra.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 9aba5c9828877637d1ac2506f37913f981c38b7612f553b391e6130568822e3b
+input sha256 210d849abbd0c7690d023da448e589ceebd93c7fe8cda9d61ef7ed5447f0a394
 Adaptec AIC-7880 SCSI controller on the O2: identity and storage sizes"""
 
 UNIT = 'aic7880_limits'
@@ -10,7 +10,7 @@ WORDS = {}
 FIELDS = {}
 ENUMS = {}
 FIELD_ENUM = {}
-CONSTANTS = {'DATA_FIFO_BYTES': {'value': 256, 'count': 1, 'stride': 1}, 'PCI_DEVICE_ID': {'value': 32888, 'count': 1, 'stride': 1}, 'PCI_VENDOR_ID': {'value': 36868, 'count': 1, 'stride': 1}, 'QUEUE_ENTRIES_EXTERNAL': {'value': 255, 'count': 1, 'stride': 1}, 'QUEUE_ENTRIES_INTERNAL': {'value': 16, 'count': 1, 'stride': 1}, 'REGISTER_BLOCK_BYTES': {'value': 256, 'count': 1, 'stride': 1}, 'SCB_PAGES_EXTERNAL_MAX': {'value': 256, 'count': 1, 'stride': 1}, 'SCB_PAGES_INTERNAL': {'value': 16, 'count': 1, 'stride': 1}, 'SCB_PAGE_BYTES': {'value': 32, 'count': 1, 'stride': 1}, 'SCRATCH_RAM_BYTES': {'value': 64, 'count': 1, 'stride': 1}, 'SCSI_FIFO_BYTES': {'value': 16, 'count': 1, 'stride': 1}, 'SEQUENCER_WORDS': {'value': 512, 'count': 1, 'stride': 1}, 'SEQUENCER_WORD_BITS': {'value': 29, 'count': 1, 'stride': 1}, 'SEQUENCER_WORD_BYTES': {'value': 4, 'count': 1, 'stride': 1}}
+CONSTANTS = {'DATA_FIFO_BYTES': {'value': 256, 'count': 1, 'stride': 1}, 'PCI_DEVICE_ID': {'value': 32888, 'count': 1, 'stride': 1}, 'PCI_VENDOR_ID': {'value': 36868, 'count': 1, 'stride': 1}, 'QUEUE_ENTRIES_EXTERNAL': {'value': 255, 'count': 1, 'stride': 1}, 'QUEUE_ENTRIES_INTERNAL': {'value': 16, 'count': 1, 'stride': 1}, 'QUEUE_IN_EMPTY_FILL': {'value': 255, 'count': 1, 'stride': 1}, 'REGISTER_BLOCK_BYTES': {'value': 256, 'count': 1, 'stride': 1}, 'RESET_DELAY_ROUNDS': {'value': 4000, 'count': 1, 'stride': 1}, 'SCB_DOORBELL_SCRATCH_OFFSET': {'value': 65, 'count': 1, 'stride': 1}, 'SCB_PAGES_EXTERNAL_MAX': {'value': 256, 'count': 1, 'stride': 1}, 'SCB_PAGES_INTERNAL': {'value': 16, 'count': 1, 'stride': 1}, 'SCB_PAGE_BYTES': {'value': 32, 'count': 1, 'stride': 1}, 'SCRATCH_RAM_BYTES': {'value': 64, 'count': 1, 'stride': 1}, 'SCSI_FIFO_BYTES': {'value': 16, 'count': 1, 'stride': 1}, 'SEQUENCER_WORDS': {'value': 512, 'count': 1, 'stride': 1}, 'SEQUENCER_WORD_BITS': {'value': 29, 'count': 1, 'stride': 1}, 'SEQUENCER_WORD_BYTES': {'value': 4, 'count': 1, 'stride': 1}}
 TESTS = []
 
 
