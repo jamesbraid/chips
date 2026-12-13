@@ -67393,25 +67393,25 @@
       "understood_with_open": 154
     },
     {
-      "done": 64,
+      "done": 76,
       "grades": {
         "located": 1,
-        "named-only": 22,
+        "named-only": 10,
         "no-software-dependency": 0,
-        "understood": 64,
+        "understood": 76,
         "undocumented": 0
       },
       "out_of_scope": 0,
       "partial": 1,
-      "pct_done": "73.6",
+      "pct_done": "87.4",
       "pct_mentioned": "100.0",
-      "pct_partial_or_done": "74.7",
+      "pct_partial_or_done": "88.5",
       "reused": 0,
       "rows": 87,
       "table": "mmio",
       "templated": 0,
-      "to_do": 22,
-      "understood_distinct": 62,
+      "to_do": 10,
+      "understood_distinct": 74,
       "understood_with_open": 2,
       "unresolved_sites": 23
     },

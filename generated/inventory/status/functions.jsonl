@@ -194,7 +194,7 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":383,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":384,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":385,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":386,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":386,"section":"Register inventory","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":388,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":389,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":390,"section":"Caches and Status.IsC, SwC","state":"To do"}
@@ -692,7 +692,7 @@
 {"doc":"questions/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":1245,"section":"9. Directory mode and ECC mode","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":1246,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":1247,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
-{"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":1248,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":1248,"section":"Register inventory","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"understood","row":1249,"section":"Readings: `IP27/unix`","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":1251,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":1252,"section":"1. What the shipped kernel does (established code)","state":"To do"}
@@ -3227,8 +3227,8 @@
 {"doc":"devices/octane-digital-video/README.md#197-video-in-a-window-question-b","grade":"named-only","row":12140,"section":"19.7 Video in a window (question b)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":12188,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"platforms/ip35/xio-graphics-dma.md#1-facts","grade":"named-only","row":12189,"section":"1. Facts","state":"To do"}
-{"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":12190,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
-{"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":12192,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":12190,"section":"Register inventory","state":"To do"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":12192,"section":"Register inventory","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":12193,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":12194,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"","grade":"named-only","row":12197,"section":"","state":"To do"}
@@ -5468,7 +5468,7 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":18818,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":18819,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":18820,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18821,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":18821,"section":"Register inventory","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18823,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":18824,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":18825,"section":"Caches and Status.IsC, SwC","state":"To do"}
@@ -5966,7 +5966,7 @@
 {"doc":"questions/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":19680,"section":"9. Directory mode and ECC mode","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19681,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":19682,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
-{"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":19683,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":19683,"section":"Register inventory","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19684,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":19686,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":19687,"section":"1. What the shipped kernel does (established code)","state":"To do"}
@@ -7727,7 +7727,7 @@
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"understood","row":32328,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"Done"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":32329,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":32330,"section":"What the IRIX kernel does with it","state":"Partial"}
-{"doc":"devices/heart/README.md#which-vector-irix-gives-a-device-interrupt-6530-kernel-read-in-the-listing","grade":"named-only","row":32331,"section":"Which vector IRIX gives a device interrupt (6.5.30 kernel, read in the listing)","state":"To do"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":32331,"section":"Register inventory","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"understood","row":32332,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Done"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":32333,"section":"Window and how it is reached","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":32334,"section":"Readings: `IP30/unix`","state":"To do"}
@@ -7749,7 +7749,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":32361,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":32362,"section":"Other rows","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":32363,"section":"Other rows","state":"To do"}
-{"doc":"platforms/ip30/dual-processor.md#g2-processor-disable-bits-mode-6360","grade":"named-only","row":32366,"section":"G2. Processor-disable bits, MODE 63:60","state":"To do"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":32366,"section":"Register inventory","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"understood","row":32367,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Done"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":32368,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"platforms/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":32369,"section":"What the IRIX kernel does with it","state":"Partial"}
@@ -7878,7 +7878,7 @@
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":32639,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":32651,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":32652,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":32653,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":32653,"section":"Register inventory","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":32655,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":32656,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":32657,"section":"Secondary cache sizing (established)","state":"To do"}
@@ -7937,7 +7937,7 @@
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":32818,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-os.a-vmdump.o.md#readings-ip35usrcpusysgenip35bootosavmdumpo","grade":"named-only","row":32819,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/os.a(vmdump.o)`","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":32823,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
-{"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":32824,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":32824,"section":"Register inventory","state":"To do"}
 {"doc":"devices/int2/README.md#which-cpu-interrupt-each-output-drives","grade":"named-only","row":32829,"section":"Which CPU interrupt each output drives","state":"To do"}
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":32858,"section":"Interrupts","state":"To do"}
 {"doc":"","grade":"named-only","row":32866,"section":"","state":"To do"}
@@ -7957,7 +7957,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":32904,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"questions/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":32908,"section":"9. Directory mode and ECC mode","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":32909,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
-{"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":32910,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":32910,"section":"Register inventory","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"understood","row":32911,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":32913,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":32914,"section":"1. What the shipped kernel does (established code)","state":"To do"}
@@ -12190,7 +12190,7 @@
 {"doc":"platforms/ip30/dual-processor.md#g8-nmi","grade":"named-only","row":49999,"section":"G8. NMI","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":50000,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"platforms/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":50001,"section":"What the IRIX kernel does with it","state":"Partial"}
-{"doc":"devices/heart/README.md#which-vector-irix-gives-a-device-interrupt-6530-kernel-read-in-the-listing","grade":"named-only","row":50002,"section":"Which vector IRIX gives a device interrupt (6.5.30 kernel, read in the listing)","state":"To do"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":50002,"section":"Register inventory","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"understood","row":50003,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Done"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":50004,"section":"Window and how it is reached","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":50005,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
@@ -12341,7 +12341,7 @@
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":50310,"section":"1. The mode word and HEART","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":50322,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":50323,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":50324,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":50324,"section":"Register inventory","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":50326,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":50327,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":50328,"section":"Secondary cache sizing (established)","state":"To do"}
@@ -12400,7 +12400,7 @@
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":50489,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-os.a-vmdump.o.md#readings-ip35usrcpusysgenip35bootosavmdumpo","grade":"named-only","row":50490,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/os.a(vmdump.o)`","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":50494,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
-{"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":50495,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":50495,"section":"Register inventory","state":"To do"}
 {"doc":"devices/int2/README.md#which-cpu-interrupt-each-output-drives","grade":"named-only","row":50500,"section":"Which CPU interrupt each output drives","state":"To do"}
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":50529,"section":"Interrupts","state":"To do"}
 {"doc":"","grade":"named-only","row":50537,"section":"","state":"To do"}
@@ -12420,7 +12420,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":50575,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"questions/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":50579,"section":"9. Directory mode and ECC mode","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":50580,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
-{"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":50581,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":50581,"section":"Register inventory","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":50582,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":50584,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":50585,"section":"1. What the shipped kernel does (established code)","state":"To do"}
@@ -15613,7 +15613,7 @@
 {"doc":"questions/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":66215,"section":"9. Directory mode and ECC mode","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66216,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":66217,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
-{"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":66218,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":66218,"section":"Register inventory","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":66221,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":66222,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":66226,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -15621,7 +15621,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":66248,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":66254,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":66255,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":66256,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":66256,"section":"Register inventory","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":66258,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":66259,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":66260,"section":"Secondary cache sizing (established)","state":"To do"}
@@ -18961,7 +18961,7 @@
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83701,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":83702,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":83703,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83704,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":83704,"section":"Register inventory","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83706,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":83707,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":83708,"section":"Caches and Status.IsC, SwC","state":"To do"}
@@ -19440,7 +19440,7 @@
 {"doc":"questions/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":84509,"section":"9. Directory mode and ECC mode","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":84510,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":84511,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
-{"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":84512,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":84512,"section":"Register inventory","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":84513,"section":"Graded register table","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":84515,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":84516,"section":"1. What the shipped kernel does (established code)","state":"To do"}
@@ -21578,7 +21578,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":106942,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_me.o.md#readings-ip32usrcpusysgenip32bootif_meo","grade":"named-only","row":106949,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_me.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":106950,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
-{"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":106951,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":106951,"section":"Register inventory","state":"To do"}
 {"doc":"","grade":"named-only","row":106953,"section":"","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":106955,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip20/README.md#secondary-cache-sizing-established","grade":"named-only","row":106956,"section":"Secondary cache sizing (established)","state":"To do"}
