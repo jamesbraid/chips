@@ -1,5 +1,7 @@
 # DS1685/DS1687 real-time clock and battery-backed RAM
 
+Note: the Origin 200/2000 BaseIO does not carry a DS1685 or DS1687; its time-of-day part is a DS1386 or M48T35 on the IOC3 byte bus, covered with its year base and blank-part behaviour on [the DS1286 page](../ds1286/README.md#ds1386-and-m48t35-on-the-origin-2002000-ip27-year-pivot-and-the-fresh-chip-question).
+
 The Octane and Octane2 system boards (IP30) carry a Dallas real-time clock with 242 bytes of
 battery-backed user RAM. The sources call the die DS1685 and the same die in its sealed package
 (with the crystal and cell) DS1687. The sources place it behind two byte-wide ports on the IOC3's byte

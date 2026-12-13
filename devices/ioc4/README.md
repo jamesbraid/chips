@@ -23,6 +23,13 @@ The UART input clock: [uart-clock.md](uart-clock.md).
 Census: [census/](census/census.md) (`census.tsv`, `fields.tsv`, `context.tsv`, `census-sites.tsv`), config
 [`tools/configs/ioc4.json`](../../tools/configs/ioc4.json), header [`generated/c/ioc4.h`](../../generated/c/ioc4.h).
 
+## Short answers (registers `0x20`, `0x28` and the serial control word)
+
+- **`0x28` is the external interrupt output register** (the IOC4 counterpart of the IOC3's `0x2c`): bits 15:0 pulse interval, 18:16 mode (7 toggle), bit 30 diagnostic, bit 31 output. The kernel only writes 0 to it when it connects the external interrupt handler and never reads it. The IP35 PROM reads it and writes it back with bit 30 cleared during start-up, so the read must complete without a fault; no code checks the value read, so a register that reads as written and keeps bit 30 clear satisfies firmware and IRIX. Modes 0 to 6 and what bit 30 does are unknown. **Inferred** (the layout is the public Linux driver's), **established** for the accesses. See [PROM accesses](#prom-accesses-to-0x20-0x28-0x30-0x34-0x38-established-as-code-roles-inferred).
+- **`0x20` is not read-only.** It is the control register: bits 3:0 (byte-bus strobe width) are read-write, and the firmware and the kernel write `0xf` to it (the PROM also writes 1, then 0, and 8). Bits 9:4 report the requester currently granted the bus and the no-serial-request and no-ATA-request flags; they are status and a write to them has no known effect. The serial reset routine polls bit 7 (no serial request) after a port reset, so the model must set it when no serial engine wants the bus.
+- **Serial control word bit `0x20000` (bit 17) is hardware flow control enable**, not a transceiver mode: the PROM writes `0x100201ff` and `0x000201ff` to all four ports (flow control on, receive high-water mark `0x1ff`, ring DMA enable on in the first and off in the second). **Established** as code; the bit meaning is the public driver's.
+- **"DMA disabled on port 0 with ring work pending"** is a normal transient, not a fault: IRIX (as for the IOC3) stores transmit entries into the ring and advances the producer index with ring DMA enable (bit 28) clear when transmit is disabled, and the PROM clears bit 28 after zeroing the producer and consumer words. Nothing may move until bit 28 is set; the guest sets it when it starts transmit or enables receive. **Established** for the IOC3 driver path (see the [IOC3 page](../ioc3/README.md#short-answers)); the IOC4 driver uses the same ring protocol per the public driver (not re-read for this point).
+
 ## What this census covers, and what it does not
 
 - The drivers keep the window pointer in a per-device record (`ioc4_attach` stores it at record +16); the scan seeds each record
