@@ -1,8 +1,11 @@
 # NEC µPD720101 USB 2.0 host controller (the Altix 330's "NEC USB Host Controller"), under ohci-pci and ehci-pci
 
+Also searched as: NEC USB OHCI/EHCI, NEC USB Host Controller, uPD72010x, `ohci-pci`, `ehci-pci`.
+
 The µPD720101 is NEC's three-function USB 2.0 host controller (two OHCI cores and one EHCI core), and the working identification of the Altix 330's USB host. Mode: **partly spec-backed**. NEC's data sheet for the µPD720101 is held (`S16265EJ4V0DS`, 4th edition, June 2004). It
 describes the chip's structure, pins and port routing, and carries no register map and no PCI ids: both are in the
-µPD720101 user's manual `S16336E`, which is not held. The register interface behind those functions is the published
+µPD720101 user's manual `S16336E`, which is public; the PCI configuration and EHCI capability words read from it are
+in "The user's manual" below. The register interface behind those functions is the published
 OpenHCI 1.0a and EHCI 1.0 interface; the OpenHCI specification is held and used on
 [the Lucent OHCI page](../lucent_ohci/README.md); the EHCI specification is not held and is not read here. Linux
 supplies the rest.
@@ -45,7 +48,9 @@ Sources, each cited where used:
 | Port routing | EHCI sees every port; OHCI #1 takes ports 1, 3, 5 and OHCI #2 ports 2, 4 | established (`p.3@S16265EJ4V0DS`) |
 | Interrupts | INTA = OHCI #1, INTB = OHCI #2, INTC = EHCI | established (`p.3@S16265EJ4V0DS`); observed on the 330 as A, B, C |
 | NEC quirks in Linux | one OHCI quirk (restart on unrecoverable error) for `1033:0035`; one EHCI setting (`need_io_watchdog = 0`) for vendor NEC | software expectation |
-| PCI revisions, BAR sizes, subsystem ids | not seen | unknown |
+| PCI revisions, BAR sizes of the chip | OHCI revision `0x43` with a 4 KB BAR; EHCI revision `0x04` with a 256-byte BAR | established for the chip (the user's manual, tables below) |
+| What a 330 would still have to show | that its part is a µPD720101 and not a 720100A (no id was printed), the subsystem ids (the chip loads them from a serial ROM, default `1033:0035` and `1033:00e0`), and the enabled port count | Unknown: would be settled by `lspci -nnvv` and `/sys/bus/usb/devices/usb*/maxchild` of a 330 |
+| What `ohci-pci` and `ehci-pci` need | class codes `0x0c0310` and `0x0c0320`, a memory BAR per function, one INTx pin per function, OpenHCI and EHCI register behaviour; nothing NEC-specific beyond the two quirks above | software expectation (sections below) |
 
 ## What the real 330 showed
 
@@ -189,10 +194,9 @@ Origin 350, Onyx 350 or Tezro IO9 stay **unknown**: the defaults above are the p
 | What | What would settle it |
 |---|---|
 | Whether the part is a µPD720101 or a µPD720100/A | `lspci -nnvv` of a 330 (revision ids, EHCI `HCIVERSION` 0x0100 versus 0x0095) |
-| PCI revisions of the three functions, subsystem ids, BAR sizes | the same `lspci -vv` |
+| Subsystem ids and serial-ROM contents of the 330's part (the revisions and BAR sizes of the chip are in the manual tables above) | the same `lspci -vv` |
 | Enabled port count and which ports are wired out | `/sys/bus/usb/devices/usb*/maxchild` of a 330; `HCSPARAMS` |
 | `N_PCC`, and NDP of each OHCI core | register dump of a 330 (`ohci-pci` debugfs, `ehci_dbg`) |
-| Which firmware sets the 30 MHz or 48 MHz clock | the PROM's PCI initialisation of this device; the user's manual `S16336E` |
-| The µPD720101 user's manual's PCI configuration section | acquiring `S16336E` |
+| Which firmware sets the 30 MHz or 48 MHz clock | the PROM's PCI initialisation of this device |
 
 Not yet independently reviewed.
