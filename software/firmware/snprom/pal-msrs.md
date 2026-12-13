@@ -40,6 +40,18 @@ serialisation instruction when ordering matters. The code treats MSRs as process
 bits by read-modify-write, writes constants to blocks of consecutive indices, and polls bits for completion. The indices used are
 0, 3 to 32, 154 and 392 to 1779 (see the table); 1000 and up is the range the Itanium 2 PAL uses for nearly everything.
 
+## Short answers: msr 0, 212, 1225 and 1632
+
+Also searched as: Itanium 2 model-specific registers, MSR 212, 1225, 0 and 1632. Detail and addresses are in the sections below; this
+table says what is known and what is not. A text search of the held Itanium manuals (the SDM rev 2.3 volumes 1 to 4, the Itanium 2 reference manual 251110 and its specification update 251141, the hardware developer's manual 251109, the dual-core update, the error-handling and interrupt guides) finds no `msr[]` register index; the SDM mentions only the IA-32 model-specific register space. So no hardware meaning is established for any bit.
+
+| MSR | What the code does (established) | Reading (inferred) | Unknown, and what would settle it |
+|---|---|---|---|
+| 0 | Written 9 times in the generic PAL_A (0 once at `0xFFFF8406`, `r30` eight times in the save blocks); read 19 times in each processor-specific PAL_A, which tests bits 5, 6, 7, 10, 11, 14, 15, 20, 21, 22 and 23; PAL_B saves and restores `ar.unat` and `r30` through it | A PAL scratch slot that also carries a flag word from the generic to the processor-specific PAL_A | What `r30` holds at the entry vectors and what each tested bit means; the caller's `r30` at the PAL entries is a platform contract no held document states |
+| 212 | Written 0 by the reset stub at `0xFFFF83C0`; never read in PAL_A; PAL_B has one routine that sets bit 0 and one that clears it, each polling bit 40 until clear | Bit 0 is a mode enable, reset to 0; bit 40 a busy flag | What the mode is; an Intel register description, or a behaviour test on a real CPU (set bit 0, observe) |
+| 1225 | Written 4 by the reset stub at `0xFFFF83D0` before the first `br.ia`; read by the processor-specific PAL_A and by PAL_B, which branch on bits 14 and 2; PAL_B routines write 1 and then 256 values to msr 1224 | Selects the state of a microcode-patch mechanism; bits 2 and 14 gate whether the `br.ia` service runs | Each bit's meaning; an Intel register description |
+| 1632 | Written with its own index (`0x660`) first thing in each processor-specific PAL_A; zeroed with 1633 to 1635 in the PAL_B reset continuation; never read anywhere | Write-only "arm" register; a model needs only to accept the write | Whether any hardware effect follows; an Intel register description |
+
 ## Entry points of the generic PAL_A that touch MSRs (established)
 
 The vector bundles at `0xFFFFFF50` to `0xFFFFFFB0` branch as follows (read from the bundles): `0xFFFFFF50` and `0xFFFFFF60` return through `b0`;

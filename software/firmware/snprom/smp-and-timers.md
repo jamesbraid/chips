@@ -170,6 +170,16 @@ Every value is read, not asserted. "Expected" is what the recovered path needs; 
 
 **Unimplemented MSR accesses in an emulator run (2026-11-21, stock PROM boot).** The model logged accesses to msr 1536, 1559, 1730, 1212, 1552, 1505, 1509 and 1558. The log gives no values. In the table above: 1505, 1509 (the classifier range), 1558 and 1730. Not in the table: 1536 (L3 geometry, [pal-cache-info.md](pal-cache-info.md)), 1559, 1552 and 1212 (the poll in [pal-instructions.md](pal-instructions.md)). [pal-msrs.md](pal-msrs.md) lists the access sites of all of them but no meaning. Add rows for these before an S4 run relies on them.
 
+**Which of these MSRs an ordinary boot touches, and what comes back (msr 1640, 1558, 1417, 1087, 1039, 1505 to 1512).** Decoded sites, from the access table in [pal-msrs.md](pal-msrs.md); no run of a real processor is held.
+
+| MSR | Touched outside a machine check (established as code; that the path runs on every boot is inferred) | Values read back |
+|---|---|---|
+| 1640 | read-modify-write with bit 54 set, then cleared, around performance-monitor and halt windows (PAL 520, PAL_HALT_LIGHT and PAL_HALT use it); bit 57 is tested in the vector 255 interrupt path; bit 56 is tested only at the machine-check and INIT entries | Unknown. Code that clears bit 54 after setting it implies the window opens with it clear (inferred) |
+| 1505 to 1512 | written 0 by the PAL_B reset continuation (the stub at PAL_B `+0x10060`); read by the vector 255 path (1505, 1506) and by the rendezvous classifier | 0 after the reset write (established for the write); the classifier tests of the read-back are unknown in meaning |
+| 1558, 1417, 1087, 1039 | read and written in PAL_A (1039 and 1558) and PAL_B, and decoded in the machine-check and interrupt classifiers; PAL_B accesses are not proved to run on a boot with no error | Unknown |
+
+Unknown: the value any of these returns on silicon outside a machine check. A read-back needs a processor-bus capture or a debug-port trace of the PAL's reads on a real SHub 1 Altix with a stock PROM, or an Intel document naming the registers; a model's reads are model behaviour, not evidence.
+
 Reading the log: `msr[1640]` bit 56 clear ends in PAL's common error exit (r30 = 2); bit 57 set is a check inside PAL; bit 53 set forces uncontained; a zero pointer in bits 49:9 ends with r13 = 10; PSP us = 1 or cm = 1 or an IIP outside the range means SAL does not resume and hands the check to the OS_MCA entry or its fatal path.
 
 ## 5. Processor ids (cr.lid) and IPI pids
