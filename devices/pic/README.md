@@ -1262,6 +1262,17 @@ What the hardware does when a protected configuration read finds no device, from
 | Where does the error interrupt go? | To the SHub through the error interrupt SGI allocates later (late error set-up, above). The PROM clears bits 11, 34 and 44 first so a probe does not raise it, which is also why SGI added the masking: without it a probe produced a fatal bridge error report. | inferred |
 | Does the status latch while the enable bit is clear? | Not shown. SGI's code reads the view with the enable bit already cleared and expects the bit set, so the view latches regardless of the enable. Whether `+0x100` does too, and whether the PROM's `0x40` leaves bit 11 set there for the later error enable to find, is not settled. | unknown |
 
+### The same read on an IP35 (MIPS) host such as the Tezro
+
+The roughly fifty "bus error on uncached read32" lines in a Tezro boot at physical addresses `0x0b02x000`, `0x0b82x000`,
+`0x0f02x000` and `0x0f82x000` are not probes of empty XIO widgets. They are protected PCI configuration reads of empty
+device slots inside the two PICs (widgets `0xb` and `0xf`: head 0 at `0x20000` plus the device number times `0x1000`,
+head 1 `0x800000` higher). Whether a real Tezro faults on such a read is **inferred** (an unclaimed configuration cycle
+ends in a master timeout, and both the PROM and the kernel accept a fault as "absent"); no capture of the processor or PIC
+state exists. Unknown: whether an empty slot returns all ones instead of faulting. A configuration read of an empty slot
+followed by reads of the same head's `+0x104` and `+0x174` would settle it. The code reading is in
+[the boot-probe question](../../questions/ip35-boot-probe-registers.md#5-failed-configuration-reads-at-a-pic).
+
 ### What the PROM needs from the model
 
 The PROM registers a recovery range because the read can machine-check; with a plain all-ones return it would not need one. The check path (`0xffa01020` to `0xffa02ff0` to `0xffa07230`, read in Ghidra again for this section) recovers only when all of these hold:
