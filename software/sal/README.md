@@ -108,7 +108,7 @@ Used only when the DSDT revision is below 0x20101.
 
 | Number | Name | Arguments | Results |
 |---|---|---|---|
-| `0x0200005f` | `SN_SAL_IOIF_INIT` | none | status and v0 both must be 0 or the kernel panics. The PROM performs its early I/O setup and builds the ACPI namespace. |
+| `0x0200005f` | `SN_SAL_IOIF_INIT` | none | status and v0 both must be 0 or the kernel panics. The PROM performs its early I/O setup and builds the ACPI namespace. The PROM returns r8 = r9 = 0 and needs no `0x66` call first; the kernel's ACPI-versus-direct choice is made earlier from the DSDT OEM revision, not from this call or any feature bit ([short answers](../linux/sn2-early-boot.md#io-discovery-in-sn2-kernels)). |
 
 The PROM supplies a DSDT whose devices include `SGIHUB` (one per SHub), `SGITIO` (one per TIO), each PCI root bus and each device on them. The kernel reads a "vendor typed" resource out of each device's `_CRS` with the vendor UUID bytes `2c c6 a6 fe 9c 44 da 11 a2 7c 08 00 69 13 ea 51` (subtype 0). The payload after the UUID is exactly one 8-byte physical pointer: to a `hubdev_info` for a hub or TIO, to a `pcibus_bussoft` for a root bus, to a `pcidev_info` (which in turn holds a pointer to an `sn_irq_info`) for a device. A length other than eight bytes is rejected. The kernel also reads `_BBN` of the parent for the bus number and `_ADR` for the devfn to match a PCI device to its descriptor, and the hotplug driver calls slot enable and disable that return an SSDT.
 
