@@ -233,7 +233,11 @@ and, on non-1040 parts, by the bus-mode check). Sent later: `0x38` `SET_TARGET_P
 `SET_DEVICE_QUEUE_PARAMETERS` while the driver configures a target, `0x16` `ABORT_DEVICE` on a queue
 error, and `0x31` and `0x32` again around the scan.
 
-The only command in this list absent from the Linux and OpenBSD init paths is `0x3a`. The public
+The only command in this list absent from the Linux and OpenBSD init paths is `0x3a`, so a chip model that implements the
+public drivers' command set and answers any other opcode with mailbox 0 = `0x4001` (invalid command, `MBOX_STS_INVALID_COMMAND`
+in the driver header) returns that value to the `0x3a` command at step 14 (IRIX source, `ql_reset_interface` init list and
+`ql_service_mbox_interrupt`; established for what the driver sends, inferred for which opcode a given model rejects). What the
+driver then does with a `0x4001` reply is under "Mailbox completion handling" below. The public
 Linux init list is `0x45`, `0x34`, `0x4a`, `0x32`, `0x36`, `0x35`, `0x5a`, `0x37`, `0x33`, `0x31`. A chip
 implementation checked only against those two drivers sees `0x3a` first from IRIX.
 
@@ -291,8 +295,10 @@ per channel in attach. The RISC-window accesses before the driver gives up are t
 
 - What a real ISP1040 posts, byte for byte, for a selection that no target answers, and whether `GOT_BUS`
   is set. Would be settled by a capture of status entries over a scan with present and absent targets.
-- Whether status flag 0x40 appears on a completed command. Same capture, plus a command that really times
-  out on the bus.
+- Whether status flag 0x40 appears on a completed command (for a target that responds, as opposed to a missing
+  one). Unknown for the chip: the driver reads the bit only on the `INCOMPLETE` path, so a set bit on a
+  completed command is invisible to IRIX. Would be settled by a capture of status entries from a real chip
+  over a scan with present and absent targets, plus a command that really times out on the bus.
 - Whether the chip's mailbox 0 is cleared when a command is written. Would be settled by reading mailbox
   0 right after the write on a real chip.
 - Meaning of `0x3a` beyond its operands. Would be settled by the chip documentation or a measured bus

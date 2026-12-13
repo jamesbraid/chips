@@ -32,7 +32,11 @@ A software expectation is not a measurement. Where the held sources disagree, or
 4. It services the transmit and receive rings, at most two passes.
 5. It writes zero to the general interrupt mask, which unmasks every source.
 
-So a guest sees the pin go high, then (if the card drops the pin when its mask is set) low at step 1, and high again at step 5 if a cause is still pending. Whether the card does deassert on a mask write, and whether a status bit stays latched while masked, is a software expectation only (inferred). Nothing here shows the pin dropping on the traffic-status write alone.
+So a guest sees the pin go high, then (if the card drops the pin when its mask is set) low at step 1, and high again at step 5 if a cause is still pending. Whether the card does deassert on a mask write, and whether a status bit stays latched while masked, is a software expectation only (inferred). Nothing here shows the pin dropping on the traffic-status write alone. **Unknown**; it would be settled by a logic-analyser
+or scope capture of the card's INTx# pin on a real card (or of the bridge's interrupt-pending bit) while software, with a cause
+already latched in the general status, writes all ones to the general mask at `0x8`: the pin either drops within the write's
+own bus cycle or stays asserted until the status bits are acknowledged. A second capture across the final write of zero to the
+mask shows whether it re-asserts.
 
 **The chain for the scheduled interrupt.** The IRIX driver arms a periodic timer, `SCHEDULED_INT_CTRL`, with its enable bit set. The timer raises an interrupt with no traffic and no link change. That interrupt reaches the processor through this chain (inferred):
 
@@ -149,17 +153,22 @@ for the routines compared); **established** for what each routine does, **unknow
 - The writes to the MDIO, SerDes (`0x9e0`, `0x9e8`) and GPIO (`0x9f8`) registers and to the steering memory are plain stores
   and loads in `halInitNic`; the comparisons against those offsets that fill the routine are address checks that decide whether
   to flush the bus after a store, not waits.
-- So a hang after those writes is not explained by a done bit in this chain. The model's busy loop that writes the general
-  interrupt mask and reads it back (offset `0x008`) was not matched to a routine in the chain, and the interface state that
-  selects the long PHY and SerDes path (media, speed, MTU) was not traced. **Unknown**; it would be settled by a stack sample of
-  the stuck CPU in the live guest, which names the loop's routine, then reading that routine's exit test.
+- So a hang after those writes is not explained by a done bit in this chain. No interface state (media, speed, MTU or link
+  state) selects a longer PHY or SerDes path: the EEPROM-device and XAUI lane routines are called straight after the
+  byte-swapper check and after the steering writes, with no branch in `halInitNic` skipping them (**established**, whole-routine
+  read of `halInitNic`, `_hal_fix_eeprom_device_init` and `_hal_fix_xaui_tx_lanes_sync` in the 6.5.30 xg object). The branches
+  inside those routines compare the register address against the flush-after-store list or test loop counters; none reads
+  media, speed, MTU or link state. Only `halStartNic` has a state-dependent branch near this traffic, one flag test around the
+  PMA loopback pair. Its own GPIO (`0x9f8`) accesses were not traced for gating. The model's busy loop that writes the general
+  interrupt mask and reads it back (offset `0x008`) was not matched to a routine in the chain. **Unknown**; it would be settled
+  by a stack sample of the stuck CPU in the live guest, which names the loop's routine, then reading that routine's exit test.
 
 ## What is unknown
 
 - The subsystem device ID of the SGI card.
 - The level or pulse behaviour of each interrupt status in the silicon, and the clear rule for each.
 - The offset of the PIC status word, and the bit number of `GEN_INTR_TXPIC`.
-- Whether the INTx pin drops when the general mask is written, and whether status stays latched while masked.
+- Whether the INTx pin drops when the general mask is written, and whether status stays latched while masked. Settled by a pin capture across a mask write with a cause pending (see Interrupts).
 - The meaning in time of the link-utilisation sample-period codes.
 - The card's checksum and classification reporting and its placement of non-IP frame bodies in five-buffer mode.
 - The scheduled-timer period.

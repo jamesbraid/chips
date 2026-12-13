@@ -195,8 +195,14 @@ compensates for data, not for descriptors, whose structure is declared in the ho
   command issued" from the entry it just took from the **response** ring, when the type is not 3 or when
   the flags include bad header, bad payload or busy (`0x04`, `0x08`, `0x02`: `ql_service_interrupt`).
   So a printed `flags=0x3` is a flags byte in the response entry, not the request's; a good completion is
-  type `3` with flags 0. Why a model's response entry carried `0x3` is not a hardware fact; none of
-  the sources say what real firmware sets in a good completion beyond the type and zero flags.
+  type `3` with flags 0. The header names the bits continuation `0x01`, busy `0x02`, bad header `0x04` and bad
+  payload `0x08` (IRIX source, entry flag constants), so `0x3` decodes as continuation plus busy, and the busy bit
+  alone is what trips the message. It is also the entry-type number of a status entry. Inferred cause: the
+  response header word was stored without the per-word reversal described above, so the type byte `3` sits at
+  memory offset 0 (read as flags) and offset 3 holds the old flags byte of 0 (read as the type, not 3), and the
+  driver's check fails twice. A response written with the type at offset 3 and flags 0 prints nothing. It would be
+  settled by dumping the four header bytes of the printed entry: `03 xx xx 00` (type, count and system bytes in memory offsets 0 to 2, old flags at 3) confirms the unreversed word.
+  What real firmware sets in a good completion beyond type 3 and zero flags is not stated by any source.
 - **64-bit segment address.** The low word is at entry offset 40 and the high word at 44 for the first
   segment (the second segment starts at 52, the length word follows the high word), each a 32-bit value
   stored big-endian by the CPU. A whole-word reversal per 32-bit word gives the right address; no 8-byte reversal
@@ -281,8 +287,8 @@ manual rescan of that controller, which is what an administrator sees.
 - The chip's selection timeout when it is never programmed.
 - What the firmware does with the reset-delay opcode `0x3a` (the operand layout is from IRIX's kernel
   driver).
-- What header flags real firmware puts in a good response entry besides zero, and why a model's response
-  carried `0x3`: the sources give only the error mask the PROM tests.
+- What header flags real firmware puts in a good response entry besides zero. The sources give only the error
+  mask the PROM tests; the printed `0x3` is explained under "Flags byte" above (inferred).
 - The chip's own bus order for DMA. The byte-lane rules for the host side belong with the Bridge pages;
   the PROM-side expectation is in "DMA addresses and byte order" above, from source, not from a shipped
   image's trace.

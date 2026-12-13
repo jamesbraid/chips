@@ -1589,6 +1589,7 @@
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":3165,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":3171,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":3172,"section":"Byte order in host memory","state":"To do"}
+{"doc":"devices/isp1040/completions.md#init-sequence","grade":"named-only","row":3176,"section":"Init sequence","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":3187,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":3188,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/isp12160/README.md#channels-and-bus-resets","grade":"named-only","row":3190,"section":"Channels and bus resets","state":"To do"}
@@ -7228,6 +7229,7 @@
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":26193,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":26199,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":26200,"section":"Byte order in host memory","state":"To do"}
+{"doc":"devices/isp1040/completions.md#init-sequence","grade":"named-only","row":26204,"section":"Init sequence","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":26216,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":26217,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/isp12160/README.md#channels-and-bus-resets","grade":"named-only","row":26219,"section":"Channels and bus resets","state":"To do"}
@@ -8881,6 +8883,7 @@
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":34777,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":34783,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":34784,"section":"Byte order in host memory","state":"To do"}
+{"doc":"devices/isp1040/completions.md#init-sequence","grade":"named-only","row":34788,"section":"Init sequence","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":34799,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/isp12160/README.md#channels-and-bus-resets","grade":"named-only","row":34801,"section":"Channels and bus resets","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":34810,"section":"Mailbox commands","state":"To do"}
@@ -13602,6 +13605,7 @@
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":56300,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":56306,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":56307,"section":"Byte order in host memory","state":"To do"}
+{"doc":"devices/isp1040/completions.md#init-sequence","grade":"named-only","row":56311,"section":"Init sequence","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":56323,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/isp12160/README.md#channels-and-bus-resets","grade":"named-only","row":56325,"section":"Channels and bus resets","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":56334,"section":"Mailbox commands","state":"To do"}
@@ -18539,6 +18543,8 @@
 {"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":82180,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
 {"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":82185,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
 {"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":82186,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
+{"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":82219,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
+{"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":82221,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
 {"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":82288,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
 {"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":82289,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
 {"doc":"devices/xframe/README.md#what-the-irix-driver-waits-on-during-ifconfig-up","grade":"named-only","row":82308,"section":"What the IRIX driver waits on during `ifconfig up`","state":"To do"}
@@ -20991,6 +20997,7 @@
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":90983,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":90989,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
 {"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":90990,"section":"Byte order in host memory","state":"To do"}
+{"doc":"devices/isp1040/completions.md#init-sequence","grade":"named-only","row":90994,"section":"Init sequence","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":91006,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/isp12160/README.md#channels-and-bus-resets","grade":"named-only","row":91008,"section":"Channels and bus resets","state":"To do"}
 {"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":91017,"section":"Mailbox commands","state":"To do"}
