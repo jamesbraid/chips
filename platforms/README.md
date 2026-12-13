@@ -164,7 +164,7 @@
 | [ioc3-ethernet-address-source.md](ip35/ioc3-ethernet-address-source.md) | IP35 IOC3 Ethernet address: which source IRIX 6.5.30 uses and the IO8 board-record layout | On the Origin 300 and the Fuel the IOC3's Ethernet address does not come from the IOC3. |
 | [ip34-prom-node-identity-and-module-number.md](ip35/ip34-prom-node-identity-and-module-number.md) | IP35 PROM 6.210: the node identity fallback, the LastModule lookup and the CPU count (read for the Fuel) | Three start-up paths of the shared IP35 PROM that decide what a single-node machine such as the Fuel prints and... |
 | [ip35-board-word-and-config-block.md](ip35/ip35-board-word-and-config-block.md) | IP35 PROM: the board-identification word, the processor configuration table and the flash configuration block | Question. |
-| [ip35-boot-probe-registers.md](ip35/ip35-boot-probe-registers.md) | IP35 boot: five register accesses that read like noise | Question. |
+| [ip35-boot-probe-registers.md](ip35/ip35-boot-probe-registers.md) | IP35 boot: four register accesses that read like noise | Question. |
 | [ip35-prom-cpu-config-table.md](ip35/ip35-prom-cpu-config-table.md) | IP35 PROM: the processor speed table, what feeds it, and what it cannot describe | Question. |
 | [ip35-prom-l1-brick-class.md](ip35/ip35-prom-l1-brick-class.md) | IP35 PROM: what it does with the system controller's brick type, and which board names it knows | Question. |
 | [ip35-prom-memory-bank-config.md](ip35/ip35-prom-memory-bank-config.md) | IP35 PROM: how the memory-controller bank configuration word is read, written and sized | Question. |
