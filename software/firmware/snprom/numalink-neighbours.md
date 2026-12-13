@@ -354,6 +354,24 @@ Established.
   barrier..." once and ".." on every 100th pass, and sleeps 100 ms (100 us under the simulator signature). There is no
   deadline and no progress-counter test.
 
+### The peer words the two barriers touch, in one place
+
+These are the words of a peer SHub that the tree barrier and the global barrier read or write. Every word is an 8-byte access through the peer's global window or the vector
+engine; names are the 2.4 header's, INIT 0 for all of them.
+
+| Word on the peer | Header name | Tree barrier | Global barrier | What the peer must do |
+|---|---|---|---|---|
+| `0x1_5003_13f0` | `SH_XN_PI_SIC_CMP_HDR_ENABLE1` (42 bits) | written `s` by its first child (row 5) | no | store and return bit 0 |
+| `0x1_5003_13d0` | `SH_XN_PI_SIC_CMP_EXP_HDR1` (42 bits) | written `s` by its second child | no | store and return bit 0 |
+| `0x1_5003_1570` | `SH_XN_MD_NI0_CMP_ENABLE1` | written `s` by the parent to release (row 7), polled bit 0 | no | store and return bit 0 |
+| `0x1_5003_1580` | `SH_XN_MD_NI1_CMP_EXP_DATA0` | read as a progress counter; the waiter increments its own copy | no | return a value that changes while the node is alive, else the wait times out after 240 s |
+| `0x1_101d_0080` bit 17 | `SH_SCRATCH1` | no | read by every waiter, set and cleared by each node on its own word | store; both polarities must be visible to the other node |
+
+All five are PROM scratch use of registers the header gives other roles (comparison and debug registers of the crossbar
+and a scratch word). A peer that stores them as plain 64-bit cells satisfies every access above (inferred from the
+accesses and from INIT 0; no source says what silicon does with a write to the compare words, so plain storage is the
+software expectation, not an observation).
+
 ### What A needs, per model
 
 | # | Model | What the stand-in must do | Grade |
