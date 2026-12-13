@@ -132,6 +132,8 @@ and NetBSD use a four-sample FIFO per direction; no source says the sizes matter
 
 ## DMA byte order with a little-endian CPU
 
+**Short answer for receive (record) data.** On a big-endian CPU, the only case any shipped software runs, HAL2 receive data lands in memory as big-endian 16-bit stereo samples (the more significant byte at the lower address): the driver sets the HPC3 channel big-endian, writes 0 to HAL2's codec-input endian bit and builds big-endian descriptors (**established** for the writes, **inferred** for the resulting memory order, item 5). For a little-endian CPU the order is **unknown** (item 4 gives the reading that fits the facts; item 6 says what would settle it).
+
 What the sources establish:
 
 1. HPC3 chooses a byte order per DMA channel (`pbus_ctrl` bit 1: 1 little, 0 big) for the data, and one global bit for descriptors (`misc` bit 1). A descriptor has no endian bit. These are
