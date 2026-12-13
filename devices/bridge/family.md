@@ -170,7 +170,7 @@ Octane, Origin 200 and Origin 2000 run the first; the Origin 350 runs the second
   With `DEVICE` bit 13 clear, a narrow access through a device window has its bytes reversed within the 32-bit word: the
   low two address bits are XORed with `4 - width` (Bridge ASIC specification rev 4.0, Appendix A, tables 73 and 74 for byte and half-word data in a big-endian system with no swap, printed pages 136 and 137; table 65 is the swapped case). The
   OpenBSD narrow accessors compute the same correction in software. A doubleword access on a 64-bit data phase keeps its byte lanes (table 80, printed page 140: `ABCDEFGH` stays in lanes 63:56 to 7:0), so against
-  the 32-bit rule the two words trade places; the worked comparison is in [the Bridge page](README.md#how-irix-6523-picks-a-dma-translation) (established for the tables; the DMA direction is inferred).
+  the 32-bit rule the two words trade places; the worked comparison is in [the Bridge page](README.md#how-irix-6523-picks-a-dma-translation) (established for the tables; the DMA direction is inferred). The whole permutation table, with the DMA and trailing-byte cases, is in [byte-order.md](byte-order.md).
 
 ## Xbridge
 
@@ -374,7 +374,7 @@ The PIC `0xb0` row is unknown: the IRIX parity-error accessor reads `0xb0` on a 
 |---|---|---|
 | Reset value of any register (none are read by software before write) | a reset state cannot be modelled from software | a register dump on an Origin 200, Origin 300 and Origin 350 immediately after reset |
 | Which device each Bridge software reset pin (`RST_PIN_N`) reaches | a slot reset from software would need the mapping | a board schematic or trace of a shoehorn, carrier or Octane module, or a firmware capture that clears one bit and shows which card disappears |
-| Whether a given card runs 64-bit data phases behind a Bridge | decides which byte-placement rule (tables 72, 76 and 80, read on the Bridge page) its DMA meets | the card's own datasheet for its data-phase width, or a bus capture |
+| Whether a given card or slot runs 64-bit data phases behind a Bridge | decides which byte-placement rule (tables 72, 76 and 80, read on the Bridge page and in [byte-order.md](byte-order.md)) its DMA meets; which width applies to a slot is board wiring | the board schematic, the card's own datasheet for its data-phase width, or a bus capture |
 | Whether head 1 of a PIC is separately walkable as a widget reporting `0xd112` | the part itself is explained (head 1's register set); the widget-table presentation is not | walk the widget table on an Origin 350, IX-brick, PX-brick or Tezro |
 | 32-bit write to a PIC register (PROM diagnostic) | contradicts the "64-bit only" erratum | the PROM diagnostic against a PIC with the low-word write logged, or a capture of its output |
 | PIC `0x7c` write (diagnostic) | same | read `0x78` before and after the write |

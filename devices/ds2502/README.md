@@ -134,3 +134,10 @@ bits 7:4 of status byte 0, are in [the DS2502 question page](../../questions/ds2
   MAC address can be derived from the family code. Labelled **unknown**.
 - **MACE NIC line reset state.** Table 54 gives bit 2 a reset value of 0, which holds the NIC interface low after
   reset (**established**). Whether the O2 firmware relies on that state is not in the sources read here.
+
+## What the IRIX one-wire reader reads
+
+The IRIX manufacturing-page reader (6.5.7, `nic_read_mfg`) sends Read Status (`0xaa`) with address bytes `0x00`,
+`0x01` (address `0x0100`) and reads 64 status bytes as eight groups of eight bytes and two CRC bytes. It never reads status
+above `0x13f`; the DS2505's implemented status region is `0x100` to `0x13f`. Established (IRIX source). The Bridge NIC pin
+that carries it is in [the Bridge page](../bridge/routing-and-diagnostics.md#one-wire-nic-pin-offset-0xb0).

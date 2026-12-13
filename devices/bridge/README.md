@@ -16,6 +16,13 @@ driver: the accessor routines `pcireg_*` serve four chips (Bridge, XBridge, PIC,
 time. This page covers the first two. PIC has its own page ([../pic/README.md](../pic/README.md)); the same accessors
 serve it, so its rows appear in the census under their own variant and are not described here.
 
+Also known as: the Origin 200 Bridge (board IP29, platform IP27), the Octane Bridge (IP30), the BaseIO and IO6 Bridge of
+the Origin 2000 and Onyx2, the GIGAchannel and XIO Bridge, part `0xc002`; XBridge is `0xd002`, PIC `0xd102`. Software
+and chips named beside it include the ISP1040, IOC3, IOC4, RAD1, bcm570x (`tg`) and Xframe (`xg`) cards. Questions about
+byte order, swap bits and DMA placement are answered in [byte-order.md](byte-order.md). Questions about the master
+widget, DMA address forms, translation entries, interrupt pins, reset pins, the PROM's `bridge_sanity` expectations, widget
+faces and the error command word are answered in [routing-and-diagnostics.md](routing-and-diagnostics.md).
+
 ## What identifies the chip, and what IRIX does with the answer
 
 - **Record and dispatch (established).** Every `pcireg_*` routine takes either a pointer to the driver's per-chip
@@ -548,6 +555,8 @@ a run-time window.
 
 ## Used by
 
+- [Byte order: swap bits, Appendix A, DMA placement](byte-order.md)
+- [Routing, interrupts, reset pins and firmware expectations](routing-and-diagnostics.md)
 - [Bridge and XBridge: the PCI windows and swap controls IRIX drives](../../software/kernel/bridge-pci-driver-windows.md)
 - [Routines of the IP27 kernel that serve the Bridge family](../../software/kernel/ip27/bridge-routines.md)
 - [Bridge-family accessors and attach routines of the IP30 kernel](../../software/kernel/ip30/bridge-routines.md)
