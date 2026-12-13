@@ -97,7 +97,7 @@
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":206,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":236,"section":"1. The channel","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":251,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":252,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":252,"section":"Common questions, answered","state":"To do"}
 {"doc":"","grade":"named-only","row":256,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":257,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":258,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
@@ -1767,7 +1767,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3709,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3710,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3711,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
-{"doc":"devices/rad1/facts-outside-registers.md#clock-generator-writes-irix-6530-ip30-rad_ddo","grade":"named-only","row":3712,"section":"Clock generator writes (IRIX 6.5.30 IP30 `rad_dd.o`)","state":"To do"}
+{"doc":"devices/rad1/README.md#common-questions","grade":"named-only","row":3712,"section":"Common questions","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3713,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3714,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"","grade":"named-only","row":3715,"section":"","state":"To do"}
@@ -2633,7 +2633,7 @@
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":7359,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"platforms/ip20/netboot.md#tftp-client-established-0xbfc232fc-open-0xbfc23598-read-0xbfc236c8-and-0xbfc2387c-receive-0xbfc23c1c-ack-0xbfc23cf0-abort","grade":"named-only","row":7365,"section":"TFTP client (established, `0xbfc232fc` open, `0xbfc23598` read, `0xbfc236c8` and `0xbfc2387c` receive, `0xbfc23c1c` ack, `0xbfc23cf0` abort)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":7419,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
-{"doc":"platforms/ip17/prom-software.md#monitor-commands-established","grade":"named-only","row":7421,"section":"Monitor commands (established)","state":"To do"}
+{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":7421,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"platforms/sn2/prism.md#the-held-prism-disk-image-checked-2026-11-21","grade":"named-only","row":7427,"section":"The held Prism disk image (checked 2026-11-21)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":7443,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":7445,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -5375,7 +5375,7 @@
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":18641,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"devices/dm3/vbob.md#1-the-channel","grade":"named-only","row":18671,"section":"1. The channel","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":18686,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":18687,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":18687,"section":"Common questions, answered","state":"To do"}
 {"doc":"","grade":"named-only","row":18691,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":18692,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":18693,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
@@ -6507,7 +6507,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":23633,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":23646,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":23669,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
-{"doc":"platforms/ip17/prom-software.md#monitor-commands-established","grade":"named-only","row":23671,"section":"Monitor commands (established)","state":"To do"}
+{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":23671,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":23710,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":23765,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":23772,"section":"4. The VL module: enumerate and open","state":"To do"}
@@ -7873,7 +7873,7 @@
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":32605,"section":"Interrupts","state":"To do"}
 {"doc":"","grade":"named-only","row":32613,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":32615,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":32616,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":32616,"section":"Common questions, answered","state":"To do"}
 {"doc":"","grade":"named-only","row":32620,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":32621,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":32622,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
@@ -8983,7 +8983,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":35410,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35411,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":35412,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
-{"doc":"devices/rad1/facts-outside-registers.md#clock-generator-writes-irix-6530-ip30-rad_ddo","grade":"named-only","row":35413,"section":"Clock generator writes (IRIX 6.5.30 IP30 `rad_dd.o`)","state":"To do"}
+{"doc":"devices/rad1/README.md#common-questions","grade":"named-only","row":35413,"section":"Common questions","state":"To do"}
 {"doc":"devices/rad1/readings/IP30-rad_dd.o.md#readings-ip30usrcpusysgenip30bootrad_ddo","grade":"located","row":35414,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":35415,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"","grade":"named-only","row":35416,"section":"","state":"To do"}
@@ -9775,7 +9775,7 @@
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":38823,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"platforms/ip20/netboot.md#tftp-client-established-0xbfc232fc-open-0xbfc23598-read-0xbfc236c8-and-0xbfc2387c-receive-0xbfc23c1c-ack-0xbfc23cf0-abort","grade":"named-only","row":38829,"section":"TFTP client (established, `0xbfc232fc` open, `0xbfc23598` read, `0xbfc236c8` and `0xbfc2387c` receive, `0xbfc23c1c` ack, `0xbfc23cf0` abort)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":38883,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
-{"doc":"platforms/ip17/prom-software.md#monitor-commands-established","grade":"named-only","row":38885,"section":"Monitor commands (established)","state":"To do"}
+{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":38885,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"devices/bedrock/README.md#views-of-one-register-offsets-in-this-table-the-header-and-other-documents","grade":"named-only","row":38890,"section":"Views of one register (offsets in this table, the header and other documents)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":38891,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-mvp.o.md#readings-ip32usrcpusysgenip32bootmvpo","grade":"named-only","row":38894,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/mvp.o`","state":"To do"}
@@ -12341,7 +12341,7 @@
 {"doc":"platforms/ip12/README.md#interrupts","grade":"named-only","row":50276,"section":"Interrupts","state":"To do"}
 {"doc":"","grade":"named-only","row":50284,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":50286,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":50287,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":50287,"section":"Common questions, answered","state":"To do"}
 {"doc":"","grade":"named-only","row":50291,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":50292,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":50293,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
@@ -12895,7 +12895,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":53924,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":53937,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":53960,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
-{"doc":"platforms/ip17/prom-software.md#monitor-commands-established","grade":"named-only","row":53962,"section":"Monitor commands (established)","state":"To do"}
+{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":53962,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":54001,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":54056,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":54063,"section":"4. The VL module: enumerate and open","state":"To do"}
@@ -15616,7 +15616,7 @@
 {"doc":"","grade":"named-only","row":66192,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":66193,"section":"","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":66200,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":66201,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":66201,"section":"Common questions, answered","state":"To do"}
 {"doc":"","grade":"named-only","row":66205,"section":"","state":"To do"}
 {"doc":"devices/mace_video_out/mace-video.md#timer-block","grade":"named-only","row":66206,"section":"Timer block","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66207,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
@@ -16467,7 +16467,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":70431,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":70444,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":70459,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
-{"doc":"platforms/ip17/prom-software.md#monitor-commands-established","grade":"named-only","row":70461,"section":"Monitor commands (established)","state":"To do"}
+{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":70461,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":70500,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":70555,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":70561,"section":"4. The VL module: enumerate and open","state":"To do"}
@@ -18906,7 +18906,7 @@
 {"doc":"platforms/ip35/boot-flash.md#what-the-proms-flasher-says-about-the-fitted-part","grade":"named-only","row":83586,"section":"What the PROM's flasher says about the fitted part","state":"To do"}
 {"doc":"platforms/ip35/boot-flash.md#what-the-proms-flasher-says-about-the-fitted-part","grade":"named-only","row":83588,"section":"What the PROM's flasher says about the fitted part","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":83591,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
-{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":83592,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
+{"doc":"devices/dm2/README.md#common-questions-answered","grade":"named-only","row":83592,"section":"Common questions, answered","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83596,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":83597,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":83598,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
@@ -20133,7 +20133,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":88479,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":88492,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":88515,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
-{"doc":"platforms/ip17/prom-software.md#monitor-commands-established","grade":"named-only","row":88517,"section":"Monitor commands (established)","state":"To do"}
+{"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":88517,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":88556,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":88611,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/divo/README.md#4-the-vl-module-enumerate-and-open","grade":"named-only","row":88618,"section":"4. The VL module: enumerate and open","state":"To do"}
