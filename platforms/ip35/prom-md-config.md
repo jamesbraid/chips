@@ -4,6 +4,12 @@ Question. In what order does the shipped IP35 (Bedrock) boot PROM write the memo
 word (bank enables, size codes, bank swap), what does each write do to the address decode, why is it written, how
 many times does one boot change the layout, and does a warm restart take a different path?
 
+In short (asked by onyx2-iris, whose model re-lays memory 4 to 9 times per guest reboot on Fuel, Tezro and Origin 3200): one
+cold boot of an eight-bank node makes 11 stores to the word, of which 10 or 11 change the decode (single-bank probe layouts, restore, default
+layout, final layout; see the count below), with one more per failed bank and per scan retry. Warm restarts are covered in
+"Reboot reset type". A model that re-lays only on a changed decode sees nearly as many events as one that re-lays on every
+store. What cannot be told from the PROM alone is listed in "What the PROM alone cannot settle".
+
 Grades: **E** established (the instructions were read and the control flow followed), **I** inferred (follows from
 the code plus one stated assumption), **U** unknown (not traced, or not decidable from the PROM image).
 
