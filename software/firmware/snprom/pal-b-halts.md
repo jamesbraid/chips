@@ -235,6 +235,30 @@ same image as above; nothing was run. The result layout is the Self Test State P
 `state` bits 1:0, `te` bit 2, `vm` bit 16, `ia` bit 17, `fp` bit 18, `mf` bit 19, `test_status` bits 63:32 (established). The
 procedure returns `r8` = status, `r9` = that parameter, and `r10` and `r11` reserved (SDM vol 2 p. 2:462).
 
+**Short answers (PAL_TEST_PROC, index 258; PAL 37 is PAL_TEST_INFO, which an earlier name called PAL_MEM_FOR_TEST). Each is established in the section named unless marked.**
+- *Which `test_control` bit skips which group?* The three arguments are `test_address` (`r33`), `test_info` (`r34`: size in bits 55:0, `test_phase` in bits 63:56) and `test_params` (`r35`); the pair `0x3003800000` and `0x800000` seen at `0xffaf5d80` is address and info (an 8 MiB buffer, phase 0), not the skip word. SAL's `test_params` is `0x51` or `0x10000051`, so `test_control` (`r35` >> 16) is 0 or `0x1000`, and PAL ORs in `0x803058081000`. A set bit skips; groups 10 and 11 skip per sub-test, so group 11 as a whole has no skip bit (`0xfff04ff0` is gated only by its sub-test bits and by the failure latch, msr[1640] bit 62):
+
+| Bit | Skips |
+|---|---|
+| 12, 36, 37, 47 | no group of phase two reads them (always set) |
+| 16 to 23 | group 10 sub-tests 1 to 8 (bit 15 + n): 16 is the check-bit injection sub-test (cache ECC), 19 is always skipped |
+| 24 to 31 | group 11 sub-tests 1 to 8 (bit 23 + n): 27, 28 and 30 (sub-tests 4, 5, 7) always skipped |
+| 33 | group 5 |
+| 34 | group 6 |
+| 38 | group 1 (test buffer pattern) |
+| 40, 41 | group 2 (bit 39 is a flag to its second sub-test, not a skip) |
+| 42 | group 9 (debug registers) |
+| 43 | group 8 (performance monitor) |
+| 44 | group 7 (region registers) |
+| 45 | group 3 |
+| 46 | group 4 (ALAT) |
+
+- *Does SAL treat PAL state 1 (performance restricted) differently from state 2 or from `r8` = -3, and is there a non-fatal path after a restricted processor?* No difference and no non-fatal path. SAL's caller continues only when `r8` is 0 after it has replaced a zero `r8` by `state`; state 1, state 2 and -3 all leave it non-zero, write progress `0xc1` and park the processor at `0xffaf5f30` (section "What SAL passes" below). A restricted state reaches SAL only together with -3.
+- *What does `r9` = `0x0000000400080006` with `r10` = `0xc1` and `r8` = -3 mean?* State 2, `te` set, `mf` set, `test_status` bit 34: group 4 (ALAT) failed in block 1 or 2; `r10` is SAL's own progress byte for "the PAL returned non-zero", not PAL data (decode under "PAL_TEST_PROC results and the test buffer").
+- *Per-slice test buffer, and can it lie in `0x1000000` to `0x103ffff`?* One 8 MiB buffer per slice at aligned base + slice x `0x800000` in node window `0x3003800000` upward (not `buffer + 1024 x slice`; the `1024` factor is a small offset inside one buffer). It cannot lie in the early range, which is plain low node memory below the node window (same section).
+- *Does the test need lock-step or shared memory, and where does cache-as-RAM stop being private?* Neither: no group reads `cr.ivr`, an interrupt flag or another processor's data, and the buffers never overlap. Cache-as-RAM privacy ends at the PAL 520 disable that SAL issues before PAL_TEST_PROC; what the L3 does with the lines then is **unknown** (same section).
+- *What does the last test do with physical `0x1000000` after the 520 disable, and must the data persist in L3? (inferred)* Nothing: no group of PAL_TEST_PROC addresses `0x1000000`. A scan of every constant in the group code (`0xffef9000` to `0xfff0c000`) and of the entry, the phase-two driver and the group runner finds no address in the early range; the cache-array groups reach lines by set and way through MSRs, not by physical address, and the test buffer is in the node window. So the test expects no data to persist in L3 after the disable. The scan covers literals, not computed addresses; the buffer arithmetic above shows none can reach `0x1000000`.
+
 **Entry (established).** The special path at `0xffe9e5f0` (section 5's PAL_PROC dispatch) maps index 258 to the handler at
 `0xffeaa190` (link address `0xfff32190`). It checks `test_address` (`r33`: 8 MiB aligned, bit 63 and bits 62:50 clear), the buffer size
 (`r34` bits 55:0, at least `0x600000`), and `r35` bit 0 set (cacheable), else returns -2. `r34` bits 63:56 are
@@ -474,6 +498,8 @@ Read from a flat `ia64-linux-gnu-objdump` listing of `shub1snprom.bin` (SAL 5.04
 
 What the Intel manuals say about the checks and the fault that these groups rely on. Each fact cites its document, section and printed
 page, and our holdings file under `cpu/itanium/`.
+
+**Short answers.** `chk.s` on a NaT value branches to `IP + imm21 << 4` if the implementation handles the check branch, else takes a Speculative Operation fault with `IIM` = the zero-extended immediate (SDM vol 3, pp. 3:35 to 3:36); Itanium 2 resteers in hardware only with `psr.ic`, `psr.it` set and `psr.ss`, `psr.tb` clear (reference manual 251110-003, 2.4.1, p. 18), and PAL runs with `it` clear, so it faults. For a fault or external interrupt `ISR.ei` equals `IPSR.ri`, which is 1 for the `L+X` half of an `MLX` bundle; for a trap it is the excepting slot, 2 for `L+X` (vol 2, Table 3-7, p. 2:37). A software assist request is architecturally required only for the `frcpa` and `frsqrta` limit check (vol 1, Figure 5-11, p. 1:103), an implementation may raise it elsewhere, no `FPSR` trap-enable bit forces it, and the FP fault leaves the `FPSR` flags unchanged. **Unknown: which of `fma`, `fadd`, `famin`, `fcmp`, `fcvt.fx` and `fnorm` request assist on Itanium 2 for unnormal or pseudo-denormal operands, would be settled by the floating-point software assist specification or one run of those instructions on a real Madison.** The PROM's own integer divide at `0xffa14c00` runs on real processors with all traps masked, so a `fnorm` after `setf.sig` there takes no assist (inferred).
 
 *Established.* A failing `chk.s`, `chk.a` or `fchkf` either branches to its target or takes a Speculative Operation fault, and the
 manual leaves the choice to the implementation. `check_branch_implemented(check_type)` returns TRUE or FALSE for each check type, and
@@ -855,6 +881,11 @@ hangs it. Sub-tests 6 and 8 touch no `msr[1558]` bit.
 ## PALE_CHECK and the machine-check hand-off
 
 What PAL does between a machine check (a bus error from an empty PCI slot is the case that matters, [Config read to an empty slot](../../../devices/pic/README.md#config-read-to-an-empty-slot)) and the return to the faulting code, and what a CPU model has to supply. Components: generic PAL_A 7.31 (`0xffff8000` to `0xffffffbf`, FIT entry at `0xffffffd0`) and PAL_B 5.73 (`0xffe78000`); the SAL side is the check handler of [smp-and-timers.md](smp-and-timers.md#4-machine-check-init-and-rendezvous). Method: the flat-image objdump listing read by hand, with Ghidra (`--sn2-prom`, address ranges, full analysis once) for the stub and the SAL routines. Ghidra's decompile of the PAL_B body is unusable (msr and predicate moves), so the PAL_B reading below is from the listing only. SDM is rev 2.3 vol 2 part 1 chapter 11, `PALE_CHECK` section 11.3. Grades: **established** = instructions read; **inferred** = reasoned; **unknown** = not settled.
+
+**Short answers (machine check).**
+- *Entry address and what the PAL expects at entry for a bus-error check (inferred, then established).* The hardware vector is the bundle at `0xffffff90`, a `br.few` to `0xffff8a80` (read in the image; the SDM gives no number, only "below `0xFFFF_FFC0`", vol 2 p. 2:286, and its entry conditions in 11.3.1, p. 2:296). The neighbours confirm the layout: `0xffffffa0` branches to `0xffff8da0` and `0xffffffb0` to `0xffff83a0`. The processor sets `PSR.mc` to 1 and the interrupted `IIP`, `IPSR` and `IFS` are valid when `PSR.ic` was 1 (SDM 11.3.1 and 11.3.1.1, pp. 2:296 to 2:297). Beyond the architecture this PAL needs: `msr[1640]` bit 56 set (the stub's check), a min-state pointer in `msr[1640]` bits 49:9, and, for a contained check, `msr[1640]` bits 57, 53 and 4 clear. Bank-0 `r29` to `r31` and the predicates are saved by the stub, so they carry nothing it needs (details below).
+- *How does the PAL decide a machine check is a contained bus error? (established for the tests, unknown for the values.)* It is not one MSR or ISR read. Stage 1 tests `msr[1640]` (bits 57, 4, 53, 49:9) and `msr[1505]` to `msr[1512]`, the decoders then read `msr[1558]` (valid bit 13, cause 20:16, structure 25:21, expected bit 30), `msr[1417]` and others, and the Processor State Parameter builder turns the decoder flags into `bc` (bus check), `us`, `cm` and the rest; contained means us = 0 and cm = 0 with bc set (section b below).
+- *Which values do a PIO bus error or a failed fetch latch in `msr[1640]`, `msr[1558]`, `msr[1417]`, and what is the SAL machine-check record layout?* **Unknown: the latched values, would be settled by decoding the roughly forty cause codes of `0xffe99bc0` to `0xffe9b6c0` or one capture of those MSRs from a real empty-slot probe.** `msr[1558]` is read here as the cache data-check log (group 11) as well as the cause register, so it is not a bus-error latch by name. What class of event it is: a bus transaction that completes with a Hard Fail response is a local machine check (Intel Itanium Processor Family Error Handling Guide 249278-003, glossary "Hard Fail Bus Response" and section 3, p. 24: a containable error branches to PALE_CHECK; one that is not asserts BINIT#). The record SAL builds follows the architected SAL error record: a 24-byte header (record id, revision, severity, validation bits, record length, timestamp, platform id) then sections, each with a 24-byte section header (GUID, revision, recovery info, length) (SAL specification rev 3.4, 245359-009, appendix B.2.1 p. 124 and B.2.2 p. 125; the processor and platform bus sections B.2.3 and B.2.4). The PROM's own per-processor save area, which holds the min-state copy and the PSP, is described in the section "How a CPU-detected machine check reaches the OS" of [smp-and-timers.md](smp-and-timers.md); that the section contents the PROM emits for this fault match the spec was not read (inferred).
 
 ### a. Entry
 
