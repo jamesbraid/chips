@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "57e8737a3343b26b5b9baa63badf937ee000b92384357355a269d98dd44823d0",
+ "input_sha256": "206f2a4d4e9526e8546976b24ac34172cc50205fb420f4f2b48f4bf73a0655cf",
  "schema": "defs-flat/1",
  "source": "devices/xio_fc/registers.toml",
  "profile": "public",
@@ -11,6 +11,14 @@
    "kind": "constant",
    "name": "BANK_CODE_STEP",
    "value": 17,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "xio_fc",
+   "kind": "constant",
+   "name": "CFG_LIP_REQUEST",
+   "value": 75,
    "count": 1,
    "grade": "established"
   },
@@ -513,6 +521,22 @@
   {
    "unit": "xio_fc",
    "kind": "constant",
+   "name": "SEEPROM_WORD2_CURRENT_SENSING",
+   "value": 384,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "xio_fc",
+   "kind": "constant",
+   "name": "SEEPROM_WORD2_VOLTAGE_SENSING",
+   "value": 256,
+   "count": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "xio_fc",
+   "kind": "constant",
    "name": "SEQ_CTRL_RAM_LOAD",
    "value": 1,
    "count": 1,
@@ -524,7 +548,7 @@
    "name": "SEQ_CTRL_RESET_PC",
    "value": 2,
    "count": 1,
-   "grade": "inferred"
+   "grade": "established"
   },
   {
    "unit": "xio_fc",

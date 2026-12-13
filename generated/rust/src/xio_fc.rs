@@ -1,13 +1,14 @@
 // @generated from devices/xio_fc/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 57e8737a3343b26b5b9baa63badf937ee000b92384357355a269d98dd44823d0
+// input sha256 206f2a4d4e9526e8546976b24ac34172cc50205fb420f4f2b48f4bf73a0655cf
 // XIO Fibre Channel adapter (Adaptec AIC-1160 board), command and register contract
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 
 pub const BANK_CODE_STEP: u32 = 0x11; // established
+pub const CFG_LIP_REQUEST: u32 = 0x4b; // established
 pub const CLOCK_STATUS_DIV_1: u32 = 0xbe; // established
 pub const CLOCK_STATUS_DIV_2_A: u32 = 0x2e; // established
 pub const CLOCK_STATUS_DIV_2_B: u32 = 0xfe; // established
@@ -70,8 +71,10 @@ pub const RESP_RESIDUAL_INFO: u32 = 0x80; // established
 pub const RESP_RESPONSE_LEN: u32 = 0x14; // established
 pub const RESP_SCSI_STATUS: u32 = 0xb; // established
 pub const RESP_SENSE_LEN: u32 = 0x10; // established
+pub const SEEPROM_WORD2_CURRENT_SENSING: u32 = 0x180; // established
+pub const SEEPROM_WORD2_VOLTAGE_SENSING: u32 = 0x100; // established
 pub const SEQ_CTRL_RAM_LOAD: u32 = 0x1; // established
-pub const SEQ_CTRL_RESET_PC: u32 = 0x2; // inferred
+pub const SEQ_CTRL_RESET_PC: u32 = 0x2; // established
 pub const SEQ_CTRL_RUN: u32 = 0x40; // established
 pub const SEQ_CTRL_START: u32 = 0x42; // established
 pub const SERDES_FAULT: u32 = 0x10; // established

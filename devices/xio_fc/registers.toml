@@ -5,6 +5,7 @@ from = "shipped XIO Fibre Channel adapter driver objects, read directly; no publ
 
 [constants]
 BANK_CODE_STEP = { value = 0x11, grade = "established", doc = "bank n is selected by writing n * 0x11: 0x00, 0x11, 0x22, 0x33, 0x44, 0x55 are written as immediates; 0x66 and 0x77 only by the RAM test, which steps through all eight codes; whether the two nibbles select banks separately is [U]" }
+CFG_LIP_REQUEST = { value = 0x4b, grade = "established", doc = "PCI configuration byte (HST_LIP_CTL_HI in the IRIX source): the driver writes bit 0x01 for the first loop-primitive request and bit 0x02 for the next, alternating, and writes 0 when the primitive completes or the LIP block is loaded" }
 CLOCK_STATUS_DIV_1 = { value = 0xbe, grade = "established", doc = "accepted result; divisor names [I]" }
 CLOCK_STATUS_DIV_2_A = { value = 0x2e, grade = "established", doc = "accepted result; divisor names [I]" }
 CLOCK_STATUS_DIV_2_B = { value = 0xfe, grade = "established", doc = "accepted result; divisor names [I]" }
@@ -13,7 +14,7 @@ CLOCK_STATUS_MASK = { value = 0xfc, grade = "established", doc = "" }
 CLOCK_STATUS_OR = { value = 0x2, grade = "established", doc = "" }
 DONE_HANDLE = { value = 0x0, grade = "established", doc = "2 bytes LE; completed TCB handle, the tag written at XIO_FC_TCB_OX_ID" }
 DONE_PASS = { value = 0x3, grade = "established", doc = "byte; initialised to 0xff; the chip writes the ring-lap number modulo 256 and the driver consumes while it equals the expected value" }
-DONE_STATUS = { value = 0x2, grade = "established", doc = "byte; completion status code (normal-command meanings: 0 success, 1 overrun, 2 underrun, 3 TCB parity error, 4 error response, 5 out of order, 6 frame format, 7 count overflow, 8 undelivered, 9 and 0xa bad delimiter, 0xb aborted, 0xf primitive timeout [E]; a loop-init completion reuses some values, and a successful one returns the negotiated loop address)" }
+DONE_STATUS = { value = 0x2, grade = "established", doc = "byte; completion status code (normal-command meanings: 0 success, 1 overrun, 2 underrun, 3 TCB parity error, 4 error response, 5 out of order, 6 frame format, 7 count overflow, 8 undelivered, 9 and 0xa bad delimiter, 0xb aborted, 0xf primitive timeout [E]; a loop-init completion reuses some values, and a successful one returns the negotiated loop address; status 2 is treated by the driver as a hard error, a short transfer is reported as 4 with the FCP_RSP underrun flag)" }
 HOST_CTRL_MASTER_IRQ_EN = { value = 0x4, grade = "established", doc = "set and cleared by the interrupt enable and disable routines; name [I]" }
 HOST_CTRL_PAUSE = { value = 0x40, grade = "established", doc = "set to pause the sequencer, polled for the acknowledge" }
 HOST_CTRL_PAUSE_AT_TOP = { value = 0x80, grade = "established", doc = "set to pause at the top of the program, polled for the acknowledge; unpause clears 0xc0" }
@@ -24,7 +25,7 @@ INT_HOST_COMPLETION = { value = 0x400, grade = "inferred", doc = "register 0x25 
 INT_LOOP_ATTENTION = { value = 0x8, grade = "established", doc = "register 0x24 bit 3: the back-end routine then selects bank 1 and reads the loop-state register at 0xa1" }
 INT_PCI_ERROR = { value = 0x8000, grade = "established", doc = "register 0x25 bit 7" }
 INT_SEQ_COMPLETION = { value = 0x1000, grade = "established", doc = "register 0x25 bit 4: the done-queue completion bit; the driver drains the queue by scanning pass bytes regardless of this bit. Whether the per-source enable at 0x99 bit 4 is needed is [U]" }
-INT_SEQ_READY_FOR_LIP = { value = 0x100, grade = "established", doc = "register 0x25 bit 0: tested by the back-end routine on its saved copy of the status byte; set means the sequencer has run loop initialisation far enough for the host to post its loop-initialisation command block, and the routine then pauses the sequencer. Name [I]" }
+INT_SEQ_READY_FOR_LIP = { value = 0x100, grade = "established", doc = "register 0x25 bit 0 (SEQ_LIP_INT in the IRIX source, LIP READY): tested by the back-end routine on its saved copy of the status byte; set means the mainline microcode is ready to be replaced by the loop microcode and the host may deliver the LIP command block; the driver raises its own suspended flag and, if a LIP is wanted, posts the block. What on-chip event raises it is [U]" }
 INT_SOFTWARE_ERROR = { value = 0x2000, grade = "established", doc = "register 0x25 bit 5" }
 LINK_CTRL_LINK_ENABLE = { value = 0x40, grade = "established", doc = "written second by the initialiser; name [I]" }
 LINK_CTRL_LINK_RESET = { value = 0x20, grade = "established", doc = "written first by the initialiser; name [I]" }
@@ -52,7 +53,7 @@ PRLI_ACC_RESPONDER_ASSOC = { value = 0xc, grade = "inferred", doc = "4 bytes" }
 PRLI_ACC_SERVICE_BYTE = { value = 0x13, grade = "established", doc = "byte; the driver requires 0x12 (target-function bit 0x10 plus 0x02), otherwise rejects the target; the bit meanings are [I]" }
 PRLI_ACC_TYPE = { value = 0x4, grade = "inferred", doc = "byte; 0x08 for the SCSI protocol" }
 REG_BANK_SELECT = { value = 0x2c, grade = "established", doc = "byte; register-bank select, not a reset" }
-REG_CLOCK_STATUS = { value = 0x63, grade = "established", doc = "byte, read under bank 4: the link-speed routine masks the low two bits with 0xfc, ORs in 0x02 and requires 0xbe, 0x2e, 0xfe or 0x6e, otherwise configuration collection fails" }
+REG_CLOCK_STATUS = { value = 0x63, grade = "established", doc = "byte, read under bank 4 (CLK_GEN_CTL in the IRIX source): the link-speed routine masks with 0xfc, ORs in 0x02 and requires 0xbe, 0x2e, 0xfe or 0x6e, so the top six bits must be 0xbc, 0x2c, 0xfc or 0x6c and the low two are ignored; otherwise configuration collection fails with error -2" }
 REG_HOST_CONTROL = { value = 0x22, grade = "established", doc = "byte; host control" }
 REG_LINK_CONTROL = { value = 0xe1, grade = "established", doc = "byte; written 0x20 then 0x40 under bank 3 by the initialiser, read under bank 2 by the error routine" }
 REG_SEQ_CONTROL = { value = 0x0, grade = "established", doc = "byte; sequencer control" }
@@ -68,9 +69,11 @@ RESP_RESPONSE_LEN = { value = 0x14, grade = "established", doc = "4 bytes big-en
 RESP_SCSI_STATUS = { value = 0xb, grade = "established", doc = "byte; passed up as the command's SCSI status; 0x28 (queue full) is compared and handled apart" }
 RESP_SENSE_LEN = { value = 0x10, grade = "established", doc = "4 bytes big-endian, read as an unaligned word pair" }
 SEQ_CTRL_RAM_LOAD = { value = 0x1, grade = "established", doc = "written alone before the microcode image is streamed in" }
-SEQ_CTRL_RESET_PC = { value = 0x2, grade = "inferred", doc = "reset the sequencer program counter; seen only inside the 0x42 write" }
+SEQ_CTRL_RESET_PC = { value = 0x2, grade = "established", doc = "SEQRESET in the IRIX source: restart at program address 0; the driver uses it in place of an address-register write exactly when the start address is 0; only seen inside the 0x42 write" }
 SEQ_CTRL_RUN = { value = 0x40, grade = "established", doc = "written after the image is verified, to run the sequencer" }
 SEQ_CTRL_START = { value = 0x42, grade = "established", doc = "run plus reset, written after the mainline image is loaded to start it from the top" }
+SEEPROM_WORD2_CURRENT_SENSING = { value = 0x180, grade = "established", doc = "word 2 masked with 0x180: media module described, read by current sensing" }
+SEEPROM_WORD2_VOLTAGE_SENSING = { value = 0x100, grade = "established", doc = "word 2 masked with 0x180: media module described, read by voltage sensing; any other masked value prints a warning" }
 SERDES_FAULT = { value = 0x10, grade = "established", doc = "tested by the error routine, raises the media-fault notice; name [I]" }
 SERDES_LOCK_NOT_IN_USE = { value = 0x8, grade = "established", doc = "tested only when bit 0x10 of 0xea is set, raises the link-not-usable notice; name [I]" }
 SERDES_MEDIA_SENSE_MASK = { value = 0x3, grade = "established", doc = "the initialiser masks these two bits and stores them; that they sense the media module is [I]" }

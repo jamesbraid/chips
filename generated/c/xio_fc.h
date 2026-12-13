@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 57e8737a3343b26b5b9baa63badf937ee000b92384357355a269d98dd44823d0 */
+/* input sha256 206f2a4d4e9526e8546976b24ac34172cc50205fb420f4f2b48f4bf73a0655cf */
 /* XIO Fibre Channel adapter (Adaptec AIC-1160 board), command and register
  * contract */
 #ifndef XIO_FC_GEN_H
@@ -12,6 +12,7 @@
 
 
 #define XIO_FC_BANK_CODE_STEP                        0x11u /* established */
+#define XIO_FC_CFG_LIP_REQUEST                       0x4bu /* established */
 #define XIO_FC_CLOCK_STATUS_DIV_1                    0xbeu /* established */
 #define XIO_FC_CLOCK_STATUS_DIV_2_A                  0x2eu /* established */
 #define XIO_FC_CLOCK_STATUS_DIV_2_B                  0xfeu /* established */
@@ -74,8 +75,10 @@
 #define XIO_FC_RESP_RESPONSE_LEN                     0x14u /* established */
 #define XIO_FC_RESP_SCSI_STATUS                      0xbu /* established */
 #define XIO_FC_RESP_SENSE_LEN                        0x10u /* established */
+#define XIO_FC_SEEPROM_WORD2_CURRENT_SENSING         0x180u /* established */
+#define XIO_FC_SEEPROM_WORD2_VOLTAGE_SENSING         0x100u /* established */
 #define XIO_FC_SEQ_CTRL_RAM_LOAD                     0x1u /* established */
-#define XIO_FC_SEQ_CTRL_RESET_PC                     0x2u /* inferred */
+#define XIO_FC_SEQ_CTRL_RESET_PC                     0x2u /* established */
 #define XIO_FC_SEQ_CTRL_RUN                          0x40u /* established */
 #define XIO_FC_SEQ_CTRL_START                        0x42u /* established */
 #define XIO_FC_SERDES_FAULT                          0x10u /* established */
