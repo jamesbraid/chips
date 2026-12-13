@@ -1,5 +1,7 @@
 # Altix 3700 Bx2
 
+Also searched as: Altix 3700 Bx2, CR-brick, SHub 1.2. The Bx2 uses SHub 1.2, not SHub 2 (see "SHub generation" below); the SHub 2 firmware refuses its I/O bricks.
+
 The Bx2 replaces the C-brick with the **CR-brick**: one 4U enclosure holding up to four SHub nodes and two
 router ASICs. The optional eight-port R-brick, the IX- and PX-bricks and the power bay stay. This page records what the guide prints. It holds no register
 facts.
