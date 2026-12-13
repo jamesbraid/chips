@@ -122,7 +122,7 @@ through the NASID it gives each Cx-brick, so the choice is not unobservable. IRI
 indexed by NASID, [PROM page](../ip35/metarouter-route-and-roles.md#limits)), so a guest sees which Cx-brick has which
 NASID (inferred); whether IRIX also reports router port numbers was not read here. The public Linux SN2 topology interface
 reads each router port's far end and far port from the firmware (`arch/ia64/sn/kernel/sn2/sn_hwperf.c`,
-`SN_HWPERF_ENUM_PORTS`, Linux 4.19) and builds no graph of its own (established for that interface; Altix, not the 3900).
+`SN_HWPERF_ENUM_PORTS`, Linux 4.19) and builds no graph of its own (established for that interface; Altix, not the 3900). Its only graph-like step is the nearest-node search, which looks at a node's direct neighbours, then at the ports of the router it last saw, then at any node, and keeps no hop counts ([details](../../software/sal/runtime-services.md#7-sn_sal_hwperf_op-and-sn_topology)).
 
 ## 6. Is the 3900 the 3800 with the rack router folded into the brick?
 
