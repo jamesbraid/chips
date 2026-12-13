@@ -1,6 +1,6 @@
 # Broadcom BCM5704 dual-MAC gigabit Ethernet controller (candidate for the Altix 330's "Broadcom Dual GigE"), under tg3
 
-The Altix 330's two Gigabit Ethernet ports are one dual-function Broadcom part whose number no source read prints; the BCM5704 is the leading candidate. Mode: **no-spec for the 330**; the part itself is **inferred**, not identified. The Altix 330 guide labels one base I/O
+The Altix 330's two Gigabit Ethernet ports are one dual-function Broadcom part whose number no source read prints; the BCM5704 is the leading candidate. The BCM5704 (copper, `14e4:1648`) and BCM5704S (SerDes, `14e4:16a8`) belong to Broadcom's Tigon3 family (BCM570x, with the BCM5700, BCM5701 and BCM5703), which Linux drives with `tg3`, OpenBSD with `bge` and IRIX with `tg`; the family's first member on SGI hardware is on [the BCM5701 page](../bcm5701/README.md). Mode: **no-spec for the 330**; the part itself is **inferred**, not identified. The Altix 330 guide labels one base I/O
 part "Broadcom Dual GigE" and prints no part number (`p.76@007-4790-001`). A boot console of a real 330 shows a
 two-function device at that position and nothing about the chip. This page records what that evidence allows, why the
 BCM5704 is the leading candidate, what the `tg3` driver needs from a BCM5704, and what separates it from the BCM5701
@@ -165,9 +165,23 @@ a known id. For the BCM5704 that is `0x60008190`, which a model produces with `P
 read fails or the id is unknown the driver falls back to the id in NIC SRAM (word `0x0b74`) and then to a table keyed by
 PCI subsystem id; a 5704 whose id fails all three makes the probe fail with `-ENODEV`. Software expectation.
 
-## Byte swapping under IRIX (device ids `0x1648` and `0x16a8`)
+## What IRIX's `tg` driver does for the BCM5704 and BCM5704S
 
-The IRIX 6.5.30 IP35 `if_tg.o` reset routine treats these two ids differently from the BCM5701. It reads the PCI state register (config `0x70`); when bit 2 is set (conventional PCI) it sets all four swap bits `0x36` in the mode control register `0x6800` (byte and word swap of frame data and of non-frame data such as descriptors, together), and when bit 2 is clear (PCI-X) it clears them, as it does for every other part. The BCM5701 never gets them. The same two ids also set bit 23 (`0x800000`, assert all byte enables) in the DMA read/write control word. Established (routines `tg_reset_card` and `tg_init_card`; the PCI-X choice of the 5704 DMA control word was not read). Descriptor layout and the station-address route are the same as for the BCM5701: see [the BCM5701 page](../bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix).
+The shipped IRIX 6.5.30 `if_tg.o` objects (IP27, IP30 and IP35, same logic in all three; routines read: attach, reset, init and the id table) accept the BCM5704C as `14e4:1648` with SGI subsystem id `10a9:8013` (copper) and the BCM5704S as `14e4:16a8` with `10a9:8014` (fibre), so IRIX knows both parts only behind an SGI subsystem pair. Where the driver treats them differently from the BCM5701 (established, IRIX `tg_reset_card`, `tg_init_card`, `if_tgattach`; the register details are on [the BCM5701 page](../bcm5701/README.md#byte-order-and-the-swap-group)):
+
+| Item | BCM5701 | BCM5704, BCM5704S |
+|---|---|---|
+| DMA swap group in the mode register `0x6800` (`0x36`) | cleared | set in conventional PCI mode (config `0x70` bit 2 set), cleared in PCI-X mode |
+| Bridge byte-stream flag (`0x1000`) | not added | added in conventional PCI mode |
+| Bridge virtual-channel flag | `0x02000000` | `0x01000000` for function 0, `0x02000000` for function 1 |
+| DMA read/write control, config `0x6c` | conventional PCI `0x765b0480`, PCI-X `0x764b0080` | `0x76800080` plus `0x1b0400` in conventional PCI (`0x769b0480`) or plus `0x181200` and `0x30000` in PCI-X (`0x769b1280`); includes assert-all-byte-enables (`0x800000`); a driver parameter can replace the low 24 bits |
+| Mbuf pool length `0x440c` | `0x18000` | `0x10000` |
+| NVRAM strap `0x7014` | not read | read at attach; its low byte selects the NVRAM or EEPROM route of the driver's ioctl EEPROM routine |
+| PHY | integrated copper | the copper part uses the copper routine; the `10a9:8014` S part uses the fibre routine |
+
+The station address is read from the registers at `0x410` as on the BCM5701; the `0xcc` NVRAM offset below is `tg3`'s, not IRIX's. The swap decision does not depend on which function a 5704 is; the function selects the virtual-channel flag.
+
+Descriptor layout and the station-address route are the same as for the BCM5701: see [the BCM5701 page](../bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix).
 
 ## What the model for a 330 should not assume
 
