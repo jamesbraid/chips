@@ -29,6 +29,26 @@ synchronisation), read in full, plus the 6.5.30 PROM image where stated.
   is 312.5 counts (the PROM compares whole converted microseconds, so it needs about 313 counts) and 1 second is 1,250,000
   counts. **Established** for the conversion.
 
+### Example: the PROM's stable-bus wait on node-board I2C
+
+The CPU PROM routine at `0x1fc3978c` (6.5.30 image, three callers) waits on a node's I2C controller, which sits in the Hub's
+junk-bus register block (memory-directory offset `0x220000`, `+0x1a20000` through the node alias; the PROM's reset code
+programs a PCF8584 there). Arguments: node number, a timeout in microseconds and an optional pointer. Every time is in
+microseconds from the converter above (`0x1fc5ad4c`), so the routine runs on the counter. Read in full:
+
+1. Wait until status bit 0 (bus free) is set and the data byte is neither of two codes derived from the node's slot (the
+   routine computes `0xde + 2n` and `0xe6 + 2n` from a slot nibble); this discards a stale match.
+2. Wait until status bit 0 is set and the data byte equals one of the two codes; record it and take the time.
+3. Hold: the byte must stay equal to that code with bit 0 set for **more than 250 microseconds** of converted time. Any status
+   bit 0 clear or byte change drops back to step 2.
+4. Return success (1 if the matched code has bit 3 set, else 0), or `-4` once the caller's timeout has passed at any wait, or `-11`
+   at once if a precondition helper returns zero.
+
+250 microseconds is 312.5 counts, and the comparison is strict on whole converted microseconds, so the hold needs about 313
+to 314 counts. The caller's deadline of one second is 1,250,000 counts. Both are only correct if every node's counter ticks at
+1.25 MHz of the time the guest sees; a counter that runs fast shortens the hold, and one that stalls makes every deadline
+infinite. **Established** (reading of the 6.5.30 image).
+
 ## `PI_RT_LOCAL_CTRL` (`0x160`), field meanings
 
 | Bits | Name | Meaning | Rating |
