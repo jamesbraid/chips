@@ -1,5 +1,8 @@
 # Datasheet: SGI XIO Fibre Channel board (XT-FC-2P / X9-FC-2P family, Adaptec AIC-1160)
 
+Also known as: XT-FC-2P (030-0927-00x, Origin 2000, Origin 200 and Onyx2), X9-FC-2P (013-2119-00x, Octane and Octane2
+XIO slot), SGI XIO Fibre Channel board, Adaptec AIC-1160 / AHA-F950 core, IRIX `fcadp` driver, `xt_fc_2p` product.
+
 Status: **research draft, not independently reviewed.** This sheet records what
 reverse engineering of the shipped IRIX driver (disassembly of the `fcadp` objects)
 and public evidence establish about **SGI's native XIO Fibre Channel host adapter**,
@@ -301,7 +304,9 @@ register traffic the chip sees**, and two of its steps gate attach. The sequence
    read-back here.
 2. Clear interrupt status — write 0xff to 0x24 and 0x25 — and clear the PCI error bits.
 3. Select bank 4 (write 0x44 to 0x2c) and write **0x81 to the bank-4 size-select
-   register 0x62** (eight-byte DMA addressing, four scratch pages). The driver does
+   register 0x62** (bit 7 selects 8 scatter/gather elements of 16 bytes, the form the 64-bit
+   address build uses; bits 1:0 = 1 select four scratch pages; no external-variable pages; the
+   driver's own 32-bit-address build writes 0x41 instead, 16 elements of 8 bytes). The driver does
    **not** read 0x62 back, so no particular read value is required there.
 4. Re-select bank 4 and **read the clock/link-speed register 0x63**. This is the gate:
    the driver masks the value with `0xfc`, OR-s `0x02`, and
@@ -442,6 +447,30 @@ configuration status byte (config offset 0x07) and requires the **Signal-Target-
 register" and gives up on the write. A valid word 0 (low nibble 0xF) keeps this path from being entered; if it is entered, a read of
 bank-0 register 0x1c has to raise a target abort and set config-status bit 0x08. This
 diagnostic is only reached on the reprogram path, not during normal init (established, B1).
+
+### Register names and sizes from the IRIX 6.5.7 driver source (established)
+
+The IRIX 6.5.7 driver source names the registers this page decodes from the binary, and agrees with every offset and bit
+read from the binary. The additions it makes:
+
+| Register | Source names and bits |
+|---|---|
+| `0x22` host control | `0x80` pause at top of loop, `0x40` pause, `0x20` I/O page, `0x10` access token, `0x08` power down, `0x04` interrupt enable, `0x02` Fibre Channel block reset, `0x01` chip reset. The reset the driver issues writes `0x43`. |
+| `0x23` error | bit names `0x80` CRPARERR, `0x40` MPARERR, `0x20` CMC_RAM_PERR, `0x10` DRHPARERR, `0x08` DSSPARERR, `0x04` DRCPARERR, `0x02` SQPARERR (sequencer parity), `0x01` ILLOPCODE (illegal opcode). All are error flags; the source gives no fuller expansion of the first six. |
+| `0x24` / `0x25` post status | `0x24`: `0x08` loop attention; `0x25`: `0x80` PCI error, `0x40` hardware error, `0x20` software error, `0x10` sequencer interrupt, `0x08` external, `0x04` completion-reporting-counter (host) interrupt, `0x02` break, `0x01` loop-initialisation interrupt. |
+| `0x62` size select (bank 4) | bits 1:0 scratch pages (0 = 2, 1 = 4, 2 = 8, 3 = 16), bits 5:3 external-variable table size, `0x80` eight 16-byte scatter/gather elements, `0x40` sixteen 8-byte elements. The driver writes `0x81` (64-bit addresses) or `0x41`; the RAM test skips scratch page 3. |
+| `0x63` clock generator control (bank 4) | the driver keeps bits 7:2 (mask `0xfc`; bit `0x40` is the low-frequency flag, `0x80` 20-bit mode, bits 3:2 clock out) and ORs in `0x02`, the full-reference-clock transmit setting. Source comment: the low two bits read back invalid when the chip sits behind the XIO bridge, so the driver forces 2. |
+| `0x7c` host command 0 (bank 4) | `0x80` master-parity check enable, `0x40` data-parity check enable, `0x02` dual interrupt request, `0x01` hold DMA channel. The init default `0xc0` enables both parity checks. |
+| `0xa1` loop state (bank 1) | `0x80` LIP received, `0x40` loop-port bypass received, `0x20` loop-port enable received, `0x10` arbitration-F0 received, bits 3:0 port state (open-initialised is 9). `0xa4` is the arbitrated-loop time-out, source comment 154 ms per count, default `0x60`. |
+| `0xd0` ordered-set control (bank 1) | `0x80` send ordered set continuously; the source also defines the values `0x28`, `0x29`, `0x2a`, `0x2b` for LIP F7,F7, LIP F8,F7, LIP F7 with AL_PA and LIP F8 with AL_PA. |
+| `0xe1` link error status (bank 3 writes) | `0x01` loss of signal, `0x02` loss of sync time-out, `0x20` link reset, `0x40` link enable. |
+| `0xea` / `0xeb` serdes control / status (bank 1) | control: `0x20` fault interrupt enable, `0x10` link-not-in-use interrupt enable, `0x08` lock to reference clock (low), `0x04` lock-reference enable, `0x02` sync enable, `0x01` loopback enable. Status: `0x10` fault, `0x08` link not in use. |
+
+**Sequencer RAM size (software expectation).** The driver's saved-state record for the sequencer program RAM is 4096 bytes
+(2048 sixteen-bit words), which is the size the RAM load and save routines assume; the mainline image is 3912 bytes and
+the loop-initialisation image 1644 bytes, so the two are swapped in rather than held together. Whether the silicon holds more is
+unknown; a read of the part's documentation (no public programming manual exists) settles it. The sequencer-RAM
+address auto-advances on both reads and writes in the driver's load and save loops (software expectation).
 
 ### PCI class, XIO widget and bridge
 
