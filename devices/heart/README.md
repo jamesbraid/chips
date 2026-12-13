@@ -1,5 +1,9 @@
 # HEART
 
+Also known as: the IP30 system controller (Octane, Octane2 and the dual-processor Octane), XIO widget 8, part number
+0xc001, manufacturer 0x036 (revisions A to D are 1 to 4 in the IRIX header), PIU at
+physical 0x0ff00000.
+
 Mode: **no-spec** (see [references/documents/specs.md](../../references/documents/specs.md): no specification is held). IP30 system controller:
 memory controller, interrupt controller, timer and the XIO port of the Octane family. Every fact below comes from
 four shipped IP30 files: the IRIX 6.5.30 kernel (`unix`), the CPU PROM (`IP30prom.bin`), the diagnostic program
@@ -171,7 +175,7 @@ arms IMR[n] with bits 42+n (DBG), 46+n (IPI), 59+n (BERR) and 63 (HEART_EXC). Pr
 Linux's header at the same commit names the level-4 vectors `HEART_L4_INT_XWID_ERR_9` to `XWID_ERR_F` for 51 to 57 (so
 57 is `XWID_ERR_F`, where the monitor says BASEIO), `XWID_ERR_XBOW` for 58, `CPU_BUS_ERR_0` to `_3` for 59 to 62 and
 `HEART_EXCP` for 63. `HEART_L4_INT_MASK` is 0xfff8000000000000 (bits 63 to 51) on processor pin IP6. Names: established
-from the Linux header; the vector-57 name conflict is open in questions/heart-vector-57-name.md.
+from the Linux header. Vector 57 is the error vector of widget 15, which is the base I/O widget on an Octane: the allocator gives a widget's error interrupt the vector `51 + ((widget + 7) & 7)`, so widget 15 gets 57 (established, IRIX 6.5.7 source), and the Bridge of the base I/O board sits at widget 15 (its flash-enable register is at `0x1f000024`, [flash](../../platforms/ip30/flash.md)). The monitor's BASEIO and Linux's XWID_ERR_F therefore name the same vector.
 
 ### Which vector IRIX gives a device interrupt (6.5.30 kernel, read in the listing)
 
@@ -605,6 +609,144 @@ slot returns the same low-word data on silicon is not shown by this routine (**u
 writes the saved WID_ERR_TYPE back, reads and writes back CAUSE, does the probed access, issues a sync, and branches to `baerror`
 (`0xa80000002000f728`) if CP0 Cause bit 14 (IP6) is pending or CAUSE bit 16 is set.
 
+## Failed uncached accesses, widget slots and memory wrap (IRIX 6.5.7 source)
+
+The IRIX 6.5.7 sources (the HEART header, the HEART error handler, the interrupt set-up code and the stand-alone
+diagnostics for HEART) were read for this section. Everything here is a **software expectation** unless marked: it says
+what shipped code assumes the chip does, not what a measurement shows.
+
+### A refused or timed-out uncached store
+
+- **Detection.** HEART forwards a processor store to a widget and waits for the reply. A store that no widget accepts
+  sets a bit in WID_ERR_TYPE: bit 2 `PIO_WR_TIMEOUT` when nothing answers within WID_REQ_TIMEOUT, bit 1
+  `PIO_XTLK_ACC_ERR` when the widget answers with an error response, bit 0 `PIO_WCR_ACC_ERR` for a store to a
+  read-only widget configuration register (the case the diagnostic builds, below). Which of bits 2 and 1 an unanswered
+  store produces on silicon is **unknown**; the handler tests all three and treats them the same.
+- **What is latched.** CAUSE bit 16 (WidgetError) is set, WID_ERR_CMDWORD holds the failing command, and
+  WID_PIO_ERR_UPPER and WID_PIO_ERR_LOWER hold the failing physical address (upper: address bits 39:32 in bits 7:0, the
+  processor in bits 23:22) with the command's read/write flag. A failed store does not use BERR_ADDR and BERR_MISC:
+  those belong to CAUSE bits 40 and 41.
+- **Interrupt.** Bit 16 asserts the HEART exception, vector 63, which is level 4 (processor pin IP6). The kernel arms
+  IMR bit 63 for every processor (the calling processor in the reset routine, each other processor in its own start-up),
+  so the interrupt is unmasked on every processor after IRIX init. The widget error type only reaches CAUSE when the
+  matching bit in WID_ERR_MASK is set: the kernel writes WID_ERR_MASK as all error types except the receive
+  squash, receive sequence-number and check-bit errors, LLP transmit retry and PIO read timeout, so write timeouts and
+  access errors are enabled and read timeouts are not. The PROM's mask and IMR state at hand-off are **unknown**.
+- **What IRIX does.** The handler for the HEART exception reads every latch first, then triages. For a store failure
+  it prints a "Heart Widget PIO Error" line with the address, processor and widget port. If the error arrived as a
+  synchronous data bus error on the processor that issued the store, it returns "not fatal" and the access shows as an
+  ordinary bus error to the caller (the probe routines rely on this); if it arrived as an asynchronous interrupt it
+  panics with "Bus Error". Afterwards it writes ones back to WID_ERR_CMDWORD, WID_ERR_TYPE and CAUSE to clear
+  them, re-enables the bus-error and HEART-exception IMR bits that the data-bus-error path masked, and raises SET_ISR
+  bit 59+n again if CAUSE is still nonzero.
+- **Probe routines.** `badaddr` and `wbadaddr` clear WID_ERR_CMDWORD, WID_ERR_TYPE and CAUSE, make the access, then
+  test CP0 Cause IP6 or CAUSE bit 16 (read in the 6.5.13f kernel, section above).
+- **What the HEART diagnostic expects.** The test that writes a read-only widget register (WID_ID) first sets only
+  `PIO_WCR_ACC_ERR` in WID_ERR_MASK, disables processor interrupts, stores zero to WID_ID, **polls** ISR for the HEART
+  exception bit (up to 255 reads, no interrupt taken), then checks CAUSE equals exactly bit 16, WID_ERR_TYPE has the
+  access-error bit, the processor number is 0, and the latched address equals the address of WID_ID (bits 39:32 in the
+  upper latch, bits 31:0 in the lower). It then resets HEART by writing ones to WID_ERR_TYPE, zero to WID_ERR_CMDWORD, ones to CAUSE and ones to CLR_ISR, and
+  reads each back as zero. So the diagnostic expects the failure, polls for it, and clears it; it does not ignore it.
+  A store to WID_ID is refused (read-only) in that test; the same diagnostic lists WID_STAT, WID_ERR_UPPER,
+  WID_ERR_LOWER, WID_ERR_CMDWORD, WID_LLP and WID_ERR_TYPE as read-only in its register table.
+
+### Guarded read of an empty widget (widgets 9 to 13 on an Octane)
+
+The kernel's expectation for a read nothing answers is WID_ERR_TYPE bit 3 (`PIO_RD_TIMEOUT`) with the address in
+WID_PIO_RTO_ADDR. Because the kernel leaves that bit out of WID_ERR_MASK, the timeout does not raise the HEART
+exception; the processor takes a data bus error instead, and the handler (which checks WID_PIO_RTO_ADDR even though the
+interrupt is off) takes the widget-error path for it. The PROM never reads an empty window on a dead link
+([xio-slots](../../platforms/ip30/xio-slots.md#how-the-prom-probes-widgets)). The silicon's reply is **unknown**; it
+would be settled by a guarded read of an empty widget window on an Octane with WID_ERR_MASK bit 3 set and clear,
+reading CAUSE and WID_ERR_TYPE afterwards.
+
+### SYNC and TRIGGER
+
+- **SYNC (`0x60000`).** Reading it returns 0; the diagnostic fails if it reads nonzero. The IRIX memory tests use a SYNC
+  read after each store as a write-buffer flush: the comment says the flush is done when the read completes. So a read
+  of SYNC orders the reading processor's earlier stores to memory (software expectation). Nothing read says it orders
+  one processor against another. A reader on the other processor settles it only by measurement: store on CPU 0, read
+  SYNC on CPU 0, then check from CPU 1 whether the store is visible.
+- **TRIGGER (`0x40000`).** A debug pin driver. MODE bits 50:48 (`HM_TRIG_SRC_SEL`) choose what drives the trigger pin:
+  0 the HEART exception (power-up default), 1 bit 0 of this register, 2 the system clock, 3 the memory clock times two,
+  4 the memory clock, 5 the I/O clock. The PROM and the diagnostic's start-up code set the source to 1 and write TRIGGER
+  (the LED start-up code sets the pin high before blinking), and the PROM's exception stub writes the Cause and EPC
+  values to it, so a logic analyser can capture them. It has no effect on other processors or on memory.
+
+### The undefined register at 0x1000 and access-error cause bit 42
+
+The diagnostic's PIU access test tries four accesses and expects the same result for each: a read of CLR_ISR
+(write-only), a write to ISR (read-only), and a read and a write of the undefined register at PIU offset `0x1000`.
+After each access it waits for CAUSE bit 42 (PIUR_ACC_ERR), then reads PIU_ERR and expects the write flag, processor 0
+and the low 20 bits of the register address (the high bits of the address are all the same for PIU accesses). So the
+trigger for a read or write of the offset `0x1000` register is a **software expectation** from the IRIX diagnostic
+as well as a Linux header comment. An access of the wrong size to a PIU register sets bit 41 or 40, not 42
+(entries in [Open](#open)).
+
+### The widget register block, slot by slot
+
+HEART's widget block is eight-byte slots with the 32-bit register in the low word, as for every Crossbow widget
+(the shared widget header gives the register at slot + 4; the Crossbow rule is 32-bit access only, and the header
+says some widgets also accept 64-bit access but software must not rely on it). HEART's own diagnostics read and write
+every slot with **64-bit** accesses, compare under a mask that ignores the upper word, and its PROM monitor dump reads
+`+0x8` as 64 bits; a 64-bit read of a slot returns the 32-bit register zero-extended (observed for `+0x8` on one
+Octane2, the capture in the table above). A word read at slot + 4 is what the kernel uses.
+
+| Slot | Register | Access in the diagnostic | Diagnostic mask (the bits it expects to be meaningful) |
+|---|---|---|---|
+| `+0x00` | WID_ID | read-only | bit 0 only |
+| `+0x08` | WID_STAT (the register at `+0x8`; the status word is at `+0xc`) | read-only | `0xffff001f`: bits 31:16 (receive and transmit LLP counts) and 4:0 (pending count); the check for the expected value masks those and expects `0x60` |
+| `+0x10` | WID_ERR_UPPER | read-only | bits 15:0 |
+| `+0x18` | WID_ERR_LOWER | read-only | bits 31:0 |
+| `+0x20` | WID_CONTROL | no access (not read or written) | bits 31:0 |
+| `+0x28` | WID_REQ_TIMEOUT | read/write | bits 19:0 |
+| `+0x30`, `+0x38` | interrupt destination (upper, lower) in other widgets | no HEART register (the header comments them out) | none |
+| `+0x40` | WID_ERR_CMDWORD | read-only; a write clears it | bits 31:0 |
+| `+0x48` | WID_LLP | read-only (a write may give a data bus error) | bits 25:0 |
+| `+0x50` | WID_TARG_FLUSH | no access: only other widgets can read it | bits 31:0 |
+| `+0x58` | not in the header | untested | none |
+| `+0x60` | WID_ERR_TYPE | write ones to clear | `0x3ff7fc0f` |
+| `+0x68` | WID_ERR_MASK | read/write | bits 31:0 |
+| `+0x70`, `+0x78` | WID_PIO_ERR_UPPER, LOWER | read-only | `0xfff7ffff`, bits 31:0 |
+| `+0x80` | interrupt packet target (`HEART_XTALK_ISR`) | the address widgets write interrupt vectors to | |
+| `+0x88` | not in the header | untested | none |
+| `+0x90` | WID_PIO_RTO_ADDR | read-only | bits 19:0 |
+
+The widget status bits in the table follow the shared widget header: bits 31:24 receive LLP count, 23:16 transmit LLP
+count, 4:0 pending requests. The widget control word (bits: bad-packet force 16, crossbar credit 15:12, receive and
+transmit LLP counter clears 11 and 10, system endian 9, maximum transactions 8:4, widget id 3:0) and the error command
+word layout (destination, source, packet type, transaction number, coherent, data size, GBR, VBPM, error, barrier;
+header names) are the same for HEART as for any Crossbow widget. Whether HEART implements every control bit is
+**unknown**. Slots `+0x58` and `+0x88` have no name in any source read; their read value is **unknown**.
+
+### Physical address decode width and aliasing
+
+HEART carries 40-bit physical addresses on the processor bus: BERR_ADDR holds bits 39:0, the PIO error latch holds
+39:32 in its upper word, and the kernel's reverse mapping from physical address to widget port treats bits 39:36 as the
+widget port of the 64 GiB window ([section above](#how-the-kernel-turns-a-widget-offset-into-a-processor-physical-address)).
+The memory-map diagnostic (software expectation, per HEART revision) probes cached accesses and expects a data bus
+error, not an alias, for: physical 0x4000 up to the PROM window at 0x1fc00000 (so the PIU block at 0x0ff00000 is not
+reachable by a cached access); the first 16 KiB of RAM at 0x20000000 (revision B and later); the range from the end of
+installed memory up to 16 GiB; and 2^35 up to 2^40. It expects no fault in the first 16 KiB of physical memory (revision B
+and later), the PROM window, and RAM above its first 16 KiB. The entries between 16 GiB and 2^35 mix fault and no-fault
+ranges by revision and were not decoded here. Which RAM mappings with physical bits 36:32 set
+(as the PROM and IRIX program into EntryLo) HEART ignores is **unknown**; it would be settled by reading a RAM
+location through a mapping with bit 36 set and comparing it with the plain alias.
+
+### Memory bank wrap
+
+The PROM's memory sizing shows how a bank wraps. It writes a pattern at the start of a bank and the complement at an
+address with one candidate address bit set (bit 8 selects the second chip-select, bits 25 and 27 select row-address
+bits 12 and 14, one more bit selects a column bit), and a read-back that returns the other pattern means the
+address bit is unconnected, so the bank wraps at that size: an address with the bit set aliases the address with it clear.
+On HEART revisions before 6, a bank of 64 Mbit parts with four internal banks aliases in this way and the PROM
+invalidates the bank ("unsupported DIMM"). On revision 6 and later, when the bank is first set to the maximum
+configuration, the column and row-address signals CA9 and RA13 are tied together, so the PROM sees twice the real size; it
+checks half-way through the bank, and if the half-way address aliases the start it halves the RAM size field in the
+bank's MEMCFG register. Bank size is `((MEMCFG bits 21:16) + 1)` units of 32 MiB; the base is MEMCFG bits 8:0 in the same
+32 MiB units. Wrap behaviour of a correctly configured bank (an access past its size) is
+**unknown**: the sizing code only creates the alias deliberately while the bank is over-configured.
+
 ## Open
 
 Graded entries. "Established" lines are read from the files above; "inferred" lines say what they rest on. Each
@@ -630,12 +772,14 @@ entry ends with the route that would settle it. Collected in [questions/README.m
 - **PIUR_ACC_ERR (bit 42).** Established: named `PIUR_AccessErr` / `PIU_REG_ACC_ERR`; PIU_ERR holds the
   processor (bits 21:20) and the register offset (bits 19:3); the kernel treats it for its own processor as fatal
   and compares the offset with the decoded faulting address, so the trigger is an access whose address is in the
-  PIU block. Established by a public source, not by the shipped files: the Linux header says a write to the
-  undefined register at offset 0x1000 triggers it. No held code touches offset 0x1000. **Trigger (established, IRIX 6.5.7m
+  PIU block. The Linux header says a write to the
+  undefined register at offset 0x1000 triggers it, and the IRIX diagnostic's PIU access test expects a read or a
+  write of that register to set bit 42 (software expectation, see the section above). **Trigger (established, IRIX 6.5.7m
   source, the HEART error code, the `PIUR_AccessErr` comment):** an access to the PIU register space that names an undefined register or uses an
   illegal access type; PIU_ERR (`h_piur_acc_err`) logs it, and the handler reports "Heart PIU Register Access Error" with
   the access type (write when `HPE_ACC_TYPE_WR`, bit 22) and treats it as fatal for the processor that issued it.
-  Unknown: which accesses count as an illegal type beyond the undefined-register case. Next: the diagnostic's PIU access test.
+  The diagnostic adds a read of the write-only CLR_ISR and a write of the read-only ISR to the cases that raise it.
+  Unknown: whether other illegal types exist.
 - **WIDGET_ERR (bit 16) and the widget error type.** Established: bit 16 is set when HEART's widget block holds an
   error; the type is in WID_ERR_TYPE: bit 2 `PIO_WR_TIMEOUT`, bit 3 `PIO_RD_TIMEOUT`, bit 1 `PIO_XTLK_ACC_ERR`, bit
   0 `PIO_WCR_ACC_ERR` (names and positions from the monitor table, decode paths from the kernel). A failed or
@@ -643,11 +787,11 @@ entry ends with the route that would settle it. Collected in [questions/README.m
   whose sense is not read); a read timeout latches WID_PIO_RTO_ADDR (processor, widget port, address 23:12).
   WID_REQ_TIMEOUT is set to 40000 by the kernel. The kernel write probe expects the result, for a store to an
   unanswered widget address, by the end of one flush read pair. WID_ERR_MASK is written `0x3ff62c07`: bits 2:0 on,
-  bit 3 off (read timeouts are reported through the bus error exception instead, inferred). Unknown: the unit of the
-  timeout, which of bits 0, 1, 2 an unanswered store produces, whether CAUSE bit 16 or bits 40 to 42 is set for an
-  address in no widget window, what clears each bit (the kernel stores the read value back; write-one-to-clear is
-  inferred). Next: the PROM dump routine and the diagnostic's widget error wait routine (`_hb_wait_for_widgeterr`
-  string).
+  bit 3 off (read timeouts are reported through the bus error exception instead, inferred). The kernel stores the value back and the
+  diagnostic writes ones to clear both WID_ERR_TYPE and CAUSE (write-one-to-clear, software expectation). The diagnostic's
+  wait routine polls the ISR for the HEART exception bit and then expects CAUSE to equal bit 16 exactly. Unknown: the unit of the
+  timeout, which of bits 0, 1, 2 an unanswered store produces on silicon, whether CAUSE bit 16 or bits 40 to 42 is set for an
+  address in no widget window. A measured store to an address no widget claims would settle it.
 - **Level 4 vectors 51 to 63: which fires for what.** Established: widget error vectors are 51 + ((widget + 7) & 7)
   (`do_heart_intr_alloc`): widgets 9 to 15 give 51 to 57, widget 0 gives 58 (monitor names XBOW at 58, BASEIO at
   57, WID9 to WIDE at 51 to 56). Vectors 59 to 62 are per-processor bus error (BERR0 to 3), 63 is HEART_EXC; the
@@ -665,7 +809,7 @@ entry ends with the route that would settle it. Collected in [questions/README.m
   The packet's vector is eight bits wide (data bits 7:0 in the Crossbow specification; the Bridge specification also gives an eight-bit field, section 11.1, printed p. 117, and INT_FLD at bits 7:0, section 3.8.7, table 35, p. 40; IRIX packs it at bits 31:24 of
   a widget's interrupt destination upper word, `INT_DEST_UPPER` in the HEART header), and HEART's interrupt status
   register has 64 bits. Whether HEART ignores the packet, masks the vector to six bits or raises an error is not stated anywhere
-  read. No software here can send one: IRIX 6.5.7 `heart_intr_alloc` takes device vectors from 64-bit level masks (never above 63)
+  read. It would be settled by sending a widget interrupt packet with vector 64 or more (for example from a Bridge programmed to a vector of 0x40) and reading ISR, CAUSE and WID_ERR_TYPE afterwards. No software here can send one: IRIX 6.5.7 `heart_intr_alloc` takes device vectors from 64-bit level masks (never above 63)
   and widget errors from the fixed 51 to 58, OpenBSD `xheart.c` allocates bits 3 to 15 for Bridge sources, and the census has no
   access to the widget's interrupt register at widget offset `0x80`, the register a widget's packet writes. Routes tried: IRIX 6.5.7
   `heart.h`, `heartio.h` and `io/heart.c`, the 6.5.30 `heart.o` readings, the PROM and `ide` census, OpenBSD. A model
@@ -676,7 +820,7 @@ entry ends with the route that would settle it. Collected in [questions/README.m
   6.5.30 and 6.5-base PROMs, the 6.5-base and 6.5.30 `ide` and the 6.5-base `symmon` for the HEART window (kseg1
   `0xaff00000`, the `0x900000000ff00000` alias, and the widget-8 window) and found none of these nine; the `ide` base comes from a
   register the pass cannot follow, so that image is not covered (the `ide` table names them, which is how they are known). TRIGGER
-  (two PROM stores) and SYNC (one kernel read) are reached but their roles are not read. Unknown: roles and reset values. Valid end
+  and SYNC are reached and their roles are given in the section above. Unknown: reset values. Valid end
   state unless a routine that sets them is found in code the pass could not follow.
 - **Small-data pointers.** The census follows loads of the widget-block pointers the kernel keeps in its small-data
   area only where the word holds an address inside a configured window; a pointer held in a register across a call
