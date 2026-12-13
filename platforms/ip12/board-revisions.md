@@ -6,7 +6,20 @@ identifies two held PROM images by checksum.
 
 Labels are **established**, **inferred** and **unknown** per [AGENTS.md](../../AGENTS.md). Tag **[parts list]**: the "Parts Bill Of Maintenance" records for the assemblies named, on the OASIS III
 service CD (version 2.1.1, March 1995), a published service disc. A parts list says what an assembly was built with and names parts by description, not by silicon revision; what a part
-reports when read (the audio revision key, the SCSI chip revision) is never in it, so every such link is **inferred**. Nothing was measured on a board. No IRIX source was read.
+reports when read (the audio revision key, the SCSI chip revision) is never in it, so every such link is **inferred**. Nothing was measured on a board. IRIX 6.5.7 source was read only for how the SCSI chip revision and audio revision key are read (short-answer section).
+
+## Short answer: what each assembly most likely reports
+
+Question answered: which WD33C93 revision (A or B) and which audio revision (the audio part's revision key, "Iris Audio Processor: revision N" in `hinv`) go with each R3000 Indigo board assembly (030-8044-003 to -006, 030-8118-001, 030-4000/4001)? How each value is read: the SCSI chip reports its revision through the microcode-revision register after a reset; IRIX 6.5.7 source treats a value of 0 to `0xA` as a WD33C93A and `0xB` or above as a WD33C93B, and `hinv` prints the value (A parts read 9; B parts read C or D, **established**, source and published `hinv`). The audio revision is the revision-level key in the audio gate array's register 7, which the DSP copies to the host; IRIX 6.5.7 PROM source notes that official gate arrays have bit 7 of it clear and that the bit floats high when no audio part is present (**established**). Published `hinv` listings show audio revision 3 with the HAL1 part and 10 with AUD1; the mapping from part to number is **inferred**.
+
+| Assembly | SCSI chip reported | Audio revision reported | Grade |
+|---|---|---|---|
+| 030-8044-003, -006 | WD33C93A, revision 9 (parts-list entry 33C93) | 3 (HAL1) | inferred, from the parts list |
+| 030-8044-004, -005 | WD33C93B, revision C or D (entry 9818828) | 10 (AUD1) | inferred |
+| 030-8118-001, 030-4000-001 | WD33C93B (entries 9818833 and 33C93B) | 10 (AUD1) | inferred |
+| 030-4001-001 | WD33C93B (entry 9818828) | 10 (AUD1) | inferred |
+
+No capture pairs a printed `hinv` with an assembly label, so the table cannot be confirmed, and the published listings include pairings it does not predict (see "What stays unexplained" below). That measurement is the one that would settle the row.
 
 ## The assemblies
 
