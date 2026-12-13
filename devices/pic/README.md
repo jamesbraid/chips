@@ -41,6 +41,13 @@ registers, see "PROM bridge diagnostic" below. The census rows for those sites a
 The PROM's other 32-bit stores, at +0x10c, +0x114 and +0x12c in the interrupt-clearing routine, belong to a
 non-PIC path (see Reset expectations).
 
+**Device registers (`+0x200` to `+0x218`) on any PIC, including the second and third PIC of an IX-brick or the one behind widget 0xb on a Tezro.** The IRIX
+kernel's accessors (`device_set`, `device_get`, `device_bit_set`, `device_bit_clr`) read and write the whole 64-bit doubleword at `+0x200 + 8n`, never
+a half, and nothing in the code distinguishes an outer PIC from a host-side one. The only 32-bit accesses are the PROM bridge diagnostic's, at
+the low words `+0x204`, `+0x20c`, `+0x214`, `+0x21c` (offset 8n + 4), which compare each register's reset value. A
+model should therefore take 64-bit stores as the normal case and accept 32-bit accesses at the low word addresses; what the hardware does with a
+32-bit store at the upper word (`+0x200 + 8n`) is unknown. Established for the code; unknown for the hardware.
+
 | register | widths | access | sites | accessors and callers (names from the binary) | field evidence | role (inferred from the names) |
 |---|---|---|---:|---|---|---|
 | `+0x0` | 4,8 | r | 113 | `pcibr_bridge_ptr_get`, `id_get`, `prom_c00000001fc41f38`, `pcibr_alloc_all_rrbs`, `stat_get`, `bus_err_get` (+102) | load mask 10:0 (4 sites); load mask 10:0 (90 sites); load mask 15:0 (108 sites); load shift shift 1 (283 sites); load shift shift 1 (4 sites) | unknown unless the names say: see the entry |

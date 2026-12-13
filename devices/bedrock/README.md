@@ -615,6 +615,18 @@ spurious read response. **Error header 1**: 6:0 command, 18:8 supplemental, 30:2
 - **Network interface error interrupt.** `hubni_eint_init` connects the handler with vector 126 (established: the
   constant is in the call). The handler is shared with the remote-partition cleanup path.
 
+### Does the network error interrupt (vector 126) keep firing after the tolerated notice, and does error bit 52 latch on a refused reset?
+
+Also searched as: level 126, link reset received, NUMAlink error bit 52, "Detected a link reset due to other partition reset NASID", Origin 350 reset.
+
+- After the notice the handler (the network-interface error check above) writes zero to port errors (`+0x680100`), runs the port-down reset helper
+  and reads the clear word (`+0x680120`) before it returns 0. So software tries to drop the cause once per entry and does not loop; the
+  handler is entered again only if the hardware raises the interrupt again. Whether the level stays asserted while the error bit stays
+  latched, and whether bit 52 latches again, is not shown by any code read. Established for the software steps; **unknown** for the hardware.
+- Whether bit 52 latches when the far side refuses a reset, and whether the far link status drops (port status bits 1:0), is **unknown**: no
+  shipped code depends on it and no capture shows the register. It would be settled by reading port errors, port status and reset enable (`+0x680100`,
+  `+0x680000`, `+0x680010`) on a two-node Origin 350 before and after a reset the far node refuses, a physical test that needs explicit agreement.
+
 ### Against the public Linux Hub headers (v6.6; reported after the reading above)
 
 Hub is the previous node controller, a sibling, so agreement is a hypothesis check and disagreement a finding.

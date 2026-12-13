@@ -19,6 +19,25 @@ Every fact below is graded in the defs file or here.
 
 Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as the PROMs and IRIX use them: [platforms/decode-reset-and-kseg1.md](../../platforms/decode-reset-and-kseg1.md).
 
+Also searched as: IIO scratch, `IIO_SCRATCH_REG0`, `IIO_ISCR0`, `0x400150`, Origin 350, Origin 3000, Tezro.
+
+## Scratch registers 0 and 1 (`+0x400150`, `+0x400158`)
+
+Questions asked: does `IIO_SCRATCH_REG0` have a read side effect, and what do bits 4 and 5 mean in the node-local reset handshake?
+
+- **No read side effect is documented or used.** The shipped IRIX 6.5.30 header calls both registers plain scratch storage with "all bits
+  available" (the mask is all ones) and defines no alias, clear-on-read or test-and-set form for them. The aliases (write-if-zero,
+  read-set-if-zero) belong to the local block's scratch registers ([local block](../bedrock_lb/README.md)). The PROM does 64-bit loads and read-modify-writes of scratch 0
+  with no side effect assumed. Established for the header and PROM use; whether silicon adds a side effect is unknown.
+- **Reset.** The PROM's register table gives reset 0 for both ([registers.toml](registers.toml)), so a reset (or power-up) leaves no presence bits.
+- **What the PROM stores in scratch 0** (all established from the PROM 6.210 stores, address `0x1400150` locally or `0x9200000001400150`):
+  bit `0x10 << slice` for each processor slice that has published itself (bits 4 and 5: slices 0 and 1, the two slots of interface 0; bits 6 and 7:
+  slices 2 and 3 of interface 1); bit 1 is ORed in by the main routine when a saved PROM setting that disables the I/O interface exists. A processor is the lead only if no
+  lower slice's bit is set ([lead test](../../platforms/ip35/prom-lead-test-and-shared-uart.md)); the publication, the lock and the waits are in [multiprocessor start](../../platforms/ip35/prom-multiprocessor-start.md).
+- **Scratch 1** carries the cross-interface rendezvous flags: bit 0 for the first interface's processors, bit 1 for the second's ([presence poll](../../questions/ip35-prom-mp-presence-poll.md)).
+- **What a local reset must do.** Nothing is known to be required of these registers by hardware: the PROM clears local-block scratch 0 and 1 itself on its cold path and
+  treats a set presence bit as "that slice is alive" at the moment it reads. Whether a hardware reset clears the II registers is a software expectation from the PROM table only.
+
 ## Block transfer engines
 
 Each engine has six registers (length and status, source, destination, control, notification address and

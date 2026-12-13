@@ -157,6 +157,15 @@ scanned routine.
   they return 1 for port 15 with neither bit read and without testing the manufacturer; otherwise present with alive
   clear prints "Widget present, but link not alive" and returns 0. The IP30 PROM routine (`0xbfc094f4`) is only
   "present and alive" (established, all read in full).
+- **Does the test depend on the crossbar revision (a revision 3 part against a revision 5 part)? No.** The IP35 PROM routine
+  reads the identification word at `+4` and extracts the part (bits 27:12) and the revision (bits 31:28), but the
+  revision's only use is a shift count: it forms `1 << revision` and tests it for zero, which a 4-bit revision never is. So
+  link 15 on a 0xd100 part is accepted at any revision, and every other link needs status bit 31 (`+0x114 + 0x40 x (n & 7)`)
+  and auxiliary bit 5 (`+0x13c + 0x40 x (n & 7)`) at any revision (established, PROM 6.210 at `0x1fc4f3ec`, read to the
+  return). Public captures show "ASIC XBOW Rev 3" on Origin 350, Onyx 350 and Tezro and "Rev 2" on Origin 300 and Fuel, so no
+  revision-specific selection (public Origin 2000 captures show "Rev 4" and "Rev 5" midplane crossbars) is a rule the IP35 PROM tests. Whether
+  silicon revisions differ in these two bits is unknown; no manual for the 0xd100 part is held. Also searched as: widget 0 discovery, link
+  alive, widget present, Tezro widget 0xb discovery ([platforms/ip35/tezro-widget-11.md](../../platforms/ip35/tezro-widget-11.md)).
 
 ## PXBOW (part 0xd100)
 

@@ -20,6 +20,7 @@ Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as 
 - The revision register holds the chip identity, this node's number and the region size. Its fields are the
   manufacturer (11:1), part (27:12), revision (31:28), node (39:32) and region size (47:46). The header says
   the register sets the node's ID.
+- Layout of the identity word (the registered name is `LB_REV_ID`, local-block offset `0x0`, node offset `0x600000`): bit 0 is a fixed one (IEEE 1149.1 identification), manufacturer 11:1, part 27:12, revision 31:28, node 39:32, region size 47:46 (same positions as the I/O interface's widget identification, where bits 31:0 are echoed). The PROM register table gives `0x23012049` as the reset value: revision 2, part `0x3012`, manufacturer `0x24`, node 0, region size 0, i.e. a Bedrock 1.1 with node number 0 before the PROM writes it; this is the PROM's table, not a read from an Origin 350 (no raw read is in the published captures). Established: the layout from the shipped header; software expectation: the reset value.
 - The part field for the hub chip is `0x3012`. The revision field is 1 for Bedrock 1.0 and 2 for Bedrock 1.1.
 - Region size is 0 for one node per region, 1 for two nodes per region, 2 for four (N mode), and 3 is marked
   invalid by the header.
