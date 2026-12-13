@@ -35,7 +35,7 @@
 | [dm5/](dm5/README.md) | DMediaPro DM5 (graphics to video out for VPro): overview, identity, interfaces and sources | Status: first pass, not independently reviewed. |
 | [dm8/](dm8/README.md) | DMediaPro DM8 PCI audio option | The DM8 is a commercial off-the-shelf audio design, not an SGI ASIC board. |
 | [dp83843/](dp83843/README.md) | DP83840A and DP83843 Ethernet transceivers | The Ethernet controller on the Origin 200 and Origin 300 base I/O boards reaches its 10/100 Mb/s transceiver only... |
-| [dp8573a/](dp8573a/README.md) | DP8573A: the Indigo's real-time clock and battery-backed RAM | The Indigo keeps its time of day in a National Semiconductor DP8573A-family real-time clock: BCD counters from... |
+| [dp8573a/](dp8573a/README.md) | DP8573A: the Indigo's real-time clock and battery-backed RAM | The Indigo (IP12 with a DP8572A per its schematic; IP20 with an unknown marking, driven as a DP8573A) keeps its time... |
 | [ds1286/](ds1286/README.md) | DS1286 Timekeeper (Indy, Indigo2) | The IP22 and IP28 boards keep their time of day in a Dallas DS1286 Timekeeper: a clock and a calendar on eight... |
 | [ds1685/](ds1685/README.md) | DS1685/DS1687 real-time clock and battery-backed RAM | Note: the Origin 200/2000 BaseIO does not carry a DS1685 or DS1687; its time-of-day part is a DS1386 or M48T35 on... |
 | [ds1742/](ds1742/README.md) | DS1742W nonvolatile timekeeping RAM (Fuel L1) | The DS1742W is a 3.3 V, 2,048-byte battery-backed SRAM with a clock, identified on a revision B Fuel board by its... |

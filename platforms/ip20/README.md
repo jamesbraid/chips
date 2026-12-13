@@ -23,6 +23,11 @@ Pages for this board:
 ## Short answers
 
 - **Clocks and RAM (R4000 Indigo, IP20).** R4000 at a 50 MHz master clock, 100 MHz internal (R4400: 75 and 150 MHz); 8 KiB + 8 KiB primary caches (16 KiB each on the R4400); 1 MiB unified secondary cache; three SIMM groups of four, 4 MiB smallest bank, 384 MiB largest total. Grades in [Board facts](#board-facts); the machine's `hinv` shows "100 MHZ IP20" and "150 MHZ IP20".
+- **Real-time clock part (DP8573 or DP8572A).** The software contract is the DP8573A register map (IRIX and the PROM name it
+  8573, and use none of the DP8572A-only registers), so a model implements the DP8573A. The marking of the chip fitted on the R4000
+  board is **unknown**: the only held schematic is the R3000 Indigo's, which names a DP8572A. Unknown: whether the R4000 board reuses
+  that part, would be settled by an IP20 schematic or bill of materials, or a photograph of the clock chip. Detail and the differences
+  between the two parts: [DP8573A clock](../../devices/dp8573a/README.md#dp8572a-against-dp8573a).
 - **What `Config` and the tag probe must return for "1 Mbyte".** `Config.SC` (bit 17) = 0 is all the kernel reads; `Config.SS` and `Config.SB` are never tested by the sizing code (SS = 0 joint, SB = 3 for 128-byte lines is **inferred** for the hardware). The secondary tag array must answer Index Load Tag as in [secondary cache sizing](#secondary-cache-sizing-established). Tag fields: PTag bits 31:13, state 12:10, virtual index 9:7, ECC 6:0 ([tag table](#secondary-tag-and-cache-ops-r4000-manual)).
 - **Page colours.** The kernel always uses eight colours (mask 7 with 4 KiB pages), whatever the cache sizes; see the end of [Secondary tag and CACHE ops](#secondary-tag-and-cache-ops-r4000-manual).
 

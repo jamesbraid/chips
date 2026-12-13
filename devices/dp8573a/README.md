@@ -1,6 +1,6 @@
 # DP8573A: the Indigo's real-time clock and battery-backed RAM
 
-The Indigo keeps its time of day in a National Semiconductor DP8573A-family real-time clock: BCD counters from hundredths of a
+The Indigo (IP12 with a DP8572A per its schematic; IP20 with an unknown marking, driven as a DP8573A) keeps its time of day in a National Semiconductor DP8573A-family real-time clock: BCD counters from hundredths of a
 second to years, compare RAM for an alarm, time save RAM for a rollover-free read, three interrupt sources and a handful of free
 RAM bytes. It sits behind the first peripheral controller (HPC1) at physical `0x1fb80e00`, on both the R3000 board (IP12) and the
 R4000 board (IP20). The register offsets, bit meanings, grades and `ro`/`w1c` masks are in [`registers.toml`](registers.toml);
