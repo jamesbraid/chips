@@ -1298,6 +1298,52 @@ Independent re-read in Ghidra (`--sn2-prom --no-analysis`, `shub1snprom.bin` 10.
 
 **Not checked.** `pcibr_pioerr_check` reading `+0xd0`/`+0xd8`; the machine-check rendezvous in `0xffa05610`; the flag test at `0xffa31aa0` behind the "uncontained" rewrite (the `ic` bit 13 test at `+0x1a8` and the rewrite of the parameter to `us` set, `cm` clear were read); what Madison PAL sets for a hard-error bus check; whether `snia_badaddr_val` goes through `ia64_sn_probe_io_slot` (the symbol appears in `snia_if.c` of the same tree). linux-sn2 7.3 has no `pcibr_probe_slot_pic`: its PCI error handling lives in the SAL (`IOIF_ERROR_INTERRUPT`), so the probe masking above is a 2.4/2.6.5-era behaviour, not evidence about the 7.3 kernel.
 
+## Offsets firmware touches that have no listed field, and the configuration byte lanes
+
+Also known as: head 0 of an IX-brick, Origin 350 or Tezro PIC (part `0xd102`), the "Bridge" a PROM or `hinv` listing
+prints; IOC4, TI PCI2050 and ISP12160 are the parts behind it that come up. Offsets are from the head's window base.
+
+- **`+0x44` (32-bit write of 0 in the PROM's head set-up, 32-bit read in its register snapshot).** It is the low word of the
+  widget error command word at `+0x40` (`cmdword_err`, the packet command word latched when a request errors: destination,
+  source, packet type, transaction number and the error flags). The Bridge specification lists the register read-only.
+  Nothing in the PROM depends on a response to the write; what a read-only register does with a write is unknown
+  (inferred: ignored). Established for the register's identity and access, unknown for the write effect.
+- **`+0x0c` (32-bit read, result discarded, in the head set-up).** The low word of the widget status register at `+0x08`
+  (read-only in the Bridge specification; the kernel reads it as a 64-bit `+8`). The PROM stores the value and never tests it,
+  so any value is acceptable to that routine. Established for the access; the status bit layout is the Bridge one for bits
+  the code tests (bit 5 on Bridge only) and unknown otherwise for a PIC.
+- **`+0x100a0` (8-byte write).** An internal translation entry: the entries start at `+0x10000`, eight bytes each, 1024 of
+  them, so `+0x100a0` is entry 20. The attach clears every entry; the kernel writes entries when it maps DMA through
+  the page-mapped window. A write there is an ordinary entry update, not an error. Established for the layout, from the
+  attach and mapping code above; the entry's field layout is on the family page.
+- **A configuration read at `+0x20000`.** That is configuration window "device 0" of the head, below the first card slot at
+  `+0x21000` (the SAL path never reads it; the IP35 PROM's configuration diagnostic scans eight windows from `+0x20000`
+  in steps of `0x1000`, using its guarded read). Whether the PIC answers with an identification word, all ones, or a bus
+  error is unknown; the diagnostic treats a failed guarded read as "nothing there" and an unrecognised identification
+  dword as an unnamed device, so either result lets it continue. Would be settled by one read of `+0x20000` on a real
+  head, with `+0x104` and `+0x174` read afterwards.
+- **Byte lanes of a configuration read.** The window is addressed by the word: `+0x21000` is register 0 (vendor in bits
+  15:0 and device in bits 31:16 of the 32-bit value), `+0x21004` register 4 (command and status), `+0x2100c` the dword
+  holding cache line, latency, header type (bits 23:16) and BIST. The PROM and the SAL build `window + 0x20000 + 0x1000 *
+  (device + 1) + 0x100 * function + (register & ~3)` and read four bytes; a narrower read takes the word and shifts and
+  masks it. There is no byte-lane XOR in the address of a configuration access. So the PROM expects the vendor and device
+  dword at `+0`, not `+4`; the header type comes out of the dword at `+0xc`. Established for the address arithmetic and the
+  four-byte read of both firmware paths (the IA-64 SAL path and the MIPS PROM routines read in full); inferred that the
+  PIC returns the dword in that lane for a big-endian four-byte read (the word reaches the processor unchanged).
+  The IA-64 SAL does not use a byte-lane XOR in the address: it reads the aligned word and shifts and masks it (its configuration writes were not checked for narrow widths).
+  A read of vendor 0 or `0xffff` is "absent" for the SAL probe ([Probing a slot](#probing-a-slot-pcibr_slot_info_init-0xffb36020));
+  the MIPS configuration diagnostic matches the dword against its table of known parts and prints any other nonzero
+  dword as an unrecognised part ([notes](notes/prom-pci-config-reset-diagnostic.md)); what it does for exactly 0 or
+  `0xffffffff` is not read.
+
+Questions answered elsewhere on this page set: the source widget id of PIC DMA ([Source widget id of a PIC DMA
+request](facts-outside-census.md#source-widget-id-of-a-pic-dma-request)); aligned eight-byte stores to a 32-bit device
+([Eight-byte processor stores](facts-outside-census.md#eight-byte-processor-stores-to-a-32-bit-device)); which level of
+Device bit 19 swaps ([Device-register bit 19](#device-register-bit-19-swap_direct-which-level-swaps)); whether the enable bit
+gates a forced interrupt packet ([Interrupt packets](#interrupt-packets-edge-only-delivery-recovery-by-software)); what an empty slot
+returns ([Config read to an empty slot](#config-read-to-an-empty-slot)); and the interrupt target of each IX-brick PIC
+([Which widget a PIC sends its interrupts to](#which-widget-a-pic-sends-its-interrupts-to-0x38-bits-5148-sal-504-shub1snprombin)).
+
 ## Open
 
 See [questions/pic-field-and-revision-open.md](../../questions/pic-field-and-revision-open.md).
