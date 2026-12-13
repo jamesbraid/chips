@@ -1,6 +1,6 @@
 # SGI Hollywood DSP audio block (HPC-attached 56000-family DSP)
 
-Not the Sonic Solutions HDSP PCI audio card, which is a different product.
+Not the Sonic Solutions HDSP PCI audio card (PCI 1263:05DC), which is a different product; its driver interface is summarised in the section "The shipped programmer interface" below.
 
 Scope: the audio subsystem of the first-generation Indigo workstations, a Motorola 56000-family DSP whose host interface, DMA engine,
 interrupt logic and SRAM live inside the first-generation peripheral controller (HPC1 and HPC1.5), not behind a PCI or GIO device of
@@ -142,6 +142,66 @@ host can set: input source (line, microphone, digital), left and right input att
 default), left and right output gain, monitor control, speaker mute, a system channel mode, a microphone mode, and a digital-input rate.
 That is the user-visible hardware: stereo line and microphone in, digital in (S/PDIF-class, rate read from the stream), stereo out, a
 headphone/speaker mute and gain. The converters themselves, the digital receiver and how the DSP feeds them are **unknown**.
+
+## The shipped programmer interface (`hdsp.h`, `hdsp_kern.h`)
+
+Also searched as: Sonic HDSP driver interface, `sys/hdsp.h`, `sys/hdsp_kern.h`, HDSP ioctl numbers. Read in full from the IRIX 6.5
+base-set developer headers (`hdsp.h` revision 1.87, 668 lines; `hdsp_kern.h`, 183 lines). **Established** as header content (a software
+expectation of the driver, not a hardware fact). These two headers belong to this SGI audio framework, not to the Sonic Solutions PCI card:
+they say nothing about PCI, base address registers, a memory-map offset or an i960 messaging unit. Where the Sonic card's own driver
+(a different object, `sonic_HDSP_.o`) is read, it is in the stonewire repository's Sonic HDSP kernel interface page. Its headline results,
+**established** there from the IP30 object: ioctl requests with a nonzero low nibble go to a DMA-map handler (1 create, 2 release, 3 add
+buffer, 4 remove, 5 dump, 6 drain), `0x10` returns system time, `0x20` and `0x40` turn driver messages on and off; the memory-map offsets
+are `0xA2000000` (a 0x40F8000-byte window on the first BAR window, so the card's BAR must be at least 128 MiB), `0x01000000` (accepted, maps
+nothing) and `0x08000000` (a 16 KiB shared address table); the driver touches no message-unit register and its interrupt handler is empty.
+
+**Control requests** (the second argument of `ioctl`, case numbers of the driver's switch):
+
+| Number | Name | Number | Name |
+|---|---|---|---|
+| 0 | `HDSP_RESET` | 15 | `HDSP_GET_MINMAX` |
+| 1 | `HDSP_ACTIVATE` | 16 | `HDSP_GET_NAME` |
+| 2 | `HDSP_FIND_MINOR` | 17 | `HDSP_GET_DEFAULT` |
+| 3 | `HDSP_ACQUIRE_AUDIO_RB` | 18 | `HDSP_ACQUIRE_DIRECT_AUDIO_RB` |
+| 4 | `HDSP_SET_AUDIO_PARMS` (old style) | 19 | `HDSP_GET_RB_USTMSC` |
+| 5 | `HDSP_GET_AUDIO_PARMS` (old style) | 20 | `HDSP_GET_RESOURCE` |
+| 6 | `HDSP_GET_HRBSTATUS` | 21 | `HDSP_SET_DEVICE` |
+| 7 | `HDSP_SET_HRBSTATUS` | 22 | `HDSP_CONNECT` |
+| 8 | `HDSP_SET_RB_INFO` | 23 | `HDSP_DISCONNECT` |
+| 9 | `HDSP_GET_ALL_RB_INFO` | 24 | `HDSP_SET_PARAMS` (new style) |
+| 10 | `HDSP_SET_RB_TYPE` | 25 | `HDSP_GET_PARAMS` (new style) |
+| 11 | `HDSP_GET_RB_MSC` | 26 | `HDSP_QUERY_VALUES` |
+| 12 | `HDSP_FLUSH` | 27 | `HDSP_GET_PARAM_INFO` |
+| 13 | `HDSP_PORTCTRL` | 28 | `HDSP_GET_RES_BY_NAME` |
+| 14 | `HDSP_QUERYPARAMS` | 29 | `HDSP_SET_RB_FORMAT` |
+
+Event requests: 101 get, 102 put, 103 peek, 104 check; 110 allocate queue, 111 dump, 112 set source mask, 113 unset source mask, 116
+flush, 117 get info, 118 pending (numbers 105 to 109, 114 and 115 are unassigned). Return codes: -1 queue empty, -2 queue full. On the
+IP20 driver only requests 0 to 17 are dispatched (the 18-entry table on [the IP20 audio page](../../platforms/ip20/audio.md)); later numbers
+belong to the 6.5 framework.
+
+**Structures** (all fields as named in the header): the ring-buffer header is four ints (head, tail, interrupt request, fill point); the
+acquire request carries a location count and a direction byte; the set-info request a 20-byte name and an AL version; the get-info reply the
+name, owner process id, type, internal id, version, error count, channel count, head, tail and location count; the status reply an error
+count, error type, length, and a two-word 48-bit start location; the media-stamp reply a 64-bit stream counter, head, tail and a 64-bit
+unadjusted system time; parameter info a resource, parameter, value type, element type, two maximum element counts, a 32-byte name, initial,
+minimum, maximum and delta values, a special-values mask, an operations mask and 15 spare words; the value union is a 64-bit integer, a
+pointer or an int. A parameter message for the old-style calls is an int array: length, then subcode and value pairs.
+
+**Parameter and type spaces.** Old-style parameters are small numbers (input source 0, input attenuation 1 and 2, input rate 3, output rate 4,
+speaker gains 5 and 6, input and output ring counts 7 and 8, monitor control 12, monitor attenuations 13 and 14, and so on to 21 for lock
+state). New-style parameters are numbered under bit 28 (`0x10000000`) and resource types under bit 29 (`0x20000000`); the type list names
+subsystems for the Indigo DSP generation, the RAD, A1, A2, A3 and DIVO audio hardware, so the framework is shared across audio
+hardware generations. Ring-buffer flags: to-MIPS 0, from-MIPS 1, folded 2, sign extension 4, plus kernel-only user-space 8, split 0x10, no-defer
+0x20, master 0x40, direct 0x80, dormant 0x100. Maximum ring buffer length is 4096 x 400 bytes.
+
+**Kernel-private header.** The Hollywood DSP driver record holds pointers to the HPC register slots named above (transfer count, GIO
+address low and high, peripheral-bus address, DMA control, handshake send and receive, interrupt status and mask, miscellaneous control, burst
+control, DSP memory), two command ring pointers and the audio parameters. Limits: DSP memory 32768 to 65536 words, 30 ring buffers, 12
+clients; command ring 300 and reply ring 20 entries. States: reset 0, initializing 1, running 2. Interrupt mask bits: end of DMA 1,
+handshake send 2, handshake receive 4. Shared-memory word offsets: monitor flag 24, ring error flags 28, error types 32, lengths 36,
+locations 40, left and right monitor attenuation 48 and 49. DSP commands: create ring 1, acquire sample ring 4, free 5, change 6, change
+audio parameters 7.
 
 ## Open questions
 
