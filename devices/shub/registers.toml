@@ -249,7 +249,9 @@ offset = 0x110010080
 access = "rw"
 width = 64
 grade = "inferred"
-reset = "unknown"
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_EVENT_OVERFLOW_INIT, value 0x0 (macro only); no source states a power-on default"
 from = "SAL 5.04 PROM register-name table (SH_EVENT_OVERFLOW, pairing by table order); the PROM never accesses it"
 doc = "Second event word next to event_occurred; only its alias is written by the PROM."
 
@@ -267,16 +269,20 @@ offset = 0x110000400
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_IPI_INT_ENABLE_INIT, value 0x0 (macro only); no source states a power-on default"
 from = "SAL 5.04 PROM site 0xffa11056 (wake-up of the other processors) and 0xffa314a6; runtime cpu_launch_slave_threads"
-doc = "Enable for ipi_int delivery (the PROM's table names it SH_IPI_INT_ENABLE). The PROM writes 1 before it sends wake-up messages and never reads it. That delivery depends on it is inferred."
+doc = "Enable for ipi_int delivery (the PROM's table names it SH_IPI_INT_ENABLE). The PROM writes 1 before it sends wake-up messages and never reads it. The header's one field, PIO_ENABLE, is \"Enable PIO Interrupt\"; whether a store to ipi_int is dropped while it is 0 is unknown. That delivery depends on it is inferred."
 
 [registers.int_node_id_config]
 offset = 0x110000300
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_INT_NODE_ID_CONFIG_INIT, value 0x0 (macro only); no source states a power-on default"
 from = "SAL 5.04 PROM site 0xffb73d76 and 0xffa23b16 (0x800 plus the target NASID in bits 10:0)"
 doc = "Selects the node whose processors take this node's interrupts when it has none of its own (the PROM's table names it SH_INT_NODE_ID_CONFIG). Role inferred."
 
@@ -316,7 +322,9 @@ stride = 0x100
 access = "w"
 width = 64
 grade = "established"
-reset = "unknown"
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_II_INT0_INIT, value 0x0 (macro only); no source states a power-on default"
 from = "SGI SN2 Linux 2.4 tree (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) include/asm-ia64/sn/sn2/shub_mmr.h (SH_II_INT0, SH_II_INT1); arch/ia64/sn/io/sn2/shub_intr.c (do_hub_intr_alloc)"
 doc = "I/O interface interrupt 0 and 1 (SH_II_INT0, SH_II_INT1): the register a PIC's interrupt write lands on, through the Crosstalk address nasid << 36 | 1 << 47 | offset. Bits 7:0 are the processor vector, bit 8 sends it to the processor interface (header: a pulse). The data a PIC writes is inferred to be 0x100 | vector. Not accessed by the PROM."
 
@@ -331,7 +339,9 @@ stride = 0x100
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_II_INT0_CONFIG_INIT, value 0x0 (macro only); no source states a power-on default"
 from = "SGI SN2 Linux 2.4 tree (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) include/asm-ia64/sn/sn2/shub_mmr.h (SH_II_INT0_CONFIG, SH_II_INT1_CONFIG); SAL 5.04 PROM sites 0xffb73bf6 and 0xffb73c26 (stores of pid << 4)"
 doc = "Destination of the I/O interface interrupt n (SH_II_INTn_CONFIG): delivery type, target processor id and optional vector base, the ipi_int layout without send or vector. The PROM writes the processor id of slice 0 to n = 0 and of slice 2 to n = 1 and never reads them."
 
@@ -348,7 +358,9 @@ stride = 0x80
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_II_INT0_ENABLE_INIT, value 0x0 (macro only); no source states a power-on default"
 from = "SGI SN2 Linux 2.4 tree (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) include/asm-ia64/sn/sn2/shub_mmr.h (SH_II_INT0_ENABLE, SH_II_INT1_ENABLE); SAL 5.04 PROM sites 0xffb73c56 and 0xffb73c86 (store of 1)"
 doc = "Bit 0 enables the I/O interface interrupt n. The PROM writes 1 to both and never reads them."
 
@@ -380,7 +392,9 @@ stride = 0x80
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PROC0_ERR_INT_CONFIG_INIT, value 0x0 (macro only); no source states a power-on default"
 from = "SGI SN2 Linux 2.4 tree (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) include/asm-ia64/sn/sn2/shub_mmr.h (SH_PROC0_ERR_INT_CONFIG at 0x110000a80); SAL 5.04 PROM name table 0xffbfabb0 (SH_PROC0 to 3_ERR_INT_CONFIG); read and written by the NASID-change routine 0xffaec340"
 doc = "Destination of the error interrupt of processor n (0 to 3): the local_int_config layout. The stride 0x80 and the four offsets come from the PROM's name table and its interrupt pair table; the header was read for n = 0 only. The NASID-change routine rewrites bits 19:4 (pid) with the new NASID when the matching enable register is non-zero. The PROM's other uses are not traced."
 
@@ -422,7 +436,9 @@ offset = 0x110001280
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PROFILE_INT_CONFIG_INIT, value 0x0 (macro only); no source states a power-on default"
 from = "PROM name table 0xffbfabb0 (SH_PROFILE_INT_CONFIG); interrupt table 0xffbbc750 read by 0xffaec340"
 doc = "Destination of the profiling interrupt, the local_int_config layout (name only). Rewritten by the NASID-change routine when profile_int_enable is non-zero."
 
@@ -431,7 +447,9 @@ offset = 0x110001300
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PROFILE_INT_ENABLE_INIT, value 0x0 (macro only); no source states a power-on default"
 from = "PROM name table 0xffbfabb0 (SH_PROFILE_INT_ENABLE); interrupt table 0xffbbc750 read by 0xffaec340"
 doc = "Enable of the profiling interrupt; read by the NASID-change routine."
 
@@ -476,7 +494,9 @@ offset = 0x120010100
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_FSB_SYSTEM_AGENT_CONFIG_INIT, value 0x0 (macro only); no source states a power-on default"
 from = "SAL 5.04 PROM site 0xffc4e800 and 0xffc4e816 (read-modify-write); Linux v5.3 defines no name"
 doc = "FSB system agent configuration (SH_FSB_SYSTEM_AGENT_CONFIG in the SGI 2.4 SN2 header at Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5 and in the PROM's name table; the key is our earlier label). SAL_A reads it, ORs in bit 24 (serialize_fsb_en) and writes the result back, so every other bit keeps the value it read (decoded from the bundles: ld8, movl of the bit 24 constant, or, st8). The PROM sets bit 24 around the NASID change in 0xffa976e0 and around writes to 0x120000000. Any reset value is tolerated; bit 24 must be settable and read back as written."
 
@@ -509,7 +529,9 @@ stride = 0x10
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_IILB_CMP_EXP_DATA0_INIT, value 0x0 (macro only); no source states a power-on default"
 from = "SAL 5.04 PROM site 0xffc4e5c6 and 0xffc4e5e0 (progress write), 0xffa0ddb0; no Linux v5.3 name; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset"
 doc = "Progress history of processor slice n (n = cr.lid bits 26:23, 0 to 3), 16 bytes apart; the name is ours. Every progress code is written as: read the word, shift it left 8, put the code in the low byte, write it back. The code is never read for a decision; any reset value is tolerated and the register must return what was last written. SAL_A also reads slice 1 and slice 3 words (0x150031510, 0x150031530) and copies them, ORed with 0x60, to LED registers. The block is the network interface's by address; the PROM uses it as plain storage (inferred). The SGI 2.4 SN2 header names this offset SH_XN_MD_IILB_CMP_EXP_DATA0 at 0x1_5003_1500, SH_XN_MD_IILB_CMP_EXP_DATA1 at 1510, SH_XN_MD_IILB_CMP_ENABLE0 at 1520 and SH_XN_MD_IILB_CMP_ENABLE1 at 1530: a 64-bit debug-compare register of the node crossbar (header text: 'MD compare ... input expected data' and 'enable'; reset 0, all 64 bits implemented). The PROM uses it as plain storage (inferred from its use; a model must keep all 64 bits). Whether a non-zero compare value or enable arms a hardware debug trigger is unknown."
 
@@ -518,7 +540,9 @@ offset = 0x150031540
 access = "rw"
 width = 64
 grade = "inferred"
-reset = "unknown"
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_NI0_CMP_EXP_DATA0_INIT, value 0x0 (macro only); no source states a power-on default"
 from = "SAL 5.04 PROM site 0xffc4ea06 (zeroed by the election winner), 0xffa0efd0 to 0xffa0f640 (bit methods), 0xffa5d48c (zeroed on another node); no Linux v5.3 name; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset"
 doc = "Firmware flag word; the name is ours. SAL_A's election winner writes 0 to it, and a later routine writes 0 to it on another node through the node-object write (site 0xffa5d48c). No read exists on the direct-call reset path. The method tables reached through the chip object hold methods that treat it as a set of flags indexed by a bit number: claim bit n (wait until it reads clear, set it, with an optional deadline in microseconds; returns -1 on timeout), test bit n, and clear bit n, each as a read-modify-write under the lock pair lb_lock2 and lb_lock2_status, on this node (site 0xffa0efd0, 0xffa0f580) or through the global window of another (site 0xffa0f1a0, 0xffa0f3a0, 0xffa0f430, 0xffa0f650). That the flags are claims is inferred from the sequence; which bit numbers callers use was not traced, and whether any of these methods runs before the console start is unknown. The word must read back what was written. The SGI 2.4 SN2 header names this offset SH_XN_MD_NI0_CMP_EXP_DATA0: a 64-bit debug-compare register of the node crossbar (header text: 'MD compare ... input expected data' and 'enable'; reset 0, all 64 bits implemented). The PROM uses it as plain storage (inferred from its use; a model must keep all 64 bits). Whether a non-zero compare value or enable arms a hardware debug trigger is unknown."
 
@@ -527,7 +551,9 @@ offset = 0x150031550
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_NI0_CMP_EXP_DATA1_INIT, value 0x0 (macro only); no source states a power-on default"
 from = "SAL 5.04 PROM site 0xffc4ea00 (zeroed), 0xffa0e730 (set and clear a bit under the lock), 0xffa1d430 (test), 0xffa99cf0 and 0xffa9a130 (arbitration); no Linux v5.3 name; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset"
 doc = "Firmware per-processor state word; the name is ours. The winner of the SAL_A election zeroes it. Bits the PROM uses: 21 + slice (tested in 0xffa1d430, set in the SAL_B reset entry), 26 + slice (set by the local-master arbitration, polled until the other present processors have set theirs), 30 + slice and bit 34 (a second barrier), 35 + slice (set in the SAL_B reset entry), and a 3-bit count at bit 47 (even slice) or bit 50 (odd slice) that each present slice publishes from a PAL call and the master waits for as that many ready bits among 29:26 (inferred). Bits are set and cleared by read-modify-write under the lock pair lb_lock and lb_lock_status. The SAL_A error path clears bits 29:26. The meanings are inferred from use; the word must read back what was written. The SGI 2.4 SN2 header names this offset SH_XN_MD_NI0_CMP_EXP_DATA1: a 64-bit debug-compare register of the node crossbar (header text: 'MD compare ... input expected data' and 'enable'; reset 0, all 64 bits implemented). The PROM uses it as plain storage (inferred from its use; a model must keep all 64 bits). Whether a non-zero compare value or enable arms a hardware debug trigger is unknown."
 
@@ -536,7 +562,9 @@ offset = 0x150031560
 access = "rw"
 width = 64
 grade = "inferred"
-reset = "unknown"
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_XN_MD_NI0_CMP_ENABLE0_INIT, value 0x0 (macro only); no source states a power-on default"
 from = "SAL 5.04 PROM site 0xffc4ea10 (zeroed in SAL_A), 0xffa19e50 (loaded from the L1 reply in phase 0xe), 0xffa975e0 (bit test), 0xffa974d0 (field setter)"
 doc = "Firmware debug-switch word; the name is ours. SAL_A's election winner zeroes it; the PROM later stores the L1's reply to request 0x0001 and tests bits of it (bit 11 selects the single-node route, bit 14 skips I/O initialisation). A field setter (site 0xffa974d0, call sites 0xffa1a51c and 0xffa1a58c, both with a width of 16) replaces a bit field of it with a 16-bit value under the lb_lock and lb_lock_status lock: take the lock, read the word, clear the field, OR in the value, write, release. Plain storage. The SGI 2.4 SN2 header names this offset SH_XN_MD_NI0_CMP_ENABLE0: a 64-bit debug-compare register of the node crossbar (header text: 'MD compare ... input expected data' and 'enable'; reset 0, all 64 bits implemented). The PROM uses it as plain storage (inferred from its use; a model must keep all 64 bits). Whether a non-zero compare value or enable arms a hardware debug trigger is unknown."
 
@@ -837,7 +865,9 @@ offset = 0x120060080
 access = "rw"
 width = 64
 grade = "inferred"
-reset = "unknown"
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PI_AFI_FIRST_ERROR_INIT, value 0x0 (macro only); no source states a power-on default"
 from = "SGI Linux 2.4 ia64 SN2 header (name, offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and 0xffa23600 (main_three list), both through the list writer 0xffae3f50"
 doc = "PI AFI first error (SH_PI_AFI_FIRST_ERROR, valid bits 34:21 and 8:7, INIT 0). The PROM writes it from the same lists as the PI error masks: 0x6_7cdf_ffff (0x6_7fdf_ffff with AttrCheck) early in main, 0x7_7cdf_ffff (0x7_7fdf_ffff with AttrCheck) from main_three, and the same constants as the block summary aliases in the event-clear lists (0xffbdc1d8 and the following). Written in the global window, 8-byte store, never read back by these routines. What a write does is not stated by the header; the PROM uses it like the write-one-to-clear aliases, so bit 32 (bad_snoop) in the later value clears a recorded first error (inferred)."
 
@@ -846,7 +876,9 @@ offset = 0x120060480
 access = "rw"
 width = 64
 grade = "inferred"
-reset = "unknown"
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_PI_CRBP_FIRST_ERROR_INIT, value 0x0 (macro only); no source states a power-on default"
 from = "SGI Linux 2.4 ia64 SN2 header (name, offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and 0xffa23600 (main_three list), both through the list writer 0xffae3f50"
 doc = "PI CRBP first error (SH_PI_CRBP_FIRST_ERROR, valid bits 20:0, INIT 0). The PROM writes it from the same lists as the PI error masks: 0x6_7cdf_ffff (0x6_7fdf_ffff with AttrCheck) early in main, 0x7_7cdf_ffff (0x7_7fdf_ffff with AttrCheck) from main_three, and the same constants as the block summary aliases in the event-clear lists (0xffbdc1d8 and the following). Written in the global window, 8-byte store, never read back by these routines. What a write does is not stated by the header; the PROM uses it like the write-one-to-clear aliases, so bit 32 (bad_snoop) in the later value clears a recorded first error (inferred)."
 
@@ -1182,7 +1214,9 @@ offset = 0x100030000
 access = "rw"
 width = 64
 grade = "established"
-reset = "unknown"
+reset = 0x10
+reset_grade = "inferred"
+reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_MD_DQLP_MMR_DIR_CONFIG_INIT, value 0x10 (macro only); no source states a power-on default"
 from = "SAL 5.04 PROM sites 0xffa785cc (read) and 0xffa785ec (write); no Linux v5.3 name"
 doc = "MD block register, unnamed; the name is ours. Initializing memory (site 0xffa782c0, which always runs) reads it, sets bit 3 and writes the result to this register and to md_reg_0005_0000. A routine reached only through a function-descriptor table (site 0xffa733d0) writes a size class from 0 to 4 into bits 2:0 of both; another (site 0xffa78f70) reads bits 2:0 plus one as a shift. Whether the table path runs on a single node was not traced. Must return the stored value. The 2.4 header names this offset SH_MD_DQLP_MMR_DIR_CONFIG (mask 0x1f, INIT 0x10): bits 2:0 SYS_SIZE (system size code), bit 3 EN_DIRECC (enable directory ECC correction), bit 4 EN_DIRPOIS."
 
@@ -1202,7 +1236,9 @@ stride = 0x10
 access = "w"
 width = 64
 grade = "established"
-reset = "unknown"
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_MD_DQLP_MMR_DIR_LOCVEC0_INIT, value 0x0 (macro only); no source states a power-on default"
 from = "SAL 5.04 PROM site 0xffa7729c (write loop); no Linux v5.3 name"
 doc = "MD block registers, unnamed; the name is ours. Eight words at stride 0x10 that the memory set-up fills with all ones, once each, through the global window. Never read. The PROM table names them SH_MD_DQLP_MMR_DIR_LOCVEC0 to 7 (right port: DQRP). The node memory set-up (site 0xffa78f60, slot 97 of the class-0 methods) writes all eight again with the node mask, one bit per group of present nodes (1 for NASID 0 alone). See memory-init.md."
 
@@ -1914,7 +1950,9 @@ stride = 0x10
 access = "w"
 width = 64
 grade = "established"
-reset = "unknown"
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_MD_DQLP_MMR_DIR_PRESVEC0_INIT, value 0x0 (macro only); no source states a power-on default"
 from = "SAL 5.04 PROM site 0xffa79310 (stores after the node-table loop; names SH_MD_DQLP_MMR_DIR_PRESVEC0 to 3 in the PROM table)"
 doc = "Directory presence vector words 0 to 3 of the left directory queue port. The PROM writes the bit mask of present nodes: for each present NASID n in block A's node table it sets one bit (word and bit from n, the mode in SHUB_ID bits 45:44 and the node's position); for NASID 0 alone word 0 is 1 and words 1 to 3 are 0 in every mode. The same four values go to md_dqrp_dir_presvec and shubs_present. Never read back. The header says: node [63:0] presence bits, 1 = present (INIT 0). The loop includes a node other than the local one only when 0xffa129f0 returns 0 for it."
 
@@ -1925,7 +1963,9 @@ stride = 0x10
 access = "w"
 width = 64
 grade = "established"
-reset = "unknown"
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_MD_DQRP_MMR_DIR_PRESVEC0_INIT, value 0x0 (macro only); no source states a power-on default"
 from = "SAL 5.04 PROM site 0xffa79310 (names SH_MD_DQRP_MMR_DIR_PRESVEC0 to 3 in the PROM table)"
 doc = "Presence vector words 0 to 3 of the right directory queue port: the same values as md_dqlp_dir_presvec, written beside them. Never read back. Header title: node [63:0] presence bits, 1 = present; INIT 0."
 
@@ -1936,7 +1976,9 @@ stride = 0x80
 access = "w"
 width = 64
 grade = "established"
-reset = "unknown"
+reset = 0xffffffffffffffff
+reset_grade = "inferred"
+reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_SHUBS_PRESENT0_INIT, value 0xffffffffffffffff (macro only); no source states a power-on default"
 from = "SAL 5.04 PROM site 0xffa79310 (names SH_SHUBS_PRESENT0 to 3 in the PROM table)"
 doc = "Present-SHub vector words 0 to 3 in the processor interface block: the same values as md_dqlp_dir_presvec, written third in each group. Never read back. Header title: Shubs 0 - 63 Present, used for invalidate generation; header INIT 0xffffffffffffffff (macro only, no power-on claim)."
 
@@ -1947,7 +1989,9 @@ stride = 0x10
 access = "w"
 width = 64
 grade = "established"
-reset = "unknown"
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_MD_DQLP_MMR_DIR_PRIVEC1_INIT, value 0x0 (macro only); no source states a power-on default"
 from = "SAL 5.04 PROM site 0xffa79960 (constants), names SH_MD_DQLP_MMR_DIR_PRIVEC1 to 7 in the PROM table"
 doc = "Privilege vectors 1 to 7 of the left directory queue port (vector 0 is md_dqlp_dir_privilege_vector at 0x1_0003_0300). The PROM writes constants, the same pair of values to the left and right ports: vec 0 0x4bfff, 1 0xc96f25b, 2 0xfffffff, 3 0x96ffff, 4 0, 5 0, 6 0x4803f, 7 0x48000 (the list is vec 0 to 7 at 0x1_0003_0300 to 0x370). Never read back. The header (SH_MD_DQLP_MMR_DIR_PRIVEC1..7, mask 0xfffffff, INIT 0) splits each word into IN, bits 13:0, in-partition privileges for locvec bit = 1, and OUT, bits 27:14, out-of-partition privileges for locvec bit = 0; one vector per access class."
 
@@ -1958,7 +2002,9 @@ stride = 0x10
 access = "w"
 width = 64
 grade = "established"
-reset = "unknown"
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) SH_MD_DQRP_MMR_DIR_PRIVEC1_INIT, value 0x0 (macro only); no source states a power-on default"
 from = "SAL 5.04 PROM site 0xffa79960, names SH_MD_DQRP_MMR_DIR_PRIVEC1 to 7 in the PROM table"
 doc = "Privilege vectors 1 to 7 of the right directory queue port: the same constants as md_dqlp_dir_privec, written right after each left word."
 

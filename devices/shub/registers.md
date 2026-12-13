@@ -1,7 +1,7 @@
 <!-- generated from devices/shub/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 65bcbb835def916af5376570242434a2f0762e8147e54222a56d44da41fd823c -->
+<!-- input sha256 721956319349855f96928b84c71c116ddf218da14d3ae502c7484175258684e0 -->
 
 # SHub 1 registers outside the I/O interface: interrupts, local block, real-time clock, PIO write status, TLB purge, junk bus LEDs
 
@@ -34,11 +34,11 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `md_const_78` | 0x100010078 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa7748c (write); no Linux v5.3 name |
 | `md_mbist_cmd` | 0x100020080 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa6fb7c (written first when the engine starts); no Linux v5.3 name |
 | `md_mbist_ctl` | 0x100020088 | rw | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa6fc3c (start), 0xffa6fd3c and 0xffa6fddc (poll), 0xffa6b1dc (failure test); no Linux v5.3 name |
-| `md_reg_0003_0000` | 0x100030000 | rw | 64 |  |  | unknown | established | SAL 5.04 PROM sites 0xffa785cc (read) and 0xffa785ec (write); no Linux v5.3 name |
-| `md_dqlp_dir_presvec` | 0x100030100 | w | 64 | 4 |  | unknown | established | SAL 5.04 PROM site 0xffa79310 (stores after the node-table loop; names SH_MD_DQLP_MMR_DIR_PRESVEC0 to 3 in the PROM table) |
-| `md_reg_0003_0200` | 0x100030200 | w | 64 | 8 |  | unknown | established | SAL 5.04 PROM site 0xffa7729c (write loop); no Linux v5.3 name |
+| `md_reg_0003_0000` | 0x100030000 | rw | 64 |  |  | 0x10 (inferred) | established | SAL 5.04 PROM sites 0xffa785cc (read) and 0xffa785ec (write); no Linux v5.3 name |
+| `md_dqlp_dir_presvec` | 0x100030100 | w | 64 | 4 |  | 0x0 (inferred) | established | SAL 5.04 PROM site 0xffa79310 (stores after the node-table loop; names SH_MD_DQLP_MMR_DIR_PRESVEC0 to 3 in the PROM table) |
+| `md_reg_0003_0200` | 0x100030200 | w | 64 | 8 |  | 0x0 (inferred) | established | SAL 5.04 PROM site 0xffa7729c (write loop); no Linux v5.3 name |
 | `md_dqlp_dir_privilege_vector` | 0x100030300 | rw | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
-| `md_dqlp_dir_privec` | 0x100030310 | w | 64 | 7 |  | unknown | established | SAL 5.04 PROM site 0xffa79960 (constants), names SH_MD_DQLP_MMR_DIR_PRIVEC1 to 7 in the PROM table |
+| `md_dqlp_dir_privec` | 0x100030310 | w | 64 | 7 |  | 0x0 (inferred) | established | SAL 5.04 PROM site 0xffa79960 (constants), names SH_MD_DQLP_MMR_DIR_PRIVEC1 to 7 in the PROM table |
 | `md_reg_0003_0400` | 0x100030400 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa773fc (write); the only reference to the address in SAL_A and SAL_B |
 | `md_dir_access_lp` | 0x100031000 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa6b10c (memctl_write_dir_access, the string the routine prints); no Linux v5.3 name |
 | `md_bist_data_a0` | 0x100038000 | w | 64 | 4 |  | unknown | established | SAL 5.04 PROM site 0xffa703d0 (the pattern programming routine); no Linux v5.3 name |
@@ -46,33 +46,33 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `md_bist_data_a1` | 0x100038800 | w | 64 | 4 |  | unknown | established | SAL 5.04 PROM site 0xffa703d0 (the pattern programming routine); no Linux v5.3 name |
 | `md_bist_data_b1` | 0x100038810 | w | 64 | 4 |  | unknown | established | SAL 5.04 PROM site 0xffa703d0 (the pattern programming routine); no Linux v5.3 name |
 | `md_reg_0005_0000` | 0x100050000 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa7861c (write); no Linux v5.3 name |
-| `md_dqrp_dir_presvec` | 0x100050100 | w | 64 | 4 |  | unknown | established | SAL 5.04 PROM site 0xffa79310 (names SH_MD_DQRP_MMR_DIR_PRESVEC0 to 3 in the PROM table) |
+| `md_dqrp_dir_presvec` | 0x100050100 | w | 64 | 4 |  | 0x0 (inferred) | established | SAL 5.04 PROM site 0xffa79310 (names SH_MD_DQRP_MMR_DIR_PRESVEC0 to 3 in the PROM table) |
 | `md_reg_0005_0200` | 0x100050200 | w | 64 | 8 |  | unknown | established | SAL 5.04 PROM site 0xffa7732c (write loop); no Linux v5.3 name |
 | `md_dqrp_dir_privilege_vector` | 0x100050300 | rw | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
-| `md_dqrp_dir_privec` | 0x100050310 | w | 64 | 7 |  | unknown | established | SAL 5.04 PROM site 0xffa79960, names SH_MD_DQRP_MMR_DIR_PRIVEC1 to 7 in the PROM table |
+| `md_dqrp_dir_privec` | 0x100050310 | w | 64 | 7 |  | 0x0 (inferred) | established | SAL 5.04 PROM site 0xffa79960, names SH_MD_DQRP_MMR_DIR_PRIVEC1 to 7 in the PROM table |
 | `md_reg_0005_0400` | 0x100050400 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa7742c (write); the only reference to the address in SAL_A and SAL_B |
 | `md_dir_access_rp` | 0x100051000 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa6b14c; no Linux v5.3 name |
-| `ii_int` | 0x110000000 | w | 64 | 2 |  | unknown | established |  |
-| `ii_int_config` | 0x110000080 | rw | 64 | 2 |  | unknown | established |  |
-| `ii_int_enable` | 0x110000200 | rw | 64 | 2 |  | unknown | established |  |
-| `int_node_id_config` | 0x110000300 | rw | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffb73d76 and 0xffa23b16 (0x800 plus the target NASID in bits 10:0) |
+| `ii_int` | 0x110000000 | w | 64 | 2 |  | 0x0 (inferred) | established |  |
+| `ii_int_config` | 0x110000080 | rw | 64 | 2 |  | 0x0 (inferred) | established |  |
+| `ii_int_enable` | 0x110000200 | rw | 64 | 2 |  | 0x0 (inferred) | established |  |
+| `int_node_id_config` | 0x110000300 | rw | 64 |  |  | 0x0 (inferred) | established | SAL 5.04 PROM site 0xffb73d76 and 0xffa23b16 (0x800 plus the target NASID in bits 10:0) |
 | `ipi_int` | 0x110000380 | w | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
-| `ipi_int_enable` | 0x110000400 | rw | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa11056 (wake-up of the other processors) and 0xffa314a6; runtime cpu_launch_slave_threads |
+| `ipi_int_enable` | 0x110000400 | rw | 64 |  |  | 0x0 (inferred) | established | SAL 5.04 PROM site 0xffa11056 (wake-up of the other processors) and 0xffa314a6; runtime cpu_launch_slave_threads |
 | `local_int_config` | 0x110000480 | rw | 64 | 6 |  | unknown | established | SAL 5.04 PROM sites 0xffa23a20 (interrupts 0 and 1, PMI vector 1), 0xffa31290 (interrupts 2 and 3, INIT), 0xffb73b86 (interrupt 5, vector 0xe9) |
 | `local_int_enable` | 0x110000500 | rw | 64 | 6 |  | unknown | established | SAL 5.04 PROM sites 0xffa23a20 (0x7ef to interrupts 0 and 1), 0xffa31290 (0x4000 to interrupts 2 and 3), 0xffb73bc6 (0x2000 to interrupt 5) |
-| `proc_err_int_config` | 0x110000a80 | rw | 64 | 4 |  | unknown | established |  |
+| `proc_err_int_config` | 0x110000a80 | rw | 64 | 4 |  | 0x0 (inferred) | established |  |
 | `proc_adv_int_config` | 0x110000c80 | rw | 64 | 4 |  | unknown | established |  |
 | `proc_err_int_enable` | 0x110000e80 | rw | 64 | 4 |  | unknown | established |  |
 | `proc_adv_int_enable` | 0x110001080 | rw | 64 | 4 |  | unknown | established |  |
-| `profile_int_config` | 0x110001280 | rw | 64 |  |  | unknown | established |  |
-| `profile_int_enable` | 0x110001300 | rw | 64 |  |  | unknown | established |  |
+| `profile_int_config` | 0x110001280 | rw | 64 |  |  | 0x0 (inferred) | established |  |
+| `profile_int_enable` | 0x110001300 | rw | 64 |  |  | 0x0 (inferred) | established |  |
 | `rtc0_int_config` | 0x110001380 | rw | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa31966 (pid << 4 plus 8: agent bit set, type 0, vector 0); runtime plat_assert_berr |
 | `rtc0_int_enable` | 0x110001400 | rw | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa31a06 (write 1), 0xffa31d76 (write 0) |
 | `rtc_int_config` | 0x110001480 | rw | 64 | 3 |  | 0x0 (inferred) | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `rtc_int_enable` | 0x110001500 | rw | 64 | 3 |  | 0x0 (inferred) | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `event_occurred` | 0x110010000 | rw | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `event_occurred_alias` | 0x110010008 | w | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
-| `event_overflow` | 0x110010080 | rw | 64 |  |  | unknown | inferred | SAL 5.04 PROM register-name table (SH_EVENT_OVERFLOW, pairing by table order); the PROM never accesses it |
+| `event_overflow` | 0x110010080 | rw | 64 |  |  | 0x0 (inferred) | inferred | SAL 5.04 PROM register-name table (SH_EVENT_OVERFLOW, pairing by table order); the PROM never accesses it |
 | `event_overflow_alias` | 0x110010088 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa0bb46 (write 8) |
 | `lb_reg_1002_0000` | 0x110020000 | w | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffc4e7f0 (offset and use); no Linux v5.3 name |
 | `lb_slice_rec` | 0x110030000 | r | 64 | 4 |  | unknown | established | SAL 5.04 PROM site 0xffa0e020 (read of the running processor's entry), 0xffc4e570 (not reached for reason 0) |
@@ -92,7 +92,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `ipi_access` | 0x110060480 | rw | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `md_clk_sel` | 0x110060500 | r | 64 |  |  | unknown | inferred | SAL 5.04 PROM site 0xffa77e0c (read through the node's global window), 0xffa77e20 (mask); no Linux v5.3 name |
 | `shub_id` | 0x110060580 | rw | 64 |  |  | 0x10300000000000 (inferred) | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
-| `shubs_present` | 0x110060600 | w | 64 | 4 |  | unknown | established | SAL 5.04 PROM site 0xffa79310 (names SH_SHUBS_PRESENT0 to 3 in the PROM table) |
+| `shubs_present` | 0x110060600 | w | 64 | 4 |  | 0xffffffffffffffff (inferred) | established | SAL 5.04 PROM site 0xffa79310 (names SH_SHUBS_PRESENT0 to 3 in the PROM table) |
 | `vec_data` | 0x110066000 | w | 64 |  |  | 0x0 (inferred) | established |  |
 | `vec_parms` | 0x110066080 | rw | 64 |  |  | 0x0 (inferred) | established |  |
 | `vec_route` | 0x110066100 | w | 64 |  |  | 0x0 (inferred) | established |  |
@@ -114,18 +114,18 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `crb_nack_limit` | 0x120000080 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_CRB_NACK_LIMIT_INIT macro, value zero) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_CRB_NACK_LIMIT (name, offset, fields); the PROM's register-name table carries the name at the next entry after SH_CRB_MESSAGE_CONTROL |
 | `crb_timeout_prescale` | 0x120000100 | rw | 64 |  |  | 0x0 (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_CRB_TIMEOUT_PRESCALE_INIT macro, value zero) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_CRB_TIMEOUT_PRESCALE (name, offset, field); the PROM's register-name table carries the name two entries after SH_CRB_MESSAGE_CONTROL |
 | `crb_timeout_skid` | 0x120000180 | rw | 64 |  |  | 0x7 (inferred; SGI Linux 2.4 ia64 SN2 header: the SH_CRB_TIMEOUT_SKID_INIT macro, value 7) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5): SH_CRB_TIMEOUT_SKID (name, offset, fields); SAL 5.04 PROM site 0xffa2459c to 0xffa245cc (read, OR bit 63, write); other sites site 0xffae3696 |
-| `pi_reg_2001_0100` | 0x120010100 | rw | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffc4e800 and 0xffc4e816 (read-modify-write); Linux v5.3 defines no name |
+| `pi_reg_2001_0100` | 0x120010100 | rw | 64 |  |  | 0x0 (inferred) | established | SAL 5.04 PROM site 0xffc4e800 and 0xffc4e816 (read-modify-write); Linux v5.3 defines no name |
 | `fsb_vga_remap` | 0x120010180 | rw | 64 |  |  | 0x0 (inferred) | established | SGI Linux 2.4 ia64 SN2 platform MMR header (linux-2.4 branch of the MIPS-tree mirror, commit 8ef7d46c94d5), SH_FSB_VGA_REMAP (header macro mask 0x4001fffffffe0000); Linux v5.3 does not define it; SAL 5.04 / 10.54 PROM site 0xffaeb22c (read) and 0xffaeb26c (write) |
 | `pi_slice_present` | 0x120020080 | r | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffa115ac (read through the global window of the node), 0xffa99e2c (caller) |
 | `pi_afi_error_mask` | 0x120050080 | rw | 64 |  |  | 0x7ffe00000 (inferred) | established | SGI Linux 2.4 ia64 SN2 header (name, offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and 0xffa23600 (main_three list), both through the list writer 0xffae3f50 |
 | `pi_cam_control` | 0x120050300 | w | 64 |  |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `pi_crbp_error_mask` | 0x120050500 | rw | 64 |  |  | 0x1fffff (inferred) | established | SGI Linux 2.4 ia64 SN2 header (name, offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and 0xffa23600 (main_three list), both through the list writer 0xffae3f50 |
 | `pi_error_mask` | 0x120050a80 | rw | 64 |  |  | 0x7ffffffff (inferred) | established | SGI Linux 2.4 ia64 SN2 header (name, offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and 0xffa23600 (main_three list), both through the list writer 0xffae3f50 |
-| `pi_afi_first_error` | 0x120060080 | rw | 64 |  |  | unknown | inferred | SGI Linux 2.4 ia64 SN2 header (name, offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and 0xffa23600 (main_three list), both through the list writer 0xffae3f50 |
+| `pi_afi_first_error` | 0x120060080 | rw | 64 |  |  | 0x0 (inferred) | inferred | SGI Linux 2.4 ia64 SN2 header (name, offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and 0xffa23600 (main_three list), both through the list writer 0xffae3f50 |
 | `pi_reg_2006_0100` | 0x120060100 | r | 64 |  |  | unknown | inferred | SAL 5.04 PROM site 0xffa246a6 (read after the pi_cam_control write); no Linux v5.3 name |
 | `pi_reg_2006_0180` | 0x120060180 | r | 64 |  |  | unknown | inferred | SAL 5.04 PROM site 0xffa246d6; no Linux v5.3 name |
 | `pi_reg_2006_0200` | 0x120060200 | r | 64 |  |  | unknown | inferred | SAL 5.04 PROM site 0xffa246f6; no Linux v5.3 name |
-| `pi_crbp_first_error` | 0x120060480 | rw | 64 |  |  | unknown | inferred | SGI Linux 2.4 ia64 SN2 header (name, offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and 0xffa23600 (main_three list), both through the list writer 0xffae3f50 |
+| `pi_crbp_first_error` | 0x120060480 | rw | 64 |  |  | 0x0 (inferred) | inferred | SGI Linux 2.4 ia64 SN2 header (name, offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and 0xffa23600 (main_three list), both through the list writer 0xffae3f50 |
 | `pi_error_detail_1` | 0x120060500 | r | 64 |  |  | 0x0 (inferred) | established |  |
 | `pio_write_status` | 0x120070200 | r | 64 | 2 |  | unknown | established | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
 | `pio_write_status_alias` | 0x120070208 | w | 64 | 2 |  | unknown | inferred | Linux v5.3 SGI SN2 platform MMR header (GPL): name and offset |
@@ -192,10 +192,10 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `xn_pi_sic_cmp_exp_hdr1` | 0x1500313d0 | rw | 64 |  |  | 0x0 (inferred) | established |  |
 | `xn_pi_sic_cmp_hdr_enable0` | 0x1500313e0 | rw | 64 |  |  | 0x0 (inferred) | established |  |
 | `xn_pi_sic_cmp_hdr_enable1` | 0x1500313f0 | rw | 64 |  |  | 0x0 (inferred) | established |  |
-| `cpu_hist` | 0x150031500 | rw | 64 | 4 |  | unknown | established | SAL 5.04 PROM site 0xffc4e5c6 and 0xffc4e5e0 (progress write), 0xffa0ddb0; no Linux v5.3 name; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset |
-| `fw_word_1540` | 0x150031540 | rw | 64 |  |  | unknown | inferred | SAL 5.04 PROM site 0xffc4ea06 (zeroed by the election winner), 0xffa0efd0 to 0xffa0f640 (bit methods), 0xffa5d48c (zeroed on another node); no Linux v5.3 name; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset |
-| `cpu_bits` | 0x150031550 | rw | 64 |  |  | unknown | established | SAL 5.04 PROM site 0xffc4ea00 (zeroed), 0xffa0e730 (set and clear a bit under the lock), 0xffa1d430 (test), 0xffa99cf0 and 0xffa9a130 (arbitration); no Linux v5.3 name; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset |
-| `fw_debug_word` | 0x150031560 | rw | 64 |  |  | unknown | inferred | SAL 5.04 PROM site 0xffc4ea10 (zeroed in SAL_A), 0xffa19e50 (loaded from the L1 reply in phase 0xe), 0xffa975e0 (bit test), 0xffa974d0 (field setter) |
+| `cpu_hist` | 0x150031500 | rw | 64 | 4 |  | 0x0 (inferred) | established | SAL 5.04 PROM site 0xffc4e5c6 and 0xffc4e5e0 (progress write), 0xffa0ddb0; no Linux v5.3 name; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset |
+| `fw_word_1540` | 0x150031540 | rw | 64 |  |  | 0x0 (inferred) | inferred | SAL 5.04 PROM site 0xffc4ea06 (zeroed by the election winner), 0xffa0efd0 to 0xffa0f640 (bit methods), 0xffa5d48c (zeroed on another node); no Linux v5.3 name; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset |
+| `cpu_bits` | 0x150031550 | rw | 64 |  |  | 0x0 (inferred) | established | SAL 5.04 PROM site 0xffc4ea00 (zeroed), 0xffa0e730 (set and clear a bit under the lock), 0xffa1d430 (test), 0xffa99cf0 and 0xffa9a130 (arbitration); no Linux v5.3 name; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset |
+| `fw_debug_word` | 0x150031560 | rw | 64 |  |  | 0x0 (inferred) | inferred | SAL 5.04 PROM site 0xffc4ea10 (zeroed in SAL_A), 0xffa19e50 (loaded from the L1 reply in phase 0xe), 0xffa975e0 (bit test), 0xffa974d0 (field setter) |
 | `xn_md_ni0_cmp_enable1` | 0x150031570 | rw | 64 |  |  | 0x0 (inferred) | established |  |
 | `xn_md_ni1_cmp_exp_data0` | 0x150031580 | rw | 64 |  |  | 0x0 (inferred) | established |  |
 | `xn_md_ni1_cmp_exp_data1` | 0x150031590 | rw | 64 |  |  | 0x0 (inferred) | established |  |
@@ -561,7 +561,7 @@ Send an interprocessor interrupt (processor interface or local block, inferred).
 
 ### Register `ipi_int_enable`
 
-Enable for ipi_int delivery (the PROM's table names it SH_IPI_INT_ENABLE). The PROM writes 1 before it sends wake-up messages and never reads it. That delivery depends on it is inferred.
+Enable for ipi_int delivery (the PROM's table names it SH_IPI_INT_ENABLE). The PROM writes 1 before it sends wake-up messages and never reads it. The header's one field, PIO_ENABLE, is "Enable PIO Interrupt"; whether a store to ipi_int is dropped while it is 0 is unknown. That delivery depends on it is inferred.
 
 ### Register `local_int_config`
 

@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 65bcbb835def916af5376570242434a2f0762e8147e54222a56d44da41fd823c */
+/* input sha256 721956319349855f96928b84c71c116ddf218da14d3ae502c7484175258684e0 */
 /* SHub 1 registers outside the I/O interface: interrupts, local block,
  * real-time clock, PIO write status, TLB purge, junk bus LEDs */
 #ifndef SHUB_GEN_H
@@ -532,8 +532,8 @@
  * size code), bit 3 EN_DIRECC (enable directory ECC correction), bit 4
  * EN_DIRPOIS.
  */
-/* md_reg_0003_0000: rw64, reset unknown; SAL 5.04 PROM sites 0xffa785cc (read)
- * and 0xffa785ec (write); no Linux v5.3 name */
+/* md_reg_0003_0000: rw64, reset 0x10; SAL 5.04 PROM sites 0xffa785cc (read) and
+ * 0xffa785ec (write); no Linux v5.3 name */
 /* established */
 #define SHUB_MD_REG_0003_0000                        0x100030000
 
@@ -547,9 +547,9 @@
  * = present (INIT 0). The loop includes a node other than the local one only
  * when 0xffa129f0 returns 0 for it.
  */
-/* md_dqlp_dir_presvec: w64, reset unknown; SAL 5.04 PROM site 0xffa79310
- * (stores after the node-table loop; names SH_MD_DQLP_MMR_DIR_PRESVEC0 to 3 in
- * the PROM table) */
+/* md_dqlp_dir_presvec: w64, reset 0x0; SAL 5.04 PROM site 0xffa79310 (stores
+ * after the node-table loop; names SH_MD_DQLP_MMR_DIR_PRESVEC0 to 3 in the PROM
+ * table) */
 /* established */
 #define SHUB_MD_DQLP_DIR_PRESVEC                     0x100030100
 #define SHUB_MD_DQLP_DIR_PRESVEC_COUNT               4
@@ -563,8 +563,8 @@
  * class-0 methods) writes all eight again with the node mask, one bit per group
  * of present nodes (1 for NASID 0 alone). See memory-init.md.
  */
-/* md_reg_0003_0200: w64, reset unknown; SAL 5.04 PROM site 0xffa7729c (write
- * loop); no Linux v5.3 name */
+/* md_reg_0003_0200: w64, reset 0x0; SAL 5.04 PROM site 0xffa7729c (write loop);
+ * no Linux v5.3 name */
 /* established */
 #define SHUB_MD_REG_0003_0200                        0x100030200
 #define SHUB_MD_REG_0003_0200_COUNT                  8
@@ -592,7 +592,7 @@
  * 27:14, out-of-partition privileges for locvec bit = 0; one vector per access
  * class.
  */
-/* md_dqlp_dir_privec: w64, reset unknown; SAL 5.04 PROM site 0xffa79960
+/* md_dqlp_dir_privec: w64, reset 0x0; SAL 5.04 PROM site 0xffa79960
  * (constants), names SH_MD_DQLP_MMR_DIR_PRIVEC1 to 7 in the PROM table */
 /* established */
 #define SHUB_MD_DQLP_DIR_PRIVEC                      0x100030310
@@ -703,7 +703,7 @@
  * values as md_dqlp_dir_presvec, written beside them. Never read back. Header
  * title: node [63:0] presence bits, 1 = present; INIT 0.
  */
-/* md_dqrp_dir_presvec: w64, reset unknown; SAL 5.04 PROM site 0xffa79310 (names
+/* md_dqrp_dir_presvec: w64, reset 0x0; SAL 5.04 PROM site 0xffa79310 (names
  * SH_MD_DQRP_MMR_DIR_PRESVEC0 to 3 in the PROM table) */
 /* established */
 #define SHUB_MD_DQRP_DIR_PRESVEC                     0x100050100
@@ -733,7 +733,7 @@
  * Privilege vectors 1 to 7 of the right directory queue port: the same
  * constants as md_dqlp_dir_privec, written right after each left word.
  */
-/* md_dqrp_dir_privec: w64, reset unknown; SAL 5.04 PROM site 0xffa79960, names
+/* md_dqrp_dir_privec: w64, reset 0x0; SAL 5.04 PROM site 0xffa79960, names
  * SH_MD_DQRP_MMR_DIR_PRIVEC1 to 7 in the PROM table */
 /* established */
 #define SHUB_MD_DQRP_DIR_PRIVEC                      0x100050310
@@ -770,7 +770,7 @@
  * processor interface (header: a pulse). The data a PIC writes is inferred to
  * be 0x100 | vector. Not accessed by the PROM.
  */
-/* ii_int: w64, reset unknown */
+/* ii_int: w64, reset 0x0 */
 /* established */
 #define SHUB_II_INT                                  0x110000000
 #define SHUB_II_INT_COUNT                            2
@@ -788,7 +788,7 @@
  * without send or vector. The PROM writes the processor id of slice 0 to n = 0
  * and of slice 2 to n = 1 and never reads them.
  */
-/* ii_int_config: rw64, reset unknown */
+/* ii_int_config: rw64, reset 0x0 */
 /* established */
 #define SHUB_II_INT_CONFIG                           0x110000080
 #define SHUB_II_INT_CONFIG_COUNT                     2
@@ -810,7 +810,7 @@
  * Bit 0 enables the I/O interface interrupt n. The PROM writes 1 to both and
  * never reads them.
  */
-/* ii_int_enable: rw64, reset unknown */
+/* ii_int_enable: rw64, reset 0x0 */
 /* established */
 #define SHUB_II_INT_ENABLE                           0x110000200
 #define SHUB_II_INT_ENABLE_COUNT                     2
@@ -824,7 +824,7 @@
  * none of its own (the PROM's table names it SH_INT_NODE_ID_CONFIG). Role
  * inferred.
  */
-/* int_node_id_config: rw64, reset unknown; SAL 5.04 PROM site 0xffb73d76 and
+/* int_node_id_config: rw64, reset 0x0; SAL 5.04 PROM site 0xffb73d76 and
  * 0xffa23b16 (0x800 plus the target NASID in bits 10:0) */
 /* established */
 #define SHUB_INT_NODE_ID_CONFIG                      0x110000300
@@ -863,11 +863,13 @@
 
 /*
  * Enable for ipi_int delivery (the PROM's table names it SH_IPI_INT_ENABLE).
- * The PROM writes 1 before it sends wake-up messages and never reads it. That
- * delivery depends on it is inferred.
+ * The PROM writes 1 before it sends wake-up messages and never reads it. The
+ * header's one field, PIO_ENABLE, is "Enable PIO Interrupt"; whether a store to
+ * ipi_int is dropped while it is 0 is unknown. That delivery depends on it is
+ * inferred.
  */
-/* ipi_int_enable: rw64, reset unknown; SAL 5.04 PROM site 0xffa11056 (wake-up
- * of the other processors) and 0xffa314a6; runtime cpu_launch_slave_threads */
+/* ipi_int_enable: rw64, reset 0x0; SAL 5.04 PROM site 0xffa11056 (wake-up of
+ * the other processors) and 0xffa314a6; runtime cpu_launch_slave_threads */
 /* established */
 #define SHUB_IPI_INT_ENABLE                          0x110000400
 
@@ -923,7 +925,7 @@
  * when the matching enable register is non-zero. The PROM's other uses are not
  * traced.
  */
-/* proc_err_int_config: rw64, reset unknown */
+/* proc_err_int_config: rw64, reset 0x0 */
 /* established */
 #define SHUB_PROC_ERR_INT_CONFIG                     0x110000a80
 #define SHUB_PROC_ERR_INT_CONFIG_COUNT               4
@@ -967,14 +969,14 @@
  * only). Rewritten by the NASID-change routine when profile_int_enable is
  * non-zero.
  */
-/* profile_int_config: rw64, reset unknown */
+/* profile_int_config: rw64, reset 0x0 */
 /* established */
 #define SHUB_PROFILE_INT_CONFIG                      0x110001280
 
 /*
  * Enable of the profiling interrupt; read by the NASID-change routine.
  */
-/* profile_int_enable: rw64, reset unknown */
+/* profile_int_enable: rw64, reset 0x0 */
 /* established */
 #define SHUB_PROFILE_INT_ENABLE                      0x110001300
 
@@ -1112,7 +1114,7 @@
  * Second event word next to event_occurred; only its alias is written by the
  * PROM.
  */
-/* event_overflow: rw64, reset unknown; SAL 5.04 PROM register-name table
+/* event_overflow: rw64, reset 0x0; SAL 5.04 PROM register-name table
  * (SH_EVENT_OVERFLOW, pairing by table order); the PROM never accesses it */
 #define SHUB_EVENT_OVERFLOW                          0x110010080 /* inferred */
 
@@ -1463,8 +1465,8 @@
  * Header title: Shubs 0 - 63 Present, used for invalidate generation; header
  * INIT 0xffffffffffffffff (macro only, no power-on claim).
  */
-/* shubs_present: w64, reset unknown; SAL 5.04 PROM site 0xffa79310 (names
- * SH_SHUBS_PRESENT0 to 3 in the PROM table) */
+/* shubs_present: w64, reset 0xffffffffffffffff; SAL 5.04 PROM site 0xffa79310
+ * (names SH_SHUBS_PRESENT0 to 3 in the PROM table) */
 /* established */
 #define SHUB_SHUBS_PRESENT                           0x110060600
 #define SHUB_SHUBS_PRESENT_COUNT                     4
@@ -1925,7 +1927,7 @@
  * 0xffa976e0 and around writes to 0x120000000. Any reset value is tolerated;
  * bit 24 must be settable and read back as written.
  */
-/* pi_reg_2001_0100: rw64, reset unknown; SAL 5.04 PROM site 0xffc4e800 and
+/* pi_reg_2001_0100: rw64, reset 0x0; SAL 5.04 PROM site 0xffc4e800 and
  * 0xffc4e816 (read-modify-write); Linux v5.3 defines no name */
 /* established */
 #define SHUB_PI_REG_2001_0100                        0x120010100
@@ -2074,7 +2076,7 @@
  * write-one-to-clear aliases, so bit 32 (bad_snoop) in the later value clears a
  * recorded first error (inferred).
  */
-/* pi_afi_first_error: rw64, reset unknown; SGI Linux 2.4 ia64 SN2 header (name,
+/* pi_afi_first_error: rw64, reset 0x0; SGI Linux 2.4 ia64 SN2 header (name,
  * offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and
  * 0xffa23600 (main_three list), both through the list writer 0xffae3f50 */
 #define SHUB_PI_AFI_FIRST_ERROR                      0x120060080 /* inferred */
@@ -2116,9 +2118,9 @@
  * write-one-to-clear aliases, so bit 32 (bad_snoop) in the later value clears a
  * recorded first error (inferred).
  */
-/* pi_crbp_first_error: rw64, reset unknown; SGI Linux 2.4 ia64 SN2 header
- * (name, offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list)
- * and 0xffa23600 (main_three list), both through the list writer 0xffae3f50 */
+/* pi_crbp_first_error: rw64, reset 0x0; SGI Linux 2.4 ia64 SN2 header (name,
+ * offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and
+ * 0xffa23600 (main_three list), both through the list writer 0xffae3f50 */
 #define SHUB_PI_CRBP_FIRST_ERROR                     0x120060480 /* inferred */
 
 /*
@@ -2988,7 +2990,7 @@
  * model must keep all 64 bits). Whether a non-zero compare value or enable arms
  * a hardware debug trigger is unknown.
  */
-/* cpu_hist: rw64, reset unknown; SAL 5.04 PROM site 0xffc4e5c6 and 0xffc4e5e0
+/* cpu_hist: rw64, reset 0x0; SAL 5.04 PROM site 0xffc4e5c6 and 0xffc4e5e0
  * (progress write), 0xffa0ddb0; no Linux v5.3 name; SGI 2.4 SN2 header
  * (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset */
 /* established */
@@ -3016,10 +3018,10 @@
  * (inferred from its use; a model must keep all 64 bits). Whether a non-zero
  * compare value or enable arms a hardware debug trigger is unknown.
  */
-/* fw_word_1540: rw64, reset unknown; SAL 5.04 PROM site 0xffc4ea06 (zeroed by
- * the election winner), 0xffa0efd0 to 0xffa0f640 (bit methods), 0xffa5d48c
- * (zeroed on another node); no Linux v5.3 name; SGI 2.4 SN2 header (Linux/MIPS
- * tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset */
+/* fw_word_1540: rw64, reset 0x0; SAL 5.04 PROM site 0xffc4ea06 (zeroed by the
+ * election winner), 0xffa0efd0 to 0xffa0f640 (bit methods), 0xffa5d48c (zeroed
+ * on another node); no Linux v5.3 name; SGI 2.4 SN2 header (Linux/MIPS tree,
+ * linux-2.4 branch, commit 8ef7d46c94d5) names the offset */
 #define SHUB_FW_WORD_1540                            0x150031540 /* inferred */
 
 /*
@@ -3040,11 +3042,10 @@
  * (inferred from its use; a model must keep all 64 bits). Whether a non-zero
  * compare value or enable arms a hardware debug trigger is unknown.
  */
-/* cpu_bits: rw64, reset unknown; SAL 5.04 PROM site 0xffc4ea00 (zeroed),
- * 0xffa0e730 (set and clear a bit under the lock), 0xffa1d430 (test),
- * 0xffa99cf0 and 0xffa9a130 (arbitration); no Linux v5.3 name; SGI 2.4 SN2
- * header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the
- * offset */
+/* cpu_bits: rw64, reset 0x0; SAL 5.04 PROM site 0xffc4ea00 (zeroed), 0xffa0e730
+ * (set and clear a bit under the lock), 0xffa1d430 (test), 0xffa99cf0 and
+ * 0xffa9a130 (arbitration); no Linux v5.3 name; SGI 2.4 SN2 header (Linux/MIPS
+ * tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset */
 /* established */
 #define SHUB_CPU_BITS                                0x150031550
 
@@ -3062,7 +3063,7 @@
  * storage (inferred from its use; a model must keep all 64 bits). Whether a
  * non-zero compare value or enable arms a hardware debug trigger is unknown.
  */
-/* fw_debug_word: rw64, reset unknown; SAL 5.04 PROM site 0xffc4ea10 (zeroed in
+/* fw_debug_word: rw64, reset 0x0; SAL 5.04 PROM site 0xffc4ea10 (zeroed in
  * SAL_A), 0xffa19e50 (loaded from the L1 reply in phase 0xe), 0xffa975e0 (bit
  * test), 0xffa974d0 (field setter) */
 #define SHUB_FW_DEBUG_WORD                           0x150031560 /* inferred */

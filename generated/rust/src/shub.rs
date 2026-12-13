@@ -1,7 +1,7 @@
 // @generated from devices/shub/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 65bcbb835def916af5376570242434a2f0762e8147e54222a56d44da41fd823c
+// input sha256 721956319349855f96928b84c71c116ddf218da14d3ae502c7484175258684e0
 // SHub 1 registers outside the I/O interface: interrupts, local block, real-time clock, PIO write status, TLB purge, junk bus LEDs
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1223,7 +1223,7 @@ pub mod ipi_int {
         }
     }
 }
-/// Enable for ipi_int delivery (the PROM's table names it SH_IPI_INT_ENABLE). The PROM writes 1 before it sends wake-up messages and never reads it. That (established)
+/// Enable for ipi_int delivery (the PROM's table names it SH_IPI_INT_ENABLE). The PROM writes 1 before it sends wake-up messages and never reads it. The  (established)
 pub mod ipi_int_enable {
     pub const WIDTH: u32 = 64;
     pub const OFFSET: u64 = 0x110000400;

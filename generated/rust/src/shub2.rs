@@ -1,7 +1,7 @@
 // @generated from devices/shub/registers.shub2.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 25d3154982bf3f922a84bd68028aa64f6ded8f8e79cee8c3eb7feda66e6a5651
+// input sha256 8552dc3c773ee627c977cca78c83cf1ff8a06ef888c9f61145fb60da301d81b6
 // SHub 2 registers outside the I/O interface, differences from SHub 1
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

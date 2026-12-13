@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "65bcbb835def916af5376570242434a2f0762e8147e54222a56d44da41fd823c",
+ "input_sha256": "721956319349855f96928b84c71c116ddf218da14d3ae502c7484175258684e0",
  "schema": "defs-flat/1",
  "source": "devices/shub/registers.toml",
  "profile": "public",
@@ -1029,7 +1029,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 16,
    "grade": "established",
    "from": "SAL 5.04 PROM sites 0xffa785cc (read) and 0xffa785ec (write); no Linux v5.3 name"
   },
@@ -1043,7 +1043,7 @@
    "count": 4,
    "stride": 16,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa79310 (stores after the node-table loop; names SH_MD_DQLP_MMR_DIR_PRESVEC0 to 3 in the PROM table)"
   },
@@ -1057,7 +1057,7 @@
    "count": 8,
    "stride": 16,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa7729c (write loop); no Linux v5.3 name"
   },
@@ -1085,7 +1085,7 @@
    "count": 7,
    "stride": 16,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa79960 (constants), names SH_MD_DQLP_MMR_DIR_PRIVEC1 to 7 in the PROM table"
   },
@@ -1206,7 +1206,7 @@
    "count": 4,
    "stride": 16,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa79310 (names SH_MD_DQRP_MMR_DIR_PRESVEC0 to 3 in the PROM table)"
   },
@@ -1248,7 +1248,7 @@
    "count": 7,
    "stride": 16,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa79960, names SH_MD_DQRP_MMR_DIR_PRIVEC1 to 7 in the PROM table"
   },
@@ -1299,7 +1299,7 @@
    "count": 2,
    "stride": 256,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established"
   },
   {
@@ -1328,7 +1328,7 @@
    "count": 2,
    "stride": 256,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established"
   },
   {
@@ -1373,7 +1373,7 @@
    "count": 2,
    "stride": 128,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established"
   },
   {
@@ -1394,7 +1394,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffb73d76 and 0xffa23b16 (0x800 plus the target NASID in bits 10:0)"
   },
@@ -1476,7 +1476,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa11056 (wake-up of the other processors) and 0xffa314a6; runtime cpu_launch_slave_threads"
   },
@@ -1563,7 +1563,7 @@
    "count": 4,
    "stride": 128,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established"
   },
   {
@@ -1615,7 +1615,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established"
   },
   {
@@ -1628,7 +1628,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established"
   },
   {
@@ -1887,7 +1887,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "inferred",
    "from": "SAL 5.04 PROM register-name table (SH_EVENT_OVERFLOW, pairing by table order); the PROM never accesses it"
   },
@@ -2324,7 +2324,7 @@
    "count": 4,
    "stride": 128,
    "space": null,
-   "reset": "unknown",
+   "reset": 18446744073709551615,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffa79310 (names SH_SHUBS_PRESENT0 to 3 in the PROM table)"
   },
@@ -2934,7 +2934,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffc4e800 and 0xffc4e816 (read-modify-write); Linux v5.3 defines no name"
   },
@@ -3105,7 +3105,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "inferred",
    "from": "SGI Linux 2.4 ia64 SN2 header (name, offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and 0xffa23600 (main_three list), both through the list writer 0xffae3f50"
   },
@@ -3161,7 +3161,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "inferred",
    "from": "SGI Linux 2.4 ia64 SN2 header (name, offset, valid bits, INIT); SAL 5.04 PROM sites 0xffa236f0 (early list) and 0xffa23600 (main_three list), both through the list writer 0xffae3f50"
   },
@@ -4177,7 +4177,7 @@
    "count": 4,
    "stride": 16,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffc4e5c6 and 0xffc4e5e0 (progress write), 0xffa0ddb0; no Linux v5.3 name; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset"
   },
@@ -4191,7 +4191,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "inferred",
    "from": "SAL 5.04 PROM site 0xffc4ea06 (zeroed by the election winner), 0xffa0efd0 to 0xffa0f640 (bit methods), 0xffa5d48c (zeroed on another node); no Linux v5.3 name; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset"
   },
@@ -4205,7 +4205,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "SAL 5.04 PROM site 0xffc4ea00 (zeroed), 0xffa0e730 (set and clear a bit under the lock), 0xffa1d430 (test), 0xffa99cf0 and 0xffa9a130 (arbitration); no Linux v5.3 name; SGI 2.4 SN2 header (Linux/MIPS tree, linux-2.4 branch, commit 8ef7d46c94d5) names the offset"
   },
@@ -4219,7 +4219,7 @@
    "count": 1,
    "stride": 8,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "inferred",
    "from": "SAL 5.04 PROM site 0xffc4ea10 (zeroed in SAL_A), 0xffa19e50 (loaded from the L1 reply in phase 0xe), 0xffa975e0 (bit test), 0xffa974d0 (field setter)"
   },
