@@ -114,6 +114,20 @@ excluded from every election and barrier, so a passive stand-in can be the other
 
 ## A second node that runs its own PROM (the two-node brick)
 
+**In short (the two nodes of an Altix 3300 or 3700 C-brick; what a model of the brick must do).** Neither node's PROM waits
+for the other to release it. Each node runs the whole PROM from reset on its own processors, asks its own system controller who
+it is (node 0 is slab 0, node 1 slab 1), publishes its own state word, then looks at the neighbour's. In the normal case both
+have published before either looks, so neither claims the other; each waits in "Waiting for peers" until the other's object
+count matches its own, the two score each other for global and partition master (the tie goes to the earlier entry, slab 0
+= node 0, inferred from the sort order and the equal default scores), both pass the barriers, and node 1 installs its NASID
+(2) in its own `SHUB_ID` itself. The master alone runs the local I/O discovery. A node whose word is still zero when
+the other looks is claimed instead: the claimer writes the neighbour's tables and NASID. Nothing in the PROM holds node 1's
+processors or lets node 0 start them: whether the hardware or the L1 holds the second node's processors in reset is unknown
+([smp-and-timers.md](smp-and-timers.md#1-starting-the-other-processors-in-the-prom)). At the hand-off every processor that is not
+the boot processor parks in the slave loop, and the operating system releases it with vector `0x12` (the SAL system table's
+wake-up descriptor), which Linux sends to any node's processor ([what releases a parked processor](smp-and-timers.md#what-releases-a-parked-processor-established-as-code)).
+Details and grades below and in [the election](#candidate-arrays-and-the-election-0xffa42640).
+
 Read on 2026-11-22 in the same image (Ghidra decompiles of `0xffa8d120`, `0xffa5df20`, `0xffa5d2a0`, `0xffa7d010`, `0xffa7d510`, `0xffa7d760`, `0xffa7d950`, `0xffa7ca10`, `0xffa7cbe0`, `0xffa7ce90`, `0xffaac4b0`, `0xffa11ab0`, `0xffa450e0`, `0xffa4d390`; the `ia64-linux-gnu-objdump` listing for call order). Nothing was run. The Altix 3300 and 3700 C-brick holds two nodes joined by one internal NUMAlink ([altix-3000.md](../../../platforms/sn2/altix-3000.md)); both run this PROM. S1 above is the case where node B is a passive register file. Here B executes the same code as A. Timeline of the `SCRATCH1` events: [boot-sequence.md](boot-sequence.md#when-each-node-publishes-bits-5455-and-22-execution-order).
 
 **Identity of one node (what its own PROM derives; established).** In `main` (call `0xffaac4b0(2, nasid)` at `0xffa19d8c`) the node asks its own system controller over its own UART window (the request carries no node selector: the L1 tells the nodes apart by the link the request arrives on), caches the answers per node object (`0xffa81510` lookup, `0xffa81630` store) and builds the 12-byte local geoid:

@@ -50,6 +50,10 @@ not a reading, and their access is **unknown**.
 | Origin 3000 router (IP35 family) | `0x3017` | Origin 3000 R-brick; the SHub 1 PROM also carries a match function for this value, and the PROM has an `NL3router` name | the value established in both sets of binaries; that the Altix 3000 R-brick carries the same chip is inferred from the identical value and the guide's "router chip, eight-port crossbar" (007-4579-001 p.135). SAL 5.04's accepted part numbers, its NL3 method table and every register it reaches on one: [the NL3 section](../../software/firmware/snprom/numalink-neighbours.md#numalink-3-router-part-0x3017-what-the-prom-accepts-and-does-to-one-read-2026-11-22) |
 | NUMAlink 4 router | `0x239` (569) | Altix 350 router option, 3700 Bx2 CR-brick, 4700 and 450 IRU routers, Dense router module | established: the PROM's per-chip match function compares the identification halfword with 569 and its name entry is `NL4router` |
 
+Which of the two a 3700 R-brick carries is unknown, and the SHub 1 PROM cannot tell: it accepts both `0x3017` and `0x239` (see
+[the Altix 3000 short answers](../../platforms/sn2/altix-3000.md#short-answers-3300-and-3700-node-chip-internal-channel-router-generation-smallest-cabling)).
+The Altix 350 router option, the 3700 Bx2 CR-brick and the 4700 and 450 IRU routers are NUMAlink 4 (`0x239`).
+
 The PROM dispatches on the chip identification word through a table of per-chip method tables. The SHub 2 images
 hold three entries (SHub 2, `0x239`, TIO `0x4422`) in that table, though the SHub 2 image's discovery code also
 compares a chip's part number with `0x3017` at six sites (for example `0xff45b4bc`, `0xff4b8f9c`), so it knows the

@@ -14,6 +14,34 @@ README](README.md). Cited pages of 007-4579-001: 33, 77, 79, 80, 81, 87, 99, 101
 addenda's printed and PDF numbers agree.
 The rack chapter, the PX-brick chapter and the other brick chapters were not read.
 
+## Short answers (3300 and 3700 node chip, internal channel, router generation, smallest cabling)
+
+Each answer points at the section that holds the detail.
+
+- **Node chip of the 3300 and 3700: SHub 1** (the guide's "Super-Bedrock", the driver guide's "SHub"). SGI's package text
+  lists the Altix 3300 and 3700 for `shub1snprom.bin` and not for `shub2snprom.bin` (established as SGI's statement; that the
+  image name means the chip generation is inferred). No held PROM image names a 3300-specific board type: the SHub 1 images
+  name the compute board `IP41` only, and the SHub 2 image's accepted board values (`0x7b`, `0x200`, `0xa00`, `0xe00`) name no
+  product. See [SHub generation](#shub-generation).
+- **Internal channel of the C-brick: one link between the two nodes (established from the drawing).** p.81 says one
+  6.4 GB/s NUMAlink 4 channel and Figure 5-2 (p.102) draws one bar between the two node chips; p.101's "two 3.2 GB/s
+  channels, one per node" is the same link counted from each node's port (inferred reading). See [the C-brick bullets](#established-007-4579-001).
+- **Router generation of the 3700: not printed, unknown.** The SHub 1 PROM accepts exactly two router parts, `0x3017`
+  (it names it "NL3router") and `0x239` ("NL4router"), so the PROM does not reveal which one a 3700 R-brick carries
+  (established for the PROM's code; [PROM section](../../software/firmware/snprom/numalink-neighbours.md#numalink-3-router-part-0x3017-what-the-prom-accepts-and-does-to-one-read-2026-11-22)).
+  The guide gives the R-brick link rate as 1.6 GB/s each way (p.101, Table 8-2 p.142), the rate the Origin 3900 R-brick
+  prints for its NUMAlink 3 links (`007-4653-001` Table 7-2) and half the 3.2 GB/s of the NUMAlink 4 routers (Altix 350,
+  `007-4660-002` Table 6-2). That points to NUMAlink 3 for the 3700 R-brick: inferred, from a rate match only. The Bx2's
+  CR-brick is NUMAlink 4 (established, [Bx2 page](altix-3700-bx2.md)). A register 0 read from a 3700 R-brick would settle
+  it.
+- **Two nodes in one C-brick, how their PROMs relate:** symmetric peers, no release by node 0; each runs the whole PROM,
+  claims a neighbour only if its state word is still zero, and the global master is chosen by score with slab 0 first on a tie.
+  See the short answer at the head of
+  [the two-node section](../../software/firmware/snprom/numalink-neighbours.md#a-second-node-that-runs-its-own-prom-the-two-node-brick).
+- **Smallest printed 3700 cabling:** Figure 3-4 (p.82), four C-bricks and two R-bricks, each C-brick's two nodes going to
+  different R-bricks; no connector or port pairing is printed. See [routed layouts](#multi-c-brick-cabling) and
+  [the NUMAlink 4 router questions](../../questions/numalink4-router-open.md).
+
 ## Established (007-4579-001)
 
 - Two models: the **3300** and the **3700**. The 3700 has up to 512 Itanium 2 processors, at least one IX-brick per 64

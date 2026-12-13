@@ -4,7 +4,8 @@ The C-brick is the processor brick of the Origin 3000 family. Its single IP35 bo
 the Bedrock, the processors and the brick's L1 controller. This page records the C-brick facts
 that the published SGI manuals state and that the repository did not hold before. It is partial:
 the C-brick enclosure, its board and its register behaviour are not covered here. The combined
-processor and router brick is in [the Cx-brick notes](cxbrick.md).
+processor and router brick is in [the Cx-brick notes](cxbrick.md). The Altix 3000 C-brick (3U, two SHub 1 nodes, one internal link
+between them, the 3300 and 3700 node) is on [the Altix 3000 page](../sn2/altix-3000.md#short-answers-3300-and-3700-node-chip-internal-channel-router-generation-smallest-cabling).
 
 Each fact carries one label. **Established** means a published manual states it, with the
 citation. **Inferred** means reasoned from established facts. **Unknown** means not settled, with
