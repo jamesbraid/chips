@@ -17,6 +17,19 @@ Image: `shub2snprom.bin` (snprom 10.54 build 70399, SAL 1.54, sha256 `3ea833181f
 | Does the PROM need real data? | **Yes, for the processor-side address tests** (section 4): they store 16-byte patterns with uncached stores into the bank and load them back, so the DRAM must be real read-write memory. **No, for the engine tests**: the PROM learns the engine's verdict from `0x2_0088` bits 41:40 and, after command `0x10`, `MMRBIST_ERR` bit 36 | established |
 | L1 request `0x100b` | Yes: one instruction site (`0xff4a65c0`), reached from two direct call paths (and possibly two more through untraced method wrappers); section 6 | established (site); unknown (why the earlier run counted four trace lines and later runs two) |
 
+### Short answers on the engine registers
+
+Names others search for: `SH2_MMRBIST_BASE`, `SH2_MMRBIST_CTL`, `SH2_MMRBIST_ERR`, `SH2_MEM_ERROR_SUMMARY`, `BIST_DONE`, `XBIST`, `YBIST`, memory test, `0x2_0080`, `0x2_0088`.
+
+| Question | Answer |
+|---|---|
+| `0x2_0080` and `0x2_0088` | `SH2_MMRBIST_BASE` (`DWORD_ADDR` bits 49:3, the start of the span) and `SH2_MMRBIST_CTL` (command, block length, `IN_PROGRESS` bit 40, `FAIL` bit 41, `MEM_IDLE` bit 42). The command starts when `0x2_0088` is written with bit 40 set. Established (names and fields from the PROM's name table; what the fields do is inferred). |
+| The poll, and what ends it | Reads of `0x2_0088` until bit 40 is clear or bit 41 is set, with a deadline of 20,000,000 microseconds on the real-time clock. On either exit the PROM writes `0x80_0000_0000` to `0xc0` (`SH2_MEM_ERROR_SUMMARY_ALIAS`, which clears `BIST_DONE`, bit 39, of `SH2_MEM_ERROR_SUMMARY` at `0xb8`). The timeout path skips that write. A timeout and a set bit 41 are both ignored by the caller. Established. |
+| Accesses per command, and the twelve commands | A completed command is 26 accesses (19 reads, 7 writes). The memory-controller set-up issues twelve of them per populated half (the DDR2 power-up sequence, inferred), tabulated in [the memory-controller page](shub2-memctl-init.md#6-the-memory-test-command-in-full-steps-22-to-24). Established. |
+| What a pass reads back | Only `0x2_0088` (twice per command) and, after the command numbered `0x10`, `SH2_MMRBIST_ERR` bit 36. No pattern, ECC or error-port word is read on a pass. Established. |
+| Smallest model that lets the memory test pass | On a write to `0x2_0088` with bit 40 set, store the word with bits 40 and 41 clear soon after; accept `0xc0` writes; `0x3_8000` to `0x6_8810` plain storage; `0x2_0080` plain storage; `SH2_MMRBIST_ERR` bit 36 reads 0. The engine tests need no real data; the processor-side address tests need working RAM. Software expectation. Reset values of the pattern ports: unknown. |
+| What comes after the memory test | "Initializing memory" (a second fill of every populated bank), then the NUMAlink discovery of [section 5](#5-what-comes-next). Established. |
+
 ## 1. Call chain to the stop (all established)
 
 | Step | Site | What |
