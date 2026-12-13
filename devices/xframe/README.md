@@ -88,6 +88,26 @@ Under the IRIX value the card's descriptor and frame swap enables are clear, and
 
 **Statistics.** The statistics block layout and its byte order are not in the held sources. The Neterion programming manual would settle them, and it is not held (unknown).
 
+## What the IRIX driver waits on during `ifconfig up`
+
+Asked after a model run in which `ifconfig up` never returned following PHY, SerDes and steering-memory register traffic. Read
+from the IRIX 6.5.30 IP35 kernel image, where the driver's routines are linked in (the standalone driver object is identical
+for the routines compared); **established** for what each routine does, **unknown** for the cause of the hang.
+
+- The bring-up call chain is `xframe_xinit` (takes a mutex), `xframe_init`, then `xframe_init_card`. The last calls `halInitMem`,
+  `halInitNic`, the MAC link-utilisation and flow-control setters, `halStartNic`, then unmasks and arms the scheduled interrupt
+  (clears the leaf masks at `0x818` and `0x808`, writes the timer word at `0x918`) and returns. The only waits in these routines are
+  fixed microsecond delays (`us_delay`, 1000 each between the MAC register writes in `halStartNic`, one in `halInitNic`). No
+  routine in the chain sleeps for an interrupt and none polls a done or ready bit that was found. `halStartNic` ends by reading and
+  reporting the link state, which it does once and does not wait on.
+- The writes to the MDIO, SerDes (`0x9e0`, `0x9e8`) and GPIO (`0x9f8`) registers and to the steering memory are plain stores
+  and loads in `halInitNic`; the comparisons against those offsets that fill the routine are address checks that decide whether
+  to flush the bus after a store, not waits.
+- So a hang after those writes is not explained by a done bit in this chain. The model's busy loop that writes the general
+  interrupt mask and reads it back (offset `0x008`) was not matched to a routine in the chain, and the interface state that
+  selects the long PHY and SerDes path (media, speed, MTU) was not traced. **Unknown**; it would be settled by a stack sample of
+  the stuck CPU in the live guest, which names the loop's routine, then reading that routine's exit test.
+
 ## What is unknown
 
 - The subsystem device ID of the SGI card.
