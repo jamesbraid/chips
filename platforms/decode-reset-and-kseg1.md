@@ -82,6 +82,26 @@ kernels, 32-bit words 0xbfc00000 to 0xbfcfffff.
   flash with attribute 0 and with attribute 3 (below). **E** for the accesses, **I** for the conclusion. So the rule
   is "address range", not "attribute 3 means memory".
 
+**IP27: which program counters the PROM runs at, and what each maps to (answers whether the PROM maps flash through the TLB while it still runs with the cache as its
+memory; also searched as: SN0 PROM mapped flash PCs, `tlb_prom`, `tlb_ram_ualias`, ASID 1 to 4, PC-to-physical contract).** Yes. The PROM is linked at `0xc00000001fc00000`
+(kernel-global xkseg), so after the first TLB set-up almost all of its code runs at mapped PCs in `0xc00000001fc00000` to `0xc00000001fdfffff`. That range is two 1 MB
+pages in one wired entry, and the **current ASID** (set by the `tlb_*` helpers, each of which first hops to the compatibility-segment copy of itself so it does not rewrite its own mapping) decides
+what the PCs mean. Established from the public IRIX 6.5.7m source; PROM 6.156 has the same entries at the addresses in the table below.
+
+| Phase | ASID, TLB index | Mapped PC range means | EntryLo flags | Source helper |
+|---|---|---|---|---|
+| From the first TLB set-up until the copy | 1, entry 62 | uncached Hub-special flash: physical `0x1fc00000` and `0x1fd00000` (attribute 0) | valid, uncached, **not dirty** (a store through it takes a TLB exception) | `tlb_prom` |
+| After the copy, before the stack moves | 2, entry 61 | uncached copy in node RAM at physical `0x01a00000` and `+1 MB` (attribute 0) | dirty, valid, uncached | `tlb_ram_ualias` |
+| Main code in cached memory | 3, entry 60 | the same copy, cached (exclusive-on-write) | dirty, valid | `tlb_ram_cac` |
+| After the node number is final | 4, entry 59 | the copy on node `nasid`, cached | dirty, valid | `tlb_ram_cac_node` |
+
+The stack lives in the processor caches until the copy is done ("the dirty-exclusive cache" and the secondary cache are used; data and BSS are not writable until the stack
+moves to RAM), so the mid-phase flash execution is at ASID 1 PCs while memory is not yet configured. A PC at `0xc00000001fc5xxxx` therefore resolves to flash physical
+`0x1fc5xxxx` in that phase and to RAM physical `0x01a5xxxx` after the switch; both are one contract, "mapped PC in the 2 MB window, resolved under the current ASID". The
+reset code, the exception vectors and the helpers' own first instructions run at the compatibility-segment addresses (`0xbfc00xxx`, K1) instead. 6.156 entry addresses: ASID 1 at
+`0x1fc05978`, ASID 2 at `0x1fc059f4`, ASID 4 setter at `0x1fc05a98` (see below). Whether any physical address is double-decoded beyond
+this is not shown.
+
 | Access | Attribute | Physical | Answered by | Where in the PROM | Grade |
 |---|---|---|---|---|---|
 | reset fetch | 3 (ckseg1) | 0x1fc00000 | flash | 6.210 0x1fc00000; 6.156 0x1fc00000 | E that it is fetched; I that flash answers (the machines boot) |
