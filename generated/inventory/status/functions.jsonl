@@ -90,6 +90,7 @@
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":166,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"","grade":"named-only","row":170,"section":"","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":191,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"","grade":"named-only","row":201,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":202,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":203,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":204,"section":"","state":"To do"}
@@ -2478,6 +2479,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":5907,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":5912,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#185-the-csc-table-dma","grade":"named-only","row":5913,"section":"18.5 The CSC table DMA","state":"To do"}
+{"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":5919,"section":"Commands","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":5925,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":5928,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":5935,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
@@ -2695,6 +2697,7 @@
 {"doc":"","grade":"named-only","row":8183,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":8184,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#195-what-mgvso-programs-in-order","grade":"named-only","row":8186,"section":"19.5 What `mgv.so` programs, in order","state":"To do"}
+{"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":8196,"section":"Commands","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":8205,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"platforms/ip20/graphics-dma.md#what-the-driver-sets-up-established-driver-object-and-irix-source","grade":"named-only","row":8219,"section":"What the driver sets up (established, driver object and IRIX source)","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":8222,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
@@ -4754,7 +4757,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":17000,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":17003,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":17025,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":17028,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":17028,"section":"Commands","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":17057,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"platforms/ip32/prom-assets.md#glyph-and-font-format","grade":"named-only","row":17069,"section":"Glyph and font format","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":17105,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -5158,7 +5161,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17999,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":18000,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":18003,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/sn2/prism.md#the-held-prism-disk-image-checked-2026-11-21","grade":"named-only","row":18004,"section":"The held Prism disk image (checked 2026-11-21)","state":"To do"}
+{"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":18004,"section":"Commands","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":18007,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":18008,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":18009,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -5368,6 +5371,7 @@
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":18601,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"","grade":"named-only","row":18605,"section":"","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":18626,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"","grade":"named-only","row":18636,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":18637,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":18638,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":18639,"section":"","state":"To do"}
@@ -6505,6 +6509,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":23622,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":23624,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":23633,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
+{"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":23637,"section":"Commands","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":23646,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":23669,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":23671,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
@@ -6559,6 +6564,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":24317,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":24322,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#185-the-csc-table-dma","grade":"named-only","row":24323,"section":"18.5 The CSC table DMA","state":"To do"}
+{"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":24329,"section":"Commands","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":24335,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":24338,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":24345,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
@@ -7835,6 +7841,7 @@
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":32511,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"","grade":"named-only","row":32515,"section":"","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":32536,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"","grade":"named-only","row":32546,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":32547,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":32548,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":32549,"section":"","state":"To do"}
@@ -9657,6 +9664,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":37478,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":37479,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#185-the-csc-table-dma","grade":"named-only","row":37480,"section":"18.5 The CSC table DMA","state":"To do"}
+{"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":37486,"section":"Commands","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":37489,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":37495,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":37502,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
@@ -9859,6 +9867,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-os.a-timers.o.md#readings-ip27usrcpusysgenip27bootosatimerso","grade":"named-only","row":39669,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(timers.o)`","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"understood","row":39670,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"Done"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":39671,"section":"Readings: `IP30/unix`","state":"To do"}
+{"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":39680,"section":"Commands","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":39689,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"platforms/ip20/graphics-dma.md#what-the-driver-sets-up-established-driver-object-and-irix-source","grade":"named-only","row":39703,"section":"What the driver sets up (established, driver object and IRIX source)","state":"To do"}
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":39706,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
@@ -11707,7 +11716,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":48639,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":48642,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":48664,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":48667,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":48667,"section":"Commands","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":48693,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"platforms/ip32/prom-assets.md#glyph-and-font-format","grade":"named-only","row":48704,"section":"Glyph and font format","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":48738,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -12045,7 +12054,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":49504,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":49505,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":49508,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/sn2/prism.md#the-held-prism-disk-image-checked-2026-11-21","grade":"named-only","row":49509,"section":"The held Prism disk image (checked 2026-11-21)","state":"To do"}
+{"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":49509,"section":"Commands","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":49512,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":49513,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":49514,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -12303,6 +12312,7 @@
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":50182,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"","grade":"named-only","row":50186,"section":"","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":50207,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"","grade":"named-only","row":50217,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":50218,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":50219,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":50220,"section":"","state":"To do"}
@@ -12893,6 +12903,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":53913,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":53915,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":53924,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
+{"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":53928,"section":"Commands","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":53937,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":53960,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":53962,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
@@ -12937,6 +12948,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":54562,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":54563,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#185-the-csc-table-dma","grade":"named-only","row":54564,"section":"18.5 The CSC table DMA","state":"To do"}
+{"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":54570,"section":"Commands","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":54573,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":54579,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":54586,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
@@ -15151,7 +15163,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":64735,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":64738,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":64760,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":64763,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":64763,"section":"Commands","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":64788,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"platforms/ip32/prom-assets.md#glyph-and-font-format","grade":"named-only","row":64797,"section":"Glyph and font format","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":64829,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -15443,7 +15455,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":65471,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":65472,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":65475,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/sn2/prism.md#the-held-prism-disk-image-checked-2026-11-21","grade":"named-only","row":65476,"section":"The held Prism disk image (checked 2026-11-21)","state":"To do"}
+{"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":65476,"section":"Commands","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":65479,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":65480,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":65481,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -15612,6 +15624,7 @@
 {"doc":"","grade":"named-only","row":66155,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":66160,"section":"","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":66180,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"","grade":"named-only","row":66190,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":66191,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":66192,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":66193,"section":"","state":"To do"}
@@ -16465,6 +16478,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":70420,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":70422,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":70431,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
+{"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":70435,"section":"Commands","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":70444,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":70459,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":70461,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
@@ -16519,6 +16533,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":71106,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":71107,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#185-the-csc-table-dma","grade":"named-only","row":71108,"section":"18.5 The CSC table DMA","state":"To do"}
+{"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":71116,"section":"Commands","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":71119,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":71125,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":71132,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
@@ -17954,6 +17969,7 @@
 {"doc":"platforms/ip53/onyx4-ati-graphics.md#the-irix-6530-ip35-graphics-module","grade":"named-only","row":80123,"section":"The IRIX 6.5.30 IP35 graphics module","state":"To do"}
 {"doc":"platforms/ip53/onyx4-ati-graphics.md#the-irix-6530-ip35-graphics-module","grade":"named-only","row":80129,"section":"The IRIX 6.5.30 IP35 graphics module","state":"To do"}
 {"doc":"platforms/ip53/onyx4-ati-graphics.md#the-irix-6530-ip35-graphics-module","grade":"named-only","row":80313,"section":"The IRIX 6.5.30 IP35 graphics module","state":"To do"}
+{"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":80326,"section":"Commands","state":"To do"}
 {"doc":"platforms/ip53/onyx4-ati-graphics.md#the-irix-6530-ip35-graphics-module","grade":"named-only","row":80343,"section":"The IRIX 6.5.30 IP35 graphics module","state":"To do"}
 {"doc":"platforms/ip53/onyx4-ati-graphics.md#the-irix-6530-ip35-graphics-module","grade":"named-only","row":80346,"section":"The IRIX 6.5.30 IP35 graphics module","state":"To do"}
 {"doc":"platforms/ip53/onyx4-ati-graphics.md#the-irix-6530-ip35-graphics-module","grade":"named-only","row":80484,"section":"The IRIX 6.5.30 IP35 graphics module","state":"To do"}
@@ -18181,7 +18197,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":81568,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":81571,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":81593,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":81596,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":81596,"section":"Commands","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":81625,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"platforms/ip32/prom-assets.md#glyph-and-font-format","grade":"named-only","row":81637,"section":"Glyph and font format","state":"To do"}
 {"doc":"devices/ioc4/README.md#ata-controller-established-offsets-inferred-roles","grade":"understood","row":81675,"section":"ATA controller (established offsets; inferred roles)","state":"Done"}
@@ -18659,7 +18675,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82819,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82820,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82823,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/sn2/prism.md#the-held-prism-disk-image-checked-2026-11-21","grade":"named-only","row":82824,"section":"The held Prism disk image (checked 2026-11-21)","state":"To do"}
+{"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":82824,"section":"Commands","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82827,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82828,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip32-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82829,"section":"IP32 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -18891,6 +18907,7 @@
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":83492,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"","grade":"named-only","row":83496,"section":"","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":83517,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
+{"doc":"","grade":"named-only","row":83527,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":83528,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":83529,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":83530,"section":"","state":"To do"}
@@ -20131,6 +20148,7 @@
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":88468,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":88470,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":88479,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
+{"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":88483,"section":"Commands","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":88492,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3ei.o.md#readings-ip27usrcpusysgenip27bootioc3eio","grade":"named-only","row":88515,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3ei.o`","state":"To do"}
 {"doc":"devices/dm3/README.md#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it","grade":"named-only","row":88517,"section":"2. How the DM3 differs from the DM2 as the software sees it","state":"To do"}
@@ -20176,6 +20194,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":89122,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":89127,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#185-the-csc-table-dma","grade":"named-only","row":89128,"section":"18.5 The CSC table DMA","state":"To do"}
+{"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":89134,"section":"Commands","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":89140,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":89143,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":89150,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
@@ -21517,6 +21536,7 @@
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":106396,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":106397,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"","grade":"named-only","row":106408,"section":"","state":"To do"}
+{"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":106411,"section":"Commands","state":"To do"}
 {"doc":"devices/shub/prom-reset.md#accesses-in-order-on-a-lone-node","grade":"named-only","row":106413,"section":"Accesses, in order, on a lone node","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#204-the-setup-word-bits-section-192","grade":"named-only","row":106414,"section":"20.4 The setup-word bits (section 19.2)","state":"To do"}
 {"doc":"platforms/ip20/netboot.md#entry-points-that-build-such-strings","grade":"named-only","row":106426,"section":"Entry points that build such strings","state":"To do"}
@@ -21570,7 +21590,7 @@
 {"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":106678,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
 {"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":106679,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
 {"doc":"platforms/ip27/prom-boot-status-and-cache-as-ram.md#can-it-start-again","grade":"named-only","row":106680,"section":"Can it start again?","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":106716,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
+{"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":106716,"section":"Commands","state":"To do"}
 {"doc":"devices/pic/README.md#register-inventory","grade":"named-only","row":106727,"section":"Register inventory","state":"To do"}
 {"doc":"devices/bridge/README.md#device-register-bits-written-by-the-flag-routines-established","grade":"named-only","row":106741,"section":"Device register bits written by the flag routines (established)","state":"To do"}
 {"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"named-only","row":106773,"section":"Readings: `sbin/stand/symmon.IP32`","state":"To do"}
@@ -21702,6 +21722,7 @@
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":107280,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/crime/README.md#graphics-member-routines-crimea","grade":"named-only","row":107281,"section":"Graphics member routines (`crime.a`)","state":"To do"}
 {"doc":"","grade":"named-only","row":107292,"section":"","state":"To do"}
+{"doc":"platforms/ip27/prom-pod-monitor.md#commands","grade":"named-only","row":107295,"section":"Commands","state":"To do"}
 {"doc":"platforms/ip35/prom-boot-waits-and-reply-parser.md#1-checkpoints-and-the-pollers","grade":"named-only","row":107296,"section":"1. Checkpoints and the pollers","state":"To do"}
 {"doc":"platforms/ip32/prom-firmware-console.md#console-input-ring-and-raw-output-inferred-not-re-read-in-review","grade":"named-only","row":107297,"section":"Console input ring and raw output (inferred: not re-read in review)","state":"To do"}
 {"doc":"platforms/ip35/graphics-widget-attach.md#3-the-interrupt-target-and-vector-the-kernel-gives-a-graphics-widget","grade":"named-only","row":107304,"section":"3. The interrupt target and vector the kernel gives a graphics widget","state":"To do"}

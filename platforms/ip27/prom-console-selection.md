@@ -5,7 +5,7 @@ blink pattern `0xff`, `0xbf`, `0xb3`, `getc_timeout`, LED flash value, PROM 6.5-
 
 Ratings follow [AGENTS.md](../../AGENTS.md). The source is the public IRIX 6.5.7m PROM source; the images are PROM 6.156 (`0x1fc00000`, IRIX 6.5.30
 media) and PROM 6.11 (IRIX 6.5 base media, build of 29 April 1998), both unpacked as one segment loaded at `0xc00000001fc00000`. The I/O-board PROM's
-console open is in [prom-console-input.md](prom-console-input.md).
+console open is in [prom-console-input.md](prom-console-input.md). The monitor's commands are in [prom-pod-monitor.md](prom-pod-monitor.md).
 
 ## Choosing the console (`pod_console`, 6.156 `0x1fc57894`, 6.11 `0x1fc0e868`)
 
@@ -24,6 +24,16 @@ The main start-up path passes `jien` (6.156 string at `0x1fc5eec0`, 6.11 at `0x1
 a failure path `jein`. A node that is not the local master skips `j` and `i`. The device tables are at `0x1fc5d240` (Talk, flash value `0x3f`), `0x1fc5d288`
 (Junk, `0x33`), `0x1fc5d2d0` (IOC3) and `0x1fc5d318` (MSC) in 6.11, and Junk, IOC3 and MSC only in 6.156 (`0x1fc74d28`, `0x1fc74d70`, `0x1fc74db8`): the
 network-console device is absent from 6.156. The public 6.5.7m source also has no `n` arm.
+
+**Does the 6.11 binary's own console device table have a `0x3f` entry? Yes.** The four device records sit back to back in the 6.11 image (the Talk record at
+image offset `0x5d240`); the Talk record carries flash value `0x3f` and a name pointer to the string "Talk" (`0x1fcd7110`). This was read by dumping the table from
+the binary, not from the 6.5.7 source. The LEDs therefore alternate `0x80` and `0xbf` while 6.11 listens on the network console. The 6.156 binary has no such record.
+Established.
+
+**Does 6.5.30 produce output on any console?** Only if `j`, `e` or `i` answers. If all three probes fail it prints nothing anywhere, because the terminal stays the
+null device and there is no `n` arm. A model run that showed no bytes on any of three serial ports for 6.156, against 1,290 bytes on the bring-up (junk) port for
+6.11, fits that reading, but it is behaviour of a model, not a hardware observation. The POD monitor that follows uses the same selection
+([prom-pod-monitor.md](prom-pod-monitor.md)).
 
 **Answer to "different console, or the same console that is not driven?"** Different, on a machine where `j`, `e` and `i` all fail: 6.5-base falls through to
 the network console and prints there; 6.5.30 finds no device, keeps the null device and prints nothing, although it still runs the UART set-up on it. Where

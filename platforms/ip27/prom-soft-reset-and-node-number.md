@@ -1,7 +1,7 @@
 # IP27 PROM: soft reset, kernel restart options, port reset scope and node-number survival
 
 Also called: soft reset, warm reset, `SR`, restart vector, `bevSr`, `PROMOP_REG`, `PROMOP_SKIP_DIAGS`, `NI_PORT_RESET`, `NPR_PORTRESET`,
-`NPR_LOCALRESET`, `NPR_LINKRESET`, `NI_STATUS_REV_ID`, `NSRI_NODEID`, `NI_PROTECTION`, `NPROT_RESETOK`, "reset entire hub", "send warm reset".
+`NPR_LOCALRESET`, `NPR_LINKRESET`, `NI_STATUS_REV_ID`, `NSRI_NODEID`, `NI_PROTECTION`, `NPROT_RESETOK`, "reset entire hub", "send warm reset", `0xa6`, `FLED_RESETWAIT`, "Rst0" marker, `hub_halt`, POD entry through a fault.
 Applies to the Origin 200, Origin 2000 and Onyx2 node board (Hub, IP27 PROM).
 
 Questions answered: how the stock PROM takes a soft reset and what it reads to tell a restart from a power-on; what each bit of the port
@@ -9,7 +9,7 @@ reset register resets; and whether the node number survives a reset. This extend
 [power-and-reset-domains.md](power-and-reset-domains.md) and [prom-node-numbering.md](prom-node-numbering.md).
 
 Ratings follow [AGENTS.md](../../AGENTS.md). **established** means read in the public IRIX 6.5.7 tree (PROM and kernel) and written in our
-own words; the 6.156 binary was not re-read for this page. Nothing was run on hardware.
+own words; the 6.156 and 6.11 binaries were read for the section on what runs after the `0xa6` store only. Nothing was run on hardware.
 
 ## Short answers
 
@@ -75,6 +75,25 @@ The kernel's restart then chooses one of:
 Bit 0 alone and bit 7 alone are not issued by any PROM or kernel path read. Their local and remote effects remain **unknown**; see
 [power-and-reset-domains.md](power-and-reset-domains.md) for the reach inferred for `0x81`.
 
+## What runs right after the `0xa6` store (6.5-base against 6.5.30)
+
+After the `0x81` store to `NI_PORT_RESET` and the `0xa6` LED write, cold entry calls the PROM's halt routine and then, if it returns, continues the normal
+start-up. The two images differ only in that routine. Established from both images (6.11 call at `0x1fc00fbc`, routine `0x1fc37644`; 6.156 call at `0x1fc00f98`,
+routine `0x1fc38fe0`); the `0x81` store sits at `0x1fc00ee0` in 6.156 and `0x1fc00f00` in 6.11.
+
+| | 6.5-base (6.11) | 6.5.30 (6.156) |
+|---|---|---|
+| Halt routine | Uses absolute Hub addresses only: reads the CPU number, clears this CPU's alive bit in the node's scratch word, stores zero to this CPU's enable register, returns. Touches no PROM globals. | Reads two PROM globals through the global pointer first, then does the same job. |
+| Global pointer at this point | not used | not yet set (zero, inferred from the load address): the PROM sets it later (6.156 `0x1fc02154`, and again `0x1fc05340`) |
+| Outcome if the reset does not take | the routine returns and start-up continues down the normal path | the first load is then from `0xffffffffffff8740` (global pointer 0 minus 30,912), a mapped address with no translation, so it faults; the exception handler enters POD (progress code `0x23`) |
+
+**Which branch is taken after `0xa6`, and why do the images differ** (q0391): 6.11 returns from a self-contained halt routine; 6.156 faults inside a routine that
+needs a global pointer that is not yet set, and reaches POD. **Why a model enters POD through the fault path** (q0409): the model did not treat the `0x81` write
+as a reset, so execution reached the halt routine instead of restarting; in 6.156 that is the fault. On real hardware the `0x81` write resets the Hub and the node
+restarts, so the halt routine is not reached and the fault path is avoided; the cold-entry design (marker written before the reset, found after it) relies on
+that. Inferred: both images store the same `0x81` at the same point in the sequence, and the source comment treats the reset as the way out. How long the hardware
+takes between the write and the restart is **unknown**; it would be settled by a bus-analyser capture or a free-running counter read across a reset on a physical node.
+
 ## Node number across a reset
 
 - The local master's network init (`net_init`) rewrites `NI_STATUS_REV_ID` to more-memory, fine region size, node 0, "all Hub NI registers
@@ -93,3 +112,4 @@ Bit 0 alone and bit 7 alone are not issued by any PROM or kernel path read. Thei
 - Hardware effect of bit 0 alone or bit 7 alone in `NI_PORT_RESET`. Settled by the Hub register manual or a write on a test node.
 - Whether the Hub keeps `NSRI_NODEID` across a Hub reset (see above).
 - Whether PROM 6.156 has the same soft-reset stub. Settled by reading the 6.156 reset entry.
+- The hardware delay between the `0x81` write and the restart (see above).
