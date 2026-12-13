@@ -63,6 +63,12 @@ The per-processor data page at virtual `0xffffffffffffc000` (`PDAPAGE`) is mappe
 
 The kernel wires this page with a fixed-index wired entry (`PDATLBINDEX`) at processor start, and later loads at fixed offsets (such as virtual `0xffffffffffffc020`) are inside it. Established (source).
 
+### Where the PROM gets a NASID for TLB entries: it does not
+
+IP27 PROM 6.156 (IRIX 6.5.30) contains exactly two TLB write instructions: a clear-all loop (entries 63 down to 0 invalidated, `0xbfc058e0`) and one generic entry writer (`0xbfc05818`), called from four sites (`0xbfc05978`, `0xbfc059f4`, `0xbfc05a70`, `0xbfc05b08`). Every call passes constants: indexes 62, 61 and 60 at the first three sites and fixed small values at the fourth, with virtual base `0xc00000001fc00000`-region addresses and EntryLo words such as `0x007f0012` and `0x0006802e` that carry no node number. So the PROM reads no NASID, KLCONFIG, global-data or Hub field to build a TLB entry, and it builds no entry for the kernel's per-processor page. Established (whole payload searched for TLB writes; the four call sites' arguments read).
+
+A physical frame of `0xc0065c` for the page at `0xffffffffffffc000` therefore cannot come from the PROM. The kernel builds that entry itself (see "Why IRIX can keep software flags" above): its page-table entry holds two software flags in EntryLo[33:32], which read as PFN bits `0xc0` unless FrameMask hides them. A model that applies FrameMask `0xc000` on the kernel's TLB writes removes the 0xc0.
+
 ## TLB writes: unused frame bits are cleared
 
 In the R4400 a TLB write stored the whole PFN. In the R10000 "the lower bits not used for address translation are forced to zeroes during a TLB write", where the number of unused low PFN bits depends on PageMask. A later TLBR may therefore not return what was written (R10000 manual TLBWI and TLBWR descriptions, printed pp. 299-300). Established for the R10000.
