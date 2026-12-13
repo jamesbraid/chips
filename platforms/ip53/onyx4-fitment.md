@@ -4,6 +4,15 @@ Onyx4 is a host compute module with IO9 plus graphics bricks, G2 over XIO or G2N
 
 The graphics card itself (identity, driver, PCI resources) is on [onyx4-ati-graphics.md](onyx4-ati-graphics.md). Where the PROM places the graphics-brick bridge is on [prom-host-xio-port.md](../ip35/prom-host-xio-port.md); the L1 brick-type letters for G2 and G2N are in [sgi-codenames.md](../../references/sgi-codenames.md). Grades follow [AGENTS.md](../../AGENTS.md); page numbers are the guide's printed pages.
 
+## Which IP53 board part an Onyx4 host uses
+
+- Observed on a published two-node Onyx4 listing: IP53_4CPU `030-1868-001` rev C and `030-1868-002` rev A (700 MHz;
+  the 030-1868-001 part is also the 700 MHz Tezro board), each with a CG brick bridge at widget 10 ([PROM host XIO port](../ip35/prom-host-xio-port.md)).
+- IP59_4CPU `030-1989-003` rev C and D appears only on an owner-converted prototype (G2N); the eight-node Onyx4 prints
+  "IP35 node boards" with no part number.
+- Which part Silicon Graphics shipped in a stock Onyx4 host: unknown, would be settled by an unmodified host inventory
+  with part numbers. The IP59 part is therefore not shown to be an Onyx4 part.
+
 ## What the guide fixes (007-4634-002)
 
 | Item | Statement | Grade |
