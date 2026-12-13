@@ -145,6 +145,10 @@ The SALE_ENTRY exit state in [boot-sequence.md](boot-sequence.md) matches SDM 11
 as listed, RSC 0, CFM.sof 96, PSR.bn 1 with the other PSR bits 0, DCR 0, IVA 0 for the recovery check, and the
 interruption block pointer at 0xFEE00000. **established**
 
+## What the check at `0xffff8720` verifies
+
+The bundle at `0xffff8720` holds the `br.ia` at `0xffff872c` (slot 2) that the generic PAL_A executes for each processor-specific PAL_A entry the FIT walk selects. What the code establishes: it asks the processor, with the entry's address in `r2` and its size in `r3`, to accept or reject that component, and it takes `r1` = 0 as accept; it is skipped, in favour of the software verifier at `0xffffda60`, when bit 24 of the entry's second qword is set (bit 24 is clear in all three PAL_A entries here, so the processor call is the one used). What the processor actually checks is **unknown**; the reading that it verifies the same DSA signature as the software verifier, over the component, is **inferred** (contract below). Settled by an Intel document on the service or a recorded result with a modified image ([questions/pal-authentication-open.md](../../../questions/pal-authentication-open.md)).
+
 ## What the processor's `br.ia` service checks (unknown)
 
 The generic PAL_A reaches the service at `0xffff872c` (`r2` = component address with bit 63, `r3` = size in paragraphs,
