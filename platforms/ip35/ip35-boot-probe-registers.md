@@ -4,7 +4,7 @@ Question. During a Tezro or Fuel boot the PROM and the IRIX kernel make a handfu
 registers that no public header explains. What is each register, what does the code writing it need back, and
 what does a failed configuration read at the PIC look like to the processor? Observed in boot traces of a
 four-processor Tezro (PROM 6.210, IRIX 6.5.30) and a one-processor Fuel; the traces show addresses and counts only. The memory-directory request-queue-size write is now on
-[the Bedrock memory and directory page](../devices/bedrock_md/README.md).
+[the Bedrock memory and directory page](../../devices/bedrock_md/README.md).
 
 Labels: established (read in full in the shipped binary or a public source), inferred (reasoning given), unknown
 (settling read named). PROM addresses are payload offset plus `0x1fc00000`.
