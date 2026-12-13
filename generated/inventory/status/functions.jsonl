@@ -1560,8 +1560,10 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":2965,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":2981,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":2983,"section":"IP30 boot set","state":"To do"}
+{"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":2991,"section":"Byte order in host memory","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":2993,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":2995,"section":"IP30 boot set","state":"To do"}
+{"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":3003,"section":"Byte order in host memory","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":3007,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":3023,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":3073,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
@@ -1578,12 +1580,19 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":3122,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":3123,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"named-only","row":3124,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"To do"}
+{"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":3137,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":3139,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
-{"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":3162,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"devices/isp1040/README.md#firmware-download-checksum-and-ram-commands","grade":"named-only","row":3143,"section":"Firmware download, checksum and RAM commands","state":"To do"}
+{"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":3145,"section":"Byte order in host memory","state":"To do"}
+{"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":3162,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#the-five-controls","grade":"named-only","row":3163,"section":"The five controls","state":"To do"}
+{"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":3165,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":3171,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
-{"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":3172,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":3172,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":3187,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
+{"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":3188,"section":"Mailbox commands","state":"To do"}
+{"doc":"devices/isp12160/README.md#channels-and-bus-resets","grade":"named-only","row":3190,"section":"Channels and bus resets","state":"To do"}
+{"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":3199,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":3206,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":3207,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":3210,"section":"What the IRIX driver needs from the PHY","state":"To do"}
@@ -1603,34 +1612,44 @@
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":3245,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":3250,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":3251,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
-{"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":3256,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":3256,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":3258,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":3259,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
-{"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":3261,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":3261,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#short-answer","grade":"named-only","row":3264,"section":"Short answer","state":"To do"}
-{"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":3265,"section":"What IRIX's driver programs","state":"To do"}
+{"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":3265,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":3270,"section":"Readings: `IP27/unix`","state":"To do"}
-{"doc":"","grade":"named-only","row":3271,"section":"","state":"To do"}
-{"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":3273,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
-{"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":3274,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
+{"doc":"devices/bcm5701/README.md#interrupt-acknowledge","grade":"named-only","row":3271,"section":"Interrupt acknowledge","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":3273,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":3274,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":3277,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":3284,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":3288,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":3293,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":3295,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/tigon/README.md#interrupt-line","grade":"named-only","row":3298,"section":"Interrupt line","state":"To do"}
+{"doc":"devices/tigon/README.md#general-information-block","grade":"named-only","row":3300,"section":"General information block","state":"To do"}
+{"doc":"devices/tigon/README.md#general-information-block","grade":"named-only","row":3302,"section":"General information block","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":3304,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":3307,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/tigon/README.md#firmware-up","grade":"named-only","row":3307,"section":"Firmware-up","state":"To do"}
+{"doc":"devices/tigon/README.md#receive-buffers-and-jumbo-frames","grade":"named-only","row":3310,"section":"Receive buffers and jumbo frames","state":"To do"}
+{"doc":"devices/tigon/README.md#host-mailboxes","grade":"named-only","row":3311,"section":"Host mailboxes","state":"To do"}
+{"doc":"devices/tigon/README.md#host-mailboxes","grade":"named-only","row":3312,"section":"Host mailboxes","state":"To do"}
 {"doc":"devices/tigon/README.md#what-the-irix-65-eg-driver-asks-of-the-card","grade":"named-only","row":3313,"section":"What the IRIX 6.5 `eg` driver asks of the card","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":3315,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":3316,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"","grade":"named-only","row":3317,"section":"","state":"To do"}
+{"doc":"devices/tigon/README.md#event-ring","grade":"named-only","row":3317,"section":"Event ring","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":3318,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":3319,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":3320,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":3321,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
+{"doc":"devices/tigon/README.md#receive-buffers-and-jumbo-frames","grade":"named-only","row":3320,"section":"Receive buffers and jumbo frames","state":"To do"}
+{"doc":"devices/tigon/README.md#host-mailboxes","grade":"named-only","row":3321,"section":"Host mailboxes","state":"To do"}
+{"doc":"devices/tigon/README.md#firmware-up","grade":"named-only","row":3328,"section":"Firmware-up","state":"To do"}
+{"doc":"devices/tigon/README.md#firmware-up","grade":"named-only","row":3329,"section":"Firmware-up","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":3336,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":3337,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":3338,"section":"Readings: `IP27/unix`","state":"To do"}
+{"doc":"devices/tigon/README.md#firmware-up","grade":"named-only","row":3337,"section":"Firmware-up","state":"To do"}
+{"doc":"devices/tigon/README.md#host-mailboxes","grade":"named-only","row":3338,"section":"Host mailboxes","state":"To do"}
+{"doc":"devices/tigon/README.md#event-ring","grade":"named-only","row":3339,"section":"Event ring","state":"To do"}
+{"doc":"devices/tigon/README.md#station-address","grade":"named-only","row":3340,"section":"Station address","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":3344,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":3348,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"","grade":"named-only","row":3352,"section":"","state":"To do"}
@@ -2011,7 +2030,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":4217,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":4218,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":4219,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":4220,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"devices/tigon/README.md#interrupt-handling-and-the-mailbox-0-write","grade":"named-only","row":4220,"section":"Interrupt handling and the mailbox 0 write","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":4223,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":4224,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":4225,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
@@ -2320,7 +2339,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":5232,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":5236,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":5239,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
-{"doc":"platforms/ip20/ethernet.md#receive-descriptor-lifecycle","grade":"named-only","row":5240,"section":"Receive descriptor lifecycle","state":"To do"}
+{"doc":"devices/tigon/README.md#receive-buffers-and-jumbo-frames","grade":"named-only","row":5240,"section":"Receive buffers and jumbo frames","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":5243,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":5245,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":5257,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -3140,7 +3159,7 @@
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":11738,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":11739,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":11740,"section":"Corrections (2026-11-10)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#how-the-driver-turns-the-residual-block-into-a-byte-count","grade":"named-only","row":11741,"section":"How the driver turns the residual block into a byte count","state":"To do"}
+{"doc":"devices/xio_fc/README.md#short-transfers-worked-example","grade":"named-only","row":11741,"section":"Short transfers (worked example)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":11742,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#the-same-board-on-an-octane-ip30-irix-6521","grade":"named-only","row":11746,"section":"The same board on an Octane (IP30, IRIX 6.5.21)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":11747,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
@@ -3156,10 +3175,13 @@
 {"doc":"devices/xio_fc/README.md#lip-tcb-delivery-execution-and-completion-what-the-chip-must-do","grade":"named-only","row":11783,"section":"LIP TCB delivery, execution and completion (what the chip must do)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#lip-tcb-delivery-execution-and-completion-what-the-chip-must-do","grade":"named-only","row":11784,"section":"LIP TCB delivery, execution and completion (what the chip must do)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":11785,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":11786,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":11787,"section":"Evidence and grading","state":"To do"}
-{"doc":"devices/xio_fc/README.md#loop-bring-up-handshake-before-the-lip-map","grade":"named-only","row":11788,"section":"Loop bring-up handshake (before the LIP map)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#order-of-events-at-attach-and-on-a-lip","grade":"named-only","row":11788,"section":"Order of events at attach and on a LIP","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":11790,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":11793,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":11791,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#attach-failure-codes","grade":"named-only","row":11793,"section":"Attach failure codes","state":"To do"}
+{"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":11795,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#reset-and-firmware-sequencer-load","grade":"located","row":11796,"section":"Reset and firmware (sequencer) load","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#pci-front-door","grade":"named-only","row":11797,"section":"PCI front door","state":"To do"}
 {"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"named-only","row":11798,"section":"Completion and the FCP response","state":"To do"}
@@ -3167,13 +3189,17 @@
 {"doc":"devices/xio_fc/README.md#plogi-accept-port-login","grade":"named-only","row":11800,"section":"PLOGI accept (port login)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#prli-accept-process-login--the-fcp-capability-check","grade":"named-only","row":11801,"section":"PRLI accept (process login — the FCP capability check)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#adisc-accept-address-discovery","grade":"named-only","row":11803,"section":"ADISC accept (address discovery)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":11804,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"located","row":11805,"section":"Completion and the FCP response","state":"Partial"}
+{"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":11806,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":11807,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#composition","grade":"named-only","row":11810,"section":"Composition","state":"To do"}
 {"doc":"devices/xio_fc/README.md#pci-front-door","grade":"named-only","row":11811,"section":"PCI front door","state":"To do"}
+{"doc":"devices/xio_fc/README.md#composition","grade":"named-only","row":11812,"section":"Composition","state":"To do"}
 {"doc":"devices/xio_fc/README.md#queue-and-status-block-setup-how-the-chip-finds-the-rings","grade":"located","row":11813,"section":"Queue and status-block setup (how the chip finds the rings)","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#serial-seeprom-identity-store","grade":"named-only","row":11816,"section":"Serial SEEPROM (identity store)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#posting-producer-index-and-command-doorbell","grade":"located","row":11817,"section":"Posting: producer index and command doorbell","state":"Partial"}
-{"doc":"devices/xio_fc/README.md#lip-tcb-delivery-execution-and-completion-what-the-chip-must-do","grade":"named-only","row":11818,"section":"LIP TCB delivery, execution and completion (what the chip must do)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":11818,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":11820,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":11821,"section":"Evidence and grading","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":11822,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
@@ -3761,7 +3787,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":14227,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":14228,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":14229,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":14230,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"devices/tigon/README.md#interrupt-handling-and-the-mailbox-0-write","grade":"named-only","row":14230,"section":"Interrupt handling and the mailbox 0 write","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":14233,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":14234,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":14235,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
@@ -4125,8 +4151,10 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":15271,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":15293,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":15295,"section":"IP30 boot set","state":"To do"}
+{"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":15303,"section":"Byte order in host memory","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":15305,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":15307,"section":"IP30 boot set","state":"To do"}
+{"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":15315,"section":"Byte order in host memory","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":15319,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":15335,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":15347,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -4426,7 +4454,7 @@
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15975,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":15976,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#posting-producer-index-and-command-doorbell","grade":"understood","row":15978,"section":"Posting: producer index and command doorbell","state":"Done"}
-{"doc":"devices/xio_fc/README.md#lip-tcb-delivery-execution-and-completion-what-the-chip-must-do","grade":"named-only","row":15979,"section":"LIP TCB delivery, execution and completion (what the chip must do)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":15979,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15980,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15981,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":15982,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
@@ -4437,7 +4465,7 @@
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":16001,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":16002,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":16003,"section":"Corrections (2026-11-10)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#how-the-driver-turns-the-residual-block-into-a-byte-count","grade":"named-only","row":16004,"section":"How the driver turns the residual block into a byte count","state":"To do"}
+{"doc":"devices/xio_fc/README.md#short-transfers-worked-example","grade":"named-only","row":16004,"section":"Short transfers (worked example)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":16005,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#the-same-board-on-an-octane-ip30-irix-6521","grade":"named-only","row":16009,"section":"The same board on an Octane (IP30, IRIX 6.5.21)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":16010,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
@@ -4453,10 +4481,13 @@
 {"doc":"devices/xio_fc/README.md#lip-tcb-delivery-execution-and-completion-what-the-chip-must-do","grade":"named-only","row":16046,"section":"LIP TCB delivery, execution and completion (what the chip must do)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#lip-tcb-delivery-execution-and-completion-what-the-chip-must-do","grade":"named-only","row":16047,"section":"LIP TCB delivery, execution and completion (what the chip must do)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":16048,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":16049,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":16050,"section":"Evidence and grading","state":"To do"}
-{"doc":"devices/xio_fc/README.md#loop-bring-up-handshake-before-the-lip-map","grade":"named-only","row":16051,"section":"Loop bring-up handshake (before the LIP map)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#order-of-events-at-attach-and-on-a-lip","grade":"named-only","row":16051,"section":"Order of events at attach and on a LIP","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":16053,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":16056,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":16054,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#attach-failure-codes","grade":"named-only","row":16056,"section":"Attach failure codes","state":"To do"}
+{"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":16058,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#reset-and-firmware-sequencer-load","grade":"understood","row":16059,"section":"Reset and firmware (sequencer) load","state":"Done"}
 {"doc":"devices/xio_fc/README.md#pci-front-door","grade":"named-only","row":16060,"section":"PCI front door","state":"To do"}
 {"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"named-only","row":16061,"section":"Completion and the FCP response","state":"To do"}
@@ -4464,9 +4495,13 @@
 {"doc":"devices/xio_fc/README.md#plogi-accept-port-login","grade":"named-only","row":16063,"section":"PLOGI accept (port login)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#prli-accept-process-login--the-fcp-capability-check","grade":"named-only","row":16064,"section":"PRLI accept (process login — the FCP capability check)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#adisc-accept-address-discovery","grade":"named-only","row":16066,"section":"ADISC accept (address discovery)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":16067,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"understood","row":16068,"section":"Completion and the FCP response","state":"Done"}
+{"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":16069,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":16070,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#composition","grade":"named-only","row":16073,"section":"Composition","state":"To do"}
 {"doc":"devices/xio_fc/README.md#pci-front-door","grade":"named-only","row":16074,"section":"PCI front door","state":"To do"}
+{"doc":"devices/xio_fc/README.md#composition","grade":"named-only","row":16075,"section":"Composition","state":"To do"}
 {"doc":"devices/xio_fc/README.md#queue-and-status-block-setup-how-the-chip-finds-the-rings","grade":"located","row":16076,"section":"Queue and status-block setup (how the chip finds the rings)","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#serial-seeprom-identity-store","grade":"named-only","row":16079,"section":"Serial SEEPROM (identity store)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":16080,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
@@ -4832,19 +4867,29 @@
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"located","row":17204,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"located","row":17205,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"located","row":17206,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"Partial"}
+{"doc":"devices/tigon/README.md#interrupt-line","grade":"named-only","row":17208,"section":"Interrupt line","state":"To do"}
+{"doc":"devices/tigon/README.md#general-information-block","grade":"named-only","row":17210,"section":"General information block","state":"To do"}
+{"doc":"devices/tigon/README.md#general-information-block","grade":"named-only","row":17212,"section":"General information block","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":17214,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17217,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/tigon/README.md#firmware-up","grade":"named-only","row":17217,"section":"Firmware-up","state":"To do"}
+{"doc":"devices/tigon/README.md#receive-buffers-and-jumbo-frames","grade":"named-only","row":17220,"section":"Receive buffers and jumbo frames","state":"To do"}
+{"doc":"devices/tigon/README.md#host-mailboxes","grade":"named-only","row":17221,"section":"Host mailboxes","state":"To do"}
+{"doc":"devices/tigon/README.md#host-mailboxes","grade":"named-only","row":17222,"section":"Host mailboxes","state":"To do"}
 {"doc":"devices/tigon/README.md#what-the-irix-65-eg-driver-asks-of-the-card","grade":"named-only","row":17223,"section":"What the IRIX 6.5 `eg` driver asks of the card","state":"To do"}
 {"doc":"","grade":"named-only","row":17225,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17226,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"understood","row":17227,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":17228,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":17229,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":17230,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":17231,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
+{"doc":"devices/tigon/README.md#receive-buffers-and-jumbo-frames","grade":"named-only","row":17230,"section":"Receive buffers and jumbo frames","state":"To do"}
+{"doc":"devices/tigon/README.md#host-mailboxes","grade":"named-only","row":17231,"section":"Host mailboxes","state":"To do"}
+{"doc":"devices/tigon/README.md#firmware-up","grade":"named-only","row":17238,"section":"Firmware-up","state":"To do"}
+{"doc":"devices/tigon/README.md#firmware-up","grade":"named-only","row":17239,"section":"Firmware-up","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17246,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17247,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":17248,"section":"Readings: `IP27/unix`","state":"To do"}
+{"doc":"devices/tigon/README.md#firmware-up","grade":"named-only","row":17247,"section":"Firmware-up","state":"To do"}
+{"doc":"devices/tigon/README.md#host-mailboxes","grade":"named-only","row":17248,"section":"Host mailboxes","state":"To do"}
+{"doc":"devices/tigon/README.md#event-ring","grade":"named-only","row":17249,"section":"Event ring","state":"To do"}
+{"doc":"devices/tigon/README.md#station-address","grade":"named-only","row":17250,"section":"Station address","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17254,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17258,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":17263,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
@@ -4897,16 +4942,16 @@
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":17474,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":17479,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":17480,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
-{"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":17485,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":17485,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":17487,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":17488,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
-{"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":17490,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":17490,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#short-answer","grade":"named-only","row":17493,"section":"Short answer","state":"To do"}
-{"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":17494,"section":"What IRIX's driver programs","state":"To do"}
+{"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":17494,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":17499,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"understood","row":17500,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"Done"}
-{"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":17502,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
-{"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":17503,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":17502,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":17503,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":17506,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17513,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":17517,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
@@ -6059,7 +6104,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":19917,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":19925,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":19933,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
-{"doc":"platforms/ip20/ethernet.md#receive-descriptor-lifecycle","grade":"named-only","row":19934,"section":"Receive descriptor lifecycle","state":"To do"}
+{"doc":"devices/tigon/README.md#receive-buffers-and-jumbo-frames","grade":"named-only","row":19934,"section":"Receive buffers and jumbo frames","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":19937,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":19939,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":19951,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -6095,7 +6140,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":20042,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":20050,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":20058,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
-{"doc":"platforms/ip20/ethernet.md#receive-descriptor-lifecycle","grade":"named-only","row":20059,"section":"Receive descriptor lifecycle","state":"To do"}
+{"doc":"devices/tigon/README.md#receive-buffers-and-jumbo-frames","grade":"named-only","row":20059,"section":"Receive buffers and jumbo frames","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":20062,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":20063,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":20065,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
@@ -7174,12 +7219,19 @@
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"understood","row":25844,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":25881,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":25886,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":26165,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":26167,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
-{"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":26190,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"devices/isp1040/README.md#firmware-download-checksum-and-ram-commands","grade":"named-only","row":26171,"section":"Firmware download, checksum and RAM commands","state":"To do"}
+{"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":26173,"section":"Byte order in host memory","state":"To do"}
+{"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":26190,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#the-five-controls","grade":"named-only","row":26191,"section":"The five controls","state":"To do"}
+{"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":26193,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":26199,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
-{"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":26200,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":26200,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":26216,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
+{"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":26217,"section":"Mailbox commands","state":"To do"}
+{"doc":"devices/isp12160/README.md#channels-and-bus-resets","grade":"named-only","row":26219,"section":"Channels and bus resets","state":"To do"}
+{"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":26228,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#17-the-csc-vlsetcontrol-failure-traced-end-to-end","grade":"named-only","row":26239,"section":"17. The CSC `vlSetControl` failure, traced end to end","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":26246,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":26247,"section":"Command / response path","state":"To do"}
@@ -8799,8 +8851,10 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":34576,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":34592,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":34594,"section":"IP30 boot set","state":"To do"}
+{"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":34602,"section":"Byte order in host memory","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":34604,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":34606,"section":"IP30 boot set","state":"To do"}
+{"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":34614,"section":"Byte order in host memory","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":34618,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":34634,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":34684,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
@@ -8817,11 +8871,19 @@
 {"doc":"devices/bridge/readings/IP27-pcibr.o.md#readings-ip27usrcpusysgenip27bootpcibro","grade":"named-only","row":34733,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/pcibr.o`","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":34734,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"named-only","row":34735,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"To do"}
+{"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":34748,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":34750,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
-{"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":34774,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"devices/isp1040/README.md#firmware-download-checksum-and-ram-commands","grade":"named-only","row":34754,"section":"Firmware download, checksum and RAM commands","state":"To do"}
+{"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":34756,"section":"Byte order in host memory","state":"To do"}
+{"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":34766,"section":"Mailbox commands","state":"To do"}
+{"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":34774,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#the-five-controls","grade":"named-only","row":34775,"section":"The five controls","state":"To do"}
+{"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":34777,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":34783,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
-{"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":34784,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":34784,"section":"Byte order in host memory","state":"To do"}
+{"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":34799,"section":"Mailbox commands","state":"To do"}
+{"doc":"devices/isp12160/README.md#channels-and-bus-resets","grade":"named-only","row":34801,"section":"Channels and bus resets","state":"To do"}
+{"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":34810,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/xio_fc/README.md#the-same-board-on-an-octane-ip30-irix-6521","grade":"named-only","row":34895,"section":"The same board on an Octane (IP30, IRIX 6.5.21)","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":34906,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":34907,"section":"What the IRIX driver needs from the PHY","state":"To do"}
@@ -8842,34 +8904,44 @@
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":34945,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":34950,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":34951,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
-{"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":34956,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":34956,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":34958,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":34959,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
-{"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":34961,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":34961,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#short-answer","grade":"named-only","row":34964,"section":"Short answer","state":"To do"}
-{"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":34965,"section":"What IRIX's driver programs","state":"To do"}
+{"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":34965,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":34970,"section":"Readings: `IP30/unix`","state":"To do"}
-{"doc":"","grade":"named-only","row":34971,"section":"","state":"To do"}
-{"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":34973,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
-{"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":34974,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
+{"doc":"devices/bcm5701/README.md#interrupt-acknowledge","grade":"named-only","row":34971,"section":"Interrupt acknowledge","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":34973,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":34974,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":34977,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":34984,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":34988,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"understood","row":34993,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":34995,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/tigon/README.md#interrupt-line","grade":"named-only","row":34998,"section":"Interrupt line","state":"To do"}
+{"doc":"devices/tigon/README.md#general-information-block","grade":"named-only","row":35000,"section":"General information block","state":"To do"}
+{"doc":"devices/tigon/README.md#general-information-block","grade":"named-only","row":35002,"section":"General information block","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":35004,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":35007,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/tigon/README.md#firmware-up","grade":"named-only","row":35007,"section":"Firmware-up","state":"To do"}
+{"doc":"devices/tigon/README.md#receive-buffers-and-jumbo-frames","grade":"named-only","row":35010,"section":"Receive buffers and jumbo frames","state":"To do"}
+{"doc":"devices/tigon/README.md#host-mailboxes","grade":"named-only","row":35011,"section":"Host mailboxes","state":"To do"}
+{"doc":"devices/tigon/README.md#host-mailboxes","grade":"named-only","row":35012,"section":"Host mailboxes","state":"To do"}
 {"doc":"devices/tigon/README.md#what-the-irix-65-eg-driver-asks-of-the-card","grade":"named-only","row":35013,"section":"What the IRIX 6.5 `eg` driver asks of the card","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-unix.md#readings-ip30unix","grade":"named-only","row":35015,"section":"Readings: `IP30/unix`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":35016,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"","grade":"named-only","row":35017,"section":"","state":"To do"}
+{"doc":"devices/tigon/README.md#event-ring","grade":"named-only","row":35017,"section":"Event ring","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":35018,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":35019,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":35020,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":35021,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
+{"doc":"devices/tigon/README.md#receive-buffers-and-jumbo-frames","grade":"named-only","row":35020,"section":"Receive buffers and jumbo frames","state":"To do"}
+{"doc":"devices/tigon/README.md#host-mailboxes","grade":"named-only","row":35021,"section":"Host mailboxes","state":"To do"}
+{"doc":"devices/tigon/README.md#firmware-up","grade":"named-only","row":35028,"section":"Firmware-up","state":"To do"}
+{"doc":"devices/tigon/README.md#firmware-up","grade":"named-only","row":35029,"section":"Firmware-up","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":35036,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":35037,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":35038,"section":"Readings: `IP27/unix`","state":"To do"}
+{"doc":"devices/tigon/README.md#firmware-up","grade":"named-only","row":35037,"section":"Firmware-up","state":"To do"}
+{"doc":"devices/tigon/README.md#host-mailboxes","grade":"named-only","row":35038,"section":"Host mailboxes","state":"To do"}
+{"doc":"devices/tigon/README.md#event-ring","grade":"named-only","row":35039,"section":"Event ring","state":"To do"}
+{"doc":"devices/tigon/README.md#station-address","grade":"named-only","row":35040,"section":"Station address","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":35044,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":35048,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"","grade":"named-only","row":35052,"section":"","state":"To do"}
@@ -9251,7 +9323,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":35918,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":35919,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":35920,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":35921,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"devices/tigon/README.md#interrupt-handling-and-the-mailbox-0-write","grade":"named-only","row":35921,"section":"Interrupt handling and the mailbox 0 write","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":35924,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":35925,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":35926,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
@@ -9529,7 +9601,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":36832,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":36836,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":36839,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
-{"doc":"platforms/ip20/ethernet.md#receive-descriptor-lifecycle","grade":"named-only","row":36840,"section":"Receive descriptor lifecycle","state":"To do"}
+{"doc":"devices/tigon/README.md#receive-buffers-and-jumbo-frames","grade":"named-only","row":36840,"section":"Receive buffers and jumbo frames","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":36843,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":36845,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":36857,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -10335,7 +10407,7 @@
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":43590,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":43591,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":43592,"section":"Corrections (2026-11-10)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#how-the-driver-turns-the-residual-block-into-a-byte-count","grade":"named-only","row":43593,"section":"How the driver turns the residual block into a byte count","state":"To do"}
+{"doc":"devices/xio_fc/README.md#short-transfers-worked-example","grade":"named-only","row":43593,"section":"Short transfers (worked example)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":43594,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#the-same-board-on-an-octane-ip30-irix-6521","grade":"named-only","row":43598,"section":"The same board on an Octane (IP30, IRIX 6.5.21)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":43599,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
@@ -10351,10 +10423,13 @@
 {"doc":"devices/xio_fc/README.md#lip-tcb-delivery-execution-and-completion-what-the-chip-must-do","grade":"named-only","row":43635,"section":"LIP TCB delivery, execution and completion (what the chip must do)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#lip-tcb-delivery-execution-and-completion-what-the-chip-must-do","grade":"named-only","row":43636,"section":"LIP TCB delivery, execution and completion (what the chip must do)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":43637,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":43638,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":43639,"section":"Evidence and grading","state":"To do"}
-{"doc":"devices/xio_fc/README.md#loop-bring-up-handshake-before-the-lip-map","grade":"named-only","row":43640,"section":"Loop bring-up handshake (before the LIP map)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#order-of-events-at-attach-and-on-a-lip","grade":"named-only","row":43640,"section":"Order of events at attach and on a LIP","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":43642,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":43645,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":43643,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#attach-failure-codes","grade":"named-only","row":43645,"section":"Attach failure codes","state":"To do"}
+{"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":43647,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#reset-and-firmware-sequencer-load","grade":"located","row":43648,"section":"Reset and firmware (sequencer) load","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#pci-front-door","grade":"named-only","row":43649,"section":"PCI front door","state":"To do"}
 {"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"named-only","row":43650,"section":"Completion and the FCP response","state":"To do"}
@@ -10362,13 +10437,17 @@
 {"doc":"devices/xio_fc/README.md#plogi-accept-port-login","grade":"named-only","row":43652,"section":"PLOGI accept (port login)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#prli-accept-process-login--the-fcp-capability-check","grade":"named-only","row":43653,"section":"PRLI accept (process login — the FCP capability check)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#adisc-accept-address-discovery","grade":"named-only","row":43655,"section":"ADISC accept (address discovery)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":43656,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"located","row":43657,"section":"Completion and the FCP response","state":"Partial"}
+{"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":43658,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":43659,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#composition","grade":"named-only","row":43662,"section":"Composition","state":"To do"}
 {"doc":"devices/xio_fc/README.md#pci-front-door","grade":"named-only","row":43663,"section":"PCI front door","state":"To do"}
+{"doc":"devices/xio_fc/README.md#composition","grade":"named-only","row":43664,"section":"Composition","state":"To do"}
 {"doc":"devices/xio_fc/README.md#queue-and-status-block-setup-how-the-chip-finds-the-rings","grade":"located","row":43665,"section":"Queue and status-block setup (how the chip finds the rings)","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#serial-seeprom-identity-store","grade":"named-only","row":43668,"section":"Serial SEEPROM (identity store)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#posting-producer-index-and-command-doorbell","grade":"located","row":43669,"section":"Posting: producer index and command doorbell","state":"Partial"}
-{"doc":"devices/xio_fc/README.md#lip-tcb-delivery-execution-and-completion-what-the-chip-must-do","grade":"named-only","row":43670,"section":"LIP TCB delivery, execution and completion (what the chip must do)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":43670,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#chip-host-register-map-primary-window-bar-0","grade":"named-only","row":43672,"section":"Chip host-register map (primary window, BAR 0)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":43673,"section":"Evidence and grading","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":43674,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
@@ -11232,8 +11311,10 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":46982,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":47004,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":47006,"section":"IP30 boot set","state":"To do"}
+{"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":47014,"section":"Byte order in host memory","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":47016,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":47018,"section":"IP30 boot set","state":"To do"}
+{"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":47026,"section":"Byte order in host memory","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":47030,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":47046,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":47058,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -11409,7 +11490,7 @@
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":47447,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":47448,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":47449,"section":"Corrections (2026-11-10)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#how-the-driver-turns-the-residual-block-into-a-byte-count","grade":"named-only","row":47450,"section":"How the driver turns the residual block into a byte count","state":"To do"}
+{"doc":"devices/xio_fc/README.md#short-transfers-worked-example","grade":"named-only","row":47450,"section":"Short transfers (worked example)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":47451,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#the-same-board-on-an-octane-ip30-irix-6521","grade":"named-only","row":47455,"section":"The same board on an Octane (IP30, IRIX 6.5.21)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":47456,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
@@ -11425,10 +11506,13 @@
 {"doc":"devices/xio_fc/README.md#lip-tcb-delivery-execution-and-completion-what-the-chip-must-do","grade":"named-only","row":47492,"section":"LIP TCB delivery, execution and completion (what the chip must do)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#lip-tcb-delivery-execution-and-completion-what-the-chip-must-do","grade":"named-only","row":47493,"section":"LIP TCB delivery, execution and completion (what the chip must do)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":47494,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":47495,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":47496,"section":"Evidence and grading","state":"To do"}
-{"doc":"devices/xio_fc/README.md#loop-bring-up-handshake-before-the-lip-map","grade":"named-only","row":47497,"section":"Loop bring-up handshake (before the LIP map)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#order-of-events-at-attach-and-on-a-lip","grade":"named-only","row":47497,"section":"Order of events at attach and on a LIP","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":47499,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":47502,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":47500,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#attach-failure-codes","grade":"named-only","row":47502,"section":"Attach failure codes","state":"To do"}
+{"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":47504,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#reset-and-firmware-sequencer-load","grade":"understood","row":47505,"section":"Reset and firmware (sequencer) load","state":"Done"}
 {"doc":"devices/xio_fc/README.md#pci-front-door","grade":"named-only","row":47506,"section":"PCI front door","state":"To do"}
 {"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"named-only","row":47507,"section":"Completion and the FCP response","state":"To do"}
@@ -11436,9 +11520,13 @@
 {"doc":"devices/xio_fc/README.md#plogi-accept-port-login","grade":"named-only","row":47509,"section":"PLOGI accept (port login)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#prli-accept-process-login--the-fcp-capability-check","grade":"named-only","row":47510,"section":"PRLI accept (process login — the FCP capability check)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#adisc-accept-address-discovery","grade":"named-only","row":47512,"section":"ADISC accept (address discovery)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":47513,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"understood","row":47514,"section":"Completion and the FCP response","state":"Done"}
+{"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":47515,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":47516,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#composition","grade":"named-only","row":47519,"section":"Composition","state":"To do"}
 {"doc":"devices/xio_fc/README.md#pci-front-door","grade":"named-only","row":47520,"section":"PCI front door","state":"To do"}
+{"doc":"devices/xio_fc/README.md#composition","grade":"named-only","row":47521,"section":"Composition","state":"To do"}
 {"doc":"devices/xio_fc/README.md#queue-and-status-block-setup-how-the-chip-finds-the-rings","grade":"located","row":47522,"section":"Queue and status-block setup (how the chip finds the rings)","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#serial-seeprom-identity-store","grade":"named-only","row":47525,"section":"Serial SEEPROM (identity store)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":47543,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -11805,19 +11893,29 @@
 {"doc":"devices/ioc3/readings/IP30-if_ef.o.md#readings-ip30usrcpusysgenip30bootif_efo","grade":"located","row":48802,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/if_ef.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP30-if_ef.o.md#readings-ip30usrcpusysgenip30bootif_efo","grade":"located","row":48803,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/if_ef.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP30-if_ef.o.md#readings-ip30usrcpusysgenip30bootif_efo","grade":"located","row":48804,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/if_ef.o`","state":"Partial"}
+{"doc":"devices/tigon/README.md#interrupt-line","grade":"named-only","row":48806,"section":"Interrupt line","state":"To do"}
+{"doc":"devices/tigon/README.md#general-information-block","grade":"named-only","row":48808,"section":"General information block","state":"To do"}
+{"doc":"devices/tigon/README.md#general-information-block","grade":"named-only","row":48810,"section":"General information block","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":48812,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":48815,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/tigon/README.md#firmware-up","grade":"named-only","row":48815,"section":"Firmware-up","state":"To do"}
+{"doc":"devices/tigon/README.md#receive-buffers-and-jumbo-frames","grade":"named-only","row":48818,"section":"Receive buffers and jumbo frames","state":"To do"}
+{"doc":"devices/tigon/README.md#host-mailboxes","grade":"named-only","row":48819,"section":"Host mailboxes","state":"To do"}
+{"doc":"devices/tigon/README.md#host-mailboxes","grade":"named-only","row":48820,"section":"Host mailboxes","state":"To do"}
 {"doc":"devices/tigon/README.md#what-the-irix-65-eg-driver-asks-of-the-card","grade":"named-only","row":48821,"section":"What the IRIX 6.5 `eg` driver asks of the card","state":"To do"}
 {"doc":"","grade":"named-only","row":48823,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":48824,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"","grade":"named-only","row":48825,"section":"","state":"To do"}
+{"doc":"devices/tigon/README.md#event-ring","grade":"named-only","row":48825,"section":"Event ring","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":48826,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":48827,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":48828,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":48829,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
+{"doc":"devices/tigon/README.md#receive-buffers-and-jumbo-frames","grade":"named-only","row":48828,"section":"Receive buffers and jumbo frames","state":"To do"}
+{"doc":"devices/tigon/README.md#host-mailboxes","grade":"named-only","row":48829,"section":"Host mailboxes","state":"To do"}
+{"doc":"devices/tigon/README.md#firmware-up","grade":"named-only","row":48836,"section":"Firmware-up","state":"To do"}
+{"doc":"devices/tigon/README.md#firmware-up","grade":"named-only","row":48837,"section":"Firmware-up","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":48844,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":48845,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":48846,"section":"Readings: `IP27/unix`","state":"To do"}
+{"doc":"devices/tigon/README.md#firmware-up","grade":"named-only","row":48845,"section":"Firmware-up","state":"To do"}
+{"doc":"devices/tigon/README.md#host-mailboxes","grade":"named-only","row":48846,"section":"Host mailboxes","state":"To do"}
+{"doc":"devices/tigon/README.md#event-ring","grade":"named-only","row":48847,"section":"Event ring","state":"To do"}
+{"doc":"devices/tigon/README.md#station-address","grade":"named-only","row":48848,"section":"Station address","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":48852,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":48856,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":48861,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
@@ -11870,16 +11968,16 @@
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":49072,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":49077,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":49078,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
-{"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":49083,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":49083,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":49085,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":49086,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
-{"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":49088,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":49088,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#short-answer","grade":"named-only","row":49091,"section":"Short answer","state":"To do"}
-{"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":49092,"section":"What IRIX's driver programs","state":"To do"}
+{"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":49092,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":49097,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":49098,"section":"","state":"To do"}
-{"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":49100,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
-{"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":49101,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
+{"doc":"devices/bcm5701/README.md#interrupt-acknowledge","grade":"named-only","row":49098,"section":"Interrupt acknowledge","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":49100,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":49101,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":49104,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":49111,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":49115,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
@@ -12520,7 +12618,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":50755,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":50763,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":50769,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
-{"doc":"platforms/ip20/ethernet.md#receive-descriptor-lifecycle","grade":"named-only","row":50770,"section":"Receive descriptor lifecycle","state":"To do"}
+{"doc":"devices/tigon/README.md#receive-buffers-and-jumbo-frames","grade":"named-only","row":50770,"section":"Receive buffers and jumbo frames","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":50773,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":50775,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":50787,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -12556,7 +12654,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":50873,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":50881,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":50887,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
-{"doc":"platforms/ip20/ethernet.md#receive-descriptor-lifecycle","grade":"named-only","row":50888,"section":"Receive descriptor lifecycle","state":"To do"}
+{"doc":"devices/tigon/README.md#receive-buffers-and-jumbo-frames","grade":"named-only","row":50888,"section":"Receive buffers and jumbo frames","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":50891,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":50892,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":50894,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
@@ -13494,11 +13592,19 @@
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"understood","row":55963,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":56000,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":56005,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":56271,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":56273,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
-{"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":56297,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"devices/isp1040/README.md#firmware-download-checksum-and-ram-commands","grade":"named-only","row":56277,"section":"Firmware download, checksum and RAM commands","state":"To do"}
+{"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":56279,"section":"Byte order in host memory","state":"To do"}
+{"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":56289,"section":"Mailbox commands","state":"To do"}
+{"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":56297,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#the-five-controls","grade":"named-only","row":56298,"section":"The five controls","state":"To do"}
+{"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":56300,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":56306,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
-{"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":56307,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":56307,"section":"Byte order in host memory","state":"To do"}
+{"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":56323,"section":"Mailbox commands","state":"To do"}
+{"doc":"devices/isp12160/README.md#channels-and-bus-resets","grade":"named-only","row":56325,"section":"Channels and bus resets","state":"To do"}
+{"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":56334,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#17-the-csc-vlsetcontrol-failure-traced-end-to-end","grade":"named-only","row":56345,"section":"17. The CSC `vlSetControl` failure, traced end to end","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":56352,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":56353,"section":"Command / response path","state":"To do"}
@@ -14003,9 +14109,12 @@
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":61368,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":61412,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":61425,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
+{"doc":"devices/aic7880/README.md#what-the-shipped-drivers-do","grade":"named-only","row":61427,"section":"What the shipped drivers do","state":"To do"}
+{"doc":"devices/aic7880/README.md#the-reset-bus-flag-and-the-delay-after-a-bus-reset","grade":"named-only","row":61432,"section":"The reset-bus flag and the delay after a bus reset","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":61461,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":61462,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
 {"doc":"devices/aic7880/README.md#aic-7880-against-aic-7870-identity-basis","grade":"named-only","row":61464,"section":"AIC-7880 against AIC-7870: identity basis","state":"To do"}
+{"doc":"devices/aic7880/README.md#what-the-shipped-drivers-do","grade":"named-only","row":61472,"section":"What the shipped drivers do","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":61536,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":61538,"section":"File-system objects in the kernel builds","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":61542,"section":"IP30 boot set","state":"To do"}
@@ -14284,7 +14393,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip30-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":62203,"section":"IP30 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":62204,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":62205,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":62206,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
+{"doc":"devices/tigon/README.md#interrupt-handling-and-the-mailbox-0-write","grade":"named-only","row":62206,"section":"Interrupt handling and the mailbox 0 write","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":62209,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":62210,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":62211,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
@@ -14780,8 +14889,10 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":63250,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":63272,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":63274,"section":"IP30 boot set","state":"To do"}
+{"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":63282,"section":"Byte order in host memory","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":63284,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":63286,"section":"IP30 boot set","state":"To do"}
+{"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":63294,"section":"Byte order in host memory","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":63298,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":63313,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":63325,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -15558,7 +15669,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":65575,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#byte-lanes-from-the-cpu","grade":"named-only","row":65605,"section":"Byte lanes from the CPU","state":"To do"}
 {"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":65606,"section":"Other rows","state":"To do"}
-{"doc":"devices/bridge/byte-order.md#where-dma-bytes-land-the-part-appendix-a-does-not-state","grade":"named-only","row":65643,"section":"Where DMA bytes land (the part Appendix A does not state)","state":"To do"}
+{"doc":"devices/bcm5701/README.md#byte-order-and-the-swap-group","grade":"named-only","row":65643,"section":"Byte order and the swap group","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":65697,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":65702,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":65703,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -15934,7 +16045,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":66925,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":66933,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":66939,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
-{"doc":"platforms/ip20/ethernet.md#receive-descriptor-lifecycle","grade":"named-only","row":66940,"section":"Receive descriptor lifecycle","state":"To do"}
+{"doc":"devices/tigon/README.md#receive-buffers-and-jumbo-frames","grade":"named-only","row":66940,"section":"Receive buffers and jumbo frames","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":66943,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":66945,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":66957,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -15970,7 +16081,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":67044,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":67052,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":67058,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
-{"doc":"platforms/ip20/ethernet.md#receive-descriptor-lifecycle","grade":"named-only","row":67059,"section":"Receive descriptor lifecycle","state":"To do"}
+{"doc":"devices/tigon/README.md#receive-buffers-and-jumbo-frames","grade":"named-only","row":67059,"section":"Receive buffers and jumbo frames","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":67062,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":67063,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":67065,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
@@ -17739,8 +17850,10 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":79459,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":79481,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":79483,"section":"IP30 boot set","state":"To do"}
+{"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":79491,"section":"Byte order in host memory","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":79493,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":79495,"section":"IP30 boot set","state":"To do"}
+{"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":79503,"section":"Byte order in host memory","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#checkpoint-disk-set-disk-driver-and-fddi-objects-scope-rule-1","grade":"named-only","row":79507,"section":"Checkpoint, disk-set, disk-driver and FDDI objects (scope rule 1)","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":79523,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#file-system-objects-in-the-kernel-builds","grade":"named-only","row":79535,"section":"File-system objects in the kernel builds","state":"To do"}
@@ -17970,7 +18083,7 @@
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":80025,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":80026,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#corrections-2026-11-10","grade":"named-only","row":80027,"section":"Corrections (2026-11-10)","state":"To do"}
-{"doc":"devices/xio_fc/README.md#how-the-driver-turns-the-residual-block-into-a-byte-count","grade":"named-only","row":80028,"section":"How the driver turns the residual block into a byte count","state":"To do"}
+{"doc":"devices/xio_fc/README.md#short-transfers-worked-example","grade":"named-only","row":80028,"section":"Short transfers (worked example)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":80029,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#the-same-board-on-an-octane-ip30-irix-6521","grade":"named-only","row":80033,"section":"The same board on an Octane (IP30, IRIX 6.5.21)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":80034,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
@@ -17986,10 +18099,13 @@
 {"doc":"devices/xio_fc/README.md#lip-tcb-delivery-execution-and-completion-what-the-chip-must-do","grade":"named-only","row":80070,"section":"LIP TCB delivery, execution and completion (what the chip must do)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#lip-tcb-delivery-execution-and-completion-what-the-chip-must-do","grade":"named-only","row":80071,"section":"LIP TCB delivery, execution and completion (what the chip must do)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":80072,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":80073,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#evidence-and-grading","grade":"named-only","row":80074,"section":"Evidence and grading","state":"To do"}
-{"doc":"devices/xio_fc/README.md#loop-bring-up-handshake-before-the-lip-map","grade":"named-only","row":80075,"section":"Loop bring-up handshake (before the LIP map)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#order-of-events-at-attach-and-on-a-lip","grade":"named-only","row":80075,"section":"Order of events at attach and on a LIP","state":"To do"}
 {"doc":"devices/xio_fc/README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb","grade":"named-only","row":80077,"section":"TCB byte layout (built by `fcadp.o:fill_normal_tcb`)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":80080,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":80078,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#attach-failure-codes","grade":"named-only","row":80080,"section":"Attach failure codes","state":"To do"}
+{"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":80082,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#reset-and-firmware-sequencer-load","grade":"understood","row":80083,"section":"Reset and firmware (sequencer) load","state":"Done"}
 {"doc":"devices/xio_fc/README.md#pci-front-door","grade":"named-only","row":80084,"section":"PCI front door","state":"To do"}
 {"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"named-only","row":80085,"section":"Completion and the FCP response","state":"To do"}
@@ -17997,9 +18113,13 @@
 {"doc":"devices/xio_fc/README.md#plogi-accept-port-login","grade":"named-only","row":80087,"section":"PLOGI accept (port login)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#prli-accept-process-login--the-fcp-capability-check","grade":"named-only","row":80088,"section":"PRLI accept (process login — the FCP capability check)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#adisc-accept-address-discovery","grade":"named-only","row":80090,"section":"ADISC accept (address discovery)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#unsolicited-receive-tcbs-control-byte-1","grade":"named-only","row":80091,"section":"Unsolicited-receive TCBs (control byte 1)","state":"To do"}
 {"doc":"devices/xio_fc/README.md#completion-and-the-fcp-response","grade":"understood","row":80092,"section":"Completion and the FCP response","state":"Done"}
+{"doc":"devices/xio_fc/README.md#primitive-tcb-loop-primitive-requests","grade":"named-only","row":80093,"section":"Primitive TCB (loop primitive requests)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":80094,"section":"Device drivers and input objects (scope rule 4)","state":"To do"}
+{"doc":"devices/xio_fc/README.md#composition","grade":"named-only","row":80097,"section":"Composition","state":"To do"}
 {"doc":"devices/xio_fc/README.md#pci-front-door","grade":"named-only","row":80098,"section":"PCI front door","state":"To do"}
+{"doc":"devices/xio_fc/README.md#composition","grade":"named-only","row":80099,"section":"Composition","state":"To do"}
 {"doc":"devices/xio_fc/README.md#queue-and-status-block-setup-how-the-chip-finds-the-rings","grade":"located","row":80100,"section":"Queue and status-block setup (how the chip finds the rings)","state":"Partial"}
 {"doc":"devices/xio_fc/README.md#serial-seeprom-identity-store","grade":"named-only","row":80103,"section":"Serial SEEPROM (identity store)","state":"To do"}
 {"doc":"platforms/ip53/onyx4-ati-graphics.md#the-irix-6530-ip35-graphics-module","grade":"named-only","row":80123,"section":"The IRIX 6.5.30 IP35 graphics module","state":"To do"}
@@ -18324,19 +18444,29 @@
 {"doc":"devices/ioc3/readings/IP35-if_ef.o.md#readings-ip35usrcpusysgenip35bootif_efo","grade":"located","row":81856,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/if_ef.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP35-if_ef.o.md#readings-ip35usrcpusysgenip35bootif_efo","grade":"located","row":81857,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/if_ef.o`","state":"Partial"}
 {"doc":"devices/ioc3/readings/IP35-if_ef.o.md#readings-ip35usrcpusysgenip35bootif_efo","grade":"located","row":81858,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/if_ef.o`","state":"Partial"}
+{"doc":"devices/tigon/README.md#interrupt-line","grade":"named-only","row":81860,"section":"Interrupt line","state":"To do"}
+{"doc":"devices/tigon/README.md#general-information-block","grade":"named-only","row":81862,"section":"General information block","state":"To do"}
+{"doc":"devices/tigon/README.md#general-information-block","grade":"named-only","row":81864,"section":"General information block","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":81866,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":81869,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/tigon/README.md#firmware-up","grade":"named-only","row":81869,"section":"Firmware-up","state":"To do"}
+{"doc":"devices/tigon/README.md#receive-buffers-and-jumbo-frames","grade":"named-only","row":81872,"section":"Receive buffers and jumbo frames","state":"To do"}
+{"doc":"devices/tigon/README.md#host-mailboxes","grade":"named-only","row":81873,"section":"Host mailboxes","state":"To do"}
+{"doc":"devices/tigon/README.md#host-mailboxes","grade":"named-only","row":81874,"section":"Host mailboxes","state":"To do"}
 {"doc":"devices/tigon/README.md#what-the-irix-65-eg-driver-asks-of-the-card","grade":"named-only","row":81875,"section":"What the IRIX 6.5 `eg` driver asks of the card","state":"To do"}
 {"doc":"","grade":"named-only","row":81877,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":81878,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"understood","row":81879,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":81880,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":81881,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":81882,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-if_eg.o.md#readings-ip27usrcpusysgenip27bootif_ego","grade":"named-only","row":81883,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_eg.o`","state":"To do"}
+{"doc":"devices/tigon/README.md#receive-buffers-and-jumbo-frames","grade":"named-only","row":81882,"section":"Receive buffers and jumbo frames","state":"To do"}
+{"doc":"devices/tigon/README.md#host-mailboxes","grade":"named-only","row":81883,"section":"Host mailboxes","state":"To do"}
+{"doc":"devices/tigon/README.md#firmware-up","grade":"named-only","row":81890,"section":"Firmware-up","state":"To do"}
+{"doc":"devices/tigon/README.md#firmware-up","grade":"named-only","row":81891,"section":"Firmware-up","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":81898,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":81899,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":81900,"section":"Readings: `IP27/unix`","state":"To do"}
+{"doc":"devices/tigon/README.md#firmware-up","grade":"named-only","row":81899,"section":"Firmware-up","state":"To do"}
+{"doc":"devices/tigon/README.md#host-mailboxes","grade":"named-only","row":81900,"section":"Host mailboxes","state":"To do"}
+{"doc":"devices/tigon/README.md#event-ring","grade":"named-only","row":81901,"section":"Event ring","state":"To do"}
+{"doc":"devices/tigon/README.md#station-address","grade":"named-only","row":81902,"section":"Station address","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":81906,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":81910,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"platforms/ip22/beeper.md#the-indy-no-speaker-a-hal2-tune-in-one-prom","grade":"named-only","row":81915,"section":"The Indy: no speaker, a HAL2 tune in one PROM","state":"To do"}
@@ -18389,16 +18519,16 @@
 {"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":82126,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":82131,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":82132,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
-{"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":82137,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":82137,"section":"What IRIX's driver programs","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":82139,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":82140,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
-{"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":82142,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
+{"doc":"devices/bcm5701/README.md#what-the-irix-driver-needs-from-the-phy","grade":"named-only","row":82142,"section":"What the IRIX driver needs from the PHY","state":"To do"}
 {"doc":"devices/bcm5701/README.md#short-answer","grade":"named-only","row":82145,"section":"Short answer","state":"To do"}
-{"doc":"devices/bcm5701/README.md#what-irixs-driver-programs","grade":"named-only","row":82146,"section":"What IRIX's driver programs","state":"To do"}
+{"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":82146,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":82151,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":82152,"section":"","state":"To do"}
-{"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":82154,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
-{"doc":"devices/bcm5701/README.md#broadcom-bcm5701-gigabit-ethernet-controller-on-the-io9","grade":"named-only","row":82155,"section":"Broadcom BCM5701 gigabit Ethernet controller on the IO9","state":"To do"}
+{"doc":"devices/bcm5701/README.md#interrupt-acknowledge","grade":"named-only","row":82152,"section":"Interrupt acknowledge","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":82154,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
+{"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":82155,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":82158,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82165,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_tg.o.md#readings-ip27usrcpusysgenip27bootif_tgo","grade":"named-only","row":82169,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_tg.o`","state":"To do"}
@@ -19608,7 +19738,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":84763,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":84771,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":84779,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
-{"doc":"platforms/ip20/ethernet.md#receive-descriptor-lifecycle","grade":"named-only","row":84780,"section":"Receive descriptor lifecycle","state":"To do"}
+{"doc":"devices/tigon/README.md#receive-buffers-and-jumbo-frames","grade":"named-only","row":84780,"section":"Receive buffers and jumbo frames","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":84783,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":84785,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":84797,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -19644,7 +19774,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":84888,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":84896,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-if_ecf.o.md#readings-ip32usrcpusysgenip32bootif_ecfo","grade":"named-only","row":84904,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/if_ecf.o`","state":"To do"}
-{"doc":"platforms/ip20/ethernet.md#receive-descriptor-lifecycle","grade":"named-only","row":84905,"section":"Receive descriptor lifecycle","state":"To do"}
+{"doc":"devices/tigon/README.md#receive-buffers-and-jumbo-frames","grade":"named-only","row":84905,"section":"Receive buffers and jumbo frames","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":84908,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":84909,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":84911,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
@@ -20852,11 +20982,18 @@
 {"doc":"devices/pic/readings/IP35-pic.o.md#readings-ip35usrcpusysgenip35bootpico","grade":"located","row":90649,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pic.o`","state":"Partial"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":90684,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":90689,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
+{"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":90955,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does","grade":"named-only","row":90957,"section":"Processor PIO byte lanes: what the IRIX 6.5.30 IP35 kernel does","state":"To do"}
-{"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":90980,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"devices/isp1040/README.md#firmware-download-checksum-and-ram-commands","grade":"named-only","row":90961,"section":"Firmware download, checksum and RAM commands","state":"To do"}
+{"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":90963,"section":"Byte order in host memory","state":"To do"}
+{"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":90980,"section":"Byte order in host memory","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#the-five-controls","grade":"named-only","row":90981,"section":"The five controls","state":"To do"}
+{"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":90983,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":90989,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
-{"doc":"devices/pic/README.md#device-register-bit-19-swap_direct-which-level-swaps","grade":"named-only","row":90990,"section":"Device-register bit 19 (`swap_direct`): which level swaps","state":"To do"}
+{"doc":"devices/isp1040/README.md#byte-order-in-host-memory","grade":"named-only","row":90990,"section":"Byte order in host memory","state":"To do"}
+{"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":91006,"section":"Mailbox commands","state":"To do"}
+{"doc":"devices/isp12160/README.md#channels-and-bus-resets","grade":"named-only","row":91008,"section":"Channels and bus resets","state":"To do"}
+{"doc":"devices/isp1040/README.md#mailbox-commands","grade":"named-only","row":91017,"section":"Mailbox commands","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#17-the-csc-vlsetcontrol-failure-traced-end-to-end","grade":"named-only","row":91028,"section":"17. The CSC `vlSetControl` failure, traced end to end","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":91035,"section":"Command / response path","state":"To do"}
 {"doc":"devices/xio_fc/README.md#command--response-path","grade":"named-only","row":91036,"section":"Command / response path","state":"To do"}
