@@ -1,5 +1,7 @@
 # SEEQ 8003 and 80C03 Ethernet controller
 
+Also searched as: Seeq 8003, 80C03, EDLC, SGI EDLC, IRIX `ec` / `if_ec2` driver, `sgiseeq`, HPC1 and HPC3 Ethernet.
+
 The SEEQ 8003 is an 8-bit Ethernet data link controller. The Indy's HPC3 moves its frames to and from main
 memory, and the SEEQ is reached by programmed I/O through the HPC3. The Indy carries an 80C03-compatible part (inferred; see below).
 The register offsets, widths, field bits, reset values and grades are in
@@ -95,6 +97,27 @@ Writes in bank 2:
   2 no preamble, 3 do not receive own frames, 4 no CRC, 5 AutoDUPLEX (ignore carrier), 6 write the CRC to the FIFO, 7 fast
   receive discard (**inferred**: one public header that says it follows the 80C03 data sheet; this page's earlier
   statement that no positions are given was wrong). No Indy driver writes it, so no running software confirms them.
+
+## How the IRIX ec driver uses it on the Indigo (receive path and re-initialisation)
+
+From the IRIX 6.5.7 `ec` interface driver, the `if_ecintr`, `ec_init`, `ec_reset`, `seeq_init`, `ec_watchdog`, `ec_hang_recovery` and `ec_transmit` routines, in their R4000 Indigo (HPC1) form; the HPC3 form differs only in descriptor field positions (see the [HPC3 sheet](../hpc3_enet/README.md)). Established, from the source. The shipped 5.3 and 6.5.22 driver objects agree on the points that were compared (the [Indigo Ethernet page](../../platforms/ip20/ethernet.md) records the addresses).
+
+**Receive: length and validity.** Descriptor word 0 holds the owner bit (bit 31, set while the HPC owns the buffer) and the remaining byte count in bits 12:0. The driver arms every buffer with a count of 1586 (`1514 + 8 + 64`: two lead bytes, the frame, one status byte, and spare room). An interrupt walks the ring while the owner bit is clear. For each descriptor: `length = 1586 - remaining - 3`. A length of zero or less is dropped (the "impossible length" case). The frame starts two bytes into the buffer and the status byte is the byte just past the frame, at frame offset `length`. A frame shorter than 14 bytes has its missing header bytes zeroed and is passed up as a too-small error. A good frame has bit `0x20` set in the status byte; otherwise the first of these bits found, in this order, classifies it: `0x08` short (not counted as an error), `0x04` dribble (framing), `0x02` CRC, `0x01` overflow. Only the status byte decides; no SEEQ register is read for a received frame. On HPC3 the same driver also silently drops a frame whose status shows a late receive discard (bit `0x40` with bits 5:0 clear) or a receive timeout (bit `0x40` with end-of-frame).
+
+**Receive: re-arming.** After the walk the driver allocates a fresh mbuf for each consumed slot and rewrites the descriptor: count 1586, buffer pointer, owner bit set, end-of-chain clear (the other bits of the words are kept). The newest descriptor gets end-of-chain, the previous tail loses it. A full ring reset does the same to every slot (owner set, count 1586, end-of-chain only on the last).
+
+**What starts a full re-initialisation (`ec_init`).** `ec_init` runs `ec_reset` (write 0 to the receive and transmit status words, `+0x3c = 7`, 10 us, `+0x3c = 4`), rebuilds both rings and calls `seeq_init`. These are the triggers:
+
+1. The two-second watchdog tick finds receive DMA stopped. It also polls the interrupt handler in case an interrupt was lost.
+2. The interrupt handler finds receive DMA stopped for a reason other than running out of descriptors (current receive pointer equal to the software tail) or an over-long frame.
+3. The five-second transmit hang timer, started by the first transmit while none is running, fires. Any received frame or any reset cancels it.
+4. Transmit reclaim finds the head descriptor's mbuf not matching the software list.
+5. A run of transmit attempts (the tunable `ec_max_no_xd_cnt`, default 128) found too few free descriptors; the reset is queued as a zero-delay timeout.
+6. A multicast address added or removed that changes the hash filter, or a change of promiscuous or all-multicast mode.
+
+The old overflow-rate rule (`ec_oflow_check`) is compiled out in this source. `+0x3c` bits, from the driver's names (R4000 Indigo): bit 0 resets the channel and chip, bit 1 is interrupt pending (a write of one clears it), bit 2 selects normal mode as opposed to loopback; so `7` is reset plus clear plus normal and `4` is normal alone.
+
+**Which registers it reads first.** The handler first reads the HPC control word `+0x3c` for bit 1 and, if set, writes `+0x3c = 4 | 2` to clear it. It does not read the SEEQ's own status registers in the interrupt path: the receive and transmit status the driver tests are the HPC's copies of them (receive status in bits 15:8 of `+0x38`, transmit status in `+0x34`). The only SEEQ registers it reads are the 80C03's transmit collision counters, registers 0 and 1 (low 8 bits and bits 10:8), and only when there were outstanding transmissions and the part probed as an 80C03; it accumulates the count into the interface collision total and clears the counter by writing the control register with bit 0 cleared and then set again. On a plain 8003 it uses a collision count kept by the platform instead.
 
 ## Identification
 
