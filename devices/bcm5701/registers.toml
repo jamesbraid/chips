@@ -118,7 +118,7 @@ doc = "Config 0x6c value for PCI-X mode on the BCM5701. The value includes the m
 value = 0x36
 grade = "established"
 from = "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
-doc = "Mode control (0x6800) bits cleared after reset: byte and word swap of non-frame data and of frame data."
+doc = "Mode control (0x6800) bits cleared after reset: byte and word swap of non-frame data and of frame data. IRIX clears them on the BCM5701 and on a BCM5704 or BCM5704S in PCI-X mode, and sets the same four bits on a 5704 or 5704S in conventional PCI mode (config 0x70 bit 2 set)."
 
 [constants.IRIX_GRC_MODE_SET]
 value = 0x10030000
@@ -185,3 +185,45 @@ value = 0x800
 grade = "established"
 from = "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
 doc = "Entries in receive return ring 0, from the control block's length half (0x08000000)."
+
+[constants.FIRMWARE_PROGRESS_REGISTER]
+value = 0x5034
+grade = "established"
+from = "IRIX 6.5 Origin 350 gigabit Ethernet driver object; Linux tg3 (RX_CPU_HWBKPT)"
+doc = "BAR offset the IRIX reset poll reads before each mailbox read. A changed value must be 1, 5, 0x15 or 0x1d or the driver fails with a firmware load error; a register reading zero fails the first pass."
+
+[constants.IRIX_FIRMWARE_POLL_PASSES]
+value = 750
+grade = "established"
+from = "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
+doc = "Maximum passes of the post-reset boot-code poll, with a 1000-microsecond delay between passes."
+
+[constants.INTERRUPT_MAILBOX_0_LOW]
+value = 0x204
+grade = "established"
+from = "IRIX 6.5 Origin 350 gigabit Ethernet driver object; Linux tg3; Broadcom BCM57XX Host Programmer Interface Specification (interrupt procedure)"
+doc = "BAR offset of the low word of interrupt mailbox 0. IRIX writes 1 to mask and 0 to unmask, and claims an interrupt from the Updated bit of the host status block. Linux writes 1 at entry and echoes the status tag shifted left 24 when tagged status is on."
+
+[constants.PCISTATE_CONV_PCI_MODE]
+value = 0x4
+grade = "established"
+from = "Broadcom BCM57XX Host Programmer Interface Specification Table 177; IRIX 6.5 Origin 350 gigabit Ethernet driver object; Linux tg3"
+doc = "Bit 2 of config 0x70: set means conventional PCI, clear means PCI-X. IRIX saves the dword at attach and tests this bit to choose the DMA control word, the swap group and the bridge byte-stream flag."
+
+[constants.IRIX_DMA_FLAG_BYTE_STREAM]
+value = 0x1000
+grade = "established"
+from = "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
+doc = "Bridge byte-stream flag IRIX adds to its DMA flags when the saved PCI state has bit 2 set. It is added together with the mode-register swap group on a BCM5704 or BCM5704S and never on a BCM5701: the test sits in the 5704 branch of the attach routine only."
+
+[constants.IRIX_DMA_RW_CTRL_5704_PCI]
+value = 0x769b0480
+grade = "established"
+from = "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
+doc = "Config 0x6c value for a BCM5704 or BCM5704S in conventional PCI mode: base 0x76800080 (includes assert-all-byte-enables 0x800000) with 0x1b0400 added."
+
+[constants.IRIX_DMA_RW_CTRL_5704_PCIX]
+value = 0x769b1280
+grade = "established"
+from = "IRIX 6.5 Origin 350 gigabit Ethernet driver object"
+doc = "Config 0x6c value for a BCM5704 or BCM5704S in PCI-X mode: base 0x76800080 with 0x181200 and 0x30000 added."
