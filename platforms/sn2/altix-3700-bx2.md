@@ -35,6 +35,19 @@ see [the SN2 README](README.md). Read: contents, pp.24, 49, 50, 65, 67, 68, 71, 
 
 Brick contents are in [bricks.md](bricks.md); module ids and the hardware map in [brick-identity.md](brick-identity.md).
 
+## The 512-processor fabric (dual-plane fat tree): not printed
+
+**Unknown.** The user's guide prints no inter-brick wiring for the 256- or 512-processor Bx2, and does not use the words
+"fat tree" or "dual plane" for it. What it prints (007-4377-002): a 64-processor example (Figure 3-2, p.47), up to 512
+processors with one IX-brick per 256 (p.47), R-brick ports 1, 6, 7 and 8 for R-brick to R-brick links and 2 to 5 for
+CR-bricks or R-bricks in larger systems (p.101), and the R-brick slot rows of Table 2-2 (p.24). The router counts from that
+table (four R-bricks at 512 processors) are inferred, as above. With 64 CR-bricks of eight rear connectors each and four
+8-port R-bricks, most CR-brick links must go to other CR-bricks (arithmetic, inferred). The Origin 3900 fabric is
+different in kind: 24 R-bricks at 512 processors in two planes, each Cx-brick cabled to one level-2 R-brick per plane
+([3900 cabling](../bricks/origin3900-cabling.md#3-the-brick-level-graph-at-each-size)). So the two cannot be shown to
+agree; nothing held supports a Bx2 two-plane tree. A Bx2 cabling guide, or the `sn_topology` listing or L2 `cfg` output of
+a 512-processor system, would settle it.
+
 ## Internal wiring (Figures 3-3 and 5-2)
 
 Figure 5-2 (p.68, "CR-brick Block Diagram") is the drawing traced here. Figure 3-3 (p.50) shows the same wiring; I

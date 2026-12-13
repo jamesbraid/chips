@@ -1,7 +1,8 @@
 # Altix 450 compared with the Altix 4700
 
 The Altix 450 is a smaller relative of the [Altix 4700](altix-4700.md): the same blades, the same node chip and the
-same NUMAlink 4 router ASIC, in a 5U chassis with two routers instead of a 10U chassis with four. This page answers
+same NUMAlink 4 router ASIC, in a 5U chassis with two routers instead of a 10U chassis with four. Short answer for the smallest printed 450: one 5U IRU (five slots, two routers, node chip SHub 2, at least one IA base I/O
+blade), four cores; the details follow. This page answers
 four questions: which node chip, what the chassis holds, how many routers a smallest system has, and how the router
 wiring differs. It then records what the SHub 2 PROM does with board types and whether it can tell the two machines
 apart. It holds no register facts.
