@@ -1,6 +1,6 @@
 # Scoping datasheet: OCTANE Digital Video option (Galileo 1.5 board on the XIO module; IRIX driver `srv`, VL module `mgv`)
 
-Also known as: Octane Digital Video, Galileo, Galileo 1.5, VGI1, VideoOctane (the Discreet video layer's name for it).
+Also known as: Octane Digital Video, Galileo, Galileo 1.5, VGI1, VideoOctane (the Discreet video layer's name for it). `GALILEO15` is its name in the diagnostics; the kernel driver is `srv` and the Video Library module is `mgv`.
 
 Status: **scoping draft, not independently reviewed.** It records what the shipped IRIX 6.5 software for the
 Octane (IP30) Digital Video option reveals about its hardware and what a "board present, enumerates, opens" model
@@ -12,6 +12,16 @@ Nothing here depends on a physical board. No IRIX source or restricted held docu
 The question it answers: can IRIX's driver and the Digital Video layer (VL, `videod`) be made to accept a modelled
 board, enough that Flame, Flint and Smoke on an Octane see a video device, open it and start? Short answer in
 section 7.
+
+## Common questions, answered
+
+| Question | Answer |
+|---|---|
+| What do the setup-word bits other than 4:0, 23:16 and 44:32 mean (bit 47 included)? | Bit 47 is dynamic-round mode (0 repeat, 1 free; capture only, playback carries it and ignores it), bit 46 round type (0 simple, 1 dynamic), bit 5 output blank colour space (0 yuva, 1 rgba), bit 14 input round, bit 15 output expand, bit 6 field dominance (inferred), bit 45 packed-24-bit variant (inferred), bits 11, 48 and 49 are set by the format code with unknown meaning, and bits 7 to 10, 12, 13, 16 to 22 outside the `mgv` byte and 50 to 63 have no reader or writer in the software (unknown). The channel-setup field names the standalone VGI1 diagnostic uses (gio format, video-out blank, trigger select and polarity, input round, output expand, round type, free-round, burst length, input and output trace, field mask and mask length, direction, field-inverse polarity, video source) agree with this list, but the diagnostic gives no bit positions. Table in section 20.4 |
+| Does VL event 11 fire, given the event mask clears bits 11 to 13? | Yes. Events are numbered from 2 and the mask is an include mask: mask bit n selects reason n + 2. Smoke's mask `0xffffc7ff` clears reasons 13, 14 and 15 (the three vertical-retrace events) and keeps reason 11, `VLTransferComplete`, which `mgv` posts once per finished buffer. Section 20.5 |
+| Where must the next capture request's first vertical land relative to the previous end-of-DMA? | On the very next field after the previous request's last vertical is allowed, but never together with the previous end-of-DMA: end-of-DMA must arrive as its own interrupt (status read) first, otherwise the driver sees a vertical while a request is in flight and aborts it. Sequence for a frame request: `0x21` at field n, `0x01` at n+1, end-of-DMA before n+2, next `0x21` at n+2. Section 22.1 |
+| Does the driver queue two capture requests ahead? | Yes, at most two in flight: the one running and the next one, whose address and descriptor registers are written when the board reports the descriptor boundary (status bit 1). The end-of-DMA handler never programs the next request. Section 22.2 |
+| What does Smoke count as a dropped frame? | Time, not a counter step: more than 1.1 frame periods (1,100,000 / frame rate microseconds) with no VL event, a sequence-lost, sync-lost or transfer-failed event, or (with a tape deck) a position that stays off. A missed field-counter step or a late transfer-complete alone does not count unless it makes the gap exceed that. Section 22.3 |
 
 ## Sources
 
