@@ -8,6 +8,10 @@ registers at `0x220000`. The register list, the census reach and the reset-value
 [devices/hub_md/registers-extra.md](registers-extra.md), built from
 [devices/hub_md/registers-extra.toml](registers-extra.toml).
 
+Also searched as: Hub MD, memory controller, directory controller, DIMM or SIMM bank sizing, back door, boot flash
+controller, microlan NIC, `MD_MEMORY_CONFIG`, `MD_SLOTID_USTAT`, `MD_MLAN_CTL`. How the IP27 PROM probes the banks, starts
+refresh and fills the directory: [memory-sizing-and-init.md](memory-sizing-and-init.md).
+
 Mapped uncached accesses, the region-present register and the memory configuration word, as the PROMs and IRIX use them: [platforms/decode-mapped-uncached-and-region.md](../../platforms/decode-mapped-uncached-and-region.md).
 
 ## Added from the public header
@@ -48,8 +52,8 @@ register stays unknown and the header's default constants are graded inferred.
   first phase field contradicts its shift, so the position of the second phase field (26:20) is
   inferred from its shift constant.
 - **Slot identity and status.** A flash PROM ready bit at 4, an I2C interrupt bit at 3, a slot ID
-  at 2:0 and three clock and sync bits at 7 to 5. The header also defines a PIMM field at 7:4 and
-  an SN00 slot bit at 7, both overlapping bits above. They are left out.
+  at 2:0 and three clock and sync bits at 7 to 5. The IRIX source also defines a four-bit PIMM field at 7:4 (`0xf` = no processor module) and an SN00
+  slot bit at 7, both overlapping bits above; the decode of the slot field is in the register row in [hub](../hub/README.md).
 - **Error latches.** The directory, memory, protocol and miscellaneous error registers each have a
   valid bit and an overrun bit. The directory latch has a valid bit for uncorrectable, protection
   and correctable errors at 63, 62 and 61. Its syndrome is at 38:32, its bad-access field at 41:39
@@ -68,39 +72,72 @@ register stays unknown and the header's default constants are graded inferred.
 - **DIMM initialisation.** Both registers have a four-bit select at 35:32 and a twelve-bit mode field
   at 11:0.
 
-## One-wire control in the IRIX kernel
+## One-wire control (`MD_MLAN_CTL`, microlan, NIC)
 
-The IRIX kernel's one-wire accessor at `0x6a4d0` drives the control register at `0x2000a8`
-(see [devices/hub/registers.md](../hub/registers.md)). Its reads and writes are eight bytes wide (established,
-census context). The write is built from shifted fields and stored in one doubleword. The reads then
-loop until bit 1 is set (established, census context, the loop at `0x6a564` to `0x6a5a4`). Bit 1
-is the done bit and bit 0 is the sampled level. Two consequences follow:
+Also searched as: MicroLAN, NIC register, DS2505, DS1982, node-board identity bus, `0x2000a8`.
 
-- Starting a slot has to clear the done bit, or a poll could not tell the new slot from the last
-  one. This is inferred from the loop, not read from a trace.
-- The done bit's reset value is unknown. The header's reset constant sets only the two phase fields,
-  and no held source sets the done bit. A test should check that the done bit reads clear after a
-  start, not what it holds out of reset.
+The register at `0x2000a8` drives one Dallas 1-Wire line, one bit slot per write. The IRIX kernel and the PROM use
+the same access routine (established, IRIX source and the kernel's one-wire accessor at `0x6a4d0`):
 
-On the wire, the header and this repository's sources give no electrical description. For a
-one-wire line with a pull-up, an idle line reads high. A bit slot with no part attached would then
-sample one. This is inferred from the general one-wire convention, not from a document cited for
-this part.
+- **Access.** Doubleword loads and stores only. The word it builds uses 34 bits (33:0); nothing above bit 33 is
+  used. Software writes the control word, then **polls the same register until bit 1 is set, with no timeout**, then
+  sleeps a per-operation recovery delay and returns bit 0. The loop is a plain busy-wait, so the slot may complete
+  at any later time. A model that completes at once is acceptable; one that never sets bit 1 hangs the guest.
+- **Bit 1 is the done flag and bit 0 is the received data** (the level the Hub sampled at the sample point).
+  Both are written by hardware. The control word software writes always has bits 1:0 clear, so no software relies on
+  writing them. That a write starts a new slot and clears done is inferred: without it the poll after the second
+  slot would end at once on the first slot's done flag. Whether a guest store to bits 1:0 sticks is not tested by any
+  software, so it is unknown.
+- **Fields written** (established): bits 33:27 and 26:20 are the two seven-bit phase values, both set to
+  `(hub clock in MHz / 2) - 1`, which makes one tick of the pulse and sample fields one microsecond; bits 19:10 are
+  the pulse length in those ticks and bits 9:2 the sample time. The power-on value of the phase fields is `0x31` in
+  each (a 100 MHz hub clock).
+- **Slot recipes the software uses** (pulse, sample, recovery delay in microseconds): reset and presence
+  detect 520, 65, 500 (data bit reads 0 when a part answers); write 1: 6, 110, 0; write 0: 80, 30, 0; read bit:
+  6, 13, 100.
+- **What it reads.** Search ROM (command `0xf0`), serial numbers of every part, then for family `0x0b` (DS2505) and
+  `0x09` (DS1982) the two 32-byte manufacturing pages A and B through the memory-read command `0xf0`, with
+  CRC-16 on each page; the DS2505's redirection map is read with the status command `0xaa` at address `0x0100`:
+  eight groups of eight bytes each followed by two CRC bytes, so status addresses `0x100` to `0x13f` and **nothing
+  above `0x13f`** (established, IRIX source; the PROM's own copy of the routine is the same). Memory pages are read
+  at page number times 32 after following the redirection map.
+- **Who uses the data.** The PROM and kernel format it into a text record (part, name, serial, revision, group,
+  capability, variety, and the 48-bit laser id of the part); the PROM's node-board read fails the node's NIC if the
+  text names neither the IP27 nor the IP31 board. See the PROM pages for what it compares afterwards.
 
-The part on the bus is not identified by any held source. Its family code, its identity read and
-whether it is an add-only memory are unknown. One-wire parts on other chips are neighbouring rows
-and are not evidence for this bus.
+Open: the electrical behaviour on the wire. For a pull-up line an idle bus reads high, so a slot with no part
+sampling reads 1; that is inferred from the 1-Wire convention, not from a held document.
+
+## Boot flash access
+
+Also searched as: flash controller, flash PROM command register, strided flash writes, Am29F080.
+
+The Hub has **no separate flash controller register block**. The boot flash is memory-mapped through the Hub, and the
+only Hub registers that touch it are the timing fields in `MD_MEMORY_CONFIG` (write timing at 48:44, cycle timing at
+53:49) and the flash-ready bit 4 of `MD_SLOTID_USTAT`. Everything else is plain loads and stores to the flash window
+(established, IRIX source of the flash programmer, which handles Am29F080 and Am29LV800 parts):
+
+- **Reads** may only be word or doubleword loads; the Hub turns them into four- and eight-byte flash reads. Bytes
+  are contiguous, so byte *n* of the chip is at window offset *n* and software extracts it from the word.
+- **Command and data writes** may only be doubleword stores, **the chip offset is multiplied by 8**, and only the
+  low byte of the stored doubleword reaches the chip. This is the eight-to-one strided mapping the boot flash page
+  shows for the later Bedrock.
+- Programming completion is detected by reading the byte back and comparing it with the programmed value, or by the
+  chip's time-out bit (`0x20`) with one re-read. The flash-ready bit is not used by that code.
+- A single-node (SN00) board wires the chip with its address lines 4 to 15 and its data lines in reverse
+  order; the programmer reverses both when its "swizzle" flag is set.
 
 ## What stays open
 
 - The access type and reset value of every register in this unit. The census reads most of them and
   the header states neither.
-- The reset value of the one-wire done bit, the physical meaning of the one-wire phase, pulse and
-  sample fields, and the part class on the one-wire bus.
+- The reset value of the one-wire done bit and whether a guest store to bits 1:0 sticks (see
+  [One-wire control](#one-wire-control-md_mlan_ctl-microlan-nic)).
 - The meaning of bit 30 of the memory configuration, what the DIMM 0 select does beyond the PROM's
   bank-pair exchange, and the timing fields beyond their names.
-- What the chip does for an address beyond a bank's populated size or inside an empty bank window, and the
-  IP27 PROM's DIMM size probe, which was not found.
+- What the chip does for a normal memory access beyond a bank's populated size or inside an empty bank window
+  once the PROM has set the final bank sizes (the PROM's own probe of absent banks is settled in
+  [memory-sizing-and-init.md](memory-sizing-and-init.md)).
 - The meaning of the candidate initiator and node fields, which overlap in the header.
 - Whether the header's default constants match a hardware reset. They describe what software writes.
 
@@ -113,13 +150,13 @@ time of that import no firmware disassembly was held; the IP27 PROM 6.156 now is
 below that it bears on say what has since been read.
 
 - The bank population of the Origin 200 board, its DIMM pairs and the mandatory bank 0.
-- The premium-directory probe at boot, the firmware's writes to the memory configuration and the
-  reading of the directory-format bit back. Read in part: the PROM's bank-pair exchange, its stores that set
-  bits 28 and 29, and its flash-timing store are in
-  [platforms/decode-mapped-uncached-and-region.md](../../platforms/decode-mapped-uncached-and-region.md); the size
-  probe and the full order of writes are not read.
+- The premium-directory probe at boot and the firmware's writes to the memory configuration: now written from the
+  IRIX source in [memory-sizing-and-init.md](memory-sizing-and-init.md); the PROM's bank-pair exchange, its stores
+  that set bits 28 and 29, and its flash-timing store are in
+  [platforms/decode-mapped-uncached-and-region.md](../../platforms/decode-mapped-uncached-and-region.md).
 - The read-miss, write and invalidation sequences of the directory protocol.
-- The boot flash address decode and its uncached and cached views.
-- The one-wire responder roles and the PIMM record.
-- The junk-bus UART behaviour and the boot flash command interface.
+- The boot flash address decode and its uncached and cached views. The access rules are under "Boot flash access".
+- The PIMM record behind the one-wire bus. The parts on the bus are DS2505 and DS1982 style identity memories (family
+  codes `0x0b` and `0x09`, IRIX source), read as described above.
+- The junk-bus UART behaviour.
 - The error-clear and read-to-clear semantics of the error aliases beyond what the census shows.
