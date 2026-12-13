@@ -120,7 +120,7 @@
 {"doc":"devices/bridge/readings/IP35-pcibr.o.md#readings-ip35usrcpusysgenip35bootpcibro","grade":"named-only","row":285,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pcibr.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":286,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":287,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":288,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"devices/hub/README.md#md-memory-and-directory","grade":"named-only","row":288,"section":"MD: memory and directory","state":"To do"}
 {"doc":"platforms/ip27/pci-discovery.md#device-number-map","grade":"located","row":290,"section":"Device-number map","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":293,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"platforms/sn1-ia64/fake-prom.md#5-open-points","grade":"named-only","row":294,"section":"5. Open points","state":"To do"}
@@ -491,7 +491,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":799,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":800,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":801,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
-{"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":802,"section":"Readings: `IP27/unix`","state":"To do"}
+{"doc":"devices/hub/README.md#md-memory-and-directory","grade":"named-only","row":802,"section":"MD: memory and directory","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":805,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":808,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":809,"section":"Readings: `IP27/unix`","state":"To do"}
@@ -5394,7 +5394,7 @@
 {"doc":"devices/bridge/readings/IP35-pcibr.o.md#readings-ip35usrcpusysgenip35bootpcibro","grade":"named-only","row":18720,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pcibr.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":18721,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":18722,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":18723,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"devices/hub/README.md#md-memory-and-directory","grade":"named-only","row":18723,"section":"MD: memory and directory","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":18725,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":18728,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"platforms/sn1-ia64/fake-prom.md#5-open-points","grade":"named-only","row":18729,"section":"5. Open points","state":"To do"}
@@ -5765,7 +5765,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":19234,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":19235,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19236,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
-{"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":19237,"section":"Readings: `IP27/unix`","state":"To do"}
+{"doc":"devices/hub/README.md#md-memory-and-directory","grade":"named-only","row":19237,"section":"MD: memory and directory","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19240,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"","grade":"named-only","row":19243,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":19244,"section":"","state":"To do"}
@@ -6652,7 +6652,7 @@
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":25119,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":25121,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":25122,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"named-only","row":25123,"section":"IP35 build","state":"To do"}
+{"doc":"devices/hub/README.md#md-memory-and-directory","grade":"named-only","row":25123,"section":"MD: memory and directory","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":25124,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"located","row":25125,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"Partial"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":25128,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
@@ -18911,7 +18911,7 @@
 {"doc":"devices/bridge/readings/IP35-pcibr.o.md#readings-ip35usrcpusysgenip35bootpcibro","grade":"named-only","row":83628,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/pcibr.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":83629,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":83630,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":83631,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"devices/hub/README.md#md-memory-and-directory","grade":"named-only","row":83631,"section":"MD: memory and directory","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":83634,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83635,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"platforms/ip35/graphics-widget-attach.md#ip35-graphics-widgets-which-crossbar-port-the-register-base-the-interrupt-and-the-infinitereality4-port-on-an-onyx-350","grade":"named-only","row":83637,"section":"IP35 graphics widgets: which crossbar port, the register base, the interrupt, and the InfiniteReality4 port on an Onyx 350","state":"To do"}
@@ -20254,7 +20254,7 @@
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":89898,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":89900,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":89901,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"named-only","row":89902,"section":"IP35 build","state":"To do"}
+{"doc":"devices/hub/README.md#md-memory-and-directory","grade":"named-only","row":89902,"section":"MD: memory and directory","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":89903,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"located","row":89904,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-os.a-vmdump.o.md#readings-ip35usrcpusysgenip35bootosavmdumpo","grade":"located","row":89907,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/os.a(vmdump.o)`","state":"Partial"}

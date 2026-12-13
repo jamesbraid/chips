@@ -48,7 +48,7 @@
 {"doc":"devices/heart/README.md#register-inventory","grade":"understood","row":47,"section":"Register inventory","state":"Done"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"understood","row":48,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"Done"}
 {"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":49,"section":"PI: processor interface","state":"Done"}
-{"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":50,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
+{"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":50,"section":"PI: processor interface","state":"Done"}
 {"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":51,"section":"PI: processor interface","state":"Done"}
 {"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":52,"section":"PI: processor interface","state":"Done"}
 {"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":53,"section":"PI: processor interface","state":"Done"}
@@ -74,9 +74,9 @@
 {"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":73,"section":"PI: processor interface","state":"Done"}
 {"doc":"devices/hub/README.md#pi-processor-interface","grade":"understood","row":74,"section":"PI: processor interface","state":"Done"}
 {"doc":"devices/hub/README.md#lb-pi-space-registers-outside-the-contiguous-map","grade":"understood","row":75,"section":"LB: PI-space registers outside the contiguous map","state":"Done"}
-{"doc":"devices/hub/README.md#md-memory-and-directory","grade":"named-only","row":76,"section":"MD: memory and directory","state":"To do"}
-{"doc":"devices/hub/README.md#md-memory-and-directory","grade":"located","row":77,"section":"MD: memory and directory","state":"Partial"}
-{"doc":"devices/hub/README.md#md-memory-and-directory","grade":"named-only","row":78,"section":"MD: memory and directory","state":"To do"}
+{"doc":"devices/hub/README.md#md-memory-and-directory","grade":"understood","row":76,"section":"MD: memory and directory","state":"Done"}
+{"doc":"devices/hub/README.md#md-memory-and-directory","grade":"understood","row":77,"section":"MD: memory and directory","state":"Done"}
+{"doc":"devices/hub/README.md#md-memory-and-directory","grade":"understood","row":78,"section":"MD: memory and directory","state":"Done"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":79,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":80,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#groups-by-routine-names-inferred","grade":"understood","row":81,"section":"Groups by routine names (inferred)","state":"Done"}
