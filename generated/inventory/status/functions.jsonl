@@ -137,7 +137,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":310,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":315,"section":"Review (2026-11-23)","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":319,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
-{"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":320,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
+{"doc":"devices/hub/config-write-timing.md#21-irix-mlreset0-6530-and-6522-e","grade":"named-only","row":320,"section":"2.1 IRIX: `mlreset(0)`, 6.5.30 and 6.5.22 (E)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":321,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":323,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":324,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
@@ -166,7 +166,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":348,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":349,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":351,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":352,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":352,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-os.a-vmdump.o.md#readings-ip35usrcpusysgenip35bootosavmdumpo","grade":"named-only","row":353,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/os.a(vmdump.o)`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":357,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip27/klconfig-memory-banks.md#ip27-klconfig-memory-banks-how-a-guest-turns-bank-sizes-into-memory-ranges","grade":"named-only","row":358,"section":"IP27 KLCONFIG memory banks: how a guest turns bank sizes into memory ranges","state":"To do"}
@@ -175,18 +175,18 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":361,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":362,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":363,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":365,"section":"Readings: `IP27/unix`","state":"To do"}
-{"doc":"questions/hub-bedrock-config-write-timing.md#21-irix-mlreset0-6530-and-6522-e","grade":"named-only","row":366,"section":"2.1 IRIX: `mlreset(0)`, 6.5.30 and 6.5.22 (E)","state":"To do"}
-{"doc":"software/kernel/ip35/readings/IP35-os.a-vmdump.o.md#readings-ip35usrcpusysgenip35bootosavmdumpo","grade":"named-only","row":367,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/os.a(vmdump.o)`","state":"To do"}
+{"doc":"devices/hub/config-write-timing.md#21-irix-mlreset0-6530-and-6522-e","grade":"named-only","row":365,"section":"2.1 IRIX: `mlreset(0)`, 6.5.30 and 6.5.22 (E)","state":"To do"}
+{"doc":"devices/hub/config-write-timing.md#21-irix-mlreset0-6530-and-6522-e","grade":"named-only","row":366,"section":"2.1 IRIX: `mlreset(0)`, 6.5.30 and 6.5.22 (E)","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":367,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":368,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":369,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":370,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":371,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":372,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
-{"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":373,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":374,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":373,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":374,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":375,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":376,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":376,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":378,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/bedrock/README.md#groups-by-routine-names-inferred","grade":"named-only","row":379,"section":"Groups by routine names (inferred)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":380,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
@@ -343,10 +343,10 @@
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":571,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":572,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel","grade":"named-only","row":573,"section":"Register walk of the crash dump (`dump_hub_registers`, IP35 kernel)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":579,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":579,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":580,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":581,"section":"Readings: `IP27/unix`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":582,"section":"Readings: `IP27/unix`","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":582,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":583,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/hub/README.md#pi-error-status-error-stack","grade":"named-only","row":584,"section":"PI error status, error stack","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":585,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
@@ -510,7 +510,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":845,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":846,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":847,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":848,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#8-error-driven-bank-disable-hub-only-effect-at-the-next-boot","grade":"named-only","row":848,"section":"8. Error-driven bank disable (Hub only; effect at the next boot)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":849,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":850,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":851,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
@@ -629,7 +629,7 @@
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":1029,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip20/README.md#processor","grade":"named-only","row":1030,"section":"Processor","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":1031,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":1032,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":1032,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":1034,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":1035,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":1036,"section":"Readings: `IP27/unix`","state":"To do"}
@@ -691,9 +691,9 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":1220,"section":"Graded register table","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":1238,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":1241,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":1245,"section":"9. Directory mode and ECC mode","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":1245,"section":"9. Directory mode and ECC mode","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":1246,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
-{"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":1247,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":1247,"section":"9. Directory mode and ECC mode","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":1248,"section":"Register inventory","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"understood","row":1249,"section":"Readings: `IP27/unix`","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":1251,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -802,7 +802,7 @@
 {"doc":"platforms/sn1-ia64/fake-prom.md#3-what-the-kernel-does-under-the-simulator-test","grade":"named-only","row":1631,"section":"3. What the kernel does under the simulator test","state":"To do"}
 {"doc":"","grade":"named-only","row":1632,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":1633,"section":"","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip35-build","grade":"named-only","row":1634,"section":"IP35 build","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#2-memory-controller-timing-only-when-the-prom-space-is-mapped","grade":"named-only","row":1634,"section":"2. Memory-controller timing, only when the PROM space is mapped","state":"To do"}
 {"doc":"","grade":"named-only","row":1635,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":1636,"section":"","state":"To do"}
 {"doc":"software/kernel/bridge-pci-driver-windows.md#the-chain-in-call-order","grade":"located","row":1637,"section":"The chain, in call order","state":"Partial"}
@@ -2163,10 +2163,10 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":4668,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":4669,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":4670,"section":"Readings: `IP27/unix`","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#8-error-driven-bank-disable-hub-only-effect-at-the-next-boot","grade":"named-only","row":4674,"section":"8. Error-driven bank disable (Hub only; effect at the next boot)","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#8-error-driven-bank-disable-hub-only-effect-at-the-next-boot","grade":"named-only","row":4675,"section":"8. Error-driven bank disable (Hub only; effect at the next boot)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":4676,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#8-error-driven-bank-disable-hub-only-effect-at-the-next-boot","grade":"named-only","row":4678,"section":"8. Error-driven bank disable (Hub only; effect at the next boot)","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#8-error-driven-bank-disable-hub-only-effect-at-the-next-boot","grade":"named-only","row":4674,"section":"8. Error-driven bank disable (Hub only; effect at the next boot)","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#8-error-driven-bank-disable-hub-only-effect-at-the-next-boot","grade":"named-only","row":4675,"section":"8. Error-driven bank disable (Hub only; effect at the next boot)","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#8-error-driven-bank-disable-hub-only-effect-at-the-next-boot","grade":"named-only","row":4676,"section":"8. Error-driven bank disable (Hub only; effect at the next boot)","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#8-error-driven-bank-disable-hub-only-effect-at-the-next-boot","grade":"named-only","row":4678,"section":"8. Error-driven bank disable (Hub only; effect at the next boot)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":4679,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":4681,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":4682,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
@@ -2512,12 +2512,12 @@
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":5925,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":5928,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":5935,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":5937,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":5937,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":5943,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":5945,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":5947,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":5954,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":5955,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":5954,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":5955,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":5956,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":5960,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":5962,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -2569,7 +2569,7 @@
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":6337,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
 {"doc":"devices/xthd/xt-digvid-startup.md#4-nodes-ioconfig-and-the-unit-number","grade":"named-only","row":6338,"section":"4. Nodes, `ioconfig` and the unit number","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-port-count-and-names-by-board-origin-2000-onyx2","grade":"named-only","row":6339,"section":"Serial port count and names by board (Origin 2000, Onyx2)","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":6393,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":6393,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"platforms/ip32/prom-memory.md#not-read","grade":"named-only","row":6409,"section":"Not read","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":6433,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":6434,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
@@ -3403,11 +3403,11 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":12819,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":12820,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":12821,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"platforms/ip35/prom-partition-fences-and-reset.md#ii-scratch-0-bit-9-and-what-irix-writes-for-cross-partition-pages","grade":"named-only","row":12868,"section":"II scratch 0 bit 9, and what IRIX writes for cross-partition pages","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#7-partitioning-firewalls-hot-plug-stubs-and-absences","grade":"named-only","row":12868,"section":"7. Partitioning, firewalls, hot-plug (stubs and absences)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":12870,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":12872,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":12875,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":12884,"section":"IP27 build","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#7-partitioning-firewalls-hot-plug-stubs-and-absences","grade":"named-only","row":12884,"section":"7. Partitioning, firewalls, hot-plug (stubs and absences)","state":"To do"}
 {"doc":"","grade":"named-only","row":12885,"section":"","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":12886,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":12887,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
@@ -3415,23 +3415,23 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":12889,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"","grade":"named-only","row":12890,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":12891,"section":"","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":12892,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":12893,"section":"IP27 build","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#7-partitioning-firewalls-hot-plug-stubs-and-absences","grade":"named-only","row":12892,"section":"7. Partitioning, firewalls, hot-plug (stubs and absences)","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#7-partitioning-firewalls-hot-plug-stubs-and-absences","grade":"named-only","row":12893,"section":"7. Partitioning, firewalls, hot-plug (stubs and absences)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":12894,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":12895,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#7-partitioning-firewalls-hot-plug-stubs-and-absences","grade":"named-only","row":12896,"section":"7. Partitioning, firewalls, hot-plug (stubs and absences)","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#7-partitioning-firewalls-hot-plug-stubs-and-absences","grade":"named-only","row":12897,"section":"7. Partitioning, firewalls, hot-plug (stubs and absences)","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#7-partitioning-firewalls-hot-plug-stubs-and-absences","grade":"named-only","row":12896,"section":"7. Partitioning, firewalls, hot-plug (stubs and absences)","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#7-partitioning-firewalls-hot-plug-stubs-and-absences","grade":"named-only","row":12897,"section":"7. Partitioning, firewalls, hot-plug (stubs and absences)","state":"To do"}
 {"doc":"","grade":"named-only","row":12898,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":12899,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":12900,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":12901,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":12902,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":12903,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#7-partitioning-firewalls-hot-plug-stubs-and-absences","grade":"named-only","row":12904,"section":"7. Partitioning, firewalls, hot-plug (stubs and absences)","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#7-partitioning-firewalls-hot-plug-stubs-and-absences","grade":"named-only","row":12905,"section":"7. Partitioning, firewalls, hot-plug (stubs and absences)","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#7-partitioning-firewalls-hot-plug-stubs-and-absences","grade":"named-only","row":12903,"section":"7. Partitioning, firewalls, hot-plug (stubs and absences)","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#7-partitioning-firewalls-hot-plug-stubs-and-absences","grade":"named-only","row":12904,"section":"7. Partitioning, firewalls, hot-plug (stubs and absences)","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#7-partitioning-firewalls-hot-plug-stubs-and-absences","grade":"named-only","row":12905,"section":"7. Partitioning, firewalls, hot-plug (stubs and absences)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":12906,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#7-partitioning-firewalls-hot-plug-stubs-and-absences","grade":"named-only","row":12907,"section":"7. Partitioning, firewalls, hot-plug (stubs and absences)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":12908,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#7-partitioning-firewalls-hot-plug-stubs-and-absences","grade":"named-only","row":12907,"section":"7. Partitioning, firewalls, hot-plug (stubs and absences)","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#7-partitioning-firewalls-hot-plug-stubs-and-absences","grade":"named-only","row":12908,"section":"7. Partitioning, firewalls, hot-plug (stubs and absences)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":12909,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":12910,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":12911,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
@@ -4540,10 +4540,10 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":16164,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":16165,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":16166,"section":"Readings: `IP27/unix`","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#8-error-driven-bank-disable-hub-only-effect-at-the-next-boot","grade":"named-only","row":16170,"section":"8. Error-driven bank disable (Hub only; effect at the next boot)","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#8-error-driven-bank-disable-hub-only-effect-at-the-next-boot","grade":"named-only","row":16171,"section":"8. Error-driven bank disable (Hub only; effect at the next boot)","state":"To do"}
-{"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":16172,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#8-error-driven-bank-disable-hub-only-effect-at-the-next-boot","grade":"named-only","row":16174,"section":"8. Error-driven bank disable (Hub only; effect at the next boot)","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#8-error-driven-bank-disable-hub-only-effect-at-the-next-boot","grade":"named-only","row":16170,"section":"8. Error-driven bank disable (Hub only; effect at the next boot)","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#8-error-driven-bank-disable-hub-only-effect-at-the-next-boot","grade":"named-only","row":16171,"section":"8. Error-driven bank disable (Hub only; effect at the next boot)","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#8-error-driven-bank-disable-hub-only-effect-at-the-next-boot","grade":"named-only","row":16172,"section":"8. Error-driven bank disable (Hub only; effect at the next boot)","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#8-error-driven-bank-disable-hub-only-effect-at-the-next-boot","grade":"named-only","row":16174,"section":"8. Error-driven bank disable (Hub only; effect at the next boot)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":16175,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":16177,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#md-memory-and-directory","grade":"named-only","row":16178,"section":"MD: memory and directory","state":"To do"}
@@ -5482,7 +5482,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":18745,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":18750,"section":"Review (2026-11-23)","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":18754,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
-{"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":18755,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
+{"doc":"devices/hub/config-write-timing.md#21-irix-mlreset0-6530-and-6522-e","grade":"named-only","row":18755,"section":"2.1 IRIX: `mlreset(0)`, 6.5.30 and 6.5.22 (E)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":18756,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":18758,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":18759,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
@@ -5511,7 +5511,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":18783,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18784,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18786,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":18787,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":18787,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-os.a-vmdump.o.md#readings-ip35usrcpusysgenip35bootosavmdumpo","grade":"named-only","row":18788,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/os.a(vmdump.o)`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18792,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip27/klconfig-memory-banks.md#ip27-klconfig-memory-banks-how-a-guest-turns-bank-sizes-into-memory-ranges","grade":"named-only","row":18793,"section":"IP27 KLCONFIG memory banks: how a guest turns bank sizes into memory ranges","state":"To do"}
@@ -5520,18 +5520,18 @@
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":18796,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18797,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":18798,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":18800,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
-{"doc":"questions/hub-bedrock-config-write-timing.md#21-irix-mlreset0-6530-and-6522-e","grade":"named-only","row":18801,"section":"2.1 IRIX: `mlreset(0)`, 6.5.30 and 6.5.22 (E)","state":"To do"}
-{"doc":"software/kernel/ip35/readings/IP35-os.a-vmdump.o.md#readings-ip35usrcpusysgenip35bootosavmdumpo","grade":"named-only","row":18802,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/os.a(vmdump.o)`","state":"To do"}
+{"doc":"devices/hub/config-write-timing.md#21-irix-mlreset0-6530-and-6522-e","grade":"named-only","row":18800,"section":"2.1 IRIX: `mlreset(0)`, 6.5.30 and 6.5.22 (E)","state":"To do"}
+{"doc":"devices/hub/config-write-timing.md#21-irix-mlreset0-6530-and-6522-e","grade":"named-only","row":18801,"section":"2.1 IRIX: `mlreset(0)`, 6.5.30 and 6.5.22 (E)","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":18802,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18803,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":18804,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":18805,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":18806,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"","grade":"named-only","row":18807,"section":"","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":18808,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":18809,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":18808,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":18809,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":18810,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":18811,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":18811,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"","grade":"named-only","row":18813,"section":"","state":"To do"}
 {"doc":"devices/bedrock/README.md#groups-by-routine-names-inferred","grade":"named-only","row":18814,"section":"Groups by routine names (inferred)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":18815,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
@@ -5688,7 +5688,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19006,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19007,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19008,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":19014,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":19014,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":19015,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19016,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19017,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
@@ -5974,7 +5974,7 @@
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":19464,"section":"Sources","state":"To do"}
 {"doc":"platforms/ip20/README.md#processor","grade":"named-only","row":19465,"section":"Processor","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19466,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":19467,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":19467,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19469,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19470,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19471,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
@@ -6036,9 +6036,9 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":19655,"section":"Graded register table","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":19673,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":19676,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":19680,"section":"9. Directory mode and ECC mode","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":19680,"section":"9. Directory mode and ECC mode","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19681,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
-{"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":19682,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":19682,"section":"9. Directory mode and ECC mode","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":19683,"section":"Register inventory","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19684,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":19686,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -6602,7 +6602,7 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":23936,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":23954,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":23971,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":23997,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":23997,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"platforms/ip32/prom-firmware-console.md#receive-and-transmit","grade":"named-only","row":24019,"section":"Receive and transmit","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":24022,"section":"Window and how it is reached","state":"To do"}
 {"doc":"platforms/ip30/prom-pci-assignment.md#short-answers","grade":"named-only","row":24023,"section":"Short answers","state":"To do"}
@@ -6632,12 +6632,12 @@
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":24335,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":24338,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":24345,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":24347,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":24347,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":24353,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":24355,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":24357,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":24364,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":24365,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":24364,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":24365,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":24366,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":24370,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":24372,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -7677,7 +7677,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":31292,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":31293,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":31304,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"platforms/ip35/prom-partition-fences-and-reset.md#ii-scratch-0-bit-9-and-what-irix-writes-for-cross-partition-pages","grade":"named-only","row":31487,"section":"II scratch 0 bit 9, and what IRIX writes for cross-partition pages","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#7-partitioning-firewalls-hot-plug-stubs-and-absences","grade":"named-only","row":31487,"section":"7. Partitioning, firewalls, hot-plug (stubs and absences)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":31497,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":31510,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":31514,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -8040,8 +8040,8 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":32895,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":32896,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":32904,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":32908,"section":"9. Directory mode and ECC mode","state":"To do"}
-{"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":32909,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":32908,"section":"9. Directory mode and ECC mode","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":32909,"section":"9. Directory mode and ECC mode","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":32910,"section":"Register inventory","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"understood","row":32911,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"Done"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":32913,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -9829,7 +9829,7 @@
 {"doc":"devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds","grade":"named-only","row":37931,"section":"Routines in the IP27 `io6.o`, `pciiox.o` and `xbridge.o` builds","state":"To do"}
 {"doc":"devices/xthd/xt-digvid-startup.md#4-nodes-ioconfig-and-the-unit-number","grade":"named-only","row":37932,"section":"4. Nodes, `ioconfig` and the unit number","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-port-count-and-names-by-board-origin-2000-onyx2","grade":"named-only","row":37933,"section":"Serial port count and names by board (Origin 2000, Onyx2)","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":37979,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":37979,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"platforms/ip32/prom-memory.md#not-read","grade":"named-only","row":37995,"section":"Not read","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":38019,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":38020,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
@@ -12576,8 +12576,8 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":50566,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":50567,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":50575,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":50579,"section":"9. Directory mode and ECC mode","state":"To do"}
-{"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":50580,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":50579,"section":"9. Directory mode and ECC mode","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":50580,"section":"9. Directory mode and ECC mode","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":50581,"section":"Register inventory","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":50582,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":50584,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -13062,7 +13062,7 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":54208,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":54226,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":54242,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":54268,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":54268,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"platforms/ip32/prom-firmware-console.md#receive-and-transmit","grade":"named-only","row":54290,"section":"Receive and transmit","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":54293,"section":"Window and how it is reached","state":"To do"}
 {"doc":"platforms/ip30/prom-pci-assignment.md#short-answers","grade":"named-only","row":54294,"section":"Short answers","state":"To do"}
@@ -15786,9 +15786,9 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66207,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
 {"doc":"platforms/ip22/cache-error.md#r4600-and-r4700-unknown-irix-applies-the-r4000-layout-to-every-processor","grade":"named-only","row":66208,"section":"R4600 and R4700 (unknown; IRIX applies the R4000 layout to every processor)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":66211,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":66215,"section":"9. Directory mode and ECC mode","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":66215,"section":"9. Directory mode and ECC mode","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66216,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
-{"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":66217,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":66217,"section":"9. Directory mode and ECC mode","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":66218,"section":"Register inventory","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":66221,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":66222,"section":"1. What the shipped kernel does (established code)","state":"To do"}
@@ -16658,7 +16658,7 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":70722,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":70740,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":70757,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":70783,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":70783,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"platforms/ip32/prom-firmware-console.md#receive-and-transmit","grade":"named-only","row":70807,"section":"Receive and transmit","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":70810,"section":"Window and how it is reached","state":"To do"}
 {"doc":"platforms/ip30/prom-pci-assignment.md#short-answers","grade":"named-only","row":70811,"section":"Short answers","state":"To do"}
@@ -19144,7 +19144,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":83652,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":83657,"section":"Review (2026-11-23)","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":83661,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
-{"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"named-only","row":83662,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"To do"}
+{"doc":"devices/hub/config-write-timing.md#21-irix-mlreset0-6530-and-6522-e","grade":"named-only","row":83662,"section":"2.1 IRIX: `mlreset(0)`, 6.5.30 and 6.5.22 (E)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":83663,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83665,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-established","grade":"named-only","row":83666,"section":"Memory sizing and the bank registers (`established`)","state":"To do"}
@@ -19152,7 +19152,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":83669,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83670,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83672,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":83673,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":83673,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-os.a-vmdump.o.md#readings-ip35usrcpusysgenip35bootosavmdumpo","grade":"named-only","row":83674,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/os.a(vmdump.o)`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83678,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"platforms/ip27/klconfig-memory-banks.md#ip27-klconfig-memory-banks-how-a-guest-turns-bank-sizes-into-memory-ranges","grade":"named-only","row":83679,"section":"IP27 KLCONFIG memory banks: how a guest turns bank sizes into memory ranges","state":"To do"}
@@ -19163,13 +19163,13 @@
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83684,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83686,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83687,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
-{"doc":"software/kernel/ip35/readings/IP35-os.a-vmdump.o.md#readings-ip35usrcpusysgenip35bootosavmdumpo","grade":"named-only","row":83688,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/os.a(vmdump.o)`","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":83688,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83689,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":83690,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":83691,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":83692,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":83691,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":83692,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":83693,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":83694,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":83694,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83696,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83697,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83698,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
@@ -19327,7 +19327,7 @@
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83881,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":83882,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":83883,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":83889,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":83889,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83890,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":83891,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":83892,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
@@ -19555,7 +19555,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":84252,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":84253,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":84254,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
-{"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":84255,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":84255,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":84257,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":84258,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":84259,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
@@ -19655,9 +19655,9 @@
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":84484,"section":"Graded register table","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":84502,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":84505,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":84509,"section":"9. Directory mode and ECC mode","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":84509,"section":"9. Directory mode and ECC mode","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":84510,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
-{"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":84511,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#9-directory-mode-and-ecc-mode","grade":"named-only","row":84511,"section":"9. Directory mode and ECC mode","state":"To do"}
 {"doc":"devices/heart/README.md#register-inventory","grade":"named-only","row":84512,"section":"Register inventory","state":"To do"}
 {"doc":"devices/crime/README.md#graded-register-table","grade":"named-only","row":84513,"section":"Graded register table","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":84515,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -20351,7 +20351,7 @@
 {"doc":"software/kernel/ip30/odyssey-routines.md#odyssey-graphics-routines-of-the-ip30-kernel","grade":"named-only","row":88763,"section":"Odyssey graphics routines of the IP30 kernel","state":"To do"}
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"named-only","row":88781,"section":"The `xconn.o` pairing driver of the IP27 build","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":88797,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":88823,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":88823,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"platforms/ip32/prom-firmware-console.md#receive-and-transmit","grade":"named-only","row":88845,"section":"Receive and transmit","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":88848,"section":"Window and how it is reached","state":"To do"}
 {"doc":"platforms/ip30/prom-pci-assignment.md#short-answers","grade":"named-only","row":88849,"section":"Short answers","state":"To do"}
@@ -20379,12 +20379,12 @@
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":89140,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":89143,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":89150,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":89152,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":89152,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"named-only","row":89158,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":89160,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":89162,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":89169,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":89170,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":89169,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#6-directory-state-poison-protection-access-memory-error-policy","grade":"named-only","row":89170,"section":"6. Directory state: poison, protection access, memory-error policy","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":89171,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":89175,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":89177,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -21465,7 +21465,7 @@
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"understood","row":95422,"section":"The `xconn.o` pairing driver of the IP27 build","state":"Done"}
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"understood","row":95423,"section":"The `xconn.o` pairing driver of the IP27 build","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":96262,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"platforms/ip35/prom-partition-fences-and-reset.md#ii-scratch-0-bit-9-and-what-irix-writes-for-cross-partition-pages","grade":"named-only","row":96352,"section":"II scratch 0 bit 9, and what IRIX writes for cross-partition pages","state":"To do"}
+{"doc":"devices/hub/runtime-address-decode-changes.md#7-partitioning-firewalls-hot-plug-stubs-and-absences","grade":"named-only","row":96352,"section":"7. Partitioning, firewalls, hot-plug (stubs and absences)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":96362,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":96375,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":96379,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
