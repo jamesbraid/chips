@@ -23,6 +23,7 @@ Grades: **established** (the instruction or table was read), **inferred**, **unk
 IRIX 6.5 never sends SYNCHRONIZE CACHE, never sets FUA or DPO, and never reads or changes a disk's write-cache-enable bit on its
 own. A guest therefore gets no flush barrier from the driver, and what a journalling filesystem is protected by on a write-cached
 drive is the drive's cache being off or every acknowledged write being durable. The default that SGI-shipped drives report for the
-write-cache-enable bit is **unknown** (no drive or capture is held); write-cache disabled is the working inference because nothing in
-the driver would otherwise keep a journal safe. A model may report either, and should report enabled only when its acknowledged writes
-survive a crash. The `fx` utility is the one IRIX program known to write the caching page; it was not read here.
+write-cache-enable bit is **inferred** to be disabled (a posted `fx` listing of an SGI-branded O2 drive reads "Drive buffered writes disabled"; unknown for the
+specific Octane, Origin 300 and Fuel parts). A model may report either, and should report enabled only when its acknowledged writes
+survive a crash. The `fx` utility is the one IRIX program that writes the caching page, on the user's command only; see
+[the SCSI disk drives page](../../../devices/scsi-disks/README.md).
