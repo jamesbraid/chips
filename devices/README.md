@@ -47,7 +47,7 @@
 | [gbe/](gbe/README.md) | GBE | The register header for GBE is canonical in the crime repository (`GBE.h` and `GBE_DECODE.h`); this repository does... |
 | [hal1/](hal1/README.md) | HAL1: the Indigo's audio converter and digital-audio logic | The audio hardware of the SGI Indigo (R3000 board IP12 and R4000 board IP20) is a Motorola DSP56001 with 32K words... |
 | [hal2/](hal2/README.md) | HAL2: the Indy and Indigo2 audio chip | HAL2 is the audio ASIC of the Indy (IP24) and Indigo2 (IP22); `hinv` calls it "A2" (`version A2 revision 4.1.0` on... |
-| [heart/](heart/README.md) | HEART | Mode: no-spec (see references/documents/specs.md: no specification is held). |
+| [heart/](heart/README.md) | HEART | Also known as: the IP30 system controller (Octane, Octane2 and the dual-processor Octane), XIO widget 8, part number... |
 | [hollywood-dsp/](hollywood-dsp/README.md) | SGI Hollywood DSP audio block (HPC-attached 56000-family DSP) | Not the Sonic Solutions HDSP PCI audio card, which is a different product. |
 | [hpc1/](hpc1/README.md) | HPC1: the Indigo's peripheral controller | The first-generation peripheral controller (HPC1, and the HPC1.5 revision) of the SGI Indigo, on both the R3000... |
 | [hpc3_enet/](hpc3_enet/README.md) | HPC3 Ethernet DMA channels | The HPC3 is the peripheral controller on the Indy's GIO64 bus. |
@@ -61,7 +61,7 @@
 | [int2/](int2/README.md) | INT2: the Indigo interrupt controller and 8254 timer block | INT2 gathers the Indigo's local interrupt sources into two CPU interrupt lines, holds a five-bit control port and... |
 | [ioc3/](ioc3/README.md) | IOC3 | Mode: no-spec (see references/documents/specs.md: no specification is held). |
 | [ioc4/](ioc4/README.md) | IOC4 | Mode: no-spec (see references/documents/specs.md: no specification is held). |
-| [isp1040/](isp1040/README.md) | QLogic ISP1040 SCSI host adapter | The ISP1040 is the single-channel QLogic SCSI adapter on the BaseIO and BaseIO-G boards, PCI vendor `0x1077`, device... |
+| [isp1040/](isp1040/README.md) | QLogic ISP1040 SCSI host adapter | The ISP1040 (also QL1040B, the Octane and Octane2 internal and external SCSI controllers) is the single-channel... |
 | [isp12160/](isp12160/README.md) | QLogic ISP12160 SCSI host adapter | The ISP12160 is QLogic's dual-channel Ultra3 (Ultra160) SCSI host adapter. |
 | [isp2200/](isp2200/README.md) | QLogic ISP2200 Fibre Channel host adapter | The ISP2200 is QLogic's single-chip Fibre Channel host adapter, PCI vendor `0x1077`, device `0x2200`. |
 | [l1/](l1/README.md) | L1 and ELSC system controllers (host-visible side) | Mode: no-spec (see references/documents/specs.md: no specification is held). |
@@ -89,7 +89,7 @@
 | [menet/](menet/README.md) | MENET: the four-port Fast Ethernet and asynchronous serial XIO board | The MENET (part 030-0873) is an XIO board for the Origin 2000 and Onyx2. |
 | [mscsi/](mscsi/README.md) | MSCSI: the four-channel SCSI XIO board | The MSCSI is an XIO board for the Origin 2000 and Onyx2, and for the GIGAchannel of the Origin 200. |
 | [ns-pc87307/](ns-pc87307/README.md) | National Semiconductor PC87307 Super I/O (marked NS87307) as wired in the Visual Workstation 320 and 540 | Mode: spec-backed. |
-| [octane-digital-video/](octane-digital-video/README.md) | Scoping datasheet: OCTANE Digital Video option (Galileo 1.5 board on the XIO module; IRIX driver `srv`, VL module `mgv`) | Status: scoping draft, not independently reviewed. |
+| [octane-digital-video/](octane-digital-video/README.md) | Scoping datasheet: OCTANE Digital Video option (Galileo 1.5 board on the XIO module; IRIX driver `srv`, VL module `mgv`) | Also known as: Octane Digital Video, Galileo, Galileo 1.5, VGI1, VideoOctane (the Discreet video layer's name for it). |
 | [octane-pci-module/](octane-pci-module/README.md) | OCTANE PCI module (the Octane PCI card cage) | The OCTANE PCI module is the optional three-slot PCI card cage of the Octane and Octane2. |
 | [opti_82c861/](opti_82c861/README.md) | OPTi FireLink 82C861 OHCI USB host controller (some Fuel system boards) | PCI vendor `0x1045`, device `0xc861`. |
 | [pci-shoebox/](pci-shoebox/README.md) | PCI shoebox: the Origin 2000 PCI carrier assembly | The PCI shoebox is an XIO board for the Origin 2000 and Onyx2. |
@@ -110,7 +110,7 @@
 | [r5000/](r5000/README.md) | R5000: NEC VR5000 processor contract | This page covers the MIPS R5000 processor line as the NEC VR5000 and VR5000A user's manual and the MIPS overview... |
 | [r5000_cp0/](r5000_cp0/registers.md) | MIPS R5000 CP0 Config, Status, PageMask and LLAddr field positions, and FCR31 flags | Constants for the R5000 processor's CP0 registers and FCR31 as the NEC VR5000 user's manual lays them out: the... |
 | [r5000_identity/](r5000_identity/registers.md) | MIPS R5000 family processor identity, reset entries, cache geometry and TLB size | Constants for the R5000 processor line as the NEC VR5000 user's manual and the MIPS R5000 overview describe it: the... |
-| [rad1/](rad1/README.md) | SGI RAD audio controller, PCI 10a9:0005 | Mode: no-spec. |
+| [rad1/](rad1/README.md) | SGI RAD audio controller, PCI 10a9:0005 | Also known as: RAD1, Octane and Octane2 audio (the base board's audio ASIC), PCI Digital Audio Board (revision 0xd0... |
 | [rm5271/](rm5271/README.md) | RM5271: the QED processor on the O2's 300 MHz module | This page records what is known of the QED RM5271 as fitted to the O2's 300 MHz module (SGI marketing name "RM5200"... |
 | [rm7000a/](rm7000a/README.md) | RM7000A: the PMC-Sierra processor on the O2+'s 350 MHz module | This page records what is known of the PMC-Sierra RM7000A as fitted to the O2+'s 350 MHz module: the identity words... |
 | [router/](router/README.md) | Router (SN0 and SN1 network router) | Mode: no-spec (see references/documents/specs.md: no specification is held). |
@@ -150,7 +150,7 @@
 | [wd33c93/](wd33c93/README.md) | WD33C93 / WD33C93A SCSI controller on the Indigo | The SCSI controller of the Indigo, both the R3000 board (IP12) and the R4000 board (IP20), is a Western Digital... |
 | [xbow/](xbow/README.md) | Xbow (Crossbow) | Mode: spec-backed (see references/documents/specs.md: Crossbow ASIC Specification, revision 12.0; its register map... |
 | [xframe/](xframe/README.md) | Neterion Xframe 10-Gigabit Ethernet controller | The Neterion Xframe, formerly S2io, is a 10-gigabit Ethernet controller on PCI and PCI-X add-in cards. |
-| [xio_fc/](xio_fc/README.md) | Datasheet: SGI XIO Fibre Channel board (XT-FC-2P / X9-FC-2P family, Adaptec AIC-1160) | Status: research draft, not independently reviewed. |
+| [xio_fc/](xio_fc/README.md) | Datasheet: SGI XIO Fibre Channel board (XT-FC-2P / X9-FC-2P family, Adaptec AIC-1160) | Also known as: XT-FC-2P (030-0927-00x, Origin 2000, Origin 200 and Onyx2), X9-FC-2P (013-2119-00x, Octane and... |
 | [xthd/](xthd/README.md) | XT-HD (XT-HDIO): the HD I/O option board for Onyx2 and Origin | Status: first pass, not independently reviewed. |
 | [z85c30/](z85c30/README.md) | Z85C30 serial communications controller | The Zilog Z85C30 is a two-channel serial controller (an SCC: two independent full-duplex channels, A and B, each... |
 
