@@ -64,6 +64,7 @@
 | [isp1040/](isp1040/README.md) | QLogic ISP1040 SCSI host adapter | The ISP1040 (also QL1040B, the Octane and Octane2 internal and external SCSI controllers) is the single-channel... |
 | [isp12160/](isp12160/README.md) | QLogic ISP12160 SCSI host adapter | The ISP12160 is QLogic's dual-channel Ultra3 (Ultra160) SCSI host adapter. |
 | [isp2200/](isp2200/README.md) | QLogic ISP2200 Fibre Channel host adapter | The ISP2200 is QLogic's single-chip Fibre Channel host adapter, PCI vendor `0x1077`, device `0x2200`. |
+| [itanium2/](itanium2/README.md) | Itanium 2 (McKinley, Madison): CPUID register 4 and the 16-byte atomic instructions | This page records what the held Intel manuals say about the optional 16-byte atomic instructions and the CPUID bit... |
 | [l1/](l1/README.md) | L1 and ELSC system controllers (host-visible side) | Mode: no-spec (see references/documents/specs.md: no specification is held). |
 | [l2/](l2/README.md) | L2 system controller (Origin 3000 and Altix 3000 racks; the Altix 4700 software L2) | Mode: no-spec. |
 | [l3/](l3/README.md) | L3 system controller (a console host, not a controller) | Mode: no-spec. |
