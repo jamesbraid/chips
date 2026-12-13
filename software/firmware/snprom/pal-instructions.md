@@ -645,6 +645,7 @@ the whole row 30:27 = 6 of that table; with qp = 0 it raises Illegal Operation a
 The bare word `0x21b0000000` (r3 = 0) occurs nowhere in the image. The code uses two operands, `0x21b1a00000` (r3 = 26) and
 `0x21b1c00000` (r3 = 28), six sites: 5.73 `0xffe8ec10`, `0xffe92ba0`; 7.79 `0xffddeb00`, `0xffde2920`; 2.25 `0xfff3ee50`, `0xfff43510`; none in PAL_A.
 (Other slots in the image with these opcode bits, such as `0x21b52a9a00`, sit in data with non-zero r1/r2/qp.)
+The 5.73 site `0xffe92ba0` is the one a model run met first, as the bundle at physical `0x1812ba0` in the RAM copy of the PAL ([boot-sequence.md](boot-sequence.md#the-first-general-exception-after-the-jump-to-ram)). The qp field is 0, which is p0 (always 1), so ordinary code takes an Illegal Operation fault; only firmware execution may accept the word.
 
 **Context (5.73, established).** Each site is the body of a 128-byte-stride loop beside an `fc` loop. `0xffe8ec10` (operand r26): index
 `(set << 7) | 0x20 | way`, 256 sets (r22 from `0x20` to `0x7fa0`) times ways 0 or 4 up to 7 (msr[1504] bits 38 and 39, read at `0xffe8ebb0` and `0xffe8ec80`, gate the way range), run after
