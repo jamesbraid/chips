@@ -131,8 +131,9 @@ only Hub registers that touch it are the timing fields in `MD_MEMORY_CONFIG` (wr
 
 - The access type and reset value of every register in this unit. The census reads most of them and
   the header states neither.
-- The reset value of the one-wire done bit and whether a guest store to bits 1:0 sticks (see
-  [One-wire control](#one-wire-control-md_mlan_ctl-microlan-nic)).
+- The reset value of the one-wire done bit, whether a guest store to bits 1:0 sticks (see
+  [One-wire control](#one-wire-control-md_mlan_ctl-microlan-nic)) and the physical meaning of the one-wire phase, pulse and
+  sample fields. The part class on the bus is settled below.
 - The meaning of bit 30 of the memory configuration, what the DIMM 0 select does beyond the PROM's
   bank-pair exchange, and the timing fields beyond their names.
 - What the chip does for a normal memory access beyond a bank's populated size or inside an empty bank window
@@ -141,6 +142,23 @@ only Hub registers that touch it are the timing fields in `MD_MEMORY_CONFIG` (wr
   [platforms/ip27/prom-memory-sizing.md](../../platforms/ip27/prom-memory-sizing.md)).
 - The meaning of the candidate initiator and node fields, which overlap in the header.
 - Whether the header's default constants match a hardware reset. They describe what software writes.
+
+## The part on the Hub's one-wire line (MD_MLAN_CTL, `0x2000a8`)
+
+Also searched as: Hub NIC, number-in-a-can, microlan, node-board identity part, DS2505, family code `0x0b`, "Laser:" serial.
+
+The Hub's line carries a Dallas manufacturing-data memory of **family code `0x0b`, the DS2505** (16 Kb add-only memory), not a MAC-address part and not a
+DS2502 (`0x09`). Established from the public IRIX 6.5.7m source: the PROM's Hub NIC read (`hub_nic_get`) runs the generic search-ROM walk on this register, then
+reads the part's manufacturing record, and its verbose output is "Found family 0x0b Mfg. Board data". The shared reader (`nic_mfg_next`) accepts exactly
+families `0x0b` (DS2505) and `0x09` (the DS1982 module-identity part), reads the redirection map with command `0xaa`
+(eight bytes plus CRC-16 per read, 64 map entries, an entry of `0xff` meaning "this page is not redirected"), then pages 0 and 1 with command `0xf0` (32 bytes plus
+CRC-16 each; page address `page * 32` as two bytes), and builds a text record "Part:...;Name:...;Serial:...;Revision:...;Group:...;Capability:...;Variety:...;Laser:`<48-bit
+serial in hex>`;". Page A byte 0 must be `0x01` or the record is reported as "page A data not available". The Hub reader keeps the 48-bit serial after "Laser:" as the node's
+NIC value, and requires the record to name "IP27" or "IP31" (else the NIC is ~0). The 48-bit serial is the unique laser-written part serial; the family byte
+and the CRC-8 of the ROM are outside it (`devices/ds2502` has the ROM format).
+
+Which physical DS2505 variant a given node board carries, and its page contents, are not in any held vendor board document: a Library search for the part and "number
+in a can" found no vendor board-level document naming it. Unknown; would be settled by a read of a node board's ROM or a captured PROM log of its NIC string.
 
 ## Left out
 
