@@ -698,6 +698,14 @@ the master scan, not a link-up test. Established.
 
 ### What an empty window returns
 
+**Short answer (does the PROM install a machine-check handler for the XIO probe?).** No handler is installed per probe. The PROM reads each widget through its protected-read
+wrapper (`0xffb0f4b0`, leaf `0xffb5cf20`, resume point `0xffb5cf90`): before the load it records the target address range in a table of accesses allowed to fail, then
+loads. If the hardware answers with a machine check, the firmware's machine-check decision routine (`0xffa07230`) finds the address in that table and resumes the interrupted code
+with the original context (PAL_MC_RESUME, `new_context` 0), and the wrapper returns status 1 and data 0, which the caller maps to all-ones or zero. A widget-id read that returns 0
+ends the discovery of that port cleanly. The PROM reads no error or status register first, apart from testing the link-up flag in the link control/status register (bit 13) before it
+reads a link's window. **Established** (read in the PROM image); that the hardware raises a machine check rather than an error response or all-ones for an empty port is the open
+item below.
+
 Nothing in this section reads a link that is absent: row 10 is reached only for a valid link (rows 7 and 8). The protected
 read helper `0xffaeb170` returns a status and the PROM treats a non-zero status as `~0`; what the hardware sends for a read to
 an unpopulated widget window (a time-out error response, a machine check, `0xffffffff`) is unknown. Because the walk reads

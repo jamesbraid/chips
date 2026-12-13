@@ -7,6 +7,12 @@ reference is `registers.md`.
 
 Labels follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**. Nothing was measured on a board.
 
+## Short answers (SCC on the Indigo, Indy and Indigo2)
+
+- **Baud-rate input on IP22 and IP24: RTxC, not PCLK.** 3.672 MHz, divided by 16 or 32 per the formula below; WR14 bit 1 (generator source from PCLK) is never set. See [the Indy and Indigo2 section](#indy-and-indigo2-ip22-and-ip24).
+- **Registers and byte lanes.** Indigo: HPC1 window `+0xd00`, `+0xd10`, `+0xd20` (channel B control byte `+3`, B data `+7`, A control `+0xb`, A data `+0xf` in each block; [HPC1 page](../hpc1/README.md#serial-windows-keyboard-and-mouse-clock)). Indy and Indigo2: one chip at physical `0x1fbd9830` with the same four byte offsets.
+- **Interrupts.** Indigo: all serial blocks OR into INT2 local 0 bit 5 ([interrupt map](../../platforms/ip20/interrupts.md)). The keyboard is channel A and the mouse channel B of the first block ([keyboard and mouse](../../platforms/ip20/keyboard-mouse.md)).
+
 ## Sources
 
 - **Zilog, Z80C30/Z85C30 CMOS SCC Serial Communications Controller Product Specification, PS011708-0115 (2015)**, held in the Library.
@@ -53,7 +59,7 @@ frequency is therefore established as what every program assumes. Which pin carr
 held data sheet text does not fix the polarity ([questions/ip20-serial.md](../../questions/ip20-serial.md)). The public NetBSD `sys/dev/ic/z8530reg.h`
 names that bit "BRG clock taken from PCLK" when set and "from RTxC* pin or xtal osc" when clear (WR11 bit 7 chooses between a crystal and a TTL oscillator on RTxC), and
 Linux `drivers/net/hamradio/scc.c` sets the same bit with the comment "BRG source = PCLK". By those names the shipped code selects the **RTxC pin, with a TTL
-oscillator** (WR11 bit 7 clear) as the generator input, so the 3.672 MHz arrives on RTxC and not on PCLK. That is **inferred**: it rests on public driver names for the bit,
+oscillator** (WR11 bit 7 clear) as the generator input, so the 3.672 MHz arrives on RTxC and not on PCLK. The IRIX serial driver's own header names the same WR14 mask "PCLK as baud rate generator source" and the driver never sets it, which agrees: that the shipped IRIX and PROM code select RTxC is **established** (the same driver serves the Indigo, Indy and Indigo2; which board net feeds RTxC is a schematic matter, not held). The public driver names also agree,
 and NetBSD `sgimips/dev/zs.c` calls 3.672 MHz "PCLK" while programming the bit clear, so that label disagrees with the bit's own name. A model that takes the frequency
 is unaffected. Nothing was measured. Read again for this pass: PROM 5.3 Rev E `0xbfc03f6c` to `0xbfc03f88` (WR14 `1`) and `0xbfc242b0` to `0xbfc242f0`
 (time constant from `0x3807c0` = 3672000).

@@ -20,6 +20,12 @@ Pages for this board:
 - Chips on the board: [MC](../../devices/mc/README.md), [INT2](../../devices/int2/README.md), [HPC1](../../devices/hpc1/README.md),
   [WD33C93](../../devices/wd33c93/README.md), [DP8573A clock](../../devices/dp8573a/README.md).
 
+## Short answers
+
+- **Clocks and RAM (R4000 Indigo, IP20).** R4000 at a 50 MHz master clock, 100 MHz internal (R4400: 75 and 150 MHz); 8 KiB + 8 KiB primary caches (16 KiB each on the R4400); 1 MiB unified secondary cache; three SIMM groups of four, 4 MiB smallest bank, 384 MiB largest total. Grades in [Board facts](#board-facts); the machine's `hinv` shows "100 MHZ IP20" and "150 MHZ IP20".
+- **What `Config` and the tag probe must return for "1 Mbyte".** `Config.SC` (bit 17) = 0 is all the kernel reads; `Config.SS` and `Config.SB` are never tested by the sizing code (SS = 0 joint, SB = 3 for 128-byte lines is **inferred** for the hardware). The secondary tag array must answer Index Load Tag as in [secondary cache sizing](#secondary-cache-sizing-established). Tag fields: PTag bits 31:13, state 12:10, virtual index 9:7, ECC 6:0 ([tag table](#secondary-tag-and-cache-ops-r4000-manual)).
+- **Page colours.** The kernel always uses eight colours (mask 7 with 4 KiB pages), whatever the cache sizes; see the end of [Secondary tag and CACHE ops](#secondary-tag-and-cache-ops-r4000-manual).
+
 ## Board facts
 
 Labels follow [AGENTS.md](../../AGENTS.md). Sources: *R4000 manual* is the MIPS R4000 Microprocessor User's Manual, second edition
@@ -97,7 +103,7 @@ The manual gives no tag-walk algorithm. From the index rule, the index wraps at 
 
 The Indigo's line size is **unknown**. The software constants point to 128-byte lines: the kernel's `scache_linemask` and the PROM's default of 128 bytes. If the hardware line is 128 bytes, SB reads 3 (32 words); that is **inferred**. The PROM writes CPUCTRL0 from SB (16 << SB bytes, or 16 when SC is set; see [the PROM page](prom-software.md#caches-established)), so a capture of the MC CPUCTRL0 after reset would show SB. No held capture has one.
 
-What the kernel does with the size is **unknown** past storing it. `config_cache` stores `boot_sidcache_size`. The os.a member `pda.o` reads it in `initmasterpda` (reference at offset `0x504`). The colour mask `cachecolormask` is used by `map_physaddr`, `mlreset`, `is_in_main_memory` and others, but its value is absent from the objects (absolute symbol, value 0). Route: decode `initmasterpda` and the linked `cachecolormask` value from the IRIX 6.5 IP20 kernel.
+What the kernel does with the size: `config_cache` stores it in `boot_sidcache_size` (and in the primary-cache size variables the inventory prints), and `initmasterpda` reads it for the per-CPU data. It does **not** use it for page colours. The kernel sets the colour mask in `mlreset` to the largest primary-cache size an R4000 can have, 32 KiB, divided by the page size, minus one: **7** for 4 KiB pages, eight colours, selected by virtual and physical address bits 14:12 (the bits that raise a virtual-coherency exception). The mask does not depend on the secondary size or the primary size actually fitted. **Established** (IRIX source; the linked value is not in the object). A model needs only the Index Load Tag behaviour above and `Config.SC` = 0 to get "1 Mbyte" printed.
 
 ### What this changes in a model
 

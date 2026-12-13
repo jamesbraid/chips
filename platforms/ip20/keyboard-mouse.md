@@ -15,6 +15,11 @@ manual page knows what it may cite:
 
 Nothing was measured on a keyboard or mouse.
 
+## Short answers (Indigo serial keyboard and mouse)
+
+- **Key-number table and the US layout.** The 111 key numbers (0 to 110) with their US legends are [below](#keyboard-to-host); the layout the keyboard reports after reset is id 0 for US ([layout ids](#layout-ids-the-byte-after-0x6e)), and every other layout is a patch over the US map. **Established.**
+- **Mouse deltas and buttons.** Five bytes: sync `10000LMR` (0 = pressed), then X1, Y1, X2, Y2 as signed counts. The host adds the two samples per axis (IRIX: X = X1 + X2, Y = -(Y1 + Y2); the PROM then doubles both); the counts are mouse steps and the mouse's resolution is **unknown**. Button table and resync rule in [Mouse](#mouse). **Established** for the packet and the decode.
+
 ## Sources
 
 - **[public]** The reference pages keyboard(7) and mouse(7) (electrical interface, key codes, control bytes, packet) and pckeyboard(7), as
