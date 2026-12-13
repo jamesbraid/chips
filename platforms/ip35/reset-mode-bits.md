@@ -5,6 +5,8 @@ Tezro node boards (IP35, Bedrock). What sets the R10000-family processor's byte 
 stock PROMs and IRIX write, and where? Can shipped firmware make the next reset come up little-endian without a hardware change?
 Is there any host byte-order control in the node controller or its crossbar?
 
+**In one paragraph.** The R10000, R12000 and R14000 latch their mode bits (byte order, clock divisors, secondary-cache size) from the system interface at the reset edge. Neither the L1 controller nor any software register supplies them: the L1 firmware strings hold no mode-bit command, and no Hub or Bedrock register names one. The only source found is the node's boot flash, which carries the word at offset `0x64`, and that the Hub (IP27) or Bedrock (IP35) replays it onto SysAD at cold reset is **inferred**; a board strap that overrides it cannot be excluded (**unknown**). The PROM reads the same flash word again in its first instructions, writes it to Config, reads Config back and compares bits 15:0 and then 24:16; any difference stores progress code `0xb4` and tries to disable the processor.
+
 Grades follow [AGENTS.md](../../AGENTS.md): **established** is read in full from the public IRIX source, a shipped binary or a
 published manual; **inferred** is a reasoned reading; **unknown** is not settled, with the route that would settle it.
 
