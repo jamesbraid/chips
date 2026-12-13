@@ -25,6 +25,32 @@ Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as 
   request queue defaults to four entries in each of its three fields.
 - The header gives no reset value for the other registers. Those reset values are unknown.
 
+## The outgoing request queue size register (hub offset `0x7c0050`)
+
+Also searched as: MD register `0x40050`, the offset relative to the start of the MD block at `0x780000`, as an
+emulator's access log names it; `outgoing_request_queue_size` in [registers.md](registers.md).
+
+- Established (public SN1 header): the register is three 3-bit fields, one per request queue: processor interface 0
+  at 10:8, interface 1 at 18:16 and the third queue at 26:24. Each defaults to four, which is also the maximum, so
+  the reset value is `0x0000000004040400`. A request header occupies one entry.
+- Observed (boot trace of a four-processor Tezro, IP35 PROM 6.210 and IRIX 6.5.30): a write to this register
+  during bring-up, with a value equal to the reset default (from a trace summary; the raw access log is not
+  held, and the write count per boot was not recorded). Inferred: the write restores the default and changes
+  nothing.
+- Software expectation: no read-back and no completion wait follows the write in anything examined, so a model
+  that stores the value is sufficient. Unknown: whether a write above four, or a write while requests are
+  queued, resizes the queue or is ignored; the header says neither. A readback after writing values 1 to 7 on a
+  Bedrock would settle it.
+- Unknown: the PROM instruction that issues the store. The PROM's register table lists the offset (a descriptor
+  record, not a store), and no direct address formation with `0x7c` and `0x50` exists. The program counter of the
+  store in a boot trace would settle it.
+- The earlier-generation Hub keeps the same idea in `MD_MOQ_SIZE` at `0x2000a0`, with reply-queue size at 13:8 and
+  request-queue size at 4:0; IRIX source for that Hub writes the default `0x3212` from the boot PROM
+  (`MMS_RESET_DEFAULTS`) and the kernel's per-node init later writes `0x3012`, with the comment that the reply queue
+  is reduced to avoid overflow corruption (IRIX source, hub initialisation and the PROM memory-directory setup;
+  established for the Hub, not transferable to Bedrock, which has no such header in IRIX source). See
+  [the Hub memory and directory page](../hub_md/README.md).
+
 ## Banks and sizes
 
 - A node has eight software banks of 1 GB. Software bank n starts at node offset n gigabytes.

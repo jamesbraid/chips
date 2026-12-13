@@ -1,9 +1,10 @@
-# IP35 boot: five register accesses that read like noise
+# IP35 boot: four register accesses that read like noise
 
 Question. During a Tezro or Fuel boot the PROM and the IRIX kernel make a handful of accesses to Bedrock and PIC
 registers that no public header explains. What is each register, what does the code writing it need back, and
 what does a failed configuration read at the PIC look like to the processor? Observed in boot traces of a
-four-processor Tezro (PROM 6.210, IRIX 6.5.30) and a one-processor Fuel; the traces show addresses and counts only.
+four-processor Tezro (PROM 6.210, IRIX 6.5.30) and a one-processor Fuel; the traces show addresses and counts only. The memory-directory request-queue-size write is now on
+[the Bedrock memory and directory page](../devices/bedrock_md/README.md).
 
 Labels: established (read in full in the shipped binary or a public source), inferred (reasoning given), unknown
 (settling read named). PROM addresses are payload offset plus `0x1fc00000`.
@@ -51,14 +52,6 @@ Bridge-family names are from the public OpenBSD xbridge header and are hints for
   memory-directory header says refresh is off after reset and the first DIMM operation is a mode-register write.
 - Unknown: the Bedrock meaning of each bit (the extended-mode select would sit in address bit 13) and why the two
   halves differ in burst length.
-
-## 4. Memory-directory request queue size
-
-- Established: hub offset `0x7c0050` is the outgoing request queue size: three 3-bit fields at 10:8, 18:16 and
-  26:24, each defaulting to its maximum of 4, so the reset value is `0x0000000004040400`.
-- Inferred: a write of exactly that value during hub initialisation is a write-back of the default.
-- Unknown: the writer. No address formation `lui 0x7c` or `lui 0x1fc` with immediate `0x50` exists in the PROM
-  payload or the IRIX kernel. The program counter at the store settles it.
 
 ## 5. Failed configuration reads at a PIC
 

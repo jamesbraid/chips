@@ -46,7 +46,10 @@ register stays unknown and the header's default constants are graded inferred.
 - **Refresh control.** Enable at bit 63, a twelve-bit counter at 23:12 and a twelve-bit threshold
   at 11:0. The header's default is `0x400`.
 - **Outgoing queue size.** Reply queue size at 13:8 and request queue size at 4:0. The header's
-  default is `0x3212`.
+  default is `0x3212`. The PROM writes that default; the IRIX kernel's per-node initialisation then writes `0x3012`
+  (reply size 0x30, request size 0x12) to avoid queue-overflow corruption (IRIX source, node hub initialisation;
+  established). The Origin 300/Tezro equivalent, reported by an emulator log as "MD register `0x40050`", is a
+  different layout at hub offset `0x7c0050`: see [the Bedrock memory page](../bedrock_md/README.md).
 - **One-wire control.** Two seven-bit phase fields, a ten-bit pulse field at 19:10, an eight-bit
   sample field at 9:2, a done bit at 1 and a read-data bit at 0. The header's own mask for the
   first phase field contradicts its shift, so the position of the second phase field (26:20) is
