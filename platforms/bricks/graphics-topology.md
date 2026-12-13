@@ -81,9 +81,13 @@ What would settle each unknown: `hinv -vm` and the PROM `hinv -v` of an Onyx 300
 number, the heads' board records, the hardware-graph brick name); `l1cmd` or `cfg v` from the rack's L2 against the
 V-brick (the type letter); the V-brick midplane identity EEPROM name; a read of the V-brick Xbridge's per-link status
 registers from the PROM monitor (widgets 8 to 15 alive and present bits). For the N-brick pipe widget: the same
-listing from an Onyx 3000 with an N-brick.
+listing from an Onyx 3000 with an N-brick. Unknown: the widget number of the N-brick's pipe, would be settled by that listing (an `hinv -vm` of an Onyx 3000 with an N-brick).
 
 ## Question 3: the graphics console keyboard
+
+Short answer: USB, on the I-brick's OHCI controller (widget 15, PCI slot 5), not PS/2 on an IOC3 and not on the G-brick
+or L2 (rows 1 to 5; established as printed, the IOC3 non-use inferred). This holds for the Onyx 3000, Onyx 3200 and
+Origin 3200 graphics consoles, which share the I-brick.
 
 A graphics console (`console=g`) needs a keyboard. The I-brick's base I/O (the board the Origin 3000 architecture
 guide calls IO7) carries an IOC3, so the question is whether the keyboard is the IOC3's PS/2 port, a USB keyboard on

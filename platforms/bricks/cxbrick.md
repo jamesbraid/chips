@@ -274,6 +274,27 @@ its node and router links. The Origin 350 and Origin 300 inventories print one n
 such as `001c01`, and nothing retained shows how the four Cx nodes appear in `hinv`, `klconfig`
 or the module-and-slot path. Route: a Cx-brick inventory with the `slab` paths.
 
+### Slots, board records and IP59
+
+- **How many module or slot numbers a Cx-brick occupies.** One brick takes one rack slot (its lowest rack unit, above), but
+  the IP35 PROM forms one module id per node board: bays *b* to *b* + 3 for node positions 0 to 3, and *b* for the router,
+  letter `r`. Its duplicate rack-and-bay check compares only the 16-bit module id (rack, bay, type packed) of the type
+  `0x11` board record of each NASID, so four bays count as four ids and a Cx-brick whose bays overlap another brick's is
+  refused ([module-id page](../ip35/prom-module-ids.md)). Established for the PROM; the controller's own numbering is the
+  inferred item below.
+- **KLCONFIG board type.** Every IP35 node board record the PROM builds, IP53 and IP59 alike, gets board type `0x11` (class
+  CPU `0x10` plus type 1) at record offset 5; the same constant is the SN0 node board type in the IRIX source headers
+  (`KLTYPE_IP27`). Established (both record constructors in PROM 6.210 store it). No field of the record depends on the
+  IP59 name.
+- **IP59 against IP53.** In the six-row node-board name table (names `IP53_4CPU`, `IP53_2CPU`, `IP53_1CPU`, then
+  `IP59_*`, socket masks `0x0f`, `0x05`, `0x01`) the IP59 rows differ from the IP53 rows only by the name string
+  ([the name-table question](../../questions/ip35-prom-cpu-config-table.md)). The users of the table were not traced.
+- **Does anything tie IP59 to a Cx-brick?** The Cx-brick addendum and the kernel's fallback name for an unreadable board
+  EEPROM both say `IP53`, never `IP59`. The only thing found that does tie them is the IRIX `topology` script, which reads
+  the node board names `IP53` and `IP59` alike and calls a node whose only board is one of those, with no interface board,
+  an Origin 3900. Nothing in the PROM or the kernel was found that names a Cx-brick for IP59 (bounded search; the controller
+  firmware was not read). Inferred that IP59 is a faster Cx-brick node board.
+
 ### Brick type letter 6 in the PROM and kernel
 
 **Established** (public header). Linux 5.3 `arch/ia64/include/asm/sn/l1.h`, line 18, defines

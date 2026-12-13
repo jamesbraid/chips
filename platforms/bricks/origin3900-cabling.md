@@ -10,6 +10,19 @@ Cx-bricks; above 16 it requires the level-2 R-bricks to share one set of Cx port
 it, and (sufficient, not shown necessary) one column-to-port map per plane on the level-3 R-bricks (section 5). Within what it accepts, the port choice decides which
 NASIDs each Cx-brick gets, so it is visible to the PROM and to the operating system.
 
+Short answers.
+
+- **G and H cables, A and F pairs (6 to 16 Cx-bricks).** G (port 7) and H (port 8) go one to each R-brick of the pair;
+  which R-brick port a cable lands on is **unknown** (no held document prints it), settled by a 3900 `hinv` or `topology`
+  listing with router ports. The PROM accepts any port. A goes to A and F to F between partners (section 5). Eight Cx-bricks
+  on two R-bricks: each Cx-brick has one cable to each R-brick, 16 cable ends on 16 ports (section 3, established).
+- **Above 16 Cx-bricks (18 to 32, 512 processors).** Two planes, each of 8 level-2 R-bricks and 4 level-3 R-bricks, so 24
+  R-bricks: 16 level-2 and 8 level-3. Level-2 R-bricks carry the Cx-bricks of a column, the other four ports go to the plane's
+  level-3 R-bricks. Every R-brick carries the MetaRouter flag alone (section 3, section 5).
+- **Same graph as a 3800 of equal hub count?** No, at any size from 8 to 32 Cx-bricks (section 6, inferred by graph
+  comparison). A Cx-brick router has four external ports (A, F, G, H = 1, 6, 7, 8) and four internal node links (ports 2
+  to 5); a 3800 rack router sends port 7 sideways to a neighbouring rack, where a Cx-brick sends both G and H up.
+
 Related: [size ladder](size-ladder.md), [Cx-brick](cxbrick.md), [R-brick](rbrick.md), [PROM on MetaRouter systems](../ip35/metarouter-route-and-roles.md).
 Grades as in [AGENTS.md](../../AGENTS.md): **established** (a document says or draws it), **inferred** (reasoning,
 arithmetic, or a PROM replay: the shipped code run over a graph built here, which says what the PROM accepts, not what
