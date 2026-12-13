@@ -7937,7 +7937,7 @@
 {"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-established","grade":"named-only","row":32808,"section":"Memory sizing and the bank registers (`established`)","state":"To do"}
 {"doc":"devices/pic1/README.md#memory-banks-and-sizing","grade":"named-only","row":32809,"section":"Memory banks and sizing","state":"To do"}
 {"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-established","grade":"named-only","row":32810,"section":"Memory sizing and the bank registers (`established`)","state":"To do"}
-{"doc":"platforms/ip20/README.md#secondary-tag-and-cache-ops-r4000-manual","grade":"named-only","row":32811,"section":"Secondary tag and CACHE ops (R4000 manual)","state":"To do"}
+{"doc":"platforms/ip30/reset-byte-order.md#5-what-a-little-endian-processor-would-see-through-heart-xbow-and-bridge","grade":"named-only","row":32811,"section":"5. What a little-endian processor would see through HEART, Xbow and Bridge","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":32814,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":32815,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":32818,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
@@ -12405,7 +12405,7 @@
 {"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-established","grade":"named-only","row":50479,"section":"Memory sizing and the bank registers (`established`)","state":"To do"}
 {"doc":"devices/pic1/README.md#memory-banks-and-sizing","grade":"named-only","row":50480,"section":"Memory banks and sizing","state":"To do"}
 {"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-established","grade":"named-only","row":50481,"section":"Memory sizing and the bank registers (`established`)","state":"To do"}
-{"doc":"platforms/ip20/README.md#secondary-tag-and-cache-ops-r4000-manual","grade":"named-only","row":50482,"section":"Secondary tag and CACHE ops (R4000 manual)","state":"To do"}
+{"doc":"platforms/ip30/reset-byte-order.md#5-what-a-little-endian-processor-would-see-through-heart-xbow-and-bridge","grade":"named-only","row":50482,"section":"5. What a little-endian processor would see through HEART, Xbow and Bridge","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":50485,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":50486,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"named-only","row":50489,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"To do"}
@@ -15747,7 +15747,7 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":66475,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":66478,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":66487,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
-{"doc":"platforms/ip20/README.md#secondary-tag-and-cache-ops-r4000-manual","grade":"named-only","row":66496,"section":"Secondary tag and CACHE ops (R4000 manual)","state":"To do"}
+{"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":66496,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"named-only","row":66497,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66498,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"understood","row":66499,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}

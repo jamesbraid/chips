@@ -10,7 +10,7 @@ map is in [registers.md](registers.md) and [registers.toml](registers.toml). Lab
 Not in this page: the internals of the Ethernet chip ([seeq_8003](../seeq_8003/README.md)), the WD33C93, the Z85C30, the real-time
 clock, the interrupt controller and the DSP firmware interface. This page records only what the HPC1 wires to them.
 
-## Short answers (HPC1 and HPC1.5, Indigo IP12 and IP20)
+## Short answers
 
 - **Receive descriptor, what the chip writes back.** On a completed frame the HPC clears word 0 bit 31 (the "receive owned" flag the
   driver set when it armed the descriptor) and replaces bits 12:0 with the count of buffer bytes left unused; the next frame
