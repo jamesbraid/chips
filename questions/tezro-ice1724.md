@@ -57,19 +57,7 @@ Five questions about the driver's path to the chip. No answer rests on a run of 
 IC Ensemble *ICE1724 (Envy24HT)* preliminary Rev. 0.91, 11/05/01 ("ICE DS"); TI *PCI2050 PCI-to-PCI Bridge Data Manual*
 SCPS053B ("TI DS", the PCI2050B manual agrees on these registers); the public Linux `sound/pci/ice1712` driver (Linux 7.2-rc7).
 
-1. **Writes to CCS `0x1b` and MT `0x17`.** What the driver sends is **established**; what the chip does with it is
-   **inferred**. The driver has no byte store to either offset. `mad_set_eeprom` (`0x2f54`) assembles EEPROM bytes 10 to 12
-   into bits 23:0 of one register and stores it with a single `sw` at CCS `0x18` (`0x2fe4`), so bits 31:24, which land on
-   CCS `0x1b`, are zero. `mad_start_dma` (`0xe48`) stores `count - 1` with a single `sw` at MT `0x14` (`0xf98`), so MT `0x17`
-   carries bits 31:24 of `count - 1`, zero for any buffer under 64 MiB. Both are the fourth byte of a 32-bit store, as
-   suspected. Word stores keep the register's byte order; only byte and halfword accesses use the offset-xor-3 and xor-2
-   lane rule, so these two bytes are not xor-3 images of some other byte register. ICE DS p. 4-9 makes CCS18 a 24-bit
-   register (bits 22:0 defined) and p. 4-3 allows byte, word or dword CCS access; the MT14 count uses bits 18:0 (p. 4-19).
-   The datasheet map has nothing at CCS `0x1b` or MT `0x17`, and states neither the write effect nor the read value.
-   The reasoning for "ignored" is that an unassigned lane has no storage to update, and a write of zero is the
-   reset value of any register that might sit there, so no outcome differs for this driver. Read value of those bytes: **unknown**. The driver was not searched
-   exhaustively for reads of CCS18 or MT14 as words; the position code reads MT10, MT24 and MT40. Would settle it: a
-   measurement on a real part, or a datasheet revision that defines the lanes.
+1. **Writes to CCS `0x1b` and MT `0x17`.** Answered in [the ICE1724 page](../devices/ice1724/README.md#unassigned-bytes-ccs-0x1b-and-mt-0x17-writes-from-32-bit-stores).
 2. **BARs 2 and 3 (config `0x18`, `0x1c`) size-probed.** Answered on [the ICE1724 page](../devices/ice1724/README.md#pci-configuration-space-base-address-registers).
 3. **Subsystem ID, EEPROM, converter and codec parts on the Tezro: unknown.** `mad_dd.o` carries no per-board table. Its
    only board test is the sub-device word (config `0x2e`) against `0x3630` (`mad_create_subsys`, `0x28c`..`0x294`): equal

@@ -341,6 +341,25 @@ Each is something a reader must settle. The working reading is the one the rest 
 | The interrupt line register is headed with the capability pointer's name. | Offset 3Ch, as Table 3-1 shows. |
 | The "hardware configuration control" register at 0x60 has no description; the pin table cites bit 7 of PCI61. | Unknown; CCS05 bit 7 carries the same strap. |
 
+## Unassigned bytes: CCS 0x1b and MT 0x17 (writes from 32-bit stores)
+
+Question: does the chip ignore writes to CCS `0x1b` and MT `0x17`, the fourth byte of 32-bit writes to the 24-bit CCS18 (GPIO direction) and MT14 (playback
+count) registers? What the driver sends is established; what the chip does is inferred; the read value is unknown.
+
+- **Established (IRIX `mad_dd.o`, IP35 build).** The driver has no byte store to either offset. `mad_set_eeprom` (`0x2f54`) packs EEPROM bytes 10 to 12 into bits 23:0
+  of one word and stores it with a single word store at CCS `0x18` (`0x2fe4`), so the byte that lands on CCS `0x1b` is zero. `mad_start_dma` (`0xe48`) stores
+  `count - 1` with a single word store at MT `0x14` (`0xf98`), so MT `0x17` carries bits 31:24 of `count - 1`, zero for any buffer under 64 MiB. Word stores keep the
+  register's byte order; only byte and halfword accesses use the offset-xor-3 and xor-2 lanes.
+- **Established (datasheet).** The ICE1724 datasheet (preliminary Rev. 0.91, 2001-11-05) makes CCS18 a 24-bit register with bits 22:0 defined (p. 4-9),
+  allows byte, word or dword CCS access (p. 4-3), and defines MT14 with bits 18:0 used (p. 4-19). It has nothing at CCS `0x1b` or MT `0x17` and states neither a
+  write effect nor a read value.
+- **Public driver.** Linux `ice1724.c` reads the GPIO direction with a dword access and masks the playback size to 24 bits when it reads it; it writes the playback size
+  as a halfword plus a byte at `+2` (24 bits) and leaves a commented-out dword store, so Linux never writes `+3` either. This agrees with the 24-bit reading but does not
+  state the chip's behaviour.
+- **Inferred.** The chip ignores the write: a lane with no storage has nothing to update, and the value written is zero, which is the reset value of anything that might
+  sit there, so nothing the driver does can tell. A model should accept and discard the byte, and log it.
+- **Unknown.** What the two bytes read back. Would be settled by a read on a real part, or a datasheet revision that defines the lanes.
+
 ## Questions
 
 Register layout, access types and reset values come from the vendor datasheet (see `devices/ice1724/registers.toml`). Still unknown: the

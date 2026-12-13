@@ -206,7 +206,7 @@ Corrections found while tagging. These are not fixed here.
   the revision only (devices/dm8/README.md).
   Settled-unknown 2026-11-26: needs a document or source we do not hold. What would settle it: a published `lspci -vv` or EEPROM dump of a DM8, or an SGI parts list.
 - **ICE1724 register contract.** Offsets, widths, access types, reset values and field layouts come from the preliminary vendor datasheet (devices/ice1724/registers.toml; the facts that do not fit a table are in devices/ice1724/README.md). The rate-to-code table is read in full there.
-  Answered from the binary and the published manuals, with grades: the 32-bit stores that touch the unassigned CCS `0x1b` and MT `0x17` bytes, BARs 2 and 3, D3hot to D0, the Tezro board's unknown subsystem and codec parts, are in questions/tezro-ice1724.md; the TI PCI2050 upper prefetchable registers are on platforms/ip35/tezro-ti-bridge.md.
+  Answered from the binary and the published manuals, with grades: BARs 2 and 3, D3hot to D0, the Tezro board's unknown subsystem and codec parts are in questions/tezro-ice1724.md; the unassigned CCS `0x1b` and MT `0x17` bytes are in devices/ice1724/README.md; the TI PCI2050 upper prefetchable registers are on platforms/ip35/tezro-ti-bridge.md.
   Unknown: the DMA size unit against the driver's frame count, the soft-reset effect, the effect of `MT+0x19`
   and `MT+0x05` bit 7 on this chip. Next: re-read `mad_start_dma` (`0xe48`) against the datasheet's dword units.
 - **DM8 converter identities.** *[settled-unknown 2026-11-26; route was: missing source: a board photograph or parts list; public AKM datasheets for the field meanings]* AK4381, AK4355 and AK5380 are leads from a sibling board's public
