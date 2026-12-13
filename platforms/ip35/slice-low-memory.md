@@ -5,6 +5,8 @@ each processor's exception vectors to low memory at addresses that depend on the
 address bits does the node controller change for a slice's low-memory accesses, over what range, for which access
 types, does the processor interface or the processor core do it, and how does the cached alias (CALIAS) fit?
 
+Also searched as: PI low memory, UALIAS, CALIAS, per-slice vectors, `PI_CALIAS_SIZE`, Origin 350, Tezro, IP53 slice XOR, interface 1 processors. For which access types the remap applies (instruction fetch, cached, uncached, DMA), who applies it and the reset state, see the table below.
+
 Grades: **established** (read in the named bytes, or a published source states it), **software expectation** (shipped
 code relies on it; the code is established, the hardware behaviour is not), **inferred** (reasoned, reasoning given),
 **unknown** (route to settle it given). No Bedrock specification is held and no hardware read is recorded, so a statement

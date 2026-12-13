@@ -10,6 +10,19 @@ Related: [stall note](prom-l1-link-and-delay-loop.md), [lead test](prom-lead-tes
 
 **The PROM does not choose the host port. It reads it from the hub: the low four bits of the I/O interface's widget control register (`II_WCR`, node offset `+0x400020`, seen as `+0x1400020` locally and `+0x1c00020` through the node alias), and then configures the crossbar around that number.** No brick-type, board-class or KLCONFIG table that maps to a port number was found. (Established for the reads and the use; "no table exists" is inferred, since a table-driven reset write of the register is not excluded, see 3.)
 
+## Short answers for the Fuel, Tezro and Onyx 350 asks
+
+Also searched as: host widget, G2, V12, VPro host, widget 10, widget 11 (0xb), brick type 7, Origin 350, Fuel, Onyx 350.
+
+- **Does the PROM pick the port from the brick type, module class or board, and what does it do for type 7?** No. It reads the hub's own widget id from `II_WCR` bits 3:0
+  (`0x1fc53208`, `0x1fc454f4`) and uses it for the crossbar set-up at `0x1fc4dcd8`. Brick type `'7'` goes through the classifier at `0x1fc68ba0`, which returns 1; that class is used for
+  memory, partition and discovery decisions and not for the crossbar port. Established.
+- **Is the host a G2 sits on data-driven (widget 10 or 11)?** Yes in the sense that nothing is hard-coded: the hub id read at run time decides (the PROM's only special case is id 10, which makes 11 the other port), and the
+  graphics widget is found by its own widget number. Observed ids: Tezro 0xa, Fuel 0xa, Origin 300 0xa, Onyx 350 graphics blade 0xb; the Origin 350 and Onyx4 host ids are inferred, see below.
+- **What must the Fuel's Bedrock side provide before the V12 is attached?** `II_WCR` bits 3:0 reading 0xa; a crossbar at widget 0 whose link 10 is alive and master; the interrupt-pending-modify register at the processor interface
+  accepting a widget's interrupt write; and the graphics widget at window 13 ([graphics attach](graphics-widget-attach.md)). The
+  hub id is whatever the register returns, so the model's choice is final (section 3).
+
 ## 1. Where the number is read and used
 
 | Fact | Grade | Where |
