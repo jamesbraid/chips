@@ -614,6 +614,19 @@ spurious read response. **Error header 1**: 6:0 command, 18:8 supplemental, 30:2
   `0xffffff` to `+0x1f8` and clears bit 28 of `+0x138`.
 - **Network interface error interrupt.** `hubni_eint_init` connects the handler with vector 126 (established: the
   constant is in the call). The handler is shared with the remote-partition cleanup path.
+  Does level 126 keep firing after the tolerated "link reset due to other partition reset" notice? The handler
+  (`hubni_error_handler_nasid`, `kernel.o` `0x18d20` to `0x18ec0`) reads the error word (`+0x680100`), the port status
+  (`+0x680000`) and reset enable (`+0x680010`), reads the clear word `+0x680120`, calls the partition-id routine and
+  `ni_port_down_reset`, and stores nothing to the error word, to a processor-interface or I/O-interface mask or pending
+  register, or to any other interrupt-control register; it has no repeat-count guard (read from the object; established
+  for what it touches). The only thing that can quiet the line is therefore the clear-word read. That read clears the
+  latch on the Hub, but it has not been measured on Bedrock, so that the line stays quiet after a tolerated notice is
+  **inferred**; one NUMAlink port reset on a running machine, watching `+0x680100`, `+0x680120` and the level 126 pending
+  bit afterwards, would settle it. The separate path `check_ni_errors_nasid`, reached from the bus-error and
+  processor-interface and I/O-interface handlers, does store zero to the error word. With a partition id above zero the
+  tolerance widens to any error bit in 52:24. The IRIX 6.5.7 SN0 source connects the same vector (`hubni_eint_init`,
+  interrupt 62 on base level 64) and its handler always treats a link error as fatal. The other state the bus-error
+  handler reads (reset enable, error status, broadcast pending) is listed in the network-interface bullet above.
 
 ### Does the network error interrupt (vector 126) keep firing after the tolerated notice, and does error bit 52 latch on a refused reset?
 
