@@ -1,6 +1,6 @@
 # Neterion Xframe 10-Gigabit Ethernet controller
 
-The Neterion Xframe, formerly S2io, is a 10-gigabit Ethernet controller on PCI and PCI-X add-in cards. SGI sold one such card as its 10-Gigabit Ethernet Network Adapter. Its register and layout constants are in [devices/xframe/registers.md](registers.md), generated from [devices/xframe/registers.toml](registers.toml). Each item there carries its grade and its source.
+The Neterion Xframe (the Xframe I, formerly S2io) is a 10-gigabit Ethernet controller on PCI and PCI-X add-in cards. SGI sold one such card as its 10-Gigabit Ethernet Network Adapter, and its IRIX driver is called xg (the driver object is named `if_xg`, built on Neterion's hardware layer). Its register and layout constants are in [devices/xframe/registers.md](registers.md), generated from [devices/xframe/registers.toml](registers.toml). Each item there carries its grade and its source.
 
 This page holds what the constants table cannot: the product boundary, the interrupt chain, link state, the receive path, the byte-order rules, the watchdog the IRIX driver runs, and what is still unknown.
 
@@ -24,7 +24,15 @@ A software expectation is not a measurement. Where the held sources disagree, or
 
 **Delivery.** The OpenBSD driver uses legacy PCI INTx, one line at attach (inferred). The Linux driver supports INTA, MSI and MSI-X and defaults to MSI-X. The `XMSI_ADDRESS` register and its swap-enable bits carry the MSI setup (inferred). Whether MSI reaches the CPU through the Bridge is unknown.
 
-**Level or pulse, and the clear rule.** Whether each interrupt status is level or pulse, and what clears it, is unknown. The drivers write masks, and the timing is not in the held sources.
+**Level or pulse, and the clear rule.** Whether the card's INTx pin is a level that the card itself drops, or a pulse, is unknown, and the held sources do not measure it. The IRIX driver gives the guest-side sequence (established, from the whole interrupt routine of the 6.5.30 xg object):
+
+1. On entry it takes its lock. If the interface is running it writes all ones to the general interrupt mask at offset `0x8` (masks every source).
+2. It reads the general interrupt status at offset `0x0`. A zero value means the interrupt is not this card's, and it goes straight to step 5.
+3. It acknowledges receive and transmit traffic by writing ones back to the two traffic status words (`0x8f0` receive, `0x8e0` transmit). It checks the top bit of the general status for the ECC source. A fatal error leaves the card masked.
+4. It services the transmit and receive rings, at most two passes.
+5. It writes zero to the general interrupt mask, which unmasks every source.
+
+So a guest sees the pin go high, then (if the card drops the pin when its mask is set) low at step 1, and high again at step 5 if a cause is still pending. Whether the card does deassert on a mask write, and whether a status bit stays latched while masked, is a software expectation only (inferred). Nothing here shows the pin dropping on the traffic-status write alone.
 
 **The chain for the scheduled interrupt.** The IRIX driver arms a periodic timer, `SCHEDULED_INT_CTRL`, with its enable bit set. The timer raises an interrupt with no traffic and no link change. That interrupt reaches the processor through this chain (inferred):
 
@@ -32,7 +40,7 @@ A software expectation is not a measurement. Where the held sources disagree, or
 2. The TXPIC roll-up bit, `PIC_INT_TX`, reports it in the PIC interrupt status.
 3. The general interrupt status bit `GEN_INTR_TXPIC` reports it to the host.
 
-The driver unmasks the source by clearing the PIC mask and the TXPIC leaf mask. The public drivers enable a general mask word by writing zero to it. The bit number of `GEN_INTR_TXPIC` and the offset of the PIC status word are not in the held sources (unknown).
+The driver unmasks the source by clearing the PIC mask and the TXPIC leaf mask. The public drivers enable a general mask word by writing zero to it, and the IRIX driver does the same at the end of every interrupt (see above). The general interrupt status is at offset `0x0` and the general mask at `0x8` (established, from the IRIX driver's accesses; the public Linux register header agrees). The offset of the PIC status word is not in the held sources (unknown).
 
 The scheduled source does not touch the GPIO link source or the MAC link latch (inferred, from the IRIX driver's behaviour). It therefore keeps the watchdog fed without a carrier change.
 
@@ -56,7 +64,13 @@ The IRIX driver keeps a software idle counter. Each interrupt entry clears it. A
 
 ## Receive path
 
-**Interrupt coalescing.** The public Neterion driver picks a frame-count band from a bandwidth sample (inferred). The lowest band interrupts once per frame. The coalescing setting is a ceiling on how long a receive interrupt may wait. It does not impose a minimum delay (inferred). The register that holds the band values is not named in the held sources.
+**Interrupt coalescing.** The card holds receive coalescing in the receive traffic interrupt (RTI) memory, a small indexed table written through three registers: command at `0x19b8`, data 1 at `0x19c0`, data 2 at `0x19c8`. The IRIX driver writes data 1 and data 2, then writes the command value `0x1010000` (strobe bit `0x10000`, table index in the low bits) to the upper word of the command register, and polls the strobe bit until it clears (established, from the driver's table-load routine).
+
+- **Fields.** Data 1 holds the timer value in bits 60:32, the utilisation-range enable bit 25 (always set by the IRIX driver), the utilisation-based enable bit 24, and three utilisation ranges A, B and C at shifts 16, 8 and 0. Data 2 holds four 16-bit frame counts A, B, C and D, A in bits 63:48 down to D in bits 15:0 (established, from the table-load routine's field packing).
+- **What a band means.** The card measures link utilisation, as a percentage of line rate, over a sample period and picks the band whose range holds the measurement: band A below range A, B below range B, C below range C, D above (inferred from the driver's field names and the Linux driver's use of the same table; the card's comparison is not read from a manual). The band's frame count is the number of received frames after which the card raises a receive interrupt without waiting for the timer. A larger count means fewer interrupts. A count of zero turns the count trigger off for that band and leaves only the timer (the shipped `xgcmd.options` file says a range is active when its count is non-zero; established for that documented behaviour, inferred for the silicon). The count is therefore a ceiling on interrupt delay by frames, as the timer is a ceiling by time. Neither imposes a minimum delay (inferred).
+- **What "link utilisation" is.** It is the figure the card's MAC keeps in its link-utilisation register (offset `0x2170`, with the receive and transmit sample periods coded in 4-bit fields programmed by the driver from its `tmac_utils_period` and `rmac_utils_period` settings; the driver also writes `0xa00000` to it at card initialisation). The driver never reads the figure back. It only converts the configured percentage into frame counts. What the period codes mean in microseconds, and how the card rounds the percentage, is unknown.
+- **Driver defaults** (established, from the parameter table in the driver's data section): receive ranges 1, 5 and 10 percent; receive frame counts 1, 32, 64 and 128; utilisation-based enable 0; receive timer 330; transmit ranges 8, 12 and 16 with counts 16, 32, 64 and 128 and timer 990; receive utilisation period 2 and transmit period 5; scheduled-interrupt timer 500000.
+- **What the driver actually programs.** At card start and on every MTU change the driver recomputes the counts (established). The timer value is `rx_utilz_timer_val * K / 1000`, where K is `0x2038`, `0x30d8` or `0x40f0` for the three PCI bus speed classes; 330 gives 5485 for the third class. Count A is the configured A, which the driver then adapts: after each sample period of at least two system ticks, if fewer than 36 interrupts were taken it lowers count A by one (not below 1), otherwise it raises it by one (not above 16), and reloads the table. Counts B, C and D are computed from the period, not copied from the configuration: B is `T * rangeB * 1000 / (MTU * 10)`, C is `T * rangeC * 2000 / (MTU * 10)` and D is `T * P * 3000 / (MTU * 10)`, each at least 1, where T is `{6, 25, 102, 409, 819, 1600, 6600, 13100, 26600, 52400, 104900, 209700, 419400, 839900, 1700000}` indexed by the receive utilisation period, and P is 15 (30 for jumbo frames). At the default period 2 (T = 102) and MTU 1500 this gives counts 1, 34, 136 and 306 for ranges 1, 5 and 10 percent. For jumbo frames the driver doubles ranges B and C (an MTU 9000 case gives ranges 1, 10 and 20 and counts 1, 11, 45 and 102; arithmetic by hand, not a captured run).
 
 **Ring refill.** Both public drivers refill a live receive ring by setting the descriptor's ownership bit in host memory. Neither writes a register to do it. Both acknowledge the receive traffic interrupt before the refill (inferred). How the card notices a refilled descriptor is not described in the held sources (unknown).
 
@@ -64,9 +78,41 @@ The IRIX driver keeps a software idle counter. Each interrupt entry clears it. A
 
 **DMA channels.** The guide says the card has 16 DMA channels, 8 for reading and 8 for writing (established, 007-4669-003 printed p. 2). The held sources do not say how reading and writing map onto the transmit and receive paths (unknown).
 
-**Five-buffer mode.** The IRIX driver selects ring mode 2, `RING_MODE_5`, when the MTU is set to jumbo size (inferred). A five-buffer descriptor is 64 bytes, with three control words and five buffer pointers (inferred, from the public driver's layout). The public driver supports the general rule that the card splits a frame by protocol layer, and that the payload may run on across the last three buffers (inferred). The exact buffer placement is not corroborated by any held public source, so it is unknown. Ring mode 0 is the one-buffer form. Ring mode 1 is the three-buffer form, which the IRIX driver does not select (inferred).
+**Jumbo frames and the ring.** There is no separate jumbo ring. The IRIX driver keeps one receive ring by default (`rx_ring_num` default 1, up to 8) and, when the MTU is above 1500, switches that ring to the five-buffer form by setting ring mode 2 (`RING_MODE_5`) in the receive ring control register. For MTU 1500 or less it uses the one-buffer form (established, from the driver's configuration routine). A jumbo buffer is about 9746 bytes (an MTU of 9000 plus the buffers' fixed extras), taken from a 16 KB cluster.
 
-Two placements are unknown. The first is how the card classifies and places the first fragment of a datagram. The second is where a VLAN-tagged frame's header goes. The public driver shows a VLAN tag bit, but the held sources do not say whether the card's layer split moves an 18-byte header into the 14-byte first buffer (unknown).
+**Five-buffer mode and header split.** A five-buffer descriptor is 64 bytes: the control word holding the buffer 3 and 4 sizes and the host index comes first, then the control words with the buffer 0, 1 and 2 sizes, then five buffer pointers (inferred, from the OpenBSD and Linux layouts; the IRIX driver builds the same words). The IRIX driver posts a jumbo receive buffer as follows (established, from the driver's buffer-posting routine):
+
+| Buffer | Size | Where it points |
+|---|---|---|
+| 0 | 14 bytes | start of the first mbuf (the Ethernet header) |
+| 1 | 128 bytes | the same mbuf, 14 bytes in (room for IP and TCP or UDP headers) |
+| 2 | payload mbuf length minus 8 | the second mbuf |
+| 3 | 4 bytes | end of the payload mbuf |
+| 4 | 4 bytes | end of the payload mbuf, after buffer 3 |
+
+The card splits by protocol layer: link header into buffer 0, the network and transport headers into buffer 1, and the rest of the frame into buffer 2 and, if it overflows, buffers 3 and 4 (inferred; the IRIX posting matches this, and the Linux driver reassembles a frame as buffer 0 followed by buffer 2 with buffer 1 left unused in its three-buffer mode). The host decides which frame it has by reading the classification bits in the receive descriptor's first control word: `0x80` VLAN-tagged, `0x10` IPv4, `0x08` IPv6, `0x04` IP fragment, `0x02` TCP, `0x01` UDP, and the transfer code in bits 15:12 (established for the IRIX reads; inferred for the card's use of them). The two checksum fields hold `0xffff` for a good checksum.
+
+How the IRIX driver treats a received frame (established, from its completion and mbuf-building routines):
+
+- **TCP or UDP over IPv4.** The driver reads the IP header, including the fragment field and the UDP checksum field, from the first mbuf, so the headers must be in buffers 0 and 1. It marks the frame checksum-good only when both checksum fields read `0xffff`. A TCP or UDP frame that is not marked good is passed up with an error status and is then dropped by the Ethernet input code unless a packet filter is listening. That is what makes every TCP segment disappear when a model leaves the checksum fields at a value other than `0xffff`.
+- **Non-IP frames, such as ARP.** The driver does not look for headers in buffer 1. It pulls up to 144 bytes from the payload mbuf into the first mbuf, and frees the payload mbuf if that empties it. It accepts a payload length of zero. The length of the first mbuf is the sum of the buffer 0 and 1 sizes, and the payload mbuf's length is the sum of the sizes of buffers 2, 3 and 4 (inferred from the length arithmetic). IRIX does not show whether the card puts such a frame's body after the 14-byte header into buffer 1 or into buffer 2, and either lands correctly because of the pull-up, so the real placement is unknown.
+- **What the real card reports in five-buffer mode** for the checksum fields and the classification bits of a frame that is split by layer is unknown. Only a capture from the card would settle it.
+
+Ring mode 0 is the one-buffer form. Ring mode 1 is the three-buffer form, which the IRIX driver does not select (inferred).
+
+One placement is still unknown: where a VLAN-tagged frame's header goes. The IRIX driver tests the VLAN bit but the held sources do not say whether the card's layer split moves an 18-byte header into the 14-byte first buffer (unknown).
+
+## Bring-up: PHY and SerDes
+
+Card start-up runs the same fixed sequence whatever the media, speed or MTU (established, from the whole start-up routine of the 6.5.30 xg object):
+
+1. Software reset through the reset register at `0x100`, then a 0.5 s busy-wait.
+2. The byte-swapper writes described below.
+3. An EEPROM-device fix-up through the GPIO control register at `0x9f8`: a series of writes (`0x600000`, `0x606000`, `0x406000`, then `0x6000`) with 1 ms waits.
+4. A XAUI transmit-lane sync through the DTX control register at `0x9e8` and the MDIO control register at `0x9e0`: the same list of lane address and data writes as the Linux driver's DTX setup table (address words `0x8000` to `0x8005` with `0x0515` in the low half, data `0xD93500E4`, `0x001E00E4`, `0xF21000E4`, `0xB20000E4`, `0xF20000E4` with `0xE0` between), then a short MDIO sequence ending in `0xc0010100`, each write followed by a 100 microsecond wait.
+5. Link start: the driver sets the adapter-enable bit and polls the adapter status fault bits (mask `0x3000000` on the low word) in 1 ms steps for a bounded count, waits 0.75 s on success, then enables interrupts (mask `0x7ff`).
+
+Steps 3 and 4 are not conditional on the interface state, link state or configuration. The only state-dependent MDIO use is a PMA loopback request, made when the loopback flag is set. The driver polls and busy-waits throughout; the xg object contains no sleep that waits for an interrupt, so a guest that hangs at `ifconfig up` is not waiting for a completion interrupt in this driver. What the card does internally during steps 3 and 4, and whether the fixed 100 microsecond waits are long enough on silicon, is unknown.
 
 ## Multicast
 
@@ -111,14 +157,17 @@ for the routines compared); **established** for what each routine does, **unknow
 ## What is unknown
 
 - The subsystem device ID of the SGI card.
-- The level or pulse behaviour of each interrupt status, and the clear rule for each.
-- The offsets of `GEN_INTR_TXPIC`'s status word, the PIC status word and the general mask, and the bit number of `GEN_INTR_TXPIC`.
+- The level or pulse behaviour of each interrupt status in the silicon, and the clear rule for each.
+- The offset of the PIC status word, and the bit number of `GEN_INTR_TXPIC`.
+- Whether the INTx pin drops when the general mask is written, and whether status stays latched while masked.
+- The meaning in time of the link-utilisation sample-period codes.
+- The card's checksum and classification reporting and its placement of non-IP frame bodies in five-buffer mode.
 - The scheduled-timer period.
 - Whether the latch that drives the scheduled source clears on a read, a write, or both.
 - The GPIO latch behaviour, its acknowledgement rule, and which source carries link indication to the IRIX driver.
 - Whether MSI reaches the CPU through the Bridge.
 - The split of the 16 DMA channels between transmit and receive.
-- Exact five-buffer placement, first-fragment classification and VLAN-tagged frame placement.
+- First-fragment classification and VLAN-tagged frame placement in five-buffer mode.
 - How the card notices a refilled receive descriptor.
 - The multicast mask polarity, given that the OpenBSD and Linux drivers disagree.
 - The statistics block layout and byte order.

@@ -62,6 +62,93 @@ grade = "inferred"
 from = "IRIX xg driver object (disassembly)"
 doc = "Interval at which the IRIX driver's watchdog checks the idle count."
 
+# Interrupt status and mask, receive coalescing, link utilisation and bring-up
+# registers the IRIX driver programs.
+
+[constants.GENERAL_INT_STATUS_OFFSET]
+value = 0x0
+grade = "established"
+from = "IRIX xg driver object (interrupt routine, disassembly); Linux s2io driver"
+doc = "Offset of the general interrupt status. The IRIX interrupt routine reads it first and treats zero as not this card's interrupt."
+
+[constants.GENERAL_INT_MASK_OFFSET]
+value = 0x8
+grade = "established"
+from = "IRIX xg driver object (interrupt routine, disassembly); Linux s2io driver"
+doc = "Offset of the general interrupt mask. The IRIX driver writes all ones on interrupt entry and zero at exit."
+
+[constants.TX_TRAFFIC_INT_OFFSET]
+value = 0x8e0
+grade = "established"
+from = "IRIX xg driver object (interrupt routine, disassembly)"
+doc = "Transmit traffic interrupt status. The IRIX driver acknowledges by writing ones back."
+
+[constants.RX_TRAFFIC_INT_OFFSET]
+value = 0x8f0
+grade = "established"
+from = "IRIX xg driver object (interrupt routine, disassembly)"
+doc = "Receive traffic interrupt status. The IRIX driver acknowledges by writing ones back."
+
+[constants.RTI_COMMAND_MEM_OFFSET]
+value = 0x19b8
+grade = "established"
+from = "IRIX xg driver object (receive coalescing table load, disassembly)"
+doc = "Command register of the receive traffic interrupt table. The IRIX driver writes the value 0x1010000 to the upper word of the command register after loading the data registers, then polls strobe bit 0x10000 until it clears."
+
+[constants.RTI_DATA1_MEM_OFFSET]
+value = 0x19c0
+grade = "established"
+from = "IRIX xg driver object (receive coalescing table load, disassembly)"
+doc = "Data 1 of the receive traffic interrupt table: timer value in bits 60:32, range enable bit 25, utilisation-based enable bit 24, ranges A, B and C at bit shifts 16, 8 and 0."
+
+[constants.RTI_DATA2_MEM_OFFSET]
+value = 0x19c8
+grade = "established"
+from = "IRIX xg driver object (receive coalescing table load, disassembly)"
+doc = "Data 2 of the receive traffic interrupt table: four 16-bit frame counts, A in bits 63:48, B in 47:32, C in 31:16, D in 15:0."
+
+[constants.MAC_LINK_UTIL_OFFSET]
+value = 0x2170
+grade = "established"
+from = "IRIX xg driver object (card initialisation and utilisation setup, disassembly)"
+doc = "MAC link-utilisation control. The IRIX driver writes 0xa00000 at card initialisation and the receive and transmit sample-period codes later. The meaning of the period codes is unknown."
+
+[constants.RX_COALESCE_RANGE_A_DEFAULT]
+value = 1
+grade = "established"
+from = "IRIX xg driver object (parameter table in the data section)"
+doc = "Default receive utilisation range A, in percent. Ranges B and C default to 5 and 10, and the configured frame counts A, B, C and D default to 1, 32, 64 and 128, though the driver recomputes B, C and D."
+
+[constants.RX_COALESCE_TIMER_DEFAULT]
+value = 330
+grade = "established"
+from = "IRIX xg driver object (parameter table in the data section)"
+doc = "Default receive coalescing timer setting. The driver scales it by 0x2038, 0x30d8 or 0x40f0 over 1000 depending on the PCI bus speed class."
+
+[constants.RX_COALESCE_COUNT_A_MAX]
+value = 16
+grade = "established"
+from = "IRIX xg driver object (interrupt routine, disassembly)"
+doc = "Largest value the driver's adaptive frame count A reaches; it steps by one per sample period, down to 1 when fewer than 36 interrupts were taken and up otherwise."
+
+[constants.DTX_CONTROL_OFFSET]
+value = 0x9e8
+grade = "established"
+from = "IRIX xg driver object (card initialisation, disassembly); Linux s2io driver"
+doc = "DTX control, written in the fixed XAUI transmit-lane setup sequence at every card start."
+
+[constants.MDIO_CONTROL_OFFSET]
+value = 0x9e0
+grade = "established"
+from = "IRIX xg driver object (card initialisation, disassembly); Linux s2io driver"
+doc = "MDIO control, written in the fixed start-up sequence ending in 0xc0010100, and used for the PMA loopback request."
+
+[constants.GPIO_CONTROL_OFFSET]
+value = 0x9f8
+grade = "established"
+from = "IRIX xg driver object (card initialisation, disassembly); Linux s2io driver"
+doc = "GPIO control, written at every card start (0x600000, 0x606000, 0x406000, 0x6000) with 1 ms waits."
+
 # Byte order. The IRIX driver's own writes; the card's reading of them is a software
 # expectation (see the prose page).
 
