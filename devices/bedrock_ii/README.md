@@ -34,7 +34,7 @@ Questions asked: does `IIO_SCRATCH_REG0` have a read side effect, and what do bi
   bit `0x10 << slice` for each processor slice that has published itself (bits 4 and 5: slices 0 and 1, the two slots of interface 0; bits 6 and 7:
   slices 2 and 3 of interface 1); bit 1 is ORed in by the main routine when a saved PROM setting that disables the I/O interface exists. A processor is the lead only if no
   lower slice's bit is set ([lead test](../../platforms/ip35/prom-lead-test-and-shared-uart.md)); the publication, the lock and the waits are in [multiprocessor start](../../platforms/ip35/prom-multiprocessor-start.md).
-- **Scratch 1** carries the cross-interface rendezvous flags: bit 0 for the first interface's processors, bit 1 for the second's ([presence poll](../../questions/ip35-prom-mp-presence-poll.md)).
+- **Scratch 1** carries the cross-interface rendezvous flags: bit 0 for the first interface's processors, bit 1 for the second's ([presence poll](../../platforms/ip35/ip35-prom-mp-presence-poll.md)).
 - **What a local reset must do.** Nothing is known to be required of these registers by hardware: the PROM clears local-block scratch 0 and 1 itself on its cold path and
   treats a set presence bit as "that slice is alive" at the moment it reads. Whether a hardware reset clears the II registers is a software expectation from the PROM table only.
 

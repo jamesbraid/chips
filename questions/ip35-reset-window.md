@@ -45,7 +45,7 @@ segment and reset-vector sections.
    256 MB banks "referenced at 0x1fc51924" that the bank holding 0x01a00000 is at least 512 MB and so also covers
    0x1fc05xxx. Corrected 2026-11-27: the string referenced at 0x1fc51924 is "Error: neither hub nor router on router
    port" (0x1fc7eaa8); the 256 MB text is only a diagnostic-table record (code 0x2f) that no site found raises, see
-   [ip35-prom-memory-bank-config.md](ip35-prom-memory-bank-config.md) item 6. The 512 MB inference is withdrawn: a
+   [ip35-prom-memory-bank-config.md](../platforms/ip35/ip35-prom-memory-bank-config.md) item 6. The 512 MB inference is withdrawn: a
    smaller bank can hold 0x01a00000, and whether a bank overlaps the flash window depends on its size.) For the PROM to work, a KSEG1 (uncached, attribute 3 by the processor
    manuals) instruction fetch of physical 0x1fc05xxx must return PROM bytes, not RAM, with bank 0 enabled.
 5. **Inferred.** The routing rule real hardware uses for point 4 is not visible in the PROM. Candidates:
@@ -157,7 +157,7 @@ doublewords from the table at 0x1fc04fd0 to 0x1fc05000 through the mapped window
   writers go through further helpers (0x1fc55b34, 0x1fc5573c, 0x1fc55180, 0x1fc578ec) that were not read to the end.
 - **Withdrawn 2026-11-27:** an earlier line here said the PROM refuses a 256 MB bank (test at 0x1fc51924), so bank 0
   is at least 512 MB. The string at that site is a router-port error text; the 256 MB record is a table entry no site found raises
-  ([ip35-prom-memory-bank-config.md](ip35-prom-memory-bank-config.md) item 6). Whether bank 0 covers physical
+  ([ip35-prom-memory-bank-config.md](../platforms/ip35/ip35-prom-memory-bank-config.md) item 6). Whether bank 0 covers physical
   0x1fc00000 is **unknown** and depends on the bank size.
 
 ## Registers written in the reset path that were checked for a window control
@@ -167,7 +167,7 @@ None of these is shown to be a boot-window or PROM-enable control. All are unkno
 | Address (local alias) | Access | Site | Label |
 | --- | --- | --- | --- |
 | 0x9200000001000028 | 8-byte store of 1 | 0x1fc009ac, just after the first TLB install | unknown. The kernel's local-alias range check on the Origin 2000 reads the same offset of the processor-interface block (`memory_iscalias`, `page_local_calias` in `IP27/unix`, read in full): a hypothesis from a sibling chip that this is an alias size, inferred at best here. Settled by: the IP35 kernel's equivalent routine, once its register offset is read (`kernel.o` is held), and the value it tests against |
-| 0x9200000001608008 | store of zero (the all-ones store at 0x1fc007d4 goes to 0x9200000001608000) | 0x1fc007ec | established as local-block scratch 1 (public header, see [ip35-prom-poll-timing.md](ip35-prom-poll-timing.md) item 6), not a window control; later uses are in [ip35-prom-l1-brick-class.md](ip35-prom-l1-brick-class.md) item 2 |
+| 0x9200000001608008 | store of zero (the all-ones store at 0x1fc007d4 goes to 0x9200000001608000) | 0x1fc007ec | established as local-block scratch 1 (public header, see [ip35-prom-poll-timing.md](../platforms/ip35/ip35-prom-poll-timing.md) item 6), not a window control; later uses are in [ip35-prom-l1-brick-class.md](ip35-prom-l1-brick-class.md) item 2 |
 | 0x9200000001608010 | read-modify-write: low 12 bits set to 7 | 0x1fc00804 to 0x1fc00828 | unknown. Settled by: the same route as the row above |
 | 0x9200000001000420 | read, compared | 0x1fc00840 | unknown in role at reset. The offset is the processor-interface error spool address for processor B, which the kernel reads at `+0x1000420` (`hubpi_spool_get_next`, Bedrock census), so the register is identified; what the PROM compares it with is the open part. Settled by: the compare constant at `0x1fc00840`, read in full with `hostfacts.py` on the PROM image |
 | 0x92000000017a0008 | read, merge with flash-config words, write | 0x1fc00b40 to 0x1fc00b98 | inferred: PROM access timing (LED 0x0e/0x0f bracket it) |

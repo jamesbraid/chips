@@ -43,7 +43,7 @@ Tezro with 1.0 GHz R16000 processors under PROM 6.210, posted to a public IRIX f
    processor-element class never ask; class `0x2000` and class 0 do. It then loads the 64-bit register at
    `0x9200000001608008` and returns 0 without asking only when bit 61 is set and bit 62 is clear (the tests at
    `0x1fc68c24` and `0x1fc68c38`); every other combination asks. **Established (6.210 image):** the register is local-block
-   scratch 1 (+0x608008; see [ip35-prom-poll-timing.md](ip35-prom-poll-timing.md) item 6 for the public header's description of it as plain,
+   scratch 1 (+0x608008; see [ip35-prom-poll-timing.md](../platforms/ip35/ip35-prom-poll-timing.md) item 6 for the public header's description of it as plain,
    not-reset storage). The PROM zeroes it on the cold path (`0x1fc007ec`; the all-ones store beside it at `0x1fc007d4` goes to scratch 0), so
    the test starts from zero. Every PROM store to it that was resolved by constant address leaves bits 63:61 alone: the boot-master release
    stores `0x07f80000` (`0x1fc01278`); seven copies of one short sequence OR in bit 40 (`0x1fc02170` to `0x1fc02734`); `0x1fc65764` to `0x1fc65794` ORs in

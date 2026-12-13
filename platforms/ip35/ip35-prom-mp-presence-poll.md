@@ -8,7 +8,7 @@ never shows up, and does the PROM rewrite the memory-controller configuration wh
 Method: disassembly of the shipped IP35 PROM image (SGI Version 6.210, built Aug 26 2004; container segment
 `ip35prom`, load and entry 0xc00000001fc00000, length 0x1686a8, additive checksum ok; unpacked segment sha256
 554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b). Addresses are image addresses in the style of
-[ip35-reset-window.md](ip35-reset-window.md): physical 0x1fc0xxxx, offset into the unpacked segment = address -
+[ip35-reset-window.md](../../questions/ip35-reset-window.md): physical 0x1fc0xxxx, offset into the unpacked segment = address -
 0x1fc00000. The PROM has no symbols, so routines are named here by what they do. Constants were folded by hand
 from the global pointer table (gp = 0xc00000001fd6f740, set at 0x1fc01920; table words are read from segment
 offset gp + displacement). Nothing was run. The question is why a processor would read the

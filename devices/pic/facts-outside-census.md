@@ -23,7 +23,7 @@ The IA64 PIC probe writes bit 0 of `0x110`, the Bridge group strobe, together wi
 
 ## Empty-slot configuration reads
 
-Inferred: a configuration cycle that no device claims ends in a PCI master timeout, and the processor sees a bus error. Nothing public states this for the PIC, and no capture of an empty slot exists. The Tezro's observed failing reads are in [questions/ip35-boot-probe-registers.md](../../questions/ip35-boot-probe-registers.md).
+Inferred: a configuration cycle that no device claims ends in a PCI master timeout, and the processor sees a bus error. Nothing public states this for the PIC, and no capture of an empty slot exists. The Tezro's observed failing reads are in [platforms/ip35/ip35-boot-probe-registers.md](../../platforms/ip35/ip35-boot-probe-registers.md).
 
 How the stock IP35 PROM 6.210 probes one 32-bit configuration read (inferred, from the shipped image):
 

@@ -45,14 +45,14 @@ captures of a deskside Tezro, an Origin 350 and a Fuel (counts below). Nothing w
    chooses a brick-type character from the board's identification records and never reads the class (sysco `docs/l1/personalities.md`).
 6. **Established: per-socket product table is unreachable for class 4.** The routine at outer 0x1fc66d8c returns at once for class 0x4000;
    otherwise it handles per-socket PLL variables, skipping sockets outside the product's mask. The only product names in its table are the
-   six `IP53_*` and `IP59_*` rows ([ip35-prom-cpu-config-table.md](ip35-prom-cpu-config-table.md)). Inferred: those products are not class 4.
+   six `IP53_*` and `IP59_*` rows ([ip35-prom-cpu-config-table.md](../platforms/ip35/ip35-prom-cpu-config-table.md)). Inferred: those products are not class 4.
 
 ### 2. The low bits
 
 Established. Every consumer except the processor-configuration fallback masks bits 15:12 only (PROM load sites in both segments, 99 kernel
 sites, OpenBSD). The fallback (outer 0x1fc1f3a0, nested 0x130d6550) maps class 0x2000 plus nibble 0 to row 24 and nibbles 1 and 5 to row 25,
 both the 400 MHz, 1 MB, tap 0x9 word 0x5219a785; every other nibble finds no row
-([ip35-prom-cpu-config-table.md](ip35-prom-cpu-config-table.md)). The nested comparison fetches the board EEPROM text record first (call at
+([ip35-prom-cpu-config-table.md](../platforms/ip35/ip35-prom-cpu-config-table.md)). The nested comparison fetches the board EEPROM text record first (call at
 0x130d6818, fallback call at 0x130d68e0), so a board with a record never reaches the nibble. Unknown: the real value of bits 11:0 on IP53 and
 IP59, and whether the nibble tracks anything on a board whose processors are soldered on. Route: the same raw read as item 4.
 
@@ -86,7 +86,7 @@ Established (6.210; 6.211 has the same code, `jal` target 0x1fc50c2c).
 2. Mismatch, 0x1fc006fc to 0x1fc00778: stores 0xb4 in the same compare register and in a second per-slice register at
    0x9000000010000000 + 0xc0 + 8 x slice, then calls 0x1fc50c34.
 3. 0x1fc50c34 loads three pointers from the global-pointer table, clears bit 0x10 << slice of the I/O-block scratch register 0x9200000001400150
-   (the present-processors mask of [ip35-prom-mp-presence-poll.md](ip35-prom-mp-presence-poll.md)), prints a permanent-disable notice, zeroes the
+   (the present-processors mask of [ip35-prom-mp-presence-poll.md](../platforms/ip35/ip35-prom-mp-presence-poll.md)), prints a permanent-disable notice, zeroes the
    interface's per-processor enable word (0x9200000001800050 + 8 x (slice and 1); 0x9200000001a00050 for slices C and D), stores 0x86 in the
    node-addressed copy of the second progress register, and returns.
 4. The call at 0x1fc00778 returns to 0x1fc00780, the first instruction of the match path. **The arm ends by rejoining normal start-up with the

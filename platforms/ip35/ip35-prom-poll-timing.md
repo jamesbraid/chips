@@ -22,7 +22,7 @@ capture. Addresses are 6.210 image addresses. Nothing was run.
    +0x4200 (0x1fc6b644), stores zero to the processor interface's real-time counter at +0x30100 (0x1fc6b648), reads two
    doublewords of the local boot flash's configuration block at offsets 0x78 and 0x80 (0x9000000018000060 plus 0x18 and 0x20,
    0x1fc6b64c and 0x1fc6b650; offsets 0x18 and 0x20 of the block in section 2 of
-   [ip35-board-word-and-config-block.md](ip35-board-word-and-config-block.md)), and stores
+   [ip35-board-word-and-config-block.md](../../questions/ip35-board-word-and-config-block.md)), and stores
    `((w78 / w80) / 2 - 1) << 4 | 1 << 32 | 1` to +0x4200 (0x1fc6b684 to 0x1fc6b688). Bits 13:4 of that register are the
    period field (public name `rlc_max_count`, `hublb.h` lines 936 to 962). In both shipped payloads w78 is 200,000,000
    (0x0bebc200) and w80 is 1,250,000 (0x001312d0), at payload bytes 0x78 and 0x80; the quotient is 160 and the field 79.
@@ -59,7 +59,7 @@ capture. Addresses are 6.210 image addresses. Nothing was run.
 
 4. **Where the code runs, and what that makes the cost of a pass. Established for the place; unknown for the cost.**
    Everything above, including the barrier and the marker wait, executes from the mapped uncached window of the boot flash
-   ([ip35-reset-window.md](ip35-reset-window.md) item 1), so every instruction is an uncached fetch and every pass costs its
+   ([ip35-reset-window.md](../../questions/ip35-reset-window.md) item 1), so every instruction is an uncached fetch and every pass costs its
    instruction count times that fetch time plus its loads. Neither the fetch time nor the register-load time is given by
    any source read: the R10000 manual does not say how an uncached instruction fetch is issued, and no document read states
    a processor-to-register latency. Bounds only:

@@ -274,7 +274,7 @@ header's N mode and eight in M mode.
   software writes, not a read from hardware.
 
 The Bedrock counterpart (per-bank enables, one size code per bank pair, the same XOR with the select) is in
-[prom-md-config.md](ip35/prom-md-config.md) and [ip35-prom-memory-bank-config.md](../questions/ip35-prom-memory-bank-config.md).
+[prom-md-config.md](ip35/prom-md-config.md) and [ip35-prom-memory-bank-config.md](ip35/ip35-prom-memory-bank-config.md).
 
 ## What stays open
 

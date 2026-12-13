@@ -3,8 +3,8 @@
 Question. What is the shortest register sequence that makes bank 0 answer on an IP53 node, and which registers does the
 boot PROM write around the memory configuration word (`+0x780008`) before it uses RAM, with the waits between the writes?
 This page orders and completes what [prom-md-config.md](prom-md-config.md) (every store to the word),
-[ip35-prom-memory-bank-config.md](../../questions/ip35-prom-memory-bank-config.md) (decode, probe, sizes),
-[ip35-boot-probe-registers.md](../../questions/ip35-boot-probe-registers.md) (the SDRAM command window) and
+[ip35-prom-memory-bank-config.md](ip35-prom-memory-bank-config.md) (decode, probe, sizes),
+[ip35-boot-probe-registers.md](ip35-boot-probe-registers.md) (the SDRAM command window) and
 [hub-bedrock-config-write-timing.md](../../questions/hub-bedrock-config-write-timing.md) (ordering around the word) record
 separately. It repeats their facts only to place them in the sequence.
 

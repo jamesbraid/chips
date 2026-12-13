@@ -157,7 +157,7 @@ Inferred. Bit 25 of an R14000 or R16000 also reads zero (no public R14000 or R16
 R12000's). The sizes are confirmed for the R16000 only through the print above.
 
 Established by the PROM's own boot check (0x1fc006a8 to 0x1fc006f4, see
-[ip35-reset-window.md](ip35-reset-window.md)): the PROM writes the flash word to Config, reads it back and compares bits
+[ip35-reset-window.md](../../questions/ip35-reset-window.md)): the PROM writes the flash word to Config, reads it back and compares bits
 15:0 and 24:16 with the flash word, disabling the processor on a mismatch. So on every processor that boots, live
 Config bits 24:16 (secondary-cache size, clock divisor, bit 22, DDR, bit 24) equal the flash word's. Bit 22, the extra
 tap bit, therefore reads back as the flash word's bit 22 on a booted part, while bits 28:25 do not. The flash word's

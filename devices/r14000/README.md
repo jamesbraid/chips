@@ -48,7 +48,7 @@ The manual permits both results and names neither as the R14000's. Established t
 
 ## Config words at 500 and 600 MHz in the IP35 PROM
 
-The IP35 PROM 6.210 speed table ([the table](../../questions/ip35-prom-cpu-config-table.md), read in full, offset `0x152020`) holds these 500 and 600 MHz words. Bits 24:0 are the mode bits the processor latches at reset, and the PROM's early check writes the flashed word to Config and compares the readback (`0x1fc006ac` to `0x1fc006f4`: bits 15:0, then bits 24:16, so the clock-divisor fields are inside the compare, and a mismatch disables the processor). Nothing in the table names the processor type, so tying a row to the R14000 rests on the clock, cache size and printed tap: **inferred**.
+The IP35 PROM 6.210 speed table ([the table](../../platforms/ip35/ip35-prom-cpu-config-table.md), read in full, offset `0x152020`) holds these 500 and 600 MHz words. Bits 24:0 are the mode bits the processor latches at reset, and the PROM's early check writes the flashed word to Config and compares the readback (`0x1fc006ac` to `0x1fc006f4`: bits 15:0, then bits 24:16, so the clock-divisor fields are inside the compare, and a mismatch disables the processor). Nothing in the table names the processor type, so tying a row to the R14000 rests on the clock, cache size and printed tap: **inferred**.
 
 | Clock, L2 | Row | Word | Bits 24:0 | Tap |
 | --- | --- | --- | --- | --- |

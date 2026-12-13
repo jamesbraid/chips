@@ -34,7 +34,7 @@ repository. Route: a price list, an upgrade bulletin or a `hinv` naming the part
 question stays open.
 
 **Software expectation, 500 MHz.** The IP35 PROM 6.210 speed table
-([the table](../../questions/ip35-prom-cpu-config-table.md)) has two 500 MHz rows, with Config words `0x549ca985` (8 MiB secondary
+([the table](../ip35/ip35-prom-cpu-config-table.md)) has two 500 MHz rows, with Config words `0x549ca985` (8 MiB secondary
 cache, row 3) and `0x549aa985` (2 MiB, rows 7 and 9). The board-register class code that selects each is in that table: low
 nibble 1 or 6 for the 8 MiB row, `0x8000` code 1 or 2 and `0x4000` code 4 or 6 for the 2 MiB rows. Which of them a 500 MHz
 C-brick PIMM presents, and the `hinv` text a C-brick with that part prints, are **unknown**: no capture of a C-brick with 500 MHz

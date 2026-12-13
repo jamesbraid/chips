@@ -160,6 +160,13 @@
 | [graphics-widget-attach.md](ip35/graphics-widget-attach.md) | IP35 graphics widgets: which crossbar port, the register base, the interrupt, and the InfiniteReality4 port on an Onyx 350 | Question. |
 | [ioc3-ethernet-address-source.md](ip35/ioc3-ethernet-address-source.md) | IP35 IOC3 Ethernet address: which source IRIX 6.5.30 uses and the IO8 board-record layout | On the Origin 300 and the Fuel the IOC3's Ethernet address does not come from the IOC3. |
 | [ip34-prom-node-identity-and-module-number.md](ip35/ip34-prom-node-identity-and-module-number.md) | IP35 PROM 6.210: the node identity fallback, the LastModule lookup and the CPU count (read for the Fuel) | Three start-up paths of the shared IP35 PROM that decide what a single-node machine such as the Fuel prints and... |
+| [ip35-boot-probe-registers.md](ip35/ip35-boot-probe-registers.md) | IP35 boot: five register accesses that read like noise | Question. |
+| [ip35-prom-cpu-config-table.md](ip35/ip35-prom-cpu-config-table.md) | IP35 PROM: the processor speed table, what feeds it, and what it cannot describe | Question. |
+| [ip35-prom-memory-bank-config.md](ip35/ip35-prom-memory-bank-config.md) | IP35 PROM: how the memory-controller bank configuration word is read, written and sized | Question. |
+| [ip35-prom-mp-presence-poll.md](ip35/ip35-prom-mp-presence-poll.md) | IP35 PROM: how the processors publish presence and what ends their waits | Question. |
+| [ip35-prom-pod-mode-and-live-config.md](ip35/ip35-prom-pod-mode-and-live-config.md) | IP35 PROM: entering POD mode, and what its configuration report shows for the processor | Question. |
+| [ip35-prom-poll-timing.md](ip35/ip35-prom-poll-timing.md) | IP35 PROM: how long the start-up polls and waits really take, how the real-time counter is set, and what the barrier's skew margin is | Question. |
+| [ip35-prom-reset-barrier.md](ip35/ip35-prom-reset-barrier.md) | IP35 PROM: the reset barrier, boot-master election, progress registers and interrupt-line self test | Question. |
 | [memory-population.md](ip35/memory-population.md) | IP35 node board: which DIMM pair is populated, and what the PROM and the kernel do when pair 0 is empty | Question. |
 | [metarouter-route-and-roles.md](ip35/metarouter-route-and-roles.md) | IP35 PROM on MetaRouter systems: route calculation, role values and size limits | Question. nasid-numbering.md and the router number walk stop at the numbers. |
 | [nasid-numbering.md](ip35/nasid-numbering.md) | Origin 3000 NASID numbering | This page covers how the IP35 (Bedrock) PROM numbers the hubs of a Bedrock system (their NASIDs), what it does with... |

@@ -29,7 +29,7 @@ disassembly with `capstone` and byte searches over the segments; nothing was run
 `SCClkDiv`, `SCSize`, tap) are those of the MIPS R10000 Microprocessor User's Manual, version 2.0 (Config register mode
 bits). The PROM's printers confirm tap (bits 28:25 plus bit 22 as bit 4), cache size (bits 18:16) and cache clock
 (`SCClkDiv`, bits 21:19); the position of `SysClkDiv` (bits 12:9) is the manual's, and is supported here by the fit
-below, not by a PROM printer. How the PROM image is unpacked: [ip35-reset-window.md](ip35-reset-window.md).
+below, not by a PROM printer. How the PROM image is unpacked: [ip35-reset-window.md](../../questions/ip35-reset-window.md).
 
 ## The table
 
@@ -103,7 +103,7 @@ Established, from the control flow of each routine (6.210; the 6.211 addresses d
    `0x1fc006ac`), reads Config back, and compares the low 16 bits and then bits 24:16 of readback and flash word. A
    mismatch jumps to `0x1fc006fc`, which stores 0xb4 to two per-slice registers and calls `0x1fc50c34`, which disables the
    processor (clears its presence bit and enable word) and returns into the normal path at `0x1fc00780`; see
-   [ip35-board-class-and-flash-record.md](ip35-board-class-and-flash-record.md#5-the-early-flash-check-and-the-0x1fc006fc-arm). Nothing consults the speed table or the node EEPROM at this point.
+   [ip35-board-class-and-flash-record.md](../../questions/ip35-board-class-and-flash-record.md#5-the-early-flash-check-and-the-0x1fc006fc-arm). Nothing consults the speed table or the node EEPROM at this point.
 2. The configuration report (`0x1fc1e034`). It copies the 80-byte record from `0x9000000038000060 + (nasid << 33)`
    and prints it under "Config values flashed in the PROM". For the local node it then prints the live Config
    register decode (`0x1fc03c40`, register 16, then `0x1fc1dc74`) under "Config values loaded from nasid N CPU c".
@@ -141,7 +141,7 @@ Established (6.210 and 6.211, same offsets).
 - The routine returns immediately, without touching these rows, when the board register class (bits 15:12 of the
   register at `0x9000000014000000`) is `0x4000` (`0x1fc66da4` to `0x1fc66dc0`). The class of IP53 and IP59 nodes is not
   `0x4000`: the banner code and the kernel both treat them as outside the Fuel, Origin 300 and PE-brick classes
-  ([ip35-board-class-and-flash-record.md](ip35-board-class-and-flash-record.md)), so for them this early return does not apply and the
+  ([ip35-board-class-and-flash-record.md](../../questions/ip35-board-class-and-flash-record.md)), so for them this early return does not apply and the
   table is live.
 
 ## What the table does not settle
@@ -157,7 +157,7 @@ Established (6.210 and 6.211, same offsets).
   not hold it.
 - Established: IP53 and IP59 boards are not class 0x4000, 0x8000 or 0xc000; inferred: IP53 is 0x2000 (IP59 unknown). The R16000 rows
   of the table are reached only through class 0x4000, so no IP53 or IP59 board takes its word from the table. Evidence and the remaining unknown (the
-  raw word) are in [ip35-board-class-and-flash-record.md](ip35-board-class-and-flash-record.md).
+  raw word) are in [ip35-board-class-and-flash-record.md](../../questions/ip35-board-class-and-flash-record.md).
 
 ## Further sources searched for a 1 GHz word
 
@@ -202,4 +202,4 @@ word at block offset 4. It reads two values and writes nothing; no PROM monitor,
 block word equals flash `+0x64`. Compare it with 0x4aedb385 (flash) and 0x00edb385 (live Config bits 24:0). No machine
 the project owns is known to carry 1 GHz processors, so this needs an owner's output.
 
-Tracked in [open-questions.md](README.md) as "IP35 PROM: the 1 GHz R16000 configuration word".
+Tracked in [open-questions.md](../../questions/README.md) as "IP35 PROM: the 1 GHz R16000 configuration word".

@@ -88,7 +88,7 @@ and `hubni.h` / `hubni_next.h` (SN1 headers); OpenBSD `sys/arch/sgi/sgi/ip27_mac
    The "tap" is the secondary-cache clock tap, bits 28:25 of the mode word; "cache" is the three-bit size field,
    bits 18:16 (1 << (field - 1) MB: 1, 2, 3, 4, 5 = 1, 2, 4, 8, 16 MB; the PROM's printers decode the field the same way).
    The full 29-row table, with the other classes and the clock-divisor arithmetic, is in
-   [ip35-prom-cpu-config-table.md](ip35-prom-cpu-config-table.md); the two pages agree row for row.
+   [ip35-prom-cpu-config-table.md](../platforms/ip35/ip35-prom-cpu-config-table.md); the two pages agree row for row.
    **Agreement with a real Fuel:** the public transcript of a Fuel's processor listings shows 500 MHz / 2 MB /
    tap 0xa, 600 / 4 / 0xa, 700 R16000 / 4 / 0xc, 800 / 4 / 0xa and 900 / 8 / 0xb; those are nibbles 4 or 6, 7
    or 8, 3, c and 2. The same page's `flash -f` run for 800 MHz, 200 MHz bus and 4 MB prints the mode word
@@ -189,7 +189,7 @@ and `hubni.h` / `hubni_next.h` (SN1 headers); OpenBSD `sys/arch/sgi/sgi/ip27_mac
 
 - **Processor interface.** Readers of the slice number (PI + 0x20), the slot-fitted words (PI + 0x40 and 0x48)
   and the per-slice publication bits are already listed in
-  [ip35-prom-mp-presence-poll.md](ip35-prom-mp-presence-poll.md). Established there: a processor whose partner
+  [ip35-prom-mp-presence-poll.md](../platforms/ip35/ip35-prom-mp-presence-poll.md). Established there: a processor whose partner
   slot is not fitted skips the rendezvous wait. For a one-processor board (slice A on the first interface) the
   expected, **inferred** reads are slot-fitted word A nonzero, B zero, and zero for both slots of the second
   interface; no source states the reset values of those words.

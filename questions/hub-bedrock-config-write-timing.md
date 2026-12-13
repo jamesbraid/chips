@@ -28,7 +28,7 @@ reading, reasoning given), **U** unknown (route to settle given). Addresses are 
 5. The PROM writes the Bedrock memory-configuration word as a read-modify-write that is the last instruction of its
    routine, with the node's other processors parked in rendezvous polls, so in effect one processor is issuing
    accesses. **E**
-   ([ip35-prom-mp-presence-poll.md](ip35-prom-mp-presence-poll.md) item 3, re-read here).
+   ([ip35-prom-mp-presence-poll.md](../platforms/ip35/ip35-prom-mp-presence-poll.md) item 3, re-read here).
 6. The Hub PROM's node-number write has the same shape as the Bedrock one (three stores, each between `sync`
    instructions and followed by a 20-count loop, with a 4240-count loop on each side), per
    [ip27-prom-node-numbering.md](../platforms/ip27/prom-node-numbering.md), which this page does not repeat. **E** there.
@@ -74,7 +74,7 @@ imported in the register maps and are **E** as statements of the header, not of 
 | Bedrock | local-block `region_present` | 0x604020 | regions that can receive an invalidate; sampled when an invalidate arrives (header) | `devices/bedrock_lb/registers.toml` |
 | Bedrock | local-block `nodes_absent` | 0x604028 | four 16-bit entries: node in 7:0, valid bit 15 | `devices/bedrock_lb/registers.toml` |
 | Bedrock | memory `memory_config` | 0x780008 | per-DIMM bytes (enables 1:0, width 3, size 7:4); bank select 33:32; survives a soft reset (header) | `devices/bedrock_md/registers.toml` |
-| Bedrock | memory `junk_bus_timing` | 0x7a0008 | flash setup-hold 7:0 and enable 15:8 | `devices/bedrock_md/registers.toml`, [ip35-prom-poll-timing.md](ip35-prom-poll-timing.md) |
+| Bedrock | memory `junk_bus_timing` | 0x7a0008 | flash setup-hold 7:0 and enable 15:8 | `devices/bedrock_md/registers.toml`, [ip35-prom-poll-timing.md](../platforms/ip35/ip35-prom-poll-timing.md) |
 
 ## 1. What the chip documents (U)
 
@@ -218,8 +218,8 @@ The code is one routine around `0x1fc60f40` to `0x1fc61400`. In order:
 What this shows (**E** for the sequence, **I** for the readings):
 
 - Every processor is held at a rendezvous (`0x1fc68fe0`, loops read local-block scratch registers with no
-  timeout, per [ip35-prom-reset-barrier.md](ip35-prom-reset-barrier.md) and
-  [ip35-prom-mp-presence-poll.md](ip35-prom-mp-presence-poll.md)) around the change. Only the elected processor
+  timeout, per [ip35-prom-reset-barrier.md](../platforms/ip35/ip35-prom-reset-barrier.md) and
+  [ip35-prom-mp-presence-poll.md](../platforms/ip35/ip35-prom-mp-presence-poll.md)) around the change. Only the elected processor
   stores.
 - Instruction fetch and data access move onto an uncached mapping of the node's own RAM at node-number-zero addresses
   before the change (UALIAS), so the PROM keeps running from its RAM copy through the change. That is what a design
@@ -277,7 +277,7 @@ store, not re-read here). At `0x1fc54f14` and
 the routine. **E** (read here in 0x1fc54ee0 to 0x1fc54f18 and 0x1fc56d94 to 0x1fc56e28). The surrounding
 condition: the memory step is master-only, and the node's other processors are inside the rendezvous polls (they
 execute register reads and flag stores only) while it runs, per
-[ip35-prom-mp-presence-poll.md](ip35-prom-mp-presence-poll.md) item 3. **E** there. Whether a later routine
+[ip35-prom-mp-presence-poll.md](../platforms/ip35/ip35-prom-mp-presence-poll.md) item 3. **E** there. Whether a later routine
 rewrites the word after release is **U** (same page).
 
 ### 3.6 Cached-alias size (E)

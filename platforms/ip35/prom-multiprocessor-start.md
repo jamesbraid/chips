@@ -12,7 +12,7 @@ This page collects the answers and links the pages that hold the evidence. Grade
 
 - **Nothing the PROM does.** No PROM store starts a processor. The processors that are fitted and enabled all leave reset together and
   each runs the same PROM; the PROM elects the lowest present slice as master and the others wait for it
-  ([reset barrier](../../questions/ip35-prom-reset-barrier.md)). Established for the stores; **inferred** that all leave reset on the same clock.
+  ([reset barrier](ip35-prom-reset-barrier.md)). Established for the stores; **inferred** that all leave reset on the same clock.
 - **At run time** IRIX starts a processor by calling the PROM's launch routine through its jump table (slot at `0xbfc00038`, routine
   `0x1fc04854`). The routine writes the target's launch block (entry, its bitwise complement, argument, stack, global pointer, go flag) in node memory at
   node-local `0x2400 + 0x100 x slice` and then stores `((slice & 1) + 10) | 0x100` to the target interface's pending-modify register
@@ -46,7 +46,7 @@ The processor ID register is not a Bedrock register: it is the CP0 PRId register
 per-processor number is the register at `0x20`.
 
 **Offset 0x20 writes.** The PROM writes to `0x20` in its exception stubs (Cause, EPC, BadVAddr) and once with `0xdeadbeefcafecafe` in
-early reset code ([boot probes](../../questions/ip35-boot-probe-registers.md)). Inferred: no effect, the register keeps returning the
+early reset code ([boot probes](ip35-boot-probe-registers.md)). Inferred: no effect, the register keeps returning the
 slice number; unknown: whether silicon flags the write, settled by a read-back after a write on hardware.
 
 **Where the enable's reset value comes from.** The PROM only ever clears the enable registers (the missing-partner case); nothing in the PROM sets
@@ -58,14 +58,14 @@ register straight after reset on a board with a missing partner would show it.
 
 | Wait | Where | Bound | What ends it and what happens on a miss | Grade |
 |---|---|---|---|---|
-| Reset barrier | local-block scratch 1 (`+0x608008`), mask `0x07f80000` | none | each processor clears the register on the cold path; the master stores `0x07f80000` after its election; the others spin until any mask bit is set | established ([page](../../questions/ip35-prom-reset-barrier.md)) |
-| Pair liveness marker | partner's real-time compare register | 200,000 reads (0x30d40) | the partner shows 0x24; on a miss the waiter stores 0 to the partner's enable register and publishes only its own presence | established ([page](../../questions/ip35-prom-mp-presence-poll.md)) |
+| Reset barrier | local-block scratch 1 (`+0x608008`), mask `0x07f80000` | none | each processor clears the register on the cold path; the master stores `0x07f80000` after its election; the others spin until any mask bit is set | established ([page](ip35-prom-reset-barrier.md)) |
+| Pair liveness marker | partner's real-time compare register | 200,000 reads (0x30d40) | the partner shows 0x24; on a miss the waiter stores 0 to the partner's enable register and publishes only its own presence | established ([page](ip35-prom-mp-presence-poll.md)) |
 | Post-publication wait | delay routine 0x1fc6b79c | 2000 microseconds (the timer unit) | fixed | established; microsecond unit inferred |
 | Node lock (local-block scratch 3, `+0x8058`/`+0x8018`) | acquire routine 0x1fc641d4 | 10,000,000 units = 10 s | the waiter clears the lock itself and carries on | established |
 | Pair and cross-interface rendezvous | polls of II scratch 0 and pending bank 1 | none | the partner's flag, or the partner's presence bit being 0 | established |
 
 So there are no four 2 s parks: three waits have no bound at all, one is bounded in reads, one in 2 ms and one in 10 s. Real time of the 200,000-read poll
-needs the cost per read from hardware (bounds about 35 ms to 0.23 s, [poll timing](../../questions/ip35-prom-poll-timing.md); unknown).
+needs the cost per read from hardware (bounds about 35 ms to 0.23 s, [poll timing](ip35-prom-poll-timing.md); unknown).
 
 **Presence bits.** II scratch 0 (`+0x400150`; the PROM reaches it as `0x1400150` on the local alias) holds bit `0x10 << slice` for each present
 slice: bits 4 and 5 are slices 0 and 1 (interface 0, slots A and B), bits 6 and 7 slices 2 and 3. Established as the PROM's use. A local reset leaves them
@@ -77,7 +77,7 @@ late processor see the release value is known: **unknown**, settled by the Bedro
 
 **Rewriting the memory configuration.** The master-only memory step (`0x1fc6a8a0`) rewrites the memory controller's configuration word (`+0x8`, bank decode) while the
 other processors sit in the polls above (stores at 0x1fc54f14, 0x1fc56e28, 0x1fc57c20), so yes: the PROM rewrites it with other processors running but parked
-([memory bank configuration](../../questions/ip35-prom-memory-bank-config.md)). Established. A cold boot of an eight-bank node makes 11 stores to the word, 10 or 11 of which change the decode (single-bank probe layouts, restore,
+([memory bank configuration](ip35-prom-memory-bank-config.md)). Established. A cold boot of an eight-bank node makes 11 stores to the word, 10 or 11 of which change the decode (single-bank probe layouts, restore,
 default layout, final layout), plus one per failed bank and per scan retry ([memory configuration writes](prom-md-config.md)), so a model that re-lays 4 to 9 times per
 guest reboot is consistent with the code; why the PROM probes bank by bank is the size probe. No real-machine or captured count is held, so
 "has it been seen on an Origin 3000" is **unknown**; a write trace of the word on hardware would settle it.

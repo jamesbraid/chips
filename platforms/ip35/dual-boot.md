@@ -51,7 +51,7 @@ The sequence the stock code supports, from [reset mode bits](reset-mode-bits.md#
 | Software can write Config bit 15. | *unknown* (no shipped code tries; R12000, R14000 and R16000 manuals not held) | reset mode bits |
 | The mode word is readable as `Config` after the restart and the early check accepts it. | *inferred* (under replay) | reset mode bits |
 | Programming a bit from 1 to 0 needs no erase, and the reverse needs an erase of the sector holding `+0x60`. | *inferred* (standard flash behaviour; the part and its command set are *unknown*, [boot flash](boot-flash.md)) | boot flash |
-| After the little-endian word is in place the node EEPROM's reference word still says big-endian; the PROM prints "CPU configuration values from board EEPROM/PSC did not match" after diagnostics and asks for a reflash. Whether that is fatal for boot is not read. | notice *established*; effect *unknown* | reset mode bits, [IP35 CPU configuration table](../../questions/ip35-prom-cpu-config-table.md) |
+| After the little-endian word is in place the node EEPROM's reference word still says big-endian; the PROM prints "CPU configuration values from board EEPROM/PSC did not match" after diagnostics and asks for a reflash. Whether that is fatal for boot is not read. | notice *established*; effect *unknown* | reset mode bits, [IP35 CPU configuration table](ip35-prom-cpu-config-table.md) |
 
 ## 2. One image, two builds
 

@@ -11,7 +11,7 @@ Method: disassembly of the shipped IP35 PROM image (SGI Version 6.210, built Aug
 `ip35prom`, load and entry 0xc00000001fc00000, length 0x1686a8, unpacked segment sha256
 554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b) and the 6.211 image (built Jan 25 2008,
 sha256 25f60c7f0bae9cf32611e04205b7d0c8cf08adfddbfc1bfe433facd95b5ce271). Addresses are 6.210 image addresses (style
-of [ip35-reset-window.md](ip35-reset-window.md)). Register names follow the offsets in
+of [ip35-reset-window.md](../../questions/ip35-reset-window.md)). Register names follow the offsets in
 [ip35-prom-mp-presence-poll.md](ip35-prom-mp-presence-poll.md): "PI" is the processor interface at 0x1000000
 (local form), "II" the I/O block at 0x1400000, "LB" the local block at 0x1600000, "MD" the memory controller at
 0x1780000. Instruction text was read with the retools Capstone decoder (`tools/hostfacts.py`). Nothing was run.

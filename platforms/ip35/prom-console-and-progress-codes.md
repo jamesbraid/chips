@@ -13,7 +13,7 @@ source, the progress-code list, the network-UART routines and the pod console se
 Every code below was found by reading the store, not by assuming the ancestor's value. Grades: **established** (the store or routine
 was read and the claim follows), **inferred** (reasoning stated), **unknown**. Companion pages:
 [the delay loop and the L1 link](prom-l1-link-and-delay-loop.md), [boot waits and the reply parser](prom-boot-waits-and-reply-parser.md),
-[reset barrier](../../questions/ip35-prom-reset-barrier.md), [multiprocessor start](prom-multiprocessor-start.md).
+[reset barrier](ip35-prom-reset-barrier.md), [multiprocessor start](prom-multiprocessor-start.md).
 
 ## 1. Where the progress value lives
 
@@ -36,7 +36,7 @@ keeps them in this doubleword, and whether the L1 mirrors them is not shown by a
 | 0x1d, 0x1e | UART init, UART init done | 0x1fc68224, 0x1fc6824c | bracket the serial library initialisation in the console selection routine (section 3); `0x1e` then `0x5b` is the sequence of a processor that is not the node's lead | established |
 | 0x21, 0x22 | POD loop, POD prompt | 0x1fc43d94, 0x1fc44064 | the POD (diagnostic prompt) loop is running, then waiting for a line | established |
 | 0x23 | POD mode | 0x1fc05678, just before the call to 0x1fc6b600 | a processor enters POD mode; the store is made in the same path that restarts the real-time timer routine | established (store, one site); that the name is "POD mode" follows the ancestor's list |
-| 0x28, 0x38 | barrier, barrier ok | 0x1fc69a38, 0x1fc69a48 | entry and exit of the post-publication barrier in the main routine (the 2.0 ms wait of [the presence poll](../../questions/ip35-prom-mp-presence-poll.md)) | established |
+| 0x28, 0x38 | barrier, barrier ok | 0x1fc69a38, 0x1fc69a48 | entry and exit of the post-publication barrier in the main routine (the 2.0 ms wait of [the presence poll](ip35-prom-mp-presence-poll.md)) | established |
 | 0x2a, 0x2b | make stack, main | 0x1fc01114, 0x1fc011d0 | a stack is built in node memory; control passes to the main routine | established |
 | 0x35, 0x36 | RTC init, RTC init done | 0x1fc00a24, 0x1fc00aa8 | bracket the real-time clock and timer start-up | established |
 | 0x45 | launch loop | 0x1fc044f8 and 0x1fc04538 | the slave launch loop at 0x1fc04474: it clears the processor's own launch-pending bit (pending bank 1, bits 10 + slot, through `PI+0x90`), rewrites the launch block's signature `0xaddbead2addbead3`, reads the pending bit 20,000 times per round and checks the go flag between rounds, alternating 0x45 and 0 in the progress doubleword; `0x46`, `0x47` and `0x48` are the interrupt, call and done steps of the same loop | established |
@@ -54,7 +54,7 @@ keeps them in this doubleword, and whether the L1 mirrors them is not shown by a
 
 0x45 is therefore the value of a processor sitting in the slave launch loop, waiting to be launched (inferred: that the processors other than the
 lead rest there until IRIX starts them; the launch handshake is in [the restart blocks page](prom-restart-blocks.md)). 0x23 is stored on the way into POD mode
-(the diagnostic prompt, [POD mode](../../questions/ip35-prom-pod-mode-and-live-config.md)).
+(the diagnostic prompt, [POD mode](ip35-prom-pod-mode-and-live-config.md)).
 
 ### The heartbeat of the generic wait (0x80 and 0xbc)
 

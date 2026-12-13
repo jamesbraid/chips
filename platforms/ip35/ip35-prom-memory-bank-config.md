@@ -9,7 +9,7 @@ Method: disassembly of the shipped IP35 PROM image (SGI Version 6.210, built Aug
 `ip35prom`, load and entry 0xc00000001fc00000, length 0x1686a8, unpacked segment sha256
 554924380189a03a512156af2faa38344902f251b49fd5c80c253c23ecaff27b) and of the 6.211 image (built Jan 25 2008,
 length 0x168648, sha256 25f60c7f0bae9cf32611e04205b7d0c8cf08adfddbfc1bfe433facd95b5ce271). Addresses are 6.210
-image addresses in the style of [ip35-reset-window.md](ip35-reset-window.md); the 6.211 address of each routine is
+image addresses in the style of [ip35-reset-window.md](../../questions/ip35-reset-window.md); the 6.211 address of each routine is
 in the last table. Constants come from the global pointer table (gp = 0xc00000001fd6f740). Nothing was run. The
 kernel citation is to the IRIX 6.5.30 IP35 kernel (`unix.IP35`, link addresses). Public Linux and OpenBSD sources
 were not consulted for any fact here.
@@ -19,7 +19,7 @@ were not consulted for any fact here.
 1. **The word, and where the PROM reaches it. Established.**
    The PROM reads and writes the configuration word at node-alias offset +0x1f80008: table word
    0x9200000001f80000 (segment offset 0x1679d8) plus the node number shifted left 33, plus 8
-   (routines 0x1fc56e2c and 0x1fc56d94 below). This is the same word the [Bedrock page](../devices/bedrock/README.md)
+   (routines 0x1fc56e2c and 0x1fc56d94 below). This is the same word the [Bedrock page](../../devices/bedrock/README.md)
    lists at +0x1f80000 to +0x1f80008; the local-form address is +0x780008 (the kernel's own load of that local form,
    table word 0x9200000001780008, is in item 4).
 
@@ -75,7 +75,7 @@ were not consulted for any fact here.
    routine for the IP35 (link address 0xc00000000004f408) reads bank sizes from the node's memory component and
    XORs the slot number with a signed halfword at +58 of that component, with no condition. The PROM's
    KLCONFIG builder stores bits 33:32 of the word at +58 (**established**, 0x1fc54788); see
-   [memory-population.md](../platforms/ip35/memory-population.md).
+   [memory-population.md](memory-population.md).
 
 5. **Sizing one bank: the probe. Established (re-read in full for the return mapping).**
    Routine 0x1fc2d18c (0x398 bytes) takes a bank base address (bits 32:30 of it, `a0 >> 30 & 7`, pick the software
@@ -141,7 +141,7 @@ were not consulted for any fact here.
    value with 180 or 195: the only immediate 180 that is compared is at 0x1fc543e4, where it is the progress byte 0xb4
    (the last entry of the mapping table below), not a clock. The size probe (item 5) gives a 256 MB bank the count 3 like
    any other size, and the same PROM boots the 256 MB-bank Fuel node board (see
-   [ip35-board-word-and-config-block.md](ip35-board-word-and-config-block.md)). Codes reach the lookup in three ways, and
+   [ip35-board-word-and-config-block.md](../../questions/ip35-board-word-and-config-block.md)). Codes reach the lookup in three ways, and
    none yields 0x2f: (a) a mapping table at 0x1fd614c8 (read by 0x1fc54130; a byte it does not list gives 0x20) of eight
    progress-byte to code pairs: 0xa6 to 0xa2, 0x83 to 0x1b, 0x84 to 0x1a, 0x81 to 0x22, 0x91 to 0x23, **0x98 to 0x2e**,
    0x9b to 0x29, 0xb4 to 0x24; (b) immediates at the call sites (0x2b, 0x2d, 0x21, 0x9c, 0x20, 0x1e, 0xa1, 0x2a and 0xff); (c) the memory

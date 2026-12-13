@@ -57,7 +57,7 @@ in order:
 2. **Presence probe.** It reads the vendor and device word through a bus-error-trapping access. Before that read
    it masks the Bridge's PCI master-timeout interrupt and clears any pending PCI error, so an empty slot cannot
    fault the machine or raise a fatal interrupt. A trapped bus error means empty. **Inferred** (kernel reading
-   [8]); the trapped-error path is also in the IP35 probe notes ([questions/ip35-boot-probe-registers.md](../../questions/ip35-boot-probe-registers.md)).
+   [8]); the trapped-error path is also in the IP35 probe notes ([platforms/ip35/ip35-boot-probe-registers.md](../ip35/ip35-boot-probe-registers.md)).
 3. **Empty-slot check.** If the read completed and the vendor field is all ones, the slot is empty. The
    absent-function rule (vendor halfword `0xffff`) is established in [bridge-pci-driver-windows.md](../../software/kernel/bridge-pci-driver-windows.md).
 

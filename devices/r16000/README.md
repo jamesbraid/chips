@@ -10,7 +10,7 @@ Nothing here was read from silicon or from a running machine. No R16000 processo
 
 - Linux at the `references/code/linux` pin (`c339f4010dea`): `arch/mips/include/asm/cpu.h` (line 77, `PRID_IMP_R14000` covers R14K and R16K), `arch/mips/kernel/cpu-probe.c` (lines 1236-1251) and `arch/mips/mm/c-r4k.c` (lines 374-390). Lines checked at that pin. A driver shows what software expects, so its statements about the part are inferred.
 - OpenBSD at the `references/code/openbsd` pin (`7011342f6a72`): `sys/arch/sgi/sgi/sginode.c` (lines 262-274, the KLCONFIG CPU record) and `sys/arch/mips64/mips64/cpu.c` (lines 140-142, 195-201 and 312-318, the revision print). The earlier line ranges for commit `9117996` could not be reproduced and are dropped. `sys/arch/mips64/mips64/cache_r10k.c` (lines 19-28 and 60-80) was re-read for the cache claim below. Inferred.
-- Printed boot output. The 1.0 GHz Tezro captures are already cited in [questions/ip35-prom-cpu-config-table.md](../../questions/ip35-prom-cpu-config-table.md). A 2009 OpenBSD boot log of a 1 GHz Origin 350 (Miod Vallat's "Origin 350 support" post to sgi@openbsd.org, 11 October 2009, as reproduced in his OpenBSD/sgi story, part 5), and a 700 MHz Origin 350 forum post in nekonomicon thread 16729141, are the other two. All three were read in their retained copies and match the table below, except where noted. A printed line is established as text. What it says about the part is inferred, because firmware may print data that it did not read from the processor.
+- Printed boot output. The 1.0 GHz Tezro captures are already cited in [platforms/ip35/ip35-prom-cpu-config-table.md](../../platforms/ip35/ip35-prom-cpu-config-table.md). A 2009 OpenBSD boot log of a 1 GHz Origin 350 (Miod Vallat's "Origin 350 support" post to sgi@openbsd.org, 11 October 2009, as reproduced in his OpenBSD/sgi story, part 5), and a 700 MHz Origin 350 forum post in nekonomicon thread 16729141, are the other two. All three were read in their retained copies and match the table below, except where noted. A printed line is established as text. What it says about the part is inferred, because firmware may print data that it did not read from the processor.
 - SGI, *Origin 350 Server System User's Guide*, 007-4566-001, printed pages 75 and 114-118, lists processor and memory populations for the IP53 compute module. The populations were not extracted here.
 
 ## Short answers
@@ -58,7 +58,7 @@ The PROM that printed revision 2.1 in the forum post has not been shown to use t
 
 ## Config0 reset words
 
-The PROM speed table has one row per candidate part ([the table](../../questions/ip35-prom-cpu-config-table.md)), read in full in PROM 6.210 at offset `0x152020`; the electrical mode bits the processor latches at reset are bits 24:0 of the flashed word, and tap sits above them (bits 28:25 plus bit 22). Rows whose cache size, clock and tap match the printed tap and L2 of an R16000 population, with the mode bits (bits 24:0) beside them (**inferred**: nothing in the table names the processor type, so the match rests on the printed tap and L2 size):
+The PROM speed table has one row per candidate part ([the table](../../platforms/ip35/ip35-prom-cpu-config-table.md)), read in full in PROM 6.210 at offset `0x152020`; the electrical mode bits the processor latches at reset are bits 24:0 of the flashed word, and tap sits above them (bits 28:25 plus bit 22). Rows whose cache size, clock and tap match the printed tap and L2 of an R16000 population, with the mode bits (bits 24:0) beside them (**inferred**: nothing in the table names the processor type, so the match rests on the printed tap and L2 size):
 
 | Population | Row, offset | Word | Bits 24:0 | Tap |
 | --- | --- | --- | --- | --- |
@@ -69,7 +69,7 @@ The PROM speed table has one row per candidate part ([the table](../../questions
 
 Rows 17 and 26 share bits 24:0 and differ only in tap, so the 700 MHz mode bits do not by themselves say which of the two a part uses; the printed `Tap 0xc` picks row 26. These are firmware table values, not values read from a part, and nothing here shows reset latches them into Config0 unchanged.
 
-The 700 MHz, 200 MHz bus, 8 MiB reset word that the IRIX 6.5.30 flash updater holds is the same word as row 10 of the PROM speed table, `0x569cad85`. See [questions/ip35-prom-cpu-config-table.md](../../questions/ip35-prom-cpu-config-table.md). That is a firmware table value. It is not a reset value read from a part, and nothing here shows that reset latches it into Config0. The 1.0 GHz word is unknown, as that page explains.
+The 700 MHz, 200 MHz bus, 8 MiB reset word that the IRIX 6.5.30 flash updater holds is the same word as row 10 of the PROM speed table, `0x569cad85`. See [platforms/ip35/ip35-prom-cpu-config-table.md](../../platforms/ip35/ip35-prom-cpu-config-table.md). That is a firmware table value. It is not a reset value read from a part, and nothing here shows that reset latches it into Config0. The 1.0 GHz word is unknown, as that page explains.
 
 ## Unknown, and what would settle it
 

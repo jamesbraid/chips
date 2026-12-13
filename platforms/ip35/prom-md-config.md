@@ -27,9 +27,9 @@ Addresses below are 6.210 addresses. The 6.211 address of each routine is in the
 disassembly of the whole segment, a scan for every use of the configuration block's address, and a call-graph walk
 from each store. Constants come from the global pointer table (gp = 0xc00000001fd6f740). Nothing was run. The
 register layout, the byte-lane decode of the word and the size probe are in
-[ip35-prom-memory-bank-config.md](../../questions/ip35-prom-memory-bank-config.md); the processor rendezvous around the
-memory step is in [ip35-prom-mp-presence-poll.md](../../questions/ip35-prom-mp-presence-poll.md); the reset vector and the
-cold-path selection are in [ip35-prom-reset-barrier.md](../../questions/ip35-prom-reset-barrier.md). The BaseIO image that
+[ip35-prom-memory-bank-config.md](ip35-prom-memory-bank-config.md); the processor rendezvous around the
+memory step is in [ip35-prom-mp-presence-poll.md](ip35-prom-mp-presence-poll.md); the reset vector and the
+cold-path selection are in [ip35-prom-reset-barrier.md](ip35-prom-reset-barrier.md). The BaseIO image that
 the 6.210 container also carries (load address 0xc000000013000000) was not examined.
 
 ## The register, as the PROM uses it
@@ -43,7 +43,7 @@ and the store sites below):
   `0x2000000 << code`, 0 meaning none). Code 5 is 1 GB. Bit 8l+3 is a per-lane flag set from the DIMM scan's
   premium/standard character and printed as "premium" or "standard" (the flag's name is I).
 - Bits 33:32: the bank-swap selector S (address bits 31:30 are XORed with S, see
-  [ip35-prom-memory-bank-config.md](../../questions/ip35-prom-memory-bank-config.md) item 4; E for the kernel's
+  [ip35-prom-memory-bank-config.md](ip35-prom-memory-bank-config.md) item 4; E for the kernel's
   reading, I for the chip).
 - Bits 58:56: set to 7 by every PROM store (E). Bit 61 is set by the default-layout store (E); bit 60 is set there
   when the promlog variable `MemCfgRCD3` exists (E for the code; the text says "RAS to CAS delay set to 3 cycles",
@@ -61,7 +61,7 @@ travels with it. Its bit meanings are U apart from the premium/standard text.
 |---|---|---|---|---|---|---|
 | S | 0x1fc2d668 (delay slot of the call at 0x1fc2d664), one or two per bank, banks 0 to 7 in order | DIMM scan 0x1fc2d524 (called at 0x1fc662d8, unconditionally) | All lanes: every enable and size field is rewritten. Only the bank under test stays enabled; the other seven are disabled | (word read at entry & 0xffffffff00000000) \| 7<<56 \| 1<<(8l+4) \| 1<<(8l+(b&1)) \| t<<(8l+3), where b is the bank, l = b>>1, t = 1 on the first attempt and 0 on the retry | Single bank b enabled, size code 1 (64 MB); swap bits keep the value read at entry. Changes the decode on every bank step (E for the value, I for the decode effect). The retry changes bit 8l+3 only | Probe. The call that follows (0x1fc309cc) reads that bank's DIMM through the memory controller's DIMM interface; the store selects which bank answers (I; the interface register block is +0x1fa0000 and was not decoded) |
 | R | 0x1fc2d754 | same routine, exit | All lanes | Word as read at entry \| 7<<56 | Restores whatever lane and swap fields the word held before the scan (E) | Probe cleanup |
-| D | 0x1fc6647c | memory configuration routine 0x1fc660b8 | All lanes | (word as read before the scan & 0xffffffff00000000) \| 1<<61 \| (1<<60 if `MemCfgRCD3`) \| 7<<56 \| for each lane l: 5<<(8l+4) \| 3<<8l \| (1<<(8l+3) if the scan character for the lane is `1`) | All eight banks enabled at code 5 (1 GB each); swap bits as before (E). Bank base = bank number << 30 | Test layout for the size probe (E for the code shape; the intent I). Documented in [ip35-prom-memory-bank-config.md](../../questions/ip35-prom-memory-bank-config.md) item 7 |
+| D | 0x1fc6647c | memory configuration routine 0x1fc660b8 | All lanes | (word as read before the scan & 0xffffffff00000000) \| 1<<61 \| (1<<60 if `MemCfgRCD3`) \| 7<<56 \| for each lane l: 5<<(8l+4) \| 3<<8l \| (1<<(8l+3) if the scan character for the lane is `1`) | All eight banks enabled at code 5 (1 GB each); swap bits as before (E). Bank base = bank number << 30 | Test layout for the size probe (E for the code shape; the intent I). Documented in [ip35-prom-memory-bank-config.md](ip35-prom-memory-bank-config.md) item 7 |
 | F | 0x1fc666a8 | same routine, after the eight size probes (0x1fc66578) | All lanes | Same upper bits as D; lower 32 bits rebuilt from zero: for each bank with a nonzero measured size code, its enable bit, the code in bits 8l+7 : 8l+4 (the smaller of the pair's two codes when they differ, with a console line "sizes differ"), and bit 8l+3 from the scan character | The final bank map (E). A bank whose probe gave 0 and which the scan found empty is disabled | Final layout. This is the layout the memory test and the kernel see |
 | X | 0x1fc54f14 | disable-one routine 0x1fc54ebc, called at 0x1fc65638 from 0x1fc655d8 | One bank b, once per bank named in the disabled-bank string (the promlog variable `DisableMemMask`, read at 0x1fc6a864, plus any bank the quick bank test at 0x1fc659b8 rejects) | (word & ~(1 << (8(b>>1)+(b&1)))) \| 7<<56 | Clears that bank's enable bit; size code and other lanes untouched (E) | Final layout: removes a bank the variable or the quick test names (E). Zero stores when the variable is empty and every bank passes |
 | W | 0x1fc56e28 | swap writer 0x1fc56d94, called at 0x1fc65aa4 (S=3), 0x1fc65b38 (S=1), 0x1fc65b4c (S=2) | No enable or size bit; bits 33:32 only | (word & 0xfffffffcffffffff) \| S<<32 \| 7<<56 | Permutes address bits 31:30 by S (I for the chip, E for the kernel's use of it) | Final layout: only when bank 0 is not enabled or is in the disabled-bank string, and the first of banks 1, 2, 3 that is enabled and not in the string is bank S. If none exists the routine prints "no usable memory present for low address" and "Freezing node" and no store is made. Zero stores on a boot where bank 0 is good |
@@ -124,7 +124,7 @@ about 9, not by a factor.
 ### Warm restart
 
 The PROM has one reset-type test: at the reset vector it parks the old Status register and tests bits 20 and 19
-(soft reset, NMI) at 0x1fc00458 to 0x1fc00464 (E, from [ip35-prom-reset-barrier.md](../../questions/ip35-prom-reset-barrier.md) item 1).
+(soft reset, NMI) at 0x1fc00458 to 0x1fc00464 (E, from [ip35-prom-reset-barrier.md](ip35-prom-reset-barrier.md) item 1).
 
 - Neither bit set, or bit 19 alone: the cold path, which is the path traced above. A reset that leaves Status.SR clear,
   including a full-node reset and a Bedrock local reset, therefore makes the **same stores in the same order: 11
@@ -224,7 +224,7 @@ changes is in item 3.
 
 | Test | Where | What it reads | Effect | Grade |
 |---|---|---|---|---|
-| Soft reset and NMI | reset vector, 0x1fc00458 to 0x1fc00464 and 0x1fc0064c | old CP0 Status parked in CP0 register 17 (0x1fc00418); bit 20 (SR) and bit 19 (NMI) | Neither bit or NMI alone: cold path. SR alone: soft-reset path 0x1fc01bac ("Soft reset received", "Taking over pod mode", monitor). Both: NMI sequence 0x1fc0046c | E ([ip35-prom-reset-barrier.md](../../questions/ip35-prom-reset-barrier.md) item 1, re-read) |
+| Soft reset and NMI | reset vector, 0x1fc00458 to 0x1fc00464 and 0x1fc0064c | old CP0 Status parked in CP0 register 17 (0x1fc00418); bit 20 (SR) and bit 19 (NMI) | Neither bit or NMI alone: cold path. SR alone: soft-reset path 0x1fc01bac ("Soft reset received", "Taking over pod mode", monitor). Both: NMI sequence 0x1fc0046c | E ([ip35-prom-reset-barrier.md](ip35-prom-reset-barrier.md) item 1, re-read) |
 | Kernel restart marker, first read | 0x1fc00c2c (cold path, after the flash-timing step) | doubleword at 0x9200000001608010 (local block +0x8010, the register the kernel wrote through +0x1e08010). Bits 27:16 compared with 0x0ead (mask 0x0fff0000 at 0x1fc00c34, compare at 0x1fc00c3c to 0x1fc00c40); bit 8 tested (0x1fc00c48) | Both true: jump to 0x1fc00f14, which skips the routines at 0x1fc02b54 and 0x1fc02d30 (progress codes 4 and 5, each with a failure exit to the monitor) and runs the ones under codes 0xa to 0xc. Otherwise it runs both. That the skipped pair are the cache self-tests is I (from [ip35-reset-window.md](../../questions/ip35-reset-window.md)'s cache-test row); the skip itself is E | E |
 | Kernel restart marker, second read | 0x1fc69d80, in the main routine before "Configuring memory" | same doubleword | Saves it, writes back (value & 0xf000000f) at 0x1fc69da4, i.e. consumes the marker. If bits 27:16 are 0x0ead and bit 8 is set (0x1fc6ae80, 0x1fc6ae8c): sets a flag (stack word 0x68), calls 0x1fc67b90 with 2 (boot-flag bits 49:48 set to 0b01), and later prints "*** Skipping diags as requested by kernel" and sets the diagnostic level to 2 ("None") at 0x1fc6a440 and 0x1fc6a448 | E |
 | Bits 7:0 of the marker (0x30 restart or 0x40 reboot) | none | not read by either site | The PROM does not distinguish restart from reboot by this word (E for the two sites; a third reader was not found by a scan of every `ori ... 0x8010`) | E / I |
