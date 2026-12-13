@@ -7,9 +7,29 @@ rest is sized in section 9. Labels follow [AGENTS.md](../../AGENTS.md): **E** es
 **I** inferred, **U** unknown. The IRIX-side driver and daemon facts are in the sibling kernel
 repository's note on the DMediaPro and DIVO software stack; this page keeps the hardware.
 
+Also known as: DMediaPro DM2, XT-DIGVID, `xtdigvid` (kernel driver and `libdigvid.so` media library), "DM2 board"; its parts are the XG crosstalk ASIC, the GIF FPGA and the VBOB breakout box (the control link is called CLINK). The DM3 is the same design for Onyx 350 and Tezro hosts: see [DM3](../dm3/README.md).
+
 The question it answers: can a model of the DM2 (Octane2 XIO slot) be built from what the
 shipped software reveals, and is DIVO (Onyx2 XIO slot) a cheaper fallback? Short answer in
 section 10.
+
+## Common questions, answered
+
+Short answers with the page that holds the evidence. Labels as above.
+
+| Question | Answer |
+|---|---|
+| Which ring entry is posted on an abort, and how do the abort latches behave? | The driver stores `shadow \| 0x10` (bit 4, valid bits and interrupt enable clear) to the pipe's DMA control register (`0x800014` pipe 0, `0x80003c` pipe 1). It then expects an ordinary 0x80-byte ring entry with VALID and ABORTED_n (flag bits 12 to 15) for each armed slot, in arming order (**I**: the end of the DMA ioctl only returns once every slot is released, and only DONE_n and ABORTED_n release one). Whether the abort bit is a strobe or a level, and whether a posted DONE is replaced, is **U**: settled by a ring capture across an abort. [interrupts-status.md](interrupts-status.md) section 12.2 |
+| What starts a pipe, where does the stream counter start, how is field parity defined? | A pipe runs once its video-enable bit (bit 0 of `0x80180c` input, `0x80200c` output) and a slot valid bit are both set; input sets video enable first, output sets it after the first slot (**E**). The driver's stream counter starts at the library's value 100 (field-1-first or progressive) or 101 (field-2-first interlaced) (**E**); the board's own count at start is **U**. The counter is bumped once per field interrupt and forced so its low bit equals the ring flag FIF (flag bit 6); that FIF = 1 means the second field is **I**. [pipes-timing.md](pipes-timing.md) sections 2, 4, 5 |
+| What is the layout of the VBOB 0x22 timing record? | 18 bytes of body after the three header bytes: byte 3 = 6 (SD) or 5 (HD); bytes 4-5 samples per line; 6-7 active samples; 8-9 lines per frame; 10-11 field-1 active lines; 12-13 first line of field 2 (lines per frame when progressive); 14-15 field-2 active lines (0 when progressive); 16 and 17 lines from field start to the first active line, per field; 18 = pixel-clock code (4 for 74.25/1.001 MHz, 5 for 74.25, 1 other). All 16-bit values big-endian (**E**). [vbob.md](vbob.md) section 2 |
+| What do bytes 0 and 1 of the 0xa6 and 0xa7 frames carry, and which ring does a message use? | Bytes 0 and 1 are **U**: the library never reads them. A 0xa6 (genlock change) is only acted on by an output-pipe handle (pipe 0) and a 0xa7 (input signal change) only by an input handle (pipe 1), so the board is expected to post each on that pipe's ring (**I**). [vbob.md](vbob.md) section 3 |
+| Which genlock reference applies to each source, and how are the source-byte nibbles handled? | Message 0x21 carries one nibble per message, `8 \| code`: high nibble for the HD side, low nibble for the SD side, the other nibble 0 (**E**). Codes: INTERNAL 0, digital jack A 1, digital jack B 2, analog 3. Bit 3 as a valid marker is **I**. [vbob.md](vbob.md) section 5 |
+| How do VBOB inputs map to jacks, and are 525 and 625 HD-genlock-only? | Not HD-only: the SD output jack's reference list is AUTODETECT, 525, 625 and the HD output jack's list has 525, 625 and every HD timing (**E**). Port codes: 1 and 2 HD serial, 3 and 4 SD serial, 5 and 6 the two links to the board, 7 and 8 graphics feeds (**I**). Routes per path are in [vbob.md](vbob.md) section 6 |
+| Does an FPGA reset pulse clear that FPGA's register block? | **U**. Software rewrites the whole block after every reload, so it never depends on either outcome. Settled by register captures before and after a reload, or the FPGA configurations. [fpga-load.md](fpga-load.md) section 12 |
+| Does the driver read the GIF ident (`0x800084`) at attach? | No. The only read is in the GIF initialisation called from the board-reset ioctl, which the library issues after loading the GIF (**E**, all three builds). [fpga-load.md](fpga-load.md) section 11 |
+| One DMA slot per frame or per field on interlaced video? | One slot per buffer. A buffer is a frame in INTERLEAVED mode and a field in SINGLE_FIELD mode (two buffers per frame) (**E**). [ust-msc.md](ust-msc.md) section 1 |
+| Where does deltaUST come from, and in what units? | From the kernel's transfer-complete event, not the ring: `ust_to_nano(12 * word0_extended + host_ust_sampled_when_0x80008c_was_zeroed)`, in nanoseconds (**E** for the formula and the factor 12; that the result is nanoseconds is **I**). The board register `0x80008c` is only zeroed at each transfer start, never read. [ust-msc.md](ust-msc.md) section 2 |
+| How is MSC derived so that the second entry of a pair has delta 0? | MSC is the driver's field counter at the moment the completion runs, not a per-entry count. Two completions handled in the same service pass get identical MSC and UST stamps, so the second shows delta 0 (**E**). Table in [ust-msc.md](ust-msc.md) section 3 |
 
 ## Sources
 
