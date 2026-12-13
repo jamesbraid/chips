@@ -1,7 +1,7 @@
 <!-- generated from devices/aic7880/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 9aba5c9828877637d1ac2506f37913f981c38b7612f553b391e6130568822e3b -->
+<!-- input sha256 210d849abbd0c7690d023da448e589ceebd93c7fe8cda9d61ef7ed5447f0a394 -->
 
 # Adaptec AIC-7880 SCSI controller on the O2: identity and storage sizes
 
@@ -21,7 +21,10 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `PCI_VENDOR_ID` | 0x9004 | established | Linux drivers/scsi/aic7xxx (Library checkout db2ddb87143519e20a95aa36c60b36107b736a58), the PCI ID table (every entry carries vendor 0x9004); Adaptec AIC-7870 Data Book, PDF pp. 106-107 (printed 4-37 to 4-38) | PCI vendor ID of the chip, 0x9004 (Adaptec); the VENDORID register reads it |
 | `QUEUE_ENTRIES_EXTERNAL` | 0xff | inferred | Adaptec AIC-7870 Data Book, PDF pp. 149 and 155 (printed 4-80 and 4-86); sibling | queue-in and queue-out FIFO depth with RAMPSM set |
 | `QUEUE_ENTRIES_INTERNAL` | 0x10 | inferred | Adaptec AIC-7870 Data Book, PDF pp. 149 and 155 (printed 4-80 and 4-86); sibling | queue-in and queue-out FIFO depth with RAMPSM clear |
+| `QUEUE_IN_EMPTY_FILL` | 0xff | established |  | value the NT driver fills all 256 bytes of its host-memory queue-in array with when it is cleared; an entry holds an SCB index, so 0xff marks no entry |
 | `REGISTER_BLOCK_BYTES` | 0x100 | inferred | Adaptec AIC-7870 Data Book, PDF p. 57 (printed 3-3); sibling | size of the device register block, offsets 0x00 to 0xff; 0xc0 to 0xff are reserved |
+| `RESET_DELAY_ROUNDS` | 0xfa0 | established |  | sequencer excursions the NT driver counts after a SCSI bus reset before it continues: the delay has no time source and ends when its round counter reaches this value |
+| `SCB_DOORBELL_SCRATCH_OFFSET` | 0x41 | established |  | scratch RAM byte the NT driver increments by one, as the last store of enqueueing an SCB, after it has written the SCB array entry and the queue-in byte; scratch RAM offset 0x41 |
 | `SCB_PAGES_EXTERNAL_MAX` | 0x100 | inferred | Adaptec AIC-7870 Data Book, PDF pp. 63-64 (printed 3-9 to 3-10); sibling | SCB pages addressable with external SRAM, the most an eight-bit SCBPTR reaches |
 | `SCB_PAGES_INTERNAL` | 0x10 | inferred | Adaptec AIC-7870 Data Book, PDF pp. 63-64 (printed 3-9 to 3-10); sibling | SCB pages in the internal array, with RAMPSM clear |
 | `SCB_PAGE_BYTES` | 0x20 | inferred | Adaptec AIC-7870 Data Book, PDF p. 63 (printed 3-9); sibling | size of one SCB page, the window at 0xa0 to 0xbf |
