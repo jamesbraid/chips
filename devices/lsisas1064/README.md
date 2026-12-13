@@ -281,6 +281,11 @@ The Altix PROM carries its own Fusion MPT SAS driver (`drv_lsisas.efi`, version 
 [the EFI LSI driver page](../../software/firmware/snprom/efi-lsisas.md) and differs from Linux's in what it checks. Software
 expectation throughout (the PROM's code, not the chip).
 
+In short, for the question "what must the PROM see after INQUIRY VPD 0x83 before it creates the child disk handle": the
+gate is not the PCI test and not the VPD contents but the two page fields below (*TotalNVStore* non-zero and BIOS Page 1
+*NumberOfDevices* at least 1), then a good TEST UNIT READY and a READ CAPACITY(10) with a non-zero last block. The
+conditions in order are in [section 2 of the driver page](../../software/firmware/snprom/efi-lsisas.md#2-what-stops-the-child-handle).
+
 | Item | What the PROM needs | Rating |
 |---|---|---|
 | Binding | vendor `1000`, device `0050` (also `54 56 58 5a 5c 5e 62`), any revision, no class-code test | software expectation |

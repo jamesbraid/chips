@@ -71,6 +71,14 @@ among them:
 - The SGI Altix XE240 (an x86 server) lists "Broadcom NetXtreme BCM5704 Gigabit" with `tg3.ko` in SUSE YES
   bulletin 85896 (2006-09-11). It shows SGI's use of the part in the period, not the 330.
 
+- The Broadcom UNDI network driver in the SHub 1 PROM (`drv_b57undi64.efi`, version 8.1.1, copyright 2000 to 2005, a member
+  of the type `0x22` archive of `shub1snprom.bin` 10.54 build 70399, [efi.md](../../software/firmware/snprom/efi.md#1-the-container))
+  carries a table of 31 Broadcom ids (`14e4`): the 5700 to 5705 family (including `1648` BCM5704C and `16a8` BCM5704S), and
+  later single-MAC parts. It has none of the dual-MAC BCM5714 and BCM5715 ids (`1668`, `1669`, `1678`, `1679`). A PROM
+  built for the 330 therefore has network boot for a BCM5704 and none for a 5714 or 5715. That is a weak argument for the
+  5704 (the same image serves other machines and a 330 need not boot from the network): **inferred**. Table read as bytes
+  at offset `0x251f0` of the member file; the driver was not disassembled.
+
 Conclusion: **inferred, weak**, BCM5704C. The part number is **unknown**. What settles it is any of: an `lspci -nn`
 line from a 330; the `tg3` probe line (`Tigon3 [partno(...) rev 2000 PHY(...)]`); a board manual or bill of materials.
 

@@ -109,7 +109,7 @@ table has no BIOS page either) leaves NumberOfDevices at 0; `0x405fa0` then retu
 child is refused after the INQUIRYs. That matches the symptom "INQUIRY four times, VPD 0x83, then silence" (no TEST UNIT READY). A boot against such a model
 prints no "Error reading Serial EEPROM", which fits step 2 (the read was never attempted). The model behaviour is an observation of
 an emulator, not a hardware fact; the PROM side is software expectation; no run with the two fields set has been made, so that setting
-them cures the symptom is unknown until run. What a real SAS1064 reports in these two fields is
+them cures the symptom was unknown when this page was written. A later run of the stock PROM on an emulated Altix 330 whose controller model answered both pages (a note from another project, model behaviour and not hardware evidence) reported that the disk published after one failed and one good TEST UNIT READY and one READ CAPACITY(10), which agrees with this reading. What a real SAS1064 reports in these two fields is
 **unknown**: only that the first is non-zero and the second at least the number of disks published through the controller (inferred).
 
 **Not conditions.** The PCI test (section 1) never feeds these checks. Neither does the VPD 0x83 page: `0x410020` parses designators

@@ -9,7 +9,7 @@ routes tried, next route. Route tags in brackets.
 held shows one PCI device with two functions on INTA and INTB and no driver line. Tried: the guide's text and figure; the
 console; Library searches for a 330 `lspci` or `tg3` banner (none held); the Altix 330 `sn2_defconfig` update (names no
 chip); SUSE hardware bulletins (none for the 330). Narrowed to a dual-MAC Broadcom part (BCM5704C leads, BCM5704S, 5714 and
-5715 not excluded). Next: `lspci -nn` or the `Tigon3 [partno(...) rev ...]` line from any 330. See
+5715 not excluded). The SHub 1 PROM's own Broadcom driver lists 5704 ids and no 5714 or 5715 id, which favours the 5704 weakly and does not settle it. Next: `lspci -nn` or the `Tigon3 [partno(...) rev ...]` line from any 330. See
 [the BCM5704 page](../devices/bcm5704/README.md).
 
 ## Which NEC part, and how the 330 configures it
