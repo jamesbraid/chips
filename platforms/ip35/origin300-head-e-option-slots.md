@@ -123,6 +123,18 @@ contradicts INTA to inputs 1 and 2 for devices 1 and 2. Three points to keep str
    expansion module's XBridges and the compute module's share the rule. The PIC-based IO9 of an Origin 350 is a
    different topology and must not borrow head E's device numbers.
 
+## What a SCSI driver needs from INTA on this head
+
+The IRIX `ql` driver connects the ISP1040's interrupt on PCI interrupt line A only, so the head E input
+it depends on is the one the software rule gives INTA for the device number: input 1 for device 1.
+Its firmware-load and register-test mailbox commands wait on a semaphore that only an interrupt wakes, so
+without delivery the first such command after the driver enables interrupts, the mailbox register test,
+ends in a "Mailbox timeout" message after at least 10 seconds. The commands before it (reset, firmware
+parity step) are polled. The full sequence and how to read the timeout line are in
+[the ISP1040 completions page](../../devices/isp1040/completions.md). A driver that completes the
+mailbox test and then never sees a response is not a wiring fault of this kind, because mailbox
+completion and response-queue notification use the same interrupt line.
+
 ## Unknown, and what would settle it
 
 | Item | What would settle it |
@@ -130,5 +142,5 @@ contradicts INTA to inputs 1 and 2 for devices 1 and 2. Three points to keep str
 | Whether INTB, INTC and INTD of head E's option connectors reach inputs 5 and 6 (INTB, INTD) and 1 and 2 (INTC) for devices 1 and 2, as the software rule says | the riser board's published schematic or net list, or an owner's boot log or IRIX interrupt listing from an Origin 300 with a dual-function or dual-port adapter in an option slot, showing which input its second function uses and that it fires |
 | Which guide label ("PCI slot 1", "PCI slot 2") is device 1 | a published riser drawing with the IDSEL wiring, or an owner log naming the slot label beside the device number |
 | Whether an interrupt is delivered from an Origin 300 option card on INTA | an owner log of a single module with an interrupt-driven option card in use (disk or network traffic) and its interrupt count or a loaded NFS session |
-| Why an emulated ISP1040 on a Fuel head E completes no command (four failing runs reported) | Unknown, and not answerable from the shipped binaries: no document here says IRIX or the PROM drives an ISP1040 on that head. The interrupt route is the one the 82550 observation already shows works (device 2, INTA, input 2, above), and the ISP1040 is single-function INTA, so a routing fault is not indicated by the software rule. An earlier byte search of the PROM 6.210 CPU image found no 1077:1020 or 1077:1216 pair; that search missed ids built from immediates. They are there: `0x10201077` (ISP1020 and ISP1040) and `0x12161077` are compared in the base-address programmer `0x1fc4662c`, which gives such a device memory and bus-master enable, writes BAR 0 and BAR 1 and sets the head's Device(n) window offset, and writes no interrupt line ([the store survey](prom-bridge-interrupt-stores.md)). Discriminating data: the model's trace of the first mailbox command (command word written, interrupt line state, status read) against the Linux qla1280 or OpenBSD qlw sequence |
+| Why an emulated ISP1040 on a Fuel head E completes no command (four failing runs reported) | Unknown. The wiring does not explain it: the ISP1040 is single-function INTA, the shipped IRIX driver connects only line A (input 1 for device 1 by the software rule above), and that rule gives the 82550 on device 2 the input that is already seen to deliver. The shipped binaries do not say what a non-IRIX driver does on this head. A byte search of the PROM 6.210 CPU image missed the ids at first: `0x10201077` (ISP1020 and ISP1040) and `0x12161077` are compared in the base-address programmer `0x1fc4662c`, which gives such a device memory and bus-master enable, writes BAR 0 and BAR 1 and sets the head's Device(n) window offset, and writes no interrupt line ([the store survey](prom-bridge-interrupt-stores.md)). What the driver needs from the interrupt is in the next section. Would be settled by the trace of the first mailbox command (command word written, interrupt line state, interface-status, semaphore and mailbox 0 reads) set against the Linux qla1280 or OpenBSD qlw sequence, or by an owner's log of the same adapter on a head E option slot. A model run shows the model's behaviour, not the hardware's |
 | Whether the PROM writes interrupt registers or the PCI interrupt line anywhere | Answered for the CPU PROM image ([the store survey](prom-bridge-interrupt-stores.md)): it resets INT_ENABLE and INT_RST_STAT (and INT_HOST_ERR on an XBridge) at head reset, writes INT_RST_STAT `0x41` around guarded configuration reads and exercises INT_ENABLE, INT_HOST_ERR and INT_RST_STAT in a diagnostic; it never writes INT_MODE, INT_DEVICE, INT_ADDR or configuration `0x3c`/`0x3d`. The BaseIO monitor writes INT_ENABLE and INT_RST_STAT only inside an IOC3 loopback diagnostic and never INT_MODE, INT_DEVICE or INT_ADDR (same page) |
