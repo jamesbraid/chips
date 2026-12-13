@@ -203,7 +203,7 @@ doc = "Layout of the status, revision and identity register, ni_status_rev_id. T
 
 [registers.ni_status_rev_id.fields]
 eightbit_mode = { bits = [30, 30], grade = "established", doc = "Eight-bit mode bit, bit 30, named NSRI_8BITMODE. The header gives no further meaning.", from = "public Linux SN0 Hub network interface header: NSRI_* masks and shifts" }
-link_up = { bits = [29, 29], grade = "established", doc = "Link-up bit, bit 29, named NSRI_LINKUP. The header gives no further meaning.", from = "public Linux SN0 Hub network interface header: NSRI_* masks and shifts" }
+link_up = { bits = [29, 29], grade = "established", doc = "Link-up bit, bit 29, named NSRI_LINKUP. The Hub PROM reads the local copy before network discovery: clear means the Hub has no peer (it reports the local network link down and keeps only the local Hub); the crossbow arbitration sets its network-OK flag for the Hub link from the same bit.", from = "public Linux SN0 Hub network interface header: NSRI_* masks and shifts; IRIX software (source not cited), the Hub PROM's network discovery" }
 down_reason = { bits = [28, 28], grade = "established", doc = "Down reason, bit 28. The header's comment says 0 means failed and 1 means never came out of reset.", from = "public Linux SN0 Hub network interface header: NSRI_* masks and shifts" }
 more_nodes = { bits = [18, 18], grade = "established", enum = "ni_node_mode", doc = "Maximum-node selection, bit 18, named NSRI_MORENODES.", from = "public Linux SN0 Hub network interface header: NSRI_* masks and shifts" }
 region_size = { bits = [17, 17], grade = "established", enum = "ni_region_size", doc = "Region granularity, bit 17, named NSRI_REGIONSIZE.", from = "public Linux SN0 Hub network interface header: NSRI_* masks and shifts" }

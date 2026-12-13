@@ -2,7 +2,7 @@
 <!-- generated from devices/hub_ni/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 491bd24195abfc81c22b65262321f9a32808de8e8b25ffb6d0b0aa6ce3827496 -->
+<!-- input sha256 fd484447b0ca80e30720b250708f0a3df5358e96a7eb457ed44eadfb66a9c61b -->
 <genxml unit="hub_ni_extra" prefix="HUB" title="Hub network interface field layouts, port and vector fields, and register offsets outside the census" from="public Linux SN0 Hub network interface header, pinned linux tree (names, masks, shifts and software default constants)">
   <enum name="ni_node_mode">
     <value name="more_memory" value="0" grade="established"/>
@@ -36,7 +36,7 @@
   <struct name="NI_STATUS_REV_ID" size="8" grade="established" from="census: 18 sites, 16 routines (r); census: 5 sites, 4 routines (r, indexed)" register="yes" offset="0x600000" access="r" reset="0x20020">
     <doc>Layout of the status, revision and identity register, ni_status_rev_id. The header names the port status bits separately; this word uses the same names. The census of the shipped IRIX Origin 200/2000 kernel (the census field table) shows the register read with a shift of 8 and a nine-bit mask for the node number, a shift of 4 for the chip revision and a test of bit 17 for the region size; the header's layout agrees.</doc>
     <field name="eightbit_mode" start="30" size="1" type="uint" grade="established" from="public Linux SN0 Hub network interface header: NSRI_* masks and shifts"/>
-    <field name="link_up" start="29" size="1" type="uint" grade="established" from="public Linux SN0 Hub network interface header: NSRI_* masks and shifts"/>
+    <field name="link_up" start="29" size="1" type="uint" grade="established" from="public Linux SN0 Hub network interface header: NSRI_* masks and shifts; IRIX software (source not cited), the Hub PROM's network discovery"/>
     <field name="down_reason" start="28" size="1" type="uint" grade="established" from="public Linux SN0 Hub network interface header: NSRI_* masks and shifts"/>
     <field name="more_nodes" start="18" size="1" type="ni_node_mode" grade="established" from="public Linux SN0 Hub network interface header: NSRI_* masks and shifts"/>
     <field name="region_size" start="17" size="1" type="ni_region_size" grade="established" from="public Linux SN0 Hub network interface header: NSRI_* masks and shifts"/>

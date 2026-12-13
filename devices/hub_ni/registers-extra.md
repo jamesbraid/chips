@@ -1,7 +1,7 @@
 <!-- generated from devices/hub_ni/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 491bd24195abfc81c22b65262321f9a32808de8e8b25ffb6d0b0aa6ce3827496 -->
+<!-- input sha256 fd484447b0ca80e30720b250708f0a3df5358e96a7eb457ed44eadfb66a9c61b -->
 
 # Hub network interface field layouts, port and vector fields, and register offsets outside the census
 
@@ -46,7 +46,7 @@ Layout of the status, revision and identity register, ni_status_rev_id. The head
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 30 | `eightbit_mode` | established |  | public Linux SN0 Hub network interface header: NSRI_* masks and shifts | Eight-bit mode bit, bit 30, named NSRI_8BITMODE. The header gives no further meaning. |
-| 29 | `link_up` | established |  | public Linux SN0 Hub network interface header: NSRI_* masks and shifts | Link-up bit, bit 29, named NSRI_LINKUP. The header gives no further meaning. |
+| 29 | `link_up` | established |  | public Linux SN0 Hub network interface header: NSRI_* masks and shifts; IRIX software (source not cited), the Hub PROM's network discovery | Link-up bit, bit 29, named NSRI_LINKUP. The Hub PROM reads the local copy before network discovery: clear means the Hub has no peer (it reports the local network link down and keeps only the local Hub); the crossbow arbitration sets its network-OK flag for the Hub link from the same bit. |
 | 28 | `down_reason` | established |  | public Linux SN0 Hub network interface header: NSRI_* masks and shifts | Down reason, bit 28. The header's comment says 0 means failed and 1 means never came out of reset. |
 | 18 | `more_nodes` | established | ni_node_mode (more_memory=0, more_nodes=1) | public Linux SN0 Hub network interface header: NSRI_* masks and shifts | Maximum-node selection, bit 18, named NSRI_MORENODES. |
 | 17 | `region_size` | established | ni_region_size (coarse=0, fine=1) | public Linux SN0 Hub network interface header: NSRI_* masks and shifts | Region granularity, bit 17, named NSRI_REGIONSIZE. |
