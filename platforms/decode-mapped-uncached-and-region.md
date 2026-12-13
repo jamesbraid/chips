@@ -228,10 +228,9 @@ header's N mode and eight in M mode.
   the text "256 MB dimm banks not allowed on IP27 node boards" is at 0x1fc5f381, 0x1fc63790 and 0x1fc637f9, and it also carries
   "Disabling memory bank %d in module %d slot %d" (0x1fc5f3e8) and the `DisableMemMask` variable (0x1fc5e5a8). **E** for the
   strings; **I** that disabling writes code 0 and that the refusal matches the header's list of valid codes. The routine that probes
-  DIMM sizes and writes the codes was **not found**: the strings "Configuring memory" (0x1fc5f050), "Bank %d: %s MB (%s)" (0x1fc62cd0) and the
-  256 MB message have no pointer anywhere in the unpacked segment (searched as 64-bit and as 32-bit words). Route: trace
-  backward from the sites that read the local word through the pool word 0x1fcdd770 (0x1fc18924, 0x1fc514f8, 0x1fc53118,
-  0x1fc531dc, 0x1fc58fcc), which print it in the "Unuseable bank 0: mc 0x%lx" messages (0x1fc5f6b8, 0x1fc5f8c0, 0x1fc5fe98). **U.**
+  DIMM sizes and writes the codes is `mdir_config` (`0x1fc566c8`), read in [prom-memory-sizing.md](ip27/prom-memory-sizing.md): it
+  prints "Bank %d: %s MB (%s)" (`0x1fc62cd0`; the code reaches it through the pool base, so no word in the segment points at it) and
+  writes the codes after probing the back door. The refusal text for 256 MB banks and the "Disabling memory bank" path were not traced. **U.**
 - **Size.** A bank's code gives how much of its 512 MB window is populated, in 4 MB steps (`MD_SIZE_BYTES`: 4 MB shifted left by
   the code). **E** for the header formula, **I** for "this is what decides which addresses answer". A smaller bank sits at the
   base of its window: the public Linux `slot_psize_compute` gives a bank of 128 MB or less memory in the first of its four
@@ -273,5 +272,5 @@ The Bedrock counterpart (per-bank enables, one size code per bank pair, the same
 | Hub and Bedrock handling of a mapped uncached page versus the xkphys form of the same address | a load through each on a machine, or a chip specification |
 | Where the recorded C = 7 of an accelerated physical mapping is applied (section 1.3) | read the entry builder that runs after `genphysfault` |
 | Reset value of region present on either chip; whether the Hub checks uncached accesses against it | a read before firmware stores, or a Hub specification |
-| The IP27 PROM's DIMM size probe and what an address beyond a bank's size does | find the string references through the PROM's data; a probe read past a small bank |
+| What an address beyond a bank's size does in the memory itself (the PROM's probe is read: [prom-memory-sizing.md](ip27/prom-memory-sizing.md)) | a probe read past a small bank on hardware |
 | What the DIMM select does beyond permuting bank windows | the same probe with the select changed |

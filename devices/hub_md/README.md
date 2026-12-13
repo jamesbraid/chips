@@ -137,7 +137,8 @@ only Hub registers that touch it are the timing fields in `MD_MEMORY_CONFIG` (wr
   bank-pair exchange, and the timing fields beyond their names.
 - What the chip does for a normal memory access beyond a bank's populated size or inside an empty bank window
   once the PROM has set the final bank sizes (the PROM's own probe of absent banks is settled in
-  [memory-sizing-and-init.md](memory-sizing-and-init.md)).
+  [memory-sizing-and-init.md](memory-sizing-and-init.md); the probe as the PROM 6.156 binary performs it is in
+  [platforms/ip27/prom-memory-sizing.md](../../platforms/ip27/prom-memory-sizing.md)).
 - The meaning of the candidate initiator and node fields, which overlap in the header.
 - Whether the header's default constants match a hardware reset. They describe what software writes.
 
@@ -153,7 +154,8 @@ below that it bears on say what has since been read.
 - The premium-directory probe at boot and the firmware's writes to the memory configuration: now written from the
   IRIX source in [memory-sizing-and-init.md](memory-sizing-and-init.md); the PROM's bank-pair exchange, its stores
   that set bits 28 and 29, and its flash-timing store are in
-  [platforms/decode-mapped-uncached-and-region.md](../../platforms/decode-mapped-uncached-and-region.md).
+  [platforms/decode-mapped-uncached-and-region.md](../../platforms/decode-mapped-uncached-and-region.md); the PROM 6.156's
+  size probe is in [platforms/ip27/prom-memory-sizing.md](../../platforms/ip27/prom-memory-sizing.md).
 - The read-miss, write and invalidation sequences of the directory protocol.
 - The boot flash address decode and its uncached and cached views. The access rules are under "Boot flash access".
 - The PIMM record behind the one-wire bus. The parts on the bus are DS2505 and DS1982 style identity memories (family
