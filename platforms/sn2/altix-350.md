@@ -22,6 +22,12 @@ is described by -001; the later machine by -002.
 
 All three module types are 2U and carry the same IP57 node board (007-4660-001 pp.70, 100).
 
+**Is "IP57" a published name? Yes (established).** 007-4660-001 prints it: p.100 has the heading "IP57 Node Board" and
+Figure 3-3 (one or two Itanium 2 processors labelled CPU A and CPU B, twelve DIMM slots up to 24 GB, one SHub, a
+serial ID EEPROM, two voltage regulators, a MegArray connector). The guide states no node count and does not call a
+single-CPU node a configuration; "one SHub and one or two Itanium 2" is what pp.100 and 104 say. The PROM and Linux
+call the same board "IP41" (see [klconfig](klconfig.md)).
+
 | Module | What it adds | Source |
 |---|---|---|
 | Base compute module | One or two Itanium 2 processors, up to 24 GB, four PCI/PCI-X slots, a base I/O card (IO9 in -001; IO10 standard and IO9 optional in -002), one or two disks, optional DVD-ROM, one or two 500 W supplies, an L1 controller | -001 pp.69, 96, 106; -002 pp.72, 112 |
@@ -167,7 +173,10 @@ The port 0 links (NUMAlink 0) are 1 with 5, 2 with 6, 3 with 7, 4 with 8, 9 with
 port 1 of modules 1 to 4 and 13 to 16 unused (inferred: the tables and Figure 2-12 show no link there), so those modules
 reach the single-plane router through one module-to-module link (inferred). Dual plane puts all 16 modules on a router.
 
-**The single-plane conflict (open).** The prose on p.69 says "a single NUMAlink-4 connection is made to the port 0
+**The single-plane conflict (open).** Short answer: the router cable goes to port 1 (NUMAlink 1) of its modules, by Tables 2-3
+and 2-4, Figures 2-3 and 2-12 and the dual-plane prose; only the single-plane sentence on p.69 says port 0. Single-plane
+router 1 is wired exactly as dual-plane router 1 (the columns above), so a later second router needs no recabling of the first:
+that supports the table reading (inferred). The prose on p.69 says "a single NUMAlink-4 connection is made to the port 0
 connector on the back of (up to) eight Altix 350 modules. Additional modules (9 thru 16) are connected to the open
 NUMAlink-4 port (port 1) on the modules already connected to the router." Table 2-3 (p.81) pairs connector (A) with
 "module 5 NUMAlink 1" through connector (H) with "module 12 NUMAlink 1", and Table 2-3 (p.82) pairs modules 9 to 16 on
