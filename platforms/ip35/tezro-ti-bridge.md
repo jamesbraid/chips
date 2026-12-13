@@ -152,6 +152,13 @@ Page numbers are the PCI2050 data manual's printed pages (SCPS053B, 2003 edition
   `0x4dc`) and `function_addr_space_assign` (`0x1210` to `0x1250`) round the I/O size up to 64 KiB (add `0xffff`, shift
   right and left by 16) and the memory and prefetchable sizes to 1 MiB (add `0xfffff`, shift by 20). The part itself
   resolves 4 KiB for I/O and 1 MiB for memory (TI DS pp. 4-9, 4-11); the larger I/O step is the driver's.
+- **How large the secondary window can be (PCI2050, also PCI2050B). Established for the registers, from TI DS pp. 4-9 to 4-13.** There is no size limit
+  beyond the address space: the memory window and the prefetchable window each have a 12-bit base and 12-bit limit (address bits
+  31:20), so each is any multiple of 1 MiB from 1 MiB up to the whole 4 GiB, with its base and limit aligned to 1 MiB. The I/O window
+  is 32-bit capable (the base register's low bits read 0001b, the upper 16 bits at `0x30` and `0x32`), granularity 4 KiB. Each
+  window is one contiguous range, so a second secondary device or a memory BAR over 1 MiB fits as long as software programs a
+  window that covers it; nothing in the part rejects a larger one. What limits it on the Tezro is the IRIX bridge driver and the
+  PIC window it hands out, not the part: the driver rounds memory sizes up to 1 MiB and I/O to 64 KiB (above).
 - **Prefetchable upper registers. Established for the register shape.** Configuration `0x28` (prefetchable base, upper 32
   bits, TI DS p. 4-12) and `0x2c` (limit, upper 32 bits, TI DS p. 4-13) are full 32-bit read/write registers with reset
   value `00000000`, so both read 0 until written and read back what was written; the manual says to program them to zero

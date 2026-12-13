@@ -14,6 +14,13 @@ are its bytes reached, and which year does the clock count from? Ratings follow 
 | Byte lanes | Byte accesses only. At natural offsets on a big-endian host; offset XOR 3 on a little-endian host | big-endian side established; XOR inferred |
 | Year base | 1968 in the IRIX 6.5.30 IP35 kernel, OpenBSD and the 2015 Linux IP35 port; **1970** in the IP35 PROM 6.210 monitor | established for each; the PROM disagrees with IRIX by two years |
 
+**The M48T35 datasheet.** Searched as M48T35, M48T35Y, ST Timekeeper. ST *M48T35, M48T35Y* (Doc ID 2611 rev 10, pp. 7 and 12) matches layout 1: 32 KiB of byte-wide
+battery-backed RAM with the clock in the top eight bytes (`7ff8` control, `7ff9` seconds to `7fff` year), BCD fields, 24-hour, and
+the year as a two-digit `00` to `99` with leap handling "valid until 2100" (established, datasheet). The part counts only two
+digits, so the base is the software's choice (table below). It is
+one byte per address with no wider access mode, so a word access cannot be a hardware feature of the part (the IO9's byte-bus
+bridge is another matter: unknown). That the IO9 carries an M48T35 rather than a DS1744 stays **unknown**.
+
 What the NT HAL should do: take layout 1 for an IOC4 without the PROM's probe, use byte accesses at offset XOR 3, and
 count years from 1968 (two-digit year `y` is `1968 + y`). The probe writes bytes `0xb` and 6 of the part; IRIX does not do
 it for an IOC4, so neither need the HAL.

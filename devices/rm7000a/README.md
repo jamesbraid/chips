@@ -2,6 +2,8 @@
 
 This page records what is known of the PMC-Sierra RM7000A as fitted to the O2+'s 350 MHz module: the identity words a real machine printed, the caches, the clock and strap codes, and how the data sheet, the public drivers and the listings disagree. It sits beside [devices/rm5271](../rm5271/README.md), whose module it shares a board with, and [the O2 CPU module page](../../platforms/ip32/cpu-modules.md), which compares the four O2 modules and settles the conflicts that cross parts (the SysClock reading and the Cause vector bit). Ratings are the six the platform page defines.
 
+**Short answers.** The O2+ RM7000A module has 16 KB instruction and 16 KB data primary caches (not 32/32; that is the RM5200 module), a 256 KB on-chip secondary and a 1 MB external tertiary (observed, PROM hinv). PRId reads `0x00002733` on an RM7000 O2 (implementation byte `0x27`, revision 3.3; observed, Linux boot print) and FCR0 `0x00002720`. The implementation bytes `0x09` and `0x0e` are the R10000 and R12000, not the RM7000A; see [the PRId `0x09` against `0x0e` section](../../platforms/ip32/cpu-modules.md#prid-implementation-byte-0x09-against-0x0e).
+
 No raw Config word from a running RM7000A O2 is held.
 
 ## Sources
