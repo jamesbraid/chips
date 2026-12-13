@@ -3362,7 +3362,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":12819,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":12820,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":12821,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#7-partitioning-firewalls-hot-plug-stubs-and-absences","grade":"named-only","row":12868,"section":"7. Partitioning, firewalls, hot-plug (stubs and absences)","state":"To do"}
+{"doc":"platforms/ip35/prom-partition-fences-and-reset.md#ii-scratch-0-bit-9-and-what-irix-writes-for-cross-partition-pages","grade":"named-only","row":12868,"section":"II scratch 0 bit 9, and what IRIX writes for cross-partition pages","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":12870,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":12872,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":12875,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -7595,7 +7595,7 @@
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":31292,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":31293,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":31304,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#7-partitioning-firewalls-hot-plug-stubs-and-absences","grade":"named-only","row":31487,"section":"7. Partitioning, firewalls, hot-plug (stubs and absences)","state":"To do"}
+{"doc":"platforms/ip35/prom-partition-fences-and-reset.md#ii-scratch-0-bit-9-and-what-irix-writes-for-cross-partition-pages","grade":"named-only","row":31487,"section":"II scratch 0 bit 9, and what IRIX writes for cross-partition pages","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":31497,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":31510,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":31514,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -21239,7 +21239,7 @@
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"understood","row":95422,"section":"The `xconn.o` pairing driver of the IP27 build","state":"Done"}
 {"doc":"software/kernel/ip27/xconn.md#the-xconno-pairing-driver-of-the-ip27-build","grade":"understood","row":95423,"section":"The `xconn.o` pairing driver of the IP27 build","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":96262,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
-{"doc":"questions/runtime-address-decode-changes.md#7-partitioning-firewalls-hot-plug-stubs-and-absences","grade":"named-only","row":96352,"section":"7. Partitioning, firewalls, hot-plug (stubs and absences)","state":"To do"}
+{"doc":"platforms/ip35/prom-partition-fences-and-reset.md#ii-scratch-0-bit-9-and-what-irix-writes-for-cross-partition-pages","grade":"named-only","row":96352,"section":"II scratch 0 bit 9, and what IRIX writes for cross-partition pages","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":96362,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":96375,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":96379,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
