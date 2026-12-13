@@ -121,8 +121,8 @@ arrives, write one control word for each, `(1 << this) | ...` then `(1 << pendin
 
 **Stop.** (1) drain: wait on every slot semaphore, retrying an interrupted wait every 200000 microseconds; unpin buffers;
 (2) read and clear the error word: bit 0 set returns errno 5; a word equal to 3 sets a "signal lost" flag; (3) **self-abort when
-leaving with an errno and no board-reported cause** (store `shadow | 0x10` to the control register): **present in K27, K30 and
-K35**. In K35 `xtdigvid_dma_abort` does it as a read-modify-write (`lw` of the shadow at 0x14b48, `ori` at 0x14b50, `sw` at 0x14b54; README section 2) and again inside `xtdigvid_dma` as the same read-modify-write (`lw` at 0x21dd4, `ori` at 0x21de0, `sw` at 0x21de4), on a path not traced; (4) clear bit 0 of the video-control shadow and store it (input: when no error bit was seen or a signal
+leaving with an errno and no board-reported cause** (store `shadow | 0x10` to the control register): **the
+store sits in `xtdigvid_dma_abort` in all three builds; the second copy inside `xtdigvid_dma` itself is in K27 (`ori` at 0x22348, `sw` at 0x2234c) and K35 (`lw` at 0x21dd4, `ori` at 0x21de0, `sw` at 0x21de4) only, and the Octane2 build K30 has no such second site (the cleanup branches on past it)**. Each is the same read-modify-write; in K35 `xtdigvid_dma_abort` has `lw` at 0x14b48, `ori` at 0x14b50, `sw` at 0x14b54 (README section 2); (4) clear bit 0 of the video-control shadow and store it (input: when no error bit was seen or a signal
 loss was; output: only when no error bit was seen); (5) interrupts off: `pipe + 0xa74 = 0`, control = bare shadow, post
 a software event; (6) release resources, return the errno.
 
@@ -187,13 +187,13 @@ interrupt's state, and two slots completed in one service pass get identical sta
 | allocation or mapping failures | errno 5, 12 or 22 per site |
 | board error word bit 0 at the end | errno 5 |
 | error word equal to 3 | "signal lost": no self-abort; on the input pipe the video-off store is kept |
-| leaving with an errno and no board cause | self-abort store (all three builds) |
+| leaving with an errno and no board cause | self-abort store: the IP27 and IP35 builds only; the Octane2 build has none here (the abort routine's store is in all three) |
 
 The error word (`pipe + 0xa00`) is written only by compare-and-swap from zero, so the first cause wins: the signal-loss
 watchdog stores 3, the error-bit decoder stores a value derived from the status. The routine cannot tell hardware causes
 apart.
 
-**Abort write.** `shadow | 0x10` to the pipe's control register (`xtdigvid_dma_abort`; K35 repeats the read-modify-write inside `xtdigvid_dma`: `lw a5,2568(s8)` at 0x21dd4, `ori a5,a5,0x10` at 0x21de0, `sw` at 0x21de4, on a path not traced; it is not a bare `0x10` store).
+**Abort write.** `shadow | 0x10` to the pipe's control register (`xtdigvid_dma_abort`; K27 and K35 repeat the read-modify-write inside `xtdigvid_dma` (K35: `lw a5,2568(s8)` at 0x21dd4, `ori a5,a5,0x10` at 0x21de0, `sw` at 0x21de4; K27: `ori` at 0x22348, `sw` at 0x2234c), K30 does not; it is not a bare `0x10` store).
 After it the driver expects the board to post **ABORTED_n** for each armed, incomplete slot in arming order instead of DONE_n
 (the end of the routine drains every slot with no timeout and only DONE_n and ABORTED_n release a slot): **inferred**. Whether
 the board posts one entry per armed slot or only per started slot, and whether an already-posted DONE is replaced, are
@@ -210,7 +210,7 @@ both pipes' error words and posts no event; the application learns after the fac
 
 ## 8. Differences from the Octane2 build
 
-The self-abort store of section 4 is in all three builds, so it is not a difference. The stamps differ by the missing multiplication of section 6. The board's UST register
+The self-abort block inside `xtdigvid_dma` (section 4, step 3) is in the IP27 and IP35 builds but **not** in the Octane2 build; the abort routine's own store is in all three. This was re-read from the three shipped objects for the DM3 question on which build lacks it. The stamps differ by the missing multiplication of section 6. The board's UST register
 (`ust_msc_counter`) is zeroed at every transfer start in all builds.
 
 ## 9. Unknown

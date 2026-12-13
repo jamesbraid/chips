@@ -84,8 +84,7 @@ fingerprints for `xtdigvid_init_xg`, `xtdigvid_init_gif`, `xtdigvid_init_ust`, `
 that they touch the hardware identically, but are not a proof of identical behaviour. The following were read in full in K30 and
 carried to K35 on that basis, and should be re-read in K35 by a second reader:
 
-1. The body of `xtdigvid_dma` (start order, valid-bit writes, timers). The self-abort store is in K27, K30 and K35 alike, so it is
-   not a difference (README section 2). Whether the body differs elsewhere was not re-traced.
+1. The body of `xtdigvid_dma` (start order, valid-bit writes, timers). The abort routine's store is in K27, K30 and K35 alike; the second self-abort inside `xtdigvid_dma` is in K27 and K35 only (README section 2). Whether the body differs elsewhere was not re-traced.
 2. The unnamed video interrupt service routine (flag decode order). Differs in UST sampling, which happens after two type tests
    rather than at entry, and in the store of that sample to `2736(s7)`, both read in K35; the link from that store to the event is inferred.
 3. `xtdigvid_ioctl` (command dispatch, the CLINK send and receive cases, the reset case). The reset case and the CLINK send were
@@ -120,9 +119,8 @@ Each is derived in this unit and none is confirmed by a second reader. Addresses
 7. K35 has no Xbow arbitration write and no `xtdigvid_xbow_arb_reg_enable`, and K35's register-touching routines have the same
    constants as K30's (the method of README section 2; a second reader should re-run it, and read the K35 bodies of the five routines
    of section G). Both negatives come from constant and pattern search, not a full trace.
-8. Withdrawn. The self-abort store `shadow | 0x10` is in K27, K30 and K35 alike. In K35 it is `ori a6,a6,0x10` at 0x14b50 inside
-   `xtdigvid_dma_abort`, and the same store is again at 0x21de0 in `xtdigvid_dma`; K27 and K30 were not checked for a second site
-   (README section 2).
+8. Withdrawn. The store `shadow | 0x10` in `xtdigvid_dma_abort` is in K27, K30 and K35 alike (K35 `ori a6,a6,0x10` at 0x14b50). The
+   second copy inside `xtdigvid_dma` is in K27 (0x22348) and K35 (0x21de0) but not K30 (README section 2).
 9. Placement: widget 13 on one Tezro inventory in the Library cache (`030-1927-003` rev B); widget 12 on four Onyx 350 listings of
    `030-1927-004` rev A. The `030-1928-004` rev A boards have no capture in the Library, so they are unsourced. The board is a direct
    widget with no bridge (inferred). See [placement.md](placement.md) section 1.2.
