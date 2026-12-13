@@ -7,6 +7,8 @@ is held, and nothing here depends on a physical board. Companion pages:
 [linc-register-map.md](linc-register-map.md) (the per-LINC window, mailbox, packet and ioctl tables), [video-in.md](video-in.md) (the capture path: pipe and direction, descriptor, completion packet, input events; read from the board firmware as well) and [capture-data.md](capture-data.md) (the captured data: packings, byte tables, packer files, fields and rows). Modelled on
 [devices/octane-digital-video](../octane-digital-video/README.md), the sibling Octane board.
 
+Also known as: DIVO (Digital Video I/O option), DIVO-DVC (the DV/DVCPRO variant) the board's controller is the LINC ASIC. "XTHD" is the media library's prefix for the separate XT-DIGVID (DM2/DM3) HD board, covered in [DM2](../dm2/README.md).
+
 Ratings: **established** (a published document states it), **observed** (seen in a guest disk or run), **software
 expectation** (SE: the shipped binary does exactly this), **inferred**, **approximation** (a stand-in an implementer must
 choose; not a hardware fact) and **unknown**. In the terms of [AGENTS.md](../../AGENTS.md), SE is "established from a
@@ -22,6 +24,26 @@ the unmodified kernel driver attach, create `/hw/.../divo`, add the `INV_VIDEO_D
 is the **board's own MIPS firmware**: `videod` talks to it through a mailbox on the first thing it does, so a model needs a
 firmware stand-in (an approximation), a flash that survives the library's checksum scan, the packet ring and two
 interrupts. The sections give the smallest such set. The guests today have none of this software installed (section 2).
+
+## Coverage and common questions
+
+Where each part of the DIVO, DIVO-DVC and XTHD boards is covered:
+
+| Part | State | Page |
+|---|---|---|
+| Identity: PCI ids, part numbers, ID PROM text, XIO widget pairing | read from the driver, software expectation | section 1 and section 5 rows 1 to 3 |
+| Registers: LINC window, mailbox, packet ring, flash, ioctls | mapped from driver and firmware, many bits unnamed | [linc-register-map.md](linc-register-map.md) |
+| DMA and capture or playout path, completion packets, field count | read from firmware and plug-in | [video-in.md](video-in.md), [capture-data.md](capture-data.md) |
+| Interrupts | one INTA per pipe, status bit 20 write-1-to-clear, bit 21 firmware crash | [linc-register-map.md](linc-register-map.md) section 2 and section 5a below |
+| DIVO-DVC differences | section 8 | this page |
+| XTHD (HD board) | the XT-DIGVID board of the DM2/DM3 line (library prefix `xthd`); a Crosstalk video design with the XG and GIF chips, not a LINC board | [DM2](../dm2/README.md), [DM3](../dm3/README.md) |
+| Not covered | the ASICs' internal behaviour; no register capture exists | section 9 |
+
+Short answers:
+
+- **Read opcodes.** Mailbox read opcodes: `0x10` reads a byte, `0x11` a halfword (even address, else reply code 14) and `0x12` a word; the reply type is `0x04000000`. This is read from the firmware's handler (established) and [linc-register-map.md](linc-register-map.md) is the authority; any older text that pairs `0x12` with a halfword is wrong.
+- **Plug-in addresses.** The `0x7d14c0`-style addresses in the QEMU manual page and the `0x5ffe...` addresses (library linked at `0x5ffc0000`) are the same functions in the same build, offset by `0x5f810000` ([video-in.md](video-in.md) sources, row V).
+- **Field count on output.** The firmware advances the media stream count by 2 per frame and 1 per field on playout, with the same code as capture; the parity fix-up that forces the count's low bit to follow the firmware's field-bit word applies on input when they differ and on output when they are equal ([video-in.md](video-in.md) section 4, *Playout*). A model that advances one per frame on output differs from the firmware (established for the code; the driver's use of the output count was not traced).
 
 ## Sources
 
@@ -152,6 +174,12 @@ Written so that each row can be tested against an unmodified guest with section 
 | 8 | the **packet ring** in host memory (64 entries of 128 bytes, entry valid when its dword at `0x7c` is non-zero) and the INTA line | replies and completions travel as packets | SE |
 | 9 | writes the firmware stand-in must perform on release from reset: none that the host sees; the board needs only to start accepting mailbox words once the reset ioctl has returned | the host's reset path writes nothing it waits on, except bit 6 | I |
 | 10 | LINC status `0x07800018` bit 21 never set | it would take the "firmware crash" path | SE |
+
+### 5a. Firmware-crash code 0x35 and the start-up stalls
+
+- **Established (IP27 `divo` kernel object of the 6.5.11 package, read in disassembly).** The interrupt routine reads LINC status `0x07800018`, acknowledges bit 20 as in the table above, and if bit 21 (`0x200000`) is set takes the firmware-crash handler. The handler logs "firmware crash", sets bits 21:20 in the mask word at `0x07800020`, marks the pipe's state word 4, clears the firmware-running flag, wakes every waiter, restores each of the four block-slot semaphores to at least 1, and posts one event of size 0x80 whose code is **0x35** (53). So error code 0x35 is the driver's own "firmware crash" code, not a value the firmware sends in a packet.
+- **Inferred (from one earlier reading of the 6.5.23 `DIVO.so`, build `divo_6523m`, not re-read here).** The library treats 0x35 as the crash notice and tries to recover by repeating the reset ioctl until it succeeds, unless the environment variable that disables firmware recovery is set. The code 0x36 is the bad-block-slot-index code. The "ready word" does not wait on anything the model has to supply once the reset ioctl returns success.
+- **Why a start-up can still stall (inferred).** The reset ioctl returns `EBUSY` while LINC register `0x07800000` bit 6 is set (so a model must read it as 0); a failed begin-transfer path that returns an error without giving back the transfer gate leaves later callers waiting; the path-destroy call takes the gate with no timeout. A model that never sets bit 21 never reaches the 0x35 path.
 
 Items 1 to 6 make the card **present, enumerate and open**: with them the driver attaches, `hinv` shows the line,
 `/hw/video/divo` appears, but `videod`'s first start would still block on item 7. Items 7 and 8 let it **pass

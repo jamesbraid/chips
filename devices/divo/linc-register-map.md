@@ -55,7 +55,7 @@ index (the position is BAR1 in standard configuration space, and the code treats
 | `[0x07800018]` write `0x00300000` | clear status bits 21:20 (attach, release from reset) | SE |
 | `[0x07800018]` write `0x00100000` | acknowledge the interrupt: the handler writes it, reads the register back and repeats while bit 20 stays set | SE |
 | `[0x07800018]` bit 20 | interrupt pending, write 1 to clear (inferred from the loop) | I |
-| `[0x07800018]` bit 21 | firmware panic: if set the handler writes `0x00200000` and runs the panic path (logs "firmware crash", masks bits 21:20 again, wakes every waiter, posts a fatal event) | SE (use), I (name) |
+| `[0x07800018]` bit 21 | firmware panic: if set the handler writes `0x00200000` and runs the panic path (logs "firmware crash", masks bits 21:20 again, wakes every waiter, restores the four block-slot semaphores, posts a fatal event of size 0x80 with code 0x35; see the [datasheet](README.md) section 5a) | SE (use), I (name) |
 | `[0x07800018] = 0x01000000` | boot-mode sequence | SE |
 
 The LINC raises PCI INTA on its own device: the driver allocates one interrupt per pipe (names `divo_0 a`, `divo_1 a`)
