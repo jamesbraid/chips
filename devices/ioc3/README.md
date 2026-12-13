@@ -654,6 +654,12 @@ is generated from the binaries alone; the field tables are the words in [registe
 - **Why interrupts are polled while the top interrupt bits are enabled** (`ioc3_write_ireg`): the mechanism is read in full; the
   reason is in no string or comment the binary carries. Route: a hardware note.
 - **`0x8c` bit 29** (parallel-port DMA control). The device swap bit question is answered in devices/ioc3/coverage.md: IRIX clears it for the IOC3 window; the remaining question there is why the byte lanes mirror Linux's.
+- Unknown: the unit of the Ethernet receive timer `ERTR` (an 11-bit count) and what the receive-threshold interrupt counts; would be settled by the IOC3 specification, or by timing receive interrupts on hardware with `ERTR` non-zero ([ethernet.md](ethernet.md)).
+- Unknown: the condition that raises the `tx_empty` interrupt beyond its name; would be settled by the IOC3 specification, or by enabling it on hardware and sending one frame ([ethernet.md](ethernet.md)).
+- Unknown: what the chip returns at configuration offsets `0x14` to `0x3f` (Linux's Bridge driver answers them itself); would be settled by a configuration read on hardware or the IOC3 specification ([boards.md](boards.md)).
+- Unknown: the PHY address on the Origin 2000 BaseIO and the PCI revision of Octane and Origin 2000 BaseIO chips; would be settled by a published boot capture or `hinv -v` of those machines ([boards.md](boards.md)).
+- Unknown: the Bridge interrupt input a real board wires to the SuperIO line (IRIX and Linux assume different inputs); would be settled by a board wiring drawing or an interrupt trace on hardware ([boards.md](boards.md)).
+- Unknown: the hardware restart rule of the serial receive timer, the PS/2 clamp settings and reset values, and the pull direction of the parallel status inputs on real boards; would be settled by the IOC3 specification or reads and bus traces on hardware ([ports.md](ports.md)).
 - **Keyboard and mouse:** the bit meanings are now in [ports.md](ports.md); the reset values and the three clamp settings stay
   unknown there.
 - **Subdevice masks:** `0x91` is `Ibrick/xtalk/15/pci/4`. Which string selects each other board is on [boards.md](boards.md);
