@@ -833,6 +833,6 @@
 {"doc":"devices/heart/README.md#heart","grade":"named-only","row":3354,"section":"HEART","state":"To do"}
 {"doc":"devices/crime/README.md#crime","grade":"named-only","row":3355,"section":"CRIME","state":"To do"}
 {"doc":"devices/mace/README.md#mace","grade":"named-only","row":3356,"section":"MACE","state":"To do"}
-{"doc":"platforms/ip27/prom-boot-loader.md#ip27-base-io-prom-how-it-picks-loads-and-refuses-a-program-and-why-it-has-no-os_type","grade":"named-only","row":3357,"section":"IP27 base I/O PROM: how it picks, loads and refuses a program, and why it has no os_type","state":"To do"}
+{"doc":"platforms/ip27/netboot-and-standalone-shell.md#ip27-netboot-and-the-standalone-shell-sash","grade":"named-only","row":3357,"section":"IP27 netboot and the standalone shell (sash)","state":"To do"}
 {"doc":"devices/heart/README.md#heart","grade":"named-only","row":3358,"section":"HEART","state":"To do"}
 {"doc":"devices/crime/README.md#crime","grade":"named-only","row":3359,"section":"CRIME","state":"To do"}

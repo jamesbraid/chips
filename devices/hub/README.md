@@ -127,7 +127,7 @@ reset value, except where a section says otherwise).
 | `0x200080` | `MD_MISC_ERROR` | 8 | r | local | established | Miscellaneous error latch: `save_hub_md_error` copies it when nonzero. The shipped decode prints it as "MD Misc Error" with no field breakdown. |
 | `0x200088` | `MD_MISC_ERROR_CLR` | 8 | r | node | established | Miscellaneous error, read-and-clear alias, read by `hub_error_clear` and `log_md_errors`. |
 | `0x2000a0` | `MD_MOQ_SIZE` | 8 | w | node | inferred | Outgoing queue size, written once by `per_hub_init`. |
-| `0x2000a8` | `MD_MLAN_CTL` | 8 | rw | node | inferred | Microlan (NIC) control, read and written six times by one unnamed kernel routine at 0x6a4d0 that reads the board identification chip. |
+| `0x2000a8` | `MD_MLAN_CTL` | 8 | rw | node | established | Microlan (NIC, one-wire) control, used to read the board identification chip. Bit 0 read data, bit 1 done; fields in [Reading the node's one-wire identity](#reading-the-nodes-one-wire-identity). |
 | `0x2000c8` | - | 8 | w | node | inferred | Written once by `per_hub_init` (0xc000000000026ca8, unconditionally) with the 32-bit kernel variable `hub_core_arb_ctrl` (0xc0000000014cabc0, sign-extended). The role, a core arbitration control, is the variable's name only; no field is read. No name in the public header. |
 | `0x2000d0` | - | 8 | r | node | inferred | Polled by `hub_ifdr_fix_value` until bits 23:17 (a seven-bit count) are zero; on a time-out its value is saved in the kernel variable `last_reqqd_val`. The name suggests a request-queue depth (inferred from the variable name alone). No name in the public header. |
 | `0x2000d8` | `HUB_REPLY_QUEUE_DEPTH` | 8 | r | node | inferred | Polled with `0x2000d0` in the same loop on the same bits 23:17; on a time-out its value is saved in `last_repqd_val` (a reply-queue depth by the same reading). The poll waits for both counts to drain before the I/O FIFO depth field is rewritten. No name in the public Linux or OpenBSD headers: the name is ours, from that use. |
@@ -1879,6 +1879,27 @@ treats 0 as the other driver (`mem_refcnt_*`, from another object) and anything 
   takes six arguments with the device number in `a0`. `device_info_get` of it selects: 0 returns `mem_refcnt_ioctl` called with
   all six, 1 returns 0 without examining the request, any other value returns 19. Established. So the `prom` node accepts every
   ioctl request and does nothing for it.
+
+## Reading the node's one-wire identity
+
+Also called: NIC, number in a can, Hub NIC, Microlan, one-wire, DS2505, DS1982, `hub_nic_get`, `MD_MLAN_CTL`, `ADVERT_HUB_NIC`.
+Ratings: **established** from the IRIX 6.5.7 PROM and kernel source (written in our own words); not re-read in the 6.156 binary.
+
+- **Register `MD_MLAN_CTL` (`0x2000a8`).** Bit 0 `MLAN_RD_DATA`: the data bit sampled from the wire. Bit 1 `MLAN_DONE`: the pulse has
+  finished. Bits 9:2: the sample point and bits 19:10 the pulse length (microsecond counts). Two 7-bit phase fields sit at shifts 20
+  (`PHI0`) and 27 (`PHI1`). Reset default `(0x31 << 27) | (0x31 << 20)`. The PROM's access routine writes the phase bits with the
+  pulse and sample values, spins reading until `DONE` is set, sleeps the stated delay, and returns the data bit.
+- **What is read.** The PROM runs the one-wire Search ROM on the Hub board's bus, reads each part's 64-bit ROM code (family byte, 48-bit
+  serial, CRC-8), and for the manufacturing parts (family `0x0b` DS2505, or `0x09` DS1982) follows the redirection map and reads pages A and
+  B into a text record of the form `Part:...;Name:...;Serial:...;Revision:...;Group:..;Capability:..;Variety:..;Laser:<12 hex digits>;`.
+  The NIC is the hex number after `Laser:`. The result is accepted only if the record contains `IP27` or `IP31`; otherwise the NIC is all
+  ones. Failures are "not present", "failure reading", a CRC failure, a redirection loop and an invalid-parameter result.
+- **What compares it.** The local master advertises the 48-bit NIC in `NI_SCRATCH_REG0`. If the NIC is 0 or all ones, the PROM uses the base
+  I/O board's NIC, then a random value. Discovery uses it to recognise a Hub reached by two routes (`discover_find_hub_nic`): 0 means a
+  headless node, all ones means alive but not yet read. Global and partition master arbitration picks the lowest NIC within the highest
+  priority group. Messages print it. Nothing compares it with an expected value, so the firmware checks identity and order only, and
+  checks content only through the CRC and the `IP27` or `IP31` substring.
+- **Not read.** The Hub-board part's own manufacturing content beyond those fields, and the Origin 300 equivalent (see the Bedrock page).
 
 ## Open
 

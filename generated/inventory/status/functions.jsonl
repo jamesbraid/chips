@@ -21512,6 +21512,7 @@
 {"doc":"platforms/ip12/README.md#graphics-probes-in-prom-rev-c-and-the-interrupt-diagnostic","grade":"named-only","row":106467,"section":"Graphics probes in PROM Rev C and the interrupt diagnostic","state":"To do"}
 {"doc":"devices/octane-digital-video/README.md#131-where-the-message-comes-from-and-what-it-asks","grade":"named-only","row":106473,"section":"13.1 Where the message comes from and what it asks","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":106477,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"platforms/ip27/netboot-and-standalone-shell.md#ip27-netboot-and-the-standalone-shell-sash","grade":"named-only","row":106496,"section":"IP27 netboot and the standalone shell (sash)","state":"To do"}
 {"doc":"platforms/ip30/prom-console-input.md#what-a-standalone-program-sees-after-the-fallback","grade":"named-only","row":106533,"section":"What a standalone program sees after the fallback","state":"To do"}
 {"doc":"platforms/ip32/prom-sloader.md#addresses-other-code-depends-on-established","grade":"named-only","row":106546,"section":"Addresses other code depends on (established)","state":"To do"}
 {"doc":"platforms/everest/prom-software.md#entry-and-the-handoff-block-established","grade":"named-only","row":106547,"section":"Entry and the handoff block (established)","state":"To do"}
@@ -21519,6 +21520,7 @@
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":106557,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/xbow/README.md#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix","grade":"named-only","row":106558,"section":"Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":106560,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
+{"doc":"platforms/ip27/netboot-and-standalone-shell.md#what-sash-is-and-needs","grade":"named-only","row":106562,"section":"What `sash` is and needs","state":"To do"}
 {"doc":"platforms/ip12/ethernet.md#what-the-prom-does-with-it","grade":"named-only","row":106567,"section":"What the PROM does with it","state":"To do"}
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":106574,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"devices/bedrock/README.md#window-and-how-it-is-reached","grade":"named-only","row":106576,"section":"Window and how it is reached","state":"To do"}
@@ -21546,6 +21548,7 @@
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":106672,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":106678,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
 {"doc":"software/firmware/readings/sbin-stand-symmon.IP32.md#readings-sbinstandsymmonip32","grade":"located","row":106679,"section":"Readings: `sbin/stand/symmon.IP32`","state":"Partial"}
+{"doc":"platforms/ip27/prom-boot-status-and-cache-as-ram.md#can-it-start-again","grade":"named-only","row":106680,"section":"Can it start again?","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":106716,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/pic/README.md#register-inventory","grade":"named-only","row":106727,"section":"Register inventory","state":"To do"}
 {"doc":"devices/bridge/README.md#device-register-bits-written-by-the-flag-routines-established","grade":"named-only","row":106741,"section":"Device register bits written by the flag routines (established)","state":"To do"}

@@ -151,6 +151,26 @@ Printed once by the network discovery routine at `0x1fc4fe4c` (one caller, `0x1f
   and reads node 0's counter remotely as its clock source, so it treats the counters as independent (software expectation).
 - IRIX side (inferred): the IP27 kernel's `hub_rtc_init` (`kernel.o` at `0x2f378`, [readings](../../software/kernel/ip27/readings/IP27-kernel.o.md)) takes a node number, compares it with the running node's compact id and, only on a match, stores four doublewords into that node's own register block (`0x2f3b4` to `0x2f3c0`). So IRIX, like the PROM, sets up each node's clock registers from a processor on that node, and nothing read has one node write another's counter; what the four stores hold is not resolved, so whether IRIX relies on a global clock is **unknown**.
 
+## Source reading of the pair check (IRIX 6.5.7 PROM source)
+
+Rated **established** for the 6.5.7 source; the 200,000 poll count matches the 6.156 binary read above.
+
+- Each processor posts the progress code `0x24` (`PLED_LOCALARB`) to its own `PI_RT_COMPARE_A` or `_B`. If the value it reads back is
+  wrong it dies with failure code `0x91` (`FLED_HUBLOCAL`).
+- It then reads the peer's compare register up to `LOCAL_ARB_TIMEOUT` times: 200,000 on hardware, 20,000 in the simulator build. On a
+  miss it writes 0 to the peer's `PI_CPU_ENABLE`, marks the Hub alive and carries on alone. If both appear, A is master and B sleeps
+  1000 microseconds.
+- If either `PI_CPU_PRESENT_A` or `_B` is zero, the single-processor path is taken without the poll.
+- After arbitration both posts a barrier code (`0x28`), meet at the node barrier, and clear the compare registers. The scratch registers
+  for local mutual exclusion, `MD_PERF_CNT0..5`, are zeroed before the poll.
+- The reset-entry macro that resets the I2C controller assumes the two processors leave reset closely synchronised and staggers them with
+  delays so they do not reset it at once. That is a design assumption in a comment, not a measured skew.
+
+The poll's wall-clock length and the release skew between A and B remain unmeasured: see
+[questions/ip27-prom-pair-timing-and-peer-flags.md](../../questions/ip27-prom-pair-timing-and-peer-flags.md) item 1. The cache-only phase
+the pair starts in is on [prom-boot-status-and-cache-as-ram.md](prom-boot-status-and-cache-as-ram.md). The early stack and the cross-node
+real-time counters are covered above.
+
 ## Unknown
 
 See [questions/ip27-prom-pair-timing-and-peer-flags.md](../../questions/ip27-prom-pair-timing-and-peer-flags.md).
