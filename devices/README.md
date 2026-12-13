@@ -98,6 +98,7 @@
 | [pic/](pic/README.md) | PIC | Mode: no-spec (see references/documents/specs.md: no specification is held). |
 | [pic1/](pic1/README.md) | PIC1: the R3000 Indigo's processor interface controller | PIC1 is the one chip that sits between the R3000, the main-memory banks and the GIO32 bus on the first-generation... |
 | [piix4/](piix4/README.md) | Intel 82371AB PIIX4 as wired in the Visual Workstation 320 and 540 (functions 0 to 3) | Mode: spec-backed. |
+| [r10000_cache/](r10000_cache/README.md) | R10000 family caches: Index Load and Store Data, the secondary doubleword order and the primary instruction cache word | This page records what the CACHE index operations store and return for the R10000 family's primary instruction cache... |
 | [r10000_config/](r10000_config/registers.md) | R10000 family CP0 Config register field positions and hardwired primary-cache codes | Constants for the CP0 Config register as the NEC VR10000 and VR12000 user's manual lays it out: the field positions... |
 | [r10000_cp0/](r10000_cp0/README.md) | R10000 family CP0 and cache-instruction behaviour: Count, Compare, Status.EXL, partial loads, uncached access and odd CACHE offsets | Register constants are in registers.toml and registers.md. |
 | [r10000_diagnostic/](r10000_diagnostic/README.md) | R10000 family Diagnostic register (CP0 register 22) | This page covers the CP0 register 22 of the MIPS R10000 family, the branch diagnostic register: its field positions... |
