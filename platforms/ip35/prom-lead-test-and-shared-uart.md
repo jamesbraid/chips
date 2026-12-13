@@ -9,6 +9,17 @@ addresses), the register pages of this repository and the model's source. Nothin
 Grades: **established** (routine read in full, claim follows), **inferred**, **unknown**. Related: [stall note](prom-l1-link-and-delay-loop.md),
 [boot flash](boot-flash.md).
 
+## Short answers
+
+Asked by implementers of the Origin 300 and 3200 (Bedrock, IP35) and checked against PROM 6.210; details and grades are in the sections below.
+
+- **What `+0x1400150` is.** The I/O interface's scratch register 0 (`II_ISCR0`, `+0x400150` in the II block, `+0x1400150` through the local-node alias). The PROM uses it as shared storage between the processors of one node; the header gives it no hardware fields.
+- **Bit polarity of 7:4.** A **set** bit means present: bit 4 + j set means processor j (slice j, `PI_CPU_NUM` value j) is present and alive. Bits 5:4 are the two processors of the first interface (PI0, mask `0x30`) and bits 7:6 the two of the second (PI1, mask `0xc0`); the PROM tests those two masks when it waits for a pair (`0x1fc6913c`, `0x1fc69088`).
+- **With four processors present** the register holds bits 7:4 = 1111 (`0xf0` in those bits). The lead test then returns 1 only for the processor whose number is 0, because it is the only one with no lower-numbered bit set. The polarity is not reversed: if clear meant present, four present processors would read 0000 and all four would pass the lead test.
+- **Other bits of `0x07fce2f9`.** Bit 0 global master, bits 7:4 present (all four), bit 9 partition master. Bit 1 (clear in the sample) is set by every processor early in start-up (`0x1fc69978`) and tested at `0x1fc682f8`; its role is unknown. Bit 8 is clear. Bits 3, 13 to 15 and 18 to 26 are set in the sample, but none of
+  the twelve PROM sites that address the register by a literal address reads or sets them (those sites touch only bits 1 and 4 to 7; the master election sets bits 0 and 9 through a pointer kept in the PROM's global area), so they come from another writer: unknown. A search of the PROM for stores by base register plus `0x150`, or for vector writes to local offset `0x400150` of another hub, would find it; a trace of the model's stores by writer would too. These bits mean nothing on the Origin 2000, whose firmware used a different layout (global master 0, I/O disabled 1, IOC3 present 2, ELSC present 3, processor A alive 4, B alive 5, display taken 6, partition master 7; software expectation for that generation only).
+- **`PI_CPU_NUM` (`+0x1000020`).** Bit 0 is the slot (0 processor A, 1 processor B) and bit 1 the interface (0 PI0, 1 PI1); the whole doubleword is used as the processor number N and as the slice of the L1 request slot (`0x10 | N`). A four-processor C-brick therefore reads 0, 1 (first interface, A and B) and 2, 3 (second interface); which physical module is PI0 is inferred, not read.
+
 ## 1. The test, and what +0x1400150 is
 
 | Fact | Grade | Where |
