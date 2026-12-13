@@ -99,7 +99,7 @@
 | [pic1/](pic1/README.md) | PIC1: the R3000 Indigo's processor interface controller | PIC1 is the one chip that sits between the R3000, the main-memory banks and the GIO32 bus on the first-generation... |
 | [piix4/](piix4/README.md) | Intel 82371AB PIIX4 as wired in the Visual Workstation 320 and 540 (functions 0 to 3) | Mode: spec-backed. |
 | [r10000_config/](r10000_config/registers.md) | R10000 family CP0 Config register field positions and hardwired primary-cache codes | Constants for the CP0 Config register as the NEC VR10000 and VR12000 user's manual lays it out: the field positions... |
-| [r10000_cp0/](r10000_cp0/registers.md) | R10000 CP0 Count and Compare timer interrupt and TLB geometry | Coprocessor 0 register numbers of the Count and Compare timer, the Cause bit that carries its interrupt, and the TLB... |
+| [r10000_cp0/](r10000_cp0/README.md) | R10000 family CP0 and cache-instruction behaviour: Count, Compare, Status.EXL, partial loads, uncached access and odd CACHE offsets | Register constants are in registers.toml and registers.md. |
 | [r10000_diagnostic/](r10000_diagnostic/README.md) | R10000 family Diagnostic register (CP0 register 22) | This page covers the CP0 register 22 of the MIPS R10000 family, the branch diagnostic register: its field positions... |
 | [r10000_fpu/](r10000_fpu/README.md) | R10000 family floating-point denormal inputs | This page covers the R10000 family floating-point unit's rule for an arithmetic instruction with a denormalized... |
 | [r10000_identity/](r10000_identity/README.md) | R10000 family processor identity | This page covers the identity word the MIPS R10000 family reports, the revision rule that tells an R14000 from an... |
