@@ -9,6 +9,17 @@ flat `ia64-linux-gnu-objdump -D -b binary -m ia64 --adjust-vma=0xff400000` listi
 [prom-scratch.md](../../platforms/sn2/prom-scratch.md). Nothing was run and no hardware was read. **Grades:** *established* is read in the listing or the name table, *inferred* is reasoned,
 *software expectation* is what the PROM requires of a model, *unknown* is not settled.
 
+## Short answers
+
+Names others search for: `SH2_NI0_LOCAL_TABLE`, `SH2_NI0_GLOBAL_TABLE`, routing table, `0x5002_4000`, "Distributing routing tables", progress `0x1d`.
+
+| Question | Answer |
+|---|---|
+| Which function stores `0x800000000000000f` to `0x5002_4000` | Method slot `0x1d8` (`0xff46a910`), called per object from "Distributing routing tables" (`0xff467320`) after numbering, under progress code `0x1d` (29). Established ([section 1](#1-which-function-which-step-established)). |
+| What register block it is | `SH2_NI0_LOCAL_TABLE`: 256 entries of 8 bytes, `VALID` bit 63, `V0` bit 4, `DIR0` bits 3:0; the global table is at `+0x800`. Five units (IILB, PI, NI0, NI1, MD) sit at `0x5002_0000` to `0x5002_9fff`. The SHub 1 unit assignment does not carry over ([section 2](#2-the-register-block-name-and-fields-established-role-inferred)). Name and fields established; role inferred. |
+| Does the PROM read an entry back | Only when bit 0 of the flag byte at object offset 43 is set; clear (expected for a lone node) writes every entry and reads none. Plain 64-bit storage satisfies either mode ([section 3](#3-does-the-prom-read-it-back-established-structure-unknown-selector)). The selector is unknown. |
+| The next writes after the first | `0x5002_4008`, `4010`, `4018`, `4020`, `4028`, `4030`, `4038`, `4040`, `4048`, `4050`, then up to `0x5002_47f8`, the global table `0x5002_4800` to `0x5002_4ff8`, then `0x5002_5000` = 0 ([section 4](#4-accesses-after-the-first-write-one-node-unconditional-mode)). Offsets and order established; values inferred. |
+
 ## 1. Which function, which step (established)
 
 | Level | Address | What |
