@@ -5,6 +5,11 @@ board as the IRIX 6.5 software for Tezro, Onyx 350 and Origin 3000 hosts sees it
 has not seen a binary can model the board. Every fact carries a grade; every gap is listed in
 [questions.md](questions.md). No DM3 hardware was available; nothing here was read from a running board.
 
+## Common questions
+
+- **Is the abort store (`shadow | 0x10`) in all three builds?** The abort routine's store is in all three. The second self-abort, inside `xtdigvid_dma` when it leaves with an error and no board-reported cause, is in the IP27 and IP35 builds only; the Octane2 (IP30) build lacks it. [dma.md](dma.md) section 4.
+- **Which Tezro rackmount slot and XIO widget takes a DM3, and does the rackmount accept one?** Host support is established: the DM3 guide names the Tezro "deskside and rackmountable" (printed p. xiii). The slot and widget are **unknown**: the rackmount hardware guide's option list shows DM6, DM8 and DM10 as PCI options and no XIO video board, and its riser has no XIO slot drawn. Settled by the rackmount guide's slot diagram, or a published `hinv` of a rackmount with an `XT-DIGVID` board. [placement.md](placement.md) section 2.
+
 ## Grades
 
 | Grade | Meaning |
