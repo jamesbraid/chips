@@ -208,7 +208,7 @@ and never applied to this chip.
 ### Reset and power
 
 - **Established.** "Default Value" is the value after PCI `RST#` (pp. 3-7, 4-3).
-- **Established.** D3hot to D0 resets the whole chip, configuration space included (p. 3-7).
+- **Established.** D3hot to D0 resets the whole chip, configuration space included (p. 3-7): the PCI header (command register, base address registers, interrupt line) goes back to its reset values as well as the CCS and MT registers, so a guest that powers the card down and up must size and assign the BARs again. (Asked by the Tezro model; the datasheet words are "the whole chip", not a list of registers.)
 - **Established.** D2 and D3hot power down the blocks selected by CCS1C. A write of D1 (`01`) is not supported; the response is not stated.
 - **Unknown.** What CCS00 bit 7 (soft reset) leaves untouched, and whether the strapped bits reset. The datasheet says nothing about it.
   The VT1720 sibling states that its soft reset keeps the PCI configuration registers, CCS00 and CCS04 to CCS07, rereads the EEPROM and
