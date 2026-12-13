@@ -180,6 +180,25 @@ The poll's wall-clock length and the release skew between A and B remain unmeasu
 the pair starts in is on [prom-boot-status-and-cache-as-ram.md](prom-boot-status-and-cache-as-ram.md). The early stack and the cross-node
 real-time counters are covered above.
 
+## After a warm restart: does the second processor read the old SPB or restart blocks?
+
+Also searched as: ARCS system parameter block, SPB, RestartBlock, stale launch block, second processor after a restart.
+
+No. Established from IRIX 6.5.7 source (the PROM's launch loop, the I/O PROM's low-memory set-up and the ARCS parameter-block set-up):
+
+- The second processor of a node is parked by the IP27 PROM in the launch loop ([launching the other processors](cross-node-boot-checks.md#launching-the-other-processors)).
+  On entry it clears its own pending bit, writes the launch magic and zeros its own launch block, so whatever the previous boot left
+  there is overwritten by that processor itself before it polls. It reads nothing else from memory.
+- The system parameter block and the ARCS restart block belong to the I/O PROM (the stage that runs on the boot processor after the
+  IP27 PROM): its set-up routine rewrites the block signature, length, version and sets the restart-block pointer to zero, and it
+  then copies the parameter block to every other node's low page (a step that relies on every slave sitting in its wait loop
+  with an empty cache, which holds because the CPU PROM flushes the cache before a slave starts waiting). A parked slave never looks at either structure.
+- So after a kernel restart or whole-node reset (the Hub port reset, `0x81`), the second processor runs the full CPU PROM path again
+  (the reset vector, pair arbitration, node numbering, the launch loop), not a resume from state in memory. The loop checks magic, busy flag and the entry and its
+  complement before it calls the entry, so a half-written launch block is rejected rather than run (established for the PROM code).
+- Unknown: whether the hardware keeps the Hub's pending bits across the node reset on a real machine (the loop clears its own pending bit
+  first). It would be settled by an interrupt-pending register read just after a restart.
+
 ## Unknown
 
 See [questions/ip27-prom-pair-timing-and-peer-flags.md](../../questions/ip27-prom-pair-timing-and-peer-flags.md).

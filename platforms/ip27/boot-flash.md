@@ -2,7 +2,7 @@
 
 Origin 200, Origin 2000, Onyx2 node board (IP27, Hub). Names: boot flash, FPROM, Am29F080, LBOOT and RBOOT windows, remote flash
 window, flash command write, unlock address `0x5555` and `0x2aaa`, 8x address stride, `MD_MEMORY_CONFIG` flash timing, Origin 200
-(SN00) swizzle. The IP35 (Bedrock) equivalent is [IP35 boot flash](../ip35/boot-flash.md).
+(SN00) swizzle. The IP35 (Bedrock) equivalent is [IP35 boot flash](../ip35/boot-flash.md); the Hub register side is on the [Hub MD page](../../devices/hub_md/README.md#boot-flash-access).
 
 Questions answered: how are the flash's command addresses formed through the Hub; does any public Linux or OpenBSD driver show it;
 does any processor execute code through the remote-flash window during multi-node bring-up, and at what offset.

@@ -127,6 +127,28 @@ only Hub registers that touch it are the timing fields in `MD_MEMORY_CONFIG` (wr
 - A single-node (SN00) board wires the chip with its address lines 4 to 15 and its data lines in reverse
   order; the programmer reverses both when its "swizzle" flag is set.
 
+## Slot identity (`MD_SLOTID_USTAT`, `0x220048`): what it holds for each node of a module
+
+Also searched as: node slot id, slot bits, hub slot, third node of an Origin 2000, parking a node's processor.
+
+Software reads only the low byte; the slot field is not the node number (that is `NI_STATUS_REV_ID`, see [node numbers](../../platforms/ip27/node-ids-and-assignment.md)) and does not name the module. Established, IRIX source (`hub_slotbits_to_slot`, `get_my_slotid`, `get_node_slotid`):
+
+| Bits 2:0 | Slot reported | Where |
+|---|---|---|
+| 7 | node slot 1 | node board slots of an Origin 2000 or Onyx2 module (four slots) |
+| 6 | node slot 2 | same |
+| 5 | node slot 3 | same |
+| 4 | node slot 4 | same |
+| 3 | deskside-class node slot 1 | Origin 2000 deskside (Kego) module |
+| 2 | deskside-class node slot 2 | same |
+| 0, 1 | invalid | not decoded |
+
+So a node's field counts down from 7 for slot 1, and nodes 2, 3 and so on of a rack are told apart by module number from the
+system controller, not by this register: every module's slot 1 reads 7. On the Origin 200 (single-node board) the slot is bit 7 alone:
+slot = 2 - bit 7, so bit 7 clear is slot 2 and set is slot 1; bits 7:4 are also a power-supply code on a PIMM, and the 12-processor
+four-I/O configuration uses a second table (slots 6 down to 1 for values 2 to 7). Bits 7 to 3 are not the slot: they are the core clock test, core clock, network sync, flash-ready
+and I2C interrupt bits (see the register reference). The register is read-only to software. The PROM's park and wake-up paths do not read this register ([node numbering](../../platforms/ip27/prom-node-numbering.md)), so no parking rule keyed to it exists in held software: a model can leave a third node's processor parked by the same mechanism as the second's. Unknown: whether any hardware beyond slot decoding reads it.
+
 ## What stays open
 
 - The access type and reset value of every register in this unit. The census reads most of them and

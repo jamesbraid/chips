@@ -88,6 +88,24 @@ Public drivers carry these for the 5701; the first two name the B5 or PCI-X expl
 
 IRIX applies none of the first three on this part (the force-PCI-32 bit is clear in its mode word, buffers are as the PIC flags dictate, writes are not flushed in the init routine). Either the IO9's PIC path does not trigger the errata or the IRIX driver has the bug; no source settles it. The NT design's first-pass rule (conventional PCI only, refuse DMA a head cannot place) avoids the PCI-X cases.
 
+## Transmit doorbell to receive completion: how long it takes
+
+Also searched as: loopback or NAT reply latency, BCM5701 completion time, status block update delay.
+
+- **Unknown: the chip's own DMA latency.** Neither the Programmer's Guide nor any Bedrock, PIC or PCI-X figure gives a number for the
+  send-descriptor and frame read, the receive write or the status write on the IO9 path. A timestamp of the transmit mailbox write
+  against the status-block index change on a real IO9 board, from the processor's real-time counter on both sides of a MAC-loopback
+  frame, would settle it.
+- **Established: the other terms.** Wire time for a frame is 8 x (frame bytes + 20) / rate (0.67 microseconds for 64 bytes at 1 Gb/s,
+  6.72 at 100 Mb/s, 12.3 for 1518 bytes at 1 Gb/s). A frame is reported when the receive max-coalesced count is reached or the receive tick
+  timer has expired and a frame has been written since the last update, and the timer reloads after every status update. On an idle
+  ring a lone frame is reported as soon as its DMA completes; within one tick period of the last update it waits out the remainder.
+  The IRIX driver programs 900 microseconds and 130 frames at a 1500-byte MTU; Linux's loopback test allows 10 microseconds plus up to 35
+  passes of 10 microseconds (PG105 pp. 62, 63, 296, 453, 454; Linux `tg3.c`). The full derivation is in
+  [the completion-latency note](../../questions/ip35-bcm5701-completion-latency.md).
+- A model may therefore complete a frame after wire time plus any coalescing wait, with the DMA terms at whatever the host path costs; no
+  measurement fixes them (inferred shape).
+
 ## What a Windows NT driver should do
 
 - Match `14e4:1645` and do not require the SGI subsystem pair; key quirks on the chip id.
