@@ -3,7 +3,7 @@
 ## Identification (read this first)
 
 **The DM8 is a commercial off-the-shelf audio design, not an SGI ASIC board.** Grade: controller **established**; "an M-Audio
-Revolution 7.1 under an SGI name" **inferred** (strong). The evidence, in order of weight:
+Revolution 7.1 under an SGI name" **inferred** (strong). Other names: DM8, "Iris Audio Processor: version MAD" (the `mad` driver), the ICE1724 (Envy24HT) audio controller, an M-Audio Revolution 7.1 under an SGI name, and the audio card seen in Tezro and Origin 350 captures behind the PCI-to-PCI bridge. Chip detail: [devices/ice1724](../ice1724/README.md). The evidence, in order of weight:
 
 1. **Established.** The IRIX 6.5.30 driver for it, `mad_dd.o` (IP35 build, SHA-256
    `905a72a73b0351378bc32c265ddae66b4f9f696b31e0eb9d65993acba78c1518`), registers for PCI vendor `0x1412`, device `0x1724` in
@@ -27,6 +27,13 @@ What is **not** established: the actual DM8 board's EEPROM and PCI config conten
 component, and the SGI manufacturing part number (none found in the SGI documents read). If the DM8's sub-device ID were not
 `0x3630` the driver would take the AC'97 path instead, which gives a two-channel analog output; the manual's eight-channel
 IRIX output list (below) argues against that, so the match is expected but unmeasured.
+
+## Common questions, answered
+
+- **What are the Tezro ICE1724 card's subsystem ID, EEPROM contents and converter parts?** The Tezro card is the same part the IRIX `mad` driver serves on the DM8. **Unknown** for the card's own subsystem vendor, EEPROM image and fitted converters. The driver's only board test is the subsystem device half at config `0x2e` against `0x3630`; on a match it runs the Revolution 7.1 recipe (AKM AK4381 front and AK4355 six-channel converters on GPIO-bit-banged serial chip selects 5 and 6, mute on GPIO 22) and otherwise four AC'97 register writes. That the recipe ran shows the driver took that path, not what the board holds. Settled by a configuration-space dump (words `0x00` to `0x3f`) and the 19 EEPROM bytes of a real card, or a board photograph. Detail: [Tezro ICE1724 questions](../../questions/tezro-ice1724.md).
+- **What does the DM8 EEPROM image contain?** **Unknown** (no capture of a DM8 or Tezro card's EEPROM exists, and the public Revolution 7.1 driver carries no image of its own: it reads the card's). What software reads is 19 bytes (I2C address `0xa0`, word addresses 0 to `0x12`; absent when CCS13 bit 7 is clear), and by the public driver's layout (**inferred**, software expectation): bytes 0 to 3 subsystem IDs, 4 size, 5 version, 6 to 9 the values copied to CCS04 to CCS07, 10 to 12 the GPIO direction (CCS18), 13 to 15 the GPIO write mask (CCS16 and CCS1F), 16 to 18 the GPIO data (CCS14 and CCS1E). The IRIX `mad_set_eeprom` stores bytes 6 to 15 to those registers in that order. Register detail: [ice1724 page](../ice1724/README.md).
+- **What are the DM8 subsystem IDs?** The device half is `0x3630`, the value the driver tests at config `0x2e` (software expectation; the public ID list pairs `1412:3630` with the M-Audio Revolution 7.1). The vendor half (config `0x2c`) is **unknown** for the DM8 itself: the driver never reads it, and no capture is held. Settled by any published configuration dump of a DM8.
+- **What crystal frequency does the DM8 use?** **Unknown** for XIN1. The chip takes 24.576 or 49.152 MHz on XIN1 (CCS04 bit 6 clear or set), and the board's EEPROM byte 6 decides; the driver's no-EEPROM default writes `0x40`, which selects 49.152 MHz. The driver sets the 128x bit for rates of 120 kHz and above, which fits a 24.576 MHz part (**inferred**). XIN2 is 22.5792 MHz (**inferred** fitted, from the 44.1 kHz-family rate codes). Settled by a board photograph of the crystal markings or a CCS04 read.
 
 ## Product facts
 
