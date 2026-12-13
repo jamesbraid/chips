@@ -31,6 +31,19 @@ absent, not established absent.
   the IP20 PROM, and an Everest CPU PROM that stores a byte-order preference in each IP19 slice's EAROM (IP25: a mode block in the PROM).
   No held image is built from any of the three; the Everest IO4 payloads are not the CPU PROM. See "What the 6.5.7 firmware source adds".
 
+## Per machine: can firmware pick the next reset's byte order, can the PROM run under the other order, did SGI ever run it
+
+Searched as: dual boot, endian flip, little-endian Windows NT, `Config.BE`, mode word. One row per board; each page has the evidence.
+
+| Machine | Next-reset byte order set by firmware? | PROM code under the other order? | Evidence SGI ran it little-endian |
+|---|---|---|---|
+| Indy, Indigo2 (IP24, IP22), Indigo (IP20) | Yes: write the endian bits of EEROM word 0, then restart the CPU through the MC ([page](../../platforms/ip22/reset-byte-order.md), [dual boot](../../platforms/ip22/dual-boot.md)) | One source builds either way; shipped images are big-endian and flip back | Built and maintained in source (build rules, banner `(LE)`), a 1995 engineer's statement; no shipped little-endian image |
+| Origin 200 and 2000 (IP27) | Only by rewriting the mode word at flash `+0x64` and a cold reset ([dual boot](../../platforms/ip27/dual-boot.md), [reset mode bits](../../platforms/ip35/reset-mode-bits.md)) | Not as shipped; a two-order entry template is inferred | None; every table row has the bit set |
+| Origin 300 and 3000, Fuel, Tezro (IP35) | Same word at `+0x64`, written by the PROM's raw-entry prompt ([dual boot](../../platforms/ip35/dual-boot.md)) | Not as shipped | None |
+| Octane (IP30) | Unknown, no path found ([page](../../platforms/ip30/reset-byte-order.md)) | No: one big-endian build | None; the platform header says little-endian is not addressed |
+| O2 (IP32) | No path known: the mode bits come from the module's serial ROM or mode stream and CRIME has no write path ([page](../../platforms/ip32/reset-byte-order.md)) | No | None; CRIME's design notes list removing little-endian support |
+| Crimson (IP17) | Yes: the `e2endian` command (this page) | Yes: the only shipped PROM that runs little-endian | Shipped firmware aware of it |
+
 ## Images read
 
 | Family | Images | Method |
