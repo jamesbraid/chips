@@ -70,13 +70,7 @@ SCPS053B ("TI DS", the PCI2050B manual agrees on these registers); the public Li
    reset value of any register that might sit there, so no outcome differs for this driver. Read value of those bytes: **unknown**. The driver was not searched
    exhaustively for reads of CCS18 or MT14 as words; the position code reads MT10, MT24 and MT40. Would settle it: a
    measurement on a real part, or a datasheet revision that defines the lanes.
-2. **BARs 2 and 3 (config `0x18`, `0x1c`) size-probed.** **Inferred**: both read back 0 after an all-ones write, as
-   unimplemented BARs do in the PCI base specification (hardwired to zero). ICE DS Table 3-1 (p. 3-1) lists both offsets as
-   "-" with no register description, and the datasheet gives no read value. For the two implemented BARs the datasheet is
-   explicit (**established**, ICE DS pp. 3-4 and 3-5): BAR0 bits 31:5 read/write, bits 4:1 read 0, bit 0 reads 1, so an
-   all-ones probe reads `FFFFFFE1` (32 bytes); BAR1 bits 31:7 read/write, bits 6:1 read 0, bit 0 reads 1, so `FFFFFF81`
-   (128 bytes). What the IRIX bridge driver does with a zero read-back was not read for this section. Would settle it: a
-   config dump of a real controller, or the part's PCI configuration documentation.
+2. **BARs 2 and 3 (config `0x18`, `0x1c`) size-probed.** Answered on [the ICE1724 page](../devices/ice1724/README.md#pci-configuration-space-base-address-registers).
 3. **Subsystem ID, EEPROM, converter and codec parts on the Tezro: unknown.** `mad_dd.o` carries no per-board table. Its
    only board test is the sub-device word (config `0x2e`) against `0x3630` (`mad_create_subsys`, `0x28c`..`0x294`): equal
    selects the GPIO-serial converter path (`mad_init_revolution`), unequal runs four AC'97 register writes. Strings in the

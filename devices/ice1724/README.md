@@ -42,6 +42,20 @@ compared.
   only the PIO window, DMA address translation, PIO flush read and error registration calls). The DMA position is read from the
   device by `mad_update_dev` (`0x105c`).
 
+## PCI configuration space: base address registers
+
+What the part returns when software writes all ones to each base address register and reads it back (the size probe IRIX does
+through the PCI bridge driver; also searched as ICE1724 BAR2, BAR3, config `0x18`, `0x1c`):
+
+| Config offset | Reads back | Meaning | Grade |
+|---|---|---|---|
+| `0x10` (BAR0) | `0xffffffe1` | 32-byte I/O window (bits 31:5 writable, bits 4:1 zero, bit 0 reads 1) | established (IC Ensemble datasheet 0.91, pp. 3-4 and 3-5) |
+| `0x14` (BAR1) | `0xffffff81` | 128-byte I/O window (bits 31:7 writable, bits 6:1 zero, bit 0 reads 1) | established (same pages) |
+| `0x18`, `0x1c` (BAR2, BAR3) | `0x00000000` | not implemented: the datasheet's configuration table (p. 3-1) lists both offsets as unused and gives no read value, so the answer is the PCI base specification's rule that an unimplemented register is hardwired to zero | inferred |
+
+Software that finds a zero read-back skips the register (that is what the base specification asks of bus enumerators). A read
+of the real part would settle the inference; none is held.
+
 ## Controller registers (BAR0, "CCS")
 
 | Offset | Width | Access in `mad_dd.o` | Label |

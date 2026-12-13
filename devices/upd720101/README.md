@@ -7,6 +7,14 @@ OpenHCI 1.0a and EHCI 1.0 interface; the OpenHCI specification is held and used 
 [the Lucent OHCI page](../lucent_ohci/README.md); the EHCI specification is not held and is not read here. Linux
 supplies the rest.
 
+**Interrupt pins by function (NEC uPD720101, also searched as upd720100, 1033:0035 and 1033:00e0).** OHCI core 1 (function 0) reads
+interrupt pin 1 and drives INTA0; OHCI core 2 (function 1) reads pin 2 and drives INTB0; the EHCI core (function 2) reads pin 3
+and drives INTC0. These are the register's reset values and the data sheet's pin assignments (established, data sheet p.3; the
+user's manual's configuration tables, pp. 36 to 52, see below). The data sheet's block-diagram remark says INTB0 and INTC0 "can
+be shared with INTA0 through BIOS setting" but marks it "(Planning)" and no register or strap for it is documented, so whether a
+part can be strapped to share is **unknown**; the Altix 330 shows three separate pins (observed). A serial ROM can change the
+subsystem ids, and nothing in the held text lets it change the interrupt pin.
+
 The part is the "NEC USB Host Controller" that Figure 3-4 of the Altix 330 guide draws on a 33 MHz PCI segment behind a
 PCI bridge, with two USB 2.0 ports (`p.76@007-4790-001`; the faceplate has "two USB type A ports", `p.70`). The other
 base I/O parts and the ratings used here (**established**, **observed**, **software expectation**, **inferred**,

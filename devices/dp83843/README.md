@@ -99,6 +99,15 @@ The DP83843 datasheet describes the restart in these terms. Each is established 
   clears on a write. Table 21 marks bit 6 reserved and read only. Neither reading is settled by the
   datasheet text consulted, so bit 6 has no field in `devices/dp83843/registers.toml`.
 
+## Register 8 and the other reserved addresses
+
+Register `0x08` (the IEEE link-partner next-page register, ANLPNPR) does not exist on this part: the datasheet's register map
+(Table 5, PDF p. 46) lists `08h` to `0Fh` and `1Ah` to `1Fh` as reserved, and the link partner's next-page contents are read from
+register 5 (ANLPAR) once next-page exchange is in use (Table 11, PDF pp. 50 to 52; established). The datasheet states no read value
+for the reserved addresses; zero is inferred from the way every reserved bit inside a defined register reads as zero (**unknown**
+for the addresses themselves, settled by one read of register 8 on a physical part). The Fuel base I/O firmware's read-out of all
+32 registers is on the [IOC3 page](../ioc3/README.md).
+
 ## Isolate and power down
 
 - BMCR bit 10 (isolate) cuts the part off from the MII data inputs and outputs, but serial
