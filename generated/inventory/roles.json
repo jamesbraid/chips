@@ -2520,6 +2520,7 @@
 "WD33C93_TRANSFER_COUNT_OFFSET":["rw space wd c index reset # established"],
 "WD33C95A":["control id auxiliary control id interrupt status id unexpected stop status id unexpected event interrupt id the three masks id id automatic response id sequencer interrupt and current address id id transfer control id pulse width id destination and source ids id id flag id transfer count bytes id id data port id status id fifo status id residues id id setup mode holds the writable control store address and four window ports id id with sequence start addresses for select reselect and dma the scsi timing own id and the cdb size tables"],
 "WIDEODD":["id is id bit #"],
+"WIDGETID_GET":["bits # # of the pointer id the widget field of a little window address # mb per widget"],
 "WIDGET_ERR":["bit # is set when heart s widget block holds an error"],
 "WORD_VALUES":["word values for pio means the bridge keeps # bit quantities intact"],
 "WP":["id high does not change the stored lock bit", "id low protects each block whose nonvolatile lock bit is set"],
