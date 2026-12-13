@@ -57,7 +57,7 @@ Source tags used in the tables and text:
 
 | Gap | Answer | Grade | Source |
 |---|---|---|---|
-| G1 | STATUS bits 7:4 are a per-processor "present" bit: set for each processor HEART found at reset, and not cleared by setting the matching disable bit. Bit 15 is not read or defined anywhere held. HEART revision 4 is rev D; no held software or document tells a revision-F HEART apart. | status 7:4: software expectation, inferred for the hardware; bit 15 and rev F: unknown | PROM@0xbfc00880, PROM@0xbfc15f58, K@0xa800000020012528, SRC, OTR p.2-16/2-17 |
+| G1 | STATUS bits 7:4 are a per-processor "present" bit: set for each processor HEART found at reset, and not cleared by setting the matching disable bit. Bit 15 is not read or defined anywhere held. HEART revision 4 is rev D; software tells F (6) apart only in memory sizing (G1, revision paragraph), and no held code reads a STATUS bit that differs. | status 7:4: software expectation, inferred for the hardware; bit 15 and rev F: unknown | PROM@0xbfc00880, PROM@0xbfc15f58, K@0xa800000020012528, SRC, OTR p.2-16/2-17 |
 | G2 | MODE 63:60 are per-processor disable bits. Power-on value inferred 0 (all processors running). A set bit stops that processor taking part (the PROM sets it to stop a polling slave loading the bus, and the kernel sets it on a processor that failed to start); clearing it lets the processor run again where it stopped, with its state kept. The PROM sets all other installed processors' bits at its first instruction block, clears each in turn to start it, sets it again on a timeout, and clears all four before handing over to the main firmware. | writes and order: established; hold-in-reset vs stalling: inferred (stalling); reset value: inferred | PROM@0xbfc00918, PROM@0xbfc15ed8, PROM@0xbfc15f7c, PROM@0xbfc160e8, PROM@0xbfc306d0, PROM@0xbfc32fdc |
 | G3 | Both processors leave reset together and run the PROM from the reset vector. The lowest-numbered present processor is master; the other polls ISR for its own IPI bit. Master relaunches the slave twice, waiting 1 s for the cache-diagnostic start flag in the second. Slave parks in a loop polling its MPCONF launch word. CPU 1 never answering: the first wake has no timeout and hangs the master; the second times out after 1 s and disables CPU 1. | established (what the PROM does); that processor 1 runs at reset: inferred | PROM@0xbfc00878-0xbfc00930, PROM@0xbfc15e80-0xbfc16120, PROM@0xbfc30650-0xbfc306e8, PROM@0xbfc32fb0-0xbfc330a8, SRC |
 | G4 | `bootmaster` (one ASCII digit) overrides the default master after the diagnostics if that processor is present and passed; CPU 1 can be master and the PROM then moves the error-interrupt enable. NVRAM CPU-disable mask (magic `0xB210`, bits 3:0) makes the master set the others' disable bits. | established | PROM@0xbfc15c04, PROM@0xbfc15cf0, SRC |
@@ -114,8 +114,13 @@ program distinguishes. What would settle it: a HEART specification, or a capture
 (`HEART_REV_A` to `HEART_REV_D`); the PROM prints the letter as `'A' + rev - 1` in its `system` command, so field value
 6 would print "F". The only software that branches on revision is: the PROM arms the power interrupt and the master's
 mask only when the revision is later than A (SRC), and the kernel's coherency work-arounds, which the source compiles only with a build flag; whether the 6.5.30 build has them
-was not checked in the binary. Nothing held distinguishes revision D from a revision F, and no document held
-lists a revision F. Unknown. The Origami datasheet notes that the owner's captures are all revision 4 (D); the page
+was not checked in the binary. Software does distinguish F (field value 6) from D (4) in two places, both in the IRIX 6.5.7 PROM
+memory sizing: before revision 6 HEART cannot use four-bank 64 Mbit DIMMs (the PROM invalidates such a bank), and from revision 6
+the column and row address signals CA9 and RA13 are tied together in the maximum bank configuration, so the PROM halves a size it
+finds aliased. Earlier thresholds are revision 2 (memory-map expectations) and 3 (interrupt level allocation, work-arounds).
+Whether STATUS differs between D and F is **unknown**: no held program reads a bit that would differ, and the Octane2 capture of
+the widget status read after firmware set-up is revision F only. Settled by reading STATUS (`0x80`) and the widget identification
+word on a revision D and a revision F machine, single and dual. The Origami datasheet notes that the owner's captures are all revision 4 (D); the page
 [devices/heart](../../devices/heart/README.md) already records that nothing transfers across revisions.
 
 ## G2. Processor-disable bits, MODE 63:60
@@ -442,7 +447,8 @@ Unknown. No held program arms vector 50 in any mask or writes COMPARE.
 - The PROM's `system` command lists NIC records for HEART, the base-I/O board, the Bridge and other widgets; it
   prints no per-CPU record; it prints HEART's record under "heart(rev X)" (SRC). The PROM's dump splits the record text at `Part:` and `NIC:` markers; the kernel parses `Part:`,
   `Revision:` and `Group:` fields out of the Bridge's record (SRC). No capture of that text
-  from a dual machine is held, so the Name and Part fields are unknown; a PROM `system` listing or a one-wire dump of a dual module would settle them. The printed board names are below.
+  from a dual machine is held, so the Name and Part fields are unknown; a PROM `system` listing or a one-wire dump of a dual module would settle them (the part
+numbers in the hinv table below are the best available stand-in; the record is read through HEART's MicroLAN at `0xb8`). The printed board names are below.
 - The processor-module NIC is therefore the record on the one-wire bus behind HEART's MicroLAN register (the PROM's
   and kernel's `0xb8` reads; the OpenBSD driver's command timings are in the HEART page). Whether HEART's bus is
   shared with the HEART package's own record, which holds the part number of the HEART board: unknown. The record
@@ -484,8 +490,9 @@ signals (OTR p.2-17); no document or capture says which physical position that i
   of the R10000 (`slti 2342`, `< 0x0926`, at K@0xa800000020012b24, on the word at offset 1540 of the per-CPU record;
   that this word is the PRId is inferred, since what writes it is not traced).
 - The PROM's `system` command prints the divisors from CPU 0's Config word only ("Cache speed divisor", "SysAD speed
-  divisor", "n outstanding reads") plus each processor's revision; no document held says which pairs shipped, and no
-  capture of those lines from a dual machine is held. IRIX assumes the processors run at the same speed ("all cpu run
+  divisor", "n outstanding reads") plus each processor's revision; no document held says which pairs shipped beyond the hinv pairs listed above (the module name's suffix against the printed CPU
+  clock), and no capture of those lines from a dual machine is held; a PROM `system` listing from each module in that list would give
+  the cache and SysAD divisors, and a `hinv` plus CPU PRId read the cache size pairing. IRIX assumes the processors run at the same speed ("all cpu run
   at the same speed": the second processor's frequency, delay and `decinsperloop` values are copied from the
   master's, SRC `cboot`).
 - Reset mode words: where they come from is unknown (see [reset-byte-order.md](reset-byte-order.md) section 1: HEART
