@@ -4,6 +4,10 @@ Which SHub 1, SHub 2, TIO, TIOCA and TIOCP registers the three kernels that matt
 
 **Grades.** Every Linux statement here is a *software expectation*: what that source needs or tolerates, never a silicon fact. The kernel configs and symbol tables read from shipped files are *established* for what they show (a config line, a symbol), and rated as such where used. *Inferred* and *unknown* as in [AGENTS.md](../../AGENTS.md).
 
+## First reads in short
+
+What the Linux SN2 kernels (2.6.5 ProPack 4, 2.6.18, the Prism ISO kernel) read first from each chip on a Prism, as software expectations from the tables below: **SHub 1** (Prism is SHub 1; SHub 2 rows are for the Altix 4700 and use the SHub 2 offsets of the same registers): the real-time clock `SH_RTC`, then `SH1_SHUB_ID` once per memory node (revision under 3 turns on workarounds), then the LED port stores. **TIO**: no register walk; the TIO node-id word `0x9006_0e80` is read only when the PROM supplied a flush list (revision bits 31:28 equal to 1 skip the flush read). **TIOCP** and **PIC** bridges: `+0x20` control read-modify-write (bit 21, page size), then `+0x50` tflush for a TIOCP. **TIOCA**: `control1` (`+0x08`) read-modify-write first, then `control2` (`+0x10`), the alias status words, `int_mask` (`+0x78`), the aperture and the table pointer, in the order of rows C1 to C8. Everything else comes from SAL answers. **Byte order:** the PIC and TIO accessors (`readq`, `readl`, `__sn_readq_relaxed`, `pcireg_*`) are plain volatile loads and stores of the register's own width, with no software byte swap, so a little-endian model returns each register as a native 64-bit or 32-bit value (established, `arch/ia64/include/asm/sn/io.h` and `pcibr_reg.c` in linux-sn2); swapping of DMA data is a bridge bit (Device bit 19, `ATE_SWAP_ON`), not a software step.
+
 ## 1. Sources: what was read and what was not
 
 | Kernel | Source read | Tag or build | Notes |

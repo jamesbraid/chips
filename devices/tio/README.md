@@ -7,6 +7,8 @@ definition, never as a measurement. Anything it only implies is **inferred**; an
 Registers: [registers.md](registers.md) (five named by the code, and the NI link reset enable from the SHub 1 firmware's name table). What the SHub 2 firmware does to a TIO, with the rows a model
 must answer, is in [prom-access.md](prom-access.md); the SHub 1 firmware (Prism) is in [prom-access-shub1.md](prom-access-shub1.md), and its system-controller word link at `0x9003_8000` in [word-link-shub1.md](word-link-shub1.md).
 
+Quick answers about how the Prism PROM attaches, numbers, counts and drives a TIO (names such as "No TIO lboard", the free-running counter, the `0xd000_2010` fence, the `0x5003_15xx` block) are at the top of [the SHub 1 firmware page](prom-access-shub1.md#quick-answers-how-the-prism-prom-finds-and-drives-a-tio).
+
 ## What the chip is
 
 - **A NUMAlink node that hosts widgets, not a CPU node (established).** The kernel gives a TIO its own NASID with the low
@@ -89,6 +91,10 @@ A TIO's address space is `uncached | nasid << NASID_SHIFT | node offset`. `AS_SH
 The widget table in the kernel has sixteen slots (`HUB_WIDGET_ID_MAX` 0xf) because it is shared with the SHub, whose small-window widget field is four bits. A TIO's small window has only two widget bits, so only slots 0 to 3 can be addressed by a small-window address; the other slots are **inferred** unused on a TIO.
 
 **Which ITTE a PIO address uses (established, `sn_dma_flush`).** If `TIO_HWIN` of the address is nonzero the kernel uses entry 0. Otherwise a nonzero big-window number picks that entry. Otherwise the address is a small-window address and its widget is bits 29:28. A picked entry that has `valid` clear ends the lookup with no widget. The widget is bits 13:12 of the entry. This is the kernel's use of a firmware-held copy of the entries; no register read or write is observed. **Inferred:** the header says the node offset's top bit must be set, which makes `TIO_HWIN` nonzero for every such address, so entries 1 to 7 would then be reachable only through offsets with the top bit clear. Whether that is what the hardware does is [open](../../questions/tio-open.md#itte-use).
+
+### Big-window entry in short (PROM-established; hardware decode inferred)
+
+Eight entries, `0xb000_8800 + 8 i` (`TIO_ITTE`), written as 8-byte stores. The format the PROM writes: valid at bit 16, target widget (corelet) at bits 13:12, offset field at bits 7:0 (address bits 37:30 of the PCI-side target). A big window is 1 GiB (node-offset bits 32:30 pick window w = 0 to 7); window w from 1 to 7 uses entry w - 1, entry 7 is the high window, and window 0 has no entry. A CPU physical address `NASID << 38 | w << 30 | x` reaches the TIOCA as widget address `offset << 30 | x`, which `tioca.h` places in PCI memory space from `0x4000_0000` ([the TIOCA window page](../tioca/pio-windows.md#2-the-path-of-one-load) walks one load through it). Whether hardware decodes an entry that way, and what an invalid entry does, are unknown.
 
 ### How the SHub 1 PROM allocates big windows (established for the PROM)
 

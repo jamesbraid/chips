@@ -25,6 +25,15 @@ Established from every site that builds an `ipi_int` value or a destination: the
 | 10:7 | processor slice, 4 bits | `cr.lid` bits 26:23 (`extr.u cr.lid,23,4`) |
 | 15:11 | NASID bits 11:7 | `cr.lid` bits 31:27 |
 
+**`cr.lid` id and eid, and the slice index (established, same sites).** The architecture calls `cr.lid` bits 31:24 `id` and bits 23:16 `eid`; the PROM's `pid` is exactly those 16 bits (`pid` 15:8 is `id`, 7:0 is `eid`). The slice does not sit in either field alone: it straddles them, so for slice `n` (0 to 3) of a node with NASID `N`:
+
+| Field | `cr.lid` bits | Value |
+|---|---|---|
+| `id` | 31:24 | `((N >> 7) & 0x1f) << 3 \| (n >> 1)` |
+| `eid` | 23:16 | `(n & 1) << 7 \| (N & 0x7f)` |
+
+On a lone node with NASID 0 (an Altix 350 or Prism compute module) slices 0 to 3 therefore read `id`/`eid` 0/`0x00`, 0/`0x80`, 1/`0x00` and 1/`0x80`, and the `ipi_int` `pid` is the same number (`0x0000`, `0x0080`, `0x0100`, `0x0180`). The per-slice table index the PROM uses everywhere (progress words, the PIO write status pair, the per-slice arrays) is `extr.u cr.lid,23,4`, that is bits 26:23 of `cr.lid`: neither `id` nor `eid` alone, and not an agent number read from MSR 1559. The PROM writes that field itself during the first stage (`cr.lid` := slice << 23, with the slice taken from bits 1:0 of PAL's `r33`; [prom-reset.md](prom-reset.md)); for SHub 2 the slice comes from MSR 1559 bits 21:19 through PAL's `r33` ([shub2.md](shub2.md)).
+
 The target node of a message is not in the message: the PROM adds `nasid << 38` to the address it stores to, where nasid is rebuilt from the same pid fields (bits 6:0 of pid, then bits 15:11 shifted to 11:7). The message is the Linux layout: send bit 63, `idx` (vector) bits 59:52, `base` bits 49:21, `pid` bits 19:4, `agt` bit 3, `type` bits 2:0 (types seen: 0 external interrupt, 2 PMI, 5 INIT). Linux's text says the agent bit "must be zero for SHub"; the PROM sets it once ([BERR](#real-time-clock-comparators)). Linux's fallback decode of a processor id (NASID in bits 11:0, slice in 13:12) disagrees with all of the above; the PROM decode is established from the code and the Linux fallback is not used by this PROM.
 
 ## ipi_int (`0x1_1000_0380`)

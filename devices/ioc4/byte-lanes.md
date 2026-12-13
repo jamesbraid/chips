@@ -19,6 +19,8 @@ big-endian host reaches with `a XOR 3`, and a halfword the lane of `a XOR 2` (th
 other side). Apply it to a task-file register at big-endian byte `4i + 3` and it lands at `4i + 0`, which is where
 SGI's Linux reads it (below). **Inferred**: no source states the rule for the IOC4.
 
+On an Altix (SHub host, little-endian Itanium behind a PIC, base card or enclosure) shipped SGI Linux applies this rule through its register structures with plain loads and stores and no byte swap; see [the PIC page](../pic/facts-outside-census.md#processor-pio-byte-lanes-what-the-irix-6530-ip35-kernel-does) for the grades.
+
 ## 16550 registers: SGI's Linux layout against IRIX's (established)
 
 | 16550 register | IRIX offset in the UART block | SGI Linux field and offset | Relation |

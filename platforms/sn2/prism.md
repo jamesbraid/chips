@@ -50,6 +50,17 @@ different architecture (the guide's own contents); what silicon it uses is not r
 Sources: 007-4772-001 pp.7, 19 to 27; 007-4701-003 pp.60, 61; 007-4774-001 pp.55 to 66. Detail and the exceptions are on the
 shape pages.
 
+## Quick answers (Prism, XG2N, TIO, TIOCA)
+
+Names this page answers to: Silicon Graphics Prism, XG2N graphics module, FireGL X2 and X3 pipes, TIO, TIOCA, AGP bridge, SHub 1.2, SAL 4.65 and 5.04. Details follow in the sections named.
+
+- **XG2N processor count, and the smallest build.** The user's guide 007-4701-003 states it on printed page 32 ("System Overview and Options"): an XG2N node board has zero or two Itanium 2 processors, 0 to 24 GB, and two graphics pipes; a base compute module plus one XG2N only is limited to 4 processors and 48 GB. The older page 28 ("Physical Features") gives no XG2N processor count. Table 3-1 on printed page 60 (Power system ranges) does print Processors minimum 4, maximum 8, which is a two-CPU base module plus a two-CPU XG2N. Established (read from the page images).
+- **TIOCAs per XG2N: unknown from any source, two inferred.** No file counts them. Inferred: one per pipe, because each pipe is its own bus ("Bus 1 slot 1 (Pipe 0)", "Bus 2 slot 1 (Pipe 1)"), the parts index lists a "Prism Dual TIO Riser", the Linux AGP driver makes one bridge per TIOCA, and the PROM's allocator gives a TIOCA three of a TIO's seven 1 GiB big windows, so a TIO's windows hold two TIOCAs at most.
+- **Which SHub port serves each pipe.** Unknown. The guide's `gfxtopology` sample prints the two pipes of one XG2N on ports 1 and 2 of its brick; the PROM attaches a TIO over NUMAlink, not through an XIO widget ([TIO page, 7.1](../../devices/tio/prom-access-shub1.md#71-attachment-over-numalink-established-for-the-prom-not-through-the-shubs-xio-port)), so the two "ports" are not shown to be SHub I/O ports.
+- **SHub generation.** The Extreme guide's CR-brick block diagram (007-4774-001 Figure 3-3, p.60) labels each node "SHUB 1.2" (established as the label); the PROM that boots a Prism is the SHub 1 image `shub1snprom.bin` (established). SHub 1 for the Deskside, Power and Team shapes is inferred.
+- **What a missing TIO chiplet returns, and the slot letter.** Real hardware is unknown; the PROM needs word 0 (or all ones) to match no part, and the model returns 0 ([TIO page, section 3](../../devices/tio/prom-access-shub1.md#3-corelet-probing-and-the-0xe020-test-established)). The PROM attaches a TIOCA only for L1 slot letters `l`, `^` and `b`; the 2019 boot log's `0006:00` fits `l` with slab 2 (inferred; [enumeration page](prism-pipe-enumeration.md#1-the-bus-number-and-the-device-slot)). The guide prints brick letter `c` for every module in its sample, which is the brick letter, not shown to be the PROM's slot letter.
+- **TIOCA bring-up, register order, SAL calls and storage order:** [TIOCA kernel expectations](#tioca-kernel-expectations-265-7308-read-2026-11-21), [TIOCA attach order](../../devices/tioca/storage-attach-order.md), [what the PROM does after the ID read](../../devices/tio/prom-access-shub1.md#153-what-the-prom-and-the-efi-do-to-a-tioca-after-the-identification-read).
+
 ## Smallest documented configuration
 
 **Deskside with one processor, four DIMMs (2 GB) and one graphics board.** The guide gives the floor as one or two

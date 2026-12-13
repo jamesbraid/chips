@@ -6,6 +6,10 @@ Question. A model run of the Prism boot logged 43 accesses to the PIC window as 
 
 **Grades.** *established*: read in the listing. *software expectation*: what the PROM or Linux needs, never a silicon fact. *inferred*: reasoned, reason given. *unknown*: not settled, with the route. The per-head counts come from one model run and are model behaviour, not hardware.
 
+## Answer in short
+
+Which rows must read 0: only `+0x290` (`rrb_status`) must read 0 for a freed read-response buffer, or the PROM waits for ever (established). `+0x08` (`wid_stat`) may be any value; bit 33 clear means conventional PCI. `+0x20` (`control`), `+0x120` (`intr_device`) and `+0x200` to `+0x218` (`device[0..3]`) are plain 64-bit storage that returns what was written. Details, the exact bit operations and which machines serve each row follow.
+
 ## 1. What changed from the earlier row table
 
 The earlier table gives `+0x20` as "W, value `0xaf00400f`". That value is what the model's register held after the PROM's read-modify-write, not a constant the PROM stores. The accessor chain in `pic_attach2` (`0xffb6d9c0`) is a read, a series of mask operations on the value read, and a write (established):

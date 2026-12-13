@@ -6,6 +6,15 @@ corelet of a [TIO](../tio/README.md). No specification is held. Every fact comes
 layouts and so grades **established** as software definitions, never as silicon measurements. Registers:
 [registers.md](registers.md) (35 registers, 305 fields, and DMA and PIO map constants, which include the one header-named bit left out of the fields, bit 28 of `agp_dma_addr_extn`).
 
+## Quick answers
+
+Names this page answers to: Prism AGP bridge, `ca_int_dest` (the registers are `inta_dest_addr`, `intb_dest_addr` and `err_int_dest_addr`), XG2N pipe bridge, Crosstalk part `0xe020`, TIO AEGIS.
+
+- **How many TIOCAs a node registers:** one per pipe is inferred, none is counted by any source; see [the Prism page](../../platforms/sn2/prism.md#quick-answers-prism-xg2n-tio-tioca).
+- **Registers touched, in order, and the SAL calls a TIOCA makes:** [PROM sequence](../tio/prom-access-shub1.md#153-what-the-prom-and-the-efi-do-to-a-tioca-after-the-identification-read); the Linux sequence is [the GART page](gart-and-agp.md#2-register-sequence-in-order) and the [bring-up list](../../platforms/sn2/prism.md#bring-up-order-established-as-the-code-order). SAL calls: `0x02000056` (bus info), `0x02000051` (error interrupt) and the SAL revision check; the AGP path makes none ([SAL calls](../../platforms/sn2/prism.md#sal-calls-for-tioca-established-as-the-code)).
+- **How the card's INTA reaches the chip:** the PROM allocator (`0xffb7cf30`) stores `irq << 56 | xtalk address` to `inta_dest_addr` (`+0x38`; line B `+0x40`) and unmasks `int_mask` bits 17 and 19 (B: 18 and 20). With no irq requested, the vector is the lowest unused irq from `0x3c` (irq 63 was seen on a model boot; [chain](../../platforms/sn2/prism-t2-kernel.md#33-what-the-prom-programs-when-it-allocates-the-cards-inta), [allocator](../shub/interrupts.md#the-firmwares-interrupt-allocator-sn_sal_ioif_interrupt)). The address is a slot trigger register of the card's own TIO.
+- **Storage behind a TIOCA, and the order storage is attached:** [attach order](storage-attach-order.md). **Byte lanes, sizes and write ordering on the PCI memory window:** unknown; [PIO windows, section 3](pio-windows.md#3-what-the-tioca-does-with-these-cycles).
+
 ## What the code says it is
 
 - **An AGP and PCI host bridge on a TIO widget (established).** It has an AGP side (graphics write buffer, AGP DMA read and

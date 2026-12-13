@@ -4,6 +4,8 @@ Mode: **no-spec** (see [references/documents/specs.md](../../references/document
 
 PCI-X bridge of a later system family (the Altix-class SN2 generation, whose crossbar chip is the TIO). The Altix SN2 PROMs carry TIOCP routines (a widget-to-bus routine read in full, and the names of an attach routine and an error handler), so it is an SN2 chip; which model has one is open. Nothing in the IRIX 6.5.30 builds read here drives it.
 
+**Register contract for a SAS or IOC disk behind a TIOCP (PCI-X bridge, `0xe000`/`0xe010`, Altix 4700 IA blade, Prism deskside if its buses are TIOCP):** the ordered checklist the SHub 2 PROM and Linux need is [section 3 of the storage contract](storage-contract.md#3-minimal-ordered-checklist-for-a-tiocp-model-that-a-prom-and-linux-boot-of-a-sas-disk-needs): identity word, register storage list, translation RAMs, four type-0 configuration windows at `0x21000 + 0x1000 * s`, PCI mode (`+0x8` bit 33 clear), memory space through a TIO big window, DMA decode, interrupts, flush reads of 0. What the PROM does at attach, with the bus record it builds, is [prom-attach.md](prom-attach.md); the SHub 1 (Prism) PROM's attach order is in [TIOCA against TIOCP](../tioca/storage-attach-order.md).
+
 Status: no entries. The census of the shared Bridge-family accessors already lists the offsets those accessors reach
 when the chip type is 3 or the part number is `0xe000` or `0xe010`: the `tiocp` rows of
 [../pic/census/census.tsv](../pic/census/census.tsv) (43 offsets, 163 access sites). The tool config

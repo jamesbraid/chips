@@ -68,7 +68,7 @@ picture in [the 330 page](altix-330.md#base-io-parts). The console gives the sam
   the log shows (62 for the LSI, 63 for the Silicon Image) are the kernel's and say nothing about the hardware.
 - The PIC pin rule on [the 350 base I/O page](altix-350-base-io.md#interrupt-route-to-the-shub) (INTA to pin `d - 1`, INTB
   to `(d + 3) & 7` for a device `d` on the PIC's own bus) is established for the 350's PIC and inferred for the 330's.
-  It does not cover devices behind a bridge: that rotation is not read.
+  For devices behind a bridge the PROM first applies the standard bridge swizzle (a card at device `c` turns pin `p` into `((p - 1 + c) mod 4) + 1`; [PIC page](../../devices/pic/README.md#which-pic-pin-an-inta-to-intd-lands-on-and-what-sal-call-0x02000057-returns-snprom-1054-and-443-shub-1)) and then uses the bridge's own device number on the PIC bus. For the SiI680 (device 4 on bus `d1`, INTA, observed) INTA is unchanged, so its line is **PIC head-1 pin `d_bridge - 1`**, with `d_bridge` the PCI device number of the bridge whose secondary bus is `d1`: pin 1 for a bridge at device 2, pin 2 for device 3. Inferred: the swizzle table is read in the PROM, but the 330's bridge device numbers are unknown and the PROM was not run on a 330. The NEC part at device 2 on `d0` rotates INTA to INTC, which shares INTA's pin.
 
 ## What a model needs for Linux to probe each part
 
