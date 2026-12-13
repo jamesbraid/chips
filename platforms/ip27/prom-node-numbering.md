@@ -84,6 +84,20 @@ or processor B when bit 23 of 0x400150 is clear (A has been disabled). The other
 Among local masters one becomes the **global master** (bit 35 of 0x400150, set in the election routine at
 0x1fc4f414; I for the election rule, not read in full).
 
+**Is the bit at `0x1fc4f180` right for node 1?** (asked from a two-node, four-processor IRIX run that stopped node 1 at global
+barrier 4908.) **Established** (the routine at `0x1fc4f118`, read in full). The test there is bit 35 of the flag word
+at I/O block +0x150 (the word the table above lists as II 0x400150), the *global master* bit, not a per-node presence or role
+mask. It is set only on the one node the election picked, so on any other node, node 1 included, it is zero and the routine
+takes the other branch (`0x1fc4f354`); that is the correct result, not a miscomputed bit. The two branches are the same barrier from two sides. The master's branch writes its own NI_SCRATCH_REG1 (line number in
+bits 39:24, bit 17 set) and then polls every other local master's mailbox in turn, by vector read. The other branch writes its own
+line number and then polls with the caller's own table index (the routine at `0x1fc39124` takes a table index, a wait-for-set or
+wait-for-clear flag and the line number). What sets the bit that branch waits for was not traced (**unknown**). The poll returns
+negative, and the barrier returns early without reaching its closing message, when the vector read of NI_SCRATCH_REG1
+(`0x600108`) fails (the PROM prints a "no longer accessible" style message) or when a polled value shows an error state for the
+caller's own entry. So a node that stops one barrier short of the master (line 4908 against 5355) is a peer route or vector-read
+problem, not a wrong role bit: check that the routing table reaches the master's Hub and that the mailbox reads back. Which of the
+two negative returns fired in that run is **unknown** and would be settled by the value the vector read at `0x1fc391cc` returns.
+
 ## The order of the writes
 
 PROM 6.156, one node, from reset to the node-number change. "All" means every processor that reaches the code;
