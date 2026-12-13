@@ -75,7 +75,7 @@ Sources for the table:
 | I-brick, V-brick (Origin 300/3000 generation) | Xbridge (`0xd002`) at widget 0, not a PIC | | the repo's L1 controller datasheet; OpenBSD's `xbridge.c` header comment puts Origin 300/3000 on the Xbridge and Origin 350/3500 on the PIC | the Xbridge generation is established; no crossbar part was read there |
 
 The IP53 identification line is covered by the Tezro PROM discovery note in
-[questions/tezro-widget-11.md](../../questions/tezro-widget-11.md): the PROM runs its crossbar
+[platforms/ip35/tezro-widget-11.md](../../platforms/ip35/tezro-widget-11.md): the PROM runs its crossbar
 check for parts `0`, `0xd000` and `0xd100` at widget 0 of the node's XIO port, and parts
 `0xc002` and `0xd002` there mean a Bridge directly at widget 0.
 
@@ -449,7 +449,7 @@ used by shipped code, so the value is **inferred** not decoded. Public Linux
 `arch/ia64/sn/include/xtalk/xbow.h` (the Linux 2.6.16 merge) defines `XB_LINK_RESET(x)` as `0x100 + 0x40 × x +
 0x34` and has no caller: agrees on the offset. The Crossbow specification rev 12.0 (section 3.3.7, compared
 only) calls it a one-shot of two core clocks and says no response comes back to a write-with-response packet
-(section 3.4.3: use plain write requests).
+(section 3.4.3: use plain write requests). Because no shipped writer depends on the value, the byte order a guest uses for the 4-byte store does not change the outcome (inferred); the `+0x34` word offset is the one that matters.
 
 **Who writes it (established, each routine read in full except where noted).**
 

@@ -164,7 +164,7 @@ scanned routine.
   identification word and, when the part (bits 27:12) is 0xd100 and the manufacturer (bits 11:1) is 0, treat port 15
   as present without reading its auxiliary status. The test is in the IP27 and IP30 objects too, so it is carried by
   every build, not only IP35. The kernel still reads link status bit 31 separately; the IP27 and IP35 PROM routines
-  waive both bits for port 15 and do not test the manufacturer (questions/tezro-widget-11.md records the IP35
+  waive both bits for port 15 and do not test the manufacturer (platforms/ip35/tezro-widget-11.md records the IP35
   routine).
 - **Inferred.** The part that answers 0xd100 is the integrated crossbar the IP35 PROM and kernel expect on the IP53
   node board. The binaries carry no such name for it beyond the string `pxbow_port_io_enabled` in the IP35 kernel
@@ -173,7 +173,7 @@ scanned routine.
   and 0x138 only).
 - **Unknown.** Whether a PXBOW has registers beyond the Crossbow map or the same map: the specification held here
   predates the part (revision 12.0 gives part 0). The same applies to part 0xd000, which the PROM routes down the
-  crossbar path (questions/tezro-widget-11.md).
+  crossbar path (platforms/ip35/tezro-widget-11.md).
 
 ## Access sequences
 
@@ -191,7 +191,7 @@ control `0x00080000` (bit 19: the LLP widget credit field 22:18 set to 2, every 
 arbitration registers 0, [IP27 PROM only] write link reset 0, then poll link status bit 31 up to 100 times with a call
 that takes 10. The IP30 PROM routine at `0xbfc6b198` reads link status once, writes control 0 (not 0x80000), both
 arbitration registers 0 and reset 0, and does not poll. The IP35 PROM routine does not write the reset register.
-questions/tezro-widget-11.md reads the same IP35 routine and the credit table that follows it.
+platforms/ip35/tezro-widget-11.md reads the same IP35 routine and the credit table that follows it.
 
 **SN2 PROM widget-0 lock (established for the accesses).** The SHub 1 PROM (snprom 10.54, `io_llp_setup`) reads status, writes status bits 9:6 to the lock slot (`+0xc0`) until it reads back the same 32-bit value (1 ms apart, no bound), updates three link words at `+0x118 + 0x40 * (link & 7)` and ends by writing 1 to the lock-clear slot (`+0xc8`). Detail: [the SHub II page](../shub_ii/README.md#the-widget-0-handshake-io_llp_setup-0xffab34b0-and-what-follows-it). That `+0xc0` is a lock acquire and `+0xc8` its release is inferred from the names in the 2.4 header; whether a PXBOW has them is unknown.
 
@@ -250,7 +250,7 @@ are the printed pages of the Crossbow ASIC Specification, revision 12.0.
   loads and stores at slot + 4. They agree only if the processor-side node controller turns a 32-bit uncached access
   into a double-word packet with enables 0x0f, which is that chip's contract and is **inferred** here, not read.
 - **A bit reused by the PROM.** The I/O-board PROM treats bit 0 of link arbitration upper as an "already claimed"
-  marker (questions/tezro-widget-11.md, established there). In the specification that bit is the least
+  marker (platforms/ip35/tezro-widget-11.md, established there). In the specification that bit is the least
   significant bit of the link 8 guaranteed-bandwidth count. A use the specification does not describe, not a
   contradiction of the layout.
 - **Not confirmed by the code.** NIC (specification: "not functional", p. 93), input-buffer flush, and the writes of
@@ -552,6 +552,27 @@ xswitch_info" (+40) and "_xswitch_id" (+88).
 - `xswitch_id_set` (`IP27/usr/cpu/sysgen/IP27boot/xswitch.o` at 0x26c, 36 bytes)
   takes a vertex in `a0` and an identifier in `a1`, passes the identifier as the information word of `hwgraph_info_add_LBL` under the
   label `_xswitch_id` and returns its result. Established.
+
+## Where common bring-up questions are answered
+
+Names: Crossbow, XBOW (part 0), XXBOW (part `0xd000`, the crossbar inside the XBridge) and PXBOW (part `0xd100`, the PIC's
+crossbar).
+
+- **A store to an empty or dead XIO port.** The Crossbow redirects a packet it cannot deliver to widget 0 with the
+  packet's error bit set; widget 0 latches the command word and 48-bit address (first error only) and sets the receiving
+  link's illegal-destination bit or the source link's destination-timeout bit. The packet is lost and no response comes
+  back. Established for a destination that is not a legal port and for a port whose link was alive; for a port whose link
+  never came up the sources disagree on whether anything is recorded. Unknown: that case, would be settled by sending one
+  request to an unpopulated port and reading widget 0 status and the source link's status afterwards. The details are in
+  "Error reporting for a refused or timed-out register write" above and in
+  [packets and timeouts](../crosstalk/packets.md#7-routing-by-widget-number). What the host chip then shows the processor
+  (a write completing silently, a read returning an error) belongs on the host chip's page.
+- **Which register a guest touches to see a port.** Link status `0x110` bit 31 (alive) and link auxiliary status `0x138` bit 5
+  (widget present), per port at a stride of `0x40` from `0x100`; the table above grades each. Which widget sits behind which
+  port is in [the family page](family.md#which-widget-sits-behind-which-port).
+- **Link reset byte order and offset.** The write is a 32-bit store to slot `+0x30` plus 4, absolute `0x134 + 0x40 * (port - 8)`
+  from widget 0's base. Shipped code writes 0 or 1 and never reads the value back as meaningful, so byte order does not
+  matter to what the chip does (inferred). See [link reset](family.md#link-reset-who-issues-it-what-the-widget-sees-what-software-expects).
 
 ## Open
 
