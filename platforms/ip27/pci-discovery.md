@@ -66,6 +66,17 @@ represent an empty slot either way. Returning all ones without raising a master 
 skip the slot cleanly. **Software expectation, so inferred**: this follows from what the kernel accepts, not
 from a Bridge specification.
 
+### Base address registers: no special case for BAR 3
+
+Question this answers: does the IRIX 6.5 IP27 path assign BAR 3 differently from IP30 (the Octane)? Searched as: BAR 3, XT-FC-2P, base address register placement.
+
+In the IRIX 6.5.7m source the kernel's Bridge driver has one BAR-placement routine for both platforms. It has no per-BAR rule and nothing that singles out BAR 3. **Established** for 6.5.7m; the 6.5.21 and later kernel objects were not read against it, so the same claim there is **inferred**. What it does:
+
+- It accepts a BAR the firmware already placed only if the card's command register has the matching decode bit set. It takes the BAR's size as the lowest set bit of the address bits, and skips a BAR whose base is not below that size (an unassigned BAR reads back small, so it counts as unplaced).
+- Anything unplaced is carved from three free lists: I/O `0x4` to `0xFFFFFFFF`, low memory `0x10` to `0x1FFFFF`, high memory `0x200000` to `0x3FFFFFFF`.
+
+So any difference between an Origin and an Octane for the same card comes from the firmware's starting state, not from kernel code. The IP30 PROM places BARs 0 up to the first one that reads back size zero, so a card whose BAR 1 is absent keeps BAR 3 unassigned ([IP30 PROM PCI assignment](../ip30/prom-pci-assignment.md)). That the Origin PROM leaves a card's BARs unassigned is **inferred** from the kernel handling above; the IP27 PROM's own PCI pass was not read for this. **Unknown**: whether the 6.5.21 kernel keeps separate pools per platform; a read of that kernel's allocator would settle it.
+
 ### Guest placeholders
 
 After the probe walk the kernel creates a bare device record for each device number that produced no information.

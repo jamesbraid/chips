@@ -76,6 +76,7 @@
 |---|---|---|
 | [dual-boot.md](ip27/dual-boot.md) | Origin 200 and 2000: can one PROM carry a big-endian and a little-endian build, and what remembers the choice | Question answered: on the Origin 200, Origin 2000 and Onyx2 node board (IP27, Hub), can firmware choose the byte... |
 | [graphics-pipe-in-the-kernel.md](ip27/graphics-pipe-in-the-kernel.md) | IP27 kernel: what is specific to a graphics pipe, and what an Onyx2 changes | Question answered: for a driver writer who targets an InfiniteReality pipe on an Onyx2 and has read the Origin 2000... |
+| [klconfig-diagnostic-values.md](ip27/klconfig-diagnostic-values.md) | KLCONFIG diagnostic values (`diagval`) on a Hub component | Also searched as: diagval, `brd_diagval`, `klinfo` diagnostic value, KLDIAG codes, "ALL DIAGS PASSED", `0x9b`, 155... |
 | [netboot-and-standalone-shell.md](ip27/netboot-and-standalone-shell.md) | IP27 netboot and the standalone shell (sash) | Also called: sash, sash64, standalone shell, `bootp()`, `bootp()host:file`, BOOTP, TFTP, `netaddr`, `srvaddr`... |
 | [node-configuration.md](ip27/node-configuration.md) | Origin 2000 node board: processor, Hub and secondary-cache configuration | Each Origin 2000 node board takes its processor clock, Hub clock, machine type and secondary-cache size from... |
 | [pci-discovery.md](ip27/pci-discovery.md) | PCI discovery and the Origin 200 device-number map | Status: imported from published sources, not independently reviewed. |

@@ -552,6 +552,7 @@
 {"doc":"","grade":"named-only","row":891,"section":"","state":"To do"}
 {"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":897,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
 {"doc":"platforms/sn1-ia64/fake-prom.md#4-what-the-kernel-touches-at-boot","grade":"named-only","row":900,"section":"4. What the kernel touches at boot","state":"To do"}
+{"doc":"software/kernel/ip27/hub-register-expectations.md#the-one-pi-error-register-that-must-not-read-zero-on-a-revision-20-hub","grade":"named-only","row":901,"section":"The one PI error register that must not read zero on a revision 2.0 Hub","state":"To do"}
 {"doc":"platforms/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":902,"section":"What the IRIX kernel does with it","state":"Partial"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":904,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":907,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -5826,6 +5827,7 @@
 {"doc":"","grade":"named-only","row":19326,"section":"","state":"To do"}
 {"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":19332,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
 {"doc":"platforms/sn1-ia64/fake-prom.md#4-what-the-kernel-touches-at-boot","grade":"named-only","row":19335,"section":"4. What the kernel touches at boot","state":"To do"}
+{"doc":"software/kernel/ip27/hub-register-expectations.md#the-one-pi-error-register-that-must-not-read-zero-on-a-revision-20-hub","grade":"named-only","row":19336,"section":"The one PI error register that must not read zero on a revision 2.0 Hub","state":"To do"}
 {"doc":"platforms/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":19337,"section":"What the IRIX kernel does with it","state":"Partial"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":19339,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19342,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
@@ -19259,6 +19261,7 @@
 {"doc":"","grade":"named-only","row":84110,"section":"","state":"To do"}
 {"doc":"platforms/ip12/README.md#parts-that-vary-between-boards-settled-as-far-as-software-shows","grade":"named-only","row":84116,"section":"Parts that vary between boards (settled as far as software shows)","state":"To do"}
 {"doc":"platforms/sn1-ia64/fake-prom.md#4-what-the-kernel-touches-at-boot","grade":"named-only","row":84119,"section":"4. What the kernel touches at boot","state":"To do"}
+{"doc":"software/kernel/ip27/hub-register-expectations.md#the-one-pi-error-register-that-must-not-read-zero-on-a-revision-20-hub","grade":"named-only","row":84120,"section":"The one PI error register that must not read zero on a revision 2.0 Hub","state":"To do"}
 {"doc":"platforms/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":84121,"section":"What the IRIX kernel does with it","state":"Partial"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":84123,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip35/readings/IP35-kernel.o.md#readings-ip35usrcpusysgenip35bootkernelo","grade":"located","row":84126,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/kernel.o`","state":"Partial"}
