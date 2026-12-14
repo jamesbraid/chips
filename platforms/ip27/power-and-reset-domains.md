@@ -130,6 +130,23 @@ Register layout and bit meanings are on [hub-network-interface](../../devices/hu
 - **Which bits the reboot paths write.** IRIX's reboot, the PROM's own reset, the kernel's fallback when the controller's `rst` fails, and Linux's reboot, halt and NMI-handler paths write bits 7 and 0 (`NPR_PORTRESET | NPR_LOCALRESET` in Linux's `hubni.h`). OpenBSD writes bits 1 and 0 (its `NI_RESET_ACTION_IP27` and `NI_RESET_LOCAL_IP27`, `0x02` and `0x01`) to every other node and then to its own, after first setting the reset-enable protection bit (`0x60_0010` bit 0, `NI_RESET_ENABLE`) on each node (`sys/arch/sgi/sgi/ip27_machdep.c`, `ip27_halt`). **software expectation** for each guest.
 - **The controller is not reached.** Port reset bits act on Hubs and Routers. Nothing in the controller changes and `pwr q` is not re-armed. **inferred**: the controller is on standby power and no Hub register drives it except through its I2C commands.
 
+### Register addresses, PROM sites and signal names
+
+Hub offsets are within the local block, written as `block_offset` as the Hub pages write them; the register meanings are on the [Hub register pages](../../devices/hub/registers.md).
+
+| Item | Value | Grade |
+|---|---|---|
+| Hub soft reset register | `0x00_0080`: resets both processors on the node | established that it resets both processors; whether the entry is soft is inferred from the register name; what else it clears is unknown |
+| Hub per-processor NMI registers | `0x00_0070` and `0x00_0078` | established for the trigger |
+| Processor-A and processor-B error-spool addresses | `0x00_0418` and `0x00_0420`; the second holds the PROM's two-pass marker `0x52737430`, the first the PROM-operation word | software expectation (PROM 6.156 and the OpenBSD stores) |
+| Hub I/O warm reset | bit 8 of `0x40_0128`, the link control register (bit 13 of the same register is link-up) | established for the Crossbow's response; inferred for the bit |
+| Hub network-interface port reset register | `0x60_0008` (a processor writes bit 0, bits 7 and 0, or bit 1) | established for the register and its bit names (shipped Hub header); the entry kinds are inferred above |
+| Hub network-interface status | `0x60_0000`; with the Router's `RR_STATUS_REV_ID` it is the register named for the peer-power-off capture (see the unknowns below) | unknown what it reads for a peer that lost power |
+| PROM 6.156 cold-path reset | the sequence from the `0x81` store (`0x1fc00ee0`) to `0x1fc00f98` reports progress code `0xa6`, "waiting for a reset", and the PROM withdraws itself; the restarted PROM finds the marker and branches to `0x1fc00fa0` | software expectation |
+| Kernel restart value | `0x0ead0030`: the same form as the PROM-operation word, with bits 27:16 `0x0ead` (the PROM tests them against `0xead`) | software expectation (the IRIX 6.5.30 kernel's restart request, from the controller command-use reading) |
+| Processor signals | cold reset is `SysReset*` with `SysGnt*` asserted (`SR` 0); soft reset is `SysReset*` with `SysGnt*` negated (`SR` 1, `NMI` 0); NMI is `SysNMI*` (`SR` 1, `NMI` 1) | established (R10000 manual, printed pp. 106 and 337 to 339) |
+| Management NVRAM | I2C address `0x57` and its neighbours on the module's I2C bus; it hangs off the bus, not the controller, and the controller reads its own page at its own start to decide whether to power the module on | established for the bus position (Diagnostic Roadmap `108-0164-002`, Figure B-1); software expectation for the controller's read (controller state table and `aut`) |
+
 ## Reset kinds per source, and whether the mode word reloads
 
 Added to answer what the whole-Hub reset (the value `0x81` stored to the network interface's port reset register) resets, the
