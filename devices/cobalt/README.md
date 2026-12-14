@@ -1,9 +1,11 @@
 # Cobalt: the Visual Workstation system ASIC (CPU block, interrupt controller, timer)
 
+Also known as: the Cobalt ASIC, the Cobalt APIC (its interrupt controller), the Visual Workstation 320 and 540 system chip and front-side-bus bridge, the Pentium II/III memory and graphics controller; sits beside Lithium (I/O) and Arsenic (display).
+
 Mode: **no-spec**. No Cobalt specification, BIOS or NT driver is held, and SGI said the hardware documentation does not
 exist in a releasable form ([sources](../../references/visws-sources.md)). Everything here comes from SGI's Linux
 platform code for the Visual Workstation 320 and 540 (kernel 2.2 to 3.14). For this machine that code ranks as the
-vendor's software source: what it defines is **established**, as a software definition, never as a measurement. What
+vendor's software source: what it defines is a **software expectation**, never a measurement. What
 it only implies is **inferred**; the rest is **unknown**. The platform is in [platforms/visws](../../platforms/visws/README.md);
 this page covers the system side of the chip. Registers: [registers.md](registers.md) (the CPU block, timer and interrupt controller; the memory controller is its own unit, [cobalt_mc](../cobalt_mc/README.md)).
 
@@ -12,20 +14,20 @@ business and nothing below describes them beyond the interrupt lines they use.
 
 ## What the chip is
 
-- **The system ASIC (established).** The kernel's own documentation says the Visual Workstations "are based around the
+- **The system ASIC (software expectation).** The kernel's own documentation says the Visual Workstations "are based around the
   Cobalt, Lithium, and Arsenic ASICs", and that Cobalt "interfaces the 1-4 IA32 cpus, the memory system, and the I/O
   system in the Lithium ASIC", and that it contains the 3D engine, which renders into main memory, part of which is the
   frame buffer. So Cobalt is the Pentium II/III front-side-bus bridge and memory controller, with the graphics engine
   inside it, in the O2's unified-memory style. A 1999 post by a user calls it "the memory/graphics unified memory
   architecture of the O2 sitting on top of the crossbar switch of the Octane/Origin (Lithium)" (inferred: not an SGI
   statement, and the crossbar claim has no support in any code).
-- **Four processors at most (established, software).** The kernel accepts a count up to `CO_CPU_MAX`, 4, from a table the
+- **Four processors at most (software expectation).** The kernel accepts a count up to `CO_CPU_MAX`, 4, from a table the
   firmware leaves at low memory (see below). The shipped machines had one or two slots (inferred, posts by owners).
 - **It is not behind the processors' own interrupt wiring.** The standard PC interrupt path (8259 into the processor's
   local APIC) is bypassed: nearly every interrupt goes to the Cobalt interrupt controller, which delivers to the
   processors' local APICs (next section).
 
-## Where it lives (established)
+## Where it lives (software expectation)
 
 | What | Physical address | Source of the address |
 |---|---|---|
@@ -38,7 +40,7 @@ The kernel maps each block with one fixed page, so the extents are unknown. The 
 register is at offset `0xffc` of its block, so that block is at least 4 KiB. Registers are accessed as 32-bit words
 only; nothing in the code uses a narrower access.
 
-## CPU block: revision and system timer (established)
+## CPU block: revision and system timer (software expectation)
 
 Four registers (see [registers.md](registers.md)):
 
@@ -56,7 +58,7 @@ Four registers (see [registers.md](registers.md)):
   satisfies both kernels.
 - **Time value** at `0x30`: the kernel writes `100,000,000 / HZ` (so 1,000,000 at HZ 100) as a "countdown value", sets
   the run bit, then clears the mask bit. The comment calls the number the Cobalt core rate divided by the tick, so the
-  core clock is 100 MHz (established). The register is used as the periodic tick, with no reload ever written, so the
+  core clock is 100 MHz (software expectation). The register is used as the periodic tick, with no reload ever written, so the
   count reloads itself (inferred). Whether it counts down by core clocks exactly, and what a read returns, is unknown.
 - **The timer's interrupt** is interrupt line 28 of the controller (`CO_APIC_CPU`, "Timer and Cache interrupt") and
   appears to the kernel as interrupt 0, so the PIT is not used on this machine. The header's phrase "and Cache interrupt"
@@ -67,7 +69,7 @@ Four registers (see [registers.md](registers.md)):
 
 ## Interrupt controller (the "Cobalt APIC")
 
-### Registers (established unless stated)
+### Registers (software expectation unless stated)
 
 - Thirty entries, 0 to 29, one per input line. Entry `n` is two words: the low word at `0x10 * n` and the high word at
   `0x10 * n + 4`. The low word holds the vector in its low byte (inferred width), the level-trigger flag in bit 15 and the
@@ -82,7 +84,7 @@ Four registers (see [registers.md](registers.md)):
   The older 2.2 and 2.4 code used the legacy numbers as vector offsets directly (`0x20 + irq`); the delivered vectors
   differ between kernel versions because the numbering scheme did, not because the hardware did.
 
-### Sequence (established, from the 2.6.33 interrupt-chip methods)
+### Sequence (software expectation, from the 2.6.33 interrupt-chip methods)
 
 1. Start-up of a line: write the low word (level flag plus vector), then the high word (zero).
 2. Acknowledge (on delivery): write the low word with only the mask bit, read it back (a flush), then write the local
@@ -96,12 +98,12 @@ Whether Cobalt itself tracks an in-service state (the I/O APIC's remote IRR) is 
 EOI and unmasks afterwards, which hides the difference. A model that implements mask, level-follow and a per-entry
 vector, and raises the local APIC input, matches everything the kernel does.
 
-### Line assignments (established, from the header)
+### Line assignments (software expectation, from the header)
 
 See [the interrupt page](../../platforms/visws/interrupts.md) for the table, the board-revision exceptions and the PCI
 routing.
 
-### As the NT HAL drives it (established, `halborg.dll` 1.3)
+### As the NT HAL drives it (software expectation, `halborg.dll` 1.3)
 
 Full detail and addresses are in [hal-hot-path.md](../../software/visws/hal-hot-path.md) and
 [nt-hal.md](../../software/visws/nt-hal.md#interrupt-delivery-in-the-hal); the register fields are in
@@ -113,7 +115,7 @@ Full detail and addresses are in [hal-hot-path.md](../../software/visws/hal-hot-
   The HAL's own text names bit 14: `HalpHandleCoNMI` (`1.3@0x80016390`) reads entry 29 and, when bit 14 reads clear, passes the string
   `Entry & REMOTE_IRR` to its debug print (`0x80016370`); it then writes the low word back with bit 14 zero and reads it again,
   returning false (NMI not handled) if bit 14 still reads set. So the HAL expects the bit to be set when an NMI has been taken and
-  to drop on a write of zero (established as the HAL's expectation; the chip's rule is inferred). `HalpEnableNMI` (`0x8002e4e0`)
+  to drop on a write of zero (the HAL's expectation; the chip's rule is inferred). `HalpEnableNMI` (`0x8002e4e0`)
   writes `0x8ff` (edge, logical, vector `0xff`, unmasked) with `1 << processor number` in the high word's top byte, reads the entry back, and
   if bit 17 of the low word is set writes `0x108ff` (masked) and prints "Failed to set NMI"; otherwise it writes the read-back words with
   `0x400` (NMI delivery) ORed in. Bit 17 has no name in any binary or in the 2.4.37.11, 2.6.23 or 2.6.39 headers (they define only the mask and level bits).
@@ -138,7 +140,7 @@ Full detail and addresses are in [hal-hot-path.md](../../software/visws/hal-hot-
 - **Line 22.** The HAL's vector for entry 22 (Linux's audio line) is `0xb2` in all three tables. The NT audio driver connects
   no interrupt and polls instead ([devices/lithium](../lithium/README.md)).
 
-## CPU-block status and the memory-controller block (established for what the HAL touches)
+## CPU-block status and the memory-controller block (software expectation for what the HAL touches)
 
 CPU status `+0x20` bit 0 is a cache-operation interrupt (unexpected; cleared by writing all ones but bit 0) and bit 1 the timer.
 CPU `+0x18` bit 0 resets the machine on early boards; `+0x38` is the timer's current value, counting down. The memory block at
@@ -152,23 +154,23 @@ Timer start-up: after calibration the HAL writes the tick reload to `+0x30` (`ha
 Read from `halborg.dll` 1.3 (NT 4.0 multiprocessor) by disassembly, with Windows 2000 SP4 `halborg.dll` read for the calibration and the other
 builds checked by instruction search only, and from the public Linux trees 2.4.37.11 (`arch/i386/kernel/time.c`), 2.6.23
 (`arch/i386/mach-visws/setup.c`, `visws_apic.c`, `include/asm-i386/mach-visws/cobalt.h`) and 2.6.39 (`arch/x86/platform/visws/visws_quirks.c`).
-The HAL's behaviour is established as software; what it implies about the chip is inferred.
+The HAL's behaviour is software expectation as software; what it implies about the chip is inferred.
 
 | Question | What the code shows | Grade |
 |---|---|---|
-| Count rate | The HAL measures it instead of assuming one. `HalpCalibrateCobaltTimer` (`1.3@0x8002d240`) does two passes: poll CMOS register `0x0a` until bit 7 (update in progress) is clear, then until it is set (the once-a-second rising edge); store `0xffffffff` in `+0x30` (`0x8002d284`); poll for bit 7 clear then set again; read `+0x38` (`0x8002d2c0`). Only the second pass is kept: rate = `0xffffffff` minus the count read, rounded to the nearest 10,000 (`div 0x2710`, a remainder above `0x1388` rounds up). Windows 2000 SP4 (`0x8002ed44` to `0x8002ed9f`) does the same. Linux 2.4.37.11, 2.6.23 and 2.6.39 write `100000000 / HZ` (`CO_TIME_HZ`, "Cobalt core rate") and measure nothing | HAL procedure established; 100 MHz is Linux's constant and the HAL's result is recorded nowhere, so the rate is inferred |
-| Direction | `+0x38` falls: the HAL's elapsed count is `0xffffffff - read` | established (HAL) |
+| Count rate | The HAL measures it instead of assuming one. `HalpCalibrateCobaltTimer` (`1.3@0x8002d240`) does two passes: poll CMOS register `0x0a` until bit 7 (update in progress) is clear, then until it is set (the once-a-second rising edge); store `0xffffffff` in `+0x30` (`0x8002d284`); poll for bit 7 clear then set again; read `+0x38` (`0x8002d2c0`). Only the second pass is kept: rate = `0xffffffff` minus the count read, rounded to the nearest 10,000 (`div 0x2710`, a remainder above `0x1388` rounds up). Windows 2000 SP4 (`0x8002ed44` to `0x8002ed9f`) does the same. Linux 2.4.37.11, 2.6.23 and 2.6.39 write `100000000 / HZ` (`CO_TIME_HZ`, "Cobalt core rate") and measure nothing | HAL procedure software expectation; 100 MHz is Linux's constant and the HAL's result is recorded nowhere, so the rate is inferred |
+| Direction | `+0x38` falls: the HAL's elapsed count is `0xffffffff - read` | software expectation (HAL) |
 | A write of `+0x30` while the timer runs | Calibration depends on the write loading the count at once. `HalpInitCoTimer` (`0x800161b0`) stores `0xffffffff`, sets the run bit and starts the calibration; each pass then stores `0xffffffff` again with the timer running. Were the write only to change a reload held for the next expiry, the final read would cover everything since the run bit was set (more than two seconds), the rate would come out two to three times too high, and the reload for a 10 ms tick (`increment * rate / 10,000,000`, rounded) would give a tick two to three times too long. That the shipped HAL ran NT at the right speed is the only support (nobody recorded a measured rate) | inferred |
-| A write of `+0x30` in the tick handler | When the kernel changes the time increment the handler stores the new reload in `+0x30` with the timer running (`0x800141d4`), with no wait for an expiry. Whether the chip applies it at once or at the next expiry: nothing depends on the difference | established that it is written, unknown which |
-| Where the reload comes from | `HalSetTimeIncrement` (`0x80016130`) clamps the increment between `0x2710` and `0x186a0` (1 and 10 ms, in 100 ns units) and `HalpInitializeClock` (`0x8002d7f0`) computes `(increment * rate + 5,000,000) / 10,000,000`; the unmask follows (run bit set, mask bit cleared) and the interrupt entry gets `0x80d1` (level, unmasked, vector `0xd1`; entry `0x1c`, or `0x1b` on a Lite revision) | established |
-| Who clears the pending bit | NT: both tick handlers write `0xfffffffd` to `+0x20` and read it back (`0x80014150` and `0x80014331` in 1.3; the same store appears at the matching places of `halbrgup.dll` and of the Windows 2000 RTM and SP4 images, found by search). The real handler (`0x8001408c`) reads status first: bit 0 set calls the cache-operation handler; bit 1 clear means the interrupt is not the timer's and it ends without advancing time. Linux 2.2 and 2.4.37.11 read-modify-write the status register clearing bit 1 on every tick (`time.c` line 590). Linux 2.5 to 2.6.39 never touch the register | established |
+| A write of `+0x30` in the tick handler | When the kernel changes the time increment the handler stores the new reload in `+0x30` with the timer running (`0x800141d4`), with no wait for an expiry. Whether the chip applies it at once or at the next expiry: nothing depends on the difference | software expectation that it is written, unknown which |
+| Where the reload comes from | `HalSetTimeIncrement` (`0x80016130`) clamps the increment between `0x2710` and `0x186a0` (1 and 10 ms, in 100 ns units) and `HalpInitializeClock` (`0x8002d7f0`) computes `(increment * rate + 5,000,000) / 10,000,000`; the unmask follows (run bit set, mask bit cleared) and the interrupt entry gets `0x80d1` (level, unmasked, vector `0xd1`; entry `0x1c`, or `0x1b` on a Lite revision) | software expectation |
+| Who clears the pending bit | NT: both tick handlers write `0xfffffffd` to `+0x20` and read it back (`0x80014150` and `0x80014331` in 1.3; the same store appears at the matching places of `halbrgup.dll` and of the Windows 2000 RTM and SP4 images, found by search). The real handler (`0x8001408c`) reads status first: bit 0 set calls the cache-operation handler; bit 1 clear means the interrupt is not the timer's and it ends without advancing time. Linux 2.2 and 2.4.37.11 read-modify-write the status register clearing bit 1 on every tick (`time.c` line 590). Linux 2.5 to 2.6.39 never touch the register | software expectation |
 | Does the bit clear by itself | Not shown. 2.6.23 and 2.6.39 acknowledge by writing the entry's low word with only the mask bit set (`ack_cobalt_irq`). 2.6.23 rewrites it (level and vector, unmasked) when the handler ends (`end_cobalt_irq`). The 2.6.39 `cobalt_irq_type` has `irq_enable`, `irq_disable` and `irq_ack` but no `irq_unmask`, and the kernel's `unmask_irq()` calls only `irq_unmask`, so what restores the entry after the handler there is not shown; which flow handler the line uses in 2.6.39 was not read. Neither kernel clears status. With a level input still asserted the 2.6.23 rewrite would deliver again at once, and the kernels ran for years (2.5.63 to 3.14), so the bit or the line must drop on mask or acknowledge. The NT write is harmless either way | inferred (the mask-or-acknowledge drop); self-clear unknown |
-| What a lost tick costs | Both NT tick handlers add the fixed increment per interrupt (`0x80020220`, `0x186a0` by default) and never consult the real-time clock. An interrupt that arrives while the previous one is still pending adds nothing, so a model that coalesces ticks loses guest time in proportion; inferred: real hardware loses them the same way if software holds the line off for more than a period | established (HAL), except the marked inference; the chip's coalescing is unknown |
+| What a lost tick costs | Both NT tick handlers add the fixed increment per interrupt (`0x80020220`, `0x186a0` by default) and never consult the real-time clock. An interrupt that arrives while the previous one is still pending adds nothing, so a model that coalesces ticks loses guest time in proportion; inferred: real hardware loses them the same way if software holds the line off for more than a period | software expectation (HAL), except the marked inference; the chip's coalescing is unknown |
 
 NT starts the timer in two phases. `HalpInitializeClock(0)` (`0x8002d7f0`) installs a vector `0xd1` handler (`0x800142a8`) that only clears status bit 1, reads it back
 and writes the local APIC EOI; phase 1 replaces it with `0x8001408c` on the boot processor, or `0x80011788` (run-time accounting only) on the others
-(established). On a multiprocessor the boot processor's handler counts the interval down and, when it reaches zero, sends the other processors vector `0xd1` through
-the local APIC interrupt command register (`0xfffe0300` = `0xc00d1`: all but self, fixed), first polling the delivery-status bit (bit 12) up to `0x5000` times (established
+(software expectation). On a multiprocessor the boot processor's handler counts the interval down and, when it reaches zero, sends the other processors vector `0xd1` through
+the local APIC interrupt command register (`0xfffe0300` = `0xc00d1`: all but self, fixed), first polling the delivery-status bit (bit 12) up to `0x5000` times (software expectation
 for `0x8001408c`). Inferred: the other processors therefore need no local timer for the clock; the HAL uses the local APIC timer only as a measured counter
 (`HalpScaleTimers`, [hal-requirements.md](../../software/visws/hal-requirements.md#hr-clk-06-performance-counter-and-its-calibration)).
 
@@ -179,7 +181,7 @@ No Linux code programs the memory controller: the memory size is handed over by 
 status or refresh setting. Facts about the memory itself, from users' posts only (inferred): 100 MHz SDRAM, 256 bits wide
 plus ECC, in banks of six non-standard DIMMs; the 320 had two banks of 128, 256 or 512 MB (1 GB maximum), the 540 had
 four banks (2 GB maximum), the first bank always populated. Nothing says how the controller decodes banks, interleaves
-or reports ECC errors. The shipped NT HAL does touch the block, but only the ECC enable bit (register `+0x00`), the error status, address and syndrome (`+0x18`, `+0x28`, `+0x30`) and the clear-by-zero of the status ([nt-hal.md](../../software/visws/nt-hal.md#cobalt-registers-the-hal-programs), established); it reads no bank register, and the firmware writes the bank registers ([boot-path.md](../../software/visws/boot-path.md#memory-controller-and-graphics-memory)). Bank decoding and the register reset values stay unknown. **What would settle it:** the Cobalt specification, or a read of a real machine.
+or reports ECC errors. The shipped NT HAL does touch the block, but only the ECC enable bit (register `+0x00`), the error status, address and syndrome (`+0x18`, `+0x28`, `+0x30`) and the clear-by-zero of the status ([nt-hal.md](../../software/visws/nt-hal.md#cobalt-registers-the-hal-programs), software expectation); it reads no bank register, and the firmware writes the bank registers ([boot-path.md](../../software/visws/boot-path.md#memory-controller-and-graphics-memory)). Bank decoding and the register reset values stay unknown. **What would settle it:** the Cobalt specification, or a read of a real machine.
 
 The frame buffer is the top 8 MB of memory that the kernel reserves from its own memory map; see the platform page.
 
@@ -188,7 +190,7 @@ The frame buffer is the top 8 MB of memory that the kernel reserves from its own
 | Unknown | Route |
 |---|---|
 | Interrupt controller reset state and enable default | The HAL does not depend on it (it masks all 30 entries at start-up); a boot log line `Cobalt APIC enabled: ID reg` on a real machine, or the specification |
-| Meaning of the identification field | The HAL and the firmware both write 4 into bits 27:24 when they read zero, and the HAL's NMI entry uses logical destination mode with a processor bit in the high word (established for the HAL); what the field means is unknown: the specification or a boot log |
+| Meaning of the identification field | The HAL and the firmware both write 4 into bits 27:24 when they read zero, and the HAL's NMI entry uses logical destination mode with a processor bit in the high word (software expectation for the HAL); what the field means is unknown: the specification or a boot log |
 | Whether the timer's pending bit self-clears (also what a write of the reload register does to a running count, and the real count rate) | A real machine running 2.6 with a status read in the handler; a read of `+0x38` twice a known time apart; the specification. The shipped code settles what software expects, not the hardware ([timer section](#timer-rate-reload-on-write-and-the-pending-bit)) |
 | Bus-error and cache interrupt sources on line 28 | The HAL's timer handler treats status bit 0 as an unexpected cache-operation interrupt and bit 1 as the timer; further sources: the specification |
 | Revision register values and meaning | Boot logs from real boxes (the kernel prints the value) |
@@ -200,7 +202,7 @@ Read from the disassembly of `halborg.dll` 1.3 and PROM 1.1005 (cross-checked in
 decompiler output. A register read after firmware start-up is not a reset value; this section lists what firmware or the HAL does
 with each register before and after it first writes it.
 
-- **Reset values: none is established.** In the code read, no register's value is tested against a power-on value before a
+- **Reset values: none is known.** In the code read, no register's value is tested against a power-on value before a
   write. The identification word is read first and its field tested, but only for "is it zero" (both the HAL, at `0x8002e463`, and
   the PROM main module, at `1.1005@0x11092b4`, test bits 27:24 before they write); the revision is only compared. Reset state
   of every register is **unknown**. The PROM never reads or writes the CPU block's `+0x10`, `+0x20`, `+0x30`, `+0x38` or the
@@ -252,3 +254,26 @@ with each register before and after it first writes it.
   unless a board-class test (`0x1102840`) picks a write of 6 to port `0xcf9`, as the HAL does.
 - **Memory block delay counters.** The self-test reads `+0x08` and polls `+0x10` (signed compares) between probe writes
   (`test+0x41b0`, `test+0x4220`): until the counter is at or below half of `+0x08`, then at or above it. Meaning from that use only.
+
+## Behaviour checklist
+
+The chip also holds the 3D rendering engine and the video-out DMA; those are described on the graphics pages, which moved to the cobalt repository (the local pages named below are the pointers to them).
+
+| Section | Answer |
+|---|---|
+| register map | [CPU block](#cpu-block-revision-and-system-timer-software-expectation) and [interrupt controller](#interrupt-controller-the-cobalt-apic) registers, in [registers.md](registers.md); memory block in [cobalt_mc](../cobalt_mc/registers.md); the rendering engine window is in [graphics-engine.md](../cobalt-graphics/graphics-engine.md) ([cobalt repository](https://github.com/jamesbraid/cobalt/blob/main/devices/cobalt-graphics/graphics-engine.md)) |
+| reset values | [Reset values, extents and widths](#reset-values-extents-and-widths-what-the-shipped-code-settles) (none established; each unknown with its route) |
+| bring-up sequence | [As the NT HAL drives it](#as-the-nt-hal-drives-it-software-expectation-halborgdll-13) and [Sequence](#sequence-software-expectation-from-the-2633-interrupt-chip-methods) |
+| interrupts | [Interrupt controller](#interrupt-controller-the-cobalt-apic) and [Line assignments](#line-assignments-software-expectation-from-the-header) |
+| DMA and descriptor formats | The command and video DMA belong to the rendering engine and display back end: [graphics-engine.md](../cobalt-graphics/graphics-engine.md) (moved to the [cobalt repository](https://github.com/jamesbraid/cobalt/blob/main/devices/cobalt-graphics/graphics-engine.md#command-interface-in-main-memory)); the system block itself has none |
+| byte order | [Reset values, extents and widths](#reset-values-extents-and-widths-what-the-shipped-code-settles) (accesses are 32-bit words; the CPU is little-endian x86) |
+| error behaviour | [CPU-block status](#cpu-block-status-and-the-memory-controller-block-software-expectation-for-what-the-hal-touches) (cache-operation interrupt, memory errors in [cobalt_mc](../cobalt_mc/README.md#error-behaviour)) |
+| timing and ordering | [Timer](#timer-rate-reload-on-write-and-the-pending-bit) |
+| revision differences | [Reset values, extents and widths](#reset-values-extents-and-widths-what-the-shipped-code-settles) (revision register `0xa0`, `0xa8` against the rest) and [cobalt_mc revision differences](../cobalt_mc/README.md#revision-differences) |
+| software expectations | [As the NT HAL drives it](#as-the-nt-hal-drives-it-software-expectation-halborgdll-13) and [Timer](#timer-rate-reload-on-write-and-the-pending-bit) (HAL and Linux 2.2 to 3.14) |
+| pixel formats and arithmetic | Pixel formats and blending belong to the rendering engine: [draw-and-buffers](../cobalt-graphics/graphics-engine.md) (moved to the [cobalt repository](https://github.com/jamesbraid/cobalt/blob/main/devices/cobalt-graphics/draw-and-buffers.md)) |
+| algorithms | Polygon offset, dither and ROP arithmetic belong to the rendering engine: [graphics-engine.md](../cobalt-graphics/graphics-engine.md) (moved to the [cobalt repository](https://github.com/jamesbraid/cobalt/blob/main/devices/cobalt-graphics/draw-and-buffers.md#dither)); the system block's own computation is the timer reload formula in [Timer](#timer-rate-reload-on-write-and-the-pending-bit) |
+| errata and driver workarounds | [Timer](#timer-rate-reload-on-write-and-the-pending-bit) (the pending bit that 2.5 to 3.14 never clears; lost ticks) and [Reset values, extents and widths](#reset-values-extents-and-widths-what-the-shipped-code-settles) (cache-operation registers skipped on `0xa0`, `0xa8`) |
+| board wiring | [Line assignments](#line-assignments-software-expectation-from-the-header) and [Where it lives](#where-it-lives-software-expectation) |
+
+Checklist: complete

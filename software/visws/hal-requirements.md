@@ -384,7 +384,7 @@ of them uncached is part of every requirement that touches a register.
 - Fact: Cobalt CPU status bit 0 is a cache-operation interrupt. The SGI HAL treats it as unexpected on the clock path and clears it
   with a write of `0xfffffffe`. Cobalt Lite has no cache-operation invalidate. `HalxFlushMdl`, `HalxFlushPhysicalBuffer` and
   `HalxFlushVirtualBuffer` are the three routines the SGI graphics driver calls through class `0x8100001`
-  ([Cobalt page](../../devices/cobalt/README.md#cpu-block-status-and-the-memory-controller-block-established-for-what-the-hal-touches),
+  ([Cobalt page](../../devices/cobalt/README.md#cpu-block-status-and-the-memory-controller-block-software-expectation-for-what-the-hal-touches),
   [question](../../questions/visws-hal-requirements-open.md#cache-operation-interrupt-and-the-flush-routines)).
 - Our HAL must: provide the three routines with `wbinvd`-class flushes as a documented fallback. The Cobalt invalidate mechanism is not modelled
   until a source says what raises status bit 0.
