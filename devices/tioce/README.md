@@ -1,5 +1,7 @@
 # TIOCE
 
+Also known as / searched as: TIOCE, TIO CE, TIO PCI Express bridge, CE bridge, `tioce.h`, `tioce_provider.c`, part 0xce00, "CE Host Bridge" 0x10a9:0x4001, "CE Virtual PPB" 0x10a9:0x4002, Altix PCIe.
+
 Mode: **no-spec**. The TIOCE is a dual-port **PCI Express bridge** of the TIO generation: widget part number `0xce00`, source id 1, revision A = 1.
 No specification is held. What the register header calls the CE ("CE Programmer's Reference Overview" is its source document) and the provider code
 show the following. All facts are SGI's Linux Altix platform code (linux-5.3 pin 4d856f72c10e), so they are **established** as software definitions, never as
@@ -54,6 +56,10 @@ Bit layouts the header defines are fields of their registers, each graded. Regis
 
 The remaining header defines are constants: identifiers, the address windows and the enhanced-configuration bus, device and function masks (bits 27:20, 19:15 and 14:12). The memory window length is defined as a symbol from another header (TIO widget window size, not in the files read) and is **unknown** here.
 
+## Attach order and error interrupt (software expectation, provider)
+
+What the Linux provider (linux-5.3 `tioce_provider.c`) does when it takes over a bus the firmware has already described: it copies the firmware's bus record and maps the register block; reads the secondary bus number of the port-2 virtual bridge (device 2) to tell the ports apart; sets the upstream page-map page size to 256 KiB; zeroes all 4096 M40 and 2048 M32/M40 translation entries; reads each virtual bridge's memory and prefetchable base and limit registers and reserves the M32 entries those ranges cover (they are PIO space, not DMA); then sets all ones in the interrupt-status and error-summary alias registers, ORs zero into the downstream completion error address register (a read and write back) and requests the shared bridge-error vector `0x33` as a level interrupt. The handler makes one firmware call with the persistent segment and bus number and panics on a nonzero result, so which error registers the firmware decodes is unknown. This is what the kernel expects of the chip, not a measured reset sequence.
+
 ## Not covered
 
 PCIe configuration space (the header lists a PCI compatible window from `0x04000000` and an enhanced window from `0x10000000`, constants `PIO_*`), the link-training states and every debug register: the
@@ -91,3 +97,24 @@ Independent review by a reviewer who did not write the field work. Revision: chi
 - `ure_control` bits 12 to 22 are an 11-bit timer by header mask; the unit of the timer is unknown.
 
 **Cleared scope.** The field positions, widths and grades above; the page-size enum values; the counts. Not cleared: field semantics beyond names, reset values, access direction.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers](registers.md#registers) and [field layouts](#field-layouts-established-unless-noted) |
+| reset values | Unknown: the header and provider state none; would be settled by the vendor's CE Programmer's Reference Overview named in the header (not held, Library search 2026-12-13) or a read of an unwritten register on real hardware (needs the owner's approval) |
+| bring-up sequence | [Attach order and error interrupt](#attach-order-and-error-interrupt-software-expectation-provider) |
+| interrupts | [Interrupts](#interrupts-established) and the forced-interrupt workaround in the same section |
+| DMA and descriptor formats | [DMA modes](#dma-modes-established-provider) (D64, D32, M32, M40, M40S and the entry format) |
+| byte order | Unknown: neither the register header nor the provider names a byte-swap control for this bridge (grep of tioce.h and tioce_provider.c, linux-5.3); would be settled by the CE Programmer's Reference (not held) or a PCIe device driver run on a real TIOCE |
+| error behaviour | [Attach order and error interrupt](#attach-order-and-error-interrupt-software-expectation-provider) and the 62 error-summary bits in [field layouts](#field-layouts-established-unless-noted) |
+| timing and ordering | [Register access workaround](#register-access-workaround-established-provider-revision-a-only) and [posted writes and DMA completion](../shub/README.md#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides) |
+| revision differences | [Register access workaround, revision A only](#register-access-workaround-established-provider-revision-a-only) and the revision A interrupt force in [interrupts](#interrupts-established) |
+| software expectations | [Attach order and error interrupt](#attach-order-and-error-interrupt-software-expectation-provider) and [DMA modes](#dma-modes-established-provider) |
+| pixel formats and arithmetic | Not applicable: a PCI Express bridge moves bytes and has no pixel interpretation |
+| algorithms | [DMA mode selection and entry pools](#dma-modes-established-provider) |
+| errata and driver workarounds | [Register access workaround PV944642](#register-access-workaround-established-provider-revision-a-only) and [forced interrupt PV945826](#interrupts-established) |
+| board wiring | [Interrupts](#interrupts-established) (INTA to INTD per port) and [which Altix carries a TIOCE](../../questions/altix-io-sn2-cross-check.md#pic-versus-tio-by-product); slot wiring is Unknown: no held source maps slots to ports; would be settled by a board schematic or a PCIe-bearing Altix klconfig capture |
+
+Checklist: complete
