@@ -140,7 +140,7 @@ read except where a capture is named.
 
 - Byte order: registers are 64 bits wide and accessed whole; no byte-order behaviour is stated. Unknown for narrower
   accesses; would be settled by a Hub specification.
-- Revisions and errata: the kernel's power-fail workaround switches the link width (named in [Left out](#left-out)); no other
+- Revisions and errata: the kernel's power-fail workaround switches the link width (see [Forced eight-bit mode](#firmware-and-driver-evidence-for-the-network-interface-software-expectation-unless-stated)); no other
   erratum is known. Unknown whether the unit differs between Hub revisions; would be settled by a Hub revision guide.
 - Board wiring: the port is the Hub's CrayLink connector, to a router or to a peer Hub directly on an Origin 200 pair;
   see the router pages ([router](../router/README.md)).
@@ -290,24 +290,47 @@ Checklist: complete
 
 ## What stays open
 
-- The access type and reset value of every register in this interface. The public header gives
-  neither, and the census reads only some of them.
-- The meaning of the vector source field and of the congestion field, and the entry width of the
-  routing tables.
-- What the Hub itself returns when nothing answers a vector operation (the software side, a timeout after retries,
-  is above). This is the central question for a single-node machine that software still launches vector operations
-  on. It needs a read on hardware or a hardware document.
-- The behaviour of the link on reset, warm reset and forced width, and the timing of each. None of it
-  is imported here.
-- Whether a Hub with no cabled peer reports its link as down for the reason the header names. No
-  register read from such a machine is held.
+- The access type and reset value of every register in this interface, other than the IRIX register table's values given above
+  (single-sourced, no measurement).
+- The meaning of the vector source field and of the congestion field.
+- What the Hub itself returns when nothing answers a vector operation; see the unknown above. It needs a read on a real
+  peerless Origin 200 or a Hub document.
+- Link reset timing, which end latches port-error bit 37, whether a peerless Hub latches it and whether the pending
+  line is a level; see the link-reset paragraph above.
+- Whether a Hub with no cabled peer reports its link as down for the reason the header names (bit 28 one); no register read
+  from such a machine is held.
 
-## Left out
+## More from the reviewed network-interface datasheet
 
-Facts in this area that rest on the vendor's own kernel and PROM source, on firmware disassembly
-that this repository does not hold, or on behaviour chosen for a software reconstruction rather than
-observed on hardware, are not imported. Among them are the reset and access values in the vendor's
-register table, the vector-operation sequences and their counts, the link-reset sequence and its
-timing (the vector sequence is now in "How software launches a vector operation"), the no-peer down reason, the
-power-fail workaround that switches link width, and the interrupt that the error bit raises. Each needs a binary read in this repository, or a hardware
-capture, before it can be imported.
+- **Request and reply queues (established, Theory of Operations 007-3439-002 Figure 3-2, printed pp. 78 to 79).** The unit converts
+  Hub requests and replies to and from the CrayLink message format. Input and output FIFOs keep request and reply traffic in separate
+  logical queues like the other three Hub interfaces, and the separation must hold across a direct Hub link or a Router fabric, so a
+  blocked request cannot take the path its reply needs. Router placement is a property of the machine topology, not of this register block.
+  A published two-module Origin 200 joins the two Hubs directly by CrayLink (Origin200 Owner's Guide 007-3708-002, Figure 1-4, printed
+  p. 6; established).
+- **Register reach.** A processor reaches this window either position-independently (crosstalk I/O base with node field zero plus
+  `0x0100_0000`, which names whichever Hub the reader is attached to) or node-explicitly (the node's I/O base plus `0x0180_0000`).
+  Every register is 64 bits.
+- **Status register readers.** Linux reads `0x600000` in C and assembly to learn its node number before anything is node-relative; OpenBSD
+  reads it to set its M/N mode flag and prints the mode in an early banner line. A wrong bit 18 changes node-window size (4 GB in M mode,
+  2 GB in N mode) and node-number position in every physical address (software expectation).
+- **Revision field and KLCONFIG.** The firmware places this field's value in the Hub component revision of KLCONFIG. A stock-PROM
+  comparison on an Origin 200 showed the KLCONFIG revision changing when only bits 7:4 changed and staying put when the widget identification
+  revision changed (observed). IRIX 6.5.30's `hinv` reads the KLCONFIG revision, not the register, and warns below code 3; it requires
+  code 5 only when more than 32 processors are configured (the retained 6.5.5 and 6.5.7 source has the same two comparisons).
+  `mgras_attach` is a separate consumer that reads the register directly on the master node.
+- **Vector status field widths.** The IRIX register table gives the status source and access-identifier fields as 61:51 and 50:40, and the
+  vector parameters' access identifier as 50:40; the Linux header's masks cover 60:51 and 49:40 in both. The extra bit has read zero in every
+  vector operation traced on the model, so the difference changes no observed value.
+- **Ageing registers.** Eight registers at `0x600500` to `0x600538`, 12 bits each (virtual channel 11:10, congestion control 9:8, age 7:0),
+  one pair per requester class (each processor, the block-transfer engine, the I/O interface), with separate memory and programmed-access
+  entries (inferred from the header's names).
+- **Status bit meaning of the port error fields.** Linux's structure for the port error register adds that bit 32 is reserved and every
+  other field matches the mask position for position and width for width. OpenBSD's Hub header has no port-error structure and no vector
+  registers, so Linux, which derives from the IRIX header, is the only public witness (software expectation).
+- **IRIX bus-error path.** `check_ni_errors` runs for every instruction or data bus error and from the processor-interface and I/O
+  interface error handlers. With link-up and down-reason both clear and protection nonzero it prints "NI Link went down" and the caller panics
+  "Fatal Craylink error"; with protection zero it treats the state as another partition's reset and continues (established from disassembly of
+  IRIX 6.5.30). A peerless Hub that reported reason zero would therefore panic IRIX on its first bus error, which the one-node
+  Origin 200 and Origin 2000 reach through their empty-slot probes (inferred from the register rule above).
+- **Chip revision reset.** The IRIX register table's reset for bits 7:4 is 2 (Hub 2.0); fielded Hubs report 3 and 5 as listed above.
