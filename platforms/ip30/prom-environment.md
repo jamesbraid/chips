@@ -94,6 +94,43 @@ revision 7. Established (source, with every offset and length in the table below
 A string variable is "unset" when its first byte is NUL. The reader tests only that byte, so everything after the first NUL is invisible to
 software but is covered by the checksum. Established.
 
+## One-wire board records the power-on test expects
+
+The Octane and Octane2 carry four board-identity records on three one-wire buses, plus the Ethernet-address part. **inferred** for the physical split (the buses are the registers the test reads, not traced boards); **observed** for what a published inventory prints.
+
+| Record | Bus the test reads | Register | Name the test requires | Source |
+|---|---|---|---|---|
+| Processor module | HEART MicroLAN | the low word of the 64-bit control register at HEART offset `0xb8`, so a 32-bit access at `0xaff000bc` (kseg1) | text containing `Name:PM10` or `Name:PM20` | IRIX 6.5.7 power-on test, software expectation |
+| System board | the Bridge at widget 15 | the Bridge NIC register at offset `0xb0` | text containing `Name:IP30` | same |
+| Frontplane | IOC3 | the IOC3 one-wire control register (offset `0x30`) | text containing `Name:FP` | same |
+| Power supply | IOC3 | the same register and the same text buffer as the frontplane | text containing `Name:PWR.SP`; a release build also accepts `Name:PWR_SP` | same |
+| Ethernet address | IOC3 | the same register, after the GPIO control-set register (offset `0x34`) is written with `0x00200000` to enable the NIC pin | any readable address part; the read is tried twice | same |
+
+How the test uses them (software expectation, IRIX 6.5.7, standalone power-on test revision 1.13):
+
+- It reads the processor-module text first. If it contains neither `Name:PM10` nor `Name:PM20` the test flags a CPU-module failure and prints "Bad/missing CPU Module NIC". Otherwise it reads the HEART status register's processor-active field (bits 7:4, one bit per processor) and demands exactly `0x1` for a `PM10` module and exactly `0x3` for a `PM20` module. A mismatch is the same CPU-module failure. The test therefore accepts both one- and two-processor modules; it checks that the active count agrees with the module name, not that only one processor is active.
+- It reads the Bridge record next and requires `Name:IP30`. Failure prints "Bad/missing System Board NIC". There is no processor or HEART revision condition on this check.
+- It reads the IOC3 bus once into a single buffer and tests that buffer for `Name:FP` (failure: "Bad/missing Front Plane NIC"). When the HEART revision is B or later it tests the same buffer for the power-supply name (failure: "Bad/missing Power Supply NIC"); the check is skipped on revision A, whose supply carries no record. Because both tests use one buffer, the frontplane and the supply must both answer on the one IOC3 bus read.
+- The Ethernet-address read comes last. Failure prints "Bad/missing eaddr NIC".
+- Each failure sets its own bit in the test result and the summary line names the test "Number-In-a-Can (NIC)".
+
+How the reader builds the text (software expectation, same release): it enumerates every part on the bus with Search ROM, in turn. For each part whose family byte is `0x0b` (the 16 Kbit DS2505) it reads the first two 32-byte pages. On the IP30 build it skips family `0x09`, which other builds also accept for module identity. A part whose first page does not start with format byte `0x01` produces the text "NIC: page A data not available"; an unreadable part produces "NIC: data not available". The records are appended to one string, each ending in `Laser:<48-bit ROM number>;`. The Ethernet-address part (family `0x91`) is not a board record and is not appended.
+
+**The 6.5.30 PROM carries the same test text (observed).** Its read-only data holds, in this order, `Name:PM10` (`0x1fc93a20`), `Name:PM20` (`0x1fc93a30`), "Bad/missing CPU Module NIC: %s", `Name:IP30` (`0x1fc93a60`), "Bad/missing System Board NIC: %s", `Name:FP` (`0x1fc93a98`), "Bad/missing Front Plane NIC: %s", `Name:PWR.SP` (`0x1fc93ac8`), `Name:PWR_SP` (`0x1fc93ad8`), "Bad/missing Power Supply NIC: %s", "Bad/missing eaddr NIC" and the title "Number-In-a-Can (NIC)" (`0x1fc93b38`). Five "NIC diagnostic *FAILED*" summary lines sit at `0x1fc9355a` to `0x1fc9367a`. That the 6.5.30 predicates (the processor-count test, the HEART revision condition, the buffer reuse for the supply) match the 6.5.7 routine is **inferred** from the identical strings and order; the 6.5.30 code was not traced. **Unknown**: the exact 6.5.30 predicates; would be settled by tracing the PROM routine that references these strings.
+
+### Records published inventories print
+
+Names, part numbers and revisions below are what `hinv -mv` or the PROM `system` command prints, so they are **observed** for each machine named. They are the formatted text, not raw record bytes.
+
+| Machine and source | Processor module | System board | Frontplane | Power supply |
+|---|---|---|---|---|
+| Octane, OpenBSD 4.3-beta console (Miod Vallat), one R10000 at 174 MHz | `PM20175MHZ`, part `030-1208-002`, a 16 Kbit part on HEART's bus | not printed (OpenBSD does not attach its one-wire driver under the Bridge) | `FP1`, part `030-0891-003`, 16 Kbit part on IOC3's bus | `PWR.SPPLY.SR`, part `060-0028-003`, 16 Kbit part on IOC3's bus |
+| Octane, Nekonomicon forum 14 thread 16719393 (dual 195 MHz) | `PM20`, part `030-0890-003`, revision D | `IP30`, part `030-0887-003`, revision G | `FP1`, part `030-0891-003`, revision A | `PWR.SPPLY.SR`, part `060-0028-003`, revision A |
+| Octane, a published single 195 MHz inventory (cited as Usenet `3be33f04`; not re-read here) | `PM10`, part `030-0888-004`, revision B | `IP30`, part `030-0887-003`, revision F | `FP1`, part `030-0891-003`, revision A | `PWR.SPPLY.SR`, part `060-0028-003`, revision A |
+| Octane, Nekonomicon forum 14 thread 12262 (dual 300 MHz, PCI card cage) | `PM20`, part `030-1356-001`, revision J | `IP30`, part `030-1467-001`, revision D | `FP1`, part `030-0891-003`, revision E | `PWR.SPPLY.ER`, part `060-0035-002`, revision A |
+
+In both Nekonomicon inventories the IRIX hardware graph lists the module under `/hw/node`, the system board under `/hw/node/xtalk/15` and the frontplane and power-supply records under `/hw/node/xtalk/15/pci/2` (the IOC3), which is where the records are read. **observed**. The OpenBSD capture shows the IOC3 bus carrying one 1 Kbit part (the Ethernet address, "1kb EPROM", a part OpenBSD labels the MAC part) and two 16 Kbit parts. OpenBSD's table assigns 16 Kbit to family `0x0b`. The Octane2 records are on `platforms/ip30/system-board.md`. Whether the printed revision of one board differs from another unit's depends on the unit; no revision here is a rule.
+
 ## Integrity rule
 
 One byte at store offset 1 (register `0x0f`). Established (source; the image routine at `0x6b200` has the same steps).

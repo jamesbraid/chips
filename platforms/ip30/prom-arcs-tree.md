@@ -59,7 +59,7 @@ Notes, all established unless said otherwise:
 - The caches have no identifier; their key word packs three small fields computed from cache-size words held in RAM (`0x9fc51510` to `0x9fc5165c`); not decoded further.
 - The Bridge widget node's identifier is a heap copy of the text after `Name:` in the Bridge NIC string (`0x9fc52fd8` to `0x9fc5320c`: read with `0x9fc6de58`, then the
   `Name:` token search at `0x9fc6dd9c`). Its value on the system board is inferred to be `IP30`: the power-on test compares the system-board NIC string with
-  `Name:IP30` (string at `0x93a60`). What the module's Bridge reports is unknown (no capture).
+  `Name:IP30` (string at `0x93a60`). What the module's Bridge reports is unknown (no capture). The IRIX 6.5.7 power-on test makes the same comparison against the Bridge NIC register at offset `0xb0` (software expectation), so the system-board record is read from the Bridge's NIC pin; see [the board-record section](prom-environment.md#one-wire-board-records-the-power-on-test-expects). That a stock PROM 4.17 reads the same register is inferred from the shared `Name:IP30` string.
 - The widget builder `0x9fc5b938` runs for widgets 15 down to 9 (loop at `0x9fc5ba1c` to `0x9fc5ba3c`, so widget 14 is tried too, widget 8 is not): it first tests the
   Crossbow link (`0x9fc6b0d4`), then reads the widget id word. See [xio-slots.md](xio-slots.md#how-the-prom-probes-widgets).
 - SCSI peripheral, disk controller, and further SCSI nodes take class and type from the device's inquiry data at run time; their identifiers were not traced.
