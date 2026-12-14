@@ -42,6 +42,15 @@ Also covers the PX-brick and the IO9 base I/O card; wiring detail is in [the Alt
 - **NG-HINV:** a 2004 public newsgroup post with an Altix `hinv -v` and EFI listing. One user's report, not a capture of a specified machine.
 - **CAP-3300:** a 2005 public newsgroup post of the SAL and Linux console output of an Altix 3300 with two C-bricks and one IX-brick (message-id `1121468096.910061.279690@g49g2000cwa.googlegroups.com`). A real capture of a three-PIC IX-brick.
 
+- **ITC:** SGI, *Origin 3000 Series Internal Technical Configuration*, `108-0266-001`, printed p.32 (I-brick), used only to see how the sibling I-brick
+  states its port speed; it never mentions the IX-brick. Other manuals searched without result: `108-0286-005` (online diagnostics) and `108-0301-001`
+  (service procedures) name no IX-brick, IO9 or PIC in their text layers.
+- **NG posts:** comp.sys.sgi mail archive, message `c2b1ja$ssi$1@news.ucar.edu` (2004, Altix `hinv -v` and EFI listing, `NG-HINV`), message
+  `66ce502.0304142232.61945b94@posting.google.com` (2003, `NG-DVD`) and the 2005 Altix 3300 post above (`CAP-3300`). One user's reports; the Altix
+  IX-brick is a sibling platform, so every use carries a transfer caveat for Origin 3000 and Onyx 3000. The public Linux 2.4 source cited as `LNX24`
+  is `arch/ia64/sn/io/sn2/ml_iograph.c` (IX-brick entry lines 1020 to 1033, PX-brick entry lines 992 to 1004), a software expectation and not a
+  measurement.
+
 ## Enclosure and topology
 
 | Fact | Grade | Source |
@@ -58,6 +67,32 @@ Also covers the PX-brick and the IO9 base I/O card; wiring detail is in [the Alt
 Unknown: what the single `Port F` label means when each PIC drives two bus lines.
 The meaning is inferred (see the wiring section above) and no held text defines it.
 A cabling test on a real enclosure would settle which Crosstown2 box is `XIO 10`.
+
+Contrast with the P-brick (`108-0240-002` Figure 2-24, p.2-31): XBridge U0 has two links to each downstream XBridge (U0's ports D and C both go to U2, its
+ports 9 and 8 both go to U1). The IX-brick figure has one link per downstream chip, so the P-brick topology is a different arrangement and is not
+evidence for this one. The p.2-30 text calls U0 the Crosstown2 port interface for U1 and U2 and does not fix the link count. The port labels
+`Port A (10)` and `Port B (11)` are those of the XBridge figures (`ARCH` pp.2-27 and 2-31), which is the basis for A being XIO 10 and B being XIO 11 on
+the PIC drawing (inferred across a different ASIC); the XBridge has two PCI ports, E and F (`ARCH` p.2-26), and the P-brick figure shows both, where the IX
+figure shows only F. The public PIC contract describes one ASIC with two bridge heads at widget offsets `0` and `0x800000`, which would give six heads
+across three PICs; that fits six buses but does not say which head serves which bus.
+
+**Software expectation, widget to bus** (`LNX24`, the table that maps a brick's widget number to a PCI bus number). The Linux 2.4 Altix kernel expects an
+IX-brick's PIC widgets at `0xc`, `0xd` and `0xf`: bus 1 for widget `0xc`, bus 5 for `0xd`, bus 3 for `0xf`, and 0 for any other widget; three PICs with two
+buses each fit this if each value is the PIC's lower bus number. The PX-brick entry is identical to the IX-brick entry; of the I-, P- and PX-brick
+entries only the I-brick (`0xe` to 2, `0xf` to 1) and the P-brick (`0x8`, `0x9` and `0xc` to `0xf`) differ. Linux's bus numbers are a software numbering for
+that platform; the table does not say which widget is the host-facing PIC, which PIC is in which figure position, or which XIO connector is which.
+Reading widget `0xc` as the bottom PIC (buses 1 and 2, which hold the IO9) and `0xf` as the middle PIC is a guess from the numbering. Inferred; the
+hardware widget numbers stay as the Altix wiring section records them. Unknown for this product: the fitted PIC revision, whether the downstream PICs appear to
+a host as separate widgets behind the first or through another mechanism, and how routing differs when only XIO 10, or both XIO 10 and XIO 11, are
+cabled; a widget scan and `hinv -v` of a real IX-brick, with a PIC routing contract, would settle them.
+
+**Port speed, in detail.** The addendum prints "1200- or 800-MB/sec" on p.2 and 1.2 GB/s each direction in its port table (p.27); the same sentence is in
+the IX chapters of the Origin 3900 and Altix guides (`U3900` pp.67, 80; `ALTIX` pp.113, 126). The PX-brick chapters of both guides say the MB/s setting is
+selected with the L1 controller command `XIO`; the IX-brick chapters do not repeat it. The I-brick's own manual says its two Xtown2 ports are configurable as 800
+or 1.2 GB/s each direction with 800 MB/s the standard configuration (`ITC` p.32); no default is stated for the IX-brick. Sibling data point only: the Altix
+guide says the Altix C-brick XIO links run at 1.2 GB/s each direction (`ALTIX` p.105). Selection by L1 command is established for the PX-brick (shared PIC
+and Crosstown2 ports) and inferred for the IX-brick. The L1 and L2 Controller Software User's Guide (`007-3938-001` to `-006`) was searched in its text layers
+and documents no XIO speed command; the guides were not read in full.
 
 ## PCI and PCI-X buses
 
@@ -80,6 +115,10 @@ the short answers), the mapping from bus and
 slot to PIC head beyond the widget pairs above, INTx wiring from each slot to a PIC interrupt input, and the
 host-visible bus numbering. A PCI tree capture from an IX-brick, or a board schematic,
 would settle them.
+
+Observed on a sibling platform (not established for this product): the Altix `hinv -v` and EFI listing (`NG-HINV`) place the IO9's IOC4, SCSI and
+Ethernet functions at devices 1, 3 and 4 on bus 1. The Origin 350's own IO9 numbering (configuration devices 1, 3 and 4 on its bus) is an Origin 350
+software route and is not evidence for this board.
 
 ## IO9 base I/O card
 
@@ -132,6 +171,30 @@ IDE link is the IOC4's ATA function. A PCI identification read from an Origin 30
 Onyx 3000 IX-brick, its `hinv` or a PROM device listing, or a parts list for the IO9
 would settle these.
 
+**The QLogic part, in detail.** The addendum names only "QLogic ASIC". Inferred, corroborated on a sibling platform: it is an ISP12160 (PCI `1077:1216`).
+`NG-HINV` (2004, an Altix user) prints "QLogic 12160 Dual Channel Ultra3 SCSI (Rev 6)" at `pci01.03.0`, an IOC4 (`rev 79`, which is `0x4f`) at `pci01.01.0`
+and a BCM5701 (`rev 21`, which is `0x15`) at `pci01.04.0`, on an IO9 the listing names. The EFI `pci` listing in the same post shows `0x1077:0x1216` for the
+SCSI function, `0x10A9:0x100A` for the IOC4 and `0x14E4:0x1645` for the Ethernet function, at bus 00 devices 1, 3 and 4 (confirming the `hinv` device
+numbers; the bus number and EFI device paths are not reconciled with the `hinv` numbering), and `Pci(2|1)/Ata` for the DVD-ROM fits the drawn IDE link. The
+Altix 3000 base I/O brick is an IX-brick (`ALTIX` Chapter 6; `CAP-3300` names one), so this is the same IO9 card family on a sibling platform, reported by a user
+whose machine is not stated to be an IX-brick of Origin 3000 or Onyx 3000. The revisions are Altix-specific and must not be copied to this product:
+the IOC4 revision `0x4f` differs from the `0x53` the Origin 350 contract uses, the two recorded by platform, not merged.
+Evidence for: the figure's 160 MB/s rate matches an Ultra160 part and the two lines fit a two-channel part; the ISP12160 is a dual-channel Ultra160 controller,
+which fits one internal and one external SCSI port; the Origin 350's IO9 carries an ISP12160 on the same board family; and the public Linux IOC4 driver
+recognises an IO9 by an ISP12160 on the same PCI bus. Open: the Origin 350 evidence is a different product and revision; the figure shows one QLogic block
+with two lines, consistent with a two-channel part only if the block is the whole chip; no capture of an Origin 3000 or Onyx 3000 IX-brick exists. A PCI
+identification read (`1077:xxxx`, revision), `hinv` or PROM device listing from one, or a parts list for the IO9 revision, would settle it.
+
+**Comparison with the Origin 350 IO9 (hardware differences).** Chips: the Origin 350 IO9 has IOC4, ISP12160, BCM5701 on a PIC bus; the IX-brick IO9 has IOC4, a
+QLogic ASIC, BCM5701, 10/100/1000 Ethernet (the figure's label is "10 MB/100 MB/1 G"). Serial: the Origin 350 base module has four `ns16550a` ports with a PS/2
+keyboard and mouse on its daughtercard; the IX-brick has two RS-232 on a standard daughtercard and two more on an optional one, drawn from the IOC4, and lists no
+PS/2 connector in the connector lists (`IX` pp.3, 10, 27-28; inferred absence: the IOC4 silicon still has the keyboard and mouse controller). Keyboard and
+mouse come from the USB card. Storage: SCSI internal and external through the QLogic part, optical drive on the IOC4's IDE link as drawn (`U3900` Figure 4-3); the
+Altix `hinv` lists the drive on the IOC4's `pci01.01.0` (sibling observation); whether the IX-brick's IDE channel uses the same IOC4 ATA function is not
+shown. RT interrupts: RTI and RTO jacks attached to the IOC4 as drawn (`IX` p.5); which IOC4 pins or functions drive them is unknown (a software expectation of
+a general-purpose pin for external interrupt output is not evidence for this board). Interrupt route: through a PIC to a compute brick over Crosstown2,
+route unknown. Station address source, PHY and subsystem ID for the BCM5701 on this board are unknown.
+
 ## Drives, USB and bays
 
 Established:
@@ -157,6 +220,35 @@ cable. Settling them needs an L1 console capture from an IX-brick.
 Established (IX p.27): 6.64 in high, 17.5 in wide and 27.5 in deep (168.7, 444.5
 and 698.5 mm). Weight 65 lb (29.5 kg). Power input +48 VDC on a 21-pin connector.
 
+## The guest `IXbrick` label
+
+The IX-brick is not the Origin 350 compute module, but a guest prints the same `IXbrick` module-type name for both. Retained owner inventories from real
+IP53-family machines (the Tezro `hinv -vm` capture posted 2018-12-29, the Tezro `hinv -mv` capture posted 2021-07-29, the Origin 350 `hinv -mv` capture
+posted 2010-10-22) show `/hw/module/001c01/IXbrick/...`, and the label also appears on later compute modules (`001c02` to `001c05`, `001c07`, and `002c26`
+in other inventories), not only the base module. The label describes a Bedrock node with a PIC on its own riser; the standalone IX-brick has no processor, three
+PICs and no Bedrock. No retained inventory shows a standalone IX-brick. Two readings fit: the guest assigns the name to any enclosure with a PIC and an IO9, or the
+name is specific to the standalone IX-brick and the Origin 350 reuses it; neither is established. The kernel reading below explains the label by the attached L1's
+type letter, which is neither of those two readings. A guest hardware-graph capture from a standalone IX-brick would settle the module-type name.
+
+## IRIX 6.5.30 and PROM 6.210 handling
+
+Read by disassembly of the IRIX 6.5.30 IP35 kernel objects and the stock PROM 6.210 payload, with symbol and relocation tables. Software expectation, not hardware.
+
+- **Letters** (established): `=` is the IX-brick letter. The Origin 350 and related compute-module letters `7`, `8`, `9` and `Q` convert to it, and so does `#`
+  (PX-brick) when the node's board records carry the local-master I/O flag (the base-I/O test). The generic letter gives module class `i` (`001iNN`), hardware-graph
+  name `IXbrick`, PROM board type `0x77` (the PROM also rewrites a PX record as `0x77` on one path, inferred to be the base-I/O case) and a PROM expected I/O-port
+  speed of 600 MHz.
+- **The guest `IXbrick` label** (established): the kernel takes the name from the attached L1's type letter; the Origin 350 letters and the standalone IX-brick's
+  `=` map to the same name, which explains the label on Origin 350 compute modules.
+- **Widget to bus** (established software expectation, the IRIX kernel's table): for `=`, widgets `0xc`, `0xd`, `0xf` are buses 1, 5, 3, each PIC's second bus one
+  higher; this is the Linux 2.4 entry above. For `7`, `8`, `Q`, widget `0xf` alone is bus 1.
+- **Buffer allocation and reset** (established): the PIC attach sets an initial buffer-allocation range of devices 0 to 1 and reset limit 1 on every `=` bus,
+  except brick bus 1, which gets 0 to 3. For `9`, brick bus 2 gets 0 to 2, and the bus helper swaps bus numbers 3 and 4. The PIC's slot scans run over a fixed 0 to 3
+  regardless, so these values are not a discovery range.
+- **Where the IO9 sits** (unknown, with a weak hint): spreading the initial buffers over four devices on `=` brick bus 1 (widget `0xc`'s first bus) fits a
+  multi-function card there, and matching public Linux code comments that bus 1 holds the IO9. A hint, not evidence, and it does not settle the guess that widget `0xc`
+  is the bottom PIC. A real IX-brick inventory would settle it.
+
 ## Unknowns summary
 
 | Unknown | What would settle it |
@@ -170,3 +262,5 @@ and 698.5 mm). Weight 65 lb (29.5 kg). Power input +48 VDC on a 21-pin connector
 | IOC4 pins or functions that drive RTI and RTO; whether the DVD-ROM's IDE link is the IOC4 ATA function | Board schematic or PCI function listing |
 | Default port speed. The overview says 1200 or 800 MB/s (IX p.2) and the port table lists 1.2 GB/s each direction (IX p.27). The L1 `XIO` setting for the IX-brick | A configuration guide for the IX-brick, or an L1 capture |
 | L1 identity and protocol | L1 console capture |
+| Interrupt target widget of the three PICs on an Origin 3000 or Onyx 3000 IX-brick; PIC revisions and reset values | A real IX-brick capture or an eligible PIC specification |
+| Guest module-type name for a standalone IX-brick (the kernel assigns it from the L1 letter `=`; no capture) | Hardware-graph capture |
