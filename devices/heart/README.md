@@ -1,6 +1,6 @@
 # HEART
 
-Also known as: the IP30 system controller (Octane, Octane2 and the dual-processor Octane), XIO widget 8, part number
+Also known as: the heart chip, the Octane memory controller, the PIU, the IP30 system controller (Octane, Octane2 and the dual-processor Octane), XIO widget 8, part number
 0xc001, manufacturer 0x036 (revisions A to D are 1 to 4 in the IRIX header), PIU at
 physical 0x0ff00000.
 
@@ -34,7 +34,7 @@ Reset mode word: HEART's possible role in supplying it, and what is unknown, is 
 
 ## Register inventory
 
-`SDRAM_MODE` (`0x8`) and `MEM_REF` (`0x10`) are established from the PROM's memory set-up code (stores at `0xbfc0099c`
+`SDRAM_MODE` (`0x8`) and `MEM_REF` (`0x10`) are software expectation from the PROM's memory set-up code (stores at `0xbfc0099c`
 and `0xbfc009d8` in `IP30prom.bin`, 6.5.30), not census-visible: that routine builds its window base at run time and
 the scanner finds a PROM window only through an identification-register probe. The census rerun of 2026-11-10 (765
 site records) has no row at either offset, so `generated/c/heart.h` has none and `generated/c/heart_extra.h` carries them.
@@ -42,10 +42,10 @@ site records) has no row at either offset, so `generated/c/heart.h` has none and
 Census result over four images (kernel 276 sites, PROM 303, diagnostic 106, monitor 80; 765 site records): 39
 census rows, 41 registers once the two indexed families (flow-control address and count, units 0 and 1) are
 expanded. The diagnostic's register-test table names 11 more that no held code touches. 52 registers in all.
-Grades: 18 established, 21 inferred, 13 unknown (the 11 untouched ones, plus TRIGGER and SYNC, which code reaches
+Grades: 18 software expectation, 21 inferred, 13 unknown (the 11 untouched ones, plus TRIGGER and SYNC, which code reaches
 but whose role is not read).
 
-Grades follow AGENTS.md. A row is **established** when a routine that uses it was read in full and its offset,
+Grades follow AGENTS.md. A row is **software expectation** when a routine that uses it was read in full and its offset,
 width and a role or field use are in the code; **inferred** when the role rests on a name, a sibling table or the
 public driver; **unknown** when no held code touches it. Names are the diagnostic's own `HEART_*` strings; SET_ISR,
 CLR_ISR, ISR, IMSR, COUNT, TRIGGER, PRID and SYNC are printed by no held file and take the public driver's names
@@ -53,46 +53,46 @@ CLR_ISR, ISR, IMSR, COUNT, TRIGGER, PRID and SYNC are printed by no held file an
 
 | Offset | Name | Width | Access | Grade | What the held code shows |
 |---|---|---|---|---|---|
-| `0x0` | MODE | 8 | rw | established | Mode and reset control. Bits 63:60 disable one processor each: `cpu_disable` (at 0xa800000020012a04, read in full) loads MODE, ORs in `1 << (60 + n)`, stores it and zeroes the kernel's enabled flag for processor n, and `mlreset` (load at 0xa800000020012528) sets that flag for processors 0 and 1 only when MODE bit 60+n is clear and STATUS bit 4+n is set. Bit 22 starts a soft reset: the PROM routine at 0xbfc30b6c ORs it in with a doubleword store (at 0xbfc30b7c) and repeats the load, OR and store in a loop it never leaves; the hardware effect of the bit is inferred from that loop. `dobuserr_common` (load at 0xa800000020024054) copies MODE into its per-processor error record. Bit names are the monitor table's (below). |
-| `0x8` | SDRAM_MODE | 8 | w | established (access), inferred (role) | The PROM's memory set-up writes it eight times in a loop (doubleword stores, seven `nop`s apart): `(n << 16) \| 0x21` for n from 7 down to 0 (`IP30prom.bin`, 6.5.30, store at `0xbfc0099c`, in the loop `0xbfc00990` to `0xbfc009bc`; a second copy of the same code at `0xbfc30754`; the 6.5-base PROM has both). Read in full. Inferred: n is a bank (or device) number in bits 18:16 and `0x21` the SDRAM mode word, from the loop count of eight and the diagnostic's 20-bit mask 0xfffff. The diagnostic lists it (not read-write tested). |
-| `0x10` | MEM_REF | 8 | w | established (access), inferred (role) | Written once, right after the SDRAM_MODE loop, with `0x84000` (bits 19 and 14), at `0xbfc009d8` (second copy `0xbfc30790`) in the 6.5.30 PROM; the 6.5-base PROM also writes it. The same routine then sets bits 4, 11 and 17 of MODE (`ld`, `and` with `0xfffdffff`, `or` with `0x20810`, `sd`; the MODE bit meanings are not read). Inferred: the refresh interval, from the name the diagnostic gives it. |
-| `0x18` | MEM_ARB | 8 | rw | established (access), inferred (role) | Written only around the correctable-memory-error scrub, in the kernel, the PROM, `ide.IP30` and `symmon.IP30` alike. `dobuserr_common` loads it (at 0xa8000000200250a8), stores the value with bit 20 (`0x100000`) ORed in (at 0xa8000000200250c0), rewrites the failing doubleword with an `lld`/`scd` loop that stores back what it read (at 0xa8000000200250d0 to 0xa8000000200250dc), flushes it with `__dcache_wb_inval` (call at 0xa8000000200250f8) and then stores the saved value back (at 0xa80000002002511c). The PROM copy is the same: load at 0xbfc51e98, stores at 0xbfc51eac and 0xbfc51ef0. Inferred: bit 20 lets the rewrite regenerate the ECC check bits, because no other code sets it and the rewrite changes no data. |
+| `0x0` | MODE | 8 | rw | software expectation | Mode and reset control. Bits 63:60 disable one processor each: `cpu_disable` (at 0xa800000020012a04, read in full) loads MODE, ORs in `1 << (60 + n)`, stores it and zeroes the kernel's enabled flag for processor n, and `mlreset` (load at 0xa800000020012528) sets that flag for processors 0 and 1 only when MODE bit 60+n is clear and STATUS bit 4+n is set. Bit 22 starts a soft reset: the PROM routine at 0xbfc30b6c ORs it in with a doubleword store (at 0xbfc30b7c) and repeats the load, OR and store in a loop it never leaves; the hardware effect of the bit is inferred from that loop. `dobuserr_common` (load at 0xa800000020024054) copies MODE into its per-processor error record. Bit names are the monitor table's (below). |
+| `0x8` | SDRAM_MODE | 8 | w | software expectation (access), inferred (role) | The PROM's memory set-up writes it eight times in a loop (doubleword stores, seven `nop`s apart): `(n << 16) \| 0x21` for n from 7 down to 0 (`IP30prom.bin`, 6.5.30, store at `0xbfc0099c`, in the loop `0xbfc00990` to `0xbfc009bc`; a second copy of the same code at `0xbfc30754`; the 6.5-base PROM has both). Read in full. Inferred: n is a bank (or device) number in bits 18:16 and `0x21` the SDRAM mode word, from the loop count of eight and the diagnostic's 20-bit mask 0xfffff. The diagnostic lists it (not read-write tested). |
+| `0x10` | MEM_REF | 8 | w | software expectation (access), inferred (role) | Written once, right after the SDRAM_MODE loop, with `0x84000` (bits 19 and 14), at `0xbfc009d8` (second copy `0xbfc30790`) in the 6.5.30 PROM; the 6.5-base PROM also writes it. The same routine then sets bits 4, 11 and 17 of MODE (`ld`, `and` with `0xfffdffff`, `or` with `0x20810`, `sd`; the MODE bit meanings are not read). Inferred: the refresh interval, from the name the diagnostic gives it. |
+| `0x18` | MEM_ARB | 8 | rw | software expectation (access), inferred (role) | Written only around the correctable-memory-error scrub, in the kernel, the PROM, `ide.IP30` and `symmon.IP30` alike. `dobuserr_common` loads it (at 0xa8000000200250a8), stores the value with bit 20 (`0x100000`) ORed in (at 0xa8000000200250c0), rewrites the failing doubleword with an `lld`/`scd` loop that stores back what it read (at 0xa8000000200250d0 to 0xa8000000200250dc), flushes it with `__dcache_wb_inval` (call at 0xa8000000200250f8) and then stores the saved value back (at 0xa80000002002511c). The PROM copy is the same: load at 0xbfc51e98, stores at 0xbfc51eac and 0xbfc51ef0. Inferred: bit 20 lets the rewrite regenerate the ECC check bits, because no other code sets it and the rewrite changes no data. |
 | `0x20` | MEMCFG0 | 8, 4 | rw | inferred | Bank configuration, two 32-bit entries per register (diagnostic mask 0x803f01ff in each half). Also read as words at 0x20 + 4k, k below 8. The public OpenBSD SGI header (`xheartreg.h`, commit 7011342f6a72) calls these eight words `HEART_MEMORY_STATUS` and gives the fields: bit 31 valid, bits 21:16 a size field, bits 8:0 a base field, and a unit of 2^25 bytes (32 MiB). The diagnostic mask agrees with those bit positions. IRIX reads each word with a word load and takes a bank's start as `base << 25` above `0x20000000` with no modulo; the PROM parks an invalidated bank at base `0x1ff` (`0xbfc00ea4`). Whether HEART wraps a base past 2^34 is unknown and no software depends on it ([platforms/ip30/reset-byte-order.md](../../platforms/ip30/reset-byte-order.md), section 5). Field meaning is inferred from the names; no HEART specification is held. |
 | `0x28` | MEMCFG1 | 8 | rw | inferred | As MEMCFG0. |
 | `0x30` | MEMCFG2 | 8 | r | inferred | As MEMCFG0. |
 | `0x38` | MEMCFG3 | 8 | r | inferred | As MEMCFG0. |
-| `0x40` | FC_MODE | 8 | rw | established (access), inferred (role) | Graphics flow-control mode, a word the flow-control code updates one field at a time. The routine at 0xa80000002038f230 stores `0x45` once (at 0xa80000002038f258). For processor n, the per-pipe attach routine (load at 0xa80000002038f2f0, store at 0xa80000002038f304) sets bit 8+n; `gfx_flow_attach_me` (load at 0xa80000002038f770, store at 0xa80000002038f798) also puts n into the 2-bit field at bits 2n+11:2n+10; `gfx_flow_detach_me` (load at 0xa80000002038f7fc, store at 0xa80000002038f818) sets both field bits and clears bit 8+n; `gfx_flow_dealloc` (load at 0xa80000002038f570) clears bit 8+n. The high-water-mark prehandler (load at 0xa80000002038f1ec, store at 0xa80000002038f200) clears bits 9:8 when no pipe is attached to the interrupted processor. Every update after the first runs under one kernel spin lock. Inferred: bit 8+n marks processor n as the owner of a flow-controlled pipe. |
-| `0x48` | FC_LIMIT | 8 | w | established (access), inferred (role) | Written once per pipe attachment, by the routine at 0xa80000002038f270 (called from `gfx_flow_alloc` at 0xa80000002038f478), with the 32-bit field at +32 of the pipe record (`lwu` at 0xa80000002038f298, store at 0xa80000002038f2a0). `gfx_flow_alloc` fills that field with one tenth of its fifth argument, rounded down, and at least 1 (divide at 0xa80000002038f3cc, floor at 0xa80000002038f4bc). The same routine then writes the per-processor address register at 0x50+8n and count register at 0x60+8n from other fields of that record. Inferred: a limit on the flow-control timer; the diagnostic's mask for it is 0x3ffffff. |
+| `0x40` | FC_MODE | 8 | rw | software expectation (access), inferred (role) | Graphics flow-control mode, a word the flow-control code updates one field at a time. The routine at 0xa80000002038f230 stores `0x45` once (at 0xa80000002038f258). For processor n, the per-pipe attach routine (load at 0xa80000002038f2f0, store at 0xa80000002038f304) sets bit 8+n; `gfx_flow_attach_me` (load at 0xa80000002038f770, store at 0xa80000002038f798) also puts n into the 2-bit field at bits 2n+11:2n+10; `gfx_flow_detach_me` (load at 0xa80000002038f7fc, store at 0xa80000002038f818) sets both field bits and clears bit 8+n; `gfx_flow_dealloc` (load at 0xa80000002038f570) clears bit 8+n. The high-water-mark prehandler (load at 0xa80000002038f1ec, store at 0xa80000002038f200) clears bits 9:8 when no pipe is attached to the interrupted processor. Every update after the first runs under one kernel spin lock. Inferred: bit 8+n marks processor n as the owner of a flow-controlled pipe. |
+| `0x48` | FC_LIMIT | 8 | w | software expectation (access), inferred (role) | Written once per pipe attachment, by the routine at 0xa80000002038f270 (called from `gfx_flow_alloc` at 0xa80000002038f478), with the 32-bit field at +32 of the pipe record (`lwu` at 0xa80000002038f298, store at 0xa80000002038f2a0). `gfx_flow_alloc` fills that field with one tenth of its fifth argument, rounded down, and at least 1 (divide at 0xa80000002038f3cc, floor at 0xa80000002038f4bc). The same routine then writes the per-processor address register at 0x50+8n and count register at 0x60+8n from other fields of that record. Inferred: a limit on the flow-control timer; the diagnostic's mask for it is 0x3ffffff. |
 | `0x50` | FC0_ADDR | 8 | w | inferred | Flow control address, one per flow-control unit (family of two at 0x50 and 0x58); diagnostic mask clears bits 4:0. |
 | `0x58` | FC1_ADDR | 8 | w | inferred | As FC0_ADDR (unit 1). |
 | `0x60` | FC0_COUNT | 8 | rw | inferred | Flow control credit count, read and written by the kernel credit get/set routines; diagnostic mask 0xfff. |
 | `0x68` | FC1_COUNT | 8 | rw | inferred | As FC0_COUNT (unit 1). |
 | `0x70` | FC0_TIMER | 8 | - | unknown | Listed by the diagnostic (mask 0x3ffffff); no held code touches it. The public IP30 Linux HEART header defines the name and no code in that tree uses it. End state: unknown, no software dependency in anything held; reset value and role would need a PROM-monitor read right after reset on an Octane (hardware, not assumed here). |
 | `0x78` | FC1_TIMER | 8 | - | unknown | As FC0_TIMER, with the same end state and settling test. |
-| `0x80` | STATUS | 8 | r | established | Bits 3:0 are the widget number HEART answers to (passed to the widget registration in `heart_startup` at 0xa80000002003ee44); bits 7:4 are one bit per processor, set for each processor HEART found, and unchanged by that processor's MODE disable bit (software expectation, [dual-processor.md](../../platforms/ip30/dual-processor.md) G1); bit 11 is tested by three PROM routines. Bits 10:8 are `TRITON`, `R4K` and `BIG_ENDIAN` in the public header; `symmon.IP30` tests the first two (`andi 0x600`, `0xa80000002002cb20`), and none of the 55 STATUS loads in the PROMs, kernel, `symmon.IP30` and `ide.IP30` tests bit 8 ([platforms/ip30/reset-byte-order.md](../../platforms/ip30/reset-byte-order.md), section 2). Diagnostic mask 0xffff00ff, which skips bits 15:8. |
-| `0x88` | BERR_ADDR | 8 | r | established | Address latched for a bus error: bits 39:0 are a physical address (masked and compared with the decoded faulting address in `dobuserr_common` at 0xa800000020023f74). |
-| `0x90` | BERR_MISC | 8 | r | established | Bus error companion: bits 22:21 are the processor number (shift 21, mask 3 in `dobuserr_common` at 0xa800000020023f74). Other bits unknown. |
-| `0x98` | MEM_ERR | 8 | r | established (access), inferred (role) | Address of the last memory error. `dobuserr_common` loads it (at 0xa800000020024118) and keeps bits 33:0 (mask built by `dsrl 0x1e` at 0xa800000020024fc8): that value is the first argument of `log_dimmerr` (call at 0xa800000020025000) and is compared with the decoded faulting address (at 0xa80000002002502c). `ecc_handler` loads it (at 0xa800000020028488) only when CAUSE bit 1 is set, masks the same 34 bits and compares address bits 22:6 with those of the word at +24 of its argument record, the word it formats with `cer_to_hex`. The monitor's scrub (`symmon.IP30`, load at 0xa80000002002772c) keeps bits 33:3 as the doubleword it rewrites, and the PROM does the same (load at 0xbfc51e7c, rewrite at 0xbfc51ed0), while its error printer shows the raw value (load at 0xbfc169f0). Bits 41:34 as a bank selector and bits 45:42 as flags were recorded in an earlier reading and are inferred. |
-| `0xa0` | BAD_MEM | 8 | r | established (access), inferred (role) | Latched alongside MEM_ERR. `dobuserr_common` loads it (at 0xa800000020024128), keeps it in its frame and in the record at +208, and passes it unchanged as the fourth argument of `log_dimmerr` (call at 0xa800000020025000, argument loaded at 0xa800000020024ff8). The PROM prints it raw right after MEM_ERR (load at 0xbfc16a1c) and the diagnostic prints it as "bad memory data". Inferred: the data of the failing access. |
-| `0xa8` | PIU_ERR | 8 | r | established | PIU register access error latch: bits 21:20 processor number, bits 19:3 offset of the register the access hit (`dobuserr_common` at 0xa800000020023f74). |
+| `0x80` | STATUS | 8 | r | software expectation | Bits 3:0 are the widget number HEART answers to (passed to the widget registration in `heart_startup` at 0xa80000002003ee44); bits 7:4 are one bit per processor, set for each processor HEART found, and unchanged by that processor's MODE disable bit (software expectation, [dual-processor.md](../../platforms/ip30/dual-processor.md) G1); bit 11 is tested by three PROM routines. Bits 10:8 are `TRITON`, `R4K` and `BIG_ENDIAN` in the public header; `symmon.IP30` tests the first two (`andi 0x600`, `0xa80000002002cb20`), and none of the 55 STATUS loads in the PROMs, kernel, `symmon.IP30` and `ide.IP30` tests bit 8 ([platforms/ip30/reset-byte-order.md](../../platforms/ip30/reset-byte-order.md), section 2). Diagnostic mask 0xffff00ff, which skips bits 15:8. |
+| `0x88` | BERR_ADDR | 8 | r | software expectation | Address latched for a bus error: bits 39:0 are a physical address (masked and compared with the decoded faulting address in `dobuserr_common` at 0xa800000020023f74). |
+| `0x90` | BERR_MISC | 8 | r | software expectation | Bus error companion: bits 22:21 are the processor number (shift 21, mask 3 in `dobuserr_common` at 0xa800000020023f74). Other bits unknown. |
+| `0x98` | MEM_ERR | 8 | r | software expectation (access), inferred (role) | Address of the last memory error. `dobuserr_common` loads it (at 0xa800000020024118) and keeps bits 33:0 (mask built by `dsrl 0x1e` at 0xa800000020024fc8): that value is the first argument of `log_dimmerr` (call at 0xa800000020025000) and is compared with the decoded faulting address (at 0xa80000002002502c). `ecc_handler` loads it (at 0xa800000020028488) only when CAUSE bit 1 is set, masks the same 34 bits and compares address bits 22:6 with those of the word at +24 of its argument record, the word it formats with `cer_to_hex`. The monitor's scrub (`symmon.IP30`, load at 0xa80000002002772c) keeps bits 33:3 as the doubleword it rewrites, and the PROM does the same (load at 0xbfc51e7c, rewrite at 0xbfc51ed0), while its error printer shows the raw value (load at 0xbfc169f0). Bits 41:34 as a bank selector and bits 45:42 as flags were recorded in an earlier reading and are inferred. |
+| `0xa0` | BAD_MEM | 8 | r | software expectation (access), inferred (role) | Latched alongside MEM_ERR. `dobuserr_common` loads it (at 0xa800000020024128), keeps it in its frame and in the record at +208, and passes it unchanged as the fourth argument of `log_dimmerr` (call at 0xa800000020025000, argument loaded at 0xa800000020024ff8). The PROM prints it raw right after MEM_ERR (load at 0xbfc16a1c) and the diagnostic prints it as "bad memory data". Inferred: the data of the failing access. |
+| `0xa8` | PIU_ERR | 8 | r | software expectation | PIU register access error latch: bits 21:20 processor number, bits 19:3 offset of the register the access hit (`dobuserr_common` at 0xa800000020023f74). |
 | `0xb0` | MLAN_CLK_DIV | 8 | - | unknown | Listed by the diagnostic (mask 0x7f7f); no held code touches it. The public IP30 Linux HEART header defines the name and no code in that tree uses it. End state: unknown, no software dependency in anything held; reset value and role would need a PROM-monitor read right after reset on an Octane (hardware, not assumed here). |
 | `0xb8` | MLAN_CTL | 8 | rw | inferred | Listed by the diagnostic (mask 0xffc02); no held code touches it. The public OpenBSD SGI driver (`xheart.c`, same commit) is the one user found. It stores one 64-bit command word at 0xb8 with a pulse count shifted to bit 10 and a data count shifted to bit 2, polls bit 1 for completion, and returns bit 0 as the sampled wire level. Its timings: reset (pulse 500, data 65), read a bit (6, 13), write one (6, 110), write zero (80, 30). These are driver timings, not a HEART specification. The Linux header names the register and no code in that tree uses it. Reset value unknown; settling test for it: a PROM-monitor read right after reset on an Octane (hardware, not assumed here). |
-| `0x10000` | IMR0 | 8 | rw | established | Interrupt mask, one per processor at 0x10000 + 8n. `heart_mlreset` (at 0xa80000002003ed30) clears all four, then arms IMR[n] with bits 42+n, 46+n, 59+n and 63. `heart_imr_bits_rmw` (at 0xa80000002003e868) does read-modify-write under a compare-and-swap lock. |
-| `0x10008` | IMR1 | 8 | rw | established | As IMR0, processor 1, armed by `heart_mlreset` (at 0xa80000002003ed30). |
-| `0x10010` | IMR2 | 8 | rw | established | As IMR0, processor 2, armed by `heart_mlreset` (at 0xa80000002003ed30). |
-| `0x10018` | IMR3 | 8 | rw | established | As IMR0, processor 3, armed by `heart_mlreset` (at 0xa80000002003ed30). |
-| `0x10020` | SET_ISR | 8 | w | established | Doubleword stores of one bit, from three routines read in full. `sendintr` (`0xa800000020013a2c`) stores `1 << (n + 46)`, a 64-bit shift, to interrupt processor n. `debug_stop_all_cpus` (`0xa800000020013a48`) stores `1 << (42 + i)` for every processor i except the caller. `heart_set_cpu_intr` (`0xa800000020013f10`) stores `1 << a0` with a 32-bit variable shift (`sllv`), so the shift count wraps at 32 and vector 31 gives `0xffffffff80000000` (the 32-bit result is sign-extended), setting bits 31 to 63 together; it is correct for vectors 0 to 30 only; its one direct call (`0xa800000020049d98`, inside `pcibr_force_interrupt`) passes the sign-extended low halfword of what `xtalk_intr_vector_get` returned. Name from the public driver. |
-| `0x10028` | CLR_ISR | 8 | w | established (access), inferred (effect) | Every store is a doubleword holding one set bit, the ISR bit just serviced, so a store acknowledges that source (write-one-to-clear is inferred from the callers). `heart_intr` stores `1 << vector` before the handler for vectors 3 to 58 (at 0xa80000002003ff4c) and after it for vectors 0 to 2 (at 0xa80000002003ff0c); vectors 59 and above reach `buserror_intr` with no store. `heartclock_intr` (at 0xa80000002001824c) acknowledges bit 50. `clear_cpu_intr` (at 0xa80000002003ed2c) acknowledges bit 46+n, and the handlers at 0xa80000002003ec84 and 0xa80000002003ecc4 do the same for bits 46+n and 42+n, in the delay slots of their calls to `doacvec` and `debug`. `gfx_flow_alloc` (at 0xa80000002038f4e4) and `gfx_flow_dealloc` (at 0xa80000002038f624) acknowledge bits 1 and 2, the flow-control vectors. |
-| `0x10030` | ISR | 8 | r | established (access), inferred (role) | Pending interrupt bits. `chkdebug` (load at 0xa80000002003ece0) tests bit 42+n for its own processor and, when set, acknowledges it through CLR_ISR (at 0xa80000002003ed00) and calls `debug`. `dobuserr_common` (load at 0xa8000000200242d0) polls bit 46+n while it waits for the error lock another processor holds: when set it calls `heart_intr` with that one bit as the mask (call at 0xa8000000200242e0), otherwise it waits 5 microseconds and tries again (at 0xa800000020024a80). Inferred: the unmasked pending word, against IMSR as the masked one. |
-| `0x10038` | IMSR | 8 | r | established (access), inferred (role) | Read by `heart_intr` twice: at entry (load at 0xa80000002003febc) and again after each vector (load at 0xa80000002003ff10), each time ANDed with the mask in the routine's second argument; the loop ends when the result is zero, and `ffintr64` picks the vector from it. Inferred: the pending-and-enabled word. With two processors the per-reader meaning is the open question in [dual-processor.md](../../platforms/ip30/dual-processor.md) G6. |
-| `0x10040` | CAUSE | 8 | rw | established (access), inferred (role) | Error cause bits, named in the cause bits section. Every bus-error probe reads it and stores the same value back before the probed access: `badaddr` (load at 0xa80000002001c230, store at 0xa80000002001c234), and the same pair in `badaddr_val`, `wbadaddr`, `wbadaddr_val`, `earlybadaddr` and `baerror`; after the access it reads CAUSE again (at 0xa80000002001c2fc) and fails the probe when bit 16 is set. `dobuserr_common` copies it into the error record (load at 0xa800000020024068), writes back a computed set of cause bits (store at 0xa8000000200245fc), stores 1 before the memory scrub (at 0xa80000002002508c) and rereads it (at 0xa80000002002463c) to see whether a cause remains. `heart_mlreset` reads and stores it back (at 0xa80000002003ed74 and 0xa80000002003ed80). Inferred: bits clear when written back as read. |
+| `0x10000` | IMR0 | 8 | rw | software expectation | Interrupt mask, one per processor at 0x10000 + 8n. `heart_mlreset` (at 0xa80000002003ed30) clears all four, then arms IMR[n] with bits 42+n, 46+n, 59+n and 63. `heart_imr_bits_rmw` (at 0xa80000002003e868) does read-modify-write under a compare-and-swap lock. |
+| `0x10008` | IMR1 | 8 | rw | software expectation | As IMR0, processor 1, armed by `heart_mlreset` (at 0xa80000002003ed30). |
+| `0x10010` | IMR2 | 8 | rw | software expectation | As IMR0, processor 2, armed by `heart_mlreset` (at 0xa80000002003ed30). |
+| `0x10018` | IMR3 | 8 | rw | software expectation | As IMR0, processor 3, armed by `heart_mlreset` (at 0xa80000002003ed30). |
+| `0x10020` | SET_ISR | 8 | w | software expectation | Doubleword stores of one bit, from three routines read in full. `sendintr` (`0xa800000020013a2c`) stores `1 << (n + 46)`, a 64-bit shift, to interrupt processor n. `debug_stop_all_cpus` (`0xa800000020013a48`) stores `1 << (42 + i)` for every processor i except the caller. `heart_set_cpu_intr` (`0xa800000020013f10`) stores `1 << a0` with a 32-bit variable shift (`sllv`), so the shift count wraps at 32 and vector 31 gives `0xffffffff80000000` (the 32-bit result is sign-extended), setting bits 31 to 63 together; it is correct for vectors 0 to 30 only; its one direct call (`0xa800000020049d98`, inside `pcibr_force_interrupt`) passes the sign-extended low halfword of what `xtalk_intr_vector_get` returned. Name from the public driver. |
+| `0x10028` | CLR_ISR | 8 | w | software expectation (access), inferred (effect) | Every store is a doubleword holding one set bit, the ISR bit just serviced, so a store acknowledges that source (write-one-to-clear is inferred from the callers). `heart_intr` stores `1 << vector` before the handler for vectors 3 to 58 (at 0xa80000002003ff4c) and after it for vectors 0 to 2 (at 0xa80000002003ff0c); vectors 59 and above reach `buserror_intr` with no store. `heartclock_intr` (at 0xa80000002001824c) acknowledges bit 50. `clear_cpu_intr` (at 0xa80000002003ed2c) acknowledges bit 46+n, and the handlers at 0xa80000002003ec84 and 0xa80000002003ecc4 do the same for bits 46+n and 42+n, in the delay slots of their calls to `doacvec` and `debug`. `gfx_flow_alloc` (at 0xa80000002038f4e4) and `gfx_flow_dealloc` (at 0xa80000002038f624) acknowledge bits 1 and 2, the flow-control vectors. |
+| `0x10030` | ISR | 8 | r | software expectation (access), inferred (role) | Pending interrupt bits. `chkdebug` (load at 0xa80000002003ece0) tests bit 42+n for its own processor and, when set, acknowledges it through CLR_ISR (at 0xa80000002003ed00) and calls `debug`. `dobuserr_common` (load at 0xa8000000200242d0) polls bit 46+n while it waits for the error lock another processor holds: when set it calls `heart_intr` with that one bit as the mask (call at 0xa8000000200242e0), otherwise it waits 5 microseconds and tries again (at 0xa800000020024a80). Inferred: the unmasked pending word, against IMSR as the masked one. |
+| `0x10038` | IMSR | 8 | r | software expectation (access), inferred (role) | Read by `heart_intr` twice: at entry (load at 0xa80000002003febc) and again after each vector (load at 0xa80000002003ff10), each time ANDed with the mask in the routine's second argument; the loop ends when the result is zero, and `ffintr64` picks the vector from it. Inferred: the pending-and-enabled word. With two processors the per-reader meaning is the open question in [dual-processor.md](../../platforms/ip30/dual-processor.md) G6. |
+| `0x10040` | CAUSE | 8 | rw | software expectation (access), inferred (role) | Error cause bits, named in the cause bits section. Every bus-error probe reads it and stores the same value back before the probed access: `badaddr` (load at 0xa80000002001c230, store at 0xa80000002001c234), and the same pair in `badaddr_val`, `wbadaddr`, `wbadaddr_val`, `earlybadaddr` and `baerror`; after the access it reads CAUSE again (at 0xa80000002001c2fc) and fails the probe when bit 16 is set. `dobuserr_common` copies it into the error record (load at 0xa800000020024068), writes back a computed set of cause bits (store at 0xa8000000200245fc), stores 1 before the memory scrub (at 0xa80000002002508c) and rereads it (at 0xa80000002002463c) to see whether a cause remains. `heart_mlreset` reads and stores it back (at 0xa80000002003ed74 and 0xa80000002003ed80). Inferred: bits clear when written back as read. |
 | `0x20000` | COUNT | 8, 4 | r | inferred | Free-running timer; the kernel clock code reads it as a doubleword and `_get_timestamp` reads the low word at 0x20004. Width of the counter inferred 52 bits by the public driver only. The OpenBSD SGI HEART driver (`xheart.c`, same commit) reads the counter as a doubleword, truncates it to 32 bits, and sets the timecounter frequency to 12.5 MHz; its header comment says the clock is 400 MHz with the counter at 1/32 of it. Software expectations, not a measured rate. |
-| `0x20004` | COUNT, low word | 4 | r | established (access), inferred (role) | `_get_timestamp` (at 0xa800000020011328, read in full) is two instructions: it builds `0xffffffffaff20000` and returns a zero-extending word load from offset +4 (load at 0xa800000020011330), so the caller receives the low 32 bits of the free-running timer, the half of the big-endian doubleword at the higher address. The kernel clock routines (for example `counter_intr`, load at 0xa800000020014400) read the full doubleword at `0x20000` instead. |
+| `0x20004` | COUNT, low word | 4 | r | software expectation (access), inferred (role) | `_get_timestamp` (at 0xa800000020011328, read in full) is two instructions: it builds `0xffffffffaff20000` and returns a zero-extending word load from offset +4 (load at 0xa800000020011330), so the caller receives the low 32 bits of the free-running timer, the half of the big-endian doubleword at the higher address. The kernel clock routines (for example `counter_intr`, load at 0xa800000020014400) read the full doubleword at `0x20000` instead. |
 | `0x30000` | COMPARE | 8 | - | unknown | Listed by the diagnostic as read-write tested with mask 0xffffff; no kernel, PROM or monitor code touches it (the constant-address fold over the PROMs, `ide` and `symmon` described under the unreached registers finds none). End state: unknown, no software dependency in anything held; whether it is a timer-compare register, its reset value and what it does on a match would need a PROM-monitor read of it and the interrupt-status register while COUNT passes a written value, on an Octane (hardware, not assumed here). The role by the public driver's name is not evidence. |
-| `0x40000` | TRIGGER | 8 | w | unknown (role) | Written twice by the PROM, once in each copy of one routine (`IP30prom.bin`, 6.5.30: stores at `0xbfc00da0` and `0xbfc00da8`, routine `0xbfc00d40` to `0xbfc00db0`; copy at `0xbfc31130`, `0xbfc31138`), read in full with `hostfacts.py` (established): both stores write caller-supplied register values (the second and third argument registers), back to back, the second in the delay slot of a branch on a saved-register flag; the routine is entered only when bit 6 of a word read at `0xbf000104` is clear, otherwise it tail-jumps to `0xbfc17934`. The callers pass exception state: the five entry points at `0xbfc00d5c` to `0xbfc00d98` load CP0 Cause (or CacheErr for a cache error) into the second argument and EPC (or ErrorEPC) into the third, so the two stores write Cause then EPC (established, `IP30prom.bin` 6.5.30; the matching source handler agrees). What HEART does with a write, and what the word at `0xbf000104` is, are unknown; see [platforms/ip30/dual-processor.md](../../platforms/ip30/dual-processor.md), section G9. |
-| `0x50000` | PRID | 8 | r | established | Number of the processor doing the read: `getcpuid` (at 0xa800000020011334) and `VEC_dbe` (at 0xa800000020026960) use it as an index 0 to 3 into the per-processor interrupt mask. |
-| `0x60000` | SYNC | 8 | r | established (access), inferred (role) | Read six times, all in the `dobuserr_common` memory-scrub path, each one in a step of the scrub: after the store of 1 to CAUSE (at 0xa800000020025090), after the uncached read of the failing location and the CAUSE read-back (at 0xa8000000200250a4), after the MEM_ARB store (at 0xa8000000200250cc), after the rewrite loop (at 0xa8000000200250f0), after the cache flush and before the MEM_ARB restore (at 0xa800000020025114) and after that restore (at 0xa800000020025128). None of the six loaded values is used by the instructions that follow. Inferred: an ordering read that forces the preceding stores out; nothing here shows it orders between processors. |
-| `0x100000` | WID_ID | 8, 4 | r | established | Widget identification word, in the low word at widget offset 4: bits 31:28 revision (`heart_rev`), bits 27:12 part number and bits 11:1 manufacturer number (`heart_startup`, same layout for every widget it probes). |
+| `0x40000` | TRIGGER | 8 | w | unknown (role) | Written twice by the PROM, once in each copy of one routine (`IP30prom.bin`, 6.5.30: stores at `0xbfc00da0` and `0xbfc00da8`, routine `0xbfc00d40` to `0xbfc00db0`; copy at `0xbfc31130`, `0xbfc31138`), read in full with `hostfacts.py` (software expectation): both stores write caller-supplied register values (the second and third argument registers), back to back, the second in the delay slot of a branch on a saved-register flag; the routine is entered only when bit 6 of a word read at `0xbf000104` is clear, otherwise it tail-jumps to `0xbfc17934`. The callers pass exception state: the five entry points at `0xbfc00d5c` to `0xbfc00d98` load CP0 Cause (or CacheErr for a cache error) into the second argument and EPC (or ErrorEPC) into the third, so the two stores write Cause then EPC (software expectation, `IP30prom.bin` 6.5.30; the matching source handler agrees). What HEART does with a write, and what the word at `0xbf000104` is, are unknown; see [platforms/ip30/dual-processor.md](../../platforms/ip30/dual-processor.md), section G9. |
+| `0x50000` | PRID | 8 | r | software expectation | Number of the processor doing the read: `getcpuid` (at 0xa800000020011334) and `VEC_dbe` (at 0xa800000020026960) use it as an index 0 to 3 into the per-processor interrupt mask. |
+| `0x60000` | SYNC | 8 | r | software expectation (access), inferred (role) | Read six times, all in the `dobuserr_common` memory-scrub path, each one in a step of the scrub: after the store of 1 to CAUSE (at 0xa800000020025090), after the uncached read of the failing location and the CAUSE read-back (at 0xa8000000200250a4), after the MEM_ARB store (at 0xa8000000200250cc), after the rewrite loop (at 0xa8000000200250f0), after the cache flush and before the MEM_ARB restore (at 0xa800000020025114) and after that restore (at 0xa800000020025128). None of the six loaded values is used by the instructions that follow. Inferred: an ordering read that forces the preceding stores out; nothing here shows it orders between processors. |
+| `0x100000` | WID_ID | 8, 4 | r | software expectation | Widget identification word, in the low word at widget offset 4: bits 31:28 revision (`heart_rev`), bits 27:12 part number and bits 11:1 manufacturer number (`heart_startup`, same layout for every widget it probes). |
 | `0x100008` | WID_STAT | 8 | - | read after firmware init **established** for one machine; reset value and bit meanings unknown | A 64-bit read of the widget block's `+0x8` slot (`0x9000000018000008`, PROM monitor `dump -d -x`) on an Octane2 with HEART revision F returned `0x0000000000000060`: bits 6 and 5 set, the diagnostic's bits 4:0 clear. An owner capture taken after firmware initialisation, so it rules values out but is not a reset value, and says nothing about an Octane's HEART revision. Listed by the diagnostic (mask 0xffff001f); no held code touches it. The public OpenBSD common widget header (`widget.h`, same commit) names offset 0x08 `WIDGET_STATUS` for every widget and gives no HEART meaning; the Linux tree does not define it. Name inferred, contents unknown. End state: unknown, no software dependency in anything held; settling test: a PROM-monitor read right after reset on an Octane (hardware, not assumed here). |
 | `0x100010` | WID_ERR_UPPER | 4 | r | inferred | Failing-request address, upper part: the kernel reads the low word (offset 0x14), the PROM the word at 0x10; low 16 bits joined with WID_ERR_LOWER form a 48-bit address in `dobuserr_common`. |
 | `0x100018` | WID_ERR_LOWER | 4 | r | inferred | Failing-request address, lower 32 bits (kernel reads offset 0x1c). |
@@ -101,11 +101,11 @@ CLR_ISR, ISR, IMSR, COUNT, TRIGGER, PRID and SYNC are printed by no held file an
 | `0x100040` | WID_ERR_CMDWORD | 8, 4 | rw | inferred | Command word of the failing request. Cleared before every probed access; the kernel reads it as a word at offset 0x44 and takes a read/write flag from bit 7, a command code from bits 7:0 and a source widget from bits 27:24. |
 | `0x100048` | WID_LLP | 8 | - | unknown | Listed by the diagnostic (mask 0x3ffffff); no held code touches it. The public OpenBSD common widget header names offset 0x48 `WIDGET_LLP_CFG`; no HEART meaning is given. By the common widget register block it would be the widget's link-layer control (inferred for HEART, a sibling hypothesis only). End state: unknown, no software dependency in anything held; settling test: a PROM-monitor read right after reset on an Octane (hardware, not assumed here). |
 | `0x100050` | WID_TARG_FLUSH | 8 | - | unknown | Listed by the diagnostic (mask 0xffffffff); no held code touches it. The public OpenBSD common widget header names offset 0x50 `WIDGET_TFLUSH`; no HEART meaning is given. By the common widget register block it would be the widget's target flush (inferred for HEART, a sibling hypothesis only). End state: unknown, no software dependency in anything held; settling test: a PROM-monitor read right after reset on an Octane (hardware, not assumed here). |
-| `0x100060` | WID_ERR_TYPE | 8, 4 | rw | established | Widget error type bits; names and positions from the monitor decode table (see the widget error section). Written back with the value just read after each probe. |
+| `0x100060` | WID_ERR_TYPE | 8, 4 | rw | software expectation | Widget error type bits; names and positions from the monitor decode table (see the widget error section). Written back with the value just read after each probe. |
 | `0x100068` | WID_ERR_MASK | 8 | w | inferred | `heart_mlreset` stores 0x3ff62c07. Role inferred from the name: error types whose bit is set are enabled. |
-| `0x100070` | WID_PIO_ERR_UPPER | 8, 4 | r | established | Failed PIO latch: bits 7:0 address bits 39:32, bits 23:22 processor number, bit 15 a read-or-write flag (sense inferred). |
-| `0x100078` | WID_PIO_ERR_LOWER | 8, 4 | r | established | Failed PIO latch: address bits 31:0. |
-| `0x100090` | WID_PIO_RTO_ADDR | 8, 4 | r | established | PIO read timeout latch: bits 19:18 processor number, bits 15:12 widget port, bits 11:0 address bits 23:12. |
+| `0x100070` | WID_PIO_ERR_UPPER | 8, 4 | r | software expectation | Failed PIO latch: bits 7:0 address bits 39:32, bits 23:22 processor number, bit 15 a read-or-write flag (sense inferred). |
+| `0x100078` | WID_PIO_ERR_LOWER | 8, 4 | r | software expectation | Failed PIO latch: address bits 31:0. |
+| `0x100090` | WID_PIO_RTO_ADDR | 8, 4 | r | software expectation | PIO read timeout latch: bits 19:18 processor number, bits 15:12 widget port, bits 11:0 address bits 23:12. |
 
 `MEMCFG0` to `MEMCFG3` need two access widths: the PROM reads and writes the first two as doublewords, and word
 reads at `0x20 + 4k` appear in four images.
@@ -129,22 +129,22 @@ diagnostic names bit 16 `WIDGET_ERR`. Both tables agree on every position.
 
 | Bit | Kernel name | Monitor name | Grade |
 |---|---|---|---|
-| 63:60 | PE_SysCorErr3 to 0 | PE_SYS_COR_ERR_3 to 0 | established |
-| 44 | PIOWDB_OV | PIOWDB_OFLOW | established |
-| 43 | PIORWRB_OV | PIORWRB_OFLOW | established |
-| 42 | PIUR_AccessErr | PIU_REG_ACC_ERR | established |
-| 41 | BadSysWrErr | SYSAD_WR_ERR | established |
-| 40 | BadSysRdErr | SYSAD_RD_ERR | established |
-| 39:36 | SysStateErrProc3 to 0 | SYSSTATE_ERR_3 to 0 | established |
-| 35:32 | SysCmdErrProc3 to 0 | SYSCMD_ERR_3 to 0 | established |
-| 31:28 | NCorSysErrProc3 to 0 | NCOR_SYSAD_ERR_3 to 0 | established |
-| 27:24 | CorSysErrProc3 to 0 | COR_SYSAD_ERR_3 to 0 | established |
-| 23:20 | DataElmntErrProc3 to 0 | DATA_ELMNT_ERR_3 to 0 | established |
-| 16 | WidgetError | WIDGET_ERR | established |
-| 7:4 | MemAddrErrProc3 to 0 | MEM_ADDR_ERR_3 to 0 | established |
-| 2 | MemAddrErrIO | MEM_ADDR_ERR_IO | established |
-| 1 | NCorMemErr | NCOR_MEM_ERR | established |
-| 0 | CorMemErr | COR_MEM_ERR | established |
+| 63:60 | PE_SysCorErr3 to 0 | PE_SYS_COR_ERR_3 to 0 | software expectation |
+| 44 | PIOWDB_OV | PIOWDB_OFLOW | software expectation |
+| 43 | PIORWRB_OV | PIORWRB_OFLOW | software expectation |
+| 42 | PIUR_AccessErr | PIU_REG_ACC_ERR | software expectation |
+| 41 | BadSysWrErr | SYSAD_WR_ERR | software expectation |
+| 40 | BadSysRdErr | SYSAD_RD_ERR | software expectation |
+| 39:36 | SysStateErrProc3 to 0 | SYSSTATE_ERR_3 to 0 | software expectation |
+| 35:32 | SysCmdErrProc3 to 0 | SYSCMD_ERR_3 to 0 | software expectation |
+| 31:28 | NCorSysErrProc3 to 0 | NCOR_SYSAD_ERR_3 to 0 | software expectation |
+| 27:24 | CorSysErrProc3 to 0 | COR_SYSAD_ERR_3 to 0 | software expectation |
+| 23:20 | DataElmntErrProc3 to 0 | DATA_ELMNT_ERR_3 to 0 | software expectation |
+| 16 | WidgetError | WIDGET_ERR | software expectation |
+| 7:4 | MemAddrErrProc3 to 0 | MEM_ADDR_ERR_3 to 0 | software expectation |
+| 2 | MemAddrErrIO | MEM_ADDR_ERR_IO | software expectation |
+| 1 | NCorMemErr | NCOR_MEM_ERR | software expectation |
+| 0 | CorMemErr | COR_MEM_ERR | software expectation |
 
 MODE has a matching set of error-enable bits (monitor table at `0x47ca0`, low word): bit 10 BAD_SYSWR_ERE, 9
 BAD_SYSRD_ERE, 8 SYSSTATE_ERE, 7 SYSCMD_ERE, 6 NCOR_SYS_ERE, 5 COR_SYS_ERE, 4 DATA_ELMNT_ERE, 3 MEM_ADDR_PROC_ERE,
@@ -155,7 +155,7 @@ the names, except bit 22 (below).
 
 Linux's public header for this chip (`arch/mips/include/asm/sgi/heart.h` at db2ddb87143519e20a95aa36c60b36107b736a58)
 names the same bits BAD_SYSRD_ERR (40), BAD_SYSWR_ERR (41), PIUR_ACC_ERR (42), WIDGET_ERR (16), PIORWRB_OFLOW (43) and
-PIOWDB_OFLOW (44). The positions agree with the table above. Names and positions: established.
+PIOWDB_OFLOW (44). The positions agree with the table above. Names and positions: software expectation.
 
 ## Widget error type bits (established names)
 
@@ -170,12 +170,12 @@ XBAR_CREDIT_UNDER, 29 XBAR_CREDIT_OVER. The expansion of "WCR" is not read.
 Vector names by ISR bit: 63 HEART_EXC, 62 to 59 BERR3 to BERR0, 58 XBOW, 57 BASEIO, 56 to 51 WIDE to WID9 (widgets
 14 to 9), 50 TIMER, 49 to 46 IPI3 to IPI0, 45 to 42 DBG3 to DBG0, 41 POWER, 40 ACFAIL, 15 ETHER, 14 SERIAL, 2 FC1,
 1 FC0, 0 IRQ; the other bits print as `vecN`. The kernel agrees on the processor-specific groups: `heart_mlreset`
-arms IMR[n] with bits 42+n (DBG), 46+n (IPI), 59+n (BERR) and 63 (HEART_EXC). Priority levels (bit 63 to 51 level 4, 50 level 3, 49 to 32 level 2, 31 to 16 level 1, 15 to 0 level 0) are **established** from the IRIX 6.5.7 HEART header (IRIX source tree): `HEART_INT_LEVEL4` to `HEART_INT_LEVEL0` give the same bit ranges. Which pin each level drives: level 4 drives Cause IP6 (bit 14), 3 IP5, 2 IP4, 1 IP3, 0 IP2. The IRIX header's "IP7" for level 4 numbers the pins from one (its own "IBIT7"); the Linux header says IP6, and the kernel's probe routines test Cause bit 14 for the level-4 bus error (see [dual-processor.md](../../platforms/ip30/dual-processor.md) G5).
+arms IMR[n] with bits 42+n (DBG), 46+n (IPI), 59+n (BERR) and 63 (HEART_EXC). Priority levels (bit 63 to 51 level 4, 50 level 3, 49 to 32 level 2, 31 to 16 level 1, 15 to 0 level 0) are **software expectation** from the IRIX 6.5.7 HEART header (IRIX source tree): `HEART_INT_LEVEL4` to `HEART_INT_LEVEL0` give the same bit ranges. Which pin each level drives: level 4 drives Cause IP6 (bit 14), 3 IP5, 2 IP4, 1 IP3, 0 IP2. The IRIX header's "IP7" for level 4 numbers the pins from one (its own "IBIT7"); the Linux header says IP6, and the kernel's probe routines test Cause bit 14 for the level-4 bus error (see [dual-processor.md](../../platforms/ip30/dual-processor.md) G5).
 
 Linux's header at the same commit names the level-4 vectors `HEART_L4_INT_XWID_ERR_9` to `XWID_ERR_F` for 51 to 57 (so
 57 is `XWID_ERR_F`, where the monitor says BASEIO), `XWID_ERR_XBOW` for 58, `CPU_BUS_ERR_0` to `_3` for 59 to 62 and
-`HEART_EXCP` for 63. `HEART_L4_INT_MASK` is 0xfff8000000000000 (bits 63 to 51) on processor pin IP6. Names: established
-from the Linux header. Vector 57 is the error vector of widget 15, which is the base I/O widget on an Octane: the allocator gives a widget's error interrupt the vector `51 + ((widget + 7) & 7)`, so widget 15 gets 57 (established, IRIX 6.5.7 source), and the Bridge of the base I/O board sits at widget 15 (its flash-enable register is at `0x1f000024`, [flash](../../platforms/ip30/flash.md)). The monitor's BASEIO and Linux's XWID_ERR_F therefore name the same vector.
+`HEART_EXCP` for 63. `HEART_L4_INT_MASK` is 0xfff8000000000000 (bits 63 to 51) on processor pin IP6. Names: software expectation
+from the Linux header. Vector 57 is the error vector of widget 15, which is the base I/O widget on an Octane: the allocator gives a widget's error interrupt the vector `51 + ((widget + 7) & 7)`, so widget 15 gets 57 (software expectation, IRIX 6.5.7 source), and the Bridge of the base I/O board sits at widget 15 (its flash-enable register is at `0x1f000024`, [flash](../../platforms/ip30/flash.md)). The monitor's BASEIO and Linux's XWID_ERR_F therefore name the same vector.
 
 ### Which vector IRIX gives a device interrupt (6.5.30 kernel, read in the listing)
 
@@ -284,7 +284,7 @@ no flash field and no shipped software selects it, and where the word comes from
 through HEART, Xbow and Bridge, and the search of every shipped IP30 object for any use of byte order, are in
 [platforms/ip30/reset-byte-order.md](../../platforms/ip30/reset-byte-order.md) (sections 1, 5 and 6).
 
-Established: `heart_mlreset` (above) is the kernel's whole reset of interrupt masks and widget error state.
+Software expectation: `heart_mlreset` (above) is the kernel's whole reset of interrupt masks and widget error state.
 Unknown: reset values of all registers (no held code reads a register to compare it with a reset value; the
 diagnostic's "Heart cause was not reset" and "Heart ISR was not reset" messages say CAUSE and ISR are expected to
 read zero after its reset routine, which is a statement about the diagnostic).
@@ -345,93 +345,93 @@ Conflicts:
 Each routine below was read in full from the shipped `heart.o` at the address given. The entries describe the instructions as
 issued, including delay slots, which run before the branch or call they belong to.
 
-- `heart_intr_alloc` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x11ec`, 28 bytes, read in full, established): saves `ra` in a
+- `heart_intr_alloc` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x11ec`, 28 bytes, read in full, software expectation): saves `ra` in a
   16-byte frame, calls `do_heart_intr_alloc` at `0x11f4` with `a0` to `a2` unchanged and `a3` set to 0 in the call's delay slot, and
   returns that call's result in `v0`. The only other instructions restore `ra` and the stack pointer.
-- `heart_intr_alloc_nothd` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x1208`, 28 bytes, read in full, established): the same frame
+- `heart_intr_alloc_nothd` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x1208`, 28 bytes, read in full, software expectation): the same frame
   and call as `heart_intr_alloc`, calling `do_heart_intr_alloc` at `0x1210` with `a3` set to 1 at `0x1214`. It returns that call's
   result in `v0`.
-- `heart_intr_bits_free` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x120`, 32 bytes, read in full, established): ORs `a0` into the
+- `heart_intr_bits_free` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x120`, 32 bytes, read in full, software expectation): ORs `a0` into the
   64-bit word `heart_ivec_free` with an `lld`/`scd` pair at `0x124` and `0x12c`. The `beql` at `0x130` repeats the pair while the `scd`
   flag left in `v1` is zero. It makes no calls. `v0` holds the address of `heart_ivec_free` on return, not a status.
-- `heart_intr_bits_take` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x140`, 36 bytes, read in full, established): clears the bits set
+- `heart_intr_bits_take` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x140`, 36 bytes, read in full, software expectation): clears the bits set
   in `a0` from `heart_ivec_free`. It inverts `a0` at `0x144` and ANDs the result into the word with an `lld`/`scd` pair at `0x148` and
   `0x150`. The `beql` at `0x154` repeats the pair while the `scd` flag left in `a0` is zero. It makes no calls and returns the address
   of `heart_ivec_free` in `v0`.
-- `heart_intr_free` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x1224`, 60 bytes, read in full, established): reads the byte at offset
+- `heart_intr_free` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x1224`, 60 bytes, read in full, software expectation): reads the byte at offset
   5 of the record in `a0`. It calls `heart_intr_bits_free` at `0x123c` with `1 << byte`, the shift done by the `dsllv` in the call's
   delay slot. It then restores the record pointer and calls `kmem_free` at `0x1248` with `a1` 48 (0x30). It returns `kmem_free`'s
   result.
-- `heart_intr_bit_alloc` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x164`, 168 bytes, read in full, established): ANDs the request
+- `heart_intr_bit_alloc` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x164`, 168 bytes, read in full, software expectation): ANDs the request
   in `a0` with the word `heart_ivec_free`. If nothing requested is free it returns -1 from `0x204` (the delay slot at `0x208` sets
   `v0`). Otherwise `a4` becomes the lowest requested free bit, `a3 & -a3`, formed at `0x170` to `0x17c`. An `lld`/`scd` pair at `0x184`
   to `0x190` clears that bit from the word. If the `lld` value no longer has the bit set, the branch at `0x1a0` reloads the word at
   `0x1a4` and starts again at `0x16c`. After a claim, two shift loops count the position of the single set bit of `a4` into `v0`: 8-bit
   steps from `0x1a8` to `0x1d0`, then 1-bit steps from `0x1d4` to `0x1f8`, so the result is the bit number of `a4`.
-- `heart_error_handler` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x15fc`, 52 bytes, read in full, established): returns 0 when `a2`
+- `heart_error_handler` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x15fc`, 52 bytes, read in full, software expectation): returns 0 when `a2`
   is zero (`v0` is set to 0 at `0x1600` and the `beq` at `0x160c` jumps to the return at `0x1628`). When `a2` is nonzero it loads the
   pointer at `gp-30712`, adds 160 in the call's delay slot, and calls `ioerror_dump` at `0x1618` with that address as `a0`. After the
   call it sets `v0` to 10 at `0x1624`, so the routine returns 10 on that path.
-- `heart_rev` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x1978`, 40 bytes, read in full, established): returns the cached word
+- `heart_rev` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x1978`, 40 bytes, read in full, software expectation): returns the cached word
   `the_heart_rev` when it is zero or positive (the `bltz` at `0x197c` is not taken). When the cached word is negative it loads the
   pointer `0x9000000018000004` from the literal pool at `gp-30672`, reads the word at that address, shifts it right by 28, stores the
   result to `the_heart_rev` in the delay slot of the return at `0x1998`, and returns it. The word read is the widget identification
   word at widget offset 4.
-- `heart_widget_num` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x83c`, 40 bytes, read in full, established): calls
+- `heart_widget_num` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x83c`, 40 bytes, read in full, software expectation): calls
   `xwidget_info_get` at `0x844` with its argument unchanged, passes the result as the argument of `xwidget_info_id_get` at `0x84c`
   (the move at `0x850` sets `a0` from `v0`), and returns that call's result masked to its low byte (`andi` at `0x858`).
-- `clear_cpu_intr` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x4b0`, 24 bytes, read in full, established): builds `1 << (a0 + 46)` in
+- `clear_cpu_intr` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x4b0`, 24 bytes, read in full, software expectation): builds `1 << (a0 + 46)` in
   `at` with `dsllv` and stores the doubleword to `0xffffffffaff10028`, the register at HEART offset `0x10028` (the register the table
   above calls CLR_ISR). It makes no calls and returns with `v0` holding `0xffffffffaff10000`.
-- `heart_intr_swlevel_to_hwlevel` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x20c`, 84 bytes, read in full, established): when
+- `heart_intr_swlevel_to_hwlevel` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x20c`, 84 bytes, read in full, software expectation): when
   `a0` is negative it calls `cmn_err` at `0x24c` and returns -1. Otherwise it returns 2 when `a0` is at or above
   `swlevel_thread_hi`, 1 when `a0` is at or above `swlevel_thread_med` but below `swlevel_thread_hi`, and 0 when `a0` is below
   `swlevel_thread_med`.
-- `heart_addr_xio_to_kva` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xa28`, 56 bytes, read in full, established): calls
+- `heart_addr_xio_to_kva` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xa28`, 56 bytes, read in full, software expectation): calls
   `heart_addr_xio_to_phys` at `0xa30` with its argument unchanged. A zero result is returned as zero (the `beq` at `0xa40` jumps to
   `0xa58`). A nonzero result is ORed with `0x9000000000000000`, which the code builds as -7 shifted left by 60 (`dsll32` by 28 at
   `0xa48`), and returned.
-- `heart_intr_cpu_get` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x13a4`, 28 bytes, read in full, established): loads the halfword at
+- `heart_intr_cpu_get` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x13a4`, 28 bytes, read in full, software expectation): loads the halfword at
   `a0 + 36`, scales it by 16, and adds it to the `pdaindr` array base (the pointer is at `gp-30688`). It loads the doubleword at element
   offset 8 and returns the word at offset 1764 of that pointer. It makes no calls.
-- `heart_piomap_free` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xb20`, 28 bytes, read in full, established): calls `kmem_free` at
+- `heart_piomap_free` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xb20`, 28 bytes, read in full, software expectation): calls `kmem_free` at
   `0xb28` with `a0` unchanged and `a1` 40 (0x28), and returns its result.
-- `heart_dmamap_free` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xc10`, 28 bytes, read in full, established): calls `kmem_free` at
+- `heart_dmamap_free` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xc10`, 28 bytes, read in full, software expectation): calls `kmem_free` at
   `0xc18` with `a0` unchanged and `a1` 12 (0xc), and returns its result.
 
-- `heart_intr_cpuid_get` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x13c0`, 8 bytes, read in full, established): returns the
+- `heart_intr_cpuid_get` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x13c0`, 8 bytes, read in full, software expectation): returns the
   sign-extended halfword at `a0 + 36`, the field that `heart_intr_cpu_get` above reads as its processor index. It makes no calls.
-- `heart_piomap_addr` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xb3c`, 20 bytes, read in full, established): returns
+- `heart_piomap_addr` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xb3c`, 20 bytes, read in full, software expectation): returns
   `a1 + [a0+24] - [a0+8]`. It loads the doublewords at `a0 + 24` and `a0 + 8`, adds `a1` to the first, subtracts the second and
   returns the difference in `v0`. It makes no calls.
-- `heart_dmamap_addr` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xc2c`, 32 bytes, read in full, established): sets `a0` from `a1`
+- `heart_dmamap_addr` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xc2c`, 32 bytes, read in full, software expectation): sets `a0` from `a1`
   and `a1` from `a2` before its call, then calls `heart_addr_phys_to_xio` at `0xc38` with those two values. It returns that call's
   result in `v0`, and keeps `ra` in a 16-byte frame.
-- `heart_init` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x5b0`, 44 bytes, read in full, established): calls
+- `heart_init` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x5b0`, 44 bytes, read in full, software expectation): calls
   `xwidget_driver_register` at `0x5c8` with `a0` 0xc001, `a1` 54 (0x36), `a3` 0, and `a2` set to the pointer in the small-data pool
   at `gp-30712` plus 96 (the `daddiu` in the call's delay slot at `0x5cc`). It returns that call's result.
-- `heart_intr_disconnect` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x1334`, 112 bytes, read in full, established): reads the
+- `heart_intr_disconnect` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x1334`, 112 bytes, read in full, software expectation): reads the
   doubleword at `a0 + 24`, the byte at `a0 + 5` (the vector) and the halfword at `a0 + 36` (the processor). It calls
   `heart_imr_bits_rmw` at `0x135c` with the processor, `1 << vector` (the `dsllv` in the delay slot) and `a2` 0. It then writes the
   vector's table entry, which is `heart_ivec` (from the small-data pool) plus `vector << 6`: `heart_stray_intr` at offset 0 and the
   vector number at offset 8 (`0x1374` to `0x137c`). If the doubleword read from `a0 + 24` is nonzero it calls that pointer at `0x1394`
   with the original `a0`, and returns that call's result. Otherwise it returns `heart_imr_bits_rmw`'s result.
 
-- `heart_provider_startup` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x13c8`, 8 bytes, read in full, established):
+- `heart_provider_startup` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x13c8`, 8 bytes, read in full, software expectation):
   the whole body is `jr ra` at `0x13c8` with a nop in its delay slot at `0x13cc`. Nothing is stored and no call is
   made, so the caller's `v0` is what it returns.
-- `heart_provider_shutdown` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x13d0`, 28 bytes, read in full, established):
+- `heart_provider_shutdown` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x13d0`, 28 bytes, read in full, software expectation):
   opens a 16-byte frame and saves `ra` at `0(sp)` (`sd` at `0x13d4`). It calls `xtalk_provider_unregister` at `0x13d8`
   with `a0` unchanged from entry, restores `ra` at `0x13e0`, and returns the callee's result in `v0`. The frame is
   popped in the delay slot of the `jr` at `0x13e4`.
-- `heart_error_devenable` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x179c`, 8 bytes, read in full, established):
+- `heart_error_devenable` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x179c`, 8 bytes, read in full, software expectation):
   the `jr ra` at `0x179c` carries `or v0,zero,zero` in its delay slot at `0x17a0`, so the constant 0 is the return
   value. The routine makes no call.
-- `heart_intrd` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x17a4`, 52 bytes, read in full, established): saves `ra`
+- `heart_intrd` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x17a4`, 52 bytes, read in full, software expectation): saves `ra`
   and `s8` in a 16-byte frame and keeps the record pointer in `s8`. It loads the doubleword at record offset 0 into
   `at` and calls through `at` at `0x17b8`, with `a0` set from the doubleword at record offset 8 by the call's delay
   slot. It then calls `ipsema` at `0x17c0` with `a0` set to record plus 32, and returns `ipsema`'s result.
-- `heart_intrd_start` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x17d8`, 124 bytes, read in full, established):
+- `heart_intrd_start` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x17d8`, 124 bytes, read in full, software expectation):
   calls `setmustrun` at `0x17e8` with `a0` set from the halfword at record offset 16. It calls `xthread_set_func` at
   `0x17f8` with `a1` set to `heart_intrd` (the pointer at `gp-30680`) and `a2` set to the record. It calls
   `fetch_kname` at `0x1804` with the doubleword at record offset 0 as `a0` and the bottom of its frame as `a1`.
@@ -439,102 +439,102 @@ issued, including delay slots, which run before the branch or call they belong t
   An `ll`/`sc` pair at `0x1828` and `0x1830` ORs 0x400 into the word at record offset 24. The branch-likely `beql` at
   `0x1834` repeats that pair only when `sc` fails. The routine ends with `ipsema` at `0x183c` on record plus 32 and
   returns its result.
-- `heart_intr_prealloc` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xfcc`, 92 bytes, read in full, established):
+- `heart_intr_prealloc` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xfcc`, 92 bytes, read in full, software expectation):
   saves the entry `a2`, `a3` and `a4` in a 48-byte frame, keeps the entry `a1` in `s8`, and calls
   `heart_intr_bits_take` at `0xfec` with `1` shifted left by the entry `a1` (the `dsllv` in the delay slot). It then
   calls through `a5`, which holds the entry `a2`, at `0x1010`. That call gets `a0` from the entry `a3`, `a1` from the
   entry `a4`, `a2` as the low four bits of the doubleword at `0xffffffffaff00080`, `a3` 128, and `a4` from the entry
   `a1`. The routine returns the indirect call's result.
-- `heart_mp_intr_init` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x56c`, 68 bytes, read in full, established): a
+- `heart_mp_intr_init` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x56c`, 68 bytes, read in full, software expectation): a
   leaf routine with no frame and no call. From the entry `a0` it forms three single bits, at `a0+42`, `a0+46` and
   `a0+59` (each `dsllv` uses the shift count modulo 64), and ORs in bit 63 (`dsll32` by 31 of -1). The doubleword it
   stores is the OR of those four bits. The store goes to `0xffffffffaff10000` plus `8 * a0` (`dsll` by 3 at `0x578`,
   `daddu` at `0x5a0`), in the delay slot of the `jr ra` at `0x5a8`.
-- `heart_cpu_intr` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x3fc`, 56 bytes, read in full, established): loads the
+- `heart_cpu_intr` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x3fc`, 56 bytes, read in full, software expectation): loads the
   halfword at `0xffffffffffffc3a0`, adds 46, and shifts `1` left by that value. The `sd` in the delay slot of `jal
   doacvec` at `0x418` writes the result to `0xffffffffaff10028`, the offset-0x10028 register that `clear_cpu_intr`
   also writes. It then calls `doactions` at `0x420` and returns its result.
-- `heart_debug_intr` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x434`, 56 bytes, read in full, established): the
+- `heart_debug_intr` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x434`, 56 bytes, read in full, software expectation): the
   same halfword at `0xffffffffffffc3a0`, now plus 42, forms the bit `1 << (value+42)`. That bit is stored to
   `0xffffffffaff10028` in the delay slot of `jal debug` at `0x458`. The call's `a0` is the `.rodata` pointer from
   `gp-30712` plus 88, and the routine returns `debug`'s result.
-- `chkdebug` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x46c`, 68 bytes, read in full, established): ANDs the bit `1
+- `chkdebug` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x46c`, 68 bytes, read in full, software expectation): ANDs the bit `1
   << (halfword at 0xffffffffffffc3a0 + 42)` with the doubleword at `0xffffffffaff10030`. If the result is zero the
   `beq` at `0x48c` returns with `v0` unchanged. Otherwise the bit is stored to `0xffffffffaff10028` at `0x498`, and
   `debug` is called at `0x49c` with the `.rodata` pointer plus 88. The routine returns `debug`'s result.
-- `heart_stray_intr` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x3b4`, 72 bytes, read in full, established): keeps
+- `heart_stray_intr` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x3b4`, 72 bytes, read in full, software expectation): keeps
   the entry `a0` in `s8`, calls `heart_imr_bits_rmw` at `0x3d0` with `a0` the halfword at `0xffffffffffffc3a0`, `a1`
   equal to `1` shifted left by the entry `a0` (the `dsllv` in the delay slot), and `a2` 0. It then calls `cmn_err` at
   `0x3e4` with `a0` 6, `a1` the `.rodata` pointer from `gp-30712` plus 48, and `a2` the low word of the entry `a0`. It
   returns `cmn_err`'s result.
-- `heart_ithread_setup` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x1854`, 108 bytes, read in full, established):
+- `heart_ithread_setup` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x1854`, 108 bytes, read in full, software expectation):
   takes the 64-byte record at `heart_ivec` plus `a1 << 6` (the pointer at `gp-30720` plus `v1` in `v0`). `s8` is set
   to the entry `a2` unless bit 0 of the word at record offset 24 is set. In that case `s8` keeps the word loaded from
   `gp+0`. `sprintf` is called at `0x1890` to format the entry `a1` into the bottom of the frame with the `.rodata`
   pointer plus 168 as its format. `xthread_setup` is called at `0x18a8` with the buffer, `s8`, record plus 24, and
   `heart_intrd_start` (the pointer at `gp-30672`) as `a3`. It returns that call's result.
 - `heart_flow_control_enable` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x1a8c`, 60 bytes, read in full,
-  established): forms `s8 = 1 << ((entry a0 + 1) & 31)` with `sllv`. It calls `heart_imr_bits_rmw` at `0x1aac` with
+  software expectation): forms `s8 = 1 << ((entry a0 + 1) & 31)` with `sllv`. It calls `heart_imr_bits_rmw` at `0x1aac` with
   `a0` the halfword at `0xffffffffffffc3a0`, `a1` the bit, and `a2` the bit. It returns the bit ANDed with the
   callee's result.
 - `heart_flow_control_disable` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x1ac8`, 60 bytes, read in full,
-  established): the same bit, `1 << ((entry a0 + 1) & 31)`, and the same halfword at `0xffffffffffffc3a0` as
+  software expectation): the same bit, `1 << ((entry a0 + 1) & 31)`, and the same halfword at `0xffffffffffffc3a0` as
   `heart_flow_control_enable`. The call at `0x1ae8` passes `a2` 0, so the bit is passed as `a1` only. The result is
   the bit ANDed with `heart_imr_bits_rmw`'s return value.
 - `heart_flow_control_disconnect` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x1a24`, 104 bytes, read in full,
-  established): builds the same bit from `(entry a0 + 1) & 31` in `s0`. It calls `heart_imr_bits_rmw` four times, at
+  software expectation): builds the same bit from `(entry a0 + 1) & 31` in `s0`. It calls `heart_imr_bits_rmw` four times, at
   `0x1a44`, `0x1a54`, `0x1a64` and `0x1a74`, with `a0` 0, 1, 2 and 3 in turn, `a1` the bit and `a2` 0. It returns the
   fourth call's result.
 - `heart_flow_control_connect` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x19a0`, 132 bytes, read in full,
-  established): calls `heart_intr_preconn` at `0x19c0` with `a0` 0, `a1` equal to `(entry a0 + 1) & 255`, `a2` the
+  software expectation): calls `heart_intr_preconn` at `0x19c0` with `a0` 0, `a1` equal to `(entry a0 + 1) & 255`, `a2` the
   entry `a1`, and `a3` the entry `a0`. It then calls `heart_imr_bits_rmw` at `0x19d8`, `0x19ec`, `0x19fc` and `0x1a0c`
   with `a0` 0, 1, 2 and 3, `a1` the bit `1 << ((entry a0 + 1) & 31)` and `a2` 0. It returns the last call's result.
-- `heart_intr_preconn` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xf64`, 104 bytes, read in full, established):
+- `heart_intr_preconn` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xf64`, 104 bytes, read in full, software expectation):
   saves the entry `a2` and `a3` in its 48-byte frame and calls `heart_intr_bits_take` at `0xf84` with `1 << a1`. It
   stores the entry `a2` at offset 0 and the entry `a3` at offset 8 of the `heart_ivec` record for `a1` (`heart_ivec`
   plus `a1 << 6`), the first in the delay slot of `jal getcpuid` at `0xfa4`. Then it calls `heart_imr_bits_rmw` at
   `0xfb8` with `a0` the value `getcpuid` returned, `a1` 0, and `a2` the bit saved at `16(sp)`, and returns that
   result.
-- `heart_piotrans_addr` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xb58`, 92 bytes, read in full, established):
+- `heart_piotrans_addr` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xb58`, 92 bytes, read in full, software expectation):
   calls `heart_widget_num` at `0xb6c` with `a0` unchanged, then `heart_addr_xio_to_kva` at `0xb7c` with `a0` the
   widget number, `a1` the entry `a2` and `a2` the entry `a3`. If the entry `a4` has bit 3 set (the `andi` 8 at
   `0xb88`), the result is ORed with `0x3800000000000000` (`7` shifted left by 59). Otherwise the result is returned as
   the callee gave it.
-- `heart_dmamap_alloc` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xbb4`, 92 bytes, read in full, established): calls
+- `heart_dmamap_alloc` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xbb4`, 92 bytes, read in full, software expectation): calls
   `kmem_zalloc` at `0xbd0` with a size of 12 and `a1` set to 1 when bit 1 of the entry `a3` is set, else 0. If the
   allocation returns zero the routine returns zero. Otherwise it stores the entry `a0` at offset 0 of the block, calls
   `heart_widget_num` at `0xbf8`, stores the low byte of that result at offset 4 (the `sb` at `0xc00`), stores the
   entry `a3` word at offset 8, and returns the block.
-- `heart_dmatrans_addr` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xdc0`, 32 bytes, read in full, established):
+- `heart_dmatrans_addr` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xdc0`, 32 bytes, read in full, software expectation):
   moves the entry `a2` into `a0` and the entry `a3` into `a1`, then calls `heart_addr_phys_to_xio` at `0xdcc` with
   those two values. It returns the callee's result.
-- `heart_attach` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x7c4`, 120 bytes, read in full, established): calls
+- `heart_attach` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x7c4`, 120 bytes, read in full, software expectation): calls
   `xwidget_info_get` at `0x7d0` with `a0` unchanged, then `xwidget_info_master_get` at `0x7e0` on its result. It calls
   `hwgraph_edge_add` at `0x7f8` with `a0` the entry `a0`, `a1` the master, and `a2` the `.rodata` pointer plus 152. A
   second `hwgraph_edge_add` at `0x80c` runs with `a0` the master, `a1` the entry `a0` and `a2` the `.rodata` pointer
   plus 136. `xwidget_error_register` is called at `0x820` with `a1` set to `heart_error_handler` (the pointer at
   `gp-30704`) and `a2` the `xwidget_info_get` result, and the routine returns 0 whatever that call gives.
-- `heart_widgetdev_enable` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x1b04`, 8 bytes, read in full, established): a
+- `heart_widgetdev_enable` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x1b04`, 8 bytes, read in full, software expectation): a
   `jr ra` at `0x1b04` with a nop at `0x1b08`. It stores nothing, so `v0` returns as the caller left it.
-- `heart_widgetdev_shutdown` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x1b0c`, 8 bytes, read in full, established):
+- `heart_widgetdev_shutdown` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x1b0c`, 8 bytes, read in full, software expectation):
   a single return at `0x1b0c` with the nop at `0x1b10` in its delay slot. No register is written.
-- `heart_dma_enabled` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x1b14`, 8 bytes, read in full, established): `jr
+- `heart_dma_enabled` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x1b14`, 8 bytes, read in full, software expectation): `jr
   ra` at `0x1b14`, with `addiu v0,zero,1` in the delay slot at `0x1b18`. The return value is 1.
-- `heart_device_powerup` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x1b1c`, 8 bytes, read in full, established): `jr
+- `heart_device_powerup` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x1b1c`, 8 bytes, read in full, software expectation): `jr
   ra` at `0x1b1c` with `or v0,zero,zero` at `0x1b20`. It returns 0.
-- `heart_device_shutdown` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x1b24`, 8 bytes, read in full, established):
+- `heart_device_shutdown` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x1b24`, 8 bytes, read in full, software expectation):
   `jr ra` at `0x1b24`, and `or v0,zero,zero` at `0x1b28` supplies a return value of 0.
-- `heart_device_inquiry` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x1b2c`, 8 bytes, read in full, established): `jr
+- `heart_device_inquiry` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0x1b2c`, 8 bytes, read in full, software expectation): `jr
   ra` at `0x1b2c` with `or v0,zero,zero` at `0x1b30`, returning 0.
-- `heart_piomap_done` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xb50`, 8 bytes, read in full, established): a `jr
+- `heart_piomap_done` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xb50`, 8 bytes, read in full, software expectation): a `jr
   ra` at `0xb50` with a nop at `0xb54`. The body changes no register and reaches no other routine.
-- `heart_dmamap_done` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xdb8`, 8 bytes, read in full, established): a `jr
+- `heart_dmamap_done` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xdb8`, 8 bytes, read in full, software expectation): a `jr
   ra` at `0xdb8` and a nop at `0xdbc`. The entry arguments are ignored.
-- `heart_dmamap_drain` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xf4c`, 8 bytes, read in full, established):
+- `heart_dmamap_drain` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xf4c`, 8 bytes, read in full, software expectation):
   consists of `jr ra` at `0xf4c` and a nop at `0xf50`. It does nothing else. The kernel `IP30/unix` carries the same two instructions at `0xa80000002003f7b4`.
-- `heart_dmaaddr_drain` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xf54`, 8 bytes, read in full, established): `jr
+- `heart_dmaaddr_drain` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xf54`, 8 bytes, read in full, software expectation): `jr
   ra` at `0xf54` followed by a nop at `0xf58`.
-- `heart_dmalist_drain` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xf5c`, 8 bytes, read in full, established): `jr
+- `heart_dmalist_drain` (`IP30/usr/cpu/sysgen/IP30boot/heart.o` at `0xf5c`, 8 bytes, read in full, software expectation): `jr
   ra` at `0xf5c` followed by a nop at `0xf60`.
 
 ## Processor PIO windows and the latches read after a failed access (IRIX 6.5.13f)
@@ -739,12 +739,12 @@ The memory-map diagnostic (software expectation, per HEART revision) probes cach
 | the rest of `0x4_0000_0000` to `0x8_0000_0000` (32 GiB) | bus error | B (outside the two repeats); all of it on C and later |
 | `0x8_0000_0000` (2^35) to 2^40 | bus error as a cached access (the widget windows are reached uncached) | all |
 
-So on revision B, HEART ignores the high decode bits for RAM; on C and later, it decodes bit 34 (established for what the diagnostic
+So on revision B, HEART ignores the high decode bits for RAM; on C and later, it decodes bit 34 (software expectation for what the diagnostic
 expects, not measured). Physical addresses are 40 bits wide: BERR_ADDR holds bits 39:0, the PIO error latch holds address bits 39:32,
 and the kernel decodes bits 39:36 as the widget port of a 64 GiB window. The uncached attribute is not part of the address: the
 PIO error upper latch keeps a separate two-bit field (bits 21:20) and an 11-bit SysCmd field (bits 18:8, bit 15 the write command)
 copied from the request, so the processor sends the uncached attribute and the system command with the address on SysAD and HEART
-latches them (established from the header; what HEART does with the attribute on a successful access is unknown).
+latches them (software expectation from the header; what HEART does with the attribute on a successful access is unknown).
 Whether HEART decodes physical bits 39:35 for RAM on C and later is shown only by the diagnostic's expectation above; reading a RAM
 location through a cached mapping with bit 35 or 36 set on a revision D or F machine and comparing it with the plain alias settles it.
 
@@ -767,6 +767,87 @@ half-way through the bank, and if that address aliases the start it halves the s
 address bits alias. What a revision D or F HEART does for an access past a bank's size when the next bank starts there is **unknown**
 (banks are laid out back to back by their base fields); a read across a bank boundary with two differently sized DIMM pairs fitted
 would settle it.
+
+## Reads measured on an Octane2
+
+One owner Octane2 (HEART revision field 6, R12000, 256 MiB) answered these reads from the PROM monitor, after firmware had initialised the board.
+They are observed values for that board and access width only; none is a reset value, and none says what a write does.
+
+| Physical address | Width | Result | Reading |
+|---|---|---|---|
+| `0x18000000` (widget ID, slot `+0x00`) | 64 | `0x000000006c00106d` | revision 6, part `0xc001`, manufacturer `0x36`, bit 0 set; matches the diagnostic's bit-0 expectation |
+| `0x18000008` (widget status slot) | 64 | `0x0000000000000060` | bits 5 and 6 set, bits 7 to 15 clear, as the stock diagnostic expects; no bit meanings known |
+| `0x18000028` (request timeout slot) | 64 | `0x28` | the value after PROM start-up; the kernel stores 40000 later |
+| `0x2000` (low RAM alias) | 64 | 0 | read completes; alias wiring and a fixed-zero register are not told apart |
+| `0x20003000` | read | bus error | agrees with the memory-map diagnostic's expectation (the aliased 16 KiB is not at its normal address); a later capture also gave the window's 16 KiB extent |
+
+Observed, one board. Not established for the Octane revisions, for the power-on state, or for other widths.
+
+## DMA from a widget
+
+HEART has no descriptor format of its own: widgets (the Bridge, graphics) build the packets and HEART answers them as widget 8 in front of
+memory. The kernel's `heart_dmamap_*` and `heart_dma_enabled` routines (`heart.o`, listed above) are stubs and a trivial shell around the
+generic map code, so no DMA state lives in HEART registers that held code touches.
+
+- The *OCTANE Technical Report* (printed pages 2-15 to 2-19) names HEART as the memory and Crossbow interface and gives its processor interface
+  unit the monitoring of I/O-to-memory operations for cache coherence, with a write to a cached location as its example. Software expectation as the
+  report's statement. It does not say which incoming Crosstalk addresses HEART accepts, how it forms read responses or what it does on error.
+- The widget side of a PCI DMA is Bridge revision D behaviour, not HEART's: 32-bit PCI addresses below 1 GiB are local, 1 to 2 GiB are page
+  translated, and the direct window above `0x80000000` passes 31 address bits with the destination widget and upper address bits from the
+  Bridge map register; when the map's upper address is zero and its 512 MiB offset bit is set the Bridge adds `0x20000000` (Bridge ASIC
+  Specification 4.0, section 4.3 and printed pages 41 to 43 and 57 to 66; established for the Bridge).
+- RAM starts at physical `0x20000000` (OpenBSD `ip30.h`). OpenBSD limits DMA to a 2 GiB range from zero, adds `0x80000000` to reach the direct
+  window and leaves the offset bit clear, so PCI `0xa0000000` becomes Crosstalk `0x20000000`. The IRIX 6.5.7 PROM sets the offset bit instead, so PCI
+  `0x80000000` reaches the same place. Software expectation for both; the 6.5.30 PROM and kernel have not been shown issuing a SCSI DMA.
+- Unknown: which incoming addresses HEART accepts, read-response formation, the coherence and error protocol for a DMA to an unmapped
+  address; would be settled by a HEART specification or a Crosstalk bus capture of a Bridge DMA read and write.
+
+## Timing and ordering
+
+- Uncached stores are not ordered against a later load by anything the kernel read here states; the memory tests use a SYNC read as a write-buffer
+  flush (see [SYNC and TRIGGER](#sync-and-trigger), software expectation) and the probe routines flush with ID reads and a sync
+  ([Access sequences](#access-sequences-established-unless-marked)).
+- A store to an unanswered widget address is expected to show its error by the end of the probe's flush read pair, and WID_REQ_TIMEOUT is
+  written 40000 by the kernel ([a refused or timed-out uncached store](#a-refused-or-timed-out-uncached-store); software expectation).
+- Unknown: the unit of the request timeout and the latency of HEART memory accesses; would be settled by a timed uncached read to an unclaimed
+  widget at two programmed timeout values.
+
+## Revision differences
+
+The identification word carries the revision in bits 31:28; the IRIX header names revisions A to D as 1 to 4, and an owner read of an Octane2 (PROM
+time, one 64-bit read at physical `0x18000000`) returned `0x6c00106d`, revision 6 (the F part; observed on one board). What held software does
+differently by revision, all software expectation:
+
+- Interrupt allocation: below revision 3 a level-0 request starts at ISR bits 31:16 instead of 15:0
+  ([the VPro paragraph](#interrupt-vectors-established-names-from-the-monitor-table-at-0x48858)).
+- Physical decode: revision B repeats RAM at 16 GiB and 16.5 GiB; C and later do not
+  ([Physical address decode width and aliasing](#physical-address-decode-width-and-aliasing)).
+- Memory sizing: before revision 6 a bank of 64 Mbit parts with four internal banks aliases and the PROM invalidates it; from revision 6 the PROM
+  halves a size it sees doubled ([Memory bank wrap](#memory-bank-wrap)).
+- Unknown: every other revision difference, including what changed between C and D; would be settled by a HEART specification or a register
+  dump on an Octane with each revision.
+
+## Byte order
+
+The registers are 8-byte slots; the PIU registers take 8-byte accesses and the widget block keeps its 32-bit value in the low word (read at slot
++ 4 by the kernel), as for every Crossbow widget ([Addresses](#addresses-established)). The shipped PROM and IRIX are one big-endian build with no byte-order control (software expectation). Where the mode word that
+sets the processor's byte order comes from, and what a little-endian processor would see through HEART, is in
+[reset-byte-order.md](../../platforms/ip30/reset-byte-order.md); it is unknown whether HEART supplies the word.
+
+## Errata and driver workarounds
+
+- The PROM invalidates a bank that aliases as "unsupported DIMM" on revisions before 6, and halves the size it measures on revision 6 and later
+  (software expectation; [Memory bank wrap](#memory-bank-wrap)).
+- The kernel's write probe clears WID_ERR_TYPE and CAUSE before and after every probe and tests CAUSE bit 16 and Cause IP6 afterwards
+  ([Access sequences](#access-sequences-established-unless-marked); software expectation).
+- Unknown: whether SGI published an errata list for any revision; would be settled by a HEART specification or release notes naming one.
+
+## Board wiring
+
+HEART is XIO widget 8 and the host end of the Octane's Crossbow; the processors reach it over SysAD (one or two, see
+[dual-processor.md](../../platforms/ip30/dual-processor.md)); memory banks hang off its MEMCFG0 to 3 registers. Widgets 9 to 13 are XIO slots C, D, B, A
+and the PCI module, widget 15 is the onboard Bridge ([xio-slots.md](../../platforms/ip30/xio-slots.md)). The PIU is at physical `0x0ff00000` and the widget
+block at `0x18000000` ([Addresses](#addresses-established)).
 
 ## Open
 
@@ -846,6 +927,27 @@ entry ends with the route that would settle it. Collected in [questions/README.m
 - **Small-data pointers.** The census follows loads of the widget-block pointers the kernel keeps in its small-data
   area only where the word holds an address inside a configured window; a pointer held in a register across a call
   is not followed. A widget-block access through such a pointer in a routine not listed above would be missed.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register inventory](#register-inventory) and [registers.md](registers.md) |
+| reset values | Unknown: reset values of all registers (no held code compares a register with a reset value; the [reads on an Octane2](#reads-measured-on-an-octane2) are after firmware); would be settled by a register dump at power-on before any firmware write. See [Reset expectations](#reset-expectations) |
+| bring-up sequence | [Access sequences](#access-sequences-established-unless-marked) and [Reset expectations](#reset-expectations) |
+| interrupts | [Interrupt vectors](#interrupt-vectors-established-names-from-the-monitor-table-at-0x48858) and [Cause bits](#cause-bits-established-names-from-the-kernel-and-monitor-tables) |
+| DMA and descriptor formats | [DMA from a widget](#dma-from-a-widget) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error handling in the kernel](#error-handling-in-the-kernel-dobuserr_common-read-for-the-cause-paths-below) and [Failed uncached accesses](#failed-uncached-accesses-widget-slots-and-memory-wrap-irix-657-source) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [Routines in the IP30 heart.o build](#routines-in-the-ip30-hearto-build) and [Against the public driver](#against-the-public-driver-reported-after-the-reading-above) |
+| pixel formats and arithmetic | Not applicable: HEART moves no pixel data; graphics widgets sit behind the Crossbow |
+| algorithms | [Memory bank wrap](#memory-bank-wrap) (the PROM's size probe) and [Interrupt vectors](#interrupt-vectors-established-names-from-the-monitor-table-at-0x48858) (vector allocation) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
 
 ## Used by
 
