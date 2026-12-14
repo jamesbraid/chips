@@ -4921,7 +4921,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17332,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17335,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#byte-lanes-from-the-cpu","grade":"named-only","row":17352,"section":"Byte lanes from the CPU","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":17354,"section":"Other rows","state":"To do"}
+{"doc":"devices/ice1724/README.md#register-and-dma-cross-check-against-public-drivers","grade":"named-only","row":17354,"section":"Register and DMA cross-check against public drivers","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"named-only","row":17359,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"named-only","row":17360,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":17374,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -11981,7 +11981,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":48930,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":48933,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#byte-lanes-from-the-cpu","grade":"named-only","row":48950,"section":"Byte lanes from the CPU","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":48952,"section":"Other rows","state":"To do"}
+{"doc":"devices/ice1724/README.md#register-and-dma-cross-check-against-public-drivers","grade":"named-only","row":48952,"section":"Register and DMA cross-check against public drivers","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"named-only","row":48957,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"named-only","row":48958,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":48972,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -15470,7 +15470,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":64986,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":64989,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#byte-lanes-from-the-cpu","grade":"named-only","row":65006,"section":"Byte lanes from the CPU","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":65008,"section":"Other rows","state":"To do"}
+{"doc":"devices/ice1724/README.md#register-and-dma-cross-check-against-public-drivers","grade":"named-only","row":65008,"section":"Register and DMA cross-check against public drivers","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"named-only","row":65014,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"named-only","row":65015,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":65029,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -15734,7 +15734,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":65574,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":65575,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#byte-lanes-from-the-cpu","grade":"named-only","row":65605,"section":"Byte lanes from the CPU","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":65606,"section":"Other rows","state":"To do"}
+{"doc":"devices/ice1724/README.md#register-and-dma-cross-check-against-public-drivers","grade":"named-only","row":65606,"section":"Register and DMA cross-check against public drivers","state":"To do"}
 {"doc":"devices/bridge/byte-order.md#where-dma-bytes-land-the-part-appendix-a-does-not-state","grade":"named-only","row":65643,"section":"Where DMA bytes land (the part Appendix A does not state)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":65697,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":65702,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
@@ -18555,7 +18555,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":81984,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":81987,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#byte-lanes-from-the-cpu","grade":"named-only","row":82004,"section":"Byte lanes from the CPU","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":82006,"section":"Other rows","state":"To do"}
+{"doc":"devices/ice1724/README.md#register-and-dma-cross-check-against-public-drivers","grade":"named-only","row":82006,"section":"Register and DMA cross-check against public drivers","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"named-only","row":82011,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-if_rns.o.md#readings-ip27usrcpusysgenip27bootif_rnso","grade":"named-only","row":82012,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_rns.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":82026,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
@@ -21478,7 +21478,7 @@
 {"doc":"devices/ioc3/readings/IP35-ioc3_pckm.o.md#readings-ip35usrcpusysgenip35bootioc3_pckmo","grade":"named-only","row":94476,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-ioc3_pckm.o.md#readings-ip27usrcpusysgenip27bootioc3_pckmo","grade":"named-only","row":94489,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ioc3_pckm.o`","state":"To do"}
 {"doc":"devices/ioc3/readings/IP35-ioc3_pckm.o.md#readings-ip35usrcpusysgenip35bootioc3_pckmo","grade":"named-only","row":94490,"section":"Readings: `IP35/usr/cpu/sysgen/IP35boot/ioc3_pckm.o`","state":"To do"}
-{"doc":"devices/mace/README.md#other-rows","grade":"named-only","row":95120,"section":"Other rows","state":"To do"}
+{"doc":"devices/ice1724/README.md#register-and-dma-cross-check-against-public-drivers","grade":"named-only","row":95120,"section":"Register and DMA cross-check against public drivers","state":"To do"}
 {"doc":"platforms/ip22/eisa-slots.md#byte-lanes-from-the-cpu","grade":"named-only","row":95123,"section":"Byte lanes from the CPU","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":95187,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":95213,"section":"IP27 build","state":"To do"}
