@@ -49,8 +49,7 @@ IRIX put them at `0x10` and `0x18`. Two things settle it.
   page). The two controllers look like one design: **inferred** (a resemblance, not evidence for any MACE field).
 
 So the offsets IRIX and the specification use stand unchanged; the Linux disagreement is closed with the finding that
-Linux never reaches the MACE I2C block. What the configuration and reset word does is still **unknown**: IRIX never
-writes `0x330000` and the specification says only "Config & Reset". Settling test: a published MACE specification page for the I2C block's configuration word; no binary route, since no held code writes it.
+Linux never reaches the MACE I2C block. The configuration and reset word is defined by the specification (printed pages 150 and 151, table 79: reset, fast mode and the two pin overrides, with the two line levels read-only) and the IRIX video driver and the PROM write it; see [mace_i2c](../mace_i2c/README.md).
 
 ## `0x310000` bit 4 and `mace_rev`: tried, still unknown
 

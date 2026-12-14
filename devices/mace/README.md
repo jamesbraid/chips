@@ -547,6 +547,64 @@ and 74 of the MACE bases as listed (established). Also in the segment and not co
 `lui 0xbf3a`, and one each of `0xbf10`, `0xbf18` and `0xbf20`; their role is not settled. The layout agrees with the independent public decompiler of this image (its notes give the same load address,
 length and "branch over SHDR" structure).
 
+## Bring-up sequence
+
+The specification (printed pages 121 to 125, 161 to 165 and 181) gives no start-up procedure: every block's reset state is in its own unit, and the one block with a reset line left asserted is the external ISA controller (ring base bit 0 resets to 1).
+
+Software expectation, IRIX 6.5.30 kernel and standalone code (read in full):
+
+1. Clear the PCI error flags and write the PCI control register as one word (`mlreset`); the standalone library's PCI set-up does the same with a different value (see [mace_pci](../mace_pci/README.md#pci-control-0x1f080008-reset-value-and-what-firmware-leaves-in-it)).
+2. Allocate the 32 KiB ISA ring buffer area and write its base to `0x1f310000` with bit 0 clear, which releases the external controller reset (`isa_dma_buf_init`).
+3. Install handlers: `setcrimevector(7, ...)` for PCI errors and `setmaceisavector` (vectors 4 and 5) for the peripheral groups, then unmask the wanted bits in `0x1f310018`.
+4. Each block's driver probes and attaches on its own (audio `a3_probe`, the video port's I2C reset, PS/2, the 16550 serial driver, the PCI device scan). No order across blocks was read.
+
+The order inside a block, and what the PROM leaves, are on the unit pages and in [the platform page](../../platforms/ip32/mace-base.md#what-the-prom-leaves-in-the-onboard-scsi-functions-configuration-space). Unknown: the PROM's complete MACE initialisation order; would be settled by a MACE census of the IP32 PROM firmware segment, which is the open item below.
+
+## DMA and descriptor formats
+
+MACE's bus-master engines each have their own page: the PCI bridge ([bus-master windows](../mace_pci/README.md#dma-and-bus-master-windows)), Ethernet ([transmit ring](../mace_ethernet/mace-ethernet.md#transmit-ring) and receive clusters), audio ([DMA rings](../mace_audio/mace-audio.md#dma-rings)), the two serial ports ([packet formats](../mace_serial_dma/mace-serial-dma.md#packet-formats)), the parallel port ([mace_isa](../mace_isa/README.md)) and the video channels ([video notes](../mace_video_out/mace-video.md)). The peripheral controller's ring buffers sit in one 32 KiB aligned area whose base is the ring base register (established, printed page 123); each of the eight rings is 4 KiB.
+
+## Byte order
+
+Established: the CRIME to MACE link is big-endian and carries 64-bit doublewords as two 32-bit words (printed page 170). Peripheral and timer registers are on 64-bit boundaries and accessed with 64-bit programmed I/O (printed pages 122 and 148); the PCI host registers are 32-bit words; the external ISA registers are single bytes, one per 256 bytes, in byte lane 7 (the specification states the spacing; the lane is software expectation, Linux and OpenBSD). PCI byte placement is on [the PCI page](../mace_pci/README.md#byte-order). The Ethernet, audio and video blocks give their own formats on their pages.
+
+## Timing and ordering
+
+Established (printed pages 171 and 172): transactions CRIME sends to one MACE block complete in order and two PIO writes to different blocks may not; CRIME has at most two PIO writes or one PIO read outstanding; the PCI clock is 33.33 MHz and unsynchronised to the 66 MHz system clock; one interrupt packet is outstanding at a time. The specification disagrees with itself about interrupt versus DMA write ordering (page 172 says interrupts bypass pending memory writes and software should flush with a PIO read; page 179 says they are strongly ordered); see [the PCI page](../mace_pci/README.md#timing-and-ordering).
+
+## Revision differences
+
+The chip specification is revision 2.0. The one published revision difference list is for host bridge revision 0 (MACE 1.0): see [the PCI page](../mace_pci/README.md#revision-differences). Beyond it, the IRIX PS/2 code branches on a flag read from `0x1f310000` bit 4, and whether it is a revision strap is unknown ([MACE coverage](coverage.md#0x310000-bit-4-and-mace_rev-tried-still-unknown)). Per block differences are not published.
+
+## Errata and driver workarounds
+
+The published errata are the host bridge revision 0 list ([PCI page](../mace_pci/README.md#revision-differences)) and the note that the earliest CRIME does not alias the upper 16 MB of PCI I/O and low memory. Driver workarounds (software expectation, IRIX): the `rad_dd` attach routine turns PCI read-ahead (control bit 11) off; PCI configuration is always accessed as 32-bit words with narrow fields merged in software; `pioflush` in the Ethernet driver reads through an alias of the audio status register to flush write buffering; the PS/2 code treats status bit 6 differently when the `0x310000` bit 4 flag is clear.
+
+## Board wiring
+
+The O2 board's PCI device numbering, interrupt routing to CRIME, serial and calendar clock connections and the stock PROM's PCI assignments are in [the platform page](../../platforms/ip32/mace-base.md). The I2C bus devices are on [mace_i2c](../mace_i2c/README.md#board-wiring).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register units](#register-units) |
+| reset values | [Reset expectations](#reset-expectations) |
+| bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
+| interrupts | [Interrupts](#interrupts-established-mace_intr-setmaceisavector-mace_mask_) |
+| DMA and descriptor formats | [DMA and descriptor formats](#dma-and-descriptor-formats) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error reporting](#error-reporting-for-a-refused-or-timed-out-cpu-access) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [Against the public drivers](#against-the-public-drivers) |
+| pixel formats and arithmetic | [Video pixel and buffer formats](../mace_video_out/mace-video.md#pixel-and-buffer-formats) |
+| algorithms | [Ethernet address filter](../mace_ethernet/mace-ethernet.md#address-filter) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
+
 ## Open
 
 See questions/README.md and [devices/mace/coverage.md](coverage.md): the IP32 PROM census entry, the Ethernet,
