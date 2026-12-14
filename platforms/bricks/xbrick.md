@@ -44,6 +44,12 @@ does, not what the hardware does.
 - Usenet, unreviewed: `911aj8$8sude$1@fido.engr.sgi.com` and `a3nqjg$968ip$1@fido.engr.sgi.com`. Informal
   statements, cited only where noted. They quote no register or protocol.
 
+- `108-0286-005` and `-007` (online diagnostics for the Origin and Onyx families) were searched for X-brick, XIO and
+  XBridge and name none of them, so they add no X-brick fact.
+- Usenet, unreviewed, one more: `akfho0$k4tde$1@fido.engr.sgi.com` says a PCI shoebox from an Origin 2000 in an
+  X-brick is an unsupported way to get 5 V PCI. It shows an intent, not a supported product; it is cited only
+  where noted. (Not re-read in the latest pass: the Library mail service was unavailable.)
+
 ## Topology
 
 **Established** (`108-0240-002 p. 2-26`, `p. 2-27`, `p. 2-33`). The X-brick holds one XBridge ASIC. An XBridge has eight
@@ -64,16 +70,25 @@ one XBridge port:
 The figure is a block diagram, so the table gives the port each slot is drawn on and no widget number. The cabling
 draft states the same mapping in words, so two vendor documents agree on it. One of them is a classroom draft.
 
-**Conflict, software side.** The IRIX 6.5.30 IP35 kernel's X-brick table maps widgets 8, 9, 12 and 13 to XIO slots 1,
-3, 2 and 4. Read against the table above, widget 9 (port 9) is slot 3 in the software and slot 2 in the documents,
-and widget 12 (port C) is slot 2 in the software and slot 3 in the documents. The public Linux SN1 table for the same
-brick, `ml_iograph.c` in the Linux/MIPS tree tree, gives 8 to slot 1, 9 to slot 3, C to slot 2 and D to slot 4, which
-agrees with IRIX. The source record also reports a Linux v2.5.40 reading that differs from that table for widgets 9
-and 12 (slots 1, 2, 3 and 4 for widgets 8, 9, 12 and 13). That reading is not re-checked here, and it disagrees with
-the SN1 table within Linux. The IRIX table is an **inferred** expectation. The Onyx 3000 capture in
+**Conflict, software side.** The IRIX 6.5.30 IP35 kernel's X-brick table maps widgets 8, 9, 12 (`0xc`) and 13 (`0xd`)
+to XIO slots 1, 3, 2 and 4. Read against the table above, widget 9 (port 9) is slot 3 in the IRIX table and slot 2 in the
+documents, and widget 12 (port C) is slot 2 in the IRIX table and slot 3 in the documents. Public Linux disagrees with
+itself:
+
+| Source | Widget 8 | Widget 9 | Widget 12 (C) | Widget 13 (D) | Widgets 14 and 15 |
+|---|---|---|---|---|---|
+| Manuals (`108-0240-002` Figure 2-25, `108-xxxx-PR2` Table 1-7) | slot 1 | slot 2 | slot 3 | slot 4 | not listed |
+| IRIX 6.5.30 IP35 kernel table (software expectation) | slot 1 | slot 3 | slot 2 | slot 4 | not listed |
+| Linux SN1, `arch/ia64/sn/io/sn1/ml_iograph.c` at `e5945d7f9ad6` (Linux/MIPS tree), lines 1413 to 1425, "Xbrick widget to XIO slot map" | 1 | 3 | 2 | 4 | 0 (none) |
+| Linux, `arch/ia64/sn/io/ml_iograph.c` at tag `v2.5.40`, lines 1477 to 1491 | 1 | 2 | 3 | 4 | 0 (none) |
+
+The two Linux tables are the same map in two revisions of the same file (the first sits under an `sn1` subdirectory, the second does not).
+The IRIX kernel agrees with the first Linux table and the manuals agree with the second. The IRIX table is an
+**inferred** expectation, as is each Linux table. The Onyx 3000 capture in
 [onyx3000-graphics-topology.md](graphics-topology.md) puts an XIO card at widget 12, and it does not say which
-slot that is. Either the documents number the slots differently from the
-software, or one side is wrong. A board in a known slot, read back through the host port, would settle it.
+slot that is. Either the documents number the slots differently from the software, or one side is wrong, and
+the Linux history shows the software numbering itself changed. A board in a known slot, read back through the host
+port, would settle it.
 
 **Established** (`007-4311-002 p. 34`, Figure 3-16; `108-0266-001 p. 38`, Figure 3-17). The host side has two
 Crosstown2 ports, labelled Port A (10) and Port B (11). The figure draws one host interface card serving both ports.
@@ -84,12 +99,15 @@ or two and what the card does (see [crosstown-ktown.md](../../devices/crosstown-
 **Inferred.** The printed numbers 10 and 11 equal the decimal values of the port letters A and B. The labels therefore
 agree with a hexadecimal widget numbering of 0x8 to 0xF, which matches the Crosstalk ports above.
 
-**Conflict, connector side.** The Architecture manual's Figure 2-25 labels Port A as 10. The cabling draft's X-brick
-row (Table 1-7) lists "XIO 11" as Port A and "XIO 10" as Port B. Its P-brick and I-brick tables list XIO 10 as Port A
-(`108-xxxx-PR2` pp. 1-11, 1-12). The X-brick row therefore looks like a transposition in a preliminary draft, which is
-**inferred**. The internal manual's rear view prints the two connectors as "XIO 10" and "XIO 11" beside the four slots
-(`108-0266-001 p. 171`), and the printed order carries no mapping. No source settles the connector-to-port mapping,
-so it stays **unknown**.
+**Conflict, connector side.** The Architecture manual's Figure 2-25 labels Port A as 10 and Port B as 11. The cabling
+draft's X-brick row (Table 1-7, p. 1-13) lists "XIO 11" as XBridge Port A and "XIO10" as Port B, both a 100-pin
+"DNET" connector whose destination is "C Brick XIO port". Its P-brick and I-brick tables list XIO 10 as Port A
+(`108-xxxx-PR2` pp. 1-11, 1-12), and its C-brick table says a C-brick's connector goes to "XIO port 10 or 11" of an
+I-, P- or X-brick (p. 1-8). The X-brick row therefore looks like a transposition in a preliminary draft, which is
+**inferred**. The internal manual's rear view prints the two connectors as "XIO 10" and "XIO 11" beside the four
+slots (`108-0266-001 p. 171`); on the page image XIO 11 is drawn to the left of XIO 10, which is also how the
+cabling draft's Figure 1-8 draws them, so the printed order carries no mapping. No source settles the
+connector-to-port mapping, so it stays **unknown**.
 
 **Established** (`007-4240-002 pp. 153, 217`; `007-4311-002 p. 34`). One Crosstown2 connector is enough to attach one
 C-brick. The second connector can go to another C-brick, which makes a dual-ported X-brick with more bandwidth. This
@@ -119,8 +137,9 @@ runs at 800 MB/s, full duplex.
 That equals the glossary's full-duplex rate for one Crosstown2 link, and the CERN slide draws one 2.4 GB/s link. The
 guide does not say how many ports the figure covers.
 
-**Established** (Figure 2-25, `108-0240-002 p. 2-33`). The slot side is drawn at 400 MHz, and the host side at 1200
-MB/s.
+**Established** (`108-0240-002 p. 2-33`, Figure 2-25, and `108-0266-001 p. 8`). The slot-side figure is a product
+rating: the Architecture manual draws 400 MHz on each XIO slot port and 1200 MB/s on the host side, in that one figure
+only. Which clock or mode a given XBridge register selects is **unknown**.
 
 **Unknown.** Which mode a power-on default or a register selects, and the sustained rate a real brick delivers. A
 register or a measured transfer from a real X-brick would settle them.
@@ -169,14 +188,20 @@ high-definition video and XIO-to-VME adapters. They match the table.
   a slot limit, so the column means something else. `108-0266-001 p. 60` annotates the FDDI row "The FDDI card is a
   PCI card installed in a shoehorn adapter", which is **inferred** to be a different kind of board from the other rows.
   That does not explain the 6.
-- The ATM OC3 board is in the October 2000 to January 2001 configuration manuals and absent from the December 2001
-  owner's guide. The source record gives its code from `108-0266-001`, and does not confirm the code in
-  `007-4311-002`. The revision order suggests the board was dropped, which no source says. ATM is not treated as
-  supported here.
-- `007-4311-002 p. 51` says its PCI card list applies to "I, P, and X-bricks". Every X-brick description shows XIO
+- The ATM OC3 board is in both configuration manuals and absent from the owner's guide. `007-4311-002` Table 4-6
+  (p. 50) lists "Four-port ATM OC3", 19 MB/s peak, 4 per brick and 16 per system, with no marketing code. The code
+  `XT-ATM-OC3C-4P` is printed only in `108-0266-001 p. 60`, which has no per-brick column. `007-4240-002 p. 154`
+  (December 2001) lists nine boards and no ATM board. The revision order (October 2000, January 2001, then December
+  2001) suggests the board was dropped, which no source says. ATM is not treated as supported here. Of the same
+  table, the technical guide's per-brick column also reads 6 per brick and per system for the FDDI card, 2 and 2
+  for each GSN card, 4 and 4 for HIPPI, 4 and 4 for each VME adapter, and "TBD" for the video cards.
+- `007-4311-002 p. 51` says its PCI card list (Table 4-7) applies to "I, P, and X-bricks" for initial shipments, and
+  `108-0266-001 p. 62` repeats the wording, so the repeat adds no second statement. Every X-brick description shows XIO
   slots only (`108-0240-002 p. 2-32`, `007-4240-002 p. 149`). No manual shows a PCI slot on an X-brick. The FDDI
   shoehorn note and the CERN slide's "PCI not used in Xbrick" point to PCI cards reaching an X-brick only through an
-  XIO slot, if at all. That reading is **inferred**.
+  XIO slot, if at all. That reading is **inferred**. A public Usenet reply (`akfho0$k4tde$1@fido.engr.sgi.com`)
+  says a PCI shoebox from an Origin 2000 in an X-brick is an unsupported way to get 5 V PCI, which shows the intent,
+  not a supported product.
 
 **Inferred.** No graphics board is on the supported list, so no Origin 2000 graphics board is an X-brick product. The
 owner's guide excludes unlisted XIO boards. Graphics reach a 3000 system through a G-brick or a V-brick
@@ -187,6 +212,12 @@ interrupt wiring), which boards the Origin 3000 software drove in practice, and 
 change what a board sees. A board's behaviour does not carry from the Origin 2000 or Octane to the X-brick by default.
 An informal Usenet reply (`a3nqjg$968ip$1@fido.engr.sgi.com`) says the XBridge crossbar cannot be daisy-chained, so an
 Origin 300 cannot host an X-brick. That is unreviewed and is not relied on here.
+
+OpenBSD's board-type names (`sys/arch/sgi/include/mnode.h`, `sys/arch/sgi/sgi/sginode.c`, revision `2df91d80c104`)
+list HIPPI, GSN (main and auxiliary), digital video, VME, FDDI and ATM entries, which shows which boards a guest
+inventory can name and nothing about how they behave. A search of that tree for HIPPI and GSN found board-type
+names and no driver; the Linux trees were not searched. The Origin 2000 and Octane XIO boards have their own
+documents and nothing here transfers across machine topologies by default.
 
 ## Ports E and F
 
@@ -202,6 +233,23 @@ The G-brick rule and the pipe's widget on an X-brick are on [gbrick.md](gbrick.m
 differently from an I-brick's. One goes to a C-brick and the other to a graphics pipe. The Onyx 3000 guide draws this
 with the X-brick's pipe connector marked "Pipe 1" (`007-4264-002 p. 16`, Figure 1-5). The capture shows the pipe at
 widget 11 of the X-brick's XBridge.
+
+**Established** (`007-4264-002 pp. 10, 62`; `007-4311-002 p. 39`). A G-brick cannot attach to a C-brick directly. The
+Ktown2 board has one connector per graphics pipe, and each pipe connects to a C-brick through an I-brick, an X-brick
+or an N-brick; the technical guide says each pipe connects to a Crosstown2 channel of an I- or X-brick. The
+N-brick overview (revision 10/24/01, p. 1) describes the N-brick as giving "up to four direct Crosstalk connections
+between various C bricks and G bricks" in a multipipe Onyx 3000. In the single-rack figure with a two-pipe G-brick the
+I-brick's pipe connector is marked "Pipe 0" and the X-brick's "Pipe 1" (`007-4264-002 p. 16`, Figure 1-5).
+
+**Informal, not relied on.** Two Usenet replies explain the rule: the C-brick cannot talk to the G-brick directly
+because of different protocol versions and the need to filter messages (`3BCCC6C0.7040300@brussels.sgi.com`), and the
+XBridge crossbar function cannot be daisy-chained (`a3nqjg$968ip$1@fido.engr.sgi.com`, which also quotes a
+colleague saying InfinitePerformance graphics need an X-brick to hold the boards). That last remark conflicts with the
+Onyx guide, where a V-brick attaches straight to a C-brick (`007-4264-002 pp. 10, 62`), and is disregarded.
+
+**Inferred.** The pipe's cable is at widget 11 of the X-brick's XBridge in the Onyx 3000 capture, and widget 11 is
+port B by the matching numbers (see [gbrick.md](gbrick.md)). The page does not know which connector is port B (see the
+connector conflict above), so the A or B choice at the physical connector stays unknown.
 
 **Inferred.** The pipe occupies one of the two Crosstown2 ports, so a pipe-carrying X-brick has one link left for its
 host. The guide does not say whether one X-brick serves XIO boards and a pipe at the same time, but Figure 1-5 draws
@@ -242,6 +290,10 @@ on. Systems without a hardware L2 set it by hand. The manual names the format no
 C-brick on port A and :2 for the C-brick on port B. The bus address and wire format behind those numbers are
 **unknown**.
 
+**Established** (`108-0240-002 pp. 2-40, 2-41`). An I/O-brick L1 talks to a C-brick L1 as RS-422 signals carried in the
+Crosstown2 cable, and the controller-network figure draws X-bricks with their own L1 in the I/O rack. A G-brick's L1
+does not use this path; it reaches the L2 over USB.
+
 **Established as example output only** (`007-4240-002 pp. 96, 107, 233`). A config listing shows the X-brick as module
 `001x01`, and a `ctci` version request sent from a C-brick L1 gets an answer. The version string in those transcripts
 is not an identity record. Pages 106 and 107 and page 233 print different build dates for the same version string, so
@@ -281,6 +333,17 @@ class letter is `x` (`001xNN`), the hardware-graph name is `Xbrick`, and the let
 probe order that the OpenBSD kernel uses for the X-brick is in [xbow-family.md](../../devices/xbow/family.md), and the XBridge heads at
 widgets 14 and 15 are in [bridge-family.md](../../devices/bridge/family.md).
 
+**Software expectation** (IRIX 6.5.30 IP35 kernel and PROM 6.210, read by disassembly).
+
+- The XBridge attach leaves the X-brick's per-letter buffer-allocation range at the default.
+- As for the P-brick, two hosts that share an I/O brick's crossbar split its widgets by the low bit of the table
+  value, and the PROM asks the brick controller `0x000c` to choose masters (see [pbrick.md](pbrick.md)).
+- IRIX 6.5.30 converts the letter `Y` (the public header's X2 brick) to `X`; both name the brick `Xbrick`.
+- The OpenBSD kernel's comment says every widget probed on an X-brick is an XIO device. It also probes widgets A and
+  B (`0xa`, `0xb`) and E and F (`0xe`, `0xf`) after the four slot widgets (`xbow.c` line 256; `8 9 c d a b e f`).
+  **Unknown:** why it probes A and B as widgets, and what answers on E and F. A widget inventory from a running
+  X-brick would settle both.
+
 ## Unknowns and what would settle them
 
 | Unknown | Grade | What would settle it |
@@ -296,3 +359,6 @@ widgets 14 and 15 are in [bridge-family.md](../../devices/bridge/family.md).
 | Pipe widget and routing behind an X-brick | unknown | A widget inventory of a G-brick behind an X-brick with the cable endpoints named |
 | L1 revision, serial format and EEPROM contents | unknown | An X-brick L1 console trace or a controller specification |
 | Whether the XBridge heads answer on an X-brick with XIO boards and no pipe | unknown | A widget scan of an X-brick with XIO boards and no pipe |
+| Which of ports 8, 9, C, D a given slot's board answers on, and whether any of the eight port numbers appears at a different widget number as seen from the C-brick | unknown | A widget inventory of an X-brick with a distinguishable board in each slot |
+| Slot numbering: documents (1, 2, 3, 4 on 8, 9, C, D) against the IRIX and Linux SN1 table (1, 3, 2, 4) | unknown | A board in a known slot, read back through the host port; the Linux `v2.5.40` and `e5945d7f9ad6` tables disagree with each other, so no software source is decisive |
+| X-brick L1 address on the C-brick's controller bus, XIO power-report format, termination-margin command encoding | unknown | An X-brick L1 console trace or a controller specification |
