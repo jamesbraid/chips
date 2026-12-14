@@ -2,6 +2,8 @@
 
 The TSB12LV22 is Texas Instruments' PCI-to-1394 link controller. It implements the IEEE 1394 OHCI 1.00 register interface and carries PCI identity `104c:8009`, revision `01`. On the Origin 3000 and Onyx 3000 I-brick it sits on the IO7 board's head F as PCI device 6. Its register and identity constants are in [devices/tsb12lv22/registers.md](registers.md), generated from [devices/tsb12lv22/registers.toml](registers.toml). Each item there carries its grade and its source.
 
+Also searched as: TSB12LV22, OHCI-Lynx, `104c:8009`, FireWire controller, IEEE 1394 OHCI link, I-brick 1394, `ieee1394` driver.
+
 This page holds what the register table cannot: the product boundary, PCI configuration, reset rules, interrupt rules, what the datasheet leaves open, and what the shipped I-brick PROM and IRIX driver expect of the part.
 
 ## What the contract rests on
@@ -129,7 +131,7 @@ Both attach bounds, and the 5-second self-ID wait, count seconds from a time-of-
 
 ### BAR placement
 
-The CPU PROM sets up each device window. For the TSB12LV22's PCI identity it writes the window base into both BAR0 and BAR1 without sizing either one (established, CPU PROM code read in full for this path). The I/O PROM 1394 code then reaches the OHCI registers at offset 0 of the device window and never reads either BAR (established for the attach path).
+The CPU PROM sets up each device window. For the TSB12LV22's PCI identity it writes the window base into both BAR0 and BAR1 without sizing either one (software expectation, CPU PROM code read in full for this path). The I/O PROM 1394 code then reaches the OHCI registers at offset 0 of the device window and never reads either BAR (software expectation, for the attach path).
 
 On a real I-brick the OHCI registers are expected to answer at the shared base. That follows from the shipped PROM driving the controller only there, and from published inventories that show the controller working under IRIX (inferred). The PCI rule for overlapping BARs gives undefined results, and nothing here says which decoder answers. The datasheet's extension decode is not documented, so this stays open until a datasheet or a PROM console that shows a 1394 probe succeeding on an I-brick settles it.
 
@@ -154,6 +156,79 @@ The driver writes only PHY register 1. Register 1 has the root-holdoff bit (bit 
 ### hinv inventory line
 
 IRIX prints `Version 0 0` for this controller. The driver adds an inventory record for the IEEE 1394 class with type 0, unit 0, and a state equal to the PCI revision byte. The `%s` in the printed line is a fixed `0` whenever the state is nonzero. The revision here is `01`, so the printed line is `Version 0 0`. The source's hinv string-selection rule for state 1 is ambiguous, so this mechanism is inferred, not established. Neither the Version register nor the GUID ROM produces the line.
+
+## DMA and descriptor formats
+
+The TI datasheet summary has no descriptor formats (see Not in the datasheet). The 1394 OHCI 1.1 specification
+describes them, and its requirements are inferred for this 1.00 part: each asynchronous transmit packet is one
+descriptor block of an `OUTPUT_LAST-Immediate` command, or an `OUTPUT_MORE-Immediate` followed by up to five
+`OUTPUT_MORE` commands and an `OUTPUT_LAST`; `OUTPUT_MORE` and `OUTPUT_LAST` are 16 bytes and the immediate forms 32
+bytes, all on 16-byte boundaries, with a command, key, branch control and request count in the first doubleword
+and a data address in the second; a block may not exceed 128 bytes (OHCI 1.1 section 7.1, printed pp. 69 to 71).
+Receive, isochronous and bufferFill descriptors are in the same specification's chapters 8 to 10. Which of these
+this part implements beyond what the 1.00 register summary shows is unknown; it would be settled by the OHCI 1.00
+specification or a 1394 capture driven by a driver for the part.
+
+## Byte order
+
+See "Byte order of the self-ID buffer" under Shipped software expectations: the PROM sets noByteSwapData and reads
+quadlets as big-endian, the Linux driver reads them as little-endian, and the swap is the bridge's setting.
+
+## Error behaviour
+
+The datasheet's error events are in Interrupts: a fatal context error sets unrecoverableError and blocks the
+responsible contexts' normal interrupts until cleared, a cycle-too-long event clears cycleMaster, and a posted write
+error latches its address in a register (established, TI pp. 27 to 31). The PROM's recovery for a failed bus reset or
+a stale self-ID buffer (retry up to four times) is under PROM probe.
+
+## Timing and ordering
+
+The ordering rules the datasheet states are under Link and PHY rules (LPS before any PHY or link traffic, linkEnable
+cleared disconnects at once, PHY read and write mutually exclusive) and Interrupts (the mask change recomputes the
+interrupt output). Timing of PHY completion and reset is unknown (see Link and PHY rules); the PROM and IRIX bounds on
+their waits are under Shipped software expectations (software expectation).
+
+## Revision differences
+
+This page's part is TSB12LV22 revision `01` at `104c:8009`. The OHCI 1.1 specification adds requirements the 1.00
+interface does not have (self-ID byte order, out-of-order AT pipelining, extra events); this page treats each as
+inferred for the part. Whether the I-brick carries any other TSB12LV2x revision is unknown; a published inventory of a
+second I-brick would settle it.
+
+## Errata and driver workarounds
+
+No TI errata sheet for the TSB12LV22 is held. The datasheet's editorial conflicts are recorded where they arise: the
+BAR sizing text (PCI configuration) and the statement about event bits clearing only in software (Interrupts). The
+driver and PROM adaptations are the PROM writing the window base to BAR0 and BAR1 without sizing them (BAR placement)
+and the IRIX driver's check that IntEvent bit 18 stays clear (IRIX 1394 driver); both are software expectations.
+
+## Board wiring
+
+The part is PCI device 6 on head F of the IO7 board of the Origin 3000 and Onyx 3000 I-brick (see the opening
+paragraph). The PROM and IRIX read the OHCI registers at the shared BAR0 and BAR1 window base (BAR placement), and the
+IRIX driver needs INTA to reach the CPU. The PHY part, the 1394 connector and the interrupt pin routing are not in a
+held source; the board schematic or a photograph of the IO7 would settle them (see Unknown).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [registers.md](registers.md) and [PCI configuration](#pci-configuration) |
+| reset values | [Reset](#reset) |
+| bring-up sequence | [PROM probe](#prom-probe) and [IRIX 1394 driver](#irix-1394-driver) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | [DMA and descriptor formats](#dma-and-descriptor-formats) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [Shipped software expectations](#shipped-software-expectations) |
+| pixel formats and arithmetic | Not applicable: a 1394 link controller carries no pixel data |
+| algorithms | Not applicable: the link controller's computations (CRC, self-ID parsing) are fixed by the 1394 and OHCI specifications and the page records no device-specific one |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
 
 ## Unknown
 
