@@ -1,0 +1,195 @@
+# O2 media modules: product configurations, camera connector, video routing and published frontend parts
+
+What the published O2 manuals say about the media assemblies (Analog Audio, the Analog Video Option with the O2Cam connector, the Digital Video Option, the Digital Audio PCI board): their composition and external connections, the camera connector's signal classes, how MACE's video inputs and outputs are sourced, the sync roles, and the I2C addresses of the published decoder and encoder candidates. Related: [MACE base](mace-base.md), [CPU module connector](cpu-module-connector.md), [MACE video in](../../devices/mace_video_in/README.md), [MACE video out](../../devices/mace_video_out/README.md), [MACE I2C](../../devices/mace_i2c/README.md).
+
+## Product configurations
+
+The O2 publications describe the following product-level configurations:
+
+| Assembly | Published composition and external connections | Notes |
+|---|---|---|
+| Entry O2 | Standard Analog Audio with stereo line, headphone, microphone, and rear 3.5 mm stereo line-output jack, separate from the internal speaker connection. ICE is integrated. | Standard on the entry system. |
+| Analog Video Option | Decoder, encoder, and audio codec. Composite and S-video input/output plus a 68-pin camera/digital-video connector. Camera microphone audio is supported. | Adds optional analog video and camera input. |
+| Digital Video Option | Two serial inputs, two BNC outputs, analog audio. No camera or analog video. | Separate option; the manuals present it as an alternative to the Analog Video Option. |
+| Digital Audio PCI board | Optional 8-channel ADAT and stereo AES3 I/O with its own house-sync input. | Optional; separate from the media-module codec. |
+
+The product descriptions use the names **Analog Audio**, **Analog Video
+Option**, and **Digital Video Option**. The sources examined here do not
+establish AV1 or AV2 as official option names. Those labels must not be used as
+inventory names or as evidence of board compatibility.
+
+The Technical Report presents the Analog Video Option and Digital Video
+Option as alternatives for video I/O. The Digital Video Option datasheet says
+that it occupies the digital media option slot, but the publications examined
+do not identify a mechanical interlock or settle whether both assemblies can
+be installed together. The manuals present the two video options as alternatives. That no chassis interlock is documented is not evidence that both can be fitted,
+not a claim that the chassis physically prevents another combination. A
+matching published configuration or identified hardware observation would be
+needed to change that policy.
+
+## O2Cam connector and signals
+
+The O2Cam attaches through the Analog Video Option's camera connector. The
+hardware guide assigns separate camera data, data-clock, I2C, general-purpose
+input/output, camera-microphone, and supply pins to the 68-pin connector. It
+describes a byte-wide TTL camera stream with horizontal and vertical timing.
+The pinout's extra data positions do not make the camera a ten-bit source.
+The published mode is 640 by 480 square-pixel NTSC at 29.97 Hz, with
+4:2:2 YCrCb bytes on a 24.5 MHz interface. The guide does not settle
+progressive versus interlaced transport or field order.
+
+The camera's record button drives the connector's GPI input low while pressed
+and high while released. Camera settings and the activity LED use I2C. The
+built-in microphone and preamplifier provide mono, single-ended line-level
+audio. The connector's POS/NEG pin labels do not establish that the microphone
+signal is differential. The codec input selection for camera audio, camera
+I2C address, register meanings, initial LED state, and button interrupt route
+remain unspecified by these sources.
+
+An O2Cam must be connected before startup for the documented software
+recognition behavior. That is a product requirement, not evidence for a
+particular MACE presence bit, reset value, or hot-plug response. The Digital
+Video Option has no O2Cam connector in its published product description.
+
+## MACE video signal roles
+
+The MACE video specification describes two external input selectors feeding
+two physical MACE input ports:
+
+| MACE-side input source | External alternative | Published selection method |
+|---|---|---|
+| Primary D1 | Analog decoder or general-purpose D1 | I2C selects the analog decoder source. The MACE video hardware-configuration register selects the external mux. |
+| Secondary D1 | Digital camera or general-purpose D1 | The external mux choice is represented in the MACE video hardware-configuration register. |
+
+The specification calls the two internal source groups AB and CD and gives
+ports A through D as functional names for those sources. These are ASIC
+functional labels, not documented board connector or net names. Linking the
+Analog Video Option's camera connector to the secondary digital-camera source
+is inferred from the matching product and ASIC descriptions. The actual board
+net and mux device are not shown.
+The specification does not name the analog decoder or show the O2 board's mux
+parts, address straps, reset wiring, or exact nets. The camera and general-D1
+alternatives are ASIC capabilities. This alone does not establish that every
+O2 assembly populates both alternatives.
+
+The MACE video block has two processing and input-DMA channels and one output
+DMA stream. Each input channel can select an input source. The same source can
+feed both channels. The single output stream can drive one D1 output or YUV
+and alpha over two combined D1 outputs. One output port can share its data
+with an analog encoder and add separate timing signals. The two output ports
+must use the same video timing. The MACE specification's output port labels E
+and F describe chip interfaces only. The product manuals examined do not map
+them to named external connectors or establish that the Digital Video Option
+is wired directly to either port.
+
+The controller also provides sync signals to other components. Audio receives
+one selected input horizontal-sync reference and the video-output
+horizontal-sync reference. GBE receives a selectable start-of-field signal
+from an input or the video output. These are control and timing connections.
+They do not describe a direct MACE-to-GBE pixel path. The Digital Video Option
+publishes its own genlock input/loopthrough. No source examined maps that
+connector's electrical signals to the MACE external-sync pins, the GBE pixel
+clock pins, or the GBE frame-lock input. The O2Cam 24.5 MHz interface, MACE's
+free-running 27 MHz output timing, and GBE's display clock sources are separate
+published functions. Do not treat their frequencies as interchangeable.
+
+The MACE specification describes an I2C control interface for external codecs.
+Its prose refers to two interfaces, but the register table supplies only one
+register-bank map. The controller count and second-bank selection remain
+unresolved here. Higher-level address detection is not implemented in the
+controller. The specification does not identify the analog decoder or encoder
+part, assign the camera or decoder to either I2C interface, give device
+addresses, or connect a named connector to one bus. GBE has separate
+software-driven monitor and flat-panel I2C buses. That does not place a camera,
+decoder, or codec on them. This page records only the published physical
+purposes. The [MACE audio page](../../devices/mace_audio/README.md) owns codec
+transactions and audio behavior, while the [GBE firmware page](prom-firmware-gbe.md) owns GBE's I2C interfaces. This page adds no
+codec register or MACE register semantics.
+
+## Digital Video Option boundaries
+
+The Digital Video Option datasheet describes two independent serial digital
+inputs and two 75-ohm BNC outputs. They support 8-bit or 10-bit CCIR
+601/SMPTE 259M video in PAL or NTSC formats. The O2 Technical Report describes one full-bandwidth
+video stream plus alpha on separate outputs. The outputs may instead carry
+identical video or alpha data. A single DMA from main memory supplies the
+IOE, which converts RGBA pixels to YCrCbA for the option board to serialize.
+These statements establish the option's external capabilities, not a
+board-level mapping to MACE's general-purpose D1 ports. The datasheet does not
+identify the fitted serializers or deserializers, their revisions, or their
+I2C addresses. Do not interpret two connectors as independently timed
+programs. Signal assignment and timing belong to a separate controller
+page.
+
+The Technical Report maps analog genlock input and loopthrough plus GPI input
+and output to the DB9 connector. GPI input is active low and optically
+isolated. GPI output is active-low, open-collector, and optically isolated.
+The report says output timing can free-run or lock to either digital input or
+the option's house-sync input. The datasheet also names an internal reference. The
+datasheet states that the option is compatible with all O2 systems and
+occupies the digital media option slot. These descriptions do not specify the
+option's internal component netlist or a complete electrical connection from
+its genlock to MACE or GBE. The optional Digital Audio PCI board's house-sync
+input is a separate connector. Do not use it to fill that gap.
+
+## Published analog frontend candidates
+
+Two retained manufacturer documents provide concrete component candidates
+for independent board-matching review. The candidates are not tied to
+those exact parts for a fitted O2 module.
+
+| Published component | Established address choices | What remains open for O2 |
+|---|---|---|
+| Philips SAA7111, preliminary data, 1996-10-30 | I2C write/read bytes `48/49` or `4a/4b`, selected by an address input. Seven-bit bus addresses are `24` or `25`. | Exact fitted variant/revision, strap, bus and board nets. |
+| Philips SAA7185B, preliminary data, 1996-07-03 | With its serial interface selected, write/read bytes `88/89` or `8c/8d`. Seven-bit bus addresses are `44` or `46`. | Matching encoder suffix/revision, interface/strap and module wiring. |
+
+These are public component facts, not module presence or successful-device
+responses. The match of these parts to a fitted O2 module is open.
+
+## Evidence classes and unresolved board facts
+
+| Fact | Class | Boundary |
+|---|---|---|
+| Entry systems include Analog Audio and ICE. Video I/O uses a named option. | Established | O2 Technical Report, pp. 25–26. This does not identify options installed on an individual machine. |
+| Analog Video Option includes decoder, encoder, codec, analog jacks, and camera. | Established | O2 Technical Report, pp. 31–32. Hardware guide p. 99 confirms video is optional. Part identities are not named. |
+| Digital Video Option lacks camera and analog-video connectors. Its audio description omits the rear 3.5 mm stereo line-output jack. The internal speaker is a separate connection. | Established | O2 Technical Report, pp. 26, 33. This does not establish mechanical exclusion. |
+| MACE describes source selection, input and output DMA, and sync roles. | Established | MACE specification, pp. 11, 14–20. These are ASIC functions, not complete O2 board wiring. |
+| The camera connector pin classes, button polarity, audio level/type, and published format/clock. | Established | Hardware guide, pp. 199–200, 210–211. It does not name the MACE input channel or codec node. |
+| Digital option connector and signal capabilities. | Established | Digital Video datasheet, pp. 1–2. O2 Technical Report, pp. 32–33, 35–36. Device identities and MACE pin mapping remain unknown. |
+| O2Cam uses MACE's secondary digital-camera source. | Inferred | The Technical Report p. 31 identifies its camera port. MACE pp. 15–16 describes a camera source. The board net is not shown. |
+| The manuals present the two video options as alternatives. | Inferred | The Technical Report presents alternatives but does not prove a physical or electrical exclusion. |
+| Digital Video Option connection to MACE general-purpose D1 inputs or outputs. | Unknown | No examined product source provides a board net map. Similar signal names are not enough to select this wiring. |
+| Frontend identities/revisions, I2C assignments, mux nets/reset, and DVO-to-GBE routing. | Unknown | The cited sources omit these details. The bounded driver files checked do not name them. |
+
+The connections listed as unknown above are not settled by any public source; a board schematic or an identified-board measurement would settle them.
+
+## Sources
+
+Page numbers below are printed page numbers. The MACE specification pages
+cited here contain specification prose, tables, and diagrams only. Embedded
+source-code and HDL appendices were not read.
+
+| Key | Source identity and retained copy | Pages used |
+|---|---|---|
+| H | SGI, *O2 Workstation Hardware Reference Guide*, `007-3275-003`, 250 pages. Printed page `n` is PDF page `n+16`. | 99, 199–200, 210–211 |
+| T | SGI, *O2 Technical Report*, version 1.0, October 1997. | 25–27, 31–33, 35–36, 39 |
+| D | SGI, *Silicon Graphics O2 Digital Video Option*, datasheet `1570 (08/99)`, `J10468`, two pages. | 1–2 |
+| M | SGI, *MACE I/O ASIC Specification*, chip revision 2.0. Cover dated May 31, 1996. Video pages dated July 15, 1996. | 11, 14–21, 149–150 |
+| P | Philips, *SAA7111*, preliminary data, 1996-10-30. | PDF/printed 6, 36–38, pin address select and I2C address tables. |
+| E | Philips, *SAA7185B*, preliminary data, 1996-07-03. | PDF/printed 5, 9, 13, 22, serial interface/address tables. |
+| G | [GBE firmware page](prom-firmware-gbe.md). It cites GBE ASIC spec rev. 1.1, July 18, 1996. | PDF pp. 3–4, 10, 36.  |
+
+Public software cross-checks are limited to the exact files and search scope
+below:
+
+- **L.** Linux mainline commit `db2ddb87143519e20a95aa36c60b36107b736a58`.
+  `arch/mips/include/asm/ip32/mace.h:88–92` leaves the video register map as a
+  placeholder. Its I2C declarations are at `:249–260`. The O2 platform file,
+  `arch/mips/sgi-ip32/ip32-platform.c:70–86`, registers audio. These are
+  software expectations, not a board connection map.
+- **O.** OpenBSD SGI commit `2df91d80c104636deeef8124252ddd5951b55fbf`.
+  A search under `sys/arch/sgi` for camera, analog video, digital video, MACE
+  video, O2Cam, decoder, and encoder names returned no matches. This does not
+  establish absence from other public source.
+
+The cited pages were read from the retained PDFs; no hardware photos, restricted source or assets were used.
