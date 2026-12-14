@@ -131,6 +131,7 @@ boot took, so the grades below are inferred.
 - **Inferred**: a match in both halves continues to the first normal I2C access, a
   64-bit write at `0x01220008`. The check therefore gates everything after it. A
   mismatch is reported only through the LED value, because the console is not yet set up.
+- **Observed on the emulator** (firmware boots of eight processors, one binary at a time, only the flash mode word differing at offset `0x65`; a model, not hardware): the word that agrees with the board's Config (`0x1211a785` under the 1 MiB selection) reaches the System Maintenance Menu, and the same image carrying `0x1213a785` writes `0xb4` on all eight processors and leaves the console empty. In a second pair, images provisioned for the 4 MiB board write `0xb4` the same way and changing that one word to `0x1211a785` stops it. So the word decides whether `0xb4` is written, in both directions. Agreement does not by itself give a boot: the corrected arm of the second pair stops within about eight seconds after writing `0x9a` (a processor disabled by configuration) without opening a console, for a cause not established, and the arm that reaches the menu reports one processor short. A numeric record taken under a 4 MiB selection read Config `0x6c13a785` on eight processors against flash word `0x1211a785`; the two differ only in the secondary-cache size field (mask `0x00070000`: 3 against 1), which agrees with the check above. Config's primary-cache fields read `0x6c000000` under mask `0xfc000000`.
 
 ## Sources
 
