@@ -268,3 +268,25 @@ The list also holds two compressed-video entries, `DV` and `SDTI_DV`, which have
 * The IP30 (Octane) and IP35 builds of `divo.a` were not compared with IP27 beyond sizes.
 * No model was built and no guest was run: everything here is software reading, so the "stand-in is enough" claims in
   sections 5 and 6 are predictions.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [the per-LINC window map](linc-register-map.md#1-window-map) and [LINC control, status and the interrupt line](linc-register-map.md#2-linc-control-status-and-the-interrupt-line) |
+| reset values | Unknown: no shipped software reads a register before writing it and no specification is held, see [unknowns](#9-unknowns-sized-and-what-settles-each); would be settled by a read-only capture of the board's LINC status words after power-on. [The model contract](#5-the-minimal-model-contract) and [start-up stalls](#5a-firmware-crash-code-0x35-and-the-start-up-stalls) list what software expects on release from reset |
+| bring-up sequence | [the VL module's enumerate and open](#4-the-vl-module-enumerate-and-open), [the flash and the firmware images](#7-the-flash-and-the-firmware-images) and [start-up beyond the list](#6-product-start-up-beyond-the-list-inferno-46) |
+| interrupts | [LINC control, status and the interrupt line](linc-register-map.md#2-linc-control-status-and-the-interrupt-line) and [the packet buffer and interrupt packets](linc-register-map.md#6-the-packet-buffer-and-the-interrupt-packets) |
+| DMA and descriptor formats | [the input descriptor and completion packet](video-in.md#3-what-the-host-sends-for-one-capture) and [what one completion packet covers](capture-data.md#7-what-one-completion-packet-covers) |
+| byte order | [the buffer format and the byte-offset tables](capture-data.md#1-answers); whether the host DMA path swaps bytes is open, see [what the shipped software leaves open](video-in.md#8-what-the-shipped-software-leaves-open) |
+| error behaviour | [the firmware crash code and start-up stalls](#5a-firmware-crash-code-0x35-and-the-start-up-stalls) and [input status, timing and drops](video-in.md#5-input-status-timing-and-drops) |
+| timing and ordering | [input status, timing and drops](video-in.md#5-input-status-timing-and-drops) and [fields, rows and lines](capture-data.md#6-fields-rows-and-lines) |
+| revision differences | [DIVO against DIVO-DVC](#8-divo-against-divo-dvc) and [identity](#1-identity) (base 1.2 and the 2.4 overlay) |
+| software expectations | [the mailbox](linc-register-map.md#3-the-mailbox), [reads the video library makes](linc-register-map.md#5-reads-the-video-library-makes-through-the-firmware-at-start) and [where Inferno chooses the device](#3-where-inferno-chooses-the-device-and-where-it-complains) |
+| pixel formats and arithmetic | [the packings the plug-in offers](capture-data.md#3-packings-the-plug-in-offers-and-the-size-of-a-row) and [the packer files](capture-data.md#5-the-packer-files) |
+| algorithms | [fields, rows and lines](capture-data.md#6-fields-rows-and-lines) and [generating a valid capture buffer](capture-data.md#8-generating-a-valid-capture-buffer) |
+| errata and driver workarounds | [the firmware crash code and start-up stalls](#5a-firmware-crash-code-0x35-and-the-start-up-stalls) |
+| board wiring | [identity](#1-identity) (slots and systems) and [the flash and firmware images](#7-the-flash-and-the-firmware-images) |
+
+Checklist: complete
+

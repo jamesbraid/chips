@@ -10,7 +10,7 @@ Grades follow [AGENTS.md](../../AGENTS.md) and map to the six ratings a QEMU man
 | **SE** | the shipped plug-in, firmware or packer files do exactly this (a binary reading; what software sends and expects, not proof of what the board does) | software expectation |
 | **inferred** | a reasoned reading, reasoning given | inferred |
 | **approximation** | a stand-in a model must choose | approximation |
-| **unknown** | not settled; the route is on [the question page](../../questions/divo-video-in.md) | unknown |
+| **unknown** | not settled; the route is on [video-in.md section 8](video-in.md#8-what-the-shipped-software-leaves-open) | unknown |
 
 Where [video-in.md](video-in.md) writes "established (F)" for a function read in full from the firmware, the rating is SE under the table above; that page keeps its own wording.
 
@@ -725,4 +725,4 @@ Word 6 is the number of bytes this transfer wrote: one field's bytes in field mo
 
 ## 9. What is still open
 
-Listed on [the question page](../../questions/divo-video-in.md): the microcode field meaning and the 1.2 capture packer files; the 444_10_in_16_R file; the source of the field-bit word and the VL numeric constants behind the F1/F2 reading; the 525 line origin; the raster layouts; whether the DMA path swaps bytes; the colour-matrix tables.
+Listed on [video-in.md section 8](video-in.md#8-what-the-shipped-software-leaves-open): the microcode field meaning and the 1.2 capture packer files; the 444_10_in_16_R file; the source of the field-bit word and the VL numeric constants behind the F1/F2 reading; the 525 line origin; the raster layouts; whether the DMA path swaps bytes; the colour-matrix tables.
