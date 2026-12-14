@@ -252,7 +252,12 @@ figure and the header's 3125-clock figure appear in firmware; which is the hardw
   value; the sequence is a software expectation). Then it sizes and tests memory with the self-test sequence below.
 - The stock IP35 PROM uses performance counter 0 as a software lock word during its memory-copy phase (claim and release
   bits around a per-processor table check) and the Itanium port uses it the same way. The register is plain storage for
-  that purpose; nothing counts into it. Rating: software expectation from PROM disassembly.
+  that purpose; nothing counts into it. Rating: software expectation from PROM disassembly. The PROM's read-modify-write
+  of the lock word is itself bracketed by a test-and-set of the hub-wide lock in local-block scratch 3 (PROM routines
+  `0x1fc066f8` and `0x1fc066dc`; software expectation). The scratch-3 lock is broken after a bounded poll
+  ([local block, scratch words](../bedrock_lb/README.md#scratch-words-as-the-prom-uses-them)), so a peer that holds a
+  lock-word bit across that bound can have the PROM proceed anyway. Which of the two routines takes and which releases
+  was not recorded: unknown.
 - The current-cell register selects which regions may reach the node's Hub-special registers; with a region's bit clear
   the local and remote register windows are denied. The PROM's register table gives all ones (software expectation; no hardware read), so every region starts inside the cell and the L1 UART
   stays reachable through the remote window OpenBSD uses; a zero reset would make it unreachable. A read after a hardware reset
@@ -430,6 +435,21 @@ the properties below arithmetically; I did not check the tables against the diag
   their clear aliases (`0x7e0018`, `0x7c0018`, `0x7c0028`). Hardware interrupt 4 is the error line. That the call wakes
   the process blocked in call `0x18` is inferred. Software expectation (monitor disassembly); this is the only known
   consumer that reads the clear aliases as part of normal error handling.
+- Monitor privilege state (software expectation, monitor disassembly): the monitor runs its own code, its idle loop included, with the interrupt-enable bit clear (Status
+  `0xb40000e0`). It creates the diagnostic process with interrupts enabled and every interrupt-mask bit set (Status
+  `0xb400ffe3` at `0xc000000000110b4c`; the exception-level bit there is set only for the return from exception).
+- Two service points, both calling the routine at `0xc000000000101298`: the idle loop (call at `0xc000000000101670`, in the
+  loop at `0xc000000000101664`), and entry 0 of the exception table, the interrupt handler, which on hardware interrupt 4
+  (the error line, see [Bedrock processor interface, interrupts](../bedrock_pi/README.md#interrupt-banks-and-masks)) calls it at
+  `0xc000000000111060`. Which of the two serviced a given injected error is not established.
+- The processor's error mask bit therefore does two jobs: it is the idle loop's polling interest and it enables the error
+  line. A diagnostic that waits on bit 24 needs the pending bit, readable through `0x400` and `0x3f8` alike and cleared by
+  writing the bit to `0x400`, and the error line following pending bits under the mask (inferred from the code).
+- The monitor's primitive that sets a bit in one processor's mask, chosen by slot, is `0xc00000000010c984`. It has three
+  callers: `0xc00000000010cab0` passes bit 24 as a constant; `0xc00000000010cea4` passes one of two constant masks chosen by slot
+  (`0x2aa555555` or `0x554aaaaaa`, neither with bit 24); `0xc0000000001101b0` passes a single shifted bit. The path from
+  monitor call `0x18` with argument `0x99` to any of them was not traced: unknown. A hardware breakpoint on the call at
+  `0xc000000000111060` during one injection would show whether the line path runs.
 - Uncorrectable read response: the NEC VR10000 manual (U10278EJ4V0UM00 rev 4, printed pp. 106 and 316) says the CPU
   posts a Bus Error for a double, single or partial-word read response with the uncorrectable indication, and a Cache Error
   for a block response; a block read that gets an error completion posts a Bus Error (p. 316). The public PI header gives

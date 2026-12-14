@@ -34,8 +34,10 @@ each entry.
 - **Graphics page, credit, bias and interrupt counter** for each processor, at `0x300` to `0x340`. Each
   processor's set is `0x28` above the other's. The interrupt compare at `0x320` and `0x348` is already in
   devices/hub/registers.toml. The header names the counters and gives no field layout beyond the page enable.
-- **Clear-on-read aliases** of error status 0 at `0x438` and `0x458`. The header's comment says a read clears
-  the register. The kernel's use of the status 1 alias is recorded in devices/hub/README.md and is not reconciled here.
+- **Clear aliases** of error status 0 at `0x438` and `0x458`. The header's comment says a read clears
+  the register. PROM 6.156 instead stores a 64-bit zero to `0x438` to discard a stale record (software expectation that the
+  store clears status 0); no held code touches `0x458`, so its write behaviour is inferred by symmetry. Whether a nonzero or
+  a narrower store has the same effect, and whether a read also clears, is unknown. The kernel's use of the status 1 alias is recorded in devices/hub/README.md and is not reconciled here.
 - **Spool compare, CRB timeout, forced check bits and negative-acknowledge** registers at `0x470` to `0x4b8`.
 
 The layouts the header gives for registers the census names are these:

@@ -83,6 +83,15 @@ The PROM 6.11 payload (892,416 bytes, SHA-256 `14e0d0a77b92154e3b33573f30608f241
 - **Unknown**: the node count, processor population, assembly suffix and silicon
   stepping of any board. The configuration block does not carry them.
 
+- **What the image's mode word does not establish** (software expectation; the fields are read from the distribution
+  payloads, not from a running board). The mode word's cache field of one, with the clock and machine-type fields, matches
+  the published 180 MHz, 90 MHz Hub, 1 MB Origin 2000 configuration, which establishes the image's active configuration.
+  It does not establish that the PROM's executable code was built only for a 1 MB cache, it does not identify a
+  node-board or processor-module part number, and it does not show that the image was read back from a physical board.
+- A distribution payload and a configured, installed node PROM are different evidence objects: the update procedure keeps the
+  configuration already stored in the node PROM unless the reconfiguration option is given ("Reflashing node PROMs" above), so the
+  values a payload carries say what that image would configure, not what any installed board holds.
+
 The block is the IRIX 6.5.7 `ip27config` structure at flash offset `0x60` (node-local `LBOOT + 0x60`, or
 `NODE_RBOOT_BASE(n) + 0x60` for another node); OpenBSD's `struct ip27_config` is field-for-field the same with the
 same magic (**established**, both public). Full layout, byte offsets in the flash image (payload offsets above are the

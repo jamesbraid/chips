@@ -141,6 +141,8 @@ Steps 3 and 4 are not conditional on the interface state, link state or configur
 
 ## Multicast
 
+The number of entries in the receive MAC-address match table is not given by any held source (unknown). It would be settled by the vendor programming manual.
+
 For a receive match entry, a mask bit that is clear means the bit must match, and a bit that is set means the bit is not checked (inferred). The public Linux driver uses this reading. It writes mask zero for an exact-match entry and a group-bit mask for all-multicast.
 
 The evidence for the reading above is concrete. The public Linux `s2io` driver is the vendor's own (its file header names Neterion and, after the company's acquisition, Exar). For all-multicast it writes the match address `0x010203040506` with mask `0xfeffffffffff`, and it writes mask 0 for each exact-match entry. If a set mask bit meant "must match", mask 0 would make every exact entry match every frame, which a shipping vendor driver cannot be doing; and with "set means do not care" the all-multicast mask checks only the group bit (bit 40) against the address's group bit, which is exactly "any multicast". So a set bit means do not care: inferred, with the vendor driver's behaviour as the evidence and the manual not held. OpenBSD's masks (all ones for an exact join, `0x8000...` and `0xf000...` sentinels for all-multicast) are inverted relative to that reading. An OpenBSD guest would then receive every frame the card sees and filter in software, as it would on real hardware; the vendor driver is the better evidence here, and the programming manual would settle the matter.

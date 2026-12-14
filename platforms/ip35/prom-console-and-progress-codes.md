@@ -134,3 +134,17 @@ software-raised and are not hardware events; whether the Bedrock gives them any 
 |---|---|
 | Which wait object holds 0x3c, which wait writes 0xbc | read the progress doubleword and the return address of the processor that shows 0xbc |
 | Which boot step prints the first line after console selection on a real Origin 350 | a console capture with the L1 attached |
+
+## 6. Lines the PROM prints between the banner and memory configuration
+
+Established for the strings and their order in IP35 PROM 6.210 on an Origin 300 (IP45) verbose run; none of these prints is an L1
+message, they are PROM output.
+
+1. Banner `IP35 PROM SGI Version 6.210  built 02:33:51 PM Aug 26, 2004`, then `  built for bedrock rev. 1.1 or greater`, then
+   `running in IP45 mode`.
+2. `Local master CPU A revision: f24`, `PROM length: ...`, `Configured bedrock clock: 200.0 MHz`, `Status of local IO: ...`.
+3. `Bedrock Rev: 2, Module: 1 (001c01) from Sys Ctlr` (the last words read `from PROM backup` when the module-number read from the L1
+   failed).
+4. **`On PROM entry: ERR_EPC=...`**: the string and its place after the module-number line are established; that the value is the
+   CP0 ErrorEPC the PROM was entered with is inferred from the name, and no value was recorded. The L1 plays no part in this line.
+5. `Configuring memory`.

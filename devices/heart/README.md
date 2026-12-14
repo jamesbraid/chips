@@ -650,6 +650,16 @@ what shipped code assumes the chip does, not what a measurement shows.
   A store to WID_ID is refused (read-only) in that test; the same diagnostic lists WID_STAT, WID_ERR_UPPER,
   WID_ERR_LOWER, WID_ERR_CMDWORD, WID_LLP and WID_ERR_TYPE as read-only in its register table.
 
+- **A store to an empty widget window, for example physical `0x1e130400`.** That address is widget 14's small window
+  (`0x1000_0000 + (14 << 24)`). The store leaves the processor through HEART's widget 8 link, enters the Crossbow and finds
+  port 14 empty; it is not an unmapped hole inside HEART. Whether the stock `ide` diagnostic ever stores to it or to any
+  widget-14 address is unknown: searched in the 6.5.30 `ide.CPUBOARD-IP30` image (SHA-256
+  `19d7a194cb417330475df9a187379404d413c72433cfc97fc9e238f0fe170d69`) by disassembly for any instruction that forms the
+  constant; none was found (immediates of `lui 0x1e00` appear 13 times, none of `lui 0x1e13`). A store whose address is built
+  at run time from a base register is not covered by that search, so the absence is a negative result for constants only
+  (the same search method finds the `0x1e00`-page forms, which shows it can return a positive). Whether `ide` runs with
+  IP6 enabled while it stores, and so would take the interrupt, was not traced.
+
 ### Guarded read of an empty widget (widgets 9 to 13 on an Octane)
 
 The kernel's expectation for a read nothing answers is WID_ERR_TYPE bit 3 (`PIO_RD_TIMEOUT`) with the address in

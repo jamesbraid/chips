@@ -208,6 +208,9 @@ century byte at bank-1 `48h` plus the year byte at `09h`. Neither applies an off
 
 ## Non-volatile RAM
 
+- **Established** (Maxim DS1685/DS1687 datasheet, printed page 14): the 242 general-purpose NV RAM bytes have no dedicated
+  function and are fully available during the update cycle, unlike the time, calendar and alarm registers, which are fully
+  available only while UIP reads 0 (page 11).
 - **Established** (page 18, Figure 5): bank-0 user RAM is 114 bytes: 50 from 0x0E to 0x3F, present in both
   banks, and 64 from 0x40 to 0x7F, present only in bank 0. Linux's `NVRAM_SZ_TIME` and `NVRAM_SZ_BANK0` agree.
 - **Established**: the extended RAM is addressed by a seven-bit address written to 0x50 and read or written at

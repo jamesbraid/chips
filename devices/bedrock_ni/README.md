@@ -106,9 +106,12 @@ is under [Errors and the network interrupt](#errors-and-the-network-interrupt).
 
 ## Timing and ordering
 
-- The link must show up within one second of the discovery poll starting with no software step on either side, or the node
-  boots alone (inferred from the PROM's deadline); the manual's advice to reset the L1 if the slave was not discovered fits
-  a link that can miss that window (007-4365-002 printed page 38).
+- The poll at the head of discovery is 1 s. If the node finds no neighbour on the first pass and the wait-for-peers routine
+  then runs, that routine calls discovery again on entry (`0x1fc5f3ac`) and polls for another second, so two nodes whose PROMs
+  start within about 2 s of each other can still see each other (inferred; the one-node trace shows one poll, so whether the
+  second pass happens for a node with no neighbour is unknown). A link that comes up later is picked up only by a rediscovery
+  pass or the next boot. The manual's advice to reset the L1 if the slave was not discovered fits a link that can miss that
+  window (007-4365-002 printed page 38).
 - Link training time is unknown; would be settled by a hardware capture timing port status after power-on.
 - A peer that vanishes mid-run leaves its port down until a link or port reset (the architecture guide's sentence above),
   not merely until the peer returns.
@@ -180,6 +183,13 @@ Rating: software expectation, from the IP35 PROM 6.210 disassembly. Check
   `0x1fc5d074`; peers by vector writes `0x1fc5d10c` to `0x1fc5d160`). The hub entry builder sets all 128 local words and the
   global word to 15 (`0x1fc27284` to `0x1fc2729c`). Route calculation (`0x1fc5d450`) returns at once when the router count
   is 0 (`0x1fc5d4e4`, `0x1fc5d4f0`).
+- With no router object the route calculation does nothing: the router count is loaded from the table header
+  (`0x1fc5d4e4`) and the routine returns success at once when it is 0 (`0x1fc5d4f0`). The router entry builder
+  (`0x1fc2571c`) increments the router count; the hub entry builder (`0x1fc272b4`) increments the hub count instead
+  (software expectation; the header the routine tests is assumed to be the table the builders fill). Had the calculation
+  run, its per-destination turn fill (`0x1fc20e8c`) would report an error for a hub whose neighbour is not a router
+  (`0x1fc22ccc`, `0x1fc22d3c`), because the routine has no hub-to-hub case; the early return is what keeps a directly
+  cabled pair from reaching that error (inferred from the code; not executed).
 - Timings (microseconds, from the delay routine at `0x1fc6b79c` and `0x1fc6b73c`): the head of discovery polls port status
   bit 1 for 1,000,000 us (`0x1fc587a4`, deadline from the PI real-time counter at `0x1fc587d4` to `0x1fc587e8`). The peer
   wait (`0x1fc5f2b8`) has a deadline of 120,000,000 us (`0x1fc5f37c` to `0x1fc5f38c`) and ORs `0x20000` (bit 17) and the

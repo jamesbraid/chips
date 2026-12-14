@@ -243,6 +243,7 @@ Both SCSI controllers report single-ended, as noted above.
   from a real BaseIO-G, or by an IRIX attach trace on a real board.
 - The revision alignment in the four revision bytes. **Unknown.** A raw page dump settles it.
 - The SSM2142 drivers and the AES3/ADAT split among RAD1, the CS8412 and the TLC320AD58. **Unknown.**
+- The exact package-suffix characters of the CS8412 marking (read as "-CS" at the photographs' resolution), and how many CS3310 parts a unit carries (one is seen on each photographed board; three are claimed). **Unknown.** A higher-resolution or additional-angle photograph settles the first; a close photograph of each audio position the second.
 - Which keyboard and mouse connector is wired to which chip, beyond the panel-placement inference. **Unknown.**
   `ls -l /hw/input*` on a real BaseIO-G with a keyboard in one port would settle it.
 - The override string that writes `0x91`. **Unknown.**

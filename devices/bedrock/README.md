@@ -644,6 +644,50 @@ Also searched as: level 126, link reset received, NUMAlink error bit 52, "Detect
   shipped code depends on it and no capture shows the register. It would be settled by reading port errors, port status and reset enable (`+0x680100`,
   `+0x680000`, `+0x680010`) and the interrupt's pending bit on a two-node Origin 350 as follows: refuse a reset at the far node, run the handler's clear (a store of zero to `+0x680100`), then read `+0x680100` twice a millisecond apart with no traffic. Bit 52 set again on the second read means the latch re-arms; the interrupt pending bit set again means level 126 keeps firing; `+0x680000` bits 1:0 before and after show whether the far link drops. It is a physical test and needs the owner's explicit agreement. A Bedrock network-interface specification would settle it without the machine.
 
+### What the IRIX kernel does with network error pending 1 bit 62
+
+Rating: software expectation for the kernel's accesses (IRIX 6.5.30 IP35 kernel disassembly); inferred for what they imply about the chip.
+
+- Where the line is: port-error bits 52:24 drive the processor interface's pending 1 bit 62 ("network error"). Per the
+  public SN1 headers that bit only reflects the network interface and a pending-modify write cannot change it. Bank 1
+  drives the level 3 line, and the remap register moves bits 31:0 only, so bit 62 is on level 3, in bank 1; it is not
+  the level 2 bank, whose bit 3 is page migration. IRIX's number 126 for this interrupt is 64 plus 62: a name for the
+  pending bit, not a third hardware line.
+- Connect: once per node the kernel writes a clear request for pending 1 bit 62 (pending-modify value 64 plus 62, value
+  bit clear), reads back a pending register as a fence, sets the bit in its software copy of mask 1 and writes that to the
+  mask 1 register. It writes no mask register for this interrupt again in the routines examined.
+- Dispatch: for each set bit of pending 1 that its software mask allows, it writes a clear request through the
+  pending-modify register, reads back a pending register, then calls the bit's handler. It does not re-read pending 1
+  inside the loop, writes no mask and writes no network register. For bit 62 the clear is the only action before the
+  handler, and if the headers hold it does nothing.
+- Tolerated case: with port errors masked by `0x001fffffff000000` non-zero, bit 52 set and reset enable 0, the handler
+  prints "Detected a link reset due to other partition reset", reads port error clear, runs a partition-reset routine
+  (which returns at once on an unpartitioned image), reads port error clear a second time and returns; it writes nothing
+  to the network interface, the processor interface or a mask. Why it reads twice is unknown.
+- What ends the assertion (inferred): if the headers hold, the clear request in dispatch does nothing for bit 62, so
+  the line stays asserted for as long as any of bits 52:24 is latched. The only operation on the tolerated path that can
+  end it is the read of port error clear, so whether the interrupt re-enters depends on whether that read clears the
+  latched bits on the chip. The read-to-clear class comes from the public headers and a public port's use of the
+  register, not from a chip specification. If it does clear, a later link reset latches bit 52 again and asserts bit 62
+  again, and nothing in software re-arms it, because the mask was never taken down. Both readings are inferred.
+- Reset refused by the enable (IRIX expectation inferred; hardware unknown): whether port-error bit 52 latches when a
+  link reset arrives with reset enable clear is unknown. The headers call bit 52 "link reset in" and describe the enable
+  as letting the link-level protocol reset the chip; neither says what the port-error word shows for a reset the enable
+  did not let through. IRIX treats bit 52 with the enable 0 as tolerated and bit 52 with the enable non-zero as fatal, which
+  presupposes that a refused reset still latches bit 52: the surviving nodes are exactly those whose enable is 0. The
+  kernel's only write of the enable sets it to 1 (just before its own reset request) and no scanned code writes 0 to it, so
+  the 0 the survivors hold comes from the PROM's fence step.
+- The far hub's link status while the other end resets (inferred, unmeasured): the network check accepts port status
+  bits 1:0 both zero, with no latched error in 52:24 and reset enable 0, as a survivable partition reset, and on an image with
+  a positive partition number the reset routine polls port status bit 1 up to 1,000 times, 200 us apart, when bits 2:1 read
+  2. Against the header (bit 1 link up, bit 2 remote power) both suggest the link-up bit drops on the surviving side while
+  the far end resets and returns afterwards. Neither says which end's register is read or how long the link stays down; the
+  first reading implies bit 0 reads 0 too, and what bit 0 means on the chip is unknown. The held kernel's partition number
+  is always 0, so the second reading is structure only.
+- Unknown: what the chip latches on a refused reset; whether and for how long the surviving hub's port status bit 1
+  drops; whether a read of port error clear clears bits 52:24 and so deasserts pending 1 bit 62. A register specification,
+  or a trace of a real node whose peer resets its link with the enable cleared, would settle them.
+
 ### Against the public Linux Hub headers (v6.6; reported after the reading above)
 
 Hub is the previous node controller, a sibling, so agreement is a hypothesis check and disagreement a finding.

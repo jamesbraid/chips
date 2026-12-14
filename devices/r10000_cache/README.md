@@ -201,6 +201,12 @@ What the R10000 does for cacheable data accesses and the coherence traffic aroun
 
 - **Which algorithm.** A mapped access takes the algorithm from EntryLo C, kseg0 from Config K0 and xkphys from VA[61:59]. 3 is cacheable noncoherent, 5 is cacheable coherent exclusive on write. The selected algorithm reaches the cache unchanged; 5 is not rewritten to 3. [p. 53]
 - **Resident states.** Both data-cache levels use Invalid, Shared, CleanExclusive and DirtyExclusive. A primary block's state matches its secondary block, but its data can be newer (the manual's Inconsistent). A primary writeback updates the secondary cache before a secondary writeback reaches memory, and any intervention that returns dirty data includes those newer primary bytes. [pp. 48-52, 58, 141-142]
+- **External requests and the primary instruction cache.** An exclusive intervention or an invalidate that hits a block also
+  invalidates a resident primary instruction block. The manual's list of events that change an instruction-cache block's state
+  includes "external intervention exclusive and invalidate requests" (R10000 User's Manual v2.0, printed p. 47; state responses in
+  Table 6-27, p. 142; subset rules pp. 49 to 52). Established for the R10000. The rule applies to every resident primary subset:
+  a shared intervention first collects the newer primary data bytes before the block gives up dirty ownership. The manual names no
+  instruction-cache effect for a shared intervention.
 - **Secondary-miss requests.** Load miss: noncoherent block read (CCA 3) or coherent block read shared (CCA 5). Store miss: noncoherent block read (CCA 3) or coherent block read exclusive (CCA 5). A store hit to Shared issues an upgrade; to CleanExclusive it becomes DirtyExclusive silently; to DirtyExclusive it stays. A primary miss satisfied by the secondary cache issues nothing externally. [Table 4-2 p. 57; pp. 50, 52, 54]
 - **Completion.** A read needs data and an ACK. A DirtyExclusive fill transfers ownership only after the last doubleword and the ACK. An upgrade ACK can carry replacement data that must replace the stale copy before the store is applied. NACK makes the processor re-evaluate the instruction and installs nothing. ERR on a non-speculative load or store raises a bus error; the manual suppresses it for prefetch and speculative requests. [pp. 58, 127-130]
 - **Before a block read.** The selected secondary entry becomes Invalid first and a DirtyExclusive victim is scheduled for writeback; NACK or ERR leaves the entry Invalid. A block read cannot issue while a conflicting outgoing entry or an outstanding external request exists. [p. 113]
@@ -240,7 +246,7 @@ The secondary cache size and clock fields are Config bits 18:16 (SS) and 21:19 (
 | Origin 300 and Fuel, IP35 PROM 6.210 speed table | words in [the R14000 page](../r14000/README.md#config-words-at-500-and-600-mhz-in-the-ip35-prom) | 2, 3 and 4 | 2, 4 and 8 MiB | software expectation (firmware table, not read from a part) |
 | O2 | block size strap | | | unknown: the O2's 64 or 128-byte strap needs a schematic or a strap read |
 
-SGI's firmware update procedure normally keeps the node's stored configuration; its reconfigure option requests the CPU clock, Hub clock, machine type and cache capacity, and the Origin 2000 service procedure requires all node boards of a system to match in speed. A direct node-to-node PROM copy needs equal clocks and equal secondary-cache capacities. (SGI diagnostic roadmap 108-0164-002, printed E-2 to E-3; IP27 PROM reference 108-0170-001, p. 4-34.)
+SGI's firmware update procedure normally keeps the node's stored configuration; its reconfigure option requests the CPU clock, Hub clock, machine type and cache capacity, and the Origin 2000 service procedure requires all node boards of a system to match in speed. A direct node-to-node PROM copy needs equal clocks and equal secondary-cache capacities. (SGI diagnostic roadmap 108-0164-002, printed E-2 and E-4; IP27 PROM reference 108-0170-001, p. 4-34.)
 
 ## Register widths, predecode evidence and what each guest stages
 

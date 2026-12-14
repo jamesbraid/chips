@@ -47,6 +47,22 @@ Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as 
 - Nodes absent holds four 16-bit entries. Each entry has a node number in its low eight bits and a valid bit at
   bit 15 of the entry. A listed node cannot receive an invalidate.
 
+## What the stock PROM writes at hub initialisation
+
+Rating: software expectation, IP35 PROM 6.210 disassembly (SGI Version 6.210, built Aug 26 2004). No Bedrock
+specification is held, so what these writes mean for silicon is not independent of the firmware.
+
+- **I/O permission (`0x604010`):** the PROM writes all ones during hub initialisation, so every region may reach the
+  local block, network interface, crossbar and memory-directory registers from the I/O interface. The PROM's register
+  table lists its reset as 0, so the value software sees after the PROM is permissive while the table's reset is not
+  (see the CPU and I/O permission rows of [registers.md](registers.md)).
+- **Region present (`0x604020`) and nodes absent (`0x604028`):** after node-number assignment on a one-node boot (routine
+  `0x1fc5be80`) the PROM writes 1 to region present and 0 to nodes absent. OpenBSD writes the processor interface's
+  register of the same name, not this one.
+- **Vector engine:** the routine at `0x1fc676c8` writes 0 to vector route and vector data, and 0 to vector status,
+  return route and read data (stores at `0x1fc67764`, `0x1fc67778` and `0x1fc67784`). A vector launch afterwards
+  writes route (and data, for a write) and then parameters: type 0 for a read, 1 for a write.
+
 ## Errors
 
 - The error bits are: request and reply bad command, short, long and bad data (bits 0 to 7 in pairs, request before
@@ -148,8 +164,11 @@ unknown, because the header names none.
   aliases so the Itanium port's lock works; error bits held across reset and cleared through the mask-clear register; and
   the processor interfaces' real-time counters running at the SN1 header's default frequency of 1,250,000 Hz, which the
   firmware's configuration block also carries (software expectation).
-- The permission vectors should read permissive: no public consumer writes them and every consumer's first access assumes
-  its region is allowed (inferred).
+- Permission vectors: the PROM table's resets are CPU permission `0x0fffffffffffffff` and I/O permission 0, and the PROM
+  then writes I/O permission to all ones, so a guest after the PROM sees permissive vectors (software expectation). No
+  public consumer other than the PROM writes them, and every consumer's first access assumes its region is allowed
+  (inferred). What the silicon resets to before the PROM runs: unknown; a read of `0x604010` at power-on before any
+  PROM store would settle it.
 - With no link the stock PROM launches no vector operation. Over a cable it reads and writes the peer with route 0 and
   clears the status by reading the status-clear register, so read-to-clear is inferred from that use. A Bedrock
   specification or a hardware read would confirm it. The real-time clock local and filter control reset to the stock PROM

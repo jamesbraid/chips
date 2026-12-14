@@ -162,9 +162,13 @@ The Onyx2 Reality / InfiniteReality / InfiniteReality2 Technical Report (August 
 13) with a chain from the XIO slots through a block labelled KTOWN to the GE, and says on PDF page 74 that desksides use the XIO
 protocol and racks the Crosstown protocol. Every other source says the deskside has no Ktown: the deskside guide lists four
 graphics slots (GE, RM/TM, RM/TM, DG5) and says XIO slot 4 is used by the graphics board set (printed pages 7 to 9, 16, 28);
-the hardware quick-reference booklet's deskside diagrams (Figures 96 to 98) show GE14, RM7/TM7 or RM8 and DG5, with Ktown only
-on its rack diagrams (Figures 99, 101, 105); a real deskside prints `KT: No NIC` in `gfxinfo` and has no Ktown record, a real
-rack has one. **Inferred:** the figures are a stylised signal chain; the KTOWN block stands where the deskside midplane joins XIO
+the *Hardware Quick-reference Booklet (Origin and Onyx2 Series)*, HMQ-380-C: its deskside diagrams (Figures 96 to 98, printed
+pages 277 to 279, PDF pages 279 to 281) show GE14, RM7/TM7 or RM8 and DG5, with Ktown only on its rack diagrams (Figures 99, 101
+and 105, printed pages 280, 282 and 286); a real deskside prints `KT: No NIC` in `gfxinfo` and has no Ktown record, a real
+rack has one. The deskside statement is observed from an Onyx2 deskside IRIX `hinv`, board list and `gfxinfo -v` (forums.irixnet.org
+thread `tid=4352`, post `pid=32192`, and the sgistuff.net collection page `collection/systems/2200.html`, which carries an inventory
+and board list credited to Gerhard Lenerz and no posting date); the rack statement from the rack `hinv -v -m` and `gfxinfo -v`
+posted 2007-12-03 (nekonomicon forum thread 14/16285, cited above). **Inferred:** the figures are a stylised signal chain; the KTOWN block stands where the deskside midplane joins XIO
 slot 4 to the GE. Nothing in the widget or slot contract depends on it; the kernel sees the pipe either way.
 
 ## Unknown

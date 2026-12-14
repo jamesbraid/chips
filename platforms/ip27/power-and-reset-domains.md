@@ -81,8 +81,8 @@ The table puts together facts from the Hub and CPU pages in chips. Read the link
 | AC cycle | Master switch or breaker | The whole module, controller included | Cold | Management NVRAM and timekeeper | Established (O200 guide, pages 98, 106, 107) |
 | Module reset | Controller `rst` command, or the front reset button | Every node board in the module | Unknown: cold or soft | Controller state; memory inferred | The rack guide says the reset button "initiates a system-wide reset" (page 112; the text is shared with the deskside guide, page 64). The processor entry is unknown. |
 | Module NMI | Controller `nmi` command, the front NMI button, or the watchdog's second stage | Every processor in the module | NMI | Memory, Hub state and controller state, except the processor registers listed below | Established that the button reaches all Node boards in the system (rack guide, page 112); that the reach stops at the module is inferred |
-| Hub port reset, bit 0 | A write to the Hub's port reset register | This Hub's node | Cold (inferred) | Memory | See [hub-network-interface](../../devices/hub_ni/README.md) for the register |
-| Hub port reset, bit 7 with bit 0 | The same write, as the IRIX and Linux reboot paths make it | Every node reachable without crossing a fence | Cold (inferred) | As bit 0 on each node | Inferred |
+| Hub port reset, bit 0 | A write to the Hub's port reset register | This Hub's node | Cold (inferred) | The restart marker and the two error-spool addresses (software expectation, see [reset kinds per source](#reset-kinds-per-source-and-whether-the-mode-word-reloads)); memory contents unknown | See [hub-network-interface](../../devices/hub_ni/README.md) for the register |
+| Hub port reset, bit 7 with bit 0 | The same write, as the IRIX and Linux reboot paths make it | Every node reachable without crossing a fence | Cold (inferred) | As bit 0 on each node (restart marker and error-spool addresses; memory contents unknown) | Inferred |
 | Hub port reset, bit 1 | The same register | One CrayLink between this Hub and its peer | None | Everything programmed | Inferred |
 | Hub I/O warm reset | Bit 8 of the Hub I/O link control register | The far end of the XIO link: a Crossbow's core or a Bridge | None | The Hub itself | Established for the Crossbow's response; inferred for the bit (see [hub-io-interface](../../devices/hub/io-interface.md)) |
 | Hub soft reset | The Hub's soft reset register | Both processors on the node | Soft (inferred from the register name) | Unknown | Established that it resets both processors (see [hub-processor-interface](../../devices/hub_pi/README.md)) |
@@ -249,6 +249,22 @@ Whether the PROM clears the `0x52737430` marker again later in a boot, so that a
 ## Battery domain
 
 The base I/O timekeeper's clock and its SRAM are on a battery and keep running with the module off. The reset values of the clock and SRAM are unknown. See [ds1744](../../devices/ds1744/README.md) and [ds1742](../../devices/ds1742/README.md).
+
+## One-wire identity parts and the power domain
+
+- Midplane and board one-wire identity parts (Dallas parts, such as the DS2502 on [the one-wire part page](../../devices/ds2502/README.md))
+  draw their power from the data line itself, so they have no power domain of their own and answer whoever drives the line
+  (established, Maxim datasheet; document 19-5075 for the DS2502). Which rail feeds the line's pull-up is unknown.
+- The module controller's `nic` command is not among the commands it refuses while the module is off (controller firmware
+  source in the IRIX 6.5.7 tree; software expectation; the page's controller section lists `nmi` as the refused example), so the controller
+  may still read the midplane part with the module off. Unknown; a controller `nic` exchange with the module off would settle both
+  this and the pull-up rail.
+- No software in IRIX 6.5.30 sends `nic`: scanned for in the 6.5.30 IP27 PROM (6.156, payload SHA-256
+  `c2c69bf33c375b43ec7ac511fab41ddf595be1b6838ae717e58a9a1273437fdd`), the IO6 PROM and `unix.IP27` (software expectation:
+  absence from the routines read by disassembly). The 6.5.7 PROM does send it in one case: when the module's `n1` slot holds no
+  node or a node without memory, the lowest-NASID node reads the module's manufacturing records through the controller's `nic`
+  passthrough; whether the 6.156 payload keeps that fallback is not stated here (unknown; the 6.156 image would settle it).
+  The two statements concern different builds; how the 6.5.30 scan treated that fallback is not recorded.
 
 ## Unknowns and what would settle them
 

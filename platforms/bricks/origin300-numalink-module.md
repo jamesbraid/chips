@@ -51,8 +51,10 @@ modules. These are published packaging constraints. They are not a general routi
 formula.
 
 **Established** (`007-4499-001` and `007-4499-002`, printed p. 13; PDF p. 31). PCI expansion
-modules do not work on ports 1, 6, 7 or 8. The guides do not give the electrical or protocol
-reason for the restriction.
+modules do not work on ports 1, 6, 7 or 8. The product-description chapters give the reason: ports 2 to 5
+carry USB signals and the expansion module has no external USB port, so it reaches the L2 controller through the
+NUMAlink module's port and USB hub (`007-4499-001` p. 48, `007-4499-002` p. 52). Detail on the
+[PCI expansion module page](origin300-pci-expansion-module.md).
 
 ## Power and controllers
 
@@ -90,7 +92,7 @@ The scan guide `108-0263-004` carries a confidential, internal-use legend and is
 | Whether the software revision maps to the silicon revision | A published capture tied to that board, with the router identity and revision registers identified separately |
 | Controller board parts and the L1's USB branch connection | An existing matching controller inventory or a published schematic |
 | USB protocol, the physical L1 personality, reset state and error behaviour | Not in the published guides, which give external controller and connector topology only |
-| The electrical or protocol reason for the port 1, 6, 7 and 8 restriction | A published electrical description of the expansion connection |
+| The electrical description of the expansion connection behind the port 1, 6, 7 and 8 restriction (the guides give the USB reason only) | A published electrical description of the expansion connection |
 
 The open router-identity items are also listed in [open-questions.md](../../questions/README.md).
 

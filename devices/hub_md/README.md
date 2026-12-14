@@ -277,7 +277,10 @@ and output-queue sizes to reply `0x32`, request `0x12`. The one-wire register's 
 Indicator registers (`0x220050`, `0x220058`) are write-only, 8-bit, reset 0; the DIMM-init registers (`0x200090`,
 `0x200098`) are write-only (DIMM select 35:32, mode 11:0). Performance counter 0 (`0x210010`) is a 20-bit read-write field
 in the table and PROM 6.156 also uses it as retained lock storage: at `0xc00000001fc54710` to `0xc00000001fc54730` it
-compares the real-time counter with a deadline and loops while counter 0 bit 15 is set (IRIX 6.5.7 Hub support source
+compares the real-time counter with a deadline (an unsigned `deadline < current count` test, so equality permits one more
+lock test and the next sample normally exceeds the deadline; only an interval that straddles the 52-bit real-time counter
+wrap turns that ordering into a wrap-length wait; software expectation, PROM 6.156 disassembly) and loops while counter 0
+bit 15 is set (IRIX 6.5.7 Hub support source
 selects counter 0 as the lock word; that source builds PROM 6.49, so identical control flow is not established). The IRIX
 table also has a companion directory table of twelve registers whose fields all reset to zero; which
 twelve is not identified here (unknown).

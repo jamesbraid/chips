@@ -72,3 +72,31 @@ What would settle the unknowns: one 32-bit read each of 0x9200000000000004 (widg
 0x920000000b000004 (widget 0xb identity) from the PROM monitor on a Tezro, plus reads of link 0xb's status,
 auxiliary and arbitration words (0x1d4, 0x1fc, 0x1dc). A public capture that prints widget 0's revision would
 also settle the first.
+
+### Link 0xb arbitration upper: what discovery needs
+
+Register: the link's arbitration-upper word, `+0x1c` in the 64-byte link block, so `0x1dc` for link `0xb` and
+`0x19c` for the hub's own link `0xa`.
+
+- **Bit 0 must read 0 on link `0xb` before the walk (established).** Bit 0 is the PROM's "already claimed" marker
+  (item 4). The PROM's per-link reset then writes the register to 0, so after reset it reads 0 whatever it held.
+- **Bit 2 on link `0xb` does not matter to discovery (inferred).** `0x1fc4c440` ("Check_master") scans links 8 to 15 in
+  ascending order for the first whose arbitration-upper word has bit 2 set and compares that link with the hub's
+  widget number (read from the I/O interface widget control, bits 3:0; `0xa` in the Tezro capture). The PROM itself
+  sets bits 0 and 2 on the hub's own link while it brings the crossbar up (see
+  [how the node's crossbar port is chosen](prom-host-xio-port.md), section 1). On a Tezro that is link `0xa`, which the scan
+  reaches before `0xb`, so a bit 2 left set on `0xb` would not be found first. A model may therefore return 0 for bit 2
+  on `0xb`; that is a choice the evidence allows, not a value any source states for silicon.
+- **Meaning of bit 2: unknown beyond the PROM's use.** The PROM
+  treats it as the "this link is the master" marker (bit 0 as the "already claimed" or enable marker; the two readings of bit 0
+  are on [the node crossbar port page](prom-host-xio-port.md), section 1, and here, and they do not conflict because both
+  describe what the PROM tests). The published Crossbow specification (revision 12.0, printed pp. 82 to 83, Table 9) defines the word as
+  four 8-bit lanes for links 8 to B, each a 5-bit guaranteed-bandwidth ring count (lane 0 in bits 4:0) and a 3-bit remainder weight,
+  every field with default 0x00. Bit 2 is therefore bit 2 of the link-8 count in that specification, the same way bit 0 is its
+  least significant bit, and the PROM reuses both as flags (a use the specification does not describe; see "A bit reused by the PROM" in
+  [the Xbow page](../../devices/xbow/README.md)). That default is the Crossbow's (part 0); a Tezro's widget 0 is the integrated crossbar (part 0xd000 or
+  0xd100, which one is unknown), so a reset of 0 for bits 0 and 2 on link `0xb` is established for the Crossbow and inferred
+  for the Tezro. A PROM-prompt read of `0x1dc` and `0x19c` after boot would show what the PROM left behind; it does not give the meaning.
+
+Evidence: IP35 PROM 6.210 (`0x1fc4c440`, `0x1fc4c6f4` to `0x1fc4bdd4`, `0x1fc4bd30`), public Tezro capture
+("Check_master: link 10 is master").

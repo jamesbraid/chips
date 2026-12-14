@@ -10,9 +10,9 @@ widgets behind the ports, and the shared widget register block are covered in
 Labels follow [AGENTS.md](../../AGENTS.md): **established** (a binary read in full, a
 published page, or a public driver file), **inferred** (reasoned; the reasoning is
 given), **unknown** (with the test that would settle it). Everything is in this
-file's author's words. Nothing here is taken from the proprietary Crossbow ASIC
-Specification: reset values and link-training behaviour are listed as unknown rather than
-reproduced from it.
+file's author's words. Nothing here is copied from the proprietary Crossbow ASIC
+Specification; reset values are the Crossbow ASIC Specification rev 12.0's stated defaults and are graded in
+[the README's reset expectations](README.md#reset-expectations); link-training behaviour is not documented there.
 
 Names, with the source of each:
 
@@ -387,9 +387,8 @@ backplane message 10, error 9, barrier 8.
 ## 5. Reset values
 
 No shipped binary and no public header reads a Crossbow register before writing it, except
-link control (read-modify-write) and the measured fences and lock. Power-on values of the
-registers are therefore **unknown** from the evidence this file may cite; they are not
-reproduced from the proprietary specification. What is known:
+link control (read-modify-write) and the measured fences and lock. The specification states a power-on default for each
+register ([README, reset expectations](README.md#reset-expectations)). The table below lists what software shows:
 
 | Register | Value | Grade |
 |---|---|---|
@@ -398,7 +397,7 @@ reproduced from the proprietary specification. What is known:
 | Performance counters A, B | the kernel clears exactly bits 22:20 and stores port minus 8 there | software expectation |
 | Fences (code 5) | `0xf7` measured on one Octane2 after the PROM ran | measured; power-on value unknown. Settling test: read the fences from a PROM monitor before the PROM clears any bit (halted early boot), or find the PROM image's earliest write to them (open question list below) |
 | Lock (code 5) | 0, measured on one Octane2 | measured (one system, after the PROM ran): established as that observation only; reset value unknown. Settling test: the same early-boot read as the fences |
-| Everything else (packet timeout, arbitration reload, interrupt destination, LLP control, NIC) | none | unknown; test: read each from a PROM monitor immediately after reset, on a halted early boot |
+| Everything else (packet timeout, arbitration reload, interrupt destination, LLP control, NIC) | none read by software | the specification's defaults, see the README; silicon read: unknown, settled by reading each from a PROM monitor immediately after reset, on a halted early boot |
 
 ## 6. Link-up, reset and port mapping
 
