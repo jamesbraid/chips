@@ -317,6 +317,99 @@ What a real SAS1064 reports for the two config-page fields, and where its PCI-X 
 The Altix 350 does not use a Fusion-MPT part: its IO9 has a QLogic ISP12160 ([isp12160](../isp12160/README.md)) and its
 IO10 a Vitesse VSC 7174 ([vsc7174](../vsc7174/README.md)). Nothing in those registers applies here.
 
+## Register map
+
+The memory-BAR system interface registers are in "System interface registers" above (software expectation, from
+`SYSIF_REGS` in `mptbase.h`); the PCI configuration and the message and configuration page formats are in the LSI
+headers cited under "Config pages `mptbase` and `mptsas` read". No LSI manual is held, so nothing here is an
+established register definition.
+
+## Reset values
+
+Unknown: the power-on value of every register except the Doorbell state, which the driver expects to read READY
+(`0x10000000`) once the IOC is ready after a reset (see Bring-up, step 2; software expectation). The `Diagnostic`
+reset-adapter bit clears itself, and the interrupt mask reset value is not read by the driver, which writes
+`0xffffffff` first. Would be settled by the LSISAS1064 technical manual `DB14-000274-xx` (not held) or a read of the
+registers on a real part before the driver touches them.
+
+## Interrupts
+
+One PCI INTx line, raised while `ReplyFifo` is non-empty and `IntMask` bit 3 is clear, with the doorbell interrupt
+(bit 0) masked by the driver (software expectation; see "System interface registers" and "Request and reply queues").
+The Altix 330 console shows no GSI for the controller's pin (observed, "What the real 330 showed").
+
+## DMA and descriptor formats
+
+Request frames, reply frames, the 2-bit block count on `RequestFifo` and the context and address reply forms are in
+"Request and reply queues" (software expectation). The scatter-gather element formats and the SCSI I/O request layout
+are in "SCSI and task management".
+
+## Byte order
+
+Register accesses are little-endian 32-bit words, and the message frames are little-endian dwords in host memory
+(software expectation; the Doorbell handshake words are assembled little-endian, as described in the handshake section). The Altix 330 is little-endian IA-64,
+so no swap arises there (inferred).
+
+## Error behaviour
+
+The Doorbell IOC state `0x40000000` is the fault state, with a fault code in bits 15:0; the driver resets the adapter
+when it reads it (software expectation, Bring-up step 2). SCSI and task-management failures arrive as address replies
+with an IOC status and sense data (see "SCSI and task management"). The hardware's fault causes are unknown.
+
+## Timing and ordering
+
+The ordering is the bring-up list above: handshake requests only while the doorbell is idle, replies returned to
+`ReplyFifo` before the IOC is initialised, `PortEnable` before the operational state. The waits the driver allows (up
+to 300 seconds for `PortEnable`, 60 seconds of 1 ms sleeps for the operational state) are driver bounds, not hardware
+timings (software expectation).
+
+## Revision differences
+
+"What differs from a 1068" above gives the 1064 against the 1068 and the product-string revisions A1 to A4. Which
+revision the Altix 330 carries is unknown (see Not known).
+
+## Errata and driver workarounds
+
+Linux sets `errata_flag_1064` for this part, the 1068 and the 939X and 949X Fibre Channel parts. Its source comment says that a PCI-X
+read within one or two cycles after the chip receives a split completion for a read can make an internal address
+pointer increment by 32 bytes; the driver disables and re-enables I/O-space access around the firmware download
+(`mptbase.c` at `c339f4010dea`, lines 1879, 1933, 1966, 3742 and 3809, and `mptbase.h` line 709; software expectation, the
+description is Linux's and no LSI document is held). A model that never fires the condition needs no workaround.
+
+## Software expectations
+
+This page is the software expectation record for the part: the register use, the bring-up order, the queues, the
+configuration pages and the SCSI path are all read from the Linux Fusion-MPT drivers, and the stock PROM's EFI driver
+requirements are in "What the stock PROM's EFI driver requires".
+
+## Board wiring
+
+The part is the "LSI SAS/SATA Controller" of the Altix 330 on a PCI-X segment (`p.76@007-4790-001`); the device and
+bus numbers it prints are in "What the real 330 showed" and "PCI identity and resources". Which of the four phys the
+board wires out (two internal disk bays and one external connector, `p.70@007-4790-001`) and the interrupt pin routing are
+unknown (see Not known).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register map](#register-map) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Bring-up the model must survive, in order](#bring-up-the-model-must-survive-in-order) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | [DMA and descriptor formats](#dma-and-descriptor-formats) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [Software expectations](#software-expectations) |
+| pixel formats and arithmetic | Not applicable: a SAS controller carries no pixel data |
+| algorithms | Not applicable: the host-visible part has no hash, CRC or filter the driver computes |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
+
 ## Not known
 
 | What | What would settle it |
