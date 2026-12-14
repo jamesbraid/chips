@@ -621,6 +621,23 @@ Source for items marked "spec": the Crossbow ASIC Specification, revision 12.0, 
 - **Where the revision changes behaviour.** Revision codes and the IP53 integrated crossbar are in
   [family.md](family.md#2-revision-codes).
 
+## Errata and driver workarounds
+
+The specification (revision 12.0, section 3.4 "Function Errata", printed pages 93 and 94, read from the Library's text of the
+document) lists four known defects of the chip. Spec statements, rated established as the specification's own text:
+
+- **Read-and-clear is not atomic.** An error can arise and be cleared inside a two-cycle window between the read and the
+  clear without being seen, so the read-and-clear alias should be kept for clearing errors in normal operation.
+- **Link reset with a response.** A link-reset register written with a Crosstalk write-with-response packet returns no
+  response; the workaround is to write it with an ordinary write request only.
+- **Double overflow.** If every input packet buffer is full and another packet arrives, the source and destination ports can
+  hang. This can happen only when a widget is programmed to believe the Crossbow has more than four input packet buffers.
+- **Microlan.** The NIC register can be read and written but the one-wire controller behind it does not work.
+
+Also in the same section, as a note for designers: the Crossbow routes a fixed number of micropackets chosen by packet type and
+data size and ignores the tail bit. Printed-page defects of the specification and the OpenBSD naming differences are in
+[Behaviour notes](#behaviour-notes).
+
 ## Behaviour checklist
 
 | Section | Answer |
@@ -637,7 +654,7 @@ Source for items marked "spec": the Crossbow ASIC Specification, revision 12.0, 
 | software expectations | [Routines of the IP27 kernel that keep the widget and switch records](#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix) |
 | pixel formats and arithmetic | Not applicable: the crossbar carries packets, never pixel data |
 | algorithms | [Behaviour notes](#behaviour-notes) (arbitration bandwidth and remainder weights) |
-| errata and driver workarounds | [Behaviour notes](#behaviour-notes) (the specification's printed-page defects and the OpenBSD naming differences) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
 | board wiring | [family.md: which widget sits behind which port](family.md#which-widget-sits-behind-which-port) |
 
 Checklist: complete
