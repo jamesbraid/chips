@@ -1769,44 +1769,44 @@
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":3675,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#the-ac97-variant-inferred-to-be-unused-by-the-dm8","grade":"named-only","row":3676,"section":"The AC'97 variant (inferred to be unused by the DM8)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3679,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3680,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":3680,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3681,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":3682,"section":"IP27 build","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#video-reference-and-genlock-through-the-rad1-registers-6530-ip27-rad_ddo-mediaio-mode-7-and-radical","grade":"named-only","row":3682,"section":"Video reference and genlock through the RAD1 registers (6.5.30 IP27 `rad_dd.o`, MediaIO mode 7 and RADICAL)","state":"To do"}
 {"doc":"","grade":"named-only","row":3683,"section":"","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#pci-configuration","grade":"named-only","row":3684,"section":"PCI configuration","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3685,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3686,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
-{"doc":"devices/rad1/facts-outside-registers.md#not-settled","grade":"named-only","row":3687,"section":"Not settled","state":"To do"}
-{"doc":"","grade":"named-only","row":3688,"section":"","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":3687,"section":"UST on board 13","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":3688,"section":"UST on board 13","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3689,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3690,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
-{"doc":"devices/rad1/facts-outside-registers.md#delta-from-the-octane-origin-and-tezro-uses-to-a-pc-pci-card-on-the-visual-workstation","grade":"named-only","row":3691,"section":"Delta from the Octane, Origin and Tezro uses to a PC PCI card on the Visual Workstation","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":3691,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3692,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#delta-from-the-octane-origin-and-tezro-uses-to-a-pc-pci-card-on-the-visual-workstation","grade":"named-only","row":3693,"section":"Delta from the Octane, Origin and Tezro uses to a PC PCI card on the Visual Workstation","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design","grade":"named-only","row":3694,"section":"Answers for an NT audio driver design","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#video-reference-and-genlock-through-the-rad1-registers-6530-ip27-rad_ddo-mediaio-mode-7-and-radical","grade":"named-only","row":3694,"section":"Video reference and genlock through the RAD1 registers (6.5.30 IP27 `rad_dd.o`, MediaIO mode 7 and RADICAL)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3695,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/facts-outside-registers.md#clock-generator-writes-irix-6530-ip30-rad_ddo","grade":"named-only","row":3696,"section":"Clock generator writes (IRIX 6.5.30 IP30 `rad_dd.o`)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3697,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3698,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design","grade":"named-only","row":3699,"section":"Answers for an NT audio driver design","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design","grade":"named-only","row":3700,"section":"Answers for an NT audio driver design","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":3698,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":3699,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#status-dma-analog-output-and-completion-irix-6530-ip30-rad_ddo-board-12","grade":"named-only","row":3700,"section":"Status DMA, analog output and completion (IRIX 6.5.30 IP30 `rad_dd.o`, board 12)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3701,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3702,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design","grade":"named-only","row":3703,"section":"Answers for an NT audio driver design","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":3702,"section":"UST on board 13","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":3703,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design","grade":"named-only","row":3704,"section":"Answers for an NT audio driver design","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3705,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#status-dma-analog-output-and-completion-irix-6530-ip30-rad_ddo-board-12","grade":"named-only","row":3705,"section":"Status DMA, analog output and completion (IRIX 6.5.30 IP30 `rad_dd.o`, board 12)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#delta-from-the-octane-origin-and-tezro-uses-to-a-pc-pci-card-on-the-visual-workstation","grade":"named-only","row":3706,"section":"Delta from the Octane, Origin and Tezro uses to a PC PCI card on the Visual Workstation","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3707,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3708,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":3707,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":3708,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3709,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3710,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3711,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/README.md#common-questions","grade":"named-only","row":3712,"section":"Common questions","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3713,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":3713,"section":"UST on board 13","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3714,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"","grade":"named-only","row":3715,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":3716,"section":"","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3717,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#status-dma-analog-output-and-completion-irix-6530-ip30-rad_ddo-board-12","grade":"named-only","row":3717,"section":"Status DMA, analog output and completion (IRIX 6.5.30 IP30 `rad_dd.o`, board 12)","state":"To do"}
 {"doc":"devices/mace/README.md#pci-host-bridge-6-rows-word-accesses-only-in-every-routine","grade":"named-only","row":3718,"section":"PCI host bridge (6 rows; word accesses only in every routine)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3719,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3720,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
@@ -1828,9 +1828,9 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3736,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3737,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3738,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3739,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":3739,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3740,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3741,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#video-reference-and-genlock-through-the-rad1-registers-6530-ip27-rad_ddo-mediaio-mode-7-and-radical","grade":"named-only","row":3741,"section":"Video reference and genlock through the RAD1 registers (6.5.30 IP27 `rad_dd.o`, MediaIO mode 7 and RADICAL)","state":"To do"}
 {"doc":"","grade":"named-only","row":3742,"section":"","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3743,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3744,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
@@ -1841,15 +1841,15 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3749,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3750,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":3751,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3752,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3753,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#video-reference-and-genlock-through-the-rad1-registers-6530-ip27-rad_ddo-mediaio-mode-7-and-radical","grade":"named-only","row":3752,"section":"Video reference and genlock through the RAD1 registers (6.5.30 IP27 `rad_dd.o`, MediaIO mode 7 and RADICAL)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#video-reference-and-genlock-through-the-rad1-registers-6530-ip27-rad_ddo-mediaio-mode-7-and-radical","grade":"named-only","row":3753,"section":"Video reference and genlock through the RAD1 registers (6.5.30 IP27 `rad_dd.o`, MediaIO mode 7 and RADICAL)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3754,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#clock-generator-writes-irix-6530-ip30-rad_ddo","grade":"named-only","row":3755,"section":"Clock generator writes (IRIX 6.5.30 IP30 `rad_dd.o`)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#clock-generator-writes-irix-6530-ip30-rad_ddo","grade":"located","row":3756,"section":"Clock generator writes (IRIX 6.5.30 IP30 `rad_dd.o`)","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3757,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3758,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3759,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3760,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":3760,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":3761,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":3777,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":3793,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
@@ -2582,7 +2582,7 @@
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":6436,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-xthread.o.md#readings-ip27usrcpusysgenip27bootosaxthreado","grade":"named-only","row":6442,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(xthread.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-xthread.o.md#readings-ip27usrcpusysgenip27bootosaxthreado","grade":"named-only","row":6443,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(xthread.o)`","state":"To do"}
-{"doc":"","grade":"named-only","row":6444,"section":"","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":6444,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#scope-questions","grade":"named-only","row":6682,"section":"Scope questions","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#scope-questions","grade":"named-only","row":6683,"section":"Scope questions","state":"To do"}
 {"doc":"platforms/ip32/prom-memory.md#not-read","grade":"named-only","row":6738,"section":"Not read","state":"To do"}
@@ -3348,8 +3348,10 @@
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":12533,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":12538,"section":"IP30 boot set","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":12542,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":12543,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":12547,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":12551,"section":"IRIX 6.5","state":"To do"}
-{"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":12552,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":12552,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":12554,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":12555,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":12556,"section":"IRIX 6.5","state":"To do"}
@@ -3361,17 +3363,19 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":12574,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":12598,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":12599,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":12606,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":12618,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":12619,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":12619,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":12620,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":12622,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":12625,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":12627,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":12632,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":12638,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":12641,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":12642,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":12643,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
-{"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":12646,"section":"IRIX 6.5","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":12646,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":12647,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":12649,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":12650,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -3380,7 +3384,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":12654,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":12655,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":12656,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":12659,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":12659,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":12660,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":12661,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":12665,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -5311,8 +5315,10 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":18135,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":18138,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":18182,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":18183,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":18187,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":18191,"section":"IRIX 6.5","state":"To do"}
-{"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":18192,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":18192,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":18194,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":18195,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":18196,"section":"IRIX 6.5","state":"To do"}
@@ -5324,17 +5330,19 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":18214,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":18238,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":18239,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":18246,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":18258,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":18259,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":18259,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":18260,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":18262,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":18265,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":18267,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":18272,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":18278,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":18281,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":18282,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":18283,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
-{"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":18286,"section":"IRIX 6.5","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":18286,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":18287,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":18289,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":18290,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -5343,7 +5351,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":18294,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":18295,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":18296,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":18299,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":18299,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":18300,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":18301,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":18305,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -9072,35 +9080,35 @@
 {"doc":"devices/ice1724/README.md#controller-registers-bar0-ccs","grade":"named-only","row":35376,"section":"Controller registers (BAR0, \"CCS\")","state":"To do"}
 {"doc":"devices/ice1724/README.md#the-ac97-variant-inferred-to-be-unused-by-the-dm8","grade":"named-only","row":35377,"section":"The AC'97 variant (inferred to be unused by the DM8)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":35380,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35381,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":35381,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":35382,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
-{"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":35383,"section":"IP27 build","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#video-reference-and-genlock-through-the-rad1-registers-6530-ip27-rad_ddo-mediaio-mode-7-and-radical","grade":"named-only","row":35383,"section":"Video reference and genlock through the RAD1 registers (6.5.30 IP27 `rad_dd.o`, MediaIO mode 7 and RADICAL)","state":"To do"}
 {"doc":"","grade":"named-only","row":35384,"section":"","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#pci-configuration","grade":"named-only","row":35385,"section":"PCI configuration","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":35386,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":35387,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP30-rad_dd.o.md#readings-ip30usrcpusysgenip30bootrad_ddo","grade":"located","row":35388,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/rad_dd.o`","state":"Partial"}
-{"doc":"","grade":"named-only","row":35389,"section":"","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":35389,"section":"UST on board 13","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35390,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":35391,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
-{"doc":"devices/rad1/facts-outside-registers.md#delta-from-the-octane-origin-and-tezro-uses-to-a-pc-pci-card-on-the-visual-workstation","grade":"named-only","row":35392,"section":"Delta from the Octane, Origin and Tezro uses to a PC PCI card on the Visual Workstation","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":35392,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35393,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#delta-from-the-octane-origin-and-tezro-uses-to-a-pc-pci-card-on-the-visual-workstation","grade":"named-only","row":35394,"section":"Delta from the Octane, Origin and Tezro uses to a PC PCI card on the Visual Workstation","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design","grade":"named-only","row":35395,"section":"Answers for an NT audio driver design","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#video-reference-and-genlock-through-the-rad1-registers-6530-ip27-rad_ddo-mediaio-mode-7-and-radical","grade":"named-only","row":35395,"section":"Video reference and genlock through the RAD1 registers (6.5.30 IP27 `rad_dd.o`, MediaIO mode 7 and RADICAL)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":35396,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/facts-outside-registers.md#clock-generator-writes-irix-6530-ip30-rad_ddo","grade":"named-only","row":35397,"section":"Clock generator writes (IRIX 6.5.30 IP30 `rad_dd.o`)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35398,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35399,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design","grade":"named-only","row":35400,"section":"Answers for an NT audio driver design","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design","grade":"named-only","row":35401,"section":"Answers for an NT audio driver design","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":35399,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":35400,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#status-dma-analog-output-and-completion-irix-6530-ip30-rad_ddo-board-12","grade":"named-only","row":35401,"section":"Status DMA, analog output and completion (IRIX 6.5.30 IP30 `rad_dd.o`, board 12)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":35402,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35403,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
-{"doc":"devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design","grade":"named-only","row":35404,"section":"Answers for an NT audio driver design","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#ust-on-board-13","grade":"named-only","row":35403,"section":"UST on board 13","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":35404,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#answers-for-an-nt-audio-driver-design","grade":"named-only","row":35405,"section":"Answers for an NT audio driver design","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35406,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#status-dma-analog-output-and-completion-irix-6530-ip30-rad_ddo-board-12","grade":"named-only","row":35406,"section":"Status DMA, analog output and completion (IRIX 6.5.30 IP30 `rad_dd.o`, board 12)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#delta-from-the-octane-origin-and-tezro-uses-to-a-pc-pci-card-on-the-visual-workstation","grade":"named-only","row":35407,"section":"Delta from the Octane, Origin and Tezro uses to a PC PCI card on the Visual Workstation","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35408,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35409,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":35408,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":35409,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":35410,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35411,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":35412,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
@@ -9109,7 +9117,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":35415,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"","grade":"named-only","row":35416,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":35417,"section":"","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35418,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#status-dma-analog-output-and-completion-irix-6530-ip30-rad_ddo-board-12","grade":"named-only","row":35418,"section":"Status DMA, analog output and completion (IRIX 6.5.30 IP30 `rad_dd.o`, board 12)","state":"To do"}
 {"doc":"devices/mace/README.md#pci-host-bridge-6-rows-word-accesses-only-in-every-routine","grade":"named-only","row":35419,"section":"PCI host bridge (6 rows; word accesses only in every routine)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":35420,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":35421,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
@@ -9131,9 +9139,9 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35437,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP30-rad_dd.o.md#readings-ip30usrcpusysgenip30bootrad_ddo","grade":"located","row":35438,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP30-rad_dd.o.md#readings-ip30usrcpusysgenip30bootrad_ddo","grade":"located","row":35439,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/rad_dd.o`","state":"Partial"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35440,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":35440,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":35441,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35442,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#video-reference-and-genlock-through-the-rad1-registers-6530-ip27-rad_ddo-mediaio-mode-7-and-radical","grade":"named-only","row":35442,"section":"Video reference and genlock through the RAD1 registers (6.5.30 IP27 `rad_dd.o`, MediaIO mode 7 and RADICAL)","state":"To do"}
 {"doc":"","grade":"named-only","row":35443,"section":"","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":35444,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":35445,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
@@ -9144,15 +9152,15 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35450,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":35451,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"located","row":35452,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"Partial"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35453,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35454,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#video-reference-and-genlock-through-the-rad1-registers-6530-ip27-rad_ddo-mediaio-mode-7-and-radical","grade":"named-only","row":35453,"section":"Video reference and genlock through the RAD1 registers (6.5.30 IP27 `rad_dd.o`, MediaIO mode 7 and RADICAL)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#video-reference-and-genlock-through-the-rad1-registers-6530-ip27-rad_ddo-mediaio-mode-7-and-radical","grade":"named-only","row":35454,"section":"Video reference and genlock through the RAD1 registers (6.5.30 IP27 `rad_dd.o`, MediaIO mode 7 and RADICAL)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35455,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#clock-generator-writes-irix-6530-ip30-rad_ddo","grade":"named-only","row":35456,"section":"Clock generator writes (IRIX 6.5.30 IP30 `rad_dd.o`)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#clock-generator-writes-irix-6530-ip30-rad_ddo","grade":"located","row":35457,"section":"Clock generator writes (IRIX 6.5.30 IP30 `rad_dd.o`)","state":"Partial"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35458,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35459,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35460,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35461,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":35461,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":35462,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":35478,"section":"Network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-if_ef.o.md#readings-ip27usrcpusysgenip27bootif_efo","grade":"named-only","row":35494,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/if_ef.o`","state":"To do"}
@@ -10631,8 +10639,10 @@
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":44448,"section":"IP30 boot set","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip30-boot-set","grade":"named-only","row":44453,"section":"IP30 boot set","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":44457,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":44458,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":44462,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":44466,"section":"IRIX 6.5","state":"To do"}
-{"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":44467,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":44467,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":44469,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":44470,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":44471,"section":"IRIX 6.5","state":"To do"}
@@ -10644,17 +10654,19 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":44489,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":44513,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":44514,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":44521,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":44533,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":44534,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":44534,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":44535,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":44537,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":44540,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":44542,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":44547,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":44553,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":44556,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":44557,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":44558,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
-{"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":44561,"section":"IRIX 6.5","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":44561,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":44562,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":44564,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":44565,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -10663,7 +10675,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":44569,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":44570,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":44571,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":44574,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":44574,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":44575,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":44576,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":44580,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -12279,8 +12291,10 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":49632,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":49635,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":49679,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":49680,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":49684,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":49688,"section":"IRIX 6.5","state":"To do"}
-{"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":49689,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":49689,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":49691,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":49692,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":49693,"section":"IRIX 6.5","state":"To do"}
@@ -12292,17 +12306,19 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":49711,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":49735,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":49736,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":49743,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":49755,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":49756,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":49756,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":49757,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":49759,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":49762,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":49764,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":49769,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":49775,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":49778,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":49779,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":49780,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
-{"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":49783,"section":"IRIX 6.5","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":49783,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":49784,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":49786,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":49787,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -12311,7 +12327,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":49791,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":49792,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":49793,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":49796,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":49796,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":49797,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":49798,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":49802,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -13212,7 +13228,7 @@
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":55531,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-xthread.o.md#readings-ip27usrcpusysgenip27bootosaxthreado","grade":"named-only","row":55537,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(xthread.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-xthread.o.md#readings-ip27usrcpusysgenip27bootosaxthreado","grade":"named-only","row":55538,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(xthread.o)`","state":"To do"}
-{"doc":"","grade":"named-only","row":55539,"section":"","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":55539,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":55549,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":55554,"section":"IP27 build","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip27-build","grade":"named-only","row":55555,"section":"IP27 build","state":"To do"}
@@ -15705,8 +15721,10 @@
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":65728,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":65731,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":65775,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":65776,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":65780,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":65784,"section":"IRIX 6.5","state":"To do"}
-{"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":65785,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":65785,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":65787,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":65788,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":65789,"section":"IRIX 6.5","state":"To do"}
@@ -15718,8 +15736,9 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":65807,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":65831,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":65832,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":65839,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":65851,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":65852,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":65852,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":65853,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":65855,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":65858,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -15728,7 +15747,7 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":65872,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":65873,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":65874,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
-{"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":65877,"section":"IRIX 6.5","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":65877,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":65878,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":65880,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":65881,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -15737,7 +15756,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":65885,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":65886,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":65887,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":65890,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":65890,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":65891,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":65892,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":65896,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -18970,8 +18989,10 @@
 {"doc":"devices/router/README.md#what-this-census-covers-and-what-it-does-not","grade":"named-only","row":83027,"section":"What this census covers, and what it does not","state":"To do"}
 {"doc":"devices/scan/README.md#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-software-expectation","grade":"located","row":83028,"section":"Sending the command: `simp_process_scancmd` and `scancmd_to_irtr` (software expectation)","state":"Partial"}
 {"doc":"devices/rad1/facts-outside-registers.md#refill-tick-in-the-irix-kdsp-framework-ip27-kdsp_dio","grade":"named-only","row":83071,"section":"Refill tick in the IRIX kdsp framework (IP27 `kdsp_di.o`)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":83072,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":83076,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":83080,"section":"IRIX 6.5","state":"To do"}
-{"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":83081,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":83081,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":83083,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":83084,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":83085,"section":"IRIX 6.5","state":"To do"}
@@ -18983,17 +19004,19 @@
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":83103,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":83127,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":83128,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":83135,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":83147,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":83148,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#receiver-checks-master-clocks-and-central-control-6530-ip27-rad_ddo","grade":"named-only","row":83148,"section":"Receiver checks, master clocks and central control (6.5.30 IP27 `rad_dd.o`)","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":83149,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":83151,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":83154,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":83156,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":83161,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":83167,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":83170,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":83171,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":83172,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
-{"doc":"platforms/ip20/audio.md#irix-65","grade":"named-only","row":83175,"section":"IRIX 6.5","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":83175,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":83176,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":83178,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":83179,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
@@ -19002,7 +19025,7 @@
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":83183,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":83184,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":83185,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
-{"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":83188,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#attach-path-and-analog-input-and-subcode-writes-seen-from-irix-ip27-ip30-6530","grade":"named-only","row":83188,"section":"Attach path and analog-input and subcode writes seen from IRIX (IP27, IP30 6.5.30)","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":83189,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/mace/readings/IP32-a3_dd.o.md#readings-ip32usrcpusysgenip32boota3_ddo","grade":"named-only","row":83190,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/a3_dd.o`","state":"To do"}
 {"doc":"devices/rad1/readings/IP27-rad_dd.o.md#readings-ip27usrcpusysgenip27bootrad_ddo","grade":"named-only","row":83194,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/rad_dd.o`","state":"To do"}
@@ -20518,7 +20541,7 @@
 {"doc":"devices/heart/README.md#routines-in-the-ip30-hearto-build","grade":"named-only","row":90121,"section":"Routines in the IP30 `heart.o` build","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-xthread.o.md#readings-ip27usrcpusysgenip27bootosaxthreado","grade":"named-only","row":90127,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(xthread.o)`","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-os.a-xthread.o.md#readings-ip27usrcpusysgenip27bootosaxthreado","grade":"named-only","row":90128,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/os.a(xthread.o)`","state":"To do"}
-{"doc":"","grade":"named-only","row":90129,"section":"","state":"To do"}
+{"doc":"devices/rad1/facts-outside-registers.md#refill-lead-completion-period-and-sample-format-6530-ip27-objects-mediaio-board-mode-7","grade":"named-only","row":90129,"section":"Refill lead, completion period and sample format (6.5.30 IP27 objects, MediaIO board mode 7)","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"named-only","row":90139,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"located","row":90142,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-partition.o.md#readings-ip27usrcpusysgenip27bootpartitiono","grade":"located","row":90143,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/partition.o`","state":"Partial"}
