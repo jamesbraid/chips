@@ -86,3 +86,24 @@ the "Version diffs" section of its `COVERAGE.md`; this page did not read that co
 `platforms/l2/board-contract.md`, and `software/firmware/controllers.md`.
 
 What a model of the L2 needs for an Altix 3700, 3700 Bx2, 4700 or 450, graded and with a ready-to-model list, is in the sysco repository, `software/firmware/l2/altix-l2-model.md`.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | Not applicable: the L2 is a board with its own CPU and firmware, not a memory-mapped device; "a node never reads or writes an L2 register" (page intro) |
+| reset values | Not applicable: no registers are visible to a node; the L2's own boot images are in [what it is](#what-it-is) and the sysco board contract ([L2 board contract](https://github.com/jamesbraid/sysco/blob/main/platforms/l2/board-contract.md)) |
+| bring-up sequence | [What a host sees of it](#what-a-host-sees-of-it) (PROM mediation on SN2, firmware replacement) and [what it is](#what-it-is) (boot and kernel images, `flashsc --l2recover`) |
+| interrupts | Not applicable: the L2 raises no interrupt to a node; a node talks to its own L1 over the UART and the L1 forwards, see [what a host sees of it](#what-a-host-sees-of-it) |
+| DMA and descriptor formats | [What a host sees of it](#what-a-host-sees-of-it) (messages carry a target address whose type field names L1, L2 or L3) and the router packet in [sysco](https://github.com/jamesbraid/sysco/blob/main/software/firmware/l2/router-packet.md); the L2 has no DMA |
+| byte order | [L1 message body: big-endian](../l1/host-link.md#message-body); that the L2 uses the same packet layout is inferred (see [what a host sees of it](#what-a-host-sees-of-it) item 1) |
+| error behaviour | [What a host sees of it](#what-a-host-sees-of-it) item 2 (the L1 answers a routing error when no L2 is attached) |
+| timing and ordering | [What it is](#what-it-is) (brick power-up order is interpreted by the L2) and the daemon's ports and conversation in [sysco](https://github.com/jamesbraid/sysco/blob/main/software/firmware/l2/daemon.md) |
+| revision differences | [Which systems have one](#which-systems-have-one) (hardware L2 versus the L1 emulating an L2 on Bx2 and the 4700/450 software L2) and [open](#open) (firmware line) |
+| software expectations | [What a host sees of it](#what-a-host-sees-of-it) |
+| pixel formats and arithmetic | Not applicable: a rack controller with no pixel data |
+| algorithms | [What it is](#what-it-is) (power-up ordering of bricks and console selection rules) |
+| errata and driver workarounds | [Hardware and firmware as shipped](#hardware-and-firmware-as-shipped-quoted-from-sysco) (the console baud conflict between the manual and the board block) and [open](#open) |
+| board wiring | [What it is](#what-it-is) (ports: four USB downstream, Ethernet, console, modem, display) and [which systems have one](#which-systems-have-one) |
+
+Checklist: complete
