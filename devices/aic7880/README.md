@@ -8,6 +8,8 @@ The O2's onboard SCSI controller is an Adaptec AIC-7880, a member of the AIC-7xx
 - **Page references were rechecked against the book in part.** The register offsets, widths and block map (PDF 57, 60, 61, 63, 64), the LHADDR, HCNT, DFCNTRL and DFSTATUS definitions with their bit positions (PDF 139-140, 145-148), the SCBPTR and SCBCNT definitions (PDF 153), FUNCTION1 (PDF 104), the SDONE, DMADONE and SIMODE0 bits (PDF 84, 91), the BRKADRINT and ERROR text (PDF 141-144) and the PDF 130 unassigned-address text matched the cited pages. The remaining page numbers below were not individually checked.
 - **Grade.** Every fact from the AIC-7870 book is graded inferred for the AIC-7880. The AIC-7880 is a sibling chip, and a sibling is not evidence for this chip's registers. A fact moves to established only when an AIC-7880 book or a measurement of this chip settles it.
 - **Exposure.** The register facts above come only from the published book. The section [What the shipped drivers do](#what-the-shipped-drivers-do) comes from reading the IRIX source of Adaptec's hardware interface module and from disassembling the shipped Windows NT driver, in the author's own words. Anyone who writes a clean implementation or review of the register map from the book alone should not rely on that section's source.
+- **Second held book.** Adaptec, *AIC-7890A/7891 PCI Bus Master Ultra2 SCSI Host Adapter Chip*, stock 511683-00 Rev. B, August 1998. It describes a later family member and is used only to bound features of later parts; it is not an AIC-7880 specification.
+- **Driver pins.** Line numbers cite the pinned tree named beside them. The Linux mainline at commit `db2ddb87143519e20a95aa36c60b36107b736a58` and OpenBSD `sgi-is-alive-at-7.9` at `2df91d80c104` number lines differently from the `linux-5.3` and OpenBSD `7011342f6a72` pins above, so the same driver fact can carry different line numbers on this page; always read the revision beside a number.
 
 ## Complete register map
 
@@ -35,6 +37,11 @@ No AIC-7880 book is held, so the map is the AIC-7870 map applied to the AIC-7880
 - Bytes 0x8c to 0x8e hold the 24-bit host count (inferred; PDF 139–140). Byte 0x8f is reserved; see the block map below.
 - `DFCNTRL` (0x93) and `DFSTATUS` (0x94) are in the defs unit with every bit position (inferred; PDF 145 to 148).
 - The 64-bit (DAC) address modes and the SFUNCT test modes are outside this page.
+- Host access to most device registers needs the sequencer paused. The exceptions are `HCNTRL`, `INTSTAT`, `CLRINT`, `ERROR` and the host completion queue (`QOUTFIFO`, `QOUTCNT`). Only the host reads `QOUTFIFO` and writes `CLRINT`; the sequencer writes `QOUTFIFO` and `INTSTAT` and cannot read `QOUTFIFO` or write `CLRINT` (inferred; PDF 58-63, 143, 149, 198).
+- The book tells software to keep PCI `COMMAND` zero until the base registers are programmed (inferred; PDF 109-110). `BASEADR1` is a 4 KiB allocation, and the 256-byte register file repeats in every 256-byte slice of it (inferred; PDF 119-120).
+- Software expectation (drivers): the register file is reached at BAR0 (config `0x10`, I/O) and BAR1 (config `0x14`, memory). Linux reserves 4 KiB of BAR1 but maps the first 256 bytes (Linux mainline `db2ddb87143519e20a95aa36c60b36107b736a58`, `aic7xxx_osm_pci.c` lines 335-358) and enables bus mastering and memory or I/O decode separately (`aic7xxx_pci.c` lines 758-762, `aic7xxx_osm_pci.c` lines 369-430). OpenBSD enables memory access outside i386, SGI included, and tries the memory window first. The IRIX 6.5.30 IP32 setup maps 1,024 bytes of BAR1, which is a software length and not a BAR size. OpenBSD's O2 bridge code clears I/O BARs while it configures these devices and lets the driver assign resources (`sys/arch/sgi/pci/macepcibridge.c` lines 783-839, OpenBSD `sgi-is-alive-at-7.9` `2df91d80c104`).
+- Software expectation (O2 Ultra visibility): OpenBSD's O2 PCI configuration read ORs `REXTVALID` (`0x1000`, doubleword bit 12, which is `DEVSTATUS` bit 4) into reads of config offset `0x40` for devices 1 and 2; without it the `ahc` driver disables Ultra (`macepcibridge.c` lines 380-401, `sys/dev/pci/ahc_pci.c` lines 603-606 and 950-960). That is a driver workaround, not a value the chip or the MACE bridge returns. Linux's O2 PCI quirk (`arch/mips/pci/ops-mace.c` lines 19-28 and 63-68) also makes Ultra visible to `ahc`, and its comment says the board lacks the external parts the driver usually checks.
+- Unknown: the value the O2 chip returns at config `0x40` bit 12; would be settled by a read-only configuration read of an O2 controller.
 
 ## Register block map and reserved bytes
 
@@ -73,6 +80,15 @@ Byte 0x8f is reserved. The book says reads return zero and writes are ignored, a
 - For FIFO-to-PCI, do not enable another FIFO writer while `DFDAT` supplies bytes (inferred; PDF 145–146).
 - Unknown: whether the chip fetches bytes outside the requested interval to fill a partial FIFO word. The book extract does not say.
 - The book says a partially stored quad word of one to seven bytes does not clear `FIFOQWDEMP` (inferred; PDF 147). Still unknown: whether `FIFOQWDEMP` stays set while valid bytes fewer than a full word are being moved, and whether a six-byte command can run from a partial word. The extract gives the status bit but no timing example.
+- `DFDAT` (`0x99`) is an 8-bit host and sequencer port: a read takes one valid FIFO byte and a write stores one. `LHADDR[2:0]`, loaded before `FIFORESET`, sets the first byte position of each data path (inferred; PDF 145-148, 184-185). The book's Table 5-11 gives different start offsets per port: for an address with low bits 4 the host port starts at offset 0 and the sequencer and SCSI ports start at offset 4, and bytes cross FIFO word boundaries in address order, including an incomplete first or last word (inferred; PDF 184-185).
+- `FIFOEMP` means no valid byte. `FIFOQWDEMP` means no complete 64-bit word exists, not fewer than eight valid bytes: offset 4 with count 8 gives two partial words and `FIFOQWDEMP` stays set, and offset 4 with count 28 gives a partial head plus three complete words (inferred; PDF 147 and Table 5-11). This answers part of the partial-word question above.
+- `DIRECTION` is 1 for memory to FIFO to the SCSI side and 0 for SCSI to FIFO to memory. The register definition and the request-condition table say so, and the public Linux register file and sequencer agree (`aic7xxx.reg` lines 969-1011, `aic7xxx.seq` lines 2073-2104 and 2239-2251). The prose of the standalone recipe on PDF 185 states the directions the other way round; its table agrees with the register definition, so the prose is a book conflict (inferred; PDF 146, 184-185).
+- Disable `SDMAEN` and `SCSIEN` and wait for their zero acknowledgments before loading or reading `SHADDR` or `STCNT`. The SCSI FIFO resets when `SDMAEN` is cleared with `DIRECTION` = 1, `STCNT` = 0 and initiator DATA OUT (inferred; PDF 145-146, 171-172).
+- With `HDMAEN` and `SDMAEN` both inactive the sequencer may read or write `DFDAT` whatever `DIRECTION` says. With `DIRECTION` set, a sequencer `DFDAT` write goes to the data FIFO and on to the SCSI block, and `FIFOFLUSH` makes a partial quadword the sequencer loaded visible (inferred; PDF 145-146).
+- Software expectation (embedded-CDB path of the stock Linux microcode, `p_command_embedded` in `aic7xxx.seq`): load `STCNT` with the CDB length, write `DFCNTRL` = `SCSIEN|SDMAEN|DIRECTION|FIFORESET`, write up to 12 CDB bytes to `DFDAT`, then set `FIFOFLUSH`. Unknown: the book does not describe `DFDAT` writes with `SCSIEN` and `SDMAEN` set in COMMAND phase; an AIC-7880 book or a measurement would settle it.
+- Software expectation (NT sequencer): each scatter/gather element is fetched through the FIFO with a host-only transfer, 7 of its 8 bytes are read, and the next element starts with `FIFORESET` while one byte is still valid.
+- Software expectation: public drivers cap one segment at `0x00ffffff` (Linux mainline `db2ddb87143519e20a95aa36c60b36107b736a58` `aic7xxx.h` lines 125-128; OpenBSD `sgi-is-alive-at-7.9` `2df91d80c104` `aic7xxxvar.h` lines 139-142, `aic7xxx.c` lines 4408-4412), consistent with the 24-bit count; that is not proof of a hardware limit.
+- Unknown: whether a phase change without a `PHASEMIS` mismatch also triggers the autoflush (the `SBLKCTL` text names `PHASEMIS` as the trigger; PDF 87, 96).
 
 ## SCSI-side DMA
 
@@ -98,6 +114,9 @@ Byte 0x8f is reserved. The book says reads return zero and writes are ignored, a
 - The COMMAND byte must match the phase expected by `SCSISIGO`. A mismatch stops the handshake and follows the book's existing phase and status rules (inferred; PDF 86–87, 91–92).
 - Unknown: whether the chip keeps a partial command across a host-count or SCSI-count reload.
 - Unknown: whether a bus-free or SCSI bus reset drops a partial command or the FIFO. The extract says the bus reset is a bus operation, and it does not say what it does to the host-side FIFO or counts.
+- The book's page numbers for the PIO and normal DMA transfer modes are PDF 167-168 (printed 5-5 and 5-6); the independent SCSI counters and the SCSI bus reset text are PDF 171-172 (printed 5-9 and 5-10).
+- The COMMAND transfer is bounded by the programmed SCSI count (`STCNT`). The book describes no CDB-length decode, and neither `HCNT` nor the CDB length rewrites the other counter (inferred; PDF 82, 168).
+- Unknown: whether `FIFORESET` clears `HDONE` (the book states only that loading a nonzero `HCNT` clears it), and the lifetime of an already latched `SPIORDY` when `SCSIEN` or `SDMAEN` is set while `SPIOEN` stays set (the book states the override only; PDF 74, 145-146, 168). An AIC-7880 book or a measured test would settle them.
 
 ## FIFO start thresholds
 
@@ -110,6 +129,8 @@ These come from the AIC-7870 book's FIFO pages (PDF pp. 136 and 147–148). Ever
 - The start counts are complete stored quadwords. A partial word does not count toward a receive threshold.
 - A memory-to-FIFO transfer that is newly enabled with an empty FIFO can start at once. The table gives this as an initial-start exception.
 - `MREQPEND` is asserted for the conditions the book lists on PDF p. 148, which include `MASTEREN` and `RMA` and `RTA` not being active. The full condition list is not in the extract.
+- Unknown: whether `DFTHRSH` stays set while the stored quadword count is above the selected level; registers.md follows the book's "equals" wording. An AIC-7880 book or a measured read would settle it.
+- Software expectation: Linux and OpenBSD write `0xc0` (selector 3) to `DSPCISTATUS` on the non-Ultra2 path (Linux `aic7xxx_pci.c` lines 877-881 and `aic7xxx.reg` lines 799-805; OpenBSD `ahc_pci.c` lines 974-978 and `aic7xxx.reg` lines 738-742), and the NT miniport writes `0xc0`. The IRIX 6.5.30 IP32 setup object and the 6.5.7 source write `0x80` (selector 2), which the book's table makes the 75 percent mode: FIFO-to-memory starts at 24 stored quadwords and memory-to-FIFO at 8 (inferred; PDF 136, 148).
 
 ## Stops, resets and PCI
 
@@ -138,6 +159,16 @@ The offsets and bit positions are in the defs unit. The pages below were read di
 - `CLRSINT1` is at `0x0c` and its `CLRATNO` bit is bit 6 (inferred; PDF 78 and 86). Its other bits are CLRSELTIMO 7, CLRSCSIRSTI 5, CLRBUSFREE 3, CLRSCSIPERR 2, CLRPHASECHG 1 and CLRREQINIT 0 (inferred; PDF 85).
 - `SIMODE1` is at 0x11 and is in the defs unit (inferred; PDF 92).
 - `SSTAT0` and `CLRSINT0` share offset 0x0b, and `SSTAT1` is at 0x0c with `CLRSINT1` (inferred; the book's SCSI register summary, PDF 64 to 66, printed 3-10 and 3-11). All three are in the defs unit.
+- `SCSIDATL` read value after a chip reset is unknown; valid data is loaded after the first REQ or ACK in (the book's own words, PDF 81, printed 4-12; inferred). A model or driver must not rely on `SCSIBUSL` or `SCSIDATL` for outgoing bus data before software has driven it.
+- `SPIORDY` needs `SPIOEN` set and a byte ready or needed; an outgoing slot counts as needed. In initiator mode a leading REQ sets it, and setting it also sets `SDONE` (inferred; PDF 84, printed 4-15). The clear list is limited to a direction-matching `SCSIDATL` access, `CLRSPIORDY` and clearing `SPIOEN`. `ACKO` is not on it (inferred; PDF 84).
+- `ACKO` is an initiator output with no stated `SPIOEN` or prior-read restriction (PDF 78). A leading outgoing ACK clears asynchronous `REQINIT`, which removes the `PHASEMIS` qualification (PDF 87) (inferred).
+- The book's manual-PIO initialisation example runs with the sequencer paused and requires stable data while ACK or REQ is asserted (PDF 167; inferred). `STCNT`, `SHADDR`, `HADDR` and `HCNT` belong to normal DMA and automatic PIO (PDF 82, 171); the book describes no use of them for manual `SCSISIGO`-driven byte transfers (inferred, by absence).
+- Software expectation (public drivers): message phases are driven by peeking an incoming Message In byte through `SCSIBUSL` without acknowledging it, consuming it through `SCSIDATL` with `SPIOEN` set (an automatic handshake), setting the expected phase with `SCSISIGO`, and toggling `SPIOEN` around the exchange, with the sequencer paused. Linux `aic7xxx_core.c` lines 3220-3430 and 3218-3490 (mainline pin), `aic7xxx.reg` lines 87-165, 219-224, 318-345 and 389-421, and `aic7xxx.seq` lines 190, 338, 445, 645 and 695 (which write `BSYO` together with phase bits and often write `CLRCHN` and `CLRSTCNT` together); OpenBSD `aic7xxx.reg` lines 77-154 and `aic7xxx.c` lines 2718-2990 agree. After a rejected extended message the Linux handler falls back to asynchronous after an SDTR reject and to 8-bit after a WDTR reject (`aic7xxx_core.c` lines 3981-4056).
+- `DFSTATUS` (`0x94`) and `SSTAT0` have no documented read side effect: every `DFSTATUS` bit is live status cleared only by its named events (inferred, by absence of text in the book; PDF 147-148, printed 4-78 and 4-79, and PDF 83-84; Linux `aic7xxx.reg` declares both read-only at lines 984-995 and 300-312).
+- Unknown: whether `CLRSCSIINT` with an enabled `SSTAT` source still active re-latches `SCSIINT` (the book orders the clear as cause first, then `CLRSCSIINT`, and gives no result for the wrong order); whether a `SCSIDATL` access and an explicit `ACKO` interact when `SPIOEN` is set or clear (the book's `SCSIDATL` text says an access drives ACK or REQ, PDF 81, while its manual-mode text gives signal processing to `SCSISIGO`, PDF 78, 167-168); and what `CLRCHN` does to an in-flight bus byte. Each would be settled by an AIC-7880 book or a measured read or test.
+- Software expectation: the public initiator `SCSISEQ` template is `0x5a` (`ENSELO` `0x40`, `ENRSELI` `0x10`, `ENAUTOATNO` `0x08`, `ENAUTOATNP` `0x02`), written by the sequencer during selection (Linux mainline `db2ddb87143519e20a95aa36c60b36107b736a58` `aic7xxx_core.c` lines 5173-5181, `aic7xxx.reg` lines 68-78, `aic7xxx.seq` lines 70-73 and 433-436; OpenBSD `sgi-is-alive-at-7.9` `2df91d80c104` `aic7xxx.c` lines 4618-4621). With `ENAUTOATNO` selection asserts ATN and the first message is IDENTIFY; with `ENSELO` only, the book's application sequence goes straight to COMMAND with LUN 0 (inferred; PDF 72-73, 191).
+- Software expectation: Linux and OpenBSD initialise `SXFRCTL0` to `DFON|SPIOEN` (`0x88`) and then toggle `SPIOEN` by read-modify-write (Linux `aic7xxx_core.c` lines 5051-5083, `aic7xxx.reg` lines 85-95; OpenBSD `aic7xxx.c` lines 2912-2920 and 4488-4520); the NT miniport writes `0x80`.
+- `SSTAT1.SCSIPERR` samples the parity of the last byte, so it can read nonzero right after a `CLRSCSIPERR` write unless a clean byte follows. It latches independently of `SIMODE1.ENSCSIPERR`, and chip and PCI reset clear it (inferred; PDF 73, 75-76, 85-87, 92, 137-143). Unknown: whether Bus Free clears it; an AIC-7880 book would settle it.
 
 ## Selection timeout and reselection indication
 
@@ -150,6 +181,8 @@ These facts come from the AIC-7870 book's selection pages (PDF pp. 73, 76 and 84
 - The timer interval is chosen by the two `STIMESEL` bits of `SXFRCTL1`. `SXFRCTL1` is at 0x02, `STIMESEL` is bits 4:3 and `ENSTIMER` bit 2 (PDF 75-76, printed 4-6 and 4-7; inferred for the AIC-7880). The public Linux driver documents 256, 128, 64 and 32 ms for `STIMESEL` 0 to 3 (software expectation, inferred; `aic7xxx_osm.c` lines 303 to 311 and 352). The book's scan prints `256 s` for the first entry and `ms` for the other three. Whether the AIC-7880 uses 256 ms or 256 s is unknown.
 - Unknown: the late-enable behaviour of `ENSTIMER` during a pending selection, and whether changing `STIMESEL` restarts the interval. The book does not settle either.
 - `ENRSELI` enables the reselection indication `SELDI`, which the book shows with `TARGET` clear. The reselection timing and the IDENTIFY hand-off are not in the extract (inferred; PDF 73, 80, 84 and 192).
+- Selection addresses a target ID only. The LUN travels in the IDENTIFY message the initiator sends in Message Out: `0x80` plus the LUN with disconnect not permitted, `0xc0` plus the LUN with disconnect permitted, LUN in the low three bits. The chip does not build it; the sequencer or driver supplies it (software expectation; Linux `scsi_message.h` lines 18-22 and `aic7xxx_core.c` lines 2850-2878, OpenBSD `aic7xxx.c` lines 2352-2364; book PDF 80 and 191).
+- A selection with only `ENSELO` (`SCSISEQ` `0x40`) and no ATN goes straight to the COMMAND phase with no Message Out. With `ENAUTOATNO` also set (`0x48`), ATN is asserted at selection, the target asks for Message Out first, and software clears ATN with `CLRATNO` before COMMAND resumes (inferred; PDF 191).
 
 ## Request and phase indications
 
@@ -172,6 +205,10 @@ These facts come from the AIC-7870 book's pages on wide selection, read as a sib
 - `SBLKCTL` bits 7:6 (diagnostic LEDs) reset to one, and bit 5 (`AUTOFLUSHDIS`) resets to zero. Bits 4, 2 and 0 read zero, and bit 3 (`SELBUSB`) reads zero with writes ignored. `AUTOFLUSHDIS` set stops the hardware autoflush of the data FIFO on a phase mismatch or `SDONE` (inferred; PDF 96–97).
 - `SCSIRATE` (`0x04`) bit 7 (`WIDEXFER`) and `SELWIDE` must both be set for sixteen-bit DATA. Bits 6:4 (`SXFR`) select the synchronous transfer rate and bits 3:0 (`SOFS`) the offset, and every bit resets to zero (inferred; PDF 79, 97).
 - Unknown: the O2's `WIDEPS#` strap and so the reset value of `SELWIDE`, the reset value of `SBLKCTL` as a whole, and whether the AIC-7880's `SCSIRATE` rate table and clock match the sibling's. An AIC-7880 book or a measured capture of the O2 controller would settle them.
+- `SCSIID` bits 3:0 are also the initiator's address during Reselection In, not only Selection Out (inferred; PDF 80).
+- With `SELWIDE` set and `WIDEXFER` and `SOFS` clear, the register interface permits a selection of ID 8 to 15 and asynchronous 8-bit DATA: `SCSIID` is four bits for each ID and `SCSIRATE` is a separate DATA setting (inferred from the separate fields; PDF 79, 80, 96-97; not shown on a chip). The book's `SELWIDE` text says clear means the upper lines `SCD[15:8]#` and `SCDPH#` are not used and are internally terminated (PDF 97, printed 4-28), so "unused" and "terminated internally" describe the same state.
+- Software expectation (public drivers): Linux reads `SELWIDE` during probe before it marks a channel wide, advertises sixteen IDs (`aic7xxx_osm.c` lines 1094-1099 at the mainline pin) and starts each target asynchronous and narrow (`aic7xxx.reg` lines 175-228 and 584-602, `aic7xxx_pci.c` lines 2167-2183, `aic7xxx.h` lines 204-239, `aic7xxx_core.c` lines 4549-4615, 5054-5078, 5265-5271 and 5419-5443); OpenBSD `ahc_pci.c` lines 1526-1541 identifies the AIC-7880 and its feature set.
+- Unknown: what a selection of ID 8 to 15, or an own ID of 8 to 15, does with `SELWIDE` clear (the book describes no live reconfiguration of `SELWIDE`); whether a `SCSIID` write during a pending selection changes the selection in progress; and whether a SCSI bus reset or Bus Free changes `SCSIID` or `SBLKCTL` (the book gives only the chip and PCI reset values, both zero for `SCSIID`). A measured test or an AIC-7880 book would settle them.
 
 ## SCB storage: the page pointer, the counter and the window
 
@@ -186,6 +223,8 @@ Sources for this section, besides the AIC-7870 book: the public Linux `aic7xxx` 
 - `DEVSTATUS.MPORTMODE` (bit 2 of the same byte, the book's bit 10) reads set for stand-alone use and clear for shared use. Shared use needs external `EXTARBREQ#`/`EXTARBACK#` arbitration (inferred; PDF 62–64, 129, 180–181).
 - Public drivers write `DEVCONFIG.SCBRAMSEL` (configuration offset `0x40`, bit 7) while setting up non-Ultra2 controllers. In the AIC-7870 book that bit has no SCB selection function. A driver write to it is not a runtime switch between internal and external SRAM. Its meaning on the AIC-7880 is unknown (inferred; PDF 127–129).
 - `DEVCONFIG.SCBSIZE32` (configuration bit 16) is labelled for the 789x family only in the public drivers. The book defines only 32-byte pages and no 64-byte SCB mode. Treat 64-byte SCBs as unsupported on the AIC-7880 until an AIC-7880 source shows otherwise (inferred; PDF 63–64, 127–129, 153–154).
+- Software expectation (drivers, pin-down of the external-RAM sample): Linux `aic7xxx_pci.c` lines 568-583 and 964-999 sample `RAMPS` and lines 1002-1055 write `DEVCONFIG`; OpenBSD `ahc_pci.c` lines 603-616 and 1097-1187 do the same.
+- The public driver feature masks give neither the AIC-7870 nor the AIC-7880 a 64-byte SCB capability (Linux `aic7xxx.h` lines 220 and 235-254, OpenBSD `aic7xxxvar.h` lines 234 and 248-267), which agrees with the book's 32-byte-only pages (software expectation).
 
 ### Pages and the pointer
 
@@ -193,6 +232,8 @@ Sources for this section, besides the AIC-7870 book: the public Linux `aic7xxx` 
 - `SCBPTR` is an eight-bit latch. It reads back all eight bits written, with `RAMPSM` clear or set and whatever SRAM is fitted (inferred; PDF 53, 63–64, 153, 180).
 - The book gives 16 internal pages and up to 256 external pages. It names 4 KiB for 128 pages and 8 KiB for 256 pages, and tells the driver to probe the fitted size, including 1 KiB and 2 KiB (inferred; PDF 53, 63–64, 153, 180).
 - The external port addresses at most 8 KiB. An eight-bit page number over 32-byte pages covers at most 256 pages. That bounds the addressable pages, not the number of commands that can be in flight (inferred; PDF 63–64, 153, 180).
+- Public drivers size the SCB array by a probe: write a page number, read it back, check whether page 0 changed (Linux `aic7xxx_core.c` lines 4651-4669, OpenBSD `aic7xxx.c` lines 4142-4159, NetBSD `aic7xxx.c` lines 4095-4111, 4181-4183 and 4418-4422; software expectation).
+- Unknown: the result of an SCB-window access with `SCBPTR` of 16 or more when `RAMPSM` is clear (the book defines only the `SCBPTR` readback), and what a page above the fitted SRAM capacity does (alias, float or fault; the book only tells the driver to probe). A measured probe on an O2 would settle both.
 
 ### The memory port and the counter
 
@@ -202,6 +243,7 @@ Sources for this section, besides the AIC-7870 book: the public Linux `aic7xxx` 
 - Sequencer accesses are byte wide. Host reads are byte wide. Host writes are byte wide in either mode. A full four-byte host write is accepted only with `SCBAUTO` set. The chip writes the four data bytes to successive positions and advances the counter for each. The PCI contract does not say how those bytes map onto CPU byte order (inferred; PDF 63–64, 153–154, 176–177, 180).
 - External arbitration can stretch a sequencer read-modify-write, which delays the acknowledgment of a pending pause (inferred; PDF 63–64, 141–143, 180–181).
 - Unknown: whether a parity fault on the source read of a sequencer read-modify-write suppresses the write, advances the counter, or pauses before the write strobe. The book's general parity text does not settle the order of those steps.
+- `SCBCNT` bits 6:5 read zero (inferred; PDF 153-154).
 
 ### Parity on external SCB reads
 
@@ -210,6 +252,7 @@ Sources for this section, besides the AIC-7870 book: the public Linux `aic7xxx` 
 - Clear the error with `CLRINT.CLRPARERR`, after the stored parity has been corrected. `CLRBRKADRINT` alone does not clear an active parity cause (inferred; PDF 98, 141–144).
 - PCI `RST#` clears `EXTSCBPEN`. Chip reset leaves `EXTSCBPEN` set and clears the device-side `MPARCKEN`. Whether the stored parity bit survives either reset is unknown (inferred; PDF 127–130, 133–134).
 - `DEVCONFIG.EXTSCBTIME` (configuration offset `0x40`, bit 5) doubles the external SRAM access cycle when set (inferred; PDF 127–129, 133–134).
+- `DEVCONFIG` `BERREN` forces even parity in the internal data path for test. It is not a way to inject an external-SRAM parity error (inferred; PDF 127-129, 180-181).
 
 ### External-mode queues
 
@@ -266,6 +309,7 @@ The sequencer clock, its divider, the single-step and reset bits, the pause sour
 - Unknown: the input clock the AIC-7880 uses on the O2, and so its real instruction period. An AIC-7880 book or a measured capture would settle it.
 - Unknown: whether the AIC-7880 supports the 8 and 10 MHz rates and the divider as the AIC-7870 book describes.
 - Unknown: instruction stalls from external SRAM arbitration and PCI bus activity, and the clock phase against SCSI events.
+- With the clock at about 100 ns (`FASTMODE` set) or 125 ns (clear; approximation), the book's 400 ns `BUSFREE` qualification spans four fast periods or three complete slow periods.
 
 ## Interrupt code and PCI error status
 
@@ -277,6 +321,7 @@ These come from the AIC-7870 book's interrupt and error pages (PDF pp. 136 and 1
 - Chip and PCI reset clear the register.
 - `ERROR.PCIERRSTAT` is the live OR of the device's `PCISTATUS` bits 5:0, which mirror the PCI configuration status causes. `CHIPRST` and `CLRINT` do not clear it while a PCI cause is still active.
 - The book names illegal opcode, sequencer RAM parity, data parity and memory parity as separate `ERROR` causes. A SCSI event such as a selection timeout, bus reset or parity error reports through the SCSI status and interrupt path, not through `PCIERRSTAT`.
+- Book conflict: the `SEQCTL.FAILDIS` text (PDF 98) says PCI error status raises `BRKADRINT` when `FAILDIS` is clear, while the `ERROR` text (PDF 144) says `PCIERRSTAT` is separate and is the only `ERROR` cause that does not raise `BRKADRINT`. The `seqctl.faildis` field follows PDF 98 and the `error` register entry follows PDF 144. Unknown which is right for the chip; an AIC-7880 book or a measured read would settle it. The book also does not make an address-decode event an interrupt condition for `SCSIINT`, although it does for `SWINT` (PDF 138).
 
 ## Sequencer instruction opcodes
 
@@ -291,6 +336,19 @@ The sequencer's instruction word has a 4-bit opcode. The public Linux `aic7xxx` 
 - Opcodes `0xc` and `0xe` are JNE and JE. They compare the source with a comparison operand and branch on not-equal or equal. Opcodes `0xd` and `0xf` are JNZ and JZ. They AND the source with a test mask and branch on nonzero or zero. The tests use the masked value, not the stored zero flag (inferred; `aicasm_gram.y`, comparison and bit-test branch forms).
 - Pre-Ultra2 instructions are compressed for download. The opcode occupies bits 28:25, the source is eight bits, the branch address is nine bits and the ALU return bit is bit 24 (inferred; `aic7xxx_core.c` lines 6928 to 7044).
 - Unknown: whether the AIC-7880 executes opcode `0x7` and any form the public assembler does not define. The public sources do not settle it, and no AIC-7880 book or measured capture is held.
+- The public driver feature table gives the AIC-7880 the AIC-7870 feature set plus Ultra, with no command channel and no Ultra2 instruction format (software expectation; Linux `aic7xxx.h` lines 235-254).
+- Software expectation (public assembler, Linux mainline `db2ddb87143519e20a95aa36c60b36107b736a58` `aicasm_gram.y`, OpenBSD `sgi-is-alive-at-7.9` `2df91d80c104` likewise): a zero low-byte operand in the ALU, `TEST` and `CMP` forms selects `ACCUM`, and a literal zero is rejected (Linux lines 939-958; OpenBSD lines 914-934). Plain `JMP`, `CALL` and `JNC` encode `SINDEX` as source and a literal-zero immediate, while the `MOV`, `MVI` and `OR` branch forms select a source and immediate (Linux lines 1370-1416 and 1784-1817; OpenBSD lines 1331-1377). That a branch reads source OR immediate and writes the byte to `SINDEX` before branching is inferred; the book does not say.
+- Software expectation: `XOR` is bitwise inversion and `ADD` is increment and decrement; `CLC` and `STC` are `ADD` with an all-zero and an all-one source (Linux lines 1209-1237 and 1646-1675; OpenBSD lines 1184-1212); `AND` with the return bit is `RET` (Linux lines 1168-1179 and 1297-1315); the OR form accepts the return bit (Linux lines 1182-1186; OpenBSD lines 1157-1161). The PROM passes a command ID into its address helper through a branch operand (a `MOV SCBPTR` into a call; PROM disassembly).
+- Software expectation (format-2 shift controls; Linux lines 1326-1349 and 1722-1778, OpenBSD lines 1301-1311 and 1683-1738):
+
+  | Op | Control for a one-place shift | Control for eight places | Counts 1-7 |
+  |---|---|---|---|
+  | `SHL` | `0x11` | `0xf0` | count in both nibbles |
+  | `SHR` | `0x1f` | `0xf8` | count upper, 16-count lower |
+  | `ROL` | `0x01` | `0x00` | count |
+  | `ROR` | `0x0f` | `0x08` | 16-count |
+
+- Unknown: the effect of each opcode on `FLAGS.ZERO` (`0x02`) and `FLAGS.CARRY` (`0x01`) (the book names the bits and defines no per-opcode update; PDF 103); the `SINDEX` or `DINDEX` result of an increment from `0xff`, the pointer after a failed or ignored `DINDIR` write (for example to `0x8f`) and the order of side effects when `SINDEX` equals `DINDEX` (the Linux and OpenBSD sequencers copy through `SINDIR` to `DINDIR` in one instruction, `aic7xxx.seq` lines 866-874 and 2135-2152; PDF 100-104). An AIC-7880 book or a measured run would settle them.
 
 ## Return stack
 
@@ -303,6 +361,7 @@ The sequencer keeps return addresses in a read-only port at `0x6f`, `STACK` (reg
 - Unknown: whether CALL and an embedded return move the `STACK` read pointer, and whether the next byte read (low or high) survives them. The book does not say whether `SEQRESET`, a `SEQADDR` write, a pause or a SCSI bus reset changes the stack. Its `SEQRESET` and `SEQADDR` text does not mention it.
 - Unknown: what `STACK` returns after more pushes than it has entries, and whether a popped entry stays readable. The cited pages do not say.
 - Unknown: whether the AIC-7880 uses the same return-stack depth as the AIC-7870. Only an AIC-7880 book or a measured capture can settle it.
+- The `SEQRESET` and `SEQADDR` text at PDF 172-173 (printed 5-10 and 5-11) also gives no stack clear, in agreement with PDF 98-99 (inferred).
 
 ## What the shipped drivers do
 
@@ -369,6 +428,25 @@ The chip has no descriptor list in the PCI sense; the sequencer program fetches 
 - Completion is read from the queue-out array in host memory, where `0xff` means empty. On an empty slot the driver reads `QOUTCNT`, compares bit 0 with a parity bit it keeps, and writes `CLRINT` bit 1 when they differ. A sequencer image's idle loop takes a non-zero scratch `0x41` into a fetch of one byte from the queue-in address, then the SCB array and the completion map (software expectation; decoded statically with the public assembler layout).
 - The SCB itself is firmware convention (the book calls its contents application specific, PDF 186). See [SCB storage](#scb-storage-the-page-pointer-the-counter-and-the-window) for the chip-side page window.
 - Unknown: whether the bus addresses the driver stores need the `0x40000000` native-view bit on the O2. Settled by reading where the driver's SCB record address is filled in, or a guest DMA trace.
+- The chip defines no host-memory completion ring. On parts without the command channel the public Linux sequencer writes a status byte to host memory by loading the host address and count, resetting the FIFO, writing the byte through `DFDAT`, then setting `HDMAEN` and `FIFOFLUSH`: an ordinary use of the byte path, not a private command format (software expectation; Linux `aic7xxx.seq` lines 2077-2104, OpenBSD `aic7xxx.seq` lines 2140-2152, mainline pins; book PDF 139-150).
+### IRIX completion area and command layout (software expectation)
+
+From the IRIX 6.5.7 source of the same hardware interface module, corroborated where stated by the 6.5.30 IP32 objects. The NT miniport above uses a different doorbell.
+
+- The command prefix is 32 bytes. Bytes 0-3 hold the segment count, the CDB length, the control flags and then the target and LUN (target in the high nibble). Four-byte pointers to the segment list and the CDB sit at offsets 4 and 8, four-byte residual and current-address fields at 16 and 24, and the last word holds an 8-bit host status and a 24-bit current length. The 6.5.30 object corroborates the size, the first fields and the pointers; the other bytes belong to the sequencer program.
+- The pointer table has one 4-byte PCI address per 8-bit command ID. The host stores the prefix address, then writes the ID to `QINFIFO`. The NT miniport never writes `QINFIFO` and uses the scratch `0x41` doorbell.
+- A segment is a 4-byte PCI address plus a 4-byte count whose top bit marks the last element; a command with no data still has one terminal element of zero length. The CDB sits in a separate 12-byte host area pointed to from the prefix.
+- The completion area is 256 bytes aligned to 256 and filled with `0xff`; its PCI native-view address is published in controller scratch. Each entry is a 1-byte command ID in a 4-byte logical slot. The consumer starts at logical index 4 and moves down by 4 with 8-bit wrap (4, 0, 252, 248), and on the big-endian CPU the byte read is at offset logical+3 (7, 3, 255).
+- Consumer order in the kernel: check the next memory byte before reading `INTSTAT`; on an empty slot read `INTSTAT` once and recheck memory; drain adjacent valid entries; clear `CMDCMPLT`; check once more for an arrival during the clear. Reset reinitialises the area and republishes the pointer. The standalone path allows one outstanding command, scans the area as a consistency check, and on a hard reset resets the index and republishes the pointer but leaves the bytes; the next enqueue clears all 256 bytes.
+- The 6.5.30 setup registers vendor `0x9004` device `0x8078`, requests INTA, maps 1,024 bytes of BAR1, writes `DSPCISTATUS` = `0x80` and enables `HCNTRL.INTEN` after the sequencer upload and channel setup. The compiled inquiry loop covers 16 target IDs, skips the adapter's own ID and probes up to 7 more LUNs after LUN 0; a PROM-supplied initiator ID can override the configured one (this does not establish the bus width). The IRIX 6.5 base configuration permits disconnect on ordinary targets and suppresses CD negotiation by default, matching the 6.5.7 source defaults; installed 6.5.30 settings are unknown.
+- Unknown: the layout of the 4-byte record the sequencer writes into the completion area; decoding the DMA-write path of the 1,708-byte image would settle it.
+
+### Sequencer images (software expectation)
+
+- The stock IP32 PROM uploads a 1,696-byte image (424 words, SHA-256 `41a35ffa9d41e9651705312d7257816fe872eaa27e81c503f5fdcbc36f2181ac`) using byte register accesses and compares every byte on readback, possibly returning early on a mismatch. The older standalone PROM source's image is byte-identical. The PROM sequencer reads a 4-byte command pointer from an upper PCI address whose low three bits are 4, then a 28-byte prefix from an address with the same low bits (4 + 28 matches the 32-byte prefix, an inference). The image registry entry of the PROM payload that carries it still needs to be reconciled with the 4.18 image read on [the MACE base page](../../platforms/ip32/mace-base.md) before the PROM address is cited.
+- The IRIX 6.5.7 source and the 6.5.30 IP32 controller objects carry the same 1,708-byte image (427 words, SHA-256 `b8c18a7a66b0d3d6f0e8fa288ada8c6767a01858bc50d4452c708aa365c9a1b0`).
+- The PROM's storage path attaches over PCI, issues INQUIRY at LUN 0 of each target on each adapter (skipping the initiator ID), then does disk or CD operations: it prepares a CDB and a software-owned SCB, maps data into PCI segments, queues a 1-byte index, then polls `INTSTAT` and a host-memory result before calling the saved callback.
+- NT sequencer: in the 1,964-byte image the driver loads, address 4 jumps to a routine that counts the 16-bit value in SCB bytes `0x10` and `0x11` down to zero, then writes `INTSTAT` with `SEQINT` and `INTCODE` 0. `0x0b54` is 2900 iterations of a two-instruction loop, so the `SEQINT` is the delay's tick and not a fault. Assuming the AIC-7870 divider this is 2900 x 2 x 100 ns = 580 microseconds with `FASTMODE` or 725 microseconds at 125 ns, and 4000 rounds is about 2.3 s with `FASTMODE` (approximation; the AIC-7880 input clock is unknown). The image also holds `XOR`, `JC` and a read of `SELID`, none of which the driver uses on a normal command (inferred). The driver writes `DSCOMMAND` (`0x84`) = `0x04` and polls it; by the book bit 2 mirrors `COMMAND` bit 6 (`PERRESPEN`) and the write does nothing.
 
 ## Interrupts
 
