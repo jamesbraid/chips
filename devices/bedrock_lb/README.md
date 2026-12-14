@@ -187,6 +187,103 @@ The error bits raise the block's error request into both processor interfaces as
 - An error while the header-1 valid bit is set sets overrun and changes nothing else ([Errors](#errors)).
 - The MicroLAN timing fields have no stated unit or completion latency, so timing is unknown ([MicroLAN control](#microlan-control)).
 
+## Vector read and write as the PROM uses them
+
+Rating: software expectation, from the IP35 PROM 6.210 disassembly, except where marked.
+
+- Primitives: read at `0x1fc1663c`, write at `0x1fc163a4`, behind wrappers at `0x1fc5875c` and `0x1fc58714`. They address
+  node n's registers in the remote form `0x9200000001800000 + (n << 33) + 0x60c0xx`.
+- Each operation makes up to 8 attempts. A read clears the status register (`0x60c038`), reads status and gives up on
+  success if status is valid. It polls parameters bit 63 up to 256 times at 100 us, seeds read data with
+  `0xdeadbeefdeadbeef`, writes the route, then writes parameters last (address 23:3, write id 39:32, request id 50:40, type).
+  A write stores data, then route, then parameters.
+- Reads use request id `0x1c8` and type 0. Writes use request id `0x7b` and type 1. The POD read primitive
+  (`0x1fc29054`) uses id `0x123` and a 10,000-iteration poll.
+- Completion: poll status up to 256 times, 100 us apart, for valid (about 205 ms per operation, inferred from the counts).
+  A reply is accepted only with overrun clear and the request id, write id and address echoed. Status bits 2:0 must equal
+  the launched type (a read requires 0 at `0x1fc16858`; a write requires 1, checks at `0x1fc165ac` to `0x1fc165d8`).
+  Values 4, 5 and 6 are address, command and protection errors.
+- Route: a string of 4-bit port numbers, first hop in the low nybble, extended by `port << (4 * hops)` (`0x1fc58268`).
+  Route 0 reaches the device at the other end of the node's own cable.
+- Link test (`0x1fc5f798`): 32 vector reads of `0x600000` with route 0, then a count of port-error check-bit errors
+  (bits 15:8); 6 or more means a bad link. Discovery (`0x1fc272dc` to `0x1fc26f70`, `0x1fc26ca4`) reads `0x600000`
+  with route 0 and dispatches on the part field (27:12): `0x3012` hub, `0x3017` router, otherwise reported or dropped.
+- Both routines test NI port status bit 1 first and launch nothing without a link (a one-node boot launched no vector
+  operation).
+- The status-clear register is read-to-clear: inferred from the PROM reading it before every launch and never writing it,
+  with the Origin 200 sibling in mainline `sn0/hubni.h` line 41.
+- Unknown: the return-route value, the source field at 61:51, a nonzero route on a direct pair, launch with no link, and
+  the reset values of busy and valid.
+
+## Node number assignment as the PROM does it
+
+Rating: inferred, from the same disassembly; the store sequence itself is on
+[config write timing](../hub/config-write-timing.md).
+
+- The identity fields behave as read-only: the PROM stores 0 to the whole word at `0x1fc67718`, yet discovery later reads
+  part `0x3012`.
+- The setter at `0x1fc5c32c` replaces bits 39:32 and, if the region argument is non-negative, 47:46, with the store at
+  `0x1fc5c384`. Re-reads are at `0x1fc61294` and `0x1fc612b0`.
+- The remote headless path vector-reads the revision word, replaces 39:32 and 47:46, and vector-writes it back (POD routine
+  `0x1fc28b04`).
+- Later addresses come from the programmed number: `programmed << 33`, cached form `0xa800000002000000 | n << 33`,
+  registers through `0x9200000001800000 + (n << 33) + offset`.
+- Unknown: why the setter stores three times, the hardware reset node number, and the flag-word bit 24 that selects
+  region size 1.
+
+## Scratch words as the PROM uses them
+
+- Scratch 1 bits 11:0 hold the node number, `0xfff` meaning unassigned: `scratch1 |= 0x4000000fff` at `0x1fc60c24`, and the
+  master writes its own number at `0x1fc5ccd0`. Bit 17 is set at the end of discovery (`0x1fc5f3cc`). Bit 13 is set and
+  cleared by `0x1fc5ea08`. Software expectation.
+- The PROM writes flag words at power-on: `0x0000080690349000` (Origin 300), `0x6000081690349000` (Origin 350) and
+  `0x6000081690341000` (Tezro), seen in verbose PROM traces; the storing instruction was not recorded and the bit meanings
+  are open. Rating: observed; meaning unknown.
+- Scratch 0 is written `0x52c5878c` after the PROM prints "Hub NIC: 0x52c5878c". Rating: observed.
+- OpenBSD's IP35 reboot request goes in scratch 2 (`ip27_machdep.c` lines 680-704, `mnode.h` lines 456-466): magic
+  `0x0ead0000` ORed with a command (halt `0x10`, power down `0x20`, restart `0x30`, reboot `0x40`, enter interactive
+  monitor `0x50`) and options (no diagnostics `0x100`, no memory init `0x200`). Software expectation. Unknown: no public
+  source says the firmware reads it back.
+
+## MicroLAN by analogy with the XBridge
+
+Rating: inferred for Bedrock. XBridge ASIC specification rev 0.5 (printed pp. 79-80) describes a control register whose
+low 20 bits match this one field for field. A write starts one of four primitives, bit 1 polls for completion and read
+data is in bit 0. Example timings in microseconds:
+
+| Primitive | Pulse | Sample |
+|---|---|---|
+| Reset plus presence | 500 | 65 |
+| Write 0 | 80 | 1 |
+| Read | 5 | 5 |
+| Write 1 | short | 80 (result ignored) |
+
+The Read ROM command is `0x33`, then family code `0x01`, a 48-bit unique value and an 8-bit CRC, least significant bit
+first (p. 80). This is the XBridge's. Whether Bedrock's endpoint is a DS1990A or a DS2505 is not established, and no
+public Linux or OpenBSD consumer of the MicroLAN control register exists. The register type is u64 (`arch.h` line 28).
+
+## Real-time clock use and header cites
+
+- The PROM starts the clock at `0x1fc6b600` (called from `0x1fc00a2c`) with use-internal, global-clock-enable and a
+  computed maximum count. The tick is (max count + 1) x 10 ns at 200 MHz, inferred from
+  `counter * (((control & 0x3ff0) >> 3) + 2) / 200` at `0x1fc6b73c`. No public tree reads the real-time local control or
+  filter registers. IP27 PROM Technical Reference 108-0170-001 p. 50 names the PI real-time local control only as a POD
+  debugger register.
+- Public Linux 2.5.40 `hublb.h` lines: error bits 563-569, mask clear 624-632, hdr1 686-699, hdr2 753-755, data 789-821,
+  real-time control 919-927, filter 977-995, scratch 0/1/2 at 1047/1069/1091, vector 1327-1339, 1385-1408, 1427-1518 and
+  1535-1551, permission 310-319, 338-340 and 359-368, soft reset 387, region present 420-429, nodes absent 448-454.
+- Consumer behaviour (software expectation): the Itanium debug code reads and zeroes error bits and zeroes hdr2
+  (`klgraph_hack.c` lines 133-134), against the header; `huberror.c` lines 92-93 write all ones to mask clear;
+  `hubpi.h` lines 1107-1109 say bit 55 cannot be cleared through the PI; `stubs.c` lines 163-176 make the vector routines
+  stubs; `sn1/ip27config.h` line 50 gives 1250 kHz.
+- Observed (public posts), unexplained: the PROM `hinv -v` output in Nekonomicon thread 16724335 and OpenBSD list message
+  marc-139223952727384 (nasid 0 and 1) mark BASEIO "(nasid 0)" on both Bedrocks.
+- Conflict: the widget identification manufacturer. A public widget table gives `0x036` (OpenBSD xbowdevs lines 21 and 80;
+  Linux `xwidget.h` lines 96 and 109). The PROM-table reset `0x23012049` gives `0x24` in bits 11:1, and the I/O interface
+  review on [its page](../bedrock_ii/README.md) settles on `0x24`. The PROM-table value is the stronger evidence.
+- Scratch 1 and 2 resets: the header says they are not reset; the PROM table lists 0. Both are recorded; they answer
+  different questions.
+
 ## Open questions and the test that settles each
 
 | Question | What would settle it |
