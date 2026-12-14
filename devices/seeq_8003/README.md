@@ -36,6 +36,11 @@ The commits named in earlier versions of this page were not submodules here and 
 - **IRIX 6.5.22**, IP22 Ethernet driver object `if_ec2.o` (the `IP22boot` set; sha256 `83bafab865f7c61ea68d302781cbc95f1394cbe284c233cd291335eb959e42b0`): `seeq_init` (0x358), the probe in
   `if_ecedtinit` (0x2a60) and the collision read in `if_ecintr` (0x1478), read as disassembly. Read for the gap, bank and
   control items below only; the interrupt handler was not compared with the base release.
+- Locators for the 8003 data sheet: MD400024/B is pages 4-1 to 4-8 of the 1990 SEEQ Data Book, PDF pages 189 to 196 of
+  `seeq-1990-data-book.pdf` (SHA-256 `9218dd702e1554e700668f7138019932e82eb1ccac883b0a7bbb0a0dba4a3c6b`); MD400024/C
+  (May 1991) is the scan `seeq-dq8003-datasheet-iris.pdf` (SHA-256 prefix `ecbf1a21`). The IRIX 6.5 base-release IP22
+  driver object `if_ec2.o` has SHA-256 prefix `990647b6`. The application brief that gives the FIFO depth is PDF page 567
+  of the data book.
 
 ## On the Indigo
 
@@ -90,6 +95,9 @@ Writes in bank 2:
 - 3: control. Bit 0 enables and clears the transmit collision counter, bit 1 the total counter, bit 2 the SQE
   flag, bit 3 the multicast hash filter, bit 4 receives short frames, bit 5 enables and clears the no-carrier
   flag. Linux and NetBSD agree on every bit. Writing 0 and then 1 to an enable bit clears the counter or flag.
+  Counter clear sequences in the drivers: Linux reads the transmit collision counter and then toggles control bit 0 clear
+  and set, as IRIX does. OpenBSD, after reading register 5 (SQE and carrier flags), writes control `0` and then restores
+  bits 2 and 5 (`0x24`). All three are one clearing idiom: write the enable bit 0 then 1. Software expectation.
   The IRIX driver loads `0x37` (bits 0, 1, 2, 4, 5: `if_ecedtinit` 0x2b38 to 0x2b3c, the same byte as Linux), adds bit 3
   (`0x08`) when the multicast hash is used (`ori` at `seeq_init` 0x500, stored at 0x504), and toggles bit 0 around each counter read and bit 5 in
   `check_carrier` (0xca8), all by clearing then restoring the stored byte. Software expectation (what IRIX writes).
@@ -125,12 +133,22 @@ The old overflow-rate rule (`ec_oflow_check`) is compiled out in this source. `+
 because the read returns the collision counter. The plain 8003 has no register 0 read, so its result there is
 undefined.
 
+**Do the drivers enable 80C03 mode?** They differ. OpenBSD writes `0xf0` to the transmit command register on an 80C03
+right after its identification test ("enable 80C03 mode" in NetBSD's header) and its very next write selects bank 0 and
+overwrites it, so its own sequence does not depend on `0xf0` persisting. Linux and IRIX never write `0xf0` and go
+straight to bank 2 with `0x4f`; NetBSD never selects bank 2. So the bank selection works without a prior `0xf0`, because
+the vendor's driver ran on the real hardware that way (software expectation). Whether silicon needs `0xf0` for some other
+feature is unknown (already listed under Unknowns).
+
 ## Receive
 
 **Established** (8003 data sheet pp. 4-3, 4-4, 4-7, 4-8). The receive FIFO must be serviced every 800 ns on
-average to avoid overflow. The data sheet does not state the FIFO depth: an earlier version of this page said 16
-bytes and derived 12.8 µs from it, and no page of the data sheet or of the public drivers gives that figure, so
-both are dropped (**unknown**, route: the 80C03 data sheet). The frame passes without preamble and FCS. At the end of a frame the status is loaded, subject to
+average to avoid overflow. **FIFO depth: 16 bytes, established.** The SEEQ data book's application brief "DMA Interconnection to the 8003" (printed
+page 8-23, PDF page 567 of `seeq-1990-data-book.pdf`) says the 8003 has transmit and receive FIFOs 16 bytes deep, so it
+must transfer data at least once every 12.8 microseconds when active (16 x 800 ns). The MD400024/C block diagram
+(first page, p. 1-1) is the datasheet's second cite for the depth; that scan is not text-searchable and was not
+re-checked here. The 800 ns average service interval is on the 4-x pages; the 16-byte depth and 12.8 us worst case are
+only in the application brief. A frame whose receive FIFO is not read in time overflows. The frame passes without preamble and FCS. At the end of a frame the status is loaded, subject to
 the old/new rule, and an interrupt is raised if its condition is enabled.
 
 Receive status (register 6, read) has bits 5 to 0 for overflow, CRC error, dribble error, short frame, end of
@@ -148,6 +166,15 @@ HPC3 turns these into its own late-discard rules (HPC3 spec p. 15); see the [HPC
 **Inferred:** with the IRIX enables (bits 5 to 1 and bit 0 all set), only address mismatches and lost status
 cause RxDC. Overflowed frames are passed and marked.
 
+**Behind HPC3 (HPC3 spec p. 15, established for HPC3).** An RxDC within the first 64 bytes of a frame makes HPC3 rewind
+its receive FIFO and carry on with the next frame; an RxDC later in the frame makes HPC3 end the frame early and mark it
+with its late-discard bit. The status byte HPC3 appends to each received frame in memory is the low byte of HPC3's receive
+control register: SEEQ status bits 5:0, HPC3's late-discard bit 6, and SEEQ bit 7 (**inferred**, from the HPC3 spec
+pp. 15 and 39 to 40 and from the IRIX driver, which treats a byte with bit 6 set and bits 5:0 clear as a late receive
+discard). For a good frame received with the IRIX enables the trailing byte is therefore expected to be `0x30` (bit 5
+good frame; bit 4 end of frame set, **inferred** from the data sheet's "any type of frame except overflow"; bit 7
+**inferred** clear, because the status was new when HPC3 copied it). Unconfirmed against any capture.
+
 Receive command (register 6, write) bits 5 to 0 enable the interrupts named above, and bits 7:6 set the match
 mode: 00 receiver off, 01 all frames, 10 station and broadcast, 11 station, broadcast and all multicast
 (**established**, 8003 data sheet pp. 4-6, 4-7). The IRIX driver ends with bit 0 set too, so the overflow
@@ -158,7 +185,7 @@ interrupt is enabled in practice.
 **Established** (8003 data sheet pp. 4-3, 4-4, 4-8). The transmit FIFO needs a byte every 800 ns on average. On a
 collision the chip sends jam, asserts TxRET, which clears its FIFO, and backs off by a truncated binary
 exponential of up to 2^10 slot times of 51.2 µs. After 16 collisions it sets the 16-collision and collision
-bits. On underflow it stops and sets the underflow bit. Status is loaded after every attempt.
+bits. On underflow it stops and sets the underflow bit. Status is loaded after every attempt. The transmit FIFO is also 16 bytes deep (data book application brief, p. 8-23, as under Receive), so the host or DMA engine must supply a byte at least every 800 ns on average, no more than 12.8 us when the FIFO is full-to-empty.
 
 Transmit command (register 7, write) bits 3 to 0 enable interrupts on underflow, collision, 16 collisions and
 success, in the order the data sheet lists them. Transmit status (register 7, read) reports the same four
