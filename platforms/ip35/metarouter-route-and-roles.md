@@ -194,7 +194,7 @@ bit 0 MetaRouter, bit 1 repeat router. Bits 23:22 are shifted in with the rest o
 `RR_JBUS_CONTROL` and defines a four-bit field "router position bits" at bits 23:20 (`RJC_POS_BITS`), next to the
 read-strobe and output-enable timing fields; no code in the patch reads the field, and it says nothing of meta or
 repeat roles (E for the field position, U for its meaning). The same patch sets `MAX_NASIDS` to 128 and `MAXCPUS` to 512
-(E, public header), matching the hub limit below. The L1's router-type nibble reaches it only if L1 nibble bit n drives register bit 20 + n:
+(E, public header), matching the hub limit below. A Linux history copy of the MIPS Origin 2000 header gives `MAX_NASIDS` 256, so the 128 is the ia64 platform's limit and corroborates the PROM's 128 only as a parallel (software expectation; the history copy was read earlier and not re-read for this page). The L1's router-type nibble reaches it only if L1 nibble bit n drives register bit 20 + n:
 **I**. It fits all three accepted L1 values (`0xf` 11 gives no flag; `0xe` 10 gives meta; `0xc` 00 gives both). The
 nibble reaches the router chip through the R-brick's ROUTER CONTROL expander on the L1 side
 ([R-brick page](../bricks/rbrick.md)); the pin-to-register wiring is **U**.
@@ -221,8 +221,7 @@ give its neighbour the meta part plus 0, 1, 2, 3 ("next metaid set to 0 / 16 / 3
 each MetaRouter-to-repeater port sets 64 (one XOR of bit 6; "set to 64", then "consistent at 64" for the paired
 ports 2, 5 and 6). MetaRouters and repeaters skip the uniqueness set (0x1fc23964 to 0x1fc23968, set test at
 0x1fc23e4c), so their numbers repeat rack-router numbers (512: MetaRouters 0, 4, 8, 12, 64, 68, 72, 76; repeaters 64, 68,
-72, 76). The local-bit count is a static 4 (the computing routine, 0x1fc5c438 with its only store at 0x1fc5caf4, exits
-for 64 or more hubs).
+72, 76). The local-bit count is a static 4 (PROM data holds 4, which is two hub bits and two router bits). The computing routine (0x1fc5c438, its only store at 0x1fc5caf4) leaves it unset on every graph replayed at 64 or more hubs. Read from the code (0x1fc5c804 to 0x1fc5c830, 0x1fc5cae4 to 0x1fc5caf8), the routine exits silently when the meta bit count M is 0 or when B - M is above 3, where B is the bit length of (hubs - 1); the 64-hub effect follows from that for the graphs replayed (inferred). Unknown: which of the two exits the 256- to 512-processor graphs take, because the loop that sums M (0x1fc5c52c to 0x1fc5c76c) was read only in outline; it would be settled by reading that loop in full. The earlier statement that the routine only exits for 64 or more hubs described the replayed graphs, not the exit condition.
 
 ## Repeat routers at 416 to 512 processors
 
@@ -243,6 +242,17 @@ p. 2-28); no table labels a role.
 | The L1 value `0xc` makes a repeater read both flags (register bits 21:20 `00`) if the L1 nibble's bit n reaches register bit 20 + n. Support: the nibble values `0xe` (meta) and `0xc` (repeater) differ from `0xf` in nested bits (bit 4 clear for both, bit 5 clear only for the repeater, controller repository, `platforms/bricks/router-role-setting.md`), which is the nesting the PROM needs (repeater: both flags; meta: one). Against the other order (bit n to register bit 23 - n) neither value would read as a role. The mapping itself is not read | inferred, strong | this section; [role values](#role-values-e-for-the-prom-i-for-the-pins) |
 | A real repeater's register 0x50 | unknown | needs a read of register 0x50 on a repeater, or the router board's position-pin schematic |
 
+## Replay counts and router-programming details
+
+Software expectation unless marked; replay of the IP35 PROM 6.210 number walk, route calculation and table programming.
+
+- Forwarding every hub pair through the tables the PROM wrote with the look-ahead rule delivers 4,032 pairs at 256 processors and 5,112 at 288 (16,256 at 512 is in the open items).
+- The 512-processor system has 172 discovery entries (128 hubs and 44 routers), under the 256-entry limit tested at `0x1fc5d4fc`.
+- The route calculation keeps one packed word per destination, with link L's value in bits 4(L-1)+3:4(L-1). That is the layout of the public Linux ia64 router header's `RTABLE_SHFT` and `RTABLE_MASK` macros, which mask three of the four bits (established for the public names). For link L's entry the PROM writes only that link's 4-bit field, moved down to bits 3:0.
+- Router programming sets the protection register's force-local byte at bit 12 and the meta ID at bits 11:8, the header's `RPCONF_FORCELOCAL` and `RPCONF_METAID` fields; bit 12 alone is set only if the byte is 0 or 1, which was not read (inferred).
+- The address arithmetic that places link L's 128 local entries (`B(L) + 0x200 + 8i`, with `B(L) = ((L+1) & 0xe) << 15 | ((L+1) & 1) << 11`) is at `0x1fc5d2c4` to `0x1fc5d2f0`; the 16 global entries (`B(L) + 0x100 + 8i`) are at `0x1fc5d360` to `0x1fc5d38c`. All eight links are written whether or not a link is up.
+- Table-fill sites: the hub's entry for a destination is computed at `0x1fc20f08` to `0x1fc20f58` and stored at `0x1fc20f5c` to `0x1fc20fb4`; the router's entry is stored at `0x1fc211e4` to `0x1fc2120c`. The fill is entered with its "entering" argument set at `0x1fc22dcc` (and its delay slot). A field no path sets stays `0xf`, which the fill treats as unset (`0x1fc21238`); a second path that disagrees prints "Inconsistent turns for ...". Where the initial `0xf` comes from was not traced (inferred: an all-ones initialisation).
+
 ## 416 processors: 184 cables printed in the table, 204 in the drawing
 
 Table 2-28 has 184 cable rows (104 compute, 26 in-rack, 12 neighbouring-rack, 26 uplink, 16 U38 to U38); the drawing
@@ -260,6 +270,7 @@ the drawings' totals.
   allows at most 12 more cables, not 20 (**inferred**: assumes eight-port R-bricks and the same 36 routers). Also, 204 would exceed 200 at
   448 processors, which has eight more compute cables. So the PROM's checks cannot tell the two graphs apart, since
   only one is buildable; the printed 204 is probably a typo or counts some cables twice (**inferred**).
+- **Supporting progression (inferred).** The U38-to-U38 cables from 288 to 512 processors run 2, 4, 6, 8, 16 (184 at 416), 20, 28, 32; a 204-cable 416-processor graph would give 36, above 512's 32. This comes from the independent review of the tables; no held document settles it.
 - What would settle it: a vector-level extraction of the drawing's cables (each endpoint's brick and port), a
   shipped 416-processor `hinv` or L2 `config`, or the draft's own cable total for the table (it prints none).
 
@@ -357,3 +368,4 @@ the master (re-read). Whether the master can usefully continue after a failed ca
 | 2 | which routing choice makes 2-19's routes cycle (the cycle itself is located above); the 0x1fc22e70 next-hop and tie-break were not read in full | read both, then replay a regularised 128-processor table |
 | 3 | minimality above 288 processors | run the same check on 320 to 512 |
 | 4 | whether node distribution and the barrier complete at 128 hubs. The 512-processor replay numbers all 128 hubs 0 to 127 and every hub pair forwards (16,256 pairs, longest 7 routers), but neither stage can be replayed without live peers: both only poll hubs over the vector routes, so the open part is their polling time and the response of 127 real hubs | a 128-hub run of the PROM on a model or a real 512-processor console capture |
+| 5 | whether the shipped 160-, 192-, 224- and 288-processor wiring matches the cabling draft (the tables differ from the shipped drawings at several sizes) | the shipped drawings or a system capture |

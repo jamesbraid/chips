@@ -21,7 +21,11 @@ facts but no source states it. **Unknown** means it is not settled, with the rou
   Addresses below are 6.210 image addresses (`0x1fc00000` plus the segment offset); strings resolve through the
   global pointer table at `gp = 0xc00000001fd6f740`.
 - **IRIX 6.5.30 IP35 kernel**, SHA-256 `412a1aae553a348376bc30cacbaf65044de1745d30222f02ec5f88297dcb1dfa`.
-  Read by disassembly with its symbol table. The routines below are named by role, not by symbol.
+  Read by disassembly with its symbol table. The routines below are named by role, not by symbol. A second linked
+  6.5.30 IP35 kernel exists (14,238,624 bytes, SHA-256 `8404e226a649c622ebefe452a234566d74cbb81e802d793f22acdcbab518b9a8`); an earlier reading of the node table named that one as its kernel. Both
+  hashes are real, two builds of the same release, not a transcription error. Other pages found their routines
+  identical in the two builds (the [big-window alias page](pic-alias-big-window.md)); the node-table routines were not
+  compared across them for this page (unknown, would be settled by a byte comparison of those routines).
 - **SGI Origin 3900 Server User's Guide**, `007-4653-001` printed p. 62 (Figure 3-5 and the text above it): IP53 node board 1 is NASID n, board 2 is n+1, board 0 is n+2 and board 3 is n+3. Rechecked.
 - **Public code.** OpenBSD `sginode.c` walks the same node table. The 128-entry size of that table is taken from
   the public Linux IP27 header as the reading states it. Neither public tree is checked out in this clone, so
@@ -153,6 +157,27 @@ Other bits tested in the same block (`0x1fc6a49c` to `0x1fc6a4f8`): `0x0020` (bi
 `0x1fc6a3d0` to `0x1fc6a3f4`). Which text goes with `0x0040`, `0x0080` and `0x0020` is a earlier reading, not re-read of the printed text
 (inferred for the exact bit-to-text pairing). `0x4000` (bit 62) prints "DIP switch 15 set. Will skip IO and NUMAlink discovery" and
 sets bit 1 of a status word the boot routine keeps (`0x1fc6b1a0` to `0x1fc6b1b0`); what that word changes later was not traced.
+
+### More PROM 6.210 code sites for the number calculation
+
+All rows are software expectation (disassembly of the IP35 PROM 6.210 image, with the replay where it says so).
+
+| Address | What is there |
+|---|---|
+| `0x1fc25670`, `0x1fc27220` | The constructors the replay's discovery result was built to match: one for a router, one for a hub. Each object is 0x400 bytes with the type at `+0x20`, the number at `+0x22`, the role flags at `+0x26` and one 16-byte record per port from `+0x40`. |
+| `0x1fc5d67c`, `0x1fc5d688` | Prints of "Calculating NASIDs" and "num_routers is %d". |
+| `0x1fc5d764` | Print of "ftdepth = %d". |
+| `0x1fc5caf0` | Print of "nasid_nlocal_bits = %d". |
+| `0x1fc5c500`, `0x1fc5c50c` | The tree walk loads the texts of its "fat_tree router" and "set ftptype" lines here; the call sites were not listed. |
+| `0x1fc5da74` to `0x1fc5dca4` | The later walk, including "Port types, pre dimension assignment:". |
+| `0x1fc5d114`, `0x1fc5d184` | The "Set up Hub: ... nasid %d" and "Set up Router: ... meta %d ..." prints. All the lines above go through the one print routine. |
+| `0x1fc67d70`, `0x1fc67d78` | Inside that print routine (`0x1fc67d4c`): the call to the bit-16 reader at `0x1fc03a70` and the skip when it returns zero. |
+| `0x1fc5d660`, `0x1fc5d8dc`, `0x1fc5da68` | Reads of a data word that gates four of the prints (`0x1fc5d67c` and `0x1fc5d688` together, `0x1fc5d8f0`, `0x1fc5da74`). The image holds 1 and no payload code stores to it, so the prints are on; the value is inferred because the payload's initial data was read as bytes and the word is relocated at run time. |
+| `0x1fc5d8a4` to `0x1fc5d8e0`, `0x1fc5d924` to `0x1fc5d950` | Count of the master router's hub ports and its bit length; the hub's index follows the port. |
+| `0x1fc5c52c` to `0x1fc5c76c` | The loop that sums the meta-dimension bits M (read only in outline). |
+| `0x1fc236b4` to `0x1fc23774`, `0x1fc238e0` to `0x1fc23e0c` | The walk's test of a router's existing number and its keep-or-set branch (replay). |
+| `0x1fc23ec0` to `0x1fc23f1c` | The up-direction crossing of a MetaRouter, next to the same-depth and different-depth sites above. |
+| `0x1fc24c70` to `0x1fc24cc0` | Where the express flag is set, the second branch of the express rule (port marked unused and no dimension slots left). |
 
 ## Region size from NASIDs
 

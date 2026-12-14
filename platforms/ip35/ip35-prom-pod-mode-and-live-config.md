@@ -110,6 +110,33 @@ POD `reset`.
   The table also holds `pcfg [n:NODE] [v]`, `node [[VEC] ID]`, `rtab [VEC]`, `rnic`, `cfg [n:NODE]` and `nic`; their handlers were
   not traced (command present established, behaviour unknown).
 
+#### PROM 6.210 code sites for the switch bits and commands
+
+Software expectation, from disassembly of the 6.210 image, unless the row says otherwise.
+
+| Address | What is there |
+| --- | --- |
+| `0x1fc69d24` | Test of bit 62 (`0x4000`): prints "DIP switch 15 set. Will skip IO and NUMAlink discovery". |
+| `0x1fc6a4a8` to `0x1fc6a504` | Tests of bits 55, 54, 53, 52 and 51 (`0x0080`, `0x0040`, `0x0020`, `0x0010`, `0x0008`). The bit-to-text pairing of `0x0080`, `0x0040` and `0x0020` is inferred from an earlier reading. |
+| `0x1fc6a494` to `0x1fc6a4a0`, `0x1fc6b1bc` | The "*** Info level set to verbose" print (bit 50). |
+| `0x1fc60e08`, `0x1fc60e10` to `0x1fc60e48` | A lead processor tests II scratch 0 bit 0 and goes on to the number calculation; the test reads it through a pointer slot the payload image does not fill, so the target is inferred from the lead-processor test at `0x1fc68f64`, which reads that register directly. |
+| `0x1fc79ab0` | The `dips` header "Debug Switch No.:  16 15 ... 01". |
+| `0x1fc7a180` | The "Verbose is %s" text printed by `verbose`. Its command text "Verbose mode:        verbose [1|0]" is at `0x1fc76ad8`, command number `0x187`. |
+| `0x1fc69f14` to `0x1fc69f48` | Boot builds the diagnostic level from the two switch bits. |
+| `0x1fc6a400` to `0x1fc6a434` | The level names printed in "Diag level set to %s (%d)". |
+| `0x1fc6587c`, `0x1fc568f4` | The per-bank test passes that the None level shortens. |
+| `0x1fc30a58` to `0x1fc30a74` | The commands-per-pass counts: 4 for the single closing pass at None, 6 a pass at Heavy and 8 at Manufacturing; a Normal bank runs 24 commands in all. |
+| `0x1fc6aba0` | The secondary-cache test skip at the None level. |
+| `0x1fc69dac` to `0x1fc6ae98` | The one-shot kernel request word that also forces level 2. Its writer is inferred from its printed text only. |
+| `0x1fc6a840` to `0x1fc6a86c`, `0x1fc65960` to `0x1fc65998`, `0x1fc69b78`, `0x1fc6a8c0` | The sites that test switch `0x0100` ("use disabled parts"): the `DisableMemMask` read before the memory test, the per-bank test, the early `DisableA` read and the other disabled-action skips. The decode and the memory-test effects are established; the effects of the other sites are unknown. |
+
+| Command | Number | Handler | Notes |
+| --- | --- | --- | --- |
+| `disc` ("Discover network") | `0x15d` | `0x1fc27da0` | The "NASIDS are:" list and each hub's number go through the unconditional print routine (`0x1fc27eb0`, `0x1fc27fb0`), then "Use pcfg to see more info."; binding inferred from the printed text. |
+| `dips` | `0x165` | `0x1fc1b1f0` | Inferred by text. |
+| `dbg [VIRT_VAL PHYS_VAL]` | `0x166` | `0x1fc1b01c` | Inferred; the write path's routine at `0x1fc1b014` only returns 0. |
+| `pcfg [n:NODE] [v]`, `node [[VEC] ID]`, `rtab [VEC]` | `0x15e`, `0x15f`, `0x17b` | not traced | Help texts "Dump pcfg struct", "Get/set node ID" and "Dump route table"; the commands are present (established), what each prints is unknown. |
+
 ## 2. What POD can show for the processor
 
 Established (command table in the 6.210 image).

@@ -71,6 +71,12 @@ the scaling was not resolved); the number of units is read.
 A hang at a global barrier therefore means every vector read is answered and the answered bit 13 never reaches the wanted value; the
 console line names the hub.
 
+## Who calculates and who waits for a number (established, IP35 PROM 6.210)
+
+The global master is the lead processor whose hub has II scratch 0 bit 0 set. At `0x1fc60e08` such a lead goes on to calculate NASIDs. A lead without the bit prints `Local Master: Waiting for my NASID ...` (`0x1fc61bc8`) and waits for its number. A processor that is not its node's lead prints `Local Slave : Waiting for my NASID ...` (`0x1fc6218c`) and waits in the node-local rendezvous for its lead, so "Local Slave" names a processor, not a hub; a hub behind the other router reports through its lead's "Local Master" line. Both lines need a PROM verbosity flag.
+
+A waiting lead polls its own scratch 1 bits 11:0 every 100,000 delay units until they are not `0xfff` (`0x1fc62364` to `0x1fc62374`), with no timeout, and Ctrl-C ends the wait (the wait interval of about 100 ms is inferred). It then prints ` finished  waiting for nasid`, formats `*** NASID assigned to %d` for a logging call tagged `NASID` (whether it reaches the console was not traced), prints `Changing node ID to %d`, programs its revision word and enters barrier 4823. Nothing else releases it: a hub behind the second router is released only by the master's vector write of its scratch 1 arriving through both routers. The master's distribution loop tests only the entry type and the headless flag, never a partition ID (`0x1fc5cd20` to `0x1fc5cd6c`), so distribution reaches every hub machine-wide.
+
 ## Order of the master's steps after the walk (established)
 
 From the calls of the master's routine (`0x1fc60df0` to `0x1fc61130`) and the message strings they print:

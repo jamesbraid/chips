@@ -22,6 +22,17 @@ The graph dump prints `SPACE=NON-RESET` when bit 2 is set and `SPACE=RESET` othe
 router whose scratch 0 already has bit 63 set shows flag word `0x24` (bit 2, value 4, plus visit state 2 in bits 7:4, value `0x20`), `NON-RESET` and the
 number the earlier boot gave it; the first two are one fact, not two (inferred from the dump's tests).
 
+More sites around the flag word (software expectation, IP35 PROM 6.210; a replay shows the dump text, not the hardware):
+
+| Address | What is there |
+|---|---|
+| `0x1fc25784` | The router discovery routine reads scratch 0 (`0x100`) at its top; the bit 63 test that sets flag bit 2 is at `0x1fc2674c`. |
+| `0x1fc5a588` | The pass in which bit 3 is set (`0x1fc5a658`, `0x1fc5a6b8`); the meaning of bit 3 is unknown. |
+| `0x1fc5a92c`, `0x1fc5ada0`, `0x1fc5adf4` | Three later tests of bit 2. The last one drops a link to a booted neighbour router; whether any ran in the replayed runs was not determined (all eight of the second router's links stayed connected in the post-number dump, so the link drop did not apply). |
+| `0x1fc236b4` to `0x1fc23774`, `0x1fc238e0` to `0x1fc23e0c` | The number walk's test of a router's existing number and the branch that keeps it or sets a new one. |
+| `0x1fc5e2d4` to `0x1fc5e2ec`, `0x1fc5e2f4` to `0x1fc5e300` | The dump prints `METAID=` the number shifted right 7 and the number, and `SPACE=NON-RESET` or `SPACE=RESET` from bit 2. |
+| `0x1fc5d1f8` to `0x1fc5d214` | The only store found that builds a router scratch 0 value with bit 63: the router programming routine, which runs after the numbers exist and writes the number masked to 7 bits. So a router that reads back already booted with a number the calculation did not produce was programmed by an earlier boot or master (inferred from the read, not observed). |
+
 ## The fence step: which hubs get reset enable 1 or 0
 
 The only PROM code that writes a hub's network-interface reset enable (`+0x680010`) after node numbers are assigned is the fence
