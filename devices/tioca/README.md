@@ -124,3 +124,24 @@ Independent review on 2026-11-15 by a reviewer who did not write this page. Revi
 - The `sgi-agp` module was not disassembled.
 
 **Cleared scope.** Register names, offsets, field positions, constants and the provider behaviours listed under Confirmed; the access column as a statement of what the code reads and writes, with the grades in the Access table. Not cleared: any reset value, access direction for the 24 untouched `rw` registers, the AGP DMA extension field layout, and that the TIOCA is present in any shipped product.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers](registers.md#registers) (35 registers, 305 fields) |
+| reset values | Unknown: no source states a reset value and the PROM sets registers before the kernel reads them; would be settled by the vendor's TIO AEGIS Programmers' Reference (not held, Library search 2026-12-13) or a read of an unwritten register on real hardware (needs the owner's approval) |
+| bring-up sequence | [PROM sequence](../tio/prom-access-shub1.md#4-tioca-set-up-by-the-prom-register-by-register-established-roles-from-the-kernel-header), [Linux register sequence](gart-and-agp.md#2-register-sequence-in-order) and [storage attach order](storage-attach-order.md#answer-in-short) |
+| interrupts | [Quick answers](#quick-answers) (INTA and INTB delivery, error vector 0x35) and [what the PROM programs for INTA](../../platforms/sn2/prism-t2-kernel.md#33-what-the-prom-programs-when-it-allocates-the-cards-inta) |
+| DMA and descriptor formats | [Bus address map](#bus-address-map-established-tiocah) and [GART](#gart-established-the-provider) |
+| byte order | [What the code says it is](#what-the-code-says-it-is): `control1` has separate swap bits for AGP DMA, PCI DMA, PIO I/O, PIO memory and graphics write; which are set by firmware is in the [PROM sequence](../tio/prom-access-shub1.md#4-tioca-set-up-by-the-prom-register-by-register-established-roles-from-the-kernel-header) |
+| error behaviour | [GART fetch error handling](#gart-established-the-provider) and the error interrupt in [what the code says it is](#what-the-code-says-it-is); byte lanes and write ordering on the PCI memory window are unknown, see [PIO windows](pio-windows.md#3-what-the-tioca-does-with-these-cycles) |
+| timing and ordering | [PIO windows, what the bridge does with the cycles](pio-windows.md#3-what-the-tioca-does-with-these-cycles) and [posted writes and DMA completion](../shub/README.md#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides) |
+| revision differences | [The four erratum masks and the revision-A GART flush](#what-the-code-says-it-is) |
+| software expectations | [What Radeon with AGPMODE=8 needs](gart-and-agp.md#4-what-radeon-with-agpmode8-needs-from-the-host-bridge), [PIO windows](pio-windows.md#4-what-radeon-and-vgacon-touch) and [storage attach order, Linux](storage-attach-order.md#2-linux-in-order-software-expectation) |
+| pixel formats and arithmetic | Not applicable: the bridge moves AGP and PCI cycles as bytes and does not interpret pixels |
+| algorithms | [GART aperture and entry format](#gart-established-the-provider) and [the bus address split](#bus-address-map-established-tiocah) |
+| errata and driver workarounds | [Four erratum masks and PV930029 prefetch disable](#what-the-code-says-it-is) |
+| board wiring | [Prism quick answers](../../platforms/sn2/prism.md#quick-answers-prism-xg2n-tio-tioca) |
+
+Checklist: complete
