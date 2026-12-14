@@ -198,6 +198,27 @@ more bus masters behind the bridge) and the interrupt swizzle are in
 [questions/tezro-ice1724.md](../../questions/tezro-ice1724.md). The driver imports no interrupt
 call and never writes the interrupt mask or status registers, whose reset state masks every source.
 
+Evidence behind the placement (inferred, published `hinv` listings; nothing here was observed on a machine):
+
+- Twelve Tezro listings print both `104c:ac28` and `1412:1724` at "PCI slot 2". Only two of them also print a board list for the IO9
+  buses: one puts an IOC4 at IO9 bus 0 device 1 and a PCI serial board at bus 1 device 2 (so bus 1 device 2 is taken, and no listing
+  prints the bridge's own position), the other has the same bus-1 board list. A third bus must therefore hold the controller, and the
+  PCI2050 is the only PCI-to-PCI bridge listed. The slot printed for a function behind a bridge is its device number on the secondary
+  bus, because the IRIX bridge driver passes the scan index as the slot (inferred from the listing and the driver).
+- Not established: that the controller is the only device behind the bridge, the secondary-bus IDSEL wiring, and which board (interface
+  board or I/O daughtercard) carries the bridge and the controller. The tower guide shows analog audio jacks on the I/O daughtercard
+  (second-hand).
+- Five Tezro listings show an SGI RAD controller (`10a9:0005`, hinv revision 13.0) beside a MAD line; all five also list the bridge and the
+  controller, so RAD does not replace the bridge path. A sixth listing prints a RAD line with neither. Unknown whether RAD and the
+  ICE1724 are two audio devices on one machine or two onboard-audio variants; would be settled by the board lists of those listings.
+- Onyx 350 listings print `1412:1724` with no bridge: there it is the optional DM8 card, so the ID alone does not imply the bridge.
+- All twelve Tezro listings print `MAD revision 1`, which is the controller's configuration revision byte (established as listing text).
+- The IRIX bridge driver writes a child's latency timer as `max_lat * 8` when that is non-zero and below 256, else `0x20`, and only when
+  the timer currently reads 0; it skips this for vendor `10a9` device 3 and for device 5 of any vendor (software expectation, `pciio_ppb.o`
+  in the 6.5.30 IP35 build). The PCI2050 is a conventional PCI bridge with no PCI-X support in its manual (TI SCPS053B), so the IO9 head
+  it sits on would run conventional PCI (inferred); the multi-master check on the bridge page then blocks the bridge's children if a
+  second bus master sits behind it and the tuning override is zero.
+
 ## Vendor datasheet facts
 
 Source: IC Ensemble, *ICE1724 PCI Multi-Channel Audio Controller (Envy24HT)*, preliminary, running footer "Rev. 0.91, 11/05/01"
