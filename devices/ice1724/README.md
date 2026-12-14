@@ -26,7 +26,7 @@ compared.
 - **Software expectation.** Sub-device check: `mad_create_subsys` reads config `0x2e` (size 2) and compares it with `0x3630`
   (`0x28c`..`0x294`). Equal sets the per-device "Revolution" flag (offset 5528 of the device record) to 1; unequal leaves it 0
   and the AC'97 setup path at `0x3a4`..`0x3d8` runs instead. `1412:3630` is "M-Audio Revolution 7.1" in the public PCI ID
-  list; the same value is `0x12143036` in the Linux driver's `revo.h` (the Linux constant holds the EEPROM byte order). The
+  list; the same value is `0x12143036` in the Linux driver's `revo.h` (the Linux constant holds the EEPROM byte order: Linux builds `0x12143036` as `swab16(vendor) << 16 | swab16(device)` from vendor `0x1412` and device `0x3630`, `ice1724.c` lines 2256-2273 at commit `db2ddb87143519e20a95aa36c60b36107b736a58`, and its EEPROM path reads EEPROM bytes 0 to 3 little-endian into the same value; which EEPROM bytes land in which half of config `0x2c` the datasheet does not say, and IRIX compares only the 16-bit value at config `0x2e` with `0x3630`, never the vendor half; software expectation). The
   IRIX driver never tests the sub-vendor word.
 - **Not established.** What the DM8's own EEPROM and config space read. No capture is held. See the questions in
   [questions/README.md](../../questions/README.md).
@@ -93,7 +93,7 @@ copy. The meaning of bytes 0..3 (the subsystem IDs in the public driver) is **in
 | `0x02` | byte | bit 3 set for rates at or above 120000 Hz, cleared below (`0x22f4`..`0x2318`) | software expectation (code read); "128x master clock" role **inferred** from the public name |
 | `0x05` | byte | bit 7 set, 10 microsecond delay, cleared during a rate change (`0x2324`..`0x236c`) | software expectation (code read); role (a converter reset line) **inferred** |
 | `0x10` | word | start address of the playback buffer, mode 1 (`0xf80`..`0xf88`) | software expectation (code read); role inferred (public name `PLAYBACK_ADDR`) |
-| `0x14` | word | playback size, written with the frame count less one (`0xf90`..`0xf98`) | software expectation (code read); unit not extracted |
+| `0x14` | word | playback size, written with the frame count less one (`0xf90`..`0xf98`) | software expectation (code read); the count is dwords less one (see Unit, below; inferred for IRIX, whose size computation was not re-derived) |
 | `0x18` | byte | DMA control. The driver keeps a shadow byte (offset 5496 of the device record) and writes it here at start and stop: bit 0 for mode 1, bit 1 for mode 0, bit 7 for mode 3 | software expectation (code read); bit roles inferred from the public names `PDMA0`, `RDMA0`, `PDMA4` |
 | `0x19` | byte | burst/active streams: written 0 when the analog output has 8 channels, 3 otherwise (`0xf68`..`0xf7c`, `0xfe8`..`0xfec`) | software expectation (code read); role inferred |
 | `0x20` | word | capture buffer address, mode 0 (`0xf2c`..`0xf34`) | software expectation (code read); role inferred (`CAPTURE_ADDR`) |
@@ -318,6 +318,7 @@ and never applied to this chip.
   pin is low or master clock is absent. The idle levels of the clock and select between frames are not stated.
 - **Inferred.** The MT05 bit 7 pulse resets the converters in I2S mode, and the converter reset pins are wired to `PRST#`. The datasheet
   does not say this. Both drivers rewrite every converter register after the pulse.
+- **Expectation (public Linux Revolution board table; IRIX use observed).** GPIO 1 (mask `0x02`) is CCLK, idle high. GPIO 2 (`0x04`) is CDIN, serial data in, unused. GPIO 3 (`0x08`) is CDOUT. GPIO 4 (`0x10`) is CS0, the ADC chip select on the 5.1 board only, deasserted high with the other selects. GPIO 5 (`0x20`) is CS1, the front DAC (AK4381). GPIO 6 (`0x40`) is CS2, the surround DAC (AK4355). GPIO 22 is mute: 0 mutes everything, 1 is normal. IRIX drives bits 1, 3, 5, 6 and 22 and deasserts bit 4 high with the rest. The AK5380 has no control port, which is why bit 4 is not an ADC select on the 7.1 board (inferred). Unknown: whether the DM8 wires GPIO 4 to anything; a DM8 schematic or a board photograph would settle it.
 
 ### I2C port and EEPROM
 
@@ -382,6 +383,8 @@ count) registers? What the driver sends is software expectation; what the chip d
 - **Inferred.** The chip ignores the write: a lane with no storage has nothing to update, and the value written is zero, which is the reset value of anything that might
   sit there, so nothing the driver does can tell. A model should accept and discard the byte, and log it.
 - **Unknown.** What the two bytes read back. Would be settled by a read on a real part, or a datasheet revision that defines the lanes.
+- **Established (datasheet Tables 4-1 and 4-2).** CCS offsets `0x03`, `0x08`, `0x09`, `0x0f`, `0x1b` and `0x1d` are unassigned. MT offsets `0x08` to `0x0f`, `0x17`, `0x1f`, `0x28` to `0x2b`, `0x38` to `0x3b`, `0x48` to `0x4f`, `0x58` to `0x5f`, `0x68` to `0x6f` and `0x78` to `0x7f` are unassigned, while MT `0x07` (the high byte of MT06), `0x1d` and `0x1e` (MT1C) and `0x27`, `0x37`, `0x47`, `0x57`, `0x67` and `0x77` (the high bytes of the 16-bit terminal counts) belong to registers. Inferred: unassigned CCS bytes read 0. Unknown: the read value of the unassigned MT bytes and any write effect; a read on a real part or a datasheet revision would settle it.
+- **Citation convention.** Printed page numbers of the Envy24HT datasheet map to PDF pages by adding 20 in chapter 3 and 28 in chapter 4 (page 4-3 is PDF page 31). The VT1720 datasheet is cited by PDF page.
 
 ## Error behaviour
 
