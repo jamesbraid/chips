@@ -92,6 +92,13 @@ The direction is the opposite of every printed table, so the DMA placement is in
   from the target for swapping. The prefetch bit (Device bit 18) is separate and does not change lane placement.
   Inferred from the tables being a per-data-phase lane map.
 
+## Eight-byte card writes through a 64-bit data phase on an XBridge (unknown)
+
+- Device bit 19 selects byte swapping for direct-window DMA, 32-bit direct and 64-bit direct alike (OpenBSD `sys/arch/sgi/xbow/xbridgereg.h` and `xbridge.c`, and Linux `arch/mips/pci/pci-xtalk-bridge.c`: OpenBSD `origin/sgi-is-alive-at-7.9` commit `2df91d80c104` `xbridgereg.h` lines 217-226 and `xbridge.c` lines 248-255; Linux mainline commit `db2ddb87143519e20a95aa36c60b36107b736a58`, `pci-xtalk-bridge.c` lines 695-700; software expectation). Neither driver says where the eight bytes of a card write land when the slot runs a 64-bit data phase.
+- A diagnostic on an Origin 300 expansion head writes `aa aa aa aa 55 55 55 55` from a Tigon card through a direct address with bit 55 set and expects `55 55 55 55 aa aa aa aa` in memory. Both an exchange of the two four-byte halves without reversing bytes within a half and a full eight-byte reversal give that result for this pattern, so the pattern does not tell them apart (the diagnostic's expectation is a software expectation; neither permutation is established for the XBridge).
+- Unknown: the byte placement of an eight-byte card-to-memory data phase on a wide XBridge slot with Device bit 19 set and, separately, with it clear; also whether address bit 55 and Device bit 19 combine or either alone chooses the swap on a 64-bit direct address. Would be settled by a bus capture or a DMA test with a byte-distinct eight-byte source (`10 11 12 13 14 15 16 17`) on a revision 2 XBridge, run with each setting.
+- Unknown: the connector width of the Origin 300 PCI expansion heads. The *Origin 300 User's Guide*, 007-4365-002, revision 002 (April 2002), printed pages 9 and 12 (PDF pages 27 and 30), describes 64-bit universal connectors on the base system's PCI riser only; that does not carry to the expansion module. Would be settled by the expansion module's guide or a photograph of its connectors.
+
 ## What each piece of software programs
 
 | Software | What it does with the bits | Grade |
