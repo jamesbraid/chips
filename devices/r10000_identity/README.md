@@ -10,7 +10,7 @@ The family covers the R10000, R12000, R14000 and R16000. Nothing here was read f
 
 | Question | Answer | Rating |
 |---|---|---|
-| PRId implementation byte per part | R10000 `0x09`, R12000 `0x0e`, R14000 and R16000 `0x0f` | established for the R10000 (R10000 UM p. 255) and R12000 (NEC UM4); software expectation for `0x0f` (Linux `cpu.h`) |
+| PRId implementation byte per part | R10000 `0x09`, R12000 `0x0e`, R14000 and R16000 `0x0f` | established for the R10000 (R10000 UM p. 255); software expectation for the R12000 `0x0e` (Linux, OpenBSD and NetBSD) and observed raw `0x00000e23` on an O2, since NEC UM4 p. 229 names only `0x09`; software expectation for `0x0f` (Linux `cpu.h`) |
 | Which `0x0f` revisions are R16000 | major nibble 3 or more (raw `0x0f30` and up); printed IRIX major is raw minus 2 | software expectation (Linux; `hinv` read) |
 | PRId low 16 bits per part and machine | [the table below](#prid-words-by-part-as-the-printed-revisions-imply-them-inferred); raw prints exist for R12000 2.3 (an O2 and an eight-processor Origin), R12000 3.5 (Origin 200), R10000 2.6, 2.7 and 3.4 (Linux prints), R14000 1.4 and 2.4 (Linux posts) and the IP35 PROM's `f50` on a 1.0 GHz Tezro; the full list is in [Raw register prints](#raw-register-prints-per-part) | inferred except those prints |
 | R14000 revision 1.4 | raw `0x0f14` (Linux posts, 2017); `hinv` prints it as 1.4 because the major-minus-2 rule applies only to major 3 and up | observed (a posted boot line), inferred for other 1.4 parts |
@@ -32,7 +32,7 @@ The MIPS R10000 manual and the NEC VR10000/VR12000 manual are the usual owner of
 
 ## Identity word (CP0 PRId)
 
-- The implementation byte is bits 15:8. The R10000 is `0x09` (established, R10000 UM p. 255), the R12000 is `0x0e` (established, NEC UM4), and the R14000 and R16000 both use `0x0f` (software expectation, Linux `cpu.h`; no manual held).
+- The implementation byte is bits 15:8. The R10000 is `0x09` (established, R10000 UM p. 255), the R12000 is `0x0e` (software expectation: Linux `PRID_IMP_R12000`, OpenBSD and NetBSD, and observed raw on an O2; NEC UM4 p. 229 states only `0x09`, and says the revision byte need not track chip changes and bits 31:16 are reserved), and the R14000 and R16000 both use `0x0f` (software expectation, Linux `cpu.h`; no manual held).
 - The revision byte is bits 7:0, read as a major and a minor nibble, major in bits 7:4 and minor in bits 3:0. Established for the R10000 (R10000 UM p. 255); Linux `PRID_REV_MASK` applies it to the later parts, a software expectation.
 - Under implementation `0x0f`, a revision whose major nibble is 3 or more is an R16000. A major of 2 or less is an R14000. Software expectation (Linux `cpu-probe.c`). So a revision `3.0` word reads as an R16000, and `2.4` reads as an R14000. These are raw words. OpenBSD prints an R16000 revision with two subtracted from the major nibble, so a printed R16000 revision is not a raw word; see [devices/r16000/README.md](../r16000/README.md).
 - The driver's name table uses only the implementation byte and this revision rule. It has no separate name for any "A" part. Software expectation (Linux). Whether IRIX or the system firmware prints a different name was not checked here.
