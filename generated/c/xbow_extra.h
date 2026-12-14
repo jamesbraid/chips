@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 5d0eaa0d4362a4e57ae74a9515b91ea99d1ae0b25cbc4f8dbf94696f4a778ea6 */
+/* input sha256 a443d2ebce4db64128cc76217b52041181bf81a9deb3297e22e391566be353b4 */
 /* Xbow registers outside the census */
 #ifndef XBOW_GEN_H
 #define XBOW_GEN_H
@@ -56,5 +56,15 @@
 #define XBOW_REV_CODE_3                              0x3u /* established */
 #define XBOW_REV_CODE_4                              0x4u /* established */
 #define XBOW_REV_CODE_5                              0x5u /* established */
+#define XBOW_XB_ARB_RELOAD_RESET                     0x2u /* established */
+#define XBOW_XB_FENCE_RESET                          0xffu /* inferred */
+#define XBOW_XB_INT_UPPER_RESET                      0x80000u /* established */
+/* established */
+#define XBOW_XB_INT_UPPER_VARIABLE_MASK              0xff07ffffu
+#define XBOW_XB_LINK_CTRL_CREDIT_RESET               0x2u /* established */
+/* established */
+#define XBOW_XB_LLP_CTRL_RESET                       0x3ff1810u
+#define XBOW_XB_NIC_RESET                            0x2u /* established */
+#define XBOW_XB_PKT_TO_RESET                         0xfffffu /* established */
 
 #endif /* XBOW_GEN_H */

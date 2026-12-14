@@ -215,6 +215,8 @@ Nothing read here changes behaviour between revision 3 and revision 5 for part `
 | PROM crossbar check | Below 5 only for part 0 | None: the integrated branch applies to any revision | established |
 | Reset fences and lock (offsets `0x7c` to `0xcc`) | Scan by immediate offset found no 32-bit access in the kernel crossbar object, and none on the widget-0 base in the PROM range scanned | None found | established for the ranges scanned; a register-indexed loop would not show in such a scan |
 
+Scan detail for the last row (software expectation, IP35 PROM 6.210 and the IRIX 6.5.30 IP35 kernel crossbar object, all disassembly): the kernel crossbar object has no 32-bit access at word offsets `0x7c` to `0xcc`. In the PROM between `0x1fc4a000` and `0x1fc50400` the matching offsets are on Bridge-class register bases (bridge setup at `0x1fc4c920` to `0x1fc4ca10`, the bridge check's interrupt test at `0x1fc4cda8`) plus one load at `0x1fc4fa28` from a board-record structure, which is not a register; none uses the widget 0 base. The PROM's own crossbar lock is bit 1 of link F's arbitration-upper register on every revision.
+
 So the revision input does not change any guest-visible path read here. Whether PXBOW
 silicon has the fences and lock stays **unknown**, and no path read here reaches them.
 
@@ -235,6 +237,7 @@ accesses at slot + 4.
    enables the register-access interrupt. Write 0 to error address upper (`0x10`), also
    read-only. Status bit 5 must then be set, and processor-interface pending 0 bit 16 must be
    set. Otherwise it prints "Interrupt did not reach PI_INT_PEND0".
+   With control `0x20` and the destination programmed as the PROM programs it, the register-access error therefore reaches the processor interface as a write of the interrupt vector to its interrupt-modify register at `0x90` that sets pending-0 bit 16, which makes the vector `0x10` (inferred: the level number is the vector's low bits as on the other Hub-class parts, and the PROM's own target is the pending bit it then tests). The second processor interface's modify register at `0x200090` is inferred by the same layout.
 6. Read the clearing alias, then write 0 to both interrupt destination registers and to control.
 
 The PROM takes a crossbar lock before step 1: bit 1 of link `0xf`'s arbitration-upper word
@@ -306,6 +309,8 @@ watchdog enable at 7. The Crossbow itself reserves them. Software expectation as
 so an XXBOW implementation needs these in addition to the Crossbow set. Whether a code-5
 Crossbow reports the connection timeout is **unknown**; test: provoke a connection timeout
 on code 5 and read status.
+
+Source of the 9:6 field. The XBridge ASIC Specification rev 0.5 (printed pp. 26 and 75, Table 24) says XBridge widget 0 status bits 9:6 hold the source link ID of the port the status-reading request came from, so a widget can learn which port it is on by reading widget 0 status; that status read through the read-and-clear address also clears the widget 0 register-access and Crosstalk errors and the widget 0 interrupt request, while link requests stay until their own status is cleared. The Crossbow rev 12.0 specification reserves bits 22:6 of the same register (printed p. 89, Table 19), so an ordinary Crossbow reads 0 there. The field belongs to the requester, not stored status: the same register read by two ports differs. Established as the XBridge specification's text. That the Tezro's integrated crossbar has it, because the stock PROM's check requires the value, is in section 3 above; whether the silicon is the XBridge's own logic is inferred.
 
 Fence and lock layout: one fence register per link plus one for widget 0, stride 8,
 starting at slot `0x78`; the lock at `0xc0` and its clear alias at `0xc8`. The shipped
@@ -414,6 +419,7 @@ Software expectation (the kernel's link-alive and widget-present routines, PROM 
   microseconds (the delay routine was not read). The give-up bound is the time of 1000 of
   those units measured at the first call, a little over a millisecond if the unit is a
   microsecond. Software expectation for the sequence, inferred for the unit.
+- **Timing numbers behind the software bounds.** The link reset one-shot lasts two core clock cycles; the core is nominally 100 MHz, derived from the transmit clock, and runs apart from the asynchronous receive clocks (spec pp. 19 and 99), so the pulse is 20 ns at that nominal rate. That bounds the reset assertion only, not training. The IP35 kernel object's only literal in its link-reset path is the local Hub real-time counter's address, offset `0x30100` (public Linux names it in the processor interface); the IP27 kernel object's use of that counter is not separately identified. The IP27 PROM's delay routine advances a counter read at that same address by 1.25 ticks per unit, and public Linux gives the counter an 800 ns tick on IP27, so one unit is a microsecond; its 100 polls 10 units apart bound the wait at about 1 ms rather than fixing it. The GIO Bridge recovery path adds a 100 microsecond wait before it restores Bridge programming. All of these are software bounds, not measured training times. Rated software expectation.
 - **IP27 PROM** (`0x1fc43758` family, IP35 PROM `0x1fc4bd30`): read the clearing alias,
   write link control `0x0008_0000`, write both arbitration registers 0, write the link
   reset register (IP27 PROM only), then poll status bit 31 up to 100 times with a 10-unit
@@ -465,6 +471,8 @@ only) calls it a one-shot of two core clocks and says no response comes back to 
 | IP27 PROM | `0x1fc43758` (store at `0x1fc4379c`), one caller at `0x1fc441ec`, reached only when the widget's identification part is `0xc002`, `0xd002`, `0xd102` or `0xd112`, the four Bridge-family parts | a widget of any other part is not link-reset by this routine |
 | I/O-board PROM | wrapper `0xc000000011c1d4ac` (store at `0xc000000011c1d514`, save and restore control around it, 1000 units), one caller at `0xc000000011c3d788` in the IMPACT console install path (the code that prints "mgras_install: Bad news, too many MGRAS Boards!") | the routine goes on to board initialisation; no other caller, so InfiniteReality is not link-reset by this PROM |
 | IP35 PROM | none | see the bring-up note above |
+
+**A path that touches the board without polling the link (software expectation, IP27 kernel, 6.5.30).** The graphics-board reset routine for the one-node Origin 2000 writes the link reset register of link 7 (widget 15) at kernel address `0xc000000000377f48`, in the delay slot of a call that waits a fixed millisecond. The board accesses that follow, at `0xc000000000377e98` and `0xc000000000377ebc`, do not read link status first. The kernel's generic widget reset path at `0xc00000000006eefc` does poll status bit 31 for about a millisecond and returns failure if the link stays down, but this routine does not call it. So a guest of this kind assumes the link is usable again about one millisecond after the write. Inferred as the reason for the fixed delay: the same routine is unconditional.
 
 The IP27 PROM caller test and the I/O-board PROM's tie to IMPACT are **inferred**: the compare chain at
 `0x1fc441ac` to `0x1fc441f4` and the strings in the routine's neighbourhood were read, the whole walk around
@@ -552,6 +560,16 @@ for declaring a link dead, and the width of a link-reset pulse are not establish
 Test: a logic-analyser capture of a link reset on an Octane, or a published errata sheet
 giving the training time.
 
+### Warm reset on a Crossbow, and what the code-5 fences change
+
+A warm reset received on any link is, in the specification's words, a power-on reset of all core logic for all intents; the Crossbow forwards it by asserting a send-warm-reset on every link's transmitter, the originating link included, and each link layer ignores further reset patterns for 1024 cycles after the first, which breaks the loops the propagation would make (reset chapter, printed pp. 132 to 133). The core clock is the 100 MHz one (p. 99), but the reset chapter does not say which clock the 1024 cycles count, so 10.24 microseconds is a derived figure: inferred. The specification gives the quiet window to each link layer; whether one window covers the whole chip is not stated. A link reset, by contrast, resets only its own port (same pages).
+
+Revision code 5 and later add one fence register per destination (widget 0 and links 8 to F). The XBridge specification rev 0.5 describes each fence as the set of source ports a destination accepts a warm reset from (printed pp. 27, 57, 81 and 82), notes that earlier versions "simply propagated" a warm reset to every link, and gives the dual-host example of fencing link F so only link B's resets reach it. From that text, inferred (not measured on a Crossbow): for a warm reset arriving from port P, widget 0's fence alone decides whether the core resets, and each link's own fence alone decides whether that link transmits a reset, independently of each other and of widget 0's. The IP30 PROM's own programming is consistent with it, and relies on it: it clears the graphics port's bit in widget 0's fence and in the other live links' fences, leaves the graphics link's own bit set, and then has the board reset itself, which reaches the board only if links decide independently. No boot has observed a widget originating a warm reset on a code-5 chip, so the rule remains a reading of the specification.
+
+Open, with the evidence both ways. The XBridge change list says the fences "are reset only by power on reset" (p. 27) while the reset chapter calls an accepted warm reset a power-on reset of the core (p. 122 in the XBridge specification, p. 133 in the Crossbow's): whether the fences keep their programmed values across an accepted warm reset is unknown, with the dual-host purpose (a second host's reset must not erase the first's fences) arguing that they do. The lock is not mentioned by the change list; the same dual-host rationale would seem to apply to it, yet nothing read states that it survives, and the XBridge's own equivalent is cleared on every reset. Whether a link controller's own registers survive a core reset is unknown for both parts. The same warm reset sends no interrupt-off packet in either specification's reset text, so whether a Hub keeps a pending bit that a Crossbow had asserted before the reset is the specification's silence, not an observation. Would be settled by a warm reset on a two-host XBridge or code-5 Crossbow system with an interrupt outstanding, followed by fence, lock and core register reads and a read of the Hub's pending bank.
+
+Revision codes 1 to 4: the register block `0x78` to `0xf8` is reserved in the rev 12.0 specification and the XBridge text says earlier versions simply propagated every warm reset to all links; both support, without proving, that the fences and lock are absent below code 5. A fence-block access on such a chip is a register access error per the specification (reserved address).
+
 ### Which widget sits behind which port
 
 Software expectation where marked; a mapping rule is not stated anywhere read.
@@ -579,6 +597,7 @@ Software expectation where marked; a mapping rule is not stated anywhere read.
   8 to the cabinet Bridge, B to F optional. Taken from the repo's own datasheet only; no
   independent source was found, so inferred (the physical A/B cable per link is
   **unknown**).
+  Software positions and physical numbering, as one earlier record gives them: link A to the attached module's Hub, link 9 to its IP29 Bridge (software position `io1`), link 8 to the cabinet Bridge (`io7`), links B to F to optional positions `io2` to `io6`, and the expansion cabinet's slots 11 to 15 as a set. Inferred (single source, a reviewed configuration of the Origin 200 expansion; no independent document). Two logical-to-physical bindings are not established and no source states them: which of the two required physical XIO cables (the manuals require A-to-A and B-to-B cabling) carries logical link A and which link 9, and which cabinet slot from 11 to 15 maps to each of links B to F and positions `io2` to `io6`. Unknown; would be settled by a GIGAchannel backplane schematic, a continuity measurement from each labelled XIO connector to its Crossbow link, or a firmware inventory tied to physical cabinet slots.
 - **Origin 300 and Fuel**: Bedrock on link `0xa`; Xbridge bus sections at widgets 14 and
   15; the VPro graphics widget on Fuel is 13 in the captures. Established.
 - **Origin 350, Tezro**: Bedrock link `0xa`; PICs on links `0xb` and `0xf`. Inferred; see
@@ -586,6 +605,16 @@ Software expectation where marked; a mapping rule is not stated anywhere read.
 - OpenBSD's per-brick probe orders (I-brick `f e 8 9 a b c d`, P-brick
   `9 8 f e c d a b`, X-brick `8 9 c d a b e f`, base I/O `f 8 9 a b c d e`) show the order
   software prefers, not the wiring.
+
+### Which Hub is master for a Bridge behind a shared Crossbow
+
+On a two-node deskside both node boards are Hub ports (widgets 9 and A) of one Crossbow, so any I/O Bridge on it is reachable through the crossbar from either Hub. What differs per Bridge is the Hub it is told to send to, and that is software programming, not a Hub property.
+
+- Linux (v6.12 `pci-xtalk-bridge.c`, `ip27-xtalk.c`; established, public source) writes the Bridge's interrupt-destination upper word as the high half of the interrupt address ORed with `masterwid << 16`, the lower word with the low 32 bits, and the direct-map register with `masterwid << 20`, where `masterwid` is the Crossbow port of the Hub that arbitrated itself master. The interrupt address is built as bit 47 plus `0x0180_0000` plus the processor interface's pending-modify offset; the values `0x8000` and `0x0180_0090` in the upper and lower halves follow from those expressions and are not literals in the source.
+- Linux's `xbow_probe` scans the Crossbow's port records from widget 8 upward and takes the first port that is an enabled Hub as master (the opposite end only if the `WIDGET_A` option is defined; the file does not define it), and returns without probing any I/O widget on every other node. On the deskside that makes the Hub at widget 9 the owner, matching a real capture's global master. That IRIX 6.5.30 makes the same choice is inferred: its volunteer routines were not disassembled.
+- The IP27 PROM (software expectation, disassembly): every node's PROM walks the Crossbow widgets through its own Hub (`0x1fc40be0` to `0x1fc40c88`) and builds its own configuration records, printing "Local Master IO6 is on widget N" for the widget its node regards as master and "Non-Master IO6 found on widget N" for any other (text at `0x1fc6b7c0` and `0x1fc6b7f0`, classifying routine `0x1fc3f1a8`). The BaseIO PROM load (`0x1fc47ca0` to `0x1fc48230`) finds the board through the configuration record, using the halfword at `+0x20` of that record as the node field of the access, so the access can be to a remote node.
+
+So widget F is present in the second node's Crossbow view (the crossbar does not hide it) but owned for DMA and interrupts by one Hub, the master's. The second node's PROM walks the widget and expects to read its identity, so making it unreachable from the second Hub is wrong. Unknown: which node the second node's PROM classifies as local master for widget F, and whether the stock PROM runs local-I/O diagnostics on a non-master node for a widget it prints as "Non-Master"; would be settled by a console trace of the "Local Master IO6" and "Non-Master IO6" lines on the second node of a real two-node deskside. A reported hang with widget F visible to both Hubs is consistent with (inferred, not reproduced) the second node's diagnostics treating the Bridge as local and running DMA the Bridge, programmed to the master, cannot deliver to the second node.
 
 ### Credits and bandwidth
 

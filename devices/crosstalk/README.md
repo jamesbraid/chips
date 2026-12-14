@@ -273,7 +273,7 @@ are bits 6 and 5 on the Hub and bits 5 and 4 on Bedrock. Software expectation
 - **Warm reset and link reset.** A warm-reset pattern on any Crossbow link resets the
   whole switch core and is sent out of every link; a link reset affects the originating
   port only and also drives the peer's reset input (a Bridge resets its core from it).
-  The switch ignores further resets for 1024 core cycles (10.24 us). Established (*spec*).
+  Each link layer ignores further reset patterns for 1024 cycles after the first (Crossbow spec p. 133). Established for the 1024 cycles; the specification does not say which clock they count, and 10.24 us assumes the 100 MHz core clock: inferred.
   Per-destination reset fences on revision-code-5 silicon: existence software expectation by one
   Octane2 PROM-monitor read, independence across a warm reset inferred. Wider Hub effect
   of a received link reset: unknown.

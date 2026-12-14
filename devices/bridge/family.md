@@ -466,9 +466,7 @@ shipped silicon (Fuel chips report revision 2) is not measured.
   reset (OCR 6266 to 6267). Crossbar half: widget 0 control `0x80`; packet timeout `0xfffff`; interrupt destination upper `0x0008_0000`;
   arbitration reload 2; performance counter select = link 8; NIC data-valid 1; every reset fence all ones; lock 0; link control credit 2. The
   widget-ID field reads `0xf` in both halves at reset and is reassigned later (OCR 6912). The earlier "complete crossbar-half table" in the
-  datasheet was blank in the copy read, so this list is what was legible. Two differences against the Crossbow rev 12 values: interrupt
-  destination upper resets to `0x0008_0000` here against 0 there, and the counter select is 3 bits at 22:20 here against 4 bits at 23:20 there;
-  both watch link 8 at reset. Firmware-sourced, software expectation: the stock IP35 PROM 6.210 `bridge_sanity` on each XBridge head expects
+  datasheet was blank in the copy read, so this list is what was legible. Against the Crossbow rev 12 values there is no difference in either respect: the rev 12 interrupt destination upper register also resets to target 8, so the whole register is `0x0008_0000` (spec p. 87, default 0x8 in bits 19:16), and its performance-counter link select is the same three bits at 22:20, defaulting to link 8 (spec pp. 91 and 92; a write changes only bits 22:20). The earlier four-bit, bits 23:20 reading is withdrawn. Firmware-sourced, software expectation: the stock IP35 PROM 6.210 `bridge_sanity` on each XBridge head expects
   Device(n) window bases 0, 2, 4, 5, 6, 7, 8, 9 (`0x1800_1000`, `0x1800_1002` and `0x1800_1004` to `0x1800_1009`); that devices 1 to 7 map to
   those seven values in order is inferred. Unknown: whether the bridge half compares an incoming destination with its widget-ID field (the
   specification gives a widget's own number only as the source ID in packets it originates); would be settled by a PROM trace of writes to

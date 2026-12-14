@@ -1,7 +1,7 @@
 // @generated from devices/xbow/registers-extra.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 5d0eaa0d4362a4e57ae74a9515b91ea99d1ae0b25cbc4f8dbf94696f4a778ea6
+// input sha256 a443d2ebce4db64128cc76217b52041181bf81a9deb3297e22e391566be353b4
 // Xbow registers outside the census
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -57,3 +57,11 @@ pub const REV_CODE_2: u32 = 0x2; // established
 pub const REV_CODE_3: u32 = 0x3; // established
 pub const REV_CODE_4: u32 = 0x4; // established
 pub const REV_CODE_5: u32 = 0x5; // established
+pub const XB_ARB_RELOAD_RESET: u32 = 0x2; // established
+pub const XB_FENCE_RESET: u32 = 0xff; // inferred
+pub const XB_INT_UPPER_RESET: u32 = 0x80000; // established
+pub const XB_INT_UPPER_VARIABLE_MASK: u32 = 0xff07ffff; // established
+pub const XB_LINK_CTRL_CREDIT_RESET: u32 = 0x2; // established
+pub const XB_LLP_CTRL_RESET: u32 = 0x3ff1810; // established
+pub const XB_NIC_RESET: u32 = 0x2; // established
+pub const XB_PKT_TO_RESET: u32 = 0xfffff; // established

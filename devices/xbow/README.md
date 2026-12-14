@@ -31,6 +31,8 @@ marks the rest as indexed.
 - Part 0xd100 is the only other part the crossbar helpers read from the chip (see "PXBOW"). `xbow_get_bridge_pointers`
   compares 0xd000, 0xd100, 0xc002 and 0xd002, but with the part number held in a widget's info record, not read from
   a register; it touches no Xbow register.
+- Revision code 1 (name 1.0) is shipped silicon that IRIX regards as down-revision. The attach routine warns for any value below code 2, and the 6.5.7 source comment beside that warning says such parts are not good. Software expectation (IRIX 6.5.7 source; the 6.5.30 object carries the matching DOWNREV string).
+- Lineage of the code-5 additions. The XBridge ASIC Specification rev 0.5 says the reset fences, the resource lock register and the widget 0 watchdog timers "were made to Crossbow 2.0" for dual-host support and carried into the XBridge (printed p. 57), and that the XBridge's internal crossbar has no changes from the revision 2.0 Crossbow source tree (printed p. 43; the OCR page header for it is missing). Linux and IRIX map revision code 5 to 2.0. Rated inferred for a Crossbow of code 5: it links the code to the XBridge text by the version name only; the Octane2 reading in [family.md section 4](family.md#4-register-map) is the measurement.
 
 ## Register inventory
 
@@ -166,6 +168,56 @@ scanned routine.
   revision-specific selection (public Origin 2000 captures show "Rev 4" and "Rev 5" midplane crossbars) is a rule the IP35 PROM tests. Whether
   silicon revisions differ in these two bits is unknown; no manual for the 0xd100 part is held. Also searched as: widget 0 discovery, link
   alive, widget present, Tezro widget 0xb discovery ([platforms/ip35/tezro-widget-11.md](../../platforms/ip35/tezro-widget-11.md)).
+
+### Per-link register fields (Crossbow ASIC Specification rev 12.0, pp. 77 to 81; established as the specification's text)
+
+Bit positions were checked against the public Linux crossbar header's masks; a page-image transcription of the specification also corrected two places where the OCR lost digits. The set for link *n* starts at `0x100 + 0x40 * (n - 8)`.
+
+Link control (`+0x08`):
+
+| Bits | Meaning |
+|---|---|
+| 31 | interrupt when the link comes alive (a widget appearing after start-up). Not the status register's alive bit, whatever OpenBSD's constant calls it. |
+| 29:28 | performance monitor mode: 00 none; 01 each micropacket the source link receives increments the widget 0 counter; 10 each micropacket the destination link sends, administrative packets excluded; 11 each core clock cycle on which the input packet buffer occupancy equals the level in bits 27:25 |
+| 27:25 | input packet buffer level the monitor compares against: 000 empty, 001 to 100 one to four entries. There are four buffer entries, so larger values do nothing. |
+| 24 | come up in 8-bit mode only. Not cleared by a link reset, so software can change it and then reset the link into the chosen mode. |
+| 23 | force a bad LLP micropacket on first transmission (the retry is good). A one-shot: it holds for one cycle and clears itself, so it always reads back 0. |
+| 22:18 | widget credit: maximum outstanding request packets to the widget (five bits, reset 2) |
+| 17, 16, 8 | interrupt enables: illegal destination; overallocated input buffer; bandwidth allocation error |
+| 7, 6 | interrupt enables: LLP receiver error counter overflow (more than 255 bad micropackets); LLP transmit retry counter overflow (more than 255 retries) |
+| 5, 4, 3 | interrupt enables: LLP maximum transmitter retry reached for one micropacket; LLP receiver error; LLP transmitter retry |
+| 2 | unused: reads and writes with no effect (the specification says so outright) |
+| 1, 0 | interrupt enables: maximum request time-out; source time-out |
+
+Link status (`+0x10`; the clearing alias `+0x28` returns the value and negates every error bit):
+
+| Bits | Meaning |
+|---|---|
+| 31 | link alive: the port came out of reset properly and is working |
+| 18 | multiple error: another error of the same kind arrived while the first flag was set (applies to illegal destination, input overallocation, source time-out, connection time-out and destination time-out) |
+| 17 | illegal destination: a packet arrived naming an illegal destination |
+| 16 | input overallocation: a widget sent a packet with no room in the input buffer |
+| 15:8 | bandwidth allocation error source, one sticky bit per link (bit 8 link 8 to bit 15 link F): which source was starved |
+| 7, 6 | LLP receive error counter overflow; LLP transmit retry counter overflow |
+| 5, 4, 3 | LLP maximum transmitter retry; LLP receiver error; LLP transmitter retry. All three count micropackets, not Crosstalk packets. |
+| 2 | reserved |
+| 1 | maximum request time-out: because of a Crosstalk protocol error or a widget that stopped returning request credits, the port allowed no new request for more than one time-out interval; afterwards requests to it are allowed through and the sources of the packets sent are logged in auxiliary status |
+| 0 | packet time-out, source: a packet being streamed from a source stopped part-way and timed out |
+
+Link auxiliary status (`+0x38`; cleared whenever link status is cleared, except the two live fields below, whose clearing behaviour the specification does not give):
+
+| Bits | Meaning |
+|---|---|
+| 31:24 | LLP receive retry counter (the spec's own label; the bit 7 overflow flag beside it calls the same counter a receive error counter, so the specification names it two ways) |
+| 23:16 | LLP transmit retry counter |
+| 15:8 | timed-out source, one sticky bit per link: which sources lost packets so that a maximum request time-out or maximum retry could drain the destination |
+| 7 | reserved (the printed table gives the reserved row as 15:7, which overlaps 15:8; bit 7 alone is reserved, as the header confirms) |
+| 6 | link failure mode: meaningful only when the link is not alive and a widget is present; 1 the port never came out of reset, 0 it came up and then failed |
+| 5 | widget present: a widget is physically attached |
+| 4 | width: 0 sixteen-bit, 1 eight-bit |
+| 3:0 | reserved |
+
+Port states (spec pp. 79 to 81): coming out of reset has alive, maximum retry and failure mode all clear. A port with no widget present moves from there to initialisation failure and stays: alive clear, maximum retry set, failure mode set. A successfully initialised link sets alive. A link that fails after initialising sets maximum retry and leaves alive clear. Attachment sets auxiliary bit 5 independently of training. Failure mode distinguishes failed initialisation from later failure only while a widget is present and alive is clear; it is not a general disable flag. No software link-disable field exists in the register tables: interrupt enables mask notification, not attachment or routing. Software expectation for the present-and-alive test is in [family.md](family.md#6-link-up-reset-and-port-mapping). The training duration and the handshake predicate that sets alive are unknown (see [family.md](family.md#training-and-timing)).
 
 ## PXBOW (part 0xd100)
 
@@ -339,6 +391,7 @@ open.
    measurement or a published erratum.
 6. **PXBOW registers. (unknown.)** Whether the part has the Crossbow's map beyond the identification and link
    registers the code reaches. Route: the IP35 PROM's large crossbar routines (listed in questions/README.md).
+   Refinement of item 2, from the specification's widget 0 error table (Table 5, printed pp. 69 and 70): the table lists four conditions and, for each, says the error bit is set and the 48-bit address and the command word are stored in the error registers, with an interrupt if the matching enable is set. They are an invalid packet type (fetch-and-op, store-and-op, special, response, reserved), a packet size other than a doubleword, an address the Crossbow does not support (a reserved part of widget 0, offset or beyond), and the Crosstalk error bits in the command word (which set status bit 2 instead of bit 5). A write to a read-only or read-and-clear register, or a read of a write-only one, is named only in the status bit's own description (printed p. 89) and has no row in Table 5. So the specification states the capture for an invalid packet type, size or address, and is silent on whether a write to a read-only register is captured. Rated established as the specification's text for the listed conditions; unknown for the read-only-write case; would be settled by a deliberate write to a read-only Crossbow register followed by reads of `0x10`, `0x18` and `0x40` on a real code-5 Octane2 (a physical test; needs a proposal first). The first erring packet fills the registers and no later one is recorded until the command word is written (p. 65, p. 129).
 
 ## Routines of the IP27 kernel that keep the widget and switch records (`IP27/unix`)
 
@@ -502,12 +555,22 @@ the records. Each entry below was read in full from `IP27/unix`.
 
 ## Reset expectations
 
-Unknown for every register: no routine in the objects read reads a register before writing it, except link control
-(`xbow_attach` read-modify-write, `xbow_reset_link` save and restore). The specification gives defaults (zero except
-packet time-out 0xfffff, arbitration reload 2, interrupt target field 8, link widget credit 2), compared only: no
-binary confirms them. NIC and the input-buffer flush: no shipped software touches them in the routines read; routes
-tried: the census of three kernel objects and four PROM images, and the PROM's large diagnostic routines (not read in
-full). The PROM writes link control 0x80000 and zeroes both arbitration registers on every link it brings up.
+No shipped binary or public header reads a Crossbow register back after reset: software writes the registers and the drivers name bit positions. Every default below therefore rests on the Crossbow ASIC Specification rev 12.0 (printed pages as given), which states a power-on default for each; none is confirmed by a binary except the one named under "consistent". Rated established as the specification's own text, per the reset-value rule in AGENTS.md; no value is a measurement except the lock.
+
+| Register | Power-on value | Rating | Evidence |
+|---|---|---|---|
+| any field not named below | 0 | established (spec) | p. 77: "all register fields unless otherwise noted default to zeros". Fields marked reserved ignore writes and read zero (same page). The IP35 PROM expects widget 0 status to read 0 after a clearing read on part 0 below revision 5; that read follows PROM writes, so it is not a power-on value. |
+| identification | part 0, manufacturer 0, bit 0 set; revision comes from the silicon | established (spec p. 85; OpenBSD lists the Crossbow under vendor 0, product 0) | see [What identifies the chip](#what-identifies-the-chip-established-xbow_attach-in-xbowo-read-in-full) |
+| packet time-out `0x28` | `0x0f_ffff` (bits 19:0, 1.28 us per tick; value must be above zero) | established (spec p. 88) | the prose above the table says `0xffffff`, six digits, which cannot fit a 20-bit field; the table governs. Nothing in a shipped binary reads it back. |
+| arbitration reload `0x58` | 2 (bits 5:0; 1.28 us per tick; range 0 to 80 us; value must be above zero; a new value takes effect after the current interval ends; bits 31:6 reserved) | established (spec p. 88) | no shipped routine writes it |
+| interrupt destination upper `0x30` | target 8 in bits 19:16, vector 0, address 47:32 0, so the whole register is `0x0008_0000` | established (spec p. 87) | bit 19 always reads 1, because targets 0 to 7 are not valid interrupt targets; the variable fields are bits 31:24, 18:16 and 15:0 (mask `0xff07_ffff`). Bits 23:20 reserved. |
+| interrupt destination lower `0x38` | 0 | established (spec p. 87) | address bits 31:0 |
+| LLP control `0x48` | maximum retry `0x3ff` in bits 25:16; null time-out `0x06` in bits 15:10 (minimum 3, idle clocks before a null micropacket); maximum burst `0x010` in bits 9:0 (micropackets sent before a null is inserted); bits 31:26 reserved | established (spec pp. 90 and 91; the table splits across the two pages) | the kernel only prints this register |
+| link control, widget credit (bits 22:18) | 2 | established (spec p. 78) | the IP27 PROM's link reset writes `0x0008_0000`; that is a deliberate write, not the default |
+| performance counters A and B `0x60`, `0x68` | link select (bits 22:20) 000, which is link 8; count (bits 19:0) 0; bits 31:23 reserved; so `0x0000_0000` | established (spec pp. 91 and 92), consistent with the kernel | a write changes only bits 22:20 (spec p. 91); the count is read-only. The IRIX 6.5.30 IP27 and IP35 kernels clear exactly bits 22:20 and store port minus 8 there. |
+| NIC `0x70` | `0x0000_0002`: data-valid (bit 1) 1; sample data (bit 0) 0; sampling offset (bits 9:2) 0; bus-master pulse duration in microseconds (bits 19:10) 0; bits 31:20 reserved | established (spec p. 92) | the specification's function errata (p. 93) says the register reads and writes but the one-wire controller behind it does not work; no crossbar object read touches it |
+| reset fences `0x78`, `0x80` to `0xb8` (code 5) | `0x0000_00ff` | inferred | the only statement of the value is the XBridge specification's note that at power-on reset every mask is enabled (printed p. 57, reset 1 in each bit, p. 27 table); the Octane2 read of `0xf7` in both fences followed PROM writes, so it rules nothing in or out except that bit 3 had been cleared |
+| lock `0xc0` (code 5) | 0 | measured on one Octane2 (identification `0x5000_0001`), PROM Command Monitor, 2026-10-02 | nothing after power-on had acquired it; acquire and release behaviour is inferred, see [family.md](family.md#4-register-map) |
 
 ## Routines in the IP27 `xswitch.o` build
 
@@ -576,6 +639,8 @@ crossbar).
   "Error reporting for a refused or timed-out register write" above and in
   [packets and timeouts](../crosstalk/packets.md#7-routing-by-widget-number). What the host chip then shows the processor
   (a write completing silently, a read returning an error) belongs on the host chip's page.
+- **How an illegal or undeliverable destination becomes an interrupt (spec pp. 64 to 66 and 129; software expectation for the IRIX handler).** Legal destinations are widget 0 and widgets 8 to F. Any other number (1 to 7 are not ports) is an illegal-destination error on the physical input port that received the packet: that port's status bit 17 latches, a repeat while it stands latches bit 18, and the first such packet's command and address fill the global error registers. The input port, not the source ID in the retained command word, picks which per-link status register records it; IRIX's handler cross-checks by comparing command bits 27:24 with the port's widget number before it calls the widget's error handler, and otherwise falls through to a generic report that prints the decoded bits. If link control bit 17 enables it, the matching widget 0 status request bit also latches (bit 24 for link 8 up to bit 31 for link F) and the shared Crossbow error interrupt is sent. The packet comes from widget 0 with the configured vector and data bit 8 set; it is not a response to the Bridge that sent the bad request. Reading that source link's status clearing alias acknowledges the link error and its request; the deassertion packet goes out only after every enabled request is acknowledged. A legal destination 8 to F does not become illegal because nothing is attached or training failed: such a port has its own attachment and alive state. A transmit retry that reaches the programmed limit sets status bit 5 on the destination link; the auxiliary timed-out-source bits record which input ports had packets discarded while the Crossbow drained traffic backed up behind that link, and link control bit 5 enables the request bit for the failed destination link on the same route. The specification's architectural prose also describes a packet-destination time-out on the source controller; its register table reserves bit 2, as do the public headers, and no shipped consumer read assigns bit 2 to it: unknown, would be settled by decoding the IRIX fault-analysis object's crossbar rule tables for a link-status bit 2 mask.
+- **From the Bridge's side (a reading of the Bridge ASIC Specification rev 4.0 that was not re-read against the page; rated software expectation; the bit 9 read-timeout part is on [the Bridge routing page](../bridge/routing-and-diagnostics.md)).** For a 32-bit direct-mapped or translated DMA request the destination widget comes from the programmed map, and widget 0 is a legal destination on that path: the request is either a valid register transaction or a widget 0 register access error, never an illegal-destination error. The 64-bit address form carries the destination in bits 63:60 and cannot reach widget 0; which Bridge or Crossbow error, if any, a zero there produces is unstated (unknown). A Bridge never asks for a response to a DMA write it sends, so a dropped write leaves no write-completion error. A DMA read reserves a response buffer; with no response the Bridge's own request timer sets interrupt status bit 9, captures the PCI address, response buffer number and requesting device in response-buffer reset group 4, and sends its separate error interrupt through its own destination. The Crossbow link interrupt and this later Bridge interrupt are different reports with different destinations and acknowledgements.
 - **Which register a guest touches to see a port.** Link status `0x110` bit 31 (alive) and link auxiliary status `0x138` bit 5
   (widget present), per port at a stride of `0x40` from `0x100`; the table above grades each. Which widget sits behind which
   port is in [the family page](family.md#which-widget-sits-behind-which-port).
@@ -602,6 +667,8 @@ Source for items marked "spec": the Crossbow ASIC Specification, revision 12.0, 
   the matching enables at 5 and 2. The specification gives control bit 1 a connection-timeout interrupt enable while its
   own status register calls bit 1 reserved; where a Crossbow would report that condition is settled by neither the
   specification nor the headers.
+- **Widget 0 status and control: exact masks and clearing scope (spec pp. 88 to 90, established as the specification's text).** Status (`0x08`) has the defined bits 31:24 (link F down to link 8 interrupt request), 23 (widget 0 interrupt request), 5, 2 and 0; the combined mask is `0xff80_0025`; bits 22:6, 4:3 and 1 are reserved and every bit resets clear. An interrupt-request bit means only that the link or widget 0 attempted to send an interrupt, not that the host received a new packet: the attempt can fail while another interrupt is outstanding. Control (`0x20`) has interrupt enables at bits 5, 2 and 1 (mask `0x0000_0026`, all reset clear): 5 for a register access error, 2 for a Crosstalk error, 1 for a connection time-out error whose status bit the same specification does not give a place (status bit 1 is reserved). A read at the clearing alias `0x50` negates the register-access, Crosstalk and connection time-out error bits and, as a side effect, the widget 0 interrupt request; it does not clear the eight link requests, which clear only when each link's own status clearing alias is read. The specification's clearing prose also names the connection time-out without resolving its missing status bit: unknown; would be settled by a Crossbow that reports a destination time-out of widget 0's own response or interrupt packet, read through status.
+- **Interrupt sequencing (spec pp. 64, 65, 129, established as the specification's text).** Each enabled condition sets an interrupt-request line that stays active until its status bit is cleared. The first condition makes widget 0 form a doubleword write to the target and address in the interrupt destination registers, data bits 7:0 the vector and bit 8 set. Only one assertion is outstanding at a time however many conditions arrive; later conditions accumulate without another packet. When every link's and widget 0's request has been cleared, a second doubleword write carries the same vector with bit 8 clear. Clearing the host's own interrupt does not acknowledge the Crossbow's status flags. Error-command logging is a separate first-error latch, re-armed only by writing the error command word. The specification advises acknowledging through status rather than disabling an interrupt bit during normal service (p. 64). Disabling a link's enable suppresses that link's request without clearing the sticky error; if that was the last active request, the deassertion packet follows (p. 129). Not stated, so unknown: whether enabling notification after an error has already latched replays the interrupt, whether the same rule applies to widget 0's own control bits (p. 129 names link status and control), and which destination or vector the deassertion uses if software changes the destination while an interrupt is outstanding. Would be settled by the full Crosstalk interface specification, or a Crossbow with an outstanding interrupt whose destination is rewritten and whose host interrupt register is read.
 - **Link control bit 31** is the interrupt enable for the link-alive event (spec); OpenBSD's constant names the same position
   "alive", which is the status register's meaning. The link status register's five link-level error flags are at bits 7
   down to 3 and bit 2 is reserved.
@@ -618,6 +685,8 @@ Source for items marked "spec": the Crossbow ASIC Specification, revision 12.0, 
   every boot, then takes its single-bridge path and probes widget 8 alone. When the configuration graph reports the node's
   crossbar widget as 0 it substitutes `0xa` as the interrupt-carrying widget, a number that lands in the target-widget field
   of the Bridge's interrupt packets.
+- **Why a base Origin 200 shows widget 0 at all (software expectation, IRIX 6.5.7 firmware source; the Origin 200 Owner's Guide 007-3708-002 figures).** The Hub has one Crosstalk link and the Bridge is on its other end, with no switch between. Nothing routes by widget number, so every widget address the Hub emits reaches the same Bridge, widget 0 included; widget 8 is a number the firmware chooses, not a position. The vendor firmware's two link-end probes both read widget 0's identification, branch on the part number, and when they find a Bridge note in a comment that a directly connected bridge may be given any widget number the firmware wants, and both then pick 8, avoiding 0 for a stated problem with error handling there. The firmware reads the identification at widget 0 and does not return to it. The Owner's Guide figures show no Crossbow in the base machine (a passive jumper sits where the GIGAchannel adapter board goes), and a real Origin 200's IRIX inventory lists an ASIC HUB, an ASIC BRIDGE at widget 8 and no crossbar. This release-6.5.7 comment is the only source for the widget-number freedom; the shipped 6.5-base firmware was not read.
+- **How OpenBSD uses it (software expectation; not re-read against the source).** OpenBSD panics outright if widget 0's identification does not read. A Crossbow identity (part 0, manufacturer 0) sends it down the full-crossbar path: probe order from the configuration graph when present, otherwise a base-I/O order that tries widget 15 before widget 8. The Bridge identity (vendor `0x36`, part `0xc002`) makes it conclude there is one directly attached bridge, say so in a comment naming the Origin 200, and probe widget 8 alone. Both paths reach the Bridge on this machine; they print different things and consult the configuration graph differently.
 - **Where the revision changes behaviour.** Revision codes and the IP53 integrated crossbar are in
   [family.md](family.md#2-revision-codes).
 
@@ -642,15 +711,15 @@ data size and ignores the tail bit. Printed-page defects of the specification an
 
 | Section | Answer |
 |---|---|
-| register map | [Register inventory](#register-inventory) and [family.md](family.md#4-register-map) |
+| register map | [Register inventory](#register-inventory), [per-link register fields](#per-link-register-fields-crossbow-asic-specification-rev-120-pp-77-to-81-established-as-the-specifications-text) and [family.md](family.md#4-register-map) |
 | reset values | [family.md reset values](family.md#5-reset-values) and [Reset expectations](#reset-expectations) |
 | bring-up sequence | [family.md link-up, reset and port mapping](family.md#6-link-up-reset-and-port-mapping) and [Access sequences](#access-sequences) |
 | interrupts | [family.md error path](family.md#the-error-path) and [Behaviour notes](#behaviour-notes) |
 | DMA and descriptor formats | Not applicable: the crossbar switches packets between widgets and holds no descriptors or DMA engine; its routing rule for 64-bit addresses is in [Behaviour notes](#behaviour-notes) |
 | byte order | [Xbow overview](#xbow-crossbow): registers are 8-byte slots accessed as 32-bit words at slot offset plus 4, and link reset byte order does not matter ([Where common bring-up questions are answered](#where-common-bring-up-questions-are-answered)) |
 | error behaviour | [Error reporting for a refused or timed-out register write](#error-reporting-for-a-refused-or-timed-out-register-write) |
-| timing and ordering | [family.md training and timing](family.md#training-and-timing) |
-| revision differences | [family.md revision codes](family.md#2-revision-codes) |
+| timing and ordering | [family.md training and timing](family.md#training-and-timing) and [warm reset](family.md#warm-reset-on-a-crossbow-and-what-the-code-5-fences-change) |
+| revision differences | [family.md revision codes](family.md#2-revision-codes), [what identifies the chip](#what-identifies-the-chip-established-xbow_attach-in-xbowo-read-in-full) and [the warm-reset fences of code 5](family.md#warm-reset-on-a-crossbow-and-what-the-code-5-fences-change) |
 | software expectations | [Routines of the IP27 kernel that keep the widget and switch records](#routines-of-the-ip27-kernel-that-keep-the-widget-and-switch-records-ip27unix) |
 | pixel formats and arithmetic | Not applicable: the crossbar carries packets, never pixel data |
 | algorithms | [Behaviour notes](#behaviour-notes) (arbitration bandwidth and remainder weights) |

@@ -1,7 +1,7 @@
 <!-- generated from devices/xbow/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 5d0eaa0d4362a4e57ae74a9515b91ea99d1ae0b25cbc4f8dbf94696f4a778ea6 -->
+<!-- input sha256 a443d2ebce4db64128cc76217b52041181bf81a9deb3297e22e391566be353b4 -->
 
 # Xbow registers outside the census
 
@@ -62,3 +62,11 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `REV_CODE_3` | 0x3 | established |  | header name 1.2. Origin 350 captures print "XBOW Rev 3" [E]; which part that unit reports is [I] (captures do not print it) |
 | `REV_CODE_4` | 0x4 | established |  | header name 1.3 |
 | `REV_CODE_5` | 0x5 | established |  | header name 2.0; the Octane2 PROM labels it 1.4 |
+| `XB_ARB_RELOAD_RESET` | 0x2 | established |  | arbitration reload, bits 5:0, 1.28 us per tick; spec p. 88 |
+| `XB_FENCE_RESET` | 0xff | inferred |  | reset fence default: all masks enabled; only source is XBridge spec rev 0.5 p. 57 (Crossbow 2.0 lineage); not read back before PROM writes |
+| `XB_INT_UPPER_RESET` | 0x80000 | established |  | interrupt destination upper: target 8 in 19:16, bit 19 always 1, vector and address 0; spec p. 87 |
+| `XB_INT_UPPER_VARIABLE_MASK` | 0xff07ffff | established |  | writable bits of interrupt destination upper (bit 19 fixed at 1, bits 23:20 reserved); spec p. 87 |
+| `XB_LINK_CTRL_CREDIT_RESET` | 0x2 | established |  | link control widget credit field, bits 22:18; spec p. 78 |
+| `XB_LLP_CTRL_RESET` | 0x3ff1810 | established |  | LLP control: retry 0x3ff in 25:16, null time-out 0x06 in 15:10, burst 0x010 in 9:0; spec pp. 90 and 91 |
+| `XB_NIC_RESET` | 0x2 | established |  | NIC register: data-valid 1, everything else 0; spec p. 92. The one-wire controller is non-functional (spec p. 93) |
+| `XB_PKT_TO_RESET` | 0xfffff | established |  | packet time-out, bits 19:0, 1.28 us per tick; Crossbow ASIC Specification rev 12.0 p. 88 (the table; the prose gives six digits, which cannot fit) |

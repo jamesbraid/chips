@@ -61,3 +61,11 @@ REV_CODE_2 = { value = 0x2, grade = "established", doc = "header name 1.1; no na
 REV_CODE_3 = { value = 0x3, grade = "established", doc = "header name 1.2. Origin 350 captures print \"XBOW Rev 3\" [E]; which part that unit reports is [I] (captures do not print it)" }
 REV_CODE_4 = { value = 0x4, grade = "established", doc = "header name 1.3" }
 REV_CODE_5 = { value = 0x5, grade = "established", doc = "header name 2.0; the Octane2 PROM labels it 1.4" }
+XB_PKT_TO_RESET = { value = 0x000fffff, grade = "established", doc = "packet time-out, bits 19:0, 1.28 us per tick; Crossbow ASIC Specification rev 12.0 p. 88 (the table; the prose gives six digits, which cannot fit)" }
+XB_ARB_RELOAD_RESET = { value = 0x2, grade = "established", doc = "arbitration reload, bits 5:0, 1.28 us per tick; spec p. 88" }
+XB_INT_UPPER_RESET = { value = 0x00080000, grade = "established", doc = "interrupt destination upper: target 8 in 19:16, bit 19 always 1, vector and address 0; spec p. 87" }
+XB_INT_UPPER_VARIABLE_MASK = { value = 0xff07ffff, grade = "established", doc = "writable bits of interrupt destination upper (bit 19 fixed at 1, bits 23:20 reserved); spec p. 87" }
+XB_LLP_CTRL_RESET = { value = 0x03ff1810, grade = "established", doc = "LLP control: retry 0x3ff in 25:16, null time-out 0x06 in 15:10, burst 0x010 in 9:0; spec pp. 90 and 91" }
+XB_NIC_RESET = { value = 0x2, grade = "established", doc = "NIC register: data-valid 1, everything else 0; spec p. 92. The one-wire controller is non-functional (spec p. 93)" }
+XB_LINK_CTRL_CREDIT_RESET = { value = 0x2, grade = "established", doc = "link control widget credit field, bits 22:18; spec p. 78" }
+XB_FENCE_RESET = { value = 0xff, grade = "inferred", doc = "reset fence default: all masks enabled; only source is XBridge spec rev 0.5 p. 57 (Crossbow 2.0 lineage); not read back before PROM writes" }
