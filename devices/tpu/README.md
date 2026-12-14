@@ -1,5 +1,7 @@
 # TPU: the SGI Tensor Processing Unit XIO board
 
+Also known as / searched as: TPU, SGI Tensor Processing Unit, XT-TPU-ORIGIN-1, `tpu.o`, `tpureg.h`, `tpudrv.h`, Crosstalk widget part 0xc202, 013-2590 board, signal processing XIO option.
+
 The SGI Tensor Processing Unit (TPU) is a signal and image processing coprocessor on a Crosstalk I/O (XIO) option board for the Origin 2000
 family. SGI documented it in 1999 and 2000 (the installation guide's copyright years) and kept its IRIX driver in the kernel object
 sets through IRIX 6.5.30 (2006). This page records, with ratings, what the shipped IRIX software, the boot firmware, the published guide and the
@@ -315,3 +317,24 @@ the stub functions the master files define for a kernel built without the driver
 - The IP35 name format: decode `tpu_conv_add` in `IP35boot/tpu.o` (the string table has `/module/`, `/slot/io`, `/node/xtalk/` and `/Xbrick/xtalk/`).
 - What `hinv` printed on a real machine: a published listing from a machine with the board (none is held).
 - The customer and shipment questions: SGI price lists and order catalogues of 1999 to 2002, and the developer newsletter page above.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers](#32-registers) and [registers.md](registers.md#registers) |
+| reset values | Unknown: no reset value is established (the driver writes only after its own soft reset and reads no register first, see [registers](#32-registers)); would be settled by the TPU ASIC specification (not held) or a read of the board's registers before first write (needs the owner's approval and a board) |
+| bring-up sequence | [Boot firmware and KLCONFIG](#34-boot-firmware-and-klconfig) and [TPU_RUN: loading and starting a job](#43-tpu_run-loading-and-starting-a-job) |
+| interrupts | [Interrupts and errors](#33-interrupts-and-errors) |
+| DMA and descriptor formats | [DMA and the program image](#5-dma-and-the-program-image) and [chaining and starting a job](#52-chaining-and-starting-a-job) |
+| byte order | [Identity](#31-identity) (widget registers are 32-bit in the low word of each 8-byte slot, the other blocks 64-bit) and [the three builds compared](#9-the-three-builds-compared-and-657-against-6530) (the system-endianness bit in widget control) |
+| error behaviour | [Interrupts and errors](#33-interrupts-and-errors) |
+| timing and ordering | [TPU_RUN](#43-tpu_run-loading-and-starting-a-job) (time-out timer, barrier completion) and [chaining and starting a job](#52-chaining-and-starting-a-job) |
+| revision differences | [The three builds compared, and 6.5.7 against 6.5.30](#9-the-three-builds-compared-and-657-against-6530) |
+| software expectations | [The host programming model](#4-the-host-programming-model) and [for anyone modelling the board](#10-for-anyone-modelling-the-board) |
+| pixel formats and arithmetic | [What the TPU computed](#2-what-the-tpu-computed) (function units, chain primitives, applications); datapath formats are unknown, see [what would settle the rest](#what-would-settle-the-rest) |
+| algorithms | [What the TPU computed](#2-what-the-tpu-computed) and [the program format](#6-the-program-format) |
+| errata and driver workarounds | [What it is](#1-what-it-is) (the 6.5.3 and 6.5.17 release-note driver fixes) and [the three builds compared](#9-the-three-builds-compared-and-657-against-6530) |
+| board wiring | [What it is](#1-what-it-is) (slot rules per chassis, panel LEDs, power) and [identity](#31-identity) |
+
+Checklist: complete
