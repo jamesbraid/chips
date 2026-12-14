@@ -47,6 +47,7 @@ No R14000 or R16000 manual is held, so each item below is inferred for those two
 
 - The R10000 manual says an uncached access bypasses both caches and does not probe the uncached buffer for cached accesses (pp. 54, 56). It is silent on what happens when the same physical address is cached and dirty. Rating: **unknown** (inferred: the access bypasses the caches without a snoop, so the load sees memory, not the dirty line).
 - IRIX's own TLB diagnostic stores through a cached alias and then reads the same location uncached, expecting the stored word not to be visible. That is a software expectation of the same inference, not hardware evidence.
+- The IP30 IDE diagnostic's Cached TLB subtest compares through such an alias; it does not replace a physical frame number in a loop. Its expected word is `0x87654321`. Software expectation, from the shipped IDE image read statically; it is not evidence for how the hardware treats a cached and an uncached alias of one address held in the cache. Unknown: what the R10000 and the IP30 board return for a mixed cached and uncached access to a line held dirty in the primary data cache; would be settled by a test on an Octane with the manual's cache-tag reads before and after.
 
 ## CACHE instruction: bit 0 of the offset and address
 
