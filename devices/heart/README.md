@@ -928,6 +928,95 @@ entry ends with the route that would settle it. Collected in [questions/README.m
   area only where the word holds an address inside a configured window; a pointer held in a register across a call
   is not followed. A widget-block access through such a pointer in a routine not listed above would be missed.
 
+## Further evidence from the Octane HEART datasheet (software expectation unless marked)
+
+Disassembly addresses below are IP30 PROM 6.5.30 (SHA-256 `ee4722ca...a49972`) execution addresses (`0xbfc...` and `0x1fc...`) or the 6.5.30 IP30 kernel
+(`0xa8000000...`), unless noted; they are software evidence, not hardware measurement.
+
+**Owner reads on a HEART revision F Octane2 at PROM time (observed, one read each, 64-bit).** Widget ID `0x18000000` returned `0x000000006c00106d`; widget status
+`0x18000008` returned `0x60`; request timeout `0x18000028` returned `0x28`; widget error status (`+0x60`) returned 0 and the error mask (`+0x68`) `0x3ff7fc0f`;
+physical `0x2000` returned 0 and a later capture shows the low window is 16 KiB with a bus error at `0x20003000`. None is a reset value, a write result or a
+measurement of the Octane's own revision (HEART numeric revision 4, identity tuple `0x4c00106d` publicly observed). The stock diagnostic expects status bits 5 and 6
+set and bits 7 to 15 clear. Nothing else in the common block has a measured 64-bit response; the 64-bit slot at `+0x00` holds the word at `+0x04`, and OpenBSD and Linux
+name the low 32-bit word of each slot at slot + 4 (+0x04, +0x0c ...). The common block ends at `WIDGET_TFLUSH` `+0x50`; the Crossbow-specific area starts at `+0x58`. Crossbow
+widget 0 specification facts are not transferred to HEART. Unknown: reset and read/write behaviour of the error address upper and lower words (`+0x10`, `+0x18`), control
+(`+0x20`), interrupt destination (`+0x30`, `+0x38`), error command (`+0x40`), link configuration (`+0x48`) and flush (`+0x50`) slots and the upper half of every 64-bit
+read; would be settled by one 64-bit read per slot from the same initialised monitor state, and cold-reset values by reads before firmware initialisation. The stock graphics diagnostic reads `+0x10` as a
+64-bit word and branches on zero, which sets no revision-F value.
+
+**ECC saved-address layout and syndromes (software expectation, held IRIX 6.5.7 and 6.5.30 diagnostic).** The saved address is requester in bits 43 to 45 (values 0 to 3 are
+processors, bit 45 an I/O requester), an address-error classification at bit 42 (clear for data errors), syndrome in bits 34 to 41 and physical address in bits 0 to 33. Saved
+error data is separate from the corrected value the read returns; the held single-bit consumer checks that it differs by one bit. The decoder and three entries in the unchanged
+diagnostic's table identify syndrome `0x13` as data bit 0 and `0x23` as data bit 1; the decoder classifies `0x30` as two-bit corruption, which is the XOR of those two columns (an
+inference for a linear code; it clears neither the full encoder nor the double-bit exception route). The held cleanup writes cause and the pending interrupt status separately, and
+selected-bit acknowledgement is also in public drivers; this supports separate cause and interrupt state but not latch replacement, assertion latency, cross-clearing or
+correction-lock behaviour. The diagnostic writes a scratch doubleword with mode bit 19 set, restores mode, reads the word and polls cause; no run establishes which physical event
+a revision F HEART reports or what it returns.
+
+**Memory descriptors and sizing.** The PROM invalidates the four fitted-board descriptors, probes each bank with a temporary descriptor (`0x81bf0040` per bank, writer
+`0x1fc31180`), tests presence at offsets 0 and 8 (`0x1fc31710`), derives capacity from a 16-word table at file offset `0xa2d58` through the routine at `0x1fc319e0`, checks a density bit
+below HEART revision 6 (`0x1fc318c8`) and a half-size rule at revision 6 (`0x1fc3196c`), then tests the data lines at two words of each bank (`0x1fc36300`) and, after compaction,
+writes each address at power-of-two offsets below the total and reads them back (`0x1fc36240`); neither touches every word. The capacity table tops out at 2 GiB (`0x01bf0040`, row `0x34`);
+compaction (`0x1fc31aec`) places only banks whose size field is 63, 31, 15, 7, 3, 1 or 0 (2 GiB down to 32 MiB in powers of two) from temporary base `0x40` upwards in 32 MiB units,
+largest bank first, then removes `0x40`; four 2 GiB banks end at base `0x140`, inside the nine-bit field. HEART has room for eight descriptors but the IP30 software addresses four. The
+kernel only reads descriptors: its sizing helper reads the 32-bit word at `0xaff00020 + 4 * bank` and returns `(size field + 1) << 25` when bit 31 is set, else zero; a second helper returns the
+base field shifted left by 25; neither reads the density field. Published capacities (established, owner's guides): Octane 007-3435-004 pp. 54 to 55 allows 32, 64, 128 and 256 MB DIMMs, 64 to
+512 MiB a bank and at most 2 GiB; Octane2 007-4207-002 p. 47 allows DIMMs up to 1 GB, 64 MiB to 2 GiB a bank, at most 8 GiB, the highest-density pair in bank 1; both fill banks from bank 1 without a
+gap with two matched DIMMs per bank. More than 2 GB needs HEART revision F and board 030-1467-001 (two SGI support posts, 1999 and 2000; that board is quoted at 4 GB and required for four-bank DIMMs).
+Published `hinv` captures report totals of 320, 640 (revision D), 1024 (revision F) and 2048 MiB (dual 250 MHz Octane), not banks. In model runs the stock PROM wrote `0x81bf0000 0x81bf0040 0x81bf0080
+0x81bf00c0` for 8 GiB and `0x814f0000 0x814f0010 0x814f0020 0x814f0030` for 2 GiB, `0x819f0000 0x814f0020` for 1536 MiB and `0x814f0000 0x81470010` for 768 MiB; this shows the PROM and kernel
+accept the model's answers, not that the hardware answers so. The PROM writes mode bits 21, 11 and 4 and clears 21 after its RAM probe, writes `0x00084000` to memory refresh (`0x10`) and eight values
+`(index << 16) | 0x21` to the memory mode register (`0x08`); the electrical effect is not established. The R10000's address space (established, R10000 manual v2.0): 40-bit physical address, EntryLo page
+frame number in bits 33:6, uncached attribute on SysAD[59:58] so no physical address bit selects an attribute space, FrameMask clears EntryLo[33:18] when its bits are set. IRIX parks software flags in
+EntryLo[33:32] and masks them with FrameMask `0x0000c000` before the TLB write (inferred, from an emulated Origin-class boot). HEART's bus-error address register carries 40 bits (bits 39:0) per the kernel
+decoder; OpenBSD maps widget w's large window at `w << 36` (inferred), so bits 39:36 select a widget's 64 GiB large window and a 36-bit mask would alias every large window onto widget 0. Unknown: whether
+HEART or Crossbow alias RAM or registers for nonzero 39:36 outside a widget large window, what widget 0's large window overlays, and the answer for absent widgets' large windows; would be settled by a
+bounded uncached read of `w << 36` for absent widgets or a HEART specification.
+
+**Interrupt, counter and start-up expectations (held IRIX 6.5.7 sources).** The PROM zeroes all four processor masks before enabling interrupts, later enables the bus-error source per active processor and the
+exception source for the boot processor; IRIX clears all four again and installs per-processor error and inter-processor sources; both write the interrupt set register for inter-processor requests; the PROM clears
+received requests through the clear register; the kernel clears recorded error causes by writing back what it read. PROM processor-start waits and IRIX microsecond delays poll the counter as an advancing clock, the PROM
+using 12,500,000 ticks as a one-second timeout, so a fixed counter prevents them completing. The PROM reads processor status to select the lowest-numbered active processor as boot master, changes processor-disable bits
+while starting the others and enables cached PROM access after early checks; the firmware reset path requests system reset through the mode register. None establishes reset status bits, timing or reset propagation. The
+processor status register at `0x1ff00080` has widget number in bits 3:0 (Linux `heart.h:230-240`); the 6.5.30 kernel reads its low nibble and puts it in bits 63:60 of PCI 64-bit DMA addresses, and the owner's `hinv` shows one
+fitted processor; the full reset word is unknown. In a 6.5.30 run the SCSI response queue base was `0x8300000020970000`, carrying widget 8. Bridge interrupt packets carry the vector in data bits 7:0 and the set or clear
+choice in bit 8 (Bridge specification pp. 39 to 40 and 117 to 119, Crossbow specification pp. 64 to 65, established); OpenBSD and Linux both select HEART interrupt destination offset `0x80`, and OpenBSD allocates Bridge sources from
+HEART bits 3 to 15.
+
+**MicroLAN (software expectation).** OpenBSD writes a 64-bit command to processor-interface offset `0xb8` packing `(pulse << 10) | (sample << 2)`, polls until bit 1 reports completion and returns bit 0 as the sampled level; its reset
+timing is pulse and sample `(500, 65)`, read bit `(6, 13)`, write one `(6, 110)`, write zero `(80, 30)`, bytes least significant bit first (driver timings, not a specification). The stock 6.5.30 PROM writes `0x82104` to the low 32-bit
+word at `0xbc` and polls its bit 1 (poll at `0xffffffff9fc6d748`); the 32-bit access is a firmware requirement and the low-word reading follows the big-endian layout with no width measurement.
+
+**Widget error registers and the failed-store path (software expectation from disassembly; the published sample transcript is established).** Widget `+0x60` is the 64-bit error type and `+0x68` the error mask; the recognised classes are bits
+0 to 3, 10 to 18 and 20 to 29, forming `0x3ff7fc0f` (IRIX 6.5.7 `heart.h`). The PROM writes that mask and writes all recognised bits back to status after probing (`0xbfc1339c`); the kernel zeroes the mask, reads and writes back status, zeroes
+the 32-bit command word at `+0x44` and writes `0x3ff62c07` to the mask; that read-then-write-back pattern suggests write-one-to-clear and the mask is writable, though the diagnostic table calls status read-only for its generic register test. The
+kernel's handler reads `+0x60` (error type), `+0x44` (common error command), `+0x14` and `+0x1c` (common error address upper and lower words), `+0x90` (PIO read-timeout address), `+0x70` and `+0x78` (PIO error upper and lower values), checking payloads
+only when the matching type or cause validity bits are set. A read to an empty Crossbow port ends in a PIO read time-out (established, *Octane_ide Reference Guide* 108-0217-002 p. 55 transcript: widget 13, `0x900000001d00002c`, widget error type
+`0x8`, captured address with processor number, widget 13, offset 0; ISR `0x8004000000000000`, mask `0x8000000000000000`, cause `0x10000`, CPU Cause bit 14). A write is inferred to fail the same way, by timeout, with type bit 2 ("write request time-out"
+at kernel `0xa8000000203ac8d8`, decode table `0xa800000020423678`, tested at `0xa800000020026014`), type bit 1 "PIO XIO access error" and bit 0 "PIO widget configuration register access error"; the read time-out is type bit 3 (tested at
+`0xa800000020024874`). The failing address latches in `+0x70` (address bits 39:32 in 7:0, processor number in 23:22, read-or-write flag in bit 15 with its sense inferred) and `+0x78` (address bits 31:0), loaded at `0xa800000020024100` and
+`0xa80000002002410c`; for a read time-out it is in `+0x90` (processor in 19:18, widget port in 15:12, address bits 23:12 in 11:0; the sample `0xd000` is widget 13, offset 0). The kernel's guarded-store probe (`0xa80000002001c494` to `0xa80000002001c5dc`)
+with interrupts off reads `+0x60`, stores a doubleword zero at `+0x40` (`sd $zero, 0x40(...)` at `0xa80000002001c4b0`, kseg1 alias of physical `0x18000000`), reads `+0x0`, writes the old `+0x60` back, reads and writes back cause (`0x10040`), reads
+the processor ID as a flush, stores zero of the probed width and flushes with processor-ID and widget-ID reads and a `sync` twice, reads uncached physical address 0 as a barrier, and reports failure if CPU Cause bit 14 is pending or HEART cause bit 16
+is set; it never tests cause bits 40, 41 or 42 or the bus-error address register `0x88`. HEART cause bit 16 is the widget error summary and raises ISR bit 63 (HEART exception; established from the transcript). The PROM zeroes the four masks early
+(`0xbfc15a3c`, `0xbfc329fc`), writes the widget error mask (`0xbfc1339c`), arms bit `59+n` in each present processor's mask (`0xbfc133c0` to `0xbfc133e4`) and ORs bit 63 into the starting processor's mask (`0xbfc13444` to `0xbfc13450`), first clearing cause
+bit 16 if ISR bit 63 is already set (`0xbfc133ec` to `0xbfc13410`); the kernel's reset (`0xa80000002003ed30`) arms `(1 << (n+42)) | (1 << (n+46)) | (1 << (n+59)) | (1 << 63)` for the calling processor and `0xa80000002003edd4` the same four bits for each processor it
+starts, so bit 63 is unmasked after PROM and IRIX initialisation; IRIX dispatches ISR bits 59 and above to its error path (`0xa80000002003fe98` calling `0xa80000002016ed08`). The PROM's mode word has bit 13 set on every path (`0xbfc13344` to `0xbfc1334c`, `0xbfc134fc`
+to `0xbfc13508`, stored at `0xbfc13380`); whether that bit gates widget errors as it gates the memory-error bit is unknown. Linux masks every vector, arms bits 51 to 58 and 63 plus its bus-error bit (59 or 60) on processors 0 and 1, and on a nonzero cause prints
+"HEART ATTACK!" and panics (so a write time-out that sets bit 63 would panic it, inferred); OpenBSD arms only bits 3 to 15 and allocates nothing at level 4. The PROM's error snapshot routine (`0xbfc5bad4`) prints ISR, cause, bus-error, PIU and widget error registers and clears
+(widget part only if cause bit 16 was set); `0xbfc5c030` does the same clear; neither panics. The stock `ide` fails its HEART check-out with "Heart Interrupt Status Register is not 0" when ISR (ignoring the timer bit) is nonzero, prints cause when ISR bit 63 is set and the widget
+error type when cause bit 16 is set, fails on nonzero `+0x10` or `+0x18`, and its widget-error wait polls ISR bit 63 up to 255 times then checks cause bit 16 ("widget_err not set in H cause"). Widget 0's own error vector is ISR bit 58 and widget 15's is bit 57 (Linux and OpenBSD names); a Bridge
+master abort reaches HEART as that interrupt packet, not as a PIO time-out (inferred). The request-timeout register (`+0x28`, low word `+0x2c`): the PROM stores `0x28` in the low word (`0xbfc13454`), the kernel stores `0x9c40` or `0x80` when a debug halfword is set (`0xa80000002003ee58` to
+`0xa80000002003ee70`), the owner read returned `0x28`; the kernel's attach reads the word and writes `0x80` only if the value is lower (held 6.5.7 `giobr.c` lines 793 to 804). Its unit, whether it times writes and which chip times a dropped write are unknown. Unknown: the interval between a refused store and its report; whether `+0x70`
+and `+0x78` hold the full 40-bit address of a store stopped at an empty widget; whether a second error overwrites or is dropped; whether type bits clear by write-one; reset values; the power-on mask; which processor is chosen when several have bit 63 armed; whether the Crossbow also sets a link or widget-0 status bit for a request to a dead
+link; the width of other stores and reads at `+0x40` (`+0x40` takes a 64-bit zero store in the kernel probe; its read is never issued there).
+
+**DMA path and coherence (published documents).** The Bridge specification rev 4.0 (revision-D silicon, sections 4.3 and Figure 4, printed pp. 57 to 66) divides 32-bit PCI DMA addresses into local space below 1 GiB (apart from a per-device flush window at `0x3fff0000` to `0x3fffffff`), page-translated space from 1 to 2 GiB and a 2 GiB direct window
+above `0x80000000`; in the direct window the map register supplies the destination widget and upper Crosstalk address bits and the low 31 bits pass through; when the map's upper address field is zero and its 512 MiB offset bit is set the Bridge adds `0x20000000`; the initiating device's register selects direct-window byte swapping and coherent attributes
+(pp. 41 to 43, 58, 61, 65 to 66). OpenBSD limits DMA allocations to the first 2 GiB, maps a physical address into the direct window by adding `0x80000000` and programs the map for widget 8 with the 512 MiB offset bit clear, so PCI `0xa0000000` reaches Crosstalk `0x20000000` (`ip30_machdep.c` 142-148, `xbridge.c` 1988-1995, 2048-2068). The IRIX 6.5.7 PROM instead
+programs a direct map for HEART with the offset enabled, so PCI `0x80000000` reaches Crosstalk `0x20000000` (`bridge.c` rev 1.87 lines 109-129, 908-929; `IP30.c` rev 1.115 lines 1020-1079); 6.5.30 has not been shown doing either. The Octane Technical Report (pp. 2-15 to 2-19) identifies HEART as the memory and Crossbow interface and assigns I/O-to-memory coherence monitoring to
+its processor interface unit; it gives no accepted-address list, read response generation or coherence and error protocol. HEART's returned coherency state, duplicate tags and reset straps are unknown.
+
 ## Behaviour checklist
 
 | Section | Answer |
