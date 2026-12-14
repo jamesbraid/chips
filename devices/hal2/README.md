@@ -17,7 +17,8 @@ Specification rev 1.4 (the one part of the system documentation that talks about
 `hal2.h` (commit `db2ddb871435`) and NetBSD `sys/arch/sgimips/hpc/haltwo.c` and `haltworeg.h` (commit `07004b2a9dac`). The `a2_dd.o` objects of the
 IP26 and IP28 builds (SHA-256 `1d231649…` and `a698e53f…`, 64-bit) were not read; the IP22 object is 32-bit. The earlier statement in
 [audio-drivers.md](../../software/kernel/audio-drivers.md) that no A2 object is held was wrong: it sits in the 6.5 base set's IP22 directory, not the 6.5.22 or 6.5.30 trees.
-The converter parts behind the codec ports are **unknown**: no source names them.
+The converter parts for the Challenge and Onyx Audio/Serial Option's HAL2 module are named by a published manual (below); the Indy and Indigo2
+modules are described there as functionally equivalent, but no source names their parts.
 
 ## Where it sits
 
@@ -202,13 +203,32 @@ Added from the public HPC3 specification and the Linux and NetBSD drivers. Label
 
 - The reset value of every register, and the state of `dma_end`, `dma_drv` and the generators before any software runs.
 - Which `cfgdma` word the chip needs (see above); what `ds_16` does to HAL2's data path.
-- The converter parts behind the codec, the AES chips' register bits, the synth block (`synth` and `synth_c` are untouched by every shipped binary read here) and the unix timer.
+- The converter parts of the Indy and Indigo2 modules (named only for the Audio/Serial Option module, above), the AES chips' register bits, the synth block (`synth` and `synth_c` are untouched by every shipped binary read here) and the unix timer.
 - The channel assignment of the AES receiver (inferred channel 2) and whether the audio module on the Indigo2 differs from the Indy's beyond the revision.
 - The byte order for a little-endian CPU (above).
-- Which jack input select 1 is, the headphone volume window's range, and when a PBUS channel's buffer pointer advances (see
+- Which jack input select 1 is (the manual below makes it the line input, by elimination), the headphone volume window's range, and when a PBUS channel's buffer pointer advances (see
   "Recording, stopping and the volume ranges"). Routes tried: the HPC3 specification, Linux `hal2.c` and `hal2.h`, NetBSD
   `haltwo.c` and `haltworeg.h`; no HAL2 specification is held.
 - The IP26 and IP28 `a2_dd.o` objects, which differ from the IP22 one in word size, were not compared.
+
+## What the published manual adds
+
+*Audio/Serial Option User's Guide*, document 007-2645-001 (1995), pp. 3, 9-13 and 40-41, describes an audio module built around HAL2 for Challenge and Onyx
+systems, whose audio the manual calls "functionally equivalent" to the Indigo2's and Indy's. It is a published hardware description, so these are
+**established** for that module and **inferred** for the Indy and Indigo2 modules (same chip, parts not named for those boards):
+
+- HAL2 is a 1 micron, 28K-gate CMOS gate array holding the data path and control logic between the PBUS and the audio devices.
+- Two Crystal CS4216 stereo codecs (A and B; 16-bit 64x-oversampling delta-sigma converters with programmable input gain and input switching), a CS8401
+  AES3 transmitter and a CS8411 AES3 receiver, a headphone gain circuit, a microphone input circuit and a four-channel-mode relay. The devices attach
+  to HAL2 over three-wire serial interfaces.
+- In two-channel mode codec A's DAC is the analog output and codec B's ADC the analog input (line or microphone, by software). In four-channel mode both
+  codecs run at one rate, codec A's ADC takes the line input, codec B's ADC the microphone input, and codec B's DAC drives the headphone jack at line level.
+- Three independent clock generators (AES out, analog in, analog out), each choosing among a 44.1 kHz master, a 48 kHz master and the clock recovered by the AES
+  receiver, and scaling it by a rational fraction (Bresenham's algorithm). Each audio device has its own DMA channel and clock generator.
+- Serial digital: up to 24-bit samples; input rates 30 to 50 kHz, the rate carried in the stream and usable as the clock source for analog in, analog out
+  and digital out; output rates 32, 44.1 and 48 kHz (or the input rate) and divisors of them.
+
+It gives no register, reset, interrupt or error behaviour, so none of the Unknown items about those is settled by it.
 
 ## Sources
 
@@ -273,7 +293,8 @@ module is owned).
   right (the little-endian-CPU order is unknown: [DMA byte order](#dma-byte-order-with-a-little-endian-cpu)). The gain, attenuation and rate
   arithmetic is under [Recording, stopping and the volume ranges](#recording-stopping-and-the-volume-ranges) and
   [Clocks and sample rates](#clocks-and-sample-rates).
-- **Unknown**: the converters' resolution and the headphone volume window's range and zero (the converter parts are not named by any source).
+- **Established** (manual, below): the codec converters are 16-bit 64x-oversampling delta-sigma and the AES paths carry up to 24 bits per sample; the sample rates a module offers include 8, 11.025, 16, 32, 44.1 and 48 kHz and others, from Bresenham-style rational dividers.
+- **Unknown**: the headphone volume window's range and zero (the manual gives no register values).
 
 ## Errata and driver workarounds
 
@@ -290,10 +311,12 @@ module is owned).
 - **Software expectation** ([Where it sits](#where-it-sits)): HAL2 is on PBUS PIO windows 0 to 3 of the first HPC3 (`0x1fbd8000` plus `0x400` each) and uses PBUS DMA
   channels 0 to 3: codec output on 0, codec input on 1, the AES transmitter on 3 and, inferred, the AES receiver on 2. Its interrupt is the shared
   HPC3 DMA line, local 1 bit 4 of INT2 or INT3.
-- **Inferred**: the relay pin (`relay_c`, written 1 by every driver) is the headphone-mode relay (a diagnostic comment); the jacks behind codec input select 1 and
-  the headphone volume window are unknown.
+- **Established** (manual, below, for the Audio/Serial Option module; **inferred** for the Indy and Indigo2): the relay pin (`relay_c`, written 1 by
+  every driver) is the four-channel-mode switching relay, which in four-channel mode routes codec B's output to the headphone jack at line level and
+  lets the microphone jack carry line-level input. The jack behind codec input select 1 is therefore the line input (codec B's input is "selectable
+  from either the line or microphone inputs"; Linux's select 0 is the microphone). The headphone volume window's range is unknown.
 - The audio module is on the Indy and Indigo2 boards; a server board with no module reads `rev` = `0xffff` (inferred, a diagnostic comment). The
-  converters and AES chips behind HAL2 are not named by any source, and the board schematic is not held; it would settle them.
+  converters and AES chips behind HAL2 on the Audio/Serial Option module are in the next section; the Indy and Indigo2 board schematic is not held.
 
 ## Behaviour checklist
 
