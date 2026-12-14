@@ -35,7 +35,7 @@ Handler `0xffe14464`. Its argument count selects a jump-table case; the no-argum
 | Piece | Format or value | Where |
 |---|---|---|
 | head | `rack: %03d, slot: %02d, partition: ` with rack from accessor 1 and slot from accessor 2 | `0xffe23f8c`, `0xffe144ee` |
-| partition | `N/A, ` when the type byte is `0x44` or `0x52`; otherwise `none, ` for 0, `?, ` for 255 or more, `%d, ` for 1 to 254 | `0xffe23fb0` to `0xffe23fc1`, `0xffe1451c` to `0xffe14574` |
+| partition | `N/A, ` when the type byte is `0x44` or `0x52` (`brick partition` on a router or I/O brick is refused; for an I/O brick the 1.44.0 package's own text is `INFO: can't set partition on I/O brick (it is acquired from attached C-brick)`); otherwise `none, ` for 0, `?, ` for 255 or more, `%d, ` for 1 to 254 | `0xffe23fb0` to `0xffe23fc1`, `0xffe1451c` to `0xffe14574` |
 | `type: ` | literal | `0xffe23fc6` |
 | prefix | for type `0x31` or `0x32` only: `T1-` or `T2-`, then the name of the second type byte (`0xffe55b88`) | `0xffe23fcd`, `0xffe145a6` to `0xffe145e8` |
 | name | label for the type byte, table below | `0xffe61018` |

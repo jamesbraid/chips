@@ -127,6 +127,7 @@ task 6 general requests (agreement).
 | `0x5` | `sc_version`, `iobrick_sc_version` | `L1_REQ_FW_REV` | E / agreement |
 | `0x8` | `iobrick_get_sys_snum` | `L1_REQ_SYS_SERIAL` | E / agreement |
 | `0x9` | `elsc_partition_get`, `peer_iobrick_partition_get` | `L1_REQ_PARTITION_GET` | E / agreement |
+| `0xb` | sent by the stock IP35 PROM 6.210 only (two routines, entries `0x1fc57398` and `0x1fc5e878`), not by the kernel | none | partition-record flag: a two-bit non-volatile field whose nonzero answer makes the PROM fetch a record from the L2 and then send `0x1006`; the answer is `0` on a one-chassis machine (software expectation, PROM listing; that it is the PROM side of the `partdb` and `partmgr` path is inferred, see [partitioning](../../platforms/ip35/partitioning.md)) |
 | `0xa` | `sc_portspeed_get`, `peer_iobrick_portspeed_get` | `L1_REQ_PORTSPEED` | E / agreement |
 | `0xc` | `iobrick_attached_bricks` | none | E; role from the routine name (I) |
 | `0xe` | `elsc_slab_get` | none | E; role from the routine name (I) |
