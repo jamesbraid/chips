@@ -5,17 +5,17 @@
 **The DM8 is a commercial off-the-shelf audio design, not an SGI ASIC board.** Grade: controller **established**; "an M-Audio
 Revolution 7.1 under an SGI name" **inferred** (strong). Other names: DM8, "Iris Audio Processor: version MAD" (the `mad` driver), the ICE1724 (Envy24HT) audio controller, an M-Audio Revolution 7.1 under an SGI name, and the audio card seen in Tezro and Origin 350 captures behind the PCI-to-PCI bridge. Chip detail: [devices/ice1724](../ice1724/README.md). The evidence, in order of weight:
 
-1. **Established.** The IRIX 6.5.30 driver for it, `mad_dd.o` (IP35 build, SHA-256
+1. **Software expectation.** The IRIX 6.5.30 driver for it, `mad_dd.o` (IP35 build, SHA-256
    `905a72a73b0351378bc32c265ddae66b4f9f696b31e0eb9d65993acba78c1518`), registers for PCI vendor `0x1412`, device `0x1724` in
    `mad_init` (`0x0`: `li a0,5138`, `li a1,5924`). `1412:1724` is the VIA/IC Ensemble ICE1724 (Envy24HT) in the public PCI ID
    list (pci.ids 2026.09.23).
 2. **Established.** The SGI note *Important Note SGI DMediaPro DM8 PCI Audio Operation*, 007-4077-001 (2004), p. 2, shows the
    Linux enumeration of the board as `Multimedia audio controller: IC Ensemble Inc ICE1724 [Envy24HT] (rev 01)` and a loaded
    module `mad_dd`. The IRIX side reports it as `Iris Audio Processor: version MAD revision 1, number x` (same note, p. 2).
-3. **Established.** `mad_create_subsys` (`0x1e4`) reads PCI config `0x2e` (sub-device ID, 2 bytes) and tests it against `0x3630`
+3. **Software expectation.** `mad_create_subsys` (`0x1e4`) reads PCI config `0x2e` (sub-device ID, 2 bytes) and tests it against `0x3630`
    (`0x28c`..`0x294`). `1412:3630` is "M-Audio Revolution 7.1" under the ICE1724 entry in the public PCI ID list; the Linux driver's
    constant for the same card is `VT1724_SUBDEVICE_REVOLUTION71 = 0x12143036` (`revo.h`, Linux 7.2-rc7).
-4. **Established.** The code that follows for that match is the public Revolution 7.1 hardware recipe: GPIO bit-banged serial
+4. **Software expectation.** The code that follows for that match is the public Revolution 7.1 hardware recipe: GPIO bit-banged serial
    control of two converters on chip selects 5 and 6 with chip addresses 1 and 3, a mute line on GPIO 22, an I2C EEPROM at `0xa0`.
    The function names carry the vendor's board name: `mad_init_revolution` (`0x2b2c`) and the table `mad_revo_logtolin`
    (`0x1fa8`). Detail: [devices/ice1724](../ice1724/README.md).
@@ -65,7 +65,7 @@ Machine support, graded separately:
 
 ## What the IRIX driver expects (`mad_dd.o`, IP35 build)
 
-Register-level tables and byte-lane rule: [devices/ice1724](../ice1724/README.md). Summary, all **established** unless marked:
+Register-level tables and byte-lane rule: [devices/ice1724](../ice1724/README.md). Summary, all **software expectation** unless marked:
 
 - **Probe.** `1412:1724`; attach at `mad_attach` (`0x14c`) maps BAR0 32 bytes and BAR1 128 bytes, sets latency timer all ones,
   PCI priority 1, then `mad_create_subsys`.
@@ -97,7 +97,7 @@ Register-level tables and byte-lane rule: [devices/ice1724](../ice1724/README.md
 | AKM AK4381 | front stereo DAC | not given | driver sequence vs public driver | inferred |
 | AKM AK4355 | six-channel DAC | not given | same | inferred |
 | AKM AK5380 | line/mic ADC | not given | secondary reviews only; no software path | unknown. Settled by: a photograph of the board's converter package marking, or a parts list; no driver reads the ADC, so no binary route exists |
-| 24Cxx-style I2C EEPROM at 8-bit address `0xa0` | board configuration | not given | `mad_read_eeprom` (`0x2d50`) | established as a device at that address; part unknown. `mad_read_eeprom` reads 19 bytes at word addresses 0 to 0x12 through `mad_i2c_read` (routine fact tool). Settling test: read `mad_i2c_read` to see whether it sends one address byte (then the part is a 24C01 to 24C16 class device) or two; the exact part needs a photograph of the board's EEPROM marking or a parts list |
+| 24Cxx-style I2C EEPROM at 8-bit address `0xa0` | board configuration | not given | `mad_read_eeprom` (`0x2d50`) | software expectation as a device at that address; part unknown. `mad_read_eeprom` reads 19 bytes at word addresses 0 to 0x12 through `mad_i2c_read` (routine fact tool). Settling test: read `mad_i2c_read` to see whether it sends one address byte (then the part is a 24C01 to 24C16 class device) or two; the exact part needs a photograph of the board's EEPROM marking or a parts list |
 
 ## Checks against the controller datasheet
 
@@ -133,3 +133,26 @@ and the controller's clock and DMA rules. Applied to this board:
 | SGI part number, and whether SGI changed anything | SGI parts lists, or a board photograph |
 | Whether the Fuel and Octane support are real (driver present, board unlisted) | a Fuel or Octane hinv capture that shows the MAD line; the Fuel one exists as a user report |
 | The AC'97 path's board | none in these media; could be an earlier or other-OEM board |
+
+## Behaviour checklist
+
+The board has no ASIC of its own, so its behaviour is its controller's plus the converter wiring; the rows point at the controller page where that holds.
+
+| Section | Answer |
+|---|---|
+| register map | [ICE1724 registers](../ice1724/registers.md) and, for the converters, [AK4381](../ak4381/README.md#register-map) and [AK4355](../ak4355/README.md#register-map) |
+| reset values | [Reset and power](../ice1724/README.md#reset-and-power) and [the converters' reset values](../ak4381/README.md#reset-values) |
+| bring-up sequence | [What the IRIX driver expects](#what-the-irix-driver-expects-mad_ddo-ip35-build) (setup order) |
+| interrupts | [What the IRIX driver expects](#what-the-irix-driver-expects-mad_ddo-ip35-build) (none; position is polled) and [ICE1724 interrupts](../ice1724/README.md#interrupts) |
+| DMA and descriptor formats | [What the IRIX driver expects](#what-the-irix-driver-expects-mad_ddo-ip35-build) (three streams) and [ICE1724 DMA](../ice1724/README.md#interleaved-and-stereo-dma) |
+| byte order | [Windows and byte lanes](../ice1724/README.md#windows-and-byte-lanes) |
+| error behaviour | [ICE1724 error behaviour](../ice1724/README.md#error-behaviour) and the driver's error handler in [What the IRIX driver expects](#what-the-irix-driver-expects-mad_ddo-ip35-build) |
+| timing and ordering | [What the IRIX driver expects](#what-the-irix-driver-expects-mad_ddo-ip35-build) (rate change order) and [ICE1724 converter timing](../ice1724/README.md#converters-on-the-gpio-port-revolution-path) |
+| revision differences | [Chips on the board](#chips-on-the-board) (controller revision 1; SGI changes unknown, route in [Unknowns](#unknowns-and-what-would-settle-them)) |
+| software expectations | [What the IRIX driver expects](#what-the-irix-driver-expects-mad_ddo-ip35-build) |
+| pixel formats and arithmetic | Not applicable: an audio board with no pixels; the sample word layout is on [the ICE1724 page](../ice1724/README.md#interleaved-and-stereo-dma) |
+| algorithms | [Output gain table](../ice1724/README.md#output-gain-table) and the rate table on [the ICE1724 page](../ice1724/README.md#converters-on-the-gpio-port-revolution-path) |
+| errata and driver workarounds | [Checks against the controller datasheet](#checks-against-the-controller-datasheet) and [ICE1724 datasheet defects](../ice1724/README.md#datasheet-defects-and-the-working-reading-for-each) |
+| board wiring | [Product facts](#product-facts) (rear panel) and [GPIO pins and the converter bus](../ice1724/README.md#gpio-pins-and-the-converter-bus) |
+
+Checklist: complete
