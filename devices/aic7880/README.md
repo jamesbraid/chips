@@ -25,7 +25,7 @@ The defs unit ([registers.md](registers.md), from `registers.toml`) maps every r
 No AIC-7880 book is held, so the map is the AIC-7870 map applied to the AIC-7880 and every register fact is inferred. The two parts are related by the following, in order of strength.
 
 - **The ID (established).** The book gives device ID 0x7078 and says the high byte may change by a metal change or by a value loaded after reset (PDF 108, 132). The public Linux driver's PCI ID table names 0x9004:0x7078 the AIC7870 and 0x9004:0x8078 the AIC7880, and gives the AIC-7880 the AIC-7870 feature set plus Ultra transfers. The shipped IRIX kernel module for the O2 registers vendor 0x9004 with devices 0x8078 and 0x8178 in its initialisation routine (the whole routine read in the IP32 `adp78.o` object, `adp78init`, a table of two PCI registrations). 0x8178 is the ID the Linux table gives an add-in board with the same chip family. Which of the two the O2's chips report is not recorded in any capture held here, so the `DEVICEID` reset value is inferred.
-- **What differs (inferred).** The device ID's high byte, the revision (the book gives 0x01 and an O2 console capture reports 0x00), and Ultra SCSI: `SXFRCTL0` bit 5 `FAST20`, which the AIC-7870 book calls not used, is established for this chip by the Linux register file (the AIC-7880 feature set adds Ultra) and by the shipped IRIX driver, whose `Ph_ClearFast20Reg` in the IP32 `adphim.a` clears it together with the per-target Ultra enable byte in scratch RAM. The Linux rate table pairs `SCSIRATE` `SXFR` values 0, 1 and 2 with `FAST20` (software expectation, inferred); whether the 20 MHz input clock differs is unknown. The Linux file also names registers at 0x1a and 0x1b for other chips that the book calls spare.
+- **What differs (inferred).** The device ID's high byte, the revision (the book gives 0x01 and an O2 console capture reports 0x00), and Ultra SCSI: `SXFRCTL0` bit 5 `FAST20`, which the AIC-7870 book calls not used, is a software expectation for this chip, from the Linux register file (the AIC-7880 feature set adds Ultra) and by the shipped IRIX driver, whose `Ph_ClearFast20Reg` in the IP32 `adphim.a` clears it together with the per-target Ultra enable byte in scratch RAM. The Linux rate table pairs `SCSIRATE` `SXFR` values 0, 1 and 2 with `FAST20` (software expectation, inferred); whether the 20 MHz input clock differs is unknown. The Linux file also names registers at 0x1a and 0x1b for other chips that the book calls spare.
 - **IRIX.** The driver reaches the chip through Adaptec's hardware interface module in the IP32 `adphim.a` (`Ph_LoadSequencer`, `Ph_EnableNextScbArray`, `PH_ScbSend`, `PH_ScbCompleted`). `Ph_ClearFast20Reg` (the `SXFRCTL0` bit 5 clear above) was read in the shipped object. The initialisation and reset path of the same module was read in the IRIX source and is written up in [What the shipped drivers do](#what-the-shipped-drivers-do). The shipped IP30, IP27 and IP35 kernel object lists hold no `adp78` or `adphim` object (the Octane's SCSI object is `ql.o`), so the Octane does not use this driver (inferred).
 
 ## Register window
@@ -306,11 +306,11 @@ The sequencer keeps return addresses in a read-only port at `0x6f`, `STACK` (reg
 
 ## What the shipped drivers do
 
-The O2's Windows NT miniport (`aic78xx.sys`, a 49,712-byte MIPS little-endian image, base address `0x10000`) and the IRIX module `adphim` are two builds of Adaptec's same hardware interface module, with the same routine names (`PH_InitHA`, `Ph_ResetSCSI`, `Ph_ResetChannel`, `PH_ScbSend`, `Ph_OptimaEnque`). Addresses below are NT image virtual addresses. Each routine named was read in full from the disassembly, so the sequences are established for the NT driver. Where the IRIX source agrees, it is noted.
+The O2's Windows NT miniport (`aic78xx.sys`, a 49,712-byte MIPS little-endian image, base address `0x10000`) and the IRIX module `adphim` are two builds of Adaptec's same hardware interface module, with the same routine names (`PH_InitHA`, `Ph_ResetSCSI`, `Ph_ResetChannel`, `PH_ScbSend`, `Ph_OptimaEnque`). Addresses below are NT image virtual addresses. Each routine named was read in full from the disassembly, so the sequences are software expectations of the NT driver. Where the IRIX source agrees, it is noted.
 
 ### Initialisation after the first reset pass
 
-`PH_InitHA` (0x10b34) runs this sequence (established, NT; the IRIX `PH_InitHA` has the same steps in a slightly different order):
+`PH_InitHA` (0x10b34) runs this sequence (software expectation, NT; the IRIX `PH_InitHA` has the same steps in a slightly different order):
 
 1. Write `HCNTRL` = `0x04` (pause).
 2. If the "init needed" flag (flags word at offset `0x0c` in the driver's configuration block, bit 7) is set, download the sequencer program.
@@ -319,16 +319,16 @@ The O2's Windows NT miniport (`aic78xx.sys`, a 49,712-byte MIPS little-endian im
 5. `DISCON_OPTION` bytes at scratch `0x30` and `0x31` written 0. With "init needed": `SCSIID` = the adapter's own ID, then `Ph_ResetChannel` (0x12bf4): `SCSISEQ` 0, `CLRSINT0` and `CLRSINT1` `0xff`, `SXFRCTL0` = `0x12` (`CLRSTCNT`, `CLRCHN`), `SXFRCTL1` = the parity and timeout bits from the flags word (bits 5:3) or'd with `0x06` (`0x07` when flags bit 12 is set), `DFCNTRL` = 1, `SIMODE1` = `0xa4` (selection timeout, SCSI reset and SCSI parity error enables), a per-target clear loop, `SCBPTR` = 0. Then, only if the "reset bus" flag (bit 6 of the flags word) is set, `Ph_ResetSCSI` (0x13094, below) followed by `Ph_CheckSyncNego` (0x12d1c), which zeroes the 16 per-target rate bytes at scratch `0x20` to `0x2f` (with the flag clear, the driver clears flags bit 16 instead).
 6. With "init needed" only, read `SBLKCTL` and write it back with bits 7:6 cleared (the diagnostic LED bits). Always, then: `SEQCTL` = `0x32` (`FAILDIS`, `FASTMODE`, `SEQRESET`), `SEQADDR0` = 0, `SEQADDR1` = 0, `BRKADDR1` = `0x80` (`BRKDIS`), `DSPCISTATUS` = the FIFO threshold shifted left 6 (`0xc0` for threshold 3), `SXFRCTL0` = `0x80` (`DFON`), scratch `0x32` and `0x33` = the complement of the allowed-disconnect bytes, then `HCNTRL` = `0x02` (unpause with interrupts enabled). The unpause write keeps `PAUSE` set if `INTSTAT` bits 3, 2 or 0 are set when it is made.
 
-After the first reset pass ends (the delay routine's return), the driver's next accesses are `Ph_CheckSyncNego` (scratch `0x20` to `0x2f` zeroed), then the `SBLKCTL` read and write and the writes in step 6, in that order. In that window it does not read `SSTAT0`, `SSTAT1`, `SCSISIGI`, `SCSIBUSL`, `SCSISEQ` or `SXFRCTL0`. The only reads are `SBLKCTL` once (any value; only bits 7:6 are changed), `HCNTRL` while pausing and unpausing, and `INTSTAT` after a pause. The one `SSTAT1` read in the whole reset is inside `Ph_ResetSCSI`, whose result only has bit 4 cleared before it is written back to `CLRSINT1`. A model therefore needs no particular bus-state value here. It must return `PAUSE` set on `HCNTRL` after a pause write and `INTSTAT` bits 3, 2 and 0 clear for the unpause to take effect (established for what the driver reads; the model's values are a model decision).
+After the first reset pass ends (the delay routine's return), the driver's next accesses are `Ph_CheckSyncNego` (scratch `0x20` to `0x2f` zeroed), then the `SBLKCTL` read and write and the writes in step 6, in that order. In that window it does not read `SSTAT0`, `SSTAT1`, `SCSISIGI`, `SCSIBUSL`, `SCSISEQ` or `SXFRCTL0`. The only reads are `SBLKCTL` once (any value; only bits 7:6 are changed), `HCNTRL` while pausing and unpausing, and `INTSTAT` after a pause. The one `SSTAT1` read in the whole reset is inside `Ph_ResetSCSI`, whose result only has bit 4 cleared before it is written back to `CLRSINT1`. A model therefore needs no particular bus-state value here. It must return `PAUSE` set on `HCNTRL` after a pause write and `INTSTAT` bits 3, 2 and 0 clear for the unpause to take effect (software expectation for what the driver reads; the model's values are a model decision).
 
 ### The reset-bus flag and the delay after a bus reset
 
-The reset-bus flag is bit 6 of the flags word at offset `0x0c` of the driver's configuration block (the IRIX header names it `ResetBus`: "reset the SCSI bus at first initialisation"). It is not set from `INTSTAT`, from a sequencer interrupt code or from an `SSTAT` bit. It has two setters in the NT driver (established, NT; the IRIX driver sets the same field unconditionally in its attach routine):
+The reset-bus flag is bit 6 of the flags word at offset `0x0c` of the driver's configuration block (the IRIX header names it `ResetBus`: "reset the SCSI bus at first initialisation"). It is not set from `INTSTAT`, from a sequencer interrupt code or from an `SSTAT` bit. It has two setters in the NT driver (software expectation, NT; the IRIX driver sets the same field unconditionally in its attach routine):
 
 - **Find-adapter routine** (0x1a794, 0x1a8a8 to 0x1a8e4). After it fills the configuration (`PH_GetConfig`, 0x10560) and calls `PH_GetBiosInfo` (0x156cc), it sets the flag when that call returned non-zero and clears it otherwise. `PH_GetBiosInfo` returns `0xff` unless `HCNTRL` bit 0 reads clear and the SCB bytes 0 to 3 and `0x10` to `0x13` of the page selected by `SCBPTR` = 2 are both non-zero and not `0xffffffff`, which is how a SCSI BIOS hands over an initialised controller. With no SCSI BIOS (the O2 case) the SCB RAM reads zero, so the flag is set, and the first initialisation resets the bus. This is a first-time-through flag in effect.
 - **The reset-bus entry point** (`AIC78XXResetScsiBus`, 0x18db4, called by the port driver). It sets the flag unconditionally and calls `PH_Special` (0x12740) with code 2. That code runs the hard-reset routine `Ph_HaHardReset` (0x168d8): pause, `CLRINT` = `0x0f`, flush the queued SCBs, `Ph_ResetSCSI` and `Ph_CheckSyncNego` (because the flag is set), `Ph_ResetChannel`, then `SEQADDR0` and `SEQADDR1` = 0 and unpause. The entry point then runs its clean-up (0x194dc) and tells the port driver the bus was reset.
 
-`Ph_ResetSCSI` (0x13094) saves SCB bytes `0x10` and `0x11`, writes them `0xff` and `0x00`, writes `SEQADDR0` = 4, clears them, `CLRINT` = `0x0f`, writes `SCSISEQ` = 1 (assert SCSI reset), unpauses, polls `HCNTRL` for `PAUSE`, writes `SCSISEQ` = 0, clears the reset interrupt in `CLRSINT1` (`0x20`), reads `CLRSINT1`, writes `CLRSINT0` = `0xff`, `CLRSINT1` = the value read with bit 4 cleared, `CLRINT` = 5, then calls the delay routine with 4000, restores the saved SCB bytes and sets `SIMODE1` (established, NT).
+`Ph_ResetSCSI` (0x13094) saves SCB bytes `0x10` and `0x11`, writes them `0xff` and `0x00`, writes `SEQADDR0` = 4, clears them, `CLRINT` = `0x0f`, writes `SCSISEQ` = 1 (assert SCSI reset), unpauses, polls `HCNTRL` for `PAUSE`, writes `SCSISEQ` = 0, clears the reset interrupt in `CLRSINT1` (`0x20`), reads `CLRSINT1`, writes `CLRSINT0` = `0xff`, `CLRSINT1` = the value read with bit 4 cleared, `CLRINT` = 5, then calls the delay routine with 4000, restores the saved SCB bytes and sets `SIMODE1` (software expectation, NT).
 
 **The delay routine** `Ph_Delay` (0x14f6c) takes the base address and a round count. It saves SCB bytes `0x10` and `0x11`. Each round it writes SCB byte `0x10` = `0x54`, byte `0x11` = `0x0b`, `SEQADDR0` = 4, `SEQADDR1` = 0, unpauses, polls `HCNTRL` until `PAUSE` reads set (no limit), and writes `CLRINT` = 1. It restores the SCB bytes at the end. Its exit condition is a round counter reaching the argument, 4000. It has no time source, no `INTSTAT` or `SSTAT` test, and no scratch or queue test: the only status it reads is `HCNTRL` (and `INTSTAT` inside the unpause). Its only caller is `Ph_ResetSCSI`. That routine is called from `PH_InitHA` and `Ph_HaHardReset` (both only when the reset-bus flag is set), and from the SCSI-reset interrupt handler (`Ph_IntSrst`, 0x12ac8), the bad-sequencer handler (`Ph_BadSeq`, 0x13220) and two `PH_Special` codes, whose conditions were not read. A pass is therefore 4001 `SEQADDR0` writes (the one before the reset plus 4000). It entered from initialisation through `PH_InitHA` (called by the miniport's initialise routine, 0x18688) and from the reset-bus entry above. Each round needs the sequencer at address 4 to pause itself; a model that does not run the sequencer must set `HCNTRL.PAUSE` on every unpause with `SEQADDR` = 4, or the poll never ends. The meaning the sequencer gives to the `0x54` and `0x0b` bytes is not read (unknown).
 
@@ -336,7 +336,7 @@ The reset-bus flag is bit 6 of the flags word at offset `0x0c` of the driver's c
 
 ### Queueing an SCB
 
-The routine that starts queued commands (0x1630c) does the following for each SCB (established, NT). It reads `HCNTRL`, writes it back with `PAUSE` set and polls until `PAUSE` reads set, then calls the enqueue routine (`Ph_OptimaEnque`, 0x172f0), then writes `HCNTRL` back to the value it read (the write keeps `PAUSE` set if `INTSTAT` bits 3, 2 or 0 are set). The enqueue routine, in order:
+The routine that starts queued commands (0x1630c) does the following for each SCB (software expectation, NT). It reads `HCNTRL`, writes it back with `PAUSE` set and polls until `PAUSE` reads set, then calls the enqueue routine (`Ph_OptimaEnque`, 0x172f0), then writes `HCNTRL` back to the value it read (the write keeps `PAUSE` set if `INTSTAT` bits 3, 2 or 0 are set). The enqueue routine, in order:
 
 1. Stores the SCB's bus address, as one 32-bit store, into the host SCB array entry for the SCB's index (array base plus four times the index). The address is the one the driver's record holds for the SCB, taken with a fixed 40-byte adjustment to the start of the SCB. The CPU is little-endian, so the entry is in memory least-significant byte first, and the driver does not swap it. Whether `0x40000000` is part of the value is decided where the record's address is filled in, which was not read.
 2. Stores the SCB pointer in the driver's own table.
@@ -344,6 +344,68 @@ The routine that starts queued commands (0x1630c) does the following for each SC
 4. Reads the scratch RAM byte at offset `0x41`, adds one, and writes it back. This is the last store, so the array entry and the queue-in byte are written before the doorbell.
 
 The queue-in array is cleared with `0xff` in all 256 bytes.
+
+## Reset
+
+All reset facts are from the AIC-7870 book and so inferred for the AIC-7880 (PDF 61, 98 to 99, 137, 139 to 140).
+
+- `CHIPRST` in `HCNTRL`, like PCI `RST#`, stops the sequencer and any active DMA, clears the interrupt causes and the FIFO control, and leaves the sequencer paused. `HCNTRL` reads `0x05` (`PAUSE` and `CHIPRST`, with `CHIPRSTACK` after the reset completes), `SEQCTL` reads `0x90` and `SEQADDR` and the host address registers read zero. `HCNT0` to `HCNT2` list an init value of `00`.
+- Per-register reset values are in the defs unit ([registers.md](registers.md)). The registers whose book entries conflict or depend on a pin are listed under [Complete register map](#complete-register-map).
+- Unknown: the reset value of the O2's `HCNT` bytes on the fitted chip, and whether scratch RAM, SCB RAM and sequencer RAM keep their contents through `CHIPRST` or `RST#`. An AIC-7880 book, or a read of scratch RAM after a reset taken before firmware writes it, would settle both. The NT driver does not rely on retention: it writes the scratch bytes it needs at start (see [Host memory structures](#host-memory-structures)).
+
+## Byte order
+
+- The PCI configuration header is little-endian PCI fields. The functional registers are byte addressed: `0x88` to `0x8b` hold host address bits 31:0 least significant byte first, `0x8c` to `0x8e` hold count bits 23:0, and sequencer instruction bytes are uploaded least significant byte first (inferred; AIC-7870 book PDF 99 and 139 to 140; Linux `aic7xxx_core.c` program download).
+- On the O2 the chip sits behind the MACE PCI bridge, which presents sub-word accesses with the address XOR rule on the CPU side (byte at `p ^ 3`, halfword at `p ^ 2`, words unchanged) and no value swap. The rule and its grades are on [the MACE base page](../../platforms/ip32/mace-base.md#cpu-programmed-io). A driver or model therefore addresses register `r` at CPU offset `r ^ 3` for byte accesses (inferred; the guide gives the rule, no AIC-7880 read was taken).
+- Bus-master memory seen by the chip is the byte-swapped view for ordinary DMA and the native view otherwise ([bus-master memory windows](../../platforms/ip32/mace-base.md#bus-master-memory-windows)). The host-memory arrays below are therefore words the little-endian NT driver stores least significant byte first. How IRIX lays the same arrays out on a big-endian CPU was not read; unknown, would be settled by reading the IRIX `adphim` queueing routine.
+
+## Host memory structures
+
+The chip has no descriptor list in the PCI sense; the sequencer program fetches commands. The structures below are the NT miniport's convention (software expectation, from the shipped driver, not a chip property).
+
+- At start the driver writes four 32-bit bus addresses into scratch RAM: the SCB address array at `0x3d`, the queue-in array at `0x42`, the queue-out array at `0x56` and the completion map at `0x5a`. It sets scratch `0x41` to 0, bytes `0x3b` and `0x3c` to `0xff` and bytes `0x46` to `0x55` to `0x7f`.
+- To queue a command it stores the SCB's bus address and slot number in host memory, appends the slot to the queue-in array, then increments scratch `0x41`. That write is the doorbell. The driver never writes `QINFIFO` or reads `QOUTFIFO`.
+- Completion is read from the queue-out array in host memory, where `0xff` means empty. On an empty slot the driver reads `QOUTCNT`, compares bit 0 with a parity bit it keeps, and writes `CLRINT` bit 1 when they differ. A sequencer image's idle loop takes a non-zero scratch `0x41` into a fetch of one byte from the queue-in address, then the SCB array and the completion map (software expectation; decoded statically with the public assembler layout).
+- The SCB itself is firmware convention (the book calls its contents application specific, PDF 186). See [SCB storage](#scb-storage-the-page-pointer-the-counter-and-the-window) for the chip-side page window.
+- Unknown: whether the bus addresses the driver stores need the `0x40000000` native-view bit on the O2. Settled by reading where the driver's SCB record address is filled in, or a guest DMA trace.
+
+## Interrupts
+
+The interrupt registers (`INTSTAT`, `CLRINT`, `SIMODE0`, `SIMODE1`, `ERROR`) are described under [Error and interrupt registers](#error-and-interrupt-registers-at-0x91-and-0x92) and [Interrupt code and PCI error status](#interrupt-code-and-pci-error-status). `SEQINT`, `SCSIINT` and `BRKADRINT` pause the sequencer when raised; `CMDCMPLT` does not. The two onboard chips raise PCI INTA, which the O2 routes to CRIME interrupt inputs 0 and 1 ([interrupt routing](../../platforms/ip32/mace-base.md#interrupt-routing)).
+
+## Errata and driver workarounds
+
+Software expectations from the public Linux `aic7xxx` driver (7.2-rc7, `aic7xxx.h` bug list and `ahc_aic7880_setup`). The vendor's own errata sheet is not held; the list is the driver author's reading of the silicon.
+
+- Every AIC-7880 gets the wide-odd scatter-gather bug flag: the scatter-gather wide-odd-byte feature does not work on SCSI-to-host transfers.
+- Revision 0 chips get the cache-line streaming bug flag (the driver clears `CACHETHEN` in `DSCOMMAND0`) and the memory-write-invalidate bug flag (cache-line residuals on scatter-gather segments are wrong if MWI is allowed). The O2 console capture reports revision 0 on one controller, so both apply to it ([Observed on O2 controllers](#observed-on-o2-controllers)).
+- Revision 1 and later chips get a PCI 2.1 retry bug flag instead: a retry on a non-empty data FIFO fails, and the driver writes the cache line size register to 0 when it is 4 dwords.
+- Unknown: whether IRIX's `adphim` applies the same workarounds. Settled by reading its PCI set-up routine for `DSCOMMAND0` and the cache line size writes.
+
+## Board wiring
+
+Devices 1 and 2 on the O2's PCI bus are the two chips, at device numbers 1 and 2 (devfn `0x08` and `0x10`). INTA goes to CRIME input 0 and 1. BAR1 is assigned by the PROM at `0x80001000` and `0x80002000`, reached at CPU `0x1a001000` and `0x1a002000`. The grades and the PROM addresses are on [the MACE base page](../../platforms/ip32/mace-base.md#device-numbers) and [its set-up note](../../platforms/ip32/mace-base.md#what-the-prom-leaves-in-the-onboard-scsi-functions-configuration-space). The SRAM fitting, `MPORTMODE` and the `WIDEPS#` strap are open ([Still open for the O2](#still-open-for-the-o2)).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Complete register map](#complete-register-map) |
+| reset values | [Reset](#reset) |
+| bring-up sequence | [Initialisation after the first reset pass](#initialisation-after-the-first-reset-pass) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | [Host DMA](#host-dma) and [Host memory structures](#host-memory-structures) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error and interrupt registers at 0x91 and 0x92](#error-and-interrupt-registers-at-0x91-and-0x92) |
+| timing and ordering | [Sequencer clock, single step and pause](#sequencer-clock-single-step-and-pause) |
+| revision differences | [AIC-7880 against AIC-7870: identity basis](#aic-7880-against-aic-7870-identity-basis) |
+| software expectations | [What the shipped drivers do](#what-the-shipped-drivers-do) |
+| pixel formats and arithmetic | Not applicable: a SCSI controller moves bytes and carries no pixel data |
+| algorithms | Not applicable: the part has no hash, CRC or filter; the only computation is byte parity, covered under [Error and interrupt registers](#error-and-interrupt-registers-at-0x91-and-0x92) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
 
 ## Open items
 
