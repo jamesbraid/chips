@@ -87,6 +87,7 @@ reset state of each field. The source is [the specification](../../references/do
 (pages 36 to 48). Use of these registers by shipped software is covered by the entries above, where the early stop
 routine reads them, and is otherwise not part of this page.
 
+- The CRIME address map assigns the GBE a 16 MiB CPU aperture, `0x16000000` to `0x16ffffff`; the register block occupies a smaller span at its start (CRIME 1.5 address map as cited on the CRIME page; the extent is inferred from that map, and the CPU-visible window of this O2's fitted revision is not read).
 - `0x16000000` (`0x0`): CTRLSTAT, general control (references/documents/specs/gbe-specification.pdf, section 3.2.1, p. 36). Established.
   Bits 3:0 hold the chip revision (reset 0001), and bit 4 is a read-only sense_n input from the monitor. The ten general
   purpose I/O pins io_0 to io_9 occupy bits 7:6 through 25:24, each pair a data bit with an active-low output-enable bit

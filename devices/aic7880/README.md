@@ -272,7 +272,7 @@ These come from public console captures of real O2 machines. They are driver out
 - NetBSD on an O2 reports `16/253 SCBs` for each of two controllers ([NYCBUG dmesgd 5290](https://dmesgd.nycbug.org/index.cgi?do=view&id=5290)). The driver finds its count by writing a page, reading it back and checking whether page 0 changed. A page-16 alias and a refused access would look the same to that probe. The count therefore does not show internal array wiring or the chip revision.
 - OpenBSD on an O2 reports AIC-7880 revision `0x00` ([NYCBUG dmesgd 2432](https://dmesgd.nycbug.org/index.cgi?do=view&id=2432)). The other O2 controller's revision is not in that capture.
 
-- Public IRIX hinv listings from O2 owners show SCSI units 1, 2 and 4 on controller 0 and units 3 and 15 on controller 1 (observed, from owner posts). A NetBSD report shows both controllers with their own SCSI ID 0 (observed). The guest can change a controller's own ID, so a free target 0 is not a hardware rule, and no source ties an upper target limit on controller 0 to hardware.
+- Public IRIX hinv listings from O2 owners show SCSI units 1, 2 and 4 on controller 0 and units 3 and 15 on controller 1 (observed, from owner posts). A NetBSD report shows both controllers with their own SCSI ID 0 (observed). The guest can change a controller's own ID, so a free target 0 is not a hardware rule, and no source ties an upper target limit on controller 0 to hardware. The O2+ is taken to carry the same two onboard controllers (inferred from the O2 board family; no O2+ source on the controllers was read).
 
 ### Still open for the O2
 
