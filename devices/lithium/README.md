@@ -20,6 +20,8 @@ platform is in [platforms/visws](../../platforms/visws/README.md).
   the PIIX4 behind it. Each is a PCI bus of its own, with a bus number the kernel reads from the bridge. The owner's guides say the machines' slots are 64-bit, 33 MHz; on the 540 slots 1 to 4 take 5 V and universal cards and
   slots 5 and 6 take 3.3 V and universal cards (guide 007-3882-001, table A-5); a 1999 post from SGI's Belgian office says
   the 320 needs 3.3 V or universal cards. Which slots hang off which bridge is unknown.
+  The windows above are those of the Visual Workstation 320 as the held PROM and kernel code use them; the 540's window assignments are
+  not independently held (inferred to match). No Lithium register has an established reset value.
 - **An audio DMA engine (software expectation).** The same chip holds a serial link to an Analog Devices AD1843 codec and two DMA
   channels, at a third window, `0xff001000`, driven by SGI's own sound driver. The audio interrupt is Cobalt line 22.
 - **Other windows in the same region are not audio (unknown).** The PROM's boot code on Lithium generation 5 copies a table into
