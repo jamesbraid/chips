@@ -55,3 +55,12 @@ Carried from the Discreet application notes; the Discreet programs were not re-r
 
 What a guest needs the model to present, then: a two-channel DG5-2 pipe with identity option type 3 (so `gfxinfo` prints the option line and the
 checker accepts an `hdgvo` combination); the serial controller so the firmware's configuration packets complete; and nothing for DMA, interrupts or `hinv`.
+
+## 4. The serial controller initialisation in the pipe firmware
+
+Software expectation, from the pipe controller firmware (registry entry `kona-arm1-6.5.30`, routine at `0x0c00d6fc`): the
+routine initialises the serial controller with a pause after every store, in this order: control byte `0x80`, own-address
+byte `0x50`, control `0xa0`, clock byte `0x1c` (`0x14` when the controller word is not `0xa000`), control `0x80`, a readback
+of the data register whose low byte must be `0x50` or the routine returns -1, then `0x80`, `0x50` and `0xc0`. A stand-in
+that answers every byte as acknowledged fails the readback. A monitor-data request for the first video-output chip resets
+controller `0xa000` and runs an EDID reader only if the reset succeeded.
