@@ -280,6 +280,24 @@ are bits 6 and 5 on the Hub and bits 5 and 4 on Bedrock. Software expectation
 - **Kernel policy.** The shipped 6.5.30 kernel treats every Crossbow link or widget-0
   error bit as fatal except a handled illegal destination and a transmitter retry
   (a Bridge workaround). Software expectation.
+- **XBridge crossbar half, reset (specification rev 0.5, pp. 27, 57, 81, 86, 122; established for revision A).** Power-on reset
+  initialises every register and link. A link reset resets one port, either from the far end or by a write to that port's reset
+  register (a two-clock one-shot that also drives the remote reset). A warm reset on any port acts as a power-on reset of the core and is
+  propagated to every port whose fence admits the source, the source's own link included. A port ignores further reset patterns for 1024
+  cycles of the 100 MHz core clock.
+  - Fences: nine, one per widget 0 and links 8 to F. All eight bits are read/write with reset 1, the link's own bit included. "For normal
+    operation a link 8 should always be enabled to accept a warm reset from itself" (p. 81) is advice to software, not a held bit. The
+    tables carry no read-only marking. Software expectation: SGI's Origin 300 board register test writes a fence value with the link's own
+    bit clear and expects it back.
+  - The dual-host example programs link F's fence so only resets from port B propagate (p. 57). A link whose fence rejects the source
+    transmits no pattern and its widget is not reset, whatever widget 0's fence says (pp. 57, 81). Inferred: the fences are independent
+    gates on one received reset, so a warm reset widget 0's fence rejects still reaches every link whose fence admits it.
+  - Specification conflicts: the change list says the fences "are reset only by power on reset" (p. 27), while the reset chapter treats an
+    accepted warm reset as a power-on reset of the core (p. 122); whether fences keep their programmed values after a warm reset is
+    unknown. The link reset register's page says it makes the LLP "assert the remote link reset signal" (p. 70), while the reset chapter
+    says it asserts SendWarmReset (p. 122); the same ambiguity as the Crossbow.
+  - Unknown: whether a fenced-out link's control and status registers survive a core reset, and what ends a link's initialisation after
+    reset. The specification gives the 1024-cycle window to each port's LLP and does not name the clock the cycles count.
 
 ### 2.8 Ordering
 
