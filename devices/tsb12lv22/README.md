@@ -16,6 +16,14 @@ Shipped code is cited as software expectation only. That means the I-brick PROM 
 
 The Linux `drivers/firewire` code corroborates the software interface and the GUID reset behaviour.
 
+The TI datasheet copy is the Library file `ti-tsb12lv22-slls290-199807.pdf`, 663,939 bytes, SHA-256
+`64a976caa921a308a4bd55ca16606a0f0b68c23784820fe901514c9765035e51`. Printed pages 1 to 44 equal PDF pages 1 to 44;
+PDF page 45 is TI's notice and page 46 a distributor advertisement, not part of the technical source. The cover
+(SLLS290, July 1998, PRODUCTION DATA) and the TI notice carry no confidentiality legend. The OHCI 1.1 specification
+(6 January 2000) is the Library file `ieee1394-ohci-1.1-20000106.pdf`, SHA-256
+`2adec44d4cba783bfee233602ce58ac836442d9812efd4fb18386f48617945b0`; it has no confidentiality legend either. The 1.00
+OHCI specification itself has not been qualified or read.
+
 ## Product boundary
 
 The part is a PCI-to-1394 link controller. It supports 100, 200 and 400 Mbit/s. It needs a separate PHY, which supplies the 49.152 MHz clock and takes part in PHY and link ownership, register transfers and bus initialization (established, TI pp. 1, 6).
@@ -36,6 +44,11 @@ The datasheet's PCI table does not define the byte-level behaviour of the reserv
 
 For 1394a acceleration, the datasheet requires both enab_accel (PCI configuration `f4` bit 1) and aPhyEnhanceEnable (HCControl bit 22) to be set (established, TI p. 15). A serial EEPROM can preset `f4`. Whether an I-brick board uses that is unknown.
 
+The PCI subsystem identification register at `f8` is not independent storage: its contents are aliased to the subsystem
+register at `2c` (TI p. 15, "PCI register F8h"), which a serial EEPROM can initialise (p. 11). The link-enhancement
+register at `f4` has `enab_unfair` in bit 7, `enab_insert_idle` in bit 2 and `enab_accel` in bit 1, and takes effect only
+when HCControl `aPhyEnhanceEnable` is set (p. 15); established.
+
 ## Reset
 
 The reset domains, as the datasheet gives them. `X` in a published reset diagram is an unspecified value, not a physical zero.
@@ -49,6 +62,42 @@ The reset domains, as the datasheet gives them. `X` in a published reset diagram
 | 1394 bus reset | Clears NodeID validity and updates the self-ID generation. Sets the bus-reset event and turns off self-ID-complete | The PHY and bus state machine, and every field they affect, need the PHY and 1.00 contracts | 26, 28, 32 |
 
 The datasheet's PM control and status bits 1:0 are read and write, and the datasheet does not say what a write does beyond that (unknown). Cycle timer, posted-write error address, NodeID validity and self-ID count are read and updated by the controller. Their update conditions in response to bus events are not specified here.
+
+### Reset bits TI's diagrams leave unspecified
+
+TI's reset diagrams mark some bit positions `X`: the datasheet gives no reset value, which is not a claim of zero. The
+masks of such bits per register, with the TI page of the diagram (established as "unspecified"):
+
+| Offsets | Unspecified-at-reset bits | TI pages |
+|---|---|---|
+| `004` | `00ff0000` (hardware read-data byte) | 20 |
+| `00c`, `010` | `ffffffff` | 21 |
+| `014` | `00000003` | 21 |
+| `018` | `0000ffff` (CRC, no-ROM case) | 22 |
+| `020` | `f0ff00c0` (bit 27 is writable and resets to zero) | 22 |
+| `038`, `03c` | `ffffffff` | 24 |
+| `050`, `054` | `40040000` (bits 30 and 18) | 25 |
+| `064` | `fffff800` | 26 |
+| `068` | `80ff0000` | 26 |
+| `070`/`074`, `078`/`07c` | `ffffffff` | 26 to 27 |
+| `080`/`084` | `47fb03ff` (implemented event bits; derived summaries are still computed; bit 30 is vendor-defined) | 27 |
+| `088`/`08c` | `c7fb03ff` (vendor bit 30 as above) | 28 |
+| `090`/`094`, `098`/`09c` | `000000ff` | 29 |
+| `0a0`/`0a4`, `0a8`/`0ac` | `0000000f` | 30 |
+| `0dc` | `ffffff00` | 30 |
+| `0e0`/`0e4` | `00700600` | 31 |
+| `0e8` | `0000003f` | 32 |
+| `0ec` | `8fff0fff` | 32 |
+| `0f0` | `ffffffff` | 33 |
+| asynchronous context control | `000010ff` | 35 |
+| isochronous transmit context control | `ffff10ff` | 36 |
+| isochronous receive context control | `f00010ff` | 37 |
+| all context command pointers | `ffffffff` | 36 to 38 |
+| isochronous receive context match | `f1ffff7f` (bits 27 to 25 and bit 7 reset to zero) | 39 |
+
+Documented reset exceptions still apply, notably BusOptions `max_rec` surviving SoftReset. Bit positions that TI does
+not mark X reset to the value its diagram shows. (The context-register rows were checked against pages 35 to 39 of the
+manual; the other rows follow the datasheet record and match the unit's register docs where the unit states them.)
 
 ## Interrupts
 
@@ -70,6 +119,12 @@ The other named events are latched. Source edges and software writes to IntEvent
 The datasheet says in one place that event bits clear only by software. That conflicts with its explicit bus-reset effect. The specific effect is recorded above, and the general statement is not used.
 
 The bit numbers for busReset (17), selfIDComplete (16) and the PHY-register-received event (19) come from the shipped PROM and IRIX code. They are inferred. Bit 18 is undefined for OHCI 1.00 and must read as zero, which the IRIX driver checks (inferred). The bit numbers for unrecoverableError and cycle-too-long are not given in the datasheet summary held here (unknown).
+
+- Isochronous transmit and receive event registers: reads of the clear address return the event bits ANDed with the context
+  mask (IsoXmitEvent and IsoXmitMask, IsoRecvEvent and IsoRecvMask); the set address and the event state keep pending bits
+  independently of the context mask; the only way to clear a bit is to write a one to the clear address; bits are set by the
+  asserting edge of the source or by a one written to the set address. Reads of either address of a context mask register
+  return the mask (established, TI pp. 29 to 30).
 
 ## Link and PHY rules
 
@@ -125,13 +180,74 @@ The bus-reset handler reads NodeID first, taking the root bit and the node numbe
 
 With two or more nodes, phase 2 reads remote configuration ROMs, which requires asynchronous transmit and receive. That path was not read in full (inferred).
 
+Additions to the write order and wait list above (software expectation, PROM 6.210 I/O PROM payload, read in full for these
+paths; no PROM image addresses were recorded, see the verification note above):
+
+- Step 1 detail. The two asynchronous receive contexts are the request and response receive contexts: it writes their command
+  pointers `1cc` and `1ec` and sets run by writing `0x8000` to `1c0` and `1e0`.
+- Banner. The number printed with `Probing ieee1394 Adapter` is the low byte of the key the attach receives; that this is a
+  controller index and not the PCI device number is inferred.
+- Timing units, all inferred: the PHY-write wait is ten polls with a short delay between, about 100 ms in all, and on timeout
+  it logs and continues; the event poll waits about 500 us between polls; the self-ID data-valid loop makes about 16 reads
+  20 ms apart before forcing another bus reset, at most four retries.
+- The probe's only PHY-register access is the register 1 write; the 1394 code has no PHY read request (rdReg, bit 15) on any
+  direct path. A request through a function pointer is not excluded, so "no PHY read" is inferred.
+- Event drain: each poll writes IntEventClear with the bits it saw except bits 16 and 17, which only their handlers clear.
+- Self-ID wait after the bus reset: raw IntEventSet (`080`) bit 16 set, or the time-of-day seconds differing from the start by
+  exactly five (a reading that jumps past five never ends the wait).
+- Self-ID packet checks, in full: after the header quadlet come packet and inverse pairs; each packet has bits 31:30 = `10` and
+  its inverse XORs to all ones; port-connection counts form a tree (as many parent ports as child ports, one root, fewer than
+  64 nodes); if NodeID root (bit 30) is set the last packet's PHY ID (29:24) equals NodeID 5:0.
+- Attach phase 2 (node probe) finishes without any bus transaction when the self-ID data holds fewer than two nodes, and skips
+  its own node.
+- Handler order: the bus-reset handler waits for selfIDComplete, clears busReset, then writes AsynchronousRequestFilterHiSet
+  `0x7fffffff` and AsynchronousRequestFilterLoSet `0xffffffff` before it examines the self-ID data; it reads NodeID (`0e8`) first
+  (root bit 30 and node number 5:0) and does not test idValid (bit 31); once the packets pass it writes LinkControlSet
+  `0x00200000` (cycleMaster) if root, else LinkControlClear of that bit.
+- The two attach bounds are 15 time-of-day seconds each, or 60 when a driver variable equals 10 (meaning unknown). Expiry logs a
+  failure and returns success; a link with no PHY ends this way, with the message `ohci_attach: Failed to reset during attach`.
+
 ### Time-of-day clock
 
-Both attach bounds, and the 5-second self-ID wait, count seconds from a time-of-day clock, not from the hub counter. The clock is on the IOC3 external bus. The layout that applies on an I-brick is part of the IOC3 and PROM clock reader, and is outside this page.
+Both attach bounds and the five-second self-ID wait are measured in seconds from a time-of-day clock, not from a hub counter;
+the setup delays use a hub counter and finish before the banner prints. How the PROM's clock reader works (software expectation,
+PROM code read in full):
+
+- It finds the IOC3's (failing that, the IOC4's) external-bus window and uses the part at offset `0x80000` from the function's
+  base.
+- On first use it picks one of two register layouts. It writes 0 to byte `0xb`, `0xff` to byte 6, then `0x80` to byte `0xb`. If
+  byte 6 reads back `0xff` (plain NVRAM there) it uses the layout with a control byte at `0x7ff8` and BCD seconds through year at
+  `0x7ff9` to `0x7fff` (M48T35 style). Otherwise it writes 0 to the command byte `0xb`, reads BCD seconds, minutes, hours, date,
+  month and year at bytes 1, 2, 4, 8, 9 and `0xa`, then writes `0x80` to byte `0xb`. Which part uses the second layout is
+  unknown; no source read names it.
+- The attach loop takes a start reading, polls the controller, takes a new reading and leaves when the unsigned difference
+  reaches the bound. A clock that does not move never ends the wait; one that steps backwards ends it at once. The self-ID wait
+  leaves only when the difference is exactly five, re-reading the clock every pass with no delay.
+- Both layouts convert the BCD year as year plus 1970. Only elapsed seconds matter here, so another year base (the I-brick's
+  Timekeeper uses 1968 in its own page) does not change the probe.
+- With no part answering on the IOC3 external bus every byte reads zero, byte 6 does not read back `0xff`, the second layout is
+  chosen and the seconds never move: the bounds never expire and the probe stays in the masked-event poll. Three PROM waits have
+  no bound at all (the event drain and the spins after clearing busReset and selfIDComplete), so a masked event or a raw bit
+  that stays set after a write-one-to-clear holds the PROM forever.
 
 ### BAR placement
 
-The CPU PROM sets up each device window. For the TSB12LV22's PCI identity it writes the window base into both BAR0 and BAR1 without sizing either one (software expectation, CPU PROM code read in full for this path). The I/O PROM 1394 code then reaches the OHCI registers at offset 0 of the device window and never reads either BAR (software expectation, for the attach path).
+The CPU part of the IP35 PROM, not the I/O PROM, sets up each device on the bridge (software expectation, per-device PCI set-up
+routine read in full for this path). It computes one window base per device: window index `2n + 2` for devices 0 to 2 and
+`n + 4` for devices 3 to 7, plus 16 times the bridge's widget number, shifted left by 20, then ORs in the PCI function number
+shifted left by 19 and bit 23 of the bridge's own address. For function 0 of device 6 on widget 15 this is `0x0fa00000`. It
+programs the bridge's Device(6) register with that window (base field `0xfa`, memory space) and sets memory and bus-master enable
+in the PCI command register. It then writes BARs by PCI identity without sizing any BAR (it never writes all ones): for
+`104c:8009` (this part), `104c:8019` and the QLogic ISP1020, ISP12160 and ISP2200 it writes the window base into both BAR0 and
+BAR1; for a CMD IDE part five consecutive 4 KiB-spaced bases; for every other device BAR0 only, clearing BAR1 if BAR0 reads back
+as a 64-bit BAR.
+
+The I/O PROM's 1394 code reaches the OHCI registers at offset 0 of device 6's bridge window and never reads either BAR; it reads
+only the PCI identity and revision. It picks the window from a per-device key, adding 8 MB when either of two key bits is
+nonzero; whether that form, and the CPU PROM's bit-23 term, apply on IO7 was not checked (unknown; the 8 MB term is zero in the
+case above). No access to an extension register was seen in the paths read (inferred for the whole 1394 code). TI documents no
+extension register, gives no size other than the cross-reference to BAR0 (2 KiB, inferred), and says nothing about two BARs
+programmed to one base; overlapping BARs give undefined results by the PCI rule, and nothing here says which decoder answers.
 
 On a real I-brick the OHCI registers are expected to answer at the shared base. That follows from the shipped PROM driving the controller only there, and from published inventories that show the controller working under IRIX (inferred). The PCI rule for overlapping BARs gives undefined results, and nothing here says which decoder answers. The datasheet's extension decode is not documented, so this stays open until a datasheet or a PROM console that shows a 1394 probe succeeding on an I-brick settles it.
 
@@ -140,6 +256,15 @@ On a real I-brick the OHCI registers are expected to answer at the shared base. 
 OHCI 1.1 says the noByteSwapData control does not swap self-ID quadlets, because PHY packet data is not byte-swapped (1.1 sections 1.6 and 5.7.1). That is established for 1.1 only. For the 1.00 part it is inferred. Linux reads the self-ID buffer as little-endian quadlets, and the controller writes each quadlet as one 32-bit PCI value (inferred).
 
 The PROM sets noByteSwapData, copies the buffer with a plain byte copy and reads each quadlet as a big-endian 32-bit value. Its checks pass only if each quadlet reaches memory as its numeric value. Whether the direct-DMA swap bit on the device register is set for device 6 is unknown.
+
+Public Linux `drivers/firewire/ohci.c` (the revision the datasheet pinned) reads the self-ID buffer as little-endian quadlets,
+and only an Apple controller gets the big-endian header quirk (software expectation, public driver). The direct-DMA swap bit
+(bit 19) of the bridge Device(6) register resets clear and neither PROM image was found to set it by a search of direct writes
+to the device registers (inferred; pointer paths were not searched). The CPU PROM's device set-up keeps bits 31:13 as read; the
+I/O PROM's own mapping code sets or clears only bits 12 and 13 (memory space and programmed-I/O swap) per mapping; what bit 13
+holds for device 6 during the 1394 probe, and so the OHCI register byte order there, was not traced (unknown). The XBridge page
+places a swap-clear direct DMA from a 32-bit slot with bytes reversed in each word, which turns the PCI little-endian quadlet
+into its big-endian numeric value; that table covers processor-to-PCI only, so the DMA direction is inferred.
 
 ### IRIX 1394 driver
 
@@ -153,9 +278,34 @@ So IRIX needs PHY register read completion, which the PROM does not. Whether IRI
 
 The driver writes only PHY register 1. Register 1 has the root-holdoff bit (bit 7), the initiate-bus-reset bit (bit 6) and the gap count (bits 5:0). Bit names follow the Linux `core.h` definitions (inferred).
 
+For two other TI device IDs (`8020`, `8024`) it first runs a PHY clock check (a read of PHY register 1); the TSB12LV22 does not
+take that path. Only the attach register path, the bus-reset routine and the PHY register routines were read; the driver's own
+reset, self-ID and probe handlers were not, and it starts bus resets from other places too (unknown). The only direct caller of
+the PHY register write is the bus-reset routine, but calls through function pointers are not excluded, so "IRIX writes only PHY
+register 1" is inferred. IRIX needs `0x000041ff`: register 1 with force-root (bit 7), initiate-reset (bit 6) and gap count 63.
+
 ### hinv inventory line
 
-IRIX prints `Version 0 0` for this controller. The driver adds an inventory record for the IEEE 1394 class with type 0, unit 0, and a state equal to the PCI revision byte. The `%s` in the printed line is a fixed `0` whenever the state is nonzero. The revision here is `01`, so the printed line is `Version 0 0`. The source's hinv string-selection rule for state 1 is ambiguous, so this mechanism is inferred, not established. Neither the Version register nor the GUID ROM produces the line.
+IRIX prints `Version 0 0` for this controller (software expectation, IRIX 6.5.30 1394 driver and `/sbin/hinv` read for this
+path; neither the OHCI Version register nor the GUID ROM produces it). For an ordinary controller the driver adds an inventory
+record of the IEEE 1394 class with type 0, unit 0 and a state equal to the PCI revision ID byte. For TI device IDs `8020` and
+`8024` it instead sets a flag and uses type 1 with state `0x10100` plus the revision, which hinv labels as a DMediaPro DM10
+option; the TSB12LV22 does not take that path. hinv prints a type-0 record as `Type: OHCI, Version %s %d`. The `%d` is the unit,
+always 0. The `%s` is a fixed string `"0"` in hinv's read-only data whenever the state is nonzero; hinv prints the string
+`0x104C-1` there only when the state is 0, or when the state is 1 and the controller field equals `0x8009104c`, the TSB12LV22's
+PCI identity. So `Version 0 0` means only "PCI revision nonzero, unit 0". Two published inventories from real IP35 systems print the
+same line, each with a 1394 CD-ROM attached (observed). A controller returning revision 0 would print `Version 0x104C-1 0`. The
+string-selection rule above is the full reading of the driver and hinv for this path.
+
+### What a one-node bus looks like to the PROM and IRIX
+
+For a lone node with no cable the PROM and IRIX are expected to see (inferred from the checks above and from the OHCI
+self-ID size definition): after the register 1 write with the reset bit set, wrReg reads zero; busReset (bit 17) sets and then
+selfIDComplete (bit 16); SelfIDCount reads error 0, size 3 (header, one self-ID packet and its inverse) and the generation found in
+buffer quadlet 0; quadlet 1 is a packet-0 self-ID with bits 31:30 = `10`, PHY ID 0 and no connected port, quadlet 2 its inverse
+(a buffer pre-filled with `0xdeadbeef` has quadlet 2 overwritten); NodeID reads root (bit 30) with node number 0; after the
+PROM writes IntEventClear `0x00020000` and then `0x00010000`, the raw view (`080`) reads each bit clear at once; PhyControl
+`0x8100` clears rdReg, sets rdDone with rdAddr 1 and rdData equal to PHY register 1, and IntEvent bit 18 reads zero throughout.
 
 ## DMA and descriptor formats
 
@@ -168,6 +318,31 @@ and a data address in the second; a block may not exceed 128 bytes (OHCI 1.1 sec
 Receive, isochronous and bufferFill descriptors are in the same specification's chapters 8 to 10. Which of these
 this part implements beyond what the 1.00 register summary shows is unknown; it would be settled by the OHCI 1.00
 specification or a 1394 capture driven by a driver for the part.
+
+### DMA context registers (TI Table 20, printed pp. 17 to 19, and pp. 35 to 39; established)
+
+Offsets (the TI table lists each context as a control set/clear pair, a reserved word, a command pointer):
+- Asynchronous request transmit (ATRQ): ContextControlSet `180`, Clear `184`, CommandPtr `18c`.
+- Asynchronous response transmit (ATRS): `1a0`, `1a4`, CommandPtr `1ac`.
+- Asynchronous request receive (ARRQ): `1c0`, `1c4`, CommandPtr `1cc`.
+- Asynchronous response receive (ARRS): `1e0`, `1e4`, CommandPtr `1ec`.
+- Isochronous transmit context n: `200 + 16n` set, `204 + 16n` clear, CommandPtr `20c + 16n`; the table gives n as 0 to 7.
+- Isochronous receive context n: `400 + 32n` set, `404 + 32n` clear, CommandPtr `40c + 32n`, ContextMatch `410 + 32n`;
+  the table's text gives n as "0,1,2,3,...4", which does not settle the count (the event bits 3:0 give four, inferred).
+
+ContextControl bits (Tables 47 to 50, pp. 36 to 38): `run` 15 (software sets and clears; the controller changes it only
+on hardware or software reset), `wake` 12 (software sets; the controller clears it on every descriptor fetch), `dead` 11
+(set by the controller on a fatal error, cleared when software clears `run`), `active` 10, `spd` 7:5 (000 = 100, 001 = 200,
+010 = 400 Mbit/s; meaningful only for receive contexts), `eventcode` 4:0 (the acknowledge or internal error code). Isochronous
+transmit adds `cycleMatchEnable` 31 and `cycleMatch` 30:16. Isochronous receive adds `bufferFill` 31, `isochHeader` 30,
+`cycleMatchEnable` 29 and `multiChanMode` 28 (only one receive context may use the channel masks in multi-channel mode;
+more than one gives undefined results). CommandPtr: `descriptorAddress` 31:4 (16-byte aligned block), `Z` 3:0 (number of
+contiguous descriptors; zero means the address is not valid). ContextMatch (Table 51, p. 39): `tag3..tag0` 31:28, `cycleMatch`
+24:12, `sync` 11:8, `tag1SyncFilter` 6, `channelNumber` 5:0.
+
+Editorial errors in the TI text: the Table 20 command-pointer offset for ATRQ is `18c` but p. 36 says `19c`; the p. 35 list labels
+`1e0` and `1e4` as ATRS where the table says ARRS, and p. 36 labels `1cc` and `1ec` as ATRQ and ATRS; the match register address
+is printed `410Ch`; the isochronous transmit event clear register is printed `84h` on p. 29 (the table says `94h`). The map
 
 ## Byte order
 
@@ -214,13 +389,13 @@ held source; the board schematic or a photograph of the IO7 would settle them (s
 | Section | Answer |
 |---|---|
 | register map | [registers.md](registers.md) and [PCI configuration](#pci-configuration) |
-| reset values | [Reset](#reset) |
+| reset values | [Reset](#reset), including [the bits TI leaves unspecified](#reset-bits-tis-diagrams-leave-unspecified) |
 | bring-up sequence | [PROM probe](#prom-probe) and [IRIX 1394 driver](#irix-1394-driver) |
 | interrupts | [Interrupts](#interrupts) |
-| DMA and descriptor formats | [DMA and descriptor formats](#dma-and-descriptor-formats) |
+| DMA and descriptor formats | [DMA and descriptor formats](#dma-and-descriptor-formats), including [the context registers](#dma-context-registers-ti-table-20-printed-pp-17-to-19-and-pp-35-to-39-established) |
 | byte order | [Byte order](#byte-order) |
 | error behaviour | [Error behaviour](#error-behaviour) |
-| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) and [Time-of-day clock](#time-of-day-clock) |
 | revision differences | [Revision differences](#revision-differences) |
 | software expectations | [Shipped software expectations](#shipped-software-expectations) |
 | pixel formats and arithmetic | Not applicable: a 1394 link controller carries no pixel data |
@@ -233,7 +408,16 @@ Checklist: complete
 ## Unknown
 
 - The PHY part on the I-brick, and whether the board uses 1394a acceleration.
-- Reset values of most registers, which the datasheet leaves unspecified.
+- Reset values of the bits TI's diagrams mark unspecified (listed under Reset); the other registers' reset values are in the table.
 - DMA, cycle scheduling, SBP-2 and every PHY or bus behaviour beyond the register stage.
 - The I-brick's topology beyond what the inventories show: the controller and an internal CD-ROM, but no PHY.
 - The image addresses for the PROM and IRIX readings above, which are needed to complete their citations.
+- Whether the PROM constants `0xe064a002` and `0x03aa03f3` are the values the probe writes. One earlier reading of the whole
+  probe path records them; a later search of the held PROM image did not find them as immediates (see the verification note above).
+  Settled by re-reading the probe path with image addresses recorded.
+- Whether the IRIX PHY read-back clears IntEvent bit 18 or bit 19 before writing `0x8100`. One reading says 18 (the bit it also
+  tests as clear before the register 1 write), the section above says 19. Settled by the driver's disassembly.
+- The PHY part on the I-brick (as above). The `TI 1394` string in both PROM payloads labels the PCI link controller in a
+  device-type table, not the PHY. Neither the PROM nor IRIX reads a PHY identity register, and neither writes a PHY register
+  other than register 1 (software expectation for the PROM; inferred for IRIX).
+
