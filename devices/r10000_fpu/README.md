@@ -96,7 +96,7 @@ The manual also describes these R12000 rules with FS set. They are recorded here
 | software expectations | [FCSR layout, reset and bring-up](#fcsr-layout-reset-and-bring-up) |
 | pixel formats and arithmetic | [Denormalized inputs](#denormalized-inputs), [Conversion to long (CVT.L)](#conversion-to-long-cvtl) |
 | algorithms | Not applicable: the page records rules for denormal handling and trap conditions, and the manual gives no hash, filter or table algorithm for this unit |
-| errata and driver workarounds | [Conversion to long (CVT.L)](#conversion-to-long-cvtl), [Unknown, and what would settle it](#unknown-and-what-would-settle-it) |
+| errata and driver workarounds | Unknown: the CVT.L representable bound on the R12000 and later, and the MOV-with-denormal wording conflict between the NEC manual's pages 283 and 349; would be settled by a trap test and an FCSR readback on a part. See [Conversion to long (CVT.L)](#conversion-to-long-cvtl) and [Unknown, and what would settle it](#unknown-and-what-would-settle-it) |
 | board wiring | Not applicable: the floating-point unit is inside the processor and has no board connection |
 
 Checklist: complete

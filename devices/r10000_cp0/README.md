@@ -119,7 +119,8 @@ At 180 MHz 1000 ticks is 5.6 microseconds; the instructions in between take a fe
 
 - R10000 versus R12000: the NEC differences appendices list no change to Count, Compare, Status.EXL, LL/SC behaviour or the CACHE bit-0 rule (inferred, from absence). R12000 and later changes to Config, Diagnostic and the FPU are on their own pages.
 - R14000 and R16000: no manual held; everything on this page is inferred for them.
-- Manual inconsistency: the Count text says it increments every other PClk cycle and its figure caption says every processor cycle (p. 244); which is right is unknown, listed below.
+- Manual inconsistency: the Count text says it increments every other PClk cycle and its figure caption says every processor cycle (R10000 manual p. 244). The NEC fourth-edition manual repeats both statements unchanged (p. 218), so the R12000 manual does not settle it; which is right is unknown, listed below.
+- R12000: Status bit 24 is DSD, the delay-speculative-dirty control that kernel code can set (NEC UM4 p. 224); Config bit 24 is its boot-time, read-only twin ([Config page](../r10000_config/README.md)).
 
 ## Behaviour checklist
 
@@ -137,7 +138,7 @@ At 180 MHz 1000 ticks is 5.6 microseconds; the instructions in between take a fe
 | software expectations | [What IRIX does with Compare on the Octane](#what-irix-does-with-compare-on-the-octane-software-expectations) |
 | pixel formats and arithmetic | Not applicable: CP0 holds no pixel or floating-point data |
 | algorithms | Not applicable: the only computation is the 32-bit Count to Compare equality test, described under Count and Compare |
-| errata and driver workarounds | [Revision differences and errata](#revision-differences-and-errata), [Unknown, and what would settle it](#unknown-and-what-would-settle-it) |
+| errata and driver workarounds | Unknown: whether Count ticks every other cycle (the R10000 text) or every cycle (its figure caption), which both manuals print, and the hardware result of a Compare written behind Count; would be settled by a Count-against-cycle measurement and a Compare write test on a part. See [Revision differences and errata](#revision-differences-and-errata) and [Unknown, and what would settle it](#unknown-and-what-would-settle-it) |
 | board wiring | [Interrupt pins by board](#interrupt-pins-by-board) |
 
 Checklist: complete
