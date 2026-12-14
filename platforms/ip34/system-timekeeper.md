@@ -64,6 +64,8 @@ expects. They do not identify the fitted part, and no source read here identifie
   single-user mode. That the assembly also holds the PROM variables is the article's general statement
   for these machines, not a Fuel-specific observation. Neither source establishes that the DS1742W has
   no other connection.
+- A separate public owner-research note, written before this page, rates two things differently on the strength of a replacement experiment by Hartley and two posts (numbers 14 and 17) by a forum user on the thread this page could not find again: that the DS1742W holds the L1's configuration, logs and clock state (rated established there, board revision unspecified) and that system time and PROM variables sit on a separate Snaphat-backed assembly (rated strongly inferred there). This page keeps both at inferred, because it re-read only Hartley's article and thread 2535 (unknown: what those two posts say, settled by finding that thread again). The boards in the owner experiments are of unspecified revision, so they do not show the DS1742W has no other connection.
+- The driver prints a `DS1742W` label when it attaches the clock on IP35. The label is a name the driver gives, not a probe that identified a chip, and nothing in it measures the window's SRAM capacity or its select and address wiring.
 - The window placement is in the [DS1742W page](../../devices/ds1742/README.md) as an open question. This page holds the
   byte map and the year base that the driver assumes.
 
