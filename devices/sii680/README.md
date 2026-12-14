@@ -1,9 +1,11 @@
 # Silicon Image SiI680 (PCI0680) ATA/133 controller (Altix 330 DVD-ROM), under pata_sil680 and the old siimage driver
 
 The SiI680 is Silicon Image's PCI to ATA/133 bridge, the Altix 330's DVD-ROM controller.
-Also searched as: SiI0680, PCI0680, CMD 680, `pata_sil680`, `sil680`, `siimage`. Mode: **no-spec**. Silicon Image's data sheet is not held; Alan Cox's driver header calls the documentation "publicly
-available" but it is not in our holdings. What follows is what two Linux drivers do and what a real Altix 330 printed.
-The drivers are not a hardware reference.
+Also searched as: SiI0680, PCI0680, CMD 680, `pata_sil680`, `sil680`, `siimage`. Mode: **partly spec-backed**. Silicon Image's *SiI0680A PCI to IDE/ATA* data sheet, `SiI-DS-0069-C` (the later name of
+the PCI0680), is held in the Library (`datasheets/silicon-image-sii0680a-pci-ide-SiI-DS-0069-C.pdf`) and is summarised
+in "Data sheet facts" below. Its chip revision ID is `01`, and the 330's part reported revision 2, so the data sheet's
+values are inferred to carry over to the 330 rather than established for it. The rest is what two Linux drivers do and
+what a real Altix 330 printed; the drivers are not a hardware reference.
 
 The part is the "Silicon Image PCI to IDE" bridge that Figure 3-4 of the Altix 330 guide draws on a 33 MHz PCI segment
 behind a PCI bridge and wires to the DVD-ROM (`p.76@007-4790-001`). Its place on the board and the other base I/O parts
@@ -218,11 +220,118 @@ in this driver (still unknown). A packet command writes device select (`unit * 0
 waits for DRQ and sends six 16-bit words of the 12-byte packet. The wait loops poll the status register until BSY clears and DRQ sets, with a 30 microsecond step,
 and give up with a timeout. Only target 0 of each channel is used (the device path builder accepts target 0 only).
 
+## Data sheet facts
+
+*SiI0680A PCI to IDE/ATA Data Sheet*, `SiI-DS-0069-C` (November 2006), cited by printed page. Established for the
+SiI0680A at chip revision `01`; inferred for the 330's revision 2 part.
+
+- **Register map** (section 9.1, Table 9-1, pp. 46 to 47): PCI configuration space with the standard header, the
+  power-management capability at `60h`, the bus-master and PRD table registers aliased at `70h` to `7Ch`, data transfer
+  mode at `80h` and `84h`, system configuration at `88h`, the flash and EEPROM access registers at `90h` to `9Ch`, and the
+  per-channel task-file, PIO, DMA and UDMA timing registers at `A0h` to `BCh`. BAR 5 maps the same registers and the FIFO,
+  task-file and read-ahead registers of section 9.7.
+- **Reset values:** Device and Vendor ID `0x0680_1095`; Class Code and Revision `0x0101_8501`, with the class code set
+  by the JP strap (`010185h` for ATA mode, `010400h` for RAID mode) or loaded from an external flash or EEPROM, and the
+  revision hardwired `01h`; BAR 0 to 4 `0x0000_0001` (I/O space), BAR 5 `0x0000_0000` and only enabled when the `BA5_EN`
+  input is one (memory space, bits 7:0 hardwired zero, so at least 256 bytes); subsystem `0680h` with vendor `1095h`,
+  loadable from the external memory or programmable through configuration register `40h` bit 0; capabilities pointer
+  `60h`; the writable configuration bits reset to zero on PCI reset (section 9.1, pp. 48 to 53, and the PCI interface
+  chapter).
+- **BAR layout:** BAR 0 and 2 are the channel 0 and channel 1 task-file I/O bases (8 bytes), BAR 1 and 3 the control
+  and alternate-status bases (aligned 4 bytes), BAR 4 the 16-byte bus-master base, and BAR 5 the memory space for
+  "Silicon Image driver specific functions" (section 9.1.5 to 9.1.10, pp. 50 to 52).
+- **Bus-master registers** (section 9.7.1, pp. 70 to 71): bit 23 simplex reads zero (both channels can master), bits
+  22 and 21 DMA-capable have no effect, bit 18 is the channel's DMA-completion interrupt (write one to clear,
+  and it reflects the IDE interrupt line when no DMA is running), bit 17 a PCI bus-master error (write one to clear)
+  and bit 16 bus-master active; bit 15 is the OR of the two channels' watchdog expiry and bit 14 a copy of channel 1's
+  interrupt.
+- **PRD table and byte count** (sections 9.1.20 and 9.7.2 to 9.7.10): the table address registers hold the PRD table
+  base. The PRD entry format itself is not transcribed here (unknown; the standard bus-master IDE layout is
+  presumed, inferred). The byte-count register (section 9.7.8, p. 76) reads end-of-table in bit 31, a high count in bits
+  30:16 used only in large block transfer mode, and the current DMA byte count in bits 15:0.
+
+The data sheet is the first source for the class-code and subsystem questions the "Not known" table lists; they are
+now answered for the SiI0680A (see below) and stay open for the 330's part.
+
+## Register map
+
+See the first bullet under Data sheet facts and the driver-visible views under "PCI configuration registers the driver
+touches" and "Task file, bus-master DMA, interrupts". This repository holds no `registers.toml` for the part.
+
+## Reset values
+
+See the second bullet under Data sheet facts. The chip's own revision-2 reset values are not held.
+
+## Bring-up sequence
+
+The Linux bring-up is in "PCI configuration registers the driver touches" and the Altix PROM's in "What the Altix
+PROM's driver uses" (both software expectation). The data sheet adds that the clock source and BAR 5 enable are set by
+the `BA5_EN` and strap inputs at reset, which a board fixes. The old Linux driver's use of BAR 5 on the 330 shows that
+`BA5_EN` was set there (inferred).
+
+## Byte order
+
+Not applicable: the part is a little-endian PCI function whose PRD table is read by DMA as 32-bit words, and the
+Altix 330 host is little-endian IA-64 (inferred). Neither source describes a swap.
+
+## Error behaviour
+
+Bus-master error and watchdog status bits are in the Bus-master registers bullet above; a PCI bus error is also
+reported in the PCI Status register (established, data sheet p. 71). What the part does on an ATA error is the drive's
+status passed through the task-file registers (software expectation, "Task file, bus-master DMA, interrupts").
+
+## Timing and ordering
+
+The Linux driver's cable and clock programming order and the PROM's 30 microsecond status poll are described in the
+sections above (software expectation). The data sheet gives the flash and EEPROM clock periods and the PCI-reset to
+auto-initialisation delay (660 ns, p. 43) but no ATA timing beyond the programmable timing registers.
+
+## Revision differences
+
+The data sheet is for revision `01` of the SiI0680A, whose revision history notes that "errata for chip Revision 00"
+were removed and the register defaults changed to match revision 01 (data sheet revision history, p. 2). The 330's part
+reports revision 2 (observed), a revision the data sheet does not describe. What changed is unknown; it would be settled
+by a later Silicon Image data sheet or errata for revision 2.
+
+## Errata and driver workarounds
+
+The held data sheet lists no errata for revision 01 (see Revision differences). The `pata_sil680` driver reads the
+clock and cable-detect bits at `0xa1` and `0xb1` and uses memory-mapped access only on the Cell (see "PCI configuration
+registers the driver touches"; software expectation).
+
+## Board wiring
+
+On the 330 the part is the "Silicon Image PCI to IDE" bridge on a 33 MHz PCI segment behind a PCI bridge, wired to one
+ATAPI DVD-ROM as primary master, with one interrupt line shared by both channels and BAR 5 memory decode enabled (see
+"What the real 330 showed" and the data sheet's `BA5_EN` input). The strap values (JP, `BA5_EN`, clock) are not printed
+by any source and would be settled by the board schematic or a `lspci -nnvv` of a 330.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register map](#register-map) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
+| interrupts | [Task file, bus-master DMA, interrupts](#task-file-bus-master-dma-interrupts) |
+| DMA and descriptor formats | [Data sheet facts](#data-sheet-facts) and [Task file, bus-master DMA, interrupts](#task-file-bus-master-dma-interrupts) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [What the Altix PROM's driver uses](#what-the-altix-proms-driver-uses) |
+| pixel formats and arithmetic | Not applicable: an ATA controller carries no pixel data |
+| algorithms | Not applicable: the host-visible part has no hash, CRC or filter beyond the ATA CRC the drive and the UDMA link define |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
+
 ## Not known
 
 | What | What would settle it |
 |---|---|
-| Real prog-if byte and whether the class is `0x0101` (two cases fit the console, above), subsystem ids | `lspci -nnvv` of a 330, or a Silicon Image PCI0680 data sheet |
+| Real prog-if byte and whether the class is `0x0101` on the 330 (two cases fit the console, above; the SiI0680A data sheet's default is `010185h`, inferred to carry over), subsystem ids | `lspci -nnvv` of a 330 |
 | Whether the SiI680 drops bus-master status bit 2 or `0xa1` bit 3 when the task file status is read | the data sheet, or a register trace of a real part |
 | BAR sizes, whether I/O BARs 0 to 4 are assigned by the PROM | the same `lspci -vv`; `/proc/ioports` of a 330 |
 | Whether the chip comes up at 100 MHz or 133 MHz, and the cable-detect bit | the debug lines `sil680: BA5_EN = ... clock = ...` that `pata_sil680` prints at debug level; `hdparm -I` |
