@@ -252,6 +252,11 @@ and the caller decides. Unknown; a boot of a real Origin 200 with a deliberately
 - Hub vector numbers 11 to 63 are handed out high-first by OpenBSD (`ip27_hub_intr_register` in `ip27_machdep.c`,
   `HUBPI_INTR0_WIDGET_MAX` 63, `_MIN` 11) and low-first by Linux (`alloc_level` in `ip27-irq.c`, `find_first_zero_bit`, bits
   0 to 10 and 39 to 63 pre-marked, 63 the panic vector). Software expectation; this belongs on the Hub page.
+- Nothing at the Hub is enabled while a driver programs these Bridge registers: establishing a handler only sets a software
+  mask, and the Hub's own interrupt mask registers are written later, when the guest next lowers its interrupt priority
+  level. A trace therefore shows the four Bridge writes and a flush read, then later, from unrelated code, a Hub mask register
+  write and a read of the corresponding pending register; no Hub mask write right after the Bridge writes is correct.
+  Software expectation (guest interrupt set-up).
 - Pin routing for an add-in card (specification section 8.5, p. 206): the Bridge has eight active-low `INT_N` pins with no
   restriction on which goes to which device; board wiring decides. INT_DEVICE (`0x120`) assigns each pin to a device with 3
   bits per pin, and each pin has its own host address and level. Established for the chip. OpenBSD maps INTA and INTC to the
@@ -287,6 +292,8 @@ The IRIX one-wire reader (6.5.7, `nic_read_mfg`) reads a DS2505 manufacturing pa
   value is never observed. Linux's one-wire master driver matches the layout independently (software expectation). Linux routes
   both the Bridge and XBridge widget part numbers to the same platform driver, which reads this register first and abandons
   the widget if the read fails, so it is not Bridge-only.
+  The Crossbow's equivalent register resets that bit set (SGI's machine-readable Crossbow register table; the scanned Crossbow
+  specification does not carry it), so the two chips differ and the Crossbow value does not transfer to the Bridge.
 - Commands: the IRIX firmware one-wire library (6.5.7) uses only SEARCH ROM (`0xf0`) and MATCH ROM (`0x55`) and never sends
   SKIP ROM (`0xcc`) or READ ROM (`0x33`); Linux uses SKIP ROM. After a successful MATCH ROM, `0xf0` is READ MEMORY followed by
   two address bytes and `0x55` is a status-write function, so the part must track ROM against memory phase. MATCH ROM sends 64

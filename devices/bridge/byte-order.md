@@ -113,7 +113,7 @@ The direction is the opposite of every printed table, so the DMA placement is in
 | IRIX, ISP | data and rings both byte-stream, 64-bit direct addresses, so Device bits 20 and 19 end up set; descriptors reversed in software | software expectation (IRIX 6.5.7 ISP driver) |
 | IRIX, `tg` (bcm570x) and `xg` | the PIC page and [bcm5701](../bcm5701/README.md) record the flags: command and 64-bit flags only for `tg`, neither byte-stream nor word-values, so the swap bits keep their earlier value (clear after the PROM); the chip's own word-swap configuration does the rest | software expectation for the flags, inferred for the reason it works |
 | OpenBSD (`xbridge.c`) | during bus set-up, before any PCI child driver attaches, sets Device bits 20 and 19 for every occupied slot except IOC3, IOC4 and RAD1, which are cleared; clears Control bits 23 and 22 | software expectation (OpenBSD `xbridge.c` revision 1.104, a public driver file: the resource set-up routine runs inside `xbridge_setup`, which the attach routine calls before it attaches the PCI bus) |
-| Linux (`pci-xtalk-bridge.c`) | sets the direct-window swap for every slot at probe, then clears it for IOC3 in a PCI fixup | software expectation |
+| Linux (`pci-xtalk-bridge.c`) | sets the direct-window swap for every slot at probe, then clears it for IOC3 in a PCI fixup (`pci_disable_swapping`) | software expectation |
 
 Consequences for the questions that keep coming up:
 
