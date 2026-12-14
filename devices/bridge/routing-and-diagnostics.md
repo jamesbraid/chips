@@ -306,6 +306,21 @@ The IRIX one-wire reader (6.5.7, `nic_read_mfg`) reads a DS2505 manufacturing pa
   module record pads with `0xff`. IRIX prints `<Name> Board: barcode <Serial> part <Part> rev <Revision>` with the name
   right-aligned in 16 columns, the barcode left-aligned in 10 and the revision at minimum width 2 (inferred from real
   inventory lines). The `Laser` value is the part's 48-bit factory ROM number in 12 hex digits, not a page field.
+- Fixed-offset layout of a 64-byte board record, from the four readers above (software expectation; positions marked "inferred" are
+  inferred for Bridge records because only I/O-controller or Hub records were read by the other readers). Byte 0 is the format, `0x01`.
+  Bytes 1 to 10 are the barcode (`Serial`), printable, space padded. Bytes 11 to 29 and 32 to 37 are the part number: spaces, then the
+  nine-character base such as `030-1244-` at 21 to 29 and the three-digit dash number at 35 to 37. Bytes 30 and 31 hold the stored
+  check value of page 0 and bytes 62 and 63 that of page 1 (established, Linux and the Hub record design): the ones' complement of the
+  Dallas CRC-16 (reflected polynomial `0xa001`, initial value 0) over bytes 0 to 29 and 32 to 61 respectively, low byte first, so that
+  the CRC of each whole 32-byte page is the residue `0xb001`. Bytes 38 to 41 are the revision letter (position from the Hub design
+  only; padding unknown). Bytes 42, 43 to 46 and 47 are group, capability and variety, all `0xff`, which the formatted string prints as
+  `Group:ff`, `Capability:ffffffff` and `Variety:ff` (inferred for Bridge records). Bytes 48 to 61 are the board name, up to 14
+  printable characters. The software that reads the record formats it into `Part:..;Name:..;Serial:..;Revision:..;Group:..;`
+  `Capability:..;Variety:..;Laser:..;` and the named-field lookups work on that text, not on the stored bytes; an earlier reading that
+  the page itself held `Field:value;` text put `Part:` at byte 6, which lands inside the barcode field and makes IRIX print the barcode
+  as `?Part?` (observed on an emulated board, which is also how the byte ranges for the barcode, part, revision and name were
+  confirmed). The page of a real Origin 200 motherboard record reads part `030-1244-001`, name `IP29`, revision H on the machines
+  posted in the public Usenet inventories above.
 - The SGI PROM manual (document number not given by the earlier datasheet; identify before citing) says the identity part is a
   small Dallas device on every board type, carrying a laser-burned 48-bit number and several pages of non-volatile memory with
   board type, revision, serial number and board-specific data (an ethernet address on an I/O board). The memory is
