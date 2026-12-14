@@ -1,5 +1,7 @@
 # TIOCP
 
+Also known as / searched as: TIOCP, TIO-CP, TIO PCI-X bridge, `tiocp.h`, `struct tiocp`, `TIO_CP_` register names, part 0xe000 and 0xe010, Altix 4700 PCI-X bridge, SGI PCI-X host bridge behind a TIO.
+
 Mode: **no-spec** (see [references/documents/specs.md](../../references/documents/specs.md)).
 
 PCI-X bridge of a later system family (the Altix-class SN2 generation, whose crossbar chip is the TIO). The Altix SN2 PROMs carry TIOCP routines (a widget-to-bus routine read in full, and the names of an attach routine and an error handler), so it is an SN2 chip; which model has one is open. Nothing in the IRIX 6.5.30 builds read here drives it.
@@ -167,3 +169,24 @@ Independent review on 2026-11-15 of commits 6ba01ce, 883d61c and fdb0b0c (read a
 - The grouping of field names under registers comes from pool order; positions remain unknown, as the page says.
 
 **Cleared scope.** The extra unit's new words, the revision 1 flush section, the part-number paragraph, the PROM page corrections and the field-name list. Not cleared: board and Altix model mapping, and any hardware statement about revision 1.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers outside the census](registers-extra.md#registers), the shared Bridge-family offsets in the [PIC census](../pic/census/census.tsv) and [field layouts](README.md#field-layouts-reads-and-reset-sgi-linux-v53-provider-prom-names) |
+| reset values | Unknown: no source states a reset value for any register; would be settled by a TIOCP specification (none held, Library search 2026-12-13 finds only the Linux headers) or a read of an unwritten register on real hardware (needs the owner's approval) |
+| bring-up sequence | [PROM attach](prom-attach.md#tiocp_attach-0xff569f40-established) and [the ordered checklist for a disk controller behind it](storage-contract.md#3-minimal-ordered-checklist-for-a-tiocp-model-that-a-prom-and-linux-boot-of-a-sas-disk-needs) |
+| interrupts | [Interrupt word layouts](registers-extra.md#word-int_pin_bits), [TIO interrupt allocation](../tio/README.md#interrupts-established-unless-marked) and [the PROM error path](prom-attach.md#the-error-path-in-1054-established) |
+| DMA and descriptor formats | [Translation entry layout](registers-extra.md#word-ate), [64-bit direct DMA address](registers-extra.md#word-pci64_dma_addr) and [32-bit mapped address](registers-extra.md#word-pci32_mapped_addr) |
+| byte order | [Field layouts](README.md#field-layouts-reads-and-reset-sgi-linux-v53-provider-prom-names): swap bit of the mapped address, device swap-direction bit; which swaps the PROM sets is in [PROM attach](prom-attach.md#tiocp_attach-0xff569f40-established) |
+| error behaviour | [PROM error path](prom-attach.md#the-error-path-in-1054-established) and [reads with an expected value](README.md#field-layouts-reads-and-reset-sgi-linux-v53-provider-prom-names) (target flush must read zero) |
+| timing and ordering | [Revision 1 and the flush read](README.md#revision-1-and-the-flush-read) and [posted writes and DMA completion](../shub/README.md#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides) |
+| revision differences | [Where the shared code says the TIOCP differs from the PIC](coverage.md#two-places-where-the-shared-code-says-the-tiocp-differs-from-pic-both-established) and [revision 1](README.md#revision-1-and-the-flush-read) |
+| software expectations | [Storage contract: SHub 2 PROM and Linux](storage-contract.md#2-linux) and [what a model must return to the PROM](prom-attach.md#what-a-model-must-return) |
+| pixel formats and arithmetic | Not applicable: the bridge moves PCI-X cycles as bytes and has no pixel interpretation |
+| algorithms | [Window and address conversion the PROM uses](prom-attach.md#the-windows-established-pcibr_addr_pci_to_xio-0xff555600-and-the-register-helpers) |
+| errata and driver workarounds | [Revision 1 and the flush read](README.md#revision-1-and-the-flush-read) (erratum PV907516) |
+| board wiring | Unknown: which slot, bus and interrupt pin of each board that carries a TIOCP goes to which bridge pin is not in any held source (user guides 007-4823-003, 007-4660-002, 007-4579-001 and 007-4857-003 contain no mention of a TIO or TIOCP, pdftotext search 2026-12-13); would be settled by a board schematic or a hinv and klconfig capture of an Altix 4700 IO blade |
+
+Checklist: complete
