@@ -212,15 +212,19 @@ wrappers at `0x1fc5a7c8` and `0x1fc5a87c`). So the PROM computes only the master
 
 ## Routes and table values (`0x1fc4dd10`, `0x1fc1e3ec`)
 
-- A router has six ports, numbered 1 to 6, and a table word per destination with one 4-bit field per input port: field `p - 1`
-  holds the number of clockwise turns, modulo 6, from input port `p` to the exit port (`0x1fc1e4ac` to `0x1fc1e4c4`; `0x1fc1e6ac`
-  to `0x1fc1e6dc`). Established.
+- A router has six ports, numbered 1 to 6, and a table word per destination with one 4-bit field per exit port of that router:
+  field `x - 1` is the one the PROM fills for a message leaving by port `x`, and it holds the turn count the *next* chip applies,
+  counted clockwise modulo 6 from the port the message enters that chip on to that chip's exit port (`0x1fc1e6ac` to `0x1fc1e75c`: the
+  field index is the router's own exit port minus 1, the value is computed from the far end's entry port; the same arithmetic is in
+  the 6.5.7 discovery source). Established for what the PROM writes; the chip indexing the word the same way is a software
+  expectation (the PROM writes tables the chip must read back that way, and the register description names the fields by port).
 - **Hub entry for destination `d`**: `(first exit port - the router port the Hub hangs on) mod 6`, stored as the whole word
   (`0x1fc1e4d4`, `0x1fc1e510`). Example, four nodes, the Hub on router port 2 sending to the far router over port 3: 1; to the Hub
   on port 1: 5.
 - **Router entry**: pipelined as the published manual says (*Theory of Operations* p. 83: each router chooses the direction for the
-  next router). The word at router A for destination `d` holds, in field `q - 1` where `q` is the port the packet will enter the next
-  router by, the turns that next router must take. A router's own directly attached Hubs have no entry, because the Hub's
+  next router). The word at router A for destination `d` holds, in field `x - 1` where `x` is the port A sends the packet out of,
+  the turns that next router must take (counted from the port the link enters it on). Field `x - 1`, not the next router's entry
+  port, is the index; the two coincide only when both ends of a link use the same port number. A router's own directly attached Hubs have no entry, because the Hub's
   table already gave the first router's turn. Established by `0x1fc1e5b0` to `0x1fc1e75c` and by the forwarding check on the
   written tables.
 - Which table: Hub and router use local entry `d & 0xf` when the destination's `>> 4` equals their own number `>> 4`, else the meta
@@ -233,7 +237,7 @@ wrappers at `0x1fc5a7c8` and `0x1fc5a87c`). So the PROM computes only the master
 
 Replayed four-node deskside (router A ports 1 and 2 hold Hubs 1 and 0, port 3 linked to router B port 3, B ports 1 and 2 hold Hubs 3
 and 2). Hub 0 local table: entry 1 is 5, entries 2 and 3 are 1. Hub 3: entries 0 and 1 are 2, entry 2 is 1. Router A word for
-destination 2 has field 2 equal to 5, for destination 3 field 2 equal to 4 (B reached on port 3, then out of port 2 or 1).
+destination 2 has field 2 (exit port 3) equal to 5, for destination 3 field 2 equal to 4 (B reached on port 3, then out of port 2 or 1).
 
 ## What the PROM writes (`0x1fc4d8a8`)
 

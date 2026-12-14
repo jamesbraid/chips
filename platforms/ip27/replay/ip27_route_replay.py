@@ -234,7 +234,7 @@ def nib(w, i): return (w >> (4 * i)) & 0xf
 
 def forward(rp, t, ridx, hubs, links):
     """Walk every hub pair through the written tables. A hub's table word is the number of clockwise turns
-    from the router port it hangs on; a router's word holds one nibble per input port (port p at nibble p-1)."""
+    from the router port it hangs on; a router's word holds one nibble per exit port of that router (port x at nibble x-1)."""
     adj = {}
     for (a, pa, b, pb) in links:
         adj[(a, pa)] = ("R", b, pb); adj[(b, pb)] = ("R", a, pa)
@@ -265,7 +265,7 @@ def forward(rp, t, ridx, hubs, links):
                 ro = t.e(ridx[cur]); rid = t.id(ridx[cur])
                 loc = rp.r8(ro + 0x24) or (nd >> 4) == (rid >> 4)
                 w = rp.r32(ro + (0xa4 + 4 * (nd & 0xf) if loc else 0xe4 + 4 * (nd >> 4)))
-                turn = nib(w, nb[2] - 1); cur, entry = nb[1], nb[2]
+                turn = nib(w, ex - 1); cur, entry = nb[1], nb[2]
             res[r] += 1
             if r == "ok":
                 worst = max(worst, hops)
