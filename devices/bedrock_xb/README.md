@@ -122,6 +122,31 @@ specification or a hardware capture. Register tests alone cannot settle them.
 - No erratum or driver workaround exists in any held source. Unknown whether any exists; would be settled by a Bedrock
   revision guide.
 
+## Header field masks and registers with no structure
+
+Rating: established as header definitions only (public Linux 2.5.40 SN1 `hubxb.h`); a defined-field mask does not show
+that reserved bits read zero or that every defined bit is writable.
+
+- `xb_parms` (`0x700000`): defined mask `0x000f_ffff_ffff_fff1` (lines 280-459).
+- `xb_slow_gnt` (`0x700008`): `0x0000_0000_ffff_ffff`, eight 4-bit period fields. `0xf` means no grants and `0xe` is the
+  slowest. Bypass grants are unaffected.
+- `xb_spew_control` (`0x700010`): `0x7ff`, eleven selectors. At most one should be selected, and a selected stream uses
+  PI1 as a debug connection.
+- `xb_ioq_arb_trigger` (`0x700018`): `0xf`, the clocks the I/O output queue waits before starting crossbar arbitration.
+- `xb_debug_data_ctl` (`0x700098`): `0xffff`. Bits 13:0 select one of 14 observation points (selecting several gives
+  undefined output), bit 14 selects source-field observation, bit 15 selects low-data observation.
+- `xb_debug_arb_ctl` (`0x7000a0`): `0x7`. The header does not give the output formats.
+- Seven registers have no structure in the header: `0x700030`, `0x700038`, `0x700048`, `0x700050`, `0x700068`,
+  `0x700070` and `0x700078` (header lines 1260-1273 list them without a union). The toml applies the sibling layouts
+  (outbound queue 0, inbound queue 0, message port 0) to the PI1 ones. That is a sibling inference. Unknown: their
+  field layout; would be settled by a Bedrock crossbar specification or a probe that writes ones and reads back.
+- First-error register (`0x700090`): the latched record persists until the specific queue error register is cleared and
+  then the first-error register is cleared (header lines 760-784). Type and channel encodings are not given (unknown).
+  No consumer was found that handles the case where both PIs receive the error successfully (inferred from that absence).
+- Reset grades: the PROM register table gives resets for most of these registers (the toml carries them), which is a
+  software expectation about the state the PROM leaves, not a measured chip reset. Where this README says a reset is
+  unknown it means the hardware reset, not the PROM table value.
+
 ## Behaviour checklist
 
 The crossbar is internal to the Bedrock: it moves messages between units and has no firmware or driver interface beyond the
