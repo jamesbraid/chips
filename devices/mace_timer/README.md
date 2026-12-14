@@ -5,3 +5,76 @@ MACE timer block: the 32-bit counter, the three 32-bit compare registers that se
 Source: published MACE 2.0 I/O ASIC specification (printed pages 63, 147 and 148) and the public Linux mace_timers layout.
 
 The values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md). Offsets are from the block base; the block is one device of the MACE I/O ASIC, described on [the MACE chip page](../mace/README.md).
+
+All page numbers below are printed pages of the MACE I/O ASIC Specification, chip revision 2.0, July 16 1996.
+
+## Reset values
+
+Established (page 147): the 32-bit time base and the three interrupt latches reset to zero at power-up, and the counter starts counting at once. The specification does not state the reset value of the compare registers or of the six audio and video time stamp pairs (the register units say so). A test must not assume them.
+
+Unknown: the compare and time stamp pair reset values; would be settled by a read before first write on real hardware.
+
+## Bring-up sequence
+
+Nothing needs initialising: the counter runs from reset. To arm a compare, software reads the counter, adds the delay, truncates to 32 bits, writes the result to a compare register and unmasks the matching status bit in the peripheral interrupt mask and the CRIME mask (established, page 147). The longest delay is 68.718 minutes, the counter's full range.
+
+Software expectation (IRIX 6.5.30 kernel, `update_ust`): reads the 64-bit counter register, keeps the low 32 bits and adds the difference from the previous read into a 64-bit software count, so a caller must read it at least once per 68 minutes.
+
+## Interrupts
+
+Established: each compare sets a level latch when its value equals the counter's low 32 bits, writing that compare clears the latch, and the latch is level sensitive (page 147). The latches are peripheral interrupt status bits 13, 14 and 15 (page 125), read-only, which OR into CRIME interrupt bit 5 together with the RTC and the PS/2 sources (page 179). The pairing of compare 1 to 3 with status bits 13 to 15 is by order only: see the first paragraph of this page. Masking a status bit in the peripheral mask register does not clear the latch (inferred from page 147, which clears it only by writing the compare). The mask and status registers are in [mace_isa](../mace_isa/README.md).
+
+A compare written with a value the counter has already passed fires only after the counter wraps, about 68 minutes later (follows from the equality rule on page 147).
+
+## DMA and descriptor formats
+
+Not applicable: the timer block is programmed I/O only and has no bus master. The audio and video blocks inside MACE snapshot the counter into the pair registers and increment the pair's count; those channels' DMA is on [the audio page](../mace_audio/mace-audio.md#time-stamps) and [the video page](../mace_video_out/mace-video.md#timer-block).
+
+## Byte order
+
+Established (pages 148 and 170): every register is on a 64-bit aligned boundary and is read or written with 64-bit programmed I/O, undefined bits read zero, and the CRIME to MACE link is big-endian. A 64-bit read of a time stamp pair returns UST in bits 63:32 and MSC in bits 31:0, as one atomic read; the register table lists the 32-bit halves in the opposite order, which the pair layout above resolves in favour of the table's addresses. Unknown: what a 32-bit or narrower access to a timer register returns or does; would be settled by a hardware read at `0x1f340004`, since the specification only defines 64-bit accesses.
+
+## Error behaviour
+
+The specification defines no error flag, error response or interrupt for the timer block. Writing a compare cannot fail and an equality always sets its latch. The one open case, an access of an unsupported width, is under byte order.
+
+## Timing and ordering
+
+Established (page 148): the block runs from the 33.333 MHz PCI clock divided by 32, so the counter increments every 960 ns. The 32 clocks form a fixed cycle with slots for the PIO access (2), the counter increment (2), the compare checks (4) and each of the six time stamp updates (4 each), so a PIO access never lands in the middle of an update and a pair is read atomically. A compare match is therefore detected within one 960 ns cycle, not instantly.
+
+Alias addresses `0x1f350000`, `0x1f360000` and `0x1f370000` reach compare 1, 2 and 3 (established, page 181).
+
+## Revision differences
+
+Unknown: whether the timer block differs between MACE 1.0 and MACE 2.0; would be settled by a MACE 1.0 specification or a read of the timer on a MACE 1.0 part. The only revision-tagged list in the specification is the host bridge bug list (page 167), which does not mention the timer.
+
+## Software expectations
+
+IRIX reads the counter as a doubleword, extends it to 64 bits in software and takes video time stamps from the snapshot doublewords (see [the video page](../mace_video_out/mace-video.md#timer-block) and the MACE page's [sequences](../mace/README.md#other-established-sequences)). Linux and NetBSD both use the same register layout: three compares numbered 1 to 3 and the audio and video pairs.
+
+The diagnostic bit that puts the timer into test mode is bit 7 of the miscellaneous control register (see [mace_isa](../mace_isa/README.md)); what test mode does is not published (unknown, would be settled by the MACE hardware description).
+
+## Errata and driver workarounds
+
+No timer erratum is published. Driver workarounds: IRIX's 64-bit extension of the 32-bit counter and of the video time stamp (a wrap counter incremented when a new snapshot is below the previous one) cover the 32-bit wrap (software expectation, `update_ust` and the video driver's time stamp routine).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers](registers.md) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | [DMA and descriptor formats](#dma-and-descriptor-formats) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | Unknown: whether MACE 1.0 differs from 2.0 in the timer; would be settled by a MACE 1.0 specification or a read on a MACE 1.0 part |
+| software expectations | [Software expectations](#software-expectations) |
+| pixel formats and arithmetic | Not applicable: the block holds counters and time stamps, no pixel data |
+| algorithms | Not applicable: the only computation is the counter equality compare |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | Not applicable: the block is inside MACE and clocked from the PCI clock inside it; it has no pins of its own |
+
+Checklist: complete
