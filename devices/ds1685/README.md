@@ -2,6 +2,8 @@
 
 Note: the Origin 200/2000 BaseIO does not carry a DS1685 or DS1687; its time-of-day part is a DS1386 or M48T35 on the IOC3 byte bus, covered with its year base and blank-part behaviour on [the DS1286 page](../ds1286/README.md#ds1386-and-m48t35-on-the-origin-2002000-ip27-year-pivot-and-the-fresh-chip-question).
 
+Also called: DS1687, DS1397, "the Octane clock", "the IP30 RTC", "the O2 calendar clock" (the same family behind the O2's MACE), "the NVRAM clock chip".
+
 The Octane and Octane2 system boards (IP30) carry a Dallas real-time clock with 242 bytes of
 battery-backed user RAM. The sources call the die DS1685 and the same die in its sealed package
 (with the crystal and cell) DS1687. The sources place it behind two byte-wide ports on the IOC3's byte
@@ -14,7 +16,7 @@ figures the datasheet states. This page holds what the unit does not: bank and u
 driver sequences, the interrupt and power paths, the RAM-clear rules and what is still unknown.
 
 Each fact carries one of the labels used across this repository. **Established** means the
-vendor datasheet states it. **Inferred** means a public driver or a
+vendor datasheet states it. **Software expectation** means what IRIX does (kernel or public source). **Inferred** means a public driver or a
 reasoned reading of one does it, or the fact rests on a driver's use of a byte. **Unknown** means
 not settled, with the route that would settle it. No fact here was measured on a board.
 
@@ -79,7 +81,9 @@ NetBSD driver facts were not individually reopened.
 - **Inferred**: Linux's time read sets SET in Register B, switches to bank 1, polls the increment bit
   (bit 6 of the extended control byte at 0x4A) until it clears, reads the calendar bytes and the
   century, switches back to bank 0 and clears SET. The increment bit must read zero outside an update.
-  Linux polls it without a bound, so a bit stuck at one hangs the guest in probe.
+  Linux polls it without a bound, so a bit stuck at one hangs the guest in probe. The eight reads are `00h`, `02h`, `04h`, `06h`, `07h`, `08h`, `09h`
+  and then the century at `48h`, all in bank 1. The time setter is the same sequence with `DM` written first and the fields written; the alarm paths add `01h`, `03h`,
+  `05h` and `49h`, and the alarm setter clears AIE and reads Register C before writing.
 - **Established**: when SET goes high it clears UIE (Maxim, page 12). Linux sets SET on every time read
   and alarm access, so an update-ended interrupt enabled by software is cleared by the next read. The
   IP30 platform data declares no UIE support, so Linux never meets this.
@@ -128,22 +132,22 @@ century byte at bank-1 `48h` plus the year byte at `09h`. Neither applies an off
 
 | Platform | Routines (6.5.30 `kernel.o`) | Access path | Data mode | Year on read | Year on write | Rating |
 |---|---|---|---|---|---|---|
-| IP30 (Octane) | `rtodc` `0x86b0`, `wtodc` `0x8874` (ELF64) | index and data ports behind the IOC3 serial lock (`slow_ioc3_sio`) | binary | `century * 100 + yy` | century = `year / 100` to `48h`; `yy = year % 100` to `09h` | established |
-| IP32 (O2) | `rtodc` `0x124c8`, `wtodc` `0x126dc` (ELF32) | MACE ISA window at `0xbf3a0000`, byte at `base + (index << 8) + 7` | BCD | `BCD(48h) * 100 + BCD(09h)` | BCD of `year / 100` to `48h`; BCD of `year % 100` to `09h` | established |
+| IP30 (Octane) | `rtodc` `0x86b0`, `wtodc` `0x8874` (ELF64) | index and data ports behind the IOC3 serial lock (`slow_ioc3_sio`) | binary | `century * 100 + yy` | century = `year / 100` to `48h`; `yy = year % 100` to `09h` | software expectation |
+| IP32 (O2) | `rtodc` `0x124c8`, `wtodc` `0x126dc` (ELF32) | MACE ISA window at `0xbf3a0000`, byte at `base + (index << 8) + 7` | BCD | `BCD(48h) * 100 + BCD(09h)` | BCD of `year / 100` to `48h`; BCD of `year % 100` to `09h` | software expectation |
 
-- **Established.** IP30 `wtodc` writes B = `86h` before the fields (SET, data-mode bit set for binary,
+- **Software expectation.** IP30 `wtodc` writes B = `86h` before the fields (SET, data-mode bit set for binary,
   24-hour mode) and B = `06h` after them, which clears SET. `rtodc` writes neither B nor a calendar
   byte; it writes Register A = `30h` and reads. The field bytes are binary.
-- **Established.** IP32 converts both bytes from BCD (`sra`/`andi` by `0x0f` and a multiply by 10).
+- **Software expectation.** IP32 converts both bytes from BCD (`sra`/`andi` by `0x0f` and a multiply by 10).
   Its write path emits BCD for the century and the year.
-- **Established.** Both calendar loops start at 1970 (`li at,1970` at `0x8c8c` on IP30, `li a4,1970`
+- **Software expectation.** Both calendar loops start at 1970 (`li at,1970` at `0x8c8c` on IP30, `li a4,1970`
   at `0x126f4` on IP32) and count the year up from there. Neither subtracts a base.
-- **Established.** IP30 uses the Gregorian leap rule (divide by 4, 100 and 400). IP32 tests only
+- **Software expectation.** IP30 uses the Gregorian leap rule (divide by 4, 100 and 400). IP32 tests only
   `year & 3`.
 - **Software expectation.** The Linux header `include/linux/rtc/ds1685.h` defines `RTC_CENTURY` as
   `48h`, and `rtc-ds1685` computes `tm_year = years + century * 100 - 1900`. The IRIX read has the
   same form.
-- **Established by the datasheet, software behaviour as read.** The Linux header names bit 4 of Register A
+- **Datasheet established (pages 11 and 18); IRIX behaviour a software expectation.** The Linux header names bit 4 of Register A
   (`0Ah`) as the bank select, and the datasheet confirms it (DV0, pages 11 and 18). Read that way, IP30
   writes Register A = `30h` (bank 1 and oscillator enable) in both routines and never writes it again, so it
   leaves bank 1 selected. IP32 `rtodc` sets bit 4 (`0x12a7c`) and does not clear it. IP32 `wtodc` clears bit
@@ -166,7 +170,7 @@ century byte at bank-1 `48h` plus the year byte at `09h`. Neither applies an off
   its interrupt number is a Bridge interrupt taken whole. Linux asks the Bridge for pin 6 by mapping
   slot 6, pin 0, and the IP30 table leaves that route at its default. So Linux puts the clock on Bridge
   interrupt pin 6 and the IOC3 on pin 4. Slot 6 is a lookup key and no PCI slot is populated.
-- **Established, OpenBSD**: the Octane Bridge's interrupt pin 6 is the power-switch signal, wired to a HEART
+- **Software expectation, OpenBSD**: the Octane Bridge's interrupt pin 6 is the power-switch signal, wired to a HEART
   interrupt bit ([bridge-family.md](../bridge/family.md), item 7). That agrees with Linux's pin 6 and suggests
   the power path runs pin 6 to HEART. Neither source says the clock drives the pin.
 - **Inferred, OpenBSD**: the power button reaches the kernel through HEART's power interrupt, not through
@@ -194,6 +198,7 @@ century byte at bank-1 `48h` plus the year byte at `09h`. Neither applies an off
   RAM to ones and sets RF. An uncleared RF blocks the next clear. All accesses are locked out for the
   recovery time tREC. Page 20 calls it a minimum; the timing table on page 29 lists 150 ms in its typical
   column (Maxim, pages 5, 20 and 29).
+- **Inferred**: nothing in the sources drives RCLR on an Octane; RCE, RIE and RF are still ordinary register bits a guest can read back.
 - **Inferred**: Linux sleeps 150 ms after servicing a RAM clear. It disables the three extended enables at
   probe and at remove, clears the flags by writing zeros, and then re-enables KSE alone.
 - **Unknown**: whether a RAM clear reaches the extended RAM. The RCLR pin text (page 5) and the RAM-clear
@@ -249,6 +254,58 @@ century byte at bank-1 `48h` plus the year byte at `09h`. Neither applies an off
 The DS17x85 and DS17x87 and the DS1689 and DS1693 have larger extended RAM, burst mode, a write counter and
 power-cycle counters, and the Linux driver selects between them at compile time. The DS1685 has none of these.
 
+## Reset values
+
+**Established** (datasheet pages 5, 8 and 9): the state of the registers is not defined when power is first applied ("unless otherwise specified", table 2A note 1),
+except that applying VCC sets DV1 (oscillator on) and E32K (page 5), and the oscillator enable bit is set on power-up if it was off (page 8); the part is reachable after tREC, 150 ms typical. The model byte at
+`40h` reads `71h` and the reserved bank-1 locations read zero. Registers C and D read zero in their unused bits (page 13). There is no reset pin; RCLR is only a RAM-clear input.
+**Unknown:** the value of DV0 (bank), the control bits and the 242 RAM bytes after a first power-up; would be settled by a measured power-up read or firmware that relies on a state before its
+first write. A guest must therefore select the bank itself, as Linux does in probe step 1 and OpenBSD in every clock routine.
+
+## Byte order and the byte bus
+
+**Established** (datasheet pages 9 and 18): every register is eight bits, so no field spans a byte; the century and year are separate bytes and the calendar format (binary or BCD)
+is the DM bit. **Software expectation:** the Octane reaches the part through two byte ports on the IOC3 byte bus (an index port and a data port), and Linux and OpenBSD report
+that a driver's byte lands three bytes above the address it names (not re-checked here); the O2 reaches it through a MACE window one byte every 0x100, byte lane 7 of
+a 64-bit word ("Year base and century as IRIX reads them"). Whether the IOC3 select answers across its whole span is **unknown** (open question 1).
+
+## Error behaviour
+
+- **Battery.** VRT in Register D reads 0 when the cell is exhausted, and the time and RAM are then questionable; VRT is not writable (**established**, page 13). VRT2 in `4Ah`
+  is the auxiliary-battery counterpart (page 21) and the datasheet does not say whether a write to it is ignored (open question 7). Linux warns at probe and carries on.
+- **Invalid calendar writes.** Invalid time and date entries give undefined operation, and a calendar read during an update can mix fields (page 8). A caller must hold SET
+  or poll UIP/INCR ("Banks and the update cycle").
+- **Locked-out access.** With VCC below VPF accesses are ignored and outputs are high impedance (page 8); after a RAM clear all accesses are locked out for tREC.
+- **Interrupt flags.** PF, AF and UF clear on a read of Register C; IRQF follows the enabled flags (page 13). A flag that is set but not enabled does not drive IRQ.
+- **Software expectation:** an out-of-range or unexpected bank value is not detected by any driver; the Linux write defect and unbounded poll are in "Errata and driver workarounds".
+
+## Timing and ordering
+
+**Established:** the countdown chain updates the time once per second, 500 ms after the oscillator is enabled with DV2 clear (page 11); UIP is high shortly before an update and the
+time is stable for at least 244 microseconds after UIP reads 0 (page 11); SET inhibits the update (page 12); tREC after power-up is 150 ms and the RAM-clear lock-out is the same tREC
+(pages 5, 20 and 29). **Software expectation:** the order is SET first, bank switch second, INCR poll third, data fourth, then restore bank and clear SET (Linux), or poll UIP in bank 1
+with no SET on the read path (OpenBSD); both are listed in "Banks and the update cycle" and "Driver probe (Linux, in order)". The bank bit must be written in the same register
+access that preserves the other Register A bits.
+
+## Revision differences
+
+The DS1685 is the die and the DS1687 the same die in a package with the crystal and cell; they share one datasheet, document 19-5215 (revision 10/12 held; Linux cites 4/10). The DS17x85,
+DS17x87, DS1689 and DS1693 differ in extended RAM size, burst mode and counters ("Parts this page does not cover"), and the 3 V and 5 V versions differ in VPF and access limits (page 8). IRIX
+treats the O2 and Octane parts alike except for the data mode (binary on IP30, BCD on IP32). No per-revision difference of the die itself is stated in the held datasheet.
+
+## Errata and driver workarounds
+
+The held datasheet carries no errata list; its revision history is on page 34. **Software expectation, driver defects and workarounds:** Linux's unbounded INCR poll hangs probe if the bit
+reads one; its nvram write path never reaches the extended RAM ("Non-volatile RAM"); Linux clears DSE because the built-in United States rule is obsolete; OpenBSD leaves the bank at 1 and
+its power driver depends on it ("Banks and the update cycle"); Linux sleeps 150 ms after a RAM clear. **Unknown:** whether the part has undocumented errata; would be settled by a Maxim
+errata note for the DS1685, which no held document supplies.
+
+## Board wiring
+
+Octane and Octane2 (IP30): behind the IOC3 byte bus, two selects; the interrupt route to the Bridge (pin 6 per Linux, HEART per OpenBSD) is open ("Interrupts", open question 2); KS is the power
+button on the evidence of two kernels ("Power, kickstart, wake-up and RAM clear"). O2 (IP32): the part sits in the MACE external ISA block at `0x3a0000`, one register per 256 bytes, and
+the calendar clock raises MACE ISA interrupt bit 8 ([MACE page](../mace/README.md)); the interrupt wiring above MACE is on [the IP32 platform page](../../platforms/ip32/mace-base.md).
+
 ## Open questions
 
 1. **Byte-bus span and the byte-lane correction.** Does each select answer across its whole span, and how does
@@ -274,8 +331,32 @@ power-cycle counters, and the Linux driver selects between them at compile time.
    reads back, and whether the SMI stack bytes are writable, are not stated either. Settled by a part read or
    a later datasheet revision.
 
+8. **Which day-of-week value is Sunday.** The datasheet gives 01 to 07 only; NetBSD's header says 1 is Sunday. Settled by firmware that sets the day, or a measured read after a known set.
+9. **Whether tREC is a minimum or a typical.** Page 20 calls it the minimum recovery time, but the power-up tables (page 29) list 150 ms in the typical column and leave the minimum empty, for both the 5 V and 3 V parts. Settled by the DS17x85 sheet's wording for the same figure, or a part measurement.
+
 ## Not carried here
 
 The sources also cover material that is not a fact about the hardware: software design choices, storage
 formats and sizes for saved clock state, and review history. None of it is imported. Restricted source: none.
 No vendor source tree was used for this page.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register map](registers.md#registers) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Driver probe (Linux, in order)](#driver-probe-linux-in-order) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | Not applicable: the chip is a byte-wide peripheral with no bus master or request pin (datasheet pin descriptions, pages 3 to 7) |
+| byte order | [Byte order and the byte bus](#byte-order-and-the-byte-bus) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [Year base and century as IRIX reads them](#year-base-and-century-as-irix-reads-them-ip30-ip32) |
+| pixel formats and arithmetic | Not applicable: the chip stores calendar fields and RAM, not pixels |
+| algorithms | [Calendar format, hours and the century](#calendar-format-hours-and-the-century) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
