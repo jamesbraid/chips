@@ -1017,6 +1017,20 @@ above `0x80000000`; in the direct window the map register supplies the destinati
 programs a direct map for HEART with the offset enabled, so PCI `0x80000000` reaches Crosstalk `0x20000000` (`bridge.c` rev 1.87 lines 109-129, 908-929; `IP30.c` rev 1.115 lines 1020-1079); 6.5.30 has not been shown doing either. The Octane Technical Report (pp. 2-15 to 2-19) identifies HEART as the memory and Crossbow interface and assigns I/O-to-memory coherence monitoring to
 its processor interface unit; it gives no accepted-address list, read response generation or coherence and error protocol. HEART's returned coherency state, duplicate tags and reset straps are unknown.
 
+## More from the reviewed Octane HEART datasheet
+
+- **EntryLo example (R10000 manual v2.0, printed pp. 239 to 240 and 260; established for the field layout).** An EntryLo of `0x1f_0081_532f` decodes as cache attribute 5, dirty, valid, global, page frame
+  field (bits 33:6) `0xc02054c`, with bits 36:34 set outside the field. EntryLo bit n is physical bit n+6, so bits 33:32 are physical 39:38; the manual defines no physical bit for 36:34 and says to write
+  reserved bits 61:34 as zero. With FrameMask `0x0000c000` applied, the processor drives `0x2054_c000` (bits 39:36 clear, RAM), so those flags are not evidence that HEART ignores high address bits: HEART never
+  sees them (inferred). A quoted RAM address `0x2056_4000` that came with the example does not match its own frame number, so the pair came from different entries or a transcription slip. Unknown: the EntryLo and
+  FrameMask the PROM writes; a TLB-write trace would settle it.
+- **Absent PCI device probe (software expectation, 6.5.30 IP30 kernel).** A guarded configuration read of absent PCI device 5 through the Bridge Type 0 aperture (`0x1f025000`) takes a catchable data bus error; the
+  kernel then reads widget `+0x60`, `+0x44`, `+0x14`, `+0x1c`, `+0x90`, `+0x70` and `+0x78` in that order before classifying the error. It checks the payload registers only when the matching cause or error-type bits are set,
+  so with those clear its guarded-probe path derives the faulting address from the trapped instruction, acknowledges the error and returns failure to the probe caller. Whether the physical HEART logs zero after a Bridge
+  master timeout is unknown.
+- **PIO read-timeout transcript.** The published `ide` transcript (108-0217-002, PDF p. 55, printed A-3) shows the empty-port read as a data bus error with widget error type `0x8`, cause `0x10000`, ISR
+  `0x8004000000000000` and mask `0x8000000000000000` (established).
+
 ## Behaviour checklist
 
 | Section | Answer |
