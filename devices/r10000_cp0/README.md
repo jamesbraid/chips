@@ -24,6 +24,7 @@ No R14000 or R16000 manual is held, so each item below is inferred for those two
 ## Status.EXL and interrupt entry
 
 - On any exception the processor sets Status.EXL to 1. While EXL (or ERL) is set the interrupt enable bit IE is ignored: interrupts are masked. ERET clears EXL, or ERL when it is set, and returns through EPC (or ErrorEPC under ERL). Established for the R10000 (section 17.1 and the Status register description).
+- While ERL is set, the 2 GiB of xkuseg that user addressing selects becomes uncached and unmapped, and user-space addresses above 2 GiB then raise Address Error (NEC UM4 chapter 13, user address-space figure and its note; the Origami reading cites p. 292). Established.
 - So at the first instruction of a general exception vector, EXL is set, not clear. Established.
 - Cause.IP7 is the Count/Compare match; IP2 to IP6 are the external interrupt pins as wired, IP0 and IP1 software. Whether a pending IP7 is taken is decided by Status.IM[7] and IE and EXL together. Established.
 - The interrupt handling a particular IRIX build does with the Hub's re-posted interrupt level, and what a particular model run does between an LL and its SC, are questions about the model or one run, not about the CPU contract; this page does not answer them.
