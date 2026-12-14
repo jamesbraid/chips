@@ -225,6 +225,15 @@ uses beyond the manual's tables are in [registers.md](registers.md).
   the start address, which the kernel copies in and then runs through the download handshake described here. Everything else
   about the hardware boundary is the public Tigon interface.
 
+- **Software expectation** (IRIX 6.5.7 source, the `eg` driver and the Tigon header it includes; the same driver files exist in 6.5.5 and were
+  not compared). The driver is built for one chip stepping chosen at compile time: the header defines the selector as revision 5, from a
+  bitmask of revisions 4, 5 and 6, and `eg_initialize` branches on it. The revision 5 build writes Miscellaneous Host Control directly with
+  word swap and clear interrupt, repeated in the top byte (`0x22000022`), sets Miscellaneous Local Control to 512 KB banks and Miscellaneous
+  Configuration to enable synchronous SRAM timing, and builds PCI State with a single no-word-swap bit. A revision 4 build would instead set
+  word swap by a read-modify-write of host control and use separate no-word-swap bits for the read and write channels. The driver registers
+  with the PCI interface layer for vendor `0x10a9` and device 9, whose header label still reads "Tigon1 chip". So the stepping the driver
+  expects is revision 5, which does not settle which revision the SGI board carries (see Unknown (board stepping) above).
+
 ### Liveness signal
 
 - **Established** (driver object, as above; Alteon section 3.12, Table 8, p. 32 and Table 41, pp. 98 to 99). Two signals,
