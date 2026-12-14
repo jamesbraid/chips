@@ -38,6 +38,33 @@ What this table settles from the 800 MHz question open in [README.md](README.md)
 
 R16000 revision, R16010 FPU revision and node-board part and revision are three separate fields; a board part does not set the revision.
 
+## Node-board parts as printed in retained inventories
+
+One row per board part and the tuple it prints; every module of one part prints the same tuple, with one exception noted below. Counts are boards seen in retained IRIX `hinv`, PROM inventory and L1 listings. Observed. The PRId low byte for each printed revision follows the printing rule in the README (software expectation), not a raw read.
+
+| Board | Part | Revisions | Boards | CPU | Cache, clock, tap | CPU revision | Seen in |
+|---|---|---|---|---|---|---|---|
+| IP53 4-CPU | `030-1868-001` | C | 12 | 700 MHz | 4 MB, 350 MHz, `0xc` | 2.1 | Origin 350, Onyx 350, Tezro, Onyx 4 host |
+| IP53 4-CPU | `030-1868-002` | A | 1 | 700 MHz | 4 MB, 350 MHz, `0xc` | 2.2 | Onyx 4 host |
+| IP53 4-CPU | `030-1812-002` | C | 1 | 700 MHz | 8 MB, 350 MHz, `0xa` | 2.1 | Onyx 350 |
+| IP53 4-CPU | `030-1956-002` | B, C | 2 | 800 MHz | 4 MB, 400 MHz, `0xa` | 2.2 | Tezro |
+| IP53 4-CPU | `030-1956-003` | A | 1 | 800 MHz | 4 MB, 400 MHz, `0xa` | 2.2 | Onyx 350 |
+| IP53 4-CPU | `030-1959-002` | A, B | 9 | 800 MHz | 8 MB, 400 MHz, `0xa` | 2.2 | Origin 350, Onyx 350, Onyx 4 host |
+| IP53 4-CPU | `030-1959-003` | C | 5 | 800 MHz | 8 MB, 400 MHz, `0xa` | 2.2 | Origin 350, Tezro |
+| IP53 4-CPU | `030-2013-001` | D | 1 | 800 MHz | 8 MB, 400 MHz, `0xa` | 3.0 | Onyx 350 |
+| IP53 2-CPU | `030-1863-001` | D | 1 | 600 MHz | 4 MB, 300 MHz, `0xc` | 2.1 | Onyx 350 |
+| IP53 2-CPU | `030-1869-001` | C, D | 4 | 700 MHz | 4 MB, 350 MHz, `0xc` | 2.1 | Origin 350, Tezro |
+| IP53 2-CPU | `030-2029-001` | D | 1 | 800 MHz | 4 MB, 400 MHz, `0xa` | 3.0 | Origin 350 |
+| IP59 4-CPU | `030-1989-003` | A to D | 9 | 1.0 GHz | 16 MB, 333 MHz, `0x15` | 3.0 | Origin 350, Onyx 350, Tezro |
+| IP59 2-CPU | `030-2059-002` | A (C from an L1 row only) | 1 | 1.0 GHz | 16 MB, 333 MHz, `0x15` | 3.0 | Tezro rack |
+
+- The PROM's fallback table holds `0x589bad85` at row 26 and `0x549baf85` at row 20 (stored selection 2 on both), and a configuration updater was read as carrying the same two words at file offsets `0x19f00` and `0x19ea0`. The updater binary is not held in this tree, so the updater offsets were not re-read: inferred.
+- The exception to "one tuple per part" is one `030-1868-001` revision C board in a Tezro `hinv -vm`, which differs from the others of its part.
+- Among Tezro parts the low byte `0x50` is the 1.0 GHz part only; revision 3.0 also prints on 800 MHz Onyx 350 and Origin 350 boards (`030-2013-001`, `030-2029-001`), none seen in a Tezro, so the printed value does not identify the clock outside a Tezro. Revision 2.2 (`0x42`) is a Tezro part at 800 MHz with 4 or 8 MB; the one 700 MHz 2.2 board seen is an Onyx 4 host board (`030-1868-002`). No Tezro at 700 MHz prints 2.2, and no 700 MHz Tezro prints 3.0.
+- Two more PROM prints show raw revision `f42` with no `hinv` in the same capture: a Fuel in PROM 6.211 and a four-processor graphics blade in PROM 6.210. They establish the printed word for those boards, not the clock or L2. A published notes page lists Fuel `hinv` sets of 500 MHz R14000 2.3, 600 MHz R14000 2.4, 700 MHz R16000 2.2, 800 MHz R16000 2.2 and 900 MHz R16000 3.0, so an `f42` Fuel is most likely a 700 or 800 MHz part. The identity page records the 600 MHz Fuel as R14000 2.3; the notes page's 2.4 contradicts it and the revision is unknown.
+- No 600 MHz Tezro appears in the archive. The 600 MHz IP53 boards seen are `030-1863-001` in an Onyx 350 and a two-processor Origin 350 module (assembly not printed); SGI's published Tezro speed options of 600, 700, 800 and 1000 MHz were not checked here.
+- FIR is unknown for every R16000 revision: no raw print exists, and IRIX's printed FPU revision is a PRId copy on this platform. `0x0900` would be a compatibility value, not a measurement. One datum points the other way: OpenBSD on a 1.0 GHz Origin 350 prints FPU revision 10.11 from the firmware's FPU record; if that record carries the FIR revision byte the 1.0 GHz FIR would carry `0xab`, but whether the record is a FIR copy is unknown.
+
 ## What the OpenBSD display path adds (inferred, from the public consumer; carried from prior notes)
 
 - The 1 GHz OpenBSD attach prints CPU and FPU revisions from firmware KLCONFIG records. With the print decoder's subtract-two rule, CPU revision 3.0 constrains the KLCONFIG processor-ID field's low 16 bits to `0x0f50` (the README has this) and FPU revision 10.11 constrains the FPU record's low byte to `0xab`. The FPU type assignment from the FPU record is disabled in that code and the displayed type is copied from the CPU type, so the printed name "R16000 FPU" is not an FPU identity. Neither is a raw CP0 or CP1 read.
