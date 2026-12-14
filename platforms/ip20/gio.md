@@ -186,7 +186,7 @@ A model needs no per-slot interrupt source for the first boards it supports: one
   `piped` bits in at the slot-0 bit positions (shifted left by one for slot 1) and rewrites the register. Established. The kernel never
   reads the register back (the MC has a read-corruption defect on silicon, per its comment). The graphics slot is not configured through
   `setgioconfig`: its `grx_*` bits are never set. Established from the IP20 board code.
-- **DMA masters on GIO**: the MC's graphics DMA engine (virtual DMA to the graphics slot; see the [MC page](../../devices/mc/README.md#the-graphics-dma-engine-in-brief)),
+- **DMA masters on GIO**: the MC's graphics DMA engine (virtual DMA to the graphics slot; see the [MC page](../../devices/mc/README.md#graphics-dma-engine)),
   the HPC1 (SCSI, Ethernet, parallel and audio DMA, a 32-bit device here: `hpc_size_64` 0), and an option card if `exp*_mst` is set.
   The graphics board itself is a slave. EISA is absent. Endianness of option-card DMA is controlled by `cpuctrl1.exp0_fx`,
   `exp0_little`, `exp1_fx`, `exp1_little` (MC spec 5.2); the IRIX and PROM stores leave them clear. **inferred** from the stores.

@@ -274,7 +274,7 @@ PROM polls RR0 bit 2 to transmit. All are software expectations. The public NetB
 | Section | Answer |
 |---|---|
 | register map | [Access scheme](#access-scheme-established) |
-| reset values | Unknown: every register's value after a hardware or channel reset (only the pointer, the transmit-buffer-empty behaviour and write register 15 bit 2 are known); would be settled by the Zilog user manual, which is not held in the Library, or a read before the first write on a board, which needs the repository owner's approval. See [Reset values](#reset-values-unknown-unless-noted) |
+| reset values | Unknown: every register's value after a hardware or channel reset, except write register 15 bit 2 (zero after reset, printed page 29). The held product specification (PS011708-0115, `library/cache/datasheets/sgi/indy/z85c30.pdf`) gives no per-register reset table on the printed pages read (29, 30, 32, 36 to 41); would be settled by the Zilog user manual (not held in the Library), or a read before the first write on a board, which needs the repository owner's approval. See [Reset values](#reset-values-unknown-unless-noted) |
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
 | interrupts | [Interrupts](#interrupts) |
 | DMA and descriptor formats | [DMA and descriptor formats](#dma-and-descriptor-formats) |

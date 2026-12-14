@@ -828,7 +828,7 @@ PCI drivers register through `0x111a6cc` with a `0x18`-byte record (attach, remo
 
 | Driver | PCI id | Attach | What it touches |
 |---|---|---|---|
-| PIIX4 power management and SMBus (function 3) | `8086:7113` | `0x11144fd` | configuration and I/O set-up, read in full: [the SMBus base and what uses it](#piix4-function-3-the-smbus-base); the interrupt hooks (`0x11145f0`, `0x11145f3`) are empty |
+| PIIX4 power management and SMBus (function 3) | `8086:7113` | `0x11144fd` | configuration and I/O set-up, read in full: [the SMBus base and what uses it](#boot-devices-and-drivers-11005); the interrupt hooks (`0x11145f0`, `0x11145f3`) are empty |
 | Intel 82557 Ethernet (node `Intel 82557`) | `8086:1229` | `0x1115aaf` | PHY names listed for DP83840, i82553, i82555, i82503; register-level use not traced |
 | PIIX4 USB (UHCI) and VIA USB | `8086:7112`, `1106:3038` | `0x111cc6f` | creates the USB keyboard and mouse nodes; register-level use not traced |
 | PIIX4 IDE and VIA IDE | `8086:7111`, `1106:0571` | `0x1124166` | see below |

@@ -229,7 +229,7 @@ R4000 IP2 (Cause bit 10). With the block at `0x1fbd9880` those are status `0x1fb
 | The PROM zeroes the four mask registers (`+7`, `+0xf`, `+0x17`, `+0x1b`) and writes `0x1e` to the polarity register `+0x1f` at start-up; `0x1e` leaves bit 5 clear | software expectation (*software expectation*) for the writes; what a set polarity bit does is unknown | PROM 5.3 Rev E `0xbfc00cdc`..`0xbfc00cec` |
 | Neither the PROM's early console routine (`0xbfc03e00`..`0xbfc03fec`) nor IRIX `du_init` writes the SCC's own interrupt vector register (write register 2), so no vector comes from the chip; the "vector" is the INT line above | software expectation for those two routines (*software expectation*) | PROM 5.3 Rev E, `zduart.o` |
 
-On the Indigo2 the three GIO interrupt lines are shared across the graphics slot and the expansion slots; a separate word at `0x1fbd9900` says which slot is asserting. That demultiplexing is on [the Indigo2 GIO graphics slots page](../../platforms/ip22/gio-graphics-slots.md#interrupts).
+On the Indigo2 the three GIO interrupt lines are shared across the graphics slot and the expansion slots; a separate word at `0x1fbd9900` says which slot is asserting. That demultiplexing is on [the Indigo2 GIO graphics slots page](../../platforms/ip22/gio-graphics-slots.md#interrupts-established).
 
 ## Bring-up, errors and workarounds
 

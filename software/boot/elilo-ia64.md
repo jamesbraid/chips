@@ -70,7 +70,7 @@ Details a model must honour:
 - `GetMemoryMap` itself allocates (the buffer is a pool allocation), so the returned map includes that buffer; ELILO relies on the firmware growing the map consistently.
 - FPSWA: `LocateHandle(ByProtocol, {c41b6531-97b9-11d3-9a29-0090273fc14d}, NULL, &size = 8, &handle)` then `HandleProtocol(handle, same GUID, &bp->fpswa)`; the stored value is the interface pointer, not the handle. A firmware with two FPSWA handles returns `EFI_BUFFER_TOO_SMALL` for the 8-byte buffer and ELILO leaves `fpswa` at 0. **Established** from the binary's GUID immediates and the call shape.
 - FPSWA search order: the file `\efi\intel firmware\fpswa.efi` on every FAT file system, started with `LoadImage`/`StartImage` (an image already installed with a newer revision declines itself); a different file with `-F` or `fpswa=`. The PROM carries its own `drv_fpswa.efi` ([efi.md](../firmware/snprom/efi.md#1-the-container)); whether it is installed before ELILO runs, or ELILO loads another copy, is **unknown**.
-- The structure comment says the pointed-to memory must be `EfiRuntimeServicesData`. ELILO allocates `EfiLoaderData` (type 2) in both builds, so the kernel's own reservation of the boot-parameter block, the memory map and the command line is what keeps it ([SN2 early boot](../linux/sn2-early-boot.md#memory-map-and-reservations)).
+- The structure comment says the pointed-to memory must be `EfiRuntimeServicesData`. ELILO allocates `EfiLoaderData` (type 2) in both builds, so the kernel's own reservation of the boot-parameter block, the memory map and the command line is what keeps it ([SN2 early boot](../linux/sn2-early-boot.md#efi-what-efi_init-and-the-memory-map-need)).
 
 ## Register and machine state at the jump
 

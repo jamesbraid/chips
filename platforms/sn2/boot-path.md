@@ -162,7 +162,7 @@ is a tar of three EFI drivers, `drv_fpswa.efi` among them (the floating-point so
   ([efi.md](../../software/firmware/snprom/efi.md#4-the-console), established). No IOC4 UART is selected on the reset-to-EFI path (inferred).
 - EFI configuration tables: it installs the SAL system table, the ACPI 2.0 RSDP (the ACPI 1.0 slot is 0 and adds nothing), an HCDP table and the debug image table, and the PCI option ROM table
   when its count is nonzero; MPS is not installed and nothing installs SMBIOS (established,
-  [efi.md](../../software/firmware/snprom/efi.md#3-configuration-tables-and-where-sn2-specific-data-lives)). The tables themselves (ACPI, memory map, SAL system table, runtime services) are in [os-handoff-tables.md](../../software/firmware/snprom/os-handoff-tables.md).
+  [efi.md](../../software/firmware/snprom/efi.md#3-configuration-tables-and-where-sn2-data-lives)). The tables themselves (ACPI, memory map, SAL system table, runtime services) are in [os-handoff-tables.md](../../software/firmware/snprom/os-handoff-tables.md).
 - Variable store: 16 banks of 64 KiB at flash offsets `0x100000` to `0x1fffff` of each node's boot flash (CFI flash behind the SHub, no L1 or IOC4 involved), reached by SAL id `0x02000008` and
   callback `0x3000`; "Syncing EFI var. store" at `0xffaf6640` and `0xffaf6d10` copies and checksums it across nodes. EFI runtime time calls go through SAL ids `0x0a` and `0x0b`
   ([efi-boot.md](../../software/firmware/snprom/efi-boot.md#1-boot-options-and-the-variables), established; the record layout is inferred).

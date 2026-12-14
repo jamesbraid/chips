@@ -301,7 +301,7 @@ questions as listed. Roles, reset values and all "inferred" or "unknown" items s
 | bring-up sequence | [global-config.md](global-config.md) |
 | interrupts | Unknown: whether the router raises any interrupt or unsolicited message; none of the PROM, the node-access path or the kernel reads one, so it is polled through vector requests and the router's L1 mailbox ([How software reaches the router](#how-software-reaches-the-router)); would be settled by a router register document or the SAL error-handling code |
 | DMA and descriptor formats | Not applicable: the router carries packets and mailbox words and holds no descriptors or DMA engine |
-| byte order | [Vector registers](node-access.md#vector-registers-established-names-numbers-field-positions-from-the-prom-tables-both) and [Route format](node-access.md#route-format-route-layout-established-hop-semantics-inferred): registers are 64-bit vector reads and writes, no byte-order behaviour is stated |
+| byte order | [Vector registers](node-access.md#vector-registers-established-names-numbers-field-positions-from-the-prom-tables-both-generations) and [Route format](node-access.md#route-format-route-layout-established-hop-semantics-inferred): registers are 64-bit vector reads and writes, no byte-order behaviour is stated |
 | error behaviour | [Short answers](#short-answers-direction-nibble-reply-types-lock-sequence-mailbox-and-identity) (reply types 4, 5 and 6) |
 | timing and ordering | [The router lock](global-config.md#the-router-lock) and [Short answers](#short-answers-direction-nibble-reply-types-lock-sequence-mailbox-and-identity) (lock sequence) |
 | revision differences | [Generations](#generations-what-the-r-brick-family-is) and [global-config.md](global-config.md#shub-1-against-shub-2) |

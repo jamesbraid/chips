@@ -126,7 +126,7 @@ SGI's 2.2.10 existed; what `larc.exe` is; and whether any loader (`larc.exe` is 
 ## Reset-to-console trace: what is still open
 
 [route: software now] Read for the 1.1005 image: the boot block, the self-test entry and its CMOS, power-management, serial and processor set-up, the main module's start-up order, the processor wake-up, console selection, the ACPI tables and the load and execute path
-([boot-path.md](../software/visws/boot-path.md#reset-to-console-in-order-1005)). Open:
+([boot-path.md](../software/visws/boot-path.md#reset-to-console-in-order-11005)). Open:
 
 - **The self-test's RAM probe outcomes.** Which probe result stores bank code 3, 2 or 0, and the register tests of Cobalt, Lithium and the display (`test+0x7000` to `0x9600`). Settles with: reading those loops access by access.
 - **Self-test exit and BIST re-entry.** The path back to the boot block (`test+0x46b3`) and the extended-CMOS state bytes `0x8a` to `0x8f` that decide whether the self-test resets the processor once. Settles with: reading `test+0x4300` to `0x4700` and `0x6e00` to `0x6fa0`.
