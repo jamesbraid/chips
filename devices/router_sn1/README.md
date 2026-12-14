@@ -111,6 +111,30 @@ The line shows the port number, `llp` (the two-bit link status code, one hex dig
 - Port initialisation (`0xc000000000042edc`, called for all eight links at `0xc000000000043834`, then the fence routine): per link, enable utilisation histograms, write 0 to both histograms, read `+0x88` once. It is the kernel's only clear of the counts. A user device routine reselects the histogram and captures statistics (`0xc000000000042220`, `0xc000000000042268`), reading the four buckets per link and deriving ratios against bucket 3 (inferred, divisions at `0xc000000000042ae0` to `0xc000000000042b10`); whether a user tool prints them was not checked.
 - Probe messages to the boot log: "Probe encountered bad link at vec 0x%x ; continuing...", "could not read router id at vec 0x%x", "Link %d at vec 0x%x rtr nic 0x%x went down during probing", a failed protection-configuration read, "Local router probe failed" and "Failed Router Link Summary" (`0xc000000000051598` to `0xc000000000051c88`). The per-port classifier (`0xc000000000051374`) reads `0x10` and the status word and calls a link up when its up flag is set, up and fenced when the link's reset-OK bit in `0x10` is also clear, "reset failed" when the up flag is clear and the reset-failed flag is set, and "failed after reset" otherwise. The kernel therefore tells link code 0 from code 1 and reads `0x10` as the fence state. The condition for printing the summary was not traced.
 
+**More code sites for the link-counter output (software expectation; PROM 6.210 addresses are low 32 bits, kernel addresses are in the IRIX 6.5.30 IP35 image).**
+
+| Site | Address |
+|---|---|
+| `rstat`: "Network vector read error" | `0x1fc16b58` |
+| `rstat`: "Destination must be a router." | `0x1fc16940` |
+| `rstat`: "Router local status" and the column heading | `0x1fc16984`, `0x1fc169a4` |
+| `rstat`: the per-link row | `0x1fc16af0` |
+| `rstat`: call to the worker | `0x1fc16bf8` |
+| Error dump: per-link saved-word lines | `0x1fc0a784` to `0x1fc0a804` |
+| Error dump: saved word with top bit set ("Vector read error") | `0x1fc0a840` to `0x1fc0a858` |
+| Discovery routine that calls the link diagnostic | `0x1fc264f0` |
+| Discovery debug lines "saving error info" and "running diags" | `0x1fc26670`, `0x1fc266d4` |
+| Discovery's read of each link's `+0x8` | `0x1fc266a4` |
+| "From port" and "To port" lines after "*** SHOWED ERRORS:" | `0x1fc26728`, `0x1fc26738` |
+| Kernel: "ROUTER ERROR STATE:" | `0xc000000000043d80` |
+| Kernel state print: read of `+0x8`, and its mask to bits 33:0 | `0xc000000000043e10`, `0xc000000000043e30` |
+| Kernel decoder and its per-router worker | `0xc0000000000573a0`, `0xc000000000057590` |
+| Kernel saved-error show: decoder call on the unmasked word | `0xc000000000057824` |
+| Kernel probe: protection-configuration read failure | `0xc00000000005145c` |
+| Kernel probe: "could not read router id" | `0xc0000000000515d0` |
+| Kernel probe: "went down during probing" | `0xc000000000051744` |
+| Kernel probe: "Failed Router Link Summary" | `0xc000000000051ae8` |
+
 What a real router returns in these words on a healthy, idle link: unknown; no hardware capture of any of this output is held.
 
 ### Writes during router setup (software expectation)
