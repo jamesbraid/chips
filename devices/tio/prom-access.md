@@ -20,7 +20,7 @@ never a silicon measurement. Reset values are unknown throughout: the PROM write
 - Every register access is one 8-byte uncached load or store, through two helpers (`0xff4207a0` load, `0xff420840` store; listing:
   `ld8` and `st8` between a `srlz.d` and a `mf.a`, interrupt collection masked). The one exception is the corelet identification read, a 4-byte `ld4.acq` (below); every other TIO access read is 8 bytes.
 - The address of a TIO register is `bit 63 | NASID << (40 - V) | (1 << (38 - V)) | 0x8000_0000 | offset`. V is read from the SHub 2
-  register at `0x2_2011_0000` on every access ([SHub 2 page](../shub/shub2.md#1-how-the-node-number-and-windows-are-formed)). The extra bit
+  register at `0x2_2011_0000` on every access ([SHub 2 page](../shub/shub2.md#1-address-map)). The extra bit
   `1 << (38 - V)` is the chiplet field set to 1, as Linux's `TIO_IOSPACE_ADDR` sets it, so TIO local-block registers are in chiplet 1.
   A SHub (even NASID) takes `0x3_0000_0000` instead. Offsets below carry bit 31 as the PROM's constants do (`0x90060e80` is Linux's
   `TIO_NODE_ID`), so the `0x8000_0000` term is redundant for them and no offset without bit 31 was seen against a TIO.

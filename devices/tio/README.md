@@ -13,18 +13,18 @@ Quick answers about how the Prism PROM attaches, numbers, counts and drives a TI
 
 ## What the chip is
 
-- **A NUMAlink node that hosts widgets, not a CPU node (established).** The kernel gives a TIO its own NASID with the low
+- **A NUMAlink node that hosts widgets, not a CPU node (software expectation).** The kernel gives a TIO its own NASID with the low
   bit set (`IS_TIO_NASID`); SHubs have even NASIDs. The architecture header counts "C-brick, M-bricks and TIOs" as the
   nodes of the NUMAlink fabric, and the hardware-performance interface lists a TIO as an "ionode" next to the
   compute nodes. The kernel's per-node data for a TIO is hub-device data only (widgets, an error interrupt), which suggests no CPUs or memory (inferred).
-- **It exposes up to four widgets (established).** The small-window address field is two bits wide (256 MiB each), so widget
+- **It exposes up to four widgets (software expectation).** The small-window address field is two bits wide (256 MiB each), so widget
   0 to 3. Behind them the code knows four kinds of bridge, told apart by the type the firmware reports and by the widget
   part number: [TIOCP](../tiocp/README.md) (PCI-X), [TIOCA](../tioca/README.md) (AGP), [TIOCE](../tioce/README.md)
   (PCI Express) and the FPGA port [TIOCX](../tiocx/README.md) (widget 3).
 - **Which Altix models have one is not stated.** [Open question](../../questions/altix-io-sn2-cross-check.md#pic-versus-tio-by-product).
   The PIC is the bridge the same provider drives when the node is a SHub, see [../pic/README.md](../pic/README.md).
 
-## How the CPU reaches a TIO (established, address macros; the SHub half is the SHub page's)
+## How the CPU reaches a TIO (software expectation, address macros; the SHub half is the SHub page's)
 
 - A TIO address is the NASID in the NASID field, then a two-bit chiplet field, then a node offset whose top bit must be
   set. The header's comment gives chiplet 0 as `LB` ("TIO MMR access") and 1 as `ICE` ("coretalk space access"). The NASID
@@ -92,7 +92,7 @@ A TIO's address space is `uncached | nasid << NASID_SHIFT | node offset`. `AS_SH
 
 The widget table in the kernel has sixteen slots (`HUB_WIDGET_ID_MAX` 0xf) because it is shared with the SHub, whose small-window widget field is four bits. A TIO's small window has only two widget bits, so only slots 0 to 3 can be addressed by a small-window address; the other slots are **inferred** unused on a TIO.
 
-**Which ITTE a PIO address uses (established, `sn_dma_flush`).** If `TIO_HWIN` of the address is nonzero the kernel uses entry 0. Otherwise a nonzero big-window number picks that entry. Otherwise the address is a small-window address and its widget is bits 29:28. A picked entry that has `valid` clear ends the lookup with no widget. The widget is bits 13:12 of the entry. This is the kernel's use of a firmware-held copy of the entries; no register read or write is observed. **Inferred:** the header says the node offset's top bit must be set, which makes `TIO_HWIN` nonzero for every such address, so entries 1 to 7 would then be reachable only through offsets with the top bit clear. Whether that is what the hardware does is [open](../../questions/tio-open.md#itte-use).
+**Which ITTE a PIO address uses (software expectation, `sn_dma_flush`).** If `TIO_HWIN` of the address is nonzero the kernel uses entry 0. Otherwise a nonzero big-window number picks that entry. Otherwise the address is a small-window address and its widget is bits 29:28. A picked entry that has `valid` clear ends the lookup with no widget. The widget is bits 13:12 of the entry. This is the kernel's use of a firmware-held copy of the entries; no register read or write is observed. **Inferred:** the header says the node offset's top bit must be set, which makes `TIO_HWIN` nonzero for every such address, so entries 1 to 7 would then be reachable only through offsets with the top bit clear. Whether that is what the hardware does is [open](../../questions/tio-open.md#itte-use).
 
 ### Big-window entry in short (PROM-software expectation; hardware decode inferred)
 
@@ -112,7 +112,7 @@ Window addresses the PROM builds have bit 36 of the node offset clear (`0x1c0100
 
 The ITTE layout differs from the SHub's IIO table: a TIO entry has offset 7:0, widget 13:12 and valid at bit 16; the SHub entry carries a four-bit widget at bits 11:8 and has seven usable entries (`IIO_NUM_ITTES`). Do not share the decode.
 
-## Crosstalk widget numbers and widget types (established)
+## Crosstalk widget numbers and widget types (software expectation)
 
 The kernel distinguishes widgets by the bridge type the firmware reports in the bus record (`PCIIO_ASIC_TYPE_TIOCP` 3, `TIOCA` 4, `TIOCE` 5; the SHub-side PIC and PPB use other values) and by the widget's identification word. The record's `bs_xid` is the widget number and indexes the node's widget table. Fixed assignments seen in code: widget 3 is the FPGA port (corelet), and a TIOCE can be the occupant of widget 3 (part `0xce00`). No fixed number is given for TIOCP or TIOCA: the code takes it from firmware. Which widget a given Altix model puts each bridge on is **unknown**.
 
@@ -218,7 +218,7 @@ Second independent review on 2026-11-15 by a reviewer who did not write the new 
 | revision differences | [Workaround that depends on the TIO revision](#workaround-that-depends-on-the-tio-revision) and [what really differs between the SHub 1 and SHub 2 firmware views](prom-access-shub1.md#differences-between-our-two-pages-and-what-really-differs-in-the-firmware) |
 | software expectations | [What a model must answer, SHub 2 firmware](prom-access.md#ready-to-model-list) and [SHub 1 firmware](prom-access-shub1.md#6-what-a-model-must-answer); Linux in [discovery and ownership](#discovery-and-ownership-software-expectation) |
 | pixel formats and arithmetic | Not applicable: the TIO routes transactions between NUMAlink and its widgets and has no pixel or texel interpretation |
-| algorithms | [Which ITTE a PIO address uses](#widget-numbering-and-windows-software-expectation-addrsh-v53) and [the PROM's big-window allocation](#how-the-shub-1-prom-allocates-big-windows-software-expectation-for-the-prom) |
+| algorithms | Not applicable: the TIO computes no hash, filter or checksum; the address selection software uses ([which ITTE a PIO address uses](#widget-numbering-and-windows-software-expectation-addrsh-v53), [the PROM's big-window allocation](#how-the-shub-1-prom-allocates-big-windows-software-expectation-for-the-prom)) is a software choice among fixed windows |
 | errata and driver workarounds | [Workaround that depends on the TIO revision](#workaround-that-depends-on-the-tio-revision) and [the forced interrupt for TIOCE revision A](#interrupts-software-expectation-unless-marked) |
 | board wiring | [Prism quick answers](../../platforms/sn2/prism.md#quick-answers-prism-xg2n-tio-tioca) and [firmware and controller interface (board types)](#firmware-and-controller-interface-software-expectation-sn_salh-l1h-klconfigh) |
 
