@@ -1,5 +1,8 @@
 # Router (SN0 and SN1 network router)
 
+Also called: the CrayLink router, NUMAlink router, Origin 2000 and Onyx2 router (`ROUTER-IR1`), Star Router, Null Router,
+MetaRouter, the Origin 3000 R-brick router chip (part field `0x3012`/`0x3017` in its status word), `RR_` registers.
+
 Mode: **no-spec** (see [references/documents/specs.md](../../references/documents/specs.md): no specification is held). The router is the crossbar chip
 between node controllers in the Origin 200/2000-class and Origin 3000-class machines. It has no memory window. Software
 reaches its registers with a vector packet sent through the node controller's network interface, so the census is a
@@ -133,3 +136,26 @@ selection question; the header cannot.
 
 See [../../docs/open-questions.md](../../questions/README.md): the router register map of the IP27 chip, the routing
 tables, and the scan-chain path.
+
+## Behaviour checklist
+
+Behaviour that is not a register is in [behaviour.md](behaviour.md).
+
+| Section | Answer |
+|---|---|
+| register map | [Global registers (IP35 build)](#global-registers-ip35-build-names-are-the-public-headers) and [Per-port registers](#per-port-registers-offset-from-the-port-base) |
+| reset values | [Reset state](behaviour.md#reset-state) |
+| bring-up sequence | [Bring-up as the PROM performs it](behaviour.md#bring-up-as-the-prom-performs-it) |
+| interrupts | Not applicable: the router has no interrupt output; nothing read raises an interrupt from a router toward a Hub, software polls ([Link state](behaviour.md#link-state)) |
+| DMA and descriptor formats | Not applicable: the router forwards packets and holds no descriptors or DMA engine |
+| byte order | [Revision, byte order and wiring](behaviour.md#revision-byte-order-and-wiring) |
+| error behaviour | [Errors and counters](behaviour.md#errors-and-counters) |
+| timing and ordering | [Reset fences](behaviour.md#reset-fences) and [Link state](behaviour.md#link-state) |
+| revision differences | [Port block addressing](#port-block-addressing-established-per-build-the-two-builds-differ) and [Revision, byte order and wiring](behaviour.md#revision-byte-order-and-wiring) |
+| software expectations | [Bring-up as the PROM performs it](behaviour.md#bring-up-as-the-prom-performs-it) and [How a register is reached](#how-a-register-is-reached-established) |
+| pixel formats and arithmetic | Not applicable: the router carries packets, never pixel data |
+| algorithms | [Routing-table entries and lookup](behaviour.md#routing-table-entries-and-lookup) |
+| errata and driver workarounds | [Parameters](behaviour.md#parameters) for the PROM's power-fail link-mode workaround and the kernel's own bypass handling |
+| board wiring | [router_origin2000 boards](../router_origin2000/README.md#boards) and [Revision, byte order and wiring](behaviour.md#revision-byte-order-and-wiring) |
+
+Checklist: complete

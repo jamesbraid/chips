@@ -27,7 +27,7 @@
 | [cobalt-graphics/](cobalt-graphics/README.md) | Cobalt graphics: the Visual Workstation 320 and 540 graphics subsystem | Overview of the 320 and 540 Visual Workstation graphics (the Cobalt rendering engine and the Arsenic display back... |
 | [cobalt_mc/](cobalt_mc/README.md) | Cobalt memory controller | Mode: no-spec. |
 | [crime/](crime/README.md) | CRIME | The CRIME register map (registers, fields, resets) is kept in the crime repository, `devices/crime` there. |
-| [crosstalk/](crosstalk/README.md) | Crosstalk (XIO): the link, its widgets and its host ends | Overview datasheet of the SGI I/O link called XIO (SGI's trademark) or Crosstalk (the protocol and fabric name; the... |
+| [crosstalk/](crosstalk/README.md) | Crosstalk (XIO): the link, its widgets and its host ends | Also known as: XIO, XTalk, xtalk, the Crosstalk bus, the I/O link, the widget bus, LLP (the link layer), Little... |
 | [crosstown-ktown/](crosstown-ktown/README.md) | Crosstown, KTOWN, Ktown2 and Xtown2: the XIO-over-cable conversion boards | What these four names are, which is a protocol, which a board, which a cable, how an XIO link changes when it leaves... |
 | [divo/](divo/README.md) | Scoping datasheet: DIVO and DIVO-DVC digital video options (Onyx2 and Origin XIO boards; IRIX driver `divo`, VL module `DIVO.so`) | Status: scoping draft, not independently reviewed. |
 | [dm2/](dm2/README.md) | Scoping datasheet: SGI DMediaPro DM2 (XT-DIGVID) XIO video board, with DIVO as the fallback | Status: scoping draft, not independently reviewed. |
@@ -47,7 +47,7 @@
 | [gbe/](gbe/README.md) | GBE | The register header for GBE is canonical in the crime repository (`GBE.h` and `GBE_DECODE.h`); this repository does... |
 | [hal1/](hal1/README.md) | HAL1: the Indigo's audio converter and digital-audio logic | The audio hardware of the SGI Indigo (R3000 board IP12 and R4000 board IP20) is a Motorola DSP56001 with 32K words... |
 | [hal2/](hal2/README.md) | HAL2: the Indy and Indigo2 audio chip | HAL2 is the audio ASIC of the Indy (IP24) and Indigo2 (IP22); `hinv` calls it "A2" (`version A2 revision 4.1.0` on... |
-| [heart/](heart/README.md) | HEART | Also known as: the IP30 system controller (Octane, Octane2 and the dual-processor Octane), XIO widget 8, part number... |
+| [heart/](heart/README.md) | HEART | Also known as: the heart chip, the Octane memory controller, the PIU, the IP30 system controller (Octane, Octane2... |
 | [hollywood-dsp/](hollywood-dsp/README.md) | SGI Hollywood DSP audio block (HPC-attached 56000-family DSP) | Not the Sonic Solutions HDSP PCI audio card (PCI 1263:05DC), which is a different product; its driver interface is... |
 | [hpc1/](hpc1/README.md) | HPC1: the Indigo's peripheral controller | The first-generation peripheral controller (HPC1, and the HPC1.5 revision) of the SGI Indigo, on both the R3000... |
 | [hpc3/](hpc3/README.md) | HPC3: the Indy and Indigo2 peripheral controller | Also searched as: HPC3, HPC 3, High performance Peripheral Controller, the third-generation HPC, I/O controller of... |
@@ -118,12 +118,12 @@
 | [rad1/](rad1/README.md) | SGI RAD audio controller, PCI 10a9:0005 | Also known as: RAD1, Octane and Octane2 audio (the base board's audio ASIC), PCI Digital Audio Board (revision 0xd0... |
 | [rm5271/](rm5271/README.md) | RM5271: the QED processor on the O2's 300 MHz module | This page records what is known of the QED RM5271 as fitted to the O2's 300 MHz module (SGI marketing name "RM5200"... |
 | [rm7000a/](rm7000a/README.md) | RM7000A: the PMC-Sierra processor on the O2+'s 350 MHz module | This page records what is known of the PMC-Sierra RM7000A as fitted to the O2+'s 350 MHz module: the identity words... |
-| [router/](router/README.md) | Router (SN0 and SN1 network router) | Mode: no-spec (see references/documents/specs.md: no specification is held). |
-| [router_nl4/](router_nl4/README.md) | NUMAlink 4 router (R-brick, CR-brick, Dense router module, IRU routers) | The NUMAlink 4 router is the eight-port crossbar that joins SHub 2 and TIO nodes in the later Altix machines. |
-| [router_origin2000/](router_origin2000/README.md) | Origin 2000 network router (CrayLink) | The router is the six-port CrayLink switch that joins the Hubs of an Origin 2000 or Onyx2 module and, through... |
-| [router_origin3000/](router_origin3000/registers.md) | network router as the Origin 3000 kernel reaches it (register numbers of a vector access) | Offsets and widths are established: a load or store in the cited routine reaches that offset with that width. |
-| [router_origin3000_rbrick/](router_origin3000_rbrick/registers.md) | Origin 3000 R-brick router registers outside the census (vector space) | Router register fields and link addresses that the shipped firmware and kernel use, and that the census of the... |
-| [router_sn1/](router_sn1/registers.md) | SN1 network router: port block, local routing table and remote reset mask (public header positions) | Addresses are port-relative: a port's block starts at the base the header computes from the link number L (1 to 8)... |
+| [router/](router/README.md) | Router (SN0 and SN1 network router) | Also called: the CrayLink router, NUMAlink router, Origin 2000 and Onyx2 router (`ROUTER-IR1`), Star Router, Null... |
+| [router_nl4/](router_nl4/README.md) | NUMAlink 4 router (R-brick, CR-brick, Dense router module, IRU routers) | Also called: NL4 router, the R-brick, CR-brick and dense router module router, the Altix 350, 3700 Bx2 and 4700... |
+| [router_origin2000/](router_origin2000/README.md) | Origin 2000 network router (CrayLink) | Also called: the Origin 2000 CrayLink router, `ROUTER-IR1`, the Origin 2000 and Onyx2 module router, router board... |
+| [router_origin3000/](router_origin3000/README.md) | Origin 3000 network router registers as the kernel reaches them | The eight registers the IP35 kernel's router accessors reach by a constant register number: status and revision... |
+| [router_origin3000_rbrick/](router_origin3000_rbrick/README.md) | Origin 3000 R-brick router registers outside the census | Router register fields and link addresses that shipped firmware and the kernel use but the census of the router's... |
+| [router_sn1/](router_sn1/README.md) | SN1 network router: port block, local routing table and remote reset mask | Port-relative positions from the public Linux 2.5.40 SN router header: the port block base, the 128-entry local... |
 | [saa7111/](saa7111/README.md) | Philips SAA7111A video decoder (analogue video input of the SGI Visual Workstation 320 and 540) | The analogue video input of the Visual Workstation is an I2C-controlled video decoder. |
 | [saa7121/](saa7121/README.md) | Philips SAA7121-class digital video encoder (analogue video output of the SGI Visual Workstation 320 and 540) | The analogue video output is an I2C-controlled digital video encoder. |
 | [scan/](scan/README.md) | Router scan-chain tunnel through the L1 (IP35) | Also known as / searched as: scan-chain tunnel, router scan, JTAG tunnel through the L1, `read_rr_reg`, `simp_jtag`... |

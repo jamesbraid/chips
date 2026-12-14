@@ -11,7 +11,7 @@ read again in an `ia64-linux-gnu-objdump` listing of the same image (run in the 
 unless a line says otherwise. Names are the PROM's own strings and register table. The SHub 1 4.43 image
 (`snprom.bin`, snprom 4.43) was compared by its listing only. Reviewed: see [Review](#review).
 
-Grades follow [AGENTS.md](../../AGENTS.md). **established**: the whole routine read; **inferred**: reasoned, reasoning
+Grades follow [AGENTS.md](../../AGENTS.md). **software expectation**: the whole routine read; **inferred**: reasoned, reasoning
 given; **unknown**: not settled. Addresses are the SHub 2 image's unless marked SHub 1.
 
 ## The router lock
@@ -19,11 +19,11 @@ given; **unknown**: not settled. Addresses are the SHub 2 image's unless marked 
 Software takes a router-wide lock before changing it. The lock method is slot `0xc8` of the router's method table
 (`0xff4b3000`, which calls the generic lock loop `0xff418c20`) and the unlock is `0xff4b3050`.
 
-- **Acquire (established as code).** Repeat a vector read of register `0x1038`, the alias one doubleword above
+- **Acquire (software expectation as code).** Repeat a vector read of register `0x1038`, the alias one doubleword above
   `SCRATCH3` (`0x1030`). If the read fails, or bit 0 of the value is 0, stop and return the read's status. Otherwise
   fetch the time; if the time is at or past the start plus the timeout (10,000,000 in every call read) fail with -9,
   else sleep and read again. The units of the timeout are unknown (the time source was not identified).
-- **Release (established).** Write 0 to `0x1030`.
+- **Release (software expectation).** Write 0 to `0x1030`.
 - **What this implies (inferred).** The loop never stores a 1. A read of `0x1038` that returns bit 0 clear must
   therefore also set it: the alias is a read-and-set variant of `SCRATCH3`, and `0x1030` is the plain register that
   clears it. A router model needs exactly that: bit 0 of `SCRATCH3` set by a read of the alias, cleared by a write of
@@ -34,7 +34,7 @@ Software takes a router-wide lock before changing it. The lock method is slot `0
 
 ## `nl4r_init_global` (method slot `0x328`, `0xff4c7c40`)
 
-Writes, in this order and with no read, each through the vector write at the router's route (established): `0x2000`,
+Writes, in this order and with no read, each through the vector write at the router's route (software expectation): `0x2000`,
 `0x2010`, `0x2020`, `0x2050`, `0x2060` all zero, `PORT_PERF_WIN` (`0x1003100`) `0xc000000000000000`, `0x2030` zero.
 Then:
 
@@ -47,14 +47,14 @@ Then:
    select field is unknown).
 2. Call slot `0x160` of the node's own method table and write its result to `ASIC_FIRST_ERROR_TIMESTAMP` (`0x2008`).
    The method was not read; that the value is the node's current clock count is inferred from the register name.
-3. Write bit 63 (`FREE`) to the sixteen reply-gather buffers `0x4f00` to `0x4f78` (stride 8) (established).
+3. Write bit 63 (`FREE`) to the sixteen reply-gather buffers `0x4f00` to `0x4f78` (stride 8) (software expectation).
 
 A failed vector access in 1 to 3 prints `nl4r_init_global: error on vector access: %d, vec 0x%x` and returns the error.
 
 ## `nl4r_config_global` (method slot `0x330`, `0xff4c7f10`)
 
 Arguments: the router handle (route and node id), the PROM's record for the router, a second record (the one that
-holds the router's eight port entries) and a port number, here called the upstream port. In order (established):
+holds the router's eight port entries) and a port number, here called the upstream port. In order (software expectation):
 
 1. Lock the router (above). On failure print the two messages above and return.
 2. Run `nl4r_init_global`. On failure unlock and print `nl4r_config_global: error on vector access: %d, vec 0x%x`.
@@ -87,7 +87,7 @@ the SHub 1 image has the identical offset and value list. The table and the loop
 ## The table writer (method slot `0x1d8`, `0xff471a80`)
 
 The big routine. It writes everything a route needs into one router, from the tables the route calculation built.
-Order (established as code; the data-flow of the inputs is partly decoded):
+Order (software expectation as code; the data-flow of the inputs is partly decoded):
 
 1. For each port p = 0 to 7 (block base `0x8000000 + p * 0x1000000`):
    - the **local table**, 512 doublewords at `+0x0`;
@@ -137,21 +137,21 @@ Read on 2026-11-21 in snprom 10.54, `0xffa67cb0` (SHub 1) and `0xff471a80` (SHub
 masked-instruction match ratio of 0.949 in the review), and by
 the address base `0x40_0000_0000` that the SHub 1 image adds to every router offset; the constants agree). Their
 distribution callers `0xffa5b5d0` and `0xff467320` match instruction for instruction once registers and addresses are
-masked. Not independently reviewed. **Established as code.** The writer passes nothing but the descriptor: of the four arguments the caller loads
+masked. Not independently reviewed. **Software expectation as code.** The writer passes nothing but the descriptor: of the four arguments the caller loads
 (descriptor, the count of router entries, and the two halfwords from `0xffa4d390`) the router writer reads only the
 first, because it overwrites the others at once. Every input is in two fields of the descriptor (the 9-doubleword
 record the crawl built, node-table entry `+0x30`):
 
 | Input | Field | Effect in the writer | Set by |
 |---|---|---|---|
-| compare mode | byte `+0x2b` bit 0 | set: every table entry read first and written only on a difference, an entry equal to `VALID \| 0xf` skipped, no steps 6 and 7 (return after `LB_DATELINE`); clear: write-everything | `0xffa67220` (`0xff470ff0`) sets it when bit 40 of the word it is passed (`SCRATCH0` of the router) is set. Bit 40 of `SCRATCH0` is the marker step 7 of the writer sets at the end of a completed pass, so a router a PROM already programmed is compared on the next pass and a fresh router is written in full (established: both ends read; the word the insert gets is the one `cache_advert` returns, the `SCRATCH0` value it read or wrote). Reachability: `cache_advert` returns early on a non-zero `SCRATCH0` without setting `+0x2b` bit 1, but the insert still runs, and byte `+0x2b` is entry byte `+0x5b`, whose bit 0 makes `0xffa5b5d0` choose the router by the graph-equality test (index modulo count equals group) rather than by bit 1. So an already-programmed router is written in compare mode; that a second PROM pass over it happens is **inferred**, not traced |
+| compare mode | byte `+0x2b` bit 0 | set: every table entry read first and written only on a difference, an entry equal to `VALID \| 0xf` skipped, no steps 6 and 7 (return after `LB_DATELINE`); clear: write-everything | `0xffa67220` (`0xff470ff0`) sets it when bit 40 of the word it is passed (`SCRATCH0` of the router) is set. Bit 40 of `SCRATCH0` is the marker step 7 of the writer sets at the end of a completed pass, so a router a PROM already programmed is compared on the next pass and a fresh router is written in full (software expectation: both ends read; the word the insert gets is the one `cache_advert` returns, the `SCRATCH0` value it read or wrote). Reachability: `cache_advert` returns early on a non-zero `SCRATCH0` without setting `+0x2b` bit 1, but the insert still runs, and byte `+0x2b` is entry byte `+0x5b`, whose bit 0 makes `0xffa5b5d0` choose the router by the graph-equality test (index modulo count equals group) rather than by bit 1. So an already-programmed router is written in compare mode; that a second PROM pass over it happens is **inferred**, not traced |
 | meta router | halfword `+0x38` bit 0 | clear: six translation writes (step 6) and the multicast destination vector `0x4f90` written; set: two translation writes and `0x4f90` not written | `0xffa67220` from the router's register 0 `POSITION` pins (below) |
 | repeater router | halfword `+0x38` bit 1 | not read by the writer; read by the numbering: `0xffa4d3a0` counts routers with bit 0 clear (only when `RtrRoutes` is non-zero) and `0xffa4a740` counts routers with bits 1:0 clear and walks through routers with bit 1 set | same, from register 0 bit 45 |
 | level | halfword `+0x38` bits 14:12 | not read by the writer; the numbering's level, 7 when the pins give 0 | same |
 | `LB_DATELINE` | halfword `+0x38` bit 4 | written to `0x4000` as a 0 or 1 | set by `0xffa49fc0`, a ring or loop detector (called from `0xffa4af7c` and `0xffa4c1ec`; SHub 2 `0xff4530c0`, `0xff453170`, `0xff4531d0`), which ORs `0x10` at `0xffa4a5e0`, `0xffa4a690` and `0xffa4a6f0` when it finds a loop through routers; 0 for a stand-in with no such loop (inferred: a single router, or two with no cycle) |
 | force local (`floc`) | halfword `+0x38` bit 15 | copied to the nine `FORCE_LOCAL_LUT` bits (30:22) of `PROTECTION_CONFIG`; also steers the in-memory route tables, which then put every destination in the 512-entry local table (`0xffa67650`) | set by `0xffa547e0` (entered at `0xffa547d0`, called at `0xffa5adbc`; SHub 2 `0xff460790`): `or r14=r45,r14; st2` at `0xffa54b70` with `r45` = -32768 from `0xffa54810`. The condition: a type-2 router at level 2 (test at `0xffa54a06`) none of whose eight neighbours is at level 2 (`0xffa54a96`) and with at least one neighbour in another group (the quotient compare at `0xffa54ac6`). That is a three-level topology; 0 for a one- or two-router stand-in (inferred) |
 
-Every writer of the halfword (established by a search for the load, modify and store sequences, not for mask patterns
+Every writer of the halfword (software expectation by a search for the load, modify and store sequences, not for mask patterns
 alone, since several are read-modify-write ORs of a constant): the discovery builds the descriptor on a zeroed stack
 record (`memset` of 72 bytes at `0xffa45940`); then `0xffa67220` (bits 0, 1 and 14:12), `0xffa4a740` (bits 14:12,
 preserving the rest), `0xffa4c540` (bits 7:6 and 11:8), `0xffa490f0` (bits 7:6 cleared and 11:8 set to `0xf` for each
@@ -160,14 +160,14 @@ at `0xffa51d70`, `0xffa52000`, `0xffa52150`), `0xffa49fc0` (bit 4) and `0xffa547
 ORs `0x20` into byte `+3` of a port record (stores near `0xffa4a566` and `0xffa4a736`), which is the per-port dateline
 flag the table writer collects, so that flag is **not** only what the router reported (see Unknown).
 
-**Where the pins go (established as code, `0xffa67220` at `0xffa6726c` to `0xffa672fc`).** With register 0 bits 45:44
+**Where the pins go (software expectation as code, `0xffa67220` at `0xffa6726c` to `0xffa672fc`).** With register 0 bits 45:44
 as `P1`, `P0` and bits 47:46 as `Q`:
 
 - `P1` = 1: bit 0 (meta) = not `P0`. `P1` = 0: bit 1 (repeater) = 1. So bit 0 is set exactly when the pins read `10`.
 - `P0` = 0: level (bits 14:12) = not `Q` (two bits), or 7 when that is 0. `P0` = 1: level left at 0.
 
 Names: the print of `0xffa4c540` says "meta " for bit 0 and the image carries the strings `MetaRouter` and
-`RepeaterRouter` (`0xffbc1eb8`, `0xffbc1ec8`); bit 0 as "meta" is established from that print, bit 1 as
+`RepeaterRouter` (`0xffbc1eb8`, `0xffbc1ec8`); bit 0 as "meta" is software expectation from that print, bit 1 as
 "repeater" is **inferred** from the walk-through in `0xffa4a740` and the string. A router that reports `0xf` in
 `POSITION` (bits 47:44) gets flags 0: an ordinary router, six translation writes, no level. A router that reports 0
 gets flag bits 1 and 14:12 = 3 (`0x3002`): a repeater, six translation writes. How the numbering reacts to each is
@@ -182,7 +182,7 @@ router goes through the writer once per boot in write-everything mode (compare m
 already set). Neither the guide nor the PROM gives the router's `POSITION` value in either plane, so the six-or-two
 choice for a real R-brick is **unknown** (the PROM selects by the pins; the guide has no pin table).
 
-**Multicast destination table (step 2) and `0x4f90`.** Established as code. Entry `i` (0 to 15) at `0x4e80 + 8 * i`.
+**Multicast destination table (step 2) and `0x4f90`.** Software expectation as code. Entry `i` (0 to 15) at `0x4e80 + 8 * i`.
 Only `i` < 8 can be valid; entries 8 to 15 are always written as `0x0f0f0000` (not valid). The source of entry `i`
 is the byte `+0x3a + k` of the router record, `k = i` for an ordinary router and `k = (8 * i) / W` for a meta router,
 with `W = stride_half << (nlocal_bits + 1)` (two halfwords of the numbering's global block, `+6` and `+4`; the
@@ -206,7 +206,7 @@ Read on 2026-11-21 in snprom 10.54: the route programmer `0xffa54b80` (SHub 1), 
 at `0xff46a580` and `0xff471420`. The code was read as `ia64-linux-gnu-objdump` listings and Ghidra decompiles; the
 node method's first instructions are the same in both images (`0xff46a580` against `0xffa5e510`). Not independently reviewed; the SHub 2 node table writer `0xff46a910` has a different table layout and was not read.
 
-**What is written (established as code).** For each object on a path from the source to the destination the programmer
+**What is written (software expectation as code).** For each object on a path from the source to the destination the programmer
 calls slot `0x1d0` with the object, its entering port, a pointer to the *next* object's descriptor or 0, the
 destination NASID and a value. The value is the turn `(out - in)` modulo the next object's port count (slot `0x188`:
 8 for a router, 2 for a SHub), so the entry in object X's own table, for that destination, is what **the next chip**
@@ -226,7 +226,7 @@ A SHub entry is a byte of two nibbles in the PROM's pool: the low nibble for the
 value is the error "Inconsistent turns" and stops the programming (`0xffa54b80` returns -1). The 3-bit value `4` is also the
 turn the multicast bytes carry for the last router (`4 | (out_port - 1) << 4`, `0xffa55ab0`).
 
-**Where the values land (established for the registers; the layout is the header's).** Per the same header the
+**Where the values land (software expectation for the registers; the layout is the header's).** Per the same header the
 node-side tables are, per destination NASID (128 local entries, 16 global entries, one override):
 
 | Registers (SHub 1 offsets) | Fields |
@@ -259,11 +259,11 @@ router), in the local and global tables alike.
 When the PROM programs a path one hop at a time (the vector-path routine `0xff467e40`, with the strings
 `Reading vector path 0x%lx status`, `vector path 0x%lx in_port is %x`, `Return path is 0x%lx`), a router hop writes one
 local-table entry: address `0x8000000 + p * 0x1000000 + (entry mod 512) * 8`, value the turn count with `VALID` set
-(established as code; debug text `Setting %s path 0x%lx port %d local table entry %d to %d turns`).
+(software expectation as code; debug text `Setting %s path 0x%lx port %d local table entry %d to %d turns`).
 - `p` is the 0-based input port. The input port comes from the hop's identity read: the router's method slot `0x1a0`
-  returns bits 43:40 of register 0 minus 1 (so `INPORT` counts 1 to 8; established as code).
+  returns bits 43:40 of register 0 minus 1 (so `INPORT` counts 1 to 8; software expectation as code).
 - The turn count is the number of ports from the input port to the output port, modulo 8 (the router's slot `0x188`
-  returns 8; the arithmetic that adds it when the output port is lower is established; that "turns" run in the same
+  returns 8; the arithmetic that adds it when the output port is lower is software expectation; that "turns" run in the same
   direction as the Origin 3000 router is inferred from the shared name and the same eight-port formula). The value of
   the last hop before the destination is not a turn: [the terminal hop values](#the-terminal-hop-values-0-and-4).
 - A node (SHub 2) has two NI ports and writes the same shape of entry into its own table (`0x50020000` and up, the
@@ -272,11 +272,11 @@ local-table entry: address `0x8000000 + p * 0x1000000 + (entry mod 512) * 8`, va
 The global and neighbour tables are written only by the table writer above (a search for the offsets `0x8001000` and
 `0x8001800` as immediates finds the writer and the two dump routines, `0xff471a80` and `0xff473510`, and nothing
 else). The dump routine reads 512, 256 and 8 entries per port, which, with the writer's loop bounds, settles the table
-lengths (established).
+lengths (software expectation).
 
 ## Where it runs
 
-Established as call structure (SHub 2 10.54), not traced as a timeline:
+Software expectation as call structure (SHub 2 10.54), not traced as a timeline:
 
 - `0xff42cd80`, the topology-and-numbering routine run from the SAL, calls in order: the object discovery crawl
   `0xff450350` (prints `Found %d objects (%d chipsets, %d routers, %d iochipsets)`, `LLP link was up but could not
@@ -302,7 +302,7 @@ a separate routine, none calls another.
 
 ## SHub 1 against SHub 2
 
-Established by comparing what was read:
+Software expectation by comparing what was read:
 
 - SHub 1 SAL 5.04 holds all five router routines under the same names: `nl4r_init_global` (`0xffaaa840`),
   `nl4r_config_global` (`0xffaaab20`), `nl4r_config_port` (`0xffaab070`) and the NUMAlink 3 pair `nl3r_config_global`
@@ -341,20 +341,20 @@ the constants; every access is a vector request in the SHub 1 form of
 register numbers, the value of `ADDRESS` after the image's own mask (bit 38 of the argument, which the image sets on router
 addresses, is dropped by the mask on a vector request). Independently reviewed (Review in numalink-neighbours.md); nothing was run.
 
-**Which chip is a router (established).** `0xffa0f7e0` offers the part number (register 0 bits 27:12) to four method
+**Which chip is a router (software expectation).** `0xffa0f7e0` offers the part number (register 0 bits 27:12) to four method
 tables. Part `0x239` selects the table at `0xffbd8318`, whose name method returns "NL4router"; `0x3017` "NL3router"
 (`0xffbd7f98`); `0x4363` "SHub"; `0x4422` "TIO". So the earlier statement that `0x239` and `0x4422` were inferred from the
 SHub 2 tables only is closed for the SHub 1 image: both are read in full there, and the NL4 table has eight ports
 (`0xffa66f70` returns 8), tables of 512 and 256 entries (`0xffa66f50`, `0xffa66f60`) and 2 as its type code
 (`0xffa66f80`; a SHub's is 1).
 
-**Lock (established for the code, inferred for the register).** Acquire (`0xffa9a6f0`, through `0xffa0ad80`): vector-read
+**Lock (software expectation for the code, inferred for the register).** Acquire (`0xffa9a6f0`, through `0xffa0ad80`): vector-read
 `0x1038` (`SCRATCH3_ALIAS`) until bit 0 of the data is clear, polling with the platform delay, with a timeout of
 10,000,000 us (10 s; `nl4r_config_global` passes it; `cache_advert` passes 0, one try); a timeout is -9. Release
 (`0xffa9a750`): vector-write 0 to `0x1030` (`SCRATCH3`). That a read of `0x1038` itself sets bit 0 (a test-and-set) is
 **inferred** from the loop: a model that always reads bit 0 clear also works, but then the lock gives no exclusion.
 
-**First contact: "cache_advert" (`0xffa67070`, slot `0x1c0`; established, with `0xffa668b0`).**
+**First contact: "cache_advert" (`0xffa67070`, slot `0x1c0`; software expectation, with `0xffa668b0`).**
 
 1. Read `SCRATCH0` (`0x1000`). Non-zero: somebody already advertised this router; if the lock was taken release it; return 0
    without marking the entry as programmed by this master.
@@ -375,14 +375,14 @@ SHub 2 tables only is closed for the SHub 1 image: both are read in full there, 
 5. Write `SCRATCH0` (`0x1000`) = module id (bits 31:0) | slab << 32 | slot << 42 | bit 41 (if `0xffaac160` is non-zero) |
    `0x0400008000000000` (bits 58 and 39). Release the lock; mark the entry programmed (`+0x2b` bit 1).
 
-**Insert (`0xffa67220`, slot `0x1c8`; established).** From the chip word: the position pins (bits 47:44, inverted) set the
+**Insert (`0xffa67220`, slot `0x1c8`; software expectation).** From the chip word: the position pins (bits 47:44, inverted) set the
 router's level bits in the entry. If bit 40 of the word passed in (the `SCRATCH0` word; clear after step 5 above) is set it
 reads `PROTECTION_CONFIG` (`0x1003018`) and keeps bits 21:8; otherwise the id is 0xffff. Read `GLOBAL_PARM0` (`0x10`). For
 each port n = 1 to 8: write 1 to the port's `+0x2208` (error-summary clear) and read `+0x2200` (error summary) into the
 port record; the record's link flag is set when chip-word bit `32 + n - 1` (port link-up) is set and bit 0 of the error
 summary is clear.
 
-**Per-boot configuration from the board walk (`0xffaedff0` and `0xffaaa840`, `0xffaaab20`, `0xffaab070`; established).**
+**Per-boot configuration from the board walk (`0xffaedff0` and `0xffaaa840`, `0xffaaab20`, `0xffaab070`; software expectation).**
 `nl4r_config_global` (`0xffaaab20`): lock (10 s), `nl4r_init_global` (`0xffaaa840`), read `RTC_SOURCE` (`0x1001900`), set
 the select nibble of every connected port to the upstream port number minus one and bits 3:0 to the same value, write it
 back, call node slot `0x160` and write its result to `0x2008`, unlock. `nl4r_init_global` writes 0 to `0x2000`, `0x2010`,
@@ -392,7 +392,7 @@ back, call node slot `0x160` and write its result to `0x2008`, unlock. `nl4r_ini
 `0x4f78` (`MCAST_REP_GATHER_BUF`). `nl4r_config_port` (`0xffaab070`), per port n: `+0x2200` 0, `+0x2210` 0,
 `+0x2100` 1, `+0x18a0` 0, `+0x18a8` 0, `+0x2218` `0x5c0000000006`. The router table writer (`0xffa67cb0`) also calls `nl4r_config_port` itself for ports 1 to 8, after each port's tables, whenever it programs a router whose NASID is not final, so those six writes happen in the crawl's distribution as well as in the board walk; `nl4r_config_global` and `nl4r_init_global` were not found at that site.
 
-**Table writes (`0xffa67cb0`, slot `0x1d8`, with `0xffa695f0`; established as the registers written).** For each port: local
+**Table writes (`0xffa67cb0`, slot `0x1d8`, with `0xffa695f0`; software expectation as the registers written).** For each port: local
 table at `port base + 0 + 8 * entry` (512 entries), global table at `+0x1000` (256), neighbour table at `+0x1800` (8),
 each entry `VALID` (bit 63) with the turn count of the next section of [boot-sequence.md](../../software/firmware/snprom/boot-sequence.md#numalink-discovery-with-a-linked-port-the-neighbour-crawl-sal-504); then the multicast translation entries (six writes from the table at `0xffbdfc90`: `0x4e00`, `0x4e08`, `0x4e10`, `0x4e18`, `0x4e40` and `0x4f80`, when bit 0 of the entry's flag halfword is clear; two writes `0x4e00` and `0x4e08` from `0xffbdfcf0` when it is set), the multicast destination table
 (`0x4e80` + 8 * i) and `0x4f90` (`MCAST_DEST_VEC_0`), the local-block tables at `0x5000` and `0x6000`, `GLOBAL_PARM0` (`0x10`), `0x4000` (`LB_DATELINE`) and a read-modify-write of `PROTECTION_CONFIG` (`0x1003018`), then `SCRATCH0` bit 40. The dump routine
@@ -403,7 +403,7 @@ neighbour rows as four-digit words.
 All eight ports' tables are written whether or not a port has a link (the writer has no link test; seen in an emulator run). The
 router fence routine `nl4r_fence_ports` (`0xffa69d20`, slot `0x1f0`, SHub 1 5.04) takes the router lock, reads and writes
 `PROTECTION_CONFIG` (`0x1003018`, setting or clearing a mask) and then reads and writes each selected port reset mask at
-`0x1003020 + 8 * i`, i = 0 to 7 (established for the accesses; the caller was not traced). A model of the router needs
+`0x1003020 + 8 * i`, i = 0 to 7 (software expectation for the accesses; the caller was not traced). A model of the router needs
 `0x1003020` to `0x1003058` as storage.
 
 The router's address decode for `0x1_0000_0000` remains **unknown**. The L1 mailbox protocol is read from the node side

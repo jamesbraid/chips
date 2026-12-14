@@ -1,0 +1,34 @@
+# Origin 3000 R-brick router registers outside the census
+
+Router register fields and link addresses that shipped firmware and the kernel use but the census of the router's vector
+accesses does not give: the status word's link-state fields, the protection configuration, the position pins, scratch 3
+and its set-if-zero alias, and the per-link error and reset-mask registers for links 1 to 8. Each is a software expectation
+read from shipped code or the public header, not a hardware measurement.
+
+Also called: the R-brick router vector space, `RBRICK_ROUTER` registers, router part `0x3017`.
+
+Router behaviour, not just offsets, is on shared pages: [the Router behaviour page](../router/behaviour.md) for reset
+state, routing-table encoding, fences, errors and the PROM's bring-up, and [the Router census](../router/README.md) for
+how a vector access reaches each register. This page is the register unit's front page; the rows below send each
+question to the page that answers it.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [registers.md](registers.md#registers) |
+| reset values | [Router reset state](../router/behaviour.md#reset-state) |
+| bring-up sequence | [Router bring-up](../router/behaviour.md#bring-up-as-the-prom-performs-it) |
+| interrupts | Not applicable: the router has no interrupt output; nothing read raises an interrupt from a router toward a Hub ([Link state](../router/behaviour.md#link-state)) |
+| DMA and descriptor formats | Not applicable: the router forwards packets and holds no descriptors or DMA engine |
+| byte order | [Revision, byte order and wiring](../router/behaviour.md#revision-byte-order-and-wiring) |
+| error behaviour | [Errors and counters](../router/behaviour.md#errors-and-counters) |
+| timing and ordering | [Reset fences](../router/behaviour.md#reset-fences) |
+| revision differences | [Port block addressing](../router/README.md#port-block-addressing-established-per-build-the-two-builds-differ) |
+| software expectations | [Bring-up as the PROM performs it](../router/behaviour.md#bring-up-as-the-prom-performs-it) |
+| pixel formats and arithmetic | Not applicable: the router carries packets, never pixel data |
+| algorithms | [Routing-table entries and lookup](../router/behaviour.md#routing-table-entries-and-lookup) |
+| errata and driver workarounds | [Parameters](../router/behaviour.md#parameters) |
+| board wiring | [Revision, byte order and wiring](../router/behaviour.md#revision-byte-order-and-wiring) and [router_origin2000 boards](../router_origin2000/README.md#boards) |
+
+Checklist: complete

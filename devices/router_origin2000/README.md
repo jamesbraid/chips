@@ -1,5 +1,8 @@
 # Origin 2000 network router (CrayLink)
 
+Also called: the Origin 2000 CrayLink router, `ROUTER-IR1`, the Origin 2000 and Onyx2 module router, router board
+`030-0841`.
+
 The router is the six-port CrayLink switch that joins the Hubs of an Origin 2000 or
 Onyx2 module and, through cables, other modules. Its register offsets and widths are
 in [devices/router_origin2000/registers.md](registers.md), generated from
@@ -76,3 +79,27 @@ The board's one-wire part holds the fixed-offset board record. IRIX lists it at
   Hub and BaseIO widgets are fixed. External cables and optional I/O need a published
   installation procedure, public schematics, or a firmware inventory from a known
   enclosure and board revision.
+
+## Behaviour checklist
+
+This page holds board facts and the public message-layer facts. Register behaviour is in
+[the Router behaviour page](../router/behaviour.md); the register offsets are in [registers.md](registers.md).
+
+| Section | Answer |
+|---|---|
+| register map | [registers.md](registers.md#registers) |
+| reset values | [Router reset state](../router/behaviour.md#reset-state) |
+| bring-up sequence | [Router bring-up](../router/behaviour.md#bring-up-as-the-prom-performs-it) |
+| interrupts | Not applicable: no interrupt output; nothing read raises an interrupt from a router toward a Hub ([Link state](../router/behaviour.md#link-state)) |
+| DMA and descriptor formats | Not applicable: messages are one header micropacket and zero or more data micropackets ([Ports, routing and messages](#ports-routing-and-messages)); there are no descriptors or DMA engine |
+| byte order | [Router revision, byte order and wiring](../router/behaviour.md#revision-byte-order-and-wiring) |
+| error behaviour | [Router errors and counters](../router/behaviour.md#errors-and-counters) and the tail-timeout and deadlock timers in [Ports, routing and messages](#ports-routing-and-messages) |
+| timing and ordering | [Ports, routing and messages](#ports-routing-and-messages) (ages, virtual channels, credits) and [Histogram selectors](#histogram-selectors) |
+| revision differences | [Boards](#boards) (the 002 and 003 board records) and [What is unknown](#what-is-unknown) for the production revision value |
+| software expectations | [Router bring-up](../router/behaviour.md#bring-up-as-the-prom-performs-it) |
+| pixel formats and arithmetic | Not applicable: the router carries packets, never pixel data |
+| algorithms | [Histogram selectors](#histogram-selectors) and [Routing-table entries and lookup](../router/behaviour.md#routing-table-entries-and-lookup) |
+| errata and driver workarounds | [Router parameters](../router/behaviour.md#parameters) (the PROM's power-fail workaround) |
+| board wiring | [Boards](#boards) |
+
+Checklist: complete
