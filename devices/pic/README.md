@@ -388,6 +388,7 @@ Same labelling. Sources: SN2 `include/asm-ia64/sn/pci/bridge.h` lines 1512 to 15
 
 - **64-bit direct address attributes** (software expectation as software's declaration): target widget 63:60, prefetch 59,
   precise 58, virtual channel 57, barrier 56, swap 55. Bit 55 is a different bit from prefetch.
+- **Who emits which attribute bits** (software expectation). The out-of-tree MIPS IP35 port's PIC producer sets master widget, barrier, swap and precise, never prefetch or the virtual channel; its low 48 bits keep the physical node field, so the IA64 SN2 `PHYS_TO_DMA` transform does not apply to it. The MIPS IP27 IOC3 driver does emit prefetch (59) and virtual channel (57). Linux IA64 SN2 masks PCI-X addresses to barrier and swap. Linux names the byte-stream setting as bit 55 set and requires the caller to declare a device's 64-bit DMA capability.
 - **Bit 55 is named swap; the driver sets it for byte-stream and clears it for word-values** (software expectation for the
   driver: `pcibr_flags_to_d64`, `pcibr_dvr.c` lines 2766 to 2772, one routine for XBridge and PIC). The MIPS port
   sets bits 56, 55 and 58 in every PIC address (`pci-sgipic.c` line 226) and sets the 32-bit direct swap in each
