@@ -2,6 +2,8 @@
 
 This page covers the CP0 register 22 of the MIPS R10000 family, the branch diagnostic register: its field positions as the R10000 and R12000 manuals give them, the R12000 changes, what the Linux driver does with it, and what is unknown for the R14000 and R16000. The constants are in [devices/r10000_diagnostic/registers.toml](registers.toml), generated to [devices/r10000_diagnostic/registers.md](registers.md). Nothing here was read from silicon or from a running machine.
 
+Also searched as: CP0 register 22, branch diagnostic register, branch prediction table, BPT, branch return cache, BRC, BTAC, branch target address cache, global history, ghistory, R12K branch diagnostic, `r12k_bdiag`, ITLB miss counter, branch prediction mode.
+
 The family covers the R10000, R12000, R14000 and R16000. The identity word that tells the R14000 from the R16000 is in [devices/r10000_identity/README.md](../r10000_identity/README.md).
 
 ## Sources and grades
@@ -44,3 +46,59 @@ No cited manual describes the Diagnostic register on the R14000 or R16000. What 
 - **R14000 layout.** Whether the R14000 keeps the R12000 layout. Settled by an R14000 processor manual.
 
 Shipped kernel and PROM code also write this register. Those observations are not on this page until the chip census in this repository reads them.
+
+## Field map
+
+The register is 64 bits wide (bits 63:52 and 47:32 reserved zero) and is read and written with the 64-bit coprocessor moves. Fields from the NEC manual's Figure 11-21 and Table 11-18 (printed pp. 235-236), established for the R10000 and R12000 unless marked:
+
+| Bits | Field | Meaning |
+| --- | --- | --- |
+| 51:48 | ITLBM | 4-bit read-only counter of instruction-TLB misses; overflow ignored; undefined during reset; meaningless in unmapped space |
+| 31:28 | BSIdx | branch-stack entry used for the latest conditional branch; meaningless after an unconditional branch |
+| 27 | reserved on the R10000 | R12000: BTAC disable |
+| 26:23 | reserved on the R10000 | R12000: global-history control |
+| 22 | DBRC | set disables the branch return cache |
+| 21 | BRCV | branch return cache valid (the cache has one entry of four instructions) |
+| 20 | BRCW | the latest JAL, JALR, BGEZAL, BGEZALL, BLTZAL or BLTZALL wrote the cache |
+| 19 | BRCH | the latest JR r31 or JALR rx,r31 hit the cache |
+| 18 | MP | the latest verified conditional branch was mispredicted |
+| 17:16 | BPMode | read-write prediction scheme |
+| 15:14 | BPState | new 2-bit state after a branch is verified, and the state moved by a table read or write |
+| 13:12 | reserved | R12000: the top two bits of BPIdx |
+| 11:3 | BPIdx | table index, VA[11:3] of the branch (R12000: VA[13:3] in 13:3) |
+| 1:0 | BPOp | table operation |
+
+Reserved bits read zero and must be written zero.
+
+## Branch prediction behaviour
+
+- **BPMode.** 00 is a 2-bit counter scheme, 01 predicts every conditional branch not taken, 10 predicts every one taken, 11 predicts forward branches not taken and backward branches taken. The default is 00 at reset. Established (NEC manual p. 236).
+- **BPOp.** 00 reads the table into BPState, 01 writes BPState to the entry, 10 initialises the BPT line to all zeroes (strongly not taken) and 11 to all ones (strongly taken). For the line operations the top six bits of BPIdx give the line and the low three bits are ignored. Established (p. 236).
+- **R12000 global history.** Bit 26 set uses all eight bits of the global-history register; clear, bits 25:23 give how many bits are used, and all four bits zero disables it. The history records taken or not taken for recent branches and is XOR-ed with the branch PC to index the table. Bit 27 set disables the BTAC, which supplies the target of fixed-address branches and jumps to cut the fetch penalty. Established (p. 237).
+
+## Reset, access order and the table-read delay
+
+- **Reset.** A cold reset sets the branch prediction bits to 0 (R10000 manual p. 336, the Cold Reset exception's list of defined registers). BPMode is 00 at reset (NEC p. 236); ITLBM is undefined during reset. Established for the R10000 and R12000; the R14000 and R16000 are unknown, as below.
+- **Two ways to read the table.** (1) Put `mfc0` of the register in the delay slot of the conditional branch: it returns the predicted next state from the branch stacks before the table updates. (2) Write the index and the read operation with `mtc0`; the write graduates once complete, but the data can arrive late because the register has lower priority for the table than instruction fetch, so the value read may not match the table. To read the real table state, follow the write with a register jump (to a register other than r31) to a following label, then `mfc0`; the jump gives the register priority. Established (NEC manual p. 237).
+- **Errors.** The manual names no exception for this register. It says reserved bits must be written zero, without stating what a non-zero write does (unknown; a write-and-readback test on a part would settle it), and that the functions are local and subject to change without notice.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Field map](#field-map), [registers.md](registers.md) |
+| reset values | [Reset, access order and the table-read delay](#reset-access-order-and-the-table-read-delay), [R14000 and R16000](#r14000-and-r16000) |
+| bring-up sequence | [R14000 and R16000](#r14000-and-r16000) |
+| interrupts | Not applicable: the register raises no interrupt and has no interrupt bit |
+| DMA and descriptor formats | Not applicable: a processor register, not a bus master |
+| byte order | Not applicable: a 64-bit coprocessor register moved with mfc0 and mtc0, with no memory byte order |
+| error behaviour | [Reset, access order and the table-read delay](#reset-access-order-and-the-table-read-delay) (the Errors item) |
+| timing and ordering | [Reset, access order and the table-read delay](#reset-access-order-and-the-table-read-delay) |
+| revision differences | [Changes on the R12000](#changes-on-the-r12000), [R14000 and R16000](#r14000-and-r16000) |
+| software expectations | [R14000 and R16000](#r14000-and-r16000) |
+| pixel formats and arithmetic | Not applicable: the register holds branch-predictor control and state, not pixels or numbers |
+| algorithms | [Branch prediction behaviour](#branch-prediction-behaviour) |
+| errata and driver workarounds | [R14000 and R16000](#r14000-and-r16000) |
+| board wiring | Not applicable: a register inside the processor, with no pin or board connection |
+
+Checklist: complete
