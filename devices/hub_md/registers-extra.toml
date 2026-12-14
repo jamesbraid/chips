@@ -255,9 +255,9 @@ width = 64
 grade = "established"
 from = "census: 6 sites, 1 routines"
 reset = 0x18b100002
-reset_grade = "established"
+reset_grade = "inferred"
 reset_from = "IRIX software (source not cited), register MD_MLAN_CTL (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7608"
-doc = "Layout of the one-wire (Microlan) control register."
+doc = "Layout of the one-wire (Microlan) control register. The reset value is the IRIX table's and is software expectation at most: whether the completion bit resets set is unsettled (the public header's reset constant clears it and sets both phase fields to 0x31, with no consumer; the Bridge spec's equivalent bit also points to clear), so the reset is graded inferred."
 
 [registers.md_mlan_ctl.fields]
 phi1 = { bits = [33, 27], grade = "established", doc = "Seven-bit field at 33:27 (mask 0x7f shifted 27), named MLAN_PHI1 in the header. What the field shapes is not stated by the header or by any held source, so its timing meaning is unknown.", from = "public Linux SN0 Hub memory/directory header: MD_MLAN_CTL fields (MLAN_*)" }

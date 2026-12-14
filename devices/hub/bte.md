@@ -96,6 +96,84 @@ not describe the engine's registers. Nothing here is a hardware measurement.
 - **Concurrency.** The two engines run at once; IRIX assigns engine 0 to processor slice A and engine 1 to slice B by
   convention, and nothing observed enforces it.
 
+## Engine register access and status layout, as the IRIX table and drivers show them (software expectation)
+
+All six registers per engine are 64-bit, readable and writable, reset 0, and every access software makes is a 64-bit load or
+store. The IRIX table marks the source-address field read-only and its low reserved bits writable, which mirrors the
+notification-register entry and every driver's behaviour; this is read as a transposed annotation (inferred, single source,
+cross-read with the drivers), with the destination entry inheriting it by reference. The register file's `r` on the source and
+destination addresses reflects that table entry, not driver behaviour. Address fields of both are writable; bits 63:40 and
+6:0 are reserved. This also settles the earlier "access type and reset are unknown" list: the reset of 0 is single-sourced from
+the table, and the completion write (final length/status, zero on success, one 64-bit doubleword) is a software expectation.
+
+Length/status: bits 63:21 reserved, 20 busy (read-write), 19:17 reserved, 16 error, 15:0 length (read-write); the maximum
+single transfer is 65,535 lines. The table marks bit 16 read-write, yet the engine-stall workaround in the IRIX kernel (bte.c
+r1.83) errors both engines (each then reads error and busy set), stores zero to each length/status and requires error still set
+and busy clear, so a store clears busy and length but cannot clear error; error clears through the engine bit of the I/O error
+clear register or not at all. Control/terminate: reserved 63:9, 7:5, 3:1. Notification address: bits 39:7 are stored, 63:40 and
+6:0 read zero (a 128-byte aligned line); in notify mode the engine writes the final length/status as a 64-bit doubleword.
+Interrupt address: bits 22:16 are address bits in the table and interrupt level in the public header (same position); the
+interrupt-mode kernel composes the register as level << 16 | node, and the header masks allow levels 0 to 127 and nodes 0 to 511.
+
+**Enable mask and error clear.** `IIO_IMEM` (`0x4001e8`): bit 4 enables engine 0, bit 8 engine 1, bit 0 widget 0. It resets 0
+and nothing booted writes it before first use; the PROM diagnostic never touches it and needs both engines working from power-on,
+so transfers must complete from reset with no enable-mask write. The table marks the bits write-only but the kernel reads, ORs
+and writes the register. The bit sense is split in the vendor tree. The kernel's recovery sets the bits to re-enable (an engine
+clears its own bit on an error); the crosstalk error handler (`hubio.c` r1.110) reads the mask and refuses to touch widget
+registers when the widget 0 and engine 0 bits are both clear, so set means alive (the strongest witness, functional), while its
+comment and `huberror.c`'s shutdown-reason string read set as shut down (the opposite sense, cosmetic). The register file names
+these `b0esd` and `b1esd`, "BTE shut down due to error", which follows the second reading; the functional code supports set =
+enabled, and the register-level truth is open: both witnesses are recorded here. `IIO_IECLR` (`0x4001f8`): writing bit 17 clears
+engine 0's latched error state and bit 18 engine 1's; the kernel writes them at every boot before first use and in recovery.
+
+**The PROM's engine diagnostic (software expectation; IRIX 6.5.7 `hub_diags.c` r1.9; published manuals establish the mode list,
+the non-fatal failure and codes 159 and 160).** It runs on the local master CPU only, before network discovery and only when
+diagnostics are enabled. Four 512 KB buffers in node-local memory at physical `0x0150_0000` and `0x0158_0000` (sources for
+engines 0 and 1) and `0x0160_0000`, `0x0168_0000` (destinations), inside a diagnostic-reserved region; sources are filled with
+distinct byte patterns and both destinations with a third, through cached stores. Per engine (0 then 1): length/status = busy
+plus `0x1000` lines (`0x0010_1000`, 512 KB); source and destination = the buffer's cached-memory window (`0xa800...`) address
+(bits above 39 set, so the register's truncation to bits 39:7 matters); interrupt address = level 63 node 0 (`0x003f_0000`) for
+engine 0 and level 62 node 0 (`0x003e_0000`) for engine 1. Then both engines' control is stored 0 (interrupt-mode plain copy).
+It polls for 30 s (30,000,000 us on the PROM clock): read the first interrupt-pending bank of its own Hub and test bit 63; once
+set, test bit 62; only if both are set does it write the interrupt numbers to the interrupt-modify register to clear both; if
+bit 62 is not yet set it does not loop back, it proceeds with bit 62 pending and never clears it. On timeout it prints both
+pending banks, "Hub BTE test failed: hang." and result code 160. Then it compares each source with its destination eight bytes
+at a time via cached loads; any difference is code 159. Pass prints nothing at normal verbosity. The published Power-On
+Diagnostics manual (108-0161-002) says the test covers copy, termination, zero-fill, poison, interrupt and notification
+modes; the 6.5.7 source performs only the two-engine interrupt copy. Levels 62 and 63 are the diagnostic's choice, not the
+hardware's. Order of stores: kernel, source then destination then length/status, notification, control last; diagnostic,
+length/status first. Arming length cannot start the engine, so the control store is the trigger.
+
+**Hub-wide facts.** The kernel header describes the fill capability as replication of the 128-byte block; no program observed
+distinguishes write-zeros, ignore-source or replicate (software expectation). Real Hubs sometimes fail to write the completion
+notification: IRIX carries a retry-and-nudge workaround (one-line transfers on both engines, up to sixteen retries) and a
+separate stall workaround for old chip revisions that deliberately wedges both engines against a bad address at boot on
+routered systems; the hardware bug is inferred from the workaround. Kernel driver header and register constants are identical
+between IRIX 6.5.5 (bte.c r1.78) and 6.5.7 (r1.83) apart from one prototype; the PROM diagnostic exists only in the 6.5.7 tree.
+Mainline Linux and OpenBSD 7.9 carry no BTE register, bit or code (negative searches with controls), and the PROM Technical
+Reference 108-0170-001 has nothing on the BTE.
+
+**Page migration policy (established, Theory of Operations 007-3439-002 printed pp. 49-51, Figure 2-12 and "Directory
+Poisoning"; poisoning is "proposed for future implementations").** Each page has 64 reference counters; hardware compares the
+counter for the accessing region with the home region's, and when the difference crosses a software-chosen threshold the Hub
+interrupts the OS, which leaves the page, replicates a read-only page or migrates a writable one; the engine moves the bytes only
+after that decision. A region is normally the two processors sharing one Hub (a different grouping above 128 processors).
+Regular directory memory has 12-bit counters, extended directory memory 20-bit counters. The manual gives no interrupt
+level, threshold register, saturation rule or synchronisation. Without poisoning the OS does a conventional TLB shootdown; with
+it the copy poisons the source directory entry, a stale TLB access takes a special bus error preserving the virtual address
+and the handler invalidates the entry. Ordering of engine completion, page-table update and invalidation is unspecified.
+
+**Address ownership (inferred, synthesis of programmer's reference 007-3410-001 pp. 12-13, the Laudon and Lenoski Origin
+overview pp. 4-5 and the Christie partitioning paper pp. 3-4).** Source, destination and notification addresses keep their
+programmed node field and resolve by programmed node number, not board position or the launching Hub: the local Hub serves an
+address matching its number, else the peer if its number matches, else unclaimed-target behaviour; with both Hubs at reset
+number 0, zero-field requests stay local. Transfers do not inherit processor Calias, Ualias or slice transformations; the CPU's
+register address selects the engine and the stored physical address controls the later transaction (including addresses below
+the Calias boundary). Unknown: misaligned programming, an armed zero length, reset effect on an in-flight transfer, whether a
+control store with busy clear does anything, what a control load and length/status after termination return, and whether the
+engine writes more than the first doubleword of the notification line. Would be settled by the Hub specification or a
+hardware test.
+
 ## DMA, interrupts and byte order
 
 The engines read and write ordinary physical memory 128 bytes at a time, cache-coherently; the public header's

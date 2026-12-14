@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 17f8dfe9dc73545b31d6ddca8a1a51feccc11f22bbad6c914e57f384d28f5dc9 */
+/* input sha256 3dec6c374526bde11f66bb57ce99d18890d6143601211fc502c79679c2f8ec8f */
 /* Hub block transfer engine registers and control bits outside the census */
 #ifndef HUB_GEN_H
 #define HUB_GEN_H
@@ -16,7 +16,10 @@
 /*
  * Widget identification register of the Hub widget. Offset and field layout are
  * from the public header. The header gives no access type and no reset value,
- * so the The IRIX register table confirms the access.
+ * so the The IRIX register table confirms the access. The reset 0x1c101048
+ * implies manufacturer 0x24 from that table, while OpenBSD's crosstalk table
+ * lists the Hub under 0x36 (with Bridge and Heart; XBridge and PIC under 0x24);
+ * neither is a measurement, so the reset is graded inferred.
  */
 /* iio_wid: r64, reset 0x1c101048 */
 #define HUB_IIO_WID                                  0x400000 /* established */

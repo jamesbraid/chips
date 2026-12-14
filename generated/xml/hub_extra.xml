@@ -2,13 +2,13 @@
 <!-- generated from devices/hub/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 17f8dfe9dc73545b31d6ddca8a1a51feccc11f22bbad6c914e57f384d28f5dc9 -->
+<!-- input sha256 3dec6c374526bde11f66bb57ce99d18890d6143601211fc502c79679c2f8ec8f -->
 <genxml unit="hub_extra" prefix="HUB" title="Hub block transfer engine registers and control bits outside the census">
   <enum name="iio_lnk_stat">
     <value name="working" value="2" grade="established"/>
   </enum>
   <struct name="IIO_WID" size="8" grade="established" register="yes" offset="0x400000" access="r" reset="0x1c101048">
-    <doc>Widget identification register of the Hub widget. Offset and field layout are from the public header. The header gives no access type and no reset value, so the The IRIX register table confirms the access.</doc>
+    <doc>Widget identification register of the Hub widget. Offset and field layout are from the public header. The header gives no access type and no reset value, so the The IRIX register table confirms the access. The reset 0x1c101048 implies manufacturer 0x24 from that table, while OpenBSD's crosstalk table lists the Hub under 0x36 (with Bridge and Heart; XBridge and PIC under 0x24); neither is a measurement, so the reset is graded inferred.</doc>
     <field name="rev" start="28" size="4" type="uint" grade="established"/>
     <field name="part" start="12" size="16" type="uint" grade="established"/>
     <field name="mfg" start="1" size="11" type="uint" grade="established"/>

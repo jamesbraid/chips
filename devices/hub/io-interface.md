@@ -131,6 +131,115 @@ crossbar's own answer is not read). Related: [error reporting for a refused or t
   interrupt path (level in `0x400138`) is the only reporting route the kernel programs.
 - Whether a particular emulator models an incoming DMA path is outside this page.
 
+## Firmware, driver and manual evidence for the I/O interface (software expectation unless stated)
+
+Read from PROM 6.156, IRIX 6.5.30 and public Linux and OpenBSD code, plus the published Crossbow (rev 12.0) and Bridge (rev 4.0)
+specifications. No value here is an observed Hub register read; the register file's reset values for this unit come from a
+vendor table with no measurement.
+
+**Widget identification.** The reset `0x1c101048` implies manufacturer `0x24` from the IRIX table. The Hub part number `0xc101`
+comes from two Linux headers, the I/O header comment and OpenBSD's crosstalk table, which lists the Hub under manufacturer `0x36`
+(grouped with Bridge and Heart; XBridge and PIC are under `0x24`). Neither is a measurement, so the manufacturer field is
+inferred. Bit 0 reads one by the common widget-ID convention (the Bridge and Crossbow specifications state the lowest bit is always
+set; Linux calls it reserved).
+
+**Widget control (`0x40_0020`).** IRIX's `hub_widget_id` (`0xc00000000001d64c`) reads the low four bits once per node and programs
+that value into every Bridge it masters as the interrupt and DMA target widget, while the node PROM's Bridge setup uses a
+slot-to-widget table that gives `0xa` on an Origin 200, and Linux v5.10's `xtalk_probe_node` hard-codes master widget `0xa` for a direct
+Bridge. The field is therefore read as the Hub's Crossbow widget number (`0xa`; inferred); the reset reading of 1 is inferred from the
+address map (Linux reaches Hub registers through widget 1). The reset in the register file (`0x4001`: widget 1, credit 2) and the
+page's "PROM chooses 8" do not reconcile with `0xa`: the reset source is unknown.
+
+**Protection and access windows.** Local access protection (`0x40_0100`): the PROM writes all ones. The override (`0x40_0108`) is
+unlocked by `0x5347_4972_756c_6573`, the same string that unlocks the processor, network and memory protection. Outbound widget
+access (`0x40_0110`) is 16 bits (bit 0 widget 0, 15:8 widgets 8 to 15, 7:1 reserved); the PROM writes `0xff01`; IRIX zeroes it only
+while programming PIO request buffers and then restores it. Inbound (`0x40_0118`): the PROM writes `0xff01` twice and IRIX only
+reads. The inbound device error mask (`0x40_0120`) is 64 bits, one per device of widgets 8 to 15 at bit `8 * (widget - 8) + device`;
+IRIX clears bits to shut a device off and sets them to re-enable; no firmware writes it. The resets of 0 for the outbound and
+inbound registers come from the IRIX table only and are unknown.
+
+**Link control (`0x40_0128`).** Bit 13 is link-up (Linux `IIO_LLP_CSR_IS_UP`, `0x2000`); IRIX's error-interrupt arming and link-up
+query test bit 13 alone, and a clear bit goes down a path that clears link-enable bit 10 and returns without arming. Bit 12 and the
+four values of bits 13:12 are unknown. Bit 10 (link enable) is writable (IRIX does a load-modify-store). Bit 8 is a warm-reset
+trigger that behaves as a one-shot (reads zero; inferred): the PROM sets bit 8 in its reset vector (`0x1fc0230c`) and then sets link
+enable by read-modify-write (`0x1fc453a8`), which a bit that read back set would turn into a second warm reset; on the direct-Bridge
+path the PROM writes bit 8 set twice, 10 ms apart, never clear (`0x1fc44cdc`); IRIX 6.5.30 sets it in `do_powerfail_wars`
+(`0xc00000000003eb4c`). The Crossbow specification ("Reset of Device", pp. 132 to 133) says a warm-reset pattern resets the Crossbow
+core, sends warm resets on every link and makes the link layer ignore further resets for 1024 cycles; the Bridge specification section
+7.5 (p. 89) drives core reset from the LLP link reset; the Crossbow separates a received warm reset (p. 103) from a send-warm-reset pulse
+used "instead of LinkReset line" (p. 126). That Hub bit 8 sends the warm-reset pattern once per write is inferred. Unknown: the link
+state encoding, and whether an inbound Crossbow per-link reset clears the Hub-side transmit buffer and protocol state and restarts width
+negotiation, and what non-LLP Hub state it retains; would be settled by a Hub-side LLP specification or a captured link reset.
+Link log (`0x40_0130`): on IRIX 6.5.30 a periodic hub error-statistics capture (about once a second, measured on a hung 6.5.30 boot)
+reads the log, writes 0 to clear it and a companion routine evaluates the accumulated error rate (whether it acts is not established).
+Fields: max burst 41:32, max retry 25:16, 8-bit mode bit 11, null timeout 5:0.
+
+**Interrupt destination (`0x40_0138`).** 29 bits: sent 28, enable 24, node 16:8 (nine bits), level 6:0 (seven bits); 27:25, 23:17 and 7
+reserved. IRIX's `hubii_eint_init` composes `level & 0x7f`, `(node & 0x1ff) << 8` and enable bit 24, which supports the nine-bit node
+that the Open list below calls unknown (software expectation: the kernel composition, not a hardware limit). Bedrock widens the number
+to eight bits and the node to eleven while keeping enable 24 and sent 28. Linux defines the Hub interrupt domain at 128 entries and maps
+second-bank bit n to n + 64; the Hub's own error interrupt conventionally sits in the second bank.
+
+**Widget status (`0x40_0008`).** 33 bits: bit 32 crazy; 23:16 transmit retry count (eight bits per the structure, the IRIX macro masks seven at
+22:16; the structure sums to 63 bits with one undefined bit above the outstanding-request count, which puts it at 3:0); bit 9 retry max
+(cleared by writing ones); 6 tail timeout; 5 credit timeout; 3:0 outstanding requests (inferred). The register file places the
+outstanding-request field at 4:1 with a note that the structure may instead place it at 3:0; both are inferred and the structure sum
+favours 3:0. The PROM writes zero to it once at each power-on (observed).
+
+**Big-window translation (`0x40_0160 + 8n`, n = 0 to 6).** 13 bits: bit 12 clear = memory space, set = I/O space (Linux and IRIX say
+"I/O space", OpenBSD "device space"); 11:8 target widget; 4:0 crosstalk address bits 33:29. SGI's manuals number the windows 1 to 7. A
+processor's big-window address carries the destination node in bits 39:32 and the Hub whose programmed node number matches answers; only
+the IAlias window is unchecked (Programmer's Reference 007-3410-001 p. 29 and Figure 3-5 p. 33; established for the manual). Software
+entry six is the widget-zero redirect: widget 0, offset 0, memory space (bit 12 clear), confirmed from IRIX 6.5.30 live code (comment:
+memory mode, widget zero, offset zero) and Linux (compiled out); OpenBSD's large-window routine programs memory space while its author
+comments that he does not understand why, and it reads through entry six expecting it already set up. The only I/O-space write in the
+corpus is an IRIX error-injection file programming window 0, widget 10 on a peer node; the firmware helper writes map-to-I/O for window 0
+with a variable widget when probing the peer Hub, a different purpose. OpenBSD's allocator treats an entry with a zero widget field as free
+(so a reset of 0 is expected), reads each entry back after writing and skips the redirect entry by index. A disabled window holds invalid
+widget number 3; IRIX 6.5.30 `hub_piomap_free` writes `0x300` (widget 3, memory space, offset 0). Linux v2.6.30's disable macro has its
+arguments crossed (window and space bit swapped) so it effectively writes entry 0 with the invalid widget; shipped IRIX 6.5.30 does not
+call it. Unknown: what the two spaces mean on real crosstalk (whether a widget answers its registers in both halves); would be settled by
+reading the same widget register through each space with a programmed window on a real Hub.
+
+**Incoming address classes.** A memory request carries the system address in bits 39:0, with the node at 39:32 in M mode (39:31 in N
+mode); bits 46:40 are an alias space the Hub ignores (established for M mode from 007-3410-001 p. 36 Figure 4-1, p. 37 Figure 4-2; the
+Hub ignores bits 37:32 of an I/O-view address, p. 39 Figure 4-4; software zeroes bit 46 in the I/O view, p. 38 Figure 4-3 footnote; not
+established for N mode). The page rates bit 47 and the node field bits 46:38 of an incoming I/O address from the IRIX address header; the
+manual figures do not establish that node field, so treat it as software expectation. Linux's macros put the small-window widget in bits
+27:24 and the big-window index in 30:28 (31:29 in N mode); Hub registers are reached through small window one at offset `0x800000` for the
+explicit-node form (bit 23 selects remote); register bits 22:21 select the unit (`0x200000` memory, `0x400000` I/O, `0x600000` network;
+inferred). The generic 32-bit widget-ID access at slot offset +4 does not establish the conversion to I/O interface offset `0x400000`:
+unknown. The firmware's peer-Hub identity probe programs big-window entry 0 with the peer widget, zero slice offset and I/O-space selection,
+then does a 64-bit read at the CPU big-window base + `0x01000000` + network offset `0x600000`, giving bit 47 set and low address
+`0x01600000` (node field zero, big window zero, small window one, local); stock PROM 6.156 reads network offset `0x600000` at nine sites
+(census) (inferred).
+
+**Enable mask and error clear.** Bit 12 of `0x40_01e8` clears a precise-error latch (write-only; inferred), not only bits 8, 4 and 0 (the
+"shut down due to error" names). IRIX reads them: `hubii_eint_handler` (`0xc000000000034ff4`) tests bits 0 then 4, `hub_xp_error_handler`
+(`...27778`) masks `0x11`, and `bte_error_handler` (`...3abb4`) sets bits 8 and 0 (`ori 0x101`) and stores back (`...3abcc`) after reading
+`0x40_01f8`; Linux names bits 0, 4 and 8 as state. Unknown: the effect of storing a one; would be settled by provoking an engine error,
+reading `0x40_01e8`, storing back and rereading. The error clear register (`0x40_01f8`) clears the matching latch including the
+unrecoverable-state bit in widget status; real firmware writes it three times per boot (observed count; write-one-to-clear inferred).
+
+**Timeouts and request buffers.** Crosstalk timeout (`0x40_03b8`) is bits 7:0 (Linux Hub init writes `0xff`) and prescale (`0x40_03c0`)
+bits 23:0 (Linux writes `0x800`); Linux's comment sets the coherent-request timeout at 5 ms so it fires before the processor interface's
+own 10 ms timeout. After the engine error path writes pending, flush and buffer number to `0x40_03b0`, IRIX's following spin-wait reads a
+different Hub offset (`0x1_0000`) because it uses the pending-bit constant as an address (an IRIX bug; the IFDR workaround is compiled into
+every SN0 kernel and runs unconditionally, not gated on Hub revision). The coherent request buffers are fifteen slots (0 to `0xe`) of four
+registers each (A to D); real firmware writes 0 to all eight of two sets early on every boot (observed) and reads slots 7 to 14's C
+register four times each as a diagnostic sweep (observed); C holds per-transaction metadata (read count, priority, byte enables, response
+flags) and each buffer's first register carries a credit count at bits 7:0 (inferred).
+
+**Ownership and message path (established, Theory of Operations 007-3439-002 Figure 3-2, printed pp. 78 to 79).** When two Hubs share one
+Crossbow, remote access relays through the owning Hub. Each Hub interface has input and output FIFOs split into request and reply queues; an
+empty FIFO may be bypassed; separate request and reply capacity is part of the deadlock boundary. Local and remote I/O flow through the
+processor and I/O interface queues. The II register `0x40_0208` bus-errors when read; the old workaround address is physical `0xffff_ff00`,
+outside the 8 MB Hub register window; PROM 6.11 reads it in a fault guard and Linux defines both addresses; OpenBSD 7.9 defines neither.
+
+Unknown (not on the register file): the resets of all I/O interface registers; whether a narrower read at the bus-error register fails;
+wstat bit placement; the manufacturer code; the width of the undefined retry field; the source of the widget-control reset; the short
+widget-ID mapping; the N-mode alias. Would be settled by an I/O interface register dump from a freshly reset Hub and a Hub specification.
+
 ## Open
 
 - **Entry 0 and entry 6 overlap the census.** The census has `hub_piomap_alloc` at `0x400160`

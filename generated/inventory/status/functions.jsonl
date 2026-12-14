@@ -494,7 +494,7 @@
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":801,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"devices/hub/README.md#md-memory-and-directory","grade":"named-only","row":802,"section":"MD: memory and directory","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":805,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
-{"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":808,"section":"Readings: `IP27/unix`","state":"To do"}
+{"doc":"devices/hub/io-interface.md#firmware-driver-and-manual-evidence-for-the-io-interface-software-expectation-unless-stated","grade":"named-only","row":808,"section":"Firmware, driver and manual evidence for the I/O interface (software expectation unless stated)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":809,"section":"Readings: `IP27/unix`","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":817,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-unix.md#readings-ip27unix","grade":"named-only","row":818,"section":"Readings: `IP27/unix`","state":"To do"}
@@ -5840,7 +5840,7 @@
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19236,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
 {"doc":"devices/hub/README.md#md-memory-and-directory","grade":"named-only","row":19237,"section":"MD: memory and directory","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"located","row":19240,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Partial"}
-{"doc":"","grade":"named-only","row":19243,"section":"","state":"To do"}
+{"doc":"devices/hub/io-interface.md#firmware-driver-and-manual-evidence-for-the-io-interface-software-expectation-unless-stated","grade":"named-only","row":19243,"section":"Firmware, driver and manual evidence for the I/O interface (software expectation unless stated)","state":"To do"}
 {"doc":"","grade":"named-only","row":19244,"section":"","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":19252,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
 {"doc":"","grade":"named-only","row":19253,"section":"","state":"To do"}

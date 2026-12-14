@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 1e46b403f57fc9be3986ca4660a1aae6f0681f01c3f28cb3d66e9730722dcf19 */
+/* input sha256 1874358b8fd67b08eedf704ab927a1e4c5cd52bc9e3f1513a3f12c27f0f98a95 */
 /* Hub memory and directory register layouts and constants outside the census */
 #ifndef HUB_GEN_H
 #define HUB_GEN_H
@@ -347,7 +347,11 @@
 #define HUB_MD_MOQ_SIZE_RQ_SIZE_INPLACE (HUB_MD_MOQ_SIZE_RQ_SIZE_MASK << HUB_MD_MOQ_SIZE_RQ_SIZE_SHIFT)
 
 /*
- * Layout of the one-wire (Microlan) control register.
+ * Layout of the one-wire (Microlan) control register. The reset value is the
+ * IRIX table's and is software expectation at most: whether the completion bit
+ * resets set is unsettled (the public header's reset constant clears it and
+ * sets both phase fields to 0x31, with no consumer; the Bridge spec's
+ * equivalent bit also points to clear), so the reset is graded inferred.
  */
 /* md_mlan_ctl: rw64, reset 0x18b100002; census: 6 sites, 1 routines */
 #define HUB_MD_MLAN_CTL_OFFSET                       0x2000a8u /* established */

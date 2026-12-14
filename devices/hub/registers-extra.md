@@ -1,7 +1,7 @@
 <!-- generated from devices/hub/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 17f8dfe9dc73545b31d6ddca8a1a51feccc11f22bbad6c914e57f384d28f5dc9 -->
+<!-- input sha256 3dec6c374526bde11f66bb57ce99d18890d6143601211fc502c79679c2f8ec8f -->
 
 # Hub block transfer engine registers and control bits outside the census
 
@@ -13,7 +13,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `iio_wid` | 0x400000 | r | 64 |  |  | 0x1c101048 (established) | established |  |
+| `iio_wid` | 0x400000 | r | 64 |  |  | 0x1c101048 (inferred) | established |  |
 | `iio_wstat` | 0x400008 | r | 64 |  |  | 0x0 (established) | established | census: 1 sites, 1 routines (r); census: 1 sites, 1 routines (r, indexed) |
 | `iio_wcr` | 0x400020 | r | 64 |  |  | 0x4001 (established) | established | census: 2 sites, 2 routines |
 | `iio_ilapr` | 0x400100 | rw | 64 |  |  | 0xffffffffffffffff (established) | established |  |
@@ -48,7 +48,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `iio_wid`
 
-Widget identification register of the Hub widget. Offset and field layout are from the public header. The header gives no access type and no reset value, so the The IRIX register table confirms the access.
+Widget identification register of the Hub widget. Offset and field layout are from the public header. The header gives no access type and no reset value, so the The IRIX register table confirms the access. The reset 0x1c101048 implies manufacturer 0x24 from that table, while OpenBSD's crosstalk table lists the Hub under 0x36 (with Bridge and Heart; XBridge and PIC under 0x24); neither is a measurement, so the reset is graded inferred.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

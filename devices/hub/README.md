@@ -283,7 +283,8 @@ bit number is **inferred** (the table is indexed by it; the dispatcher was not r
   page checks (`error_check_part_page`, `partition_handle_error`), anything else prints "Invalid WRB error type".
 - **Release.** When the status registers hold a valid first error and the error stack has no entry, `hubpi_spool_get_next`
   reads status 0 and 1 and then **stores zero to `0x448` (A) or `0x468` (B)**, the register the public header calls the clear
-  alias of status 1; no held code reads or writes the clear aliases of status 0 (`0x438`, `0x458`). Whether reading them clears
+  alias of status 1; PROM 6.156 stores a 64-bit zero to the status 0 clear alias `0x438` at `0x1fc56548` to `0x1fc5660c` (see
+  [the processor interface page](../hub_pi/README.md#firmware-and-driver-evidence-for-the-processor-interface-software-expectation)); no held code touches `0x458`. Whether reading either alias clears
   status 0 is unknown.
 - **Error stack.** The hardware appends entries to a memory ring whose end it exposes in `0x418` (A) / `0x420` (B); the size code
   is `0x428`. `hubpi_spool_get_next` keeps two software pointers per processor, advances the read pointer by 8 and compares it
@@ -2038,8 +2039,8 @@ Graded entries; each ends with the route that would settle it. Collected in [que
   callers' tests against `hub_ioerror_handler`, the PROM's error dump routines (0x1fc056e0 region reads the MD latches), and the
   "kf_*" analysis routines in the kernel that print a cause per CRB status.
 - **Status clear semantics.** Established: a store of zero to `0x448`/`0x468` follows every read of a valid first error. Unknown:
-  whether reading `0x438`/`0x458` clears status 0, and whether status 1 alone is released by the store. Next: no held code touches
-  the status 0 clear aliases; a published erratum or a capture.
+  whether reading `0x438`/`0x458` clears status 0, and whether status 1 alone is released by the store. Next: the PROM's one
+  store to `0x438` is the only held use of the status 0 aliases; a published erratum or a capture.
 - **Hub register protection.** Established: the report path. Unknown: which writes `PI_CPU_PROTECT` and the II protection registers
   (`0x400100`, `0x400108`, not reached) refuse and what the refused store latches. Next: `hub_ioerror_handler` in full.
 - **Router vector access.** Inferred end to end (`vector_*_node`). Next: read the three routines in full and the router strings.

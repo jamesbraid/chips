@@ -1,7 +1,7 @@
 <!-- generated from devices/hub_md/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1e46b403f57fc9be3986ca4660a1aae6f0681f01c3f28cb3d66e9730722dcf19 -->
+<!-- input sha256 1874358b8fd67b08eedf704ab927a1e4c5cd52bc9e3f1513a3f12c27f0f98a95 -->
 
 # Hub memory and directory register layouts and constants outside the census
 
@@ -30,7 +30,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `md_mem_dimm_init` | 0x200090 | w | 64 |  |  | unknown | established |  |
 | `md_dir_dimm_init` | 0x200098 | w | 64 |  |  | unknown | established |  |
 | `md_moq_size` | 0x2000a0 | w | 64 |  |  | 0x3212 (established) | established | census: 1 sites, 1 routines |
-| `md_mlan_ctl` | 0x2000a8 | rw | 64 |  |  | 0x18b100002 (established) | established | census: 6 sites, 1 routines |
+| `md_mlan_ctl` | 0x2000a8 | rw | 64 |  |  | 0x18b100002 (inferred) | established | census: 6 sites, 1 routines |
 | `md_perf_sel` | 0x210000 | w | 64 |  |  | unknown | established | census: 2 sites, 2 routines |
 | `md_perf_cnt0` | 0x210010 | w | 64 |  |  | unknown | established | census: 1 sites, 1 routines |
 | `md_slotid_ustat` | 0x220048 | r | 64 |  |  | unknown | established | census: 2 sites, 2 routines (r); census: 2 sites, 2 routines (r, indexed) |
@@ -223,7 +223,7 @@ Layout of the outgoing queue size register.
 
 ### Register `md_mlan_ctl`
 
-Layout of the one-wire (Microlan) control register.
+Layout of the one-wire (Microlan) control register. The reset value is the IRIX table's and is software expectation at most: whether the completion bit resets set is unsettled (the public header's reset constant clears it and sets both phase fields to 0x31, with no consumer; the Bridge spec's equivalent bit also points to clear), so the reset is graded inferred.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

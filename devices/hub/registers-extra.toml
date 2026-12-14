@@ -63,10 +63,10 @@ access = "r"
 width = 64
 grade = "established"
 reset = 0x1c101048
-reset_grade = "established"
+reset_grade = "inferred"
 reset_from = "IRIX software (source not cited), register II_WID (field reset values are the system reset initial values); the same table is in the IP27 PROM 6.156 image at 0xd7800"
 from = "IRIX software (source not cited), II_WID; public Linux SN0 Hub I/O header (pinned linux tree): IIO_WID and hubii_wid_u"
-doc = "Widget identification register of the Hub widget. Offset and field layout are from the public header. The header gives no access type and no reset value, so the The IRIX register table confirms the access."
+doc = "Widget identification register of the Hub widget. Offset and field layout are from the public header. The header gives no access type and no reset value, so the The IRIX register table confirms the access. The reset 0x1c101048 implies manufacturer 0x24 from that table, while OpenBSD's crosstalk table lists the Hub under 0x36 (with Bridge and Heart; XBridge and PIC under 0x24); neither is a measurement, so the reset is graded inferred."
 
 [registers.iio_wid.fields]
 rev = { bits = [31, 28], grade = "established", doc = "Revision number, bits 31:28, in the header's identification structure." }

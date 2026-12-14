@@ -1,7 +1,7 @@
 """generated from devices/hub/registers-extra.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 17f8dfe9dc73545b31d6ddca8a1a51feccc11f22bbad6c914e57f384d28f5dc9
+input sha256 3dec6c374526bde11f66bb57ce99d18890d6143601211fc502c79679c2f8ec8f
 Hub block transfer engine registers and control bits outside the census"""
 
 UNIT = 'hub_extra'

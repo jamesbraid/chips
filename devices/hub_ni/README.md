@@ -145,6 +145,128 @@ read except where a capture is named.
 - Board wiring: the port is the Hub's CrayLink connector, to a router or to a peer Hub directly on an Origin 200 pair;
   see the router pages ([router](../router/README.md)).
 
+## Firmware and driver evidence for the network interface (software expectation unless stated)
+
+Read from IRIX 6.5.7 register tables, PROM 6.156 and the 6.5.30 kernel disassembly. None of it is a register read from a
+machine.
+
+**Access and reset, as the IRIX register table states them.** The status register's bits 18 (more nodes), 17 (region
+size) and 16:8 (node number) are read-write because firmware assigns them; bits 30:28 are read-only; chip revision 7:4 and
+identity 3:0 are read-only. Reset: bit 18 = 0 (M mode), bit 17 = 1 (fine), node 0, revision 2, identity 0, bits 30:28 = 0.
+Protection configuration (`0x600010`, one bit, reset 1, bit 0 permits reset) is read-write. The register file's `r` for
+these two comes from a census of reads only, and the Hub page already says the PROM also writes bits 17 and 16:8. Vector
+parameters (`0x600200`, 51 bits), vector (`0x600208`), vector write data (`0x600210`) and return vector (`0x600308`) are
+read-write with undefined reset; vector status (`0x600300`) is readable, valid and overrun reset 0, with its clearing alias
+`0x600380` reading and clearing (same fields as the plain register is inferred, since the table gives the alias one
+undivided read-clear field). Port error (`0x608008`, 38 bits) is read-write with undefined reset; alias `0x608088` clears
+on read. The register file's `w` for vector parameters and `r` for port error are census limits. The PROM zeroes the return
+vector and a diagnostic command writes a recognisable value before launch, which supports software access but not a reset
+value or an automatic-update rule.
+
+**Revision codes.** Code 0 = Hub 0.0, 1 = 1.0, 2 = 2.0, 3 = 2.1, 4 = 2.2, 5 = 2.3, 6 = 2.4 (Linux `hub.h`, IRIX hinv
+routine); the table's reset is code 2. Consumers gate differently: the IRIX hardware inventory reads the klconfig
+revision and warns below code 3 and, with more than 32 processors configured, requires code 5 or later; the graphics
+attach routine reads the register on the master node and declines the head below code 4 while its printed warning names
+Hub 2.3 (code 5). IRIX with IMPACT graphics on code 3 printed "requires its master node to have a hub chip of version 2.3 or
+better". The exact immediate and message came from earlier project research and were not re-derived. Observed revisions in
+public captures (not re-opened): an Origin 200 without graphics reports "ASIC HUB Rev 3" (2001 Linux boot); an Origin 200
+with KONA/IR2 reports Rev 5 on both nodes (two installs); Onyx2 with InfiniteReality3 reports Rev 5 on both boards
+(summarised fetch, lower confidence); an Origin 2000 deskside reports Rev 5; a two-node Origin 2200 reports "HUB Revision
+5" (2015-04-17 `hinv -vm`); an Origin 200 GIGAchannel with two 270 MHz R12000 reports "Revision 5 Speed 90.00 Mhz"
+(comp.sys.sgi.marketplace, 4 Aug 2005). Revision tracks processor speed in these captures (225 and 270 MHz systems report
+5, 180 MHz systems report 3); no capture shows code 4.
+
+**Protection override and parameters.** The override at `0x600408` is write-only with no reset and a special action: writing
+the eight ASCII characters `SGIrules` (`0x5347_4972_756c_6573`) unlocks protection; the programmed-access protection
+register (`0x600400`) is 64 bits, reset all ones, one bit per region. The same password appears in the processor and I/O
+interfaces (the table is the only source for the network-interface copy). Diagnostic parameters (`0x600110`): bit 18
+port-timeout reset has no defined reset state, bit 12 forces eight-bit mode at the next link reset (it does not change a
+running link), bit 6 disables the port, bit 0 sends deliberate data errors, other bits reset 0. Global parameters (58 bits):
+max retry 57:48 resets `0x3ff`, tail-timeout wrap 47:32 resets `0xfffe`, credit timeout 19:16 and tail timeout 7:4 reset `0xf`.
+Port parameters (16 bits): null-packet timeout 15:10 resets 6, max burst 9:0 resets `0x3f0`.
+
+**Routing tables.** 32 meta entries (`0x638000 + 8n`) and 16 local entries (`0x638100 + 8n`), four bits each (published PROM
+manual 108-0170-001 printed p. 4-20), hold the relative turn at the attached router toward a region. Selection for
+supported programmed routes (independently reviewed IRIX firmware reading): compare destination node bits 8:4 with the
+issuing Hub's programmed node bits 8:4; equal selects the local table indexed by destination bits 3:0, different selects the
+meta table indexed by destination bits 8:4. M-mode fabric limits destinations to 0 to 255. The nibble is relative to the
+physical ingress port, so zero means "the ingress port", not a terminator or missing-route marker. No Hub force-local
+control is established.
+
+**Vector operations never reach the local Hub (established, PROM manual printed p. 6-2).** A vector is a string of router exit
+ports; vector `0x0` accesses the device directly connected to the local Hub (a router, or the peer Hub on a Hub-to-Hub
+Origin 200). There is no route meaning "myself"; local registers are reached by direct PIO. On a peerless Origin 200 every
+vector operation addresses a device that does not exist. Vector routing exists because after reset no node has a number and
+every node believes it is node zero. Observed on the emulator only (guest behaviour, not hardware): stock PROM 6.156 issues
+no vector operations with the link down; IRIX 6.5.30 issues five in one burst when its fail-soft daemon starts (a status
+read, a diagnostic-parameters read, that pair again, then a diagnostic-parameters write, all on the null route) and
+survives all five failing.
+
+Unknown: what real hardware answers to an unanswerable vector launch. Candidate A is an address-error response, which claims
+a receiver judged the request. Candidate B, better supported, is no response: error types 4 to 6 are verdicts only a
+receiver can render, the valid bit resets 0 and never sets, the guest's launch loop times out (about 1 ms in IRIX, and every
+caller tolerates failure) and no real-hardware transcript held shows the hardware-error dump's vector-status line. The
+request side carries read, write or exchange (two-bit operation field). The router-response source field encoding is
+unresolved. Would be settled by a Hub ASIC document or by running the PROM's vector-read command on a real peerless
+Origin 200 (a timeout confirms B).
+
+**Peerless link-down evidence.** The PROM writes protection to 1 at network-interface initialisation, briefly writes all
+ones except bit 0 during node bring-up and then 1 again, and stores `0x2_0000` to the status register (zeroing the
+read-only bits 30:28, so unchanged). Discovery polls link-up for one second and then prints "Local hub NUMAlink is down."
+A separate routine decodes status bit 28 into "LLP Link never came out of reset" (1) and "LLP Link failed after reset" (0). The
+2017 linux-mips capture's "Port status: NF" is the partition-fence flag, not the link reason. Contract of bit 28: reset
+sets it, link up clears it, it stays clear until the next reset, so a link that comes up and then drops reads 0; a Hub with no
+peer reads link-up 0, reason 1 after reset (established for the code paths, inferred for the register value). Unknown: reading
+`0x600000` on a real peerless Origin 200 or one-node Origin 2000 would settle bit 28 (1 confirms).
+
+**Port reset writes.** Bit 7 warm reset, bit 1 link reset and bit 0 reset-entire-Hub are write-only in the table; nothing is
+stored and a read is unspecified. Linux reboot writes bits 7 and 0 together (`0x81`); OpenBSD writes bits 1 and 0 (`0x3`)
+to every other node and then to its own after writing 1 to the protection register; the vendor firmware writes `0x81` on every
+ordinary power-on path before printing anything, so the write resets regardless of the companion bit and without protection
+having been armed. Every IRIX, PROM and standalone-monitor reset path writes bits 7 and 0 together and none writes bit 7 alone
+(unknown). A Hub receiving a warm reset resets its node as if from the module controller; the PROM always performs a second
+Hub reset because propagation beyond a module was unreliable; a Hub with protection bit 0 clear does not reset on an incoming
+reset, and IRIX reading protection zero with a downed link prints "link reset due to other partition reset". Bits 7 and 0
+reset every node reachable without crossing a fence; the partition tear-down command writes each node in turn because fences
+stop it at partition boundaries; IRIX uses it as the fallback when the module controller's system reset fails (established for
+the encoding and who writes what, effects inferred). Unknown: whether bit 0 resets only this Hub's node or the whole machine.
+
+**Link reset (bit 1).** The link layer re-runs its reset handshake with the peer (Spider router paper: peers negotiate
+width at reset, starting narrow to the widest shared width, established; that a software reset re-runs it is inferred). Node
+number, region and addressing mode, protection, routing tables, vector registers, diagnostic and port parameters survive
+(IRIX keeps running across it). While resetting: link-up 0, down-reason 1; afterwards link-up 1, reason 0, bit 30 reads the
+negotiated width; with no peer answer the link stays down with reason 1. Port error bit 37 sets on this Hub and on the peer;
+firmware clears it on the sender, the kernel clears it on every node's Hub in its handler, and the PROM notes it may read set
+after a system reset (inferred). A read of `0x608088` returns and clears the register; while the reset runs bit 37 reads set
+again, afterwards one clearing read leaves it clear; a plain read of `0x608008` does not clear. IRIX counts bit 37 among fatal
+port errors and the kernel's bus-error and processor-interface error paths panic on it; that the network-interface error
+interrupt (second pending bank bit 62) is asserted while a fatal bit is set and drops on the clearing read is inferred. The
+kernel budgets up to 1250 us worst case and normally reads the result 100 us after the write; silicon duration and in-flight
+traffic behaviour are unknown (software quiesces first). Unknown: which end latches bit 37, whether a peerless Hub does, and
+whether the pending line is level or latched; would be settled by the Hub specification or a two-node capture.
+
+**Forced eight-bit mode.** Diagnostic bit 12 is read-write, reset 0; writing it stores it and does not change the running
+link; at the next link reset the Hub offers only eight-bit width. With it clear on both ends the link comes up sixteen wide;
+forcing one end suffices. Status bit 30 reads the negotiated width at the last reset on both ends (0 on a Hub with no peer).
+The bit survives link reset (IRIX reads it back by vector to decide the current mode). Origin 200 two-module power-fail
+workaround: IRIX sets 16-bit at boot and 8-bit on the power-off path or when the module controller reports power-down; one
+processor per module sets bit 12 on the peer Hub by vector read-modify-write, sets it in its own Hub, waits 100 us and writes
+2 to its own port reset, and every processor that took the power-fail interrupt reads `0x608088` until bit 37 clears (unbounded
+in IRIX 6.5.7 and 6.5.30; 6.5.30 unrolls six reads then loops). The PROM runs the same workaround only on a partitioned
+system: sets bit 12 in its own Hub only, writes 2, waits 100 us and does one clearing read; its local link diagnostic then does
+one clearing read, 32 vector reads and a plain read of `0x608008` and fails the link only if the check-bit error count (bits
+15:8) exceeds 5, returning early if link-up is clear. IRIX's error handler writes 2 to port reset before panicking so routers
+stay reachable; on a two-module Origin 200 the processor powering off, if alone on its node, leaves bit 37 set (inferred).
+
+**Address mode.** M mode gives 4 GB per node with the node field at address bits 39:32; N mode gives 2 GB with the node
+number one bit lower (software expectation; OpenBSD tests bit 18 at `0x600000` to set its mode flag, Linux masks 16:8 for its
+node number). The Hub register window is reached position-independently (crosstalk I/O base with node field zero plus
+`0x0100_0000`, widget 1's small window on node zero) or node-explicitly (the named node's I/O base plus `0x0180_0000`).
+
+Unknown: the node numbers firmware assigns in a two-module Origin 2000 pairing. One witnessed two-module Onyx2 gave module 1
+slots 1 to 4 numbers 0 to 3 and module 2 slots 1 to 4 numbers 4 to 7; the number is firmware-programmed, so cabling or
+discovery could change it. Would be settled by stock-PROM discovery on a multi-module build.
+
 ## Behaviour checklist
 
 | Section | Answer |
