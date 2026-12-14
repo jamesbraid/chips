@@ -56,8 +56,8 @@ Grades follow AGENTS.md. A row is **software expectation** when a routine that u
 field use are in the code, or when the shipped decode text states the field; **inferred** when the role rests on the routine names,
 the offset match to a public header or a partial reading; **unknown** when touched but not read. No census row has a name in the
 binaries: every name is the public Linux header name at that offset (inferred) except the CRB entry words, named by the shipped
-decode text ("ICRB%x_A entry"). Reset values are unknown for every register (no routine reads a register to compare it with a
-reset value, except where a section says otherwise).
+decode text ("ICRB%x_A entry"). No routine reads a register to compare it with a reset value, so a reset value comes only from the
+vendor register table described under [Reset expectations](#reset-expectations); a register that table gives no value for is unknown.
 
 ### PI: processor interface
 
@@ -453,11 +453,29 @@ Evidence, store sites in the 6.5.22 and 6.5.30 kernels, and the register-by-regi
 ## Reset expectations
 
 Software expectation: `hub_error_init` and `hubii_eint_init` re-arm the error system from scratch (they do not read a register to compare
-it with a reset value). Reset values: the register table carries a system reset initial value for each register that the IRIX
-software's register description states one for (the entry cites it; the same table is in the IP27 PROM 6.156 image), graded as
-that entry says; every other reset value is unknown. No held code reads a register before writing it except to
-read-modify-write, so no firmware read exposes a reset value. Settled by: a Hub specification, or a read of the unwritten
-registers on a node controller before the PROM runs.
+it with a reset value). No held code reads a register before writing it except to read-modify-write, so no firmware read exposes a reset value.
+
+**What the vendor table states.** IRIX 6.5.7 carries a machine-readable description of the Hub registers
+(`stand/arcs/lib/libkl/hwreg/hwreg_hub.hwreg`). Each field line has an access letter and a value column. The compiler
+(`hwreg_compile.c`, line 205) sets the field's "set upon reset" flag unless the value is `-`, and stores the value as the field's
+"system reset initial value" (`hwreg_field_s` in `irix/lib/klib/include/hwreg.h`). A register's reset is the OR of its flagged fields, each
+shifted to its low bit (`hwreg_reset_default`). The compiled form is `irix/cmd/icrash/lib/libhwreg/hwreg_hub.c` (497 field records: 379 flagged,
+118 not), and the same table is in the IP27 PROM 6.156 image at the offsets `registers.toml` names. So the table states reset values, not
+values some code writes. For example `II_IOWA`, `II_IIWA`, `II_ILLR`, `II_IIDSR` and `II_WSTAT` flag every field with 0, `II_WCR` gives `0x4001`,
+`II_ILCSR` `0x3fc03ff000a`, `II_ILAPR` all ones and `PI_REGION_PRESENT` all ones.
+
+**Ratings.** In `registers.toml` and `registers-extra.toml` those resets are graded established in the retools sense: the source states the
+value. As a prose rating they are **software expectation**: a vendor software table (and a firmware copy of it), never a hardware read. The table
+has transcription slips (see the reply-level register offset conflict under Revision differences), so each value wants a second source before a model
+treats it as a measurement. Decoding the compiled table reproduces every reset recorded in the two files (checked against the 6.5.7 table, no
+mismatch). A register with no flagged field, or a field the table marks `-`, states no reset and stays unknown: the NI vector and table
+registers, the I2C and MD error-clear registers and other reserved or self-test fields. The two files also leave unrecorded a few
+registers whose table value is a flagged 0 (or, for `IIO_ILAPO`, the same pass-phrase constant as `PI_PROT_OVRRD`): `IIO_IBDA_1`, `IIO_IECLR`,
+`IIO_IGFX_0`, `IIO_IGFX_1`, `IIO_IMEM`, `IIO_IPCR`, `IIO_IPPR`, `IIO_ILAPO`, `MD_UREG0_0`, `MD_UREG0_1` and `PI_NMI_A`; most are write-only or
+act-on-write registers, where a reset value cannot be read back.
+
+Unknown: what any register reads after a hardware reset; settled by a Hub specification, or a read of the unwritten registers on a node
+controller before the PROM runs.
 
 ## Error reporting for a refused or timed-out uncached write (and read)
 
