@@ -1,6 +1,8 @@
 # PCI shoehorn (the single-slot XIO-to-PCI adapter, 030-1275)
 
-The PCI shoehorn is an SGI XIO option board with one Bridge and one PCI slot. It is a separate product from the
+The PCI shoehorn is an SGI XIO option board with one Bridge and one PCI slot. Names askers use: PCI shoehorn, PCI-XTALK
+adapter (the silkscreen), `XTALK_PCI` (the `hinv` and PROM board name, with an underscore, unlike the Octane module's `XTALKPCI`),
+`xtalk_pci` (the IRIX hardware-graph node), XIO PCI adapter, one-slot PCI card carrier, part `030-1275`. It is a separate product from the
 three-slot PCI shoebox ([pci-shoebox.md](../pci-shoebox/README.md)) and from the Octane PCI module
 ([octane-pci-module.md](../octane-pci-module/README.md)). The Bridge's register contract is in
 [bridge-family.md](../bridge/family.md) and on [the Bridge page](../bridge/README.md). This page covers the
@@ -52,7 +54,7 @@ Status: draft, not independently reviewed.
 ## Interrupts
 
 - **Inferred.** A card at device 1 reaches Bridge input 1 on INTA and INTC, and Bridge input 5 on INTB and INTD.
-  The software rule is established: IRIX 6.5.30's `pcibr_intr_bits` (`pcibr.o` 0x7534, read in full) maps INTA and INTC to the slot's input and
+  The software expectation is: IRIX 6.5.30's `pcibr_intr_bits` (`pcibr.o` 0x7534, read in full) maps INTA and INTC to the slot's input and
   INTB and INTD to `slot ^ 4`, and the OpenBSD `xbridge.c` interrupt comment states the same rule, as [the IP35 IO9 note](../../questions/ip35-io9-pci-wiring.md) records. What this board
   wires to what has not been traced or captured. The [Cad Duo page](../cad-duo-pci-card/README.md#interrupts) rates the same
   wiring question unknown. That grade stands there until a trace or capture settles it.
@@ -65,7 +67,7 @@ Status: draft, not independently reviewed.
 - **Established, IRIX `hinv -mv`.** `XTALK_PCI Board: barcode ... part 030-1275-00x rev X`, located at
   `/hw/module/M/slot/ioN/xtalk_pci` on Origin 2000 and at `/hw/node/xtalk/10` on Octane.
 - **Established, captures.** Plain `hinv` prints no board line for this board. Its card's functions still appear.
-- **Established, software.** The IP27 and IP30 kernels test the board's NIC string for the `030-1275-` prefix and
+- **Software expectation.** The IP27 and IP30 kernels test the board's NIC string for the `030-1275-` prefix and
   then call `pcibr_rrb_alloc_init` ([IP27 routines](../../software/kernel/ip27/bridge-routines.md),
   [IP30 routines](../../software/kernel/ip30/bridge-routines.md)).
 - **Board record.** The Bridge's one-wire part carries the board name, part number and revision. The name and part
@@ -86,3 +88,24 @@ Status: draft, not independently reviewed.
 - [pci-shoebox.md](../pci-shoebox/README.md): the three-slot Origin 2000 PCI carrier, a different board with a different part.
 - [octane-pci-module.md](../octane-pci-module/README.md): the three-slot Octane PCI card cage.
 - [interconnect-naming.md](../../references/interconnect-naming.md): the names the IP27 board list gives the PCI boards.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | Not applicable: the board has no register of its own; its Bridge's map is [the Bridge register page](../bridge/registers.md) and the one-wire record is under [Board record, PROM and IRIX output](#board-record-prom-and-irix-output) |
+| reset values | Unknown: the Octane Bridge revision is unknown ([Bridge revision](#bridge-revision)), so its reset state is not fixed; would be settled by an Octane PROM capture of the adapter's widget, plus the [Bridge reset expectations](../bridge/README.md#reset-expectations) |
+| bring-up sequence | [Board record, PROM and IRIX output](#board-record-prom-and-irix-output): the PROM's `Found an io Board` line, then its `hinv -v` lines, then the kernel's `030-1275-` prefix test and `pcibr_rrb_alloc_init` |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | Cards DMA through the Bridge and the adapter adds no descriptor: [the Bridge DMA translation section](../bridge/README.md#how-irix-6523-picks-a-dma-translation) |
+| byte order | The Bridge's swap rules apply unchanged: [the Bridge byte-order page](../bridge/byte-order.md) |
+| error behaviour | Unknown: no capture shows a failed configuration read or a dead link behind the adapter; would be settled by a configuration read at an empty device behind a real adapter, which needs the repository owner's approval |
+| timing and ordering | Unknown: no adapter-specific timing is documented; would be settled by a Bridge bus-timeout register read (see [the Bridge register inventory](../bridge/README.md#bridge-block-offsets-0x80-to-0x298)) on a real adapter |
+| revision differences | [Identity](#identity) (parts `-002` to `-005`) and [Bridge revision](#bridge-revision) |
+| software expectations | [Board record, PROM and IRIX output](#board-record-prom-and-irix-output) |
+| pixel formats and arithmetic | Not applicable: a passive PCI adapter has no pixel data |
+| algorithms | Not applicable: a passive PCI adapter computes nothing |
+| errata and driver workarounds | Unknown: none documented for the adapter; would be settled by the IRIX Bridge driver's hint tables for the `030-1275` part and the adapter's owner's guide |
+| board wiring | [Slot and card](#slot-and-card) and [Interrupts](#interrupts); the pin wiring is inferred and listed under [Unknown](#unknown) |
+
+Checklist: complete
