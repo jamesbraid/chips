@@ -119,6 +119,14 @@ The same list names motherboards `013-1486-001`, `013-1486-003` and `013-2197-00
 
 Factory options: R12000A needs a replacement CPU support bracket (007-4323-001 p. 1); the RM7000 upgrade needs IRIX 6.5.12 or later installed first (007-3998-003 p. 1); the 300 MHz RM5271 under IRIX 6.3 needs the 6.3 release that includes the R10000 and the 6/99 patch set (007-3998-003). The O2+ data sheet form 3104a offers either an R12000A 400 MHz with 2 MB L2 or an RM5200 300 MHz with 1 MB L2, and form 3104 offers an R12000A or an RM7000A 350 MHz with 256 KB L2 and 1 MB tertiary cache (the two sheets are undated; which is later is not shown). Memory ranges are 512 MB to 1 GB for R12000A systems and 256 MB to 1 GB for the other. **Established** as the sheets' statements.
 
+## O2+ product evidence
+
+Rated established for the documents named, and says nothing about the fitted die revision, ASIC revisions or reset straps of any O2+.
+
+- SGI's press release "SGI Introduces New Value-Rich Silicon Graphics O2+ Visual Workstation", 14 August 2001, lists two processor offerings. One is an RM7000A at 350 MHz with a 256 KiB on-chip L2 and a 1 MiB L3, with 256 MB of memory and an 18 GB disk. The other is a MIPS R12000A at 400 MHz with a 2 MB L2, a starting memory of 512 MB and an 18 GB disk. The same release offers 256 MB to 1 GB of SDRAM across the O2+ line. The 1 GB figure is the expansion ceiling, not a starting configuration.
+- *Silicon Graphics O2+ Workstation Hardware Reference Guide*, 007-4486-001, printed pages 3 and 4 (PDF 23 and 24) separate the RM7000-class and R12000-class systems, and printed page 7 (PDF 27) gives the network as 10Base-T and 100Base-T.
+- The 400 MHz R12000A O2+ module is therefore the 2 MiB L2 module in the table above. No source states its raw PRId, FCR0 or Config word. Revision byte 0x35 is what every retained 400 MHz O2 hinv listing prints, so the full PRId is inferred and not read.
+
 ## Unknown, and what would settle it
 
 | Open item | What settles it |
