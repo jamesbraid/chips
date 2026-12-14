@@ -3,13 +3,14 @@
 The Zilog Z85C30 is a two-channel serial controller (an SCC: two independent full-duplex channels, A and B, each with its own baud
 rate generator). The Indigo uses three of them behind the HPC1; this page is the chip, [the IP20 serial page](../../platforms/ip20/serial.md)
 is how the Indigo wires and drives them. The register map, bit fields and grades are in [`registers.toml`](registers.toml); the generated
-reference is `registers.md`.
+reference is `registers.md`. Names askers use: Z85C30, Z8530, 85C30, ESCC, SCC, "duart" or `zduart` (the IRIX driver and diagnostic
+name), `zs` (the NetBSD name), the Indigo, Indy and Indigo2 serial controller, the console, keyboard and mouse UART.
 
 Labels follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**. Nothing was measured on a board.
 
 ## Short answers (SCC on the Indigo, Indy and Indigo2)
 
-- **Baud-rate input on IP22 and IP24: RTxC, not PCLK.** 3.672 MHz, divided by 16 or 32 per the formula below; WR14 bit 1 (generator source from PCLK) is never set. See [the Indy and Indigo2 section](#indy-and-indigo2-ip22-and-ip24).
+- **Baud-rate input on IP22 and IP24: RTxC, not PCLK (inferred).** 3.672 MHz, divided by 16 or 32 per the formula below; WR14 bit 1 (generator source from PCLK) is never set. See [the Indy and Indigo2 section](#indy-and-indigo2-ip22-and-ip24).
 - **Registers and byte lanes.** Indigo: HPC1 window `+0xd00`, `+0xd10`, `+0xd20` (channel B control byte `+3`, B data `+7`, A control `+0xb`, A data `+0xf` in each block; [HPC1 page](../hpc1/README.md#serial-windows-keyboard-and-mouse-clock)). Indy and Indigo2: one chip at physical `0x1fbd9830` with the same four byte offsets.
 - **Interrupts.** Indigo: all serial blocks OR into INT2 local 0 bit 5 ([interrupt map](../../platforms/ip20/interrupts.md)). The keyboard is channel A and the mouse channel B of the first block ([keyboard and mouse](../../platforms/ip20/keyboard-mouse.md)).
 
@@ -32,7 +33,7 @@ control-port access is to register 0 again. A register number above 7 is written
 
 Registers 2 (interrupt vector) and 9 (master interrupt control and reset) are shared by both channels and are reached through either
 channel's control port. Read register 3 (interrupt pending) is channel A's only (figure 19), and IRIX's interrupt handler reads it through channel A's control port
-(the odd port of the pair), then serves the channel B and channel A causes from the bits it returns. **Established** (`du_handle_intr`).
+(the odd port of the pair), then serves the channel B and channel A causes from the bits it returns. Software expectation (`du_handle_intr`).
 
 ## Bus ports on the Indigo (established)
 
@@ -46,7 +47,7 @@ address bit 2 clear, bit 3 clear, and a byte access at offset 3 decodes as offse
 
 The same SCC sits at physical `0x1fbd9830` on the IOC behind HPC3: channel B control at `+3`, B data `+7`, A control `+0xb`, A data `+0xf`, each a
 byte in the least significant lane (Linux `struct sgioc_uart_regs`, with `CHANNEL_B` 0 and `CHANNEL_A` 1; IRIX `zduart.o` `.data+0x90` and `+0x114` hold
-`0xbfbd9833`, `0xbfbd9837`, `0xbfbd983b`, `0xbfbd983f`; PROM 5.3 Rev E `0xbfc23b94`..`0xbfc23ba0`; established, *software expectation*).
+`0xbfbd9833`, `0xbfbd9837`, `0xbfbd983b`, `0xbfbd983f`; PROM 5.3 Rev E `0xbfc23b94`..`0xbfc23ba0`; software expectation).
 
 **Baud generator input: 3.672 MHz (software expectation).** IRIX and the PROM compute the time constant as `(3672000 + 16 x baud) / (32 x baud) - 2` with the
 x16 clock (WR4 `0x44` in the PROM): the literal `0x3807c0` is at `zduart.o` `mips_du_config` `0x40b8`..`0x40d8` (6.5.22 IP22 `sduart.a`) and in PROM 5.3 Rev E
@@ -55,11 +56,11 @@ WR12/WR13 time constant, then WR14 `0x01` (generator enabled, source bit clear; 
 console routine (`0xbfc03e00`..`0xbfc03fec`) writes `9 <- 0xc0`, `4 <- 0x44`, `3 <- 0xc0`, `5 <- 0xe2`, `11 <- 0x50`, `12 <- 0x0a`, `13 <- 0`, `14 <- 1`, `3 <- 0xc1`,
 `5 <- 0xea` and never writes 0 to WR14; IRIX writes WR14 `0` before the time constant (`zduart.o` `0x406c`..`0x4080`). Linux
 `ip22zilog.c` (`ZS_CLOCK 3672000`, divisor 16, `R14 = BRENAB`) and NetBSD `sgimips/dev/zs.c` (`PCLK 3672000`, "PCLK pin input clock rate") agree. The
-frequency is therefore established as what every program assumes. Which pin carries it: every shipped write leaves WR14 bit 1 clear and WR11 bit 7 clear, and the
-held data sheet text does not fix the polarity ([questions/ip20-serial.md](../../questions/ip20-serial.md)). The public NetBSD `sys/dev/ic/z8530reg.h`
+frequency is therefore a software expectation: what every program assumes. Which pin carries it: every shipped write leaves WR14 bit 1 clear and WR11 bit 7 clear, and the
+held data sheet text does not fix the polarity (see Board wiring below). The public NetBSD `sys/dev/ic/z8530reg.h`
 names that bit "BRG clock taken from PCLK" when set and "from RTxC* pin or xtal osc" when clear (WR11 bit 7 chooses between a crystal and a TTL oscillator on RTxC), and
 Linux `drivers/net/hamradio/scc.c` sets the same bit with the comment "BRG source = PCLK". By those names the shipped code selects the **RTxC pin, with a TTL
-oscillator** (WR11 bit 7 clear) as the generator input, so the 3.672 MHz arrives on RTxC and not on PCLK. The IRIX serial driver's own header names the same WR14 mask "PCLK as baud rate generator source" and the driver never sets it, which agrees: that the shipped IRIX and PROM code select RTxC is **established** (the same driver serves the Indigo, Indy and Indigo2; which board net feeds RTxC is a schematic matter, not held). The public driver names also agree,
+oscillator** (WR11 bit 7 clear) as the generator input, so the 3.672 MHz arrives on RTxC and not on PCLK. The IRIX serial driver's own header names the same WR14 mask "PCLK as baud rate generator source" and the driver never sets it, which agrees: that the shipped IRIX and PROM code select RTxC is **inferred** from those names (the same driver serves the Indigo, Indy and Indigo2; which board net feeds RTxC is a schematic matter, not held). The public driver names also agree,
 and NetBSD `sgimips/dev/zs.c` calls 3.672 MHz "PCLK" while programming the bit clear, so that label disagrees with the bit's own name. A model that takes the frequency
 is unaffected. Nothing was measured. Read again for this pass: PROM 5.3 Rev E `0xbfc03f6c` to `0xbfc03f88` (WR14 `1`) and `0xbfc242b0` to `0xbfc242f0`
 (time constant from `0x3807c0` = 3672000).
@@ -114,6 +115,8 @@ WR10 bit 1 ("loop mode") is the SDLC loop feature and is unrelated.
 (RxD or the internal transmitter) and whether the transmitter is bypassed cannot be taken from the text.
 
 **Reset state of D3 and D4:** unknown (see the reset section).
+
+Unknown: the WR14 loopback and echo points marked unknown above; would be settled by the Zilog user manual (not held in the Library) or a bare-metal test on a real chip.
 
 ### Who uses it
 
@@ -171,7 +174,17 @@ in the order the PROM and IRIX exercise them:
 The specification gives no per-register reset table and no shipped program reads a register before writing it, so **no register reset value
 is established**. Two behaviours are relied on: after any reset the pointer is clear (every program writes the number first) and the
 transmit buffer reads empty once the transmitter is enabled (the PROM's console loop at `0xbfc0270c` polls RR0 bit 2 straight after
-enabling it; **inferred** from that loop). What the specification does state: RR0 bit 7 and RR10 bit 6 "now have reset default values" on the CMOS part, without naming them (page 2); the SDLC FIFO enable, write register 15 bit 2, is zero after reset or power-on, which makes the part Z8530-compatible (page 29; **established**); the wait/request outputs reset to the wait function (pin description). The write register 9 reset field (`0x40` channel B, `0x80` channel A, `0xc0` hardware reset) is named but no table says which bits each reset clears, so every other reset value stays unknown.
+enabling it; **inferred** from that loop). What the specification does state: RR0 bit 7 and RR10 bit 6 "now have reset default values" on the CMOS part, without naming them (page 2); the SDLC FIFO enable, write register 15 bit 2, is zero after reset or power-on, which makes the part Z8530-compatible (page 29; **established**); the wait/request outputs reset to the wait function (pin description). The write register 9 reset field (`0x40` channel B, `0x80` channel A, `0xc0` hardware reset) is named but no table says which bits each reset clears, so every other reset value stays unknown. The status FIFO pointer logic is cleared by a channel or power-on reset (page 29), and WR9 `0xc0` is a force-hardware-reset
+(Figure 17, page 37).
+Unknown: every other register's value after a hardware or channel reset; would be settled by the Zilog user manual (not held in the Library) or a read of
+the chip before its first write on a board, which needs the repository owner's approval.
+
+## Revision differences
+
+Established by the specification (pages 1 and 2): the CMOS part is pin-compatible with the NMOS one and adds the software interrupt acknowledge, the
+SDLC status FIFO and byte counter, write register 7 prime with its extended read and other SDLC improvements, a 3 to 3.6 PCLK access recovery time, a
+programmable DTR/REQ timing, and defaults for RR0 bit 7 and RR10 bit 6. With the FIFO off the part reads as the NMOS Z8530 (RR4 to RR7 are images of RR0
+to RR3, page 29). Unknown: which read register returns write register 7 prime and the other extended-read values; would be settled by the Zilog user manual (not held in the Library). What the Indigo, Indy and Indigo2 software expects of the part is in the next section.
 
 ## What a plain NMOS Z8530 would change (inferred)
 
@@ -179,6 +192,103 @@ IRIX probes for the CMOS part's extended features per port at start-up (WR15 bit
 result in a driver flag; the flag is set when the read-back differs. The shipped Indigo parts are therefore not assumed to be 85C30 by IRIX,
 but the PROM enables extended read unconditionally. The three Indigo chip types are not identified by any held source; this page models the
 85C30 because that is what the PROM's use of extended read needs. **Unknown** which part number the boards carry.
+
+## Byte order
+
+Software expectation (as for the ports above): each port is one byte in the least significant lane of a 4-byte word on the big-endian bus, so there is
+no multi-byte register and no swap rule inside the part; the lane choice is the HPC1 or IOC wiring ([HPC1 page](../hpc1/README.md#serial-windows-keyboard-and-mouse-clock)).
+
+## Bring-up sequence
+
+The PROM's console bring-up and the IRIX driver's sequence are in the Indy and Indigo2 section and the table above; both are software expectations. The public
+IRIX 6.5.5 driver source stores force-hardware-reset together with master interrupt enable (WR9 `0xc8`) once per chip pair, where the shipped object read
+earlier on this page is described as writing `0xc0` and then `0x08`; the two are not reconciled here. Unknown: which form the shipped 6.5.22 object's
+start-up routine uses; would be settled by a re-read of `zduart.o` at that routine.
+
+## Interrupts
+
+- Three sources per channel, prioritised channel A over B and, within a channel, receive, then transmit, then external/status (page 20); the pending bits are
+  read from RR3, channel A's only, as in Figure 19 (page 39). A special receive condition is receiver overrun, a framing error in asynchronous mode,
+  end of frame in SDLC, and optionally parity (page 20). Established.
+- The vector comes from WR2 and channel B's read of RR2 is modified with the source (Figure 19, page 39); the Vector Includes Status and No Vector bits of WR9
+  pick whether status is placed in it (page 21). The software acknowledge (WR9 bit 5, then a read of RR2, page 20) is a CMOS feature; it and a hardware INTACK
+  cycle both need a Reset Highest IUS command afterwards (page 20). Established.
+- Board side: INT2 local 0 bit 5 on the Indigo and mappable interrupt 0 bit 5 of INT3 on the Indy and Indigo2 (see Board wiring). The public IRIX 6.5.5
+  `zduart.c` is interrupt driven and sets only interrupt-enable bits in WR1 (software expectation).
+
+## DMA and descriptor formats
+
+The part has a block-transfer mode: WR1 bits 7:5 make the WAIT/REQUEST pin a request line for a DMA controller, and the DTR/REQUEST pin gives full-duplex
+requests (page 21). It has no descriptor format. The public IRIX 6.5.5 driver never sets the wait/request bits (software expectation), so the serial ports there are
+interrupt driven. Unknown: whether the WAIT/REQUEST or DTR/REQUEST pins reach any HPC or IOC input on these boards; would be settled by a board schematic, none held.
+
+## Error behaviour
+
+- RR1 (Figure 19, page 39): D4 parity error, D5 receive overrun, D6 CRC or framing error, D7 end of frame (SDLC), D0 all sent. The Indigo stand-alone
+  diagnostic's pass test, `RR1 & 0x70 == 0`, is exactly the parity, overrun and framing bits (software expectation).
+- Framing and overrun errors are buffered with the character they hit, and a framing error adds half a bit time before the search for the next start bit
+  (page 23). Break is detected at both its start and its end (page 22) and raises an external/status interrupt (page 20). Established.
+- Unknown: what the Indigo and Indy drivers do on an overrun beyond the status read; would be settled by tracing `du_handle_intr`'s special-receive branch in
+  `zduart.o`, not yet done.
+
+## Timing and ordering
+
+- Established: accesses to the part must be at least 3 PCLK apart, falling edge of WR or RD to the next such edge, whatever register or channel (page 40);
+  the CMOS part's valid access recovery time is 3.5 PCLK (page 57); a hardware reset needs WR and RD held low for at least 75 ns at 16 MHz, 100 ns at 10 MHz and 145 ns at
+  8.5 MHz (page 57).
+- The public IRIX header issues a 2 microsecond delay before each register access on IP20, IP22, IP26 and IP28 and flushes the bus first on the Indigo and
+  IP28 (software expectation). Unknown: the PCLK frequency on each board, so whether that delay always exceeds 3.5 PCLK; would be settled by the schematic.
+
+## Software expectations
+
+IRIX 6.5.5 public source (`zduart.c`, `z8530.h`, read for this page, own words): baud constant 3672000 with a divide factor of 16; interrupt-driven transmit and
+receive with a per-port shadow of WR1 and WR15; the CTS, DCD and break interrupt enables toggled as ports open and close; a CMOS-feature probe through WR15. The
+PROM polls RR0 bit 2 to transmit. All are software expectations. The public NetBSD `sgimips` and Linux `ip22zilog` drivers agree on the clock constant and the byte offsets.
+
+## Errata and driver workarounds
+
+- Workarounds in the shipped software: the access delay under Timing and ordering, the bus flush before an access, and IRIX writing WR14 `0` before changing the
+  time constant (the PROM does not). Software expectation.
+- Unknown: any Zilog errata for the part beyond the specification's revision history, which notes only a corrected RTSB pin state and a renamed PCLK pin on the
+  PLCC package; would be settled by a Zilog errata sheet, none held in the Library.
+
+## Board wiring
+
+- Indigo: three chips behind HPC1 windows at `+0xd00`, `+0xd10` and `+0xd20`, all serial interrupts ORed to INT2 local 0 bit 5; Indy and Indigo2: one chip at
+  `0x1fbd9830` on the IOC behind HPC3 with its interrupt on INT3 mappable 0 bit 5 ([IP20 serial page](../../platforms/ip20/serial.md), [INT2 page](../int2/README.md#serial-controller-interrupt-on-the-indy-and-indigo2-ip22-ip24)).
+  The keyboard is channel A and the mouse channel B of the first Indigo chip.
+- Unknown: which board net feeds the RTxC pin and the PCLK pin, and the polarity of WR14 bit 1 from the Zilog text itself; would be settled by the Zilog user
+  manual (not held) or the Indigo schematic. Unknown: whether the R4000 Indigo board fits the third controller; shipped code never reads it and both PROMs size four
+  ports from a routine that always returns 1, so it is inferred absent; would be settled by a hardware read or by the R3000 board's use of it.
+- Unknown: which of ports 2 and 3 is the connector labelled 1; would be settled by the Owner's Guide wiring text (007-9065-050).
+
+## Algorithms
+
+- Baud rate: time constant `(clock + 16 x baud) / (32 x baud) - 2` with the x16 clock, as every shipped program computes it (above); the specification's
+  generator text is on page 26.
+- CRC-16 and CRC-CCITT generation and checking, NRZ, NRZI and FM coding and the digital phase-locked loop belong to the part (page 1); every program found here
+  runs asynchronous mode and uses none of them.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Access scheme](#access-scheme-established) |
+| reset values | [Reset values](#reset-values-unknown-unless-noted) |
+| bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | [DMA and descriptor formats](#dma-and-descriptor-formats) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [Software expectations](#software-expectations) |
+| pixel formats and arithmetic | Not applicable: a serial controller carries no pixels |
+| algorithms | [Algorithms](#algorithms) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
 
 ## Review (2026-11-23)
 

@@ -497,7 +497,7 @@ Checked the "Madison L3 cache-as-RAM: what PAL 520's commands do in silicon" ent
 
 ## Indigo serial controllers, keyboard and mouse (added with devices/z85c30)
 
-- **Indigo serial controllers, keyboard and mouse.** *[route: software now for the keyboard and mouse command set; the part's user manual for the extended-read behaviour; the Indigo schematic for the clock pin and modem lines]* Unknown: the clock pin, the third controller, keyboard commands beyond lamps, bell and reset, the mouse line format, the mouse channel's modem interrupts, the extended-read mapping, every reset value. See [questions/ip20-serial.md](ip20-serial.md).
+- **Indigo serial controllers, keyboard and mouse.** *[route: software now for the keyboard and mouse command set; the Indigo schematic for the modem lines]* Unknown: the third controller, keyboard commands beyond lamps, bell and reset, the mouse line format, the mouse channel's modem interrupts, the connector order (the chip's own unknowns are on the Z85C30 page). See [questions/ip20-serial.md](ip20-serial.md).
 
 ## Indigo audio (added with devices/hal1)
 
