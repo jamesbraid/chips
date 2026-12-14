@@ -3,8 +3,10 @@
 Status: imported from published sources, not independently reviewed. Labels follow [AGENTS.md](../../AGENTS.md).
 The device-number map rests on the owner's guide and public `hinv` listings. The guest-slot behaviour is
 **established** for the IRIX 6.5.7m public source (`irix-657m-src`: the kernel PCI Bridge driver, the SN kernel I/O-graph code).
-That the 6.5.22 and 6.5.30 IP27 kernels, which carry the routine under the name `pcibr_slot_guest_info_init`, do the
-same is **inferred**: those objects were not read against the source.
+The shipped 6.5.30 IP27 kernel object's Origin 200 base-I/O routine (`sn00_vmc`) marks the same 2-with-3 pairing
+([Bridge README](../../devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds), read in the object: software expectation). That the 6.5.22 and 6.5.30
+Bridge driver, which carries the skip under the name `pcibr_slot_guest_info_init`, skips the guest the same way is
+**inferred**: those objects were not read against the source.
 
 This page holds no register contract. The Bridge registers are in [bridge-family.md](../../devices/bridge/family.md) and
 the configuration-space addressing the kernel uses is in [bridge-pci-driver-windows.md](../../software/kernel/bridge-pci-driver-windows.md)
@@ -22,7 +24,7 @@ for any card or on-board part.
 | 0 | On-board QLogic SCSI adapter (`1077:1020`) | Listings of the on-board QLogic at PCI slots 0 and 1 [5][6][7] | observed |
 | 1 | On-board QLogic SCSI adapter (`1077:1020`) | Same listings [5][6][7] | observed |
 | 2 | Integrated IOC3 (Ethernet, serial, parallel, keyboard and mouse, real-time clock, one-wire identity) | IRIX `hinv` path `xtalk/8/pci/2` [6]; the sub-device list is from the kernel reading in [8] | observed (IOC3 at 2); inferred (sub-device list) |
-| 3 | Guest half of the dual-slot pairing with device 2. Skipped before any configuration read, given a bare placeholder record and no driver | IRIX 6.5.7m source (`sn00_vmc` in the SN kernel I/O-graph code and `pcibr_attach` in the kernel PCI Bridge driver); reading [8] | established (6.5.7m source); inferred (later builds) |
+| 3 | Guest half of the dual-slot pairing with device 2. Skipped before any configuration read, given a bare placeholder record and no driver | IRIX 6.5.7m source (`sn00_vmc` in the SN kernel I/O-graph code and `pcibr_attach` in the kernel PCI Bridge driver); reading [8] | established (6.5.7m source); the 6.5.30 kernel object marks the same pairing (software expectation); the skip in later builds inferred |
 | 4 | Not a chassis slot. Whether anything answers here is not known | The owner's guide lists slots 5, 6 and 7 only [1]; no listing shows a device at 4 | unknown |
 | 5 | Option slot, chassis label 5 | Guide: "provide PCI IDs 5, 6, and 7" [1]; a card at `pci id 5` in a PROM listing [2] | established (the label); inferred (that the chassis label is the PCI ID) |
 | 6 | Option slot, middle chassis slot | Guide [1]; a card in the middle slot reported at PCI slot 6 [3][4]; a card at device 6 [5] | established (the label); observed (the chassis position) |
@@ -112,7 +114,9 @@ which also registers the inventory entry for the Origin 200 I/O board) calls the
 dual slots with host 2 and guest 3, then the sub-device hint for device 2 (Ethernet, serial, keyboard and mouse,
 real-time, parallel, one-wire and generic functions), fixes the response-buffer allocation and installs a response-buffer
 callback. The Bridge driver turns the hint into the per-slot host record at attach.
-**Inferred** for the shipped 6.5.22 and 6.5.30 kernels (the guest-information routine named in
+Read in the shipped 6.5.30 kernel object too: its `sn00_vmc` calls the dual-slot hint for device 2 with slot 3
+(software expectation, [Bridge README](../../devices/bridge/README.md#routines-in-the-ip27-io6o-pciioxo-and-xbridgeo-builds)). **Inferred** for the shipped 6.5.22 kernel and for
+the 6.5.30 Bridge driver's use of the hint (the guest-information routine named in
 [ip27-kernel-bridge-routines.md](../../software/kernel/ip27/bridge-routines.md) and
 [ip30-kernel-bridge-routines.md](../../software/kernel/ip30/bridge-routines.md) is the same mechanism under another name).
 
@@ -125,8 +129,9 @@ The reason for the pairing is stated in the Bridge driver's private header (the 
 request, grant and interrupt line set, the slot whose IDSEL the device answers is the host, and the slot numbers whose bits
 it takes are the guests. The IP30 hint comment says the same for slot 4 (request, grant and the INTA line). **Established**
 (source text). Which physical Origin 200 board traces carry the stolen lines is not given: **unknown**.
-For a second 6.5.x release the 6.5.7m source is itself a second release beside the 6.5.22 and 6.5.30 binaries: it marks the same pairing, which closes
-the earlier open item.
+Release invariance of the marking: two 6.5.x releases show it, the 6.5.7m source and the shipped 6.5.30 kernel object
+(`sn00_vmc`, read in the object), so it is not a single-release reading. The 6.5.22 object was not read. The 6.5.7m source
+cannot count as its own second release, and the earlier wording that it did is withdrawn.
 
 On the real board the host and guest slot numbers are taken to share one Bridge slot's request, grant and interrupt lines
 (**inferred** from the driver header's explanation; the datasheet's wording "on the real board those two share one Bridge
@@ -165,7 +170,8 @@ a carrier fitted and with it removed, and compare the set bits.
 These are listed in [open questions](../../questions/README.md) with routes:
 
 - Whether the 6.5.22 and 6.5.30 IP27 kernels' guest-information routine and its caller match the 6.5.7m source's
-  mechanism (the source settles the mechanism and the 2-with-3 pairing; the binaries are not checked).
+  mechanism (the source settles the mechanism and the 2-with-3 pairing; the 6.5.30 object's marking routine agrees on the
+  pairing, but the Bridge driver's skip in the binaries is not checked, and 6.5.22 is not read at all).
 - The chassis position of the card at PCI device 5 and 7, which the PROM listing may number differently.
 - Whether anything answers at device 4, and what is wired there.
 
