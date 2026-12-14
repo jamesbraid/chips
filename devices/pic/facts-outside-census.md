@@ -629,7 +629,18 @@ Each compute module has four 64-bit 3.3 V PCI or PCI-X slots, on two buses, labe
 
 The input columns use the pin rule in [questions/ip35-io9-pci-wiring.md](../../questions/ip35-io9-pci-wiring.md). IRIX's `bus` is the PIC head plus one, and its `slot` is the configuration device. Both are inferred from the IO9's printed device list and from one Tezro capture. Board wiring for INTA and INTC is inferred. Board wiring for INTB and INTD is unknown, because the pin rule is a software convention. No capture shows an interrupt on one of these inputs.
 
-Unknown: whether head 1 is bus 2 on every module. The captures that print a bus all come from compute modules. Also unknown: whether device 2 of head 0 is bus 1 slot 2 or sits behind a bridge. Test: a card in PCI 2 should appear in `hinv` as bus 1 slot 2 with an adapter at `pci-x/0/2`, and a card in PCI 4 as bus 2 slot 2 at `pci-x/1/2`.
+Unknown: whether head 1 is bus 2 on every module. The captures that print a bus all come from compute modules. Also unknown: whether device 2 of head 0 is bus 1 slot 2 or sits behind a bridge. No Origin 350 inventory lists a function at device 2 of the IO9's head, while a Tezro's lists a TI bridge (`104c:ac28`) at that device, so the slot reading is plausible but not shown. Test: a card in PCI 2 should appear in `hinv` as bus 1 slot 2 with an adapter at `pci-x/0/2`, and a card in PCI 4 as bus 2 slot 2 at `pci-x/1/2`.
+
+## What OpenBSD does with a PIC (software expectation)
+
+Read in `sys/arch/sgi/xbow/xbridge.c` (refs `openbsd-sgi`). These show what a guest expects, not what the PIC does.
+
+- **Configuration misses.** Every configuration read goes through a guarded read; if the guard reports a fault the driver substitutes `0xffffffff`. The all-ones comes from the driver, so it does not settle whether the PIC returns all ones or only faults (see the empty-slot question above).
+- **64-bit register access.** The driver's comment says that "due to hardware bugs" PIC registers can only be accessed with 64-bit operations, although the PIC was meant to be compatible with XBridge on this point, and it keeps separate 64-bit accessors for PIC. Whether a given register is affected is unknown.
+- **Interrupt destination.** For a PIC pin it writes the interrupt-source number in bits 63:48 and the widget interrupt address in bits 47:0 as one 64-bit store. The comment contrasts Bridge, which stores only the source and the high address bits and reuses the widget's destination for the low 38 bits.
+- **Interrupt mode.** It sets the pin's bit in the interrupt-mode register (`+0x118`) so that a high-to-low transition on the pin sends a clear packet, to avoid clearing the interrupt itself.
+- **DMA.** Its header comment describes three paths (direct 64-bit, a programmable 31-bit direct window, and a 2 GB window translated through address translation entries with a 4 KiB or 16 KiB page size, all entries sharing one size), but the file programs no translation entries and uses direct paths only.
+- **Origin 350 add-in interrupts.** A 2009 OpenBSD dmesg from a real Origin 350 (Miod Vallat, *OpenBSD on SGI 5/6: Hardware galore*, Library `boot-logs/miod-openbsd-sgi-story-part5.html`) shows dual-port BCM5704 cards on the second PCI bus at OpenBSD logical devices 0 and 1 (configuration devices 1 and 2), attached at inputs 0 and 4, and 1 and 5, for functions 0 and 1. The IO9 functions on bus 1 attach at inputs 0, 2 and 3. This is a software assignment, not wiring: the dmesg gives no slot label or pin letter. Observed as printed; the pin rule is graded above.
 
 ## Sources
 
