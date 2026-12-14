@@ -68,15 +68,15 @@ do not appear in the objects are this sheet's role labels, not vendor names.
 | U3 | comp.sys.sgi `3A0602C2.9D1C6F58@al.com.au` | Octane (IP30) `hinv` with two `AIC-1160` controllers |
 | U4 | comp.sys.sgi `3ADB3AC0.D64D9952@xiotech.com`, `lIEB6.468$g3.52088@news7.onvoy.net` | Board markings assy `030-0927003E`, FAB `034-0927-002 rev B`, "Adaptec AIC-11606", SOL 04-20-99; fabric-login behaviour |
 | U5 | comp.sys.sgi `3fafc818.0304010217.1b59be6e@posting.google.com` | Marketing name "XT-FC-2P … 2 port Fibre Channel XIO controller for SGI Origin/Onyx2, DB9 copper" |
-| U6 | comp.sys.sgi `nicoya-9688D8.14274812022006@shawnews…`, quoting SGI SGI printed manuals *Octane2 Duo Installation Guide* | XIO device map; device 13 = PCI module; FC board occupies an XIO quadrant |
+| U6 | comp.sys.sgi `nicoya-9688D8.14274812022006@shawnews…`, quoting SGI techpubs *Octane2 Duo Installation Guide* | XIO device map; device 13 = PCI module; FC board occupies an XIO quadrant |
 | U9 | comp.sys.sgi `362276F0.10A8855F@csd.sgi.com`, `7psh8j$pos$1@nnrp1.deja.com`, `89sdal$42k$1@nnrp1.deja.com` | FC disks/LUNs presented as SCSI targets on an `AIC-1160` controller; multi-board use; O2000/O2100 |
 | D1 | Discreet *Smoke 5.0 Installation Guide* pp. 103, 106 | "SGI XIO Fibre Channel board" in the Octane2 XIO slot for the R-series; `hinv` "AIC-1160, revision 2"; `xt_fc_2p_O` product |
-| M1 | SGI *Fibre Channel PCI Option Board and XIO Option Board Owner's Guide*, part 007-3633-006 (SGI SGI printed manuals; earlier issues -002 to -005 also exist; later boards in 007-4240-001/-002). Table 1-4 (printed p. 10), printed pp. 10-17 | Marketing codes, board part numbers, supported platforms, required IRIX, connectors, the no-fabric and Class 3 / FC-AL-only limits. It does not name the controller chip and gives no registers |
+| M1 | SGI *Fibre Channel PCI Option Board and XIO Option Board User's Guide*, part 007-3633-006 (techpubs; issues -005 and -006 are titled User's Guide, issues -002 to -004 Owner's Guide; later boards in 007-4240-001/-002). Table 1-4 (printed p. 10), printed pp. 10-17 | Marketing codes, board part numbers, supported platforms, required IRIX, connectors, the no-fabric and Class 3 / FC-AL-only limits. It does not name the controller chip and gives no registers |
 | B1 | Shipped IRIX `fcadp` driver archive `usr/cpu/sysgen/IP30boot/fcadp.a` (6.5.30; cross-checked `IP27boot` and `IP35boot`), members `fcadp.o hwconfig.o hwutil.o hwintr.o hwtrans.o hwlip.o ulmutil.o` — ELF64 big-endian MIPS, not stripped. Disassembled clean-room. | PCI vendor/device match, BAR/PIO windows, bridge/DMA/interrupt path, chip register offsets, reset and firmware-load sequence, TCB command path, loop/login behaviour |
 | S1 | Public IRIX 6.5.7 source of the `fcadp` driver and the `adpfc` chip-management code it is built from (register and bit names, constants, state machine); cited by function name | Names and meanings for registers and bits, init failure codes, the unsolicited and primitive TCB roles, the residual block, the SEEPROM word-2 test |
 | B2 | Device-registration config `var/sysgen/master.d/fcadp` (`$Revision: 1.9 $`, readable config, not source) | Driver prefix `fcadp`, SCSI thread class and `scsi` dependency, default loop host-id tunable `fcadp_hostid = 125` |
 
-The SGI owner's guide for these boards (M1, part 007-3633-006) is a published SGI document
+The SGI user's guide for these boards (M1, part 007-3633-006; issues -002 to -004 are titled Owner's Guide) is a published SGI document
 and anchors identity, part numbers, platforms and the loop-only limit. It gives
 no registers and does not name the controller chip, so the chip identification
 still rests on the driver and the newsgroup posts (U1, U4). No AIC-1160
@@ -87,7 +87,7 @@ below.
 
 ### Corrections (2026-11-10)
 
-A re-check against the shipped driver and the owner's guide changed the following. Readers who relied on the earlier text should note:
+A re-check against the shipped driver and the user's guide changed the following. Readers who relied on the earlier text should note:
 
 - **Reset on attach.** Earlier text said `sh_initialize` resets the chip with a 0x43
   write to host-control 0x22. It does not. The attach path (`fcadp_ctlrinit`, then
@@ -110,7 +110,7 @@ A re-check against the shipped driver and the owner's guide changed the followin
   per 16-byte stride, was wrong. Whether the host bridge swaps in hardware (the driver
   asks for byte-stream DMA mapping) is a host property, not a property of this driver.
 - **No fabric.** Earlier text said the driver handles fabric login and works against
-  switches. The shipped driver has no fabric login, and the owner's guide states the
+  switches. The shipped driver has no fabric login, and the user's guide states the
   dual-channel XT-FC-2P and X9-FC-2P boards do not support fabric and run Class 3 and
   FC-AL only. The newsgroup anecdotes (U4, U9) behind the old claim cannot override
   either.
@@ -146,18 +146,18 @@ A re-check against the shipped driver and the owner's guide changed the followin
 
 | Item | Value | Label |
 |---|---|---|
-| Marketing name | XT-FC-2P (2-port Fibre Channel XIO controller, "for SGI Origin/Onyx2"), part number 030-0927-00x, for Origin 2000, Origin 200 GIGAchannel and Onyx2. X9-FC-2P (013-2119-00x) is the identical Octane variant | software expectation (M1 Table 1-4; U5). IRIX product `xt_fc_2p_O` is from D1 and was not re-checked |
-| Related optical boards (not covered by this sheet) | XT-FC-2POPT-B (013-4048-00x: Origin 2000, Onyx2, Origin 3000 X-brick) and X9-FC-2POPT-B (013-4046-00x: Octane, Octane2); LC connectors, 133 MHz, 200 MB/s, IRIX 6.5.16 or later | software expectation for the product facts (M1); unknown for whether they use this chip |
-| Bus | XIO | software expectation (U1/U5/U6) |
-| Controller ASIC | Adaptec AIC-1160 (chip marking "AIC-11606") | software expectation (U4) |
-| Ports | 2, DB-9 copper; an optional pluggable optical media adapter (MIA) fits the DB-9 | software expectation (M1; U1/U5) |
-| Topology limits | Class 3 and FC-AL (arbitrated loop) only, as an L_Port; **no fabric / switch support** | software expectation (M1 p. 13) |
-| Required IRIX | IRIX 6.5 or later, or 6.4.1 with the June 1999 patch set | software expectation (M1 p. 12) |
-| IRIX `hinv` string | `Integral SCSI controller N: Version Fibre Channel AIC-1160, revision 2` (rev 1 also seen) | software expectation (U1/U2/U3/U9) |
-| IRIX driver | `fcadp` ("Adaptec Fibrechannel driver"; syslog `fcadp6 (0):`; nodes `fcadp3t1l0`) | software expectation (U1/U4, B2) |
+| Marketing name | XT-FC-2P (2-port Fibre Channel XIO controller, "for SGI Origin/Onyx2"), part number 030-0927-00x, for Origin 2000, Origin 200 GIGAchannel and Onyx2. X9-FC-2P (013-2119-00x) is the identical Octane variant | established (M1 Table 1-4); observed (U5). IRIX product `xt_fc_2p_O` is from D1 and was not re-checked |
+| Related optical boards (not covered by this sheet) | XT-FC-2POPT-B (013-4048-00x: Origin 2000, Onyx2, Origin 3000 X-brick) and X9-FC-2POPT-B (013-4046-00x: Octane, Octane2); LC connectors, 133 MHz, 200 MB/s, IRIX 6.5.16 or later | established for the product facts (M1); unknown for whether they use this chip |
+| Bus | XIO | established (M1); observed (U1/U5/U6) |
+| Controller ASIC | Adaptec AIC-1160 (chip marking "AIC-11606") | observed (U4) |
+| Ports | 2, DB-9 copper; an optional pluggable optical media adapter (MIA) fits the DB-9 | established (M1); observed (U1/U5) |
+| Topology limits | Class 3 and FC-AL (arbitrated loop) only, as an L_Port; **no fabric / switch support** | established (M1 p. 13) |
+| Required IRIX | IRIX 6.5 or later, or 6.4.1 with the June 1999 patch set | established (M1 p. 12) |
+| IRIX `hinv` string | `Integral SCSI controller N: Version Fibre Channel AIC-1160, revision 2` (rev 1 also seen) | observed (U1/U2/U3/U9) |
+| IRIX driver | `fcadp` ("Adaptec Fibrechannel driver"; syslog `fcadp6 (0):`; nodes `fcadp3t1l0`) | observed (U1/U4); software expectation (B2) |
 | PCI vendor : device ID | `0x9004 : 0x1160` (Adaptec : AIC-1160) | software expectation (B1; identical in IP27/IP30/IP35) |
-| Board assembly (one sample) | assy `030-0927003E`, FAB `034-0927-002 rev B`, build 04-20-99 | software expectation for that sample, inferred for the family (U4) |
-| Host machines | XT-FC-2P: Origin 2000, Origin 200 GIGAchannel, Onyx2. X9-FC-2P: Octane. The guide lists Octane2 only with the optical X9-FC-2POPT-B, while a post and the Smoke guide (D1) tie Octane2 to the XIO FC board; which board an Octane2 carries is not settled here | software expectation (M1) for the table; U1/U3/U9/D1 reports not reconciled with it |
+| Board assembly (one sample) | assy `030-0927003E`, FAB `034-0927-002 rev B`, build 04-20-99 | observed for that sample (U4), inferred for the family |
+| Host machines | XT-FC-2P: Origin 2000, Origin 200 GIGAchannel, Onyx2. X9-FC-2P: Octane. The guide lists Octane2 only with the optical X9-FC-2POPT-B, while a post and the Smoke guide (D1) tie Octane2 to the XIO FC board; which board an Octane2 carries is not settled here | established (M1) for the table; U1/U3/U9/D1 reports not reconciled with it |
 | On-chip firmware | two sequencer microcode images shipped inside the driver and downloaded at init: a mainline image and a loop-init (LIP) image | software expectation (B1) |
 | Firmware version string on the board | — | unknown (no version string in the driver objects). Settled by: a printable-string scan of the two downloaded sequencer images once they are extracted from the driver (not done; the driver object is not in the held set of this clone), or the controller's own version register if the databook names one |
 
@@ -205,7 +205,7 @@ board, and are supplied by the generic IRIX bridge layer rather than by `fcadp`
 - The `fcadp` driver performs FC-AL loop init / LIP and per-target port login; it
   works against JBODs, FC RAID (Clariion-class) and hubs on an arbitrated loop (software expectation,
   M1/B1; U1/U9 for what owners saw). It does **not** log in to a fabric: the shipped
-  driver has no fabric login, and the owner's guide says these boards do not support
+  driver has no fabric login, and the user's guide says these boards do not support
   fabric (switches) and run Class 3 and FC-AL only (software expectation, M1 p. 13, B1).
 - Controller numbers are persisted in `/etc/ioconfig.conf`; `scsiha -lp <ctlr>;
   ioconfig -f /hw` rebuilds the graph (software expectation, U2/U9).
@@ -277,7 +277,7 @@ means a store through the BAR 0 handle unless a row says BAR 3.
 | 0x02 | 16 | Sequencer-RAM address pointer. Set to 0 before a transfer; **auto-advances on both write and read** (set once, stream the data port; set to 0 again, read back) | `hwutil.o:sh_load_sequencer` | software expectation (set to 0 before and after the stream, and no per-word address write inside the stream or the read-back loop, in `sh_load_sequencer`; re-read); inferred (that the pointer advances on its own, which is the only way the streamed words can land at different addresses) |
 | 0x14 | 16 | Sequencer-RAM data port — 16-bit microcode words streamed in and read back to verify | `hwutil.o:sh_load_sequencer` | software expectation (one 16-bit store per code word in a loop, each word byte-swapped first, then four stores of zero after the image, then a 16-bit read per word compared against the image; re-read); inferred (the words being sequencer instructions) |
 | 0x22 | 8 | **Host control.** Bit `0x04` = master interrupt enable (set enables the interrupt line, clear disables it); bit `0x40` = pause sequencer (poll the same bit for pause-ack); bit `0x80` = pause-at-top (poll for ack); unpause clears `0x40` and `0x80`. **Reset** is also driven here, but only on the error-recovery path: `sh_reset_chip` (called from `fc_reset_controller`, never from attach) sets the pause bit, waits for ack, then writes `0x43` (pause + FC-datapath reset bit `0x02` + chip-reset bit `0x01`); the chip-reset bit returns the sequencer, banks and internal state to power-on. Attach writes only `0x40` here (`sh_prepare_config`) | `hwutil.o:sh_enable_irq`/`sh_disable_irq`/`sh_pause_sequencer`/`sh_unpause_sequencer`/`sh_reset_chip`, `hwconfig.o:sh_prepare_config` | software expectation (`0x04` set and cleared by the enable and disable routines, `0x40` and `0x80` polled by the two pause routines, unpause clears `0xc0`, reset writes `0x43` after a pause, attach writes `0x40`; all re-read); inferred (the effect named for the `0x02` and `0x01` bits of `0x43`: the driver only writes them) |
-| 0x23 | 8 | Error-status register (parity / illegal-opcode flags). Read by the ISR on a hardware-error interrupt, and each bit raises its own error notice (see the grade) | `hwintr.o:sh_frontend_isr`, `sh_int_error` | established (read at two places in `sh_frontend_isr`, once when interrupt-status byte 1 has bit `0x40` set, and the byte is ORed into a softc error byte that `sh_int_error` tests bit by bit, one distinct notice per bit 0x01 to 0x80; no store to 0x23 in any of the five hardware objects; re-read); inferred (the bit-to-notice order, taken from the order of the notice strings: illegal sequencer opcode, sequencer parity, three datapath parity notices, RAM parity, memory-port parity, host-path parity); unknown (whether a read clears the register: no driver store clears it, so the clear-on-read statement this row used to make is withdrawn) |
+| 0x23 | 8 | Error-status register (parity / illegal-opcode flags). Read by the ISR on a hardware-error interrupt, and each bit raises its own error notice (see the grade) | `hwintr.o:sh_frontend_isr`, `sh_int_error` | established (read at two places in `sh_frontend_isr`, once when interrupt-status byte 1 has bit `0x40` set, and the byte is ORed into a softc error byte that `sh_int_error` tests bit by bit, one distinct notice per bit 0x01 to 0x80; no store to 0x23 in any of the five hardware objects; re-read); inferred (the bit-to-notice order, taken from the order of the notice strings: illegal sequencer opcode, sequencer parity, three datapath parity notices, RAM parity, memory-port parity, host-path parity); unknown (whether a read clears the register: no driver store clears it, so the clear-on-read statement this row used to make is withdrawn); software expectation (IRIX 6.5.7 interrupt routine, the two reads of the register: both are guarded by the hardware-error interrupt bit, and the first carries the source comment that the register "is cleared by HW_ERR_INT", i.e. by the hardware-error interrupt event itself, so the driver copies it into its own error word first). That fits a register that goes away with the interrupt, not one that clears on being read; the source does not say which, and no driver store clears it, so whether a read alone clears it stays unknown. The driver never reads 0x23 without the hardware-error interrupt bit set. |
 | 0x24 | 8 | Interrupt-status byte 0; bit `0x08` = loop/attention interrupt. Handled bits are cleared by writing them back here | `hwutil.o:sh_interrupt_pending`, `hwintr.o:sh_frontend_isr` | not re-read in this pass (see the lead-in) |
 | 0x25 | 8 | Interrupt-status byte 1. Source names: `0x80` PCI_ERR_INT, `0x40` HW_ERR_INT, `0x20` SW_ERR_INT, `0x10` SEQ_INT (done-queue completion), `0x08` EXT_INT (external interrupt pin, never acted on), `0x04` CRTC_HST_INT (host real-time-clock expiry, not a completion), `0x02` BRKINT (breakpoint), `0x01` SEQ_LIP_INT (**"LIP READY"**, see the loop bring-up handshake). Cleared by writing back here | `hwintr.o:sh_frontend_isr` | not re-read in this pass (see the lead-in) |
 | 0x24 | 16 | Read as a 16-bit pair, the pending test masks with **0xff08** — all of byte 1 (0x25) plus bit `0x08` of byte 0 (0x24) | `hwutil.o:sh_interrupt_pending` | not re-read in this pass (see the lead-in) |
@@ -582,7 +582,7 @@ Checked against the 6.5.21 IP30 kernel and `fcadp` archive (kernel SHA-256 `c5cb
 |---|---|---|
 | Does the 6.5.21 IP30 driver take a different value list, mask or width at bank-4 0x63 than 6.5.30 IP27? | **No.** `hwconfig.o`, `hwutil.o`, `hwintr.o`, `hwlip.o`, `hwtrans.o` and `ulmutil.o` of the 6.5.21 IP30 archive have the same code bytes as the 6.5.30 IP30 and IP27 archives (only the compiler option note and the line table differ). `fcadp.o` matches the 6.5.30 IP30 build and differs from the IP27 build in one routine, `fcadp_mapbp` (frame size and register allocation; a DMA-mapping routine off the config path, not traced instruction by instruction). In every build `hwconfig.o:sh_read_link_speed` (text offset 0x2a4, 168 bytes) writes 0x44 to register 0x2c, does one byte read of 0x63, forms `(value & 0xfc) \| 0x02`, and accepts exactly 0xbe, 0x2e, 0xfe or 0x6e (stored divisors 1, 2, 2, 4); anything else returns 1 | established (disassembly; sections compared byte for byte) |
 | Can "error -2 in getting config" come from anywhere else? | No. The only −2 return in `sh_get_configuration` (text offset 0, 676 bytes; at offset 0xe8) is the non-zero return of the link-speed routine; the TCB-count probe fails with −1. So a −2 means the byte read of BAR 0 + 0x63, after the 0x44 write to BAR 0 + 0x2c, returned a value outside the list | established |
-| What touches widget offset `0xc00000` on an Octane? | The IP30 kernel's Bridge flash driver (`srflash_attach`), not `fcadp`. The Bridge map has registers at 0, type-0 config space for devices 0 to 7 at 0x20000, device PIO windows at 0x200000 (device 0, 2 MB), 0x400000 (device 1, 2 MB) and 0x600000 to 0xbfffff (1 MB each), and the external flash, two 2 MB chip selects, at 0xc00000. The driver registers for the Bridge widget identity (part 0xc002, manufacturer 0x36), so the kernel runs it for **every** Bridge, including this board's. It maps the register block; returns quietly unless Status bit 5 (PCI mode) is set; maps flash offset 0xc00000, size 8; sets Control bit 31 (flash write enable); stores 0x9090; reads the halfwords at offsets 0 and 2 and wants 0x00b0 and 0x66a8; on a mismatch repeats at 0xe00000; then clears Control bit 31 and gives up without a message. It sets up no fault handler. The 6.5.21 IP27 kernel has no such driver (no `srflash` symbol or string), so the board never touches the flash window on an Origin 2000 | established for the IP30 routine and the IP27 kernel; inferred that the 6.5.30 IP30 kernel does the same (not read) |
+| What touches widget offset `0xc00000` on an Octane? | The IP30 kernel's Bridge flash driver (`srflash_attach`), not `fcadp`. The Bridge map has registers at 0, type-0 config space for devices 0 to 7 at 0x20000, device PIO windows at 0x200000 (device 0, 2 MB), 0x400000 (device 1, 2 MB) and 0x600000 to 0xbfffff (1 MB each), and the external flash, two 2 MB chip selects, at 0xc00000. The driver registers for the Bridge widget identity (part 0xc002, manufacturer 0x36), so the kernel runs it for **every** Bridge, including this board's. It maps the register block; returns quietly unless Status bit 5 (PCI mode) is set; maps flash offset 0xc00000, size 8; sets Control bit 31 (flash write enable); stores 0x9090; reads the halfwords at offsets 0 and 2 and wants 0x00b0 and 0x66a8; on a mismatch repeats at 0xe00000; then clears Control bit 31 and gives up without a message. It sets up no fault handler. The 6.5.21 IP27 kernel has no such driver (no `srflash` symbol or string), so the board never touches the flash window on an Origin 2000 | established for the IP30 routine and the IP27 kernel; inferred that the 6.5.30 IP30 kernel does the same (not read). The faulting access in that probe is at physical address `0x19c00000`, which is widget 9's base (`0x19000000`) plus `0xc00000`; the faulting instruction (kernel text offset `0xd850c`) is the first load in that flash driver's attach routine, immediately after it stores `0x9090` (the flash read-identifier command) through its mapping of widget offset `0xc00000`. No `fcadp` code is on the path (software expectation, from the disassembly of the 6.5.21 IP30 kernel; the access is the first load of that routine). |
 | What must the board's Bridge do? | Real X9-FC-2P boards attach on Octanes (U3, D1) without a bus error, so on the real board either a flash is fitted or an empty select reads without faulting. The probe needs the reads of 0xc00000 and 0xe00000 and the 16-bit store to complete, and the reads must not be 0x00b0 / 0x66a8 (all ones passes). What the real board returns is not known | established for what the probe needs; unknown for the board. A read of flash offset 0 on a real X9-FC-2P settles it |
 
 #### How the IRIX 6.5.21 kernel places the board's BARs
@@ -621,6 +621,28 @@ and a later allocation of the unassigned BAR 3 can land on BAR 0; the 6.5.30 ker
 Software expectation from both kernels and a breakpoint run. What a real board does depends on whether the real firmware
 places BAR 0 at the first free I/O unit (0x200000) or at all: unknown, and settled by reading a real board's BAR 0
 or the firmware's PCI scan. The kudzu repository's kernel I/O page names the slot set-up routines; the reserve defect itself is not written up there yet.
+
+**Locators in the 6.5.21 IP30 kernel (software expectation; kernel text base `0xa800000020004180`, addresses are kernel offsets).**
+
+| What | Address | Note |
+|---|---|---|
+| `pcibr_slot_info_init` | `0x8f3b0` | records every BAR of every slot; the 6.5.30 kernel rewrote it (frame `0x270`) |
+| Raw BAR value masked with -4 before use | `0x8f8b0` to `0x8f8bc` | bit 0 (the I/O type bit) never reaches the size |
+| Address zeroed only when the command word's I/O-decode bit is clear | flag stored at `0x8fb08`, applied by a conditional move at `0x8f8cc` | command word `0x7` keeps the address |
+| Size passed to the reserve | `0x8f8e0` to `0x8f910` | lowest set bit of the masked address (2 MB for `0x200000`, 4 MB for `0x400000`) |
+| Reserve call to `pcibr_bus_addr_alloc` (`0x91928`) | `0x8f918` | its space-code argument is read from a stack slot at `0x8f914` |
+| Space-code slot initialised once from the stack word at frame +0x38 | load at `0x8f620`, store at `0x8f628` | nothing on the I/O path writes it; it holds residue of an earlier deeper call |
+| Only other store to that slot is the constant 5 | `0x8fa34` | on the 64-bit-memory-BAR path, so a device with such a BAR (the on-board Bridge's) sets code 5 for its later BARs, I/O BARs included |
+| The I/O path stores the correct code 2, but in a different slot (+0x238) | `0x8f8dc` | the reserve call does not read that slot |
+| `pciio_device_win_alloc` and `rmalloc_reserve` | `0x96df4`, `0x18f494` | the reserve routine returns 0 on success and on failure alike, and the caller does not look at the result, so a failed reserve is silent |
+| `pcibr_attach2` calls the slot-info routine for every slot, then the address-space routine for any | calls at `0x84740` and `0x84770` | so all firmware reserves precede every fresh allocation |
+| `pcibr_slot_addr_space_init` | `0x903f4`; requests BAR 3's space with the constant 2 at `0x90930` | so BAR 3 is allocated from the I/O pool |
+| 64-bit memory BAR in the slot-info routine | from `0x8f954`; type bits saved at `0x8f968`; type 4 handled at `0x8fa00`, `0x8fd0c` and `0x8f7d4` | a non-zero upper dword zeroes the recorded address; otherwise the BAR is treated as a 32-bit memory BAR (space 4) and BAR 2 is skipped (index advance at `0x8f7e4` to `0x8f800`) |
+| Address-space routine allocates a memory BAR from space 4 if the type is 2, else space 5 | `0x90970` to `0x9098c` | 64-bit or not |
+| Address-space routine sizes the expansion ROM | from `0x908a0` | allocates from space 5 when the ROM is present and unassigned |
+| 6.5.30 `IP30boot/pcibr.o`: the space code is the one recorded for the BAR | offsets `0xbc70` to `0xbce4` | no read of an uninitialised slot, so a PROM-placed BAR 0 is protected |
+
+A debugger run of the 6.5.21 kernel stopped at the allocator showed the on-board Bridge's reserves passing space code 5 and both of the FC board's reserves passing `0xffffffffa8000000`, and the stack word at frame +0x38 holding `0xa800000020ba4000` (software expectation). That is kernel state, not a hardware value. The one open item is which earlier call leaves the residue: a write watchpoint on that stack address from `pcibr_attach2` to the first slot-info call would settle it. Unknown.
 
 #### What the IP30 PROM does with a PCI card on an XIO Bridge
 
@@ -842,6 +864,8 @@ not filled (inferred: only `fcadp_maplist`, used for list mode, writes descripto
 The result is the current segment's remaining count plus the full length of every descriptor from element `k` to the
 end of the list. The walk has no bounds check: a pointer that is not a position inside the command's own list makes it
 read arbitrary host memory.
+
+**Consequences of a bad pointer (software expectation, derived from the arithmetic above).** Because the offset is truncated to 32 bits and then divided by 16, a pointer that is not a position inside the command's own list puts the cursor anywhere in a window of about 4 GiB around the list buffer, in memory the driver never wrote. In single-buffer mode the list buffer holds stale bytes from an earlier command, so a non-zero pointer there gives a bogus second figure: the walk first tests a stale byte +11, finds zero, then adds the 3-byte lengths of consecutive stale 16-byte slots until one has a non-zero byte +11. The sum then disagrees with the FCP_RSP residual and the driver fails the command with "residual mismatch". A pointer with its bytes reversed gives an unrelated index and a cursor far outside mapped memory, so the first byte +11 read faults; that fault is the routine's own dereference and says nothing about the chip or the Bridge. Which stale slots are reached depends on the data-buffer address and the list-buffer address, so the figure cannot be reproduced from the block alone.
 
 **What the chip must write (the driver's need is software expectation; what the silicon does is not).**
 
@@ -1550,7 +1574,7 @@ byte, INQUIRY opcode 0x12).
 | Time unit of the loop-init watchdog (0xa4 = `0x60`) and the meaning of the individual LIP-primitive codes scratch `0x4a`/`0x4b`/`0x4c` carry | unknown. Settled by: the controller's public databook for the watchdog unit and the primitive codes, or a timed loop-init on a real board with the watchdog set to two values; the driver gives only the stored values |
 | SEEPROM word 2 value on real optical and copper boards (driver accepts `0x100` voltage sensing or `0x180` current sensing; neither says copper or optical) | unknown. Settled by: a dump of the SEEPROM from one real copper board and one real optical board (the driver only reads it) |
 | Sequencer microcode semantics (what the downloaded code does on-chip) | out of scope / unknown |
-| Fabric login | Not present in the driver; boards are Class 3 / FC-AL only per the owner's guide (software expectation, M1/B1) |
+| Fabric login | Not present in the driver; boards are Class 3 / FC-AL only per the user's guide (software expectation, M1/B1) |
 | Whether the -B optical boards use this controller | unknown. Settled by: the PCI vendor and device identifiers from a hinv or PCI listing of an optical -B board; the driver table already lists one identifier, so a board that reports the same pair is the same controller |
 | Generic loop-target login contract (PLOGI accept code 0x02; PRLI accept + FCP service byte 0x12 at reply 0x13; ADISC not parsed; INQUIRY byte 0 = 0x00 for a disk, SCSI status GOOD) | software expectation |
 

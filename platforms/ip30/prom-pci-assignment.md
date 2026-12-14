@@ -62,6 +62,7 @@ Consequence for the PROM layout above (**inferred** from the arena arithmetic, n
 ## Not read
 
 - Other PROM images. The 6.5 base media PROM was not available for this read; any claim that it has the same pass is unchecked.
+  One earlier record says the 6.5-base media PROM (SHA-256 `73bf108723ea9206300b25cb42c12962a94d50318118967f2556f121d1da5ef5`, banner "6.4 Rev 2.7") holds a copy of the same assignment routine at `0x1fc54560` to `0x1fc54a20` with the same structure. That is a structure comparison, not a branch-by-branch read, and the image was not re-opened here: inferred that the pass is unchanged between the two PROM revisions, unknown for the individual branches.
 - The bodies of the three config helpers and what the Device register's other fields mean.
 - Whether anything other than `bridge_init` calls the assignment routine.
 - The call at `0x1fc53330` (bridge base, slot index, 0, 1) that runs just before the command-word read; its callee (`0x1fc52b48`) was not read.
