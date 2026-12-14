@@ -7,7 +7,7 @@ an 8-input, 6-output switch. The crossbar at crosstalk widget 0 is the XBridge's
 **Mode: no-spec.** No specification is held here, and no held shipped code reaches a crossbar register (see Software expectations and workarounds). The only source is the public
 Linux 2.5.40 SN1 crossbar header (`include/asm-ia64/sn/sn1/hubxb.h` and `hubxb_next.h`, read directly). Its
 register names, offsets, field layouts and comments are software definitions, so every register fact is
-**inferred**. None is established. The register list, fields and grades are generated from
+**inferred**. None of the layout or behaviour is established; the one exception is the reset values, which the IP35 PROM 6.210 register table states (see Reset grades below) and `registers.toml` therefore grades established in the retools sense (the source states them). The register list, fields and grades are generated from
 `devices/bedrock_xb/registers.toml` into [devices/bedrock_xb/registers.md](registers.md).
 
 Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as the PROMs and IRIX use them: [platforms/decode-reset-and-kseg1.md](../../platforms/decode-reset-and-kseg1.md).
@@ -143,8 +143,12 @@ that reserved bits read zero or that every defined bit is writable.
 - First-error register (`0x700090`): the latched record persists until the specific queue error register is cleared and
   then the first-error register is cleared (header lines 760-784). Type and channel encodings are not given (unknown).
   No consumer was found that handles the case where both PIs receive the error successfully (inferred from that absence).
-- Reset grades: the PROM register table gives resets for most of these registers (the toml carries them), which is a
-  software expectation about the state the PROM leaves, not a measured chip reset. Where this README says a reset is
+- Reset grades: the PROM register table gives resets for most of these registers (the toml carries them). The table has the
+  layout of IRIX's hwreg tables: each field has a "set upon reset" flag and a "system reset initial value", and a register's
+  reset is the OR of its flagged fields (IRIX source, `hwreg_reset_default`; layout decoded from the image, and every value in
+  the toml matches that decode). The table states reset values, not values the PROM writes, so the grade is established in
+  the retools sense; as a prose rating it is software expectation, since it is a firmware table and not a hardware read. A
+  register whose fields are all unflagged has no stated reset: `xb_debug_arb_ctl` is one, and carries none. Where this README says a reset is
   unknown it means the hardware reset, not the PROM table value.
 
 ## Behaviour checklist
