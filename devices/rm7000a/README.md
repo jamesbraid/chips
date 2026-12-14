@@ -73,6 +73,17 @@ The family manual states the Config layout (see [Family manual facts](#family-ma
 | Count at half the pipeline clock | software expectation (Linux, NetBSD, IRIX calibration) | as the RM5271 page |
 | Errata for the RM7000A | unknown. Drivers cite errata 31 and 38 (Linux `arch/mips/mm/c-r4k.c:909-935`, OpenBSD `sys/arch/mips64/mips64/context.S:80-100`); the documents are not held | software expectation |
 
+### Driver expectations for CACHE codes, interrupt control and hazards
+
+What public drivers assume on the RM7000, beyond the identity and Config words above. Software expectations: they show what a guest does, not what the part does.
+
+| Fact | Rating | Source |
+|---|---|---|
+| CACHE op-field values Linux and OpenBSD use on this part: tertiary Page Invalidate `0x16`, tertiary Index Load Tag `0x06` and Index Store Tag `0x0a`, secondary Index Store Tag `0x0b` (to initialise the on-chip secondary), Index Writeback Invalidate (S) `0x03`, Hit Invalidate (S) `0x13`, Hit Writeback Invalidate (S) `0x17`, Hit Writeback (S) `0x1b`, Fill (I) `0x14`, Create Dirty Exclusive (D) `0x0d`. Each is the cache number in bits 1:0 and the operation in bits 4:2, so they agree with the family manual's operation table above (checked here). | software expectation | Linux `arch/mips/include/asm/cacheops.h`, `mm/sc-rm7k.c`; OpenBSD `mips64/cache_r5k.c` |
+| OpenBSD defines the Interrupt Control mask as IM bits 13:8, timer bit 12 and performance bit 13, and TE as `0x80`; Cause timer pending is bit 20 (IP12) and performance pending bit 21 (IP13). The TE define's comment says "Timer on INT11", which contradicts IP12 and the data sheet and is probably stale. Access is CFC0 and CTC0 register 20. | software expectation; agrees with A5 on registers, TE, IP12 and IP13 | OpenBSD `sys/arch/mips64/include/mips_cpu.h` |
+| Hazards the drivers carry: ten nops after some MTC0 on revision 1.x parts "due to a flaw", four nops around TLB instructions (twice the R5000 count), and a `sync` before WAIT with interrupts masked, citing RM7000 erratum 38 (bus signalling in standby). Linux runs a start-up instruction-cache tag clear citing erratum 31 ("the icache is screwed at startup") and also uses four nops before a TLB write. The errata documents are not held, so the instruction-cache contents after reset are unknown. | software expectation | OpenBSD `mips64/include/asm.h`, `mips64/context.S`; Linux `mm/c-r4k.c`, `mm/tlbex.c` |
+| Count rate: NetBSD flags the RM7000 with "1 Count equals 2 clock cycles"; Linux's O2 start-up reports twice the Count rate as the CPU clock. | software expectation | NetBSD `mips/mips_machdep.c`; Linux `arch/mips/sgi-ip32/ip32-setup.c` |
+
 ## Cause register vector bit
 
 A5 Table 11 (p. 41) puts IV at Cause bit 24 with IP[15:0] at 23:8. Linux's dedicated-vector bit is 23 (`arch/mips/include/asm/mipsregs.h:569`) and is enabled only for the RM52xx entry (`arch/mips/kernel/cpu-probe.c:1191-1198`), not for the RM7000. The data sheet's watch text says Cause[25:24] where Table 11 puts W2 at 26 and W1 at 25. Nothing on an O2 is shown to set either. The full reading is on [the platform page](../../platforms/ip32/cpu-modules.md#cause-vector-bit): bit 24 for this part by the data sheet, **established** for the table and **unknown** for use. The family manual's Cause table (UM p. 189) also puts IV at bit 24 with IP[15:0] at 23:8 and says IV is cleared on reset and moves the interrupt base to offset `0x200`; established for the family. It puts the watch bits at 27 and 26, not 26 and 25.
