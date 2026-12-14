@@ -113,8 +113,8 @@
 | [r14000_perf_counters/](r14000_perf_counters/README.md) | R14000 performance counters | This page covers the CP0 register 25 performance counters that the MIPS R12000, R14000 and R16000 expose: the four... |
 | [r16000/](r16000/README.md) | R16000 processor | This page covers the MIPS R16000 as the public sources describe it: the identity word, how printed revisions relate... |
 | [r5000/](r5000/README.md) | R5000: NEC VR5000 processor contract | This page covers the MIPS R5000 processor line as the NEC VR5000 and VR5000A user's manual and the MIPS overview... |
-| [r5000_cp0/](r5000_cp0/registers.md) | MIPS R5000 CP0 Config, Status, PageMask and LLAddr field positions, and FCR31 flags | Constants for the R5000 processor's CP0 registers and FCR31 as the NEC VR5000 user's manual lays them out: the... |
-| [r5000_identity/](r5000_identity/registers.md) | MIPS R5000 family processor identity, reset entries, cache geometry and TLB size | Constants for the R5000 processor line as the NEC VR5000 user's manual and the MIPS R5000 overview describe it: the... |
+| [r5000_cp0/](r5000_cp0/README.md) | R5000 CP0: Config, Status, PageMask, LLAddr and FCR31 fields | This unit holds the field positions and masks for the R5000 processor's Config, Status, PageMask, LLAddr and FCR31... |
+| [r5000_identity/](r5000_identity/README.md) | R5000 identity: PRId, FCR0, reset entries and cache geometry | This unit holds the constants for the R5000 processor's identity words, the values a cold reset and a warm entry... |
 | [rad1/](rad1/README.md) | SGI RAD audio controller, PCI 10a9:0005 | Also known as: RAD1, Octane and Octane2 audio (the base board's audio ASIC), PCI Digital Audio Board (revision 0xd0... |
 | [rm5271/](rm5271/README.md) | RM5271: the QED processor on the O2's 300 MHz module | This page records what is known of the QED RM5271 as fitted to the O2's 300 MHz module (SGI marketing name "RM5200"... |
 | [rm7000a/](rm7000a/README.md) | RM7000A: the PMC-Sierra processor on the O2+'s 350 MHz module | This page records what is known of the PMC-Sierra RM7000A as fitted to the O2+'s 350 MHz module: the identity words... |
