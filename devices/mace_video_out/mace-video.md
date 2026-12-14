@@ -97,7 +97,7 @@ All registers are 64-bit, big-endian doubleword accesses. The layouts below are 
 
 The counter that stamps each field lives in the MACE timer block, not here: its low bit says odd (0) or even (1) field and its upper half snapshots the system uptime at start of field ([mace] PDF 56). Established.
 
-The three video pairs sit at timer offsets `0x38` (input 1), `0x40` (input 2) and `0x48` (output), and an aligned 64-bit read of each returns the same layout ([mace] PDF 56, table 25 and PDF 148). The count advances at field end while a real video signal is active. Software can write it to reset it (established, [mace] PDF 56). The timer chapter's table on PDF 148 names UST at the pair base and MSC at base plus four, the reverse of this layout, while its atomic-read rule agrees with the layout here. What a 32-bit access to one half does is not published, so this chapter does not settle it.
+The three video pairs sit at timer offsets `0x38` (input 1), `0x40` (input 2) and `0x48` (output), and an aligned 64-bit read of each returns the same layout ([mace] PDF 56, table 25 and PDF 148). The count advances at field end while a real video signal is active. Software can write it to reset it (established, [mace] PDF 56). The timer chapter's table on PDF 148 names UST at the pair base and MSC at base plus four; on a big-endian doubleword that puts UST in bits 63:32, the same layout as table 25 (inferred), and its atomic-read rule agrees. What a 32-bit access to one half does is not published, so this chapter does not settle it.
 
 ### Field geometry, clipping and reset domains
 
@@ -308,7 +308,7 @@ Inferred: the table gives the output `mem_mode` two bits (22:21), which overlap 
 
 ## DMA and descriptor formats
 
-- Established ([mace] PDF 44, 56, Table 12 and 13): the next-descriptor register holds a 64-byte-aligned address (bits 31:6) of a descriptor block, a valid bit that the hardware clears after copying, and for input a two-bit field choice (next field, next odd, next even); for output bit 0 chooses odd or even. An invalid next descriptor skips the next field; it neither completes nor reports an error.
+- Established ([mace] PDF 44, 56, Table 12 and 13): the next-descriptor register holds a 64-byte-aligned address (bits 31:6) of a descriptor block, a valid bit that the hardware clears after copying, and for input a two-bit field choice in bits 1:0 (`0` or `1`: next field of either parity, `2`: next odd field, `3`: next even field; no value is reserved); for output bit 0 chooses odd or even. An invalid next descriptor skips the next field; it neither completes nor reports an error.
 - Established ([mace] PDF 28, 56): a descriptor block holds 32 sixteen-bit entries, each the upper 16 bits (31:16) of the physical address of a 64 KB page; four entries are packed most-significant first into each of eight doubleword words at `+0x80` to `+0xb8`. Pages of 4 KB are not supported.
 - Established ([mace] PDF 28-30, 44-45): the field offset gives the first byte within the first page, 8-byte aligned for linear and 512-byte aligned for tiled buffers; linear lines follow one another across the pages in order, and a line that crosses a page boundary continues on the next. In interleaved mode the line width is added after each stored or fetched line to leave the other field's line. Tiles are 512 bytes wide and 64 KB in total.
 - Inferred ([mace] PDF 56 and the byte-width reading): the video DMA reads and writes through the chip's own memory interface into CRIME-decoded RAM, not through PCI byte-swapped space.
