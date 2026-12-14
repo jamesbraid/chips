@@ -63,6 +63,7 @@ Sources: [boot-path.md](../../software/visws/boot-path.md), [nt-hal.md](../../so
 
 ## Board wiring
 
+- **Sixteen GPIO signals.** Established (National Semiconductor, *PC87307/PC97307 Plug and Play Compatible PC97 SuperI/O*, Preliminary, March 1998, features list, printed p. 3: "16 single-bit General Purpose I/O ports"; pin list printed p. 17): two ports of eight, GPIO10 to GPIO17 (port 1) and GPIO20 to GPIO27 (port 2), each with a programmable direction. Several pins are shared with other functions: GPIO17 with the watchdog output, GPIO20 and GPIO21 with the infrared select and ID pins, GPIO22 with the power-on-reset output, GPIO23 with RING, and GPIO24 to GPIO27 with the external-data lines XD2 to XD5. A board that uses those functions has fewer than sixteen usable GPIO pins; which pins this board uses for them is unknown (the unknown on GPIO wiring, later on this page).
 - **GPIO at 0xfc0.** The block's data byte `p1_data`. The low seven bits are the board revision per Linux and the PROM; the
   registry export of one 320 reports 0x11. That pins carry the revision is the software's reading; the wiring is unknown.
 - **Power management at 0xfc8.** The firmware and Linux write only `fer2`; the watchdog and the clock controls are not

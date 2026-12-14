@@ -19,7 +19,7 @@ was not traced instruction by instruction. The sources are pinned in
 [sources/INDEX.md](../../references/documents/INDEX.md): the Linux `qla1280` driver, the OpenBSD `qlw` driver and the
 NetBSD `isp` driver. The SCSI-2 timing values come from the public copy of ANSI X3.131-1994.
 
-No source states a reset value for any register. Every reset value is unknown.
+No source states a reset value for any register. Every reset value is unknown. An earlier Origami datasheet assigned zero to every register whose reset no driver depends on, on the ground that no source contradicts it; that is a modelling default, not a source statement, so those resets stay unknown here.
 
 ## Identity and revision
 
@@ -40,6 +40,8 @@ controller and has no register page of its own; its identity, drivers and what i
   revision byte: reporting PCI revision 2 would present a plain ISP1040 to OpenBSD, which sets the 60 MHz clock from revision 2 up, so
   the misnaming would not fail loudly. The revision encoding (PCI configuration byte 5, chip register 6) is unverified against hardware
   (software expectation, IRIX 6.5.30 `sys/ql.h` and 6.5.7 `ql.c`; OpenBSD table; no programming manual for this part is held).
+
+- Software expectation (IRIX 6.5.30 object and IRIX 6.5.7 source, the driver's init sequence, [completions.md](completions.md#init-sequence)): the IRIX driver sends the set-clock-rate command with 60 for this PCI identification whatever the revision byte is. OpenBSD's `qlw` instead sets 60 MHz only from PCI revision 2 up. The two rules give the same answer on a revision 5 part, so the firmware sees 60 either way on this machine. Inferred: a revision byte below 2 would be the only case where they differ. The unconditional reading is as an earlier datasheet reported it and was not re-read for this page.
 - Linux reads the hardware revision field of configuration register 0 only to decide the FIFO
   threshold for the 1040A. It does not use the field to name the part.
 

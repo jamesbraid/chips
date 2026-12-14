@@ -51,7 +51,7 @@ through the PCI bridge driver; also searched as ICE1724 BAR2, BAR3, config `0x18
 
 | Config offset | Reads back | Meaning | Grade |
 |---|---|---|---|
-| `0x10` (BAR0) | `0xffffffe1` | 32-byte I/O window (bits 31:5 writable, bits 4:1 zero, bit 0 reads 1) | established (IC Ensemble datasheet 0.91, pp. 3-4 and 3-5) |
+| `0x10` (BAR0) | `0xffffffe1` | 32-byte I/O window (bits 31:5 writable, bits 4:1 zero, bit 0 reads 1); the datasheet says the 32 bytes include the UARTs and game port (p. 3-4), and no byte map for the game port is given (unknown) | established (IC Ensemble datasheet 0.91, pp. 3-4 and 3-5) |
 | `0x14` (BAR1) | `0xffffff81` | 128-byte I/O window (bits 31:7 writable, bits 6:1 zero, bit 0 reads 1) | established (same pages) |
 | `0x18`, `0x1c` (BAR2, BAR3) | `0x00000000` | not implemented: the datasheet's configuration table (p. 3-1) lists both offsets as unused and gives no read value, so the answer is the PCI base specification's rule that an unimplemented register is hardwired to zero | inferred |
 
@@ -266,9 +266,8 @@ and never applied to this chip.
 ### Clocks
 
 - **Established.** XIN1 takes 24.576 MHz (CCS04 bit 6 = 0) or 49.152 MHz (= 1). XIN2 takes 22.5792 MHz.
-- **Established as drawn (figures 4-3 and 4-4, pp. 4-15, 4-16).** The 256x master clock comes from XIN1 through a divider chain, or from XIN2
-  for rate codes `1000` to `1011`, or from `SPMCLKIN` in slave mode. A further divide by two gives the 128x clock when MT02 bit 3 is set.
-  `PBCLK` is 256x or 64x fs, `PSYNC` is fs and `PMCLK` is 256x or 128x fs. The figures were read as images.
+- **Established as drawn (figures 4-3 and 4-4, pp. 4-15, 4-16).** The 256x master clock comes from XIN1 through a divider chain with ratios 1, 2, 3, 4, 6, 8, 10 and 12 when the rate code is below `1000` or above `1011`, from XIN2 (22.5792 MHz) through ratios 1, 2, 4 and 8 for the codes `1000` to `1011`, or from `SPMCLKIN` (pin 111; MT01 bit 4 set, p. 4-12) in slave mode. A further divide by two gives the 128x clock when MT02 bit 3 is set.
+  `PBCLK` is 256x or 64x fs, `PSYNC` is fs and `PMCLK` is 256x or 128x fs. The figures were read as images, so the ratio lists are as drawn.
 - **Unknown.** Which divider each rate code picks, and whether a halving stage applies on XIN1 when CCS04 bit 6 is 1. The text does not tabulate it.
 - **Established.** Every stream, record and S/PDIF output included, runs at one rate (p. 4-1).
 - **Established.** In slave mode the highest accepted master clock is 256x. AC'97 needs 512x.
@@ -308,7 +307,11 @@ and never applied to this chip.
 
 - **Established.** 23 GPIOs. Each is bidirectional with a weak pull-up and 8 mA drive (p. 4-8).
 - **Established.** A GPIO data bit takes a write only while its write-mask bit is 0. The mask resets to all ones.
+
+- **Established for outputs, inferred for inputs (datasheet p. 4-8, CCS14; p. 4-10, CCS1E).** When a GPIO bit's direction is output, a read returns the last value written. The datasheet does not say what an input bit reads; the pin level is the natural reading (inferred).
 - **Established.** GPIO 0 is the AC-link or I2S strap at reset, with AC-link as the default (p. 2-4). GPIO 3 is the EEPROM-present strap, with present as the default (p. 2-4).
+
+- **Established (datasheet pp. 4-5, 4-6, 4-12, 4-17).** The pins that carry reset-time or reset-control state: GPIO 0 is pin 50 and CCS05 bit 7 reflects its power-up level in reverse polarity (p. 4-5); `SPDTX` is pin 92 and CCS07 bit 6 reflects it during reset in reverse polarity: the board's pull-down on the pin reads as bit 6 set, meaning the internal S/PDIF output is implemented (p. 4-6); `SPMCLKIN` is pin 111 (MT01 bit 4, p. 4-12); `PRST#` is pin 105 and MT05 bit 7 asserts it when written to one (p. 4-17).
 - **Established.** GPIO direction bit 2 is forced to input while the test-enable pin (`TESTEN#`) is active (p. 4-9).
 - **Expectation (public Linux board table, inferred for the DM8).** GPIO 1 is the converter serial clock, GPIO 3 the data out, GPIO 5 and 6
   the active-low chip selects, and GPIO 22 the mute line. The DM8 board wiring is not documented; see [devices/dm8/README.md](../dm8/README.md).
@@ -421,6 +424,38 @@ Level 0 is silence and level 255 is `0xff`. Above about level 0xa0 the values ri
 Register layout, access types and reset values come from the vendor datasheet (see `devices/ice1724/registers.toml`). Still unknown: the
 read side effects the datasheet leaves out, the soft-reset effect on this chip, the MPU-401 command bits, the converter
 rate-code divider for each rate, and the DM8's own EEPROM image and subsystem IDs. See [questions/README.md](../../questions/README.md).
+
+## Register and DMA cross-check against public drivers
+
+Everything the IRIX path touches is established against the vendor datasheet on this page. The table adds, for each fact, where three independent public drivers put it. The drivers are software expectation: they show what software does, not what the chip must do. Revisions:
+
+- Linux v7.2-rc7, commit `db2ddb87143519e20a95aa36c60b36107b736a58`: `sound/pci/ice1712/ice1724.c` and `envy24ht.h`.
+- OpenBSD source tree commit `50f3b2c16c5b81fa50407d5f5df8eef3f9471450`: `sys/dev/pci/envy.c` v1.90 and `envyreg.h` v1.20. One driver serves both Envy24 and Envy24HT; the HT branches are cited.
+- FreeBSD commit `dbf51f8ed0a5bda749dd20aedca67ddcdfe70980`: `sys/dev/sound/pci/envy24ht.c` and `envy24ht.h` (SHA-256 `24e034e8ad68ecec267ac8a8ce5f03c564c62ec7729cbf5673c93626b923fb59` and `7cdf5dde996999439123462dba897e044e6a50857fdf8735b65fe7b85e74ff13`).
+
+| Fact | Linux | OpenBSD | FreeBSD |
+|---|---|---|---|
+| CCS BAR0 / MT BAR1 | `ice1724.c:2498-2499` | `envyreg.h:23-24` (config `0x10`, `0x14` for HT) | `envy24ht.h:36-37` |
+| CCS04 to CCS07 from EEPROM bytes 6 to 9 | `envy24ht.h:20-23`, `ice1724.c:2346-2349` | `envyreg.h:88-92`, `envy.c:1444-1456` | `envy24ht.h:138-143` |
+| I2C CCS10 to CCS13, EEPROM device `A0`, busy bit 0, EEPROM-present bit 7 | `envy24ht.h:95-101`, `ice1724.c:2215-2244` | `envyreg.h:69-76` (`0x50` shifted left 1) | `envy24ht.h:47-58` |
+| GPIO data `14`/`1E`, mask `16`/`1F`, direction `18` | `envy24ht.h:103-110`, `ice1724.c:174-215` | `envyreg.h:50-58`, `envy.c:1099-1160` | `envy24ht.h:180-184` |
+| Interrupt mask polarity (1 = masked) | `ice1724.c:2361` | `envy.c:1497-1500` | `envy24ht.c:2374-2375` |
+| MT status write-1-to-clear | `ice1724.c:437` (read), `ice1724.c:467` (write `outb(mtstat, ...IRQ)`) | `envy.c:2014` | `envy24ht.c:1226` |
+| Rate code table (0 = 48k ... 15 = 64k, code 13 unused) | `ice1724.c:578-581` | `envy.c:216-225` | `envy24ht.h:100-117` |
+| MCLK 128x bit (MT02 bit 3) above 96 kHz | `ice1724.c:599-615`, `envy24ht.h:132` | `envy.c:1925-1930` | `envy24ht.c:1070-1077` |
+| Playback address MT10, count MT14, terminal count MT1C | `envy24ht.h:146-173` | `envyreg.h:131-133` | `envy24ht.h:122-124` |
+| Capture MT20/MT24/MT26 | `envy24ht.h:174-176` | `envyreg.h:139-141` | `envy24ht.h:130-132` |
+| DMA start/stop MT18: bit 0 playback, bit 1 capture (S/PDIF out bit 7 Linux only) | `envy24ht.h:148-155` | `envyreg.h:134-136` | `envy24ht.h:126-128` |
+| Count register reads the remaining dwords (position = size - remaining - 1) | `ice1724.c:844-860` | `envy.c:2044` | `envy24ht.c:1983` |
+| Active streams / burst MT19 = 4 minus stereo pairs | `ice1724.c:758-760` | `envyreg.h:137`, `envy.c:1499` | none |
+
+Conflicts among the three, resolved in favour of the vendor datasheet: Linux's comment on CCS04 bits 7:6 (`envy24ht.h:50-52`, 22.5692 or 16.9344 MHz) disagrees with the datasheet and FreeBSD (`envy24ht.h:60-63`, 24.576 or 49.152 MHz). Linux's `GPIO_DIRECTION` comment (`envy24ht.h:105-107`) and its use of offset `0x1E` as GPIO data (`:109`) differ in wording only. OpenBSD's I2C and GPIO rows match the datasheet layout.
+
+Related public-driver facts from the same old section, with their cites (not in the table because each is a single fact):
+
+- Both BARs are I/O space in all four public sources: Linux `ice1724.c:2498-2499` with port-relative accessors at `envy24ht.h:39`, OpenBSD `envy.c:1725` with `PCI_MAPREG_TYPE_IO` and `envyreg.h:24`, FreeBSD `envy24ht.h:36-37`, and the datasheet pp. 3-4 and 3-5.
+- DMA size unit is dwords minus one: Linux `ice1724.c:827-829` (`(bytes >> 2) - 1`), OpenBSD `envy.c:2137` (`bufsz / 4 - 1`), FreeBSD `envy24ht.c:2082-2083` (`len / 4 - 1`), and the datasheet p. 4-19.
+- DMA addresses are 32 bits: OpenBSD creates 32-bit DMA tags for the part (`envy.c:1857` applies a 28-bit limit only to non-HT) and FreeBSD uses `BUS_SPACE_MAXADDR_32BIT` (`envy24ht.c:2418-2432`).
 
 ## Behaviour checklist
 

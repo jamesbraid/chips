@@ -34,7 +34,7 @@ comment shows what its author believed; neither is a reset or a bit meaning.
   code treats status bit 6. [`mace_isa`](../devices/mace_isa/registers.toml) `ringbase` keeps the specification's layout
   and says so. The revision-strap entry in [README.md](README.md) holds the routes tried.
 - **PCI error flags: where the DEVSEL timing sits.** The specification (table 84) puts it at bits 3:2, reset 1. The Linux
-  header defines its mask at `0xc0`, bits 7:6. The unit follows the specification (`devsel_timing`). Linux does not use
+  header defines its mask at `0xc0`, bits 7:6 (`arch/mips/include/asm/ip32/mace.h:43-46`). The unit follows the specification (`devsel_timing`). Linux does not use
   the bits, so nothing in a public driver tests them. Route: a PCI configuration status register comparison (the
   config-space status register keeps DEVSEL at bits 10:9, which neither source matches).
 - **PCI error flags bit 22.** The specification calls it Signaled System Error, read-only. Linux names the bit `RSVD`.

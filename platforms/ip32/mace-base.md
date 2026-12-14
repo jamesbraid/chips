@@ -15,19 +15,38 @@ reasoning) or **unknown**.
 
 Sources:
 
-- **[mace]** SGI, *MACE I/O ASIC Specification*, chip revision 2.0, July 16,
-  1996. Stored as `references/documents/specs/mace-specification.pdf`. Page
-  numbers are the printed ones.
+- **[mace]** SGI, *MACE I/O ASIC Specification*, chip revision 2.0, cover dated
+  May 31, 1996, many pages dated July 16, 1996. Stored as
+  `references/documents/specs/mace-specification.pdf`, SHA-256
+  `ecbb68807837ee71dffe6296331f6477f7b0990a4d459f9ec4e6e0d15cd748aa`. Page
+  numbers are the printed ones. The public copy carries confidential legends.
+  The specification permits three expansion slots plus two onboard SCSI masters
+  (printed pages 7-8 and 157).
+- **[crime-spec]** SGI, *CRIME 1.5 Specification*, revision 0.3, PDF pages 51-52
+  (printed 3-7 and 3-8), for the two RAM-window descriptions only.
 - **[o2ref]** SGI, *O2 Workstation Hardware Reference Guide*, 007-3275-003,
   stored as `references/documents/manuals/007-3275-003.pdf`. Printed pages 34 and 43
   are the PCI board installation sections.
 - **[guide]** SGI, *IRIX 6.3 for O2 Device Driver Programming Guide*,
   007-3443-002. A published guide, not stored in this repository (see
   [published-sources.md](../../references/documents/published-sources.md)). Its PCI pages are cited
-  below as read for this page.
-- Public driver code: Linux `arch/mips/pci/fixup-ip32.c` and
-  `arch/mips/pci/ops-mace.c`, OpenBSD `sys/arch/sgi/pci/macepcibridge.c`.
-  These show what software expects. They do not prove hardware behaviour.
+  below as read for this page. Pages used for byte lanes: 380, 397-398 and 558-559.
+- Public driver code (software expectation: what that revision expects, not a
+  hardware reset value or behaviour):
+  - Linux `db2ddb87143519e20a95aa36c60b36107b736a58`:
+    `arch/mips/include/asm/ip32/mace.h`, `arch/mips/include/asm/mach-ip32/mangle-port.h`,
+    `arch/mips/sgi-ip32/{ip32-platform.c,ip32-irq.c,ip32-dma.c}` and
+    `arch/mips/pci/{pci-ip32.c,fixup-ip32.c,ops-mace.c}`.
+  - OpenBSD `2df91d80c104636deeef8124252ddd5951b55fbf` (SGI 7.9 branch):
+    `sys/arch/sgi/localbus/{macebus.h,macebus.c,com_lbus.c}`,
+    `sys/arch/sgi/dev/dsrtc.c` and `sys/arch/sgi/pci/macepcibridge.c`. Its O2
+    device map identifies populated board positions, which is separate from what
+    MACE 2.0 can decode.
+  - NetBSD `07004b2a9dac23a1cdd33b76dc45b65be56c6f1f`:
+    `sys/arch/sgimips/mace/pci_mace.c` and the shared
+    `sys/arch/mips/mips/bus_space_alignstride_chipdep.c` it includes, plus the
+    pre-2015 `sys/arch/sgimips/sgimips/bus.c` (the parent of `96875ac74ffd`).
+    Used for the byte-position section only.
 
 ## Address map
 
@@ -75,7 +94,7 @@ names the devices by slot. The numbering below is the one the public drivers
 use.
 
 - Devices 1 and 2 are the two onboard AIC-7880 SCSI functions, at bus 0 devfn
-  `0x08` and `0x10` (inferred: Linux's O2 PCI quirk and OpenBSD's O2 map agree).
+  `0x08` and `0x10` (inferred: Linux's O2 PCI quirk and OpenBSD's O2 map agree: Linux `arch/mips/pci/ops-mace.c:63-68` targets bus 0 devfn `0x08` and `0x10`, function 0, although the comment above it numbers the positions 0, 1 and 2).
 - Device 3 is the option board, devfn `0x18` (inferred: Linux
   `fixup-ip32.c` and OpenBSD `macepcibridge.c` agree; the board's IDSEL
   wiring is not documented here).
@@ -171,8 +190,7 @@ how software sees PCI programmed I/O and bus-master memory on this bridge.
 | I/O space against memory space | The same rule at each width. | inferred (the guide and all three driver lineages treat them alike) |
 
 Software sees 32-bit words unchanged, with the XOR on sub-word offsets and no
-value swap. The public drivers' ordinary accessors follow the same rule. Only
-their string helpers byte-swap, and that is driver code, not hardware.
+value swap. Linux's ordinary `readX` and `writeX` use the same swizzle as its port accessors and do not swap values. Only its `__mem_*` variants, used by the string helpers (`readsX`, `insX`), call `cpu_to_le*`; that keeps a byte stream in order and is driver code, not hardware (software expectation; `arch/mips/include/asm/mach-ip32/mangle-port.h:12-24` and `io.h`, Linux `db2ddb871435`). OpenBSD and NetBSD give the sub-word swizzle for ordinary accessors too (see "Driver evidence" below).
 
 ### Bus-master memory windows
 
@@ -348,6 +366,8 @@ resetting the PCI bus.
   the clock has no DMA channel (established, [mace] 121, 125 and 133).
 - Deassertion is taken to come from the clock's own status acknowledgment, and the MACE
   to have no separate response (inferred; [mace] 125 to 126 names none).
+
+- Software expectation: Linux registers a DS1685-compatible RTC at this address with a register step of `0x100`, BCD mode and an interrupt (`arch/mips/sgi-ip32/ip32-platform.c:95-131`, Linux `db2ddb871435`). That matches the 256-byte register stride above and shows the frontend's shape; it says nothing about the clock's RAM contents or power-on calendar value. OpenBSD's slice count and part name are under "Driver evidence" below.
 - The contents of battery-backed RAM and the power-on calendar value are unknown. What the first-stage PROM writes there (bytes `0x37` to `0x3f`, with `0x3b` to `0x3e` always zero) is on [the first-stage page](prom-sloader.md).
   Register meanings belong to the clock's own contract, which this repository
   does not yet hold.
@@ -427,7 +447,7 @@ UART slice on hardware.
   a reset of zero (printed page 162). The detailed table (Table 84, printed
   page 163) gives DEVSEL timing at bits 3:2 with reset 1, and fast back-to-back
   capable at bit 1 with reset 1. Public Linux and OpenBSD headers put DEVSEL at
-  bits 7:6. Until that conflict is settled, no complete reset word and no
+  bits 7:6 (software expectation: Linux `arch/mips/include/asm/ip32/mace.h:43-46`; the OpenBSD header, `sys/arch/sgi/localbus/macebus.h`, was not re-read, so the OpenBSD half is unverified). Until that conflict is settled, no complete reset word and no
   DEVSEL bit placement is asserted.
 - The prescaler's reset value. The PROM and IRIX both write it before use, so no shipped program depends on it.
 - Which part the O2's two external UARTs are. The TI data sheet is the only
