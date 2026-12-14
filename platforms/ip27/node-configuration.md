@@ -64,6 +64,8 @@ SHA-256 is recorded in [ip27-prom-node-numbering.md](prom-node-numbering.md)
 | `0xa0` | 32 bits | Firmware version | 6 | inferred |
 | `0xa4` | 32 bits | Firmware revision | 156 | inferred |
 
+The PROM 6.11 payload (892,416 bytes, SHA-256 `14e0d0a77b92154e3b33573f30608f241ded249db6060fba9f97bfd00b2145b2`) gives the same values at the same offsets in direct big-endian reads, with firmware revision 11 at `0xa4`. Software expectation: read from the image, not from a running board. The 4 MiB board's encoded mode word comes from IRIX 6.5.7 configuration data, whose firmware is PROM 6.49, not from the release-identical PROM 6.11 source.
+
 - **Inferred**: the clock, cache and machine-type fields agree with the 180 MHz,
   90 MHz Hub, 1 MB published configuration above. The real-time counter rate of
   1250000 Hz matches the rate the PROM uses for its microsecond timer.
