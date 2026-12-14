@@ -100,7 +100,7 @@ page does not name them.
 ## PCI data width
 
 **Inferred.** The guide `007-4499-001`, figure 3-5, labels each 66 MHz bus with a 512 MB/s peak. A
-32-bit data path at 66 MHz peaks at about 266 MB/s, so the label suggests 64-bit data phases.
+32-bit data path at 66 MHz peaks at about 266 MB/s, so the label suggests 64-bit data phases. The label is on printed pages 36 to 37 of `007-4499-001` (PDF pages 54 to 55), the `PCI Expansion Module User's Guide`; each of the six buses is labelled 66 MHz with a rounded 512 MB/s peak.
 
 - The guide does not state which slots wire REQ64# and ACK64#. This is **unknown**.
 - The guide says the slots support 32-bit or 64-bit addressing. That does not settle the data width.

@@ -336,11 +336,12 @@ uses beyond the manual's tables are in [registers.md](registers.md).
 
 ## SGI IRIS Gigabit Ethernet board
 
-- **Established.** The fiber and copper boards each have a 32/64-bit, 33/66 MHz PCI interface
-  (007-3819-004 pp. 1, 2, 4, 27).
-- **Established.** The board's specification table lists PCI data and address as 32 and 64 bits
-  (007-3819-004 pp. 1, 2, 4, 27). These are capabilities of the board. They do not give the width
-  used in a given slot.
+- **Established.** The fiber and copper boards each have a 32/64-bit, 33/66 MHz PCI interface (007-3819-004, printed pp. 1,
+  2, 4 and 27; PDF pp. 19, 20, 22 and 45).
+- **Established.** The board's specification table lists PCI data and address as 32 and 64 bits and a 132 MB/s PCI data
+  burst rate (007-3819-004, same pages). These are capabilities of the board. They do not give the width used in a given
+  slot. **Inferred** (arithmetic): 132 MB/s is the 32-bit, 33 MHz figure (33 MHz x 4 bytes), so it is a board
+  specification and not a measure of the physical bus width in a slot; a 66 MHz, 64-bit board has a higher peak.
 - **Established.** The same table gives a 132 MB/s PCI data burst rate, with a 66 MHz maximum clock
   and 64-bit capability (007-3819-004 pp. 1, 2, 4, 27). The rate is a board specification. It is not
   a measure of the bus width.
