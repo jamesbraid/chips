@@ -27,6 +27,10 @@ The NUMAlink module that joins base and expansion modules is on [origin300-numal
 The guide page numbers and the Linux table were re-read in a later verification pass against the
 retained guide text and the pinned source. The Xbridge pages were read in the held PDF.
 
+Printed pages used: `007-4499-002` pp. 12, 36 to 41, 46, 48, 50 and 52; `007-4498-002` pp. 10 to 11, 96 and 98; `108-0240-002` pp. 2-14, 2-16 and 2-18 (NI
+translation and routing, II requester storage on a compute brick). The public owner inventory the six-widget reading rests on is the Nekonomicon thread 11542
+(`nekonomicon.irixnet.org/forum/14/11542/1.html`). Linux and OpenBSD consumers are cited in the software-expectation section below.
+
 ## Physical topology
 
 **Established** (`007-4499-002 p. 12`, figure 1-8). A compute module's LINK (NI) connector is cabled
@@ -73,6 +77,16 @@ The CPU-present registers, PI A and B at offsets `0x40` and `0x48`, are on the
 [Bedrock processor interface page](../../devices/bedrock_pi/README.md). Whether a remote I/O access to
 the BIC reaches those words, and what they read, is unknown (see below).
 
+**Inferred.** The remote-window addresses of the CPU-present words, if a remote I/O read reaches them: PI0 CPU-present A and B at `0x40` and `0x48`, PI1 at the same
+offsets plus a stride of `0x200000`. For the BIC at NASID 1 the remote physical addresses (NASID shifted left 33 added to the local-block offset `0x1800000` plus
+the register offset) are `0x201800040`, `0x201800048`, `0x201a00040` and `0x201a00048`. The guide says only that PI0, PI1 and MD are unused; it does not say the
+registers are inaccessible, so what a remote access reads is unknown (a revision-matched register capture or a board specification would settle it).
+
+**Inferred.** The BIC's board-identification word. The PROM compares bits 15:12 of the board-identification word with `0xc000` among its classes, and the kernel
+treats class `0xc` as the PE-brick class (see [the IP35 board-word page](../ip35/ip35-board-word-and-config-block.md)). So the BIC's class field is read as `0xc` (bits 15:12), with the low bits unknown. The software inventory of a
+module with the BIC lists an I/O-only peer record with zero memory and no CPU entries; its exact discovery fields, NASID assignment and record storage address are
+unknown, and an I/O-only peer must be distinguishable from a compute node in memory descriptors, master selection and CPU launch.
+
 ## Serial ID EEPROM
 
 **Established** (`007-4499-002 p. 46`). A real module has a serial ID EEPROM. Its part, bus address
@@ -96,6 +110,21 @@ and U1 and U2 run in Super Bridge mode.
 
 The rev 0.5 plan names the XD and X8 ports as the external ports, and says that may change. This
 page does not name them.
+
+**Reusable chip facts from the public Linux SN1 headers** (commit `7570df54ef8c`, software expectation; see the XBridge and Bedrock NI pages): XBridge PCI-head part
+`0xd002`, manufacturer `0x024`, known silicon revisions 1 and 2; NI link-up bit 1, local-reset bit 2, outgoing warm-reset bit 1 and outgoing link-reset bit 0.
+They do not identify the chip revision or reset values this board has.
+
+**Inferred (composition rules).** U0 runs in XBridge mode and forwards four external widgets (`0x8`, `0x9`, `0xc`, `0xd`) to four separate PCI heads, while its internal
+E and F heads serve buses 4 and 3. U1 and U2 run in Super Bridge mode and need no nested crossbar register windows in this composition. A processor window selects the six
+ordinary U0 widget destinations; it does not select U1 or U2 crossbar identities. In Super Bridge mode the head control (bits 3:0) sets the head's own widget number and the
+packet source identity it sends; it does not renumber U0's fixed internal E/F destination routing. The bridge-mode distinction is checked against the specification's printed
+p. 45 (the XBridge routing review).
+
+**Software expectation (DMA and interrupt target)** (Linux SN1 `pcibr.c` at `7570df54ef8c`, lines 3730 to 3824; OpenBSD `xbridge.c` at `2df91d80c104636deeef8124252ddd5951b55fbf`,
+lines 2030 to 2079): the driver derives the direct DMA target and base from the platform translation and keeps the same target for direct DMA, translated DMA and
+interrupts to preserve completion ordering; OpenBSD obtains the target hub widget for the selected compute-memory range. This is the software's expectation for a route
+to compute memory. It does not define the expansion module's interchip or NI forwarding transaction.
 
 ## PCI data width
 
@@ -131,6 +160,10 @@ page does not name them.
 | The NI packet commands, discovery and L1 control of this module | A published hardware overview, or a public software consumer that addresses the module |
 
 These items are also listed in [open-questions.md](../../questions/README.md).
+
+| NI packet commands, source and destination packet IDs, credits, ordering across links, BIC NI routing-table programming and the remote PIO aperture | A published hardware overview, or a public software consumer that addresses the module |
+| Hardware timeout, retry, partial-write result and error code of a transaction to the BIC; whether NI link-up establishes slot power (it does not by itself in the guides) | A register capture from a real module, or a published power description |
+| Application of the compute Bedrock's NI translation and II requester roles (`108-0240-002` pp. 2-14, 2-16, 2-18) to the BIC | A BIC specification or a register capture (an inferred source transfer, not a measured route) |
 
 ## Related pages
 
