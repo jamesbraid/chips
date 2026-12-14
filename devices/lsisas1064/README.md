@@ -404,7 +404,7 @@ unknown (see Not known).
 | revision differences | [Revision differences](#revision-differences) |
 | software expectations | [Software expectations](#software-expectations) |
 | pixel formats and arithmetic | Not applicable: a SAS controller carries no pixel data |
-| algorithms | Not applicable: the host-visible part has no hash, CRC or filter the driver computes |
+| algorithms | Not applicable: the SAS link layer puts a CRC on every frame, which the chip computes and checks on the wire; no driver computes it, and software sees only the result as an IOC status or a SCSI status in a reply ([Error behaviour](#error-behaviour)). Inferred from the driver's interface; the SAS standard is not held |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
 | board wiring | [Board wiring](#board-wiring) |
 
