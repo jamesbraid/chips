@@ -179,7 +179,7 @@ Totals over the **41 rows** below (families count once each; a row graded for so
   candidates, reads the last entry back and records the largest size that returned the pattern. It then calls
   `pcireg_ssram_size_set` with that size (a code 1 to 3, shifted to bits 18:17 of control) and zeroes every entry.
   Reached on type 0 only.
-- **Interrupt destination and vector (software expectation, `pcibr_setwidint` at `0xc000000000079178`).** It reads the target,
+- **Interrupt destination and vector (software expectation, `pcibr_setwidint` at `0xc00000000007916c`).** It reads the target,
   address and vector from the interrupt object (`xtalk_intr_target_get`, `xtalk_intr_addr_get`,
   `xtalk_intr_vector_get`), writes the target id with `pcireg_intr_dst_target_id_set` and the address with
   `pcireg_intr_dst_addr_set`, then writes the vector's low byte to the host error field with `pcireg_intr_host_err_set`.
@@ -551,6 +551,92 @@ The accessors and the attach routines of the Octane kernel, which serve this chi
 dispatch, are described routine by routine in [software/kernel/ip30/bridge-routines.md](../../software/kernel/ip30/bridge-routines.md).
 
 The routines of the IP27 kernel that serve the same family are in [software/kernel/ip27/bridge-routines.md](../../software/kernel/ip27/bridge-routines.md).
+
+## Unclaimed cycles, the master time-out and window behaviour
+
+- The specification does not state what the processor sees when a programmed read times out. Every consumer that reads an empty
+  slot guards it with a bus-error handler and treats the fault as "no device", so what the hardware returns is inferred.
+  - IP27 PROM 6.156 configuration probe at `0x1fc40368`: fault handler at `0x1fc5aee4`; it clears the PCI group in INT_RESET before
+    the read at `0x1fc4045c`; after a completed read it tests INT_STATUS bit 11 at `0x1fc40488` and, if set, prints "Bridge
+    timeout, pci_id 0x%x" and reports the device absent.
+  - IRIX 6.5.30 `pcibr_probe_work` clears the time-out enable (`pcibr_disable_mst_timeout_work`), reads through `badaddr_val`,
+    resets the interrupt group and restores the enable. Mainline Linux reads each configuration word through `get_dbe()`. OpenBSD
+    `xbridge_conf_read` zeroes INT_ENABLE ("especially error interrupts") and reads through `guarded_read_4`.
+  - Both the PROM and OpenBSD probe with the time-out enable clear, so INT_STATUS bit 11 cannot be what makes a real Origin 2000
+    `hinv` list only populated devices; the fault can. A real Origin 2000 PROM capture lists only populated devices (Library
+    `forum/nekonomicon-thread-16727716-origin-is-sick-prom-pod.html`). Observed (public capture) for the listing; inferred for the
+    mechanism.
+- A cycle counts as unclaimed per PCI decode: a target answers for every address its enabled BARs cover, so only an address outside
+  all of them is a master time-out (inferred). No board here has a PCI-to-PCI bridge, so no secondary bus search is needed. The
+  Bridge does not mask or substitute the Status half of a type-0 Command/Status read; the device supplies it (inferred; no source
+  says the Bridge alters it). A write to an unclaimed address posts and the error is reported like the read's. A 32-bit device's
+  doubleword is two word cycles; whether the chip issues the second cycle after the first fails is unknown.
+- Unknown: what the failed read returns to the processor (bus error against data), and whether a narrower read of widget offset
+  `0x400208` (device 1's window, `0x208` past its base) really reaches the master time-out. An 8-byte read of that address is the
+  Hub's own bus-error register (`IIO_IIBUSERR`, on the Hub page). Would be settled by a read-only capture on a real Origin 200 or a
+  PROM trace.
+- Unknown: whether an Origin 200 IOC3 decodes its entire window. The BASEIO PROM 6.156 reads the IOC3 keyboard data register at
+  `0xa0` through the device window on a plain BaseIO with no keyboard fitted (software expectation for the read; inferred that the
+  IOC3 decodes its whole window, which belongs on the IOC3 page).
+- Doubleword access: the specification says each widget-space location is reached by a doubleword packet and the device windows
+  serve 8-byte accesses. The 6.5.7 header declares a union of every access size per window, including a 64-bit view, and OpenBSD
+  has 64-bit Bridge bus-space accessors (`sys/arch/sgi/xbow/xbridge.c`). For a 32-bit device (Device bit 22 clear) the doubleword
+  is two 32-bit cycles with the high word at the lower offset (see [byte order](byte-order.md)). Established (specification);
+  software expectation (drivers). IRIX's Octane audio driver stores doublewords into RAD subcode storage. Unknown (would be settled
+  by a survey of 64-bit loads and stores through 32-bit device windows): OpenBSD `xbridge_read_raw_8`/`write_raw_8`, Linux
+  `readq`/`writeq` and other IRIX drivers.
+- Type-1 configuration and the interrupt-acknowledge cycle: no Bridge-attached board has a PCI-to-PCI bridge or an interrupt
+  controller on the PCI bus. Linux 2.4 `arch/mips/sgi-ip27/ip27-pci.c` says type 1 access is not documented well enough and uses
+  type 0 only, which agrees with `0x30000` being unused. Software expectation.
+- External SSRAM absence: the Origin 200 has 128 internal ATEs and no SSRAM. The IRIX probe (`pcibr_init_ext_ate_ram`) writes
+  `0x0123456789abcdef` to the last entry of each candidate size and keeps the largest size whose read-back matches. There is no fault
+  handler around it, so presence is inferred from where the read-back stops matching, never from an exception. With nothing fitted
+  the probe must read back a value that differs from the pattern, so the size is 0 and the Control SSRAM-size field and the parity
+  register stay 0 (inferred from the probe's logic). The datasheet suggested all-ones as the natural float, which no source states.
+- Flash window (`0xc00000`): the chip-select strap and the Control bit 31 rules are above. A board may fit a second flash chip select
+  2 MB into the window (the Origin 200 GIGAchannel cabinet uses that address for its system-controller status word; the public IP30
+  address map defines a second 2 MB flash aperture at `0xe0_0000`). Inferred for the Octane second-select population; unknown for its
+  read behaviour. The specification does not state an unpopulated select's electrical read value or completion rule.
+- BASEIO PROM loader at image offset `0x47c9c` (6.156): it composes node 0, widget 8, offset `0xc0_0000`, guards the access with a
+  bus-error handler, sets Control bit 31, then identifies the part before reading an image byte. It writes the AMD autoselect
+  sequence as 16-bit stores at twice the word address (`0xaa` to word `0x5555`, `0x55` to word `0x2aaa`, `0x90` to word `0x5555`),
+  reads the manufacturer and device IDs as 16-bit loads at offsets 0 and 2, then resets with `0xf0`. It accepts AMD `0x01`/`0x22da`,
+  ST `0x20`/`0xd7` and Fujitsu `0x04`/`0x22da` as 16-bit parts it copies byte by byte; and AMD `0x01`/`0xd5`, AMD `0x01`/`0xad`,
+  Hyundai `0xad`/`0xd5` and ST `0x20`/`0xf1` as byte-wide parts read through the low lane of every other word. Any other pair
+  prints "Error: Unknown type of BASEIO PROM" and falls back to the reduced copy inside its own image. With the part identified it
+  copies the 4 KB header and checks the magic at `0x40` ("Magic number is not valid." otherwise). Established (code read in
+  full). The PROM reads `0x0000`/`0x0000` from a plain read-only image, so the window needs a programmable part.
+- Device(x) window base reset: the specification gives no reset value for DEV_OFF (bits 11:0) ("see the address mapping chapter";
+  Table 36 area). The PROM expectation `0x18001000` and `0x18001002 + i` is software expectation (recorded elsewhere on this page).
+  After firmware runs, an Octane2 reads slots 4 to 7 as `0x1800_1006` to `0x1800_1009` (observed; whether firmware wrote them is
+  unknown). The IP35 PROM's `bridge_sanity` on an XBridge head expects `0x1800_1002` and `0x1800_1004` to `0x1800_1009` and reads
+  `0x1800_1000` from each (boot archive `firmware.boot.2026-09-10T16:41:23+00:00`, lines 45 to 51). That these are devices 1 to 7 in
+  order, and that the XBridge values apply to this Bridge, are inferred.
+- XBridge register access: the bridge-half registers hold at most 32 bits in bits 31:0 of a doubleword and accept only a
+  doubleword packet with four data enables (a 32-bit load or store); anything else is an address error. Crossbar-half registers
+  likewise: a reserved address, another packet size, a write to a read-only or read-and-clear register, or a read of a write-only
+  register (the eight link reset registers) sets the register-access-error bit (pp. 51-58 and 75). That a write-only read is also
+  logged and interrupts when widget 0 control bit 5 is set is inferred. What a write-only register returns when read is not stated.
+  The translation RAM takes 64-bit writes and 32-bit reads (OpenBSD reads Bridge and XBridge registers with a 32-bit access at offset
+  plus 4, `xbow.h` lines 109 to 113). Slots below `0x300` the map leaves undefined (`0x78`, `0x88`, `0x98`, `0xa8`, `0xb8`, `0xe0` to
+  `0xf8`, `0x2a0` to `0x2f8`) are invalid addresses. Established (specification). GIO mode does not exist on the XBridge (p. 24), so
+  the GIO-timeout bit is reserved and the flash-select and PCI-not-GIO status bits are input pins; the external SSRAM range is
+  reserved (p. 179), so SN1 skips the size probe.
+- Configuration space access width: the specification lists each device's configuration space as "read/write Word" (a SGI "word"
+  is 32 bits, a double word 64) and says nothing about a 64-bit access. Software expectation: SGI's Origin 300 board diagnostic for
+  the IOC3 in slot 4 loads the IOC3's configuration header at offset 0 as 64 bits and expects the value to equal the two 32-bit
+  words, identity word in the upper half and command/status in the lower. Inferred: the head splits an 8-byte configuration read
+  into two 4-byte accesses, lower address first into the upper half; the same split for a write is inferred by analogy and no
+  consumer issues one. Unknown whether the chip issues two PCI configuration cycles or one 64-bit cycle.
+- XBridge interrupt-acknowledge slot `0x3_0000`: the slot is eight bytes (Bridge specification rev 4.0 map, p. 55). `0x3_0008` to
+  `0x7_ffff` is in no map entry, so it is an invalid address (inferred from the map plus the undefined-address rule, p. 123). The
+  special-cycle generation the mapping chapter lists for the first 2 MB (p. 176) has no map entry. The PCI command table marks Special
+  Cycle "not used" and Interrupt Acknowledge "generated only by the bridge" (Table 93, p. 194). The PCI chapter says the cycle exists
+  for systems with an interrupt controller: a host write generates the interrupt-acknowledge command and a read returns the eight-bit
+  value the controller supplies (p. 201). The software-notes appendix lists the slot as a word read (Table 134, p. 253). Established
+  (specification). Unknown: which access starts the cycle, and what a no-responder cycle returns (the specification states only the
+  master-abort rule for any bridge-originated cycle, p. 198). Linux mainline names the slot (`bridge.h` lines 228 to 234 and 372);
+  OpenBSD does not; neither driver uses it.
 
 ## Open
 
