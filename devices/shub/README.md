@@ -1,6 +1,8 @@
 # SHub (SN2 node controller), SHub 1 and SHub 2
 
 SHub is the node controller of the Altix 3000 family and its successors (SGI's SN2 platform): one chip per node that joins one or two Itanium 2 processors and their memory to the NUMAlink fabric and to Crosstalk I/O. It is the Itanium counterpart of the Origin 3000's Bedrock, a different chip with different field positions and register offsets. The kernel for this platform distinguishes two generations, SHub 1 (Altix 3000) and SHub 2 (later Altix, up to the 4000 series), at run time. Register contracts are in [registers.toml](registers.toml) (SHub 1), [registers.shub2.toml](registers.shub2.toml) (SHub 2, an overlay on it, the way [bridge](../bridge/README.md) holds XBridge) and, for the I/O interface, [../shub_ii/](../shub_ii/README.md). Generated references: [registers.md](registers.md), [registers.shub2.md](registers.shub2.md). The SHub 2 firmware's view (address map, identification register, reset accesses, memory set-up): [shub2.md](shub2.md). The node address layout is [../../platforms/sn2/address-map.md](../../platforms/sn2/address-map.md); the firmware calls the kernel makes are [../../software/sal/README.md](../../software/sal/README.md).
+Also known as / searched as: SHub, SHub 1, SHub 2, SN2 hub, Altix node controller, `SH_` registers, `shub_mmr.h`, IP41 (SHub 1 node board), IP65 (SHub 2 node board), Altix 350, 450, 3000, 4700, Silicon Graphics Prism, NUMAlink 3 and 4 node chip.
+
 
 **Mode: no-spec.** No SHub specification, PROM or SAL image is held, and none is public. Every fact here comes from SGI's own Linux platform code for SN2 (Linux v5.3: `arch/ia64/include/asm/sn/` and `arch/ia64/sn/`; the real-time clock driver at v4.9; the SN2 platform was removed in v5.4). That code is the vendor's software source: what it defines is **established** (an offset, a field position, a call sequence), what it implies about hardware behaviour is **inferred**, and what it leaves out is **unknown**. The only chip documents held are the Altix user's guides, which are not register specifications. Reset values are unknown throughout, except three register families the header names with an INIT macro (the RTC interrupt configuration and enable, and the comparators; graded inferred).
 
@@ -204,6 +206,35 @@ Values are the SAL 5.04 PROM's expectations (`shub1snprom.bin`) or the 2.4 SN2 h
 | Flash at `0x7_ff80_0000` | AMD command set, CFI query after autoselect; see the section above | [this page](#junk-bus-window-at-0x7_ff80_0000-the-prom-flash) |
 | Does the local Hub (Origin 2000 node controller) have a NUMAlink peer? | `NI_STATUS_REV_ID` bit 29 (link up; clear means no peer) | [Hub network registers](../hub_ni/registers-extra.md) |
 
+## Posted writes, DMA completion, error reporting and byte order (published driver guides)
+
+Source: SGI, *SGI Altix Architecture Considerations for Linux Device Drivers*, 007-4763-001 (ProPack 4 SP2), printed
+pp. 4, 5 and 10, and *Linux Device Driver Programmer's Guide: Porting to SGI Altix Systems*, 007-4520-006, printed pp.
+35, 36, 70, 73 and 76. Both are written for driver authors about the whole Altix I/O subsystem (SHub plus the PCI-X
+bridge), not about the SHub alone, so each statement is a **software expectation**: what SGI tells a driver may rely on.
+That the chips enforce exactly that is **inferred**.
+
+- **Posted PIO writes.** A processor's PIO writes are issued in program order but are posted: they can sit in
+  components from the CPU to the PCI-X bridge, so a return from a write does not mean the device has it. To make a write
+  visible before releasing a memory lock the driver reads a register of the same device, or on Altix calls the
+  memory-mapped I/O barrier. PIO and memory accesses use different paths, so a lock release in memory can pass an
+  earlier PIO write (007-4763-001 pp. 4 and 10; 007-4520-006 p. 70). The barrier the kernel uses spins on the
+  processor's PIO write status register ([PIO write ordering](#pio-write-ordering)).
+- **Posted DMA.** The host bridge can acknowledge a device's write before the data reaches memory, and DMA data does not
+  have to arrive in order. An interrupt is the only mechanism that flushes posted DMA data to memory; a PIO read does not
+  (007-4763-001 pp. 4 and 5). In the later guide the kernel's PIO read macros were changed to flush posted DMA data
+  before returning, with `sn_*_fast` variants that skip the flush (007-4520-006 p. 73, a revision difference in the
+  guidance, not in the chips as far as the guides say).
+- **Errors.** A device programmed with an invalid physical address causes a bus error interrupt on some CPU that is
+  enabled for bus errors, not necessarily the CPU that programmed the DMA, and possibly long after it was started
+  (007-4520-006 p. 36). What the SHub records for such errors is in [the II page](../shub_ii/README.md#crbs-and-error-capture);
+  the PROM's own error self test is in [prom-reset](prom-reset.md#the-pio-write-error-self-test-store-to-0x1_1005_0608-0xffa24cc0).
+- **Byte order.** Altix runs Linux on a little-endian Itanium 2 and the guide calls it "the little endian platform"
+  (007-4520-006 p. 35); the kernel's ia64 byte-order header selects little endian (linux-5.3
+  `arch/ia64/include/uapi/asm/byteorder.h`). Widget registers are 64-bit with the half chosen by access width and
+  address, no swap: [the II page](../shub_ii/README.md#how-the-itanium-sees-widget-registers). Whether the bridge swaps
+  inbound data is set by address bits and belongs to [PIC](../pic/README.md).
+
 ## Unknown
 
 Everything the PROM programs; the network interface; the memory controller and directory; reset values; the SHub 2 identification register; the SHub 2 II layout; what the PTC and PIO status do in hardware beyond the kernel's use. Routes: a Linux ia64 PROM or ProPack kernel image would settle the PROM's register programming; an SGI SHub programmer's reference, if one is ever found, would settle the rest. See [questions](../../questions/shub-registers-unnamed.md).
@@ -249,3 +280,24 @@ Renewed review of the changed claims only, 2026-11-14, by a reviewer who wrote n
 **Findings.** None.
 
 **Cleared:** the six wording changes above. **Not cleared:** what the first review left uncleared (unit column, role texts, the SHub 2 BTE field layout beyond offsets and the error code).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers](registers.md#registers), SHub 2 overlay [registers.shub2.md](registers.shub2.md), I/O interface [shub_ii](../shub_ii/registers.md#registers) |
+| reset values | [Reset values](prom-reset.md#reset-values) (what the PROM tolerates; no hardware reset value is established, header initial values are inferred) |
+| bring-up sequence | [PROM accesses from reset](prom-reset.md#accesses-in-the-order-the-prom-issues-them) and [memory bring-up](memory-init.md#what-runs-in-order-on-a-2-gib-node) |
+| interrupts | [Interrupts and IPIs](#interrupts-and-ipis) and [interrupt delivery](interrupts.md#what-reaches-the-cpu-in-one-view) |
+| DMA and descriptor formats | [Inbound DMA path](../shub_ii/inbound-dma.md#the-path-in-one-table) and [block transfer engines](../shub_ii/README.md#block-transfer-engines) |
+| byte order | [Byte order](#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides) and [widget register halves](../shub_ii/README.md#how-the-itanium-sees-widget-registers) |
+| error behaviour | [Error reporting](#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides); [CRBs and error capture](../shub_ii/README.md#crbs-and-error-capture) |
+| timing and ordering | [PIO write ordering](#pio-write-ordering) and [posted writes and DMA completion](#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides) |
+| revision differences | [SHub 1 versus SHub 2](#what-differs-on-shub-2-from-the-kernels-branches) and [telling them apart](#telling-shub-1-from-shub-2-at-run-time) |
+| software expectations | [Linux global TLB purge](#linux-global-tlb-purge-sh_ptc), [interrupts and IPIs](#interrupts-and-ipis) and [PROM reset accesses](prom-reset.md#accesses-in-the-order-the-prom-issues-them) |
+| pixel formats and arithmetic | Not applicable: the node controller moves addresses, cache lines and interrupts and has no pixel or texel data |
+| algorithms | [TLB purge sequence and deadlock recovery](#linux-global-tlb-purge-sh_ptc); [route calculation](prom-reset.md#the-route-calculation-for-a-lone-node-0xffa4d390-and-0xffa5a670) |
+| errata and driver workarounds | [SHub 1.1 workarounds and the SHub 2 list](#what-differs-on-shub-2-from-the-kernels-branches) |
+| board wiring | [Which chip sits where](../../platforms/sn2/README.md#which-chip-where); the junk-bus UART interrupt is event bit 20 ([functional units](#the-functional-units-as-the-header-and-code-have-them)) |
+
+Checklist: complete
