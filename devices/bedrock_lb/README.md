@@ -121,6 +121,72 @@ significant bit first.
   described, so the timing, the command set and the identity content are unknown.
 - The public Linux SN1 tree does not use this register outside its header.
 
+## What survives a reset
+
+Ratings: the survivors list is the headers' text (established as the header's claim); which reset event it means is
+unknown, because the header names none.
+
+- The processor interface's CPU protect, I/O protect, region present, cached-alias size, CPU enables and error-stack
+  address and size survive the soft reset the header names. In this unit scratch 0 and its alias reset to zero, scratch 1
+  and 2 are not reset, and the error bits survive reset. The network interface's port sideband is not cleared on reset.
+- This block's own soft-reset register, the processor interface's "soft reset" and the network interface's local-reset bit
+  may be one event or three; no header says. Unknown; would be settled by a trace of scratch values across the PROM's own
+  early local reset, or a hardware read after each reset kind.
+- Which Bedrock input each of the brick controller's reset lines reaches is unknown (a pin description would settle it).
+  The front-panel reset on a C-brick resets processors and ASICs and loses memory contents, and the NMI switch resets
+  without losing memory (published manual text, 007-4240-002 pp. 116 and 288, established).
+- Software expectation (inferred): IRIX stores its restart request word in scratch 2 of every node before it asks for a
+  reset, and the PROM's cold path reads it back and rewrites only some bits, so scratch 2 is expected to survive the group
+  reset. The stock PROM uses scratch 3 only as a hub-wide lock (take by reading the twin until it returns 0, release by
+  writing 0, break a lock held longer than a fixed 10,000,000 timer units) and never touches scratch 4. A supply cycle
+  loses every register (inferred).
+
+## Bring-up and software expectations
+
+- A one-chassis boot needs: the revision register with part `0x3012`, revision 1 or 2, the node number and region size 0;
+  a latched node number and region size; scratch 0 cleared and scratch 1 and 2 kept; the write-if-zero and read-set-if-zero
+  aliases so the Itanium port's lock works; error bits held across reset and cleared through the mask-clear register; and
+  the processor interfaces' real-time counters running at the SN1 header's default frequency of 1,250,000 Hz, which the
+  firmware's configuration block also carries (software expectation).
+- The permission vectors should read permissive: no public consumer writes them and every consumer's first access assumes
+  its region is allowed (inferred).
+- With no link the stock PROM launches no vector operation. Over a cable it reads and writes the peer with route 0 and
+  clears the status by reading the status-clear register, so read-to-clear is inferred from that use. A Bedrock
+  specification or a hardware read would confirm it. The real-time clock local and filter control reset to the stock PROM
+  table's defaults, `0x100000640` and zero (software expectation from the PROM's register table).
+- Who decodes the L1 UART is not this unit by any public statement; it sits in Hub special space at the register window
+  plus `0x80`, the address contract is with the L1 controller page.
+
+## Interrupts
+
+The error bits raise the block's error request into both processor interfaces as pending-1 bit 55 (see
+[Errors](#errors)). No other interrupt originates in this unit (inferred from the header's lack of any other).
+
+## Byte order, DMA and revisions
+
+- DMA: the block has no DMA engine and no descriptors; the vector engine moves single 64-bit values by request packet
+  ([Vector I/O](#vector-io)).
+- Byte order: all registers are 64-bit and none is documented as swapped. Bit 33 of the MicroLAN register means a 32-bit
+  access cannot write the whole register. Unknown: any narrower access behaviour; would be settled by a Bedrock
+  specification or hardware reads at narrow widths.
+- Revisions: the revision field is 1 for Bedrock 1.0 and 2 for 1.1 ([Identity and node number](#identity-and-node-number)). No
+  other difference between revisions is known; would be settled by a Bedrock revision guide.
+
+## Errata and driver workarounds
+
+- Scratch 3 is used as a hub-wide test-and-set lock by both the Itanium L1 driver and the stock PROM, which breaks a lock
+  held past a timeout; the PROM therefore tolerates a stuck lock (software expectation).
+- The IP35 does not support the vector engine's exchange type because the scratch registers do locks directly (header
+  comment).
+- No erratum is published. Unknown whether any exists; would be settled by a Bedrock revision guide.
+
+## Timing and ordering
+
+- The vector engine answers the parameter write at once, before the operation finishes; software waits for busy to
+  clear, then writes the parameter register last ([Vector I/O](#vector-io)).
+- An error while the header-1 valid bit is set sets overrun and changes nothing else ([Errors](#errors)).
+- The MicroLAN timing fields have no stated unit or completion latency, so timing is unknown ([MicroLAN control](#microlan-control)).
+
 ## Open questions and the test that settles each
 
 | Question | What would settle it |
@@ -133,3 +199,24 @@ significant bit first.
 | Real-time counter frequency actually produced | A timed read of the counter on an Origin 300 |
 | Meaning of the debug select values | A Bedrock specification |
 | Whether identity fields accept writes | A Bedrock specification, or a read-back after a write on hardware |
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers](registers.md#registers) |
+| reset values | [What survives a reset](#what-survives-a-reset) |
+| bring-up sequence | [Bring-up and software expectations](#bring-up-and-software-expectations) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | Not applicable: the block has no DMA engine; the vector engine moves single 64-bit values by request packet ([Vector I/O](#vector-io)) |
+| byte order | [Byte order, DMA and revisions](#byte-order-dma-and-revisions) |
+| error behaviour | [Errors](#errors) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Identity and node number](#identity-and-node-number) |
+| software expectations | [Bring-up and software expectations](#bring-up-and-software-expectations) |
+| pixel formats and arithmetic | Not applicable: no pixel data passes through the block |
+| algorithms | [Real-time clock](#real-time-clock) for the filter algorithms; the vector engine is in [Vector I/O](#vector-io) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | Unknown: how the MicroLAN pin reaches the node board's serial part beyond the header's naming of it (see [MicroLAN control](#microlan-control)); would be settled by a node-board schematic or the part's data sheet |
+
+Checklist: complete

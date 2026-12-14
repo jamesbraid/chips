@@ -65,6 +65,74 @@ Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as 
 - The header names both tables and gives no access direction. The unit records them as read-write, from their use as
   lookup tables. What an exit port value selects on the port is not stated anywhere in the header.
 
+## Reset values
+
+Unknown: the headers state no reset value for any register, and no read of the port on hardware is recorded. The only
+power-on state on record is what the stock IP35 PROM 6.210 programs (see [Bring-up](#bring-up-and-software-expectations)); that
+is a software expectation, and the PROM runs after the hardware's own reset. Settled by: a Bedrock specification, or a read
+of each register after PROM hand-off on an Origin 300 with the PROM-written ones excluded.
+One reset fact is stated: the port sideband register is not cleared on reset (the header, inferred from a comment).
+
+## Bring-up and software expectations
+
+Rating for this section: software expectation from disassembly and a trace of the stock IP35 PROM 6.210 on an Origin 300;
+not a hardware measurement.
+
+- Nothing is written to bring the link up. The power-on pass programs reset enable 1, diagnostic parameters 0, channel
+  control `0x166`, the port parameters, channel age `0xc800`, zero writes to port errors and sideband, and a read of port
+  error clear. There is no write to port reset and no second write to any parameter register. The firmware treats link-up
+  as something the hardware produces on its own once the port is programmed.
+- Discovery then reads port status bit 1 in a loop against a deadline of 1,000,000 microseconds on the processor
+  interface's real-time counter. With nothing cabled it printed `Local hub NUMAlink is down`, then `*** Local network link
+  down`, `Port 1 connection: Not connected`, and continued as the only node. With the bit set it runs a link test and
+  discovery through the local block's vector engine with route 0.
+- A link that comes up after that poll is picked up only by a rediscovery pass, which polls again for up to the same time.
+- After discovery the PROM writes the routing tables and reset enable: 1 for each hub whose link mark is clear (an
+  unpartitioned pair), 0 where the mark is set.
+- Link up but the peer does not answer: a failed vector read of the neighbour's revision register prints `Discovery
+  encountered bad link; continuing...` and the object is not added. What the failed read is on hardware (timeout or error
+  reply) is unknown.
+- The published architecture guide (108-0240-002, PDF page 73) says a link's send logic, once the retry limit is reached,
+  shuts down until reset (established as the guide's sentence); how that shows in port status is unknown.
+- Routing table exit-port values: the PROM writes `0xf` for some entries; what `0xf` means to the port is unknown.
+
+## Interrupts
+
+Port-error bits 52:24 drive the node's network-error pending bit, bank 1 bit 62 of both processor interfaces ([Bedrock
+PI](../bedrock_pi/README.md#interrupt-banks-and-masks) names bit 62 as network error). Rating: inferred; the PI header
+names the pending bit and this unit's header names the error bits, but no source ties them with a sentence. The
+interrupt stays asserted while any of those bits is set (level, inferred); whether a latch holds it is unknown. What ends it
+is under [Errors and the network interrupt](#errors-and-the-network-interrupt).
+
+## Timing and ordering
+
+- The link must show up within one second of the discovery poll starting with no software step on either side, or the node
+  boots alone (inferred from the PROM's deadline); the manual's advice to reset the L1 if the slave was not discovered fits
+  a link that can miss that window (007-4365-002 printed page 38).
+- Link training time is unknown; would be settled by a hardware capture timing port status after power-on.
+- A peer that vanishes mid-run leaves its port down until a link or port reset (the architecture guide's sentence above),
+  not merely until the peer returns.
+
+## Byte order, DMA and revisions
+
+- DMA: not a DMA unit. The port carries requests and replies between units and the router; descriptors do not exist at
+  this unit.
+- Byte order: all registers are 64-bit; no byte-order behaviour is stated or used. Unknown for narrower accesses; would be
+  settled by a Bedrock specification.
+- Revisions: no difference between Bedrock revisions is known for this unit. Settled by a Bedrock revision guide.
+
+## Errata and driver workarounds
+
+None found: neither the kernel nor the PROM carries a workaround aimed at this unit. The IRIX 6.5.30 kernel's use of
+these registers has not been read in full (route in [What is unknown](#what-is-unknown)). Unknown; would be settled by that
+kernel reading.
+
+## Board wiring
+
+The port is the C-brick's NUMAlink connector (`LINK (NI)`, see [interconnect-naming.md](../../references/interconnect-naming.md)).
+The cable goes to a router or, on a two-node Origin 300, directly to the peer's port. See the router pages
+([router](../router/README.md)) for what sits at the other end. Rating: established from the manuals' port names.
+
 ## What is unknown
 
 - Reset values of every register. The headers give none.
@@ -78,3 +146,24 @@ Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as 
 
 A Bedrock network interface specification would settle most of these. Failing that, a read-only trace of a port on
 hardware, with its cable and far-end state recorded, would settle the port status and reset questions.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers](registers.md#registers) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Bring-up and software expectations](#bring-up-and-software-expectations) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | Not applicable: the port carries request and reply packets and holds no descriptors or DMA engine ([Byte order, DMA and revisions](#byte-order-dma-and-revisions)) |
+| byte order | [Byte order, DMA and revisions](#byte-order-dma-and-revisions) |
+| error behaviour | [Errors and the network interrupt](#errors-and-the-network-interrupt) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Byte order, DMA and revisions](#byte-order-dma-and-revisions) |
+| software expectations | [Bring-up and software expectations](#bring-up-and-software-expectations) |
+| pixel formats and arithmetic | Not applicable: the unit carries packets and never interprets pixel data |
+| algorithms | [Routing tables](#routing-tables) for the routing lookup; there is no hash or CRC at register level |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete

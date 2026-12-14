@@ -104,3 +104,39 @@ Arbitration, the effect of the age, deadlock and tail periods, bypass grants, ba
 tail timeouts, errors raised by traffic, and the output of the debug selects are all **unknown**. This repository
 holds no specification, capture or consumer code that describes them. Settling them needs a published crossbar
 specification or a hardware capture. Register tests alone cannot settle them.
+
+## Software expectations and workarounds
+
+- A later Linux tree's initialisation writes zero to each error-clear register. That probe works under any-write-clear and
+  under write-one-to-clear alike, so it does not settle the clear rule. Rating: software expectation, from the one
+  public consumer that does this; the 2.5.40 tree has no such code.
+- Twenty-one of the 36 registers are never touched by any public consumer, so their masks and side effects rest on the
+  header alone (inferred).
+- No consumer handles the first-error interrupt successfully, so the "both processor interfaces take it" statement is the
+  header's claim, not a consumer expectation.
+- No erratum or driver workaround exists in any held source. Unknown whether any exists; would be settled by a Bedrock
+  revision guide.
+
+## Behaviour checklist
+
+The crossbar is internal to the Bedrock: it moves messages between units and has no firmware or driver interface beyond the
+registers above. Also searched as: the Bedrock XB, the "Bedrock crossbar" `hubxb` registers, crossbar queue errors.
+
+| Section | Answer |
+|---|---|
+| register map | [Registers](registers.md#registers) and [The block](#the-block) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | Unknown: no held firmware or kernel writes a crossbar register at bring-up except a later Linux tree's probe that writes zero to each clear register ([Software expectations and workarounds](#software-expectations-and-workarounds)); would be settled by reading the IP35 PROM's and kernel's crossbar stores in full |
+| interrupts | [First error](#first-error) |
+| DMA and descriptor formats | Not applicable: the crossbar switches packets between units and holds no descriptors or DMA engine |
+| byte order | Not applicable: registers are 64-bit control and status words; the crossbar passes data without interpreting byte lanes in any documented way |
+| error behaviour | [Queue error records](#queue-error-records) and [First error](#first-error); the clear rule is unknown ([Clearing](#clearing)) |
+| timing and ordering | Unknown: arbitration, age, deadlock and tail periods have no stated units or effect ([What no source here states](#what-no-source-here-states)); would be settled by a published crossbar specification or a hardware capture |
+| revision differences | Unknown: no revision difference is known for the crossbar; would be settled by a Bedrock revision guide |
+| software expectations | [Software expectations and workarounds](#software-expectations-and-workarounds) |
+| pixel formats and arithmetic | Not applicable: the crossbar carries packets, never pixels |
+| algorithms | [Control registers](#control-registers) describes the grant-rate and arbitration parameters; the arbitration algorithm itself is unknown ([What no source here states](#what-no-source-here-states)) |
+| errata and driver workarounds | [Software expectations and workarounds](#software-expectations-and-workarounds) |
+| board wiring | Not applicable: the block is inside the Bedrock and has no pins of its own |
+
+Checklist: complete

@@ -1,5 +1,9 @@
 # Bedrock
 
+Also called: the IP35 node controller, the Origin 3000, Origin 300/350, Onyx 350 and Fuel/Tezro hub ASIC (the SN1 node
+controller), the Origin 2000 Hub's successor; the NUMAlink 3 node chip. Its units are PI (processor interface), MD (memory
+and directory), II (I/O interface), NI (network interface), LB (local block) and XB (internal crossbar).
+
 Mode: **no-spec** (no specification is held for Bedrock; the system-architecture document that was reviewed has no
 register content). Evidence: the IP35 kernel object `kernel.o` and the IP35 boot-directory objects named below,
 IRIX 6.5.30. The IP35 CPU PROM image is in the census since the 2026-11-10 rerun (see "What the PROM adds" below).
@@ -849,3 +853,58 @@ dependency. A hardware reference or a read on a node controller before the PROM 
 ## Open
 
 See questions/README.md: block boundaries, indexed families, the PROM window base, the `window-18` space, and the error-register questions listed there (what a refused widget read latches, the clear semantics of the status registers, the error spool entry layout, the protection-reply types, the interrupt level numbers).
+
+## Unit pages and answers
+
+The chip is described unit by unit. Each unit page carries its own behaviour checklist; this page holds what is shared.
+
+| Unit | Page |
+|---|---|
+| PI, processor interface | [devices/bedrock_pi](../bedrock_pi/README.md) |
+| MD, memory and directory | [devices/bedrock_md](../bedrock_md/README.md) |
+| II, I/O interface | [devices/bedrock_ii](../bedrock_ii/README.md) |
+| NI, network interface | [devices/bedrock_ni](../bedrock_ni/README.md) |
+| LB, local block | [devices/bedrock_lb](../bedrock_lb/README.md) |
+| XB, internal crossbar | [devices/bedrock_xb](../bedrock_xb/README.md) |
+| arrays seen as one window | [devices/bedrock_windows](../bedrock_windows/README.md) |
+
+### Revision differences
+
+The local block's revision register distinguishes Bedrock 1.0 (field value 1) and 1.1 (value 2), see
+[Bedrock LB](../bedrock_lb/README.md#identity-and-node-number). Which registers or behaviours differ between them is
+unknown; would be settled by a Bedrock revision guide or by comparing register reads on machines with each revision.
+
+### Errata and driver workarounds
+
+The workarounds software applies are listed per unit ([PI](../bedrock_pi/README.md#errata-and-driver-workarounds),
+[II](../bedrock_ii/README.md#errata-and-driver-workarounds), [LB](../bedrock_lb/README.md#errata-and-driver-workarounds),
+[MD](../bedrock_md/README.md#errata-and-driver-workarounds)). Chip-wide, the PROM serialises a node-number change as
+described in [When a configuration write takes effect](#when-a-configuration-write-takes-effect-and-what-changes-an-address-after-boot).
+
+### Byte order
+
+All Bedrock registers are 64 bits wide; access width and byte order are stated per unit. Where a consumer accesses a
+register in halves (the 32-bit `^ 4` register structures of the Itanium port, the MicroLAN register's bit 33) the
+unit page says so. Chip-wide, no byte-swap mode of the registers themselves is known; the Itanium-side Synergy swaps data
+by an address bit ([Synergy](../synergy/README.md#byte-order)).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register inventory](#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects) and the unit pages above |
+| reset values | [Reset expectations](#reset-expectations) |
+| bring-up sequence | [Access sequences](#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | Not applicable at chip level: the Bedrock has no descriptor-driven DMA engine; memory targets of DMA are in [Bedrock MD](../bedrock_md/README.md#dma) and the block transfer engines in [Bedrock II](../bedrock_ii/README.md#block-transfer-engines) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error registers: refused or timed-out writes and failed reads](#error-registers-refused-or-timed-out-writes-and-failed-reads) |
+| timing and ordering | [When a configuration write takes effect, and what changes an address after boot](#when-a-configuration-write-takes-effect-and-what-changes-an-address-after-boot) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [Access sequences](#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted) and [Register walk of the crash dump](#register-walk-of-the-crash-dump-dump_hub_registers-ip35-kernel) |
+| pixel formats and arithmetic | Not applicable: the Bedrock moves memory, I/O and network traffic and never interprets pixels; graphics credits are flow control ([Bedrock PI](../bedrock_pi/README.md#graphics-credits)) |
+| algorithms | [Bedrock MD](../bedrock_md/README.md#error-records-and-check-codes) for the ECC codes; the other units have none at register level |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Bedrock NI](../bedrock_ni/README.md#board-wiring) for the NUMAlink port and [Bedrock II](../bedrock_ii/README.md#byte-order-revisions-and-wiring) for the crosstalk port |
+
+Checklist: complete

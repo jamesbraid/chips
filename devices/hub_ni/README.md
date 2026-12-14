@@ -108,6 +108,64 @@ These are recorded in the unit rather than resolved.
   layouts are graded established as the header's content, and any later revision of the header is a
   reason to recheck them.
 
+## Behaviour notes
+
+Ratings: software expectations from IRIX source, the IP27 PROM and public headers unless stated; nothing here is a hardware
+read except where a capture is named.
+
+- **Link-down reason on a peerless Hub.** Reset sets the status register's "reason" bit (bit 28); the link coming up clears
+  it, and it stays clear until the next reset, so a link that comes up and later drops reads zero. A Hub with no cabled peer
+  therefore reads link-up 0 and reason 1 after reset (inferred; the reason bit is read-only). IRIX's network error check
+  reads the status and, if bits 29 and 28 are both zero, reads the protection register at `0x600010`: nonzero prints
+  "NI Link went down" and panics "Fatal Craylink error"; zero is treated as a link reset by another partition. The
+  stock PROM writes one to the protection register at initialisation, never sets status bits 30:28 (they are read-only), polls
+  link-up for one second and prints "Local hub NUMAlink is down." when it stays zero. A real single-module Origin 200
+  prints that line and "Found 1 objects (1 hubs, 0 routers)" (public linux-mips capture, 2017). Rating: established for
+  the code paths (disassembly of IRIX 6.5.30 and PROM 6.156), inferred for the register value; reading `0x600000` on a real
+  peerless Origin 200 would settle it.
+- **Interrupt.** The unit raises one interrupt, the network-interface error, on the processor interface's second pending
+  bank (see [Hub interrupts](../hub/README.md#interrupts-to-the-processor): level 126 for the local node, 103 plus slice
+  for remote). On a single-node machine no network error can occur. IRIX counts the link-reset bit of the port error
+  register as fatal and expects it to raise this interrupt if left set. Rating: software expectation.
+- **Vector operations.** The sequence IRIX and the PROM use is under
+  [How software launches a vector operation](#how-software-launches-a-vector-operation), including the retry counts and
+  the software error codes.
+- **Reset.** The error registers' reset values are undefined in the header; the hardware leaves them undefined at reset.
+  Unknown: link reset, warm reset and forced eight-bit mode, and which registers survive a link reset; settled by a Hub
+  specification or a capture of a link reset on hardware.
+- **DMA.** The unit is not a DMA engine; it carries coherent remote traffic, including DMA requests that entered through
+  another node's I/O path. The ageing registers describe how requester classes are prioritised when a fabric is present.
+
+## Byte order, revisions, errata and wiring
+
+- Byte order: registers are 64 bits wide and accessed whole; no byte-order behaviour is stated. Unknown for narrower
+  accesses; would be settled by a Hub specification.
+- Revisions and errata: the kernel's power-fail workaround switches the link width (named in [Left out](#left-out)); no other
+  erratum is known. Unknown whether the unit differs between Hub revisions; would be settled by a Hub revision guide.
+- Board wiring: the port is the Hub's CrayLink connector, to a router or to a peer Hub directly on an Origin 200 pair;
+  see the router pages ([router](../router/README.md)).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [registers-extra.md](registers-extra.md#registers) and [the Hub register reference](../hub/registers.md) |
+| reset values | Unknown: the header gives none and the census reads some; the IRIX register description's values are in [the Hub register reference](../hub/registers.md); settled by a Hub specification or a read of each register before firmware writes it ([What stays open](#what-stays-open)) |
+| bring-up sequence | [Behaviour notes](#behaviour-notes) and [How software launches a vector operation](#how-software-launches-a-vector-operation) |
+| interrupts | [Behaviour notes](#behaviour-notes) |
+| DMA and descriptor formats | Not applicable: the unit carries request and reply packets and has no descriptors or DMA engine ([Behaviour notes](#behaviour-notes)) |
+| byte order | [Byte order, revisions, errata and wiring](#byte-order-revisions-errata-and-wiring) |
+| error behaviour | [Hub error handling: II and NI error latches](../hub/README.md#ii-and-ni-error-latches) and [Behaviour notes](#behaviour-notes) |
+| timing and ordering | [How software launches a vector operation](#how-software-launches-a-vector-operation) |
+| revision differences | [Byte order, revisions, errata and wiring](#byte-order-revisions-errata-and-wiring) |
+| software expectations | [Behaviour notes](#behaviour-notes) |
+| pixel formats and arithmetic | Not applicable: the unit carries packets and never interprets pixel data |
+| algorithms | Not applicable: no hash or CRC at register level; the routing tables are plain lookup tables ([Added from the public header](#added-from-the-public-header)) |
+| errata and driver workarounds | [Byte order, revisions, errata and wiring](#byte-order-revisions-errata-and-wiring) |
+| board wiring | [Byte order, revisions, errata and wiring](#byte-order-revisions-errata-and-wiring) |
+
+Checklist: complete
+
 ## What stays open
 
 - The access type and reset value of every register in this interface. The public header gives

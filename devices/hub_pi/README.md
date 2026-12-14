@@ -98,6 +98,74 @@ kernel writes while it services one, is on [interrupt-delivery.md](../hub/interr
   sequences. The binaries are not in this checkout, so none of those readings is re-derived here. They
   are leads for the next pass over the shipped images.
 
+## Behaviour notes
+
+Ratings: software expectations from the public IRIX, Linux and OpenBSD sources and shipped binaries unless stated.
+
+- **Lines to the processor.** The Hub drives five of the processor's six external interrupt lines: line 0 (Cause bit 10)
+  follows any unmasked bit of pending bank 0, line 1 (bit 11) bank 1 and the cross-call sources, line 2 (bit 12) the
+  real-time comparator, line 3 (bit 13) the profiling comparator, line 4 (bit 14) the Hub error-pending register gated by
+  the processor's error mask. Line 5 is the processor's own count and compare. All five are level-triggered: they follow
+  pending and mask state and drop when software clears the last visible pending bit. Stated identically by the IRIX header
+  and by Linux's and OpenBSD's setup code (established as a software expectation).
+- **Device to Hub path.** A device raises a level at a Bridge; the Bridge writes the crosstalk view of the interrupt-modify
+  register (bit 47 set, destination node at bit 38, offset `0x0180_0090`); the write sets pending bit `n` when it carries
+  bit 8 and clears it without. Linux and OpenBSD compute the same constant independently. That a write to the register does
+  nothing else is not stated.
+- **Masked service.** OpenBSD's handler reads the pending bank and mask, writes the mask back with every pending bit removed,
+  services them and restores the mask; Linux does the same to stop recursion. A model that ignores mask writes while an
+  interrupt is in service breaks both.
+- **Boot state.** OpenBSD writes zero to all four mask registers early and then reads both pending registers; Linux builds up
+  from zero. A zero reset of the masks agrees with both (inferred). Linux then sets the I/O interface's crosstalk timeouts,
+  enables the counter interrupt for both processors, disables profiling, zeroes the counter and clears both counter-pending
+  bits; every one of those must accept a write with no unlock.
+- **A compare written at or behind the counter waits for the wrap.** The IRIX 6.5.30 miniroot quiesces a secondary
+  processor's ticks by writing the compare to zero while the counter is high, and depends on the silence that follows;
+  a model that fires a passed compare at once storms both processors. Real machines boot this IRIX, so the hardware lets a
+  passed compare wait for the wrap. Rating: software expectation, inferred from guest dependence, reproduced in two
+  configurations; not a hardware measurement.
+- **Present and enabled registers.** CPU present (`0x40`, `0x48`) and enable (`0x50`, `0x58`) are read in one place in
+  Linux's IP27 code (bit 0 of each, printed). Present is hardware-sensed state that no firmware writes, so it must report
+  the node's real population. The 6.156 IP27 PROM never stores a nonzero value to an enable register and IRIX 6.5.30
+  only reads them; the PROM can disable a processor by clearing its enable (published power-on diagnostics manual
+  108-0161-002, section 2.1.1). Inferred: hardware presents the enable set at reset for a populated processor.
+  Unknown: whether a strap or the module controller sets it, and the reset value; settled by a Hub specification or a read
+  before any firmware write.
+- **Error handling in Linux.** Its bus-error setup clears the error-pending bits for the faulting processor, zeroes that
+  processor's error mask, spool address and spool size (disabling spooling) before printing.
+- **Where the rate comes from.** See [The real-time counter rate](#the-real-time-counter-rate).
+
+## Errata, byte order, revisions and wiring
+
+- Errata: no PI erratum is published; the revision-gated kernel workaround writes a memory-controller register
+  ([hub README, errata](../hub/README.md#errata-and-driver-workarounds)).
+- Byte order: all registers are 64 bits; no byte-order behaviour is stated. Unknown for narrower accesses; would be settled
+  by a Hub specification.
+- Revisions: see [Revision differences](../hub/README.md#revision-differences); no PI-specific difference is known.
+- Board wiring: the five processor interrupt lines above; Bridge pin levels are in
+  [interrupt-delivery.md](../hub/interrupt-delivery.md#carrier-bridges-which-levels-and-how-intb-reaches-the-bridge).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [registers-extra.md](registers-extra.md#registers) and [Hub register inventory](../hub/README.md#pi-processor-interface) |
+| reset values | Unknown: the header gives none for the registers it adds; the census registers carry the IRIX register description's values in [the Hub register reference](../hub/registers.md); settled by a Hub specification or a read of each register on a live Hub before firmware writes it |
+| bring-up sequence | [Behaviour notes](#behaviour-notes) (boot state) and the [Hub access sequences](../hub/README.md#access-sequences-established-unless-marked) |
+| interrupts | [Behaviour notes](#behaviour-notes) and [interrupt-delivery.md](../hub/interrupt-delivery.md) |
+| DMA and descriptor formats | Not applicable: the interface forwards processor requests and holds interrupt, timer and error state; it has no DMA engine |
+| byte order | [Errata, byte order, revisions and wiring](#errata-byte-order-revisions-and-wiring) |
+| error behaviour | [Hub error and interrupt handling](../hub/README.md#error-and-interrupt-handling-established-unless-marked) |
+| timing and ordering | [real-time-counter.md](../hub/real-time-counter.md) and [Behaviour notes](#behaviour-notes) (compare behind the counter) |
+| revision differences | [Hub revision differences](../hub/README.md#revision-differences) |
+| software expectations | [Behaviour notes](#behaviour-notes) |
+| pixel formats and arithmetic | Not applicable: the graphics registers are flow-control credits and counters ([Graphics credit block](#graphics-credit-block)), not pixel data |
+| algorithms | Not applicable: no hash, CRC or filter; the counter and compares are in [real-time-counter.md](../hub/real-time-counter.md) |
+| errata and driver workarounds | [Errata, byte order, revisions and wiring](#errata-byte-order-revisions-and-wiring) |
+| board wiring | [Errata, byte order, revisions and wiring](#errata-byte-order-revisions-and-wiring) |
+
+Checklist: complete
+
 ## Open
 
 - **Reset values** of every processor interface register: unknown. A read of each register on a live

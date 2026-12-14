@@ -152,6 +152,62 @@ slot = 2 - bit 7, so bit 7 clear is slot 2 and set is slot 1; bits 7:4 are also 
 four-I/O configuration uses a second table (slots 6 down to 1 for values 2 to 7). Bits 7 to 3 are not the slot: they are the core clock test, core clock, network sync, flash-ready
 and I2C interrupt bits (see the register reference). The register is read-only to software. The PROM's park and wake-up paths do not read this register ([node numbering](../../platforms/ip27/prom-node-numbering.md)), so no parking rule keyed to it exists in held software: a model can leave a third node's processor parked by the same mechanism as the second's. Unknown: whether any hardware beyond slot decoding reads it.
 
+## Behaviour notes
+
+Ratings: software expectations from IRIX source, shipped binaries and public Linux and OpenBSD code unless stated.
+
+- **Console choice depends on the junk-bus UART's presence test.** The firmware's console-selection routine treats this port as
+  the highest-priority console and moves on only when its presence test fails, so a model that lets the test pass by
+  accident (returning the last value written, or a general fallback over the range) silently redirects the console.
+  Software expectation.
+- **Indicator registers.** The one-register-per-processor indicator writes carry the firmware's progress and failure codes (one
+  byte codes: progress `0x00` to `0x60` in boot order, failures `0x81` to `0xb5`) as a single 64-bit store with no
+  read-modify-write; the firmware's character-wait routine reuses the register to flash a pattern against the base `0x80`.
+  OpenBSD and Linux write the same address for unrelated purposes (initialising on-board devices, enabling an ethernet
+  transceiver), so a value seen there is not necessarily a fault. Software expectation; the register is write-only.
+- **Flash ready.** Software that polls the flash-ready bit of `MD_SLOTID_USTAT` before a flash access waits forever if it
+  reads clear (inferred); the IRIX flash programmer does not use the bit (see [Boot flash access](#boot-flash-access)).
+- **Interrupts and errors.** Memory and directory single-bit errors, the error latches and the interrupt levels they use are
+  in the [Hub error handling](../hub/README.md#md-error-latches); the memory-controller sizing and refresh sequence is
+  [memory-sizing-and-init.md](memory-sizing-and-init.md).
+- **Banks.** A node has memory banks sized by `MD_MEMORY_CONFIG` fields; the PROM probes each bank and trusts the register
+  only after probing (see [memory-sizing-and-init.md](memory-sizing-and-init.md#the-bank-size-probe-mdir_config)). What an
+  access beyond a bank's populated size does once sizes are final is open (below).
+
+## Byte order, DMA, revisions, errata and wiring
+
+- Byte order: registers are 64 bits. The boot flash is read with word or doubleword loads (bytes contiguous) and written with
+  doubleword stores whose chip offset is multiplied by 8 and only the low byte reaches the chip; an Origin 200 board wires
+  the chip's address and data lines reversed and the programmer reverses them back ([Boot flash access](#boot-flash-access)).
+- DMA: the unit is the memory target of DMA and block transfers and has no descriptor engine; the engines are in
+  [bte.md](../hub/bte.md).
+- Revisions and errata: none specific to this unit; see the Hub's [revision differences](../hub/README.md#revision-differences)
+  and [errata](../hub/README.md#errata-and-driver-workarounds). Unknown whether any exist beyond those; would be settled
+  by a Hub revision guide.
+- Board wiring: slot, flash and I2C bits are in [Slot identity](#slot-identity-md_slotid_ustat-0x220048-what-it-holds-for-each-node-of-a-module)
+  and the one-wire bus in [One-wire control](#one-wire-control-md_mlan_ctl-microlan-nic).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [registers-extra.md](registers-extra.md#registers) and [the Hub register reference](../hub/registers.md) |
+| reset values | Unknown: the header states none and the census reads most registers without a reset; the IRIX register description's values are in [the Hub register reference](../hub/registers.md); settled by a Hub specification or a read of each register before firmware writes it ([What stays open](#what-stays-open)) |
+| bring-up sequence | [memory-sizing-and-init.md](memory-sizing-and-init.md) |
+| interrupts | [Behaviour notes](#behaviour-notes) |
+| DMA and descriptor formats | [Byte order, DMA, revisions, errata and wiring](#byte-order-dma-revisions-errata-and-wiring) |
+| byte order | [Boot flash access](#boot-flash-access) |
+| error behaviour | [Hub error handling: MD error latches](../hub/README.md#md-error-latches) |
+| timing and ordering | [memory-sizing-and-init.md](memory-sizing-and-init.md#what-is-and-is-not-hardware-assisted) and [config-write-timing.md](../hub/config-write-timing.md) |
+| revision differences | [Byte order, DMA, revisions, errata and wiring](#byte-order-dma-revisions-errata-and-wiring) |
+| software expectations | [Behaviour notes](#behaviour-notes) |
+| pixel formats and arithmetic | Not applicable: the unit holds memory, directory and flash state, not pixel data |
+| algorithms | [memory-sizing-and-init.md](memory-sizing-and-init.md#the-bank-size-probe-mdir_config) for the bank size probe |
+| errata and driver workarounds | [Byte order, DMA, revisions, errata and wiring](#byte-order-dma-revisions-errata-and-wiring) |
+| board wiring | [Slot identity](#slot-identity-md_slotid_ustat-0x220048-what-it-holds-for-each-node-of-a-module) |
+
+Checklist: complete
+
 ## What stays open
 
 - The access type and reset value of every register in this unit. The census reads most of them and

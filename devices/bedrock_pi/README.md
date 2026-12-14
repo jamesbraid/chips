@@ -197,6 +197,65 @@ Each processor has a control register and two counters. The control register hol
 for each counter. The counters are 40 bits wide. On overflow a counter wraps to zero, sets its own overflow bit and sets
 the performance overflow bit in bank 1. The header does not list the events or the mode encodings.
 
+## Bring-up and software expectations
+
+What the consumers do, in order. Every item is a software expectation from public Linux and OpenBSD code unless it names a
+shipped binary; none is a hardware measurement.
+
+- OpenBSD reads its slice from the CPU number register, reads region present and cached-alias size through the local
+  form (and only prints them), writes zero to all four masks of PI0 and reads both pending banks, then does the same for
+  PI1 through the node-named window. It then writes region present to all ones and cached-alias size to zero on both
+  interfaces, launches the other processors through the PROM entry, and at every priority change rewrites the running
+  processor's two masks and reads the pending banks back (`ip27_machdep.c`, OpenBSD 2df91d80c1).
+- At run time OpenBSD clears a widget interrupt by a modify write of its bit through the processor's own interface
+  followed by a pending read, and sends an inter-processor interrupt with a modify write of `0x100 | (7 + slice)` to the
+  target's interface.
+- The out-of-tree Linux MIPS port clears pending bank 0 bits 0 to 12 and 63 and bank 1 bits 39 to 63 at init, enables
+  both real-time interrupts, zeroes the counter and arms compare A for every clock event.
+- The Itanium port zeroes all eight masks of both interfaces, clears every set pending bit and the error registers, and
+  when it blocks an interrupt spins until the mask reads back the written value, so a mask that discards writes would
+  hang it.
+- The PROM 6.210 startup path reads a per-position startup scratch word before failed-start recovery. It does not read
+  the processor-number register or a presence field; the observation names the firmware consumer, not a reset value.
+  Rating: software expectation from disassembly.
+- Processor launch, enable and NMI use: [Answers at a glance](#answers-at-a-glance) and the linked multiprocessor-start page.
+
+## Ordering and interrupt line behaviour
+
+- The pending-modify register takes a value with bit 8 set to set the named bit and clear to clear it, with bit 6
+  choosing the bank. Bits 54, 55, 62 and 63 of bank 1 cannot be changed this way. Whether a crosstalk write with bit 8
+  clear can clear a bit is not excluded by the header. Rating: the header's description is established as the header's
+  claim; consumers rely on it (software expectation).
+- A crosstalk write to the node-named pending-modify address carries the same value word a processor would write.
+- Each processor's level-2 line follows pending bank 0 and mask 0, level 3 follows pending bank 1 and mask 1 (with the
+  remap for the low half), the timer line follows the real-time pending bit and enable, and the error line follows the
+  error pending bits and mask, all recomputed on every change. Rating: inferred; no header or consumer states
+  edge-versus-level, and the Origin 200 Hub's lines are the structural precedent.
+- Which mask pair a processor uses is its slot bit, and which interface, bit 1 of its slice. Every consumer selects by
+  those bits. That the local form always resolves to the requester's own interface is a consumer expectation that no
+  header states (inferred).
+- The UART pending bit (bank 0 bit 4) is raised by the node's L1 UART; whether silicon sends it to both interfaces or one is
+  unknown (no public source). Settled by: a read of both interfaces' pending banks during a UART interrupt on hardware.
+
+## Errata and driver workarounds
+
+- Offsets `0x80` and `0x88` are used by the Itanium port as inter-processor interrupt registers and are not in the MIPS
+  header's register set; they are retained as consumer observations (see [Answers at a glance](#answers-at-a-glance)).
+- The Itanium port's mask read-back spin (above) is the only workaround in the consumers; why it is needed is not stated, and whether hardware
+  needs it is unknown.
+- No erratum for this unit is published. Unknown: whether any exists; would be settled by a Bedrock revision guide.
+
+## Byte order, revisions and wiring
+
+- Byte order. Every register is 64 bits and no consumer accesses one in halves, so no byte-order behaviour is
+  recorded. Unknown: how a sub-doubleword access is handled; would be settled by a Bedrock specification or a hardware read
+  of a PI register at a narrow width.
+- Revisions. Unknown: whether the PI differs between Bedrock revisions; the revision register is in the
+  [local block](../bedrock_lb/README.md), and no PI field is known to change; would be settled by a Bedrock specification or reads of one
+  PI register on two Bedrock revisions.
+- Board wiring. The unit is inside the Bedrock; its pins are the two processor buses. The mapping of slot A and B and
+  interface 0 and 1 to processors is under [Processor identity and presence](#processor-identity-and-presence).
+
 ## What is unknown
 
 - Reset values of every register. The header gives none.
@@ -215,3 +274,24 @@ the performance overflow bit in bank 1. The header does not list the events or t
 A Bedrock specification, or a read of the interface's registers on hardware after PROM hand-off, would settle the reset
 values and the access modes. A logic analyser on the processor bus during a stalled graphics store would settle the
 flow-control interrupt. None of these is held or requested.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers](registers.md#registers) |
+| reset values | [Access and reset](#access-and-reset) |
+| bring-up sequence | [Bring-up and software expectations](#bring-up-and-software-expectations) |
+| interrupts | [Interrupt banks and masks](#interrupt-banks-and-masks) |
+| DMA and descriptor formats | Not applicable: the interface forwards processor requests and holds interrupt, timer and error state; it has no DMA engine and no descriptors |
+| byte order | Unknown: how a sub-doubleword access is handled; would be settled by a Bedrock specification or a narrow-width read of a PI register on hardware |
+| error behaviour | [Error capture](#error-capture) |
+| timing and ordering | [Ordering and interrupt line behaviour](#ordering-and-interrupt-line-behaviour) |
+| revision differences | Unknown: whether the PI differs between Bedrock revisions; would be settled by a Bedrock specification or reads of one PI register on two Bedrock revisions |
+| software expectations | [Bring-up and software expectations](#bring-up-and-software-expectations) |
+| pixel formats and arithmetic | Not applicable: the graphics registers are flow-control credits and counters, not pixel data ([Graphics credits](#graphics-credits)) |
+| algorithms | Not applicable: no hash, CRC or packet filter; the counters and compares are described in [Real-time clock and profiling](#real-time-clock-and-profiling) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Byte order, revisions and wiring](#byte-order-revisions-and-wiring) |
+
+Checklist: complete

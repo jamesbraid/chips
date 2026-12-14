@@ -237,6 +237,45 @@ The Origin 3000 architecture book says the interface refreshes about every 8 mic
 the clock rate that would reconcile them is inferred. The conflict is unresolved. Refresh progression is not a
 property the header describes beyond the threshold and the enable bit.
 
+## Bring-up and software expectations
+
+- Refresh is off after reset, so firmware's first DIMM operation is a mode-register write (the header states the reset
+  value; the sequence is a software expectation). Then it sizes and tests memory with the self-test sequence below.
+- The stock IP35 PROM uses performance counter 0 as a software lock word during its memory-copy phase (claim and release
+  bits around a per-processor table check) and the Itanium port uses it the same way. The register is plain storage for
+  that purpose; nothing counts into it. Rating: software expectation from PROM disassembly.
+- The current-cell register selects which regions may reach the node's Hub-special registers; with a region's bit clear
+  the local and remote register windows are denied. Its reset value is unknown, and a zero reset would make the L1 UART
+  unreachable through the remote window OpenBSD uses. Settled by a trace of the PROM's writes to `0x780000` or a read after
+  PROM hand-off.
+- The queue-size register's write during bring-up with its default value is described above.
+
+## Timing and ordering
+
+- Refresh: the header's threshold is 3125 clocks; see [Refresh](#refresh) for the unresolved disagreement with the
+  architecture book.
+- Self-test: the firmware's deadline for done is inferred at about 625 ms; no source gives the engine's duration.
+- Directory and ECC backdoors take effect on the write; nothing held states a settling time. Unknown; would be settled by a
+  hardware trace of a backdoor write followed by a read.
+
+## DMA
+
+The unit is the memory and directory target of DMA and block transfers and is not itself a bus master or a descriptor
+engine. Rating: inferred (the datasheet's statement; no public source says otherwise).
+
+## Byte order and revisions
+
+- Register and backdoor words are 64-bit. The backdoor ECC carriers are accessed in byte lanes whose addressing follows the
+  big-endian layout (`^ 7` byte carriers); the details are in [Backdoors into the directory and the ECC](#backdoors-into-the-directory-and-the-ecc).
+- Revisions. Unknown: whether the unit differs between Bedrock revisions; the revision register is in the
+  [local block](../bedrock_lb/README.md); would be settled by a Bedrock specification or reads on two revisions.
+
+## Errata and driver workarounds
+
+- The header's issue-block debug selector width conflict (prose says three bits, both endian layouts declare two) is
+  recorded under [Known gaps](#known-gaps-and-what-would-settle-them).
+- No Bedrock MD erratum is published. Unknown: whether any exists; would be settled by a Bedrock revision guide.
+
 ## Known gaps and what would settle them
 
 - Field positions of the miscellaneous error words and the protocol error record. Route: the header's field
@@ -250,3 +289,24 @@ property the header describes beyond the threshold and the enable bit.
   hardware counter specification or a matching-revision measurement.
 - Refresh interval: the 3125-cycle threshold against the book's 8 microseconds. Route: the Bedrock clock rate from
   a specification, or a measurement of refresh traffic.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers](registers.md#registers) and the [chip page](../bedrock/README.md) |
+| reset values | [Reset](#reset) |
+| bring-up sequence | [Bring-up and software expectations](#bring-up-and-software-expectations) and [Self-test](#self-test-software-expectation) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | [DMA](#dma) |
+| byte order | [Byte order and revisions](#byte-order-and-revisions) |
+| error behaviour | [Error records and check codes](#error-records-and-check-codes) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | Unknown: whether the unit differs between Bedrock revisions; would be settled by a Bedrock specification or reads of one register on two revisions |
+| software expectations | [Bring-up and software expectations](#bring-up-and-software-expectations) |
+| pixel formats and arithmetic | Not applicable: the unit holds memory, directory and ECC state, not pixel data |
+| algorithms | [Error records and check codes](#error-records-and-check-codes) for the SECDED codes, and [Directory state and the protocol](#directory-state-and-the-protocol) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Banks and sizes](#banks-and-sizes) for the DIMM positions and bank selection |
+
+Checklist: complete

@@ -452,8 +452,11 @@ Evidence, store sites in the 6.5.22 and 6.5.30 kernels, and the register-by-regi
 ## Reset expectations
 
 Established: `hub_error_init` and `hubii_eint_init` re-arm the error system from scratch (they do not read a register to compare
-it with a reset value). Unknown: reset values of every register. No held code reads a register before writing it except to
-read-modify-write.
+it with a reset value). Reset values: the register table carries a system reset initial value for each register that the IRIX
+software's register description states one for (the entry cites it; the same table is in the IP27 PROM 6.156 image), graded as
+that entry says; every other reset value is unknown. No held code reads a register before writing it except to
+read-modify-write, so no firmware read exposes a reset value. Settled by: a Hub specification, or a read of the unwritten
+registers on a node controller before the PROM runs.
 
 ## Error reporting for a refused or timed-out uncached write (and read)
 
@@ -1959,6 +1962,68 @@ Ratings: **established** from the IRIX 6.5.7 PROM and kernel source (written in 
   checks content only through the CRC and the `IP27` or `IP31` substring.
 - **Not read.** The Hub-board part's own manufacturing content beyond those fields, and the Origin 300 equivalent (see the Bedrock page).
 
+## Bring-up and software expectations
+
+The sequences are under [Access sequences](#access-sequences-established-unless-marked) (identity, timer, error
+initialisation, error clear, router access, junk bus) and the routine readings below. The node-number change and what
+protects it are in [config-write-timing.md](config-write-timing.md); the one-wire identity read is
+[below](#reading-the-nodes-one-wire-identity). What the kernel and PROM expect, in short (software expectation, from
+disassembly and, where named, IRIX source):
+
+- `get_nasid` reads the node number from `0x600000` bits 16:8, `get_hub_chiprev` reads the chip revision from bits 7:4,
+  `get_slice` reads `0x20`; `hub_error_init` clears, writes the masks, reads the error stack addresses and connects the PI
+  error interrupt; `hub_rtc_init` enables the real-time interrupts and disables profiling.
+- The PROM's discovery uses the Hub's one-wire identity to tell a node reached by two routes from two nodes.
+
+## Timing and ordering
+
+A configuration write (node number, cached-alias size, region present, memory configuration) takes effect with no stated
+latency or ordering rule in any held document; the PROM serialises a node-number change itself (rendezvous, uncached
+mapping, flush, three writes between `sync` instructions, delays) and IRIX writes the others once at `mlreset` with plain
+stores. See [config-write-timing.md](config-write-timing.md) and
+[runtime-address-decode-changes.md](runtime-address-decode-changes.md). Timer, counter and compare ordering is in
+[real-time-counter.md](real-time-counter.md); the interrupt modify and pending ordering is in
+[interrupt-delivery.md](interrupt-delivery.md).
+
+## DMA and byte order
+
+- Incoming widget DMA is one fixed identity transform in the Hub (the node number rides in the address as a processor would
+  form it); any mapping or byte swap is the widget's (the Bridge's), see
+  [Incoming DMA](io-interface.md#incoming-dma-how-a-widgets-memory-address-reaches-node-memory). Established from the IRIX
+  6.5.7 Crosstalk address header as a software expectation.
+- The block transfer engines are the Hub's own DMA engines: [bte.md](bte.md#dma-interrupts-and-byte-order).
+- Byte order: registers are 64 bits wide and accessed whole by every consumer read; no Hub byte-swap mode is known
+  (inferred from absence in the register set). Unknown: behaviour of sub-doubleword accesses, which no consumer examined
+  issues; would be settled by a Hub specification.
+
+## Revision differences
+
+Software expectation (kernel disassembly and IRIX source): the chip revision, a four-bit field of `0x600000`, gates
+behaviour. `per_hub_init` compares it with 5 and 6 and writes a workaround register (`0x2000e0`) when it is below 5, or 5
+with a tunable set; the block-transfer clear routine picks one transfer mode below revision 5 and another from revision 5 up;
+zero-fill transfers are used only from revision 2.3 (a "version 2.3 or better" string, the mapping from the field to a
+version being the public header's, inferred); and the kernel appears to stop the block transfer engines of a hub older than
+revision 5 when a push from a thread completes (inferred). Which revision introduced which fix is not stated; a Hub revision guide would settle it.
+
+## Errata and driver workarounds
+
+- `HUB_REV_WAR_CTRL` (`0x2000e0`): written with bits 12:8 set to 1 for hub revisions below 5, or revision 5 with the
+  kernel tunable `enable_poq_war` set. The field's meaning is not read (the name suggests an outgoing-queue workaround,
+  inferred).
+- `hub_ifdr_fix_value`: before rewriting the I/O FIFO depth register the kernel polls two queue-depth registers (`0x2000d0`,
+  `0x2000d8`) until bits 23:17 read zero, saving the value on a time-out. Inferred reading: rewriting the depth while
+  requests are queued is unsafe.
+- The kernel's block-transfer error handler was meant to load the control register but a mistyped pointer scales the offset
+  and the load never reaches the register (the same in 6.5.5 and 6.5.7); see [bte.md](bte.md#programming-completion-and-errors).
+- The PI write-buffer time-out comes up at one value, the PROM sets another and the kernel writes different ones for
+  systems with a metarouter (see [Open](#open)).
+
+## Board wiring
+
+- The Hub's interrupt pins on the Bridge and carrier boards: [interrupt-delivery.md](interrupt-delivery.md#carrier-bridges-which-levels-and-how-intb-reaches-the-bridge).
+- Widget numbers on a direct Hub-to-Bridge link: [io-interface.md](io-interface.md#widget-numbers-on-a-direct-hub-to-bridge-link).
+- Junk bus (I2C, LED, UART) and the one-wire bus: [Reading the node's one-wire identity](#reading-the-nodes-one-wire-identity).
+
 ## Open
 
 Graded entries; each ends with the route that would settle it. Collected in [questions/README.md](../../questions/README.md).
@@ -1980,6 +2045,27 @@ Graded entries; each ends with the route that would settle it. Collected in [que
 - **Router vector access.** Inferred end to end (`vector_*_node`). Next: read the three routines in full and the router strings.
 - **PROM images beyond the CPU PROM.** The I/O-board PROM (`io6prom.img`) and the IP35 PROM reach Hub-class registers through
   the same windows but are not in this census (the IP35 PROM belongs to the Bedrock page).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register inventory](#register-inventory) |
+| reset values | [Reset expectations](#reset-expectations) |
+| bring-up sequence | [Bring-up and software expectations](#bring-up-and-software-expectations) |
+| interrupts | [Interrupts to the processor](#interrupts-to-the-processor) and [interrupt-delivery.md](interrupt-delivery.md#the-registers) |
+| DMA and descriptor formats | [DMA and byte order](#dma-and-byte-order) |
+| byte order | [DMA and byte order](#dma-and-byte-order) |
+| error behaviour | [Error and interrupt handling](#error-and-interrupt-handling-established-unless-marked) and [Error reporting for a refused or timed-out uncached write](#error-reporting-for-a-refused-or-timed-out-uncached-write-and-read) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [Routines of the IP27 kernel that touch the node controller](#routines-of-the-ip27-kernel-that-touch-the-node-controller) |
+| pixel formats and arithmetic | Not applicable: the Hub carries memory, I/O and network traffic and never interprets pixels |
+| algorithms | [Reading the node's one-wire identity](#reading-the-nodes-one-wire-identity) for the one-wire search and CRC-8 the PROM runs; the Hub has no other algorithmic block at register level |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
 
 ## Used by
 

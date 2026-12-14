@@ -1,7 +1,10 @@
 # Synergy (Itanium processor-bus ASIC, SN1 IA-64 node)
 
-Mode: **no-spec**. No Synergy specification is held; every fact is from SGI's own Linux platform code for the SN1 IA-64
-node, so offsets and access sequences are `established` as software expectations and meanings are graded where each is
+Also called: the processor bridge logic or bridge ASIC (SGI's patents), the "synergy bridge chip" (Bedrock patent), the
+Itanium bus bridge; the SN1 IA-64 node's front-side-bus controller with the 64 MB L4 (bridge cache). Its Linux register prefix is `SYN`.
+
+Mode: **no-spec**. No Synergy specification is held. Register facts are from SGI's own Linux platform code for the SN1 IA-64
+node; the chip's structure comes from SGI patents that describe the bridge logic (cited where used). Offsets and access sequences are `established` as software expectations and meanings are graded where each is
 stated. The chip's role, placement and the platform around it are in
 [platforms/sn1-ia64/synergy.md](../../platforms/sn1-ia64/synergy.md); the register table is
 [registers.md](registers.md), generated from `registers.toml`.
@@ -17,6 +20,115 @@ stated. The chip's role, placement and the platform around it are in
   registers.
 - Nothing is known of resets or of any register outside those 20 offsets. The questions page lists the routes tried.
 
+## Bring-up
+
+The only bring-up code held is SGI's simulator fake PROM. Per Synergy it writes all ones to the eight vector-mask
+registers, then `FSB_CONFIG` with `(nasid << 16) | (synergy << 9)`; the order and where this sits among the other node
+setup is in [fake-prom.md](../../platforms/sn1-ia64/fake-prom.md#what-it-initialises-in-order) (established as a software
+expectation; the fake PROM is not silicon firmware). The kernel then enables a vector for a processor by setting its bit in
+the A (slot 0) or B (slot 1) mask register and clearing it in the other, as
+[synergy.md](../../platforms/sn1-ia64/synergy.md#register-offsets-the-kernel-and-the-fake-prom-use) describes. What a real
+PROM did, and whether the L4 needed initialising first, is unknown.
+
+## Interrupts
+
+Synergy delivers Bedrock interrupts to the Itanium slots. Software enables vector `v` for slot 0 or slot 1 through the
+vector-mask pairs, with vector `irq = Bedrock pending bit + 64`; the clamped top vector is 182. Vectors 65 and 182 stand
+for groups of pending bits. The grades, the two kernel numbering disagreements and the handlers are in
+[synergy.md](../../platforms/sn1-ia64/synergy.md#register-offsets-the-kernel-and-the-fake-prom-use) and its 2.4-series
+table. The patent describing the bridge logic says the Bedrock local block keeps 128 single-bit interrupt-pending flops,
+encodes the highest priority level, and the bridge's processor interface issues one interrupt transaction on the bus at
+that level, with a per-processor ID register; it signals completion before the next. The patent calls the part bridge logic
+and names Synergy only in passing, so this is inferred for Synergy
+(US 6,751,705 B1, "Cache line converter", Solomon et al., filed 2000-08-25, description of the local block and interrupt
+requests). Priority and slot selection when both slots are enabled for one vector are unknown; a Synergy specification
+would settle them.
+
+## Byte order
+
+The same patent says the bridge logic can swap all bytes of cached transfers by a mode bit chosen at reset, and for uncached
+accesses chooses byte order per request from physical address bit 43. That matches the platform page's two views of
+uncached space (swizzled and unswizzled, differing in bit 43) and the `r ^ 4` register layout the kernel uses in the
+unswizzled view
+([synergy.md](../../platforms/sn1-ia64/synergy.md), 2.4-series table, "Uncached space has two views"). Rating: inferred
+that Synergy rather than the Bedrock performs the swap; the patent names the bridge logic, and its text names Synergy only
+in passing. Synergy's own registers are 64-bit, accessed whole (one 64-bit store locally; four 64-bit stores remotely).
+
+## Error behaviour
+
+The patent says errors the bridge logic detects on its Bedrock-side bus each lead to an error interrupt (its table of such
+errors is a figure whose entries the held text does not reproduce legibly), and that a deferred request that later needs an
+error is answered with a hard-error or retry response. On the Bedrock side, the Bedrock raises its own pending bits for
+crossbar, local-block, NACK, clock, correctable and system-controller errors, which the Linux handler for vector 182 reads
+and panics on ([synergy.md](../../platforms/sn1-ia64/synergy.md), table row "Interrupt vectors 65 and 182"). No Synergy
+error or status register is known beyond the two polled write-status offsets. Unknown: the Synergy error and ECC registers
+and their bits; would be settled by a Synergy specification or an SN1 IA-64 PROM image.
+
+## Timing and ordering
+
+- A remote read is one 64-bit load at the offset; a remote write is four 64-bit stores at the offset times four, then a
+  memory fence (`mf.a`); a local write is one 64-bit store then `mf.a`. Established as software expectations (Linux
+  2.4.18 and v2.5.0 `synergy.h`), described at
+  [synergy.md](../../platforms/sn1-ia64/synergy.md#register-offsets-the-kernel-and-the-fake-prom-use).
+- PIO write barrier: after a read of the Bedrock revision register, the kernel polls `0x330` (Synergy 0) or `0x338`
+  (Synergy 1) until it is nonzero, sleeping 5 microseconds per pass. Which register serves which Synergy is stated in the
+  kernel code; the comment says it waits for the write status to clear, so the polarity is unsettled (see the platform
+  page).
+- The patent says uncached writes to the system are acknowledged on completion, accelerated (write-combining) uncached
+  writes at once, and all uncached operations to the network leave in FIFO order; invalidates and interventions arrive in
+  FIFO order. Rating: inferred for Synergy (as above).
+- Synergy's bus interface runs at 200 MHz and its processor-side logic and the L4 at 133 MHz in the patent's embodiment;
+  inferred, and not a shipped-clock claim.
+
+## Reset values
+
+Unknown: no reset value of any Synergy register is stated anywhere held; the fake PROM that writes the only known
+power-on state is simulator-only; would be settled by a Synergy specification, an SN1 IA-64 PROM image, or a read of an
+unconfigured Synergy.
+
+## Revision differences
+
+Unknown: no Synergy revision, part number or ID register is known; the Linux code for v2.5.0 through v2.5.72 uses one
+register set, with the 2.4.16 and 2.4.18 patch series adding `0xae0`, `0x330` and `0x338`; would be settled by a Synergy
+specification or a PROM image that reads an ID.
+
+## Errata and driver workarounds
+
+- The kernel's cache flush routine exists because the Synergy's `fc` implementation purges all other caches but not its
+  own L4; software walks all eight L4 ways through `0xae0`. Established as the code's behaviour, inferred as the reason;
+  see [synergy.md](../../platforms/sn1-ia64/synergy.md#further-facts-from-the-24-series-patches-and-unread-v250-headers).
+- The v2.5.0 and 2.4.18 kernels disagree on how a vector above 127 maps back to a pending bit; the v2.5.0 form clears a
+  different bit than raised the interrupt (a kernel defect, not a hardware erratum), same page.
+- The Linux header itself says vectors 65 and 182 are "not strictly accurate".
+
+## Not applicable rows
+
+- DMA and descriptor formats: Synergy has no descriptors. Memory and I/O traffic is cache-line transactions between the
+  processor bus and the Bedrock; I/O coherence is kept in the Bedrock according to the patent (inferred as above).
+- Pixel formats and arithmetic: nothing in Synergy handles pixels.
+- Algorithms: the only computation is the L4 way and tag handling, whose software side is in the errata section.
+
 ## Unknowns and why
 
 See [questions/sn1-ia64-synergy-registers.md](../../questions/sn1-ia64-synergy-registers.md).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register map](registers.md#registers) |
+| reset values | Unknown: no source states a reset value; would be settled by a Synergy specification or an SN1 IA-64 PROM image |
+| bring-up sequence | [Bring-up](#bring-up) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | Not applicable: Synergy has no descriptors or DMA engine, it passes cache-line bus transactions between the Itanium bus and the Bedrock (see [Not applicable rows](#not-applicable-rows)) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | Unknown: no revision or ID register is known; would be settled by a Synergy specification or a PROM image that reads one |
+| software expectations | [Platform page](../../platforms/sn1-ia64/synergy.md#register-offsets-the-kernel-and-the-fake-prom-use) |
+| pixel formats and arithmetic | Not applicable: Synergy handles no pixel data |
+| algorithms | Not applicable: no hash, CRC or filter; the L4 way walk is software and is in [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Where it sits](../../platforms/sn1-ia64/synergy.md#where-it-sits) |
+
+Checklist: complete

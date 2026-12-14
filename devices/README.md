@@ -13,13 +13,13 @@
 | [baseio/](baseio/README.md) | BaseIO and BaseIO-G: the XIO I/O board of the Origin 2000 and Onyx2 | Status: research draft, not independently reviewed. |
 | [bcm5701/](bcm5701/README.md) | Broadcom BCM5701 gigabit Ethernet controller on the IO9 | Also searched as: bcm570x, BCM5700 family, Tigon3 (the "tg" or "bge" driver in IRIX), if_tg. |
 | [bcm5704/](bcm5704/README.md) | Broadcom BCM5704 dual-MAC gigabit Ethernet controller (candidate for the Altix 330's "Broadcom Dual GigE"), under tg3 | The Altix 330's two Gigabit Ethernet ports are one dual-function Broadcom part whose number no source read prints... |
-| [bedrock/](bedrock/README.md) | Bedrock | Mode: no-spec (no specification is held for Bedrock; the system-architecture document that was reviewed has no... |
+| [bedrock/](bedrock/README.md) | Bedrock | Also called: the IP35 node controller, the Origin 3000, Origin 300/350, Onyx 350 and Fuel/Tezro hub ASIC (the SN1... |
 | [bedrock_ii/](bedrock_ii/README.md) | Bedrock I/O interface (II) | The I/O interface is the Bedrock's crosstalk port: the unit a crossbar or XBridge talks to, and the unit that... |
 | [bedrock_lb/](bedrock_lb/README.md) | Bedrock local block (LB) | The local block is the Bedrock unit that holds the node's identity and control registers. |
 | [bedrock_md/](bedrock_md/README.md) | Bedrock memory and directory (MD) | The memory and directory unit is the Bedrock's memory controller and coherence directory. |
 | [bedrock_ni/](bedrock_ni/README.md) | Bedrock network interface (NI) | The network interface is the Bedrock's NUMAlink port. |
 | [bedrock_pi/](bedrock_pi/README.md) | Bedrock processor interface (PI) | The processor interface is the Bedrock unit a processor touches first and most. |
-| [bedrock_windows/](bedrock_windows/registers.md) | Bedrock register arrays whose extent is a fact of its own | Runs of consecutive Bedrock registers seen as one array each, so that the end of the run is data. |
+| [bedrock_windows/](bedrock_windows/README.md) | Bedrock register arrays (window views) | Not a chip: this unit lists runs of consecutive Bedrock registers as one array each, so that the end of a run is data. |
 | [bedrock_xb/](bedrock_xb/README.md) | Bedrock internal crossbar (XB) | The crossbar is the switch inside the Bedrock node controller that connects its units to one another. |
 | [bridge/](bridge/README.md) | Bridge and XBridge | Mode: spec-backed (the census is compared with the address maps of the Bridge and XBridge specifications, which... |
 | [cad-duo-pci-card/](cad-duo-pci-card/README.md) | Cad Duo PCI card (030-1155-002) | The Cad Duo is an SGI option board, part 030-1155-002. |
@@ -56,7 +56,7 @@
 | [hub_md/](hub_md/README.md) | Hub memory and directory | The Hub's memory and directory unit is its memory controller and the keeper of the coherence directory. |
 | [hub_ni/](hub_ni/README.md) | Hub network interface | The Hub network interface is the port onto CrayLink, the fabric that joins nodes. |
 | [hub_pi/](hub_pi/README.md) | Hub processor interface | The processor interface (PI) is the Hub block that faces the node's two processors. |
-| [hub_windows/](hub_windows/registers.md) | Hub register arrays whose extent is a fact of its own | Runs of consecutive Hub registers seen as one array each, so that the end of the run is data. |
+| [hub_windows/](hub_windows/README.md) | Hub register arrays (window views) | Not a chip: this unit lists runs of consecutive Hub registers as one array each, so that the end of a run is data. |
 | [i8255x/](i8255x/README.md) | Intel 8255x Ethernet controllers (82557, 82558, 82559, 82551; "eepro100", "e100", PRO/100) | The 8255x family is Intel's PCI 10/100 Ethernet controller line. |
 | [ice1724/](ice1724/README.md) | VIA/IC Ensemble ICE1724 (Envy24HT) PCI audio controller | Mode: no-spec (the driver-derived facts below come from the binary; the vendor datasheet in the section after them... |
 | [ics1890/](ics1890/README.md) | ICS1890 Ethernet PHY (Octane base I/O) | The ICS1890 is Integrated Circuit Systems' 10Base-T/100Base-TX PHYceiver, the Ethernet transceiver on the Octane and... |
@@ -132,7 +132,7 @@
 | [shub/](shub/README.md) | SHub (SN2 node controller), SHub 1 and SHub 2 | SHub is the node controller of the Altix 3000 family and its successors (SGI's SN2 platform): one chip per node that... |
 | [shub_ii/](shub_ii/README.md) | SHub 1 I/O interface (II) | The II is the part of SHub 1 that talks to Crosstalk: the unit that processor loads and stores to widgets leave... |
 | [sii680/](sii680/README.md) | Silicon Image SiI680 (PCI0680) ATA/133 controller (Altix 330 DVD-ROM), under pata_sil680 and the old siimage driver | The SiI680 is Silicon Image's PCI to ATA/133 bridge, the Altix 330's DVD-ROM controller. |
-| [synergy/](synergy/README.md) | Synergy (Itanium processor-bus ASIC, SN1 IA-64 node) | Mode: no-spec. |
+| [synergy/](synergy/README.md) | Synergy (Itanium processor-bus ASIC, SN1 IA-64 node) | Also called: the processor bridge logic or bridge ASIC (SGI's patents), the "synergy bridge chip" (Bedrock patent)... |
 | [tigon/](tigon/README.md) | Tigon Ethernet controller: PCI width and the IRIX eg driver contract | The Tigon and Tigon II are Alteon Networks Gigabit Ethernet controllers, sold as the AceNIC and fitted to SGI's IRIS... |
 | [tio/](tio/README.md) | TIO | Mode: no-spec. |
 | [tioca/](tioca/README.md) | TIOCA | Mode: no-spec. |

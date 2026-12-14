@@ -138,6 +138,81 @@ The node number for a request with crosstalk bit 47 clear is in bits 39:33 on th
 decodes it. The only public crosstalk memory-address text is the SN0 form with the node in bits 39:32, which is
 stale for the Bedrock, so the routing stays unknown until a second node exists to test it.
 
+## Reset values
+
+Ratings: only local access protection's reset is stated (by the header). Everything else below is the PROM's register
+table, a printed PROM line from a real machine, or an inference; none is a hardware read of a register that firmware
+provably never wrote.
+
+| Register | Value | Rating and source |
+|---|---|---|
+| local access protection | all ones | established as the header's statement |
+| scratch 0 and 1 | 0 | software expectation (the PROM's register table) |
+| widget identification | part `0xc110`, manufacturer `0x036`, revision as the local block | inferred; the manufacturer comes from two public widget tables (OpenBSD and mainline Linux), the chip's own word is unobserved |
+| widget control | port field 0xa, bit 17 clear | observed: the PROM's verbose print on a real Origin 300 shows the hub attached as widget 0xa and link 10 as master |
+| link control and status | `0x3fc0fff6403` on an Origin 300 (data-available select 3) and `0x3fc03ff6403` on a Tezro and an Origin 350 | observed: a PROM line printed early in boot; the word was read after the PROM had run, so it is not a reset value |
+| outbound and inbound widget access, device error mask | unknown | no public source; the PROM writes `0xff01` to the first two (widget 0 and widgets 8 to F), and no store to the device mask was found (disassembly, software expectation, a compressed PROM segment was not decoded) |
+| miscellaneous error mask | `0x111` (widget 0 and both engines enabled) | inferred from the register description and a later chip's recovery write; no source states it |
+| translation entries | unknown | a fresh entry reading widget 0 is a model choice |
+
+Settled by: a read of the three unknown registers after PROM hand-off on an Origin 300, or a Bedrock specification.
+
+## Bring-up and software expectations
+
+- The stock PROM reads link control and status first. Only with bit 13 (link up) set does it read widget 0's identification,
+  accept part numbers `0xd000`, `0xd100` or 0, and write `0xff` to widget-0 offsets `0x84` to `0xbc`; either way it then
+  sets bit 8 of the register. Rating: software expectation, from PROM 6.210 disassembly.
+- Its reset-time assembly writes outbound widget access `0xff01`; its per-node I/O bring-up writes local access protection
+  all ones and both widget-access registers `0xff01`; a later step writes inbound widget access `0xff01` again.
+  Software expectation.
+- IRIX 6.5.30 never writes local access protection or inbound widget access. Its PIO-mode routine saves outbound widget
+  access, writes zero, programs the PIO request buffers and restores the saved value. Unregistering a PCI device clears its
+  device bit and registering one sets it. On stock firmware the widget check never refuses IRIX traffic. Software
+  expectation, from disassembly.
+- OpenBSD constrains DMA to the first 2 GB and writes the bridge's direct-map register with offset 0 and the node's hub
+  widget; the out-of-tree Linux MIPS port does the same with the master widget; the Itanium port puts the node's memory base
+  shifted right by 31 in the offset field. Software expectation, public source.
+- The Itanium port programs, per hub: buffer management, BTE control, a prescaler of `0x1000`, a timeout of `0xff`, the nine
+  request buffers with overflow count 1, NACK counters 0, fire-and-forget 0 and 3 credits, an all-ones error clear, then
+  the interrupt destination; later it writes translation-entry disables (through a macro whose argument order is wrong, so
+  all six land on entry 0) and restores outbound access. Software expectation.
+- The IP35 PROM's own hub block-transfer check is described under [Block transfer engines](#block-transfer-engines).
+
+## Errors and error interrupts
+
+- The II's error interrupt goes to the interrupt-destination register's node and level through hard-coded addresses
+  (`0x1800090` for interface 0 and `0x1a00090` for interface 1); credit and tail timeouts use the same destination.
+  Rating: header, established as the header's claim.
+- Misc error mask: the header says the hub clears each field when an error requires widget 0 or an engine to be shut
+  down, and software sets it by writing one; the companion header's macro comments instead call bits 0, 4 and 8 "shut down
+  due to error". The register description and a later chip's recovery write agree that setting a bit re-enables the source.
+  The vendor's system-level test reads the register after each pass and fails the node when the engine bits are clear. The
+  hardware's reading is unknown; a read after PROM hand-off would settle it.
+- What a refused inbound request produces (error response, discard, interrupt or latch) is unknown. The same read after a
+  refused DMA on hardware, or the II specification, would settle it.
+- The error clear register is write-one-to-clear, so it reads 0 after a write.
+
+## Byte order, revisions and wiring
+
+- Byte order. All registers are 64 bit. DMA byte swap is a bit in the bus address the bridge emits (the out-of-tree port
+  builds it as master widget 63:60, barrier 56, swap 55 and precise 58 over the physical address), so swapping is the
+  bridge's and the address's, not a mode of this unit. Rating: software expectation, public source.
+- Revisions. The widget identification returns the same revision as the local block's revision register (see the
+  [local block](../bedrock_lb/README.md)). The data-available select differs between the IP45 (3) and IP53 (0) in the printed
+  link word. No other difference is known; a Bedrock revision guide would settle it.
+- Board wiring. On an Origin 3000 C-brick the II port is an external Crosstown2 connector
+  (Origin 3000 System Architecture 108-0240-002, p. 2-16), so the link word depends on the cable; see
+  [Crosstown and KTOWN](../crosstown-ktown/README.md).
+
+## Errata and driver workarounds
+
+- The Itanium consumer sets its BTE notification line to all ones and, after a delay, copies length-status into the line
+  itself; its comment says this works around notification failures seen on real SN0 and SN1 hardware. That is the only
+  hardware report; its cause is unknown ([Block transfer engines](#block-transfer-engines)).
+- The Itanium port's translation-entry disable macro has its arguments in the wrong order, so six writes land on entry 0.
+- IRIX clears a device error-mask bit by writing back the old value without it, which does nothing if the register is
+  write-one-to-set as the header says ([Processor PIO and widget access](#processor-pio-and-widget-access)).
+
 ## Open questions and the test that settles each
 
 | Question | What would settle it |
@@ -173,3 +248,24 @@ Independent review of the Bedrock I/O and crossbar additions at chips commit 603
 Resolved after review: devices/bedrock_ii: keep one definition of the four registers named twice
 
 **Cleared:** the 126 field positions, 25 rsvd masks, 16 names and offsets, the manufacturer decode and the 60-bit decode. **Not cleared:** access types of the new registers (inferred), the second-instance crossbar layouts (graded inferred), and the resolution of finding 1.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers](registers.md#registers) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Bring-up and software expectations](#bring-up-and-software-expectations) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | [DMA routing](#dma-routing) and [Block transfer engines](#block-transfer-engines) |
+| byte order | [Byte order, revisions and wiring](#byte-order-revisions-and-wiring) |
+| error behaviour | [Errors and error interrupts](#errors-and-error-interrupts) |
+| timing and ordering | [Block transfer engines](#block-transfer-engines) and [Link control and the PROM's link test](#link-control-and-the-proms-link-test) |
+| revision differences | [Byte order, revisions and wiring](#byte-order-revisions-and-wiring) |
+| software expectations | [Bring-up and software expectations](#bring-up-and-software-expectations) |
+| pixel formats and arithmetic | Not applicable: the unit moves widget and memory traffic and block transfers, never interpreting pixels |
+| algorithms | Not applicable: no hash, CRC or filter; the block transfer engines copy lines and are described in [Block transfer engines](#block-transfer-engines) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Byte order, revisions and wiring](#byte-order-revisions-and-wiring) |
+
+Checklist: complete

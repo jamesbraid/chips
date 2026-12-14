@@ -368,3 +368,28 @@ Public captures: the Onyx2 rack thread (Nekonomicon 16285), "Building an Onyx 20
 17 June 2012), the Higher Intellect vintage wiki page "SGI Origin 200", "What to do with some lonely O350's?"
 (irixnet thread 3009), "Onyx 3000, 12x600MHz, 6GB, dual-pipe IR3 with HD-GVO" (Nekonomicon), the community
 PCA list (happy-yapph.github.io/sgi-pca-numbers).
+
+## Behaviour checklist
+
+The four names are level-converting boards and a cable. They carry another device's protocol and have no registers of their
+own that any shipped software reads, so most rows point at what software sees of the widget behind the link. Other names:
+the XC chip, "crosstown ASIC" (the L1 manual's name for the XBridge end), XIO-over-cable, the Xtown2 or Crosstown2 port.
+
+| Section | Answer |
+|---|---|
+| register map | [Registers on the conversion boards](#registers-on-the-conversion-boards) |
+| reset values | Unknown: whether the XC chip has any software-visible state, so whether it has a reset value; would be settled by the register comparison in [Unknowns and the test that settles each](#unknowns-and-the-test-that-settles-each) |
+| bring-up sequence | [Kernel and PROM have no Crosstown-specific path](#kernel-and-prom-have-no-crosstown-specific-path) |
+| interrupts | Not applicable: no interrupt source, mask or status is named for any of the boards in any manual, header or binary read; interrupts of the pipe reach the host as the widget's own, see [Widget identity and where the pipe appears](#widget-identity-and-where-the-pipe-appears) |
+| DMA and descriptor formats | Not applicable: the conversion boards pass Crosstalk packets and hold no descriptors; the widget behind the cable owns any DMA ([Widget identity and where the pipe appears](#widget-identity-and-where-the-pipe-appears)) |
+| byte order | [First generation](#first-generation-origin-2000-onyx2-origin-200): the converter changes levels, not the message format (inferred), so byte order is the Crossbow's and the widget's |
+| error behaviour | [Registers on the conversion boards](#registers-on-the-conversion-boards) for the link statistics the pipe reports, and [Second generation](#second-generation-origin-300350-origin-3000-onyx-350-onyx-3000) for hot plug and ground limits |
+| timing and ordering | [Second generation](#second-generation-origin-300350-origin-3000-onyx-350-onyx-3000): speeds and readout; first-generation link width and retiming are unknown, in [Unknowns](#unknowns-and-the-test-that-settles-each) |
+| revision differences | [Electrical and encapsulation difference](#electrical-and-encapsulation-difference-from-in-enclosure-xio) and [Part numbers](#part-numbers) |
+| software expectations | [What software sees](#what-software-sees) |
+| pixel formats and arithmetic | Not applicable: the boards forward packets and never interpret pixel data |
+| algorithms | Not applicable: level conversion only; no computation is described for the XC chip |
+| errata and driver workarounds | [Kernel and PROM have no Crosstown-specific path](#kernel-and-prom-have-no-crosstown-specific-path): no workaround exists in shipped software |
+| board wiring | [Which machines and pipes use them](#which-machines-and-pipes-use-them) |
+
+Checklist: complete
