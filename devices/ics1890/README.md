@@ -58,8 +58,8 @@ Three public linux-mips posts are reported to print this identity at MII address
 `060345a6-bef2-ec17-e264-eccda29f5c8b@gentoo.org` (2019-06-26, dual R14000 Octane, HEART F, Bridge D, in a base64 text attachment). The
 Linux ioc3-eth driver prints the vendor field as `(id1 << 12) | (id2 >> 4)`, which includes the model bits and is not an OUI, and its
 `meth.h` names `0x0015f42` as ICS1890, so the printed `0x15f42` decodes to words `0x0015` and `0xf423` (model 2, revision 3). Rating:
-observed for those three machines, as read by the project that supplied the datasheet; the posts could not be re-read when this page was updated,
-so the paragraph above stays until they are. Transfer to an Octane2 is inferred from the later HEART F capture and is unmeasured for its PHY package and straps.
+unknown, as the paragraph above says: the posts are reported by the project that supplied the datasheet and could not be re-read when
+this page was updated (the mailing-list index was unreachable on 2026-12-14), so no address or identity is observed here until they are. Transfer to an Octane2 is inferred from the later HEART F capture and is unmeasured for its PHY package and straps.
 Of the public OpenBSD captures, the one at miod.online.fr (OpenBSD 4.3-beta, SGI story part 4) has no Ethernet attachment line and
 establishes neither the address nor the identity.
 
