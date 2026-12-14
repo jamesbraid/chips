@@ -1,5 +1,7 @@
 # TIO
 
+Also known as / searched as: TIO, Altix I/O ASIC, Prism TIO, TIO node, ionode, SN2 I/O node, `tio.h`, `TIO_` registers, coretalk, corelet, chiplet, ICE and LB blocks, odd NASID.
+
 Mode: **no-spec**. No TIO register specification, firmware or silicon capture is held. Everything below comes from SGI's
 own Linux platform code for the Altix (linux-5.3 pin 4d856f72c10e, the last release that carries it). For this
 generation that code ranks as the vendor's software source: a fact it defines is **established**, as a software
@@ -201,3 +203,23 @@ Second independent review on 2026-11-15 by a reviewer who did not write the new 
 
 **Cleared scope.** Every sourced statement and constant in the sections added by e001983, the three open questions of 7faf65b and the two wording fixes above, as pinned to Linux v5.3. Not cleared: the `node_id` register's width of meaning beyond bits 31:1, the TIO's local block, link layer and error registers, and which Altix models carry a TIO. The binary reading covers one PROM build and one function; the other builds were not read.
 
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers](registers.md#registers), [local block map from the PROM](prom-access.md#local-block-map-established-offsets-inferred-roles) and [registers and constants the code names](#registers-and-constants-the-code-names) |
+| reset values | Unknown: no source states a reset value for any TIO register and the PROM reads are tolerance, not reset state; would be settled by a TIO register specification (the header cites a "TIO AEGIS Programmers' Reference"; not held, Library search 2026-12-13 found only the Linux headers) or a read of an unwritten register on real hardware (needs the owner's approval) |
+| bring-up sequence | [Order of events in the SHub 2 PROM](prom-access.md#order-of-events-established-unless-marked), [SHub 1 PROM quick answers](prom-access-shub1.md#quick-answers-how-the-prism-prom-finds-and-drives-a-tio) and [discovery and ownership](#discovery-and-ownership-established) |
+| interrupts | [Interrupts](#interrupts-established-unless-marked) and [the address a bridge interrupt writes](bridge-interrupts-prom.md#the-address-one-slot-of-the-tios-own-interrupt-block-established) |
+| DMA and descriptor formats | [Address views](#address-views-established) (coretalk address and `PHYS_TO_TIODMA`); descriptors are the bridges' translation entries, in [TIOCA](../tioca/README.md#gart-established-the-provider), [TIOCE](../tioce/README.md#dma-modes-established-provider) and [TIOCP](../tiocp/registers-extra.md#word-ate) |
+| byte order | [Byte order](../shub/README.md#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides) (little-endian Itanium, 64-bit registers, no swap on register access); per-bridge data swap controls are on the [TIOCA](../tioca/README.md#what-the-code-says-it-is) and [TIOCP](../tiocp/README.md#field-layouts-reads-and-reset-sgi-linux-v53-provider-prom-names) pages |
+| error behaviour | [Error interrupt 0x36 and what its handler does](#interrupts-established-unless-marked); the error registers themselves are listed as unknown under [not covered](#not-covered) |
+| timing and ordering | [Posted writes and DMA completion](../shub/README.md#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides) and [the read-ordering flush through the ITTE](#widget-numbering-and-windows-established-addrsh-v53); [free-running counter](rtc.md#answer-in-short) |
+| revision differences | [Workaround that depends on the TIO revision](#workaround-that-depends-on-the-tio-revision) and [what really differs between the SHub 1 and SHub 2 firmware views](prom-access-shub1.md#differences-between-our-two-pages-and-what-really-differs-in-the-firmware) |
+| software expectations | [What a model must answer, SHub 2 firmware](prom-access.md#ready-to-model-list) and [SHub 1 firmware](prom-access-shub1.md#6-what-a-model-must-answer); Linux in [discovery and ownership](#discovery-and-ownership-established) |
+| pixel formats and arithmetic | Not applicable: the TIO routes transactions between NUMAlink and its widgets and has no pixel or texel interpretation |
+| algorithms | [Which ITTE a PIO address uses](#widget-numbering-and-windows-established-addrsh-v53) and [the PROM's big-window allocation](#how-the-shub-1-prom-allocates-big-windows-established-for-the-prom) |
+| errata and driver workarounds | [Workaround that depends on the TIO revision](#workaround-that-depends-on-the-tio-revision) and [the forced interrupt for TIOCE revision A](#interrupts-established-unless-marked) |
+| board wiring | [Prism quick answers](../../platforms/sn2/prism.md#quick-answers-prism-xg2n-tio-tioca) and [firmware and controller interface (board types)](#firmware-and-controller-interface-established-sn_salh-l1h-klconfigh) |
+
+Checklist: complete
