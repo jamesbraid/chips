@@ -27,6 +27,8 @@ parameters, "drive buffered writes", SYNCHRONIZE CACHE, FUA.
 CD-ROM drives (logical block length, MODE SENSE and MODE SELECT, what the PROMs and IRIX do with the INQUIRY text) are
 on [the CD-ROM page](cdrom.md).
 
+Tape drives are on [the tape target page](../scsi-tapes/README.md).
+
 - **What the one posted listing also says.** The 1999 `fx` listing (comp.sys.sgi.admin, 1999-10-04, "Re: Fibre channel
   striping performance", by an SGI Belgium systems engineer) is `fx` version 6.5 of 1999-07-11 on the O2's IBM DCHS04Y
   system drive: "Drive buffered writes disabled" with command queueing enabled to a depth of 2; the poster says "the system
