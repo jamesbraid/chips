@@ -164,3 +164,96 @@ soft interrupt is never raised; the rate fields of registers 9 and 10 match the 
 Decoded the tune data in both PROMs: the notes are equal-tempered C4, E4, G4 and C5 at a 48 kHz frame rate and 146.7 cents flat (about 1.47 semitones) at 44.1 kHz, so the tune was written for 48 kHz (**established**; see [the tune table](../../platforms/ip20/audio.md#the-prom-tune-player)).
 A chime pitch of 284.9 Hz reported from a model run was a WAV read at the wrong rate (the file is 44,100 Hz); read at its own rate it shows 261.8, 329.7, 392.3 and 523.5 Hz. The PROM's `tx_ctl` of `0x8d` is source 3 (AES receiver), re-checked against the shipped header's macros, the diagnostic's table and the PROM source's comment; the 44.1 kHz crystal is `0x85` (**established**). The clock source 3 delivers with no digital input and the sense of bit 7 stay **unknown**
 ([clocks section](../../platforms/ip20/audio-microcode.md#clocks-and-timing)).
+
+## Reset values
+
+**Unknown.** No register has a stated or relied-on reset value. The PROM's DSP program writes registers 6, 2, 9, 10 and 12 once each and reads
+register 5, so it relies on nothing before its first write; the production microcode writes its own set the same way. The register 6 write of
+zero may put a test or simulation register in a known state (inferred). Settled by the gate array's documentation (none is held; the Library
+holds no HAL1 or Actel A1020 audio document, only this repository's notes and an emulator's notes, which are not evidence), or by a hardware read
+before any write (needs the owner's approval; no Indigo is owned).
+
+## Interrupts
+
+- The gate array has one interrupt output, wired to the DSP's IRQB pin. The audio diagnostic's DSP program uses it at priority 0 and the
+  production microcode installs the IRQB vector (**established** for the wiring in the programs; [microcode page](../../platforms/ip20/audio-microcode.md#interrupts-vectors-and-priorities)).
+- Five sources: receive block (bit 0, used by the diagnostic only), receive non-audio (bit 1), transmit block (bit 2), transmit non-audio (bit 3)
+  and a soft interrupt (bit 4), enabled by register 7 and read and cleared through register 8 (fields in [registers.md](registers.md)). Both
+  registers read as active low: a pending source reads 0, writing ones clears, writing 0 forces the interrupt, and the enable value is the
+  complement of the bit (**inferred**: the microcode and the diagnostic agree; no part document says it).
+- The soft interrupt is never raised by any shipped program, and enable bit 4 is never set.
+- The host never sees this interrupt. The DSP program handles it and tells the host through the ring protocol and the HPC1 handshake
+  ([ring page](../../platforms/ip20/audio-rings.md)).
+
+## DMA and descriptors
+
+Not applicable: HAL1 is not a bus device and moves no data by DMA. The sample path is the DSP's serial port (see
+[the sample path](#the-sample-path-ssi-and-converters)); the host-memory DMA that feeds the DSP is on the
+[HPC1](../hpc1/README.md) and the [audio platform page](../../platforms/ip20/audio.md), and has no descriptors.
+
+## Byte order
+
+Not applicable: HAL1 is reached through the DSP's byte-wide port B (one data byte and a register index per cycle) and a serial sample port, so
+no multi-byte register or memory access exists to order. The sample word order on the serial port (24-bit words, left then right) is on
+[the sample path](#the-sample-path-ssi-and-converters).
+
+## Error behaviour
+
+**Unknown.** No program reads an error or validity status from the AES receiver, and the interrupt block has no error source. The page
+shows no behaviour for a missing digital input beyond the clock question below. Settled by the gate array's documentation, or by a hardware test
+with the digital input unplugged and a status read.
+
+## Timing and ordering
+
+The register cycle (store the data word three times with the write strobe set, clear and set; read with the read strobe low) and the direction
+register values are in [How software reaches the registers](#how-software-reaches-the-registers). Every HAL1 access in the microcode is
+bracketed by masking the DSP's IRQA, IRQB and timer interrupts. The start-up poll needs a transmit-block event and then a transmit non-audio
+event at any time after register 8 is cleared with `0x1f`, with no timeout and no particular rate
+([What a model of HAL1 needs](#what-a-model-of-hal1-needs)). Which edge latches a write is unknown (not decidable from software).
+
+## Algorithms
+
+**Unknown.** Whether the gate array computes AES/EBU framing items (subframe parity, the channel-status CRC, the 192-frame block counter) is not
+shown by any program: the programs only see the five interrupt events and the received non-audio byte. Settled by the gate array's documentation.
+
+## Errata and driver workarounds
+
+**Unknown.** No erratum for HAL1 is held and no shipped code is shaped by one that was found. (The `$ffed` = `$4100` store in the DSP programs
+works around an HPC1 bug, not a HAL1 one; see [the question list](../../questions/ip20-audio.md).) Settled by the part's documentation or a
+service note.
+
+## Board wiring
+
+All **established** from the IP12 schematic sheets 29 to 36 unless marked ([IP12 audio page](../../platforms/ip12/audio.md#the-audio-sheets-read-from-the-drawing-2026-12-09)):
+
+- Port B bits 7:0 are the data byte, 11:8 the register index, 13 the read strobe and 14 the write strobe (the same wiring as on IP20, **inferred** for
+  IP20 from the identical programs); bit 12 is wired as a fifth register-address line on the R3000 board, and whether the part decodes it is unknown.
+- All six SSI pins go only to the gate array, which supplies the bit clock and the frame syncs; the DSP runs at 20 MHz from a 40 MHz oscillator
+  divided by two; the two sample-clock oscillators on the R3000 board are 22.5792 MHz and 24.576 MHz.
+- The R3000 board's converters: AD7118 input attenuators (1.5 dB per step) and CS5336 ADC in; YM3434 filter and AD1864 DAC out; YM3436 and YM3437
+  digital receiver and transmitter; AD7528 dual DAC for headphone and speaker level. The gate array is the Actel A1020 at U22.
+- The R4000 board's audio sheets, converters and crystal are **unknown**; settled by its schematic or a board photograph (neither held).
+- Which board carries audio, and where the revision is read, are in the table at the top of this page. A board with no audio part reads bit 7
+  of the revision word set because the unconnected pins float high (**inferred** from a diagnostic comment; the VME-based IP20 variant has no
+  audio per [the audio page](../../platforms/ip20/audio.md#does-every-ip20-board-carry-the-dsp)).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register file](registers.md#registers) |
+| reset values | Unknown: no register's reset value is stated or relied on ([details](#reset-values)); would be settled by the gate array's documentation or a hardware read before any write |
+| bring-up sequence | [What the PROM does with it](#what-the-prom-does-with-it) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | [DMA and descriptors](#dma-and-descriptors) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | Unknown: no program reads an error or validity status and the interrupt block has no error source ([details](#error-behaviour)); would be settled by the gate array's documentation or a hardware test with the digital input unplugged |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision values seen on boards (2026-11-27)](#revision-values-seen-on-boards-2026-11-27) |
+| software expectations (IRIX, PROM, Linux) | [What the production microcode adds](#what-the-production-microcode-adds) |
+| pixel formats and arithmetic | [The sample path (SSI) and converters](#the-sample-path-ssi-and-converters) |
+| algorithms | Unknown: whether the gate array computes AES framing items such as parity and the channel-status CRC ([details](#algorithms)); would be settled by the gate array's documentation |
+| errata and driver workarounds | Unknown: no HAL1 erratum is held ([details](#errata-and-driver-workarounds)); would be settled by the part's documentation or an SGI service note |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
