@@ -432,6 +432,64 @@ conversion basis (established, [ad1843] pages 38, 41 and 43). Values in hertz:
   is not established (inferred for the chip identity, unknown for the
   connection).
 
+## Byte order
+
+- The bus between CRIME and MACE is big-endian only, with no switch: a 64-bit word is sent as bytes 0 to 7 with
+  byte 0 at bit 63, high word first (established, [mace] 170, section 10.1.1.1 and figure 12). Registers are
+  64-bit words reached with 64-bit transfers (established, [mace] 62).
+- A sample word in a ring therefore holds, from the lowest address: byte 0 sign extension, bytes 1 and 2 the
+  left sample (high byte first), byte 3 the `0xff` tag, byte 4 sign extension, bytes 5 and 6 the right sample,
+  byte 7 the `0xff` tag (inferred: the sample figure on [mace] 65 mapped onto the byte order of figure 12, [mace] 170; no page prints the memory byte order of a ring word).
+- The codec side is not byte ordered: each 16-bit slot is sent most significant bit first (see Serial link).
+
+## Bring-up sequence
+
+- The spec gives no start-up sequence for the block. What software does is below, each a software expectation.
+- Reset state: the codec reset bit is 1 (the codec is held in reset) and every ring channel is in reset
+  (established, [mace] 62 and 64, tables 27 and 33).
+- IRIX 6.5.30 probe (`a3_probe`, read in full): read the control register and give up when the codec-present bit
+  is clear; write 1 to it, wait 1 microsecond, write 0; write `0x10000` (a read request for codec register 0) to the
+  command register, flush the write buffer, wait 168 microseconds; read the response register and keep its low four
+  bits as the codec's hardware-inventory value (software expectation, `a3_dd.o`; see
+  [the kernel audio-driver survey](../../software/kernel/audio-drivers.md#per-driver-notes)).
+- Linux (`sgio2audio.c`, `snd_sgio2audio_create`): check the codec-present bit; pulse the codec reset bit
+  (1, 1 microsecond, 0), sleep 1 ms; write the physical ring base into the peripheral ring-base register (see
+  [mace_isa](../mace_isa/registers.md)); then program the codec register by register (software expectation, [linux]).
+- Linux codec register access: write the command word, read the register back to flush the bus, wait 200
+  microseconds, then read the response register for a read (software expectation, [linux]
+  `read_ad1843_reg`, `write_ad1843_reg`). The spec says the command repeats every frame, so the wait is the
+  driver's margin and not a spec figure.
+- Starting a channel (Linux `snd_sgio2audio_dma_start`): set the channel reset bit, wait 10 microseconds, clear it,
+  pre-fill a playback ring, then write DMA enable together with a 50 per cent threshold (software expectation,
+  [linux]). Stopping writes zero to the control register, which freezes the channel without resetting it.
+- The ring base must be set before DMA is enabled: the rings are at the base in the peripheral block plus a
+  per-channel page (established, [mace] 65 and 66, table 35).
+- The IRIX probe and NetBSD `mavb_attach` read bit 1 before writing the control register and give up when it is
+  clear (software expectation), and the audio driver attaches on real O2s (observed, public dmesg captures
+  dmesgd-2432 and dmesgd-5290). The spec resets the bit to 0, so the serial clock must already run during the
+  power-on reset (inferred). Why is unknown.
+
+## Revision differences
+
+- The MACE 2.0 specification describes one audio interface. Its audio chapter, revision history and bug list
+  record no difference between MACE 1.0 and 2.0 for audio. The revision-gated items it lists are in the PCI
+  host bridge (bug list for revision 0, printed page 167), the Ethernet block (an implementation revision field,
+  see [the Ethernet page](../mace_ethernet/mace-ethernet.md)) and a revision code in the video hardware
+  configuration word, so no audio difference is documented (established for the document, [mace] 57 to 59 and 167).
+- Unknown: whether the audio block of MACE 1.0 differs from 2.0 in behaviour; would be settled by the MACE 1.0
+  specification, which is not held, or by a first-revision O2 audio register capture.
+- Codec silicon revision: see Open questions (the AD1843 revision field reads 1 in the table; a fitted part has not been read).
+
+## Software expectations and workarounds
+
+- The IRIX audio driver (`a3_dd.o`) reads the peripheral status register only for the volume bit, never reads the
+  capture overflow cause, and masks the level-triggered volume interrupt in the ISA mask to silence it
+  (software expectation; [the MACE page](../mace/README.md#other-established-sequences)).
+- Workarounds: Linux restarts a channel from its error handler by disabling it, pulsing channel reset and enabling
+  it again, and pads each codec access with a 200 microsecond wait. No published errata for the audio block exists
+  in the MACE 2.0 specification (no errata section, [mace] 167 lists host-bridge bugs only), so the list of
+  errata is the two driver behaviours above (software expectation).
+
 ## Open questions
 
 - Which MACE channel label is printed correctly (see Controller).

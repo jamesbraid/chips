@@ -32,8 +32,8 @@ what the chip does. No capture is used.
   the registers that exist repeat across it (established, [mace] 181).
 - Every register is 64-bit aligned and is accessed with 64-bit programmed I/O
   (established, [mace] 70). Bits the table does not define read as zero
-  (established, [mace] 70). Whether narrower accesses work is not stated
-  (unknown).
+  (established, [mace] 70). The specification does not say whether narrower
+  accesses work; IRIX uses them (see Software expectations).
 - Offset `0x58` has one address and two meanings. A write is the Interrupt
   Request port, write-only, bits 31:0. A read is the Last Transmit Vector,
   read-only, bits 63:0 (established, [mace] 70).
@@ -345,14 +345,112 @@ what the chip does. No capture is used.
 - Unknown: whether a read has any effect. The table labels the register
   read-only and says nothing more.
 
+## Byte order
+
+- The bus between CRIME and MACE is big-endian only and fixed (established, [mace] 170, section 10.1.1.1 and figure 12).
+  Registers are 64-bit words; a byte of a station address sits at bit position 8n (see Address filter).
+- The transmit command header, concatenation pointers and receive status vector are 64-bit big-endian words,
+  and inline transmit data and received packet bytes are in wire order starting at the byte the layouts
+  give (inferred from the figure 12 order and the layouts on [mace] 78 to 81; the specification states no
+  byte order for packet data separately).
+- The register-to-wire byte order of the station address is unresolved: see Address filter.
+
+## Bring-up sequence
+
+The specification gives no start-up sequence. What the IRIX driver does, in order (software expectation,
+read from the IRIX Ethernet driver's hardware-init path):
+
+1. Write the MAC core reset bit in MAC control, then write zero.
+2. Write the chosen mode (duplex, 10 or 100 Mbit, filter mode, gaps) to MAC control.
+3. Zero the transmit ring in memory, write its physical base to the ring-base register and set both software
+   pointers to zero. IRIX uses 128 entries.
+4. Write the interrupt-delay count (timer register).
+5. Push physical addresses of sixteen 4 KiB receive clusters into the receive FIFO by PIO.
+6. Write a random seed to the backoff register.
+7. Write DMA control last: transmit enable, ring size 16 KiB, receive enable, receive interrupt enable, the
+   receive start offset and a receive threshold equal to the number of clusters posted.
+8. Scan MDIO addresses 0 to 31 for a PHY by reading its identifier registers 2 and 3 (the identifier is register 2 followed by the high twelve bits of register 3); the first known one wins. IRIX knows four identifiers: Quality
+   QS6612X `0x0181440`, ICS1889 `0x0015F41`, ICS1890 `0x0015F42` and National DP83840 `0x20005C0`.
+   The low nibble of register 3 is the PHY revision, and per-revision fix-ups are applied by read-modify-write.
+9. Unless a PROM setting overrides speed and duplex, start autonegotiation (PHY register 0 autonegotiate-enable) on revision 1 or later; on revision 0 force
+   100 Mbit by writing the speed-select and duplex bits of PHY register 0.
+10. Arm the link watch: start a PHY register-1 read through the read-start register and poll the busy bit from a
+    timer.
+
+IRIX also discards one PHY register-1 read after reset on revision 1 or later, because the register latches
+(software expectation).
+
+Linux and OpenBSD reset the core, write DMA control with both enables clear, program the ring base, then enable
+(see Reset). The three orderings agree that DMA control is written after the rings and clusters are set up
+(software expectation).
+
+## Error behaviour
+
+- Hardware: flags 3 (transmit memory error), 4 (transmit abort) and 7 (receive FIFO overflow) stop DMA and are
+  fatal; flag 6 is not fatal (established, [mace] 72). Reading the status vector tells the abort reason (established, [mace] 72).
+- IRIX responses (software expectation): on memory error it stops transmit DMA, drops the queued buffers and
+  resynchronises both ring pointers to the hardware read pointer; on abort of a revision 0 or 1 part it resets
+  the MAC and reinitialises everything, and on a later revision it only sets transmit enable again; on receive
+  FIFO overflow it reinitialises everything; on cluster FIFO underflow it counts the error and shortens the
+  interrupt delay by one tick; on link failure it prints a no-carrier message and drops the ring.
+- A stuck transmitter is caught by a software watchdog, not by hardware (software expectation).
+
+## Revision differences
+
+- MAC control bits 31:29 are the implementation revision. The specification (revision 2.0) resets it to 1:
+  0 is the initial implementation, 1 is the first revision with improved transmit concatenation support
+  (established, [mace] 71).
+- IRIX treats revision 0 as MACE 1.0 (software expectation): it forces 100 Mbit operation and does not
+  start PHY link-status reads (it calls link monitoring broken on that part), refuses transmit gather lists whose
+  inner segments are not a multiple of eight bytes (so revision 0 needs dword-length segments), and it
+  resets the whole MAC on a transmit abort for any revision below 2. Revision 2 is tested for by the driver but
+  no specification held describes it.
+- Linux prints the revision at probe and does not branch on it (software expectation, `meth.c`). OpenBSD was not checked.
+- Unknown: the behaviour of a revision above 1, and any other revision 0 differences; would be settled by an
+  earlier or later MACE specification (not held) or by reading the revision of fitted parts.
+
+## Software expectations
+
+- IRIX uses 8-bit, 16-bit and 32-bit programmed I/O against these registers (the receive FIFO read index by
+  byte, the transmit write pointer by halfword, the rest mostly by word), where the specification publishes only
+  64-bit access. Narrow accesses therefore work on real hardware at the addresses IRIX uses (inferred from
+  software expectation; the exact lane for each width is the driver's register layout, not read here).
+- IRIX reads the interrupt status with a 64-bit read, retries when reserved bits read non-zero, and uses the
+  receive and transmit pointer aliases in it to find new work without reading the FIFO (software expectation).
+- IRIX uses the receive partial checksum: it adds a TCP/UDP pseudo-header, subtracts the Ethernet header and
+  the CRC bytes, and accepts the packet when the folded sum is all ones. For an odd frame length it subtracts the
+  CRC bytes with their byte order swapped, which implies the sum pairs bytes from the start of the frame and
+  the CRC straddles a pair (inferred from that arithmetic). Linux and OpenBSD ignore the field (software expectation).
+
+## Errata and driver workarounds
+
+- The specification has no Ethernet bug list; its bug list covers the PCI host bridge of revision 0 only
+  ([mace] 167).
+- Driver workarounds (software expectation): the IRIX items under Revision differences for MACE 1.0, a PHY
+  register toggle ("tickle the scrambler") each time link goes down on a Quality QS6612X, per-PHY-revision
+  register fix-ups, and discarding the first latched PHY status read.
+- OpenBSD notes PHY responses at addresses 10 and 11 that settle to address 8 after reset; see PHY bus.
+
+## Board wiring
+
+- The Ethernet block drives CRIME interrupt slot 3 (established, [mace] 179, table 90).
+- The block has an MII management bus and a 10 Mbit serial (SIA) interface select (MAC control bit 4 selects MII or SIA, [mace] 71);
+  an external PHY is attached through MII.
+- Which PHY a given O2 carries is not established by any held document. IRIX recognises four parts (see
+  Bring-up sequence). The public Linux driver names the ICS1890 and its identifier agrees with
+  [that PHY's page](../ics1890/README.md); OpenBSD sees the PHY at MDIO address 8 after settling (software
+  expectation). The PHY's own address strap, and the board's use of the MACE collision and link pins, are
+  unknown; would be settled by an O2 motherboard schematic (not held) or a register 2 and 3 read from a machine.
+
 ## Open
 
 - Unknown: whether a diagnostic write feeds back into the Ethernet condition
   that drives the group, and whether the chip ever sends the group value again
   without a change.
 - Unknown: whether any reset clears a diagnostic value that was written.
-- Unknown: the effect of the upper 32 bits of a 64-bit write, and of accesses
-  narrower than 64 bits. The specification gives only the 64-bit access rule.
+- Unknown: the effect of the upper 32 bits of a 64-bit write, and the lane rule for
+  accesses narrower than 64 bits. The specification gives only the 64-bit access rule;
+  IRIX's narrow accesses are under Software expectations.
 - Unknown: the receive DMA memory-error event. The specification gives a
   transmit memory-error flag and a receive FIFO overflow flag, but no receive
   memory-error flag.

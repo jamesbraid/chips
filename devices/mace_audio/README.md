@@ -2,6 +2,8 @@
 
 MACE audio block: the codec reset, presence and command registers, and the three stereo DMA channels (one input, two output) with their ring control, read and write pointers and depth. Offsets are from the block base (constant BASE). The codec's own registers are in ad1843.toml, the MSC/UST pairs are in mace_timer.toml and the audio interrupt causes are in mace_periph.toml. Channel index 0 is the capture channel, 1 is playback 1 (block 0x40) and 2 is playback 2 (block 0x60).
 
+Also known as: O2 audio controller, MACE audio interface, a3 audio, `mavb`, `sgio2audio`, the ring-buffer audio DMA, audio codec command register, volume button latch.
+
 Source: published MACE 2.0 I/O ASIC specification: audio chapter (printed pages 61-66), register tables 26-35, the sub-address map (printed page 179).
 
 The values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md). Offsets are from the block base; the block is one device of the MACE I/O ASIC, described on [the MACE chip page](../mace/README.md).
@@ -9,3 +11,24 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 ## Pages
 
 - [MACE audio interface and AD1843 codec](mace-audio.md)
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers](registers.md#registers) |
+| reset values | [Registers](registers.md#registers) (Reset column, MACE tables 27 to 34); [Bring-up sequence](mace-audio.md#bring-up-sequence) for what software finds |
+| bring-up sequence | [Bring-up sequence](mace-audio.md#bring-up-sequence) |
+| interrupts | [Interrupts](mace-audio.md#interrupts) |
+| DMA and descriptor formats | [DMA rings](mace-audio.md#dma-rings), [Sample words in memory](mace-audio.md#sample-words-in-memory) |
+| byte order | [Byte order](mace-audio.md#byte-order) |
+| error behaviour | [DMA rings](mace-audio.md#dma-rings) (underflow and overflow are fatal until channel reset) |
+| timing and ordering | [Serial link](mace-audio.md#serial-link), [Reset and startup](mace-audio.md#reset-and-startup), [Time stamps](mace-audio.md#time-stamps) |
+| revision differences | [Revision differences](mace-audio.md#revision-differences) |
+| software expectations (IRIX, PROM, Linux) | [Software expectations and workarounds](mace-audio.md#software-expectations-and-workarounds), [Bring-up sequence](mace-audio.md#bring-up-sequence) |
+| pixel formats and arithmetic | [Sample words in memory](mace-audio.md#sample-words-in-memory) (sample layout and the 24-to-16-bit clip rule; the block has no pixels) |
+| algorithms | [PCM formats and law coding](mace-audio.md#pcm-formats-and-law-coding), [Sample rates](mace-audio.md#sample-rates) |
+| errata and driver workarounds | [Software expectations and workarounds](mace-audio.md#software-expectations-and-workarounds) |
+| board wiring | [Analog routing and levels](mace-audio.md#analog-routing-and-levels), [Codec topology](mace-audio.md#codec-topology) |
+
+Checklist: complete
