@@ -1,5 +1,7 @@
 # TIOCX
 
+Also known as / searched as: TIOCX, CX port, corelet extension port, TIO FPGA port, RASC FPGA bus, SSP port (inferred), `tiocx.c`, `tiocx.h`, `cx_device`, Core Services bus.
+
 Mode: **no-spec**. **Not a chip**: TIOCX is SGI's Linux driver bus for the FPGA port of a [TIO](../tio/README.md), "CX" for the corelet extension port at widget 3 of the
 TIO's small windows. The kernel header and driver (linux-5.3 pin 4d856f72c10e, `tiocx.h` and `tiocx.c`) define a bus type `tiocx` whose devices are whatever FPGA bitstream is
 loaded behind that port; drivers match on the widget part and manufacturer number found at offset 0 of the port's window. There is no register map of its own: the three ICE registers
@@ -52,3 +54,24 @@ Independent review on 2026-11-14 by a reviewer who did not write these pages. Re
 - `SGI_TIOCX_ERROR` (0x37) is defined but not registered in the files read; see the TIO page review.
 
 **Cleared scope.** The driver-bus description and DMA macros as corrected. Not cleared: which bitstreams or products use the port (the page marks this unknown).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [The three ICE registers the driver uses](../tio/registers.md#registers); TIOCX has no register map of its own and the block behind the port is [MBCS](../mbcs/registers.md#registers) |
+| reset values | [Reset behaviour of the block behind the port](../mbcs/README.md#resets-run-control-clocks-and-completion-ordering-published-design-guide) and [the corelet reset pulse](../tio/README.md#registers-and-constants-the-code-names); the port's three ICE registers have no stated reset value (Unknown there: see [TIO](../tio/README.md#not-covered)) |
+| bring-up sequence | [What the driver establishes](#what-the-driver-establishes) (corelet reset, conveyor enable, device registration) and [the TIO procedure](../tio/README.md#registers-and-constants-the-code-names) |
+| interrupts | [What the driver establishes](#what-the-driver-establishes) (firmware-allocated vectors; error vector 0x37) and [what sits behind the port](#what-sits-behind-the-port) |
+| DMA and descriptor formats | [What the driver establishes](#what-the-driver-establishes) (DMA address macros) and [what sits behind the port](#what-sits-behind-the-port) (`tiocx_dma_addr`); engine descriptors are on the [MBCS page](../mbcs/README.md#how-software-drives-it-established-driver) |
+| byte order | [Byte order of the host](../shub/README.md#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides) (little-endian Itanium); byte order inside a bitstream is Unknown: no source states it (text search of 007-4718-007 for endian found none); would be settled by a bitstream test on hardware, see [MBCS byte order](../mbcs/README.md#behaviour-checklist) |
+| error behaviour | [What the driver establishes](#what-the-driver-establishes) (error vector 0x37 defined, not registered) and [Open](#open) |
+| timing and ordering | [Completion ordering and clocks of the block behind the port](../mbcs/README.md#resets-run-control-clocks-and-completion-ordering-published-design-guide) and [Altix-wide posting rules](../shub/README.md#posted-writes-dma-completion-error-reporting-and-byte-order-published-driver-guides) |
+| revision differences | [Open](#open): which products and board types carry the port is unknown; the driver treats three board types alike |
+| software expectations | [What the driver establishes](#what-the-driver-establishes) and [what sits behind the port](#what-sits-behind-the-port) |
+| pixel formats and arithmetic | Not applicable: the bus carries whatever a bitstream defines; the driver and the Core Services block interpret no pixel data |
+| algorithms | [DMA address transforms](#what-the-driver-establishes) (the `TIOCX_DMA_ADDR` and TIOCX-to-TIOCX macros); the bus layer computes no hash or filter |
+| errata and driver workarounds | [What the driver establishes](#what-the-driver-establishes) (a zero part number can also mean a failed clock reset) and [review findings](#review) |
+| board wiring | [What the driver establishes](#what-the-driver-establishes) (three board types carry the port) and [RASC packaging](../../platforms/sn2/rasc.md#packaging-established-guide) |
+
+Checklist: complete
