@@ -12,10 +12,10 @@ The family covers the R10000, R12000, R14000 and R16000. Nothing here was read f
 |---|---|---|
 | PRId implementation byte per part | R10000 `0x09`, R12000 `0x0e`, R14000 and R16000 `0x0f` | established (Linux `cpu.h`; NEC UM4 for the R12000) |
 | Which `0x0f` revisions are R16000 | major nibble 3 or more (raw `0x0f30` and up); printed IRIX major is raw minus 2 | established (Linux; `hinv` read) |
-| PRId low 16 bits per part and machine | [the table below](#prid-words-by-part-as-the-printed-revisions-imply-them-inferred); raw prints exist only for R12000 2.3 (O2), R12000 3.5 (Origin 200), R14000 1.4 and 2.4 (Linux posts) and the IP35 PROM's `f50` on a 1.0 GHz Tezro | inferred except those prints |
+| PRId low 16 bits per part and machine | [the table below](#prid-words-by-part-as-the-printed-revisions-imply-them-inferred); raw prints exist for R12000 2.3 (an O2 and an eight-processor Origin), R12000 3.5 (Origin 200), R10000 2.6, 2.7 and 3.4 (Linux prints), R14000 1.4 and 2.4 (Linux posts) and the IP35 PROM's `f50` on a 1.0 GHz Tezro; the full list is in [Raw register prints](#raw-register-prints-per-part) | inferred except those prints |
 | R14000 revision 1.4 | raw `0x0f14` (Linux posts, 2017); `hinv` prints it as 1.4 because the major-minus-2 rule applies only to major 3 and up | established for the post, inferred for other 1.4 parts |
-| FIR (floating-point implementation word) | the implementation byte stays `0x09` on the R12000 (NEC UM4); `0x0900` raw on an O2 R12000 2.3 and an Origin 200 R12000 3.5. No raw FIR is held for the R10000, R14000 or R16000 | established for those two prints, otherwise unknown |
-| FIR for the R14000 500 MHz part | unknown; settled by a raw CP1 read on that part | unknown |
+| FIR (floating-point implementation word) | the implementation byte stays `0x09` on the R12000 (NEC UM4); `0x0900` raw on an O2 R12000 2.3, an Origin 200 R12000 3.5, an Octane R14000 2.4 and Linux prints of the R10000 2.6, 2.7 and 3.4. No raw FIR is held for the R16000, nor for the R14000 outside the Octane print | observed for the prints (message identifiers not recorded), inferred for the same part on other machines, unknown for the R16000 |
+| FIR for the R14000 on an Origin 300 or Fuel | `0x0900` is inferred from the Octane print; IRIX prints `0.0`-style revisions there from the PRId, not from the register; settled by a raw CP1 read on that part | inferred |
 | Is an "A" part a separate revision | The R12000A differs by the three mode fields and the 9-bit syndrome register ([R12000A page](../r12000a_variant/README.md)). No shipped `hinv`, kernel or PROM names an A part and no revision byte is reserved to it. The 400 MHz O2+ module is the one SGI calls R12000A and prints R12000 3.5. Which revisions of the R12000, R14000 and R16000 are A parts is unknown | established for the manual, unknown for the mapping |
 | Did some machines ship only A parts | The O2+ data sheet lists only the R12000A at 400 MHz (and the RM7000A); no other machine's documents separate them | established for the O2+ data sheets, unknown otherwise |
 | Config fields per part | SS (bits 18:16) sets the secondary size, SB (bit 13) the line, SysClkDiv bits 12:9, SCClkDiv bits 21:19, and on the R12000 and later DSD at bit 24 | SS and SB established (Linux, NEC UM4); the rest established for the R12000 and R12000A by NEC UM4 appendices B and C, inferred for later parts |
@@ -50,23 +50,23 @@ Read in full from the shipped 6.5.30 `hinv` program (n32, sha256 `4f430d6c4da736
 - The CPU printer (`0x10008f00`) prints the revision as `major.minor` straight from PRId bits 7:4 and 3:0, except under implementation `0x0f`, where a major of 3 or more prints as major minus 2 (`sltiu` against 3 at `0x10008fa8`, `addiu -2` at `0x10008fb0`). So a printed R16000 `3.0` is the raw revision byte `0x50`, and a printed R14000 can only be major 1 or 2.
 - The FPU printer (`0x10008fbc`): when the FPU word's implementation is `0x09` and the CPU's implementation is `0x0e` or `0x0f`, the lookup key takes the CPU's implementation and keeps the FPU's own revision byte (`0x10009038` to `0x10009098`). An R12000, R14000 or R16000 whose floating-point word still says `0x09` therefore prints as an R12010, R14010 or R16010, with the FPU's own revision (`0.0` for the raw word `0x0900`).
 
-Which kernel code hands `hinv` the words (see the notes after the table) was not re-read for this page.
+Which kernel code hands `hinv` the words is summarised in [What software keys on](#what-software-keys-on-software-expectation), from a reading of the IP27, IP30, IP32 and IP35 kernels that this page did not repeat.
 
 ## PRId words by part, as the printed revisions imply them (inferred)
 
-The implementation byte and the printing rule above give the raw PRId low 16 bits of each part from the revision a `hinv` listing prints. This is **inferred** for every row: it applies the established print rule to a printed revision, and the kernels of the Indigo2 IMPACT (IP28) and O2 (IP32) were not read to confirm they hand `hinv` the raw word. Machine columns come from published `hinv` postings, collected secondhand for this section and not re-cited by message identifier here (settle by citing them; see Unknown below). Rows with a raw word printed by software are marked.
+The implementation byte and the printing rule above give the raw PRId low 16 bits of each part from the revision a `hinv` listing prints. This is **inferred** for every row: it applies the established print rule to a printed revision, and the Indigo2 IMPACT (IP28) kernel was not read to confirm it hands `hinv` the raw word (the IP32 objects were: [What IRIX 6.5.30 on IP32 expects](#what-irix-6530-on-ip32-expects-of-the-r10000-family-software-expectation)). Machine columns come from published `hinv` postings, collected secondhand for this section and not re-cited by message identifier here (settle by citing them; see Unknown below). Rows with a raw word printed by software are marked.
 
 | Part and printed revision | PRId low 16 bits | Seen printed on | Raw word printed by software |
 |---|---|---|---|
-| R10000 2.4, 2.5, 2.6, 2.7 | `0x0924`, `0x0925`, `0x0926`, `0x0927` | Indigo2 IMPACT, O2, Octane, Origin 200 | none |
-| R10000 3.1, 3.4 | `0x0931`, `0x0934` | Octane, Origin 200, Origin 2000, Onyx2, O2 (3.4) | none |
-| R12000 2.1, 2.3, 2.5 | `0x0e21`, `0x0e23`, `0x0e25` | O2, Octane, Origin 200, Origin 2000, Onyx2 | `0x0e23` on an O2 (NetBSD print, above) |
+| R10000 2.4, 2.5, 2.6, 2.7 | `0x0924`, `0x0925`, `0x0926`, `0x0927` | Indigo2 IMPACT, O2, Octane, Origin 200 | `0x00000926` (Origin 200), `0x00000927` (Octane), Linux prints |
+| R10000 3.1, 3.4 | `0x0931`, `0x0934` | Octane, Origin 200, Origin 2000, Onyx2, O2 (3.4) | `0x00000934` (Octane, 2022 Linux print) |
+| R12000 2.1, 2.3, 2.5 | `0x0e21`, `0x0e23`, `0x0e25` | O2, Octane, Origin 200, Origin 2000, Onyx2 | `0x0e23` on an O2 (NetBSD print, above) and on Origin-class machines (Linux prints) |
 | R12000 3.3, 3.5 | `0x0e33`, `0x0e35` | Octane, Octane2, Origin 2000, Onyx2, Origin 3000, O2 (3.5) | `0x0e35` on a 360 MHz Origin 200 (Linux print, below) |
-| R14000 1.4 | `0x0f14` | Origin 2000, Onyx2 (500 MHz) | none |
-| R14000 2.3, 2.4 | `0x0f23`, `0x0f24` | 2.3: Fuel (500 MHz), Octane (550 MHz); 2.4: Octane and Octane2 (500, 600 MHz), Origin 300 (500, 600 MHz) | none held |
+| R14000 1.4 | `0x0f14` | Origin 2000, Onyx2 (500 MHz) | `0x00000f14`, two 2017 Linux Oops prints |
+| R14000 2.3, 2.4 | `0x0f23`, `0x0f24` | 2.3: Fuel (500 MHz), Octane (550 MHz); 2.4: Octane and Octane2 (500, 600 MHz), Origin 300 (500, 600 MHz) | `0x00000f24` on an Octane (2019 Linux print); none held for the Origin 300 |
 | R16000 2.1, 2.2, 3.0 | `0x0f41`, `0x0f42`, `0x0f50` | Origin 350, Onyx 350, Onyx4, Tezro | `f50` printed by the IP35 PROM on a 1.0 GHz Tezro ([R16000 page](../r16000/README.md)) |
 
-Notes. The Fuel PROM and the Origin 300 PROM carry the R14000 revisions as `f23` and `f24` in their own printed CPU records, which agrees with the rows above (inferred; those PROM images were not re-read for this page). The floating-point word is `0x0900` for the two raw prints (O2 R12000 2.3, Origin 200 R12000 3.5). For every other part it is **unknown**: the Octane inventory path is reported to read the floating-point implementation register directly and to print `0.0` for the revision, and the Origin, Fuel and Tezro path to copy the CPU word into the FPU line, so those prints say nothing about the raw register (inferred; the kernel inventory code was not read for this page). A model of any of these parts presents `0x0900` as a labelled choice, not as a measurement.
+Notes. The Fuel PROM and the Origin 300 PROM carry the R14000 revisions as `f23` and `f24` in their own printed CPU records, which agrees with the rows above (inferred; those PROM images were not re-read for this page). The floating-point word is `0x0900` in the raw prints in [Raw register prints](#raw-register-prints-per-part). For every other part it is **unknown** or inferred: the Octane and O2 inventory path reads the floating-point implementation register directly and prints `0.0` for the revision, and the Origin, Fuel and Tezro path copies the CPU word into the FPU line, so those prints say nothing about the raw register (software expectation; see [What software keys on](#what-software-keys-on-software-expectation)). A model of any of these parts presents `0x0900` as a labelled choice, not as a measurement.
 
 ## Printed identity on one O2
 
@@ -88,13 +88,189 @@ The Linux driver reads the secondary cache from Config for every family member t
 
 The driver applies these fields to the R16000 with no separate case. That is a software expectation. No capture of an R16000 line size was checked here.
 
+## What software keys on (software expectation)
+
+Role-level findings from the shipped IRIX 6.5.30 and PROM binaries (IP27, IP30 and IP35 boot sets, the `hinv` program and the IP27, IP30 and IP35 PROMs). Every row is what the software does with the words, not what the hardware guarantees.
+
+| Consumer | Test it makes | Effect |
+|---|---|---|
+| `hinv` CPU name | looks up the key `implementation << 8 \| major << 4 \| minor` in a descending table of lower bounds (`0x0f30` R16000, `0x0f00` R14000, `0x0e00` R12000, `0x0900` R10000, then older parts); the FPU table has the same bounds (R16010, R14010, R12010, R10010) | name text; no entry exists for an A part |
+| `hinv` FPU name (6.5.30; older releases print `R10010` for R12000 and R14000 CPUs on IP30) | if the FPU word's implementation is `0x09` and the CPU's is `0x0e` or `0x0f`, the lookup uses the CPU's implementation with the FPU's own revision byte | an R12000, R14000 or R16000 whose FIR still says `0x09` prints R12010, R14010 or R16010 |
+| IRIX inventory source of the FPU word | on the IP27, IP31 and IP35 kernel path both the CPU and FPU entries are filled from the CPU PRId; on the IP29, IP30 and IP32 path the FPU entry is filled from a raw read of the FPU implementation/revision register | FPU revision equals the CPU's on Origin, Onyx, Tezro, Fuel; it prints `0.0` on Octane and O2 |
+| secondary-cache single-bit-error handling (IP27 and IP35 kernels) | for a PRId matching `0x0e3x` (R12000 major revision 3, any minor) or implementation `0x0f`, reads the last syndrome from performance control 0 bits 31:23; other CPUs take the older path that decodes the CacheErr state | the A-only syndrome register, selected by revision. The IP30 kernel and the IP32 objects have no such read, so the Octane, Octane2 and O2 are unaffected. The IP28 kernel was not read |
+| error-policy setup | per-CPU policy bits chosen by implementation `0x09`, `0x0e` (with a separate case for `0x0e3x`) and `0x0f` | policy only |
+| performance-counter interface | implementations `0x0e` and `0x0f` share one counter-set description; `0x09` has its own | R12000, R14000 and R16000 look alike |
+| other consumers | the branch diagnostic read is for `0x0e` and `0x0f`; the MFHI software workaround is installed for `0x09` only; a zero FPU word skips FP initialisation; the hub-node inventory warns when the recorded PRId is below `0x0926` (R10000 2.6) | not A-related; `0x0926` is the lowest supported R10000 stepping |
+| PROM CPU-record fill (IP27 and IP35) | stores PRId low 16 bits, MHz and cache size in the CPU record; for implementation `0x0f` with the DDR bit set it halves the cache clock | only implementation `0x0f` is special |
+| PROM monitor banners | IP30 prints `R10K`, `R12K` or `R14K Revision: M.m` from implementation `0x09`, `0x0e`, `0x0f` and the raw major and minor; IP27's flash editor offers "R10K/R12K" and "R14K"; IP35 names the R16000 when the major is 3 or more and prints major minus two | no A names anywhere |
+
+Consequences for the A question, all inferred: R14000A and R16000A cannot be told from the R14000 and R16000 by any software path, since IRIX and the PROMs treat every implementation `0x0f` part alike and the IP27 and IP35 handler expects the syndrome register on all of them (a software expectation, not hardware evidence that the register exists); for the R12000 the only guest-visible split is revision major 3, which agrees with NEC Appendix C putting the register on the A die; SGI's 360 MHz parts (named R12000 in the Origin 3000 guide and R12000A in the Octane2 launch release) and 400 MHz R12000A parts all print revision 3.5 and cannot be separated by software.
+
+## What the A parts are
+
+| Claim | Evidence | Rating |
+|---|---|---|
+| SGI sold R12000A parts at 400 MHz (Origin 3000 launch, O2+, Octane2 module). For 360 MHz SGI used both names: R12000 (Origin 3000 guide, Octane module table) and R12000A (Octane2 launch release) | SGI Origin 3000 Series Internal Technical Configuration Guide 108-0266-001 (marketing codes and processor text), SGI O2 upgrade notice 007-4323, the Octane module table, Usenet | established for each statement; the naming is inconsistent |
+| SGI sold R14000A parts: the Fuel at 500 MHz (press release), Octane 550 and 600 MHz modules (module table), and the Origin 3900 ("16 MIPS R14000A", Usenet-quoted release). The Origin 3000 guide calls the 500 MHz part plain R14000. No source names the Origin 300 or the Fuel 600 MHz part | as listed | established for the cited uses; unknown for the Origin 300 and Fuel 600 MHz names |
+| SGI used R16000A once: the 2003 Cx-brick data sheet ("R16000 or R16000A", no rule, form 3399, 10 August 2003). A 2004 Usenet poster wrote "800MHz R16000A" for the Fuel and Tezro (a customer's wording); a 2005 customer post quotes an SGI quotation with "R16000B 1GHz" | as listed | established that the names appear as quoted; the rule is unknown |
+| The one Origin 2000/Onyx2 R14000 listing prints 1.4; the parts SGI called R14000A (Fuel, Octane) print 2.3 or 2.4. A Usenet post equates "R14000A" with "R14000 at 500MHz" | the matrix below | inferred (a single 1.4 record) |
+| For the R12000, SGI's A name lands on revision 3.5 at 400 MHz, and revision 3.5 also appears at 350 and 360 MHz where SGI's sources disagree on the name | the matrix | observed; the cause is unknown |
+| For the R16000 there is no clean split: revisions 2.2 and 3.0 both exist at 800 MHz | the matrix | unknown |
+| A retained Octane2 record and the `hinv` of an Octane carry module part numbers that the module list gives as R12000A 400 MHz (`030-1476`, dual) and R14000A 600 MHz (`030-1778`, dual). The 400 MHz module prints R12000 3.5 and the 600 MHz module R14000 2.4 | the Octane module list and the two board lines | established for these two modules |
+| NEC's A die differs from the R12000 in speed, 1.9 V core, an added SysClkDiv code (12), HSTL output modes, plastic BGA, a JTAG reset pin and the nine-bit last-secondary-error syndrome. Only the divisor code and the syndrome are programmer-visible | NEC UM4 Appendix C | established; [the R12000A page](../r12000a_variant/README.md) owns the detail |
+| NEC's note that revision values need not identify die changes applies; the match between "NEC A die" and "IRIX reads the syndrome from revision 3" is not shown | NEC UM4 pp. 229, 281 | inferred |
+
+What would settle the open rows: a part marking or SGI product record (module part number with its printed `hinv` line) for each module; an SGI statement of which revisions are A parts; or a raw PRId, FIR, Config0 and performance-control-0 read from a module whose SGI name is known.
+
+## Machine and part matrix
+
+One row per distinct tuple seen in published `hinv` listings (owners' posts and Usenet). The secondary-cache size is what `hinv` prints, not a Config0 read. Boards: IP28 Indigo2 IMPACT R10000, IP32 O2, IP30 Octane and Octane2, IP27 Origin 200/2000/Onyx2 (IP31 and IP29 are variants), IP34 Fuel, IP35 Origin 300/350/3000, Onyx 350 and 4, Tezro (IP53, IP59). Each row is observed as printed text; PRId derivations for IP28 and IP32 were read from the IP32 kernel objects and are inferred for IP28.
+
+| Machine (board) | Part and revision | Clock | Secondary cache | SGI name where known |
+|---|---|---|---|---|
+| Indigo2 IMPACT R10000 (IP28) | R10000 2.4, 2.5, 2.6 | 175, 195 MHz | 1 MB | R10000 |
+| Indigo2 IMPACT R10000 (IP28) | R10000 2.5 | 250 MHz | 2 MB | R10000 |
+| O2 (IP32) | R10000 2.5, 2.6, 2.7 | 150, 174, 175, 195 MHz | 1 MB | R10000 |
+| O2 (IP32) | R10000 3.4 | 225, 250 MHz | 1 MB | R10000 |
+| O2 (IP32) | R12000 2.3 | 270, 300 MHz | 1 MB | R12000 |
+| O2 (IP32) | R12000 3.5 | 400 MHz (one post prints 401) | 2 MB | R12000A (O2+) per SGI upgrade notice 007-4323 |
+| Octane (IP30) | R10000 2.6, 2.7, 3.1 | 175, 195 MHz | 1 MB | R10000 |
+| Octane (IP30) | R10000 3.4 | 225, 250 MHz | 1 MB, 2 MB on some 250 MHz | R10000 |
+| Octane and Octane2 | R12000 2.3 | 300 MHz | 2 MB | R12000 |
+| Octane and Octane2 | R12000 3.5 | 360 MHz | 2 MB | R12000 (module table) or R12000A (Octane2 launch release) |
+| Octane and Octane2 | R12000 3.5 | 400 MHz | 2 MB | R12000 and R12000A are separate module part numbers; which a listing belongs to is unknown |
+| Octane and Octane2 | R14000 2.3 | 550 MHz | 2 MB | R14000A module |
+| Octane and Octane2 | R14000 2.4 | 500, 600 MHz | 2 MB | 600 MHz: R14000A module; no 500 MHz Octane module is in the module list |
+| Origin 200 (IP27, IP29) | R10000 2.6 | 180 MHz | 1 MB | R10000 |
+| Origin 200 (IP29) | R10000 3.4 | 225 MHz | 2 MB | R10000 |
+| Origin 200 | R12000 2.3 | 270 MHz | 4 MB | R12000 |
+| Origin 2000, Onyx2 (IP27, IP31) | R10000 3.4 | 250 MHz | 4 MB | R10000 |
+| Origin 2000, Onyx2 | R12000 2.3, 2.5 | 270, 300 MHz | 4 or 8 MB | R12000 |
+| Origin 2000, Onyx2 | R12000 3.5 (one 3.3) | 350, 360, 400 MHz | 4 MB (350, 360), 8 MB (400) | R12000 |
+| Origin 2000, Onyx2 | R14000 1.4 | 500 MHz | 8 MB | R14000 |
+| Origin 3200/3400 (IP35) | R12000 3.5 | 400 MHz | 8 MB | R12000A at launch (108-0266-001) |
+| Origin 3000 C-brick | R14000 | 500 MHz | 8 MB | R14000 (108-0266-001); no IP35 listing |
+| Fuel (IP34) | R14000 2.3 | 500 MHz | 2 MB | R14000A (press release) |
+| Fuel (IP34) | R14000 2.3 | 600 MHz | 4 MB | not stated |
+| Fuel (IP34) | R16000 2.2 | 800 MHz | 4 MB | a 2004 poster's "800MHz R16000A", not an SGI statement |
+| Origin 300 (IP35) | R14000 2.4 | 500 MHz | 2 MB | not stated |
+| Origin 300 (IP35) | R14000 2.4 | 600 MHz | 4 MB | not stated |
+| Origin 350, Tezro (IP53) | R16000 2.1 | 600, 700 MHz | 4 MB (Tezro); 8 MB (an Origin 350 at 700 MHz) | R16000 |
+| Onyx 4, Tezro (IP53) | R16000 2.2 | 800 MHz | 8 MB (Onyx 4), 4 MB (Tezro) | R16000 |
+| Onyx 350 (IP53) | R16000 3.0 | 800 MHz | 8 MB | R16000 |
+| Onyx 350, Tezro (IP59) | R16000 3.0 | 1.0 GHz | 16 MB | "R16000B 1GHz" (2005 post quoting SGI) |
+| Origin 3900, Cx-brick | R16000 or R16000A | not stated | not stated | form 3399 p. 2 |
+
+- Secondary-cache size is a machine option, not a part property: R14000 2.4 appears with 2 MB at 500 MHz and 4 MB at 600 MHz; R12000 2.3 prints 1 MB in the O2, 2 MB in the Octane and 4 or 8 MB in the Origin 200 and Origin 2000.
+- Revision 3.0 prints for both 800 MHz R16000 parts (8 MB, IP53) and the 1 GHz part, and 2.2 prints for 800 MHz parts with 4 and 8 MB. Clock and cache do not determine the revision. The Tezro R16000 populations are on [the R16000 page](../r16000/README.md).
+
+## Raw register prints per part
+
+Raw means a register value printed unmodified by software that reads it (Linux prints PRId with `PrId  : %08x` and `CPU revision is: %08x` and the CP1 word as `FPU revision is: %08x`; its secondary-cache line is computed from Config0). The postings are public mailing-list messages whose identifiers were not recorded; ratings are "observed" accordingly. Printed means `hinv` or PROM text from which the word follows by the revision rule. NEC (UM4 p. 229) reads PRId bits 31:16 as zero, so each word is the 16-bit value with four leading zeros; the raw prints agree for the R10000 2.6, 2.7 and 3.4, the R12000 2.3 and 3.5 and the R14000 1.4 and 2.4.
+
+| Part (machine) | PRId | FIR | Config0 L2 size, line | Rating |
+|---|---|---|---|---|
+| R10000 2.6 (Origin 200) | `0x00000926` | `0x00000900` | 1 MB, 128 B (SS 1, SB 1) | observed raw (2003 and 2004 Linux prints) |
+| R10000 2.7 (Octane) | `0x00000927` | `0x00000900` | 1 MB, 128 B | observed raw (2005 print; a 2015 print has no FPU line) |
+| R10000 3.4 (Octane) | `0x00000934` | `0x00000900` | 1 MB, 128 B | observed raw (2022 print) |
+| R10000 2.5 to 3.4 (O2) | `0x0925` to `0x0934` | `0x0900` | 1 MB printed | PRId low 16 bits and FIR low byte are software expectations: the IP32 kernel objects record the raw words and `hinv` prints from them (a Linux O2 print gives `R10000 V2.6 FPU V0.0`, observed); FIR implementation byte inferred |
+| R12000 2.3 (Origin, 270 MHz, two CPUs) | `0x00000e23` | `0x00000900` | 4 MB, 128 B (SS 3, SB 1) | observed raw (2005 print) |
+| R12000 2.3 (Origin, 300 MHz, eight CPUs) | `0x00000e23` | `0x00000900` | 8 MB, 128 B (SS 4, SB 1) | observed raw (2019 print) |
+| R12000 2.3 (O2) | `0x00000e23` | `0x00000900` | 1 MB; line 64 B from the PROM's component tree | PRId and FIR observed raw (NetBSD print, 2020; names no clock); SS 1 and SB 0 inferred because NetBSD takes size and line from the PROM, not Config |
+| R12000 3.5 (Origin, 360 MHz) | `0x00000e35` | `0x00000900` | 4 MB, 128 B | observed raw (2005 print) |
+| R12000 3.5 (Octane2) | `0x00000e35` | `0x00000900` | 2 MB printed | PRId and FIR observed as the kernel-inventory state words of one running Octane2, not a direct register read; Config SB unknown |
+| R12000 2.1, 3.5 (O2) | `0x0e21`, `0x0e35` | `0x0900` | 1 MB, 2 MB printed | low 16 bits are software expectations through the IP32 kernel path; no raw O2 3.5 print, so inferred |
+| R14000 2.4 (Octane) | `0x00000f24` | `0x00000900` | 2 MB, 128 B (SS 2, SB 1) | observed raw (2019 Linux print, 600 MHz Octane; the FIR line comes from a custom kernel whose source is not retained) |
+| R14000 2.4 (Origin 300) | `0x00000f24` | inferred `0x0900` | 2 MB or 4 MB printed | PRId printed; FIR inferred |
+| R14000 2.3 (Fuel, Octane 550 MHz) | `0x00000f23` | inferred | 2 or 4 MB printed | PRId printed |
+| R14000 1.4 (Origin 2000) | `0x00000f14` | inferred | 8 MB printed | PRId observed raw (Linux Oops prints, 2017) |
+| R16000 2.1, 2.2, 3.0 | `0x0f41`, `0x0f42`, `0x0f50` | unknown | 4, 8 or 16 MB printed | PRId printed; `f50` printed by the IP35 PROM on four 1.0 GHz Tezro processors; FIR and Config unknown |
+
+Answers: the R16000 has implementation `0x0f` like the R14000, and every source splits the two only by the major revision nibble (R16000 when above two). The FIR implementation byte stays `0x09` on the R12000 and R14000, so a model must not give them `0x0e` or `0x0f` in CP1. The raw primary cache sizes read as 32 KB two-way on every machine with a capture (IC = DC = 3).
+
+## Config0 fields per part
+
+Fields are from the Config layout in NEC UM4 p. 230 and the R10000 manual. A dash means no source found.
+
+| Field | R10000 | R12000 | R14000 | R16000 | Source |
+|---|---|---|---|---|---|
+| IC, DC (31:29, 28:26) | 3 | 3 | 3 | 3 | established hardwired for the R10000 and R12000 (NEC); IRIX on IP32 sizes the primary caches from them, expecting 32 KB; raw prints of 32 KB on Octane R10000 and R14000 and Origin R12000; inferred for the R16000 |
+| SS (18:16) | 1 (1 MB) on Origin 200 and Octane | 3 (4 MB) and 4 (8 MB) on Origin | 2 (2 MB) on the 600 MHz Octane | - | board population, not part; observed raw. IRIX on IP32 sizes the secondary cache as 512 KB << SS |
+| SB (13) | 1 on Origin 200 and Octane | 1 on Origin; Octane unknown; O2 2.3 inferred 0 | 1 on Octane 2.4 | unknown | observed raw prints of the L2 line size |
+| K0 (2:0) | - | - | - | - | IRIX on IP32 clears bits 2:0 and sets 5 for implementations `0x09`, `0x0e` and `0x0f`; the O2 PROM leaves 3. Software expectation; no hardware reset value is established. Linux IP30 uses attribute 5 for SMP |
+| EC (12:9), SC (21:19), DN (4:3), PM (8:7), CT, PE, SK (14), DSD or BE0 (24), BE (15) | - | - | - | - | no raw print and no shipped software that prints them; IRIX on IP32 reads none of them. The module mode-bit serial PROM contents are not in the retained SGI manuals. Unknown for every part |
+
+## What IRIX 6.5.30 on IP32 expects of the R10000 family (software expectation)
+
+Read from the shipped IP32 boot-set objects; no release other than 6.5.30 was read.
+
+1. The kernel does not distinguish R12000 revision 2.x from 3.x anywhere in the IP32 set. Every CPU-type decision tests only PRId bits 15:8 against `0x09`, `0x0e`, `0x0f` and the other families' values (`0x04`, `0x20`, `0x21`, `0x23`, `0x27`, `0x28`); the comparisons on the revision byte are the R4400's, the R5000's and one that selects the R10000's counter layout.
+2. There is no read of performance control 0 bits 31:23 on IP32, so an R12000 below 3.0 and one at 3.x take the same error path.
+3. The counter-layout selector reads PRId: for `0x09`, major below 3 is layout 1 and 3 or more is layout 2; for `0x0e` and `0x0f` it is layout 4 for every revision. The overflow interrupt checks two counters on the R10000 and four on `0x0e` and `0x0f`; for counter 1 on those two the kernel adds 16 to the event field before writing the control value.
+4. The MFHI software workaround is set for implementation `0x09` only. The R10000-family exception set-up is the same for all three implementations.
+5. Early in start-up, for `0x09`, `0x0e` and `0x0f`, the kernel clears Config K0 and sets 5 (cacheable coherent exclusive on write), preserving every other field; sizes the primary caches as `1 << (12 + IC)` and `1 << (12 + DC)` bytes; and takes the secondary cache size as `512 KB << SS`. It never reads SB; for this family it leaves its secondary line mask at 64 bytes. So an R12000 with 1 MB must read SS = 1 and one with 2 MB SS = 2.
+6. For every implementation below `0x23` the kernel assumes 64 TLB entries, 54 of them random, and writes Wired as ten.
+
+The difference between a revision 2.3 part (1 MB cache) and a 3.5 part (2 MB cache) that the IP32 kernel can observe is the Config0 SS value and the printed PRId, never a revision branch.
+
+## Behaviour by part: refused uncached stores and CACHE operations
+
+Sources: R10000 manual v2.0 (PDF pages 118, 220, 221, 311, 376), NEC UM4 (PDF pages 102, 270, 316, 353, 357, 358), Linux `c-r4k.c` and `r4kcache.h`. No R14000 or R16000 manual or errata is held.
+
+- An uncached store leaves the processor as a double, single or partial-word write request, which has no completion response; the manuals say a write error cannot be reported precisely. A Bus Error arises only when a block read, upgrade or word read gets an ERR response, or when a word read's data has an uncorrectable error. So a store the system refuses is neither precise nor reported: the processor never learns of it. An uncached store-conditional that is refused: the manual is silent. Established for the R10000 and, with the same text in NEC UM4, for the R12000 family.
+- The R10000 defines 21 CACHE operations (Table 10-1): Index Invalidate (I); Index Writeback Invalidate (D, S); Index Load Tag, Index Store Tag, Index Load Data, Index Store Data (I, D, S); Hit Invalidate (I, D, S); Hit Writeback Invalidate (D, S); and Cache Barrier. Create Dirty Exclusive, Hit Writeback, Fill (I) and the Hit Set Virtual variations are not supported. For Index Load and Store Tag on the secondary cache, TagLo carries STag0 (physical address bits 35:18) in bits 31:14, SState in 11:10, VIndex in 8:7 and ECC in 6:0; TagHi carries MRU in bit 31 and STag1 (physical bits 39:36) in bits 3:0; every other bit is reserved, written zero and read zero (R10000 manual Figure 14-30, NEC Figure 11-31). That is a mask of `0x8000_000f_ffff_cdff` over TagHi:TagLo. The layout is fixed in both manuals and does not depend on the secondary cache size, although both allow 512 KiB to 16 MiB. What the silicon returns in the STag0 bits a large cache never uses is not stated. Established for the R10000.
+
+| Part | Refused uncached store | CACHE op set and secondary tag layout |
+|---|---|---|
+| R10000 | posted, no exception | as above. Established |
+| R12000, R12000L | same as the R10000 | same tag layout; one documented difference: Index Writeback Invalidate (D) also clears the primary data tag to zero. Established for the text (NEC UM4 pp. 316, 102, 270, 353; Appendix B lists no change to uncached stores or the other ops) |
+| R12000A | same as R12000 | same; the syndrome in performance control 0 bits 31:23 is not captured on CACHE reads. Established (NEC Appendix C) |
+| R14000 | same as R12000 | same as R12000. Inferred: the part descends from the R12000 and no source records a change; Linux and OpenBSD treat the four parts as one case, a software expectation that does not enter the rating |
+| R16000 | same as R14000 | same as R14000. Inferred |
+
+Unknown: whether the R14000 and R16000 keep the Bus Error rule and the CACHE op set, settled by an R14000 or R16000 manual or errata, or a TagLo/TagHi readback after Index Store Tag; whether the unused STag0 bits read zero with a 4, 8 or 16 MiB cache, settled by a walking-ones Index Store Tag and Index Load Tag probe on such a part; whether IRIX 6.5.30 branches on implementation around CACHE ops, settled by a by-address read of its cache-flush and error paths. OpenBSD's R10000-family cache code (header names R10000, R12000, R14000, R16000) issues only Index Invalidate (I) and Index Writeback Invalidate (D, S) and never touches the tag registers, so it cannot settle the tag layout.
+
+## TLB register widths and partial LWR by part
+
+The TLB, EntryHi, EntryLo and FrameMask layouts, with the grade per part, are on [the TLB page](../r10000_tlb/README.md) (established for the R10000, inferred for the R12000 and R12000A, unknown for the R14000 and R16000). Partial LWR in 64-bit mode (bits 63:32 when bit 31 is not loaded) is permitted either way by the architecture and no manual states the R10000-family result for any part: unknown for all five, settled by an errata sheet or a user-mode test on a part; see [the CP0 page](../r10000_cp0/README.md#partial-word-load-lwr-in-64-bit-mode).
+
+## Reset and bring-up use of the identity words
+
+- PRId and FIR are read-only descriptors, so a reset does not change them (inferred from their read-only definition). Config bits 24:0 are loaded from the boot mode word and IC and DC read 3; no other Config field resets from a documented value ([the R12000A page](../r12000a_variant/README.md#reset-values)). A read of Config after firmware has initialised it is not a reset value.
+- Software chooses its code path from the implementation byte (and, for the syndrome read, revision major 3): see [What software keys on](#what-software-keys-on-software-expectation). The PROMs write Config K0 (the O2 PROM leaves 3, IRIX sets 5).
+
+## Errata and revision-specific behaviour
+
+The MIPS Technologies *R10000 Errata, Processor Revision 2.3, 2.4 and 2.5* (18 July 1996) lists ten items. Established for what the list says; each is an R10000 behaviour, the revisions apply to the R10000 only, and later revisions are not held.
+
+| # | Item | Revisions affected | Work-around |
+|---|---|---|---|
+| 1 | an interrupt that arrives while an uncached load that gets a bus error is executing is taken before the bus error (order only; a retry loop is possible if the agent interrupts on every bus error) | 2.6 and earlier; fixed in 3.0 | none, except disabling interrupts during uncached loads |
+| 2 | performance-counter problems: integer ops counted when issued and aborted; prefetch not counted as load issued; MADD and reciprocal-square-root counted twice; load/store counted each retry; branches counted at decode; loads not counted on a cycle a store graduates; a different virtual-coherency event | 2.6 and earlier; improved in 3.0 | none |
+| 3 | an upgrade answered with a data response (a conflict between two upgrades with duplicate tags and CohPrcReqTar = 0) can stop the R10000 writing back the store that caused the upgrade | 2.5 and earlier; fixed in 2.6 | NACK the upgrade instead of sending a data response |
+| 4 | glitch in the compare logic invalidates an instruction-TLB entry that should survive; performance only, but non-deterministic for lock-stepped processors | 2.4 and earlier; fixed in 2.5 | flush the ITLB before writing the JTLB |
+| 5 | boundary-scan chain loses its first bit after a Pause-DR re-entry | 2.6 and earlier; fixed in 3.0 | avoid the Pause-DR state |
+| 6 | a store-conditional that needs an upgrade and receives an Error response invalidates the primary line and fails, instead of taking a data bus error (also LLD/SCD); livelock if a system returns Error persistently | 2.6 and earlier; fixed in 3.0 | avoid persistent Error responses |
+| 7 | an external invalidate sent one to three cycles before the ACK of an upgrade can cause a protocol error or a hang on a later access | 2.5 and earlier; fixed in 2.6 | send the invalidate after the ACK, or not 1 to 3 cycles before it |
+| 8 | an intervention can run before the refill of a read it follows, answering Invalid for a line that ends up valid | 2.5 and earlier; fixed in 2.6 | keep the ACK of a read at least 15 cycles from an intervention for the same address |
+| 9 | a prefetch to an address whose speculative request got an Error response can lose or misplace an exception | 2.5 and earlier; fixed in 2.6 | do not prefetch addresses that can return Error |
+| 10 | a second reference to an address whose speculative request got an Error response can take the bus error as its own | 2.5 and earlier; fixed in 3.0 | have the bus-error handler allow for a different reference type to the same address |
+
+The R10000 manual version 1.1 errata adds that speculative execution is architecturally visible to non-coherent systems: a speculated load or instruction fetch to a cached address can start a block read to a "wild" address, and a speculated and aborted store that misses refills its line and marks it dirty, so a later write-back can overwrite non-coherent DMA data. Suggested remedies in the errata: NACK reads to load-sensitive I/O, a cache barrier or CP0 instruction before unsafe stores, uncached TLB attributes for I/O, turning off KX to disable xkphys, conditional-move or branch-likely guards. It also corrects the R10000 counter event table (events renamed; the table reflects silicon 3.0 and later). Established for the R10000.
+
+No errata list is held for the R12000 to R16000. IRIX installs the MFHI software workaround for implementation `0x09` only (software expectation); no workaround is recorded for the later parts.
+
 ## Unknown, and what would settle it
 
-- **Which revision each part and clock prints.** The revision list per part comes from public `hinv` postings. For the O2 modules the postings are cited by message identifier in [the O2 section below](#r12000-and-r12000a-modules-in-the-o2); the machine columns of the table above were collected secondhand and have no message identifiers here. Settled by citing the postings with their message identifiers.
-- **Whether the R12000 revision 3 parts have a secondary-cache syndrome field in performance control 0, and whether any system software reads it.** Not checked. Settled by the processor manual section for those revisions and by reading the IRIX kernel's cache-error path.
-- **Floating-point word for the R16000 and for parts other than the one O2 print.** No raw R16000 FPU word was read. Printed FPU names and revisions for the 1.0 GHz R16000 are in [devices/r16000/README.md](../r16000/README.md); they come from firmware display data, and the two prints disagree. Settled by a Linux or BSD boot line that prints the FPU revision from a raw read on that part.
-- **Config fields other than SS and SB** (the clock-ratio fields, K0, and the mode bits). No Linux or BSD print of them was checked. Settled by a raw Config read or a boot line that prints it, per part.
-- **Refused uncached stores, CACHE operation differences, TLB register widths and partial-word loads per part.** The R10000 manual covers the R10000. The other parts are not covered here. Settled by the owning processor manual for each part, or by a register readback on the part.
+- **Which revision each part and clock prints.** The revision list per part comes from public `hinv` postings. For the O2 modules the postings are cited by message identifier in [the O2 section below](#r12000-and-r12000a-modules-in-the-o2); the machine columns of the matrix above were collected secondhand and have no message identifiers. Settled by citing the postings with their message identifiers.
+- **Raw PRId and FIR words by machine.** Only the raw words in [Raw register prints](#raw-register-prints-per-part) are printed in held sources; every other PRId in the matrix is derived from a printed revision. The two R14000 raw words (`00000f14`, `00000f24`) came from a research note citing linux-mips postings that were not re-fetched; recording their message identifiers would grade them on their own. Settled by Linux or NetBSD boot lines that print the raw words on an Octane, Fuel, Origin 300 and Tezro, or by the identifiers.
+- **Whether the R12000 revision 3 parts have a secondary-cache syndrome field in performance control 0, and whether any system software reads it.** NEC UM4 Appendix C gives the field to the R12000A, and IRIX's IP27 and IP35 kernels read it on `0x0e3x`; whether every revision 3 die carries it is not shown. Settled by a raw performance-control-0 read on a revision 3 part.
+- **Floating-point word for the R16000 and for R14000 parts other than the Octane print.** No raw R16000 FPU word was read. Printed FPU names and revisions for the 1.0 GHz R16000 are in [devices/r16000/README.md](../r16000/README.md). Settled by a Linux or BSD boot line that prints the FPU revision from a raw read on that part.
+- **Config fields other than SS and SB** (clock-ratio fields, K0 reset, mode bits): see [Config0 fields per part](#config0-fields-per-part). Settled by a raw Config read or a boot line that prints it, per module, or the module's mode-ROM contents.
+- **CACHE operation differences and the unused STag0 bits on the R14000 and R16000, and the partial-LWR result on every part**: see [Behaviour by part](#behaviour-by-part-refused-uncached-stores-and-cache-operations) and [the TLB and LWR section](#tlb-register-widths-and-partial-lwr-by-part).
+- **The IP28 identity path in the IRIX kernel.** The IP32 objects were read; the IP28 kernel was not. Settled by reading the IP28 kernel.
+- **Which SGI part numbers are A dies, and whether A is a die, bin or test grade.** Settled by SGI part records, marking photographs or an SGI statement.
+- **Errata for revisions after 2.5 and for the R12000 to R16000.** Not held. Settled by those lists.
 
 ## R12000 and R12000A modules in the O2
 
@@ -118,3 +294,24 @@ Sources: NEC, *VR10000 Series 64-/32-bit Microprocessor User's Manual*, fourth e
 | An OpenBSD boot of an O2 R10000 revision 2.7 at 195 MHz prints `cpu0: cache L1-I 32KB D 32KB 2 way, L2 1024KB 2 way`, taken from Config IC, DC and SS (`sys/arch/mips64/mips64/cache_r10k.c:66-80`). | observed for that R10000 module; not an R12000 print | NYC*BUG dmesgd record of 2013-01-08 |
 | SGI part numbers: `030-0994-001` (270 MHz R12000 for the O2), `030-0993-001` (300 MHz R12000 for the O2), `030-1529-004` (400 MHz for the O2, 2 MB). The R12000A upgrade needs a replacement CPU support bracket (007-4323-001 p. 1). | family inferred for each (the stock list, the bukosek O2 table and the 4dwm index); `-001` inferred for `030-0994-001` and `030-0993-001` (stock list and index); `-004` inferred for `030-1529-004` (stock list and index); `-003` has one source. The list names no processor for `030-1529-004`, and the 4dwm index says R12000A for it. Established for the notice | stock list `a47377f9.0401261309.38ca70ab@posting.google.com` (2004-01-26); bukosek O2 table (Bukošek, *SGI O2 - Hardware Collection*, "Processor options"); 4dwm index (the Library's disposition table for the missing 4dwm root, records 21, 22, 27, 28) |
 | R12000A: SGI's O2+ data sheet names the 400 MHz part R12000A; IRIX prints it as R12000 revision 3.5. NEC's A part adds a 9-bit syndrome field and divider code `1100`, reserved on the R12000 (UM4 pp. 346, 357-358). Which revisions are A parts is not shown by any print. | established for the sheets; the mapping unknown | O2+ data sheets 3104, 3104a; NEC UM4 |
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Identity word (CP0 PRId)](#identity-word-cp0-prid), [Secondary cache fields in Config](#secondary-cache-fields-in-config) and [Config0 fields per part](#config0-fields-per-part); constants in [registers.md](registers.md) |
+| reset values | [Reset and bring-up use of the identity words](#reset-and-bring-up-use-of-the-identity-words) |
+| bring-up sequence | [Reset and bring-up use of the identity words](#reset-and-bring-up-use-of-the-identity-words) |
+| interrupts | Not applicable: PRId, FIR and the Config size fields are read-only descriptors of the part and raise no interrupt; the syndrome register that IRIX polls on A parts is on [the R12000A page](../r12000a_variant/README.md#interrupts) |
+| DMA and descriptor formats | Not applicable: the identity registers describe the processor; there is no bus master or descriptor |
+| byte order | [Config0 fields per part](#config0-fields-per-part) (BE, bit 15, is the mode-word endianness bit; its value per module is unknown) |
+| error behaviour | [Behaviour by part: refused uncached stores and CACHE operations](#behaviour-by-part-refused-uncached-stores-and-cache-operations) |
+| timing and ordering | Not applicable: reading an identity register has no ordering or timing effect; the timing differences between parts are on [the R12000A page](../r12000a_variant/README.md#timing-and-ordering) |
+| revision differences | [What the A parts are](#what-the-a-parts-are), [Machine and part matrix](#machine-and-part-matrix) and [Raw register prints per part](#raw-register-prints-per-part) |
+| software expectations | [What software keys on](#what-software-keys-on-software-expectation) and [What IRIX 6.5.30 on IP32 expects](#what-irix-6530-on-ip32-expects-of-the-r10000-family-software-expectation) |
+| pixel formats and arithmetic | Not applicable: identity words, no pixels or arithmetic; FP arithmetic differences are on [the R12000A page](../r12000a_variant/README.md#floating-point-arithmetic) |
+| algorithms | [Identity word (CP0 PRId)](#identity-word-cp0-prid): the revision rule that separates the R14000 from the R16000, and the `hinv` key and lookup in [the hinv section](#how-irix-hinv-turns-the-identity-words-into-text-established-irix-6530-sbinhinv) |
+| errata and driver workarounds | [Errata and revision-specific behaviour](#errata-and-revision-specific-behaviour) |
+| board wiring | [Machine and part matrix](#machine-and-part-matrix) and [O2 CPU modules](../../platforms/ip32/cpu-modules.md#the-four-modules-in-one-table); the mode word each module drives is unknown, see the unknowns |
+
+Checklist: complete

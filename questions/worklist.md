@@ -235,11 +235,6 @@ Each entry carries a "Settled-unknown 2026-11-26" (or 2026-11-27, from the re-tr
 | R10000 secondary index width. | README.md:354 | document or source audited 2026-11-26: searched the Library for the R10000 user manual (not held; cited only by a machine file). |
 | R10000 CACHE exception registers. | README.md:356 | document or source audited 2026-11-26: searched the Library for the R10000 user manual (not held; cited only by a machine file). |
 | R10000 primary I refill way choice. | README.md:358 | document or source audited 2026-11-26: searched the Library for the R10000 user manual (not held; cited only by a machine file). |
-| R14000 Config write mask. | README.md:360 | document or source UNSURE 2026-11-26: the IRIX 6.5.7m IP30 PROM source mentions R14000 and was not read for Config bits; the R14000 manual is not held. |
-| R14000 Config bit 24. | README.md:362 | document or source UNSURE 2026-11-26: the IRIX 6.5.7m IP30 PROM source mentions R14000 and was not read for Config bits; the R14000 manual is not held. |
-| R14000 soft reset preservation. | README.md:364 | hardware audited 2026-11-26: searched the Library for R14000 documents (none held; hardware only). |
-| R14000 partial LWR upper word. | README.md:366 | document or source UNSURE 2026-11-26: the IRIX 6.5.7m IP30 PROM source mentions R14000 and was not read for Config bits; the R14000 manual is not held. |
-| R14000 narrow big-endian store lanes. | README.md:368 | hardware audited 2026-11-26: searched the Library for R14000 documents (none held; hardware only). |
 | R10000 hit after a virtual-index mismatch. | README.md:370 | hardware audited 2026-11-26: searched the Library for the R10000 user manual (not held). |
 | R10000 secondary doubleword order. | README.md:372 | hardware audited 2026-11-26: searched the Library for the R10000 user manual (not held). |
 | R10000 primary I tag width. | README.md:374 | document or source audited 2026-11-26: searched the Library for the R10000 user manual (not held). |
