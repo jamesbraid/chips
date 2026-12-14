@@ -63,6 +63,8 @@ dual-head Octane2 has neither a PCI-XTALK adapter nor an option board.
 A double-slot MXI (hinv `GM20`) or EMXI (`MOT20`) reports one widget, 12, in every capture below. No SSI or ESSI capture lists a location, so 12 for
 those is inferred.
 
+Published Octane inventories place IMPACT boards at widgets 10, 11 and 12, one widget per board even for the double-slot MXI and EMXI, which appear only at 12; the PCI module is at 13. The Technical Report gives four Crossbow ports to graphics and expansion cards (printed p. 7-5), and the stock IDE probes widgets 9 to 12 as its XIO slots (**software expectation**, from the diagnostic). A double-slot graphics board reports one widget, but not always the same: an MXI reports at 12, a V12 on an Octane2 at 11 and nothing at 12 (captures above). Which of its two slots carries the link is a property of the board, **unknown** in general. Public IMPACTSR identifiers are manufacturer `0x02aa` and product `0xc003`. **software expectation** (public drivers; not re-verified here).
+
 ## Second head, PCI module and PCI-XTALK adapter
 
 - Octane second head: B (11), or C (9) when B holds a flex-cable option board, never D (007-3531-002 p. 12; 007-3613-001). A double-slot primary
@@ -71,6 +73,53 @@ those is inferred.
 - PCI module: widget 13 on its own link. It uses no XIO slot, so it never competes with a head.
 - PCI-XTALK adapter (single-slot, `hinv` name `XTALK_PCI`, part 030-1275): fits one XIO slot. In the one Octane2 capture below it sits at 10 (slot
   D) beside the module at 13 and a V12 at 11. No manual names its slot. The Origin 2000 "PCI shoebox" is another board.
+
+## The PCI module and the PCI-XTALK adapter in detail
+
+Sources: OCTANE PCI Module Installation Guide 007-3547-001 (printed pp. 3, 13, 65 to 68; Figure 3-1 on p. 67); Octane Workstation Owner's Guide 007-3435-004 (pp. 84 to 86 and 314); OCTANE Technical Report (pp. 1-2, 2-7, 2-19, 2-21, 7-5); public `hinv` captures (Nekonomicon forum 14 threads 12262 and 16726610, IRIXnet thread 3227, and the Octane2 section of a public inventory page); public Linux `ip30-xtalk.c` and `pci-xtalk-bridge.c`; OpenBSD `xbridge.c`.
+
+### PCI module (the "card cage")
+
+| Property | Value | Rating |
+|---|---|---|
+| SGI name; hinv name | "OCTANE PCI Module"; hinv prints `XTALKPCI Board` at `/hw/node/xtalk/13` | established (guide title and text; four captures list it at `xtalk/13`) |
+| Assembly part | `030-0952-005`, revision E in the captures; barcodes seen on 28 distinct boards cover `030-0952-005` revisions A to E, `-007` revision B and `-009` revision A. A parts list names `030-0952-005` "Octane PCI card cage, XTALK_PCI". | established (captures; the count of boards is a single earlier tally) |
+| Option number | `013-2304-001` | inferred, weak: one reseller title; not legible on the photographed unit |
+| Slots | Three: PCI ID #1 top (full size), #2 middle (full size), #3 bottom (half size). Board mixes the guide allows: two full and one half, one full and two half, three half. | established (guide pp. 3, 13; owner's guide p. 86; Technical Report p. 1-2 "three optional PCI-64 slots") |
+| The Technical Report's "four PCI bus slots" | Not a fourth connector. Section 2.3.3 (printed p. 2-19) says four with no reason; the same report says three on p. 1-2, both guides say three, no capture shows a fourth. | the first-party guides settle it: three |
+| Electrical | A 5 V module environment. Total board power at most 45 W, 15 W average per board. Rails: 3.3 V 10 A (33 W), 5 V 9 A (45 W), 12 V 1.5 A (12 W), -12 V 0.3 A (3.6 W). Bus up to 33 MHz, "PCI-64" slots. A third-party page says the slots mix 32- and 64-bit; which slot is which is **unknown**. | established (guide Table 1-1, printed p. 3; Technical Report pp. 1-2, 2-21) |
+| Bridge on the module | One Bridge ASIC behind Crossbow port 13. Its revision, widget part number and one-wire record are **unknown**: no capture prints `ASIC BRIDGE` for widget 13. | established that it exists (Technical Report p. 2-19) |
+| Device number of each slot | "PCI ID #N" is the software slot N (guide: "PCI physical slots and slots identified in software have the same designation", printed p. 13; `ioconfig.conf` shows `/hw/node/xtalk/13/pci/<N>`, Table 3-1, p. 65). That slot N is configuration device N is inferred, strongly: the onboard Bridge's devices 0 to 3 print as `PCI slot` 0 to 3; six Cad Duo captures show cards at `pci/1`, `/2`, `/3`; two show a card at `pci/2`; gigabit and Fibre Channel cards at device 1 and another gigabit card at device 3 are seen on single-module machines. | slot name: established; device number: inferred |
+| Devices 0 and 4 to 7 | Not slots; whether the module's Bridge answers there is **unknown** | established by absence from the guide |
+| Interrupt pins | Device N: INTA and INTC reach Bridge pin N, INTB and INTD reach pin N ^ 4. Not a board trace: it is OpenBSD's rule (`xbridge_intr_map`, even pins to `device ^ 4`) and Linux's default (`int_mapping[slot][1] = slot ^ 4`). | inferred |
+| Host interrupt | Not fixed per slot. Linux points each Bridge pin at HEART's interrupt-set register (widget 8, offset `0x80`) and chooses the bit (`ip30-xtalk.c`, `bridge_domain_activate`). IRIX's choice is **unknown**. | established for Linux |
+
+### PCI-XTALK adapter (the "shoehorn")
+
+| Property | Value | Rating |
+|---|---|---|
+| Assembly and hinv name | `030-1275-005` revision A; hinv prints `XTALK_PCI Board` (with an underscore, unlike the module's `XTALKPCI`) at `/hw/node/xtalk/10` in three captures (`030-1275-005` rev A twice, `-004` rev A once). A parts index lists `030-1275-003`, `-004` and `-005` as "Octane 1 Slot PCI Shoehorn". The same `-004` assembly appears on Origin 2000 captures. | established (captures) |
+| Crossbow port | Any of the four XIO ports. Observed at 10 (quadrant D) in all three captures; two third-party pages say any of the four. | observed at 10; others unconfirmed |
+| Slots | One | established |
+| PCI device number | 1. By elimination on one Octane2 with module and adapter: cards at `PCI slot` 1, 1 and 2 (dual-port gigabit, dual-port Fibre Channel, FireWire); two at device 1 cannot share a bus, so one is on the adapter; the adapter has one slot so the device 2 card is on the module and the adapter's card is at device 1. A second Octane2 with no module shows a gigabit card at `PCI slot 1`. | inferred |
+| Bridge | "Bridge Rev D" on the photographed `-002` and `-004` boards; Origin 2000 PROM listings show revision 4. The `-005` board's chip is **unknown**. Linux accepts a Bridge or XBridge at ports 9 to 15. | established for those boards |
+| Interrupt pins | Device 1: INTA and INTC pin 1, INTB and INTD pin 5 | inferred, as for the module |
+| Width and voltage | One 64-bit slot, 3.3 V and 5 V | inferred, weak: one wiki page |
+
+### Slot table
+
+| Slot | Crossbow port | PCI device | INTA / INTC pin | INTB / INTD pin |
+|---|---|---|---|---|
+| PCI module, PCI ID #1 (top, full) | 13 | 1 | 1 | 5 |
+| PCI module, PCI ID #2 (middle, full) | 13 | 2 | 2 | 6 |
+| PCI module, PCI ID #3 (bottom, half) | 13 | 3 | 3 | 7 |
+| Adapter in quadrant A, B, C or D | 12, 11, 9 or 10 | 1 | 1 | 5 |
+
+The onboard Bridge at port 15 has no option slot: its devices 0 to 3 are onboard and no source puts anything at 4 to 7. A machine with a module and an adapter has two extra Bridges. Port 14 carries nothing (Technical Report p. 7-5: six of seven used ports, one baseline, one PCI, four XIO). **inferred**.
+
+Probe order: the PCI module is the first XIO module probed (guide Figure 3-1 note); physical ports are numbered in descending XIO probing order, so an Ethernet port on a board in the module (13) gets logical number 1 before one in quadrant C (9). **established** (guide, printed p. 67).
+
+What would settle the unknowns: an Octane PROM or IRIX capture printing `ASIC BRIDGE Rev` for widget 13 and for an adapter at 9 to 12, and the one-wire record of a `030-0952` module.
 
 ## Captures
 
@@ -130,6 +179,10 @@ So a widget is read only after the Crossbow reports its link alive, and the guar
 - **No interrupt is expected for the probe.** The widget interrupt vectors (ISR bits 51 to 57) are the widgets' own; the error side is CAUSE bit 16 and IP6. The time-out itself is set by WID_REQ_TIMEOUT, which `heart_startup` writes as 40000 (128 when the debug flag `kdebug` is non-zero); its unit is unknown.
 - **What a real HEART does for an empty window is not decided by any shipped binary or held specification: unknown.** The answer would need a HEART specification or a read of CAUSE, WID_ERR_TYPE and the processor's Cause after a guarded read of an empty widget.
   Any model that sets WID_ERR_TYPE bit 3 and CAUSE bit 16 and raises a bus error (IP6) on the read satisfies both shipped programs. A present widget's id word is then passed to the install routine `0x9fc4c3f8`.
+
+### The PROM's link reset of a graphics widget
+
+PROM 4.17 (`IP30prom.bin`, sha256 `ee4722ca...a49972`): at `0x1fc3b858` it reads the Crossbow link control word (`+0x10c`), writes the link-reset register (`+0x134`) with 1 at `0x1fc3b860`, waits (argument `0x3e8` to the delay routine at `0x1fc6c574`), restores the control word, and at `0x1fc3b890` reads widget offset `0x020100` (the widget's bus-status word). With a graphics board at widget 11 the saved registers select link 11 and a processor window base of `0x1b000000`. **software expectation** (disassembly). The read after the reset must find the link alive again; what a real Crossbow does to a link in its reset pulse is on [devices/xbow](../../devices/xbow/README.md).
 
 ## Unknown
 

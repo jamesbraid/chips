@@ -34,6 +34,10 @@ marks the rest as indexed.
 - Revision code 1 (name 1.0) is shipped silicon that IRIX regards as down-revision. The attach routine warns for any value below code 2, and the 6.5.7 source comment beside that warning says such parts are not good. Software expectation (IRIX 6.5.7 source; the 6.5.30 object carries the matching DOWNREV string).
 - Lineage of the code-5 additions. The XBridge ASIC Specification rev 0.5 says the reset fences, the resource lock register and the widget 0 watchdog timers "were made to Crossbow 2.0" for dual-host support and carried into the XBridge (printed p. 57), and that the XBridge's internal crossbar has no changes from the revision 2.0 Crossbow source tree (printed p. 43; the OCR page header for it is missing). Linux and IRIX map revision code 5 to 2.0. Rated inferred for a Crossbow of code 5: it links the code to the XBridge text by the version name only; the Octane2 reading in [family.md section 4](family.md#4-register-map) is the measurement.
 
+### Measured on an Octane2
+
+One 32-bit read at the Crossbow widget-0 identification address (physical `0x10000004`, uncached, PROM monitor, 2026-09-28) on the owner's Octane2 returned `0x50000001`: revision code 5 in bits 31:28, with the Crossbow reported by `hinv` as revision 1.4. **observed** for that board at PROM time; it does not define every Crossbow revision label. Another published Octane (250 MHz, board `030-0887-005`) reports Crossbow 1.2, and the OpenBSD Octane capture reports numeric revisions 4 (Crossbow), 4 (HEART) and 3 (Bridge). The mapping from the numeric revision to the dotted label is therefore taken only where a read and a label pair on one machine.
+
 ## Register inventory
 
 The census reaches 33 register rows (one per slot and per whether the access is indexed: offsets 0x0 to 0x58, and

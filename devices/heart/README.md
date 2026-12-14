@@ -748,6 +748,8 @@ latches them (software expectation from the header; what HEART does with the att
 Whether HEART decodes physical bits 39:35 for RAM on C and later is shown only by the diagnostic's expectation above; reading a RAM
 location through a cached mapping with bit 35 or 36 set on a revision D or F machine and comparing it with the plain alias settles it.
 
+**What the low window shares its bytes with (inferred).** The window shares its bytes with the first 16 KiB of the memory at `0x20000000`. The IRIX 6.5.7 source describes a HEART-routed `0x0000` to `0x3fff` main-memory window for revision B and later, whose diagnostic expects faults across `0x20000000` to `0x20003fff`; the first 16 KiB above `0x20000000` is excluded from allocation; and the stock 6.5.30 IDE binary requires distinct data in the lower and upper 8 KiB of the window, which rules out an 8 KiB mirror. No processor access can show the sharing directly, because the processor cannot read the high address. A separate SRAM is not supported by any of this and not excluded either. The GDA is at physical `0x400` and 128-byte MPCONF records start at `0x600` (public Linux and OpenBSD read and write 16-, 32- and 64-bit fields there; the backing and the full decode are not identified). The stock PROM's physical-zero loads and a later 32-bit read at zero in a copy loop read this RAM. **Unknown**: what a bus master reaches at `0x20000000` to `0x20003fff`; the window's contents at power-on and across reset; how HEART behaves with a 512 MiB or 1 GiB DIMM, where an alias at `0x40000000` or `0x80000000` has been suggested (the 256 MiB owner machine cannot test it); everything on HEART revision 4 (D), to which the owner's capture does not transfer; whether the window depends on the bank descriptors; whether it is ECC checked. A bus master writing at `0x20000000` with the result read at physical `0`, a revision-matched HEART memory-map specification, a measurement with a 512 MiB or 1 GiB DIMM, and a revision 4 measurement would settle these.
+
 ### Memory bank wrap
 
 A bank that is configured to its real size does not wrap. The memory-map diagnostic (table above) expects a bus error for
@@ -779,7 +781,11 @@ They are observed values for that board and access width only; none is a reset v
 | `0x18000008` (widget status slot) | 64 | `0x0000000000000060` | bits 5 and 6 set, bits 7 to 15 clear, as the stock diagnostic expects; no bit meanings known |
 | `0x18000028` (request timeout slot) | 64 | `0x28` | the value after PROM start-up; the kernel stores 40000 later |
 | `0x2000` (low RAM alias) | 64 | 0 | read completes; alias wiring and a fixed-zero register are not told apart |
-| `0x20003000` | read | bus error | agrees with the memory-map diagnostic's expectation (the aliased 16 KiB is not at its normal address); a later capture also gave the window's 16 KiB extent |
+| `0x20003000` | 32, uncached | data bus error (Cause `EXC=DBE`; ISR timer bit set, Bridge input 2 pending in the PROM panic dump) | agrees with the memory-map diagnostic's expectation that the aliased 16 KiB is not at its normal address. Observed 2026-10-27. |
+| `0xffffffffaff00020` to `+0x2c` (bank descriptors 0 to 3, `dump -w` x4) | 32 | `0x81470000`, `0`, `0`, `0` | HEART revision F, 256 MiB. Decoded with the public field definitions: valid bit 31 set, size code 7 (`(7+1) x 32 MiB = 256 MiB`), density code 5, base code 0 (physical `0x20000000`). One configured bank at PROM-monitor time; says nothing of the descriptor reset value, the DIMM sockets or the temporary aliases of the PROM's own probe. Observed 2026-09-27. |
+| `0x3000` (store `0x12345678`, then read back) | 32 | read returns `0x12345678` | The low window is writable RAM; observed 2026-10-27. |
+| `0x3ffc` | 32 | read completes (value 0) | observed 2026-10-27 |
+| `0x4000` | 32 | data bus error | With the row above, the low window is 16 KiB, taking it as contiguous between the probed addresses. Observed 2026-10-27. Nothing above `0x4000` was probed. |
 
 Observed, one board. Not established for the Octane revisions, for the power-on state, or for other widths.
 
