@@ -349,6 +349,7 @@ The queue-in array is cleared with `0xff` in all 256 bytes.
 
 All reset facts are from the AIC-7870 book and so inferred for the AIC-7880 (PDF 61, 98 to 99, 137, 139 to 140).
 
+- `HCNTRL` `0x05` and `SEQCTL` `0x90` match the book's register summary and register text (PDF 60, 98 and 137); the reset text says `HCNTRL` is cleared to `05` by `RST#` or `CHIPRST`. No AIC-7880 book is held (the Library holds the AIC-7870 and AIC-7890A books only).
 - `CHIPRST` in `HCNTRL`, like PCI `RST#`, stops the sequencer and any active DMA, clears the interrupt causes and the FIFO control, and leaves the sequencer paused. `HCNTRL` reads `0x05` (`PAUSE` and `CHIPRST`, with `CHIPRSTACK` after the reset completes), `SEQCTL` reads `0x90` and `SEQADDR` and the host address registers read zero. `HCNT0` to `HCNT2` list an init value of `00`.
 - Per-register reset values are in the defs unit ([registers.md](registers.md)). The registers whose book entries conflict or depend on a pin are listed under [Complete register map](#complete-register-map).
 - Unknown: the reset value of the O2's `HCNT` bytes on the fitted chip, and whether scratch RAM, SCB RAM and sequencer RAM keep their contents through `CHIPRST` or `RST#`. An AIC-7880 book, or a read of scratch RAM after a reset taken before firmware writes it, would settle both. The NT driver does not rely on retention: it writes the scratch bytes it needs at start (see [Host memory structures](#host-memory-structures)).
@@ -391,7 +392,7 @@ Devices 1 and 2 on the O2's PCI bus are the two chips, at device numbers 1 and 2
 | Section | Answer |
 |---|---|
 | register map | [Complete register map](#complete-register-map) |
-| reset values | [Reset](#reset) |
+| reset values | [Reset](#reset) (inferred from the AIC-7870 book; `HCNTRL` and `SEQCTL` values checked against it) |
 | bring-up sequence | [Initialisation after the first reset pass](#initialisation-after-the-first-reset-pass) |
 | interrupts | [Interrupts](#interrupts) |
 | DMA and descriptor formats | [Host DMA](#host-dma) and [Host memory structures](#host-memory-structures) |
@@ -401,7 +402,7 @@ Devices 1 and 2 on the O2's PCI bus are the two chips, at device numbers 1 and 2
 | revision differences | [AIC-7880 against AIC-7870: identity basis](#aic-7880-against-aic-7870-identity-basis) |
 | software expectations | [What the shipped drivers do](#what-the-shipped-drivers-do) |
 | pixel formats and arithmetic | Not applicable: a SCSI controller moves bytes and carries no pixel data |
-| algorithms | Not applicable: the part has no hash, CRC or filter; the only computation is byte parity, covered under [Error and interrupt registers](#error-and-interrupt-registers-at-0x91-and-0x92) |
+| algorithms | The chip generates and checks byte parity on the SCSI bus, the external SCB RAM ([Parity on external SCB reads](#parity-on-external-scb-reads)) and sequencer RAM. Software computes none of it and sees only the error causes in [Error and interrupt registers](#error-and-interrupt-registers-at-0x91-and-0x92) (inferred; AIC-7870 book) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
 | board wiring | [Board wiring](#board-wiring) |
 
