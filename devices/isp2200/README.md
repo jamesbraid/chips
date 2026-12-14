@@ -21,7 +21,7 @@ documents:
 - the QLogic QLA2200 board family installation guide, FC0151103-00 D (2000), which gives board RAM and NVRAM sizes
   and the interrupt line but no programming detail.
 
-Those are software expectations. A value two drivers agree on is graded established, and that means the drivers
+Those are software expectations. A value two drivers agree on is graded software expectation, and that means the drivers
 agree and work against real adapters. It does not prove the reset value, the timing, or any behaviour the drivers
 never exercise. A value one driver uses is inferred.
 
@@ -86,14 +86,14 @@ HCCR commands, from the drivers:
 
 | Command | Meaning | Grade |
 |---|---|---|
-| `0x0` | no-op | established |
-| `0x1` | reset the RISC: held in reset, mailboxes show busy | established |
-| `0x2` | pause the RISC | established |
-| `0x3` | release the RISC: leave reset or pause and boot | established |
-| `0x4` (`0x4000` or `0x4001`) | parity-related; drivers write `0x4001`, and OpenBSD `0x4000` between reset and release | established that drivers write it; the effect is unknown |
-| `0x5` | set host interrupt: the doorbell that hands one mailbox command to the firmware | established |
-| `0x6` | clear host interrupt | established |
-| `0x7` | clear RISC interrupt: clears the latch that a mailbox result or response raised | established |
+| `0x0` | no-op | software expectation |
+| `0x1` | reset the RISC: held in reset, mailboxes show busy | software expectation |
+| `0x2` | pause the RISC | software expectation |
+| `0x3` | release the RISC: leave reset or pause and boot | software expectation |
+| `0x4` (`0x4000` or `0x4001`) | parity-related; drivers write `0x4001`, and OpenBSD `0x4000` between reset and release | software expectation (drivers write it); the effect is unknown |
+| `0x5` | set host interrupt: the doorbell that hands one mailbox command to the firmware | software expectation |
+| `0x6` | clear host interrupt | software expectation |
+| `0x7` | clear RISC interrupt: clears the latch that a mailbox result or response raised | software expectation |
 
 Some sources name the `0x4000` and `0x4001` words "single step" and "mask parity", and the drivers' names do not
 agree. None of those names is confirmed by a manual. The meaning of each word is unknown, and no driver depends on a
@@ -117,7 +117,7 @@ The host writes the input mailboxes in ascending order, mailbox 0 first, then wr
 to the firmware. The firmware runs it, writes the outputs, sets mailbox 0 to a status, sets the semaphore lock and
 raises the RISC interrupt.
 
-Status values in mailbox 0 (established): `0x4000` complete, `0x4001` invalid command, `0x4002` host interface error
+Status values in mailbox 0 (software expectation): `0x4000` complete, `0x4001` invalid command, `0x4002` host interface error
 (a DMA failed), `0x4003` test failed, `0x4005` command error, `0x4006` parameter error. The sources name these but do
 not say which malformed input returns which value.
 
@@ -125,21 +125,21 @@ The commands the drivers send, with grades:
 
 | Opcode | Command | Grade |
 |---|---|---|
-| `0x0000` | no-op, used as a liveness check | established |
+| `0x0000` | no-op, used as a liveness check | software expectation |
 | `0x0001` | load RAM with a 32-bit host address (NetBSD name; no driver sends it) | inferred |
-| `0x0002` | execute firmware at a RAM address | established |
+| `0x0002` | execute firmware at a RAM address | software expectation |
 | `0x0003` | dump RAM to host memory (NetBSD name) | inferred |
-| `0x0004` | write one RAM word: mailbox 1 address, mailbox 2 data | established |
+| `0x0004` | write one RAM word: mailbox 1 address, mailbox 2 data | software expectation |
 | `0x0005` | read one RAM word (NetBSD only) | inferred |
 | `0x0006` | mailbox register test: echo mailboxes 1 to 7 (Linux) | inferred |
-| `0x0007` | verify checksum | established |
-| `0x0008` | about firmware: version in mailboxes 1 to 3, attributes in mailbox 6 | established |
+| `0x0007` | verify checksum | software expectation |
+| `0x0008` | about firmware: version in mailboxes 1 to 3, attributes in mailbox 6 | software expectation |
 | `0x0009` | load RAM by DMA, in chunks (Linux only) | inferred |
 | `0x000B` | load RAM by DMA, as `0x0009`, with RAM address bits 31 to 16 in mailbox 8 (Linux only) | inferred |
 | `0x001F` | firmware status; OpenBSD reads the outstanding-command maximum from mailbox 2 | inferred |
 | `0x0028` | get firmware options (Linux, before init) | inferred |
 | `0x0038` | set firmware options in mailboxes 1 to 3 (OpenBSD) | inferred |
-| `0x0060` | initialize firmware from the initialization control block | established |
+| `0x0060` | initialize firmware from the initialization control block | software expectation |
 
 The drivers also send Fibre Channel commands (loop ID, port database, login, name server, link status and others) that
 belong to the Fibre Channel service, not to the host interface. This page does not cover them.
@@ -200,7 +200,7 @@ missed by Linux, which is a Linux limitation.
 
 ### Command entry
 
-Request type `0x19` is the command entry for 64-bit segment addresses (established). The layout the drivers agree on
+Request type `0x19` is the command entry for 64-bit segment addresses (software expectation). The layout the drivers agree on
 for the fields they use:
 
 | Offset | Size | Field |
@@ -226,7 +226,7 @@ The drivers post a marker entry (`0x04`) after a LIP, reset or abort. No driver 
 
 ### Status entry
 
-Response type `0x03` is the status entry (established). It carries the handle from the request, the SCSI status in
+Response type `0x03` is the status entry (software expectation). It carries the handle from the request, the SCSI status in
 its low byte, a completion code, state and status flags, a response-info length, a sense length, the residual count,
 and up to 32 bytes of sense data in the entry. Status bit 8 says response info is valid, bit 9 sense is valid, bit 10
 residual over, bit 11 residual under.
@@ -243,7 +243,7 @@ which bit.
 
 ## Semaphore and interrupts
 
-Linux and OpenBSD classify an interrupt the same way (established). The RISC raises the interrupt, and the host reads
+Linux and OpenBSD classify an interrupt the same way (software expectation). The RISC raises the interrupt, and the host reads
 the semaphore:
 
 1. If the lock bit is set, a mailbox result or an asynchronous event is waiting. Linux clears the RISC interrupt with
@@ -290,7 +290,7 @@ The contents of the I-brick card's own NVRAM are unknown. No public source recor
 ### What IRIX's Fibre Channel driver does with it
 
 Read from `qlfc.o` (member of `qlfc.a` in the IRIX 6.5.30 IP35 kernel objects, sha256 prefix `1036068d`); the driver's own
-function names are used. Established for what the code does, unless marked.
+function names are used. Software expectation for what the code does, unless marked.
 
 - **Register access.** The NVRAM port is touched as a halfword at `0x0c`, which is the public offset `0x0e` with bit 1 flipped (the
   same halfword-lane image as the SCSI adapter driver's offsets, see [PIC facts](../pic/facts-outside-census.md)). Inferred for the
@@ -339,6 +339,44 @@ Those are in the I-brick contract, not here.
 
 The QLA2200 board family has 128 KiB of RAM and 256 bytes of NVRAM, and uses interrupt line A on a PC slot. The
 installation guide is about PC boards, so those figures describe the family, not the I-brick card.
+
+## Byte order
+
+Software expectation, from the three public drivers. The register window is 16-bit little-endian registers. Every 16-, 32- and 64-bit field of the initialization control block and of request and response entries is little-endian, and segment addresses in the 64-bit entry forms are 64-bit little-endian. Port and node names in the control block and the port database are byte arrays, written in wire order and marked big-endian by Linux. The adapter reads and writes host memory as a PCI bus master, so the host bridge's windows and swap rules apply; the chip's own placement of bytes inside a data phase is a board matter and is not stated by any source. IRIX's driver reaches a register at the public offset with bit 1 flipped (NVRAM at `0x0c` for `0x0e`), the halfword-lane view of a big-endian host ([NVRAM read path](#what-irixs-fibre-channel-driver-does-with-it); inferred for the lane rule).
+
+## Revision differences
+
+- Mailbox 7 reads `0x0004` after reset on the QLA2200A; Linux takes that as the RISC ROM version and limits firmware transfers to 128 bytes. No other driver reads it. Whether the fitted I-brick part is a 2200A is unknown; reading mailbox 7 after a reset on an I-brick would settle it.
+- The IRIX driver treats the ISP2200 and the ISP2312 differently when it reads NVRAM (the second port of a 2312 starts at word 128; the ISP2200 reads from word 0), so the NVRAM layout in this page is the ISP2200's.
+- The PCI revision byte is not read by any driver for this part and is unknown.
+
+## Errata and driver workarounds
+
+- Linux limits firmware loads to 128-byte DMA chunks on the 2200A (see above); this is the only chip-revision-specific workaround the three drivers apply to the ISP2200.
+- Linux ignores response-in on this part and walks the ring to the `0xDEADDEAD` signature it writes into each processed entry, so a sense payload that ends in that word is missed. That is a Linux limitation, not a chip fault.
+- OpenBSD's mailbox command holds no lock between its mailbox writes and the doorbell, so its interrupt path can write response-out between them; the chip's reaction is unknown (see [Request and response rings](#request-and-response-rings)).
+- No vendor errata sheet is held. Unknown: any silicon fault the drivers work around without comment. Would be settled by the QLogic ISP2200A errata sheet or release notes (not held; the Library has only the short data sheet).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers](#registers) and [registers.md](registers.md) |
+| reset values | [Product ID and reset mailboxes](#product-id-and-reset-mailboxes); every other register's reset state is listed under [Unknown](#unknown) |
+| bring-up sequence | [Reset and RISC control](#reset-and-risc-control), [Firmware download](#firmware-download) and [Initialization control block](#initialization-control-block) |
+| interrupts | [Semaphore and interrupts](#semaphore-and-interrupts) |
+| DMA and descriptor formats | [Request and response rings](#request-and-response-rings) and [DMA and byte order](#dma-and-byte-order) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Status entry](#status-entry) and [Semaphore and interrupts](#semaphore-and-interrupts) |
+| timing and ordering | [Reset and RISC control](#reset-and-risc-control) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [What IRIX's Fibre Channel driver does with it](#what-irixs-fibre-channel-driver-does-with-it) |
+| pixel formats and arithmetic | Not applicable: a Fibre Channel controller moves frames and bytes and carries no pixel data |
+| algorithms | Not applicable: the host-visible part has no hash or filter; the NVRAM and firmware checksums are byte and word sums described under [NVRAM](#nvram) and [Firmware download](#firmware-download) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board and topology](#board-and-topology) |
+
+Checklist: complete
 
 ## Unknown
 
