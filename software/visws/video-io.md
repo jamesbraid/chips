@@ -298,7 +298,7 @@ The colour test then demands that the hardware loopback reproduce the converted 
 - **Scale registers.** Registers 12 and 13 of an input channel hold an 8-bit horizontal scale (bits 7:0) and vertical scale (bits 15:8). The library computes each as 256 times the destination over source size, rounded to nearest, then walks the value up or down until a
   truncating accumulation lands on the destination size (`CalculateScaleFactor` `0x6006906a`; `CheckScaling` `0x6006918a`). The value must be 1 to 255, so the hardware only reduces (the SD1100 guide, p. 28, says "arbitrary downscaling on input", agreeing); equal sizes use no scale. The library also
   computes a second horizontal factor for half the width, the chroma sample count, and refuses sizes above 720 columns when scaling (software expectation).
-- **Reference scaler.** viddiag's `CScale::ScaleBuffer` (`0x405a10`) is the dispatcher. The area-averaging box filter is its horizontal pass, `ScaleHoriz` (`0x405dc6`): each source sample is weighted by an 8.8 factor F, split at the window edge, then `+0x80` is added and the sum divided by 256. The first window starts at F/2 (half-sample phase). It scales each plane of 8-bit 4:2:2 separately: luma with the factor, Cb and Cr with the factor for half the width. The vertical pass (`0x405c4c`) and the factor routine (`0x405ba2`) were not read, so how F is computed and how the rows are combined are unknown. Established as code for the horizontal pass; the hardware filter is a software expectation.
+- **Reference scaler.** viddiag's `CScale::ScaleBuffer` (`0x405a10`) is the dispatcher. The area-averaging box filter is its horizontal pass, `ScaleHoriz` (`0x405dc6`): each source sample is weighted by an 8.8 factor F, split at the window edge, then `+0x80` is added and the sum divided by 256. The first window starts at F/2 (half-sample phase). It scales each plane of 8-bit 4:2:2 separately: luma with the factor, Cb and Cr with the factor for half the width. The vertical pass (`0x405c4c`) and the factor routine (`0x405ba2`) were not read, so how F is computed and how the rows are combined are unknown. Software expectation (from the code) for the horizontal pass; the hardware filter is a software expectation.
 - **How the test judges it.** The scaling test (`OnScale` `0x408c18`) captures one frame unscaled, then one scaled by the chosen divisors (one to several of the diagnostic's `_scales` table, applied to the 720 columns and 243 or 288 lines), scales the first in software and compares. For the composite and S-video inputs it accepts a summed absolute
   error of at most 5.1 per byte over the buffer (`myMemcmp` `0x408282`, constant at `0x402650`); for the digital inputs it demands an exact match. So the hardware filter must equal this box filter to within about five levels per byte on average (software expectation). The two field parities captured must agree (the test re-captures when they do not).
 - **Square and non-square filter (`SqNonSqFilter`, two bits).** The library sets it from `GetMitchellFilter` (`0x6006917c`): 0 when no pixel-shape conversion is requested, 2 for 525-line timing, 1 for 625-line. The filter name is the vendor's own ("Mitchell", also in the SD1100 guide, p. 28).
@@ -307,7 +307,7 @@ The colour test then demands that the hardware loopback reproduce the converted 
 
 ### PAL
 
-The register values for 625 lines are established in [Timing](#timing). The library's range checks (`Check625Parameters` `0x60068f4c`, `Check525Parameters` `0x60068e20`) add what a placed picture may be:
+The register values for 625 lines are software expectation, from the code, in [Timing](#timing). The library's range checks (`Check625Parameters` `0x60068f4c`, `Check525Parameters` `0x60068e20`) add what a placed picture may be:
 
 | | 525-line | 625-line |
 |---|---|---|
@@ -318,7 +318,7 @@ The register values for 625 lines are established in [Timing](#timing). The libr
 | Narrower limits for pixel formats 0, 2 and 3 | first field 10 to 263, second 272 to 525, at most 720 columns | first field 23 to 310, second 336 to 623, at most 288 lines, at most 720 columns |
 
 The narrower limits apply only when the format is 0, 2 or 3 (`Check*Parameters` test the format argument): the colour-converted RGB formats must stay inside the standard active picture, while the YCbCr formats may use the whole field.
-The ranges are what the software enforces (established as code, with the standard PAL and NTSC active lines as the evident source); the hardware's behaviour on the half line of PAL field two, and on a placement outside these ranges, is unknown. Settle it from the Lithium specification's PAL field-two timing; a model run shows only the model's behaviour.
+The ranges are what the software enforces (software expectation, from the code, with the standard PAL and NTSC active lines as the evident source); the hardware's behaviour on the half line of PAL field two, and on a placement outside these ranges, is unknown. Settle it from the Lithium specification's PAL field-two timing; a model run shows only the model's behaviour.
 
 ### Pixel clock
 

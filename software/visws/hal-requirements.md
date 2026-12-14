@@ -452,7 +452,7 @@ of them uncached is part of every requirement that touches a register.
   The address word has bit 31 set, bus in bits 23:16, device in 15:11, function in 10:8 and the dword register in 7:2. Each access raises
   to the highest level and takes a spin lock (skipped while writing a crash dump). After each access the HAL writes `0x2000` to the
   bridge's own status halfword at `+0x06` (clears received master abort). A slot judged absent reads all ones without touching the bus
-  ([Lithium](../../devices/lithium/README.md#the-bridge-window-established)).
+  ([Lithium](../../devices/lithium/README.md#the-bridge-window-software-expectation)).
 - Our HAL must: use the windows exclusively and ignore ports `0xcf8` and `0xcfc` for configuration. Bridge A is at `0xfc000000` and bridge B at `0xfd000000`.
 - Guest sees: PCI devices enumerate. Whether `0xcf8` also works is an emulator question.
 
@@ -503,7 +503,7 @@ of them uncached is part of every requirement that touches a register.
 
 #### HR-PCI-07 Bridge error status
 - Grade: inferred for `+0x48` (another driver writes all ones and prints it as an error status), unknown for the rest
-  ([Lithium page](../../devices/lithium/README.md#the-bridge-window-established)).
+  ([Lithium page](../../devices/lithium/README.md#the-bridge-window-software-expectation)).
 - Fact: no software reads an error register to act on it. The SGI HAL clears the master-abort bit after each access.
 - Our HAL must: clear the master-abort bit after each configuration access as above, and treat any other error reporting as absent.
 - Guest sees: a probe of an empty slot returns all ones and nothing else.

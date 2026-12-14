@@ -157,7 +157,7 @@ to 17, video in 18 to 19, Lithium audio 22, two graphics-engine entries 24 and 2
 
 The `TypeBorg` accessors send configuration cycles through a memory-mapped address and data register pair inside each
 Lithium bridge window rather than through ports `0xcf8` and `0xcfc`; the address word layout, locking and the
-master-abort clean-up are in [devices/lithium](../../devices/lithium/README.md#the-bridge-window-established).
+master-abort clean-up are in [devices/lithium](../../devices/lithium/README.md#the-bridge-window-software-expectation).
 
 ## The NS87307 super-I/O and the PIIX4
 
