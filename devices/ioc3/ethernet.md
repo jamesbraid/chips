@@ -98,7 +98,17 @@ Field tables: `EMCR_FORMAT`, `EISR_FORMAT`. Notes the tables cannot carry:
 - **`tx_empty`** is never enabled by IRIX, and no shipped software reads it. **Unknown** when it fires beyond its name (ring
   consume index reaches produce index is the obvious reading, **inferred**).
 - **`ETCDC`** is read by IRIX at reset and on the two wrap interrupts, and the counts are added to running totals, which
-  only works if a read clears it (**inferred** from that use). The write response is **unknown**.
+  only works if a read clears it (**inferred** from that use; the Linux driver reads it with the comment "clear on read" at reset and adds its collision field into its statistics on the wrap interrupt, `ioc3-eth.c` lines 293 and 731). The write response is **unknown**.
+- **`ETCDC` and `EBIR` while the MAC is stopped.** IRIX 6.5.30's register diagnostic resets MAC control, polls for arbiter idle,
+  writes control zero and only then tests these two offsets, with aligned 32-bit writes, one comparison read and a restore
+  of the saved value on both return paths. No read between the write and the comparison consumes the counter, and the
+  instruction windows read show no separate MAC test-enable step (software expectation). The Linux header (`db2ddb871435`,
+  `arch/mips/include/asm/sn/ioc3.h`) puts the four MAC enables at MAC control bits 13 to 16 (transmit DMA, transmit, receive
+  DMA, receive) and reset at bit 31; its `ETCDC` fields cover all 32 bits and its four `EBIR` fields cover bits 4:0, 12:8,
+  22:14 and 31:23, a union of `0xffffdf1f`. Neither that mask nor the diagnostic's readback shows that silicon stores a write.
+  **Unknown:** whether either register is writable with the MAC stopped, whether a write to `ETCDC` loads the counter or
+  clears it, the reset values, how the counters increment, and how the `EBIR` positions move during active DMA. A matching
+  IOC3 specification, or a write and readback on a quiescent chip, would settle them.
 
 ## Multicast hash filter (established)
 
