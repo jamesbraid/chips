@@ -155,6 +155,7 @@
 | [uv_gru/](uv_gru/README.md) | UV global reference unit (GRU) | Also known as / searched as: UV GRU, global reference unit, `sgi-gru` driver, `gru_instructions.h`, GRU control... |
 | [vice/](vice/README.md) | VICE | Mode: spec-backed (see references/documents/specs.md). |
 | [vsc7174/](vsc7174/README.md) | Vitesse VSC 7174 four-port SATA controller | Mode: no-spec. |
+| [wacom_penpartner/](wacom_penpartner/README.md) | Wacom PenPartner USB tablet: native report format | Source: the public Linux driver, `drivers/hid/wacom_wac.c` (`wacom_penpartner_irq`, `wacom_features_0x00`) and... |
 | [wd33c93/](wd33c93/README.md) | WD33C93 / WD33C93A SCSI controller on the Indigo | The SCSI controller of the Indigo, both the R3000 board (IP12) and the R4000 board (IP20), is a Western Digital... |
 | [xbow/](xbow/README.md) | Xbow (Crossbow) | Mode: spec-backed (see references/documents/specs.md: Crossbow ASIC Specification, revision 12.0; its register map... |
 | [xframe/](xframe/README.md) | Neterion Xframe 10-Gigabit Ethernet controller | The Neterion Xframe (the Xframe I, formerly S2io) is a 10-gigabit Ethernet controller on PCI and PCI-X add-in cards. |
