@@ -2,14 +2,14 @@
 
 Source: SGI-written Linux IOC4 support at tag v5.3 (the last tree that still carries it): `include/linux/ioc4.h`,
 `drivers/misc/ioc4.c`, `drivers/tty/serial/ioc4_serial.c`, `drivers/ide/sgiioc4.c`. These are SGI's own platform code for the
-IA-64 machines, so a layout they define is **established** by [AGENTS.md](../../AGENTS.md). Field tables are in
+IA-64 machines, so a layout they define is a **software expectation**, not a hardware measurement. Field tables are in
 [registers-extra.md](registers-extra.md). Everything here is a driver's view: it shows what software does and expects, not
 what the chip does when software does something else.
 
 ## Interrupts
 
 - Two status words (`0x8` serial, `0xc` other), each with an enable-set and an enable-clear word. Status bits are raised by the
-  source and cleared by writing a 1 to the bit. Enables are set and cleared by writing a 1; writing 0 changes nothing (established
+  source and cleared by writing a 1 to the bit. Enables are set and cleared by writing a 1; writing 0 changes nothing (software expectation
   by use: the driver masks one port's bits without disturbing the others).
 - Serial word: one byte per port, eight sources (see `SIO_IR_PORT_WORD`). Other word: bit 0 ATA interrupt, bit 1 ATA DMA error,
   bits 5:2 serial DMA error, bit 6 keyboard and mouse, bit 23 external interrupt output latch, bits 31:24 generic pins.
@@ -38,12 +38,12 @@ error while the valid bit is still set: **unknown**.
   bit 31 of `0x28` for rising edges and times 256 cycles against the host clock. One count is 520 PCI clocks, so the period is
   2 x 64 x 520 clocks. A result outside 25 to 75 MHz is replaced by an assumed 66 MHz. The serial driver then picks the UART
   input clock as 66.67 MHz when the period per PCI clock is under 20 ns, else 33.33 MHz, and computes divisors as
-  (clock + 8 x baud) / (16 x baud). (established as driver behaviour; the 1/16000 s receive timer unit is stated in the header.)
+  (clock + 8 x baud) / (16 x baud). (software expectation as driver behaviour; the 1/16000 s receive timer unit is stated in the header.)
 - Board variant is found by looking for another device on the same PCI bus at slot 3 (a dual SCSI controller means one base I/O
   board, a SATA controller another, neither means a PCI card without ATA). The chip itself has no variant register.
   The serial driver reads a halfword at configuration offset 8 (the Linux constant it passes, PCI_COMMAND_SPECIAL, has that
   value) and requires 62 or more; the IDE driver reads the standard revision byte, at the same offset, and requires 46 or more.
-  The driver calls the value a firmware revision, so the revision byte is a firmware revision (established as the driver's
+  The driver calls the value a firmware revision, so the revision byte is a firmware revision (software expectation as the driver's
   naming; the IRIX attach comparison against 79 is on the same byte, see [README.md](README.md)).
 
 ## Serial ring DMA

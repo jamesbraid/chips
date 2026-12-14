@@ -6,7 +6,7 @@ driver's port set-up. This page adds what the public Linux driver and the IOC3
 notes say about the ring engine the two chips share. The field names and masks
 are in `devices/ioc4/registers-extra.toml`.
 
-Grades are established, inferred and unknown. The public driver is a driver
+Grades are software expectation, inferred and unknown. The public driver is a driver
 author's naming of the registers, not a measurement, so its field layouts are
 inferred. The source is the Linux serial driver `drivers/tty/serial/ioc4_serial.c`
 at the `references/code/linux-5.3` pin (`4d856f72c10e`), which holds all the masks
@@ -20,7 +20,7 @@ the same pin.
 - A ring entry is 8 bytes: four data bytes and four status bytes. Producer and
   consumer indices step in 8-byte units. (inferred, from the driver's entry layout)
 - The active index bits are 11:3 on a 4 KB ring, mask `0xff8`. The chip page
-  shows the reset path using that mask (established). A 1 KB ring uses bits 9:3,
+  shows the reset path using that mask (software expectation). A 1 KB ring uses bits 9:3,
   mask `0x3f8` (inferred, from the driver's pointer mask).
 
 ## Receive timer
@@ -33,7 +33,7 @@ the same pin.
   reload field, so the two chips' timers agree on width.
 - Setting bit 31 of the RX consumer write is the timer-arm write. (inferred, from
   the driver's name for the bit) Whether the chip reads the bit back is not
-  established.
+  software expectation.
 - Bytes that do not yet fill an entry's four data slots wait for the fourth byte
   or for the receive timer to expire. (inferred, from a driver comment about bytes
   held for four or the timer; the comment is the only source)

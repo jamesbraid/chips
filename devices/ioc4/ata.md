@@ -3,7 +3,7 @@
 The ATA/ATAPI channel of the IOC4 as three software consumers use it: the SLES 9 SP3 ia64 kernel (2.6.5-7.244) and its
 installer, the later public Linux drivers, and the SHub 1 PROM's EFI. It adds to the chip page ([README.md](README.md)),
 which reads the IRIX `ide.o` path, and to [linux-driver-notes.md](linux-driver-notes.md) and [coverage.md](coverage.md);
-those pages hold the register-field names. Labels are the repository's: **established**, **inferred**, **unknown**
+those pages hold the register-field names. Labels are the repository's: **software expectation**, **inferred**, **unknown** (established is kept for a hardware specification page, a capture or a measurement; none held for the IOC4 chip)
 ([AGENTS.md](../../AGENTS.md)). A driver shows what software expects, never what the silicon does for other inputs.
 
 Sources, all read for this page:
@@ -25,13 +25,13 @@ Sources, all read for this page:
 
 | Item | Value | Grade |
 |---|---|---|
-| PCI id, class | vendor `0x10a9`, device `0x100a`, class code `0x0b4000` (the 2.6.5 IDE driver's id table and `ioc4.ko`'s pci alias match on class `0x0b4000`, mask `0xffffff`) | established |
-| Minimum revision | the 2.6.5 IDE driver and `sgiioc4.ko` refuse a revision below 46 ("firmware is obsolete"); the revision byte is the standard one at config offset 8 | established (driver), what a revision means in silicon unknown |
-| PROM check | the EFI driver reads the first 64 bytes of configuration space as dwords and compares vendor and device only; it prints the revision byte and never tests it | established |
-| ATA registers live in | BAR 0, memory space (EFI uses the PCI-IO memory accessors with BAR index 0; Linux uses `pci_resource_start(dev, 0)` plus the offset) | established |
-| BAR 0 contents | misc and interrupt block `0x0`-`0x5c`, ATA task file `0x100`, ATA control `0x120`, ATA DMA `0x140`-`0x160`, keyboard/mouse `0x200`, serial `0x300`-`0x3a0`, byte-bus device windows `0x80000`, `0xa0000`, `0xc0000`, `0xe0000` (the 2.6.5 SN header names the four byte-bus bases and says they are addressed through BAR 0) | established as offsets |
+| PCI id, class | vendor `0x10a9`, device `0x100a`, class code `0x0b4000` (the 2.6.5 IDE driver's id table and `ioc4.ko`'s pci alias match on class `0x0b4000`, mask `0xffffff`) | software expectation |
+| Minimum revision | the 2.6.5 IDE driver and `sgiioc4.ko` refuse a revision below 46 ("firmware is obsolete"); the revision byte is the standard one at config offset 8 | software expectation (driver), what a revision means in silicon unknown |
+| PROM check | the EFI driver reads the first 64 bytes of configuration space as dwords and compares vendor and device only; it prints the revision byte and never tests it | software expectation |
+| ATA registers live in | BAR 0, memory space (EFI uses the PCI-IO memory accessors with BAR index 0; Linux uses `pci_resource_start(dev, 0)` plus the offset) | software expectation |
+| BAR 0 contents | misc and interrupt block `0x0`-`0x5c`, ATA task file `0x100`, ATA control `0x120`, ATA DMA `0x140`-`0x160`, keyboard/mouse `0x200`, serial `0x300`-`0x3a0`, byte-bus device windows `0x80000`, `0xa0000`, `0xc0000`, `0xe0000` (the 2.6.5 SN header names the four byte-bus bases and says they are addressed through BAR 0) | software expectation as offsets |
 | BAR 0 size | at least `0x100000`: the highest byte-bus window ends at or after `0xe0000` plus its size. The IRIX attach maps only 928 bytes, which is a mapping length, not the BAR size. The PCI size mask is unread | inferred |
-| Config-space writes at probe | `ioc4.ko` ORs `0x140` into the PCI command word (parity and system-error response), enables the device and bus master (inferred to add memory and master, `0x6`, giving `0x146`); the IDE error path writes `0x146` back to clear an error | `0x140` established from the module, the sum inferred |
+| Config-space writes at probe | `ioc4.ko` ORs `0x140` into the PCI command word (parity and system-error response), enables the device and bus master (inferred to add memory and master, `0x6`, giving `0x146`); the IDE error path writes `0x146` back to clear an error | `0x140` software expectation from the module, the sum inferred |
 
 ## 2. ATA task-file registers
 
@@ -42,15 +42,15 @@ register as a 16-bit access. The EFI driver's offset table (ELF `0x200880`, twel
 
 | Offset | Read | Write | Notes | Grade |
 |---|---|---|---|---|
-| `0x100` | data | data | 16-bit accesses (EFI `Ioc4ReadPortW`/`WritePortW`) | established |
-| `0x104` | error | features | EFI writes 0 to features before PACKET; reads error bit 2 (abort) when status ERR is set | established |
-| `0x108` | sector count (interrupt reason for ATAPI) | same | not used by EFI | established as slot |
-| `0x10c` | LBA low | same | not used by EFI | established as slot |
-| `0x110` | LBA mid (ATAPI byte count low) | same | EFI writes `0xfe`, then reads the drive's count back | established |
-| `0x114` | LBA high (ATAPI byte count high) | same | EFI writes `0xff` (limit `0xfffe`), reads the count back | established |
-| `0x118` | device/head | device/head | `0xa0 | (target << 4)` selects master or slave | established |
-| `0x11c` | status | command | the PACKET command is `0xa0`; DEVICE RESET `0x08` | established |
-| `0x120` | alternate status | device control | `0x0a` (nIEN set) during EFI commands, `0x06` (SRST plus nIEN) then `0x02` for a channel reset | established |
+| `0x100` | data | data | 16-bit accesses (EFI `Ioc4ReadPortW`/`WritePortW`) | software expectation |
+| `0x104` | error | features | EFI writes 0 to features before PACKET; reads error bit 2 (abort) when status ERR is set | software expectation |
+| `0x108` | sector count (interrupt reason for ATAPI) | same | not used by EFI | software expectation as slot |
+| `0x10c` | LBA low | same | not used by EFI | software expectation as slot |
+| `0x110` | LBA mid (ATAPI byte count low) | same | EFI writes `0xfe`, then reads the drive's count back | software expectation |
+| `0x114` | LBA high (ATAPI byte count high) | same | EFI writes `0xff` (limit `0xfffe`), reads the count back | software expectation |
+| `0x118` | device/head | device/head | `0xa0 | (target << 4)` selects master or slave | software expectation |
+| `0x11c` | status | command | the PACKET command is `0xa0`; DEVICE RESET `0x08` | software expectation |
+| `0x120` | alternate status | device control | `0x0a` (nIEN set) during EFI commands, `0x06` (SRST plus nIEN) then `0x02` for a channel reset | software expectation |
 
 - One channel only, master and slave on it. EFI offers targets 0 and 1 and LUN 0, nothing else.
 - **Status read is also the interrupt acknowledge in software.** The 2.6.5 driver's byte-read hook, applied when the port low
@@ -68,13 +68,13 @@ DMA block, word `n` at `0x140 + 4n`. Roles and bits: [coverage.md](coverage.md) 
 | Word | Offset | Role | Touched by | Grade |
 |---|---|---|---|---|
 | 0 | `0x140` | timing | nobody | unknown |
-| 1, 2 | `0x144`, `0x148` | table address, low and high | low: Linux and SLES 9; high: IRIX packet path only | established |
+| 1, 2 | `0x144`, `0x148` | table address, low and high | low: Linux and SLES 9; high: IRIX packet path only | software expectation |
 | 3, 4 | `0x14c`, `0x150` | current memory address | nobody | unknown |
-| 5, 6 | `0x154`, `0x158` | byte count at the device, at memory | read at completion | established |
-| 7 | `0x15c` | control and status: bit 0 start, 1 stop, 2 direction, 3 active, 4 error | all drivers | established |
-| 8 | `0x160` | bus address of the 128-byte ending area | all drivers | established |
+| 5, 6 | `0x154`, `0x158` | byte count at the device, at memory | read at completion | software expectation |
+| 7 | `0x15c` | control and status: bit 0 start, 1 stop, 2 direction, 3 active, 4 error | all drivers | software expectation |
+| 8 | `0x160` | bus address of the 128-byte ending area | all drivers | software expectation |
 
-**Table entry (established).** 16 bytes, four words stored in memory in big-endian order (the drivers store
+**Table entry (software expectation).** 16 bytes, four words stored in memory in big-endian order (the drivers store
 `cpu_to_be32`, with the table allocated as consistent memory; byte order across the PIC is in
 [README.md](README.md#ioc4-behind-a-pic-how-its-dma-bytes-are-numbered-public-linux)):
 
@@ -91,7 +91,7 @@ entries (`PAGE_SIZE / 64`; 256 on a 16 KiB page). A full 64 KiB entry is written
 its low 16 bits with 0 meaning 64 KiB is consistent with both: **inferred**. A list without an end flag, an unaligned address,
 and an entry longer than the drive transfers are **unknown**.
 
-**Setup, as the SLES 9 module and 2.6.5 source do it (established).**
+**Setup, as the SLES 9 module and 2.6.5 source do it (software expectation).**
 1. Read word 7. If active is set, or error is set, write stop (2) and poll word 7 until bit 1 reads clear (at most 200
    reads, 1 microsecond apart).
 2. Write the table's bus address to word 1 (low half only), clear the 128-byte ending area, write its bus address to word 8,
@@ -100,7 +100,7 @@ and an entry longer than the drive transfers are **unknown**.
 4. Start: read word 7, OR in bit 0, write it back. (The IRIX packet path writes 1, or 5 for the memory-write direction, in
    one store after writing words 1, 2 and 8.)
 
-**Completion (established).** The driver writes stop to word 7 and polls bit 1 clear. It then reads the sixteen 8-byte
+**Completion (software expectation).** The driver writes stop to word 7 and polls bit 1 clear. It then reads the sixteen 8-byte
 words of the ending area for up to 200 microseconds until any is nonzero: the chip writes ones there once its last data write
 has reached memory, because a register read can overtake a DMA write on an Altix. The driver then reads words 5 and 6 and,
 only when either has a low-nine-bit remainder and the device count exceeds the memory count by more than 8, logs a warning.
@@ -122,10 +122,10 @@ DMA.
 
 | Register | Offset | ATA-relevant bits | Grade |
 |---|---|---|---|
-| error address low, high | `0x0`, `0x4` | latched on a DMA error: bit 0 valid, bits 4:1 master id, bit 5 more than one error; master id 8 is the ATA engine in the 7.3 header | established (Linux); the IRIX debug test compares `(low & 0x1e) == 8`, a mismatch with id 8 that only selects a message ([README.md](README.md)) |
-| other status | `0xc` | bit 0 drive interrupt pass-through, bit 1 DMA PCI error; written 1 to clear | established |
-| other enable set, clear | `0x14`, `0x1c` | writing 3 to `0x14` enables both; all drivers do it at attach | established |
-| serial status | `0x8` | none: the ATA bits are not in the serial word | established |
+| error address low, high | `0x0`, `0x4` | latched on a DMA error: bit 0 valid, bits 4:1 master id, bit 5 more than one error; master id 8 is the ATA engine in the 7.3 header | software expectation (Linux); the IRIX debug test compares `(low & 0x1e) == 8`, a mismatch with id 8 that only selects a message ([README.md](README.md)) |
+| other status | `0xc` | bit 0 drive interrupt pass-through, bit 1 DMA PCI error; written 1 to clear | software expectation |
+| other enable set, clear | `0x14`, `0x1c` | writing 3 to `0x14` enables both; all drivers do it at attach | software expectation |
+| serial status | `0x8` | none: the ATA bits are not in the serial word | software expectation |
 
 - At attach, the SLES 9 `ioc4.ko` writes all ones to `0x1c`, `0x18`, `0xc` and `0x8` (both enable-clears, both statuses), then
   the IDE submodule writes 3 to `0x14`. These four stores and the enable-set are the whole interrupt set-up (Ghidra
@@ -150,7 +150,7 @@ DMA.
 
 ## 5. ATAPI path (CD)
 
-All established from the EFI driver and the 2.6.5 IDE core's generic ATAPI behaviour (no IOC4 special case beyond the register
+All software expectation from the EFI driver and the 2.6.5 IDE core's generic ATAPI behaviour (no IOC4 special case beyond the register
 spacing).
 
 1. EFI waits for BSY and DRQ clear (status mask `0x88`), polling the status register at 30 microsecond steps; if ERR is set
@@ -204,7 +204,7 @@ at PACKET with abort). Device-path, El Torito and file-system details: [efi-boot
   the boot loader, kernel and installer ramdisk; the ramdisk is then the installer's whole world.
 - **Installer drivers.** The CD 1 ramdisk carries `ioc4`, `sgiioc4`, `ide-cd`, `cdrom`, `scsi_mod`, `sr_mod`, `qla1280`
   (the ISP12160 driver) and other QLogic and SATA modules; `linuxrc` has a built-in module list naming `sgiioc4` and
-  `qla1280`. Established as files and strings.
+  `qla1280`. Software expectation as files and strings.
 - **Where it looks for the installation CD.** The `linuxrc` binary has the messages "Looking for a %s CD...", "Looking for a
   %s CD again...", "Found CD in %s", "Trying to mount the CD-ROM...", "Make sure that CD number %d is in your drive",
   "No further storage devices found; giving up", reads `/proc/sys/dev/cdrom/info`, and builds `scd%d` and `/dev/hd%c` names.
