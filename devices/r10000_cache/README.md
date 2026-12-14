@@ -2,7 +2,7 @@
 
 This page records what the CACHE index operations store and return for the R10000 family's primary instruction cache and secondary cache, as far as the manual and the shipped IP35 PROM settle it. Bit-0 way selection and Hit versus Index operations are on [the CP0 page](../r10000_cp0/README.md#cache-instruction-bit-0-of-the-offset-and-address). The cache geometry per O2 module is on [the O2 cache page](../../platforms/ip32/cpu-cache.md). The IP35 PROM routine that uses these operations to stage its own code, with the simulation record, is [the IP35 cache staging question](../../questions/ip35-prom-cache-staging.md).
 
-Also searched as: R10000, R12000, R14000, R16000, CACHE instruction, Index Store Data, Index Load Data, Index Store Tag, TagLo, TagHi, ECC register, predecode, 36-bit instruction word, primary instruction cache, secondary cache staging, cache-as-RAM, way bit.
+Also searched as: R10000 cache, R10000 L1 cache, R10000 L2 cache, cache-as-RAM, cache coherence, CCA 3, CCA 5, coherent exclusive on write, cacheable noncoherent, SysState, intervention, upgrade request, soft reset cache contents, instruction cache fetch, I-cache, R10000, R12000, R14000, R16000, CACHE instruction, Index Store Data, Index Load Data, Index Store Tag, TagLo, TagHi, ECC register, predecode, 36-bit instruction word, primary instruction cache, secondary cache staging, cache-as-RAM, way bit.
 
 Sources and grades: MIPS, *R10000 Microprocessor User's Manual*, version 2.0, sections 10.17 to 10.22 and 14.21 to 14.23 (Figures 14-28 to 14-33). The shipped IP35 PROM 6.210 and IP27 PROM 6.156 (what they do with the operations; software expectations about the hardware). Linux and manual text are as named. No R12000, R14000 or R16000 manual for these operations is held; the R12000 differences list (NEC UM4 appendix B) lists no change to them, so the R10000 text is inferred to apply.
 
@@ -172,3 +172,96 @@ the second case the table's words need the architectural word from the table, no
 mismatched immediates above must be reproduced if the code that uses them runs from the cache. The layout above is exact for the
 sampled opcodes and a model cannot derive it from the manual, which says only that the word is 36 bits.
 
+## Bring-up and reset state
+
+- **Cold reset.** A power-on or cold reset initialises all internal state, but the Cold Reset exception text says the caches and the TLB may be in an undefined state when the handler starts. The manual gives no post-reset tag, state or parity image. Established (R10000 manual pp. 161 and 336). So a cold-reset value for any cache array is **unknown**; software must initialise the tags before relying on residency.
+- **Soft reset.** The caches, the general, CP0 and CP1 registers are kept, and only the external interface is initialised. A soft reset exception handler runs uncached and uses CACHE operations to dump the caches; normal operation resumes only after a cold reset. An interrupted multi-cycle operation can leave the cache state inconsistent. Established (pp. 163 and 337).
+- **What the PROMs do first.** The IP35 6.210 and IP27 6.156 PROMs clear the primary instruction cache with Index Store Data (I) of zero and the IP30 4.17 PROM does the same (table above), then stage their own code into the caches with Index Store Tag and Data before main memory is usable. The IP35 routine is [the staging question](../../questions/ip35-prom-cache-staging.md); the IP27 side is [the IP27 boot status and cache-as-RAM page](../../platforms/ip27/prom-boot-status-and-cache-as-ram.md). Software expectation, from shipped PROM code.
+- **Fetch hazard after changing code.** A CACHE operation completes before later loads and stores, but instruction fetch is not serialised with it. After changing executable code the manual advises running a CP0 instruction and then a jump register before relying on the new instruction. Established (R10000 manual pp. 189 and 289).
+- **Unknown, and what would settle it:** whether zeroed primary lines are the state a first refill sees (a read of the cleared lines on a part, as the zero-fill item above says); the cold-reset array contents (a tag read at reset before any software write, a last-resort physical test).
+
+## Instruction fetch and the primary instruction cache
+
+Established for the R10000 (R10000 manual pp. 17, 46-48, 53-54, 67, 71, 113, 188-202, 287-289 and 345), unless marked.
+
+- **Geometry.** A separate 32 KiB, two-way instruction cache with 64-byte lines, indexed by VA[13:6] and way VA[0]. It uses physical tags and holds a subset of the unified secondary cache. Replacement is least-recently-used, but speculative fetch affects the victim, so two refills do not give a predictable victim.
+- **Fetch and refill.** An instruction fetch checks the instruction cache and never the data cache. A miss reads a 16-word line from the secondary cache, and a secondary miss fetches a block from the system interface. Executable content therefore lives in the instruction cache's own line: fetching straight from memory, or from the data cache after an instruction-cache hit, is not what the hardware does.
+- **Instruction and data separation.** A cached store updates the data cache path and can leave the instruction cache holding the old instruction. Primary data writeback goes to the secondary cache and an instruction refill reads the secondary cache. Hit Invalidate (I) changes only the matching instruction-cache entry; invalidating a secondary block invalidates its primary instruction and data subsets. Whether invalidating a data entry leaves the instruction entry valid is the open item on the O2 cache page.
+- **Cache algorithm and fetch.** The algorithm comes from the TLB entry, Config K0 or xkphys VA[61:59] by segment. Algorithm 2 bypasses both cache levels for loads and stores. The manual does not state the algorithm-2 result for instruction fetch, so that case is **unknown**: it would be settled by an uncached-fetch test on a part. A CACHE operation on an uncached operand is undefined.
+- **Index maintenance.** Index Invalidate (I) (`0x00`) clears the way chosen by VA[0] at the index without changing LRU. Index Load Tag (I) (`0x04`) and Index Store Tag (I) (`0x08`) move the tag fields in TagLo and TagHi (TagLo[6] valid, TagLo[31:8] and TagHi[3:0] the physical tag). Hit Invalidate (I) (`0x10`) compares both ways with the translated address and invalidates only a matching valid entry. Index Load Data (I) (`0x18`) and Index Store Data (I) (`0x1c`) address one 36-bit word by VA[13:2] and VA[0]; Index Store Data bypasses predecode.
+- **Exceptions.** A CACHE operation needs usable CP0, and can take a TLB refill, TLB invalid or privilege address error; it never takes a TLB modified or watch exception. The manual's page 189 both assigns address error to some low address bits and says CACHE operations are not checked for alignment, so the low-bit fault rule is **unknown** (see the O2 cache page).
+- **Aliases.** The secondary tag records VA[13:12]. A cached access through a different virtual index to the same physical block makes the hardware invalidate the primary lines at the old index and record the new one. The R10000 raises no virtual coherency exception.
+- **O2 note.** The exact `BadVAddr` value after a CACHE-raised TLB exception is **unknown** (same open item as on the O2 cache page).
+
+## Coherent cache contract (CCA 3 and CCA 5)
+
+What the R10000 does for cacheable data accesses and the coherence traffic around them, from the R10000 manual (version 2.0; printed pages in brackets). Established for the R10000; the R12000 is not checked and the R14000 and R16000 are inferred only. The processor-side rules the IP32 page already carries (response states, the external request table and the pending-request conflicts) are on [the O2 cache page](../../platforms/ip32/cpu-cache.md#coherent-block-reads-and-external-coherence).
+
+- **Which algorithm.** A mapped access takes the algorithm from EntryLo C, kseg0 from Config K0 and xkphys from VA[61:59]. 3 is cacheable noncoherent, 5 is cacheable coherent exclusive on write. The selected algorithm reaches the cache unchanged; 5 is not rewritten to 3. [p. 53]
+- **Resident states.** Both data-cache levels use Invalid, Shared, CleanExclusive and DirtyExclusive. A primary block's state matches its secondary block, but its data can be newer (the manual's Inconsistent). A primary writeback updates the secondary cache before a secondary writeback reaches memory, and any intervention that returns dirty data includes those newer primary bytes. [pp. 48-52, 58, 141-142]
+- **Secondary-miss requests.** Load miss: noncoherent block read (CCA 3) or coherent block read shared (CCA 5). Store miss: noncoherent block read (CCA 3) or coherent block read exclusive (CCA 5). A store hit to Shared issues an upgrade; to CleanExclusive it becomes DirtyExclusive silently; to DirtyExclusive it stays. A primary miss satisfied by the secondary cache issues nothing externally. [Table 4-2 p. 57; pp. 50, 52, 54]
+- **Completion.** A read needs data and an ACK. A DirtyExclusive fill transfers ownership only after the last doubleword and the ACK. An upgrade ACK can carry replacement data that must replace the stale copy before the store is applied. NACK makes the processor re-evaluate the instruction and installs nothing. ERR on a non-speculative load or store raises a bus error; the manual suppresses it for prefetch and speculative requests. [pp. 58, 127-130]
+- **Before a block read.** The selected secondary entry becomes Invalid first and a DirtyExclusive victim is scheduled for writeback; NACK or ERR leaves the entry Invalid. A block read cannot issue while a conflicting outgoing entry or an outstanding external request exists. [p. 113]
+- **Writes and eliminates.** Dirty replacement and secondary writeback-invalidate issue block writes. With PrcElmReq enabled the processor also issues eliminate notifications for Shared or CleanExclusive replacement and the specified secondary CACHE invalidations. Block writes and eliminates have no completion response. [pp. 117, 123, 144]
+- **After an issued request.** Once a coherent read or upgrade is on the interface the external agent resolves conflicts. For an outstanding upgrade hit by an exclusive intervention or invalidate, the agent forwards it, the processor answers Shared, and the original upgrade must then complete with data or a different completion: an ACK without data would let the store use an invalidated copy. The agent can avoid conflicts by admitting one outstanding request per secondary block. [pp. 144-145, Table 6-29]
+- **Request order.** External requests and their state responses are FIFO. A data response and its completion are separate events. [pp. 130, 141]
+- **SYNC.** SYNC completes on the external agent's globally-performed indication; it is not a cache flush. A buffered ordinary uncached store blocks SYNC graduation, a buffered accelerated store does not, and an uncached load drains both. [pp. 56, 148]
+- **Coherence with I/O.** The manual allows hardware or software I/O coherence, including with one processor, and optional external duplicate tags. [pp. 34, 152] The Octane technical report names HEART's processor interface as the external agent that monitors I/O-to-memory operations; it does not give the intervention, invalidation or duplicate-tag rules. The O2's CRIME is not coherent for I/O (see the O2 cache page).
+- **Mode inputs that matter here.** Kseg0CA (SysAD[2:0]), CohPrcReqTar (bit 5), PrcElmReq (bit 6) and PrcReqMax (bits 8:7) are loaded at cold reset into Config; see [the Config page](../r10000_config/README.md#reset-and-the-mode-bits). [pp. 162, 164]
+- **Unknown:** the result of a cached and an uncached access to one physical address at the same time, and the reset array contents (above).
+
+## Revision differences and errata
+
+- **R12000.** The NEC manual's R12000 differences appendix lists no change to the CACHE operations, tags or data formats on this page, so the R10000 text is inferred to hold. The R12000 differences that are listed (Config bit 24, the Diagnostic register, the FPU denormal rules) are on [the Config page](../r10000_config/README.md), [the Diagnostic page](../r10000_diagnostic/README.md) and [the FPU page](../r10000_fpu/README.md).
+- **R14000 and R16000.** No manual is held for these operations; the shipped IP35 software runs the same cache sequences on every part, which is a software expectation, not a statement of the hardware. [The R14000 page](../r14000/README.md).
+- **Manual conflicts a model must not paper over** (all unknown, with routes on the O2 cache page): the secondary index width (`PA(23:6)` against `PA[N-2:B]`), the primary instruction tag width (27 or 28 bits), the low-bit address-error rule for CACHE operands, and the secondary doubleword order against what the IP35 PROM needs ([short answers](#short-answers)).
+- **Driver workaround.** IRIX's Hub POQ workaround flushes with a Hit Writeback-Invalidate at offset 0 and again at offset 1 on the same address. The hardware accepts the odd Hit offset without an error (software expectation); see [the CP0 page](../r10000_cp0/README.md#cache-instruction-bit-0-of-the-offset-and-address).
+
+## Secondary cache size and block size by board
+
+The secondary cache size and clock fields are Config bits 18:16 (SS) and 21:19 (SC) and the block size is bit 13 (SB), loaded from the mode word at reset ([the Config page](../r10000_config/README.md)). The size is 2^(19+SS) bytes, as the IRIX Config header names it, and the manual's range is 512 KiB to 16 MiB.
+
+| Board | Source | SS | Size | Rating |
+| --- | --- | --- | --- | --- |
+| Origin 2000 node, 180 MHz | flash mode word `0x1211a785` in PROM 6.11 and 6.156 | 1 | 1 MiB | established that the images carry the word and what SS = 1 means (manual Table 8-1); that a real board runs it is a software expectation |
+| Origin 2000 node, 195 MHz | mode word `0x1213a785`, from IRIX 6.5.7 configuration data and the SGI diagnostic roadmap | 3 | 4 MiB | software expectation (the word is not in a held image) |
+| Origin 300 and Fuel, IP35 PROM 6.210 speed table | words in [the R14000 page](../r14000/README.md#config-words-at-500-and-600-mhz-in-the-ip35-prom) | 2, 3 and 4 | 2, 4 and 8 MiB | software expectation (firmware table, not read from a part) |
+| O2 | block size strap | | | unknown: the O2's 64 or 128-byte strap needs a schematic or a strap read |
+
+SGI's firmware update procedure normally keeps the node's stored configuration; its reconfigure option requests the CPU clock, Hub clock, machine type and cache capacity, and the Origin 2000 service procedure requires all node boards of a system to match in speed. A direct node-to-node PROM copy needs equal clocks and equal secondary-cache capacities. (SGI diagnostic roadmap 108-0164-002, printed E-2 to E-3; IP27 PROM reference 108-0170-001, p. 4-34.)
+
+## Unknown, and what would settle it
+
+Each is listed with its route; the evidence is on [the O2 cache page](../../platforms/ip32/cpu-cache.md).
+
+- **Cached and uncached access to one physical address at once.** The manual says uncached accesses bypass both caches and is silent on a dirty cached copy. Settled by a store-then-uncached-load measurement on a part.
+- **Secondary index width.** `PA[N-2:B]` for every allowed size, or the 18-bit `PA(23:6)` of the manual's read and write text. Settled by an errata entry or a corrected manual page.
+- **BadVAddr, Context and EntryHi after a CACHE operation raises a TLB exception.** Settled by another manual section or errata statement, or a trap on a part under a stated plan.
+- **Primary instruction refill way.** Which way a refill takes when one way is Invalid (the IP35 staging routine needs the Invalid way, inferred above) or both are valid, and the LRU update rule. Settled by a manual statement, or by reading refilled lines on a part.
+- **Hit after a virtual-index mismatch.** Whether the access continues or raises an exception after the primary purge the manual establishes. Settled by a measurement on a part under a stated plan.
+- **Secondary doubleword order.** The inferred swap in the short answers; settled by staging a different word in each half of one doubleword and reading the lower address with a cached load on a part.
+- **Primary instruction tag width.** 27 bits (Table 9-2) or 28 (the tag register format). Settled by an errata entry or a corrected manual page.
+- **A never-written secondary quadword.** What a read returns and whether its check bits are valid. Settled by reading a fresh cache on a part.
+- **Primary instruction and data independence.** Whether invalidating a data entry leaves the instruction entry for the same line valid. Settled by a primary-only operation or a measurement.
+- **O2 secondary block size.** The reset strap that selects a 64 or 128-byte block on the O2's R10000 module. Settled by the module schematic, or a read of the strap on a running machine under a stated plan.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Tag and data register formats](../../platforms/ip32/cpu-cache.md#tag-and-data-formats), [CACHE encoding](../../platforms/ip32/cpu-cache.md#encoding-established) |
+| reset values | [Bring-up and reset state](#bring-up-and-reset-state) |
+| bring-up sequence | [Bring-up and reset state](#bring-up-and-reset-state) |
+| interrupts | Not applicable: the caches have no interrupt output; errors raise the Cache Error exception, covered under error behaviour |
+| DMA and descriptor formats | [Coherent cache contract](#coherent-cache-contract-cca-3-and-cca-5) |
+| byte order | [Short answers](#short-answers) |
+| error behaviour | [Check bits and error behaviour](../../platforms/ip32/cpu-cache.md#check-bits-and-error-behaviour) |
+| timing and ordering | [Coherent cache contract](#coherent-cache-contract-cca-3-and-cca-5), [Exceptions and ordering](../../platforms/ip32/cpu-cache.md#exceptions-and-ordering-established) |
+| revision differences | [Revision differences and errata](#revision-differences-and-errata) |
+| software expectations | [Primary-I word format](#primary-i-word-format), [Bring-up and reset state](#bring-up-and-reset-state) |
+| pixel formats and arithmetic | Not applicable: the caches hold bytes and instruction words; no pixel or texel data is interpreted |
+| algorithms | [Check bits for the secondary data array](../r10000_secondary_cache_ecc/README.md#check-bits-for-the-secondary-data-array), [Primary-I word format](#primary-i-word-format) |
+| errata and driver workarounds | [Revision differences and errata](#revision-differences-and-errata) |
+| board wiring | [Secondary cache size and block size by board](#secondary-cache-size-and-block-size-by-board) |
+
+Checklist: complete
