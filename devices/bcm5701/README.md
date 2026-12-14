@@ -130,6 +130,8 @@ Every poll in IRIX's reset and init path, with the write that precedes it and th
 | Copper auto-negotiation | PHY register `0x19` bit 15 | 10 us steps up to 500000 us | the link is reported down |
 | Block disable at shutdown | the block's enable bit cleared, one block at a time | enable bit reads clear, 1 us steps, 2000 passes (4000 for the read and write DMA engines) | continues to the next block |
 
+The progress poll starts from a remembered value of `0xffffffff` (software expectation, `tg_reset_card` disassembly), so a register that reads `0xffffffff` counts as unchanged and the loop goes on to the mailbox; `0xffffffff` is therefore what a model that reports no progress can present, but it is the driver's seed and not a documented chip reset value.
+
 PG105 step 17 writes the mailbox before the reset and then waits; IRIX writes it after. That still works because the boot code's first instruction runs 20 to 50 ms after the reset (PG105 p. 224), long after IRIX's write, so the order difference is harmless (inferred). PG105 allows the boot code 1 s from flash and 10 s from a serial EEPROM; IRIX waits 0.75 s plus read time, so a part with a slow EEPROM could fail where PG105 would wait. The progress codes of `0x5034` are the receive processor's hardware breakpoint register in Linux `tg3.h`; the codes IRIX accepts are what the boot code writes as it advances, and a register that reads zero (as a model that never programs it does) is reported as "progress code 0x0".
 
 Whether SRAM `0xb50` reads zero after a reset is not stated by PG105: it says the device's internal memory "remains unchanged after reset" (p. 161), so a read before the boot code answers returns whatever was last written, here the magic value, never zero (software expectation from the manual, not observed). IRIX treats any value other than the complement as not ready. No other SRAM word is read in IRIX's reset or init routines (only `0xb50`, plus the `0x5034` register read), and no later step depends on a value from another SRAM word, so a model that answers other SRAM reads however it likes cannot change a retry: the retry decision is the poll above (software expectation for the read sites in these routines, inferred for the rest of the driver, which was not read in full).
@@ -159,6 +161,17 @@ The group is written only at reset. The only other writes to `0x6800` in the obj
 **Descriptors and payload.** The driver builds descriptors with ordinary big-endian stores in PG105's layout, and does no software reversal of descriptor or payload words. A receive buffer descriptor is 32 bytes with the 64-bit host address first, a halfword index at `+8`, the length at `+10`, flags at `+14` and an opaque word at `+28`. A send descriptor has the 64-bit address at `+0`, then a length and flags word. The status block halfwords are read at the positions PG105 gives (send consumer `+0x10`, receive producer `+0x12`, standard and jumbo consumers `+8` and `+0xa`), which means the driver relies on descriptors and the status block reaching memory as 32-bit and 64-bit big-endian values (software expectation for the code). Whether the bridge delivers 64-bit values unchanged in each configuration is the bridge's contract and is not settled here (see [the PIC page](../pic/README.md)). Payload bytes are verbatim: the driver hands the stack the frame as received, with no software swap anywhere on the data path (software expectation for the absence of a swap; the byte lanes on the wire follow from the card and bridge swaps above, inferred).
 
 Misc host control is `0xba` on every part: the endian word-swap bit (3) is on and the endian byte-swap bit (2) is off. These are separate from the mode-register DMA swap group above, and IRIX does not change them with the part. Linux on a big-endian host sets the same value without the clock-control bit, and sets the mode-register group to `0x36`; little-endian hosts use `0x34`.
+
+## Target access byte and word swap
+
+How a host's own register and on-chip-memory accesses (PCI target accesses, as opposed to the chip's DMA) see the chip's storage. The chip holds data internally as a 64-bit big-endian memory. Source: PG105 "Byte Swapping", printed pp. 232 to 234, Figures 91 to 95 (established for each figure; the guide describes the BCM57XX family, not one revision).
+
+- The two controls are misc host control (config `0x68`) bit 3, Enable Endian Word Swap, and bit 2, Enable Endian Byte Swap. They are separate from the four DMA swap bits in mode control `0x6800`.
+- 64-bit phase, no swap (Figure 91): internal byte 0 (the most significant) appears on PCI byte 7, byte 7 on PCI byte 0. Natural for 64-bit fields such as a host address, confusing for 32-bit ones.
+- 32-bit phase, no swap (Figure 92): of an 8-byte field the first four bytes sit in the high word, but a 32-bit access at `+0` returns the low word (internal bytes 4 to 7) and `+4` returns the high word. The guide's worked example is a ring control block: with the bit clear, a 32-bit read at its `0x08` returns the NIC ring address, not the length and flags the big-endian layout puts there.
+- 32-bit phase, word swap set (Figure 93): `+0` reaches the high word (internal bytes 0 to 3), `+4` the low word. This is the setting that reads on-chip structures in their documented order.
+- 32-bit phase, byte swap (Figure 94) reverses the bytes inside each word; with word swap also set (Figure 95) both effects combine. The guide says byte swap is for big-endian hosts whose bus path presents PCI data little-endian, and that some big-endian systems already do this in their PCI-to-memory interface.
+- Unknown: a 64-bit target access with word swap set. The pages draw no figure and give no rule; do not extend the 32-bit rule by analogy. Would be settled by a Broadcom document covering 64-bit target phases with the bit set, or a measurement of an 8-byte target access to a known 8-byte field with the bit set.
 
 ## NIC memory near `0x600`
 
@@ -238,6 +251,12 @@ Established (SGI user's guide and manual page).
   `0x2C`, but `if_bge.c` reads it as a dword and takes the low half as vendor, and `BGE_PCI_SUBVID` is mislabelled the same way (established
   standard PCI plus software expectation, public bge).
 
+## Send descriptor flags
+
+Source: PG105 Tables 29 and 30, printed pp. 94 to 95 (established). A send descriptor is 16 bytes: 64-bit host address at `+0`, length (high half) and flags (low half) at `+8`, VLAN tag in the low half of the word at `+0xc`. Flags: bit 0 TCP/UDP checksum insert, bit 1 IP checksum insert (set only on the descriptor whose buffer holds the IP header), bit 2 packet end, bit 3 IP fragment, bit 4 last IP fragment, bit 6 VLAN tag insert (tag from the descriptor, set in the first descriptor of the packet), bit 7 coalesce now (the send consumer index updates as soon as the buffer is in NIC memory), bits 8 and 9 CPU pre- and post-DMA hooks (normally 0), bit 12 insert source address, bits 14:13 which of the four MAC addresses (meaningful only with bit 12), bit 15 do not append CRC. Bits 5 and 11:10 are reserved, to be 0. The guide marks bits 0, 3, 6, 9, 12, 13 to 14 and 15 as needing to be set in every descriptor of a packet to take effect. The UDP checksum engine does not span IP-fragmented frames. The chip does not validate the length; a zero length may raise a PCI bus error, so a driver must never post one.
+
+Source address replacement (established from the same pages): with bit 12 set the chip overwrites the six source bytes at Ethernet header offsets 6 to 11 with the MAC address in the slot chosen by bits 14:13. The slots are the register pairs at `0x410`/`0x414`, `0x418`/`0x41c`, `0x420`/`0x424` and `0x428`/`0x42c`. The frame length does not change. With bit 12 clear, software supplies the whole header, which is what Linux `tg3` does for ordinary packets. No mailbox command, MAC transmit mode bit or global station-address mode enables replacement; mode control `HOST_SEND_BDS` only chooses whether send rings are in host or NIC memory.
+
 ## Standard and jumbo receive rings
 
 Rating: established from PG105 unless marked. Page numbers are PG105's.
@@ -295,8 +314,8 @@ Written from PG105 tables and IRIX code; no hardware measurement.
   (lines 17745 to 17749 and 10260 to 10263 at `db2ddb871435`). With word swap set a 32-bit access at `+0` of an eight-byte field reaches the high word
   (PG105 Figure 93, p. 234). The IRIX provider's direct-64 form is the master widget at bits 63:60 ORed with attribute bits and the 48-bit address; the
   BCM driver requests a 64-bit command-channel translation (barrier, bit 56) and, for parts other than the BCM5704 and 5704S, a virtual-channel-1
-  request (bit 57). For a ring at `0xc10000` that is `0xa3000000_00c10000` (target A, virtual, barrier). The target-access swap rules are on
-  [the PIC facts page](../pic/facts-outside-census.md).
+  request (bit 57). For a ring at `0xc10000` that is `0xa3000000_00c10000` (target A, virtual, barrier). The target-access swap rules are in
+  [target access byte and word swap](#target-access-byte-and-word-swap).
 
 ## MII management register fields and start gating
 
@@ -314,8 +333,8 @@ the chip does with command values `00` and `11`; would be settled by Broadcom er
 | reset values | [Reset values](#reset-values) |
 | bring-up sequence | [Bring-up polls and timeouts](#bring-up-polls-and-timeouts) and [What IRIX's driver programs](#what-irixs-driver-programs) |
 | interrupts | [Interrupt acknowledge](#interrupt-acknowledge) |
-| DMA and descriptor formats | [Descriptors, frame data and the station address in IRIX](#descriptors-frame-data-and-the-station-address-in-irix) |
-| byte order | [Byte order and the swap group](#byte-order-and-the-swap-group) |
+| DMA and descriptor formats | [Descriptors, frame data and the station address in IRIX](#descriptors-frame-data-and-the-station-address-in-irix) and [Send descriptor flags](#send-descriptor-flags) |
+| byte order | [Byte order and the swap group](#byte-order-and-the-swap-group) and [Target access byte and word swap](#target-access-byte-and-word-swap) |
 | error behaviour | [Error behaviour](#error-behaviour) |
 | timing and ordering | [Doorbell-to-completion latency](#doorbell-to-completion-latency) and [Bring-up polls and timeouts](#bring-up-polls-and-timeouts) |
 | revision differences | [Identity](#identity) |
