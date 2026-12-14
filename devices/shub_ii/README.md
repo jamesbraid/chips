@@ -1,5 +1,7 @@
 # SHub 1 I/O interface (II)
 
+Also known as / searched as: SHub 1 II, SHub II, SN2 Crosstalk interface, XIO interface of the Altix node chip, `shubio.h`, `IIO_` registers, block transfer engine, BTE, CRB, ITTE, big and small windows.
+
 The II is the part of SHub 1 that talks to Crosstalk: the unit that processor loads and stores to widgets leave
 through, that DMA from widgets enters through, and that holds the two block transfer engines (BTEs). On an Altix 3000
 Register layouts, with a grade on
@@ -890,3 +892,24 @@ Independent review of the "PROM II setup" section above, the note added to [the 
 **Not checked.** The 25-access helper figure: B1 to B13 give 21 II accesses (26 with the module-111 reset in B1), plus 3 for IWC read inline in `0xffaad720`, which does not reproduce 25. Why part `0x4363` is SHub 1 (inferred from the image name and table order, not from a header). The odd-NASID path, the meaning of module type 111, the L1 side of the debug word, the contents of `0xffa91260`'s records beyond the absence of II constants, rows X5 to X8 beyond the credit table (checked) and the BTE zero-fill sequence of D (`0xffa73b00`, read only for its gates and the 8-credit exit). The static call search misses calls through descriptors, so the "no other II access" statements are for direct calls only. The section heading says `main_three`; the routine runs in `main`, and the heading is kept because other pages link to its anchor.
 
 **Cleared:** the sequence, addresses, values and polarity of `0xffab1cc0` and its helpers; the call chain and flag; the requirement list after the fixes above. **Not cleared:** the odd-NASID path, rows X5 to X8 meanings, and anything beyond the boot path.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers](registers.md#registers) and [what the kernel uses](#what-the-kernel-actually-uses) |
+| reset values | Unknown: the header states none and the PROM tolerates any value in the registers it reads first; would be settled by a SHub programmer's reference (none held, Library search 2026-12-13 found none) or a read of the II registers before first write on real hardware (needs the owner's approval) |
+| bring-up sequence | [PROM II set-up](#prom-ii-setup-on-the-main_three-path) and [IO discovery](#io-discovery-in-main_three-instruction-by-instruction-0xffab38b0) |
+| interrupts | [Where a PIC interrupt lands](../shub/interrupts.md#where-a-pic-interrupt-lands-on-shub-1) and the II error interrupt in [CRBs and error capture](#crbs-and-error-capture) |
+| DMA and descriptor formats | [Inbound DMA](inbound-dma.md#the-path-in-one-table) and [BTE](#block-transfer-engines) |
+| byte order | [How the Itanium sees widget registers](#how-the-itanium-sees-widget-registers) |
+| error behaviour | [CRBs and error capture](#crbs-and-error-capture) and [what an empty window returns](#what-an-empty-window-returns) |
+| timing and ordering | [Completion and ordering](inbound-dma.md#4-completion-and-ordering) and [PIO write ordering](../shub/README.md#pio-write-ordering) |
+| revision differences | [SHub 2 differences](../shub/README.md#what-differs-on-shub-2-from-the-kernels-branches): the SHub 2 II layout is not given by the kernel header |
+| software expectations | [What the kernel uses](#what-the-kernel-actually-uses) and [the PROM's accesses](#prom-ii-setup-on-the-main_three-path) |
+| pixel formats and arithmetic | Not applicable: the II moves Crosstalk packets and block copies of memory, with no pixel or texel interpretation |
+| algorithms | [Address translation](inbound-dma.md#1-address-translation-on-the-pic-side) and [the PIO window split](#pio-windows) |
+| errata and driver workarounds | [Why a stalled copy ends in a read of IIO_IMEM](#why-a-stalled-copy-ends-in-a-read-of-iio_imem-the-265-fetchop-module) |
+| board wiring | [IX-brick wiring](../../platforms/sn2/altix-3000.md#ix-brick-wiring) |
+
+Checklist: complete
