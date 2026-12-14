@@ -35,6 +35,14 @@ public chip datasheet can be matched to them.
 Printed page numbers are used throughout. The owner's guides also carry PDF pages that differ by a
 fixed offset, so check the printed number against the page header before comparing with a PDF.
 
+Printed-to-PDF offsets for the retained manuals: `007-4240-002` printed page = PDF page minus 32; `007-4264-002` minus 18; `007-4311-002`
+minus 12; `007-3633-004` minus 16.
+
+Bounded negatives from text searches of extracted PDFs (a match inside a figure would be missed): the public *IRIX Admin: Peripheral
+Devices* `007-2861-005` has no match for "enclosure", "ESI", "SES" or "D-brick"; the Fibre Channel PCI and XIO option board guide
+`007-3633-004` uses "enclosure" only for storage units generally; the Fibre Channel RAID owner's guide `007-3428-004` has no match for
+"enclosure services", "SES" or "ESI".
+
 ## Role and population
 
 **Established** (`007-4240-002 p. 155`; `007-4311-002 pp. 4, 27`; `007-4264-002 p. 9`). The
@@ -66,6 +74,12 @@ rack power bay.
 factory-configured JBOD. The guides point RAID customers to separate storage products. One
 configuration-guide passage (`007-4311-002 p. 26`) mentions RAID inside a rack's D-brick. The two
 readings are not reconciled, and no source describes RAID in a D-brick.
+
+**Established, with differences between guides** (physical size, no guest-visible effect). The brick is 6.95 H by 17.50 W by 23.00 D inches
+in `007-4311-002` p. 27, 6.64 by 19.0 by 27.74 in its appendix on p. 109, and 7.00 inches high in `007-4264-002` p. 143; all give 94 lb.
+The single disk shown in the guide's figures is a 9.17 GB part, an example in a picture and not a required model. SGI's I-brick
+Fibre Channel bulkhead card has a daisy-chain connector for adding disks to the same loop as the I-brick's internal boot disks
+(`007-4240-002` p. 134).
 
 ## Fibre Channel attachment
 
@@ -134,6 +148,14 @@ sit in a D-brick. Neither establishes a D-brick.
 A port database or INQUIRY capture from a real D-brick on a QL2200A, or a published specification
 for the LRC part, would settle these.
 
+**Established** (`108-0240-002` p. 2-34, Figure 2-26). The figure draws twelve drives on each loop; read with `007-4240-002` p. 156 this
+supports each LRC reaching all twelve disks. No guide describes a brick used with one LRC unfitted.
+
+**Established, from public captures** (detail). The Origin 3200 `hinv -mv` capture posted 2010-06-18, lines 58-62, shows a QL2200A with four
+disks at units 1, 114, 117 and 124. The larger 20-processor Origin 3400 `hinv -vm` capture posted 2009-04-06, lines 133-144, shows a QL2200A with
+eleven disks at units 1 to 10 and 13. Neither says which disks are in an I-brick or a D-brick, or whether a unit number equals a loop
+address.
+
 ## No system controller
 
 **Established** (`007-4240-002 pp. 69, 72`). The D-brick has no L1 controller. Page 72 says all
@@ -167,14 +189,18 @@ rear panel or a captured exchange would settle it.
 
 ## Operator panel
 
-**Established** (`007-4240-002 pp. 165 to 171, 183, 187 to 190`). The panel has a Run/Service key
-switch, a standby button, system, drive, power/cooling and standby LEDs, an audible alarm with a
-mute button, and a lamp and alarm test. Standby turns all drives off. Thermal shutdown powers the
-brick off ten seconds after the temperature passes a threshold above the thermal alarm's. The
-guides document none of these as host-visible.
+**Established** (`007-4240-002` pp. 165-171, 183, 187-190). Controls and indicators; the guides document none of them as host-visible.
 
-**Inferred.** Standby and thermal shutdown remove disk power, so the disks drop off the loop. No
-source states it.
+| Control or indicator | What the guide says | Host-visible? |
+|---|---|---|
+| Run/Service key switch | Run powers the brick whenever AC is present and disables the standby button; Service puts it in a service mode for support engineers. | not documented; inferred: standby removes disk power, so the disks drop off the loop |
+| Standby button | Toggles standby (all drives off) and run, in service mode, held about two seconds. | same |
+| Panel LEDs: system, drive, power/cooling, standby | Green steady good, alternating green and amber noncritical, amber steady fault. | not documented |
+| Audible alarm and mute button | Alarm on drive fault, slow fan, voltage out of range, over temperature, thermal overrun or storage system fault; muting only lowers the alarm and a new fault disables the mute. | not documented |
+| Test mode | With no fault present, pressing the alarm mute button until a double beep runs a lamp and alarm test; it ends when the button is pressed again or a real fault occurs (p. 190). | not documented |
+| Thermal shutdown | Powers the brick off ten seconds after the temperature passes a threshold above the thermal alarm's, all fans fail, or one working fan with 40 degrees C inside (p. 189). | inferred: disks drop off the loop |
+
+**Inferred.** Standby and thermal shutdown remove disk power, so the disks drop off the loop. No source states it.
 
 ## Enclosure services
 
@@ -199,6 +225,34 @@ That is a statement about what the sources include, not a proof that no guest as
 **Unknown, not checked here.** Whether an IRIX userland enclosure client ships, and if so which
 commands and pages it sends. The shipped IRIX binaries in a local install would settle it by
 reading the objects. This page has not done that read.
+
+**Established** (`007-4240-002` pp. 166, 180, 187). The page citing the SES statement is p. 166 in the retained copy (an earlier gap map cited
+p. 165).
+
+**Software expectation, generic enclosure-services clients** (public driver source, not IRIX and not this enclosure): Linux
+`drivers/scsi/ses.c` at `db2ddb87143519e20a95aa36c60b36107b736a58` (tag `v7.2-rc7`) recognises an enclosure by SCSI device type `0x0d`, then
+issues RECEIVE DIAGNOSTIC RESULTS with the page-code-valid bit set for the configuration page (`0x01`), enclosure status page (`0x02`),
+element descriptor page (`0x07`) and page `0x0a`, and sends control data with SEND DIAGNOSTIC (lines 45-60, 76-100, 133-145, 566-577,
+723-792). OpenBSD `sys/scsi/ses.c` and `ses.h` at `50f3b2c16c5b` match device type enclosure at SCSI revision 2 or later and also attach to a
+processor-type device for one vendor's enclosures; the cited lines read pages `0x01` and `0x02`, and `ses.h` defines page `0x07` but the cited
+code never requests it (`ses.c` lines 126-137, 285-301, 383-390; `ses.h` lines 36-41). NetBSD `sys/dev/scsipi/ses.c` at `07004b2a9dac` is
+the third public client. This shows what a guest with such a client would ask; it does not show that IRIX asks or that the D-brick
+answers in that form.
+
+**Software expectation, IRIX 6.5.30 userland** (established from `strings` only; not independently re-read for this proposal): the
+release ships `usr/sbin/fcagent`, whose messages report a primary and a secondary "ESI disk drive" per enclosure, fall back to the
+secondary when the primary fails, turn drive bypass and LEDs on and off, and warn of power-supply temperature and non-redundant JBOD
+configurations; `fccli` prints an enclosure table of drives, power, fans and peer link-control card. Inferred: this is a guest client for the
+D-brick's enclosure services, reaching the ESI/ops module through the two conduit disks. Unknown: whether it runs by default, which
+subsystem installs it, and which commands and pages it sends; a disassembly of `fcagent` or an IRIX run trace would settle them. This
+is a candidate for evidence that a guest issues enclosure-services requests.
+
+**No documented guest use.** No retained public IRIX document found says IRIX queries the D-brick's enclosure services; the owner guides
+present the panel as a local device; the published inventories show disks only.
+
+**No brick path in the OS binaries** (established, disassembly of IRIX 6.5.30 IP35 kernel and PROM 6.210): no L1 letter converts to the
+D-brick's module-class letter `d`, which exists only in the sixteen-letter class table; the kernel and PROM have no D-brick name, board type or
+I/O-port case. This agrees with the D-brick having no L1.
 
 ## Product limits
 
