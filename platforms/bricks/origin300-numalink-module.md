@@ -16,10 +16,10 @@ from established facts. **Unknown** means not settled, with the route that would
   printed page where the citation carries them.
 - **Origin 300 PCI expansion guides `007-4499-001` and `007-4499-002`**, cited as
   `007-4499-00N p. N`. Both editions give the same port restriction.
-- **One public hinv listing posted to a forum thread**, from a rack of Origin 350 / Onyx 350 compute
-  modules (IP53 node boards) with a router at `/hw/module/001r06/router`. It reports software
-  inventory fields, so it is used for identity only and is described here without the unit's
-  identifiers. It is not a listing of an Origin 300 system.
+- **One public hinv listing of an Origin 300 rack** (the Nekonomicon forum thread 16727514, an Origin 300 rack of IP45 base modules with an L2; a 20-processor
+  and a 24-processor `hinv` appear in it, the second after a router port came up). It lists IP45 node boards and a router at `/hw/module/001r20/router`. It reports
+  software inventory fields, so it is used for identity only and is described without the unit's serial numbers. A separate Origin 350 / Onyx 350 rack listing (IP53 boards, router at `/hw/module/001r06/router`) carries the
+  same router part number and is cited only to show the part is used in more than one product.
 
 The guide page numbers below were rechecked against the published PDFs: the printed and PDF page numbers pair as stated, and each cited statement is on its page.
 
@@ -67,21 +67,20 @@ These are physical functions. They say nothing about register or packet encoding
 
 ## Router board identity
 
-**Established for an Origin 350 / Onyx 350 rack** (public hinv listing). The router board in that rack
-is part `030-1634-003`, board revision `-A`. The listing's hardware graph shows it as the router under
-a rack module. The same part number also appears in an Origin 3000-class hinv listing, so it names a
-router board used in more than one product. That the Origin 300's NUMAlink module carries this part
-is **inferred**: no Origin 300 listing is held.
+**Established** (Origin 300 rack capture, Nekonomicon thread 16727514, an inventory of an Origin 300 rack with IP45 base modules). The router board is part
+`030-1634-003`, board revision `-A`, at `/hw/module/001r20/router`. The same capture's L2 listing gives the router's
+EEPROM record as a logic board `ROUTER`, part `030_1634_003`, revision `A`, and a separate power board `RPWR` (part `030_1631_002`, revision `F`); serial
+numbers are left out, as for the other listings on this page. The same part number also appears in an Origin 3000-class and an Origin 350 / Onyx 350 listing, so it names a router board
+used in more than one product.
 
-**Established** (`007-4498-002 p. 131`, figure A-9). The figure draws an enclosure with an
-R-Brick label. The label does not settle the board part, the chip part or the revision.
+**Established** (same capture, software inventory fields). The router reports `Revision 1` in both inventories of that rack. The first lists active ports
+`[1,4,5,7,8]` (five) and the later one `[1,4,5,6,7,8]` (six), the difference being port 6 coming up between the two listings. The board revision `-A`, the
+software-reported router revision `1` and the raw silicon revision are different identity fields; the capture does not show how they correspond.
 
-**Conflict, unknown.** The Origin 350 / Onyx 350 listing reports the router's software revision as 1
-with active ports 1 to 6. A report of five active ports was not found in the held listing, so the
-five-port figure is left unverified. The board revision, the software-reported router revision and
-the raw silicon revision are separate fields, and the listing does not show how they correspond.
+**Established** (`007-4498-002 p. 131`, figure A-9). The figure draws an enclosure with an R-Brick label. The label does not settle the board part, the chip part
+or the revision.
 
-The scan guide `108-0263-004` carries a confidential, internal-use legend. It is not used here.
+The scan guide `108-0263-004` carries a confidential, internal-use legend and is not used here.
 
 ## Unknown
 
@@ -94,3 +93,9 @@ The scan guide `108-0263-004` carries a confidential, internal-use legend. It is
 | The electrical or protocol reason for the port 1, 6, 7 and 8 restriction | A published electrical description of the expansion connection |
 
 The open router-identity items are also listed in [open-questions.md](../../questions/README.md).
+
+Which public specification or capture would resolve the router identity: a matching public board specification, or an identified board photograph with readable chip
+markings, resolves the fitted ASIC and board revision. A published capture tied to that board, with the router identity and revision registers identified
+independently, tests the Linux family mapping of the software revision. A matching controller inventory or a published schematic settles the controller board parts
+and the NUMAlink L1's USB branch connection. The manuals establish external controller and connector topology, not USB protocol, the physical L1 personality, reset
+state or error behaviour.
