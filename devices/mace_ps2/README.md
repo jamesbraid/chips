@@ -24,7 +24,7 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 | byte order | [Data format and byte order](mace-ps2.md#data-format-and-byte-order) |
 | error behaviour | [Error behaviour](mace-ps2.md#error-behaviour) |
 | timing and ordering | [Timing and ordering](mace-ps2.md#timing-and-ordering), [Receive, transmit and flow control](mace-ps2.md#receive-transmit-and-flow-control) |
-| revision differences | [Revision differences](mace-ps2.md#revision-differences) |
+| revision differences | Unknown: what the IRIX revision-flag branch distinguishes and which MACE revisions take each path (the 2.0 specification's PS/2 chapter has no revision notes); would be settled by a PS/2 capture from a first-revision O2 or a MACE 1.0 specification (none held) - see [Revision differences](mace-ps2.md#revision-differences) |
 | software expectations (IRIX, PROM, Linux) | [Software expectations](mace-ps2.md#software-expectations), [Send and reply sequence](mace-ps2.md#send-and-reply-sequence-in-the-irix-and-netbsd-drivers) |
 | pixel formats and arithmetic | Not applicable: the ports carry keyboard and mouse bytes, no pixels |
 | algorithms | [Address map and serial frame](mace-ps2.md#address-map-and-serial-frame) (odd parity over the eight data bits, the only computation) |

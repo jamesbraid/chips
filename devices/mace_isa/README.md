@@ -138,7 +138,7 @@ facts are software expectations from their public source.
 | byte order | [Byte order](#byte-order) |
 | error behaviour | [Error behaviour](#error-behaviour) |
 | timing and ordering | [Timing and ordering](#timing-and-ordering) |
-| revision differences | [Revision differences](#revision-differences) |
+| revision differences | Unknown: whether this block of MACE 1.0 differs from 2.0 (the 2.0 specification has no ISA revision notes); would be settled by a MACE 1.0 specification (none held) or a first-revision O2 capture - see [Revision differences](#revision-differences) |
 | software expectations (IRIX, PROM, Linux) | [Software expectations](#software-expectations) |
 | pixel formats and arithmetic | Not applicable: the block has no pixel or numeric data path |
 | algorithms | Not applicable: the block only groups and masks interrupt bits and chains DMA contexts; it runs no hash, CRC or filter |

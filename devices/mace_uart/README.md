@@ -18,7 +18,7 @@ are on [the TL16PIR552 page](../tl16pir552/README.md); the MACE-side wiring, int
 
 ## Reset values
 
-- Master reset clears the modem control register to zero (bits 6 and 7 permanently zero), and leaves the scratch,
+- Master reset (established for the TI part, inferred for the O2's fitted part) clears the modem control register to zero (bits 6 and 7 permanently zero), and leaves the scratch,
   divisor-latch, receiver-buffer and transmitter-holding registers unchanged. The line status register resets with
   the transmitter-empty bits (5 and 6) set; the interrupt enable and line control registers reset to zero ([ti] 25,
   table 2). The reset input is active high ([ti] 5) and its pulse must last at least 1 microsecond (system timing table, the
@@ -83,6 +83,24 @@ are on [the TL16PIR552 page](../tl16pir552/README.md); the MACE-side wiring, int
 - IRIX attaches ports 1 and 2 at CRIME vector 4 with the DMA-aware driver, using three masks per port; Linux uses a
   PIO 8250 driver with level interrupts; the PROM console polls (software expectation, [the MACE page](../mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux)).
 
+## Algorithms
+
+- Parity: LCR bit 3 enables it, bit 4 selects even (1) or odd (0) parity over the data and parity bits, and bit 5 makes
+  it stick: with bits 3, 4 and 5 all set the parity bit is sent and checked as 0, with bits 3 and 5 set and bit 4 clear
+  as 1. The parity bit sits between the last data bit and the first stop bit ([ti] 30). Established for the TI part;
+  inferred for the O2, whose fitted part is not established (see above).
+- Baud rate: the baud generator divides its clock by a 16-bit divisor latch, `divisor = clock / (16 x baud)` ([ti] 34).
+  On MACE the generator's clock is the prescaler output: the 22 MHz input ([mace] 126) divided by the six-bit
+  prescaler value in the scratch position with DLAB set, read as value/2: 0 stops the clock, 1 to 3 divide by 1, 4 to
+  63 divide by 2 to 31.5 ([ti] 34, table 10; [mace] 126, table 55). The specification's examples are prescaler 3
+  giving 7.33 MHz and 5.5 giving 4.00 MHz for MIDI ([mace] 126). The TI sheet's own example uses 22.118 MHz ([ti] 33,
+  table 9), so a driver should take 22 MHz from the MACE page, not the sheet.
+- Worked case: prescaler register `0x18` (divide by 12) gives 1.8333 MHz, so divisor 12 gives 9548 baud, 0.5 per cent
+  below 9600 (arithmetic from the formulas above).
+- What drivers do: the PROM stores `0x18`; IRIX tries prescalers 6 to 29 and keeps the one with the smallest baud
+  error; Linux assumes 1.8432 MHz and never writes the prescaler (software expectation, see the MACE page).
+- Both are the TI part's arithmetic; MACE adds no computation to the port.
+
 ## Errata and driver workarounds
 
 - The one workaround is the OUT2 gating question above: a driver that wants interrupts should set MCR bit 3, as Linux
@@ -111,10 +129,10 @@ are on [the TL16PIR552 page](../tl16pir552/README.md); the MACE-side wiring, int
 | byte order | [Byte order](#byte-order) |
 | error behaviour | [Error behaviour](#error-behaviour) |
 | timing and ordering | [Timing and ordering](#timing-and-ordering) |
-| revision differences | [Revision differences](#revision-differences) |
+| revision differences | Unknown: whether an O2 board revision changes the Super I/O part or the MACE UART wiring; would be settled by board photographs of several O2 revisions or an O2 schematic (the 2.0 specification has no UART revision notes) - see [Revision differences](#revision-differences) |
 | software expectations (IRIX, PROM, Linux) | [Software expectations](#software-expectations) |
 | pixel formats and arithmetic | Not applicable: a UART carries serial characters, not pixels |
-| algorithms | Not applicable: the serial frame's parity bit and the baud divider are the only computations ([Timing and ordering](#timing-and-ordering)) |
+| algorithms | [Algorithms](#algorithms) (parity generation and checking, baud divisor and prescaler formula) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
 | board wiring | [Board wiring](#board-wiring) |
 

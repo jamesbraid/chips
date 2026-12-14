@@ -27,7 +27,7 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 | revision differences | [Revision differences](mace-ethernet.md#revision-differences) |
 | software expectations (IRIX, PROM, Linux) | [Software expectations](mace-ethernet.md#software-expectations), [Bring-up sequence](mace-ethernet.md#bring-up-sequence) |
 | pixel formats and arithmetic | Not applicable: the block moves Ethernet frames and has no pixel or texel data |
-| algorithms | [Address filter](mace-ethernet.md#address-filter) (multicast hash), [Receive checksum](mace-ethernet.md#receive-checksum) |
+| algorithms | [Address filter](mace-ethernet.md#address-filter) (multicast CRC hash rule, MACE 2.0 printed page 77), [Receive checksum](mace-ethernet.md#receive-checksum) |
 | errata and driver workarounds | [Errata and driver workarounds](mace-ethernet.md#errata-and-driver-workarounds) |
 | board wiring | [Board wiring](mace-ethernet.md#board-wiring) |
 

@@ -105,14 +105,14 @@ is on [the DS1685 page](../ds1685/README.md).
 | Section | Answer |
 |---|---|
 | register map | [Registers](registers.md#registers) |
-| reset values | [Reset values](#reset-values) |
+| reset values | Unknown: the reset values of the parallel and ECP registers, which neither the MACE 2.0 specification nor the TI sheet (SLLS222A p. 25, UART table only) prints; would be settled by a read of each after reset on a real machine. The external-reset bit and clock-chip retention are in [Reset values](#reset-values) |
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
 | interrupts | [Interrupts](#interrupts) |
 | DMA and descriptor formats | [DMA and descriptor formats](#dma-and-descriptor-formats) |
 | byte order | [Byte order](#byte-order) |
 | error behaviour | [Error behaviour](#error-behaviour) |
 | timing and ordering | [Timing and ordering](#timing-and-ordering) |
-| revision differences | [Revision differences](#revision-differences) |
+| revision differences | Unknown: whether the Super I/O or calendar clock part differs between O2 board revisions; would be settled by board photographs of several revisions or a clock identification read on machines of different age - see [Revision differences](#revision-differences) |
 | software expectations (IRIX, PROM, Linux) | [Software expectations](#software-expectations) |
 | pixel formats and arithmetic | Not applicable: the space holds a parallel port, UARTs and a clock, with no pixel data |
 | algorithms | Not applicable: the window forwards byte accesses to external parts and computes nothing |

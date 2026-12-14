@@ -255,8 +255,18 @@ what the chip does. No capture is used.
 - A multicast destination has the low bit of its first byte set. The six most
   significant bits of a 32-bit CRC over the address index the mask. The mask is
   not an exact filter (established, [mace] 77).
-- The page gives a reference routine for the hash (established, [mace] 77). It
-  is not reproduced here.
+- Hash rule (established, [mace] 77, section 4.3.3.1): run the Ethernet CRC-32 generator
+  over the six destination-address bytes in wire order, each byte taken least
+  significant bit first. The register starts at all ones, shifts left, and no final
+  complement is applied. The index is the top six bits of the result, 0 to 63, selecting
+  one bit of the 64-bit mask. The page's printed C routine writes the generator
+  constant as `0x04c11db6` and forces bit 0 on whenever it XORs, which is the same
+  shift as the standard `0x04c11db7` (inferred from the routine's arithmetic). The
+  routine is stated for a big-endian machine and works on the address as a byte array.
+- IRIX computes the same top six bits with its CRC routine and sets bit `1 << index`
+  of its copy of the mask for each joined group, which puts index 0 at the least
+  significant mask bit (software expectation; `mace_laf_hash`, `LAF_SETBIT`). The
+  specification does not say which end of the register is index 0.
 - Linux and OpenBSD both write the first octet of the station address to bits 47
   to 40 and the last octet to bits 7 to 0 (software expectation, inferred;
   `load_eaddr` in `meth.c`, `mec_reset` in `if_mec.c`). That is the reverse of
@@ -360,6 +370,7 @@ what the chip does. No capture is used.
 The specification gives no start-up sequence. What the IRIX driver does, in order (software expectation,
 read from the IRIX Ethernet driver's hardware-init path):
 
+0. At attach, write zero to the station address, the secondary address and the multicast mask (the specification gives no reset value for them).
 1. Write the MAC core reset bit in MAC control, then write zero.
 2. Write the chosen mode (duplex, 10 or 100 Mbit, filter mode, gaps) to MAC control.
 3. Zero the transmit ring in memory, write its physical base to the ring-base register and set both software

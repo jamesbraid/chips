@@ -206,8 +206,12 @@ control byte and a data byte.
 - When the modem interrupt line goes active, the engine halts DMA and leaves the
   transition to software (established, [mace] 129, section 5.2.5). The resume sequence is not
   given (unknown).
-- Optional 16650 hardware flow control, CTS on transmit and RTS on receive, is
-  described on page 128. Its detail is unknown.
+- In 16650 mode the UART can do CTS flow control of the transmit stream, stopping and restarting it within one
+  character time without software, and RTS flow control of the receive stream, with RTS going active whenever the
+  UART FIFO is almost full (established, [mace] 128). The UART FIFO thresholds that count as almost full are not
+  given (unknown; would be settled by the TI sheet's 16-byte FIFO trigger levels if this part is fitted).
+- With DMA on, the specification recommends delaying the receive FIFO-ready request by at least four character
+  times, and by 8 or 14 at high data rates, so each 64-bit word carries more than one character (established, [mace] 129).
 
 ## Reset values
 
@@ -317,7 +321,7 @@ These items are not settled by the pages read for this page:
 6. Writes to the pointers while a transfer is running, a ring base change while
    a channel is enabled, and simultaneous DMA and programmed I/O access to the
    same UART. The pages read do not state them.
-7. The modem-status resume protocol, and the detail of 16650 flow control.
+7. The modem-status resume protocol.
 8. What a ring base in the reserved low gigabyte does (see Ring placement).
 9. The alias pattern inside the 16 KiB register pages (see Register placement).
 10. Behaviour of a narrower access than 64 bits. Page 122 requires 64-bit

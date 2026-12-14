@@ -24,7 +24,7 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 | byte order | [Byte order](mace-audio.md#byte-order) |
 | error behaviour | [DMA rings](mace-audio.md#dma-rings) (underflow and overflow are fatal until channel reset) |
 | timing and ordering | [Serial link](mace-audio.md#serial-link), [Reset and startup](mace-audio.md#reset-and-startup), [Time stamps](mace-audio.md#time-stamps) |
-| revision differences | [Revision differences](mace-audio.md#revision-differences) |
+| revision differences | Unknown: whether MACE 1.0 audio differs from 2.0 (the 2.0 specification records no audio change); would be settled by a MACE 1.0 specification (none held, Library search found none) or a first-revision O2 register capture - see [Revision differences](mace-audio.md#revision-differences) |
 | software expectations (IRIX, PROM, Linux) | [Software expectations and workarounds](mace-audio.md#software-expectations-and-workarounds), [Bring-up sequence](mace-audio.md#bring-up-sequence) |
 | pixel formats and arithmetic | [Sample words in memory](mace-audio.md#sample-words-in-memory) (sample layout and the 24-to-16-bit clip rule; the block has no pixels) |
 | algorithms | [PCM formats and law coding](mace-audio.md#pcm-formats-and-law-coding), [Sample rates](mace-audio.md#sample-rates) |

@@ -24,7 +24,7 @@ The values are in [registers.toml](registers.toml), each graded and sourced, and
 | byte order | [Byte order](mace-serial-dma.md#byte-order), [Packet formats](mace-serial-dma.md#packet-formats) |
 | error behaviour | [Error behaviour](mace-serial-dma.md#error-behaviour) |
 | timing and ordering | [Timing and ordering](mace-serial-dma.md#timing-and-ordering), [UART interaction](mace-serial-dma.md#uart-interaction) |
-| revision differences | [Revision differences](mace-serial-dma.md#revision-differences) |
+| revision differences | Unknown: whether serial DMA of MACE 1.0 differs from 2.0 (the 2.0 specification records none); would be settled by a MACE 1.0 specification (none held) or a first-revision O2 capture - see [Revision differences](mace-serial-dma.md#revision-differences) |
 | software expectations (IRIX, PROM, Linux) | [Software expectations](mace-serial-dma.md#software-expectations) |
 | pixel formats and arithmetic | Not applicable: the channels carry serial characters, not pixels |
 | algorithms | Not applicable: the engine packs control and data bytes into pairs ([Packet formats](mace-serial-dma.md#packet-formats)) and computes nothing else |
