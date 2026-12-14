@@ -123,6 +123,30 @@ The sender's Hub is not a nibble: the routine swaps a Hub source for its neighbo
 `0x1fc53954`. The one-hop branch (`0x1fc4712c` to `0x1fc47160`) uses the bare `4` or `5`, the opposite choice for the same bit (the other board on the same router). So the shipped PROM puts node boards on router ports 4 and 5 and the inter-router link on port 6, the wiring QEMU's table
 and machine use, and writes a first hop of 6. Read with the last hop lowest, `0x56` would have the first router leave on 5, straight into a Hub that cannot forward the second nibble; only first hop lowest reaches the partner (inferred).
 
+### The partner probe and a module wired as a Star Router
+
+The discovery loop (`0x1fc4fe4c`) checks each Hub's partner on the same Crossbow: `0x1fc46f64` reads the Crossbow and the
+partner's link, and `0x1fc470a0` then reads the partner's network interface through the fabric at the fixed vector `0x56` or
+`0x46` (out Router port 6, then port 5 or 4), the route to the partner through two Standard Routers (*Origin200/2000 IP27 PROM
+Technical Reference Manual*, 108-0170-001, Table 6-1; **established** as the manual's table, **software expectation** for the
+PROM's use of it, read in the listing). The two-nibble word assumes the second Router sits one inter-Router link away.
+
+A module wired as a Star Router has Router port 6 leading directly to a Hub (the Star Router carrier has no registers of its
+own; see [the Router register map](../../devices/router_origin2000/register-map.md)). The vector `0x56` or `0x46` sent from a
+Hub on that module therefore reaches a Hub with one route nibble still unconsumed. What the Hub's network interface does with
+a request that arrives with route steps left over is **unknown** (the Hub network interface page,
+[`devices/hub_ni`](../../devices/hub_ni/README.md), leaves an unanswerable vector open). The stock PROM treats a failed partner
+probe as "Peer HUB detected on Xbow but no NUMAlink connection" (the string at `0x1fc5ea99`; the print site was not read for
+this page), rediscovers the network, and after repeated inconsistent results prints "Repeatedly inconsistent discovery
+results; timing out" and stops (the second string is on [PROM multiprocessor start](prom-multiprocessor-start.md)).
+
+SGI shipped Star-wired deskside Origin 2000 systems, so real hardware must answer that probe somehow (**inferred** from the
+product history; no source here states how). The deskside's three- and four-node rows in the published module tables use two
+Standard Routers, the fit the PROM probe is known to work on (**established** for the PROM's expectation, per the vector rule
+above). Which of two readings holds, a Hub that answers a request with leftover route steps (consuming or ignoring them) or a
+Star carrier whose Router port 6 is wired so that the second step is real, is **unknown**; it would be settled by a capture
+of a Star-wired deskside's discovery trace, or the Hub network interface specification.
+
 *Where the first version came from.* It assumed Hub ports 1 and 2, because the replay's synthetic topologies hang the Hubs there. With node ports `n` and link `p` the word for a Hub on the far router is `p | n << 4`:
 `6 | 2 << 4` = `0x26` for the old assumption, `6 | 5 << 4` = `0x56` for the module. This probe never uses ports 1 and 2 for a Hub; the replay's port 1 and 2 topologies remain valid as tests of the numbering and table code, not as the module's wiring.
 
@@ -253,6 +277,13 @@ registers `0x10`, `0x18` and `0x20` in the global block. Inferred.
   entries in its network interface for the target number; router tables that carry the packet (all written by the PROM); and, at
   the target, the node number and an interrupt mask the kernel sets. No separate interrupt-routing table is programmed by either side.
   Inferred from the absence of any other store in the routines above.
+
+**A published capture of a three-node module.** A public forum posting (2013, nekonomicon forum thread 3/16727716) gives an
+Origin 2000 PROM 6.156 boot with `hinv -v` (record 01) and IRIX `hinv -v` listings with three node boards (02) and four (03).
+The three-node listing shows working boards in XIO slots IO2, IO4, IO5, IO6 and IO7 (**observed**, `hinv` text). The thread
+mentions the machine's MMSC display, the rack's controller, so the machine is probably a rack module (**inferred**); a
+deskside capture, which would show two Standard Routers for three nodes, was not found, so whether this listing is a rack
+module or a deskside is **unknown** (the poster's photographs or a board list naming the enclosure would settle it).
 
 ## Unknown, and the smallest read-only test
 
