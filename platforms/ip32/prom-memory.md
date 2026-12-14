@@ -163,6 +163,64 @@ routine would record 128 MiB (**inferred**; relies on the memory wrapping modulo
   printed text is `Memory size: <n> Mbytes`. No per-bank report is made by the PROM (established). How IRIX `hinv`
   builds its figure from the kernel total is in the CRIME workspace; the kernel does not read selectors to size.
 
+## CRIME 1.5 decode rules the probe depends on, and what the kernel reads afterwards
+
+**Decode rules (established, CRIME 1.5 specification revision 0.3, 2 June 1997, PDF pages 47-48, 135-138, 149-150 and 152-154).**
+Memory-controller registers need aligned 64-bit accesses. Bits 7:5 of a bank control are reserved and read zero; bit 8
+resets clear and the selector resets to the bank index (reset state, not which DIMMs are fitted). When several controls
+match a request, the lowest-numbered bank wins. When none matches, CRIME records a memory-address error, suppresses all
+bank selects and can interrupt the processor if enabled. A 128 MiB control of `0x100` selects offsets
+`0x00000000` to `0x07ffffff` and `0x104` selects `0x08000000` to `0x0fffffff`; writing `0x100` to all eight controls would
+therefore give every bank the same first 128 MiB span, bank 0 winning. Two DIMMs form one external bank (1Mx16 parts
+give 32 MiB, 4Mx16 parts 128 MiB), and CRIME can tell front and back banks apart on a pair of two-sided DIMMs. The
+specification is silent on the processor-visible result when a control matches a bank whose DIMMs are absent or whose
+geometry differs from the programmed one (unknown; a measurement on a fitted O2 would settle it). The O2 Workstation
+Hardware Reference Guide `007-3275-003` (printed pages 28 and 30-31) gives four socket pairs, requires the first pair
+populated and paired DIMMs of equal capacity, and says R10000 memory follows the R5000 rules.
+
+**What the probe needs from a matched but empty bank.** A bus error during the probe hangs the PROM: its exception
+vector parks in a loop or jumps through a register holding 128, and nothing reads the memory-error registers
+(software expectation). So a matched control must never produce the unmatched-address error in the probe. A matched
+empty bank has to complete the loads and stores and return data that matches neither the 32 MiB nor the 128 MiB
+read-back; what real hardware returns is unknown. The probe compares all 64 data bits, so a bank with one DIMM of a pair
+or a stuck data bit reads as absent (inferred). The sizing messages go to an empty print function in PROMs 4.8 and 4.18,
+so no console shows them (software expectation).
+
+**What the 6.5.30 kernel reads afterwards (software expectation).** The three code sites that build the bank-control
+address (memory sizing, the last-page computation and the address-to-bank locator) all load it with 64-bit loads; no
+store was found (inferred for any site that builds the address another way). Bank size is 128 MiB when bit 8 is set, else
+32 MiB; no valid bit exists. Sizing adds bank 0, then each of banks 1 to 7 whose full register differs from bank 0's, which
+rests on the PROM copying bank 0 into every absent bank; a kernel booted without the PROM would see seven phantom banks
+unless the controls had been written first. The total splits at 256 MiB, and RAM above that is addressed through the
+window at `0x40000000` plus its decode offset (inferred; it agrees with the public Linux loop). The locator skips every
+later bank equal to bank 0 and compares the rest by selector, so a bank number comes from register values only; the bank's
+internal half comes from address bit 26 (128 MiB part) or 24 (32 MiB part), not from a register field. The kernel assumes the
+banks tile decode offset 0 upward with no hole, so a hole would be counted as RAM (inferred). Open (inferred): the public
+Linux sizing loop skips any bank other than 0 whose base is 0 and counts a bank with bank 0's base twice, which breaks when
+bank 0 is 32 MiB and another bank is 128 MiB, as the PROM lays them out.
+
+## Registers the first-stage probe writes in CRIME 1.5 and MACE 2.0
+
+Specification facts (established, *CRIME 1.5 Specification* revision 0.3 PDF pages 149-150 and 155; *MACE I/O ASIC
+Specification* chip revision 2.0 printed pages 122-124 and 127), for the writes the first O2 PROM run makes before it
+reaches the bank probe. The specifications do not say which chip revisions a particular O2 carries.
+
+| Register | Writable bits | Reset | Effect of writing zero or the observed value |
+|---|---|---|---|
+| CRIME memory status/control `0x14000200` | 1:0 (`0x3`) | both clear | Bit 0 enables ECC, bit 1 selects replacement check bits over generated ones; zero leaves ECC off. |
+| CRIME ECC replacement check bits `0x14000270` | 7:0 | zero | The low byte is repeated across the four check bytes of a 256-bit memory word when bit 1 of the control selects it. |
+| MACE miscellaneous control `0x1f310008` | 0, 2, 4-8 (`0x1f5`) | `0x20` | Bits 1 and 3 are read-only; bit 3 reflects an external input that does not follow writes. Zero disables flash-ROM and DP-RAM PIO writes, holds the NIC interface low, enables both LED outputs, disables UST test mode and selects ordinary SA20 addressing. |
+| MACE serial DMA control, ports 1 and 2, transmit and receive (`0x1f318000`, `0x1f318020`, `0x1f31c000`, `0x1f31c020`) | 10, 9, 7:5 (`0x6e0`) | `0x400` | Writing `0x400` keeps the channel inactive, resets its registers, flushes its FIFO and deasserts its interrupt. |
+
+CRIME's memory-controller registers need aligned 64-bit accesses; MACE places these registers on aligned 64-bit PIO
+addresses and reads undefined bits as zero (MACE printed page 122). Neither specification settles narrower accesses, the
+read value of bits above the listed fields, or what ECC generation and replacement do beyond the listed enables
+(unknown; a register-level test on fitted silicon would settle them). The serial DMA channel reset at bit 10 is separate
+from the external serial-controller reset at `0x1f310000` bit 0, which starts asserted and is released by writing the bit
+clear (MACE printed page 123); the four DMA resets do not release it. On the model the first PROM run makes two aligned
+eight-byte zero writes to the CRIME registers, one eight-byte read and a zero write at `0x1f310008`, then four eight-byte
+writes of `0x400` to the serial DMA controls (observed on the model; it records attempted accesses, not read values).
+
 ## Question 5: sockets
 
 The PROM prints bank numbers only (the strings carry "bank%d", "BANK%d" and a debug line "Bank0 = %dM" through
@@ -170,6 +228,12 @@ The PROM prints bank numbers only (the strings carry "bank%d", "BANK%d" and a de
 strings searched in 2.3, 4.8 and 4.18). The mapping from physical sockets to banks is **unknown** from firmware. The
 stand-alone diagnostic monitor carries a drawn memory diagram, but it is the drawing of an earlier,
 EISA-backplane system class and says nothing about O2 sockets.
+
+### What the hardware guides say about sockets
+
+- *O2 Workstation Hardware Reference Guide*, 007-3275-003, printed pages 28 to 31 (pages 30 and 31 are PDF 46 and 47): the O2 has four DIMM socket pairs. DIMMs within a pair must have equal capacity. Slots 1 and 2 must be populated. High-density DIMMs go in the lowest sockets, and new DIMMs go in the lowest free pair. An R10000 workstation uses the same installation rules as an R5000 one. Established for the document.
+- The CRIME 1.5 specification (revision 0.3, PDF pages 135 and 136) describes a 128 MiB external bank built from a DIMM pair with 4M x 16 SDRAM parts. SGI's *Remanufactured O2 Visual Workstation Product Guide* 1065 (January 1999), PDF pages 4 and 12, gives the product memory range as 64 MB to 1 GB.
+- The four socket pairs do not imply four CRIME bank registers. CRIME has eight logical 128 MiB banks, and reading them as the front and back sides of four DIMM pairs is an inference. Which socket feeds which bank register is **unknown**; a bank-register dump from a machine with a known, asymmetric DIMM fit would settle it. CRIME bank-control bit 8 selects 16 versus 64 Mbit SDRAM geometry, which public Linux reads as 32 versus 128 MiB spans (software expectation).
 
 ## Not read
 

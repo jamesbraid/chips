@@ -47,6 +47,13 @@ Sources:
   `AT29C040A 12TC` marking, and the other a `030-1038-000 REV A` board with an `AT29C040A 15TC` marking. The
   marking is read from a photograph, so each identity is inferred until a board is read directly. The `-12TC`
   and `-15TC` suffixes are the 120 ns and 150 ns commercial TSOP parts in the Atmel ordering table.
+- The full markings are `AT29C040A 12TC 9610` and `AT29C040A 15TC 9707` (date codes as printed). These are two photographed
+  examples, not a population survey.
+- The 431,872-byte stock PROM image fits within the smallest device MACE accepts (512 KiB), but its length does not select
+  the fitted capacity or the programming offset: a placement at device offset zero and one against the end of a 512 KiB
+  device give different views, and no source says which an O2 uses (unknown; reading the fitted part from a real board would
+  settle it). The MACE text names no chip, JEDEC identity, erase sector or command set, and does not say where an updater
+  puts a packaged image within the device.
 - The photographs do not show whether U203's address, chip-enable, output-enable or write-enable pins reach
   MACE's flash interface. That connection is inferred and needs a schematic or a continuity record for the board
   revision.
