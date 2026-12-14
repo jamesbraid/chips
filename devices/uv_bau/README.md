@@ -1,5 +1,7 @@
 # UV broadcast assist unit (BAU)
 
+Also known as / searched as: UV BAU, broadcast assist unit, TLB shootdown assist, `tlb_uv.c`, `uv_bau.h`, `lb_bau_*` registers, software acknowledge, swack, payload queue, distribution vector.
+
 The BAU sends one message to many hubs at once and tracks acknowledgements. Linux uses it to broadcast TLB shootdowns
 to the processors of other blades. Registers sit in the hub maps ([uv1](../uv1/README.md) to [uv4](../uv4/README.md);
 names starting `lb_bau_` and `bau_`); [registers.toml](registers.toml) here holds the descriptor and queue layouts and
@@ -47,8 +49,37 @@ UV1 header, the payload words and the queue entry layout are not yet in the regi
 queue entry carries the address, sender, ack count filled in by hardware, replied-to bit, message type, cancel bit, the
 software-ack vector and the sequence number.
 
+## Hardware bugs the driver works around
+
+Software expectations from the driver's own comments (linux-5.3 `tlb_uv.c`, `uv_bau.h`); the driver is SGI-written but states no erratum numbers.
+
+- **UV1:** a hardware bug limits the number of concurrent requests, so the driver counts active descriptors per hub and spins when it reaches a configured maximum. No other UV1 workaround is named.
+- **UV2:** a descriptor can go into a permanent busy wait because of a hardware bug; the driver gives up on that flush and falls back to interrupts. An arriving message can fail to set its bit in the software-acknowledge register; the driver then looks for another message that set the pending bit and ignores this one. The extended-status bit of the misc control register is cleared on UV2 "because of a hardware bug".
+- **UV3:** no bug is named; the driver clears the prefetch-hint bit and sets the extended-status bit, and has no message workaround. UV4 has none named either.
+
 ## Unknown
 
 Status encodings of the UV4 hardware queue, the meaning of header fields the driver always writes zero, and the
 bit-level contract of the three status registers (the driver reads them through helpers whose bits agree with the
 register maps). See [questions/uv-open.md](../../questions/uv-open.md).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers the driver touches](#registers-the-driver-touches) and [descriptor and queue constants](registers.md#words); per-generation register offsets are in [uv1](../uv1/registers.md#registers) to [uv4](../uv4/registers.md#registers) |
+| reset values | Unknown: the kernel header states none and the queue and descriptor state is software-owned after init; would be settled by a UV hub reference (none held: UV administration guides 007-5629-005 and 007-5636-006 contain no hub register facts, text search 2026-12-13) or a UV system trace (needs the owner's approval) |
+| bring-up sequence | [Sequence](#sequence-established-tlb_uvc) steps 1 to 3 |
+| interrupts | [Receive step of the sequence](#sequence-established-tlb_uvc) and the `bau_data_config` row in [registers the driver touches](#registers-the-driver-touches) |
+| DMA and descriptor formats | [Message formats](#message-formats) and [descriptor and payload words](registers.md#words) |
+| byte order | [Message formats](#message-formats): the structures are written by an x86-64 CPU (little-endian) and read by the hub; the hub-side interpretation is Unknown, would be settled by the UV hub reference (not held) or a descriptor trace |
+| error behaviour | [Sequence step 4](#sequence-established-tlb_uvc) (status results: idle, busy, destination timeout, strong nack, source timeout, put error) and [Unknown](#unknown) for the UV4 queue status encodings |
+| timing and ordering | [Sequence](#sequence-established-tlb_uvc) (timeout period 9 on UV1, 15 later; poll and retry order); hub-side ordering is Unknown, would be settled by the UV hub reference (not held) |
+| revision differences | [Registers the driver touches](#registers-the-driver-touches) (UV1 to UV3 queue versus UV4 proc queue, UV5 none) and [sequence](#sequence-established-tlb_uvc) (command 0x38 on UV1, 0x28 later) |
+| software expectations | [Sequence](#sequence-established-tlb_uvc) |
+| pixel formats and arithmetic | Not applicable: the unit sends interrupt-class messages to other hubs and has no pixel data |
+| algorithms | [Sequence step 4](#sequence-established-tlb_uvc): the distribution vector (bit n selects node base plus 2n) and the swack resource assignment |
+| errata and driver workarounds | [Hardware bugs the driver works around](#hardware-bugs-the-driver-works-around) |
+| board wiring | Not applicable: the unit is inside the hub and has no board-level pin; the interrupt it raises is a hub APIC message configured by `bau_data_config` |
+
+Checklist: complete
