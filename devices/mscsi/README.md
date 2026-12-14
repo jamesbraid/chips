@@ -67,8 +67,9 @@ The board has no register set of its own: its programmable parts are the Bridge 
   [DMA addresses and byte order](../isp1040/README.md#dma-addresses-and-byte-order). The Bridge's registers are on
   [the Bridge page](../bridge/README.md#register-inventory).
 - **Interrupts:** each controller raises its PCI interrupt through the Bridge, described on
-  [the ISP1040 interrupt section](../isp1040/README.md#interrupts). The board's interrupt-pin wiring is unknown, as
-  the Unknown list says.
+  [the ISP1040 interrupt section](../isp1040/README.md#interrupts). Each controller's INTA goes to the Bridge pin
+  matching its device number, the Bridge's ordinary per-slot rule (inferred: the same rule as the BaseIO and IP29
+  ISP1040s; no held source describes other wiring; QEMU `mscsi` manual page). The per-slot enable words are unknown.
 - **Error behaviour, errata, software expectations:** the controller's, in the same ISP1040 page.
 
 ## Revisions
@@ -81,7 +82,7 @@ against revision 3 on the older boards (see Bridge revision on the board).
 ## Board wiring
 
 The four controllers sit at PCI devices 0 to 3 of the board's Bridge (observed, listings above). The
-interrupt pins, the per-slot enable words and the SCSI connector and termination wiring per channel are unknown;
+per-slot enable words and the SCSI connector and termination wiring per channel are unknown;
 see Unknown.
 
 ## Unknown
@@ -91,7 +92,7 @@ see Unknown.
 - Whether the number on the board line is the Bridge's revision on the rev M and wiki boards. A Bridge line from one
   of those boards would settle it.
 - What the `Rev 5` label means on the controllers. The PCI revision byte of each controller on a real MSCSI is not held.
-- The slot rules, interrupt wiring and per-slot enable words of the MSCSI. No source held here gives them. They belong
+- The slot rules and per-slot enable words of the MSCSI, and a confirmation of the inferred per-slot interrupt wiring. No source held here gives them. They belong
   on a board page that holds the IRIX board routine, which this checkout does not have.
 
 ## Sources
@@ -116,7 +117,7 @@ Verification note: the parts catalog page and the Origin 2000 listing in Nekocha
 | register map | [Where each behaviour lives](#where-each-behaviour-lives) |
 | reset values | [Where each behaviour lives](#where-each-behaviour-lives) |
 | bring-up sequence | [Where each behaviour lives](#where-each-behaviour-lives) |
-| interrupts | Unknown: the board's interrupt-pin wiring is in no held source; would be settled by the IRIX board routine for the `030-0872-` prefix read in full or by the board schematic |
+| interrupts | [Where each behaviour lives](#where-each-behaviour-lives), the interrupts bullet: INTA of each controller on the Bridge pin matching its device number, the Bridge's per-slot rule (inferred; no source describes other wiring). Delivery is on [the ISP1040 interrupt section](../isp1040/README.md#interrupts) |
 | DMA and descriptor formats | [Where each behaviour lives](#where-each-behaviour-lives) |
 | byte order | [Where each behaviour lives](#where-each-behaviour-lives) |
 | error behaviour | [Where each behaviour lives](#where-each-behaviour-lives) |
