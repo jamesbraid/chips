@@ -5,8 +5,12 @@ The Ethernet controller on the Origin 200 and Origin 300 base I/O boards reaches
 a DP83840A. The Origin 300 IO-8 board carries a DP83843. This page records the published
 facts about the two parts that this repository does not already hold, and what is still
 unknown. The DP83843 register contract is in `devices/dp83843/registers.toml`; its generated reference
-is `devices/dp83843/registers.md`. The DP83840A register map is not held here, so this page makes
-no register claims for it.
+is `devices/dp83843/registers.md`. The DP83840A register map is summarised in
+[DP83840A on the Origin 200](#dp83840a-on-the-origin-200); this repository has no machine-readable
+register file for it.
+
+Also searched as: DP83840, DP83840A, DP83843, DP83843BVJE, PHYTER, `nsphy`, `nsphyter`, "ethernet PHY",
+"MII transceiver", "10/100 transceiver".
 
 Each fact carries one of the labels used across this repository. **Established** means
 the datasheet or a public driver states it, with the citation. **Inferred** means a reasoned
@@ -22,6 +26,10 @@ would settle it.
   register ranges. The page numbers were re-read against the PDF: the PDF page is the printed page plus one
   (register map Table 5 on PDF p. 46, BMCR Table 6 on pp. 47 to 48, BMSR Table 7 on pp. 48 to 49, ANER Table 12 on
   p. 53, LBR Table 21 on pp. 59 to 61, 10BTSCR Table 22 on p. 61, loopback prose in section 3.10 on p. 34).
+- **DP83840A datasheet, version A** (National Semiconductor, literature number SNLS006A), held in the
+  Library (`misc/theretroweb.com_chip_documentation_dp83840avce-67a4e1341449e807271366.pdf`), cited by
+  section and printed page. Its register map is section 4.0 (printed p. 41) and the reset rules are
+  section 3.10.3 and the timing table in section 8.9.
 - **OpenBSD sgi mailing list, "Origin 300 with NUMA link"**, Maurice Janssen, 2014-02-12.
   The post quotes a boot log from a real Origin 300. The same post is already a source for
   the [IOC3 page](../ioc3/README.md), which carries the Origin 300 supplement.
@@ -43,11 +51,10 @@ would settle it.
 - **The IRIX probe accepts this identity.** `ef_phyprobe`, described in the
   [IOC3 page](../ioc3/README.md), accepts the two values `0x20005c0` and `0x20005c1`, which are PHYIDR1 followed by PHYIDR2
   with its revision nibble dropped. Those are the model-0 and model-1 identities, so the probe takes the
-  DP83843 as well as the DP83840 family. Inferred from the bit mapping of the probe's
-  established accept list.
-- **The Origin 200 DP83840A is not described on this page.** The repository holds no
-  published Origin 200 capture that names its MII address or revision. Unknown: its MII
-  address, and whether the probe's accept list is the only identity check it passes.
+  DP83843 as well as the DP83840 family. Software expectation: the accept list comes from the IOC3 page's
+  reading of the probe, and the mapping of its values onto model numbers is inferred.
+- **The Origin 200 DP83840A** answers at MII address 31 and reads as revision 1; see
+  [DP83840A on the Origin 200](#dp83840a-on-the-origin-200).
 
 ## Autonegotiation restart
 
@@ -139,12 +146,165 @@ for the addresses themselves, settled by one read of register 8 on a physical pa
   is permanently one.
 - LBR and 10BTSCR reset to zero in the nominal table for copper, nibble-mode straps (established
   for the table; the strap-dependent bits above are not covered by that reading).
-- A public erratum revises a reset reading for the next-page transmit register, register 7. The
-  erratum's text is not held in this repository, so register 7 is unknown here.
+- ANNPTR (register 7) resets to `0x2001` on the DP83843BVJE, not the `0x2801` its register table gives.
+  The table's default has MP (bit 13) one, TOG_TX (bit 11) one and CODE one; the part's User Information
+  entry 7.6 says the toggle bit initialises to zero whatever ANAR bit 11 holds (established, DP83843
+  revision B datasheet, Table 13 on PDF p. 54 and section 7.6 on PDF p. 44, printed pp. 53 and 43).
+  The combination of the two into `0x2001` is inferred.
+- PHYIDR1 and PHYIDR2 are fixed identity values, not reset-dependent; see Identity and placement.
+
+## DP83840A on the Origin 200
+
+- **Placement.** Observed: 31 published Origin 200 boot captures all print
+  `nsphy0 at iec0 phy 31: DP83840 10/100 PHY, rev. 1`, and the nine with a second controller print
+  `nsphy1 at iec1 phy 31`. The part answers at MII address 31, not 1 (OpenBSD attach lines, kept in the
+  Origami boot-log archive `dmesgd-ip27`).
+- **Identity.** The datasheet's PHYIDR1 default is `0x2000` (OUI `080017h`) and PHYIDR2 is OUI bits 19 to 24
+  in bits 15 to 10, model 0 in bits 9 to 4 and a revision field in bits 3 to 0 whose default is 1
+  (established, DP83840A datasheet, sections 4.4 and 4.5). That is `0x5C01`, matching the model and revision
+  OpenBSD prints. The silicon revision register (16h) defaults to `0001h` (section 4.12).
+- **Register map** (established, DP83840A datasheet section 4.0, printed p. 41): `00h` BMCR, `01h` BMSR,
+  `02h` and `03h` PHYIDR1 and PHYIDR2, `04h` ANAR, `05h` ANLPAR, `06h` ANER, `07h` to `0Fh` reserved,
+  `12h` DCR, `13h` FCSCR, `14h` reserved (the datasheet says not to read or write it), `15h` RECR, `16h` SRR,
+  `17h` PCR, `18h` LBREMR, `19h` PAR, `1Bh` 10BTSR, `1Ch` 10BTCR; `10h`, `11h`, `1Ah` and `1Dh` to `1Fh`
+  are reserved. The DP83843 moves these: its `17h` is the loopback and bypass register and `18h` the 10BASE-T
+  status and control register, where the DP83840A has the PCS configuration at `17h` and the loopback, bypass
+  and receiver-error mask at `18h`. A driver that sets bits in `17h` or `18h` therefore means different things on
+  the two boards. The DP83843 also has PHYSTS, MIPSCR and MIPGSR at `10h` to `12h`, where the DP83840A reserves them, and a PCS register at `16h` and a PHY control register at `19h`, where the DP83840A has SRR and PAR.
+- **Reset.** The hardware reset needs a positive pulse, the internal reset takes 500 microseconds (T1,
+  section 8.9), and the first serial transaction must wait at least 500 microseconds after reset (T3).
+  A software reset by BMCR bit 15 returns every register to its default, re-latches the strap pins and reads
+  one until done; the datasheet says to start it no sooner than 500 microseconds after power-up or the end of
+  hardware reset and to wait another 500 microseconds before the next serial access (established, sections
+  3.10.3, 4.2 and 8.9).
+- **Strap pins.** The scrambler bypass, 4B5B bypass and several other pins latch into LBREMR bits 12 to 14,
+  PCR and PAR at reset (established, DP83840A datasheet pin descriptions), so those reset values depend on the
+  Origin 200 board's straps, which this repository does not hold.
+
+## Interrupts
+
+- **DP83843:** registers `11h` (MIPSCR, INTEN bit 1 and the test-interrupt bit 0) and `12h` (MIPGSR, MINT bit
+  15) implement the MII interrupt. Sources are link change, jabber, remote fault, autonegotiation complete and
+  any counter reaching half full. MINT clears on read, and a read clears PHYSTS bit 8 as well (established,
+  DP83843 revision B datasheet, Tables 14 to 16, PDF pp. 55 to 56, and the paragraph above Table 15).
+- **DP83840A:** the register map in section 4.0 has no interrupt control or status register. The part signals
+  through its status bits and LEDs only (inferred from the map).
+- **Board use.** The IO-8 and Origin 200 PROMs and the IRIX base I/O driver read the PHY by polling the
+  management port; this repository records no use of the PHY interrupt output. Unknown whether the interrupt pin
+  is wired on either board; would be settled by the board schematic or a PROM trace that writes MIPSCR.
+
+## DMA and descriptor formats
+
+Not applicable: the part has no bus-master or descriptor interface. Its data path is the MII, and it is
+configured only through the serial management port.
+
+## Byte order
+
+Not applicable: management accesses are 16-bit words shifted serially, and the part has no memory-mapped
+view. The IOC3's byte rules for its MII data register are on the [IOC3 page](../ioc3/README.md).
+
+## Error behaviour
+
+- The DP83843 counts false carrier events (FCSCR, `14h`) and receive errors (RECR, `15h`) in 16-bit counters
+  that roll over at `FFFFh`, clear on read and are readable and writable, and counts disconnect events in DCR
+  (`13h`) (established, DP83843 revision B datasheet, Tables 17 to 19, PDF p. 57). The counters are
+  the clause 30 attributes the datasheet names.
+- PHYSTS carries latched receive-error, false-carrier, carrier-integrity and page-received flags that clear
+  on the read of the matching counter register or ANER, and a remote-fault bit that clears on a BMSR read or
+  reset (established, Table 14, PDF pp. 55 to 56).
+- The DP83840A has DCR, FCSCR and RECR at `12h`, `13h` and `15h` (established, DP83840A datasheet section
+  4.0).
+
+## Algorithms
+
+Autonegotiation resolves the common abilities in the fixed order 100BASE-TX full duplex, 100BASE-TX half
+duplex, 10BASE-T full duplex, 10BASE-T half duplex (established, DP83843 revision B datasheet, section on
+autonegotiation priority resolution). Nothing else on the part is a computation the host depends on.
+
+## Revision differences
+
+- The two parts differ in model number (0 and 1) and in the register map above. The DP83843BVJE's own
+  reset readback differs from its table for ANNPTR (see Reset values).
+- DP83840A revision 1 is the only revision seen on Origin 200 (31 captures, observed). The silicon revision
+  register defaults to 1 on the datasheet's part.
+- DP83843 revision 0 is the only revision seen on Origin 300 (one capture, observed). Revisions beyond it are
+  unknown.
+
+## Errata and driver workarounds
+
+DP83843BVJE User Information (revision B datasheet section 7, printed pp. 42 to 44; established, vendor
+published):
+- 7.1: the link LED does not light in forced 100 Mb/s good-link mode unless the descrambler is in sync or
+  bypassed. Data still transmits.
+- 7.2: forcing 10 Mb/s while the partner sends 100BASE-TX idles can read as a valid link (BMSR bit 2). The
+  workaround is to autonegotiate and advertise only 10BASE-T.
+- 7.3: repeater use with a coaxial interface, and 10 Mb/s serial or nibble repeaters, are not supported.
+- 7.6: the next-page toggle bit initialises to zero. Do not set ANAR bit 11 when a next-page exchange will
+  follow, or negotiation never completes.
+- 7.7: the burst spacing from the base page to the first next page can reach 28 ms against the 22.3 ms limit
+  in IEEE 802.3 clause 28. The datasheet says it causes no functional problem.
+- 7.8: after both ends exchange 100 Mb/s abilities, a partner that then sends no idles leaves the part sending
+  100 Mb/s idles. The recovery is to force 10 Mb/s or restart negotiation with reduced abilities.
+- 7.10: a particular invalid receive pattern can leave the receiver stuck until link is broken. No workaround.
+- 7.4 and 7.5 are board design items (BGREF and TWREF resistor values and magnetics).
+No Origin software is known to apply any of these. Unknown whether the Origin 300 firmware or IRIX touch ANAR
+bit 11, which would settle whether 7.6 affects them.
+
+## Board wiring
+
+- The PHY sits behind the IOC3's MII management port and is reached by MII address: 31 on the Origin 200
+  base I/O board and 1 on the Origin 300 IO-8 board (observed, boot captures above). The Origin 300 PROM's
+  MII helpers use the single fixed address 1 (software expectation, from the PROM readings summarised on the
+  [IOC3 page](../ioc3/README.md)).
+- The IO-8 external PHY reset is a GPIO line of the IOC3, pin 5, driven by the IRIX `ef_phyunreset`; the
+  [IOC3 page](../ioc3/README.md) holds the sequence (software expectation; that the line is the PHY reset is
+  inferred there). Which board nets the DP83843
+  straps (PHY address, bypass, repeater) are tied to is not held here; would be settled by the IO-8 schematic.
+- The Fuel base I/O firmware's PHY register expectations are on the IOC3 page.
+
+## Software expectations
+
+IRIX probes the PHY by identity through `ef_phyprobe` (see the IOC3 page), and OpenBSD's `nsphy` and `nsphyter`
+drivers attach by the same model numbers. Both drive the PHY only through BMCR, BMSR and the autonegotiation
+registers on these boards. Software expectation; neither is a hardware spec for the registers beyond them.
+
+## Bring-up sequence
+
+Software reset by BMCR bit 15, a wait of at least 500 microseconds, then autonegotiation by BMCR bits 12 and 9,
+reading BMSR bit 5 and bit 2 for completion and link (established, datasheets for both parts; DP83840A
+section 3.10.3 and DP83843 Table 6). The Origin 200 firmware reads the status registers before it writes
+BMCR and expects the no-link bench state, which is why the emulated link comes up only on the first
+configuring write (software expectation, from the Origin 200 power-on diagnostic).
+
+## Timing and ordering
+
+The reset waits above, the 1.5 second break-link interval after a restart and the 2 to 3 second negotiation
+estimate in Autonegotiation restart are the only timings. The datasheets do not state a total from reset to a
+usable link beyond them.
 
 ## Not on this page
 
-- The DP83840A register map, reset values and link behaviour. The repository holds no
-  transcription of them.
+- Bit-level DP83840A register definitions beyond the map and reset rules above; the datasheet holds them.
 - Anything read from the IO-8 boot firmware's own register accesses. Those are the IOC3 page's
   business, and the IOC3 page grades them separately.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [DP83840A on the Origin 200](#dp83840a-on-the-origin-200) and [registers.md](registers.md) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | Not applicable: the part has no bus-master or descriptor interface |
+| byte order | Not applicable: management accesses are 16-bit words shifted serially with no memory view |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [Software expectations](#software-expectations) |
+| pixel formats and arithmetic | Not applicable: a network transceiver carries no pixel data |
+| algorithms | [Algorithms](#algorithms) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
