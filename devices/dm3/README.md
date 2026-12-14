@@ -1,5 +1,7 @@
 # DMediaPro DM3 (XT-DIGVID on IP35 hosts): overview, identity and how it differs from the DM2
 
+Also known as: DM3, DMediaPro DM3, XT-DIGVID (on IP35 hosts), "DM3 board"; its parts are the XG crosstalk ASIC, the GIF FPGA and the VBOB breakout box. The DM2 is the same design on IP30 hosts ([dm2](../dm2/README.md)).
+
 Status: **first full pass, not independently reviewed.** This unit is the specification of the DM3 digital video
 board as the IRIX 6.5 software for Tezro, Onyx 350 and Origin 3000 hosts sees it. It is written so that someone who
 has not seen a binary can model the board. Every fact carries a grade; every gap is listed in
@@ -166,3 +168,25 @@ software constrains it.
 | Hardware behaviour of the video path, FPGA internals, colour-converter maths | unknown |
 | VBOB protocol | host side software expectation; the box's own firmware is not shipped, so replies it generates are unknown |
 | DM3 against DM2 in silicon | the shipped software cannot tell them apart beyond the NIC part number; whether the hardware differs is unknown |
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [registers.md](registers.md#registers) and [the register window in one table](#3-the-register-window-in-one-table) |
+| reset values | [Grades](#grades): no shipped software reads a reset value and none is known; [reset sequences](firmware-load.md#6-reset-sequences) list what software writes after a reset |
+| bring-up sequence | [probe and attach](guest-software.md#2-probe-and-attach), [when the library loads what](firmware-load.md#4-when-the-library-loads-what) and [what software needs, minimally](#4-what-software-needs-minimally) |
+| interrupts | [interrupts](interrupts.md#2-sources-and-the-registers-that-route-them) and [the status-ring flag word](interrupts.md#5-the-status-ring-flag-word) |
+| DMA and descriptor formats | [map RAM](dma.md#2-map-ram), [the DMA control word](dma.md#31-the-dma-control-word) and [the status ring](dma.md#5-the-status-ring) |
+| byte order | [map RAM](dma.md#2-map-ram) (entries are written as big-endian words; whether the board reads them so is unknown) and [pixel packings](video-paths.md#5-pixel-packings-and-how-one-is-chosen) |
+| error behaviour | [errors and abort](dma.md#7-errors-and-abort), [the error interrupt](interrupts.md#3-the-error-interrupt) and [the error cause bits](interrupts.md#4-the-error-cause-bits) |
+| timing and ordering | [start, run and stop of one stream](dma.md#4-start-run-and-stop-of-one-stream-xtdigvid_dma-one-call-per-transfer), [completion and stamps](dma.md#6-completion-and-the-stamps-it-carries) and [UST and MSC](video-paths.md#8-ust-and-msc) |
+| revision differences | [differences from the Octane2 build](dma.md#8-differences-from-the-octane2-build) and [how the DM3 differs from the DM2](#2-how-the-dm3-differs-from-the-dm2-as-the-software-sees-it) |
+| software expectations | [guest software](guest-software.md#1-the-software-set) and [how Discreet's video layer finds it](guest-software.md#5-how-discreets-video-layer-finds-it) |
+| pixel formats and arithmetic | [pixel packings](video-paths.md#5-pixel-packings-and-how-one-is-chosen) and [colour spaces, converters and lookup tables](video-paths.md#6-colour-spaces-converters-and-lookup-tables) |
+| algorithms | [timings](video-paths.md#4-timings), [genlock and sync loss](video-paths.md#7-genlock-signal-detection-and-sync-loss) and [geometry rules](video-paths.md#10-geometry-rules) |
+| errata and driver workarounds | [common questions](#common-questions) and [errors and abort](dma.md#7-errors-and-abort) |
+| board wiring | [placement](placement.md#summary), [the LVDS links and the breakout box](video-paths.md#3-the-lvds-links-and-the-breakout-box) and [the VBOB channel](vbob.md#1-the-channel) |
+
+Checklist: complete
+

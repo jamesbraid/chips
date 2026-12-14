@@ -1,7 +1,7 @@
 # DM2 UST and MSC: where a completed buffer's stamps come from
 
 Status: **draft, not independently reviewed.** Part of the [DM2 pipe timing note](pipes-timing.md); the status ring is in the [interrupt note](interrupts-status.md) and the slot programming in the [DMA note](dma.md). This page answers four questions about the stamps the media library reports for each completed video buffer (`ML_VIDEO_UST_INT64`, `ML_VIDEO_MSC_INT64`), and about what the shipped confidence test expects of them.
-Grades: **E** established (read in the disassembly, or the object's own tables), **I** inferred (reasoning given), **U** unknown (what would settle it given). Decompiler output was not used. Function names and member names come from the debug build's DWARF; every address is a virtual address in the build named.
+Grades: **E** software expectation (read from shipped code; established only where a published manual or a measurement is cited) (read in the disassembly, or the object's own tables), **I** inferred (reasoning given), **U** unknown (what would settle it given). Decompiler output was not used. Function names and member names come from the debug build's DWARF; every address is a virtual address in the build named.
 
 ## Sources
 
