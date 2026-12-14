@@ -10,6 +10,7 @@ Labels as in [AGENTS.md](../../AGENTS.md). The sources are published SGI manuals
 ## Rules common to every table
 
 - C-bricks cable to a router with 1 m cables from the C-brick LINK connector. In each compute rack the C-bricks at units 10, 13, 16 and 21 go to the router at unit 19 on router ports 2, 3, 4 and 5; the C-bricks at 24, 29, 32 and 35 go to the router at unit 27 on ports 2 to 5.
+- Module names follow from rack and unit. In rack 001 the C-bricks are `001c10`, `001c13`, `001c16` and `001c21` on the unit-19 router `001r19`, ports 2 to 5 in that order, and `001c24`, `001c29`, `001c32` and `001c35` on the unit-27 router `001r27`, ports 2 to 5 (inferred: the cabling draft's tables, printed p. 2-37, give shipped positions). The owner's guide figure shows three C-bricks above U27, two between the routers and three below U19, which agrees, as does the 32-processor rack drawn in `007-4311-002` Appendix C, p. 94. A second rack is `002` with the same units.
 - Router ports 1, 6, 7 and 8 carry router-to-router links. In every full rack the unit-19 and unit-27 routers are joined by two 1 m cables, port 1 to port 1 and port 6 to port 6. The other links are 2 m or 3 m cables to routers in other racks.
 - A router in a complete rack uses all four router-link ports.
 

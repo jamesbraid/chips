@@ -389,6 +389,12 @@ established unless marked):
     512-processor fabric drawing (section 5.16) shows 44 R-bricks in all against 48 for three in each of 16 racks.
     The largest figure is the bound used in the sysco L2 scale-limits note.
 
+12. **I/O brick maximum of a 3800.** The Origin 3000 site planning guide `007-3601-002` (printed p. 20, Table 3-1) and
+    the Config guide (p. 93) give 1 to 16 compute racks, 1 to 8 I/O racks and at most 8 I/O bricks per I/O rack, which
+    is 64. A reference guide whose document number was not recorded gives 64 in its Origin 3800 table (printed p. 25)
+    and 128 in its Onyx 3800 table (p. 27, which also gives 64 C-bricks at 512 processors). Established for each
+    statement; unknown which is right. The 64 in `007-3601-002` was taken from an earlier reading and not re-read here.
+
 ## Unknown, and what settles it
 
 | Question | What settles it |

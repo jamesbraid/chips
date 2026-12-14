@@ -66,6 +66,16 @@ Cx numbers are the guide's (1 to N).
 At 32 Cx-bricks A/F partners share a column, and a four-Cx partition is one column, an eight-Cx partition two, which fits
 the rule that partitions of more than two Cx-bricks are "striped" across the compute racks (p. 5; inferred).
 
+### Further readings of the 512-processor figure and the router racks
+
+| Reading | Grade | Source |
+| --- | --- | --- |
+| The figure colours four of the twelve Metarouters in each router rack (132 to 138 and 232 to 238) differently from the other eight. That it does is established; what the colour means is unknown, and no inference is made. | established (the colouring); unknown (the meaning) | `007-4426-001` p. 5, Figure 1-2 |
+| Router racks first appear above 16 Cx-bricks. The text layer confirms only the figure captions (Figure 4-3, 14 to 16 Cx-bricks, printed p. 22; Figure 4-4, 18 to 24, p. 23); the rack numbers (compute 001 to 003, router racks 101 and 102) were read from the figure images and are unverified. | inferred | `007-4603-001` pp. 22 to 23; the jump from 4 to 18 R-bricks in Table 2-1 of `007-4653-001` |
+| The two router racks carry the same twelve bays and a Cx-brick has two R-brick ports, which suggests one plane per rack with G to one and H to the other. Support: twelve per plane equals the 3800's 12 unit-38 routers at 512 processors, and 32 Cx-bricks equal that system's 32 rack-router uplinks. Against: it fails at smaller sizes, where Table 2-1 gives 9 per plane at 288 processors and the 3800 has 6. | inferred (weak) | Figure 1-2; Table 2-1 |
+| The two I or IX bricks in each router rack sit at bays 12 and 20, 4U each. No source prints the bay numbers; they are read from the gaps in the figure's bay list, with R-bricks 2U (`007-4653-001` Table 7-1) and the IX-brick 4U. | inferred | `007-4426-001` p. 5, Figure 1-2 |
+| About 184 discovery entries at 512 processors (128 hubs, 32 Cx routers, 24 R-bricks), under the PROM's 256-entry limit (0x1fc5d4fc, IP35 PROM 6.210). The count is inferred; the limit is a software expectation. | inferred (count); software expectation (limit) | the counts above; [metarouter-route-and-roles](../ip35/metarouter-route-and-roles.md) |
+
 ## 4. Enumeration from the text constraints alone, and the PROM's verdict
 
 Scripts in [../ip35/replay/](../ip35/replay/): Unicorn replay of IP35 PROM 6.210 (unpacked segment
