@@ -2642,7 +2642,7 @@
 {"doc":"devices/xthd/xt-digvid-startup.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":7142,"section":"5. Enumerate and open: the ML module","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":7145,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":7147,"section":"1. The test, and what +0x1400150 is","state":"To do"}
-{"doc":"devices/bridge/family.md#common-to-all-three-a-crosstalk-widget","grade":"named-only","row":7148,"section":"Common to all three: a Crosstalk widget","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-software-expectation","grade":"named-only","row":7148,"section":"What the XBridge diagnostic expects of the data paths (software expectation)","state":"To do"}
 {"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":7160,"section":"4. The switch parts","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":7174,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":7175,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -6762,7 +6762,7 @@
 {"doc":"devices/xthd/xt-digvid-startup.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":25133,"section":"5. Enumerate and open: the ML module","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":25136,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":25138,"section":"1. The test, and what +0x1400150 is","state":"To do"}
-{"doc":"devices/bridge/family.md#common-to-all-three-a-crosstalk-widget","grade":"named-only","row":25139,"section":"Common to all three: a Crosstalk widget","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-software-expectation","grade":"named-only","row":25139,"section":"What the XBridge diagnostic expects of the data paths (software expectation)","state":"To do"}
 {"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":25151,"section":"4. The switch parts","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":25165,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":25166,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -9917,7 +9917,7 @@
 {"doc":"devices/xthd/xt-digvid-startup.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":38682,"section":"5. Enumerate and open: the ML module","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":38685,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":38687,"section":"1. The test, and what +0x1400150 is","state":"To do"}
-{"doc":"devices/bridge/family.md#common-to-all-three-a-crosstalk-widget","grade":"named-only","row":38688,"section":"Common to all three: a Crosstalk widget","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-software-expectation","grade":"named-only","row":38688,"section":"What the XBridge diagnostic expects of the data paths (software expectation)","state":"To do"}
 {"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":38700,"section":"4. The switch parts","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":38714,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":38715,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -13238,7 +13238,7 @@
 {"doc":"devices/xthd/xt-digvid-startup.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":55322,"section":"5. Enumerate and open: the ML module","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":55325,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":55327,"section":"1. The test, and what +0x1400150 is","state":"To do"}
-{"doc":"devices/bridge/family.md#common-to-all-three-a-crosstalk-widget","grade":"named-only","row":55328,"section":"Common to all three: a Crosstalk widget","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-software-expectation","grade":"named-only","row":55328,"section":"What the XBridge diagnostic expects of the data paths (software expectation)","state":"To do"}
 {"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":55340,"section":"4. The switch parts","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":55354,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":55355,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -16843,7 +16843,7 @@
 {"doc":"devices/xthd/xt-digvid-startup.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":71876,"section":"5. Enumerate and open: the ML module","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":71879,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":71881,"section":"1. The test, and what +0x1400150 is","state":"To do"}
-{"doc":"devices/bridge/family.md#common-to-all-three-a-crosstalk-widget","grade":"named-only","row":71882,"section":"Common to all three: a Crosstalk widget","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-software-expectation","grade":"named-only","row":71882,"section":"What the XBridge diagnostic expects of the data paths (software expectation)","state":"To do"}
 {"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":71894,"section":"4. The switch parts","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":71908,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":71909,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
@@ -20562,7 +20562,7 @@
 {"doc":"devices/xthd/xt-digvid-startup.md#5-enumerate-and-open-the-ml-module","grade":"named-only","row":89912,"section":"5. Enumerate and open: the ML module","state":"To do"}
 {"doc":"devices/bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix","grade":"named-only","row":89915,"section":"Descriptors, frame data and the station address in IRIX","state":"To do"}
 {"doc":"platforms/ip35/prom-lead-test-and-shared-uart.md#1-the-test-and-what-0x1400150-is","grade":"named-only","row":89917,"section":"1. The test, and what +0x1400150 is","state":"To do"}
-{"doc":"devices/bridge/family.md#common-to-all-three-a-crosstalk-widget","grade":"named-only","row":89918,"section":"Common to all three: a Crosstalk widget","state":"To do"}
+{"doc":"devices/bridge/byte-order.md#what-the-xbridge-diagnostic-expects-of-the-data-paths-software-expectation","grade":"named-only","row":89918,"section":"What the XBridge diagnostic expects of the data paths (software expectation)","state":"To do"}
 {"doc":"devices/crosstalk/README.md#4-the-switch-parts","grade":"named-only","row":89930,"section":"4. The switch parts","state":"To do"}
 {"doc":"devices/crime/README.md#memory-error-status-0x250-address-0x258-ecc-registers","grade":"named-only","row":89944,"section":"Memory error status (`0x250`), address (`0x258`), ECC registers","state":"To do"}
 {"doc":"references/binaries-scope-filesystem.md#ip35-build-file-system-volume-and-checkpoint-objects-scope-rule-1","grade":"named-only","row":89945,"section":"IP35 build: file-system, volume and checkpoint objects (scope rule 1)","state":"To do"}
