@@ -1,5 +1,7 @@
 # Router scan-chain tunnel through the L1 (IP35)
 
+Also known as / searched as: scan-chain tunnel, router scan, JTAG tunnel through the L1, `read_rr_reg`, `simp_jtag`, `scancmd`, `smpl_jtagio`, `jtagio.a`, iRouter packet, `l3_bigend`, L1 task 15.
+
 Mode: **no-spec** (see [references/documents/specs.md](../../references/documents/specs.md): no specification is held). The IP35 kernel can read a router's
 registers by a second route that touches no memory window and no vector packet: it asks the brick's L1 system controller to
 shift a bit pattern through the router's scan (JTAG) chain and hands back the bits that come out. The host-visible part is a
@@ -215,3 +217,24 @@ Inferred from strings only; the image's code was not disassembled, and whether i
 
 See [../../docs/open-questions.md](../../questions/README.md): the meaning of the selector, the scan-chain
 state codes, the work done at L1 `0xffe7296c`, and the L2 controller.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [The command record](#the-command-record) and [reading one register](#reading-one-register-read_rr_reg-established): the tunnel has no register offsets, only selectors, opcodes and framing constants |
+| reset values | Not applicable: the page covers a message protocol, not a chip with registers; the router registers it reads are on [the router page](../router/README.md) |
+| bring-up sequence | [Call chain](#call-chain-established) and [sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-established) |
+| interrupts | [IRouter framing](#irouter-framing-established-from-the-writer-and-reader): the receive call and its time-out; no interrupt line is involved on the host side |
+| DMA and descriptor formats | [IRouter framing](#irouter-framing-established-from-the-writer-and-reader) (frame header, packet count, 1056-byte nodes) and [the command record](#the-command-record) |
+| byte order | [Sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-established) (header byte order flag and the bit reversal of payload words) and [IRouter framing](#irouter-framing-established-from-the-writer-and-reader) (big-endian length) |
+| error behaviour | [Sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-established) (the error messages and when a zero status byte is an error) |
+| timing and ordering | [IRouter framing](#irouter-framing-established-from-the-writer-and-reader) (receive time-out argument 4,000,000, unit unknown, and frame ordering rules) |
+| revision differences | [The L1 end of the scan command, firmware 1.44.0](#the-l1-end-of-the-scan-command-task-15-established-firmware-1440); other L1 firmware and IRIX builds were not read, which is Unknown and would be settled by reading those images with the same method |
+| software expectations | [Call chain](#call-chain-established) and [objects](#objects-established-every-routine-read) |
+| pixel formats and arithmetic | Not applicable: the tunnel carries scan-chain bits of a router and no pixel data |
+| algorithms | [Packed position to address](#packed-position-to-address-established-arithmetic-inferred-reading) and the payload bit reversal in [sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-established) |
+| errata and driver workarounds | Not applicable: none is named in the objects read in full or in the Linux headers; the one caution (the scan cable must be unplugged) is in [sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-established) |
+| board wiring | [Sending the command](#sending-the-command-simp_process_scancmd-and-scancmd_to_irtr-established) (the L1 shares the scan chain with an RJ45 probe connector) and the L1 link in [the L1 page](../l1/README.md) |
+
+Checklist: complete
