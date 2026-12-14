@@ -46,8 +46,10 @@ cache facts describe the processor, not a board.
 - **Established** (p. 202): Index Store Data (I) writes a word from TagLo[31:0], TagHi[3:0] and ECC[0] straight
   into the instruction cache, bypassing predecode. The tag is unchanged.
 - **Unknown** (pp. 201–202): the diagnostic value of a word that came from an ordinary refill. The manual does not
-  give the predecode algorithm, and it does not say that the low 32 bits equal the raw instruction. Route: a
-  reference that defines predecode, or a read of a word on hardware under a stated plan.
+  give the predecode algorithm, and it does not say that the low 32 bits equal the raw instruction. The PROM table
+  below makes it inferred that the value is a predecoded word, not the raw instruction, but no source states what a
+  readback after a refill holds (the PROM that reads one back copies it without examining it). Route: a reference that defines predecode, or a read of a word on hardware under a
+  stated plan.
 - **Inferred** (partial layout; the fetch-hit inverse is **unknown**): a shipped IP35 boot PROM stores a table of 49 distinct predecoded words with Index Store Data (I). [Its page](../../devices/r10000_cache/README.md#primary-i-word-format) decodes them against the instructions in the image: 45 of 49 follow one layout, with the opcode's low three bits kept in p[28:26], a 7-bit class in p[35:29] (eleven classes seen, each paired with the instructions that carry it) and even parity over all 36 bits in every word. Nothing describes how a fetch hit turns the stored word back into the instruction, and the classes seen cover only the opcodes in that image; an unseen class is **unknown**. A model that stages words must either decode the seen classes, or keep the architectural word beside the 36-bit value and say so; which choice a model makes is its own, not hardware behaviour.
 - **Established** (p. 161): power-on reset initializes all internal state. The manual gives no post-reset tag
   image, so none is asserted here.

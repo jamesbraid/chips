@@ -162,9 +162,10 @@ the refill as copying the secondary data words unchanged, so Index Load Data (I)
 and Index Store Data (I) stores it back, which is why every fetch equalled flash. It did not run the table routine at
 0x1fc028cc (reached from the reset path at 0x1fc00de8, not from the eight call sites this page covers), and it had no
 predecode, so the table words (TagLo 0x44200004 for an `addiu` that flash holds as 0x24040002) were never presented to it.
-Executing TagLo as the instruction would be wrong for every one of those table words. On silicon the refill predecodes
-and the routine copies the predecoded words, so the staged lines hold predecoded words for the copy path too and the
-instruction executed is the decode of those words, not TagLo.
+Executing TagLo as the instruction would be wrong for every one of those table words. Inferred: on silicon the refill
+predecodes and the routine copies the predecoded words, so the staged lines hold predecoded words for the copy path too and the
+instruction executed is the decode of those words, not TagLo. Nothing read shows the value Index Load Data (I) returns for a
+word that came from an ordinary refill; the manual's text on it is **unknown** (see [the O2 cache page](../../platforms/ip32/cpu-cache.md#primary-instruction-cache)).
 
 **Consequence for a model.** Either keep the primary instruction cache data opaque and self-consistent (store what Index
 Store Data (I) gives, return it from Index Load Data (I), and execute by decoding it with the layout above, which needs
