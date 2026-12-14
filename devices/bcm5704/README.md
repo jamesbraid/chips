@@ -179,7 +179,7 @@ The shipped IRIX 6.5.30 `if_tg.o` objects (IP27, IP30 and IP35, same logic in al
 | NVRAM strap `0x7014` | not read | read at attach; its low byte selects the NVRAM or EEPROM route of the driver's ioctl EEPROM routine |
 | PHY | integrated copper | the copper part uses the copper routine; the `10a9:8014` S part uses the fibre routine |
 
-The station address is read from the registers at `0x410` as on the BCM5701; the `0xcc` NVRAM offset below is `tg3`'s, not IRIX's. The swap decision does not depend on which function a 5704 is; the function selects the virtual-channel flag.
+The station address is read from the registers at `0x410` as on the BCM5701, once per function from that function's own BAR with its own cached copy ([BCM5701 page](../bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix)); the `0xcc` NVRAM offset below is `tg3`'s, not IRIX's. The swap decision does not depend on which function a 5704 is; the function selects the virtual-channel flag.
 
 Descriptor layout and the station-address route are the same as for the BCM5701: see [the BCM5701 page](../bcm5701/README.md#descriptors-frame-data-and-the-station-address-in-irix).
 
