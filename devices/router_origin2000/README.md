@@ -90,7 +90,7 @@ This page holds board facts and the public message-layer facts. Register behavio
 | register map | [registers.md](registers.md#registers) |
 | reset values | [Router reset state](../router/behaviour.md#reset-state) |
 | bring-up sequence | [Router bring-up](../router/behaviour.md#bring-up-as-the-prom-performs-it) |
-| interrupts | Not applicable: no interrupt output; nothing read raises an interrupt from a router toward a Hub ([Link state](../router/behaviour.md#link-state)) |
+| interrupts | Unknown: whether the router has an interrupt or error pin toward a Hub; no held software reads one and polling is all that is seen ([Link state](../router/behaviour.md#link-state)); would be settled by an SGI router specification or a capture of a router port error with no poll in flight |
 | DMA and descriptor formats | Not applicable: messages are one header micropacket and zero or more data micropackets ([Ports, routing and messages](#ports-routing-and-messages)); there are no descriptors or DMA engine |
 | byte order | [Router revision, byte order and wiring](../router/behaviour.md#revision-byte-order-and-wiring) |
 | error behaviour | [Router errors and counters](../router/behaviour.md#errors-and-counters) and the tail-timeout and deadlock timers in [Ports, routing and messages](#ports-routing-and-messages) |

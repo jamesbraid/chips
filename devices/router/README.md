@@ -146,7 +146,7 @@ Behaviour that is not a register is in [behaviour.md](behaviour.md).
 | register map | [Global registers (IP35 build)](#global-registers-ip35-build-names-are-the-public-headers) and [Per-port registers](#per-port-registers-offset-from-the-port-base) |
 | reset values | [Reset state](behaviour.md#reset-state) |
 | bring-up sequence | [Bring-up as the PROM performs it](behaviour.md#bring-up-as-the-prom-performs-it) |
-| interrupts | Not applicable: the router has no interrupt output; nothing read raises an interrupt from a router toward a Hub, software polls ([Link state](behaviour.md#link-state)) |
+| interrupts | Unknown: whether the router has an interrupt or error pin toward a Hub; no held software reads one and polling is all that is seen ([Link state](behaviour.md#link-state)); would be settled by an SGI router specification or a capture of a router port error with no poll in flight |
 | DMA and descriptor formats | Not applicable: the router forwards packets and holds no descriptors or DMA engine |
 | byte order | [Revision, byte order and wiring](behaviour.md#revision-byte-order-and-wiring) |
 | error behaviour | [Errors and counters](behaviour.md#errors-and-counters) |
