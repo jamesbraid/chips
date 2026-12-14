@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 56a9d9b03087a7970d1facfa6db42468dac86685a2fa0f13c9d816cce0e4d02e */
+/* input sha256 c5242f233b789cda3a1530411d8660e8f444d5cf12d529d2b43e44659bd2686a */
 /* Bedrock processor interface (PI) registers: field layouts, interrupt banks,
  * real-time clock, graphics credits and error capture */
 #ifndef BEDROCK_PI_GEN_H
@@ -1028,7 +1028,8 @@
  * Size of the error stack that is spooled to local memory when an error occurs.
  * The header describes it as a count of 64-bit entries and says it is not reset
  * by a soft reset. The encoding of the four-bit field is not given in this
- * header.
+ * description; a size macro in the same headers gives `4096 << (size - 1)` with
+ * 0 disabling the stack (inferred).
  */
 /* err_stack_size: rw64, reset 0x0; Linux 2.5.40 SN1 processor-interface
  * register header: names, offsets and field layouts */

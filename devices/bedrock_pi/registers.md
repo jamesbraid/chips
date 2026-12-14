@@ -1,7 +1,7 @@
 <!-- generated from devices/bedrock_pi/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 56a9d9b03087a7970d1facfa6db42468dac86685a2fa0f13c9d816cce0e4d02e -->
+<!-- input sha256 c5242f233b789cda3a1530411d8660e8f444d5cf12d529d2b43e44659bd2686a -->
 
 # Bedrock processor interface (PI) registers: field layouts, interrupt banks, real-time clock, graphics credits and error capture
 
@@ -666,7 +666,7 @@ Address of the next write to the CPU B error stack. It increments after each wri
 
 ### Register `err_stack_size`
 
-Size of the error stack that is spooled to local memory when an error occurs. The header describes it as a count of 64-bit entries and says it is not reset by a soft reset. The encoding of the four-bit field is not given in this header.
+Size of the error stack that is spooled to local memory when an error occurs. The header describes it as a count of 64-bit entries and says it is not reset by a soft reset. The encoding of the four-bit field is not given in this description; a size macro in the same headers gives `4096 << (size - 1)` with 0 disabling the stack (inferred).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

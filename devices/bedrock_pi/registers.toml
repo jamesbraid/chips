@@ -943,7 +943,7 @@ grade = "established"
 reset = 0x0
 reset_grade = "established"
 reset_from = "IP35 PROM 6.210 register table, entry PI_ERR_STACK_SIZE at image offset 0x15f2e0 (field reset values are the system reset initial values; layout per IRIX software (source not cited))"
-doc = "Size of the error stack that is spooled to local memory when an error occurs. The header describes it as a count of 64-bit entries and says it is not reset by a soft reset. The encoding of the four-bit field is not given in this header."
+doc = "Size of the error stack that is spooled to local memory when an error occurs. The header describes it as a count of 64-bit entries and says it is not reset by a soft reset. The encoding of the four-bit field is not given in this description; a size macro in the same headers gives `4096 << (size - 1)` with 0 disabling the stack (inferred)."
 
 [registers.err_stack_size.fields]
 ess_size = { bits = [3, 0], grade = "established" }

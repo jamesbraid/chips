@@ -183,7 +183,7 @@ comments, which describe behaviour and so are graded inferred:
   its label for 1 is "Uncached Partial Write Error", not the header's "Uncached Write Error". Its entry for 2 is "UNKNOWN".
   Its entries for 4 to 7 point at directory-state strings, not error names. Those are not Bedrock codes.
 - The error stack address is the next write to the error stack, and it increments after each write within the size the
-  stack-size register selects. The header describes the size as a count of 64-bit entries. It gives no encoding.
+  stack-size register selects. The register's own description gives the size as a count of 64-bit entries and no encoding; a size macro in the same headers gives `4096 << (size - 1)` with 0 disabling the stack (inferred, see the error layout below).
 - Each processor has a NACK count with an enable bit, and the two share one compare value. A negative acknowledgement that
   arrives when the count equals the compare gets an error reply instead of a NACK, the count clears, and the processor's
   NACK pending bit is set. The spool compare registers are named in the header and nothing more is said of them.
@@ -339,7 +339,7 @@ Offsets in this list are offsets inside those modules. Board-register items (Ody
   the Itanium error handler writes complemented masks to the modify register (`error.c` 74-177).
 - Error layout from the headers (`hubpi_next.h` 109-151, 33-34, 257-266; `hubpi.h` 3552-3559, 2566-2647): status 0 is bit 63
   valid, 62 overrun, 61:25 address, 24:17 command, 16:6 supplemental, 5:3 request number, 2:0 type. The error stack size is
-  `4096 << (size - 1)` and 0 disables it; the stack address is 32:3. The nack count is 19:0 with enable at 20 and compare
+  `4096 << (size - 1)` and 0 disables it (the size macro; inferred, because the register's description gives no encoding); the stack address is 32:3. The nack count is 19:0 with enable at 20 and compare
   19:0. Pending: bits 0-23 are pairs with B even and A odd, bits 25-34 are reversed, bit 24 is uncorrectable memory.
 - IRIX bus-error step table: PI error status 0/1 slot A at `0x430`/`0x440`, slot B at `0x450`/`0x460`, clear aliases A
   `0x448` and B `0x468`, error stack addresses A `0x418` and B `0x420`. It then reads the I/O interface translation entries,
@@ -354,8 +354,8 @@ Offsets in this list are offsets inside those modules. Board-register items (Ody
 
 - Reset values of every register. The header gives none.
 - The access mode of the registers the header does not describe. They are recorded read and write.
-- The encoding of the remap selector, the error stack size, the error type field, the performance counter mode and the
-  performance event selector.
+- The encoding of the remap selector, the error type field, the performance counter mode and the
+  performance event selector, and whether the error stack size macro (`4096 << (size - 1)`) matches the hardware's encoding.
 - The pattern that the protection override register takes.
 - Whether bank 1 bit 58 is the performance overflow or the real-time drop-out, and whether the real-time compare raises
   level 4 or level 5.
