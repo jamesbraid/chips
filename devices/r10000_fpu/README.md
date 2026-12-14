@@ -47,6 +47,10 @@ The manual also describes these R12000 rules with FS set. They are recorded here
 - The NEC manual keeps the trap for unrepresentable conversions but gives no bit count. Established (NEC UM p. 350). The R12000 bound is unknown.
 - The R14000 and R16000 bounds are unknown.
 
+- The architecture leaves denormal-input handling with FS set implementation specific (NEC *VR5000, VR10000 Instruction User's Manual* U12754EJ1V0UMJ1 p. 233). Established.
+- Architecturally CVT.L of an infinity, a NaN or a value rounding outside -2^63 to 2^63 - 1 is Invalid with default result 2^63 - 1, and Unimplemented Operation exists so hardware can leave operations to software (same manual, pp. 241, 269). The R4400 converted up to 53 bits, and on the R10000 a back-conversion from a 51-bit long no longer traps (R10000 manual v2.0 p. 312). Established.
+- The IRIX 6.5.30 IP35 emulator's FS-set path replaces a denormal source with a signed zero and sets Cause and Flags to `0x1004` (Inexact); with Invalid disabled its long conversion stores the default 2^63 - 1. Software expectation.
+
 ## R16000 (inferred)
 
 - The R12000 FS-set rules above are assumed to hold on the R16000. Inferred. No cited source describes the R16000 FPU.
