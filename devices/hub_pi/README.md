@@ -13,6 +13,9 @@ Mapped uncached accesses, the region-present register and the memory configurati
 
 - The public Linux SN0 Hub processor-interface header at tag v4.0 (`arch/mips/include/asm/sn/sn0/hubpi.h`).
   It gives names, offsets, masks and shifts. It gives no access types and no reset values.
+- The IRIX register table, which the IP27 PROM 6.156 image also carries, does state reset values. `registers-extra.toml`
+  records them as established in the retools sense (the source states them). As a prose rating they are software
+  expectation: a firmware table, never a hardware read.
 - The public OpenBSD IP27 kernel file `sys/arch/sgi/sgi/ip27_machdep.c` at commit
   `2df91d80c104636deeef8124252ddd5951b55fbf`, for the counter rate. This is a software expectation.
 
@@ -279,7 +282,7 @@ bit via interrupt-modify and reads the first bank back. The graphics-entry routi
 go into the entry owned on the pipe's master node (`gfx_flow.o` +`0x794` to +`0x7e0`) and detach writes 0; with transaction credits off
 IRIX uses one pipe per node and the first entry, with them on two. SN1 moves the node to bits 12:5, adds a processor bit at 4 and drops
 valid. A wrong count is fatal to the guest: above total kills the pipe and wrap below zero reads as a large unsigned value; a store-only
-non-counting model satisfies IRIX (inferred, not run). Unknown: the reset of these registers; behaviour below 0 or above `0xfff`; whether a
+non-counting model satisfies IRIX (inferred, not run). Unknown: the hardware reset of these registers (the table's 0 is a software expectation); behaviour below 0 or above `0xfff`; whether a
 store outside the enabled page but to the same widget is counted; clock and rate of the interrupt counter; whether the stall edge is below
 or at-or-below the bias; the interrupt source (bias test or counter reaching compare); what the I/O interface does with a response from a
 widget no valid graphics entry names; whether the IO6 PROM path programs the counter; whether IRIX's page stores are uncached or

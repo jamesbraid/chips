@@ -11,7 +11,7 @@ the generated reference is [devices/bedrock_ni/registers.md](registers.md). The 
 No Bedrock specification is held, and no read of the port on hardware is recorded. The sources are the public Linux
 2.5.40 SN1 register headers (`include/asm-ia64/sn/sn1/hubni.h` and `hubni_next.h` in the `references/code/linux-2.5.40` pin,
 `7570df54ef8c`; the offsets, field positions and the port-parameters default were re-read there in a later verification pass). They give register names, offsets, widths and
-field positions, and a few comments. The headers state no reset value for any register. So every field is graded from
+field positions, and a few comments. The headers state no reset value for any register. The IP35 PROM register table does (see [Reset values](#reset-values)). So every field is graded from
 the header alone, and a comment's claim about behaviour is graded inferred.
 
 Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as the PROMs and IRIX use them: [platforms/decode-reset-and-kseg1.md](../../platforms/decode-reset-and-kseg1.md).
@@ -67,9 +67,7 @@ Reset fetch, the compatibility segment (ckseg1) and the Bedrock node number, as 
 
 ## Reset values
 
-Unknown: the headers state no reset value for any register, and no read of the port on hardware is recorded. The only
-power-on state on record is what the stock IP35 PROM 6.210 programs (see [Bring-up](#bring-up-and-software-expectations)); that
-is a software expectation, and the PROM runs after the hardware's own reset. Settled by: a Bedrock specification, or a read
+The headers state no reset value for any register, and no read of the port on hardware is recorded, so the hardware reset is unknown. The stock IP35 PROM 6.210 carries a register table with a reset value for each register and programs the port at bring-up (see [Bring-up](#bring-up-and-software-expectations)). `registers.toml` records the table's values as established in the retools sense (the source states them); as a prose rating they are a software expectation, and the PROM runs after the hardware's own reset. Settled by: a Bedrock specification, or a read
 of each register after PROM hand-off on an Origin 300 with the PROM-written ones excluded.
 One reset fact is stated: the port sideband register is not cleared on reset (the header, inferred from a comment).
 
