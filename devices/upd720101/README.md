@@ -189,6 +189,113 @@ configuration tables, not only the data sheet. The IRIX 6.5.30 IP35 objects hold
 makes no `HCCPARAMS` or `CONFIGFLAG` access of its own on these machines. What a fitted part's power-on `EXT1`, serial-ROM contents and the subsystem id read on an
 Origin 350, Onyx 350 or Tezro IO9 stay **unknown**: the defaults above are the part's own, and a board's serial ROM may differ.
 
+## Register map
+
+- **OHCI functions:** the OpenHCI 1.0a operational registers, `00h` HcRevision to `54h` and up for the port status
+  registers, as listed on [the Lucent OHCI page](../lucent_ohci/README.md#register-map) (established, OpenHCI 1.0a,
+  Table 7-1).
+- **EHCI function:** capability registers at the BAR base (`CAPLENGTH` `0x20`, `HCIVERSION` `0x0100`, `HCSPARAMS`,
+  `HCCPARAMS` `0x0000e806`, `HCSP_PORTROUTE`) and operational registers from `0x20`, with `CONFIGFLAG` at `0x60` (see the
+  table in "The user's manual" above; established, user's manual pp. 76 to 84). The EHCI specification is not held, so
+  the operational register bit layout is not transcribed here; unknown, would be settled by the EHCI 1.0 specification or
+  the chip's user's manual register chapter.
+- **PCI configuration:** per function in the user's manual, Tables 4-6 (OHCI) and 4-23 (EHCI), pp. 36 and 52.
+- This repository has no `registers.toml` for the part.
+
+## Reset values
+
+`CONFIGFLAG` resets to 0, only on auxiliary power-on or a host controller reset; the PCI revision, class code, subsystem
+ids, interrupt pins and BAR sizes have the reset values in the user's manual tables above (established, user's
+manual). The reset values of the OHCI operational registers are the specification's, as on the Lucent OHCI page. The
+EHCI operational register reset values are not transcribed (see Register map).
+
+## Bring-up sequence
+
+- **OHCI:** the OpenHCI 1.0a initialisation order on [the Lucent OHCI page](../lucent_ohci/README.md#reset-and-bring-up),
+  with Linux's reset, `HcFmInterval` and `HcPeriodicStart` checks and the optional ownership handoff described under
+  "What the Linux drivers do with a NEC part" (software expectation).
+- **EHCI:** Linux sets `CMD_RUN` before the root hub reports connections and then writes `CONFIGFLAG` to route every
+  port to the EHCI core (software expectation, `ehci-hcd.c` as cited above). The clock comes from firmware or the serial
+  ROM; see "What the data sheet establishes".
+
+## Interrupts
+
+Three pins: INTA0 to OHCI #1, INTB0 to OHCI #2, INTC0 to the EHCI core; the pins read as interrupt pins 1, 2 and 3 in
+configuration space (established, data sheet p. 3 and the user's manual configuration tables, pp. 36 to 52); the 330
+console shows the three separate (observed). Event bits are the OpenHCI ones on the Lucent page for the OHCI cores and
+the EHCI specification's for the EHCI core (not held). `SMI0` and `PME0` carry each core's SMI and wakeup (established,
+data sheet p. 3).
+
+## DMA and descriptor formats
+
+- **OHCI:** the HCCA, endpoint descriptor and transfer descriptor formats on
+  [the Lucent OHCI page](../lucent_ohci/README.md#host-memory-structures) (established, OpenHCI 1.0a).
+- **EHCI:** a queue transfer descriptor is `next`, `alt next`, a token (data toggle bit 31, length in bits 30:16,
+  interrupt on complete bit 15, error counter, PID, and status bits for active, halt, data buffer error, babble,
+  transaction error, missed micro-frame, split state and ping), then five buffer pointers and five high halves; a queue
+  head is `next`, two information words (endpoint, speed, head, toggle control, hub address and port, split masks),
+  `current` and an overlay of the transfer descriptor, 32-byte aligned (software expectation, Linux `ehci.h` at
+  `db2ddb871435`; the specification is not held). Pointers are 32-bit because `HCCPARAMS` bit 0 is 0.
+
+## Byte order
+
+No held source states the part's byte order. Linux handles descriptors through its `__hc32` type, little-endian
+unless a big-endian-descriptor option is set (software expectation). The Altix 330 is little-endian IA-64, so no swap
+arises there (inferred).
+
+## Error behaviour
+
+OHCI: condition codes in the transfer descriptor and the unrecoverable-error event, as on the Lucent page. EHCI: the
+token's halt, babble, data buffer error and transaction error bits (software expectation, Linux). The Linux OHCI
+workaround for NEC unrecoverable errors is under "What the Linux drivers do with a NEC part".
+
+## Timing and ordering
+
+The data sheet gives the frame interval through the specifications' own registers and gives no further timing in the held
+text; the crystal or clock input must be running before the controller is used (`p.1`). Unknown beyond that; would be
+settled by the user's manual's timing chapter.
+
+## Revision differences
+
+The PCI revisions are OHCI `0x43` and EHCI `0x04` (EHCI 1.0), and the earlier µPD720100A is EHCI 0.95 with a parallel
+IRQ output (established, user's manual and data sheet p. 3). Which one the Altix 330 carries is unknown (see Not known).
+
+## Errata and driver workarounds
+
+Linux's two NEC cases: restart on an OHCI unrecoverable error for `1033:0035`, and the EHCI I/O watchdog off for vendor
+NEC (software expectation; see "What the Linux drivers do with a NEC part"). The held data sheet carries no errata list.
+
+## Software expectations
+
+"What `ohci-pci` and `ehci-pci` need" in the Short answer table, and "What the Linux drivers do with a NEC part".
+
+## Board wiring
+
+On the Altix 330 the part sits on a 33 MHz PCI segment behind a bridge (bus `d0`, device 2), with two USB type A ports
+and INTA, INTB and INTC unshared (see the Short answer table and "What the real 330 showed"). The IO9 and Onyx 350
+cases are in the user's manual section above.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register map](#register-map) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | [DMA and descriptor formats](#dma-and-descriptor-formats) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [Software expectations](#software-expectations) |
+| pixel formats and arithmetic | Not applicable: a USB host controller carries no pixel data |
+| algorithms | Not applicable: the schedule walk is fixed by the OpenHCI and EHCI specifications and the part adds no computation |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
+
 ## Not known
 
 | What | What would settle it |
