@@ -472,8 +472,9 @@ vendor driver's flag routine and what public software sets; no PIC specification
   On the path where the mode word's 0x40 bit is clear, `bridge_sanity` (0xc00000001fc4d0d8 to 0xc00000001fc4d174) compares
   the low words at +0x204, +0x20c, +0x214 and +0x21c with `0x18001000`, `0x18001002`, `0x18001004` and `0x18001005`, and
   counts and prints a mismatch. Bit 19 (`0x80000`) is clear in all four, so a part passing that check has bit 19 clear
-  in Device 0 to 3 at that point. Whether the check runs on a real boot, and so whether these are real reset values,
-  is **unknown**. A search of the whole PROM for a store that sets bit 19 was not made: **unknown**. The IOC4's
+  in Device 0 to 3 at that point. The boot-time widget walk reaches the comparison (callers above, established as code); whether a
+  real Tezro or Origin 350 boot takes that path is not shown by a capture, and whether the constants are reset values or
+  only what the PROM expects is **unknown** (see [Reset values bridge_sanity expects](facts-outside-census.md#reset-values-bridge_sanity-expects)). A search of the whole PROM for a store that sets bit 19 was not made: **unknown**. The IOC4's
   32-bit transfers therefore run with bit 19 clear unless something between reset and the driver sets it; the
   IRIX IOC4 driver does not.
 - **IOC4 on a PIC numbers its bytes big-endian across the lanes (inferred from public SGI Linux, software expectation per fact).**

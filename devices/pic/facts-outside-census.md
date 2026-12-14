@@ -8,8 +8,8 @@ Grades: **established** (a cited manual, a published register header or a captur
 
 | Bit or item | Meaning | Grade |
 | --- | --- | --- |
-| Status `0x100` bit 11 | PCI master timeout, recorded only when enable bit 11 is also set | established |
-| Error view `0x170` bit 11 | The same timeout, recorded whether or not it is enabled | established |
+| Status `0x100` bit 11 | PCI master timeout, recorded only when enable bit 11 is also set | inferred: the public IA64 header says the error view shows its errors "even if they are not currently enabled", which implies status does not; no source states the status rule for this bit |
+| Error view `0x170` bit 11 | The same timeout, recorded whether or not it is enabled | established (public IA64 PIC header, error-interrupt-view comment) |
 | Status `0x100` bit 34 | PCI-X master timeout | established |
 | Reset `0x110` bit 6 | Clears the multiple-error indication | established |
 | Reset `0x110`, other bits | A one written at an error bit's own position clears that bit and rearms the error registers. Any write to `0x110` also clears the error view. | established |
@@ -23,7 +23,9 @@ The IA64 PIC probe writes bit 0 of `0x110`, the Bridge group strobe, together wi
 
 ## Empty-slot configuration reads
 
-Inferred: a configuration cycle that no device claims ends in a PCI master timeout, and the processor sees a bus error. Nothing public states this for the PIC, and no capture of an empty slot exists. The Tezro's observed failing reads are in [platforms/ip35/ip35-boot-probe-registers.md](../../platforms/ip35/ip35-boot-probe-registers.md).
+Inferred: a configuration cycle that no device claims ends in a PCI master timeout, and the processor sees a bus error. Nothing public states this for the PIC, and no capture of an empty slot exists.
+
+Unknown: what the PIC returns to a configuration read that does not fault. All ones is the PCI convention for a master abort, but no PIC source states it; the all-ones the IRIX Tezro-class drivers see comes from a guarded read that substitutes `0xffffffff` on a fault ([what OpenBSD does with a PIC](#what-openbsd-does-with-a-pic-software-expectation)), so it does not show what the chip returns. A model that returns all ones is making a selection, not following a fact. Test: a configuration read of an empty device with the processor-side fault guard disabled, on an Origin 350 or Tezro, under a physical-test proposal. The Tezro's observed failing reads are in [platforms/ip35/ip35-boot-probe-registers.md](../../platforms/ip35/ip35-boot-probe-registers.md).
 
 How the stock IP35 PROM 6.210 probes one 32-bit configuration read (inferred, from the shipped image):
 
@@ -541,7 +543,7 @@ An IO9 bus therefore runs conventional PCI, so the 32-bit direct window exists t
 
 ## Direct map and 64-bit direct attributes for node 0
 
-**Direct-map register (`+0x80`): fields.** Widget bits 23:20, add-512-MiB bit 17, offset bits 16:0, as above. The PROM and IRIX write it differently:
+**Direct-map register (`+0x80`): fields.** Widget bits 23:20, add-512-MiB bit 17, offset bits 16:0, as above. Software expectation for the PIC: the IP35 kernel's accessors edit exactly these three fields, and its `pcibr_directmap_init` sets or clears bit 17 by the translated address. Established only for the Bridge and XBridge specifications, where bit 17 is add-512-MiB and resets to 1 (see [the Bridge routing page](../bridge/routing-and-diagnostics.md)). So bit 17 is a defined PIC field in practice, not a reserved one. Unknown: what the PIC does with a write to the bits outside the three fields (bits 63:24 and 19:18). A PIC specification or a write-then-read of the register on a real head would settle it. The PROM and IRIX write it differently:
 
 | Writer | Value for node 0 | How | Grade |
 | --- | --- | --- | --- |
