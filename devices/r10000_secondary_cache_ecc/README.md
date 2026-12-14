@@ -2,11 +2,16 @@
 
 This page covers how the R10000 detects errors in its secondary cache and what it does when one is found: the check matrix for the secondary data array, how a syndrome is classified, the correction and delivery rules, and the CP0 CacheErr fields that describe the error. The constants for the CacheErr fields are in [devices/r10000_secondary_cache_ecc/registers.toml](registers.toml), generated to [devices/r10000_secondary_cache_ecc/registers.md](registers.md). Nothing here was read from silicon or from a running machine.
 
+Also searched as: R10000 L2 ECC, secondary cache ECC, SCCorEn, SysCorErr, SysUncErr, CacheErr, Cache Error exception, scache SBE, single-bit error, syndrome, ECC matrix, SCDataChk, SCTagChk, E7 tag ECC.
+
 The O2 cache page, [platforms/ip32/cpu-cache.md](../../platforms/ip32/cpu-cache.md), already covers which operations write check bits, the SCCorEn read rule, and the Status.DE suppression. This page does not repeat those rules.
 
 ## Source and grades
 
-- MIPS, *R10000 Microprocessor User's Manual*, version 2.0, 29 January 1997, publication 007-2490-001. Printed pages 171–172, 176–179, 201–202 and 274–276 are cited below. The matrix is on printed page 178 (Table 9-5). The page numbers are the printed numbers, not the PDF page indexes.
+- MIPS, *R10000 Microprocessor User's Manual*, version 2.0, 10 October 1996 (the date on the Library copy's pages), publication 007-2490-001. Printed pages 171–172, 176–179, 201–202, 274–276, 281, 200, 332 and 336–337 are cited below. The data matrix is on printed page 178 (Table 9-5) and the tag matrix on printed page 179 (Table 9-6). The page numbers are the printed numbers, not the PDF page indexes (the PDF page is the printed page plus 30).
+- NEC, *VR10000 Series 64-/32-bit Microprocessor User's Manual*, fourth edition, March 2001, U10278EJ4V0UM00 ("NEC UM4"), chapter 9 (printed pages 194 to 196). It reprints the same error-protection text and both matrices for a manual that covers the R10000, R12000, R12000A and R12000L.
+- IRIX 6.5.7 source tree, the R10000 cache-error handler, the secondary-cache ECC helpers and the R10000 constants header. Facts from it are software expectations: they show what the kernel computes and assumes, not what the chip does. Names are the source's; the explanations are ours.
+- MIPS Technologies, *R10000 Errata, Processor Revision 2.3, 2.4 and 2.5*, 18 July 1996 ("R10000 errata"), and *Errata for the MIPS R10000 Microprocessor User's Manual, Version 1.1*, 19 July 1996 ("UM v1.1 errata").
 
 Established means the manual states the fact. Inferred means a reasoned reading of the manual that the manual does not state in those words. Unknown items are listed at the end with what would settle them.
 
@@ -32,7 +37,7 @@ The data-ones column counts the mask alone. The check-bit identity column adds o
 
 The matrix does not establish the guest's byte order for a 128-bit quadword. It also does not establish the hardware's syndrome decoder.
 
-The tag array has seven check bits. Its matrix is on printed page 179 and is not imported here. See the unknowns.
+The tag array has seven check bits. Its matrix is in [the tag section below](#check-bits-for-the-secondary-tag-array).
 
 ## Syndrome classification
 
@@ -68,6 +73,69 @@ The tag array has seven check bits. Its matrix is on printed page 179 and is not
 
 The constants for these fields are in [devices/r10000_secondary_cache_ecc/registers.toml](registers.toml).
 
+## Check bits for the secondary tag array
+
+- The secondary tag array stores 26 tag bits with seven ECC bits, ECC[6:0]. Established (printed p. 176 Table 9-4, p. 179).
+- Each check bit is the parity of the 26 tag bits ANDed with a mask. Bit 25 is the leftmost column of the printed table. The masks, read from Table 9-6 and checked against its printed row totals (11, 13, 11, 11, 13, 12, 14, each counting the check bit's own identity column) and column totals (three ones in every data column, one in every check column). Established (printed p. 179).
+
+| ECC bit | 26-bit tag mask | Tag ones |
+| ---: | --- | ---: |
+| 6 | `0a8f888` | 10 |
+| 5 | `114ff04` | 12 |
+| 4 | `2620f42` | 10 |
+| 3 | `29184f0` | 10 |
+| 2 | `10a40ff` | 12 |
+| 1 | `245222f` | 11 |
+| 0 | `1ff1111` | 13 |
+
+- The ECC field of a secondary tag is TagLo bits 6:0, so a CACHE Index Load Tag (S) returns these bits and an Index Store Tag (S) writes them. Established (printed p. 281, Figure 14-30). A tag write always rewrites the whole tag, so the check bits are generated again with it (printed p. 200, Hit Writeback Invalidate (S) step 5).
+- The IRIX kernel's tag-ECC helper uses these same seven masks in the same order. Software expectation, and an independent transcription check of the table above.
+- An uncorrectable tag error posts a Cache Error with the TA field and SIdx set, and the processor asserts SysUncErr* for one SysClk cycle. A correctable tag error is corrected in line and signalled with SysCorErr* for one SysClk cycle. Established (printed p. 179).
+- NEC UM4 reprints the same table (printed p. 196, Table 9-6) with identical rows, so the R12000 and R12000A documents give the same matrix. Established that the manual prints it; that the silicon uses it is inferred, because Appendix B and C list no change to it.
+
+## Other facts about the data check bits
+
+- All 128 data columns have an odd number of ones (three or five), so the exclusive-or of the nine check bits equals the exclusive-or of the 128 data bits. The parity bit ECC[9] can therefore be computed from the nine check bits instead of from the data. Inferred (arithmetic on the matrix). The IRIX helper does compute it that way, as the parity of the nine generated check bits. Software expectation.
+- In IRIX's use the doubleword at the lower address of an Index Load Data (S) read supplies data bits 127:64 and the next doubleword bits 63:0, so the matrix's left-hand bit 127 is the first doubleword's top bit. Software expectation, big-endian guests. The manual does not say.
+- IRIX names the failing bit of a single-bit error by comparing the nine-bit syndrome with the 128 data columns and eight of the nine check-bit columns (its table has no entry for the identity column of ECC[8], so that syndrome, `0x100`, finds no bit). Separately it classifies a syndrome of weight 1, 3 or 5 as a single-bit error and any other nonzero syndrome as a multi-bit error. Software expectation; it matches the matrix, where every single-bit column has odd weight.
+- Correctable secondary data errors are counted by performance counter 0, event 8, which counts on the cycle after an in-line single-bit correction. Established (printed p. 179; the UM v1.1 errata table of counter events names it event 8 for counter 0 and says the table reflects silicon revision 3.0 and later). IRIX uses the same event to arm an interrupt on a single-bit error.
+
+## Delivery and vectors
+
+- A secondary-cache error is reported by the Cache Error exception, not by an interrupt line. With Status.BEV clear the vector is `0xa0000100` (or `0xffffffffa0000100` in 64-bit mode); with BEV set it is `0xbfc00300`. Established (printed p. 332, Table 17-1).
+- The processor also drives two output pins: SysCorErr* for a corrected error and SysUncErr* for an uncorrectable tag error, each for one SysClk cycle. Whether a board wires them to anything is in the board's own page. Established for the pins (printed pp. 176 to 179).
+- CacheErr bit 29 (EW, a second error from the same source) is cleared by a cold reset; bit 28 (EE) is the primary-data tag-on-inconsistent-block and system-interface data-on-exclusive-line flag. Unit select value `11` marks a system-interface error, which carries SysAD, SysCmd and SysResp error bits in 25:23 instead of the secondary fields. Software expectation (IRIX names for the fields); the manual page for the register is the reference.
+- Cache errors are imprecise. The processor records the next ungraduated instruction in ErrorEPC, not the faulting access. Established (printed p. 171).
+
+## Reset state
+
+- At a cold reset the processor initialises all internal state, clears pending cache errors, clears CacheErr.EW, sets Status.ERL and Status.BEV, and loads Config from the boot mode bits. The secondary arrays themselves have no defined contents. Established (printed pp. 336 to 337; the reset text lists the registers that are defined and says the rest are undefined).
+- SCCorEn is sampled with the other mode bits from SysAD[14] and then reads back as Config bit 14 (the SK field). Established (printed pp. 164 to 166, Table 8-1, and the Config register figure; NEC UM4 Table 11-15, p. 230).
+- The Cache Error vector is uncached and unmapped, so the handler needs no working cache or TLB. Established (printed p. 336).
+
+## Bring-up
+
+- After reset the secondary tag and data arrays hold undefined values with undefined check bits. Software must write every tag with valid ECC (Index Store Tag (S) sets TagLo[6:0]) and write data through Index Store Data (S) with its ECC register, or by ordinary refills, before correction mode can be trusted. Inferred from the reset text and the Index Store descriptions; the O2 and IP35 cache pages record what the PROMs do. See [the O2 cache page](../../platforms/ip32/cpu-cache.md).
+- A diagnostic that wants to plant a bad check bit uses Index Store Data (S) with a chosen ECC value, then reads the line through ordinary cached access. Established (printed p. 172: the index operations suppress the check themselves).
+
+## What IRIX does with a secondary-cache error (software expectation)
+
+- The handler first decodes the unit field. For a secondary error with neither way flagged in the D and TA fields it treats the error as unrecoverable.
+- For each flagged way it reads the tag with Index Load Tag (S). A line whose state is Invalid is ignored. A tag-array error is unrecoverable. On Origin systems it then recomputes the line's syndromes by reading the data back and, when the line shows at most a single-bit error, calls the error transient and continues. A dirty-exclusive line that is not transient is unrecoverable. Any other line is invalidated with an index writeback-invalidate and execution continues.
+- The kernel keeps a per-CPU trace of CacheErr and ErrorEPC values and treats a CPU that exceeds a recoverable-error count as unrecoverable.
+- For single-bit errors the kernel can also arm a performance counter on event 8 (the correctable secondary-data event above) and take an interrupt on the first one; on an R12000 revision 3 it then reads the last syndrome from bits 31:23 of performance control 0 ([R12000A variant](../r12000a_variant/README.md)), otherwise it rescans the whole secondary cache for a nonzero syndrome.
+
+## Revision differences
+
+- R12000 and R12000L: NEC UM4 reprints chapter 9 including both matrices unchanged and Appendix B lists no change to secondary-cache error protection. Inferred equal to the R10000.
+- R12000A: adds a read-only 9-bit syndrome of the most recent secondary data error in performance control 0 bits 31:23. Established (NEC UM4 Appendix C, printed p. 358). See [the R12000A page](../r12000a_variant/README.md).
+- R14000 and R16000: no manual held. IRIX reads the syndrome field on every implementation `0x0f` part, which makes its presence a software expectation; matrices and delivery are inferred unchanged.
+
+## Errata and workarounds
+
+- The ten silicon errata of the R10000 errata list for revisions 2.3 to 2.5 do not concern secondary-cache ECC. The closest are the two that concern how an Error completion response is associated with a speculative load, store or prefetch (errata 9 and 10). Established for what that list says. Errata for later revisions are not held, so whether any later erratum touches ECC is unknown.
+- The Cache Error handler's choice to treat a clean line as disposable is IRIX policy, not a hardware workaround.
+
 ## Unknown, and what would settle it
 
 - **Full syndrome decoder.** The manual gives the matrix and not the decoder, so classification is only established for one or two bad bits. Settled by a decoder published for the part, or a fault-injection capture on a real processor under a stated plan.
@@ -75,6 +143,27 @@ The constants for these fields are in [devices/r10000_secondary_cache_ecc/regist
 - **SCCorEn on a given system.** Whether SysAD[14] is wired, and to which value, on any particular processor module. Settled by the module's schematic or its reset capture.
 - **Secondary block size.** The block size of the fitted secondary cache sets which index width the SIdx field carries. Settled by the cache size and line configuration of the system.
 - **D and TA bit values.** The manual gives the way layout of the D and TA fields (`way1 || way0`) and not what value marks a failing way or tag condition. Settled by a capture of CacheErr after a known fault.
-- **Tag matrix.** The seven-bit tag matrix on printed page 179 is not imported here. Settled by importing that matrix from the same page, with its own check against the printed counts.
-- **R12000.** Whether the R12000 uses the same matrix, delivery rule and CacheErr layout. Settled by the R12000 processor manual or a capture from an R12000 part.
+- **R12000 silicon.** The R12000 documents print the same matrices and list no change, but no capture shows what an R12000 part does. Settled by a fault-injection capture on an R12000 under a stated plan.
+- **Later-revision errata.** Errata for R10000 revisions after 2.5 and for the R12000 to R16000 are not held. Settled by those errata lists.
 - **Physical capture.** No CacheErr capture from a real part for a secondary error exists in this repository. The manual states the rules, and a capture would show what a part does under a known fault.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [CP0 CacheErr for a secondary error](#cp0-cacheerr-for-a-secondary-error); constants in [registers.md](registers.md) |
+| reset values | [Reset state](#reset-state) |
+| bring-up sequence | [Bring-up](#bring-up) |
+| interrupts | [Delivery and vectors](#delivery-and-vectors) |
+| DMA and descriptor formats | Not applicable: this page covers the cache arrays' check bits; the arrays have no bus master and no descriptors |
+| byte order | [Other facts about the data check bits](#other-facts-about-the-data-check-bits) |
+| error behaviour | [Correction and delivery](#correction-and-delivery) |
+| timing and ordering | [Delivery and vectors](#delivery-and-vectors) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [What IRIX does with a secondary-cache error](#what-irix-does-with-a-secondary-cache-error-software-expectation) |
+| pixel formats and arithmetic | Not applicable: error protection for cache arrays; no pixel data |
+| algorithms | [Check bits for the secondary data array](#check-bits-for-the-secondary-data-array) and [Check bits for the secondary tag array](#check-bits-for-the-secondary-tag-array) |
+| errata and driver workarounds | [Errata and workarounds](#errata-and-workarounds) |
+| board wiring | Unknown: which value each processor module drives on SysAD[14] (SCCorEn) and where SysCorErr* and SysUncErr* go; would be settled by a Config read (bit 14 is SK, the SCCorEn mode bit) from each module or the module's schematic |
+
+Checklist: complete
