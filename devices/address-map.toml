@@ -214,8 +214,8 @@ base = 0x1fb80e00
 length = 0x80
 unit = "dp8573a"
 kind = "registers"
-grade = "established"
-from = "devices/dp8573a/README.md#window-and-byte-lane-established"
+grade = "software expectation"
+from = "devices/dp8573a/README.md#window-and-byte-lane-software-expectation"
 
 [[region]]
 platform = "ip12"
@@ -403,8 +403,8 @@ base = 0x1fb80e00
 length = 0x80
 unit = "dp8573a"
 kind = "registers"
-grade = "established"
-from = "devices/dp8573a/README.md#window-and-byte-lane-established"
+grade = "software expectation"
+from = "devices/dp8573a/README.md#window-and-byte-lane-software-expectation"
 
 [[region]]
 platform = "ip20"
