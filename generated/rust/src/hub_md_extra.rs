@@ -1,7 +1,7 @@
 // @generated from devices/hub_md/registers-extra.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 1874358b8fd67b08eedf704ab927a1e4c5cd52bc9e3f1513a3f12c27f0f98a95
+// input sha256 897544b1a3424868352cfe50536356bc8491073ce0195100de2d5937efb4482a
 // Hub memory and directory register layouts and constants outside the census
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1179,7 +1179,7 @@ pub const MD_DIR_POISONED: u32 = 0x1; // established
 pub const MD_DIR_SHARED: u32 = 0x0; // established
 pub const MD_DIR_UNOWNED: u32 = 0x7; // established
 pub const MD_DIR_WAIT: u32 = 0x5; // established
-pub const MD_MEMORY_CONFIG_RESET_DEFAULTS: u64 = 0x1e7fbc3fffffff; // established
+pub const MD_MEMORY_CONFIG_RESET_DEFAULTS: u64 = 0x1e7fbc3fffffff; // inferred
 pub const MD_MEM_BANKS_M_MODE: u32 = 0x8; // established
 pub const MD_MEM_BANKS_N_MODE: u32 = 0x4; // established
 pub const MD_MLAN_CTL_ACCESS_BYTES: u32 = 0x8; // established

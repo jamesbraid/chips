@@ -2,7 +2,7 @@
 <!-- generated from devices/hub_md/registers-extra.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 1874358b8fd67b08eedf704ab927a1e4c5cd52bc9e3f1513a3f12c27f0f98a95 -->
+<!-- input sha256 897544b1a3424868352cfe50536356bc8491073ce0195100de2d5937efb4482a -->
 <genxml unit="hub_md_extra" prefix="HUB" title="Hub memory and directory register layouts and constants outside the census" from="public Linux SN0 Hub memory/directory header, pinned linux tree (field masks, shifts and default constants)">
   <enum name="md_bank_size">
     <value name="size_empty" value="0" grade="established"/>
@@ -230,7 +230,7 @@
   <constant name="MD_DIR_SHARED" value="0x0" grade="established"/>
   <constant name="MD_DIR_UNOWNED" value="0x7" grade="established"/>
   <constant name="MD_DIR_WAIT" value="0x5" grade="established"/>
-  <constant name="MD_MEMORY_CONFIG_RESET_DEFAULTS" value="0x1e7fbc3fffffff" grade="established"/>
+  <constant name="MD_MEMORY_CONFIG_RESET_DEFAULTS" value="0x1e7fbc3fffffff" grade="inferred"/>
   <constant name="MD_MEM_BANKS_M_MODE" value="0x8" grade="established"/>
   <constant name="MD_MEM_BANKS_N_MODE" value="0x4" grade="established"/>
   <constant name="MD_MLAN_CTL_ACCESS_BYTES" value="0x8" grade="established"/>

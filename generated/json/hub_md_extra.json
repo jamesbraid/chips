@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "1874358b8fd67b08eedf704ab927a1e4c5cd52bc9e3f1513a3f12c27f0f98a95",
+ "input_sha256": "897544b1a3424868352cfe50536356bc8491073ce0195100de2d5937efb4482a",
  "schema": "defs-flat/1",
  "source": "devices/hub_md/registers-extra.toml",
  "profile": "public",
@@ -1968,7 +1968,7 @@
    "name": "MD_MEMORY_CONFIG_RESET_DEFAULTS",
    "value": 8584695805640703,
    "count": 1,
-   "grade": "established"
+   "grade": "inferred"
   },
   {
    "unit": "hub_md_extra",

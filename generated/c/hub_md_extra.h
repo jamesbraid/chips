@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 1874358b8fd67b08eedf704ab927a1e4c5cd52bc9e3f1513a3f12c27f0f98a95 */
+/* input sha256 897544b1a3424868352cfe50536356bc8491073ce0195100de2d5937efb4482a */
 /* Hub memory and directory register layouts and constants outside the census */
 #ifndef HUB_GEN_H
 #define HUB_GEN_H
@@ -598,7 +598,7 @@
 #define HUB_MD_DIR_SHARED                            0x0u /* established */
 #define HUB_MD_DIR_UNOWNED                           0x7u /* established */
 #define HUB_MD_DIR_WAIT                              0x5u /* established */
-/* established */
+/* inferred */
 #define HUB_MD_MEMORY_CONFIG_RESET_DEFAULTS          0x1e7fbc3fffffffull
 #define HUB_MD_MEM_BANKS_M_MODE                      0x8u /* established */
 #define HUB_MD_MEM_BANKS_N_MODE                      0x4u /* established */
