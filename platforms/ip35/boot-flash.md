@@ -23,6 +23,8 @@ Both windows come from the public Linux SN1 header
 | The remote boot space (RBOOT) is 128 MB for each node, at `NODE_HSPEC_BASE(n) + 0x38000000`. | established | `addrs.h`, `RBOOT_SIZE` and `NODE_RBOOT_BASE` |
 | Uncached reads in LBOOT reach the local hub's boot PROM and other devices on the directory bus. | established | `addrs.h`, LBOOT comment |
 
+The same header's comparison platform defines the boot stride as zero and says it has only one CPU PROM (established, same header); the document that names which platform that is was not re-read here. Two PROM selections for the target are therefore established; the fitted parts, package wiring and chip-select equations are not.
+
 The header comment describes the SN1 platform. The Linux tree has no SN2 equivalent of these
 macros, so the header does not show that the same layout applies to other nodes.
 
@@ -47,6 +49,14 @@ boundaries agree with two selections; the patent does not say which part sits at
 | The junk-bus passage lists the flash PROM among devices that take 64-bit reads and 16-bit writes. This conflicts with the byte-write statement. The two are not reconciled in the patent. | unknown (the conflict) | US 6,751,698 B1, the junk-bus passage |
 | The flash and the junk bus cannot be reached during the memory directory unit's built-in self test. | established | US 6,751,698 B1, the self-test passage |
 | No compressed byte-write interface is described in the patent. | unknown | the patent gives no statement |
+
+## What the stock PROM's use of the two selections shows
+
+Software expectation, from the stock 6.210 PROM and its trace on the model (2026-09-09); no fitted part was read.
+
+- The 16 MiB logical total, two selections and the write stride close on two 8 MiB parts if one array byte costs four HSPEC bytes of write address: a store at the second selection's 32 MiB base then reaches flash byte 8 MiB. The stock PROM's command writer stores a doubleword at `base + (word address << 3)` with word addresses counting 16-bit words, which is eight HSPEC bytes per word and so four per array byte (inferred arithmetic). The patent says eight HSPEC addresses per flash "byte" without saying whether its flash address counts bytes or words, so the two statements differ by a factor of two in unit (unknown which the patent means; the equal two-part split and the 16 MiB total are the only split this arithmetic supports, and no source states either part's capacity).
+- The firmware issues the CFI reset and query commands at the second selection while it is still executing code from the first. A flash whose two selections shared one CFI state would turn the executing selection's bytes into query data and trap before the PROM could return it to array mode. Leaving the second selection unmapped fails much earlier, because the PROM also reads that selection. With independent command state per selection (or with the second selection's commands refused), the PROM reached `Starting PROM Boot process`. So the two selections hold independent command state (software expectation, observed on the model).
+- Whether the patent describes a compressed byte-write interface: this page's tables above find none stated (unknown); a reading that the eight-to-one write stride is a compression of the write address space (four to one per array byte, as above) is consistent with the PROM's code but is not stated by the patent. The patent's flash-PROM passage and the programming manual it cites would settle it.
 
 ## Unknown
 
@@ -99,6 +109,34 @@ Smallest test to settle the part: a photograph of the flash markings (read-only,
 query the PROM itself performs (write `0x98` to word 0x55, read halfwords 0x10 to 0x30, write `0xf0` to word 0). That is a
 command write, so it is not a read-only test and needs explicit approval; it does not change the array. The id (autoselect,
 `0x90`) is a second command write of the same kind.
+
+## The second PROM position: probe, outer label and first-time creation
+
+Software expectation, from the IRIX 6.5.30 IP35 PROM disassembly (PROM 6.210); these describe what this firmware accepts, not a fitted part.
+
+- **Probe.** The position-one probe accepts a CFI response with the `QRY` signature, primary command set 2, no alternate command set, an interface that allows 16-bit accesses, and zero to four erase-region descriptions. A maximum buffered-write exponent of zero is accepted; it is not the reason the firmware declines to write (a zero field leads the PROM to record no buffered-write capacity, consistent with scalar programming: inferred).
+- **Outer label.** After the probe the PROM reads two 28-byte label candidates at position-relative offsets `0x1e0000` and `0x1f0000` (flash offsets `0x9e0000` and `0x9f0000` of the 16 MiB logical flash). At least one must hold the identifier `PLOI` (bytes `50 4c 4f 49`) at record offset `0x10`; when both are valid, the 32-bit generation at offset `0x18` picks the newer. An erased position one fails here, before the environment setter reaches any program or erase command, because the ordinary environment-set path opens position one without the create flag. The environment area inside the label may be absent: the setter detects that and calls the PROM's own initialiser before adding the record.
+- **First-time creation.** The PROM has a confirmed direct creation path: it selects the local or a named node's second PROM, asks the operator to confirm, and calls the mapper with the create and diagnostic flags. The formatter erases position-one blocks 30 and 31 (64 KiB each in the observed geometry) and writes only the first label, at `0x1e0000`; the second candidate stays erased. For a blank position the 28 bytes are: `0x00` to `0x0f` all `0xff`; `0x10` to `0x13` `50 4c 4f 49`; `0x14` to `0x17` `00 00 00 01` (a fixed format value); `0x18` to `0x1b` `00 00 00 01` (the generation: blank media starts at one, a reformat takes the highest generation found in either valid copy plus one). No checksum is computed and no board, serial, clock, cache or configuration value goes in. Layout matches [the flash log](prom-environment.md#flash-log-the-cpu-proms-variables).
+- **The update image does not carry the label.** The 6.5.30 PROM update container (`ip35prom.img`) is `0x1696a8` bytes including a 4 KiB wrapper, so it holds no bytes at either label offset. The installed update utility (`/usr/sbin/flash`, which reads `/usr/cpu/firmware/ip35prom.img`) is shown in a public transcript erasing code sectors and programming only the image payload; the transcript does not show it creating the label. A separate PROM-side updater worker creates the same label after its first open reports it absent. Unknown: the user-to-PROM call interface that connects the utility to that worker, and whether the worker's target is position one.
+- **Fuel machine type.** The configuration block's machine type 2 for Fuel is inferred: the PROM's Fuel rows carry 2 in every `0x4000`-class row, a real Fuel's `flash -f` enters (2)SN11 and two real Fuels' IRIX boots print `Selecting SN11` (public transcripts: a third-party Origin 350 notes page, raw lines 721 to 731, 744 to 751 and 774 to 780, and a Fuel IRIX console log, line 439). No raw Fuel flash block was read. Origin 300 rows carry 1.
+- **Checksum adjustment word.** The adjustment rule (the word at `+0x34` makes the block's byte sum equal the running PROM's) is inferred, not traced in the disassembly. It gives exactly the `0x9c` every Origin 300 run has flashed over the payload's 0, and in model runs a Fuel block with machine type 2 failed the PROM's check with `0x9c` and passed with `0x9b`, one lower, as a byte sum requires (observed on the model). A trace of the PROM's checksum routine would settle it.
+
+## Empty processor positions and the environment records
+
+Software expectation, PROM 6.210 disassembly, with model observations marked.
+
+- The PROM checks the startup scratch word for all four processor positions. Its product-specific bypass covers another board family, not IP45, so on IP45 it applies failed-start recovery to empty B and D positions. The first three failed-start attempts per position append a retry counter and request a module power cycle; the fourth appends the `DisableB` or `DisableD` record and continues; later boots skip recovery for that position. This is persistent state in the CPU PROM log: the recovery path does not take it from the node-board EEPROM, the compatibility word, L1 inventory or a CPU-present register.
+- Record shape: byte 0 is `0x10` (type 1, writer nibble 0), then a NUL-terminated name in bytes 1 to 15 and a NUL-terminated value in bytes 16 to 63; the value is `32: CPU failed early init.`. The unused bytes a captured writer left hold earlier buffer contents, not zeros.
+- Observed on the model (PROM 6.210, 2026-09 and 2026-11): a boot from a copy of the PROM-produced post-recovery flash reached the maintenance menu on its first power-up, reported two enabled CPUs and none disabled, printed no CPU PLL retry suffix and `ALL DIAGS PASSED`. The same flash with the two 64-byte records erased printed the banner seven times with six `CPU-B`/`CPU-D` retry lines. A four-CPU Origin 300 fits slices B and D, so no slot is empty and no record is written or needed; a two-chassis four-and-two CPU run printed `6 CPUs on 2 nodes found` with no retry on either node. The physical inventory of the two-CPU product has CPUs A and C installed (public inventory). No factory flash dump or cold-boot environment listing is held, so whether a factory unit carries these two records is unknown.
+
+## The reset range on the Origin 350 and Onyx 350 (IP53)
+
+IP53 uses the shared IP35 processor, Bedrock memory and PROM machinery. Facts below come from an emulator trace of the stock PROM and a guest copy run on the model, so they are software expectations about what the firmware and guest do, not hardware measurements (observed on the model, 2026-10-04).
+
+- The stock PROM image is `0x1686a8` (1,476,264) bytes, so its reset-time range is physical `0x1fc00000` to `0x1fd686a7` inclusive; `0x1fd686a8` is outside it.
+- The PROM's early code is fetched through the cached XKPHYS attribute (cache algorithm 3), not only through KSEG1: the first such fetch is at physical `0x1fc027f4`. A model that backs the flash view for uncached accesses alone fails before the PROM banner at that fetch.
+- A guest block-transfer-engine copy started with a 128-byte line from `0x1eca8000` to `0x1fd10000`, a destination inside that PROM range. So software can direct DMA at physical addresses the CPU sees as PROM at reset.
+- Unknown: the physical reset decoder of the IP53 node board, the fitted flash part and capacity, the reset-time chip select, and what ordinary CPU reads and DMA writes do in the range where RAM and flash decodes overlap. A Bedrock or node-board specification, or a revision-matched hardware measurement, would settle them; emulator behaviour does not.
 
 ## CPU configuration block at 0x60
 
