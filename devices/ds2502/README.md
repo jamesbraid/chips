@@ -94,7 +94,10 @@ Write Status are datasheet-only.
   with a presence pulse held low for 60 to 240 us. A reset ends any command in progress.
 - **Slots.** Each slot lasts 60 to 120 us, with at least 1 us of recovery between slots. A write-one holds the line low
   for 1 to 15 us. A write-zero holds it low for at least 60 us, to the end of the slot. For a read, the part holds the
-  line low to send a zero, and its bit is valid 15 us after the slot starts.
+  line low to send a zero, and its bit is valid 15 us after the slot starts (Maxim, pages 17 to 19). Figure 11 requires the
+  value to be valid at 15 us but does not require a zero output to begin only then, so the onset of the slave's low within the
+  slot is not fixed by the datasheet (established for the requirement, unknown for the onset). The reset high interval must be
+  at least 480 us. These are DS2502 limits, not measured O2 timing.
 - **ROM commands.** Read ROM (`0x33`) is valid only with one slave on the bus. Match ROM (`0x55`) followed by 64 bits
   selects one part, and a mismatch stays silent until the next reset. Skip ROM (`0xcc`) selects every slave. Search
   ROM (`0xf0`) enumerates the bus: for each ROM bit the master reads the bit, reads its complement and writes the
@@ -104,7 +107,7 @@ Write Status are datasheet-only.
   - Read Memory (`0xf0`): two address bytes, low byte first. The part returns a CRC-8 over the command and address,
     then data up to address `0x007f`. A data CRC follows only when the master reads through the last byte. After that
     the part sends ones until a reset.
-  - Read Data with CRC (`0xc3`): a CRC after each 32-byte page, then the next page. After the last page's CRC the part
+  - Read Data with CRC (`0xc3`): a CRC after each 32-byte page, computed over the bytes read from that page (from the requested offset for the first page), then the next page. After the last page's CRC the part
     sends ones until a reset.
   - Read Status (`0xaa`): a CRC over the command and address, then the status bytes through byte 7 and a CRC over
     those bytes. Ones follow until a reset.
@@ -123,6 +126,9 @@ Write Status are datasheet-only.
   factory-programmed; would be settled by a part measurement (hardware residue, needs agreement first).
 - Unknown: address folding outside Write Memory. The datasheet says an address above `0x7f` loses its nine top bits and the echoed CRC then disagrees, under Write Memory only (page 11); it
   does not say the read commands fold the same way or what an out-of-range Read Status or Write Status address does; would be settled by a part measurement (hardware residue, needs agreement first).
+- Unknown: what a Read Memory, Read Data with CRC or Read Status command returns when its starting address lies outside data `0x0000` to
+  `0x007f` or status `0x0000` to `0x0007`. The datasheet locates the data and status bytes there but its read prose does not say; would be
+  settled by a part measurement (hardware residue, needs agreement first).
 - Unknown: the second family code. The Linux driver adds family `0x89` as a DS2502 variant that no held datasheet names; would be settled by a Maxim note on the variant, or a read of a part that reports it.
 
 ## O2 fit and Ethernet address (open)
@@ -180,7 +186,7 @@ settled by a logic-analyser capture of an O2 NIC line, which no held source prov
 
 ## Board wiring
 
-O2: one drive bit and one sample bit at `0x1f310008` (the MACE NIC control register, table 54, printed page 124), which also carries the other Flash-ROM control bits; where the part sits (riser board or
+O2: one drive bit and one sample bit at `0x1f310008` (the MACE NIC control register, table 54, printed page 124), which also carries the other Flash-ROM control bits. Bit 2 holds the wire low when clear and releases it when set; bit 3 is read-only and samples the resolved line level; both bits reset to 0 (MACE specification, printed pages 122 and 124, established); where the part sits (riser board or
 module) is open ("O2 fit and Ethernet address (open)"). Octane and Origin: the host reads it through a 32-bit control register on the Bridge NIC pin at offset `0xb0`
 ([Bridge page](../bridge/routing-and-diagnostics.md#one-wire-nic-pin-offset-0xb0)); the IRIX readers of the one-wire code per platform are under [`readings/`](readings/).
 The part has two pins (data and ground, page 1) and no interrupt or DMA line.
