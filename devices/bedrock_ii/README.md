@@ -148,7 +148,7 @@ provably never wrote.
 |---|---|---|
 | local access protection | all ones | software expectation as the header's statement |
 | scratch 0 and 1 | 0 | software expectation (the PROM's register table) |
-| widget identification | part `0xc110`, manufacturer `0x036`, revision as the local block | inferred; the manufacturer comes from two public widget tables (OpenBSD and mainline Linux), the chip's own word is unobserved |
+| widget identification | part `0xc110`, manufacturer `0x24`, revision as the local block | inferred; `0x24` is bits 11:1 of the PROM-table resets `0x1c110049` and `0x23012049` (see the review below); the public widget tables' `0x036` is a vendor grouping, and the chip's own word is unobserved |
 | widget control | port field 0xa, bit 17 clear | observed: the PROM's verbose print on a real Origin 300 shows the hub attached as widget 0xa and link 10 as master |
 | link control and status | `0x3fc0fff6403` on an Origin 300 (data-available select 3) and `0x3fc03ff6403` on a Tezro and an Origin 350 | observed: a PROM line printed early in boot; the word was read after the PROM had run, so it is not a reset value |
 | outbound and inbound widget access, device error mask | unknown | no public source; the PROM writes `0xff01` to the first two (widget 0 and widgets 8 to F), and no store to the device mask was found (disassembly, software expectation, a compressed PROM segment was not decoded) |
@@ -212,6 +212,66 @@ Settled by: a read of the three unknown registers after PROM hand-off on an Orig
 - The Itanium port's translation-entry disable macro has its arguments in the wrong order, so six writes land on entry 0.
 - IRIX clears a device error-mask bit by writing back the old value without it, which does nothing if the register is
   write-one-to-set as the header says ([Processor PIO and widget access](#processor-pio-and-widget-access)).
+
+## Registers and semantics from the public headers
+
+Rating: established as header statements (public Linux 2.5.40 SN1 `hubio.h` and `hubio_next.h`), with consumer behaviour as
+software expectation.
+
+- LLP log (`0x400130`, `hubio.h` 1192-1193): bits 15:0 count sequence-number errors, bits 31:16 count check-bit errors.
+  The Itanium counter code treats `0xffff` as saturation and writes 0 to clear (`hubcounters.c` lines 178-185, 179 and 216).
+- Graphics map (`0x400140` and `0x400148`, `hubio_next.h` 93-109, `hubio.h` 1290-1296): bits 3:0 widget, bit 4 PI,
+  bits 12:5 node, bit 16 processor slot, no valid bit.
+- Request-buffer entries (`0x400400` to `0x4005d8`): 15 entries of 4 words. Reset initialises only the valid,
+  priority-count, timeout, timeout-valid and context-valid fields; software must clear the rest. Reads are safe; write
+  only when quiesced (`hubio.h` 3915-3918).
+- Credit-count timeout: counts 128-clock ticks while outbound credits are below 1 (direct) or below 2 (through a
+  crossbar), saturates and raises one interrupt (`hubio.h` 2535-2546). The request-buffer timeout prescaler wraps (3831,
+  3865-3870).
+- Translation entries: mode M uses processor address bits 31:29 to select the entry, N mode uses 30:28. A 5-bit offset is
+  prepended to bits 28:0 (27:0) to form crosstalk bits 33:0, with 47:34 zero. The I/O-space bit becomes crosstalk bit 47
+  (`hubio.h` 1425-1446). Software numbers the entries 0-6; the header names them ITTE1-7. OpenBSD (`ip27_machdep.c`
+  533-572) reads, writes and reads back, and expects the PROM to have loaded entry 6 with widget 0 offset 0. The Itanium
+  code (`io/io.c` 104-111, 252-254) writes the disabled form (widget 3) through a macro with swapped arguments, so six
+  writes land on entry 0. Software expectation.
+- Widget-control consumers (software expectation): out-of-tree Linux `ip35-xtalk.c` lines 159-163 test link bit 13, and
+  lines 165-179 (also 75-79) use bits 3:0 as the node's own port to skip; Itanium `ip37.c` 24-31 and `io/io.c` 783-796 use
+  bit 17 to pick Bridge (3 credits) or Crossbow (1 credit); `huberror.c` 161-171 clears the enable bit when the link is
+  down; OpenBSD walks `0xf` then 8..0xe without excluding the hub's master link (`xbow.c` 246-247 and 344-353,
+  `sginode.c` 338). Itanium interrupt bits: II error is level-1 bit 38 and Bridge error is bit 53 (`sn1/intr.h` 208 and
+  228). OpenBSD allocates Bedrock bank-0 bits 62..59 to IO-8 devices in attach order and takes its own from bit 63 down
+  (`ip27_machdep.c` 740-766).
+- Node in a DMA offset (inferred): with the SN1 node at physical bits 39:33 and the Bridge offset field at crosstalk bits
+  47:31, the node rides in offset bits 8:2. OpenBSD's direct 32-bit window uses offset 0 (`ip27_machdep.c` 216-222,
+  `xbridge.c` 2048-2060); Itanium `pcibr.c` 3777-3787 uses the memory base shifted right by 31.
+- The IRIX 6.5.30 kernel bus-error path does not read request buffers `0x400198` or `0x4001a0 + 8 * (w - 8)` (software
+  expectation, disassembly). Its reclaim matches `0x10` or `0x18` plus the device number against the Bridge transaction
+  numbers already recorded above.
+- Misc mask `0x111`: the table value is a PROM-register-table reset, and its meaning (widget 0 and both engines enabled)
+  is inferred (the stock PROM has no store, the self-test checks bits 4 and 8, and the engine-reset routine writes
+  `0x110`). The grade of the value and the grade of its meaning are separate questions.
+
+## PROM block-transfer self-check and the C-brick link routine
+
+Rating: software expectation, from the IP35 PROM 6.210 disassembly.
+
+- `hub_bte_diag` (`0x1fc5f950`) fills four 512 KiB buffers at physical `0x1500000`, `0x1580000`, `0x1600000` and
+  `0x1680000`. Engine 0 copies buffer 1 to 3 and engine 1 copies 2 to 4, 4096 lines each, in interrupt mode at levels
+  `0x3f` and `0x3e` on the PI chosen by bit 1 of the starting processor's number. The engines start back to back. The PROM
+  polls pending register 0 of PI0 for bit 63 alone; if bit 62 is also set it clears both. It then compares copy 1, then
+  copy 2. Failures print "Hub BTE test failed: miscompare." (result 159) or a "hang" timeout (result 160).
+- The link routine at `0x1fc01a94`, reached only after the gate at `0x1fc01284`, first writes error clear `0x10001` and
+  outbound access `0xff01` (`0x1fc01a60`, `0x1fc01a7c`), then reads the link register.
+  - Bit 13 clear: it branches to `0x1fc01b84`, skipping the widget 0 reads at offsets `0xc` and `0x4` and the eight
+    `0xff` writes to widget-0 offsets `0x84` to `0xbc`.
+  - Bit 13 set: it reads widget 0 offset `0xc`. If bits 9:6 are not `0xa` it spins `0x8000` iterations and rewrites error
+    clear `0x10001` (`0x1fc01aa4` to `0x1fc01aec`). It reads offset `0x4`, accepts part `0xd000`, `0xd100` or 0, then writes
+    the eight `0xff` values; otherwise it skips (`0x1fc01b30`).
+  - Either way it reads the link register and writes it back with bit 8 set (`0x1fc01b98` to `0x1fc01ba0`).
+- Later discovery (`0x1fc66b08`, three callers) reads the link register in remote form and needs bits 13 and 10 set, or it
+  gives up on the node before the widget read (`0x1fc66b8c` to `0x1fc66bb4`, same pair at `0x1fc669c8`). A guarded read
+  that fails prints "*** Exception while reading WIDGETID register" and "*** Returning without doing I/O discovery".
+  "Status of local IO" at `0x1fc6a2c0` only reads. The order of the two routines is inferred.
 
 ## Open questions and the test that settles each
 
