@@ -2,6 +2,8 @@
 
 This page records what is known of the QED RM5271 as fitted to the O2's 300 MHz module (SGI marketing name "RM5200", part `030-1493-001`): the identity words, the caches, the clock and strap codes, and the places where the data sheet, the public drivers and the listings disagree. It sits beside [devices/r5000](../r5000/README.md), which covers the R5000 line the RM5271 extends, and [the O2 CPU module page](../../platforms/ip32/cpu-modules.md), which compares the four O2 modules and settles the conflicts that cross parts. Ratings are the six the platform page defines (established, observed, software expectation, inferred, approximation, unknown).
 
+Also searched as: RM5271, RM5200, RM52xx, RM52X0, RM5270, QED RM5271, PMC-Sierra RM52X0, "R5000 class (RM5271)", O2 300 MHz module, `030-1493-001`, PRId implementation `0x28`, `0x000028a0`, Linux `PRID_IMP_NEVADA`, 300 MHz O2 `hinv` revision 10.0.
+
 No raw Config word from a running RM5271 O2 is held, so every Config field below is a reading, not a read.
 
 ## Sources
@@ -17,7 +19,7 @@ No raw Config word from a running RM5271 O2 is held, so every Config field below
 |---|---|---|
 | The O2 module's processor reports PRId implementation byte `0x28`. An O2 with an old PROM prints `Not supported CPU type. PRid<impl>=0x28` when the module is fitted. | observed | linux-mips list, `46D3ABA1.4070907@gentoo.org`, 2007-08-28 (quotes the PROM's console text, which carries the `0x28`); `46CFF67B.9050101@gentoo.org`, 2007-08-25 (the same owner's first report of the refusal, without the number) |
 | PRId low byte `0xa0` (revision 10.0). IRIX prints `CPU: MIPS R5000 Processor Chip Revision: 10.0` and `FPU: MIPS R5000 Floating Point Coprocessor Revision: 10.0` with `1 300 MHZ IP32 Processor`. OpenBSD prints `PMC-Sierra RM52X0 CPU rev 10.0 300 MHz with RM52X0 FPC rev 10.0` from the implementation byte of PRId and of FCR0, so both implementation bytes are `0x28`. Raw PRId low 16 bits `0x28a0` and FCR0 low 16 bits `0x28a0` follow from the two prints. | observed (the prints). The raw words are derived: the revision byte is the major nibble then the minor nibble in both drivers (OpenBSD `sys/arch/mips64/mips64/cpu.c:140-142` for the split, `:175` for the CPU name and `:294-295` for `RM52X0 FPC`). Bits 31:16 are not printed: unknown | IRIX hinv in comp.sys.sgi.hardware, `3A79BB3B.56D9904E@NOSPAMhome.com` (2001-02-01) and at least a dozen more listings from 1999-11-13 (`382CBF54.969C6234@sunny.er.usgs.gov`) to 2004-05-12; OpenBSD porting log part 4 (a boot of a kernel built 2007-04-25, on a 640 MB O2) |
-| IRIX names the part R5000 because its kernel rewrites implementation `0x28` to `0x23` in the copy of PRId and FCR0 it keeps and prints; the revision is kept. An SGI engineer's answer to the question "why not QED RM5200" is that the kernel engineer wrote the string that way, and that the module is a QED RM5200. | established for the kernel behaviour (binary reading in the CRIME workspace); observed for the answer | CRIME workspace R5000 kernel page; comp.sys.sgi.hardware `3A7A765B.9020506@brussels.sgi.com` (2001-02-02) |
+| IRIX names the part R5000 because its kernel rewrites implementation `0x28` to `0x23` in the copy of PRId and FCR0 it keeps and prints; the revision is kept. An SGI engineer's answer to the question "why not QED RM5200" is that the kernel engineer wrote the string that way, and that the module is a QED RM5200. | software expectation for the kernel behaviour (binary reading in the CRIME workspace); observed for the answer | CRIME workspace R5000 kernel page; comp.sys.sgi.hardware `3A7A765B.9020506@brussels.sgi.com` (2001-02-02) |
 | SGI's own documents name the 300 MHz upgrade "R5000 class (RM5271)". SGI's press and data sheets call it "RM5200". | established for the names. That the die is an RM5271 and not another RM52xx part: inferred (the data sheet says its CP0 is logically identical to the RM5200) | 007-3998-003 p. 3; O2+ data sheet form 3104a; DS pp. 5, 8 |
 | `0x28` is the RM52xx family byte in Linux (`PRID_IMP_NEVADA`, `arch/mips/include/asm/cpu.h:90`), OpenBSD (`MIPS_RM52X0`) and NetBSD (`MIPS_RM5200`); a Cobalt Qube prints `CPU revision is: 000028a0` and `FPU revision is: 000028a0` | software expectation; the Cobalt prints are observed for that machine, which is not an O2 | linux-mips list, `20060217191937.GA20521@deprecation.cyrius.com` |
 | PRId bits 31:16 | unknown. Zero on every word printed by an RM52xx board | none |
@@ -26,7 +28,7 @@ No raw Config word from a running RM5271 O2 is held, so every Config field below
 
 | Fact | Rating | Source |
 |---|---|---|
-| IC bits 11:9 = 3 and DC bits 8:6 = 3 (32 KB each). IRIX hinv prints `Instruction cache size: 32 Kbytes` and `Data cache size: 32 Kbytes`, and the IP32 kernel sizes the primaries as `0x1000 << Config[11:9]` and `0x1000 << Config[8:6]` for implementation `0x23` and `0x28`. | observed for the printed sizes. The field values are inferred: the kernel formula is established (binary reading), the link from print to field assumes the kernel's value is the one printed | same listings; CRIME workspace R5000 kernel page |
+| IC bits 11:9 = 3 and DC bits 8:6 = 3 (32 KB each). IRIX hinv prints `Instruction cache size: 32 Kbytes` and `Data cache size: 32 Kbytes`, and the IP32 kernel sizes the primaries as `0x1000 << Config[11:9]` and `0x1000 << Config[8:6]` for implementation `0x23` and `0x28`. | observed for the printed sizes. The field values are inferred: the kernel formula is a software expectation (binary reading), the link from print to field assumes the kernel's value is the one printed | same listings; CRIME workspace R5000 kernel page |
 | Secondary: SC bit 17 = 0 (present) and SS bits 21:20 = 1 (1 MB). The kernel returns `0x80000 << Config[21:20]` when SC is clear and IRIX hinv prints `Secondary unified instruction/data cache size: 1 Mbyte on Processor 0` in at least a dozen distinct posts. The data sheet says Config[21:20] are mode bits 17:16 (module-supplied identifiers). | inferred. The size is observed; the field value follows from the formula | listings above; DS p. 12 Table 4; CRIME workspace R5000 kernel page |
 | EC, EP, SE, K0 and every other field | unknown. No listing prints Config. The stock PROM forces K0 to 3 and the kernel sets SE; neither reads EC or EP | [prom-r5000.md](../../platforms/ip32/prom-r5000.md) |
 | A raw Config word | unknown. Settled by a Linux or NetBSD boot with a Config print, or a PROM CP0 dump, on an RM5200 O2 | none |
@@ -65,6 +67,129 @@ No raw Config word from a running RM5271 O2 is held, so every Config field below
 | SysClock, PLL and the clock-doubled Count: Linux reports twice the Count rate as the CPU clock (Linux `arch/mips/sgi-ip32/ip32-setup.c:66-74`, calibrating Count against the CRIME timer) | software expectation | Linux |
 | Errata for the RM5271 | unknown. OpenBSD installs the R5000 TLB-miss workaround on RM52xx and its idle loop flushes writes before WAIT, citing an erratum (`sys/arch/sgi/sgi/machdep.c:544-559`, `sys/arch/mips64/mips64/context.S:80-100`). The errata documents are not held. | software expectation |
 
+## Part and speed grades
+
+| Fact | Rating | Source |
+|---|---|---|
+| Speed grades 200, 250, 266, 300 and 350 MHz. Ordering list RM5271-200S, -250S, -266S, -300S, -350S, in a 304-pin, 31 x 31 mm SBGA | established | DS pp. 1, 20, 23 |
+| SysClock range is 33.3 to 120 MHz for the 300 MHz bin and 33.3 to 116.6 MHz for 350 MHz, with the PLL enabled | established | DS p. 17 |
+| The RM7000A is "RM5271 pin compatible", and the RM5271 lists reserved pins "for RM7000 compatibility" | established | A5 p. 12 of the RM7000A sheet; DS pp. 14, 21 |
+
+## Instruction set and FPU
+
+| Fact | Rating | Source |
+|---|---|---|
+| MIPS IV, upward compatible with MIPS I to III. Superscalar: one integer and one floating-point computation instruction per cycle (asymmetric) | established | DS pp. 2, 3 |
+| Two implementation-specific integer instructions beyond MIPS IV: multiply-accumulate (MAD and MADU) and a three-operand multiply (MUL, result to a general register, high half discarded). The data sheet names MAD and MADU and gives no encodings. The R5000 page does not list MUL, so MUL, MAD and MADU are differences from the R5000 | established | DS pp. 2 to 4 |
+| Conditional moves, indexed floating-point addressing and floating-point multiply-add are MIPS IV features the sheet lists. PREF and PREFX are not mentioned | established for the first part; unknown for prefetch (would be settled by the RM5200 family manual) | DS p. 1 |
+| WAIT enters standby mode, enables interrupts and wakes on any interrupt or the timer | established | DS pp. 11, 12 |
+| IEEE 754 single and double precision, 32 64-bit floating-point registers, precise floating-point exceptions. Latency and repeat tables are in Table 2 | established | DS p. 4 |
+| Status and Cause carry extra bits for locking set A of the instruction cache and for a dedicated interrupt vector, but the data sheet gives no positions. Drivers use Status 23 (instruction lock) and 24 (data lock) and Cause 23 for the vector, with the vector at the base plus `0x200`. NetBSD's names for them are labelled "QED 52xx" | established that the bits exist; software expectation for the positions (inferred from the names that the lock bits lock set A) | DS pp. 1, 7, 11; NetBSD `sys/arch/mips/include/cpuregs.h:284-285`; Linux `arch/mips/kernel/traps.c:2039-2047,2223-2230`, `arch/mips/include/asm/mipsregs.h:569` |
+
+## Address translation
+
+| Fact | Rating | Source |
+|---|---|---|
+| Joint TLB, fully associative, 48 even/odd pairs (96 pages), shared by instruction and data, 64 GB physical space | established | DS pp. 1, 6 |
+| Page sizes 4 KiB to 16 MiB in factors of four, set per entry from PageMask. Random replacement and Wired entries as in the family | established | DS p. 6 |
+| An instruction TLB with 2 entries and a data TLB with 4 entries, each mapping 4 KiB, are filled from the JTLB and are "completely transparent" (not architecturally visible) | established | DS pp. 6, 7 |
+| Address modes: user 256 GB (2 GB in 32-bit mode), kernel 1024 GB, supervisor 256.5 GB | established | DS p. 5 |
+| Cache coherency attributes: uncached, non-coherent write-back, non-coherent write-through with and without write-allocate, sharable, exclusive, update. The sheet adds that coherency is not supported and that the last three should never be used | established | DS p. 6 |
+
+## CP0 registers
+
+Figure 3 of the data sheet (DS p. 5) lists these registers: Index 0, Random 1, EntryLo0 2, EntryLo1 3, Context 4, PageMask 5, Wired 6, BadVAddr 8, Count 9, EntryHi 10, Compare 11, Status 12, Cause 13, EPC 14, PRId 15, Config 16, LLAddr 17, XContext 20, ECC 26, CacheErr 27, TagLo 28, TagHi 29 and ErrorEPC 30. Established.
+
+- The figure shows no Watch registers and no performance counter. Whether the part has registers 18 and 19 is unknown; absence from a figure is not a statement of absence. The stock PROM writes them (see [prom-r5000.md](../../platforms/ip32/prom-r5000.md#watch-registers-on-the-r5000-route)). Would be settled by the RM5200 family manual.
+- The data sheet gives no field layouts for Status, Cause, Config, PRId, ECC or CacheErr and no reset values. PRId, FCR0 and the Config cache fields have the observed or software-expectation values in the tables above, and ECC and CacheErr layouts are unknown.
+
+## Boot-time mode stream
+
+The part reads a 256-bit serial stream clocked at SysClock divided by 256, once after `VccOk` (DS pp. 12, 14). Bit 0 is first. Table 4 (DS p. 12), established:
+
+| Stream bits | Meaning |
+|---|---|
+| 0 | reserved, zero |
+| 4:1 | write-back data rate, codes 0 to 8 (`DDDD`, `DDxDDx`, `DDxxDDxx`, `DxDxDxDx`, `DDxxxDDxxx`, `DDxxxxDDxxxx`, `DxxDxxDxxDxx`, `DDxxxxxxDDxxxxxx`, `DxxxDxxxDxxxDxxx`); 9 to 15 reserved |
+| 7:5 with 20 | SysClock to pipeline multiplier. Bit 20 clear: codes 0 to 7 give 2, 3, 4, 5, 6, 7, 8, 9. Bit 20 set: only codes 3, 5 and 7 are defined, 2.5, 3.5 and 4.5; the other codes give no multiplier |
+| 8 | byte order, ORed with the `BigEndian` pin: 0 little, 1 big |
+| 10:9 | non-block write control: R4000 compatible, pipelined, re-issue (01 reserved) |
+| 11 | timer interrupt on Int[5]: 0 enables it, 1 disables it |
+| 12 | enable the external secondary cache |
+| 14:13 | output driver strength |
+| 15 | secondary RAM type: dual-cycle or single-cycle deselect |
+| 17:16 | "system configuration identifiers", software visible in Config 21:20 |
+| 19:18 | reserved, zero |
+| 20 | integer or half-integer multiplier set |
+| 21 | external bus width: 0 is 64-bit, 1 is 32-bit |
+| 255:22 | reserved, zero |
+
+- Config 21:20 on this part are two module-supplied identifier bits (stream bits 17:16), not a documented size code as in the NEC R5000 map. The stock PROM, Linux and OpenBSD read them as the secondary size, 512 KiB shifted left by the field, so a 1 MiB module needs 1 there (software expectation; the PROM reading the same bits on this part is inferred). Config bit 17 has no data sheet counterpart: how the part sets it is unknown.
+- The stream carries no secondary-size field. Size comes from the board and from bits 17:16 only by convention.
+- Config bit positions for K0, IC, DC, IB, DB, SE, SC and SS are the R5000 ones according to Linux and OpenBSD (software expectation). EC, EP, BE and the remaining fields are unknown on this part: Linux defines R4000-style EC (30:28) and EP (27:24), but nothing in an O2 kernel reads them.
+- The factory module's stream word is unknown. The multiplier is the one field with a reading (see [Clock and strap codes](#clock-and-strap-codes)); the write-back pattern, secondary enable, identifier bits, endianness and bus width are unknown.
+- Byte order: stream bit 8 ORed with the pin. How an O2 sets the pin is on [the O2 byte-order page](../../platforms/ip32/reset-byte-order.md#2-r5000-rm52xx-and-rm7000-crime-11-era).
+
+## Interrupts, timer and reset
+
+| Fact | Rating | Source |
+|---|---|---|
+| Six interrupt pins Int[5:0]*, ORed with bits 5:0 of an "interrupt register"; NMI* is ORed with bit 6. An external write request can update that register | established | DS pp. 9, 11, 14 |
+| The internal timer interrupt can be routed to Int[5] or disabled by stream bit 11. The Cause bit it appears as (IP7 on the R5000) is not stated | established; the Cause bit is unknown | DS pp. 12, 14 |
+| A dedicated interrupt vector, enabled by a Cause bit, exists. Its layout is not given | established that it exists; layout unknown | DS p. 11 |
+| Count rate against the pipeline clock, and Compare behaviour: the sheet names only an "internal timer/counter". Count at half the pipeline clock is what Linux (calibrating against the CRIME timer and reporting twice the Count rate, `arch/mips/sgi-ip32/ip32-setup.c:66-74`) and NetBSD (flag "1 Count equals 2 clock cycles", `include/locore.h:156`, `mips/mips_machdep.c:376-390`) assume, and what the PROM measures | unknown as hardware; software expectation for half rate | DS p. 12 |
+| `Reset*` must be asserted for any reset; `ColdReset*` for power-on or cold reset; `Reset*` alone asserted synchronously starts a warm reset | established | DS p. 14 |
+| Architectural register values after cold, soft and NMI entries, the reset vector, ErrorEPC and Status effects | unknown. The R5000 page's vector and Status rules are NEC R5000 text, not RM5271 text. Would be settled by the RM5200 Family User Manual (not held) or a raw register dump after reset | none |
+
+## CACHE operations and Config as drivers use them
+
+| Fact | Rating | Source |
+|---|---|---|
+| Config as read on R5000 and RM52xx: IC bits 11:9 and DC bits 8:6 (size 4 KiB shifted left by the field), IB bit 5 and DB bit 4 (line size 16 shifted by the bit), SE bit 12, SC bit 17 (1 means no secondary), SS bits 21:20 (512 KiB shifted left by the field), K0 bits 2:0 (3 is cacheable). OpenBSD adds a hazard: after a K0 write keep five instructions (RM52xx) or ten (RM7000) clear of kseg0. The data sheet agrees on two points: mode bits 17:16 appear in Config 21:20 and mode bit 12 enables the secondary. A two-bit SS spans 512 KiB to 4 MiB while the sheet lists at most 2 MiB | software expectation | Linux `arch/mips/include/asm/mipsregs.h:634-654`, `arch/mips/mm/c-r4k.c:1004-1017`, `arch/mips/mm/sc-r5k.c:79-90`; OpenBSD `sys/arch/mips64/mips64/cache_r5k.c:87-91,293-313` |
+| CACHE operations drivers issue, as op-field codes: `0x00` Index Invalidate (I), `0x01` Index Writeback Invalidate (D), `0x0d` Create Dirty Exclusive (D), `0x14` Fill (I), `0x11` Hit Invalidate (D), `0x15` Hit Writeback Invalidate (D), `0x19` Hit Writeback (D), and `0x17` Page Invalidate (S) in 4 KiB steps over the external secondary (OpenBSD marks it "Only RM527[0-1]"). NEC's R5000 table lists the same encodings plus Flash (S) at `0x03` and Index Load and Store Tag for I, D and S. The RM5271's own list is not held: the codes above are the ones a driver is seen to use, not a complete list | software expectation | OpenBSD `cache_r5k.c:67-82,193-210`; Linux `cacheops.h:50-51,78`, `sc-r5k.c:21-32` |
+
+## More on the caches
+
+| Fact | Rating | Source |
+|---|---|---|
+| Primary instruction cache: virtually indexed, physically tagged, word parity, 24-bit physical tag, valid bit. Set A can be locked by a Status bit | established | DS p. 7 |
+| Primary data cache: byte parity, write-back or write-through per page, one-entry store buffer | established | DS p. 7 |
+| Secondary: external, direct-mapped, block write-through with byte parity, 32-byte lines, controller "identical to the RM5270"; write-through data never goes to it | established | DS pp. 6, 8, 9 |
+| Write buffer of four 64-bit entries | established | DS p. 8 |
+| CACHE operation list, CP0 secondary enable and size controls, page-invalidate and tag formats: the data sheet delegates them to the RM5200 Family User Manual, which is not held (Library searched 2026-12-13). The secondary enable is Config bit 12 and the size field Config 21:20 by driver evidence; tag formats are unknown | unknown for the full list and tag formats; software expectation for the codes drivers use (below) | DS p. 8 |
+
+## Differences from the R5000
+
+Read against [devices/r5000](../r5000/README.md): PRId implementation `0x28` instead of `0x23`; the raw words `0x000028a0` for PRId and FCR0 are inferred for the O2 module, not the R5000's `0x00002321` and `0x00002310`; MAD, MADU, MUL and WAIT are instructions the R5000 page does not list; the Status and Cause lock and vector bits exist; the mode stream is Table 4 above (an external bus width bit 21, identifier bits 17:16 in Config 21:20, a timer routing bit 11) where the R5000 page gives Table 10-1 of another vendor; the multiplier set runs to 9 and includes half steps; the instruction TLB has 2 entries. The TLB (48 pairs, 4 KiB to 16 MiB), the 32 KiB two-way primary caches, the 36-bit physical space and the secondary controller class are unchanged. Established or inferred as the rows above state.
+
+## Errata and workarounds
+
+- The IDT79R5000 errata (revision 1.2, July 1996) is R5000 evidence, not RM5271 evidence. It is on [the R5000 page](../r5000/README.md#revision-differences-and-errata). Whether any item holds on the RM5271 is unknown.
+- OpenBSD installs the R5000 TLB-miss workaround on RM52xx ("a documented errata for these chips") and its idle loop for R4600 to RM7000 flushes writes before WAIT, citing an erratum that standby mode mishandles bus signalling (`sys/arch/sgi/sgi/machdep.c:540-557`, `sys/arch/mips64/mips64/context.S:80-100`). Software expectation. The errata documents are not held.
+- IRIX (6.5.7 kernel source; software expectation): the kernel installs the probing user TLB-refill handlers for implementation `0x28` as it does for `0x23` on IP32, and the generic start-up enables the probing handler for `0x28` only when a boot variable named for it asks. The long-integer conversion workaround is disabled for any implementation other than `0x23` major revision 1, so `0x28` does not run it.
+- The O2 PROM's early check refuses an unrecognised implementation byte: see [Identity](#identity).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [CP0 registers](#cp0-registers), [Identity](#identity) and [Config fields](#config-fields) |
+| reset values | Unknown: the architectural reset values of every register (the data sheet gives none and the R5000 rules are another vendor's text); would be settled by the RM5200 Family User Manual (not held) or a raw register dump after cold reset on a part. The reset pins are under [Interrupts, timer and reset](#interrupts-timer-and-reset) |
+| bring-up sequence | [Boot-time mode stream](#boot-time-mode-stream); the O2 PROM side is [the PROM's use of Config](../../platforms/ip32/prom-r5000.md#where-the-prom-writes-config) |
+| interrupts | [Interrupts, timer and reset](#interrupts-timer-and-reset) |
+| DMA and descriptor formats | Not applicable: the processor has no DMA engine and no descriptors; its only inbound path is the external write to the interrupt register, under Interrupts |
+| byte order | [Boot-time mode stream](#boot-time-mode-stream) (stream bit 8 ORed with the `BigEndian` pin) and [the O2 byte-order page](../../platforms/ip32/reset-byte-order.md#2-r5000-rm52xx-and-rm7000-crime-11-era) |
+| error behaviour | Unknown: the CacheErr and ECC layouts and the Cache Error exception on this part (the sheet states parity on the primary caches and the secondary, see [More on the caches](#more-on-the-caches)); would be settled by the RM5200 Family User Manual (not held) |
+| timing and ordering | [Interrupts, timer and reset](#interrupts-timer-and-reset) for Count and [CACHE operations and Config as drivers use them](#cache-operations-and-config-as-drivers-use-them) for the K0 write hazard |
+| revision differences | [Differences from the R5000](#differences-from-the-r5000) and [Identity](#identity) |
+| software expectations | [Modules, options and software](#modules-options-and-software) and [CACHE operations and Config as drivers use them](#cache-operations-and-config-as-drivers-use-them) |
+| pixel formats and arithmetic | Not applicable: no pixel path; floating-point arithmetic is IEEE 754 single and double, described under [Instruction set and FPU](#instruction-set-and-fpu) |
+| algorithms | [Address translation](#address-translation) (Random replacement and Wired entries) and [More on the caches](#more-on-the-caches) (parity) |
+| errata and driver workarounds | [Errata and workarounds](#errata-and-workarounds) |
+| board wiring | Unknown: the module's wiring of Int*[5:0], `BigEndian`, `ModeIn` and the mode PROM pads; would be settled by an R5000-family module schematic (see [the connector page](../../platforms/ip32/cpu-module-connector.md)) |
+
+Checklist: complete
+
 ## Unknown
 
-The strap word and Config of the factory module; PRId bits 31:16; every reset value; the Count rate as hardware (half the pipeline clock is what Linux, NetBSD and the IP32 kernel assume); the RM5200 family manual's CP0 and CACHE tables. The routes are on the platform page.
+The strap word and Config of the factory module; PRId bits 31:16; every reset value; the Count rate as hardware (half the pipeline clock is what Linux, NetBSD and the IP32 kernel assume); the RM5200 family manual's CP0 and CACHE tables. The routes are on the platform page. The RM5200 family manual was searched for in the Library on 2026-12-13 and is not held; with it, reset state, ECC and CacheErr layouts, the Cache Error exception and the full CACHE list would be settled.

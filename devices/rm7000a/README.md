@@ -4,12 +4,15 @@ This page records what is known of the PMC-Sierra RM7000A as fitted to the O2+'s
 
 **Short answers.** The O2+ RM7000A module has 16 KB instruction and 16 KB data primary caches (not 32/32; that is the RM5200 module), a 256 KB on-chip secondary and a 1 MB external tertiary (observed, PROM hinv). PRId reads `0x00002733` on an RM7000 O2 (implementation byte `0x27`, revision 3.3; observed, Linux boot print) and FCR0 `0x00002720`. The implementation bytes `0x09` and `0x0e` are the R10000 and R12000, not the RM7000A; see [the PRId `0x09` against `0x0e` section](../../platforms/ip32/cpu-modules.md#prid-implementation-byte-0x09-against-0x0e).
 
+Also searched as: RM7000A, RM7000, RM7K, RM7065, QED RM7000, PMC-Sierra RM7000A, O2+ 350 MHz module, `030-1733`, PRId implementation `0x27`, `0x00002733`, FCR0 `0x00002720`, Linux `PRID_IMP_RM7000`, `cpu model : RM7000 V3.3`, 16 KB L1, 256 KB on-chip secondary, 1 MB tertiary, Info register, IntControl, CFC0, CTC0.
+
 No raw Config word from a running RM7000A O2 is held.
 
 ## Sources
 
-- PMC-Sierra, *RM7000A Microprocessor with On-chip Secondary Cache Data Sheet*, PMC-2002227 issue 5 (August 2002), 61 pages. Cited "A5" by page. The cover says "Preliminary" and the page headers say "Released". It lists 300, 350 and 400 MHz parts. It has no PRId, Config or FCR0 table and sends the reader to the RM7000 family manual, which is not held.
+- PMC-Sierra, *RM7000A Microprocessor with On-chip Secondary Cache Data Sheet*, PMC-2002227 issue 5 (August 2002), 61 pages. Cited "A5" by page. The cover says "Preliminary" and the page headers say "Released". It lists 300, 350 and 400 MHz parts. It has no PRId, Config or FCR0 table and sends the reader to the RM7000 family manual, cited "UM" (below).
 - PMC-Sierra, *RM7000 Microprocessor*, PMC-2002175 issue 1 (January 2001), 200 to 300 MHz parts. Cited "R1".
+- QED, *RM7000 Family User Manual*, revision 2.0 (1999), RM7000-UM0012009909, 337 pages. Cited "UM" by printed page. It documents revision 1.x and 2.x silicon and predates the RM7000A data sheet, so its application to the RM7000A part is inferred. [Family manual facts](#family-manual-facts) holds what it settles.
 - SGI O2+ data sheet form 3104; 007-3998-003 (RM7000 upgrade instructions).
 - Listings and boot prints named per row. Public drivers: Linux `db2ddb871435`, OpenBSD `2df91d80c104`, NetBSD `07004b2a9dac`.
 
@@ -26,6 +29,8 @@ No raw Config word from a running RM7000A O2 is held.
 | PRId bits 31:16 | unknown. Zero on every word printed | none |
 
 ## Config fields
+
+The family manual states the Config layout (see [Family manual facts](#family-manual-facts)); the field positions in this table agree with it, so those positions are established for the RM7000 family and the software-expectation grades below concern which values a module holds.
 
 | Fact | Rating | Source |
 |---|---|---|
@@ -70,8 +75,206 @@ No raw Config word from a running RM7000A O2 is held.
 
 ## Cause register vector bit
 
-A5 Table 11 (p. 41) puts IV at Cause bit 24 with IP[15:0] at 23:8. Linux's dedicated-vector bit is 23 (`arch/mips/include/asm/mipsregs.h:569`) and is enabled only for the RM52xx entry (`arch/mips/kernel/cpu-probe.c:1191-1198`), not for the RM7000. The data sheet's watch text says Cause[25:24] where Table 11 puts W2 at 26 and W1 at 25. Nothing on an O2 is shown to set either. The full reading is on [the platform page](../../platforms/ip32/cpu-modules.md#cause-vector-bit): bit 24 for this part by the data sheet, **established** for the table and **unknown** for use.
+A5 Table 11 (p. 41) puts IV at Cause bit 24 with IP[15:0] at 23:8. Linux's dedicated-vector bit is 23 (`arch/mips/include/asm/mipsregs.h:569`) and is enabled only for the RM52xx entry (`arch/mips/kernel/cpu-probe.c:1191-1198`), not for the RM7000. The data sheet's watch text says Cause[25:24] where Table 11 puts W2 at 26 and W1 at 25. Nothing on an O2 is shown to set either. The full reading is on [the platform page](../../platforms/ip32/cpu-modules.md#cause-vector-bit): bit 24 for this part by the data sheet, **established** for the table and **unknown** for use. The family manual's Cause table (UM p. 189) also puts IV at bit 24 with IP[15:0] at 23:8 and says IV is cleared on reset and moves the interrupt base to offset `0x200`; established for the family. It puts the watch bits at 27 and 26, not 26 and 25.
+
+## Family manual facts
+
+QED, *RM7000 Family User Manual*, revision 2.0 (1999), document RM7000-UM0012009909, 337 pages, cited "UM" by printed page. It documents the RM7000 at silicon revisions 1.x and 2.x (PRId revision byte `0x10` and `0x20`) and carries a revision-2 appendix. The module reads 3.3, so what holds for the RM7000A is the family manual's statement carried forward: A5 sends the reader to this manual for CP0 and CACHE detail (A5 pp. 30, 41, 51), which makes the applicability inferred. Each row is established as the manual's statement.
+
+**PRId and Config** (UM pp. 115-117). PRId: implementation byte `0x27` in bits 15:8, revision in 7:0 as a major nibble then a minor nibble, bits 31:16 reserved and read zero. The manual warns that revision numbers do not always follow chip changes. Config:
+
+| Bits | Field | Meaning in the manual |
+|---|---|---|
+| 31 | SC | secondary cache present when 0; loaded from stream bit 25 |
+| 30:28 | EC | system clock ratio from stream bits 7:5, codes 0 to 7 (2, 3, 4, 5 or 2.5, 6, 7 or 3.5, 8, 9 or 4.5) |
+| 27:24 | EP | write-back data pattern from stream bits 4:1 |
+| 23:22 | SB | secondary block size, fixed at 8 words (code 1) |
+| 21:20 | SI | system configuration identifier from stream bits 17:16; the CPU is not affected by them and the system designer picks the encoding |
+| 19:18 | EW | SysAD width, fixed 64-bit (code 0) |
+| 17 | TC | tertiary cache present when 0; loaded from stream bit 12 |
+| 16 | CLK | value of stream bit 20: 1 means half-integer multipliers (revision 2 and later) |
+| 15 | BE | big-endian: stream bit 8 ORed with the `BigEndian` pin |
+| 14 | EM | ECC mode; fixed to parity (1) |
+| 13 | EB | block ordering; fixed to sub-block (1) |
+| 12 | TE | tertiary cache enable, software writable |
+| 11:9 | IC | primary instruction cache size is 2^(12+IC) bytes; fixed to 16 KiB (IC = 2) |
+| 8:6 | DC | primary data cache size 2^(12+DC); fixed to 16 KiB (DC = 2) |
+| 5, 4 | IB, DB | line size, fixed to 32 bytes |
+| 3 | SE | secondary cache enable, software writable |
+| 2:0 | K0 | kseg0 coherency algorithm, software writable |
+
+Fields at 31:13 and 11:3 other than the software ones are read-only status loaded from the stream; the software-writable bits (12, 3:0) are undefined after reset. The manual says Config must be initialised before the caches are used, and that caches must be written back and reinitialised after a line size changes. Revision 2 added bit 16 (CLK); Linux, OpenBSD and the table under [Config fields](#config-fields) agree with these positions. The manual does not tie the on-chip secondary enable (SE, bit 3) to stream bit 25 beyond SC.
+
+**Info** (CP0 set 0 register 7, UM p. 120 and Appendix F): present from revision 2. Read-only except AE. BM bit 28 (stream bit 15), DS 27:26 (stream bits 14:13; 00 67%, 01 50%, 10 100%, 11 83%), NP bit 25 (stream bit 26, overlapping reads), WP 24:23 (stream bits 10:9), DW 22:17 and IW 16:11 and SW 10:5 (the cache set counts; the only defined value is 000100, four sets), SS 4:1 (secondary size; the only defined value is 0010, 256 KiB), AE bit 0: writing 1 globally enables interrupts and writing 0 disables them, atomically, and it reads zero. Bits 31:29 read zero. Linux tests Info bit 29 as the 64-entry JTLB flag; the manual lists bits 31:29 as reserved zero, so that bit is unexplained by this manual and may belong to a later revision.
+
+**Status** (UM pp. 117-119). Fields: XX 31 (MIPS IV in user mode), CU 30:28, CO 27 (lets user mode run Hit Writeback and Hit Writeback Invalidate CACHE operations), FR 26, RE 25, DS 24:16, IM 15:8, KX 7, SX 6, UX 5, KSU 4:3, ERL 2, EXL 1, IE 0. DS holds BEV 22, SR 20, CH 18 (hit or miss of the last secondary CACHE hit operation), CE 17, DE 16. A5 states Status is unchanged from the RM5200 family.
+
+**Cause** (UM pp. 188-189): BD 31, CE 29:28, W2 27, W1 26, IV 24, IP[15:0] 23:8, ExcCode 6:2. IV enables the new interrupt features and moves the interrupt base to offset `0x200`; it is cleared on reset. This puts IV at bit 24 and the watch bits at 27 and 26. A5's table puts them at 26 and 25, a conflict between the two documents on the watch bits; the IV position agrees with the ruling in [Cause register vector bit](#cause-register-vector-bit). IP bits: IP13 performance counter, IP12 timer (if the Interrupt Control TE bit is set), IP[11:2] Int*[9:0] (IP7 holds either Int*5 or the timer, by stream bit 11), IP[1:0] the software interrupts.
+
+**Count and Compare** (UM pp. 183-184). Count is 32-bit and counts "at the CPU pipeline frequency" whether or not instructions retire. Compare is written to clear the interrupt. A match sets IP7 if stream bit 11 is 0, or IP12 if TE is set. The manual's "pipeline frequency" conflicts with the half-rate Count the Linux boot print implies on a 350 MHz module (BogoMIPS 350.20 from a measured Count of 175.1 MHz). Unknown which holds: the manual's wording may be loose, or the module's pipeline clock may differ from its grade. Would be settled by a Count measured against a known clock on a module whose pipeline multiplier is read from Config.
+
+**Reset state** (UM pp. 111-112, 195, 200-201). Power-on and cold reset reset all state machines; warm reset preserves state, with caches only as good as whatever miss sequence was interrupted. The manual's reset exception pseudo-code sets Random to its upper bound, Wired, Count, Compare, Context, XContext, Cause, BadVAddr, TagLo, TagHi, ECC, CacheErr, Interrupt Control, IPLLo, IPLHi, PerfCount, PerfControl, Watch1, Watch2, WatchMask, DErrAddr0 and DErrAddr1 to zero, loads SC, EC, EP, TC and BE from the stream, sets ErrorEPC to the PC, BEV 1, SR 0, ERL 1, CO 0, and starts at `0xffffffffbfc00000`. The prose for the same exception says every register is undefined except SR clear, ERL and BEV set, the stream-loaded Config bits, Random and Wired. The manual contradicts itself; the pseudo-code values are the manual's statement, the prose is the narrower claim. Unknown which binds. Soft reset: all register contents are preserved except ErrorEPC (restart PC) and Status ERL, BEV and SR (all set); all cache and bus state machines are reset, so cache and memory state become undefined. NMI keeps cache and bus state. The vector is the reset vector for all three, in unmapped uncached space.
+
+**CACHE operations** (UM pp. 256-258). Bits 17:16 of the instruction pick the cache (0 I, 1 D, 2 T tertiary, 3 S secondary) and bits 20:18 the operation, so the op field the assembler takes is the operation shifted left by two with the cache number:
+
+| Operation (bits 20:18) | Caches | What it does |
+|---|---|---|
+| 0 Index Invalidate | I | set the block invalid |
+| 0 Index Writeback Invalidate | D, S | write back a dirty block and invalidate (the secondary writes back only if Dirty Exclusive; it writes the address from its tag; the primary data cache is not affected) |
+| 0 Flash Invalidate | T | invalidate the whole tertiary in one operation by asserting `TcCLR*` |
+| 1 Index Load Tag | all | read the tag at the index into TagLo and TagHi, ignoring parity errors |
+| 2 Index Store Tag | all | write the tag from TagLo and TagHi |
+| 3 Create Dirty Exclusive | D | set the tag to the address and the state to Dirty Exclusive without a memory read, writing back a dirty victim first |
+| 4 Hit Invalidate | I, D, S | invalidate the block if it matches. The secondary form also invalidates the matching primary data block and sets or clears Status CH |
+| 5 Hit Writeback Invalidate | D, S | write back if dirty and invalidate; the secondary form includes modified primary data and sets or clears CH |
+| 5 Fill | I | fill the primary instruction block from the secondary cache or memory |
+| 5 Page Invalidate | T | 128 Index Store Tag operations over a page-aligned page, interrupts deferred; TagLo state bits zero invalidates |
+| 6 Hit Writeback | D, S, I | write back a dirty (or, for I, any) hit block; the secondary form changes Dirty Exclusive to Clean Exclusive and sets or clears CH |
+
+Index operations take the set and block from the virtual address: a 16 KiB four-way primary uses bits 11:5 for the block and 13:12 for the set; the 256 KiB secondary uses bits 15:5 and 17:16; the direct-mapped tertiary uses physical address bits up to its size and has no set. With Status CE set, Hit Writeback, Hit Writeback Invalidate, Index Writeback Invalidate and Fill use virtual address bits 4:3 to pick the doubleword whose parity is modified. In user or supervisor mode CACHE needs CU0 or CO: both clear gives Coprocessor Unusable, CU0 set and CO clear gives Reserved Instruction, and CO set permits only Hit Writeback and Hit Writeback Invalidate. The result of an operation or cache combination not in the table, of a secondary or tertiary operation when that cache is absent, or of an uncached address, is undefined. TLB refill and invalid exceptions can occur on any CACHE operation, so index operations should use unmapped addresses. This is the complete list (the codes drivers use, `0x16`, `0x0b`, `0x03` and the others, are all in it).
+
+**Cache locking** (UM p. 76): ECC register bit 27 is the instruction lock enable (activated by CACHE Fill), 26 the data lock enable (by load or store) and 25 the secondary lock enable (by Fill or load or store); ECC bit 28 selects set A (0) or B (1). Only sets A and B can be locked. A locked line is unlocked by clearing its lock bit with Index Store Tag or by invalidating it.
+
+**Revision 2 against revision 1** (UM Appendix F, pp. 291-294):
+
+- JTLB from 48 to 64 entries; Index, Wired and Random widen to 0 to 63. For binary compatibility, stream bit 24 clear still presents 48 entries.
+- PRId revision byte `0x10` to `0x20`. The manual's sample code reads the revision byte to find the entry count and compares it with exactly `0x20`, so it would count 48 entries on a later revision even with bit 24 set.
+- Config bit 16 added (CLK, the value of stream bit 20).
+- PREF: on revision 1 every hint loads; on revision 2 hint 30 (PrepareForStore) allocates the line in the primary data cache with zeros on a miss, with no memory transaction, writing back a dirty victim; hint 31 and 29:0 load. On a hit it does nothing.
+- Info register added.
+- PerfControl counter-source changes: code `0x08` is slip cycles on 1.x and external cache misses on 2.x; codes `0x18` to `0x1e` are new on 2.x (slip cycles from multiplier busy, CP0 slips, pending-load slips, write buffer full stalls, cache instruction stalls, multiplier stalls, pending-load stalls).
+- Silicon revision from the package marking: `RM7000-sssQ` is 1.x; with a suffix, the letter `E` in the Z position marks revision 2.x.
+
+## Error behaviour
+
+Established as the family manual's statement (UM pp. 175-178, 191-194), with A5 silent.
+
+- **Parity.** Parity is checked at the output of the primary data and instruction arrays on hits and at the secondary, primary and secondary tag outputs. Data-array parity is not checked on primary or secondary writebacks, so a primary data parity error on a writeback sends the bad data on to the secondary or tertiary cache or memory. All parity errors take the cache error vector at offset `0x100`.
+- **Precise or imprecise.** Instruction-related parity errors (an instruction cache hit or an uncached instruction fetch) are precise: ErrorEPC holds the address and the CacheErr index field is valid. Data-related parity errors are imprecise: from a non-blocking primary data miss from the secondary cache or the system interface, a data cache hit, an uncached data fetch, or a secondary tag error on a primary writeback. For those the CacheErr index is not valid and the address is in DErrAddr0 or DErrAddr1, marked by E0 and E1.
+- **CacheErr** (set 0 register 27, read-only): ER 31 (0 instruction, 1 data), EC 30 (0 primary, precise, IDX valid; 1 secondary or system interface, E1 or E0 marks a valid DErrAddr, IDX invalid), ED 29 (data field error), ET 28 (tag field error), EE 26 (system interface error on the first doubleword), EB 25 (a data error in addition to the instruction error; flush the data cache after fixing), EI 24 (a secondary data ECC error while refilling the primary on a store miss; the handler must first do an Index Store Tag to invalidate the bad primary data), E1 23 and E0 22 (the matching DErrAddr is valid), IDX 21:3 (physical address bits 21:3 of the reference). Bits 27 and 2:0 are reserved.
+- **ECC register** (set 0 register 26): PAR 7:0 holds the parity bits read or written by Index Load and Store Tag, written into the primary data cache on a store when Status CE is set (instead of the computed parity) and substituted for computed instruction parity by Fill; EA1 23:20 and EA0 19:16 hold physical address bits 35:32 of the matching DErrAddr; bits 28:25 are the lock controls. The secondary form has one parity bit for the doubleword.
+- **Bus errors** are reported only on the first doubleword received (a later report is ignored) and take the general vector `0x180`. Instruction bus errors (an instruction miss or uncached fetch) and blocking data fetches are precise. A non-blocking primary data load miss or an uncached non-blocking access can be imprecise, which sets CacheErr EC and uses the DErrAddr registers.
+- Status DE disables parity and ECC exceptions.
+- The O2 board's own error wiring (which CRIME or MACE error reaches the processor as a bus error) is on the O2 platform pages and not repeated here.
+
+## Part and applicability
+
+| Fact | Rating | Source |
+|---|---|---|
+| RM7000A: 0.18 micron, 300, 350 and 400 MHz grades. Ordering list RM7000A-300T, -350T, -400T, -350TI, in a 304-pin, 31 x 31 mm TBGA | established | A5 pp. 11, 60 |
+| RM7000A is "RM5271 pin compatible"; the RM5271 lists reserved pins "for RM7000 compatibility". An RM5271 and an RM7000A swap on one module board is plausible and the aftermarket report describes one | established for the statement; inferred for SGI's board | A5 p. 12; RM5271 DS pp. 14, 21 |
+
+## ISA, CP0 and FPU
+
+| Fact | Rating | Source |
+|---|---|---|
+| "MIPS IV superset". Symmetric dual issue (F and M pipes), five-stage integer pipeline. MAD, MADU and three-operand MUL as in the RM5271. The data sheet gives the MAD and MADU names only; the encoding (SPECIAL2 functions 0 and 1) is inferred, and GNU binutils lists `mad` and `madu` for the R4650 family only | established for the instructions; inferred for the encoding | A5 pp. 11, 15 to 19 |
+| PREF and PREFX are supported. A prefetch that would take a memory-management or address error is a NOP. The hint either fetches normally or allocates and zero-fills a line on a primary data miss (hint 30, see [Family manual facts](#family-manual-facts)) | established | A5 p. 37 |
+| Conditional moves and floating-point multiply-add, single-cycle for single precision | established | A5 pp. 11, 20 |
+| WAIT enters standby and wakes on INT[9:0]*, NMI*, a timer interrupt, Reset* or ColdReset* | established | A5 p. 42 |
+| Fourteen vectored interrupts: ten external, two internal (timer and performance counter), two software | established | A5 p. 11 |
+| Two CP0 register sets. Set 0 is the data space used by MFC0 and MTC0, with 29 of 32 registers implemented. Set 1 is a control space used by CTC0 and CFC0, with 5 of 32 implemented | established | A5 pp. 15, 21 |
+| Set 0 beyond the RM5271's list: Info 7, PerfCtrl 22, WatchMask 24, PerfCount 25, Watch1 18, Watch2 19. Set 1: IPLLO 18, IPLHI 19, IntControl 20, Imprecise Error 1 26, Imprecise Error 2 27. Count 9, Compare 11, ECC 26, CacheErr 27, TagLo 28, TagHi 29 and ErrorEPC 30 as the family. The imprecise-error registers (DErrAddr0 at set 1 register 26, DErrAddr1 at 27) hold PA[31:0] of the data address of the last imprecise parity or bus error, are read-only and are read with CFC0; the address bits 35:32 are in ECC register fields EA0 (bits 19:16) and EA1 (bits 23:20) (UM pp. 177-178, 191, 194) | established for the list; established as the family manual's statement for the imprecise-error registers (A5 does not describe their contents) | A5 pp. 21, 22 |
+| Memory-management CP0 is "logically identical to the RM5200 Family"; Status "has not changed" from it | established | A5 pp. 21, 40 |
+| Cause: BD 31, CE 29:28, W2 26, W1 25, IV 24, IP[15:0] 23:8, EXC 6:2 (A5 Table 11). The watch text says Cause[25:24]. The family manual puts W2 at 27 and W1 at 26 | conflict between A5's table, A5's text and the family manual on the watch bits; IV at 24 agrees in the table and the manual | A5 pp. 38, 41; UM p. 188 |
+| Watch1 and Watch2: bit 63 store, 62 load, 61 instruction, bits 35:2 physical address. WatchMask holds a power-of-two range mask per register; the packing in Table 9 is ambiguous in the text. Physical-address compares. Load or store watch uses the R4000 Watch exception (Cause code 23); an instruction watch is a new exception with Cause code 16 | established | A5 p. 38 |
+| Performance counter: PerfCount is 32-bit and interrupts when bit 31 sets, on INT13 with IM13. PerfControl bits 4:0 pick an event, bit 8 counts kernel mode, bit 9 user mode, bit 10 enables | established | A5 pp. 38 to 40 |
+| The text says "twenty-two event types" while Table 10 lists codes `0x00` to `0x1E` (31). No event-count rule is stated | conflict inside A5 and Issue 1 | A5 pp. 38, 39; R1 pp. 33, 34 |
+| Interrupt Control: IM[15:8] bits 15:8, TE bit 7, Spacing bits 4:0. IM[15:14] reserved. IPLLO and IPLHI hold 4-bit priorities. Vector spacings `0x000`, `0x20`, `0x40`, `0x80`, `0x100`, `0x200` for ICR[4:0] = 0, 1, 2, 4, 8, `0x10`. Base offset `0x200` plus a priority-derived offset | established | A5 pp. 40 to 42; UM pp. 218-219 |
+| NMI* is ORed into interrupt register bit 15, or bit 6 "in R5000 compatibility mode". Ten external pins INT[9:0]* are ORed into bits 9:0. How compatibility mode is selected is unknown (probably IV) | established; selection unknown | A5 p. 48 |
+| CACHE operation names A5 mentions: Fill_I, Hit-Writeback-Invalidate, Hit-Invalidate. The full list is in [Family manual facts](#family-manual-facts) | established | A5 pp. 31, 32 |
+| Count rate, Compare behaviour and reset vectors: A5 names only "internal timer/counter". The family manual says Count runs at the pipeline frequency; the Linux measurement implies half. See [Family manual facts](#family-manual-facts) | unknown as hardware (conflict) | A5 p. 42 |
+
+## Address translation
+
+| Fact | Rating | Source |
+|---|---|---|
+| Joint TLB, fully associative, 48 pairs by default and 64 pairs by boot mode bit 24. A 64 GB physical space. The module runs 48: Linux `/proc/cpuinfo` prints `tlb_entries : 48` | established for the options; observed 48 on the module, so the factory stream's bit 24 is clear (inferred) | A5 pp. 22, 23, 44 |
+| Page sizes 4 KiB to 16 MiB in factors of four; Wired and random replacement | established | A5 p. 24 |
+| ITLB 4 entries and DTLB 4 entries, 4 KiB each, transparent (the RM5271's ITLB has 2) | established | A5 p. 25 |
+| Cache attribute per page: uncached, write-back, write-through with and without write-allocate, and write-back with secondary and tertiary bypass (Fast Packet Cache). The attribute field encoding is not given | established that it exists; unknown encoding | A5 pp. 24, 27 |
+| Address modes as the RM5271: user 256 GB, kernel 1024 GB, supervisor 256.5 GB | established | A5 p. 22 |
+
+## Boot-time mode stream
+
+A5 Table 16 (pp. 44, 45) and UM Table 10.2 (pp. 113-114) give a 256-bit serial stream clocked at SysClock divided by 256 and read once after `VccOk` (A5 pp. 43, 49). Bits shared with the RM5271 keep their meaning: 0 reserved, 4:1 write-back pattern 0 to 8, 7:5 multiplier with bit 20 choosing the integer or half-integer set (half-integer codes 3, 5, 7 give 2.5, 3.5, 4.5), 8 endianness ORed with the `BigEndian` pin, 10:9 non-block writes, 14:13 driver strength, 17:16 system configuration identifiers visible in Config 21:20. Established. New or changed:
+
+| Stream bit | RM7000A meaning | Rating |
+|---|---|---|
+| 11 | 0: internal timer routed to IP7. 1: external INT5* routed to IP7. Issue 1 words this differently | established |
+| 12 | enable the external tertiary cache | established |
+| 15 | tertiary RAM type: dual-cycle or single-cycle deselect | established |
+| 20 | half-integer multiplier set when 1 | established |
+| 24 | JTLB size: 0 is 48 pairs, 1 is 64 | established |
+| 25 | on-chip secondary cache: 0 disable, 1 enable | established |
+| 26 | 1 enables two outstanding reads with out-of-order return | established |
+| 23:21 | reserved zero; the RM5271's external bus width bit 21 is gone | established |
+| 255:27 | reserved zero | established |
+
+The module's stream and Config word are unknown. In particular SI has no established reset value: a 1 MiB tertiary reads as 1 under OpenBSD's formula, but that is a convention (the CPU ignores SI) and the module's strap is unknown. The RM7000 PROM path "writes more bits" of Config than the R5000 route; bit 3 (SE) and bit 12 (TE) are the candidates, inferred from the drivers' enable sequence.
+
+## Caches
+
+| Fact | Rating | Source |
+|---|---|---|
+| Primary instruction cache 16 KB, four-way, 32-byte lines, 24-bit physical tag plus control bits, valid bit and parity, word parity on data, per-line locking | established | A5 pp. 11, 14, 25, 26 |
+| Primary data cache 16 KB, four-way, 32-byte lines, byte parity, non-blocking with two outstanding misses, write-back, write-through or bypass per page | established | A5 pp. 14, 26, 27 |
+| On-chip secondary 256 KB, four-way, block write-back, 32-byte lines, doubleword parity, index physical bits 15:0, tag physical bits 35:16, not inclusive of the primaries (orphan lines allowed) | established | A5 pp. 28, 30 |
+| External tertiary: direct-mapped, block write-through, byte parity, 512 KB to 8 MB, index physical bits 22:0, tag 35:19, on TcLine[17:0] plus control pins, enabled by stream bit 12; "operates identical to the secondary cache of the RM527x" with larger sizes | established | A5 pp. 29, 30 |
+| Primary cache tables give index virtual bits 11:0 and tag physical 35:12, consistent with 4 KiB per way (the RM5271 sheet's table is not) | established | A5 p. 30 |
+| Primary caches are "virtually indexed and physically tagged" with an effective physical index and so no virtual aliases. Issue 1 calls the data cache physically indexed | wording differs between issues; both describe alias-free behaviour with 4 KiB per way | A5 pp. 25, 26; R1 pp. 21, 22 |
+| Lock controls: ECC register bits 25 (secondary), 26 (data), 27 (instruction) lock enable, bit 28 set select (0 is set A, 1 is B). Only sets A and B lock | established | A5 p. 31 (Table 7); UM p. 76 |
+| Hit-Writeback-Invalidate and Hit-Invalidate penalty cycles | established, timing only | A5 p. 32 |
+| Four-entry write buffer | established | A5 p. 32 |
+
+## Interrupts and timer
+
+| Fact | Rating | Source |
+|---|---|---|
+| The timer interrupt moves from IP7 to a separate pending bit IP12 when TE (Interrupt Control bit 7) is set. Stream bit 11 decides whether the timer or external INT5* feeds IP7. To use both, stream bit 11 = 1 and TE = 1 | established | A5 pp. 40, 41, 44; UM p. 217 |
+| The performance counter interrupt needs Status.IE = 1 and IM13 set. Issue 1 says "not set" | established for Issue 5; Issue 1 differs | A5 p. 40 |
+| Ten external inputs INT[9:0]*, NMI*. Which of them the O2+ board wires is unknown | established; wiring unknown | A5 p. 48 |
+
+## Reset
+
+`Reset*` is required for any reset; `ColdReset*` is for power-on or cold reset; a synchronous `Reset*` alone starts a warm reset; the stream is read once after `VccOk` (A5 pp. 43, 49; UM pp. 111-112). Established. The architectural register values after each entry are under [Family manual facts](#family-manual-facts), where the manual's pseudo-code and prose disagree.
+
+## Issue 1 against Issue 5
+
+| Item | Issue 1 (RM7000, January 2001) | Issue 5 (RM7000A, August 2002) |
+|---|---|---|
+| Parts | 200, 250, 266, 300 MHz; over 500 Dhrystone MIPS at 300 MHz; 600 MFLOPS (R1 p. 9) | 300, 350, 400 MHz, 0.18 micron; over 720 Dhrystone MIPS at 400 MHz; 800 MFLOPS (A5 pp. 11, 60) |
+| Stream bit 11 | 0 enables the timer interrupt on IP[5], 1 disables it (R1 p. 38) | 0 routes the timer to IP7, 1 routes INT5* to IP7 (A5 p. 44); the history lists changes in Issues 2 and 4 (A5 p. 4) |
+| TE bit | "Timer Exclusive": set moves the timer to INT[12], clear ORs it into INT[7] (R1 p. 35) | "Timer Enable": TE = 1 routes the timer to IP12 (A5 p. 41) |
+| Performance interrupt | IM13 "not set" enables it (R1 p. 34) | IM13 set enables it (A5 p. 40) |
+| Priority range | text says 0 to 13 inclusive, then priority 0 highest and 15 lowest (R1 p. 36) | 0 to 15 inclusive (A5 p. 41) |
+| Data cache wording | physically indexed and physically tagged (R1 p. 22) | virtually indexed, physically tagged (A5 p. 26) |
+| Instruction cache | "first MIPS RISC microprocessor to support cache locking on a per line basis" (R1 p. 21) | statement removed (A5 p. 26) |
+| Same in both | 16 KB, 16 KB, 256 KB, four-way, 32-byte lines; tertiary 512K to 8M; 48 or 64 JTLB pairs, four-entry ITLB and DTLB; watch and performance registers; ten external interrupts; Table 6 and Table 16 apart from bit 11 | as listed |
+
+Where the issues disagree, the Issue 5 row describes the RM7000A. A part with an older mask may have behaved as Issue 1 says; that is unknown. An Issue 1 field description must not be mixed into an RM7000A model.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Family manual facts](#family-manual-facts) (PRId, Config, Info, Status, Cause, Count, CACHE operations), [ISA, CP0 and FPU](#isa-cp0-and-fpu) and [Config fields](#config-fields) |
+| reset values | [Family manual facts](#family-manual-facts) (the manual's reset pseudo-code gives zero for most registers; its prose says undefined, so which binds is an open item listed under Unknown) and [Reset](#reset) |
+| bring-up sequence | [Boot-time mode stream](#boot-time-mode-stream) and [Reset](#reset); the PROM side is [the PROM's use of Config](../../platforms/ip32/prom-r5000.md#where-the-prom-writes-config) |
+| interrupts | [Interrupts and timer](#interrupts-and-timer) and [Cause register vector bit](#cause-register-vector-bit) |
+| DMA and descriptor formats | Not applicable: the processor has no DMA engine and no descriptors; external requests write only the interrupt register |
+| byte order | [Boot-time mode stream](#boot-time-mode-stream) (stream bit 8 ORed with `BigEndian`; Config BE) and [the O2 byte-order page](../../platforms/ip32/reset-byte-order.md#2-r5000-rm52xx-and-rm7000-crime-11-era) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Family manual facts](#family-manual-facts) (Count and Compare; CACHE operation ordering and the interrupt deferral on Page Invalidate) and [Caches](#caches) for the penalty cycles |
+| revision differences | [Issue 1 against Issue 5](#issue-1-against-issue-5) and the revision 2 list under [Family manual facts](#family-manual-facts) |
+| software expectations | [Modules, options and software](#modules-options-and-software) and [Identity](#identity) |
+| pixel formats and arithmetic | Not applicable: no pixel path; floating-point multiply-add and conditional moves are listed under [ISA, CP0 and FPU](#isa-cp0-and-fpu) |
+| algorithms | [Address translation](#address-translation) (Wired and random replacement) and [Caches](#caches) (set and line locking) |
+| errata and driver workarounds | [Modules, options and software](#modules-options-and-software) (the driver workarounds citing errata 31 and 38) and the silicon revision differences under [Family manual facts](#family-manual-facts); the PMC-Sierra errata documents themselves are not held (Library searched 2026-12-13) |
+| board wiring | Unknown: which of INT[9:0]* the O2+ board wires and the module's mode PROM and strap pads; would be settled by an O2+ module schematic (see [the connector page](../../platforms/ip32/cpu-module-connector.md)) |
+
+Checklist: complete
 
 ## Unknown
 
-The factory strap word and Config; the module's board revision and the suffix of its part number; an IRIX hinv for a 350 MHz module; the family manual's CP0 and CACHE tables; Info and the imprecise-error registers' contents; every reset value.
+The factory strap word and Config; the module's board revision and the suffix of its part number; an IRIX hinv for a 350 MHz module; the Count rate as hardware (the family manual and the Linux measurement disagree); which of the manual's two reset statements binds (see [Family manual facts](#family-manual-facts)); how Config and Info read on the RM7000A at revision 3.x against the manual's revision 2.x. The RM7000 family manual (revision 2.0) is held and settles the CP0, CACHE and imprecise-error tables for the family; a manual for the RM7000A itself was not found in the Library on 2026-12-13.
