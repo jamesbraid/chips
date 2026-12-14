@@ -14,17 +14,17 @@ Driver sources, read in full for the probe path and the interrupt and mask code:
   offsets, the PCI table entry and the configuration write at `0x98` are unchanged.
 
 Labels follow [AGENTS.md](../../AGENTS.md): **established**, **inferred**, **unknown**. What the driver file contains (its PCI
-table, its constants, its comments) is established; a register's behaviour in the chip, read only from how the driver
+table, its constants, its comments) is a software expectation, rated established only for the file's own content; a register's behaviour in the chip, read only from how the driver
 uses it, is inferred, because no specification or SGI source confirms it.
 
 ## Short answer
 
 | Question | Answer | Grade |
 |---|---|---|
-| PCI vendor and device | `1725:7174` (Vitesse Semiconductor, device 7174) | established (`pci_ids.h` at v2.6.18 and current; the public pci.ids list) |
-| Driver match class | `0x010600` (SATA controller) | established (the driver's PCI table) |
-| Second ID in the same driver | Intel `8086:3200`, matched by the same driver | established as a table entry; what that device is: unknown here |
-| Ports | Four SATA ports; the driver calls the part "4 port DPA SATA" | established as the driver's header comment; inferred for the chip |
+| PCI vendor and device | `1725:7174` (Vitesse Semiconductor, device 7174) | software expectation (`pci_ids.h` at v2.6.18 and current; the public pci.ids list names the vendor) |
+| Driver match class | `0x010600` (SATA controller) | software expectation (the driver's PCI table) |
+| Second ID in the same driver | Intel `8086:3200`, matched by the same driver | software expectation (a table entry); what that device is: unknown here |
+| Ports | Four SATA ports; the driver calls the part "4 port DPA SATA" | software expectation (the driver's header comment); inferred for the chip |
 | BARs used | BAR 0 only, memory-mapped; no I/O BAR and no other BAR touched | inferred |
 | DMA addressing | 32-bit DMA mask, set because the driver author found 64-bit address support poor | inferred |
 | Interrupt | One shared line (`IRQF_SHARED`) for all four ports; the current driver first tries MSI | inferred |
@@ -140,7 +140,7 @@ PIC interrupt input it reaches, are not in the driver: see [the base I/O page](.
 - **BAR sizes and whether other BARs exist.** Settles: the same capture, or the chip's data sheet.
 - **Real SATA link speed** (1.5 or 3 Gb/s) and the drive count per card. The Altix manual says one or two drives
   (`007-4660-002`, p.115). The link rate is not given anywhere held.
-- **Whether `0x8086:0x3200` is a device the IO10 carries.** The driver matches it, so the match is established; the
+- **Whether `0x8086:0x3200` is a device the IO10 carries.** The driver matches it, so the match is a software expectation; the
   card wiring is not. No document held says what that device is.
 - **Whether the 32-bit DMA limit is a chip limit or a software choice.** The driver says "64 bit address support is
   poor". Settles: the data sheet, or a driver that uses 64-bit DMA on the same chip.
@@ -168,7 +168,8 @@ Source key: [linux] is `sata_vsc.c` (v2.6.18 and the current tree read for this 
 - **Timing and ordering.** The driver waits for the device to go idle after loading the task file (ATA idle test); nothing else is timed. Chip timing is unknown; would be settled by the data sheet.
 - **Revisions.** The driver reads no revision and tests no subsystem ID: unknown; would be settled by a `lspci -vnn` capture of an IO10 (see the list below).
 - **Software expectations.** Linux `sata_vsc` for the chip, the Altix PROM's per-port write above, and PIO mode 4, multiword DMA 2 and UDMA 6 as the speeds the driver advertises (software expectation; whether the chip really takes all of them is unknown).
-- **Pixel formats and algorithms.** Not applicable: the part moves disk sectors unmodified. The SATA link CRC is computed by the link layer with no software-visible parameter, only the `CRC` error bit above.
+- **Pixel formats.** Not applicable: the part moves disk sectors unmodified and has no pixel data.
+- **Algorithms.** The link CRC is computed and checked by the controller's link layer in hardware over each frame information structure; software sees only the `CRC` status bit and an `SError` code (software expectation, from the driver's use of the bit). The Serial ATA link CRC is CRC-32 with generator polynomial `0x04C11DB7`, initial value `0x52325032`, over the frame's dwords before scrambling (inferred: stated from the public Serial ATA 1.0a link-layer text, which is not held in the Library (searched) and was not rechecked for this page). Whether the VSC 7174 uses it unchanged, and any other hardware computation, is the vendor's data sheet to settle.
 - **Errata and workarounds.** The cache line size default cannot be used because of a chip bug (the driver's comment; software expectation); the 32-bit DMA mask is a software choice because 64-bit addressing is "poor", whether a chip limit or not is unknown. Interrupt registers and status-clear behaviour carry no further workaround in [linux].
 - **Board wiring.** On the IO10 the controller sits at PCI slot 3 of the IOC4's bus, and its interrupt reaches the PIC on the pin its device number selects: [the IO10 page](../../platforms/sn2/io10-board.md#pci-position) and [the interrupt route](../../platforms/sn2/altix-350-base-io.md#interrupt-route-to-the-shub). Port-to-connector wiring and the drive count (one or two disks per the guide) are in the [base I/O page](../../platforms/sn2/altix-350-base-io.md#the-io10); the per-port LED wiring is unknown (configuration `0x98` bit 28 selects one shared or per-port LEDs).
 
@@ -186,10 +187,11 @@ Source key: [linux] is `sata_vsc.c` (v2.6.18 and the current tree read for this 
 | timing and ordering | [Behaviour summary](#behaviour-summary) |
 | revision differences | Unknown: no revision is read by any driver; would be settled by a `lspci -vnn` capture of an Altix 350 with an IO10 or the Vitesse data sheet |
 | software expectations | [Behaviour summary](#behaviour-summary) and [PCI identity](#pci-identity) |
+| algorithms | Unknown: whether the link CRC is the standard Serial ATA CRC unchanged (the inferred polynomial is in the [behaviour summary](#behaviour-summary)); settled by the Vitesse data sheet or the Serial ATA 1.0a specification |
 | errata and driver workarounds | [Configuration space](#configuration-space) and [behaviour summary](#behaviour-summary) |
 | board wiring | [Behaviour summary](#behaviour-summary) |
 
-Not applicable (algorithms, pixel formats and arithmetic): a SATA host controller moves sectors unmodified, and the only computation, the link CRC, has no software-visible parameter.
+Not applicable (pixel formats and arithmetic): a SATA host controller moves sectors unmodified and has no pixel data.
 
 Checklist: complete
 
