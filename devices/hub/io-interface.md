@@ -236,6 +236,39 @@ empty FIFO may be bypassed; separate request and reply capacity is part of the d
 processor and I/O interface queues. The II register `0x40_0208` bus-errors when read; the old workaround address is physical `0xffff_ff00`,
 outside the 8 MB Hub register window; PROM 6.11 reads it in a fault guard and Linux defines both addresses; OpenBSD 7.9 defines neither.
 
+**Deallocation and queue-depth registers: what a read must show (software expectation, IRIX 6.5.30 and PROM).**
+These are polled, so the read value matters more than the write.
+
+- `0x40_0388` (PIO table entry deallocation): software writes the widget number with the pending flag, bit 4; the Hub clears the
+  flag when the entry is free. A kernel debug assert and a PROM spin-wait both read it expecting bit 4 clear.
+- `0x40_0390` (CRB entry deallocation): the error path writes the pending flag (bit 4) with the CRB number and loops until bit 4
+  reads clear, so a register stuck set hangs the error path.
+- `0x40_0398` (I/O FIFO depth): a workaround for a CRB timeout defect reads the maximum-reply-pointer field and wants it at
+  most `0x28`; a larger value prints an "upgrade your PROM" message and the code rewrites the field. The check is compiled into every
+  SN0 kernel and runs on every boot regardless of Hub revision.
+- `0x40_03a8` (CRB management): read for the valid-CRB bitmap, and read-modify-written at boot to program count fields. A zero
+  bitmap makes the merge-clean routine iterate nothing.
+- `0x40_03b0` (CRB control): the block-transfer error path writes pending, flush and CRB number. Its following spin-wait reads Hub
+  offset `0x1_0000`, not this register (the pending-bit constant used as an address; IRIX defect).
+- `0x40_03a0` (arbitration parameters): no IRIX path reads or writes it.
+- `0x40_0150` and `0x40_0158` scratch registers: Linux names four sub-fields in bits 35:0, so only bits in `0x0000000f00f11fff` exist
+  (inferred that the missing bits read zero; the header does not say).
+
+Across the boot and error paths, IRIX tests Hub status, error, pending and depth registers for a bit to clear (idle, complete,
+drained) or for a valid bit, and never spins waiting for a Hub bit to become set (software expectation, from a survey of the Hub
+driver and error path). The processor-interface error block at `0x40_0400` to `0x40_04b8` follows the same pattern: a clear valid
+bit means no error recorded.
+
+The Hub's crosstalk link state (`0x40_0128` bit 13) and the Network interface's link-up bit (see [Hub network interface](../hub_ni/README.md))
+are two separate links in two units: the first goes to the Bridge, the second to the peer Hub through CrayLink. A single-module machine has
+the Bridge link connected and no CrayLink peer; a two-module Origin 200 has one. Reset values of both state fields are unknown.
+
+OpenBSD's large-window routine writes no entry six; it reads it expecting the firmware to have set it. Its author's comment says he does not
+understand why memory space rather than I/O space works, and he kept memory space (software expectation).
+
+**Firmware writes seen on every boot.** The stock PROM writes zero to `0x40_0008` once per boot and writes
+`0x40_01f8` three times (observed on the Origin 200 PROM). Neither write has a documented effect with no error latched.
+
 Unknown (not on the register file): the resets of all I/O interface registers; whether a narrower read at the bus-error register fails;
 wstat bit placement; the manufacturer code; the width of the undefined retry field; the source of the widget-control reset; the short
 widget-ID mapping; the N-mode alias. Would be settled by an I/O interface register dump from a freshly reset Hub and a Hub specification.
@@ -249,9 +282,9 @@ widget-ID mapping; the N-mode alias. Would be settled by an I/O interface regist
 - **Transmit retry counter width.** The header's mask gives seven bits (22:16), and its bit-field
   structure for the same register gives eight bits (23:16). The width stays open until a Hub
   specification settles it.
-- **Interrupt destination node width.** The reviewed header has only masks for this register: eight
-  bits for the node and six for the number. A wider reading is not in this tree and is not
-  confirmed here.
+- **Interrupt destination node width.** Settled above in favour of nine bits for the node and seven
+  for the number; the header's eight-bit and six-bit masks have no executing user. What a Hub
+  specification would add is the reset value.
 - **Link status values other than WORKING.** The header names no other value of bits 13:12, and the
   meaning of the warm reset bit at the far end of the link is not in this source.
 - **Reset values** of every Hub I/O register: unknown. No public source in this repository states
