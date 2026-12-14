@@ -1576,3 +1576,24 @@ RE of the shipped driver. The command and completion path (TCB layout, scatter-g
 descriptors, producer/doorbell post, done-queue entries and the FCP response) is
 mapped from the binary. Facts are graded established, inferred or unknown throughout; the remaining unknown items are
 listed above.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Chip host register map (primary window, BAR 0)](README.md#chip-host-register-map-primary-window-bar-0), [registers.md](registers.md#constants) and [register names and sizes](README.md#register-names-and-sizes-from-the-irix-657-driver-source-established). |
+| reset values | Unknown: power-on register values; the driver never reads one before writing and no AIC-1160 data book is held ([Reset and firmware sequencer load](README.md#reset-and-firmware-sequencer-load)); would be settled by the Adaptec AIC-1160 / AHA-F950 data book or a register dump after reset on a real board. |
+| bring-up sequence | [Order of events at attach and on a LIP](README.md#order-of-events-at-attach-and-on-a-lip), [config collection](README.md#config-collection-the-first-chip-access-after-attach--gates-before-any-reset) and [reset and firmware sequencer load](README.md#reset-and-firmware-sequencer-load). |
+| interrupts | [Interrupt status register 0x24 and the host status block](README.md#interrupt-status-register-0x24-and-the-host-status-block). |
+| DMA and descriptor formats | [TCB byte layout](README.md#tcb-byte-layout-built-by-fcadpofill_normal_tcb), [scatter-gather descriptor format](README.md#scatter-gather-descriptor-format) and [queue and status block set-up](README.md#queue-and-status-block-setup-how-the-chip-finds-the-rings). |
+| byte order | [How IRIX drives it](README.md#how-irix-drives-it-behaviour-contract-not-a-register-contract) (no control-block swapping in the shipped driver; fields are little-endian as the chip reads them) and [scatter-gather descriptor format](README.md#scatter-gather-descriptor-format). |
+| error behaviour | [Attach failure codes](README.md#attach-failure-codes) and [completion and the FCP response](README.md#completion-and-the-fcp-response). |
+| timing and ordering | [Posting, producer index and command doorbell](README.md#posting-producer-index-and-command-doorbell) and [done queue and consumer index](README.md#done-queue-and-consumer-index). |
+| revision differences | [Product identity](README.md#product-identity) (XT-FC-2P and X9-FC-2P) and [related controllers](README.md#related-controllers); no chip-revision behaviour difference is documented there. |
+| software expectations | [How IRIX drives it](README.md#how-irix-drives-it-behaviour-contract-not-a-register-contract), [what a loop target must present](README.md#what-a-loop-target-must-present-general-fc-al-target-contract) and [settled and open items](README.md#settled-and-open-items). |
+| pixel formats and arithmetic | Not applicable: a Fibre Channel host adapter carries SCSI-FCP frames and no pixel data or pixel arithmetic. |
+| algorithms | [LIP and loop discovery](README.md#lip-and-loop-discovery) and [how the driver turns the residual block into a byte count](README.md#how-the-driver-turns-the-residual-block-into-a-byte-count). |
+| errata and driver workarounds | [Firmware-placed BAR 0 and the 6.5.21 reserve defect](README.md#firmware-placed-bar-0-and-the-6521-reserve-defect) (the driver and PROM defect on an Octane) and [settled and open items](README.md#settled-and-open-items). |
+| board wiring | [Composition](README.md#composition) and [PCI class, XIO widget and bridge](README.md#pci-class-xio-widget-and-bridge). |
+
+Checklist: complete
