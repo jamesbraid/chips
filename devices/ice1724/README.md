@@ -1,5 +1,7 @@
 # VIA/IC Ensemble ICE1724 (Envy24HT) PCI audio controller
 
+Also known as: Envy24HT, VT1724, the DM8's audio controller, the "Iris Audio Processor: version MAD" in hinv, the Tezro and Origin 350 PCI audio card, PCI `1412:1724`.
+
 Mode: **no-spec** (the driver-derived facts below come from the binary; the vendor datasheet in the section after them gives the register layout and reset values; the public Linux `sound/pci/ice1712` driver, Linux 7.2-rc7 `envy24ht.h`,
 `ice1724.c` and `revo.c`, was read after the binary and only for names and conflicts). The part is not an SGI chip. It is
 the controller of the SGI DMediaPro DM8 PCI audio option, see [devices/dm8/README.md](../dm8/README.md) for the board,
@@ -360,8 +362,59 @@ count) registers? What the driver sends is established; what the chip does is in
   sit there, so nothing the driver does can tell. A model should accept and discard the byte, and log it.
 - **Unknown.** What the two bytes read back. Would be settled by a read on a real part, or a datasheet revision that defines the lanes.
 
+## Error behaviour
+
+- **Established (datasheet p. 4-21).** MT1A holds one flag per DMA channel: bit 0 interleaved playback (PDMAi/PDMA0) underrun, bits 1 and 2 record engines 0 and 1 overrun, bits 4 to 6 stereo playback 1 to 3 underrun (valid only while MT19 enables that pair), bit 7 S/PDIF output underrun. Writing 1 clears a flag. Any flag sets MT00 bit 3 and, with the mask bit set in MT03, raises `INTA#` (see [Interrupts](#interrupts)).
+- **Established (datasheet p. 3-3).** PCI status bit 13 sets on a master abort and bit 12 on a received target abort, each cleared by writing 1; bit 15 sets on a detected parity error even when parity checking is off. The chip never signals a target abort (bit 11 hardwired 0), and `SERR#` and `PERR#` response are not implemented (bits 14, 8 read 0; command bits 8 and 6 hardwired 0).
+- **Software expectation.** `mad_error_handler` (`0x4d0`) only prints "DMA Write/Read Error" or "PIO Write/read error" with the PCI address; MT1A and the interrupt mask are not in the driver's access list above, so an underrun goes unreported on IRIX.
+- **Unknown.** What the chip does to a stream after an underrun or overrun (stop, keep going, repeat), what the I2C master reports when no device answers (see [I2C port and EEPROM](#i2c-port-and-eeprom)), and what PCI bytes a master abort leaves in a capture buffer. Would be settled by a measurement on a real part; the datasheet is silent.
+
+## Revision differences
+
+- **Established (hinv post, 007-4077-001 p. 2).** The DM8's controller reports PCI revision 1; the driver was written against it ([Identification](#identification)).
+- **Established (datasheet p. 3-3).** The revision ID register (config `0x08`) has default `000Xh`; the datasheet does not say what X is for the preliminary part.
+- **Unknown.** Whether silicon other than revision 1 differs in registers or timing. Would be settled by a later vendor datasheet for the Envy24HT or a capture from another board; none is held (the Library has revision 0.91 only).
+
+## Output gain table
+
+Software expectation (IRIX 6.5.30 IP35 `mad_dd.o`, SHA-256 above): `mad_revo_logtolin` is a 256-byte table in the `.data` section at offset `0x1fa8`. `mad_set_i2s_analog_gain` (`0x1b84`) indexes it with a level 0 to 255 and writes the byte to the attenuation registers. The contents, indexed by level (row is the high nibble):
+
+```
+00: 00 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01
+10..90: every entry 01
+a0: 01 01 01 01 01 02 02 02 02 02 02 02 02 02 02 03
+b0: 03 03 03 03 03 04 04 04 04 05 05 05 05 06 06 06
+c0: 07 07 08 08 09 09 0a 0a 0b 0b 0c 0d 0e 0e 0f 10
+d0: 11 12 13 14 15 17 18 1a 1b 1d 1e 20 22 24 26 28
+e0: 2b 2d 30 33 36 39 3c 40 44 48 4c 51 55 5a 60 66
+f0: 6c 72 79 80 87 8f 98 a1 aa b5 bf cb d7 e3 f1 ff
+```
+
+Level 0 is silence and level 255 is `0xff`. Above about level 0xa0 the values rise geometrically, about 6 percent per step near the top. Inferred, from the converter datasheets: the AK4381's attenuation register is linear in amplitude (`20 log10(ATT / 255)`), so a table that grows exponentially with level turns a roughly logarithmic volume knob into that register. The AK4355's register is a 0.5 dB step count instead ([AK4355 page](../ak4355/README.md#audio-data-and-arithmetic)); whether the driver feeds this table's output to chip 2 unchanged is not decoded (`mad_set_rate` loads chip 2's attenuators from the shadow table, `0x23c0` to `0x24d0`), and is unknown. Would be settled by reading `mad_set_i2s_analog_gain` in full.
+
 ## Questions
 
 Register layout, access types and reset values come from the vendor datasheet (see `devices/ice1724/registers.toml`). Still unknown: the
 read side effects the datasheet leaves out, the soft-reset effect on this chip, the MPU-401 command bits, the converter
 rate-code divider for each rate, and the DM8's own EEPROM image and subsystem IDs. See [questions/README.md](../../questions/README.md).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers](registers.md) |
+| reset values | [Reset and power](#reset-and-power) and the defaults in [registers.md](registers.md) |
+| bring-up sequence | [Converters on the GPIO port](#converters-on-the-gpio-port-revolution-path) and the EEPROM copy order in [Controller registers](#controller-registers-bar0-ccs) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | [Interleaved and stereo DMA](#interleaved-and-stereo-dma) and [Multitrack registers](#multitrack-registers-bar1-mt) |
+| byte order | [Windows and byte lanes](#windows-and-byte-lanes) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Interleaved and stereo DMA](#interleaved-and-stereo-dma) (start and stop order), [Converters on the GPIO port](#converters-on-the-gpio-port-revolution-path) (serial timing and reset pulse) and [Controller registers](#controller-registers-bar0-ccs) (EEPROM copy delays) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [Windows and byte lanes](#windows-and-byte-lanes), [Controller registers](#controller-registers-bar0-ccs) and [Tezro placement](#tezro-placement) |
+| pixel formats and arithmetic | Not applicable: an audio controller with no pixels; the sample word layout is under [Interleaved and stereo DMA](#interleaved-and-stereo-dma) |
+| algorithms | [Output gain table](#output-gain-table) and the rate table in [Converters on the GPIO port](#converters-on-the-gpio-port-revolution-path) |
+| errata and driver workarounds | [Datasheet defects](#datasheet-defects-and-the-working-reading-for-each) and [Unassigned bytes](#unassigned-bytes-ccs-0x1b-and-mt-0x17-writes-from-32-bit-stores) |
+| board wiring | [GPIO pins and the converter bus](#gpio-pins-and-the-converter-bus) and [Tezro placement](#tezro-placement) |
+
+Checklist: complete

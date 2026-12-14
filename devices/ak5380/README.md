@@ -1,6 +1,8 @@
 # AKM AK5380 stereo ADC (DMediaPro DM8, unverified)
 
-Mode: **no-spec**. No shipped software touches this part.
+Also known as: the DM8's line and microphone input converter, AK5380VT (16-pin TSSOP).
+
+Mode: **spec-backed** for the part (AKM datasheet MS0100-E-01, 2001/7, 18 pages; page numbers below are the printed ones); **no-spec** for the board: no shipped software touches this part and its presence on the DM8 is unverified.
 
 - **Unknown, and no software dependency.** The DM8's line and microphone input converter. The IRIX driver has no register path
   for an input converter: the only converter writes go to the two DAC chips (see [../ice1724/README.md](../ice1724/README.md)),
@@ -9,3 +11,76 @@ Mode: **no-spec**. No shipped software touches this part.
   exact board except the DAC and controller match. Treat the part number as a lead.
 - Route that would settle it: a DM8 board photograph or the DM8 service parts list; a public AKM datasheet for the register-less
   part would then complete the page.
+
+## Register map
+
+Not applicable: the part has no control port and no registers. Its only configuration is two input pins: DIF (low MSB justified, high I2S) and TTL (low CMOS levels, high TTL levels), plus PDN (datasheet p. 3).
+
+## Reset values
+
+Established (datasheet p. 13): there are no registers. After PDN rises the converter runs an analog initialisation cycle of 4129 LRCK periods (86 ms at 48 kHz) during which SDTO outputs zero data; in power-down SDTO is low (p. 3) and VCOM is at analog ground.
+
+## Bring-up sequence
+
+Established (datasheet pp. 11 and 13): hold PDN low once after power-up, with MCLK, SCLK and LRCK running, then release it. The part stays powered down until MCLK and LRCK arrive; it needs 4129 LRCK periods before the data are valid. If the clocks stop, PDN must be driven low. No driver sequence applies: the part has no host interface and the IRIX driver has no write path to an input converter (see the ICE1724 page).
+
+## Interrupts
+
+Not applicable: the part has no interrupt output (pin list, datasheet p. 3).
+
+## DMA and descriptor formats
+
+Not applicable: the part is a serial data source (SDTO with SCLK and LRCK); it has no bus master or descriptors. The controller's capture DMA is on [the ICE1724 page](../ice1724/README.md#interleaved-and-stereo-dma).
+
+## Byte order
+
+Established (datasheet pp. 3 and 11): output is 24-bit two's complement, MSB first, clocked out on the falling edge of SCLK; DIF picks MSB justified or I2S. A 16-bit mode exists at SCLK = 32 fs.
+
+## Error behaviour
+
+The part reports no error. Established (datasheet p. 11): without MCLK, SCLK and LRCK in normal operation it may draw excess current and misbehave, so the clocks must not be stopped while PDN is high. Output during initialisation is zeros, not an error (p. 13).
+
+## Timing and ordering
+
+Established (datasheet pp. 6 and 9 to 13): PDN pulse at least 150 ns; 4129 LRCK periods from PDN rising to valid data; SCLK period at least 160 ns; SCLK rising edge must not coincide with an LRCK edge; group delay 27.6 sample periods.
+
+## Revision differences
+
+The datasheet states the differences from the AK5353, with which it is pin compatible (p. 2): S/(N+D) 96 dB against 84, dynamic range 106 dB against 96, analog supply 4.5 to 5.5 V against 2.7 to 5.5, input resistance 15 kohm against 60, and pin 3 a no-connect instead of VREF. No revision of the AK5380 itself is documented; unknown whether the DM8's marking is the AK5380 (see the first paragraph), which would be settled by a board photograph.
+
+## Software expectations
+
+None: no shipped software reads or writes this part, and the IRIX driver reports a fixed input gain range of zero (first paragraph).
+
+## Audio data and arithmetic
+
+Established (datasheet pp. 6 and 15). The part samples at 64 fs and decimates; the output word is 24 bits, two's complement. A digital high-pass filter removes DC offset: -3 dB at 1 Hz (fs 48 kHz) or 2 Hz (96 kHz). The decimation filter passband is flat to 0.4479 fs (-0.005 dB), stopband from 0.552 fs at 80 dB, group delay 27.6 sample periods, zero group-delay distortion. The input range is nominally 0.6 times the analog supply, peak to peak, and inputs are single-ended biased to half supply through 15 kohm (48 kHz). Output is 24-bit data: the controller's capture path then shifts samples right by 8 (see the ICE1724 page).
+
+## Errata and driver workarounds
+
+No erratum is published in the datasheet held, and there is no driver, hence no workaround.
+
+## Board wiring
+
+Unknown: how the DM8 wires DIF, TTL, PDN and the line and microphone inputs, and whether the part is fitted; would be settled by a board photograph or the DM8 service parts list. The controller is expected to take its data on the capture data pin ([DM8 page](../dm8/README.md#checks-against-the-controller-datasheet)); the input range check there is inferred.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | Not applicable: the part has no control port or registers; DIF, TTL and PDN pins are its only controls (datasheet p. 3) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
+| interrupts | Not applicable: the part has no interrupt output (datasheet p. 3) |
+| DMA and descriptor formats | Not applicable: serial data source with no bus master; capture DMA is on [the ICE1724 page](../ice1724/README.md#interleaved-and-stereo-dma) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [Software expectations](#software-expectations) |
+| pixel formats and arithmetic | [Audio data and arithmetic](#audio-data-and-arithmetic) |
+| algorithms | [Audio data and arithmetic](#audio-data-and-arithmetic) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete

@@ -1,6 +1,8 @@
 # AKM AK4381 stereo DAC (DMediaPro DM8, inferred)
 
-Mode: **no-spec**. A stub: the part is never named in any shipped file read here.
+Also known as: the DM8's front-pair converter, serial-control chip 1 of the Revolution 7.1 design, AK4381VT (16-pin TSSOP).
+
+Mode: **spec-backed** for the part (AKM datasheet below); **no-spec** for the board: the part is never named in any shipped file read here, so its presence on the DM8 is inferred.
 
 - **Inferred.** Chip 1 of the DM8 driver's serial-control bus is an AK4381. The binary side is established: the IP35
   `mad_dd.o` writes registers 0 to 4 of a device with serial chip address 1 over GPIO (`mad_init_revolution`, `0x2b2c`;
@@ -9,4 +11,90 @@ Mode: **no-spec**. A stub: the part is never named in any shipped file read here
   programs an AK4381 as chip address 1 on the board whose PCI sub-device ID (`1412:3630`) the IRIX driver tests for. The part
   name rests on that sibling-board match, so it is inferred, not established. Full register tables and the bus protocol:
   [../ice1724/README.md](../ice1724/README.md).
-- **Unknown.** Register field meanings; the vendor datasheet is not held. A public AKM datasheet would settle them.
+- **Established (datasheet).** The fixed chip address of the AK4381's control frame is `01` (datasheet p. 16), which is the chip address the driver uses for chip 1. That is consistent with the part identity above; it does not show the DM8 board carries an AK4381.
+- Register fields, reset values and timing below come from the held datasheet (AKM AK4381, document MS0152-E-00, 2002/5, 22 pages; page numbers are the printed ones).
+
+## Register map
+
+Established (datasheet pp. 16 to 18). The control port is write-only, five registers, addresses 05H to 1FH must not be written:
+
+| Addr | Name | D7 | D6 | D5 | D4 | D3 | D2 | D1 | D0 |
+|---|---|---|---|---|---|---|---|---|---|
+| 00H | Control 1 | ACKS | 0 | 0 | DIF2 | DIF1 | DIF0 | PW | RSTN |
+| 01H | Control 2 | DZFE | DZFM | SLOW | DFS1 | DFS0 | DEM1 | DEM0 | SMUTE |
+| 02H | Control 3 | 0 | 0 | 0 | 0 | 0 | DZFB | 0 | 0 |
+| 03H | Lch ATT | ATT7 to ATT0 | | | | | | | |
+| 04H | Rch ATT | ATT7 to ATT0 | | | | | | | |
+
+ACKS 1 selects automatic detection of the master clock ratio (DFS ignored); DIF2 to DIF0 pick the input format (table below); DFS1 to DFS0 give normal (00), double (01) or quad (10) speed; DEM1 to DEM0 `01` is de-emphasis off; SMUTE 1 soft-mutes both channels; DZFE, DZFM and DZFB control the two zero-detect output pins (enable, AND the channels, invert polarity). Attenuation is `20 log10(ATT / 255)` dB, with 00H a mute (pp. 17 and 18).
+
+## Audio data and arithmetic
+
+Established (datasheet pp. 10 to 13). Serial input is MSB first, two's complement, latched on the rising edge of BICK. DIF2 to DIF0 select 16-bit LSB justified (000), 20-bit LSB justified (001), 24-bit MSB justified (010, the default), 24-bit I2S (011) or 24-bit LSB justified (100). The digital attenuator is linear in amplitude, 256 steps, 0 dB to about -48 dB and mute; a change moves one level per 4 LRCK cycles at normal speed (8 double, 16 quad), so a full 255-to-0 move takes 1020 LRCK cycles. Soft mute ramps the output to minus infinity over the same transition time and back. The interpolation filter is 8x, sharp or slow roll-off by SLOW. Zero detect raises DZF after 8192 LRCK cycles of zero input on a channel.
+
+## Reset values
+
+Established (datasheet pp. 17 and 18): PDN low sets 00H = `0x8b` (ACKS 1, DIF `010`, PW 1, RSTN 1), 01H = `0x02` (de-emphasis off), 02H = `0x00`, 03H and 04H = `0xff` (0 dB). Clearing RSTN or PW does not initialise the registers (p. 16); only PDN does. After PDN rises the part is in automatic clock-detect mode (p. 9) and stays in power-down until MCLK and LRCK arrive (p. 14).
+
+## Bring-up sequence
+
+Established (datasheet pp. 9, 14 and 16): bring PDN low after power-up with MCLK, BICK and LRCK present, release it, then write the control registers; writes are inhibited while PDN is low or MCLK is absent. A change of MCLK frequency or of DFS needs a reset by PDN or RSTN.
+
+Software expectation (IRIX 6.5.30 `mad_init_revolution`, values on [the ICE1724 page](../ice1724/README.md#converters-on-the-gpio-port-revolution-path), decoded here against the datasheet): register 0 `0x0c` (manual clock mode, 24-bit I2S, PW and RSTN clear), register 1 `0x03` (de-emphasis off, soft-mute on, normal speed), register 2 `0`, both attenuators `0xff`, then register 0 `0x0f` to release the part. Register 1 carries `0x0b` for 60 to 120 kHz and `0x13` above (double and quad speed, mute still set), and the driver clears SMUTE to unmute.
+
+## Interrupts
+
+Not applicable: the part has no interrupt output. Its only status outputs are the zero-detect pins DZFL and DZFR (datasheet pp. 2 and 13); how the DM8 connects them is unknown (see board wiring).
+
+## DMA and descriptor formats
+
+Not applicable: audio enters on a serial data pin (SDTI, with BICK and LRCK); the part has no bus master and no descriptors (datasheet p. 2).
+
+## Byte order
+
+Established (datasheet pp. 10 and 16): audio data are MSB first. The control frame is sixteen bits, MSB first: chip address (2 bits, fixed `01`), read/write bit (fixed 1, write only), register address (5 bits), data (8 bits). The part latches on the rising edge of CCLK and applies the write on the rising edge of CSN.
+
+## Error behaviour
+
+Established (datasheet pp. 9 and 16): a write while PDN is low or MCLK is absent is inhibited, and the port has no acknowledgement or read path to say so. Without MCLK, BICK and LRCK in normal operation the part may draw excess current and behave unpredictably. Click noise occurs at PDN and RSTN edges. Unknown: what a write to 05H to 1FH does, the datasheet only says it must not be done; would be settled by a bench write and read-back of the output, since the port has no read path.
+
+## Timing and ordering
+
+Established (datasheet pp. 6 and 15): CCLK period at least 200 ns, CCLK high and low at least 80 ns, data setup and hold 40 ns, CSN high at least 150 ns, CSN fall to CCLK rise 50 ns and CCLK rise to CSN rise 50 ns; PDN pulse at least 150 ns. RSTN takes 3 to 4 sample periods to reset internal timing and 2 to 3 to release. Software expectation: the IRIX bit-banging holds each clock phase for about 1 microsecond (see the ICE1724 page), which meets the 200 ns period.
+
+## Revision differences
+
+Unknown: whether other revisions of the AK4381 differ in registers or timing; the only datasheet held is MS0152-E-00 (2002/5). The datasheet names the AK4382A as pin compatible (p. 1) and says nothing about its registers. Would be settled by a later AKM datasheet revision or the DM8 part marking.
+
+## Software expectations
+
+IRIX `mad_dd.o` (IP35 build) treats the part as write-only serial chip 1: the register writes and the unmute under bring-up, an attenuator write per channel, and the soft-mute bit through `mad_i2s_mute`. Linux `revo.c` programs the same chip at address 1 on the same card family. Both are software expectations.
+
+## Errata and driver workarounds
+
+No erratum is published in the datasheet held. The IRIX driver rewrites the converter registers on each sample-rate change (ICE1724 page), which fits the datasheet's rule that a DFS change needs a reset.
+
+## Board wiring
+
+Software expectation (public Linux Revolution 7.1 table and the IRIX driver, see [the ICE1724 page](../ice1724/README.md#gpio-pins-and-the-converter-bus)): the converter's serial clock is GPIO 1, data GPIO 3, chip select GPIO 5 (active low), mute GPIO 22. The front pair is probably on `PSDOUT0` ([DM8 page](../dm8/README.md#checks-against-the-controller-datasheet), inferred). Unknown: the DZF and PDN connections and the analog output stage on the DM8; would be settled by a board photograph or schematic.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register map](#register-map) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
+| interrupts | Not applicable: the part has no interrupt output; the zero-detect pins are the only status outputs |
+| DMA and descriptor formats | Not applicable: audio arrives on a serial pin; the part has no bus master (datasheet p. 2) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [Software expectations](#software-expectations) |
+| pixel formats and arithmetic | [Audio data and arithmetic](#audio-data-and-arithmetic) |
+| algorithms | [Audio data and arithmetic](#audio-data-and-arithmetic) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
