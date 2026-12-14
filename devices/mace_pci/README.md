@@ -104,7 +104,7 @@ The error flags and the address register, what sets them and what each interrupt
 
 - A master abort on a configuration cycle sets flags 31, 19 and 20 and captures the configuration address; clearing 31 clears 19. Bits 20 and 21 and the address stay but are invalid until the next error.
 - An illegal transaction size to any of the six registers may give unexpected results and sets flag 27.
-- A read of an unlisted offset in the 524 KiB block returns all ones in every byte lane and a write is discarded.
+- A read of an unlisted offset in the 512 KiB block returns all ones in every byte lane and a write is discarded.
 - The error address is valid only while one of flags 16 to 19 is set.
 
 Software expectation: IRIX treats a master abort on configuration as the normal outcome of an empty slot and drops it without a message; it reads an all-ones configuration word as "no device".

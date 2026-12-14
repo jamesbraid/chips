@@ -34,7 +34,7 @@ Sources:
 | Block | Physical base | Grade |
 |---|---:|---|
 | MACE register window | `0x1f000000` | established ([mace] 181, primary address map) |
-| PCI host bridge control | `0x1f080000`, 524 KiB, six registers | established ([mace] 161, 181) |
+| PCI host bridge control | `0x1f080000`, 512 KiB (`0x1f080000` to `0x1f0fffff`), six registers | established ([mace] 161, 181) |
 | Peripheral controller | `0x1f300000` | established ([mace] 181) |
 | External ISA I/O | `0x1f380000` | established ([mace] 181) |
 | Serial port 1 (COM 1) | `0x1f390000` | established ([mace] 133, ISA base plus `0x10000`) |
@@ -251,6 +251,9 @@ revisions. The MACE 2.0 register readback is 1 (see `devices/mace_pci/registers.
   that DMA data is visible in memory. This applies to PCI storage DMA and to any
   MACE DMA engine (established, [mace] 179). The rule does not settle the
   byte-swap view above.
+- MACE reports each input's level change to CRIME, which does not latch the level (established, [mace] 179; CRIME 1.5
+  specification PDF pp. 110 to 111). A PCI device's cause such as the AIC-7880's must therefore be acknowledged at that
+  controller before the MACE and CRIME levels fall (inferred from the non-latching rule).
 - A timer interrupt is acknowledged by writing its compare register. That is established
   ([mace] 147). That RTC and UART interrupts are acknowledged in those devices,
   after which the peripheral group falls, is inferred: the specification names
