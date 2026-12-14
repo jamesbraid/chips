@@ -5,6 +5,9 @@ SGI-branded OEM drives ship with, and what does IRIX do about it. How the shippe
 commands is on [the IP35 kernel page](../../software/kernel/ip35/scsi-disk-write-cache.md); this page adds what IRIX source and fx
 show, and the shipped default.
 
+Also searched as: SGI disk drive, `SGI IBM DCHS04Y`, write cache enable, WCE, SCSI mode page 0x08, `fx` drive
+parameters, "drive buffered writes", SYNCHRONIZE CACHE, FUA.
+
 ## Short answer
 
 - **Shipped default: write cache off (WCE=0), inferred.** The one SGI-branded drive with a posted `fx` listing, an IBM DCHS04Y
@@ -18,7 +21,7 @@ show, and the shipped default.
 - **IRIX never turns it on or off by itself, and never flushes it.** Neither the IRIX 6.5.7 disk driver source nor the shipped
   6.5.30 driver builds SYNCHRONIZE CACHE, FUA or DPO, or touches page `0x08`. The driver's only mode-page traffic is
   program-supplied (the pass-through sense and select requests) and its own sense of the control page (`0x0a`, queueing) and all
-  pages (`0x3f`) at open. Established (IRIX source, the disk driver's request templates and its pass-through sense and select
+  pages (`0x3f`) at open. Software expectation (IRIX source, the disk driver's request templates and its pass-through sense and select
   cases; shipped-binary confirmation on the kernel page above).
 
 ## How the drive shows up
@@ -33,18 +36,18 @@ IRIX source, the `fx` disk utility's SCSI parameter code:
 
 - **Reads it.** `fx` senses the SCSI-2 caching page (`0x08`) as current, changeable and default values and prints the
   "parameters" display: "Drive buffered writes enabled" or "disabled" from WCE, "Drive readahead" from the read-cache-disable
-  bit, prefetch lengths and the segment count. Established.
+  bit, prefetch lengths and the segment count. Software expectation (IRIX source).
 - **Writes it, only on the user's command.** The expert-mode drive-parameter editor asks "Write buffering" and writes the answer
   into WCE with a MODE SELECT of the caching page. The same editor also offers the queueing depth, which `fx` stores in the
-  label; WCE is not stored in the label, only in the drive. Established.
+  label; WCE is not stored in the label, only in the drive. Software expectation (IRIX source).
 - **Restore-defaults sends the manufacturer's defaults, not SGI's.** `fx` has a function that senses each supported page with the
   "default" page-control value and selects it back. Its own comment says the manufacturer defaults "might be different than the way SGI
   ships the drives", and the menu data deliberately gives no "create parameters" item so people do not end up with the
   manufacturer defaults by accident. So SGI set drive parameters at the factory, and a drive's default page is not guaranteed to
-  equal the shipped state. No table of SGI values for any drive, and no per-vendor WCE default, exists in the source. Established
-  for the code; the values are unknown from source.
+  equal the shipped state. No table of SGI values for any drive, and no per-vendor WCE default, exists in the source. Software
+  expectation for the code; the values are unknown from source.
 - **Never sets WCE on its own during label or format.** No path in the code writes the caching page except that editor and the
-  restore-defaults function above. Established for the IRIX 6.5.7 source (shipped `fx` binary not re-read).
+  restore-defaults function above. Software expectation, from the IRIX 6.5.7 source (shipped `fx` binary not re-read).
 
 ## What a drive model should do
 
@@ -54,3 +57,48 @@ write buffering ever had. Software expectation for the guest; the drives' own pa
 
 Unknown: the WCE default of the particular Octane, Origin 300 and Fuel OEM drive models, would be settled by an `fx` label, show,
 param listing from a stock disk of each, or the OEM drive manuals.
+
+## Mode page fields
+
+The bit this page is about is in the caching mode page `0x08`: byte 2 bit 2 is WCE (write cache enable) and bit 0 is
+RCD (read cache disable) (software expectation: Linux `drivers/scsi/sd.c` reads them as `buffer[offset + 2] & 0x04`
+and `& 0x01`, at the `references/linux` pin `db2ddb871435`). The SCSI command standard that defines the page is
+not held here. The control page `0x0a` and the all-pages request `0x3f` are the ones IRIX senses at open (see Short
+answer). Whether each drive model's page layout matches is unknown; an `fx` parameter listing from one would settle it.
+
+## Reset values
+
+Unknown: the power-on value of WCE on each OEM drive model. The shipped default is inferred off (see Short answer),
+and the drive's own default page may differ from what SGI shipped (see what `fx` does with the bit). Would be
+settled by an `fx` parameters listing from a stock disk of each model, or the OEM drive manual.
+
+## Bring-up sequence
+
+IRIX opens the drive, senses the control page and all pages, and never writes the caching page itself (software
+expectation; see Short answer). A drive model needs no initialisation sequence beyond answering those senses.
+
+## Errata and driver workarounds
+
+None recorded. The two caveats on this page are that IRIX issues no flush (SYNCHRONIZE CACHE, FUA, DPO) and that
+`fx`'s restore-defaults sends the manufacturer's defaults, not SGI's (both software expectation, above).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Mode page fields](#mode-page-fields) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
+| interrupts | Not applicable: a SCSI drive signals completion on the bus, and the interrupt belongs to the host adapter |
+| DMA and descriptor formats | Not applicable: the drive has no host-memory DMA; the host adapter's DMA is on its own page |
+| byte order | Not applicable: the bits this page covers are single bits in one byte |
+| error behaviour | [What a drive model should do](#what-a-drive-model-should-do) |
+| timing and ordering | [What a drive model should do](#what-a-drive-model-should-do) |
+| revision differences | Unknown: the WCE default of each OEM drive model and firmware revision; would be settled by an `fx` parameters listing from a stock disk of each model |
+| software expectations | [Short answer](#short-answer) and [What `fx` does with the bit](#what-fx-does-with-the-bit) |
+| pixel formats and arithmetic | Not applicable: a disk drive carries no pixel data |
+| algorithms | Not applicable: the page covers one configuration bit, not a computation |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | Not applicable: this page covers drive firmware behaviour, not a board; the SCSI bus wiring is on each host board's page |
+
+Checklist: complete
