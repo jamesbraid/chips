@@ -37,6 +37,17 @@ reading of software expectations, a sibling platform or a driver constant), **un
   read at torvalds/linux commit `4d856f72c10e`, the commit chips pins as `linux-5.3`.
   Items marked as not re-read cite an older Linux revision that was not checked here.
 
+- **Linux 2.4 and master:** the linux-mips tree, branch `origin/linux-2.4` at `8ef7d46c94d5` (SGI-authored
+  Itanium Altix I/O code, GPL) and `origin/master` at `c9bace5bce3e`. Where a line below cites
+  `arch/ia64/sn/io/sn2/...`, `include/asm-ia64/sn/...` or `klconflib.c` at `c9bace5bce3e`, it is one of these
+  two revisions, named in the sentence.
+- **OpenBSD:** the OpenBSD SGI port at `2df91d80c104` (`sys/arch/sgi/xbow/xbow.c`,
+  `sys/arch/sgi/include/mnode.h`).
+- **Not a source:** *Partitioning Guide for Systems That Contain Cx-bricks*, `007-4426-001`, was searched in
+  full text and does not mention the PX-brick, so it says nothing about PX-brick module identity.
+- No manual cited here states a PIC silicon revision, register value, schematic or L1 message for the
+  PX-brick. The separate Bridge, XBridge and Crossbow specifications were not used.
+
 ## Enclosure
 
 Established (ADD pp. 1, 4, 6 to 7, 19): a 4U rack enclosure powered from +48 VDC through a rear
@@ -110,12 +121,30 @@ links, so this does not give the link count. The 400 and 600 settings are not ti
 
 ### Predecessor comparison (does not transfer)
 
-The P-brick drawing (`007-4311-002` Figure 3-14, p. 32) has the same middle-hub shape, with two
-parallel links to each outer XBridge. `108-0240-002` Figure 2-24 labels the P-brick's middle
-ports: its port C reaches the upper ASIC. The PX-brick drawing sends port C to the lower PIC.
-Either the PX-brick halved its internal links or the addendum simplifies them. No cited source
-says which, so the link count and port pairing stay **unknown**. The addendum does not say whether
-the PX-brick has a P-brick-style host interface card. That is **unknown**.
+The P-brick drawing (`007-4311-002` pp. 31 and 32, Figure 3-14) shows the same middle-hub shape: three
+XBridge ASICs, six PCI buses, two Xtown2 ports A and B that reach C-bricks through host interface cards,
+800 or 1200 MB/s per port, twelve 33 or 66 MHz slots, with two parallel links between the middle XBridge and
+each outer XBridge. `108-0240-002` p. 2-30 says the middle XBridge is the Crosstown2 interface for the other
+two, and Figure 2-24 (p. 2-31) labels the links: middle ports D and C to the upper ASIC's ports D and 8, and
+middle ports 9 and 8 to the lower ASIC's ports 8 and D (see [pbrick.md](pbrick.md)). So on the P-brick the
+middle port C reaches the upper ASIC, while the PX-brick drawing sends port C to the lower PIC. The PX-brick
+drawing also shows ports A and B on the middle ASIC itself without a separate host interface card. The
+addendum lists two enhancements over the P-brick, PCI-X support and InfiniteReality connectivity (p. 1), and
+does not mention host interface cards. Either the PX-brick halved its internal links or its addendum draws
+them simplified; no cited source says which, so the link count and port pairing are **unknown**, and whether
+the PX-brick has host interface cards is **unknown**. This is evidence about a different chip and does not
+transfer.
+
+The block diagram is a drawing only: it carries no widget numbers, port encodings, link widths, link
+counts or traffic-direction arrows other than the two double-headed internal links (established from the
+figure). The IX-brick addendum `007-4604-001` Figure 2 (p. 4), the L1 guide's `ioport` example and the
+later manuals' figures were read as extracted text, not rendered.
+
+Compare the PIC chip as it sits in the Origin 350 compute module ([PIC page](../../devices/pic/README.md)):
+one PIC presents two bridge heads at widget offsets `0` and `0x800000`, each with its own PCI bus. That
+agrees in shape with one PIC driving two buses here. It does not establish that the three PICs in this
+brick use the same head offsets or that bus 1 is the first head of its PIC. Bus-to-head and
+slot-to-device numbering are **unknown** until a PCI tree from a PX-brick is available.
 
 ### Bus-to-PIC mapping (software expectation)
 
@@ -190,6 +219,38 @@ the PIC description in [pic.md](../../devices/pic/facts-outside-census.md) appli
 names no on-board device in the PX-brick. A PCI tree from a populated brick, with slot positions,
 would settle the wiring and strapping.
 
+### Slot numbering and base I/O hints in public drivers (software expectation)
+
+Inferred from the Linux tree at `8ef7d46c94d5`, not from a hardware source:
+
+- A PIC is one widget carrying two buses. The comment in `arch/ia64/sn/io/sn2/pcibr/pcibr_dvr.c` (near
+  line 1282) reads "PIC has 2 busses (thus resulting in 2 pcibr_soft structs under 1 widget)".
+- For the PX-brick, the IX-brick and a third brick type the same file (near line 1156) numbers device slots
+  0 and 1 on each bus (`bs_first_slot = 0`, `bs_last_slot = 1`), against slots 1 and 2 on the P-brick.
+  These are the driver's slot indices, not PCI device numbers: the PIC's own configuration window offsets
+  device slots by one (see [bridge-family.md](../../devices/bridge/family.md)), so a driver slot index of 0
+  does not mean PCI device 0.
+- The driver widens bus 1 to four device slots when the base I/O board flag is set in the board list, and
+  the read-response-buffer code comments that the base I/O card sits "in the PXBrick (bus1, slot1)". The code
+  path is shared with the IX-brick, so this is not evidence that a PX-brick carries a base I/O board; the
+  addendum names none.
+- The brick table `io_brick_tab` in `arch/ia64/sn/io/sn2/ml_iograph.c` is identical for the IX-brick and
+  the PX-brick: for the PX-brick it lists widgets `0xc`, `0xd` and `0xf` with buses 1, 5 and 3 and zero for
+  the other widgets 8 to 15. That fits three PICs whose first buses are 1, 5 and 3 and the addendum's bus
+  pairs 1 and 2, 3 and 4, 5 and 6. It is the software's map for an Altix host and gives no head offsets.
+- OpenBSD at `2df91d80c104` (`sys/arch/sgi/xbow/xbow.c`) probes a PX-brick with the P-brick widget order
+  `0x09, 0x08, 0x0f, 0x0e, 0x0c, 0x0d, 0x0a, 0x0b`. The order was written for XBridge-style widgets and is
+  weak evidence for PICs.
+
+None of this establishes widget IDs, head offsets or IDSEL wiring for the PX-brick on an Origin 3000. The
+IX-brick, by contrast, carries an IO9 board in its leftmost slot, which the IX-brick addendum says is
+unavailable for cards (`007-4604-001` pp. 1 to 3); the PX addendum names no on-board device.
+
+The same L1 request codes `0x2001`, `0x2002` and `0x2003` ("power up", "power down" and "reset" a PCI slot or
+bus) appear in the Linux tree at `8ef7d46c94d5` (`include/asm-ia64/sn/ksys/l1.h`). That names a published
+request for slot power; it does not say the PX-brick implements it, and the chips request table's reading of
+`0x2001` as system reset (see "Slot power request codes (not imported)" below) is why they are not imported.
+
 ## L1 and management
 
 Established (ADD pp. 4, 6): the PX-brick has an L1 controller with a display. It powers on
@@ -213,6 +274,16 @@ Inferred from the Linux IA-64 SN headers (checked at the pinned commit):
 - The module type `MODULE_PXBRICK` is `9` (`arch/ia64/include/asm/sn/module.h`).
 - The L1 brick-type response `L1_BRICKTYPE_PX` is `0x23`, the character `#`
   (`arch/ia64/include/asm/sn/l1.h`).
+- OpenBSD at `2df91d80c104` defines `IP27_BRD_PXBRICK` as the brick class plus `0x06` in
+  `sys/arch/sgi/include/mnode.h`, the same low value as Linux's `KLTYPE_PXBRICK`. A Linux tree and an OpenBSD
+  tree agree on that low value, so it is held with moderate confidence; both are software trees that may share
+  constants, and the agreement is not a hardware measurement. The `0x23` response code and the LCD letter rest
+  on the Linux tree alone.
+- A comment in the Linux tree at `c9bace5bce3e` (`arch/ia64/sn/kernel/klconflib.c`) says the brick shows as
+  `101#17` in the brief form and `101p17` on its LCD, so the LCD uses the P-brick letter. At that revision
+  `format_module_id` in the same file maps `L1_BRICKTYPE_PX` to the P-brick letter, and a 2004 note in the
+  comment block makes the brief form identical to the LCD form, so both print `p` and `101#17` describes the
+  earlier brief form. The LCD letter therefore rests on that code as well as the comment.
 
 Those are software constants. The L1 brick-type code is what software expects the brick to
 answer, and this page cites no capture of a PX-brick's actual reply. The brick's module identifier letter is a
@@ -221,6 +292,9 @@ answer, and this page cites no capture of a PX-brick's actual reply. The brick's
 the character the brick's LCD shows. The figure is a drawing, and the same guide's Figure 2-3 is mislabelled; the Linux
 code is a software expectation. Both are graded **inferred**, and what a real LCD shows is **unknown**. The L1 guide's table
 has no PX entry, and its `p` is the P-brick.
+
+Inferred, untested: because the L1 guide's brick-letter table has no PX entry and its `p` is the P-brick, a
+PX-brick may appear to the L1 guide's `config` command as a `p` brick.
 
 Unknown: L1 controller revision, board-area data, the real identity reply, request and reply
 encodings, how the L1 reaches the compute brick's L1, and the slot-power control path.
@@ -233,6 +307,24 @@ A Linux IA-64 header, at a revision not re-read here, names `0x2001`, `0x2002` a
 sent by the Origin 3000 kernel, with an established grade. The two readings disagree about one
 value, so neither is imported here. The mapping from these codes to the PX-brick's slot power is
 **unknown**.
+
+## IRIX 6.5.30 and PROM 6.210 handling
+
+Software expectation throughout: read from the compiled IRIX 6.5.30 IP35 kernel objects and the stock PROM
+6.210 payload by disassembly, symbol and relocation tables. It says what the software expects, not what the
+hardware does. Not independently reviewed. Only the strings `PXbrick` and `Unknown bricktype` were re-checked in the
+6.5.30 IP35 kernel; the rest comes from an earlier disassembly and was not re-derived.
+
+- **Letters.** `#` is the PX-brick letter, and `E` converts to it. The module class is `p` (`001pNN`), the
+  hardware-graph name is `PXbrick`, the PROM board type is `0x76` and the PROM expects 600 MHz on the I/O
+  port. When the node's board records carry the local-master I/O flag, the kernel reports the brick as an
+  IX-brick (`=`, see [ixbrick.md](ixbrick.md)); the PROM rewrites a `0x76` record as `0x77` on one path,
+  inferred to be that same case.
+- **Widget to bus.** Widgets `0xc`, `0xd` and `0xf` are buses 1, 5 and 3, each PIC's second bus one higher
+  (so 2, 6 and 4), and widget `0xe` has no bus, the same as the IX-brick row.
+- **Buffer allocation and reset.** The PIC attach sets an initial buffer-allocation range of devices 0 to 1
+  and a reset limit of 1 on each bus. The PIC's slot scans run over a fixed 0 to 3 regardless; the per-letter
+  pair feeds only the initial read-response buffer allocation, not discovery.
 
 ## InfiniteReality pipe support
 
@@ -249,6 +341,9 @@ a PIC port, which InfiniteReality board set is meant, how the brick presents it 
 brick, and which slot or bus it uses. The N-brick and G-brick route in `007-4264-002` p. 9 does not
 describe this brick. No InfiniteReality attachment is described, and none may be implied.
 
+Figure 4 also shows the power switch, the two LEDs and two unlabelled features at the upper-left and
+lower-left corners of the rear panel (established as drawn; their function is **unknown**).
+
 ## Unknowns summary
 
 | Unknown | What would settle it |
@@ -262,3 +357,6 @@ describe this brick. No InfiniteReality attachment is described, and none may be
 | Hot-plug behaviour under IRIX and Linux | A test with a certified driver and a documented power command |
 | L1 identity reply and request encodings | An L1 console capture from a PX-brick |
 | What carries the InfiniteReality pipe | A PX-brick manual page, or a populated Onyx 3000 inventory |
+| Whether the PX-brick has P-brick-style host interface cards | A card drawing, an addendum revision or a link capture |
+| Function of the two unlabelled features at the rear panel's upper-left and lower-left corners | A rendered figure at higher quality, or a photograph of a brick |
+| Whether `PX` appears to the L1 `config` command as a `p` brick | An L1 `config` capture from a system with a PX-brick |
