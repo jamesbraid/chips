@@ -256,6 +256,89 @@ shipped binary; none is a hardware measurement.
 - Board wiring. The unit is inside the Bedrock; its pins are the two processor buses. The mapping of slot A and B and
   interface 0 and 1 to processors is under [Processor identity and presence](#processor-identity-and-presence).
 
+## IRIX graphics flow control, interrupt programming and page migration
+
+Rating: software expectation, from IRIX 6.5.30 disassembly (the generic graphics flow-control module, SHA-256
+`2908dd361cfa0ac90885ee35563674f7f07cb891e363d28b127e7a2316a01850`; the Odyssey flow-control module, SHA-256
+`c4c87485c608dea4531f8fbcaeaa9bd2d16dae279bf381da1bad9db8de837d62`; the kernel relinked with the Odyssey driver) and the
+public header `hubpi.h` lines 105, 332-383, 1053-1057, 2025-2031, 2067-2077, 2108-2111, 2144-2155, 2188-2193 and 3925-3930.
+Offsets in this list are offsets inside those modules. Board-register items (Odyssey `0x101c` and so on) belong on the Odyssey page.
+
+- Page layout: the graphics page register has the page address at 39:17 and enable at bit 40. Attach writes the page
+  with bit 40 (module offset `0x5ec`); detach writes `0xdeadbabe` (`0x748`).
+- Credit counter access: the credit-count routine (`0x4ec`) loads from the local form `0x9200000001000000 + 0x308 + 0x28 * slot`
+  and shifts left 3. The slot is bit 0 of the per-CPU byte at `0x528`, which comes from the kernel's CPU-slice routine
+  (`0xc00000000029336c`).
+- Attach writes bias 0 (`0x5b4`), then the saved count to the counter (`0x5d0`), and writes the bias at the attach-finish
+  routine (`0x6a4`). Detach zeroes the bias (`0x73c`), saves the counter (`0x768`, `0x76c`) and zeroes the interrupt
+  counter (`0x750`).
+- Sizing: total = byte size / 8, at most 256 (`0x320`), bias 68 (`0x2f0`). Odyssey passes 8 x `odyssey_dwcredits` (100 as
+  shipped) or `0x800` bytes depending on board type (kernel `0xc000000000471a2c` to `0xc000000000471a9c`), giving 100 or
+  256 credits with bias 68 (IP30 uses 256 and 69).
+- Wait loop: the Odyssey await-returned-credits routine (`0xbc`), called before 31 command-issue sites, waits while the
+  count is below the bias for up to 25000 x 1 us (`0x108`) and exits at once if the hold flag at board structure `+0x68`
+  is set (`0x114`). If the count exceeds the total (`0x16c`) it logs "Credits stuck above maximum". Failure is "gfx credits
+  below bias": raise priority, detach, tear down, reset flow, reattach. The KONA equivalent has the same shape with 1000
+  polls.
+- Init writes 20000 to both interrupt compares (`0x128` and `0x150`, through the node-named window) on PI0 and PI1 of every
+  node and zeroes credit mode (`0xe8`, `0x108`).
+- Interrupt plumbing: the connect routine attaches pending0 bit 1 + slot (kernel `0xc000000000060d88`) to the delayed
+  high-water prehandler. Detach clears bit 1 + slot through the local pending-modify register and reads pending0
+  (`0x758`). The map entry is written at attach (`0x648`: slot, interface = slice bit 1, node, widget) and zeroed at detach
+  (`0x6c4`).
+- Odyssey high-water handler (`0x370`): the hold flag is at `+0x68`. The "ignoring high water interrupt after abnormal
+  teardown" path zeroes the bias register, clears the pending bit through `0x90` and reads pending0 (`0x510` to `0x57c`).
+  Otherwise it rechecks the count up to 10 times 1 us apart (`0x3e0`), sets the hold flag, forces a reschedule (`0x434`
+  to `0x44c`) and arms a 1500-tick timer (`0x614`; 15 s at 100 Hz, inferred). It writes `0x200` to flag-clear `0x101c`
+  (`0x468`), reads FIFO status `0x1064` and, if bit 17 is set, writes `0x200` to flags `0x1014` (`0x500`). It enables
+  low-water with `0x200` to `0x1034` (`0x498`). The low-water handler is `0x584` (disables through `0x103c`); the FIFO
+  timeout (`0x67c`) logs "odsy: board %d - CFIFO timeout". Slack (total minus bias) is 32 for 100/68 and 188 for 256/68.
+  Status bit 15 is CFIFO_HW, 16 CFIFO_MT, 17 CFIFO_LW; flags bit 9 is CFIFO_LW_FLAG. The Odyssey retrace limit is 300
+  retraces, then a forced swap at 301.
+- Inferred: credit sizing is "acknowledge on FIFO accept". Unknown: counter wrap or signedness (the header's interrupt-counter
+  comment suggests signed; IRIX compares unsigned), the interrupt counter's clock or rate (20000 has no known duration),
+  and which of the bias test and the interrupt counter raises pending0 bit 1 + slot (the handler name suggests the counter;
+  inferred). The header comments disagree ("below bias" against "at or below").
+- Interrupt connect (`0xc00000000005f308`): a modify write of the level (bank 0 is 0-63, bank 1 is 64-127, bit 8 clear) to
+  `0x90` of the processor's own interface, a read of `0x98`, then a store of the software mask to the mask register. Mask
+  and unmask (`0xc00000000005f7f4`): masking reads back until equal, unmasking does not. The interface comes from slice
+  bit 1 (`+0x200000`); the slot from bit 0 (`0xa8`/`0xb0` slot A, `0xb8`/`0xc0` slot B).
+- Boot clear (`0xc0000000000610d8`): zero four masks per interface in the order `0xa8`, `0xb8`, `0xb0`, `0xc0`, then read
+  pending `0x98` and `0xa0` and clear each set bit through a modify write to the calling processor's own first interface
+  (`0x9200000001000090`), reading back `0x9200000001000098`. One caller at `0xc000000000065f54`, in the routine starting at
+  `0xc000000000065f0c`, once per compact node. The reserve table (`0xc000000000060f04`) walks from the node's first
+  processor and ends at the first disabled, other-node or beyond-count processor; one table per interface.
+  Unknown: whether the modify register reaches another interface's or node's pending state.
+- Page migration on the IRIX side: 6.5.10 to 6.5.16 connect a per-node handler to the first enabled processor and enable
+  bit 3 in that processor's pending0 mask only. The migration path never writes pending-modify `0x90` (it touches only the
+  candidate and threshold registers). 6.5.17 empties the handler; 6.5.30 keeps level 3 reserved but connects nothing. See
+  the register-level sequence on [the memory page](../bedrock_md/README.md#page-migration).
+- Processor-enable stores: the PROM writes zero only to disable a partner that fails its liveness test (listing
+  `0x1fc68944`, `0x1fc69328`, `0x1fc693d8`, and the monitor command routine `0x1fc64300` at store `0x1fc64588`). The
+  liveness post value `0x24` is written to each processor's own real-time compare (first write `0x1fc69274`). Established
+  as disassembly; the role is inferred.
+- Observed: an IP45 with two CPUs fits slices A and C, giving PI0/A and PI1/A (Nekonomicon thread 16726611, PROM 6.210,
+  IRIX 6.5.29m).
+- NMI and real-time consumers (software expectation): the Linux IP35 series stores 1 under an undefined REAL_NMI_SIGNAL, and
+  its patch 14 ("address a CPU's own PI for NMI, IPI and RT counter") uses `+0x200000` for PI1. Real-time counter
+  consumers: OpenBSD `ip27_machdep.c` 104-114 and 1147, `ip35-timer.c` 37-45, 68, 133-140 and 171-177, `ip35-init.c` 29-49,
+  `ip35-irq.c` 43-73 and 171. The counter rate is 1.25 MHz (`sn1/ip27config.h` lines 50 and 245, `freq_rtc` line 62, boot
+  window offset `0x60`, OpenBSD `ip27.h` 74-90).
+- Consumer defects, not specifications: linux-ip35 clears a bank-1 interrupt with a bank-0 value (`ip35-irq.c` line 171);
+  the Itanium error handler writes complemented masks to the modify register (`error.c` 74-177).
+- Error layout from the headers (`hubpi_next.h` 109-151, 33-34, 257-266; `hubpi.h` 3552-3559, 2566-2647): status 0 is bit 63
+  valid, 62 overrun, 61:25 address, 24:17 command, 16:6 supplemental, 5:3 request number, 2:0 type. The error stack size is
+  `4096 << (size - 1)` and 0 disables it; the stack address is 32:3. The nack count is 19:0 with enable at 20 and compare
+  19:0. Pending: bits 0-23 are pairs with B even and A odd, bits 25-34 are reversed, bit 24 is uncorrectable memory.
+- IRIX bus-error step table: PI error status 0/1 slot A at `0x430`/`0x440`, slot B at `0x450`/`0x460`, clear aliases A
+  `0x448` and B `0x468`, error stack addresses A `0x418` and B `0x420`. It then reads the I/O interface translation entries,
+  outbound access `0x400110` and misc error mask `0x4001e8` bits 0 and 4. Pending `0x400` bit 21 (slot A) and bit 20 (slot
+  B), the uncached-uncorrectable pair, are written back to clear. The address compare is status0 61:25 shifted left 3
+  against the faulting physical address. The network interface is checked first. The wider chain is in
+  [the Bedrock overview](../bedrock/README.md).
+- Resets: the toml's graphics-block resets (credit counter `0x40`, bias `0x24`, interrupt compare `0x10000`, credit mode 1)
+  are PROM-register-table values, a software expectation about state the PROM leaves rather than measured chip resets.
+
 ## What is unknown
 
 - Reset values of every register. The header gives none.
