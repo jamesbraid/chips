@@ -442,8 +442,39 @@ The calling processor's own node number comes from a Hub register read, not from
 The board's module halfword at `0x0e` and slot byte at `0x0a` name the board in the hardware graph and in device paths. Established:
 
 - node-board vertices are `<module>/slot/<slot name>/<kind>`, where kind comes from the class nibble: `0x10` node, `0x20` or `0x80` I/O, `0x30` router (type `0x33` metarouter, `0x34` repeater router), `0x40` midplane, otherwise `unknown`. Read at `0xc00000000001e638` (IP27). Class `0x80` and type `0x34` are not in the class list above and exist only in this reader; which machine emits them is unknown;
-- the canonical device path of a component is `/hw/module/<module>/slot/<slot name>/<board name>/pci/<n>` on IP27 where *n* is the component's physical identifier with bit 4 cleared. Established. The IP35 builder was read by the repository to omit the slot name; that was not re-read here.
+- the canonical device path of a component is `/hw/module/<module>/slot/<slot name>/<board name>/pci/<n>` on IP27 where *n* is the component's physical identifier with bit 4 cleared. Established. The IP35 builder omits the slot name (re-read; see the next subsection).
 
+
+### Board vertex names and links in the shipped 6.5.30 kernels (software expectation, re-read where marked)
+
+The IP35 kernel's board-path routine (`0xc0000000000451f8`) names every board vertex `module/<module>/<kind>`, with the module from the
+board record's module halfword and no slot in the path; the IP27 kernel's routine (`0xc00000000001e638`) names it
+`<module>/slot/<slot name>/<kind>`. The kind comes from the board type byte at `+5`.
+
+| Board type byte | IP35 kind | IP27 kind |
+|---|---|---|
+| class `0x10` | `node` | `node` |
+| class `0x20` or `0x80` | `io` | `io` |
+| class `0x30`, type `0x33` | `metarouter` | `metarouter` |
+| class `0x30`, type `0x34` | `repeaterrouter` | `repeaterrouter` |
+| class `0x30`, any other type | `router` | `router` |
+| class `0x40` | `midplane` | `midplane` |
+| `0x71` | `Ibrick` | `unknown` |
+| `0x72` | `Pbrick` | `unknown` |
+| `0x73` | `Xbrick` | `unknown` |
+| `0x74` | `Nbrick` | `unknown` |
+| `0x75` | `PEbrick` | `unknown` |
+| `0x76` | `PXbrick` | `unknown` |
+| `0x77` | `IXbrick` | `unknown` |
+| `0x78` | `CGbrick` | `unknown` |
+| any other class `0x70` type | `iobrick` | `unknown` |
+| any other class | `unknown` | `unknown` |
+
+The I/O-brick rows exist only in the IP35 kernel. Whether any machine emits the types other than `0x71` is not established.
+
+Processor vertices. The IP35 kernel creates the processor vertex at `cpubus/<n>/<letter>` under the node board, n being bit 1 of the slice number and the letter `a` plus bit 0 (`0xc000000000072ab0`, format `%s/%d/%c`; the `a` plus bit 0 and bit tests re-read). It also adds an edge named `a` plus the whole slice number under `cpu/`. Slices 0 to 3 give `cpubus/0/a`, `cpubus/0/b`, `cpubus/1/a`, `cpubus/1/b` and edges `cpu/a` to `cpu/d`. The IP27 kernel (`0xc000000000041384`) always uses `cpubus/0/<letter>` with the letter `a` plus the slice number.
+
+Links. Both kernels read the hub component's port record at `+60` (signed halfword node number, -1 skips the node) and `+64` (board offset word) and add an edge named `link` between the node board and the board named (IP35 at `0xc000000000073e98`). Each router board must carry exactly one component, else the kernel prints a message naming the count and builds no edges for it (`0xc000000000073b40` IP35, `0xc0000000000422a8` IP27). Per port the kernel reads a port record at `+72 + 8p` of the router component, p from 1: the signed halfword at `+0` is the far node number (-1 means no link) and the word at `+4` the far board's offset; an edge named by the port number runs from the router vertex to the far board's vertex. **The IP27 kernel scans ports 1 to 6 and the IP35 kernel ports 1 to 8** (re-read: loop bound `slti 7` at `0xc0000000000422fc`, `slti 9` at `0xc000000000073ba0`; record offset 0x48 = 72 and word at 0x4c re-read in IP35). A board whose flags byte at `+9` has bit 2 set is skipped by the router and crossbar passes so a board listed from two nodes is built once (bit test re-read at `0xc000000000073c2c` in IP35). The crossbar passes look for a board of type `0x41` (IP27) or `0x42` (IP35), find the crossbar component (type 4) and scan crossbar ports 8 to 15, a port record being 8 bytes from `+8p - 8` with the signed node-number halfword at `+0` and a flag byte at `+2` whose bit 1 marks a hub port; a hub port with node number -1 prints a message and is skipped (IP27 read; the IP35 routine at `0xc000000000072f34` also calls I/O-brick registration and module-to-node routines that were not read). The IP35 kernel reads router port entries 7 and 8 of every router record, including one for a six-port brick; what the PROM writes in those entries is not covered here. A router board with zero or two components gets a console message and no edges, and the boot continues.
 
 ## What OpenBSD, Linux and IRIX do with the structures, in order
 
