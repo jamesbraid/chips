@@ -1,5 +1,7 @@
 # L1 and ELSC system controllers (host-visible side)
 
+Also known as / searched as: L1, L1 controller, system controller, ELSC (Origin 2000), brick controller, MSC (Altix 350), `l1.o`, `l1_command.o`, `elsc.o`, `brl1`, `uart_putc`, `get_L1_baud`, `sc_open`, 57600 baud, UART at `0x9000000030000000`.
+
 Mode: **no-spec** (see [references/documents/specs.md](../../references/documents/specs.md): no specification is held). The L1 (Origin 3000-class bricks, IP35
 build) and the ELSC (Origin 2000-class modules, IP27 build) are microcontrollers that sit beside the node controller. They
 are not memory-mapped devices of their own; the host sees them through three paths, all read here:
@@ -167,3 +169,24 @@ come from a table the pass cannot follow and are an open question.
 
 See [../../docs/open-questions.md](../../questions/README.md): the PCI power request codes, the meaning of the local-block
 interrupt registers, and the L2 addressing.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Node-local UART](#node-local-uart-ip35-l1o), [router-side UART](#router-side-uart-ip35-rtr_uart_-in-l1o) and [registers](registers.md#registers) |
+| reset values | Unknown: no code reads a register before writing it, so no reset value is established (see [what this census covers](#what-this-census-covers-and-what-it-does-not)); would be settled by identifying the UART part on the L1 board and reading its datasheet (the 16550 roles are inferred, the part is not identified) or a read of an unwritten register on a brick (needs the owner's approval) |
+| bring-up sequence | [Baud rate and programming sequence](#baud-rate-and-programming-sequence-established) and [what a model of the link needs](host-link.md#what-a-model-of-the-link-needs) |
+| interrupts | [Node-local UART](#node-local-uart-ip35-l1o) (interrupt identity, `+0x800090` clear and `+0x800098` pending) and [the SN2 host path](host-link.md#the-sn2-host-path) |
+| DMA and descriptor formats | [Framing](host-link.md#framing), [message body](host-link.md#message-body) and [chunk transport](irouter-chunk-transport.md#where-the-chunks-sit-established); the UART has no DMA, the packets are byte-wise |
+| byte order | [Message body](host-link.md#message-body) (big-endian integers) and [chunk transport](irouter-chunk-transport.md#where-the-chunks-sit-established); the UART registers are 64-bit accesses of the low byte, see [node-local UART](#node-local-uart-ip35-l1o) |
+| error behaviour | [Response](host-link.md#response) (status codes), [reassembly state and errors](irouter-chunk-transport.md#reassembly-state-and-errors-established) and [`uart_getc` return values](#baud-rate-and-programming-sequence-established) |
+| timing and ordering | [Baud rate and programming sequence](#baud-rate-and-programming-sequence-established) (write order, `uart_delay` between writes, 100000-unit deadline) |
+| revision differences | [Firmware images and releases](firmware-images.md#releases), [text commands by release](text-commands.md#releases) and [Fuel brick-type reply](fuel-l1-brick-type.md#1-the-reply-to-request-0x0003-established-1440-and-1481) |
+| software expectations | [What a model of the link needs](host-link.md#what-a-model-of-the-link-needs) and [request codes sent to the brick controller](#request-codes-sent-to-the-brick-controller-ip35-l1_commando) |
+| pixel formats and arithmetic | Not applicable: a system-controller UART and message protocol with no pixel data |
+| algorithms | [Packet framing and the CRC-16](#packet-framing-established-brl1_send-0xf0c-and-crc16_calc-0xc4c-read-in-full) |
+| errata and driver workarounds | Unknown: no read source names an erratum or a workaround for the UART or the protocol; would be settled by an SGI L1 firmware release-note document (none held: a Library search 2026-12-13 for L1 release notes found only a forum thread on the Origin 300 update procedure) |
+| board wiring | [Console and L1-to-L2 connectors of the IP53 family](console-connectors.md) and [where the UART is](host-link.md#where-the-uart-is) |
+
+Checklist: complete
