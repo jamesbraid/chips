@@ -84,8 +84,8 @@
 | [mace_serial_dma/](mace_serial_dma/README.md) | mace_serial_dma | MACE serial DMA block for one serial port: the transmit and receive channel control, read and write pointers and depth. |
 | [mace_timer/](mace_timer/README.md) | mace_timer | MACE timer block: the 32-bit counter, the three 32-bit compare registers that set level interrupts, and the audio... |
 | [mace_uart/](mace_uart/README.md) | mace_uart | One external serial port of the MACE chip, a 16550-compatible UART. |
-| [mace_video_in/](mace_video_in/README.md) | mace_video_in | MACE video input channel registers. |
-| [mace_video_out/](mace_video_out/README.md) | mace_video_out | MACE video output channel registers and the chip-level hardware configuration word. |
+| [mace_video_in/](mace_video_in/README.md) | mace_video_in | MACE video input channel registers (two channels, 1 and 2, one register set each). |
+| [mace_video_out/](mace_video_out/README.md) | mace_video_out | MACE video output channel registers and the chip-level hardware configuration word (`VHW_CFG`, with the revision code). |
 | [mbcs/](mbcs/README.md) | MBCS (RASC Core Services) | Mode: no-spec. |
 | [mc/](mc/README.md) | MC memory controller (Indigo R4000, Indy, Indigo2) | Mode: spec-backed. |
 | [menet/](menet/README.md) | MENET: the four-port Fast Ethernet and asynchronous serial XIO board | The MENET (part 030-0873) is an XIO board for the Origin 2000 and Onyx2. |
