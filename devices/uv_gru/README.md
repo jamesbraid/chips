@@ -1,5 +1,7 @@
 # UV global reference unit (GRU)
 
+Also known as / searched as: UV GRU, global reference unit, `sgi-gru` driver, `gru_instructions.h`, GRU control block, GRU TLB, GRU chiplet, `gru_ordered_store_ulong`.
+
 The GRU is a per-hub engine that lets a user program issue loads, stores, block copies, message-queue operations and
 atomic memory operations on global addresses, with its own TLB that the kernel fills on a miss. Each hub carries two
 GRU chiplets. Constants, handle words and the instruction word are in [registers.toml](registers.toml); the
@@ -67,3 +69,24 @@ timeout, non-fatal response (requester or home side), response data error (reque
 Everything about how the engine behaves beyond what the driver does: TLB size and replacement, ordering rules between
 blocks, the message queue wire format beyond the head word (head and limit, 32 bits each), and reset state of every
 handle. See [questions/uv-open.md](../../questions/uv-open.md).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Handle, instruction and constant words](registers.md#words); the interrupt configuration registers `gr0_tlb_int*_config` and `gr1_tlb_int*_config` are in the hub maps [uv1](../uv1/registers.md#registers) to [uv4](../uv4/registers.md#registers) |
+| reset values | Unknown: reset state of every handle and register (listed in [Unknown](#unknown)); would be settled by a UV hub reference (none held; administration guides 007-5629-005 and 007-5636-006 searched 2026-12-13) or a trace of a UV system |
+| bring-up sequence | [How software uses it](#how-software-uses-it) step 1 (configure and allocate a context) and [what the driver supports](#what-the-driver-supports) |
+| interrupts | [How software uses it](#how-software-uses-it) step 3 (TLB fault interrupt registers, or polling the fault map) |
+| DMA and descriptor formats | [Layout of one chiplet](#layout-of-one-chiplet-128-mib) (handles and control blocks) and [instruction set](#instruction-set) |
+| byte order | [How software uses it](#how-software-uses-it): control blocks are 64-bit words written by a little-endian x86-64 CPU; hub-side interpretation of sub-word operands is Unknown, would be settled by a UV hub reference (not held) |
+| error behaviour | [Instruction set](#instruction-set): exception causes and the retry group; the block status moves to exception or call-OS |
+| timing and ordering | [How software uses it](#how-software-uses-it) step 2 (one ordered 64-bit store, memory barrier, cache line flush of the block) and step 1 (poll the handle status) |
+| revision differences | [What the driver supports](#what-the-driver-supports) (UV1 and UV2 only; UV3 and UV4 define registers with no driver, UV5 only a configuration register) |
+| software expectations | [How software uses it](#how-software-uses-it) and [instruction set](#instruction-set) |
+| pixel formats and arithmetic | Not applicable: the GRU does loads, stores, block copies and atomics on memory and interprets no pixels |
+| algorithms | [Instruction set](#instruction-set): the atomic operations and their extended opcodes, and the TLB entry construction in [how software uses it](#how-software-uses-it) step 3 |
+| errata and driver workarounds | Unknown: the driver names no erratum or hardware workaround (a search of the sgi-gru files for workaround, erratum and bug words finds only kernel assertions); would be settled by a hub errata sheet (none held) |
+| board wiring | Not applicable: the GRU is inside the hub; its interrupts are hub APIC messages set by the `gr*_tlb_int*_config` registers, with no board-level pin |
+
+Checklist: complete
