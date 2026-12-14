@@ -21,3 +21,158 @@ Also searched as: MACE PCI control reset, `PCI_CONTROL`, interrupt enable bits l
   bits 8 and 10, arbiter parking bit 15 and error enables 31:25, plus bit 11 when read-multiple prefetch is allowed (`0xfe008dff`)
   (established, IRIX source `mlreset`; see [the MACE page](../mace/README.md#pci-error-path-established-mace_pci_error-pci_error_intr-badaddr-vec_dbe-mlreset)).
   A guest that never writes bits 7:0 therefore gets no PCI interrupt through MACE: the input enables are the guest's job.
+
+## Reset values
+
+Source for every row: MACE I/O ASIC Specification, chip revision 2.0, July 16 1996 (printed pages 162 to 165, tables 82 to 86).
+
+| Register | Reset | Rating |
+|---|---|---|
+| error address | 0 | established |
+| error flags | bits 1 and 2 (fast back-to-back, DEVSEL medium) read 1, so the table gives `0x6`; the register summary on page 162 says 0 | established for the table, conflicting with the summary: the bit-3:2 placement also disagrees with the public Linux header (bits 7:6), see [the register conflicts](../../questions/mace-register-conflicts.md). A test must not assert the whole word |
+| control | 0: every interrupt enable, parity, SERR, arbiter and parking bit clear | established |
+| flush / revision | the table gives 0 for the register but a read returns the bridge revision (0 on MACE 1.0, 1 on MACE 2.0): the value read is never a reset value | established |
+| CONFIG_ADDRESS, CONFIG_DATA | 0 in table 82; the specification says nothing else | established for the table, no measured value |
+
+What firmware leaves is not a reset value; see the PCI control section above.
+
+## Bring-up sequence
+
+Specification facts (established, printed pages 161 to 165): the bridge is bus 0 and the only configuration route is mechanism 1 through `CONFIG_ADDRESS` and `CONFIG_DATA`; a type 0 cycle puts a single one in address bits 17:11 to select the device, with the function in bits 10:8 and the register in bits 7:2 (printed page 161). Control bits 7:0 start disabled, so software must enable each PCI input before a device interrupt reaches CRIME.
+
+Software order, as the PROM and the IRIX kernel do it (software expectation, IRIX standalone and kernel code read in full):
+
+1. Write the error flags with 0, then the control register as a full word (the PROM `0xff000500`, the kernel `0xfe0085ff` or `0xfe008dff`; the values are explained above).
+2. Scan devices 1 to 3 through the configuration ports: write command 0, size each base address register by writing all ones and reading back, assign addresses from a shared allocator, then set the command register. The PROM's detailed result for the two onboard SCSI functions is in [the platform page](../../platforms/ip32/mace-base.md#what-the-prom-leaves-in-the-onboard-scsi-functions-configuration-space).
+3. Install the PCI error handler on CRIME vector 7 and enable the inputs the drivers use (bits 7:0).
+
+Linux and the BSDs follow the same shape (software expectation). Nothing in the specification requires the order.
+
+## Interrupts
+
+Established (specification printed pages 164, 166 and 179). PCI inputs 0 to 7 are level sensitive. Input n reaches CRIME interrupt bit 8 plus n when control bit n is set. Inputs 0 and 1 are the two SCSI controllers, 2 to 4 are the INTA lines of three slots and 5 to 7 are shared INTB to INTD lines wired in a spiral (table 87). Error conditions reach CRIME bit 7 when the matching enable in control bits 24 to 31 is set. MACE sends the new level to CRIME whenever a group's level changes and does not latch it, so the cause must be cleared at the device. Interrupt messages must be strongly ordered after DMA writes posted by the same source (printed page 179); see [timing and ordering](#timing-and-ordering).
+
+The interrupt test bit (error flags bit 25, set by software) sends one interrupt packet to CRIME. Its read-back differs by bridge revision, see [revision differences](#revision-differences).
+
+Which processor pin each CRIME bit reaches belongs to [the CRIME repository](https://github.com/jamesbraid/crime). The board routing of each device's INTA to a bit is in [the platform page](../../platforms/ip32/mace-base.md#interrupt-routing).
+
+## DMA and bus-master windows
+
+The bridge has no descriptors: bus masters (the two SCSI controllers and slot cards) issue ordinary PCI memory cycles, and the bridge turns them into CRIME memory transactions. All of this is established from specification printed pages 157 to 160 unless marked.
+
+- The bridge responds only to PCI memory cycles in the lower 2 GiB, single or burst, 32 or 64 bit data. Memory cycles in the upper 2 GiB, all I/O cycles and dual-address cycles are ignored.
+- PCI `0x00000000` to `0x3fffffff` is a byte swapped view of the first 1 GiB of host memory and `0x40000000` to `0x7fffffff` a native view. PCI `0x80000000` and up is PCI to PCI space, not host RAM.
+- The PCI address is a RAM offset, not a CPU physical address. How CRIME places a RAM offset in the CPU map, and bank decode, are in [the CRIME repository](https://github.com/jamesbraid/crime).
+- Bursts end at a 128-byte line boundary and the master must start a new transaction (printed page 158).
+- Exact byte positions per width in each window are not in the specification. The software-expectation rules and the one published driver-guide example are in [the platform page](../../platforms/ip32/mace-base.md#bus-master-memory-windows).
+
+Unknown: how partial or disabled byte enables, and unaligned 1 to 7 byte bus-master reads and writes, land in memory in each window; would be settled by a bus-master capture on a real O2 or a MACE document with the byte-lane table.
+
+Read-ahead. With control bit 11 set, a Memory Read Multiple that crosses a 128-byte boundary prefetches the next 128 bytes; clear, it behaves like Memory Read and Memory Read Line (printed pages 158 and 164). Bits 16 to 23 of the control register select read-buffer invalidation when the matching PCI interrupt input asserts; bit 16 is worded as prefetch buffers and bits 17 to 23 as all read buffers. A write to the revision register invalidates the read buffers whatever the data. A PCI memory write invalidates buffered reads of the same 128-byte region (printed page 159); the specification does not say a CPU store does. Buffer capacity (the feature list says two kilobytes of read-ahead buffering, printed page 8), replacement order and latency are not stated.
+
+Arbitration. Five external masters. The default is round robin for all; control bits 9 (revision 1 only), 12, 13 and 14 move masters 6, 3, 4 and 5 into a fixed higher-priority level, in which slot 3 has the highest priority and slot 1 the lowest (printed pages 164 and 165). Bit 15 parks the bus on the host (0) or on the last master used (1). Unknown: grant timing under either parking choice; would be settled by a bus trace or the MACE arbiter description, which the published specification does not give.
+
+## CPU windows onto PCI
+
+Established from the address figure (printed pages 159 to 161); the figure's address labels are as printed.
+
+| CPU physical | PCI space | Notes |
+|---|---|---|
+| `0x18000000`, 32 MiB | I/O `0` to 32 MiB | also double mapped into KSEG1 |
+| `0x1a000000`, 32 MiB | memory `0x80000000` to `0x81ffffff` | CPU = PCI - `0x80000000` + `0x1a000000` |
+| `0x100000000`, 4 GiB | I/O, full space | drawn in the figure |
+| `0x280000000`, 2 GiB | memory `0x80000000` to `0xffffffff` | CPU = PCI + `0x200000000` |
+
+Every I/O cycle goes to a PCI device: no MACE or CRIME register is visible in PCI I/O space (printed page 161). The bridge masters only single 32-bit data phase transactions (printed page 157). The earliest CRIME ("Petty Crime") hangs on an access to the upper 16 MB of the low I/O and low memory windows (`0x19000000` and `0x1b000000` ranges, printed page 167); which CRIME an O2 has is unknown, so the usable low size is too. Unknown: what an I/O or memory cycle that no device claims returns and which error flags it sets; would be settled by reading a vacant I/O port and a vacant memory address on a real O2 and then the error flags. The specification only describes the configuration case.
+
+Software expectation: Linux maps PCI I/O at `0x18000000` for 32 MiB.
+
+## Byte order
+
+Established: the link between CRIME and MACE is big-endian, 64-bit doublewords sent as two 32-bit words, with no endian switching on that link (printed page 170). The host bridge registers are 32-bit words at 4-byte offsets. Software expectation: the CPU reaches PCI memory and I/O space with an address swizzle (`p ^ 3` for bytes, `p ^ 2` for halfwords, none for words) and no value swap; the PCI driver guide states the offset rule and all three public kernels agree. Bus-master data uses the two windows above. The full tables with ratings, the I/O versus memory space question and the little-endian CPU question are in [the platform page](../../platforms/ip32/mace-base.md#pci-byte-positions). No MACE page gives a byte-lane table, so the lane rules there are software expectation or inferred, never established for hardware.
+
+## Error behaviour
+
+The error flags and the address register, what sets them and what each interrupt enable does, are in [the MACE page](../mace/README.md#error-reporting-for-a-refused-or-timed-out-cpu-access). In short (established, printed pages 161 to 163):
+
+- A master abort on a configuration cycle sets flags 31, 19 and 20 and captures the configuration address; clearing 31 clears 19. Bits 20 and 21 and the address stay but are invalid until the next error.
+- An illegal transaction size to any of the six registers may give unexpected results and sets flag 27.
+- A read of an unlisted offset in the 524 KiB block returns all ones in every byte lane and a write is discarded.
+- The error address is valid only while one of flags 16 to 19 is set.
+
+Software expectation: IRIX treats a master abort on configuration as the normal outcome of an empty slot and drops it without a message; it reads an all-ones configuration word as "no device".
+
+Unknown: the value the configuration data port returns on a master abort (the specification gives none); would be settled by reading `CONFIG_DATA` for an empty slot on a real O2.
+
+Unknown: what a second error does to the captured address; would be settled by two deliberate master aborts with a read between on real hardware. No shipped software depends on it.
+
+## Timing and ordering
+
+- The bus clock is 33.33 MHz (established, printed page 157).
+- Printed page 179 requires an interrupt message to CRIME not to pass DMA write data from the same source (but see the contradiction below).
+- A PCI write invalidates buffered reads for the same 128-byte region (established, printed page 159). A flush through the revision register takes effect on a write of any value; the specification gives no latency.
+- Software must still do its own CPU cache maintenance: the system has no hardware cache coherent I/O (printed page 157, "optional cache coherency signals are not supported").
+- Link level ordering (established, printed pages 171 and 172): transactions from CRIME to one MACE subsystem complete in issue order, but two PIO writes to different subsystems may complete out of order; CRIME keeps at most two PIO writes or one PIO read outstanding; transactions CRIME starts and transactions MACE starts have no ordering between them.
+- The specification contradicts itself on interrupt ordering: the interrupt map (printed page 179) requires interrupt messages to be strongly ordered with DMA writes from the same source and bans out-of-band signalling, while the system interface chapter (printed page 172) says interrupt packets bypass pending memory writes in CRIME and software should flush with one PIO read. Which holds on the fitted CRIME is unknown; it would be settled by a CRIME specification revision statement or a hardware test of a DMA write followed at once by its interrupt, and software that does the PIO read is safe either way.
+- Unknown: the effect of a PCI interrupt arriving during an outstanding prefetch; would be settled by the MACE host bridge description, not held.
+
+## Revision differences
+
+The revision register reads 0 for MACE 1.0 and 1 for MACE 2.0 (established, printed page 165). Differences the specification prints, between host bridge revision 0 and 1:
+
+| Item | Revision 0 | Revision 1 | Source |
+|---|---|---|---|
+| control bit 9 | reserved, read only | arbiter level for REQ_N[6] | printed page 164 |
+| error flags bit 25 (interrupt test) | clears itself one clock after being set, always reads 0 | stays set until software writes 0 | printed page 162 |
+| read-buffer invalidation (flush write or interrupt triggered) | listed as broken: bad read data may result while a read is in progress | not listed | printed page 167 |
+| PCI I/O cycles | 4-byte aligned address, so byte and halfword accesses may miss devices that decode the full address | not listed | printed page 167 |
+| upper 2 GiB of PCI I/O | aliased to the lower 2 GiB | not listed | printed page 167 |
+| Memory Read or Read Line after Memory Read Multiple | treated as Memory Read Multiple | not listed | printed page 167 |
+| fixed-priority arbiter | can grant two devices at once if more than one is in the fixed level | not listed | printed page 167 |
+| 64-bit master write to the native view with disabled byte lanes | bad data written | not listed | printed page 167 |
+
+The page-167 list is headed for revision 0 and gives no status for revision 1, so absence from the list for revision 1 is not evidence of a fix. Which revision a given O2 carries is **unknown**; it would be settled by a read of `0x1f08000c` on that board, and no held capture has one.
+
+## Software expectations
+
+IRIX kernel and PROM use of each register, the handler's decode and the probes that read CRIME's status after a refused access are in [the MACE page](../mace/README.md#pci-error-path-established-mace_pci_error-pci_error_intr-badaddr-vec_dbe-mlreset) and [its comparison with the public drivers](../mace/README.md#against-the-public-drivers). Linux and the BSDs configure through `CONFIG_ADDRESS` and `CONFIG_DATA` only and do not reset the PCI bus.
+
+## Errata and driver workarounds
+
+- The hardware errata are the revision 0 list in [revision differences](#revision-differences).
+- Software expectation (IRIX 6.5.30 kernel): `rad_attach` clears control bit 11 (read-ahead) and checks that it stuck, printing a message if it did not. The kernel never uses byte or halfword accesses to `CONFIG_DATA`: it reads or writes the whole word and merges narrow fields in software, and keeps only the low 16 bits of the old command/status word so a write never stores ones into the status half.
+- The kernel writes 0 to the whole error flags register to clear it, not `flags & ~mask` as NetBSD does.
+
+## Board wiring
+
+Chip wiring is established from the specification (printed pages 164, 166 and 179); which of it is populated on the O2 board is software expectation or inferred. The full table of devices 1 to 5 with each interrupt pin, the PROM's base address assignments and the expansion slot facts are in [the platform page](../../platforms/ip32/mace-base.md#pci-bridge-and-expansion-bus). Summary:
+
+| PCI device (as the public drivers number them) | Function | INTA to CRIME bit | Rating |
+|---|---|---|---|
+| 1 | onboard SCSI controller 0 | 8 (input 0) | INTA established by the chip tables |
+| 2 | onboard SCSI controller 1 | 9 (input 1) | INTA established; the second chip's physical pin is unknown, the table 87 label says INTB# |
+| 3 | the PCI option board | 10 (input 2), INTB to INTD on 13 to 15 | chip wiring established, connector wiring inferred |
+| 4 and 5 | chip slots one and two, no slot on the stock board | 11 and 12 | chip wiring established, absence of a slot inferred |
+
+Unknown: slot width and signalling voltage; would be settled by an O2 schematic or a measurement of the slot, since the hardware guides read here do not state them. Unknown: whether `PCIRst_N` follows the system reset input; would be settled by the MACE reset description or a schematic, neither held. The PCI reset facts are in [the platform page](../../platforms/ip32/mace-base.md#pci-reset).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers](registers.md) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | [DMA and bus-master windows](#dma-and-bus-master-windows) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [Software expectations](#software-expectations) |
+| pixel formats and arithmetic | Not applicable: the bridge moves words and bytes and has no pixel data |
+| algorithms | Not applicable: the bridge has no packet filter, hash or CRC |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete
