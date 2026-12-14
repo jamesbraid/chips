@@ -39,6 +39,21 @@ The datasheet therefore gives no single guaranteed result for a sector that is o
 measurement on a physical part, or a later revision of the datasheet that resolves the contradiction,
 would settle it.
 
+## Partial loads, repeated bytes and the 10 ms bound
+
+- The write cycle time `tWC` is at most 10 ms (p. 9). Pages 2 and 9 do not say whether the 10 ms runs from the last byte load or from the end of the 150 microsecond load window. For a full 256-byte sector the two readings differ by at most 150 microseconds. Unknown: which start point `tWC` uses for a partial load; would be settled by a read of a physical part or an Atmel statement not in revision 0333I.
+- A load of fewer than 256 positions ends only by the 150 microsecond rule above. No page gives a different trigger for a partial load.
+- The datasheet says nothing about a byte loaded twice at one position inside a sector load, or about a load of `0xff` at a position. Unknown: whether the last write wins and whether `0xff` counts as loaded; would be settled by a read of a physical part. Page 2's "erase then program the whole sector" wording means a zero bit can return to one, so a program always replaces all 256 bytes of the sector (established, p. 2).
+- A byte write to a different sector during a load: the datasheet requires A8 to A18 to hold the sector address on every write pulse (p. 9 note 1) and does not say what happens otherwise. Unknown: whether the cycle aborts, programs the first sector or corrupts it; would be settled by a read of a physical part.
+- Polling reads: the last loaded byte reads with I/O7 complemented, so the polled address is the last byte loaded, not the highest offset (established, pp. 3 and 11; the second half is inferred from the first).
+
+## MACE write gate and a cycle already running
+
+- The MACE specification (SHA-256 `ecbb68807837ee71dffe6296331f6477f7b0990a4d459f9ec4e6e0d15cd748aa`, pp. 124 and 133) makes miscellaneous-control bit 0 a gate on further byte writes to the flash: with it clear, writes are discarded. It describes the bit as nothing else, in particular not as a flash power control or a program cancel.
+- The part latches address and data internally and times the cycle itself (p. 2). Clearing the gate after the last byte therefore does not cancel the load window or the internal program that follows, and reads (polling) are unaffected by the gate (inferred from the two sources; no document states it directly). A write made while the gate is clear never reaches the part, so it does not extend the 150 microsecond window either (established for the discard, MACE pp. 124 and 133).
+- The shipped kernel's flash writer clears the gate immediately after the 256th byte and then waits, which is consistent with this (software expectation; see the kernel section above).
+- Unknown: the physical wiring of the gate to the part's write enable, and whether any O2 board revision resets the part with the machine; would be settled by a board schematic or continuity record.
+
 ## Completion time and part grades (established, pp. 2, 9, 13)
 
 - The write cycle completes within 10 milliseconds of the final byte load (pp. 2 and 9).
