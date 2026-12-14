@@ -464,6 +464,93 @@ initialisation error, `0x8018` login reject, `0x8020` fast-post completion, `0x8
 `0x8040` RIO or ZIO queue update, `0x8042` completion of two 32-bit handles, `0x8048` and `0x8049` (Linux: discarded random frame and rejected FCP command; OpenBSD: random error and queue
 full). Linux reads m0 to m3 in the interrupt and some handlers read m6 and m7. Mailbox test patterns: the mailbox-register test writes m4 = `0x55AA` and m5 = `0xA5A5` and reads them back.
 
+## Register-window and PCI details from the public drivers
+
+All of this is software expectation from the pinned Linux, OpenBSD and NetBSD drivers unless marked.
+
+- **PCI command register.** NetBSD sets bus master, memory-write-invalidate, parity and SERR enables. OpenBSD sets invalidate, parity and SERR, plus cache line size `0x10` and latency timer `0x80`; its comment says the firmware manual calls for enabling bus master and disabling it during reset. Linux calls its generic enable. The firmware manual that comment cites is not held. No driver reads a power-management capability on this part (unknown whether the chip has one).
+- **Offsets `0x00` to `0x04`.** `0x00` is the flash BIOS address and `0x02` the flash BIOS data word (Linux `flash_address`, NetBSD `BIU2100_FLASH_ADDR` and `_DATA`); `0x04` is unused. Unlike the SCSI parts this is not a chip ID.
+- **CSR flash bits.** Linux names bit 1 flash enable and bit 3 upper-64K flash bank; NetBSD names bit 1 enable and bit 2 upper bank. The bank bit is therefore unknown.
+- **Interrupt control on the 2100 layout.** NetBSD's 2100 map names bit 0 RX DMA, bit 1 TX DMA, bit 2 command DMA, bit 4 frame buffer and bit 5 FPM interrupt enables, beside bit 3 RISC and bit 15 global. No consumer sets the others on the 2200 (unknown whether they do anything).
+- **Banked window `0x80` to `0xBF`.** The only entries any consumer names are FPM diagnostic `0x96`, RISC hardware config `0xA0`, processor control `0xA4`, memory timing `0xB0` (NetBSD writes `0x1212` to it during reset) and frame-buffer command `0xB8`. All are manufacturer diagnostic or timing registers.
+- **GPIO.** `0xCC` data and `0xCE` enable carry board LED bits `0x00C0` (Linux and OpenBSD name them; inferred).
+- **Gap `0x20` to `0x94`.** Linux has 59 reserved words after mailbox 7. NetBSD's mailbox table puts mailboxes 8 to 11 at `0x20` onward but never uses them on this part, and its reset path writes the DMA-engine control registers that resolve to `0x20`, `0x40` and `0x60`. A register in this range is therefore the only named use.
+- **Not the 2300 layout.** Linux's 2300 map puts queue registers and 32 mailboxes at other offsets; NetBSD labels `0x10` as the request-in register "specific to the 2300". On the 2200, `0x10` to `0x16` are mailboxes 0 to 3. Linux's comment calls mailbox 23 (`0xFE`) a probe register; the total window is exactly `0x100` bytes (checked by compiling Linux's field list).
+- **Soft reset side effects.** The drivers rewrite the interrupt control, interrupt status, semaphore and NVRAM port after a soft reset and none reads them first, so their post-reset values are inferred zero. Every consumer re-initializes the queues after a reset, so a later INIT FIRMWARE must work from scratch (software expectation).
+- **Self-test codes.** Linux names mailbox 0 values `0` "firmware alive", `1` "checksum error" and `4` busy (`qla_def.h` lines 1130-1132). Where `0` and `1` appear is unknown. Mailbox 4 after reset is recorded by Linux as product-ID word 3 and never tested.
+- **HCCR read bits.** NetBSD names bit 6 "reset in progress"; OpenBSD names bit 4 "RISC external"; its meaning is unknown. Linux treats a paused status seen during an interrupt as a fault and resets the RISC. OpenBSD's comment on writing `0x4000` between reset and release is "from isp(4)".
+- **Debounced reads.** Linux debounces mailbox 4 and 5 reads when a command asks for them back. OpenBSD reads queue pointers twice until two reads agree only on the 2100 (`qla_read_queue_2100`) and prints "queue ptr unstable" only on that path. No driver shows an unstable 2200 read.
+- **Ring-full rule.** Linux treats the request ring as full when fewer than `entries + 2` slots are free (`qla_iocb.c` lines 380-388); OpenBSD never reads request-out and keeps outstanding commands below the ring length. Neither states the hardware rule.
+- **A 2200 interrupt quirk.** OpenBSD records that a mailbox completion can raise the RISC interrupt with the semaphore bit clear and the response-in pointer unmoved ("seems to happen a lot on 2200s", `qla.c` lines 854-880), and tolerates it. Linux does not mention it.
+- **Mailbox 8 to 23 and the extended load.** Only the extended RAM load (`0x000B`) reads mailbox 8 among the commands the drivers send on this part.
+- **Separate incoming and outgoing mailboxes (inferred).** NetBSD names `INMAILBOX0` to `7` and `OUTMAILBOX0` to `7` at the same offsets, writing the request producer and response consumer through the IN names and reading the request consumer and response producer through the OUT names. Linux, OpenBSD and the older `qlogicfc` driver write a command's mailboxes and ring the doorbell without checking the semaphore, and Linux's interrupt handler expects mailbox 0 to still hold a posted code. If the registers were shared each would lose events when one raced a command, so incoming and outgoing registers are probably separate. What a read returns right after a host write with no result posted is unknown.
+
+## Mailbox status values
+
+Mailbox 0 status values the drivers name beyond those in the table above (software expectation): `0x4007` port ID used, `0x4008` loop ID used, `0x4009` all IDs in use, `0x400A` not logged in, `0x400B` link down (these belong to the Fibre Channel service), `0x400C` diagnostic echo test error (Linux only). Linux treats `0x4000` to `0x400C` as the status range. The sources do not say which malformed input returns which of the generic codes.
+
+## Initialization control block layout
+
+The 96-byte block of INIT FIRMWARE (software expectation: Linux `qla_def.h` lines 1555-1655, NetBSD `ispmbox.h` as words, OpenBSD `qla_init_cb` verified by compiling it). All fields are little-endian except the two name fields.
+
+| Offset | Size | Field |
+|---|---|---|
+| 0 | 1 | version (1) |
+| 1 | 1 | reserved |
+| 2 | 2 | firmware options |
+| 4 | 2 | maximum frame payload |
+| 6 | 2 | maximum IOCB allocation |
+| 8 | 2 | execution throttle |
+| 10 | 1 | retry count |
+| 11 | 1 | retry delay (unused by Linux; unit unknown) |
+| 12 | 8 | port name, big-endian byte array |
+| 20 | 2 | hard address |
+| 22 | 1 | inquiry data |
+| 23 | 1 | login timeout |
+| 24 | 8 | node name, big-endian byte array |
+| 32 | 2 | request queue out pointer (host sets 0) |
+| 34 | 2 | response queue in pointer (host sets 0) |
+| 36 | 2 | request queue length, entries |
+| 38 | 2 | response queue length, entries |
+| 40 | 8 | request queue base |
+| 48 | 8 | response queue base |
+| 56 | 2 | LUN enables (target mode) |
+| 58 | 1 | command resource count (target mode) |
+| 59 | 1 | immediate-notify resource count (target mode) |
+| 60 | 2 | LUN timeout |
+| 62 | 2 | reserved |
+| 64 | 2 | extra firmware options |
+| 66 | 1 | response accumulation timer |
+| 67 | 1 | interrupt delay timer |
+| 68 | 2 | special options |
+| 70 | 26 | reserved |
+
+The extra firmware options low bits 3:0 select the timer-operation (reduced-interrupt) mode: 0 off, 1 to 4 reduced-interrupt variants, 5 ZIO (NetBSD `ICBXOPT_RIO_*`). NetBSD's mask is three bits and Linux clears four before setting its mode, so the real width is unknown. Bits 6:4 choose the topology preference: 0 loop only, 1 point-to-point only, 2 loop then point-to-point, 3 point-to-point then loop (NetBSD `ICBXOPT_TOPO_MASK`, Linux `add_firmware_options[0]`).
+
+Linux asks for reduced-interrupt operation on the 2100 and 2200: it clears fast post, sets timer mode 4 (32-bit handles), response accumulation timer 3 and interrupt delay timer 5, and enables response-queue polling (`qla_init.c` lines 5505-5512). NetBSD clears only the 16-bit RIO bit on the 2200. OpenBSD copies the NVRAM's additional firmware options. A firmware honouring the Linux request could post status types `0x21` and `0x22` (batched handles) and `0x8020` fast-post events; neither is documented here. Linux's header comment gives 37 to 65,535 as the legal queue length; its basis is unknown. Linux's no-image defaults and OpenBSD's differ widely (firmware options `0xA006` against `0x0107`, retry count and delay 8 and 1 against 3 and 5).
+
+## Ring entry layouts beyond the command and status entries
+
+Software expectation from Linux and OpenBSD unless marked.
+
+- **Entry header.** Every entry starts with type, entry count, a system-defined or sequence byte and an entry-status byte. On a response the status byte flags are: bit 1 busy, bit 2 invalid entry type, bit 3 invalid parameter, bit 4 invalid count, bit 5 invalid order, bit 6 request-queue DMA error (Linux `RF_*`; OpenBSD names bits 4 to 6 only, with request-side flags bit 0 continuation, 1 full, 2 bad header, 3 bad packet). A non-zero value sends Linux to its error handler instead of the normal completion path.
+- **Command control flags** (offset 12): bit 1 head of queue, bit 2 ordered, bit 3 simple tag, bit 5 data read (device to host), bit 6 data write; bit 7 "no fast post" is OpenBSD only. Offset 14 is reserved.
+- **Segment layouts.** Type `0x11` carries three 8-byte segments (32-bit address, 32-bit length) from offset 40. Type `0x19` carries two 12-byte packed segments (64-bit address, 32-bit length). Continuation `0x02` holds seven 8-byte segments from offset 8; continuation `0x0A` holds five 12-byte segments from offset 4, so bytes 4 to 7 of a `0x0A` are segment data and a continuation has no handle (inferred: Linux only).
+- **Segment-list command `0x15`.** OpenBSD uses it for more than two segments instead of continuations. Offsets 0 to 39 match the command entry; offset 40 is a 2-byte segment type (OpenBSD sets 1), 42 a 4-byte base (0), 46 an 8-byte address of a list of 12-byte segments, then 10 reserved bytes; the segment count at offset 18 is the list length (inferred: one consumer, offsets checked by compiling its struct).
+- **Target and LUN fields.** Linux's 2200 layout is the target in byte 9 and a 16-bit LUN at offset 10. OpenBSD with the expanded-LUN attribute (About Firmware mailbox 6 bit 1) writes `target << 8` at offset 8 and the LUN at offset 10; without it, it packs target in the high byte and LUN in the low byte of offset 8, which agrees only for LUN 0. About Firmware attributes bit 2 is fabric and bit 8 is 2K logins (OpenBSD `qlareg.h`); the 2K-login attribute changes the fields again. Which attribute value real firmware reports is unknown.
+- **Marker `0x04`.** Linux: bytes 8 to 9 target, byte 10 modifier (0 ID and LUN, 1 ID, 2 all, 3 LIP), bytes 12 to 13 sequence number, bytes 14 to 15 LUN. OpenBSD has the modifier at byte 10 with its target in byte 9 and posts count 1, target 0, modifier 2. No consumer expects a response entry for a marker (inferred).
+- **Status entry offsets.** Entry header at 0 to 3, handle at 4, SCSI status at 8 (low byte the SCSI status byte), completion status at 10, state flags at 12, status flags at 14, response-info length at 16, sense length at 18, residual transfer length at 20, FCP response info (8 bytes) at 24, first 32 sense bytes at 32. The response ring detection signature in Linux sits in the last four bytes of the 64-byte entry (offset 60).
+- **Status continuation capacity.** Linux's structure holds 60 sense bytes and OpenBSD's 44; the real capacity is unknown. The state-flag and status-flag words are consumed only on incomplete completions and their bits are unknown.
+- **Loop-up event.** Linux's loop-up handler selects 1 Gbit/s on the 2200 without reading a speed field (`qla_isr.c` lines 1462-1466).
+
+## NVRAM details from the public drivers
+
+OpenBSD asserts chip select, then clocks 11 command bits most significant first (the value `110` in bits 10:8, which is the start bit then read opcode `10`, and the word address in bits 7:0, offset by `0x80` words per port) and reads 16 data bits back. If the image fails validation OpenBSD prints "nvram corrupt" and uses built-in defaults, and Linux uses default parameters (`qla_init.c` line 5248 onward). The image fields include port and node names, firmware and extra firmware options, frame payload, throttle, login timeout, hard address, serial link options, boot world-wide names and the subsystem vendor and device words (Linux `nvram_t`, OpenBSD `struct qla_nvram`; both 256 bytes, confirmed by compiling OpenBSD's). The board guide `860-0228-001` lists a setup item "Drivers Load RISC Code" (default enabled, printed p. A-3) and says that when disabled the driver loads the firmware stored in the board BIOS flash (printed p. A-5); mapping it to Linux NVRAM host-parameter bit 4 (`disable_risc_code_load`) is inferred, since the guide gives no bit position.
+
+## Firmware-load facts the drivers rely on
+
+Linux's default firmware transfer size for the 2100 and 2200 is `0x1FFFF` bytes (`qla_mbx.c` line 1145), a driver constant and not a chip read-back; the board family has 128 KiB of RAM. Linux byte-swaps the big-endian firmware file words before the DMA load, which leaves little-endian words in memory on any host (`qla_init.c` line 8839); the DMA data is a run of 16-bit words. NetBSD loads the whole 2200 image one word per command (`isp.c` lines 900-925), OpenBSD likewise (`qla.c` lines 2281-2310). Execute takes mailbox 1 as the start address; OpenBSD also sends mailbox 2 (0 after a download, 1 when it did not) and NetBSD sends it only for the 2322; the meaning of mailbox 2 is unknown. About Firmware attributes in mailbox 6: bit 1 expanded LUN, bit 2 fabric, bit 8 2K logins (OpenBSD); Linux uses them only to format a version string on the 2200. The Linux mailbox test sends `AAAA, 5555, AA55, 55AA, A5A5, 5A5A, 2525` in mailboxes 1 to 7 (masks `0x00FF`) and expects them back (`qla_mbx.c` lines 1388-1429). Linux calls Get Resource Counts (`0x42`) after Execute and ignores a failure; it calls Get Firmware Options (`0x28`) before INIT FIRMWARE and then returns without setting. OpenBSD aborts attach if Set Firmware Options (`0x38`) fails. The commands before Execute that every consumer issues are: no-op, mailbox test, the RAM loads, dump, read and write word, verify, execute and about firmware; which other commands the ROM accepts is unknown.
+
 ## Behaviour checklist
 
 | Section | Answer |
