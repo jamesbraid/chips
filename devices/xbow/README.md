@@ -175,7 +175,7 @@ scanned routine.
 
 ### Per-link register fields (Crossbow ASIC Specification rev 12.0, pp. 77 to 81; established as the specification's text)
 
-Bit positions were checked against the public Linux crossbar header's masks; a page-image transcription of the specification also corrected two places where the OCR lost digits. The set for link *n* starts at `0x100 + 0x40 * (n - 8)`.
+Bit positions were checked against the public Linux crossbar header's masks; a page-image transcription of the specification also corrected three places where the OCR lost digits (link status flags 7 to 3, link control bits 1 to 0 and the auxiliary reserved range 15:7). The set for link *n* starts at `0x100 + 0x40 * (n - 8)`.
 
 Link control (`+0x08`):
 
@@ -220,6 +220,8 @@ Link auxiliary status (`+0x38`; cleared whenever link status is cleared, except 
 | 5 | widget present: a widget is physically attached |
 | 4 | width: 0 sixteen-bit, 1 eight-bit |
 | 3:0 | reserved |
+
+**Unknown.** The revision 12.0 prose describes a packet-destination time-out on the source controller, but its register table declares status bit 2 reserved, as do the public headers, and the IRIX 6.5.30 crossbar interrupt handler tests no bit 2. The shipped fault-analysis object keeps its crossbar rules in tables that were not decoded, so whether any consumer assigns bit 2 to that time-out is open, as are any enable bit and the clearing rule. Decoding those tables would settle it.
 
 Port states (spec pp. 79 to 81): coming out of reset has alive, maximum retry and failure mode all clear. A port with no widget present moves from there to initialisation failure and stays: alive clear, maximum retry set, failure mode set. A successfully initialised link sets alive. A link that fails after initialising sets maximum retry and leaves alive clear. Attachment sets auxiliary bit 5 independently of training. Failure mode distinguishes failed initialisation from later failure only while a widget is present and alive is clear; it is not a general disable flag. No software link-disable field exists in the register tables: interrupt enables mask notification, not attachment or routing. Software expectation for the present-and-alive test is in [family.md](family.md#6-link-up-reset-and-port-mapping). The training duration and the handshake predicate that sets alive are unknown (see [family.md](family.md#training-and-timing)).
 
