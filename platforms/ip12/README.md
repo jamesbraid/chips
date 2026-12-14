@@ -300,7 +300,7 @@ Which of the two it stores to depends on where the PROM is executing: `0xbfc0fdf
 4. byte store `0x80` to the control port (latch counter 2), then two byte reads of the data port, low then high, giving the count `t3`;
 5. after the second pass, byte store `0xb8` to the control port (counter 2 mode 4, which stops it); a result `0x2710 - t3` is returned. If `t3` is above `0x2710` the whole measurement repeats, with no bound.
 
-So the return value is the number of counter 2 ticks that passed during 1026 ROM instructions plus a PIC1 read. Counter 2's tick is 1 microsecond (the 1 MHz input the [INT2 page](../../devices/int2/README.md#8254-timer-block-established) infers), which the PROM's scaling is consistent with: `K` below makes a delay of `n` come out near `n` microseconds only if the unit is one microsecond (**inferred**; no document states the crystal).
+So the return value is the number of counter 2 ticks that passed during 1026 ROM instructions plus a PIC1 read. Counter 2's tick is 1 microsecond (the 1 MHz input the [INT2 page](../../devices/int2/README.md#8254-timer-block-software-expectation) infers), which the PROM's scaling is consistent with: `K` below makes a delay of `n` come out near `n` microseconds only if the unit is one microsecond (**inferred**; no document states the crystal).
 
 **From the measurement to the word** (`0xbfc17200`, `v` = the return value above, the constant `66` at `0xbfc35104`):
 

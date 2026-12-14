@@ -161,7 +161,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":342,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":343,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":344,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-established","grade":"named-only","row":345,"section":"Memory sizing and the bank registers (`established`)","state":"To do"}
+{"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-software-expectation","grade":"named-only","row":345,"section":"Memory sizing and the bank registers (`software expectation`)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":347,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":348,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":349,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -565,10 +565,10 @@
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":913,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":914,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":917,"section":"1. The mode word and HEART","state":"To do"}
-{"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":918,"section":"8254 timer block (established)","state":"To do"}
+{"doc":"devices/int2/README.md#8254-timer-block-software-expectation","grade":"named-only","row":918,"section":"8254 timer block (software expectation)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":919,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
-{"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":920,"section":"8254 timer block (established)","state":"To do"}
-{"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":925,"section":"8254 timer block (established)","state":"To do"}
+{"doc":"devices/int2/README.md#8254-timer-block-software-expectation","grade":"named-only","row":920,"section":"8254 timer block (software expectation)","state":"To do"}
+{"doc":"devices/int2/README.md#8254-timer-block-software-expectation","grade":"named-only","row":925,"section":"8254 timer block (software expectation)","state":"To do"}
 {"doc":"devices/hub/README.md#clock-timer-and-processor-identity","grade":"understood","row":926,"section":"Clock, timer and processor identity","state":"Done"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":927,"section":"Sources","state":"To do"}
 {"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":928,"section":"Review (2026-11-23)","state":"To do"}
@@ -2322,7 +2322,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":5141,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":5149,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-port-count-and-names-by-board-origin-2000-onyx2","grade":"named-only","row":5165,"section":"Serial port count and names by board (Origin 2000, Onyx2)","state":"To do"}
-{"doc":"devices/int2/README.md#vector-registration-in-the-ip20-kernel-established","grade":"named-only","row":5184,"section":"Vector registration in the IP20 kernel (established)","state":"To do"}
+{"doc":"devices/int2/README.md#vector-registration-in-the-ip20-kernel-software-expectation","grade":"named-only","row":5184,"section":"Vector registration in the IP20 kernel (software expectation)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"understood","row":5185,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":5189,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":5195,"section":"IP30 build","state":"To do"}
@@ -5506,7 +5506,7 @@
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":18777,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"devices/bedrock/README.md#access-sequences-from-the-call-site-context-of-each-store-inferred-unless-noted","grade":"named-only","row":18778,"section":"Access sequences (from the call-site context of each store, inferred unless noted)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18779,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-established","grade":"named-only","row":18780,"section":"Memory sizing and the bank registers (`established`)","state":"To do"}
+{"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-software-expectation","grade":"named-only","row":18780,"section":"Memory sizing and the bank registers (`software expectation`)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":18782,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":18783,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":18784,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -5910,10 +5910,10 @@
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":19348,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":19349,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":19352,"section":"1. The mode word and HEART","state":"To do"}
-{"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":19353,"section":"8254 timer block (established)","state":"To do"}
+{"doc":"devices/int2/README.md#8254-timer-block-software-expectation","grade":"named-only","row":19353,"section":"8254 timer block (software expectation)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":19354,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
-{"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":19355,"section":"8254 timer block (established)","state":"To do"}
-{"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":19360,"section":"8254 timer block (established)","state":"To do"}
+{"doc":"devices/int2/README.md#8254-timer-block-software-expectation","grade":"named-only","row":19355,"section":"8254 timer block (software expectation)","state":"To do"}
+{"doc":"devices/int2/README.md#8254-timer-block-software-expectation","grade":"named-only","row":19360,"section":"8254 timer block (software expectation)","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"understood","row":19361,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"Done"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":19362,"section":"Sources","state":"To do"}
 {"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":19363,"section":"Review (2026-11-23)","state":"To do"}
@@ -7350,7 +7350,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":27235,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":27243,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-port-count-and-names-by-board-origin-2000-onyx2","grade":"named-only","row":27259,"section":"Serial port count and names by board (Origin 2000, Onyx2)","state":"To do"}
-{"doc":"devices/int2/README.md#vector-registration-in-the-ip20-kernel-established","grade":"named-only","row":27278,"section":"Vector registration in the IP20 kernel (established)","state":"To do"}
+{"doc":"devices/int2/README.md#vector-registration-in-the-ip20-kernel-software-expectation","grade":"named-only","row":27278,"section":"Vector registration in the IP20 kernel (software expectation)","state":"To do"}
 {"doc":"","grade":"named-only","row":27279,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":27283,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":27289,"section":"IP30 build","state":"To do"}
@@ -7855,10 +7855,10 @@
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":32392,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"named-only","row":32394,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"To do"}
 {"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":32398,"section":"What the kernel does (established)","state":"To do"}
-{"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":32399,"section":"8254 timer block (established)","state":"To do"}
+{"doc":"devices/int2/README.md#8254-timer-block-software-expectation","grade":"named-only","row":32399,"section":"8254 timer block (software expectation)","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"understood","row":32400,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"Done"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"understood","row":32401,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"Done"}
-{"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":32406,"section":"8254 timer block (established)","state":"To do"}
+{"doc":"devices/int2/README.md#8254-timer-block-software-expectation","grade":"named-only","row":32406,"section":"8254 timer block (software expectation)","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"understood","row":32407,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"Done"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":32408,"section":"Sources","state":"To do"}
 {"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":32409,"section":"Review (2026-11-23)","state":"To do"}
@@ -8012,10 +8012,10 @@
 {"doc":"platforms/ip35/slice-low-memory.md#1-what-the-shipped-kernel-does-established-code","grade":"named-only","row":32804,"section":"1. What the shipped kernel does (established code)","state":"To do"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"understood","row":32805,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"Done"}
 {"doc":"software/kernel/ip30/heart-routines.md#heart-error-timer-and-reset-routines-of-the-ip30-kernel","grade":"understood","row":32806,"section":"HEART error, timer and reset routines of the IP30 kernel","state":"Done"}
-{"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-established","grade":"named-only","row":32807,"section":"Memory sizing and the bank registers (`established`)","state":"To do"}
-{"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-established","grade":"named-only","row":32808,"section":"Memory sizing and the bank registers (`established`)","state":"To do"}
+{"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-software-expectation","grade":"named-only","row":32807,"section":"Memory sizing and the bank registers (`software expectation`)","state":"To do"}
+{"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-software-expectation","grade":"named-only","row":32808,"section":"Memory sizing and the bank registers (`software expectation`)","state":"To do"}
 {"doc":"devices/pic1/README.md#memory-banks-and-sizing","grade":"named-only","row":32809,"section":"Memory banks and sizing","state":"To do"}
-{"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-established","grade":"named-only","row":32810,"section":"Memory sizing and the bank registers (`established`)","state":"To do"}
+{"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-software-expectation","grade":"named-only","row":32810,"section":"Memory sizing and the bank registers (`software expectation`)","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#5-what-a-little-endian-processor-would-see-through-heart-xbow-and-bridge","grade":"named-only","row":32811,"section":"5. What a little-endian processor would see through HEART, Xbow and Bridge","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":32814,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":32815,"section":"Caches and Status.IsC, SwC","state":"To do"}
@@ -9587,7 +9587,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":36746,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":36753,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-port-count-and-names-by-board-origin-2000-onyx2","grade":"named-only","row":36769,"section":"Serial port count and names by board (Origin 2000, Onyx2)","state":"To do"}
-{"doc":"devices/int2/README.md#vector-registration-in-the-ip20-kernel-established","grade":"named-only","row":36786,"section":"Vector registration in the IP20 kernel (established)","state":"To do"}
+{"doc":"devices/int2/README.md#vector-registration-in-the-ip20-kernel-software-expectation","grade":"named-only","row":36786,"section":"Vector registration in the IP20 kernel (software expectation)","state":"To do"}
 {"doc":"software/kernel/ip30/support-routines.md#machine-independent-kernel-routines-of-the-ip30-build-read-for-completeness","grade":"understood","row":36787,"section":"Machine-independent kernel routines of the IP30 build read for completeness","state":"Done"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":36790,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-in-the-ip27-hubspco-build","grade":"named-only","row":36800,"section":"Routines in the IP27 `hubspc.o` build","state":"To do"}
@@ -12391,10 +12391,10 @@
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":50063,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"located","row":50065,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Partial"}
 {"doc":"platforms/ip22/beeper.md#what-the-kernel-does-established","grade":"named-only","row":50069,"section":"What the kernel does (established)","state":"To do"}
-{"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":50070,"section":"8254 timer block (established)","state":"To do"}
+{"doc":"devices/int2/README.md#8254-timer-block-software-expectation","grade":"named-only","row":50070,"section":"8254 timer block (software expectation)","state":"To do"}
 {"doc":"devices/bedrock/README.md#groups-by-routine-names-inferred","grade":"named-only","row":50071,"section":"Groups by routine names (inferred)","state":"To do"}
-{"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":50072,"section":"8254 timer block (established)","state":"To do"}
-{"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":50077,"section":"8254 timer block (established)","state":"To do"}
+{"doc":"devices/int2/README.md#8254-timer-block-software-expectation","grade":"named-only","row":50072,"section":"8254 timer block (software expectation)","state":"To do"}
+{"doc":"devices/int2/README.md#8254-timer-block-software-expectation","grade":"named-only","row":50077,"section":"8254 timer block (software expectation)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":50078,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":50079,"section":"Sources","state":"To do"}
 {"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":50080,"section":"Review (2026-11-23)","state":"To do"}
@@ -12548,10 +12548,10 @@
 {"doc":"software/kernel/ip30/readings/IP30-kernel.o.md#readings-ip30usrcpusysgenip30bootkernelo","grade":"understood","row":50475,"section":"Readings: `IP30/usr/cpu/sysgen/IP30boot/kernel.o`","state":"Done"}
 {"doc":"","grade":"named-only","row":50476,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":50477,"section":"","state":"To do"}
-{"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-established","grade":"named-only","row":50478,"section":"Memory sizing and the bank registers (`established`)","state":"To do"}
-{"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-established","grade":"named-only","row":50479,"section":"Memory sizing and the bank registers (`established`)","state":"To do"}
+{"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-software-expectation","grade":"named-only","row":50478,"section":"Memory sizing and the bank registers (`software expectation`)","state":"To do"}
+{"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-software-expectation","grade":"named-only","row":50479,"section":"Memory sizing and the bank registers (`software expectation`)","state":"To do"}
 {"doc":"devices/pic1/README.md#memory-banks-and-sizing","grade":"named-only","row":50480,"section":"Memory banks and sizing","state":"To do"}
-{"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-established","grade":"named-only","row":50481,"section":"Memory sizing and the bank registers (`established`)","state":"To do"}
+{"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-software-expectation","grade":"named-only","row":50481,"section":"Memory sizing and the bank registers (`software expectation`)","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#5-what-a-little-endian-processor-would-see-through-heart-xbow-and-bridge","grade":"named-only","row":50482,"section":"5. What a little-endian processor would see through HEART, Xbow and Bridge","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":50485,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":50486,"section":"Caches and Status.IsC, SwC","state":"To do"}
@@ -13723,7 +13723,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":57298,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":57305,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-port-count-and-names-by-board-origin-2000-onyx2","grade":"named-only","row":57321,"section":"Serial port count and names by board (Origin 2000, Onyx2)","state":"To do"}
-{"doc":"devices/int2/README.md#vector-registration-in-the-ip20-kernel-established","grade":"named-only","row":57338,"section":"Vector registration in the IP20 kernel (established)","state":"To do"}
+{"doc":"devices/int2/README.md#vector-registration-in-the-ip20-kernel-software-expectation","grade":"named-only","row":57338,"section":"Vector registration in the IP20 kernel (software expectation)","state":"To do"}
 {"doc":"","grade":"named-only","row":57339,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":57342,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"located","row":57352,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"Partial"}
@@ -15816,7 +15816,7 @@
 {"doc":"platforms/ip20/README.md#processor","grade":"named-only","row":66296,"section":"Processor","state":"To do"}
 {"doc":"platforms/sn1-ia64/fake-prom.md#5-open-points","grade":"named-only","row":66297,"section":"5. Open points","state":"To do"}
 {"doc":"platforms/ip35/prom-restart-blocks.md#what-the-irix-kernel-does-with-it","grade":"located","row":66298,"section":"What the IRIX kernel does with it","state":"Partial"}
-{"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-established","grade":"named-only","row":66300,"section":"Memory sizing and the bank registers (`established`)","state":"To do"}
+{"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-software-expectation","grade":"named-only","row":66300,"section":"Memory sizing and the bank registers (`software expectation`)","state":"To do"}
 {"doc":"platforms/ip32/prom-memory.md#o2-prom-memory-sizing-how-the-first-stage-probes-orders-and-programs-the-crime-banks","grade":"named-only","row":66301,"section":"O2 PROM memory sizing: how the first stage probes, orders and programs the CRIME banks","state":"To do"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"understood","row":66302,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Done"}
 {"doc":"devices/crime/README.md#what-identifies-the-chip-established","grade":"named-only","row":66304,"section":"What identifies the chip (established)","state":"To do"}
@@ -15868,12 +15868,12 @@
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66369,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip32/readings/IP32-kernel.o.md#readings-ip32usrcpusysgenip32bootkernelo","grade":"located","row":66370,"section":"Readings: `IP32/usr/cpu/sysgen/IP32boot/kernel.o`","state":"Partial"}
 {"doc":"software/kernel/ip27/readings/IP27-ksync_metered.a-mutex.o.md#readings-ip27usrcpusysgenip27bootksync_meteredamutexo","grade":"named-only","row":66371,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/ksync_metered.a(mutex.o)`","state":"To do"}
-{"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":66375,"section":"8254 timer block (established)","state":"To do"}
-{"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":66376,"section":"8254 timer block (established)","state":"To do"}
+{"doc":"devices/int2/README.md#8254-timer-block-software-expectation","grade":"named-only","row":66375,"section":"8254 timer block (software expectation)","state":"To do"}
+{"doc":"devices/int2/README.md#8254-timer-block-software-expectation","grade":"named-only","row":66376,"section":"8254 timer block (software expectation)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":66377,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":66378,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":66380,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
-{"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":66381,"section":"8254 timer block (established)","state":"To do"}
+{"doc":"devices/int2/README.md#8254-timer-block-software-expectation","grade":"named-only","row":66381,"section":"8254 timer block (software expectation)","state":"To do"}
 {"doc":"","grade":"named-only","row":66382,"section":"","state":"To do"}
 {"doc":"software/kernel/ip27/readings/IP27-kernel.o.md#readings-ip27usrcpusysgenip27bootkernelo","grade":"named-only","row":66384,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/kernel.o`","state":"To do"}
 {"doc":"","grade":"named-only","row":66385,"section":"","state":"To do"}
@@ -17085,7 +17085,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":73663,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":73670,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-port-count-and-names-by-board-origin-2000-onyx2","grade":"named-only","row":73686,"section":"Serial port count and names by board (Origin 2000, Onyx2)","state":"To do"}
-{"doc":"devices/int2/README.md#vector-registration-in-the-ip20-kernel-established","grade":"named-only","row":73703,"section":"Vector registration in the IP20 kernel (established)","state":"To do"}
+{"doc":"devices/int2/README.md#vector-registration-in-the-ip20-kernel-software-expectation","grade":"named-only","row":73703,"section":"Vector registration in the IP20 kernel (software expectation)","state":"To do"}
 {"doc":"","grade":"named-only","row":73704,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":73707,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":73719,"section":"IP30 build","state":"To do"}
@@ -19147,7 +19147,7 @@
 {"doc":"devices/hub/config-write-timing.md#21-irix-mlreset0-6530-and-6522-e","grade":"named-only","row":83662,"section":"2.1 IRIX: `mlreset(0)`, 6.5.30 and 6.5.22 (E)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":83663,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/hub/README.md#further-routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83665,"section":"Further routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
-{"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-established","grade":"named-only","row":83666,"section":"Memory sizing and the bank registers (`established`)","state":"To do"}
+{"doc":"devices/mc/README.md#memory-sizing-and-the-bank-registers-software-expectation","grade":"named-only","row":83666,"section":"Memory sizing and the bank registers (`software expectation`)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":83668,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#process-memory-scheduler-lock-and-debugger-objects-scope-rule-3","grade":"named-only","row":83669,"section":"Process, memory, scheduler, lock and debugger objects (scope rule 3)","state":"To do"}
 {"doc":"devices/hub/README.md#routines-of-the-ip27-kernel-ip27unix","grade":"named-only","row":83670,"section":"Routines of the IP27 kernel (`IP27/unix`)","state":"To do"}
@@ -19488,10 +19488,10 @@
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":84132,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip12/README.md#caches-and-statusisc-swc","grade":"named-only","row":84133,"section":"Caches and Status.IsC, SwC","state":"To do"}
 {"doc":"platforms/ip30/reset-byte-order.md#1-the-mode-word-and-heart","grade":"named-only","row":84136,"section":"1. The mode word and HEART","state":"To do"}
-{"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":84137,"section":"8254 timer block (established)","state":"To do"}
+{"doc":"devices/int2/README.md#8254-timer-block-software-expectation","grade":"named-only","row":84137,"section":"8254 timer block (software expectation)","state":"To do"}
 {"doc":"devices/bedrock/README.md#groups-by-routine-names-inferred","grade":"named-only","row":84138,"section":"Groups by routine names (inferred)","state":"To do"}
-{"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":84139,"section":"8254 timer block (established)","state":"To do"}
-{"doc":"devices/int2/README.md#8254-timer-block-established","grade":"named-only","row":84144,"section":"8254 timer block (established)","state":"To do"}
+{"doc":"devices/int2/README.md#8254-timer-block-software-expectation","grade":"named-only","row":84139,"section":"8254 timer block (software expectation)","state":"To do"}
+{"doc":"devices/int2/README.md#8254-timer-block-software-expectation","grade":"named-only","row":84144,"section":"8254 timer block (software expectation)","state":"To do"}
 {"doc":"devices/bedrock/README.md#register-inventory-accesses-in-the-ip35-kernel-and-boot-directory-objects","grade":"named-only","row":84145,"section":"Register inventory (accesses in the IP35 kernel and boot-directory objects)","state":"To do"}
 {"doc":"devices/dp8573a/README.md#sources","grade":"named-only","row":84146,"section":"Sources","state":"To do"}
 {"doc":"devices/pic1/README.md#review-2026-11-23","grade":"named-only","row":84147,"section":"Review (2026-11-23)","state":"To do"}
@@ -21115,7 +21115,7 @@
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-device-drivers-and-input-objects-scope-rule-4","grade":"named-only","row":91986,"section":"IP35 build: device drivers and input objects (scope rule 4)","state":"To do"}
 {"doc":"devices/ioc3/readings/IP27-sduart.a-sio_ioc3.o.md#readings-ip27usrcpusysgenip27bootsduartasio_ioc3o","grade":"named-only","row":91993,"section":"Readings: `IP27/usr/cpu/sysgen/IP27boot/sduart.a(sio_ioc3.o)`","state":"To do"}
 {"doc":"devices/ioc3/README.md#serial-port-count-and-names-by-board-origin-2000-onyx2","grade":"named-only","row":92009,"section":"Serial port count and names by board (Origin 2000, Onyx2)","state":"To do"}
-{"doc":"devices/int2/README.md#vector-registration-in-the-ip20-kernel-established","grade":"named-only","row":92026,"section":"Vector registration in the IP20 kernel (established)","state":"To do"}
+{"doc":"devices/int2/README.md#vector-registration-in-the-ip20-kernel-software-expectation","grade":"named-only","row":92026,"section":"Vector registration in the IP20 kernel (software expectation)","state":"To do"}
 {"doc":"","grade":"named-only","row":92027,"section":"","state":"To do"}
 {"doc":"references/binaries-scope-kernel-objects.md#ip35-build-network-streams-and-cluster-objects-scope-rule-2","grade":"named-only","row":92030,"section":"IP35 build: network, STREAMS and cluster objects (scope rule 2)","state":"To do"}
 {"doc":"references/binaries-scope-chip-drivers.md#ip30-build","grade":"named-only","row":92036,"section":"IP30 build","state":"To do"}

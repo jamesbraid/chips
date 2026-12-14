@@ -46,7 +46,7 @@ From the IRIX `kernel.o` dispatch table (see the INT2 page). Cause bits are numb
 
 The live vertical status is VME status bit 0 (`0x1fb801d3`), which reads 1 during vertical blanking and 0 while lines are scanned out; the GR2 retrace
 handler polls it for a 1 (at most ten times, one microsecond apart) and the PROM diagnostics wait for 0 then 1 (see
-[INT2](../../devices/int2/README.md#vertical-blanking-status-in-vme-status-bit-0-established-as-software-behaviour)). `LIO1` bit 7 is the latched
+[INT2](../../devices/int2/README.md#vertical-blanking-status-in-vme-status-bit-0-software-expectation)). `LIO1` bit 7 is the latched
 interrupt, VME status bit 0 the live level; the latch sets with the bit's 0-to-1 edge (inferred).
 
 ## Other INT2 signals

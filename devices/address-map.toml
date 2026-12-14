@@ -195,7 +195,7 @@ length = 0x40
 unit = "int2"
 kind = "registers"
 grade = "established"
-from = "devices/int2/README.md#register-window-established"
+from = "devices/int2/README.md#register-window-software-expectation"
 
 [[region]]
 platform = "ip12"
@@ -384,7 +384,7 @@ length = 0x40
 unit = "int2"
 kind = "registers"
 grade = "established"
-from = "devices/int2/README.md#register-window-established"
+from = "devices/int2/README.md#register-window-software-expectation"
 
 [[region]]
 platform = "ip20"

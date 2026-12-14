@@ -1,10 +1,10 @@
 {"doc":"platforms/ip12/netboot.md#which-release-has-an-ip12-kernel","grade":"named-only","row":0,"section":"Which release has an IP12 kernel","state":"To do"}
 {"doc":"platforms/ip12/netboot.md#which-release-has-an-ip12-kernel","grade":"named-only","row":1,"section":"Which release has an IP12 kernel","state":"To do"}
 {"doc":"platforms/ip12/netboot.md#what-it-sends-and-expects","grade":"named-only","row":2,"section":"What it sends and expects","state":"To do"}
-{"doc":"devices/int2/README.md#vector-registration-in-the-ip20-kernel-established","grade":"named-only","row":86,"section":"Vector registration in the IP20 kernel (established)","state":"To do"}
+{"doc":"devices/int2/README.md#vector-registration-in-the-ip20-kernel-software-expectation","grade":"named-only","row":86,"section":"Vector registration in the IP20 kernel (software expectation)","state":"To do"}
 {"doc":"devices/mc/README.md#graphics-dma-engine","grade":"named-only","row":87,"section":"Graphics DMA engine","state":"To do"}
 {"doc":"platforms/ip12/README.md#graphics-probes-against-ip20","grade":"named-only","row":88,"section":"Graphics probes against IP20","state":"To do"}
-{"doc":"devices/int2/README.md#vertical-blanking-status-in-vme-status-bit-0-established-as-software-behaviour","grade":"named-only","row":89,"section":"Vertical-blanking status in VME status bit 0 (established as software behaviour)","state":"To do"}
+{"doc":"devices/int2/README.md#vertical-blanking-status-in-vme-status-bit-0-software-expectation","grade":"named-only","row":89,"section":"Vertical-blanking status in VME status bit 0 (software expectation)","state":"To do"}
 {"doc":"platforms/ip12/README.md#differences-by-device","grade":"named-only","row":93,"section":"Differences by device","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":94,"section":"Evidence and its limits","state":"To do"}
 {"doc":"devices/hpc1/README.md#evidence-and-its-limits","grade":"named-only","row":97,"section":"Evidence and its limits","state":"To do"}

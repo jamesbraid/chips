@@ -1,6 +1,6 @@
 # Indy and Indigo2 graphics: the MC graphics reset and the retrace latch
 
-What a driver has to touch outside the graphics board itself to reset a GIO graphics board and to acknowledge its vertical-retrace interrupt on an IP22 or IP24 machine. The register maps are on the [memory controller](../../devices/mc/README.md#cpuctrl0-byte-order-and-reset-bits), [INT2](../../devices/int2/README.md#the-control-port-at-0x1f-partly-established) and [Indigo2 graphics slot](gio-graphics-slots.md#port_config-for-the-graphics-slots-established) pages; this page gives the sequences the shipped software issues and what each one is for.
+What a driver has to touch outside the graphics board itself to reset a GIO graphics board and to acknowledge its vertical-retrace interrupt on an IP22 or IP24 machine. The register maps are on the [memory controller](../../devices/mc/README.md#cpuctrl0-byte-order-and-reset-bits), [INT2](../../devices/int2/README.md#the-control-port-at-0x1f-partly-software-expectation) and [Indigo2 graphics slot](gio-graphics-slots.md#port_config-for-the-graphics-slots-established) pages; this page gives the sequences the shipped software issues and what each one is for.
 
 Labels follow [AGENTS.md](../../AGENTS.md). Nothing here was measured on hardware.
 
@@ -34,7 +34,7 @@ On an Indigo2 the same two drivers pulse `PORT_CONFIG` (byte `0x1fbd901f`, INT2 
 
 ## The retrace latch
 
-The graphics board raises a retrace pulse on GIO interrupt line 2, which the interrupt controller shows as local 1 bit 7 ([vector registration](../../devices/int2/README.md#vector-registration-in-the-ip20-kernel-established), [slot interrupts](gio-graphics-slots.md#interrupts-established)). Nothing in the shipped software sets the latch: the board does, once per frame (**inferred**, from the handlers only ever clearing it). What software does to acknowledge it:
+The graphics board raises a retrace pulse on GIO interrupt line 2, which the interrupt controller shows as local 1 bit 7 ([vector registration](../../devices/int2/README.md#vector-registration-in-the-ip20-kernel-software-expectation), [slot interrupts](gio-graphics-slots.md#interrupts-established)). Nothing in the shipped software sets the latch: the board does, once per frame (**inferred**, from the handlers only ever clearing it). What software does to acknowledge it:
 
 | Machine | Latch control | Sequence in the retrace handler | Where |
 |---|---|---|---|
