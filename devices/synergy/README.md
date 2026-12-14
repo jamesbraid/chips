@@ -83,7 +83,8 @@ and their bits; would be settled by a Synergy specification or an SN1 IA-64 PROM
 ## Reset values
 
 Unknown: no reset value of any Synergy register is stated anywhere held; the fake PROM that writes the only known
-power-on state is simulator-only; would be settled by a Synergy specification, an SN1 IA-64 PROM image, or a read of an
+power-on state is simulator-only. A Library search for Synergy and for SN1 IA-64 firmware finds only the Linux sources and the patents, which
+give no reset values, so no SN1 IA-64 PROM image is held; would be settled by a Synergy specification, such an image, or a read of an
 unconfigured Synergy.
 
 ## Revision differences
@@ -116,8 +117,8 @@ See [questions/sn1-ia64-synergy-registers.md](../../questions/sn1-ia64-synergy-r
 
 | Section | Answer |
 |---|---|
-| register map | [Register map](registers.md#registers) |
-| reset values | Unknown: no source states a reset value; would be settled by a Synergy specification or an SN1 IA-64 PROM image |
+| register map | [Register map](registers.md#registers): every offset is a software expectation from the Linux SN1 IA-64 code; the table's "established" column is the repository's three-value grade, not a hardware measurement |
+| reset values | Unknown: no source states a reset value; would be settled by a Synergy specification, an SN1 IA-64 PROM image (none is held; Library search finds only Linux sources and patents) or a read of an unconfigured Synergy |
 | bring-up sequence | [Bring-up](#bring-up) |
 | interrupts | [Interrupts](#interrupts) |
 | DMA and descriptor formats | Not applicable: Synergy has no descriptors or DMA engine, it passes cache-line bus transactions between the Itanium bus and the Bedrock (see [Not applicable rows](#not-applicable-rows)) |

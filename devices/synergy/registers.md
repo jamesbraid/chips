@@ -1,11 +1,11 @@
 <!-- generated from devices/synergy/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 4c3ea2546f72bcace270f575e55b39b69ccbbb218f4ea2c4bd2699014b6f3a17 -->
+<!-- input sha256 693961c0592ab47d69ed7413b7439282ba8ca1d87ce04940e18fa8fea8b500f3 -->
 
 # Synergy: the Itanium processor-bus ASIC of the SN1 IA-64 node (register offsets the Linux port uses)
 
-Offsets are in the Synergy's own register space, all 64-bit. Every offset and access sequence comes from SGI's Linux SN1 IA-64 platform code, so they are established as software facts; field meanings beyond what a comment or an operand states are inferred or unknown. No Synergy specification is held. Reset values are unknown throughout: the only writer of a power-on state is a simulator-only fake PROM.
+Offsets are in the Synergy's own register space, all 64-bit. Every offset and access sequence comes from SGI's Linux SN1 IA-64 platform code, so every "established" below is a software expectation (the grade column takes only established, inferred or unknown; none is measured or taken from a Synergy document); field meanings beyond what a comment or an operand states are inferred or unknown. No Synergy specification is held. Reset values are unknown throughout: the only writer of a power-on state is a simulator-only fake PROM.
 
 Unit `synergy`, macro prefix `SYN`.
 Default source: Linux 2.4.18 IA-64 patch series and Linux v2.5.0, SGI SN1 IA-64 platform code (Synergy header and driver, cache flush, I/O barrier, fake PROM).
