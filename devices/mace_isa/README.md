@@ -2,6 +2,147 @@
 
 MACE ISA control block (peripheral controller sub-block 001): the ring base with the external reset, the miscellaneous control, the interrupt status and mask, the DP-RAM and the parallel port DMA channel. Offsets are from the block base (constant BASE). The serial port DMA pages of the same block are in mace_serial_dma.
 
+Also known as: MACE peripheral controller, MACE ISA interface, the peripheral ring base, MACE interrupt status and mask (`MACE_ISA_INT_STAT`, `perif.ctrl`), O2 LED and flash-write control, the parallel port DMA channel.
+
 Source: published MACE 2.0 I/O ASIC specification (printed pages 123, 125 and 147), public Linux O2 interrupt code, and OpenBSD and NetBSD O2 MACE drivers.
 
 The values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md). Offsets are from the block base; the block is one device of the MACE I/O ASIC, described on [the MACE chip page](../mace/README.md).
+
+In the sections below, [mace] is SGI, *MACE I/O ASIC Specification*, chip revision 2.0, July 16, 1996 (printed
+pages are cited; the block is chapter 5, printed pages 121 to 133, plus pages 170 and 179). The IRIX and Linux
+facts are software expectations from their public source.
+
+## Reset values
+
+- Ring base and external reset: reset 1 (bit 0 set), reserved bits and base field zero (established, [mace] 123,
+  table 53).
+- Miscellaneous control: reset `0x20`, only the green LED disable bit set (established, [mace] 124, table 54).
+- Parallel DMA control and status: reset `0x4`, channel reset set, enable and direction clear; the two context
+  registers reset to unspecified (printed X) (established, [mace] 132, tables 65 and 66). The diagnostic register
+  resets to zero (established, [mace] 132, table 67).
+- Interrupt status and mask: the specification prints no reset value for the mask, and status bits follow their
+  sources (see Interrupts). Unknown: the mask reset value; would be settled by the MACE logic description (not
+  held) or by a read of the mask before any software write on a real machine. A guest cannot assume zero:
+  IRIX and Linux both write the mask before enabling a source, so neither depends on the reset value (software
+  expectation).
+
+## Bring-up sequence
+
+- The specification gives none beyond the reset bit: the external serial and parallel controller stays in reset
+  while bit 0 of the ring base is set, and software releases it by writing zero (established, [mace] 123).
+- IRIX allocates an eight-page contiguous buffer, writes its 32 KiB-aligned physical address as one 64-bit store
+  (bit 0 clear) and flushes the bus; the diagnostic monitor also writes zero and prints "ISA Bus and Parallel Port
+  reset negated" (software expectation; [the MACE page](../mace/README.md#other-established-sequences)).
+- Linux programs the ring base from the audio driver and sets and clears
+  mask bits per source as each driver requests its interrupt (software expectation, `sgio2audio.c`, `ip32-irq.c`).
+
+## Interrupts
+
+- All causes are bits of one 32-bit status register at `0x10` and a mask at `0x18`. Bits 0 to 7 (audio) OR into
+  CRIME slot 6, bits 8 to 15 (calendar clock, keyboard and mouse requests and polls, three compare timers) into slot
+  5, and bits 16 to 31 (parallel and serial) into slot 4. A group signals CRIME whenever its level changes (established,
+  [mace] 125 and 179).
+- Only bits 16, 22 and 28 are read/write (the parallel device request and the two transmit pair requests); every other
+  listed bit is read-only and cleared at its source (established, [mace] 125).
+- Linux treats the edge-triggered sources by reading the status register and writing it back with that bit cleared,
+  and unmasks by setting the mask bit; the others only mask (software expectation, `ip32-irq.c`).
+- The per-source meanings and which block owns each: audio in [mace_audio](../mace_audio/mace-audio.md#interrupts),
+  PS/2 in [mace_ps2](../mace_ps2/mace-ps2.md#interrupt-requests), serial in
+  [mace_serial_dma](../mace_serial_dma/mace-serial-dma.md#interrupt-causes), timers in [mace_timer](../mace_timer/README.md).
+- The interrupt masks the group, not the source condition: masking a bit does not clear its cause (inferred; the
+  specification states the clearing rule per block only).
+
+## DMA and descriptor formats
+
+- Ring buffers: eight 4 KiB rings share the 32 KiB block at the ring base: audio input, audio output 1 and 2, a
+  scratch page, then the serial rings; a ring entry address is `base[31:15] | ring ID | pointer[11:5] | 00000`
+  (established, [mace] 123; see [mace_serial_dma](../mace_serial_dma/mace-serial-dma.md#ring-placement) and
+  [mace_audio](../mace_audio/mace-audio.md#dma-rings)).
+- Parallel port DMA uses two context registers (A and B) holding a 32-bit base address, a 12-bit length minus one and
+  a last flag in bit 63 that pulses terminal count to the parallel device at the end of the buffer. A context
+  must not cross a 4 KiB page, may be byte aligned on output and must be 64-byte aligned on input; each context
+  interrupts separately when exhausted, and software chains contexts (established, [mace] 132 and 133, tables 65
+  and 66). The engine supports the ECP1284 and EPP data phases only (established, [mace] 132).
+- The parallel port cannot overflow or underflow: when the internal buffers are full or empty it ignores the
+  external port's transfer requests until they drain, and an engine with no valid context idles until software
+  supplies one (established, [mace] 133).
+- A memory error during parallel DMA is fatal and stops the channel (status bit 19, established, [mace] 125).
+
+## Byte order
+
+- The bus is big-endian only (established, [mace] 170, section 10.1.1.1). Registers are 64-bit words.
+- The ISA registers behind the Super I/O are 8-bit, one per 256-byte slice (see [mace_isa_ext](../mace_isa_ext/README.md)).
+
+## Error behaviour
+
+- Memory errors during parallel and serial DMA are reported as read-only status bits (19, 23, 29) and are fatal: DMA
+  stops (established, [mace] 125). See the serial block for recovery.
+- The miscellaneous register's flash write enable sends writes to a bit bucket when clear (established, [mace] 124),
+  and the flash interface accepts single-byte writes only; reads may be one to eight bytes (established, [mace] 133).
+- What a narrower access than 64 bits does to these registers, and what a write to a read-only bit does, is not stated
+  (unknown, [mace] 122); would be settled by a hardware capture.
+
+## Timing and ordering
+
+- The mask and status registers are separate: software reads status, dispatches, and the owning block clears its
+  cause (established, [mace] 61 and 125).
+- The specification gives no latency for any bit of the status register.
+
+## Revision differences
+
+- The specification (revision 2.0) has no ISA revision notes and its bug list is for the PCI host bridge only
+  ([mace] 167).
+- IRIX tests bit 4 of the ring-base register as a revision flag for its PS/2 driver; the bit is reserved in the
+  specification (software expectation; see [mace_ps2](../mace_ps2/mace-ps2.md#revision-differences)).
+- Unknown: whether anything else in this block differs between MACE 1.0 and 2.0; would be settled by the MACE 1.0
+  specification (not held).
+
+## Software expectations
+
+- IRIX `mace_intr` reads the status register, calls each registered handler whose mask intersects it, or for a
+  threaded handler clears its bits in the mask and wakes the thread; nothing writes the status (software
+  expectation, [the MACE page](../mace/README.md#interrupts-established-mace_intr-setmaceisavector-mace_mask_)).
+- IRIX sets the LEDs by clearing or setting the red and green bits of the miscellaneous register; clear lights, set
+  extinguishes (software expectation; polarity conflict in questions/mace-register-conflicts.md).
+- Linux reads and writes these registers for its interrupt chip and for the audio ring base only (software
+  expectation).
+
+## Errata and driver workarounds
+
+- None in the specification for this block ([mace] 167 lists host-bridge bugs only).
+- The IRIX revision-flag read of bit 4 is the only workaround tied to this block (see above).
+
+## Board wiring
+
+- The external ISA bus carries a TI Super I/O with two 16550 UARTs and an IEEE 1284 parallel port, a Dallas calendar
+  clock, a Flash-ROM of 512 KiB to 2 MiB, a Number-In-a-Can serial PROM line and an optional game-port chip select
+  on address line 20 (established, [mace] 121 to 126). The Super I/O's clock input is 22 MHz (established, [mace] 126,
+  block diagram).
+- CRIME slots 4, 5 and 6 carry the three interrupt groups (established, [mace] 179).
+- The parallel connector is an IEEE 1284-C 36-pin port: pins 1 to 5 are BUSY, SELECT, nACK, nFAULT, pERROR, 6 to 13
+  DATA 1 to 8, 14 nINIT, 15 nSTROBE, 16 nSELECTIN, 17 nAUTOFD, 18 host logic high, 36 peripheral logic high, and 19 to
+  35 signal grounds (established, SGI *O2 Workstation Hardware Reference Guide*, 007-3275-002, 1996, appendix A,
+  table A-2, printed pages 182 and 183).
+- Which of the red, green LED enables drives which physical LED, and the polarity of each on the board, are only the
+  specification's statement (see questions/mace-register-conflicts.md).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers](registers.md#registers) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | [DMA and descriptor formats](#dma-and-descriptor-formats) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations (IRIX, PROM, Linux) | [Software expectations](#software-expectations) |
+| pixel formats and arithmetic | Not applicable: the block has no pixel or numeric data path |
+| algorithms | Not applicable: the block only groups and masks interrupt bits and chains DMA contexts; it runs no hash, CRC or filter |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete

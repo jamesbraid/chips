@@ -2,6 +2,121 @@
 
 The external ISA space of MACE: the Centronics/EPP parallel port at block offset 0x0, the ECP1284 registers at 0x8000, the two 16550-compatible serial ports at 0x10000 and 0x18000 (mace_uart) and the Dallas calendar clock at 0x20000 (specification table 68, printed page 133). Offsets are from the block base (constant BASE). Each 8-bit register occupies a 256-byte slice, one register per slice, in byte lane 7 of its 64-bit slot. This unit lists the registers the shipped code reaches by constant address, with the access direction the code uses: the specification calls each range read/write and prints no per-register table. The calendar clock register names are the register numbers of the DS1685 header that Linux uses for the same device, inferred from the shipped routines calling the part a Dallas clock; the register number is the offset divided by 0x100.
 
+Also known as: O2 external ISA bus, MACE Super I/O window, the O2 parallel port, ECP1284, the O2 calendar clock and NVRAM window (`0x1f3a0000`), `0xbf3a0000`.
+
 Source: census: loads and stores in the shipped binaries (devices/mace/census/); MACE I/O ASIC Specification, chip revision 2.0, table 68.
 
 The values are in [registers.toml](registers.toml), each graded and sourced, and the generated reference page is [registers.md](registers.md). Offsets are from the block base; the block is one device of the MACE I/O ASIC, described on [the MACE chip page](../mace/README.md).
+
+In the sections below, [mace] is SGI, *MACE I/O ASIC Specification*, chip revision 2.0, July 16, 1996 (printed pages),
+and [ti] is Texas Instruments, *TL16PIR552PH data sheet*, SLLS222A (December 1995, revised August 1996), the Super I/O
+the specification describes as made by Texas Instruments ([mace] 126). Whether the O2 carries that exact part is not
+established; the specification block diagram matches its function (two 16550 UARTs, an IEEE 1284 port, a 22 MHz clock).
+Per-register behaviour of the parallel and serial ports is on [the TL16PIR552 page](../tl16pir552/README.md); the clock chip
+is on [the DS1685 page](../ds1685/README.md).
+
+## Reset values
+
+- The external devices are held in reset while bit 0 of the ring-base register is set, and the register resets with
+  that bit set (established, [mace] 123; see [mace_isa](../mace_isa/README.md#reset-values)).
+- The TI part's master reset clears the UART and parallel-port internal registers; the data sheet does not give a value
+  for each register ([ti] 25 and the TL16PIR552 page). Unknown: the reset value of the parallel and ECP registers
+  listed above; would be settled by a read of each after reset on real hardware, since neither the specification nor
+  the TI sheet prints them per register.
+- The calendar clock keeps its time and RAM across MACE reset because it is battery backed (established for the part, see
+  [the DS1685 page](../ds1685/README.md#non-volatile-ram)).
+
+## Bring-up sequence
+
+- Release the external reset by clearing ring-base bit 0 (see [mace_isa](../mace_isa/README.md#bring-up-sequence)).
+- The serial ports are brought up as described in [mace_serial_dma](../mace_serial_dma/mace-serial-dma.md#bring-up-sequence).
+- The calendar clock is initialised by the IRIX monitor by switching to register bank 1, changing two extended control
+  registers and returning to bank 0; the kernel reads the time through BCD registers (software expectation, see
+  [the MACE page](../mace/README.md#calendar-clock-established-sequences-inferred-chip) and
+  [the DS1685 page](../ds1685/README.md#year-base-and-century-as-irix-reads-them-ip30-ip32)).
+
+## Interrupts
+
+- Calendar clock alarm: peripheral status bit 8 into CRIME slot 5. Parallel device request: bit 16 (edge-triggered
+  pulse from the Super I/O) into slot 4. Serial devices: bits 20 and 26 (established, [mace] 125; see
+  [mace_isa](../mace_isa/README.md#interrupts)).
+- IRIX wires the power button through the clock's alarm interrupt: the handler tests status bit 8 and bit 7 of clock
+  register 12 (software expectation, [the MACE page](../mace/README.md#interrupts-established-mace_intr-setmaceisavector-mace_mask_)).
+
+## DMA and descriptor formats
+
+- The parallel port has a two-context DMA engine in [mace_isa](../mace_isa/README.md#dma-and-descriptor-formats). The
+  serial ports use [mace_serial_dma](../mace_serial_dma/README.md). The clock chip has no DMA (established, [mace] 133,
+  section 5.4).
+
+## Byte order
+
+- Each 8-bit register occupies a 256-byte slice of the internal view, and the register sits in byte lane 7 of its
+  64-bit slot, so a register at offset `n` is read at `n + 7` (established for the 256-byte stride, [mace] 133;
+  lane 7 is inferred from the shipped routines' addresses, see [the MACE page](../mace/README.md#calendar-clock-established-sequences-inferred-chip)).
+- The bus is big-endian ([mace] 170).
+
+## Error behaviour
+
+- The specification defines no bus error, alias rule or read value for an access to a slice in this space that has no
+  register (unknown; would be settled by a hardware capture of such an access).
+- Flash-ROM writes are one byte at a time and are discarded unless the write-enable bit in the miscellaneous control
+  register is set (established, [mace] 124 and 133).
+
+## Timing and ordering
+
+- The calendar clock's update cycle and bank switching rules are in [the DS1685 page](../ds1685/README.md#banks-and-the-update-cycle).
+- The Super I/O's DMA handshake and the parallel FIFO rules are the TI part's ([ti], and
+  [the TL16PIR552 page](../tl16pir552/README.md#register-contract-established-with-gaps)).
+
+## Revision differences
+
+- The MACE 2.0 specification has no revision note for the external ISA space ([mace] 167 lists host-bridge bugs only).
+- Unknown: whether the calendar clock's NVRAM size or the Super I/O differ between O2 board revisions (the
+  specification gives 242 bytes to 4 KiB "depending on model", [mace] 121); would be settled by a board photograph
+  series or a read of the clock identification registers on machines of different age.
+
+## Software expectations
+
+- IRIX reaches the clock through `cpu_rtcinit`, `powerintr`, `set_autopoweron`, `read_dallas_nvram`, `rtodc` and
+  `wtodc`; the sequences are recorded on [the MACE page](../mace/README.md#calendar-clock-established-sequences-inferred-chip) and
+  [the DS1685 page](../ds1685/README.md#year-base-and-century-as-irix-reads-them-ip30-ip32) (software expectation).
+- Linux binds the clock as a DS1685-class device at the MACE ISA base plus 0x20000 with a 0x100 register step and BCD mode
+  (software expectation, `ip32-platform.c`; see [the DS1685 page](../ds1685/README.md#driver-probe-linux-in-order)).
+
+## Errata and driver workarounds
+
+- The calendar clock NVRAM routine in IRIX reads one byte at a time with a one-byte step from base register `0x0e`,
+  although every other register is 256 bytes apart: the two cannot both describe one chip. Unknown which the hardware
+  decodes (see [the MACE page](../mace/README.md#calendar-clock-established-sequences-inferred-chip)).
+- No workaround for the Super I/O is recorded here; the TI data sheet [ti] was not searched for an errata list (the
+  TL16PIR552 page records none).
+
+## Board wiring
+
+- The external space carries the TI Super I/O at offsets 0 to `0x1ffff`, the Dallas clock at `0x20000`, and nothing
+  decoded at `0x30000` (established, [mace] 133, table 68). The clock chip's alarm output connects to the power-on
+  circuit and its interrupt to MACE ([mace] 121 and 133).
+- Parallel connector pinout: IEEE 1284-C, see [mace_isa](../mace_isa/README.md#board-wiring). Serial connector pinout:
+  [mace_serial_dma](../mace_serial_dma/mace-serial-dma.md#board-wiring).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Registers](registers.md#registers) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
+| interrupts | [Interrupts](#interrupts) |
+| DMA and descriptor formats | [DMA and descriptor formats](#dma-and-descriptor-formats) |
+| byte order | [Byte order](#byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations (IRIX, PROM, Linux) | [Software expectations](#software-expectations) |
+| pixel formats and arithmetic | Not applicable: the space holds a parallel port, UARTs and a clock, with no pixel data |
+| algorithms | Not applicable: the window forwards byte accesses to external parts and computes nothing |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](#board-wiring) |
+
+Checklist: complete

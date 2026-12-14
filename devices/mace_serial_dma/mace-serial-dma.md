@@ -209,6 +209,98 @@ control byte and a data byte.
 - Optional 16650 hardware flow control, CTS on transmit and RTS on receive, is
   described on page 128. Its detail is unknown.
 
+## Reset values
+
+- Each channel control register resets to `0x400`: channel reset set, DMA disabled, threshold 0. Pointers, depth and
+  the other fields reset to zero (established, [mace] 127, tables 56 to 59). The full register table is in
+  [registers.md](registers.md#registers).
+- The peripheral ring base resets to zero with bit 0 (external controller reset) set (established, [mace] 123,
+  table 53). No source gives the contents of the ring memory at reset: the engine never writes an all-zero word,
+  so software clears each entry it has read (see Packet formats and Software expectations).
+
+## Bring-up sequence
+
+The specification gives no sequence. What IRIX does (software expectation, read from the IRIX serial driver source):
+
+1. Install the interrupt handler for CRIME vector 4 with a mask of ISA status bits 20 to 24 and 26 to 30 (every cause
+   except the two receive-overrun bits).
+2. Take the shared ring base from the kernel's peripheral ring buffer (see [mace_isa](../mace_isa/README.md)), take
+   the four serial rings at ring IDs 4 to 7, and start each receive read pointer at its ring base.
+3. Enable the 16550 FIFO (FCR) and read ISR, LSR and MSR once to clear stale interrupts.
+4. Program the DMA interrupt thresholds through the channel control registers: receive interrupt when not empty,
+   transmit interrupt when empty, each with DMA enable set. The console port's transmit channel is then enabled.
+5. Turn on the UART modem-status interrupt only when a client asks for modem-signal notifications (see UART
+   interaction).
+
+A polled transmit path exists for the console before interrupts run: IRIX clears the transmit channel's DMA enable
+and empty-interrupt bits, writes the UART transmit register directly after polling its line status, and writes the
+saved control value back (software expectation).
+
+## Software expectations
+
+- Transmit: IRIX computes free space as the ring size minus the depth register minus 32 bytes, builds a 32-byte
+  block holding up to 16 characters (control byte 0x40, write transmit holding register, for each), writes it at the
+  write pointer, advances the pointer by 32 with wrap at 4096 and writes it to the write-pointer register
+  (software expectation).
+- Receive: IRIX reads one 32-byte block at its software read pointer, stops at an all-zero word, clears every
+  entry it has read, advances its pointer by 32, wraps to zero at the end of the ring and writes the read-pointer
+  register. The clear is what lets the zero word mark the end of data (software expectation; matches [mace] 129).
+- IRIX takes the receive control byte flags as bit 0 overrun, bit 1 parity, bit 2 framing, bit 3 break and bit 7
+  valid, which is the Bits column of the specification table, not its description column (software expectation).
+- IRIX never builds a delay or modem-control command pair: it sends modem-control writes directly to the UART
+  (software expectation).
+- Linux does not use serial DMA: it binds both ports as PIO 8250 devices (software expectation; see
+  [the MACE page](../mace/README.md#serial-port-interrupts-and-clock-ip32-sio_ti16550o-mace-specification-public-linux)).
+
+## Byte order
+
+- The bus is big-endian (established, [mace] 170, section 10.1.1.1). Packed pairs: control bytes in the high 32 bits,
+  data bytes in the low 32 bits, so in memory the four control bytes come first (established, [mace] 129; see Packet
+  formats).
+- Registers are 64-bit words; pointer fields are in bits 11:5 (established, [mace] 127).
+
+## Error behaviour
+
+- Transmit memory error (status bits 23 and 29) and receive overrun (bits 25 and 31) stop the channel, which is called
+  fatal (established, [mace] 125). The only documented recovery is a channel reset (bit 10), which flushes the FIFOs
+  and resets the registers (established, [mace] 127). Whether a pointer or ring entry survives is not stated
+  (unknown, Open questions 5).
+- A received character's own errors travel in the control byte (break, framing, parity, overrun); an overrun pair
+  also stops DMA (established, [mace] 130; see Receive pairs).
+- IRIX passes the four flags up to its serial layer as notifications and keeps going (software expectation).
+
+## Timing and ordering
+
+- A delay pair holds the channel for the given number of milliseconds (established, [mace] 129, section 5.2.4).
+- The interrupt level follows the threshold condition continuously (established, [mace] 125 and 127).
+- Software writes the ring data before it moves the write pointer, as IRIX does (software expectation). The ring
+  is 4 KiB and IRIX wraps its software pointers at that size ([mace] 123; software expectation).
+
+## Revision differences
+
+- The specification (revision 2.0) has no serial-DMA revision notes and its bug list covers the PCI host bridge of
+  revision 0 only ([mace] 167).
+- Unknown: whether the serial DMA block of MACE 1.0 differs; would be settled by the MACE 1.0 specification, which is
+  not held.
+
+## Errata and driver workarounds
+
+- IRIX performs its programmed I/O to these registers through wrappers its source calls a workaround for a CRIME 1.1
+  programmed-I/O read bug and warns not to change (software expectation). The source names the bug only; its nature
+  is not recorded here.
+- The specification itself asks software to keep the UART data and line-status interrupts off in DMA mode ([mace]
+  129); IRIX complies (software expectation, see the MACE page).
+
+## Board wiring
+
+- The two ports drive CRIME slot 4 through ISA status bits 20 to 31 (established, [mace] 125 and 179).
+- The external connectors are 9-pin serial ports: pin 1 DCD, 2 RD, 3 TD, 4 DTR, 5 signal ground, 6 DSR, 7 RTS,
+  8 CTS, 9 RI (established, SGI *O2 Workstation Hardware Reference Guide*, 007-3275-002, 1996, appendix A, table
+  A-1, printed page 182). The guide describes optional RS-422 and MIDI converters as external cables on these ports.
+- The UART clock comes from a 22 MHz input through the per-port prescaler (see the MACE page).
+- Unknown: the line driver and receiver parts and the board's wiring of the modem-status pins to the 16550; would
+  be settled by an O2 motherboard schematic (not held).
+
 ## Open questions
 
 These items are not settled by the pages read for this page:
