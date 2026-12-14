@@ -236,6 +236,9 @@ The header gives the threshold as 3125 Bedrock clocks, which is 4096 refreshes p
 The Origin 3000 architecture book says the interface refreshes about every 8 microseconds. The two disagree, and
 the clock rate that would reconcile them is inferred. The conflict is unresolved. Refresh progression is not a
 property the header describes beyond the threshold and the enable bit.
+The stock PROM writes `7810 * clock / 1e9` (7.81 us, 1562 at 200 MHz) with bit 63, and doubles it to 15.62 us (3125 at 200 MHz)
+for smaller DIMMs (see [memory bring-up](../../platforms/ip35/prom-memory-bringup.md)), so both the book's roughly 8 us
+figure and the header's 3125-clock figure appear in firmware; which is the hardware's own default is still unknown.
 
 ## Bring-up and software expectations
 
@@ -275,6 +278,272 @@ engine. Rating: inferred (the datasheet's statement; no public source says other
 - The header's issue-block debug selector width conflict (prose says three bits, both endian layouts declare two) is
   recorded under [Known gaps](#known-gaps-and-what-would-settle-them).
 - No Bedrock MD erratum is published. Unknown: whether any exists; would be settled by a Bedrock revision guide.
+
+## Role, consumers and special windows
+
+- The unit has three blocks: issue (arbitrates requests, drives the DIMM address and control lines), memory (data and ECC)
+  and directory (coherence state). It supports page migration, refreshes the DDR SDRAM, and has built-in self test over
+  data, ECC and directory. Source: Origin 3000 System Architecture 108-0240-002, printed p. 2-13. US 6,751,698 B1 shows
+  separate memory-data and directory-data paths (original PDF p. 1) and names the Bedrock memory and directory destination
+  on PDF p. 14, sheet 11, fig. 7F; those pages do not define the backdoor address or the counters. Established
+  (published statements).
+- No public MIPS consumer touches an MD register on IP35. OpenBSD's only access is the Origin 200 LED write
+  (`ip27_machdep.c` lines 426-432, IP27 only); its IP35 MD base is defined and unused. The out-of-tree port has no SN1 MD
+  header (only a bank-count define, `agent.h` line 21). Memory size comes from PROM-left configuration records (OpenBSD
+  `sginode.c` via `mnode.h` 362-365; `ip35-memory.c` 148-166), never from the configuration register. The Itanium port reads
+  the four clear registers at probe (`huberror.c` 54-57 for `0x780058`). Established (survey of the cited trees).
+- Software expectation: Itanium `mem_refcnt.c` 31-32 reads the value threshold through the 20-bit mask of the companion
+  header (`hubmd_next.h` 45-46), over-reading five reserved bits. `hubspc.c` 207-214 rewrites the two flash timing fields
+  when a user maps the PROM. `io/l1.c` 208, 268 and 295-303 use performance counter 0 as a 20-bit lock word.
+- Hub special windows: the LED sits at local register window offset `0xc0` plus 8 bytes per processor slice (Itanium
+  `sn/leds.h` 17-19, `setup.c` 371), 64 bytes above the L1 UART at `+0x80` that OpenBSD and the out-of-tree port use. The
+  UART registers appear in no MD header. No header says which unit decodes these windows; the Origin 3000 book gives
+  local PIO to the local block (p. 2-17). The MD LED registers `0x7a0010` to `0x7a0028` are read-only value views (header
+  1106-1132); whether a window write drives them is unknown, and the Origin 200 OpenBSD LED write does not transfer.
+  Software expectation. Would be settled by a PROM trace of window writes plus reads of `0x7a0010` to `0x7a0028`.
+- Registers: `misc_error1` (`0x780048`) holds a 38-bit address plus flags (header 700-743); `misc_error0` (`0x780040`)
+  holds message header fields and 2-bit error flags (640-654). Position tables are still unavailable. In each memory
+  configuration lane, bit 2 (bits 2, 10, 18, 26) is not a defined field and the PROM decode ignores bits 3:2
+  (established from the header field list and the PROM decode). The refresh-control header constant `0x800`, which it
+  calls the reset default, agrees with the PROM register table value; the enable bit 63 is 0.
+- Directory error: bits 32:3 hold the node-relative Hub special address of the entry, that is the seven-eighths backdoor
+  base `0x1_c000_0000` plus the backdoor offset. The Origin 300 sMDK `ndir` test compares it only as a 32-bit truncation,
+  with correctable valid for a single-bit error and uncorrectable valid for a double-bit one (reading the clear register
+  clears it). Software expectation.
+- Sources of the diagnostic facts below: the Origin 300/350 sMDK diagnostic package, by disassembly. Its image name,
+  version and SHA-256 were not recorded by the earlier datasheet and are not otherwise held here, so the addresses below
+  are unanchored to an image until that is added.
+
+## Directory entry layout, PROM probe and ECC carrier behaviour
+
+- A Bedrock directory entry is one word with no low/high split (v2.5.0 `sn/addrs.h` lines 197-211, where both
+  compatibility names map to one address). Mainline IP27's SN0 low/high pair is 8 bytes apart (`arch/mips/include/asm/sn/addrs.h`
+  187-206) and does not transfer. For memory address `0x01a0_0000` the directory word is at `0x9000_0001_c034_0000` and
+  the counter entry at `0x9000_0001_c034_0008`. The counter entry keeps the node and 16 KiB page bits and picks one of
+  four interleaves 16 bytes apart (`addrs.h` 213-214, 268-273). The protection accessor adds `0x408` (218-223); the
+  classifier tells counters from protection entries by bits 10 and 3 (331-333). The companion header gives zero as the
+  software initial value for standard and premium directory words and counters (`hubmd_next.h` 268-292, 635-648) and states
+  no hardware reset. Established as header facts. The inverse directory transform keeps the node bits and shifts the masked
+  directory-word address left by 3 (derived; inferred).
+- PROM protection probe: for software bank b in 0..7 and sample j in 0..15, physical = `(b << 30) + 0x3c000000 - j * 0x04000000`
+  and device offset = `0x07800408 + b * 0x08000000 - j * 0x00800000`. That spans `0x408` to `0x3f800408` in a `0x4000_0000`
+  protection aperture, 128 words in all. The first pattern is `0x599a599a599a599a` (the 16-bit pattern `X xor 0x5a5a` for
+  X = 960 MB, replicated, consistent with the bank-configuration page). The first compare is under `0x0000ffff0000ffff`;
+  later verification compares the whole word, then falls back to the mask, then clears and rereads the entries. Established
+  for the loop shape (disassembly); software expectation for what hardware must answer. Unknown: protection entry bit
+  meanings, power-on values, aliasing across regions and interleaves, nonzero-region behaviour and the absent-bank read value;
+  settled by a Bedrock specification or a matching-revision measurement.
+- The PROM's default-word producer (`0x1fc660b8`) writes `0x2700_0000_5353_5353` before probing (bit 61, bits 58:56 = 7 and
+  every lane `0x53`, both enables and size 5), seen in a PROM boot with no SPD. Rating: observed as the PROM's output.
+- ECC accesses by the stock PROM (software expectation, from its own half-word stores and traced register values): first
+  aligned 16-bit zero stores; its paired-address check writes two 64-bit words at physical base + size/2 and +8, then writes
+  and compares a 16-bit ECC carrier. Test values at ECC offset 6 are `a55a`, `5aa5`, `9999` and `6666`; the shared checker
+  contains `0x1fc5552c` (carrier read) and `0x1fc55530` (data load). The base + size/2 value is `0x2000_0000` for the 1 GiB
+  size code on bank 0, and ECC carrier `0x0400_0006` then holds the byte pair. The positioned check word the PROM expects
+  at the carrier offset modulo 8 comes from these bits of the source register:
+
+  | Memory address mod `0x40` | ECC carrier offset mod 8 | Check word position in source register |
+  |---|---|---|
+  | `0x00` | 6 | 15:0 |
+  | `0x10` | 4 | 63:48 |
+  | `0x20` | 2 | 47:32 |
+  | `0x30` | 0 | 31:16 |
+
+  The fourth case, physical `0x1fff_fff0`, maps to carrier offset `0x03ff_fff8` (position 0). The architectural low 16 bits of
+  the register are zero in all cases, so the Bedrock ECC path must deliver the positioned half-word, not the low 16 bits.
+  The SysAD signalling and the Bedrock lane wiring are unknown.
+- Byte carriers are `^7` and half-word carriers `^6`: the half-word at carrier `k^6` (k an even doubleword index) holds the
+  even doubleword's byte in its low half (byte carrier `k^7`) and the odd doubleword's in its high half. Inferred from the
+  sMDK injector (`0x10013a80`), which reads the half-word at `carrier^6` and replaces the lane that `(carrier^6)&1` selects;
+  the stock PROM only reads back what it wrote and cannot tell the orders apart. The header's comment that backdoor ECC
+  bytes are packed little-endian and "require a swizzle" is on [the reset mode bits page](../../platforms/ip35/reset-mode-bits.md).
+- Scrub carrier (`BDECC_SCRUB`, node 0 at `0x1_0000_0000` in node-relative form, same index transform as the entry
+  carrier): the sMDK memory diagnostic stores a zero doubleword at the aligned scrub address before reading back a corrected
+  one (`0x100138f0`, `sd $zero` at `0x10013944`), and its check-byte read routine (`0x10013950`) reads through the scrub
+  carrier `^7`, not the entry carrier. Software expectation. The existing text attributes those reads to the boot
+  firmware's memory test; the diagnostic's own reads are what this disassembly shows, and which program does it was not
+  re-checked. What a store means (block against line, whether a byte write overrides) is unknown.
+
+## ECC column tables from the sMDK diagnostics
+
+Rating: inferred (a diagnostic's own tables; no published source). This partly reverses the earlier removal of the tables:
+they were not found in any shipped firmware image or IRIX object searched, but they are in these diagnostics. I checked
+the properties below arithmetically; I did not check the tables against the diagnostic binary.
+
+- Properties: the premium table has 64 distinct odd-weight columns whose XOR is 0, with the check positions (indices
+  32-37 and 48) as unit vectors. The standard table has 32 distinct odd-weight columns with XOR 0 and check positions at
+  indices 16-21 (bits 21:16). The memory table has 72 distinct odd-weight columns, and their XOR is `0xff`.
+- Directory codes (`ndir`, columns at `0x100187d8` premium and `0x100188d8` standard, one column per word bit):
+  - Premium, 64 entries: `1f 2f 37 3b 3d 3e 07 0b 0d 0e 13 15 16 19 1a 1c` / `7f 4f 57 5b 5d 5e 67 6b 6d 6e 73 75 76 79 7a 7c` /
+    `01 02 04 08 10 20 23 25 26 29 2a 2c 31 32 34 38` / `40 43 45 46 49 4a 4c 51 52 54 58 61 62 64 68 70`.
+  - Standard, 32 entries: the premium first row, then `01 02 04 08 10 20 23 25 26 29 2a 2c 31 32 34 38`.
+- Memory code (`nmem` table at `0x10024eb8`, 72 bytes; entry b for data bit b, then the 8 check-bit unit vectors):
+  `13 23 43 83 2f f1 0d 07 d0 70 4f f8 61 62 64 68` / `1c 2c 4c 8c 15 25 45 85 19 29 49 89 1a 2a 4a 8a` /
+  `51 52 54 58 91 92 94 98 a1 a2 a4 a8 31 32 34 38` / `16 26 46 86 1f f2 0b 0e b0 e0 8f f4 c1 c2 c4 c8` /
+  `01 02 04 08 10 20 40 80`. Examples: data bit 5 gives syndrome `0xf1` (entry 5); check bit 4 gives `0x10` (entry 68).
+- Reading: a word's syndrome is the XOR of the columns of its set bits. Zero means codeword, a column means that bit is in
+  error, any other value is uncorrectable. For the memory code the diagnostic writes a zero doubleword, forces check entry b
+  and expects the read to return `1 << b` (`0x100068d0` to `0x100068dc`), which fixes entry 0 as data bit 0. The check byte
+  is written back after correction.
+- Directory check field placement is already recorded (premium 37:32 and 48, standard 21:16); the diagnostic's injector
+  (`0x100039a8`, `0x10003838`), check-bit predicate (`0x10005038`, `0x100050b0`) and section-4 printer (`0x10009340`,
+  `0x100093f8`) support it. The flavour comes from directory-config bit 0.
+- Directory SECDED injection (`ndir` section 2, `0x10003790` to `0x10003874`), software expectation: write zero with ECC in
+  force, set ignore, read back, write the raw non-codeword, clear ignore, read the memory line once through uncached
+  space, then read the word through the backdoor and expect the nearest codeword. The error register must hold the
+  injected syndrome at 46:40. For a double-bit error the uncached read must take a bus error; its handler clears PI
+  error-pending bits 20 and 21 and the error-status clear aliases. The polling process (`0x100033c0`) blocks in monitor
+  call `0x18` with argument `0x7e` (`0x10003474`) and records the register when bit 61 is set (`0x100035cc`); a second process
+  (`0x100044d8`) blocks with `0x99` (`0x10004754`) and reads bit 63. `0x7e` = 64+61+1 and `0x99` = 128+24+1, both inferred
+  (bank-1 bit 61 and error-interrupt bit 24). Sections 0, 1 and 3 write patterns with ECC in force and compare with the
+  check field masked, so a write with ECC in force regenerates the field (inferred).
+- Memory ECC requirements (`nmem` section 2: injector `0x10007250`, comparison `0x100072d0`, register check `0x10007010`,
+  polling process `0x10006c50`), software expectation: write the doubleword uncached, force the check byte through the
+  five-eighths backdoor and read back uncached. A data bit is expected corrected; a check bit leaves the word unchanged.
+  Before each read of the error register it blocks in monitor call `0x18` with arguments `0x7e`, 1 (`0x10006e60`), then
+  requires a nonzero read-correctable field (bits 54:52 per the diagnostic; the header summary says 53:52). Bits 47:40
+  must equal the forced entry and bits 32:3 the doubleword's physical address in place. After a correcting read the check
+  byte reads back as the code's byte for the corrected word. Forced even-weight syndromes must make the uncached read take
+  a bus error (handler installed for signal 10 at `0x100079d0`; handler `0x10009070` clears PI pending bits 20 and 21 and
+  the clear aliases `0x438` and `0x458`). Before the section it clears the memory-correctable mask bit (bank 1 bit 61) in
+  every PI mask (`0x100093f0`, called from `0x10006758`). It may set and clear the memory-block ECC ignore bit around a
+  backdoor check-byte read.
+- The sMDK monitor idle loop and interrupt handler service error-pending bits through one routine (`0xc000000000101298`):
+  read the pending view at `0x3f8`, AND with the processor's own mask (`0x408` or `0x410` by slot), write the result to
+  `0x400` to clear. On bit 24 it calls `0xc00000000010d904`, which reads the memory and directory error registers through
+  their clear aliases (`0x7e0018`, `0x7c0018`, `0x7c0028`). Hardware interrupt 4 is the error line. That the call wakes
+  the process blocked in call `0x18` is inferred. Software expectation (monitor disassembly); this is the only known
+  consumer that reads the clear aliases as part of normal error handling.
+- Uncorrectable read response: the NEC VR10000 manual (U10278EJ4V0UM00 rev 4, printed pp. 106 and 316) says the CPU
+  posts a Bus Error for a double, single or partial-word read response with the uncorrectable indication, and a Cache Error
+  for a block response; a block read that gets an error completion posts a Bus Error (p. 316). The public PI header gives
+  separate bits for uncached uncorrectable (20, 21), bad-quality data (25, 26) and uncorrectable cached-load (27, 28) next to
+  bit 24 (`hubpi_next.h` 232-267, linux-2.5.0). Origin 3000 architecture book section 4.1 says SECDED errors cause
+  interrupts handled by the cache-exception handler. Established for the processor side; inferred for the Hub. Unknown:
+  whether a doubleword marked double-error and read cached completes with data or faults.
+- Interrupts: a correctable directory error raising bank-1 bit 61 and an uncorrectable one raising error-interrupt bit 24
+  is inferred from the `ndir` wait on the same monitor call as `nmem` and from the header comment on bit 24 ("must be
+  cleared in MD", which names the unit, not its memory). The correctable bit 61 is listed in Itanium `sn1/intr.h` line 198
+  (the Itanium port panics on it) and OpenBSD `hub.h` line 126. `nmem` clears bits 20, 21 and 24 in every present
+  processor's error mask at the start of its uncorrectable phase (AND `0xffff_ffff_fecf_ffff`, `0x100095c0` via
+  `0x100077a8` calling `0x100094f0`), installs the bus-error handler (`0x100079d0`, handler `0x10009070`) and restores the
+  bits at exit (`0x10007e2c` calling `0x10009220`). Each injection (`0x10008810`, `0x10008a00`, `0x10008d30`) writes the
+  doubleword, forces the check byte, reads uncached and takes a bus error, then waits for a flag its watcher sets after
+  monitor call `0x18` argument `0x99` returns and the memory error register has been read (`0x10007fd0`, loop
+  `0x1000834c`). Which interface the unit signals is unknown.
+- Error priority (header): uncorrectable above protection above correctable; the diagnostic exercises only the two
+  directory kinds. A region's cell bit also gates the local and remote register windows; the header attributes region size
+  to the NI while the local block's revision register holds it (header lines 321-354), already in `registers.toml`.
+- Conflict recorded: the memory-error pair bit order. The register table puts overrun then valid (bits 61/60, 57/56,
+  53/52), and the diagnostic waits on bits 54:52, whereas the earlier datasheet narrative put valid at 52, 56, 60 and
+  overrun at 53, 57, 61. Inferred; unresolved. Keep the toml's `inferred` grade.
+
+## Fetch-and-op word forms, self-test and directory protocol as the diagnostics use them
+
+Rating: software expectation (Origin 300 sMDK diagnostics) unless marked.
+
+- Fetch-and-op: `scct` synchronises on a read at offset 8 of the 64-byte block at `0x940000000038c000` (`ld $s2, 8($s5)` at
+  `0x10002c60`). `nmem` section 3 stores and loads patterns at offset 0 of `0x9400000000506000` (`0x1000af18`). Section 4
+  entries are `0x1000ae10`, `0x1000b750`, `0x1000bc10`, `0x1000c760`, `0x1000d2f0` and `0x1000d6e0`, with word forms from
+  `0x1000b350`. They establish: the operation is address bits 5:3 (`and ~0x38` then `ori`, `0x1000b770`); a store at the
+  increment or decrement offset ignores its data (`0x1000b80c`, `0x1000bcd8`); a load at 24 returns the value and clears
+  it (`0x1000c938`); a store at 24 ANDs and at 32 ORs (`0x1000d3e0`, `0x1000d7d0`); 32-bit loads and stores use address
+  bit 2 to name the high word (0) or low word (4) of the variable with the operation unchanged (`0x1000b46c` to
+  `0x1000b47c`, `0x1000c140` to `0x1000c154`, `0x1000c300` to `0x1000c314`, `0x1000cdb8`, `0x1000dbac`); offsets 40, 48 and
+  56 are never issued.
+  - Word increment/decrement test (`0x1000c100`): both words start at `0x80000000`, then `0x10000` 32-bit increments at
+    offset 8 on the high word and `0x10000` decrements at offset 16 on the low word, expecting `0x80010000` and
+    `0x7fff0000`. After reloading, `0x10000` 32-bit fetch-and-decrement loads on the high word and as many
+    fetch-and-increment loads on the low word expect the last old values `0x7fff0001` and `0x8000ffff`.
+  - Load-clear word test (`0x1000caa0`): both words filled with ones, a 32-bit load-clear at offset 24 on one word expects
+    that word zero and the other still all ones.
+  - So a 32-bit operation acts on its addressed word only (increment and decrement wrap inside the word with no carry).
+    Inferred; no public source states a 32-bit encoding. Unknown what a 32-bit AND or OR does to the other word (inferred
+    unchanged).
+- Self-test (PROM 6.210, caller `0x1fc309cc`, deadline 625,000 in the PROM's scaled-time domain; see
+  [memory bring-up](../../platforms/ip35/prom-memory-bringup.md)): the MIPS addresses on node 0 are control
+  `0x9200_0000_01fa_0030`, data `0x...01fa_0038`, error address `0x...01fa_0040` and status `0x...01fa_0048`. The helper reads
+  the local-block real-time control at `0x9200_0000_0160_4200` and the PI real-time counter at `0x9200_0000_0103_0100` and
+  computes `counter * ((((control & 0x3ff0) >> 3) + 2)) / 200`; at 1.25 MHz and 200 MHz that is 625 ms (inferred). After
+  the first `done` the PROM writes the original pattern `0x5a` without bit 7, writes the same start word again and waits
+  for `done` under a new deadline, accepting the result only when status bits 1:0 are both set. It never waits to see `done`
+  clear after reset or start, so the intermediate transition and self-clearing are unknown. If `done` is clear at the
+  deadline it writes stop `0x2`, reports a hang and returns -2 without reading the error-capture registers. The caller walks
+  DIMMs 0-3 and banks 0-1, retrying each selection once after a negative return (two hang/-2 pairs per selection). The lower
+  routine returns a nonzero error count even when every detail register is zero, while its caller treats an all-zero
+  error-address word as premium memory; error-address bit 48 or 49 is the minimum detail that avoids that classification
+  (branch shape only; the code address is unrecorded, unverified). The selector identifies locational bank 2 * DIMM + bank
+  (inferred from the start-word encoding); the bank-select XOR then maps it to a software bank.
+- Directory protocol as `ndir` section 4 expects (routine `0x10006f84`, checker `0x10009964`): each line starts with a cached
+  store of zero followed by index writeback-invalidate on the primary D-cache set (`cache 1`, both ways) and secondary set
+  (`cache 3`, both ways), expecting UNOWNED (`0x100097dc`); "flush" below is that pair (`0x100098a4`). Single-processor
+  sequence: UNOWNED -(read)-> EXCLUSIVE clean; -(read)-> EXCLUSIVE clean; -(flush)-> EXCLUSIVE clean; -(write)-> EXCLUSIVE
+  dirty; -(read)-> EXCLUSIVE dirty; -(write)-> EXCLUSIVE dirty; -(flush)-> UNOWNED; UNOWNED -(write)-> EXCLUSIVE dirty;
+  -(flush)-> UNOWNED; UNOWNED -(prefetch with read hint)-> SHARED; SHARED -(write)-> EXCLUSIVE dirty; -(flush)-> UNOWNED. Read
+  is a cached `ld`, write a cached `sd`, prefetch `pref 6` (`0x1000034c`). Multi-processor steps (order not traced): UNOWNED or
+  EXCLUSIVE -(all read)-> EXCLUSIVE or SHARED; SHARED or EXCLUSIVE dirty -(all write)-> EXCLUSIVE dirty; EXCLUSIVE dirty or
+  SHARED -(all read)-> EXCLUSIVE dirty or SHARED; SHARED -(write)-> EXCLUSIVE dirty; EXCLUSIVE dirty -(all read)-> EXCLUSIVE
+  dirty or SHARED; SHARED -(all flush)-> SHARED; SHARED -(write and flush)-> UNOWNED.
+  - A pointer entry is checked for its state field and first pointer (which must name the requester); a shared entry for the
+    first vector or first tag. Decoders are at `0x1000857c`, `0x100085e0`, `0x100085fc`, `0x100086d8` and `0x10008764`. The
+    requester's pointer is `nasid << 3` plus 0, 1, 4 or 5 for processors 0..3 (established for the header encodings).
+  - Inferred from `ndir` alone: a shared-fine vector bit stands for one processor interface, index
+    `nasid * 2 + processor / 2`; a flush of a clean exclusive line sends nothing and leaves the owner; a flush of a dirty
+    line writes back and returns the line to UNOWNED; a read of an UNOWNED line grants EXCLUSIVE; a prefetch with read
+    hint grants SHARED.
+  - The R10000 makes the eliminate request optional behind its PrcElmReq mode bit (manual printed p. 123). `ndir`'s
+    `0xa800...` addresses are cache algorithm 5, so its loads are shared reads and an UNOWNED line grants EXCLUSIVE as the
+    diagnostic expects (established for the processor side: R10000 User's Manual v2.0 Table 4-2, p. 57, algorithm text
+    p. 54). Origin 3000 architecture book p. 1-3 names unowned, exclusive and shared states in general terms only.
+  - Unknown: busy and wait states on Bedrock, what the unit writes for an I/O requester, premium-directory behaviour of
+    each transition, and how an instruction fetch's read is classed (R10000 Table 6-5 gives it its own cause).
+- Directory word macros (`hubmd_next.h`): `MD_PTR_NODE_SHFT` 3, `MD_PTR_DEVICE_MASK` 7, `MD_PTR_OWNER_IO(x)` is `x & 2`, slice
+  from `MD_PTR_SUBNODE0_MASK` 1 and `MD_PTR_SUBNODE1_MASK` 4.
+
+## What IRIX 6.5.10 to 6.5.16 does for page migration
+
+Rating: software expectation, from the IRIX 6.5.10 to 6.5.16 IP35 kernel binaries; function addresses were not recorded.
+Offsets are local window offsets `0x7c0038`, `0x7c0040` and `0x7c0048`. The handler never touches `0x7c0030`, and the
+migration config at `0x780018` is never accessed, so who sets enable is unknown.
+
+| Step | Access | Software does |
+|---|---|---|
+| Boot arm, difference threshold | write `0x7c0040` | Once per node before any counter setup: bit 63 set, low bits `0x7fff` minus a count. The count is 50% of 2047 on standard memory (default), giving `0x8000000000007c00`. If the configuration is not yet filled in the count is 0 and the value is `0x8000000000007fff` (initialiser order read, not run). On premium memory the subtraction goes negative and the stored value is `0xfffffffffffc8000`, setting every upper bit. |
+| Boot arm, value threshold | write `0x7c0048` | Only if counters are enabled: bit 63 set, low bits an overflow count that can exceed 15 bits on premium memory (up to 19). Bit 62 and action fields 37:32 are written zero. Unknown whether bits 18:15 are ignored and whether the interrupt is enabled with bit 62 clear. |
+| Interrupt entry | read `0x7c0038`, then read-modify-write `0x7c0040` and `0x7c0048` clearing bit 63 | One read of the candidate, then both thresholds disarmed. |
+| Drain | read `0x7c0038` repeatedly | Ends when bit 63 is clear or the new low 21 bits equal the previous candidate's. A read removing the candidate and exposing the next queued one is inferred. |
+| Re-arm | read-modify-write `0x7c0048`, then `0x7c0040`, setting bit 63 | No write to any pending register occurs in the path. |
+
+The stored values and sequence are established as what the software does; the hardware effect is unknown.
+
+- Candidate decode as software uses it: bit 63 valid (a clear bit means no candidate and the drain ends); bit 33 threshold
+  type (set: the page is considered for a move; clear: the page's counters are folded or restarted; inferred that set comes
+  from the difference threshold, unknown which register raises which); bits 31:24 the requesting node's NASID (the upper
+  eight of the 11-bit initiator at 31:21, bits 23:21 unused; inferred that the low three bits name the unit in the node);
+  bits 20:0 the page field; bits 34 and 32 not read. The page frame is the reporting hub's NASID shifted to bit 19 of a
+  frame number, ORed with the page field. The frame is in 16 KiB units with the node at physical bit 33 and 19 frame bits
+  per node (inferred). The page field is two bits wider than 19 and bits 20:19 land on the node bits, so software relies on
+  them reading 0 or on the Hub reporting a different unit (unknown).
+- Counter word address as IRIX computes it (frame number f, counting node NASID c):
+  `0x90000001c0000408 | ((f << 14) & (0x7f << 33)) | ((f & 0x7ffff) << 11) | ((c & 0x1e) << 5)`. That is 2 KiB per 16 KiB
+  frame and 16 groups of 64 bytes selected by bits 4:1 of c, so NASIDs 2k and 2k+1 share a group. The count is `(word >> 5)`
+  masked to 11 bits (`0x7ff`, standard) or 19 bits (`0x7ffff`, premium), the width coming from the counting node's memory
+  kind, not the page's. Write-back stores `(offset << 5) | mode | 0xffff`; for an 11-bit counter the stored value is
+  exactly `0xffff`. What the low 16 bits mean on write is unknown. Established for what software computes. The base `0x408`
+  is the protection-entry offset, not `+8`, and selector bits 9:6 do not match the protection accessor's physical bits
+  8:7, so either another alias exists or this code was never run on hardware (unknown).
+- Compare sense: IRIX stores `0x7fff` minus the desired difference. The header says the threshold is reached when the
+  difference is at least the threshold. For a desired difference of 0 the stored value is the largest 15-bit value, which
+  is never reached under the header's reading and always under an inverted one. A down-counted compare is hinted
+  (inferred); which is right is unknown. A crossing is intended to load the candidate (setting bit 33 for a difference
+  crossing, inferred) and raise the level-3 migration interrupt subject to the migration config (inferred). The action and
+  saturation fields are always written zero. Whether hardware clears bit 63 of a threshold on a crossing is unknown
+  (software clears it explicitly). Periodic scanning is software-timer driven with no register involved.
+- The Origin 200 Hub kernel path uses offsets `0x30`, `0x38` and `0x48` of its own window with other roles (stores the
+  difference threshold at `0x30`, loops reading `0x48` until bit 63 clears, so the candidate sits where Bedrock keeps the
+  value threshold). The layouts must not be transferred either way (established for the offsets, inferred for the roles).
+  A claimed Origin 200 Hub erratum in the difference-threshold interrupt logic comes from a single note derived from
+  restricted material and is confirmed by nothing else here; it is not recorded.
 
 ## Known gaps and what would settle them
 
