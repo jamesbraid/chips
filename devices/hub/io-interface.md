@@ -291,6 +291,8 @@ graphics credit counter (see the processor interface's graphics flow-control sec
   credits (`sn1/hubio.h` lines 1290 to 1296). SN1 moves the node to bits 12:5, adds a processor-interface bit at 4 and drops
   the valid bit (`sn1/hubio_next.h` lines 93 to 109).
 - Unknown: what the Hub does with a response from a widget no valid entry names.
+- The pair routes returned credits, not interrupts (inferred). The SN1 header and the IRIX attach routine describe only the write-response and
+  credit path, and no source held ties the pair to interrupt delivery; a reading that the pair directs graphics interrupts has no source behind it.
 
 ## Open
 
