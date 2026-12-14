@@ -67,7 +67,7 @@ Bit numbers are shifts. Names and comments are the source's. Release: IRIX 6.5.7
 | 26 | NETCONFIG | network (SN0net) fully configured |
 | 63:48 | DIP switches | the 16-bit switch word, `0xffff << 48` |
 
-Bits 0, 2, 4, 5, 6, 9, 12 and 15 are defined but no place that sets them was found in the CPU PROM source; their use is unknown. Bit 26 is
+Bit 0 selects which processor of the node's pair this is, and bit 6 ("system controller passed arbitration") is neither set nor read by the firmware: the election is recorded as the master index in the PROM configuration, not in this bit (a reading of the 6.5.7 source). Bits 0, 2, 4, 5, 6, 9, 12 and 15 are defined but no place that sets them was found in the CPU PROM source; their use is unknown. Bit 26 is
 set at the end of node numbering ([prom-node-numbering.md](prom-node-numbering.md)). The IO6 monitor that the PROM loads reads the same
 register with its own meanings for some bits; those are not recorded here.
 
